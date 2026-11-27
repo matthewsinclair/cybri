@@ -1,6 +1,16 @@
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+# Each member is named. testkit's sweep fails when the list and crates/ differ.
+members = [
+  "crates/cybri",
+  "crates/cybrid",
+  "crates/cybrisvcs",
+  "crates/cywkr",
+  "crates/testkit",
+]
+# Each crate sets autotests = false (IN-RS-TEST-003): at most one test target,
+# tests/suite.rs. Each binary is a thin main with test = false, so cargo links
+# no empty test executable. testkit's sweep fails when either rule breaks.
 
 [workspace.package]
 version = "0.1.0"

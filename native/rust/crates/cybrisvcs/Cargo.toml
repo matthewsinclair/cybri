@@ -1,0 +1,9 @@
+[package]
+name = "cybrisvcs"
+description = "The services that Cybri's binaries share: the protocol's types and the log filters."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# The workspace manifest says why (IN-RS-TEST-003).
+autotests = false

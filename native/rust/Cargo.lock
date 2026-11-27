@@ -7,21 +7,17 @@ name = "cybri"
 version = "0.1.0"
 
 [[package]]
-name = "cybri-lens"
-version = "0.1.0"
-
-[[package]]
-name = "cybri-proto"
-version = "0.1.0"
-
-[[package]]
 name = "cybrid"
 version = "0.1.0"
 
 [[package]]
-name = "cymgr"
+name = "cybrisvcs"
 version = "0.1.0"
 
 [[package]]
 name = "cywkr"
+version = "0.1.0"
+
+[[package]]
+name = "testkit"
 version = "0.1.0"

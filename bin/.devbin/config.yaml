@@ -11,37 +11,59 @@ project:
   # and seals it into the run's log. `--dirty` marks a tree with changes that
   # are not committed.
   referent: git describe --always --dirty --abbrev=12
+  # The cargo workspace sits below the root, as Intent's does. devbin's own
+  # cargo lines, dormancy, and check targetdir use the workspace here. A run:
+  # line below runs at the project root, so each one names the manifest.
+  cargo_root: native/rust
+  # VERSION is the one home of the version. The workspace manifest carries the
+  # same value, and devbin doctor checks that the two agree.
+  version_sidecars:
+    - native/rust/Cargo.toml
 
 # The devbin this project expects. Enforced by: devbin doctor
 devbin_version: "^0.1.36"
 
-# The cargo workspace is at the project root. Each line below runs over every
-# crate in it, as the lines in Intent's own devbin config do.
+# Each line runs over every crate of the workspace and names no crate, so a
+# crate that is added, renamed, or removed needs no change here. The gates are
+# Intent's.
 commands:
   test:
     options:
       rust:
         summary: the workspace suite, with no fail-fast (IN-RS-TEST-004)
-        run: cargo test --workspace --no-fail-fast
+        run: cargo test --workspace --no-fail-fast --manifest-path native/rust/Cargo.toml
   check:
     options:
       clippy:
         summary: clippy over the workspace, warnings as errors
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --manifest-path native/rust/Cargo.toml -- -D warnings
+      panics:
+        summary: the panic-path lints (unwrap_used, expect_used, panic) over the workspace's libraries and binaries, as Intent's gate
+        log: true
+        grammar: cargo
+        run: cargo clippy --workspace --lib --bins --manifest-path native/rust/Cargo.toml -- -D clippy::unwrap_used -D clippy::expect_used -D clippy::panic
+      ownership:
+        summary: needless_pass_by_value over the workspace's libraries and binaries, as Intent's gate (IN-RS-CODE-002)
+        log: true
+        grammar: cargo
+        run: cargo clippy --workspace --lib --bins --manifest-path native/rust/Cargo.toml -- -D clippy::needless_pass_by_value
       format:
         summary: rustfmt over the workspace, in check mode
-        run: cargo fmt --all --check
+        run: cargo fmt --all --check --manifest-path native/rust/Cargo.toml
       doc:
         summary: rustdoc over the workspace, warnings as errors
-        run: env RUSTDOCFLAGS=-Dwarnings cargo doc --workspace --no-deps --document-private-items
+        run: env RUSTDOCFLAGS=-Dwarnings cargo doc --workspace --no-deps --document-private-items --manifest-path native/rust/Cargo.toml
         log: true
         grammar: cargo
       licences:
-        summary: each crate's licence is on the list in deny.toml (hv's decision 9)
-        run: cargo deny --locked check licenses
+        summary: each crate's licence is on the list in native/rust/deny.toml (hv's decision 9)
+        run: cargo deny --manifest-path native/rust/Cargo.toml --config native/rust/deny.toml --locked check licenses
         log: true
   fmt:
     options:
       rust:
         summary: rustfmt over the workspace, in place
-        run: cargo fmt --all
+        run: cargo fmt --all --manifest-path native/rust/Cargo.toml
+  build:
+    summary: the workspace's release binaries, from the lock as it stands
+    run: cargo build --workspace --release --locked --manifest-path native/rust/Cargo.toml

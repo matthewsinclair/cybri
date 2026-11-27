@@ -1,6 +1,6 @@
 # Fixtures: the TAP logs of devbin 0.1.36's howto run
 
-These are the TAP logs of two real runs of devbin's test suite. The tests of cybri-lens read them, and so does step 1 of the build spike (ST1d6c2e2). devbin's runner sealed the logs on 2026-11-27. dc made these files from a sealed copy of that evidence (WP ST1d6c2e2/5a6f).
+These are the TAP logs of two real runs of devbin's test suite. The tests of the log filters in cybrisvcs read them, and so does step 1 of the build spike (ST1d6c2e2). devbin's runner sealed the logs on 2026-11-27. dc made these files from a sealed copy of that evidence (WP ST1d6c2e2/5a6f).
 
 | Directory     | The run                                   | devbin revision                               | Result                                         |
 | ------------- | ----------------------------------------- | --------------------------------------------- | ---------------------------------------------- |

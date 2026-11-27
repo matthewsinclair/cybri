@@ -1,0 +1,15 @@
+[package]
+name = "testkit"
+description = "The checks that hold the workspace's test layout. For tests only."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+# One declared test target (IN-RS-TEST-003): tests/suite.rs, whose members are
+# the files under tests/, each declared there by #[path].
+autotests = false
+
+[[test]]
+name = "suite"
+path = "tests/suite.rs"

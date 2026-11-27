@@ -14,8 +14,10 @@ intent/todo.md
 # An Intent view of many records: every clone renders its own from the store, so none is committed.
 intent/st/*/acceptance.md
 
-# cargo's build tree, and the sealed run logs that devbin writes. Each
+# cargo's build tree, beside the workspace in native/rust/, as in Intent. Each
 # worktree builds into its own target/, so no link to another tree's build
 # tree is ever made, and one made by mistake shows as untracked.
-/target/
+target/
+
+# The sealed run logs that devbin writes.
 /tmp/

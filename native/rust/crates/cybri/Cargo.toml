@@ -1,14 +1,18 @@
 [package]
-name = "cybrid"
-description = "The daemon, one for each host."
+name = "cybri"
+description = "The client: a command line and an MCP server."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+# The workspace manifest says why (IN-RS-TEST-003).
+autotests = false
 
 # The library carries the docs. The binary of the same name sets doc = false,
 # so that cargo doc writes no second page over the library's.
+# It is a thin main, so it sets test = false: the workspace manifest says why.
 [[bin]]
-name = "cybrid"
+name = "cybri"
 path = "src/main.rs"
 doc = false
+test = false
