@@ -173,7 +173,8 @@
       "kind": "hold",
       "seq": 5,
       "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14). The logo and the mark are on main. ic banked the pack and the design system again (041a3fe) with the Oxford comma fixed, and the canvas record on top (364ba78, hv's decision 17). One fix is open, on hv's rule of 2 spaces: a CSS file that aligns by hand. Released when ic banks again with the CSS formatted, and sends both shas.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:38:16.672Z",
       "recorded_at": "2026-11-27T16:38:22.858Z",
       "edited_at": "2026-11-27T17:31:56.066Z"
     },
@@ -249,9 +250,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 15,
-      "text": "After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced.",
+      "text": "After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced. In the fold call: dc declares shell first, because export.zsh is now in the tree, and each seat's next /in-session then picks it up. Close ST282e1fb at that fold if hv asks ic for nothing more.",
       "state": "live",
-      "recorded_at": "2026-11-27T17:33:48.452Z"
+      "recorded_at": "2026-11-27T17:33:48.452Z",
+      "edited_at": "2026-11-27T17:38:16.768Z"
     },
     {
       "node": "vc",
@@ -826,6 +828,11 @@
       "id": "01M8F0XW1T7PSKMMD8QAE3PGPW",
       "sender": "ic",
       "handled_at": "2026-11-27T17:31:55.967Z"
+    },
+    {
+      "id": "01M8F1AMWYFK56Q9JAC9VMEV53",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:38:32.518Z"
     }
   ]
 }

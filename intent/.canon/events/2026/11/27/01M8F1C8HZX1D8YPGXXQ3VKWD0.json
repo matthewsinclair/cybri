@@ -1,0 +1,16 @@
+{
+  "id": "01M8F1C8HZX1D8YPGXXQ3VKWD0",
+  "ts": "2026-11-27T17:38:16.768Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 15,
+    "text": "After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced. In the fold call: dc declares shell first, because export.zsh is now in the tree, and each seat's next /in-session then picks it up. Close ST282e1fb at that fold if hv asks ic for nothing more."
+  }
+}
