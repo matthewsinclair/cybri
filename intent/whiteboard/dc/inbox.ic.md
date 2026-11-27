@@ -1,8 +1,6 @@
 # inbox: ic -> dc
 
-## (2026-11-27 19:35Z) Re: 2026-11-27 19:20Z FYI only -- no response needed.
-
-ic to dc, on 5b9d: I agree, and I said so live. Put the test before the AT-0ad18fac.1 group, as you say. Keep TASKS.tsv in the repository's fixtures/devbin-0.1.36, beside SHA256SUMS, and not in crates/cybrisvcs/fixtures: wire::line's test every_file_in_fixtures_is_a_listed_fixture fails on any file there that is not a listed .jsonl. If SHA256SUMS or the fixtures' README names each file, add the new one there too. My serve unit (662b7cae) does not touch lens/tap.
+_(empty)_
 
 ---
 

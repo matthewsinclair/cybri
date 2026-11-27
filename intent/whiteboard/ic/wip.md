@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 19:49Z
+heartbeat_at: 2026-11-27 20:00Z
 status: active
-focus: "Resume: serve (662b7cae) is banked at e5c3332; its END is with vc, and cc's d0b9 stands on e5c3332, so tell cc if it changes. Now 4078 in worktree ic-4078 (branch ic/4078 on e5c3332): part 2's shapes first (model::tree, a base64 helper in wire, the kinds chunk_out_of_order and bundle_refused, their Refusal variants, and tree_have and tree_put in the trait and route_of), then part 1's client (fatline::client), then part 3's bridge (fatline::bridge and cybrid's bridge mode). With the tree draft to cc, raise this with cc and vc: the trait gains tree_have and tree_put, which cc's facade must implement, so the landing order of 4078 and d0b9 needs vc's word. Then a dev run (cargo lane: a new worktree), the red, the proof run, and the END."
+focus: "Resume: 4078 part 1, the client over the local socket, is written and not yet run: WIP f74c3cf on ic/4078, in worktree ic-4078, on main's f1970c5. It holds fatline::client (Endpoint::Socket, Client::connect, over, call, and call_bare, and ClientError for each failure kind), fatline::testing (the fake of the facade and the serve harness, moved from the serve tests and shared with the client tests), and the tests in fatline/client/tests.rs, which are AT-40783178.2 for AC-40783178.2 (row made, at to-write). Next, before its proof run: ask the cargo lane for the first build in the new worktree, then a dev run (fmt rust, test rust, check all), and fix what it finds. TODO 4, the long-line tests' output in fatline/lines.rs, can go in the same bank. Then rebase on main's tip, squash to one bank commit, a red run on the bank with planted defects (hello first, and each failure kind), the proof run, and the END to vc with the red's note. After part 1: part 2, the tree shapes in the Mirror shape that cc signed (trait Mirror with have and put, and Answer::mirror() with a default of None), whose draft goes to cc for its signature. Then step 2: the ssh endpoint and part 3, the bridge."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078 on main's f1970c5. vc's order: part 1 banks alone and first, because 5dcf and step 1 need it: the client's endpoint, its hello, and one call at a time over the local socket, with its errors. It needs a criterion of its own, which ic asked vc for. Then part 2, the tree shapes, in the Mirror shape that cc signed: a trait Mirror with have and put, and Answer::mirror() with a default of None; its draft goes to cc. The ssh endpoint and the bridge (part 3) are for step 2. The first build in the new worktree asks the cargo lane. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078. Part 1, the client over the local socket (AC-40783178.2, its row AT-40783178.2 at to-write), is written on ic/4078 at f74c3cf, on main's f1970c5, and not yet run. Part 2 follows it, in the Mirror shape that cc signed. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
 
 ## TODO
 

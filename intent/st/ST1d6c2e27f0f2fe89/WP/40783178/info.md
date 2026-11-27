@@ -21,6 +21,12 @@ vc gave the go on 2026-11-27, in this order: serve (662b7cae) first, then parts 
 - SHA-256 comes from U3's bank in cc's form: `sha2` 0.11 with default features off, `Sha256::of`, and a streaming form. If 4078 needs it first, ic adds it in that form and cc rebases U3.
 - Part 3, on U3's bank: `cybrid bridge`, as an arm of cc's dispatch in cybrid's `main.rs`. It names the identity of its forced command in `hello`, and refuses a client's hello that names one. It relays one protocol line each way, refuses a line over the limit or a line that is not a JSON-RPC object, and runs nothing else.
 
+## State
+
+- vc's order of 2026-11-27: part 1 banks alone and first, over the local socket only, against its own criterion AC-40783178.2, because 5dcf and step 1 need it. Then part 2. The ssh endpoint and part 3 go with step 2.
+- cc signed the shape for the tree methods on 2026-11-27 at 19:50Z: a second trait, `Mirror`, with `have` and `put`, and one function of `Answer` with a default, `fn mirror(&self) -> Option<&dyn Mirror> { None }`. A host with no mirror answers no tree method, so hello does not name `tree.have` or `tree.put`, and a call to either gets `method_not_found`. So 4078 and d0b9 land in either order.
+- Part 1 is written on `ic/4078` at f74c3cf, on main's f1970c5, and is not yet run: `fatline::client`, `fatline::testing` (the fake of the facade and the serve harness, which the serve tests and the client tests share), and the tests in `fatline/client/tests.rs`, which are AT-40783178.2. Its row is at to-write.
+
 ## Acceptance
 
 Acceptance Criteria for this work package are RENDERED into `ST1d6c2e2/acceptance.md`, under the `WP-4078` heading. THAT FILE IS A GENERATED VIEW -- a row authored there is discarded by the next sync. The contract is canon in the thread's model, and the verbs write it: `intent ac new` and `intent at new` mint a row, `intent ac edit` and `intent at edit` reword or re-cite one, and `intent ac satisfy|unsatisfy|descope|rescope|withdraw|reinstate` and `intent at green|red|na` move its state. This cover never restates them.
