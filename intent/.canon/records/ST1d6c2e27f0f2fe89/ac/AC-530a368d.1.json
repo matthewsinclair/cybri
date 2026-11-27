@@ -1,0 +1,8 @@
+{
+  "id": "AC-530a368d.1",
+  "text": "The tree holds a record of each file and each line that the spike puts on kovacs, with the way to remove it. A pair of zsh scripts that installs and removes them counts as that record. Nothing in it needs root, changes Molt, or holds a private key.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

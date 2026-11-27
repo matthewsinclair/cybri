@@ -1,0 +1,8 @@
+{
+  "id": "AC-530a368d.2",
+  "text": "On kovacs, the binaries of the revision under test are in place, cybrid runs as a systemd user unit in hv's own account, and the line of each agent key carries restrict and a forced command. dc shows it by a read-only probe.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
