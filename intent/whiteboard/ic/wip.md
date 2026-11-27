@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 20:44Z
-status: active
-focus: "Resume: 4078 part 1, the client over the local socket, is banked at e59e413 on ic/4078, in worktree ic-4078, on main's f3fd8f9. Its END is with vc: red A, red B, and the proof, with the evidence in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. Wait for vc's landing, and rebase if vc asks. Part 2's draft of the tree shapes is with cc for its signature: model::tree, the refusals ChunkOutOfOrder and BundleRefused, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(). Four points are open with cc. When part 1 lands and cc signs, build part 2 in the same worktree on main's tip: ask vc for its criterion, make the AT row, write the code and its tests, then a light dev run, the bank, a red with planted defects, the proof, and the END. Then step 2: the ssh endpoint and part 3, the bridge."
+heartbeat_at: 2026-11-27 20:47Z
+status: paused
+focus: "Resume, after hv's end of day of 2026-11-27: two lines of work, each in a clean worktree. First, 5dcf part 1, the command line (AC-5dcf37a7.2, its row AT-5dcf37a7.2 at to-write): written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run at 744cbc9 was green. Next for it: split the verbs' test in cybri/src/cli/tests.rs into one test for each verb, rebase onto main's tip, and squash to one bank commit. Then ask the Desk for one light slot for two reds with planted defects (the plan is in ic's scratch, under runs/5dcf-red-plan.md) and the proof, and send the END to vc. The contract is with dc. 5dcf part 2, the test through a real cybrid, waits for cc's 7d44. Second, 4078 part 2, the tree shapes that cc signed: its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, not yet built. Rebase it after 5dcf lands, because both change fatline/testing.rs. WP 4078's State lists what is left, and part 2's criterion is to ask of vc. Also: the local branch ic/388d-wire has 5 commits that match nothing on main by patch-id, so compare its tree with main before it goes."
 claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 ---
 
@@ -13,8 +13,8 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8 (AT-40783178.2 green, AC-40783178.2 satisfied). Part 2, the tree shapes: cc signed them at 20:21Z with four rulings. held is a list. BundleError has four variants (SizeChanged, NotItsDigest, NotABundle with Untrusted words, MissingBase with revs). Each refusal and each why has its next step, and disk_low gets a new next step. A Local caller's transfer is keyed as local. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, not yet built. It is ic's second line, after vc's go on 5dcf's plan. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
-- ST1d6c2e2/5dcf the command line, first on vc's order. Go given at 20:31Z for two banks. Part 1, the verbs over the fake, is against AC-5dcf37a7.2, whose row AT-5dcf37a7.2 is at to-write and cites native/rust/crates/cybri/src/cli/tests.rs. The contract (verbs, output, and exit codes 0 to 8, by cc's ruling) is with dc for 5b9d's driver. cybrisvcs's feature testing makes fatline::testing public for cybri's tests. Its work in progress is 744cbc9 on ic/5dcf, in worktree ic-5dcf, on main's 70c0658. The first build waits for the Desk in the cargo lane. Part 2, the test through a real cybrid for AC-5dcf37a7.1, waits for cc's 7d44. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes that cc signed at 20:21Z, is ic's second line. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, and it is not yet built. WP 4078's State says what is written and what is left. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/5dcf the command line, first on vc's order. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2 at to-write), is written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run was green. Next: one test for each verb, then the bank, two reds with planted defects, the proof, and the END. The contract is with dc. Part 2, the test through a real cybrid, waits for cc's 7d44. (edited)
 
 ## TODO
 

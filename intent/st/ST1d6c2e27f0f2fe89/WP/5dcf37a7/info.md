@@ -11,6 +11,21 @@ status: WIP
 
 A person or an agent reaches a local cybrid from the command line. `cybri` is a thin binary: it reads a verb and its arguments, calls the client in cybrisvcs, and prints the answer. It has each verb of the facade: facts, submit, wait, status, result, logs, and cancel. Step 1's proof drives cybrid through it.
 
+## Plan
+
+vc gave the go on 2026-11-27 at 20:31Z, in two banks, from ic's plan of five lines.
+
+- Shape: cybri's library holds the verbs, in `cli`. It parses the arguments by hand, as cybrid's parse does, so no new crate comes in. Each verb is a method of the protocol, and its arguments become the method's params in their shape on the wire, so the command line takes what the protocol takes. It makes one call through fatline's client and prints the answer. `main.rs` is a thin call, with `test = false`.
+- Contract, which went to dc for 5b9d's driver: `cybri [--socket <path>] <verb>`, with the socket from `wire::socket` by default. The verbs: `facts`; `submit --request <id> --work <file, or ->`; `wait <job>... --bound <seconds> [--until any|all]`; `status <job> [--budget <bytes>]`; `result <job> [--budget <bytes>]`; `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]`; `cancel <job>`. stdout gets the result as one JSON line in the protocol's shape, and stderr gets a refusal's error object as one JSON line.
+- Exit codes, with cc's ruling on the verdicts: 0 answered (for `result`, the verdict is pass), 1 refused, 2 usage, 3 no cybrid at the socket, 4 the connection failed, 5 not yet (`result` for a job that has not ended, or `wait` when its bound passed first), 6 fail, 7 incomplete, and 8 error.
+- Test host: cybrisvcs's feature `testing` makes `fatline::testing` public, so cybri's tests use the one fake of the facade. Only cybri's dev-dependency turns it on, and dc's guard (38dd) checks that.
+- Part 1, the verbs over the fake, is against AC-5dcf37a7.2. Its row AT-5dcf37a7.2 cites `native/rust/crates/cybri/src/cli/tests.rs`. Part 2, the test through a real cybrid, is against AC-5dcf37a7.1, in cybri's `tests/suite.rs`, after cc's 7d44 (the facade and cybrid's daemon mode).
+
+## State
+
+- Part 1 is written on `ic/5dcf` at 7671f10, in worktree ic-5dcf, on main's 70c0658. Its dev run at 744cbc9 was green: 286 tests passed, and check all passed. 7671f10 adds fmt's layout.
+- Next: split the verbs' test into one test for each verb, so that a red names each verb's defect. Then rebase onto main's tip, squash to one bank commit, and run two reds with planted defects in one light slot: red A with one defect for each verb's path, and red B with one defect for each failure path and rule. Then the proof run, and the END to vc. The plan of the defects is in ic's scratch, under runs/5dcf-red-plan.md.
+
 ## Acceptance
 
 Acceptance Criteria for this work package are RENDERED into `ST1d6c2e2/acceptance.md`, under the `WP-5dcf` heading. THAT FILE IS A GENERATED VIEW -- a row authored there is discarded by the next sync. The contract is canon in the thread's model, and the verbs write it: `intent ac new` and `intent at new` mint a row, `intent ac edit` and `intent at edit` reword or re-cite one, and `intent ac satisfy|unsatisfy|descope|rescope|withdraw|reinstate` and `intent at green|red|na` move its state. This cover never restates them.

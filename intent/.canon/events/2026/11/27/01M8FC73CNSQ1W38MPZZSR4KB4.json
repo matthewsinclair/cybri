@@ -1,0 +1,16 @@
+{
+  "id": "01M8FC73CNSQ1W38MPZZSR4KB4",
+  "ts": "2026-11-27T20:47:41.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes that cc signed at 20:21Z, is ic's second line. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, and it is not yet built. WP 4078's State says what is written and what is left. The ssh endpoint and part 3, the bridge, go with step 2."
+  }
+}

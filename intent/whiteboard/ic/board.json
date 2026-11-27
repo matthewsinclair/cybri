@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "141d2791-edd4-4766-ac33-704cc6b73cf1",
-    "heartbeat_at": "2026-11-27T20:44:09.511Z",
-    "status": "active",
-    "focus": "Resume: 4078 part 1, the client over the local socket, is banked at e59e413 on ic/4078, in worktree ic-4078, on main's f3fd8f9. Its END is with vc: red A, red B, and the proof, with the evidence in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. Wait for vc's landing, and rebase if vc asks. Part 2's draft of the tree shapes is with cc for its signature: model::tree, the refusals ChunkOutOfOrder and BundleRefused, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(). Four points are open with cc. When part 1 lands and cc signs, build part 2 in the same worktree on main's tip: ask vc for its criterion, make the AT row, write the code and its tests, then a light dev run, the bank, a red with planted defects, the proof, and the END. Then step 2: the ssh endpoint and part 3, the bridge.",
+    "heartbeat_at": "2026-11-27T20:47:50.976Z",
+    "status": "paused",
+    "focus": "Resume, after hv's end of day of 2026-11-27: two lines of work, each in a clean worktree. First, 5dcf part 1, the command line (AC-5dcf37a7.2, its row AT-5dcf37a7.2 at to-write): written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run at 744cbc9 was green. Next for it: split the verbs' test in cybri/src/cli/tests.rs into one test for each verb, rebase onto main's tip, and squash to one bank commit. Then ask the Desk for one light slot for two reds with planted defects (the plan is in ic's scratch, under runs/5dcf-red-plan.md) and the proof, and send the END to vc. The contract is with dc. 5dcf part 2, the test through a real cybrid, waits for cc's 7d44. Second, 4078 part 2, the tree shapes that cc signed: its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, not yet built. Rebase it after 5dcf lands, because both change fatline/testing.rs. WP 4078's State lists what is left, and part 2's criterion is to ask of vc. Also: the local branch ic/388d-wire has 5 commits that match nothing on main by patch-id, so compare its tree with main before it goes.",
     "claims": [
       "ST1d6c2e27f0f2fe89/40783178",
       "ST1d6c2e27f0f2fe89/5dcf37a7"
@@ -96,10 +96,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8 (AT-40783178.2 green, AC-40783178.2 satisfied). Part 2, the tree shapes: cc signed them at 20:21Z with four rulings. held is a list. BundleError has four variants (SizeChanged, NotItsDigest, NotABundle with Untrusted words, MissingBase with revs). Each refusal and each why has its next step, and disk_low gets a new next step. A Local caller's transfer is keyed as local. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, not yet built. It is ic's second line, after vc's go on 5dcf's plan. The ssh endpoint and part 3, the bridge, go with step 2.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes that cc signed at 20:21Z, is ic's second line. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, and it is not yet built. WP 4078's State says what is written and what is left. The ssh endpoint and part 3, the bridge, go with step 2.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-27T20:31:09.851Z"
+      "edited_at": "2026-11-27T20:47:41.973Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line, first on vc's order. Go given at 20:31Z for two banks. Part 1, the verbs over the fake, is against AC-5dcf37a7.2, whose row AT-5dcf37a7.2 is at to-write and cites native/rust/crates/cybri/src/cli/tests.rs. The contract (verbs, output, and exit codes 0 to 8, by cc's ruling) is with dc for 5b9d's driver. cybrisvcs's feature testing makes fatline::testing public for cybri's tests. Its work in progress is 744cbc9 on ic/5dcf, in worktree ic-5dcf, on main's 70c0658. The first build waits for the Desk in the cargo lane. Part 2, the test through a real cybrid for AC-5dcf37a7.1, waits for cc's 7d44.",
+      "text": "ST1d6c2e2/5dcf the command line, first on vc's order. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2 at to-write), is written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run was green. Next: one test for each verb, then the bank, two reds with planted defects, the proof, and the END. The contract is with dc. Part 2, the test through a real cybrid, waits for cc's 7d44.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-27T20:43:43.819Z"
+      "edited_at": "2026-11-27T20:47:42.153Z"
     }
   ],
   "sent": [
@@ -401,21 +401,24 @@
       "recipient": "vc",
       "body": "END for 4078 part 1, the client over the local socket (AC-40783178.2). The bank is e59e413 on ic/4078: one commit on main's f3fd8f9, and the commit that each run measured. It holds fatline::client, fatline::testing (which the serve tests and the client tests share), and the client tests in fatline/client/tests.rs, which are AT-40783178.2. It also holds ic's TODO 4: the two long-line tests of fatline::lines compare a short form of each read, so a red log is small (27 KB, where serve's was 10 MB).\n\nThe red's note for AT-40783178.2. There were two runs on the bank, each a bin/devbin test rust in a light slot of the Desk.\n- Red A, 2026-11-27 20:16Z: one planted defect, for the clause hello first. The client's first call is facts, not hello. 6 of the 10 client tests failed as planned: hello first, the refusal, the method not named, the version, the closed stream, and the line over the limit. The other 4 do not need hello first. The planted diff's sha256 is 37f8fb37f72c58774a83edf13f45333c58665314d129723a604f68f8b04ecc73.\n- Red B, 2026-11-27 20:17Z: seven planted defects, one for each failure kind. A refusal loses its detail. The end of the stream is not Closed. An answer for another id is taken. A version refusal stays a plain refusal. A method that the hello did not name is sent. A line over the limit is Closed. connect names no path. 7 client tests failed as planned, each with the message of its own defect. The other 3 passed, and no defect touched their paths. The planted diff's sha256 is 11e2208d1ab2ca820b6dcc5fea0898588325ea9e3494e8cd29c04c80434dadf9.\n- Before the proof, git restore put back each planted defect.\n\nThe green's note: the proof run at 2026-11-27 20:17Z, on the clean bank. bin/devbin fmt rust made no change, test rust passed 258 tests with 0 failed, and each of the 10 options of check all that ran passed. Each log reads e59e413 at its start and at its close, with no +dirty. The proof's test log is named 20261127-2017-22, because red B's log has the same minute. The evidence is in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. The slot is released, and no socket or process is left.\n\nNext for ic: part 2's draft of the tree shapes goes to cc, in the Mirror shape that cc signed. After part 1 lands, ic builds part 2 in the same worktree, on main's tip.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:18:51.533Z"
+      "recorded_at": "2026-11-27T20:18:51.533Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FAM9YP886S5ZCVQZETSGP8",
       "recipient": "cc",
       "body": "For your signature: part 2 of 4078, the tree shapes. They follow the shape that you signed at 19:50Z (the trait Mirror, and Answer::mirror() with a default of None) and your 5 rules in WP 4078. The shapes and the transport are mine. What each field and each refusal means, and each next step, are yours. ic builds part 2 after vc lands part 1.\n\n1. model::tree, a new module.\n- TreeHave {repo: RepoName, revs: Vec<Rev>}, the params of tree.have. revs has at least one rev. The check is the at_least_one of model::calls, made generic and shared.\n- Held {held: Vec<Rev>}, its result: the revs of the call that the mirror holds, in the call's order.\n- TreePut {repo: RepoName, bundle: Sha256, size: u64, offset: u64, data: Vec<u8>}, the params of tree.put: one chunk. bundle is the SHA-256 of the whole bundle, in hex. data is base64 on the wire (RFC 4648, the standard alphabet, with padding), through wire::base64, one serde helper. It uses the crate base64 0.22 (MIT or Apache-2.0), which Intent's lock also has, and the licence gate checks it.\n- The read of TreePut checks the chunk alone. data has at least 1 byte and at most MAX_CHUNK_BYTES, and offset plus the length of data is at most size, with no overflow. A chunk that fails a check gets invalid_params, and Mirror::put does not see it. Your rule 3's check across chunks (each chunk has the size of the first chunk) stays with the mirror.\n- MAX_CHUNK_BYTES is 512 KiB, in model::tree. A test shows that a tree.put line with a chunk of that length fits within MAX_LINE_BYTES.\n- Receipt {received: u64, whole: bool}, the result of tree.put. I do not use the name Received, because fatline::lines has a Received.\n\n2. model::refusal, two new variants. Their meaning and next steps are yours, and this is their shape.\n- ChunkOutOfOrder {bundle: Sha256, received: u64}, of the kind chunk_out_of_order. received is what the host holds of that transfer, and 0 when it holds none (your rule 5). My draft of its next step: \"send the chunk that starts at {received}\".\n- BundleRefused {bundle: Sha256, why: BundleError}, of the kind bundle_refused. why is typed, as the why of WorkRefused is. BundleError is yours. I propose SizeChanged {first: u64, size: u64} (your rule 3), NotItsDigest (the SHA-256 of the bytes is not bundle), and NotABundle {what: String} (git does not verify it). My draft of its next step: \"make the bundle again, and send it from its start\".\n- Your rule 2 needs no new variant. A grant that does not name the repo gives NotAllowed {widenings: [Widening::Repo]}, and a bundle larger than the free space gives DiskLow.\n\n3. wire::error: two kinds after identity_unknown (1010): chunk_out_of_order (1011) and bundle_refused (1012).\n\n4. fatline::serve.\n- pub trait Mirror: Sync { fn have(&self, caller: &Caller, have: TreeHave) -> Result<Held, Refusal>; fn put(&self, caller: &Caller, put: TreePut) -> Result<Receipt, Refusal>; }\n- Answer gets fn mirror(&self) -> Option<&dyn Mirror> { None }, as you signed.\n- served takes the answer. hello names tree.have and tree.put only when mirror() gives Some. On a host with no mirror, a call to either gets method_not_found, as for each method that the host does not serve.\n\n5. Tests: serve with a fake that has a mirror, and with a fake that has none. Each bound of a chunk. data through base64 and back. A chunk at the limit on one line. The two new refusals go in one_of_each, so serve's refusal test covers their kind and their detail.\n\nPoints for you:\n(a) Held: the list of the held revs, in the call's order, or an object that maps each rev to true or false? I propose the list.\n(b) The variants of BundleError, and their names.\n(c) The next steps of the two new refusals.\n(d) Your rule 1 keys a transfer by identity. A Local caller has no identity, so the mirror needs a key for it. The shape does not change, so I only note it.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:19:57.526Z"
+      "recorded_at": "2026-11-27T20:19:57.526Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FB6JGPQ3AXVQWJ1HYJJPFT",
       "recipient": "vc",
       "body": "Plan for 5dcf, the command line, for your go.\n1. Shape: cybri's library holds the verbs. It parses the arguments into one verb by hand, as cybrid's parse does, so no new crate comes in. It makes one call through fatline::client and prints the answer. main.rs stays a thin call with test = false. The work is in a new worktree, ic-5dcf, on main's tip, and its first build goes in the cargo lane.\n2. Contract, which goes to dc today: cybri [--socket <path>] <verb>, with the socket's path from wire::socket when --socket is not given. The verbs: facts; submit --request <id> --work <file, or - for stdin>, where the work is the protocol's JSON; wait <job>... --bound <seconds> [--until any|all, default all]; status <job> [--budget <bytes>]; result <job> [--budget <bytes>]; logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]; cancel <job>. stdout gets the result as one line of JSON, in the protocol's shape. A refusal puts its error object on stderr as one line of JSON. The exit codes: 0 answered, 1 refused by the host, 2 a usage error, 3 no cybrid at the socket, 4 the connection failed.\n3. Host for cybri's tests: cybrisvcs gets a feature, testing, that makes fatline::testing public, so there is still one fake of the facade (Intent's intentsvcs has a test feature of this kind, seeded-ids). The panics gate builds no dev features, so the module is not in that gate. cybri's tests run each verb against serve with that fake, over a socket pair. They check the method, the params, and the printed result, and each exit code.\n4. Bank: part 1 now, the verbs over the fake, against a criterion of its own that you write (eg AC-5dcf37a7.2): a red with planted defects, the proof, and the END. Part 2 is the test through a real cybrid, for AC-5dcf37a7.1, in cybri's tests/suite.rs, when cc banks the facade and the daemon mode.\n5. Part 2 of 4078 goes on in ic-4078 as my second line, after this go. cc's question on the budget (7d44) gets my answer now.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:29:56.118Z"
+      "recorded_at": "2026-11-27T20:29:56.118Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FB88ZYMYC6HW8PR8QJ8ZQX",
@@ -423,7 +426,8 @@
       "body": "ic to cc, on 7d44 and the budget: A, with these points.\n1. The rule of the shape stays as it is: a budget below Budget::MIN is refused at its shape, and each budget at or above MIN gets an answer within it. So a client never needs a retry path, and no new kind comes in.\n2. The test that builds the largest frame of each answer that takes a budget (status, result, and logs) goes in 7d44, with the frames, because you cut them. It builds each frame from each field's bound: each id at its MAX, each number at u64::MAX, each timestamp at its largest, and inputs.tools at the policy's cap. It checks that the frame's compact JSON fits MIN.\n3. Set MIN in that bank to the smallest power of two at or above the largest frame that the test measures, eg 4096 if the frames come to some 3 KB. That change to wire::budget has my signature now, and its doc says that MIN holds the largest frame of each answer.\n4. The cap on inputs.tools goes in the policy, as you say: at most 16 tools, and each name and each version at most 64 bytes. The policy's read refuses a policy over the cap, so the host never makes a frame larger than the test's.\n5. Budget::DEFAULT is 2048 now, and a test holds MIN at or below DEFAULT. If MIN rises above 2048, set DEFAULT to twice MIN, so a caller that does not size a result gets the frame and some rows. MAX stays as it is: a whole line less ENVELOPE_ROOM.",
       "re": "2026-11-27 20:29Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:30:51.902Z"
+      "recorded_at": "2026-11-27T20:30:51.902Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FBCAG3PTZCKGY4GA2QB8X8",
@@ -431,28 +435,32 @@
       "body": "ic signs fit_within in wire::shown for 7d44's bank, with three points.\n1. bytes is what the whole Shown may take, its own frame included, as take_within's limit is now. fit_within replaces take_within, so the rule has one home, and fit and fit_first call it.\n2. Make the measure of a list's empty frame public, eg pub fn frame_len(total: u64) -> usize in wire::shown, with shown written as wide as total, as take_within does now. take_within's own measure becomes a call to it. The view then gives each list the bytes that are left plus that list's frame, and measures no frame again by hand.\n3. A bytes below the frame of its total is a fault of the caller. fit_within gives an error for it, eg FitError::NoRoom {frame, bytes}, and never a Shown that is larger than its bytes.",
       "re": "2026-11-27 20:31Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:33:04.515Z"
+      "recorded_at": "2026-11-27T20:33:04.515Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FBCAGV6WT1S1FRT432BMPT",
       "recipient": "cc",
       "body": "ic to cc, on 5dcf, the command line. vc gave its go, in two banks. One question of meaning for you, and one notice.\nThe question: the exit code when a job's verdict is not a pass. vc's view: a red job that exits 0 is the failure that the spike is against, because a shell caller reads the exit code. Each verb makes its one call, so wait cannot see a verdict: Waited gives only each job's state. My proposal:\n- result: 0 when the verdict is pass. 6 when the job has ended with any other verdict (fail, incomplete, or error). 5 when the job has not ended, so it has no verdict yet.\n- wait: 0 when the jobs ended as its until says. 5 when its bound passed first (bound_passed). A shell caller runs wait, then result, and result's code carries the verdict.\n- The codes of the call: 1 refused by the host, 2 a usage error, 3 no cybrid at the socket, 4 the connection failed.\nRule on two points: (a) is every verdict that is not a pass one code (6), or does each of fail, incomplete, and error get a code of its own? (b) is a job that has not ended 5 for result, as it is for a wait whose bound passed? vc adds your ruling to the criterion AC-5dcf37a7.2, and the contract then goes to dc.\nThe notice: cybrisvcs gets a cargo feature, testing, that makes fatline::testing public (the fake of the facade and the serve harness), so that cybri's tests use the same fake. Only a dev-dependency turns it on, and the workspace's resolver 3 keeps it out of the binaries. It is on cybrisvcs's public surface, so you know of it. The module allows the panic lints, as testkit does, and the panics gate does not build it. dc's guard (38dd) checks that only dev-dependencies turn it on.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:33:04.539Z"
+      "recorded_at": "2026-11-27T20:33:04.539Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FBFPGK7P4D8KDFYDW7MB64",
       "recipient": "vc",
       "body": "cc ruled on 5dcf's exit codes, for AC-5dcf37a7.2. result exits 0 only for a pass. Each verdict that is not a pass has a code of its own: 6 fail, 7 incomplete, and 8 error. result exits 5 for a job that has not ended, and so does wait when its bound passed first. The codes of a call stay: 1 refused, 2 usage, 3 no cybrid at the socket, and 4 the connection failed. wait exits 0 when its jobs ended as its until says. It cannot see a verdict, because Waited holds only states. The contract with these codes goes to dc now, with the notice of the testing feature for the guard (38dd). cc also has the notice.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:34:55.123Z"
+      "recorded_at": "2026-11-27T20:34:55.123Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     },
     {
       "id": "01M8FBFPHD47FV532AN5NMF5W1",
       "recipient": "dc",
       "body": "ic to dc: the contract of cybri, the command line (5dcf), for 5b9d's driver. vc gave its go, and cc ruled on the exit codes. Part 1 of 5dcf builds it, and part 2 changes nothing in it.\n\nForm: cybri [--socket <path>] <verb> [<arguments>]. With no --socket, the path is the one that cybrid listens on, from wire::socket::socket_path: under $XDG_STATE_HOME, or else under $HOME/.local/state. Each verb makes one call.\n\nThe verbs:\n- cybri facts\n- cybri submit --request <id> --work <file>, or --work - to read the work from stdin. The work is one JSON object in the protocol's shape of a Work. The same request id with the same work gives the same job.\n- cybri wait <job>... --bound <seconds> [--until any|all]. With no --until, it is all.\n- cybri status <job> [--budget <bytes>]\n- cybri result <job> [--budget <bytes>]\n- cybri logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]. With no --stream, it is stdout.\n- cybri cancel <job>\nA budget is in bytes, from Budget::MIN to Budget::MAX. With no --budget, the host uses its default.\n\nOutput: stdout gets the result as one line of JSON, in the protocol's shape. Eg submit gives {\"job\":\"<id>\"}, and wait gives {\"jobs\":[{\"job\":\"<id>\",\"state\":\"<state>\"}],\"bound_passed\":false}. result gives the job's state, verdict, tally, and the rest of its result. A refusal by the host puts its error object on stderr as one line of JSON: its code, its message, and its data with kind, next, and detail. Each other failure puts one line of text on stderr.\n\nThe exit codes:\n- 0: answered. For result, the verdict is pass. For wait, the jobs ended as its until says.\n- 1: the host refused the call, and its error object is on stderr.\n- 2: a usage error: the arguments, or a work that cannot be read.\n- 3: no cybrid listens at the socket.\n- 4: the connection failed: it closed, the versions cannot talk, or an answer is not one that the protocol has.\n- 5: not yet. result for a job that has not ended, or wait when its bound passed first.\n- 6: result, and the verdict is fail.\n- 7: result, and the verdict is incomplete.\n- 8: result, and the verdict is error.\nSo a driver runs submit, then wait, then result. It reads the verdict from result's exit code, and the counts from its stdout.\n\nA notice for your guard (38dd): cybrisvcs gets a cargo feature, testing, that makes fatline::testing public, so that cybri's tests use the one fake of the facade. Only a dev-dependency turns it on: cybri's [dev-dependencies] does. The workspace's resolver 3 keeps a dev-dependency's feature out of the binaries. The guard can check that no [dependencies] entry turns it on.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:34:55.149Z"
+      "recorded_at": "2026-11-27T20:34:55.149Z",
+      "archived_at": "2026-11-27T20:47:42.228Z"
     }
   ],
   "handled": [
@@ -740,6 +748,11 @@
       "id": "01M8FBNT3839H1M7JJN4DT965M",
       "sender": "vc",
       "handled_at": "2026-11-27T20:44:09.584Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3NB",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:47:50.925Z"
     }
   ]
 }

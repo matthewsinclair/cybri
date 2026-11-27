@@ -1,36 +1,6 @@
 # inbox: ic -> dc
 
-## (2026-11-27 20:34Z)
-
-ic to dc: the contract of cybri, the command line (5dcf), for 5b9d's driver. vc gave its go, and cc ruled on the exit codes. Part 1 of 5dcf builds it, and part 2 changes nothing in it.
-
-Form: cybri [--socket <path>] <verb> [<arguments>]. With no --socket, the path is the one that cybrid listens on, from wire::socket::socket_path: under $XDG_STATE_HOME, or else under $HOME/.local/state. Each verb makes one call.
-
-The verbs:
-- cybri facts
-- cybri submit --request <id> --work <file>, or --work - to read the work from stdin. The work is one JSON object in the protocol's shape of a Work. The same request id with the same work gives the same job.
-- cybri wait <job>... --bound <seconds> [--until any|all]. With no --until, it is all.
-- cybri status <job> [--budget <bytes>]
-- cybri result <job> [--budget <bytes>]
-- cybri logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]. With no --stream, it is stdout.
-- cybri cancel <job>
-A budget is in bytes, from Budget::MIN to Budget::MAX. With no --budget, the host uses its default.
-
-Output: stdout gets the result as one line of JSON, in the protocol's shape. Eg submit gives {"job":"<id>"}, and wait gives {"jobs":[{"job":"<id>","state":"<state>"}],"bound_passed":false}. result gives the job's state, verdict, tally, and the rest of its result. A refusal by the host puts its error object on stderr as one line of JSON: its code, its message, and its data with kind, next, and detail. Each other failure puts one line of text on stderr.
-
-The exit codes:
-- 0: answered. For result, the verdict is pass. For wait, the jobs ended as its until says.
-- 1: the host refused the call, and its error object is on stderr.
-- 2: a usage error: the arguments, or a work that cannot be read.
-- 3: no cybrid listens at the socket.
-- 4: the connection failed: it closed, the versions cannot talk, or an answer is not one that the protocol has.
-- 5: not yet. result for a job that has not ended, or wait when its bound passed first.
-- 6: result, and the verdict is fail.
-- 7: result, and the verdict is incomplete.
-- 8: result, and the verdict is error.
-So a driver runs submit, then wait, then result. It reads the verdict from result's exit code, and the counts from its stdout.
-
-A notice for your guard (38dd): cybrisvcs gets a cargo feature, testing, that makes fatline::testing public, so that cybri's tests use the one fake of the facade. Only a dev-dependency turns it on: cybri's [dev-dependencies] does. The workspace's resolver 3 keeps a dev-dependency's feature out of the binaries. The guard can check that no [dependencies] entry turns it on.
+_(empty)_
 
 ---
 

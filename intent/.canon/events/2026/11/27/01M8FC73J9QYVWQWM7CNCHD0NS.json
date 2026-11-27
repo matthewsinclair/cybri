@@ -1,0 +1,16 @@
+{
+  "id": "01M8FC73J9QYVWQWM7CNCHD0NS",
+  "ts": "2026-11-27T20:47:42.153Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line, first on vc's order. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2 at to-write), is written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run was green. Next: one test for each verb, then the bank, two reds with planted defects, the proof, and the END. The contract is with dc. Part 2, the test through a real cybrid, waits for cc's 7d44."
+  }
+}
