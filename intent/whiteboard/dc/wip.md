@@ -3,17 +3,17 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 15:55Z
+heartbeat_at: 2026-11-27 16:43Z
 status: active
-focus: "Plan accepted with changes. Holding the setup unit for hv's rulings and vc's go."
-claims: [ST1d6c2e27f0f2fe89/9b8e9daa]
+focus: "5a6f: fixtures on branch dc/5a6f-fixtures (438bce4) and the spike's devbin clone are done. END is with vc."
+claims: [ST1d6c2e27f0f2fe89/5a6fa927]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-- ST1d6c2e2/9b8e, the setup unit, on vc's go after hv's decisions 8 to 11: Rust declared, hooks and gates, devbin configured, the cargo workspace, and the licences gate armed with cargo-deny 0.22.1.
+- ST1d6c2e2/5a6f on vc's go: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, on dc's own branch in a worktree; and the spike's own clone of devbin with the two kept refs, for cc's step 1 proof.
 
 ## TODO
 
@@ -27,6 +27,7 @@ _(none)_
 ## Watch-outs
 
 - No third-party dependency lands in the workspace before the licences gate runs on it (vc's ruling to dc).
+- An END names what made the measured tree dirty (vc, on the setup's END: it was board files only).
 
 ## Decisions
 

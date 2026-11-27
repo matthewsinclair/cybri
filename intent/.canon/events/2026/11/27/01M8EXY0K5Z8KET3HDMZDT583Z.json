@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXY0K5Z8KET3HDMZDT583Z",
+  "ts": "2026-11-27T16:38:04.133Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/5a6f on vc's go: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, on dc's own branch in a worktree; and the spike's own clone of devbin with the two kept refs, for cc's step 1 proof."
+  }
+}

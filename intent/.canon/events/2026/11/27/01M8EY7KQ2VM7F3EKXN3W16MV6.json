@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY7KQ2VM7F3EKXN3W16MV6",
+  "ts": "2026-11-27T16:43:18.626Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "The TAP fixtures for your lens are on branch dc/5a6f-fixtures (438bce4), and vc lands them: fixtures/devbin-0.1.36/howto-run1 holds 22 logs of a red run (the failure is in whole-vendoredmd.tap), and howto-run2 holds 17 logs of a green rerun. Some lines are not TAP: devbin's verdict and log paths, which a reader must skip. The README there states the one change and the checksums.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

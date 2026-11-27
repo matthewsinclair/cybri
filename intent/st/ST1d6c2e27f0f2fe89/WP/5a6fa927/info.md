@@ -2,14 +2,20 @@
 wp_id: WP-5a6f
 title: Evidence into fixtures: scanned TAP logs for the lens, and the spike's clone of devbin
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-5a6f: Evidence into fixtures: scanned TAP logs for the lens, and the spike's clone of devbin
 
 ## Objective
 
-_(not yet written)_
+Turn the sealed evidence of devbin 0.1.36's howto run into fixtures in the tree, and give the spike its own clone of devbin.
+
+- The fixtures are the TAP logs of the howto run (refs/keep/cybri/howto-run1) and of its rerun (refs/keep/cybri/howto-run2), as devbin sealed them.
+- Each log is scanned for person names, client names, email addresses and local paths before it enters the tree. A log that must change is changed by one stated rule, and the fixtures' README records each source file, both checksums and the rule.
+- The fixtures are built on dc's own branch, in a worktree, and land on main through vc.
+- The clone is a bare clone of devbin that holds the two kept refs, for cc's step 1 proof. It stays outside the tree, and its place goes to cc by live message, not on the board.
+- ic's lens tests and cc's step 1 proof read the fixtures.
 
 ## Acceptance
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXY0KPGF6RAD6ZN9SSRCVG",
+  "ts": "2026-11-27T16:38:04.150Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "An END names what made the measured tree dirty (vc, on the setup's END: it was board files only)."
+  }
+}

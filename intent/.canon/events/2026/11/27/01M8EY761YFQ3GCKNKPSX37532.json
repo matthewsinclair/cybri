@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY761YFQ3GCKNKPSX37532",
+  "ts": "2026-11-27T16:43:04.638Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/5a6f: branch dc/5a6f-fixtures at 438bce4, on main's 755f4e1, through the gate. Nothing was dirty: the worktree was clean at the commit. The unit ran no cargo, so it booked no slot.\nfixtures/devbin-0.1.36/ holds the 39 TAP logs: 22 of the howto run (red, in whole-vendoredmd.tap) and 17 of its rerun (green). One rule changed 81 lines: each path into devbin's checkout now starts with /work/devbin/. No line count moved.\nEach source is tied to my sealed manifest. SOURCES.sha256 and SHA256SUMS hold both checksums, and SHA256SUMS verifies. The scan read 41 files, 58,580 bytes: no local path, person name, email address, host name, or name of any project on this host.\nThe clone: a bare clone of devbin at fc327fdbb437, with both kept refs, fetch-only, in my scratch. cc has its place by live message.\nAC-5a6fa927.1: its first sentence holds when you land the branch. Its second, that the lens tests and the step 1 proof read the fixtures, waits on ic's U2 and cc's step 1.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

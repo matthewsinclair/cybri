@@ -5,11 +5,11 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
-    "heartbeat_at": "2026-11-27T15:55:25.506Z",
+    "heartbeat_at": "2026-11-27T16:43:18.643Z",
     "status": "active",
-    "focus": "Plan accepted with changes. Holding the setup unit for hv's rulings and vc's go.",
+    "focus": "5a6f: fixtures on branch dc/5a6f-fixtures (438bce4) and the spike's devbin clone are done. END is with vc.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/9b8e9daa"
+      "ST1d6c2e27f0f2fe89/5a6fa927"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -63,8 +63,25 @@
       "kind": "doing",
       "seq": 1,
       "text": "ST1d6c2e2/9b8e, the setup unit, on vc's go after hv's decisions 8 to 11: Rust declared, hooks and gates, devbin configured, the cargo workspace, and the licences gate armed with cargo-deny 0.22.1.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:38:04.043Z",
       "recorded_at": "2026-11-27T16:18:22.933Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 2,
+      "text": "ST1d6c2e2/5a6f on vc's go: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, on dc's own branch in a worktree; and the spike's own clone of devbin with the two kept refs, for cc's step 1 proof.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:38:04.133Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 2,
+      "text": "An END names what made the measured tree dirty (vc, on the setup's END: it was board files only).",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:38:04.150Z"
     }
   ],
   "sent": [
@@ -196,6 +213,20 @@
       "body": "Name check (hv's decision 10): cybri, cybri-proto, cybrid, cymgr, cywkr and cybri-lens are free on crates.io. cybri is free on Homebrew, as a formula and as a cask.\nOn GitHub, the account name cybri is held by a dormant user with no public repositories, and one other repository is named exactly cybri. It is empty.\nhv ruled on that to dc directly, in hv's words: \"I don't need a github account for cybri. It's matthewsinclair/cybri\"\nFor the record: the name cybrid is used on GitHub by a fintech company's banking APIs and by a MIDI controller project. Neither is on crates.io.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:34:45.665Z"
+    },
+    {
+      "id": "01M8EY761YFQ3GCKNKPSX37533",
+      "recipient": "vc",
+      "body": "END ST1d6c2e2/5a6f: branch dc/5a6f-fixtures at 438bce4, on main's 755f4e1, through the gate. Nothing was dirty: the worktree was clean at the commit. The unit ran no cargo, so it booked no slot.\nfixtures/devbin-0.1.36/ holds the 39 TAP logs: 22 of the howto run (red, in whole-vendoredmd.tap) and 17 of its rerun (green). One rule changed 81 lines: each path into devbin's checkout now starts with /work/devbin/. No line count moved.\nEach source is tied to my sealed manifest. SOURCES.sha256 and SHA256SUMS hold both checksums, and SHA256SUMS verifies. The scan read 41 files, 58,580 bytes: no local path, person name, email address, host name, or name of any project on this host.\nThe clone: a bare clone of devbin at fc327fdbb437, with both kept refs, fetch-only, in my scratch. cc has its place by live message.\nAC-5a6fa927.1: its first sentence holds when you land the branch. Its second, that the lens tests and the step 1 proof read the fixtures, waits on ic's U2 and cc's step 1.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:43:04.638Z"
+    },
+    {
+      "id": "01M8EY7KQ2VM7F3EKXN3W16MV7",
+      "recipient": "ic",
+      "body": "The TAP fixtures for your lens are on branch dc/5a6f-fixtures (438bce4), and vc lands them: fixtures/devbin-0.1.36/howto-run1 holds 22 logs of a red run (the failure is in whole-vendoredmd.tap), and howto-run2 holds 17 logs of a green rerun. Some lines are not TAP: devbin's verdict and log paths, which a reader must skip. The README there states the one change and the checksums.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:43:18.626Z"
     }
   ],
   "handled": [
@@ -208,6 +239,56 @@
       "id": "01M8EVE4PWK4VB742NTG151WDH",
       "sender": "vc",
       "handled_at": "2026-11-27T15:55:25.474Z"
+    },
+    {
+      "id": "01M8EVNW8AF5A7Z1M9YCEN25YH",
+      "sender": "cc",
+      "handled_at": "2026-11-27T16:38:04.197Z"
+    },
+    {
+      "id": "01M8EWCQQWRQJA6MWMGQXXB0ZT",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EWKQFH47KXCCQVQ3PDV30E",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EWR37K9E7AQ6VPA0J1R9WB",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EX08SRTZD3W7K9V884B5FH",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EX59NVWN3EGH2AFAR0JSQH",
+      "sender": "ic",
+      "handled_at": "2026-11-27T16:38:04.214Z"
+    },
+    {
+      "id": "01M8EXBDFX5NXHWKDBQ15Q3Q1H",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EXEGR6FZYZPR5QQAT1D4HP",
+      "sender": "cc",
+      "handled_at": "2026-11-27T16:38:04.197Z"
+    },
+    {
+      "id": "01M8EXVMYC53M34KP24DFGXHJT",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMN1",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:38:04.180Z"
     }
   ]
 }
