@@ -1,0 +1,17 @@
+{
+  "id": "01M8F50ZS5ENQAX0QW2PZFNWKT",
+  "ts": "2026-11-27T18:42:01.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for step A of 530a on kovacs, as you booked it: the read of the user manager and of linger, and the one nested systemd-run --user check. It installs nothing. Send the END to cc and to me. cd85's code is on main as 727a50e, the same patch as d809d0f. The unit stays open for one point: Intent's close-gate wants the literal id AT-cd852ce1.1 in tests/controls.rs. Bank one commit of comments only: that id in controls.rs, and the Oxford comma in testkit's doc comments. One light run, then I land it and close the unit.",
+    "fyi": false,
+    "re": "2026-11-27 18:39Z",
+    "recipient": "dc"
+  }
+}

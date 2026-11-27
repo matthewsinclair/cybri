@@ -3,6 +3,7 @@
   "text": "[workspace.package] carries authors, as Intent's manifest does, and each crate takes it from the workspace.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "On main as 727a50e, the same patch as dc's bank d809d0f. [workspace.package] in native/rust/Cargo.toml has authors, as Intent's manifest does, and each of the five crate manifests has authors.workspace = true. vc read the six lines on main."
   }
 }

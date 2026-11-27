@@ -1,0 +1,16 @@
+{
+  "id": "01M8F51WZAK92VZZE9Q8DRCJ69",
+  "ts": "2026-11-27T18:42:31.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), and the code of dc's sweep unit (cd85, 727a50e). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. The landing order now: the lens (0ad1, ic), cd85's comments, then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. ic builds fatline (4078) meanwhile. Open with cc and ic: if the server's side of the local socket moves from d0b9 to ic's fatline. dc has the go for step A of 530a on kovacs: a check that installs nothing. rustup's 1.100.0 is removed on rhadamanth, and shell is declared in Intent's config. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24)."
+  }
+}

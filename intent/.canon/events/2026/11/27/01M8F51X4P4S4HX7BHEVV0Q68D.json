@@ -1,0 +1,16 @@
+{
+  "id": "01M8F51X4P4S4HX7BHEVV0Q68D",
+  "ts": "2026-11-27T18:42:31.702Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 8,
+    "text": "Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. For a test-backed criterion, the builder makes the acceptance test row, puts the row's literal id in the test file, and records the red. vc sets the row green at the landing, and then closes the unit. The scan at a landing includes the Oxford comma in doc comments and in the message."
+  }
+}

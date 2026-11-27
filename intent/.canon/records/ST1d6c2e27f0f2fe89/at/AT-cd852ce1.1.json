@@ -1,0 +1,10 @@
+{
+  "id": "AT-cd852ce1.1",
+  "kind": "test",
+  "file": "native/rust/crates/testkit/tests/controls.rs",
+  "covers": [
+    "AC-cd852ce1.1"
+  ],
+  "status": "green",
+  "note": "The controls for the two cases: a #[path] line with no mod item after it, and a tests/<dir>/main.rs that nothing declares, with the declared form as its pair. The unit test a_path_line_declares_a_member_only_when_a_module_item_follows in testkit's lib.rs holds the forms of the first case. Red: before d809d0f the sweep had neither check, as cc's critic read of 2026-11-27 found, and this test file did not exist. No red run of these tests was recorded. Green: dc's proof run of 2026-11-27, in the Desk's slot 01M8F4NCCX3EFVZC7BZ9WPJA3P, measured d809d0f61ace. testkit's suite ran 7 tests and its library 9, with 0 failed. On main as 727a50e, the same patch, and main's native/rust tree is the bank's. vc ran nothing again."
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 18:35Z
+heartbeat_at: 2026-11-27 18:42Z
 status: active
-focus: "Land dc's sweep unit (cd85) when it banks, then the lens (0ad1), then U3 (55cd). U1 is on main as 952d74c, and its push waits for hv's word. A subagent elaborates the thread Agentic Build Swarm for hv's review (hv's decision 24)."
+focus: "Land the lens (0ad1) when ic banks it, then cd85's commit of comments, then U3 (55cd). On main and not pushed: U1, cd85's code, and the thread Agentic Build Swarm, which waits for hv's review. A push needs hv's word."
 claims: []
 ---
 
@@ -13,16 +13,15 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a, ba12526), and U1, cybrisvcs's model and wire (388d, on main as 952d74c). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). The landing order now: dc's sweep unit (cd85), then the lens (0ad1, ic, ready at 70caf7d), then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. ic builds fatline (4078) meanwhile: its client's endpoint and the tree shapes on main, and the bridge on U3's bank. Open with cc and ic: if the server's side of the local socket moves from d0b9 to ic's fatline. dc's order after cd85: the removal of rustup's 1.100.0, then the bring-up of kovacs (530a). Shell is declared in Intent's config (55c66fa). A second thread, Agentic Build Swarm, is in elaboration by a subagent of vc for hv's review (hv's decision 24), and no work starts on it. (edited)
+- Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), and the code of dc's sweep unit (cd85, 727a50e). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. The landing order now: the lens (0ad1, ic), cd85's comments, then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. ic builds fatline (4078) meanwhile. Open with cc and ic: if the server's side of the local socket moves from d0b9 to ic's fatline. dc has the go for step A of 530a on kovacs: a check that installs nothing. rustup's 1.100.0 is removed on rhadamanth, and shell is declared in Intent's config. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
 
 ## TODO
 
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
 - cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
-- Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. Where a unit's criterion is test-backed (0ad1, 55cd, and most later units), the builder's END names the test file and the test that prove it, and vc cites them in the acceptance test at the landing. (edited)
+- Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. For a test-backed criterion, the builder makes the acceptance test row, puts the row's literal id in the test file, and records the red. vc sets the row green at the landing, and then closes the unit. The scan at a landing includes the Oxford comma in doc comments and in the message. (edited)
 - The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
-- Toolchain on the hosts (hv's decision 23). Done: kovacs runs Rust 1.100.0, by kovacs-sysadm, and hv confirmed it there. Open: dc removes rustup's 1.100.0 toolchain on rhadamanth when cc and ic have rebased across ba12526, and tells vc. (edited)
 - Each unit gets its objective before its close, because a close without one warns. No objective yet: 0ad1, 55cd, d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account.
 
 ## Holds

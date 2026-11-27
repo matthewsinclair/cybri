@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4Z2ZX2WWBXAFPGM638R91",
+  "ts": "2026-11-27T18:40:59.390Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cd852ce1.2"
+  },
+  "payload": {
+    "evidence": "On main as 727a50e, the same patch as dc's bank d809d0f. [workspace.package] in native/rust/Cargo.toml has authors, as Intent's manifest does, and each of the five crate manifests has authors.workspace = true. vc read the six lines on main."
+  }
+}
