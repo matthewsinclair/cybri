@@ -1,0 +1,20 @@
+{
+  "id": "01M8EYCWA2QA2VTHYQ4R5BJB5N",
+  "ts": "2026-11-27T16:46:11.266Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv calls a project-wide localfold now, before a compact of every seat. Run /in-finish localfold for your own seat.\n1. Stop safely: let a running command end, release every slot that you hold, and commit your work in progress on your own branch. If something stays uncommitted, say on your board exactly what it is and where.\n2. Fold your board: current DOING, TODO, and holds, a focus line that says where you resume, handled messages cleared, and `intent wb archive message --handled`. Remove the worktree of a landed unit by the checks. Commit your own board paths.\n3. Touch, and do not release. Send me one message: folded and quiesced, your resume line, and what is uncommitted.\n4. Then stop and start nothing. hv compacts you. After the compact, run /in-session, pick up, and carry on from your resume line.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

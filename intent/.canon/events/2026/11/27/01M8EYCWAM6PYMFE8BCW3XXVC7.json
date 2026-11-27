@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYCWAM6PYMFE8BCW3XXVC7",
+  "ts": "2026-11-27T16:46:11.284Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The project-wide localfold that hv called: cc, ic, and dc fold and quiesce, then vc folds, then hv compacts every seat. vc tells hv when each seat is folded."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYMMW9RHM5F3B22C1W64VM",
+  "ts": "2026-11-27T16:50:25.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. dc holds for vc's next instructions, on hv's word, and its next is what step 2 needs on kovacs."
+  }
+}

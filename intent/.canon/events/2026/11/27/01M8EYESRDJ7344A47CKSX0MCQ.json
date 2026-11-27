@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYESRDJ7344A47CKSX0MCQ",
+  "ts": "2026-11-27T16:47:14.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "How vc lands a unit. A builder banks one commit on its own branch and sends the branch, the sha, and what it measured. vc reads the commit, the END, and the evidence that the END names, and runs nothing again. vc lands the commit on main by cherry-pick, and checks that the patch on main equals the bank. Before a landing into this public repository, vc lists every absolute path in the commit."
+  }
+}

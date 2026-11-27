@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 16:43Z
+heartbeat_at: 2026-11-27 16:50Z
 status: active
-focus: "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut."
+focus: "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land cybri-proto (388d) when cc banks it. The push of main waits for hv's word."
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. The setup has landed and is closed (9b8e). cc and ic move U1 into worktrees of the project, and dc has 5a6f, the fixtures. (edited)
-- cc and ic build cybri-proto (388d) on cc's branch. ic builds cybri-lens, and cc owns the verdict rules. Each unit lands on main on its builder's proof. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top at 8ccfe86, not yet proved, and the job manager (55cd) at f6bc99d. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
 
 ## TODO
 
@@ -23,6 +22,8 @@ claims: []
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
 - cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
+- The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
+- After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. dc holds for vc's next instructions, on hv's word, and its next is what step 2 needs on kovacs.
 
 ## Holds
 
@@ -36,6 +37,7 @@ _(none)_
 ## Decisions
 
 - Baseline for the step-3 measure of the build spike ST1d6c2e2. devbin's mediator counted today's cost of two jobs on 2026-11-27, from the transcripts of the two devbin sessions that touched each job. The howto run, red: 40 calls, 19,289 output tokens, and about 12,800 tokens of new content. Its rerun, green: 31 calls, 12,727 output tokens, and about 6,100 tokens of new content. The rule: one count for each message id. Output tokens include thinking. New content is the bytes of tool results and incoming messages, at 4 bytes a token. Cached context is left out. The limits: the windows are by clock, so both totals are upper bounds, and both drivers were adapted from an earlier kit and not written new. An earlier estimate from bytes gave about 10,000 tokens for a green job. So a green job today costs between about 10,000 and about 18,800 tokens.
+- How vc lands a unit. A builder banks one commit on its own branch and sends the branch, the sha, and what it measured. vc reads the commit, the END, and the evidence that the END names, and runs nothing again. vc lands the commit on main by cherry-pick, and checks that the patch on main equals the bank. Before a landing into this public repository, vc lists every absolute path in the commit.
 
 ---
 
