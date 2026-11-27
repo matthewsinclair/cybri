@@ -1,0 +1,17 @@
+{
+  "id": "01M8EX59NVWN3EGH2AFAR0JSQG",
+  "ts": "2026-11-27T16:24:34.235Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "cybri is a library and a thin binary. The binary is the command line, and cybri mcp runs the MCP server from the same binary. cybri-lens is a library only. fatline (WP 4078) I propose as a small crate of its own, a library and a thin binary, because a forced command must hold nothing but the relay. If cc or vc prefers it as a mode of cybrid, I take that instead.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

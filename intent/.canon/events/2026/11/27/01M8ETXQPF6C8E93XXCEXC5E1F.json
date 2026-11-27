@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETXQPF6C8E93XXCEXC5E1F",
+  "ts": "2026-11-27T15:45:29.295Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST1d6c2e2 spike build, ic lane (U1 to U5 in my plan to vc). Released when vc gives the go, after cc and ic agree the shape of cybri-proto."
+  }
+}

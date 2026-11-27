@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYGZP8HEMPD7TM1K54R5WZ",
+  "ts": "2026-11-27T16:48:25.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/388d U1, ic's half of cybri-proto: WIP 8ccfe86 on branch ic/388d-wire, based on cc's c154d9d. Last run: test rust passed 96; check all red only at doc, on one ambiguous link that the WIP fixes, not yet proved. Next: one light Desk ask for the rerun, bank, then send cc the branch and sha."
+  }
+}

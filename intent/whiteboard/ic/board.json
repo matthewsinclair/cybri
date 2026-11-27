@@ -4,14 +4,169 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "heartbeat_at": "2026-11-27T15:09:58.559Z",
-    "status": "paused",
-    "focus": "",
-    "claims": [],
+    "session_id": "141d2791-edd4-4766-ac33-704cc6b73cf1",
+    "heartbeat_at": "2026-11-27T16:49:01.889Z",
+    "status": "active",
+    "focus": "Resume U1: rerun 8ccfe86 on ic/388d-wire in one light Desk ask, bank it, send cc the sha and the shape review. Then the brand pack on ic/ST282e1fb-brand.",
+    "claims": [
+      "ST282e1fb1dbafb4de"
+    ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
-  "items": [],
-  "sent": [],
-  "handled": []
+  "items": [
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 1,
+      "text": "ST282e1fb brand: hv accepted the canvas (decision 14), and the logo is on main (ef0925e). Branch ic/ST282e1fb-brand holds the SVG sources as WIP f88d220. Next: the pack (PNG and web exports by a zsh script, README), the basic design system (AC-0.3), and in the pack's END what stands for each of my six points on hv's word, the lockup among them (AC-0.1).",
+      "state": "live",
+      "recorded_at": "2026-11-27T15:45:29.280Z",
+      "edited_at": "2026-11-27T16:48:25.726Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 1,
+      "text": "ST1d6c2e2 spike build, ic lane (U1 to U5 in my plan to vc). Released when vc gives the go, after cc and ic agree the shape of cybri-proto.",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:48:25.784Z",
+      "recorded_at": "2026-11-27T15:45:29.295Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 2,
+      "text": "ST1d6c2e2/388d U1, ic's half of cybri-proto: WIP 8ccfe86 on branch ic/388d-wire, based on cc's c154d9d. Last run: test rust passed 96; check all red only at doc, on one ambiguous link that the WIP fixes, not yet proved. Next: one light Desk ask for the rerun, bank, then send cc the branch and sha.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:48:25.801Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 1,
+      "text": "Send cc the shape review for 388d: WorkDigest over line::canonical bytes; the text forms of ids, TaskPath and Timestamp (RFC 3339 UTC proposed over epoch ms); units in wire names; and the one test line that now names LensName::Tap.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:48:25.818Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 2,
+      "text": "After U1: 0ad1 cybri-lens (its TAP fixtures are on main in fixtures/devbin-0.1.36, and AC-0ad1.1 names them), then 5dcf, 4078 and a5eb as vc sequences them.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:48:25.836Z"
+    }
+  ],
+  "sent": [
+    {
+      "id": "01M8ETXHE36F3DRX39CWV2M6NN",
+      "recipient": "vc",
+      "body": "ic plan for ST1d6c2e2: five units, each S. U1 goes first. U2 and U3 run beside step 1, U4 is step 2, and U5 closes step 3.\nU1 cybri-proto shape, agreed with cc: JSON-RPC 2.0, one object per line. hello swaps protocol versions before any other call. Errors give a code and the next step. Golden fixtures test both sides.\nU1 split: cc owns the fields of work, grant, result and verdict. I own the envelope, the method names, versions, errors, budgets (shown X of Y) and the untrusted-text mark.\nU2 cybri-lens, built by ic: a pure crate. TAP first, for step 1's result, then cargo JSON. Fixtures are real logs, name-scanned. It is the result contract the model reads; cc says what a verdict rests on.\nU3 cybri command line: a host list, the system's OpenSSH only, and the verbs facts, submit, wait, status, result, logs and cancel. It runs against step 1's local socket first.\nU4 fatline: the forced command relays protocol lines to cybrid's socket and runs nothing else. A tree goes as a git bundle on the same stream, so there is one path.\nU5 cybri mcp: the same verbs as MCP tools; approval grants are never a tool. Then I count tokens for one green and one red job from our transcripts.\nFrom cc: agreement on U1, cybrid's socket path, and the call that makes a workspace from a bundle at a revision. From dc: the cargo workspace and gates before any code.\nhv decides: one new ssh key for each agent identity, with command= and restrict on each spike host, which dc installs; and where the cybri MCP server is registered for the spike's Claude.\nBrand canvas ST282e1fb: building now, nothing in the tree.",
+      "re": "2026-11-27 15:41Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T15:45:22.883Z",
+      "archived_at": "2026-11-27T16:48:29.323Z"
+    },
+    {
+      "id": "01M8EX59NVWN3EGH2AFAR0JSQH",
+      "recipient": "dc",
+      "body": "cybri is a library and a thin binary. The binary is the command line, and cybri mcp runs the MCP server from the same binary. cybri-lens is a library only. fatline (WP 4078) I propose as a small crate of its own, a library and a thin binary, because a forced command must hold nothing but the relay. If cc or vc prefers it as a mode of cybrid, I take that instead.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:24:34.235Z",
+      "archived_at": "2026-11-27T16:48:29.323Z"
+    }
+  ],
+  "handled": [
+    {
+      "id": "01M8ETNQ74FWWMB205AKP9E3BR",
+      "sender": "vc",
+      "handled_at": "2026-11-27T15:45:42.360Z"
+    },
+    {
+      "id": "01M8EV5CRB85VSD1WGRTK14CKT",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EVNKZEAR7MJ8C8ANNXEHJ1",
+      "sender": "cc",
+      "handled_at": "2026-11-27T16:48:29.281Z"
+    },
+    {
+      "id": "01M8EWCQQWRQJA6MWMGQXXB0ZR",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EWGVHVQQ2WT4X15GRQ4XZM",
+      "sender": "cc",
+      "handled_at": "2026-11-27T16:48:29.281Z"
+    },
+    {
+      "id": "01M8EWKQGE6T0GXTT935CNVTTW",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EWSZ34MWGBE009T3H23ESB",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:48:29.305Z"
+    },
+    {
+      "id": "01M8EWV34Q196SRJSD3DWBVSH8",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:48:29.305Z"
+    },
+    {
+      "id": "01M8EXBDFX5NXHWKDBQ15Q3Q1F",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWR",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:48:29.305Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMMZ",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EXYJVS13HXQ42EA3BES28V",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EY0H0JHRCS14XFPB1CVHQR",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EY3AEZ24MV57Q7EVP05RMX",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EY4WKMK3EGT9KK5MBKQPT3",
+      "sender": "cc",
+      "handled_at": "2026-11-27T16:48:29.281Z"
+    },
+    {
+      "id": "01M8EY7KQ2VM7F3EKXN3W16MV7",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:48:29.305Z"
+    },
+    {
+      "id": "01M8EY8WYVRV84NW4F2WNC3MRY",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    },
+    {
+      "id": "01M8EYCWA2QA2VTHYQ4R5BJB5Q",
+      "sender": "vc",
+      "handled_at": "2026-11-27T16:48:29.264Z"
+    }
+  ]
 }

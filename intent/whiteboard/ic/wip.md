@@ -2,22 +2,24 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: none
-heartbeat_at: 2026-11-27 15:09Z
-status: paused
-focus: ""
-claims: []
+session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
+heartbeat_at: 2026-11-27 16:49Z
+status: active
+focus: "Resume U1: rerun 8ccfe86 on ic/388d-wire in one light Desk ask, bank it, send cc the sha and the shape review. Then the brand pack on ic/ST282e1fb-brand."
+claims: [ST282e1fb1dbafb4de]
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-_(none)_
+- ST282e1fb brand: hv accepted the canvas (decision 14), and the logo is on main (ef0925e). Branch ic/ST282e1fb-brand holds the SVG sources as WIP f88d220. Next: the pack (PNG and web exports by a zsh script, README), the basic design system (AC-0.3), and in the pack's END what stands for each of my six points on hv's word, the lockup among them (AC-0.1). (edited)
+- ST1d6c2e2/388d U1, ic's half of cybri-proto: WIP 8ccfe86 on branch ic/388d-wire, based on cc's c154d9d. Last run: test rust passed 96; check all red only at doc, on one ambiguous link that the WIP fixes, not yet proved. Next: one light Desk ask for the rerun, bank, then send cc the branch and sha.
 
 ## TODO
 
-_(none)_
+- Send cc the shape review for 388d: WorkDigest over line::canonical bytes; the text forms of ids, TaskPath and Timestamp (RFC 3339 UTC proposed over epoch ms); units in wire names; and the one test line that now names LensName::Tap.
+- After U1: 0ad1 cybri-lens (its TAP fixtures are on main in fixtures/devbin-0.1.36, and AC-0ad1.1 names them), then 5dcf, 4078 and a5eb as vc sequences them.
 
 ## Holds
 

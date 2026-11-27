@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYGZPTZAQ1NRZD3QFEY1A4",
+  "ts": "2026-11-27T16:48:25.818Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Send cc the shape review for 388d: WorkDigest over line::canonical bytes; the text forms of ids, TaskPath and Timestamp (RFC 3339 UTC proposed over epoch ms); units in wire names; and the one test line that now names LensName::Tap."
+  }
+}

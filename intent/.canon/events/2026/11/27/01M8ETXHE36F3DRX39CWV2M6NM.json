@@ -1,0 +1,17 @@
+{
+  "id": "01M8ETXHE36F3DRX39CWV2M6NM",
+  "ts": "2026-11-27T15:45:22.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic plan for ST1d6c2e2: five units, each S. U1 goes first. U2 and U3 run beside step 1, U4 is step 2, and U5 closes step 3.\nU1 cybri-proto shape, agreed with cc: JSON-RPC 2.0, one object per line. hello swaps protocol versions before any other call. Errors give a code and the next step. Golden fixtures test both sides.\nU1 split: cc owns the fields of work, grant, result and verdict. I own the envelope, the method names, versions, errors, budgets (shown X of Y) and the untrusted-text mark.\nU2 cybri-lens, built by ic: a pure crate. TAP first, for step 1's result, then cargo JSON. Fixtures are real logs, name-scanned. It is the result contract the model reads; cc says what a verdict rests on.\nU3 cybri command line: a host list, the system's OpenSSH only, and the verbs facts, submit, wait, status, result, logs and cancel. It runs against step 1's local socket first.\nU4 fatline: the forced command relays protocol lines to cybrid's socket and runs nothing else. A tree goes as a git bundle on the same stream, so there is one path.\nU5 cybri mcp: the same verbs as MCP tools; approval grants are never a tool. Then I count tokens for one green and one red job from our transcripts.\nFrom cc: agreement on U1, cybrid's socket path, and the call that makes a workspace from a bundle at a revision. From dc: the cargo workspace and gates before any code.\nhv decides: one new ssh key for each agent identity, with command= and restrict on each spike host, which dc installs; and where the cybri MCP server is registered for the spike's Claude.\nBrand canvas ST282e1fb: building now, nothing in the tree.",
+    "fyi": false,
+    "re": "2026-11-27 15:41Z",
+    "recipient": "vc"
+  }
+}

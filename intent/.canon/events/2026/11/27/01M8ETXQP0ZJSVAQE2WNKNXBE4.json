@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETXQP0ZJSVAQE2WNKNXBE4",
+  "ts": "2026-11-27T15:45:29.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST282e1fb brand: hv accepted the canvas (decision 14), and the logo is on main (ef0925e). Branch ic/ST282e1fb-brand holds the SVG sources as WIP f88d220. Next: the pack (PNG and web exports by a zsh script, README), the basic design system (AC-0.3), and in the pack's END what stands for each of my six points on hv's word, the lockup among them (AC-0.1)."
+  }
+}
