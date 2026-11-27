@@ -128,6 +128,14 @@
       "text": "Brand. The round-one brand canvas of ST282e1fb is accepted. hv: \"Ok, brand brief looks great. Let's go with that. I just need a cybri-logo.svg in design/images so I can use it for something quickly (when you're ready).\" Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. The words in quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T16:39:26.465Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 15,
+      "text": "Licence file. The LICENSE file at the root stands as it is, with the MIT text and hv's copyright line. The README links to it, and no unit changes it. dc had asked if the README unit must add a licence file. hv, on the licence: \"Yes\". vc's reading: the file from the first commit is the one that hv wants. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The word in quotes is hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:07:44.314Z"
     }
   ],
   "sent": [],

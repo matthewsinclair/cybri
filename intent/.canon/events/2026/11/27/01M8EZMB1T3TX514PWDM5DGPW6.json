@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZMB1T3TX514PWDM5DGPW6",
+  "ts": "2026-11-27T17:07:44.314Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Licence file. The LICENSE file at the root stands as it is, with the MIT text and hv's copyright line. The README links to it, and no unit changes it. dc had asked if the README unit must add a licence file. hv, on the licence: \"Yes\". vc's reading: the file from the first commit is the one that hv wants. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The word in quotes is hv's."
+  }
+}

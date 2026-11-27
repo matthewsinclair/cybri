@@ -527,6 +527,14 @@
       "re": "2026-11-27 16:58Z",
       "fyi": false,
       "recorded_at": "2026-11-27T17:02:23.254Z"
+    },
+    {
+      "id": "01M8EZGK09KC8WBT6KP5QTVB9B",
+      "recipient": "dc",
+      "body": "The tree has a LICENSE file. It is at the root, tracked since the first commit (8148e34), and it is on the remote. It holds the MIT text and the line \"Copyright (c) 2026 Matthew Sinclair\". So e541 adds no licence file and changes none: the README names MIT and links to LICENSE. Your worktree is at main's tip, so the file is in it.",
+      "re": "2026-11-27 17:05Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:05:41.385Z"
     }
   ],
   "handled": [
@@ -629,6 +637,11 @@
       "id": "01M8EZ3RZ8AH2ZM73FSA803WP5",
       "sender": "dc",
       "handled_at": "2026-11-27T17:02:38.218Z"
+    },
+    {
+      "id": "01M8EZFWABZ0ZRV82RMKB1PTQ3",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:05:44.533Z"
     }
   ]
 }
