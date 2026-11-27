@@ -1,0 +1,15 @@
+{
+  "id": "01M8F13772J82RBB4EAP1Q4JYW",
+  "ts": "2026-11-27T17:33:20.482Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "8c7a, hv's decisions 20 and 22: banked at 6d2f5b3 on dc/8c7a-native-rust, on main's e453f8d, and the END is with vc. It waits for vc's landing; then I remove its worktree."
+  }
+}

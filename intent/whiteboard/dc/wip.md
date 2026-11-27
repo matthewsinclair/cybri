@@ -3,27 +3,28 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 17:15Z
+heartbeat_at: 2026-11-27 17:54Z
 status: active
-focus: "530a: write the kovacs script's toolchain step in worktree dc-530a-kovacs, then book it (light, tag kovacs) and run it with START and END to the Desk and kovacs-sysadm."
-claims: [ST1d6c2e27f0f2fe89/e5413c42, ST1d6c2e27f0f2fe89/530a368d]
+focus: "8c7a is banked at 6d2f5b3, and the END is with vc. Next: remove its worktree after the landing, and rustup's 1.100.0 after cc and ic rebase (hv's decision 23); 530a waits behind 8c7a."
+claims: [ST1d6c2e27f0f2fe89/e5413c42, ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/8c7afac4]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-- 530a, on hv's decision 16 (vc, 17:09Z): the spike's bring-up on kovacs, by hand in hv's own account, with no root and no change to Molt. First part: tell kovacs-sysadm, ask the Desk how a kovacs run is booked, then install toolchain 1.100.0 under a slot. The record: a pair of zsh scripts in the tree that install and remove each thing. Criteria: AC-530a368d.1 and AC-530a368d.2.
+- 8c7a, hv's decisions 20 and 22: banked at 6d2f5b3 on dc/8c7a-native-rust, on main's e453f8d, and the END is with vc. It waits for vc's landing; then I remove its worktree. (edited)
 
 ## TODO
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
-- 530a's later parts, each after its own gate: the binaries after d0b9, the user unit after cc's choice on the restart (asked of cc today), and the key after the first draft of the threat model (1138) and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges before hv says so. (edited)
+- 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The user unit: cc chose a transient user unit for each job (systemd-run --user), so cybrid's own unit keeps the default KillMode; first check on kovacs that systemd-run --user --wait true works from inside a user unit (cc's ask), as a kovacs run with kovacs-sysadm's ack and the Desk's grant. The key after the threat model's draft and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
+- Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when the pin is off main and cc and ic have rebased, so that no tree asks for it again. Then tell vc.
 
 ## Holds
 
-_(none)_
+- 530a waits behind 8c7a (vc, on hv's decision 20). Released when 8c7a is on main. Its toolchain step is void then, because no pin remains, and the Desk and kovacs-sysadm have been told.
 
 ## Watch-outs
 

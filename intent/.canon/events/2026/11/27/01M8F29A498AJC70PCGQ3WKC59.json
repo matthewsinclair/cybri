@@ -1,0 +1,16 @@
+{
+  "id": "01M8F29A498AJC70PCGQ3WKC59",
+  "ts": "2026-11-27T17:54:08.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The user unit: cc chose a transient user unit for each job (systemd-run --user), so cybrid's own unit keeps the default KillMode; first check on kovacs that systemd-run --user --wait true works from inside a user unit (cc's ask), as a kovacs run with kovacs-sysadm's ack and the Desk's grant. The key after the threat model's draft and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges."
+  }
+}

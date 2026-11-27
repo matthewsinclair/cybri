@@ -1,0 +1,15 @@
+{
+  "id": "01M8F29A15DXC8TY1ABK0QAVN5",
+  "ts": "2026-11-27T17:54:08.549Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when the pin is off main and cc and ic have rebased, so that no tree asks for it again. Then tell vc."
+  }
+}

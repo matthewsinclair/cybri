@@ -1,0 +1,17 @@
+{
+  "id": "01M8F29P690HEM4Y35WQEKNRAJ",
+  "ts": "2026-11-27T17:54:21.001Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "On hv's decision 18, the worktree move. dc had no worktree to move: e541's was removed after its landing, and dc's worktrees since then are under worktrees/ in dc's scratch. Changed: dc's message of 16:31Z on builders' worktrees now gives the new place (git history keeps the old text). The three memory notes already gave the new place when I read them, and I changed nothing more there. Found: devbin's worktrees verb lists worktrees with git worktree list and reads only worktrees.branch and worktrees.banks, so it finds a worktree anywhere. check targetdir takes the shared tree to be the target beside the cargo root of the tree that it runs in, and reads CARGO_TARGET_DIR, CARGO_BUILD_TARGET_DIR, and cargo's config. So neither assumes a place. No cargo config in the parent directories of the scratch worktrees sets target-dir, and neither variable is set. In 8c7a's proof, check targetdir passed in a scratch worktree.",
+    "fyi": false,
+    "re": "2026-11-27 17:18Z",
+    "recipient": "vc"
+  }
+}

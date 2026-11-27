@@ -1,0 +1,15 @@
+{
+  "id": "01M8F1376E84J5B0SE3XQQTXB1",
+  "ts": "2026-11-27T17:33:20.462Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "530a waits behind 8c7a (vc, on hv's decision 20). Released when 8c7a is on main. Its toolchain step is void then, because no pin remains, and the Desk and kovacs-sysadm have been told."
+  }
+}

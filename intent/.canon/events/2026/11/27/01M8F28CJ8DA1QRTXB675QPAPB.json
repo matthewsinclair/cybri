@@ -1,0 +1,17 @@
+{
+  "id": "01M8F28CJ8DA1QRTXB675QPAPB",
+  "ts": "2026-11-27T17:53:38.376Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/8c7a: branch dc/8c7a-native-rust at 6d2f5b3, on main's e453f8d. The gate passed at 1528d85, and the rebase onto the tip moved no path of mine. Nothing was dirty: all 13 verdicts measured 6d2f5b3b8014. One proof run under the Desk's slot 01M8F20ARQNTA909JFAGCJ2J5G (granted light, CARGO_BUILD_JOBS=2 at the Desk's word).\nAC-8c7afac4.1: the workspace is in native/rust/ (Cargo.toml, Cargo.lock, rustfmt.toml with tab_spaces = 2, deny.toml, crates/), and fixtures/ stays at the root. check all passed: 10 of 12 options ran, 2 are inactive here, and each errors file is empty (tmp/check/20261127-1752.*). test all passed (tmp/test/20261127-1752.RUST.*). devbin doctor: 16 checks, 0 failed, and its notes for VERSION and build are gone.\nAC-8c7afac4.2: rust-toolchain.toml is gone. The README says that each host builds with the stable toolchain on its PATH, and that the tree pins no version.\nAC-8c7afac4.3: each crate sets autotests = false, and each thin bin sets test = false, with the reason in the workspace manifest. testkit's sweep, as agreed with cc, checks that the members list equals crates/ and holds testkit, that each file under tests/ is declared, and that no bin source holds a test or a module. Its 4 sweep tests and 8 unit tests ran, and no bin linked a test executable. The gates are Intent's: panics and ownership join check all, and autotests, targetdir, dormancy, and toolchain keep devbin's defaults, with cargo_root native/rust. No line names a crate.\nhv's decision 22 is in the skeletons: cybrisvcs (modules proto and lens), cybri, cybrid (a mode of it runs each job), cywkr, and testkit. cybri-proto, cybri-lens, and cymgr are gone, and the two READMEs follow.\nRebase for cc and ic: git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs's proto module, and cymgr into cybrid, as decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its guard and its two lines in suite.rs. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again.\nNext for dc: when cc and ic have rebased, I remove rustup's 1.100.0 toolchain here (hv's decision 23) and tell you. A dependency-graph guard as in Intent (one crate alone owns a dependency) can join the sweep once cc and ic set what each crate holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
