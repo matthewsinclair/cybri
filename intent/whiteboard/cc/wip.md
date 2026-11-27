@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 16:25Z
+heartbeat_at: 2026-11-27 16:49Z
 status: active
-focus: "On hv's word, no more building in scratch: U1 and the U3 machine move into crates/ in my own worktree when dc's setup commit is on main"
+focus: "Resume: U3 (55cd) in worktree cc-55cd at f6bc99d: wire the machine into cymgr, then job.rs, run.rs, main.rs and cywkr, as WP 55cd's body plans; book the first build in the cargo lane. U1 (388d) at c154d9d waits for ic's half on top of it, then both sign and cc banks it."
 claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
@@ -13,16 +13,15 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 
 ## DOING
 
-- 388d cybri-proto (U1), with ic: ic agrees with cc's 11 decisions, and ic's full review comes after hv's brand canvas. cc adds the serde derives in its own files. It moves into crates/cybri-proto when dc's setup commit is on main, and is banked with its tests (AC-388d.2). (edited)
-- 55cd cywkr and cymgr (U3): the pure job machine is in draft outside the tree. Next: the coordinator and cywkr.
+- 388d cybri-proto (U1): cc's half is committed on cc/388d at c154d9d (43 tests; check all green). ic's half comes next, as a commit on top of it. Then cc banks U1 with its tests (AC-388d.2) and sends vc the branch, the sha and what it measured. (edited)
+- 55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d. First the job machine from the draft, then the coordinator and cywkr. (edited)
 
 ## TODO
 
 - d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. (edited)
-- 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. First fetch refs/keep/cybri/* from devbin's canon into the spike's own clone, and tell vc when the spike no longer needs them. (edited)
+- 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- Commit cc's own board paths (board.json, wip.md, the inboxes and event files cc wrote) by name, once dc says that the hooks are in.
 - ST1d6c2e2 design.md (cc and ic own it): as U1 and U3 land, record their decisions there, or point to where they live in the crates. Among them: three binaries (cybrid, cymgr, cywkr) in place of step 1's one binary, and the verdict rules. Edit it only after dc's setup commit is on main.
 
 ## Holds

@@ -1,0 +1,16 @@
+{
+  "id": "01M8EY703MK6DG54ZR8C385HW5",
+  "ts": "2026-11-27T16:42:58.548Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "388d cybri-proto (U1): cc's half is committed on cc/388d at c154d9d (43 tests; check all green). ic's half comes next, as a commit on top of it. Then cc banks U1 with its tests (AC-388d.2) and sends vc the branch, the sha and what it measured."
+  }
+}

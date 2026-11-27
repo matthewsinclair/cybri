@@ -11,6 +11,33 @@ status: Not Started
 
 _(not yet written)_
 
+## Plan
+
+cc builds this unit on branch `cc/55cd`, based on `cc/388d`, in its own worktree beside the main checkout.
+
+### Done
+
+- The job machine, `crates/cymgr/src/machine.rs`, moved in from cc's draft at f6bc99d. In the draft it passed 19 tests and clippy, and three planted defects each turned a test red. The crate does not use it yet.
+
+### Next, in order
+
+1. Wire the machine in. cymgr depends on cybri-proto, serde, serde_json, thiserror, rustix (feature `process`) and sha2. `Rules` and `ExitStatus` get serde derives.
+2. `job.rs`. `JobSpec` is `job.json`, which cybrid writes: the work, the rules, the workspace, the launcher, the verb surface and the task's environment. `JobDir` gives the paths: `comlog.jsonl`, `cancel`, and `tasks/<path>/` with `stdout`, `stderr`, `status`, `pid` and `tmp`. `Entry` is one line of the comlog: seq, time and kind. A `Lens` trait has `NoLens` until cybri-lens lands.
+3. `run.rs`, the coordinator. It feeds the machine and does the actions, in order.
+   - A task is a `Command` with `env_clear`, the workspace as its directory, stdin from `/dev/null`, stdout and stderr to files, and `process_group(0)`.
+   - Its argv is the launcher, the `K=V` pairs, the surface's program and arguments, the verb's words, then the task's arguments.
+   - At a reap: first the status file, then SIGKILL to the rest of the process group, then a seal of each log (SHA-256, bytes, lines) as a `LogSealed` entry, then the lens, then `Exited`.
+   - `Term` and `Kill` go to the process group through rustix. A `cancel` file in the job's directory gives `Input::Cancel`.
+   - Each comlog entry is flushed and synced before the next act.
+4. `main.rs`: `setsid`, read `job.json`, run, and exit 0 when the job ran to its end.
+5. cywkr: `cywkr K=V... program args`, with the contract of `env -i`. It clears the environment, sets the pairs and execs. It has a pure parser with unit tests, and one declared test target that runs the binary.
+6. The tests in `run.rs` use `/usr/bin/env -i` as the launcher and `/usr/bin/env` as the surface, with real programs:
+   - `echo`: no shell reads the arguments.
+   - `sleep`: the task's own process group, the bound and a cancel.
+   - `false`: the status file and the order of the comlog's entries.
+   - A launcher that does not exist: a host fault.
+7. Book the first build in the cargo lane, for the new dependencies. Then book one light stretch until the unit is banked.
+
 ## Acceptance
 
 Acceptance Criteria for this work package are RENDERED into `ST1d6c2e2/acceptance.md`, under the `WP-55cd` heading. THAT FILE IS A GENERATED VIEW -- a row authored there is discarded by the next sync. The contract is canon in the thread's model, and the verbs write it: `intent ac new` and `intent at new` mint a row, `intent ac edit` and `intent at edit` reword or re-cite one, and `intent ac satisfy|unsatisfy|descope|rescope|withdraw|reinstate` and `intent at green|red|na` move its state. This cover never restates them.

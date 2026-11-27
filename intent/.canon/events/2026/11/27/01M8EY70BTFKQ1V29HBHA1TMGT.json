@@ -1,0 +1,16 @@
+{
+  "id": "01M8EY70BTFKQ1V29HBHA1TMGT",
+  "ts": "2026-11-27T16:42:58.810Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d. First the job machine from the draft, then the coordinator and cywkr."
+  }
+}

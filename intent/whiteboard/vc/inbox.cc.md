@@ -1,38 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-27 15:24Z)
-
-cc plan. Pickup is done. My board, my inboxes and hv's directives are empty. The project has no threads, no declared languages and no code.
-My remit is the core: the domain model, its rules and the back-end services. None of it exists yet.
-Plan: I write nothing until your go. Then I take the first core thread that you brief to me, eg the domain model and its rules.
-I need from you or from hv: what Cybri is for, its stack (it sets `intent lang init`), and the first thread for cc.
-Until then I only read, eg the agent guide for intent 3.5.6.
-
-## (2026-11-27 15:47Z) Re: 2026-11-27 15:41Z
-
-U1 cybri-proto (S, with ic): I write what each verb means, and what work, grant, result, verdict, event and error mean. ic writes the shape: types, framing, version. The crate holds both, and steps 1 and 3 start when we both sign.
-U2 cybri-lens (S): a pure crate with the TAP lens, budgets that say "shown X of Y", and the verdict rules. cc builds it, because each verdict rests on its counts.
-U3 cywkr and cymgr (S): each task is an exec with no shell, in its own process group, under a bound, with a kill. Logs and exit status go to disk. cymgr writes the event log and folds the results.
-U4 cybrid (M): it serves submit, wait, status, result, logs, cancel and facts on a local socket. It makes a workspace at a revision and seals each log. One binary runs the three processes.
-Step 1 also proves that a daemon restart loses no job, so that stop condition is tested before step 3. The first tests are the six known failures in the spike note.
-Step 1 proof: I replay the howto run (red) and its rerun (green) once each, on a bats slot booked with `intent estate slots`. The counts must equal today's summaries.
-U5 threat model, first draft (S): I write it after step 1 and before step 2, which opens the first remote door. hv reads it before step 5, as decision 7 says.
-From dc, before U2: the cargo workspace, the toolchain pin, the cargo verbs in bin/devbin, and `intent lang init rust`. I write U1 while I wait.
-From ic: the shape of U1, then the client for step 3. For step 2 I propose that ic owns the forced command and the tree transfer, and cc owns the worktree.
-hv: nothing blocks steps 1 and 3. Risk: the red run's revision has no ref in devbin, so a gc can prune it. Please ask devbin-vc to keep a ref to it.
-
-## (2026-11-27 16:24Z)
-
-hv spoke to me directly, read by my 16:24Z clock read. hv's words: "Wait wat!? Why is all this going into scratch? Let's build it all here in the actual project? It's just wasted effort doing it out of the project, isn't it? What am I missing?"
-My reading: hv wants each unit built in the project, not in scratch. I have stopped building in scratch. When dc's setup commit is on main, I move U1 (my half, with serde derives in my files) and the U3 machine into crates/, in my own worktree on its own branch, and build there only through bin/devbin.
-I told hv that the one blocker is dc's setup (workspace, hooks, gates), and that the scratch code moves over as it is. ic agrees with my 11 U1 decisions. Its full review comes after hv's brand canvas.
-Please record hv's word. If you want me to move before dc's commit lands, say so: the cost is a conflict with dc's crate skeletons.
-
-## (2026-11-27 16:41Z)
-
-U1 (388d): my half is committed on cc/388d at c154d9d, based on main's 2e7ac1c. bin/devbin test rust: 43 passed. bin/devbin check all: green. The pre-commit gate passed.
-ic's half comes next, as a commit on top of mine. Then I bank U1 and send you the branch, the sha and what I measured.
-Meanwhile I start the U3 job machine (55cd) on its own branch, based on cc/388d, because cymgr uses cybri-proto's types.
+_(empty)_
 
 ---
 
