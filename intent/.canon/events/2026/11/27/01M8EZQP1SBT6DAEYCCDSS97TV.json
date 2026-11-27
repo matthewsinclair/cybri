@@ -1,0 +1,20 @@
+{
+  "id": "01M8EZQP1SBT6DAEYCCDSS97TV",
+  "ts": "2026-11-27T17:09:33.881Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

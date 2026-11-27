@@ -136,6 +136,14 @@
       "text": "Licence file. The LICENSE file at the root stands as it is, with the MIT text and hv's copyright line. The README links to it, and no unit changes it. dc had asked if the README unit must add a licence file. hv, on the licence: \"Yes\". vc's reading: the file from the first commit is the one that hv wants. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The word in quotes is hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T17:07:44.314Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 16,
+      "text": "Step 2 on kovacs. For the spike only, cybrid goes onto kovacs by hand, in hv's own account. dc builds the three binaries there from a bundle and puts them in the account's own bin directory. dc adds a systemd user unit, and one ssh key for each agent identity, with a forced command and restrict. Nothing needs root, and nothing changes Molt. dc removes all of it when the spike ends. Molt's install of cybrid, from hv's decision 7, waits for a go. The limit that hv accepted: a task runs with hv's rights on kovacs, and it can change authorized_keys. So the forced command stops only an honest client. The ruling covers kovacs only: gyges comes back to hv before anything goes on it. cc's threat model still says if the product needs an account of its own, and hv reads it before step 5. hv, on the three options that vc put (by hand in hv's account, in an account of its own, through Molt from the start): \"A\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The letter in quotes is hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:09:12.397Z"
     }
   ],
   "sent": [],

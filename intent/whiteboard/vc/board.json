@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T17:02:47.112Z",
+    "heartbeat_at": "2026-11-27T17:09:41.471Z",
     "status": "active",
-    "focus": "Every seat resumed after the compact. Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. Open with hv: step 2's bring-up on kovacs, and the push of main.",
+    "focus": "Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. hv ruled on step 2 for kovacs (hv's decision 16), and dc has the unit (530a). Open with hv: the push of main.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); and the root README (e541), dc's. dc also makes kovacs ready for step 2: the pinned toolchain, and how the Desk books a kovacs run. The next landing is 388d, when cc banks it with both signatures and its tests.",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); the root README (e541), dc's; and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T17:02:47.054Z"
+      "edited_at": "2026-11-27T17:09:41.416Z"
     },
     {
       "node": "vc",
@@ -216,8 +216,17 @@
       "kind": "hold",
       "seq": 6,
       "text": "Step 2's bring-up on kovacs: the account that cybrid runs in, the route of its install, and the agent's ssh key. Released when hv rules on the question that vc put on 2026-11-27. The options: by hand in hv's own account for the spike (vc's recommendation), in an account of its own, or through Molt from the start. Until then dc puts no key and no unit on kovacs.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:09:41.312Z",
       "recorded_at": "2026-11-27T17:02:46.947Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 13,
+      "text": "Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:09:41.330Z"
     }
   ],
   "sent": [
@@ -535,6 +544,41 @@
       "re": "2026-11-27 17:05Z",
       "fyi": true,
       "recorded_at": "2026-11-27T17:05:41.385Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TW",
+      "recipient": "cc",
+      "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:09:33.881Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TX",
+      "recipient": "ic",
+      "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:09:33.881Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TY",
+      "recipient": "ac",
+      "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:09:33.881Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TZ",
+      "recipient": "dc",
+      "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:09:33.881Z"
+    },
+    {
+      "id": "01M8EZQP2BNR2VQ27MXKJJNAEZ",
+      "recipient": "dc",
+      "body": "Your unit for hv's decision 16 is WP 530a of ST1d6c2e2, size S, with AC-530a368d.1 and AC-530a368d.2. The toolchain and the Desk's booking are its first part. Record in the tree each thing that goes on kovacs and how to remove it. A pair of zsh scripts is my preference, and the choice is yours. The gates stand: the binaries after d0b9, the unit after cc's choice, and the key after the first draft of the threat model (1138). Keep the private key outside the tree, and change nothing in hv's ssh config. Nothing goes on gyges before hv says so. The README (e541) stays first.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:09:33.899Z"
     }
   ],
   "handled": [

@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-27 17:09Z) FYI only -- no response needed.
+
+hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.
 
 ---
 

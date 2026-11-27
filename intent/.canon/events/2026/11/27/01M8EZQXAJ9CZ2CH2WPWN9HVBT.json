@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZQXAJ9CZ2CH2WPWN9HVBT",
+  "ts": "2026-11-27T17:09:41.330Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only."
+  }
+}
