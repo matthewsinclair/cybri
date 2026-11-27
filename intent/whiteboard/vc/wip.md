@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 19:25Z
+heartbeat_at: 2026-11-27 19:36Z
 status: active
-focus: "U3 (55cd) is on main as 1323aca and closed. cc builds d0b9 on the go of vc, and dc builds the workspace at a revision behind the signature of cc. Next: answer the offer of cc to give dc the launcher for a transient unit, and the plan of dc for the scan script. Land each bank on the tip of main as it comes: TASKS.tsv (5b9d) from dc, and fatline serve (662b) from ic. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in the window of vc. The word of hv for a push stands (decision 27 of hv): scan, then push the scanned commit by its id."
+focus: "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, fatline serve (662b) from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd), which is on main as 1323aca. cc has vc's go for d0b9, the host and the facade, and builds it from main's tip (cc's message of 19:25Z on 2026-11-27). The workspace at a revision (host::workspace, d0b9's step 2) is a small unit of dc's, behind cc's signature, and cc signs dc's result. cc offers dc the launcher for a transient unit in the same way, and that waits for vc's word. ic builds fatline serve (662b), cc signs its trait, and then ic takes fatline (4078). dc banks TASKS.tsv under 5b9d, with a test that checks each row against the lens, on main's tip after U3. dc's plan for a script for vc's scan before a push is in vc's inbox. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in vc's window on 2026-11-27, and no work starts on it before hv's go (hv's decision 24). (edited)
+- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27, and it banks with the launcher for a session of its own. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline serve (662b) and sends cc its trait for a signature, and then ic takes fatline (4078). The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go. (edited)
 
 ## TODO
 
@@ -23,7 +23,7 @@ claims: []
 - hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id to both remotes. (edited)
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
 - Each unit gets its objective before its close, because a close without one warns. No objective yet: d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account. (edited)
-- After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. cc and dc resumed: cc banked U3, and dc sent the END of its replay. ic picked up at 19:06Z on 2026-11-27 and is busy. By 19:24Z it shows no file, no commit, and no message. vc looks again, and asks ic if nothing shows. (edited)
+- Make the names file for dc's push-scanned. It is outside the tree, in vc's scratch, and it holds the fixed strings that must not reach the public tree: the client's name and its forms, and the names of hv's other projects that are not public. dc's command takes it with --names, and it refuses a file that is in the tree.
 
 ## Holds
 

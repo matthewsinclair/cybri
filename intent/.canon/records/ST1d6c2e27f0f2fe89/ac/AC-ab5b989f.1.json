@@ -1,0 +1,8 @@
+{
+  "id": "AC-ab5b989f.1",
+  "text": "On a host with a systemd user instance, the launcher starts each job in a transient user unit of its own. A restart of cybrid does not reach the job, and a stop of the unit kills every process of the job. dc shows it on kovacs, behind the launcher's signature that cc gives.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

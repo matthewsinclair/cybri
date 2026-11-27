@@ -1,0 +1,15 @@
+{
+  "id": "01M8F849BFWBNE2GWWBE6YHTCG",
+  "ts": "2026-11-27T19:36:15.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Make the names file for dc's push-scanned. It is outside the tree, in vc's scratch, and it holds the fixed strings that must not reach the public tree: the client's name and its forms, and the names of hv's other projects that are not public. dc's command takes it with --names, and it refuses a file that is in the tree."
+  }
+}

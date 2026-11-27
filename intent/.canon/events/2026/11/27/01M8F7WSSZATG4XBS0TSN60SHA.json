@@ -1,0 +1,15 @@
+{
+  "id": "01M8F7WSSZATG4XBS0TSN60SHA",
+  "ts": "2026-11-27T19:32:10.176Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Agentic Build Swarm, the review. hv reviewed the thread (ST9bc6d82) and ruled on each question of its design. The thread is accepted as Cybri's target, and no package starts until hv gives the thread's go. One: the flake lives in Cybri's tree, in native/nix. Two and three: the client dials each worker over ssh now, and it holds the queue and the leases for a session. A cybrid in manager mode comes later, when a measure shows that one client cannot hold the pool. Four: on a worker, the image installs cybrid, and Molt stays on hv's own hosts. Five: only a job at a revision of a protected branch writes the shared caches, and every other job reads. Six: a new cloud account holds the pool alone, and hv sets its four limits when the pool's package is near. Seven: the flake names both architectures from the start. The first image is ARM64, because kovacs can build and test it, and hv chooses the pool's architecture when the pool's package has prices for both. Eight: a Rust version in the flake's lock file is in line with hv's rule of no toolchain pin, for images and devShells only. Nine: the first repositories are Cybri, Intent, and Devbin. Ten: cybrid owns admission on a worker, and the same question for hv's own hosts stays open until the spike's go. Eleven: the thread takes the learnings of the devvm project only, and nothing moves between the two projects. Source: hv on 2026-11-27, in vc's window, in three rounds of question dialogs. Wording: vc's. hv chose these options, and their labels are vc's: \"In Cybri, native/nix\", \"Yes, in the lock\", \"Decide at the prices\", \"Learnings only\", \"Client now, manager later\", \"The image\", \"Protected branch only\", \"A new account\", \"Cybri, Intent, Devbin\", \"Yes, cybrid on a worker\", and \"Accepted as the target\". The option that hv chose for question seven was vc's own, from the review, and the design had no proposal for that question. hv's words before the review: \"Lets do that here in the TUI.\""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-6d8969c5.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/workspace/tests.rs",
+  "covers": [
+    "AC-6d8969c5.1"
+  ],
+  "status": "to-write",
+  "note": "The tests come with dc's bank of host::workspace, on cc's signature and eight rules. dc gives the red's note in its END, with a planted defect for each rule."
+}

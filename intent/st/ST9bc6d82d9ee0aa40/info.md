@@ -14,15 +14,15 @@ Give one coding agent a pool of N identical workers that it directs through Cybr
 
 ## Context
 
-hv set this thread on 2026-11-27, in the mediator's window, as a target for Cybri. No work on it is active. No work package starts before hv rules go (AC-0.1).
+hv set this thread on 2026-11-27, in the mediator's window, as a target for Cybri. hv reviewed it on the same day, ruled on each question of its design, and accepted it as the target (hv's decision 28). No work on it is active. No work package starts before hv rules go (AC-0.1).
 
 The basis is hv's research note, docs/research/agentic-build-swarm.md. The note gives the hosting choice and its prices, a worker's life cycle, leases, the security points, the Nix image in three layers, and a validation plan of eight steps.
 
-design.md, attached to this thread, puts the note into Cybri's terms. It also records what the devvm project learned when it built a developer image, and it lists the questions that hv decides.
+design.md, attached to this thread, puts the note into Cybri's terms. It also records what the devvm project learned when it built a developer image, and it holds hv's ruling on each of its questions.
 
 The thread comes after the build spike ST1d6c2e2 and depends on that spike's go. Each work package names the spike step that it needs.
 
-A subagent of vc made the thread and elaborated its work packages on 2026-11-27. hv's review of that elaboration is pending. Until hv has reviewed it, each size, each owner, and each order here is a proposal.
+A subagent of vc made the thread and elaborated its work packages on 2026-11-27. hv accepted the thread as it stands at the review, so its sizes, its owners, and its order are the plan until hv changes them.
 
 ## Work Packages
 

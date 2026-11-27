@@ -10,9 +10,9 @@ Three findings shape the plan.
 
 1. **The build spike makes most of the note's daemon.** The note asks for a daemon on each worker, a fresh workspace for each job, logs, and results. Those are steps 1 to 5 of the build spike (ST1d6c2e2). The spike must reach a go before this thread starts.
 2. **A pool adds what the spike does not have.** That is the SOE, the pool's life cycle, leases, a durable store, and caches for a worker that starts empty.
-3. **The shape rests on three of hv's decisions.** They are where the flake lives, who dials whom, and the architecture of a worker. Section 11 lists every question.
+3. **hv ruled on the shape at the review.** The flake lives in Cybri's tree, in `native/nix`. The client dials each worker now, and a manager comes later. The flake names both architectures, and hv chooses the pool's architecture when its package has prices for both. Section 11 has every ruling.
 
-No work on this thread is active. hv's go is the thread's first criterion (AC-0.1).
+hv accepted this thread as Cybri's target on 2026-11-27 (hv's decision 28). No work on this thread is active. hv's go is the thread's first criterion (AC-0.1).
 
 ## 2. The note's words in Cybri's terms
 
@@ -79,7 +79,7 @@ Any worker can stop in the middle of a job. Spot capacity makes that a normal ev
 - A verb of the publish class never runs in the pool that retries. It runs once, outside the pool, after the human's approval.
 - A plan's fold counts each job once.
 
-Cybri's design has two parts of this already: submit can be repeated safely under one request id, and a job never depends on its connection (the spike's design, sections 5 and 8). The lease itself is new. Questions 2 and 3 ask where the queue and the leases live.
+Cybri's design has two parts of this already: submit can be repeated safely under one request id, and a job never depends on its connection (the spike's design, sections 5 and 8). The lease itself is new. hv ruled where the queue and the leases live: in the client now, and in a manager later (questions 2 and 3).
 
 ## 6. The SOE in three layers
 
@@ -96,7 +96,7 @@ Four points go beyond the note.
 3. **The SOE version is the flake's revision.** cybrid reads it from the image and returns it in facts (package 081d). An image from a tree with changes that are not committed has no version, and a pool refuses it.
 4. **An image is never changed after its build.** A new SOE is a new image, and the pool takes it at its next start (the note's "Rebuild, don't repair").
 
-One tension is open. Cybri's tree pins no Rust toolchain (hv's decisions 20 and 23). A flake's lock file fixes every input, so the image's build of cybrid uses the Rust that the lock gives. Question 8 puts this to hv.
+Cybri's tree pins no Rust toolchain (hv's decisions 20 and 23). A flake's lock file fixes every input, so the image's build of cybrid uses the Rust that the lock gives. hv ruled that this is in line with the rule, for images and devShells only (question 8).
 
 ## 7. The store and the caches
 
@@ -108,7 +108,7 @@ One tension is open. Cybri's tree pins no Rust toolchain (hv's decisions 20 and 
 - a compiler cache for Rust;
 - a cache of a project's dependencies, keyed on its lock file and on the SOE version.
 
-A job is not trusted. A cache that every job can write lets one job change what a later job takes. Question 5 asks who writes each cache.
+A job is not trusted. A cache that every job can write lets one job change what a later job takes. hv ruled that only a job at a revision of a protected branch writes a shared cache (question 5).
 
 The spike's design says that workers that live long and keep their caches suit our suites better than fresh machines (its section 11). The note agrees for a pool that runs most of the day. So the plan measures a cold run against a warm run first (package 177c). It keeps the dedicated host with warm caches as the step past break-even (package 4807). The note's section "What Nix does not solve" lists what Nix does not cache.
 
@@ -176,6 +176,8 @@ No package starts before hv's go. The order below is by need.
 
 Some packages can run at the same time: d9ae with 081d, 42ac with 55ba, and 70b3 with e682 and 177c. Package 8936 needs nothing from the spike, so it is the first that can start after hv's go.
 
+hv ruled on every question at the review (section 11). Two needs from hv remain, and both are for package 55ba: the pool's four limits, and the choice of the pool's architecture from the prices.
+
 The note's validation plan maps to the packages in this way.
 
 | The note's step        | Packages here                           |
@@ -194,7 +196,7 @@ The note's step 3 is four packages here. The note assumed a stub daemon and a co
 
 ## 11. Questions for hv
 
-Each question names the package that waits for it. A proposal is this file's own, and hv decides.
+hv ruled on each question on 2026-11-27, at the review in vc's window (hv's decision 28). Each question names the package that waited for it, and its ruling is its last line.
 
 **Question 1. Where does the flake live?** Package d9ae waits for it.
 
@@ -202,7 +204,7 @@ Each question names the package that waits for it. A proposal is this file's own
 - B. In Cybri's tree, at the root. Nix's tools find a flake at the root with no extra argument. Cost: build files are at the root again (`flake.nix` and `flake.lock`). Who: dc.
 - C. In a repository of its own, as the note's layout shows, with Cybri as an input. It fits if the pool later serves more than Cybri. Cost: two repositories and two revisions, and each change to cybrid needs a lock update there. Who: hv makes the repository, and dc fills it.
 
-Proposal: A.
+**Ruled: A.** The flake lives in Cybri's tree, in `native/nix`.
 
 **Questions 2 and 3. Who dials whom, and where do the queue and the leases live?** They interact, so they are one decision. Packages 70b3 and 004a wait for it.
 
@@ -211,14 +213,14 @@ Proposal: A.
 - C. A queue service of the cloud holds the jobs, as the note's section "Choosing the execution layer" lists. Cost: a vendor's service is in the protocol's path. The result contract and the fold stay Cybri's, so the service carries little. The note says to start with the daemon alone. Who: dc and cc.
 - D. A now, and B when a measure shows that one client cannot hold the pool. The spike's design says that manager mode is not needed while the hosts are few.
 
-Proposal: D. For A, dc checks two candidate ways to prove a new worker. In one, the cloud's API returns what the machine printed at its start, with its host key. In the other, the cloud's own session service carries the connection.
+**Ruled: D.** The client dials now, and a manager comes later. For A, dc checks two candidate ways to prove a new worker. In one, the cloud's API returns what the machine printed at its start, with its host key. In the other, the cloud's own session service carries the connection.
 
 **Question 4. Who installs cybrid on a worker?** hv's decision 7 says that Molt installs cybrid on each host, and decision 16 holds that until the spike's go. Package 2bc7 waits for it.
 
 - A. Molt installs cybrid on hv's own hosts. On a worker, the image is the installer, and Molt is not on a worker. Cost: there are two ways to install one program, so facts must show the same version from both. Who: dc.
 - B. A worker also runs Molt for its accounts, so that a worker matches one of hv's hosts. Cost: a second configuration system on a machine that no person uses, and a larger image. Who: dc.
 
-Proposal: A.
+**Ruled: A.** On a worker, the image installs cybrid.
 
 **Question 5. Who writes the shared caches?** Package 177c waits for it.
 
@@ -226,7 +228,7 @@ Proposal: A.
 - B. Every job writes. It is the fastest. Cost: one bad or hostile job can change what later jobs take, and no result shows it. Who: dc.
 - C. Each branch has a cache scope of its own, and it reads from the protected branch's scope when its own has no entry. Cost: more storage, and a more complex key. Who: dc.
 
-Proposal: A. The binary cache for devShells takes writes only from the build that runs when a lock file changes, as the note says.
+**Ruled: A.** The binary cache for devShells takes writes only from the build that runs when a lock file changes, as the note says.
 
 **Question 6. The cloud account, the region, the limits, and the repositories that may go to the pool.** Package 55ba waits for it. The note recommends one vendor and its London region, with a minimum of zero and a bounded maximum (its section "Recommendation").
 
@@ -242,26 +244,31 @@ With either, hv sets these limits:
 
 dc writes the pool's definition against those limits. No agent's credential can change a limit.
 
-Proposal: A.
+**Ruled: A.** A new account holds the pool alone. hv sets the four limits when package 55ba is near.
 
 **Question 7. Which architecture is a worker?** Packages d9ae and 55ba wait for it. The note's sketch is x86_64. The spike's Linux host is ARM64, and so are hv's Macs. The devvm project could not build an image for a second architecture under emulation (section 9, point 2).
 
 - A. x86_64 workers, as the note's reference worker. The image and the binaries build on an x86_64 Linux host: a hosted runner, or a builder machine in the pool's account. Cost: none of the spike's hosts can build or test the image, so the VM proof of package 2bc7 needs such a host too. Who: dc.
 - B. ARM64 workers. The image and its VM test can run on the spike's Linux host. Cost: the note has no price and no speed for ARM64 machines, so its arithmetic must be done again, and Spot capacity can differ. The spike's Linux host is a VM itself, so dc must check that it runs a guest at a useful speed. Who: dc.
 - C. Both, from one flake. Cost: twice the image builds and twice the cache entries. Who: dc.
+- D. Both systems in the flake from the start, and one image first. The first image is ARM64, because the spike's Linux host can build and test it. hv chooses the pool's architecture when package 55ba has prices for both. Cost: no x86_64 image is proven before that. Who: dc, and hv for the choice. vc added this option at the review.
 
-No proposal. The answer rests on prices that the note does not have, and on what hv's projects must be proven on. A test that must pass on x86_64 Linux needs an x86_64 worker.
+**Ruled: D.** The choice of the pool's architecture still rests on prices that the note does not have, and on what hv's projects must be proven on. A test that must pass on x86_64 Linux needs an x86_64 worker.
 
 **Question 8. Is a toolchain version in the flake's lock file in line with "no toolchain pin"?** Package d9ae waits for it.
 
 - A. Yes. The lock file is the one place where a version is fixed, for images and devShells only. hv's hosts stay as decisions 20 and 23 say. Cost: the Rust in the locked package set can be older than the fleet's. If Cybri needs a newer one, the flake takes a toolchain as an input. Who: dc.
 - B. No. The binaries are built outside Nix with the fleet's toolchain, and the image takes them as files. Cost: one definition no longer builds the image from source, and the SOE version no longer names the daemon's source. Who: dc.
 
-Proposal: A.
+**Ruled: A.** The lock file may fix a Rust version, for images and devShells only.
 
 **Question 9. Which repositories are first?** Package 8936 waits for it. The note asks for one or two real repositories for the first measure (its section "Validation plan", step 1). Cybri's own is one. Two public candidates are Intent, as a large Rust build, and Devbin, whose suites are the spike's evidence. A devShell in another project's repository is that project's work, so hv names the projects and tells their teams.
 
-**Question 10. Who owns a worker's lanes?** It needs no ruling now. vc holds the same question for hv's own hosts until the spike's go: cybrid, or the Desk. A worker has no Desk, because no other session shares the machine. So this design assumes that cybrid owns admission on a worker, by the worker's facts.
+**Ruled:** the first repositories are Cybri, Intent, and Devbin. Cybri's devShell is dc's work, and the devShells of Intent and Devbin are their own teams' work.
+
+**Question 10. Who owns a worker's lanes?** No package waits for it. vc holds the same question for hv's own hosts until the spike's go: cybrid, or the Desk. A worker has no Desk, because no other session shares the machine. So this design assumes that cybrid owns admission on a worker, by the worker's facts.
+
+**Ruled:** the assumption stands for workers. The question for hv's own hosts stays open until the spike's go.
 
 **Question 11. What does this thread take from the devvm project?** hv said to use the work that built the devvm. This file reads that as its learnings (section 9), and vc added this question at its review. No package waits for it, and it shapes packages 2bc7 and 55ba.
 
@@ -269,7 +276,7 @@ Proposal: A.
 - B. The learnings, and the devvm's code for the checks inside the image and for the manifest, copied into Cybri's tree. Cost: hv says if that code can be public under MIT, and a copy can then differ from its source. Who: hv for the word, and dc for the copy.
 - C. One SOE for both. The devvm becomes one more target of the same flake, so a person's developer image and a worker hold the same environment. Cost: the devvm's update path and its users' needs come into this thread, and the devvm project's team does part of the work. Who: hv, the devvm project's team, and dc.
 
-No proposal. This file is written for A, and hv says if B or C is meant.
+**Ruled: A.** The thread takes the learnings only, and nothing moves between the two projects.
 
 ## 12. Limits
 
@@ -284,5 +291,5 @@ No proposal. This file is written for A, and hv says if B or C is meant.
 
 - hv's research note: `docs/research/agentic-build-swarm.md`.
 - The build spike's design and its threat model: `design.md` and `threat-model.md` of ST1d6c2e2.
-- hv's decisions 4, 7, 16, 20, and 23, on hv's board.
+- hv's decisions 4, 7, 16, 20, 23, and 28, on hv's board. Decision 28 holds the rulings of the review.
 - The devvm project's own records, which are outside this tree.

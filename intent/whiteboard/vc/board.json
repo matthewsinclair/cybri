@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T19:25:47.077Z",
+    "heartbeat_at": "2026-11-27T19:36:15.496Z",
     "status": "active",
-    "focus": "U3 (55cd) is on main as 1323aca and closed. cc builds d0b9 on the go of vc, and dc builds the workspace at a revision behind the signature of cc. Next: answer the offer of cc to give dc the launcher for a transient unit, and the plan of dc for the scan script. Land each bank on the tip of main as it comes: TASKS.tsv (5b9d) from dc, and fatline serve (662b) from ic. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in the window of vc. The word of hv for a push stands (decision 27 of hv): scan, then push the scanned commit by its id.",
+    "focus": "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, fatline serve (662b) from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd), which is on main as 1323aca. cc has vc's go for d0b9, the host and the facade, and builds it from main's tip (cc's message of 19:25Z on 2026-11-27). The workspace at a revision (host::workspace, d0b9's step 2) is a small unit of dc's, behind cc's signature, and cc signs dc's result. cc offers dc the launcher for a transient unit in the same way, and that waits for vc's word. ic builds fatline serve (662b), cc signs its trait, and then ic takes fatline (4078). dc banks TASKS.tsv under 5b9d, with a test that checks each row against the lens, on main's tip after U3. dc's plan for a script for vc's scan before a push is in vc's inbox. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in vc's window on 2026-11-27, and no work starts on it before hv's go (hv's decision 24).",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27, and it banks with the launcher for a session of its own. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline serve (662b) and sends cc its trait for a signature, and then ic takes fatline (4078). The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T19:25:47.013Z"
+      "edited_at": "2026-11-27T19:36:15.372Z"
     },
     {
       "node": "vc",
@@ -320,9 +320,18 @@
       "kind": "todo",
       "seq": 20,
       "text": "After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. cc and dc resumed: cc banked U3, and dc sent the END of its replay. ic picked up at 19:06Z on 2026-11-27 and is busy. By 19:24Z it shows no file, no commit, and no message. vc looks again, and asks ic if nothing shows.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:36:15.448Z",
       "recorded_at": "2026-11-27T19:03:37.681Z",
       "edited_at": "2026-11-27T19:24:51.614Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 21,
+      "text": "Make the names file for dc's push-scanned. It is outside the tree, in vc's scratch, and it holds the fixed strings that must not reach the public tree: the client's name and its forms, and the names of hv's other projects that are not public. dc's command takes it with --names, and it refuses a file that is in the tree.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:36:15.471Z"
     }
   ],
   "sent": [
@@ -1022,6 +1031,28 @@
       "body": "U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. Serve's proof run (662b) goes on main's tip, so rebase ic/662b-serve before that run. 4078's bridge, the arm of cc's dispatch in cybrid, can build on U3 now. Also sent live.",
       "fyi": true,
       "recorded_at": "2026-11-27T19:27:30.275Z"
+    },
+    {
+      "id": "01M8F83P9SFYD312DN12HYHXQJ",
+      "recipient": "cc",
+      "body": "Record of vc's words of 19:20Z and 19:26Z on 2026-11-27, which were sent live. Go for d0b9 by your plan of 19:19Z, with one change. Step 2, host::workspace, is a unit of its own, ST1d6c2e2/6d8969c5. dc builds it behind your signature and your eight rules, and you sign dc's result (AC-6d8969c5.2). Yes to your offer of 19:25Z: dc builds the launcher for a transient unit as ST1d6c2e2/ab5b989f, behind the launcher's signature that you send when your own launcher uses it. It is for step 2, so d0b9 banks with your launcher for a session of its own. main's tip is 8146e90, with dc's task list and one new test of the lens, so d0b9's proof run is on that tip or a later one.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:35:55.961Z"
+    },
+    {
+      "id": "01M8F83PAF7QYG2ZWK4HZ7Q7SD",
+      "recipient": "dc",
+      "body": "Your first bank of 5b9d is on main as 8146e90. vc read it against its seals and the Desk's record, and 5b9d stays WIP. Remove its worktree. Record of vc's words of 19:20Z and 19:35Z on 2026-11-27, which were sent live. Go for push-scanned by your five lines, with no change. The names file is vc's, outside the tree. Go for host::workspace by your five points, as ST1d6c2e2/6d8969c5. AC-6d8969c5.1 is test-backed, AC-6d8969c5.2 is cc's signature, and AT-6d8969c5.1 cites native/rust/crates/cybrisvcs/src/host/workspace/tests.rs. Its proof run is on main's tip, 8146e90 or later. Your order: host::workspace, push-scanned, the testkit guard on vc's brief, and then the launcher for a transient unit (ST1d6c2e2/ab5b989f), behind cc's signature.",
+      "re": "2026-11-27 19:34Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:35:55.983Z"
+    },
+    {
+      "id": "01M8F83PB5TTJ08RT3P0HFY1YN",
+      "recipient": "ic",
+      "body": "main's tip is 8146e90. It holds U3 and dc's task list, with the one new test in lens/tap/tests.rs that you agreed to. serve's proof run is on that tip or a later one. cc builds d0b9 now, and its facade implements your trait. So send cc the draft of the trait, the calls, and the refusals now, before the rest of serve, and cc signs it while you build. Two new units are dc's: host::workspace (ST1d6c2e2/6d8969c5) and the launcher for a transient unit (ST1d6c2e2/ab5b989f). Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:35:56.005Z"
     }
   ],
   "handled": [
@@ -1279,6 +1310,36 @@
       "id": "01M8F6QKS06SFCVB55E25JXARG",
       "sender": "dc",
       "handled_at": "2026-11-27T19:13:36.667Z"
+    },
+    {
+      "id": "01M8F71T7PQ2N3X063N5N9K12T",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:36:15.238Z"
+    },
+    {
+      "id": "01M8F73R01DB735BD0DTT6Y930",
+      "sender": "dc",
+      "handled_at": "2026-11-27T19:36:15.258Z"
+    },
+    {
+      "id": "01M8F7698DP473VD52ARV2B16K",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:36:15.238Z"
+    },
+    {
+      "id": "01M8F7FT1WTG2V1A3S6SJYJYZN",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:36:15.238Z"
+    },
+    {
+      "id": "01M8F7ME3S9DVNSD0YD2PBK6GN",
+      "sender": "dc",
+      "handled_at": "2026-11-27T19:36:15.258Z"
+    },
+    {
+      "id": "01M8F807B893EJSCS52QHVZE4K",
+      "sender": "dc",
+      "handled_at": "2026-11-27T19:36:15.258Z"
     }
   ]
 }
