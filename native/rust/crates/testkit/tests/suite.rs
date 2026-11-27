@@ -9,3 +9,8 @@
 // is never compiled and reports nothing. Do not tidy it away.
 #[path = "sweep.rs"]
 mod sweep;
+
+// The controls run the checks on planted crates, and assert what each check
+// finds.
+#[path = "controls.rs"]
+mod controls;

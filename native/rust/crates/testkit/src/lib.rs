@@ -72,18 +72,17 @@ pub fn assert_autotests_off(crate_dir: &Path) {
   );
 }
 
-/// Each file directly under the crate's `tests/` is compiled. It is the root of
-/// a test target that the manifest declares, or a member that `tests/suite.rs`
-/// declares with `#[path]`.
-pub fn assert_no_orphan_suite_members(crate_dir: &Path) {
+/// The test sources under the crate's `tests/` that nothing compiles, sorted.
+///
+/// The test sources are the files that cargo's discovery would take: each
+/// `.rs` file in `tests/`, and each `main.rs` one level down. An orphan is not
+/// the root of a test target that the manifest declares, and `tests/suite.rs`
+/// does not declare it as a member.
+pub fn orphan_test_files(crate_dir: &Path) -> Vec<String> {
   let tests = crate_dir.join("tests");
   if !tests.is_dir() {
-    return;
+    return Vec::new();
   }
-  let files: Vec<String> = entries(&tests)
-    .into_iter()
-    .filter_map(|path| rust_file_name(&path))
-    .collect();
   let roots = declared_test_paths(&read(&crate_dir.join("Cargo.toml")));
   let suite_file = tests.join("suite.rs");
   let suite = if suite_file.is_file() {
@@ -91,10 +90,18 @@ pub fn assert_no_orphan_suite_members(crate_dir: &Path) {
   } else {
     String::new()
   };
-  let orphans = orphans(&files, &roots, &suite);
+  orphans(&target_sources(&tests), &roots, &suite)
+}
+
+/// Each test source under the crate's `tests/` is compiled. It is the root of
+/// a test target that the manifest declares, or a member that `tests/suite.rs`
+/// declares with `#[path]`.
+pub fn assert_no_orphan_suite_members(crate_dir: &Path) {
+  let orphans = orphan_test_files(crate_dir);
   assert!(
     orphans.is_empty(),
-    "{}: no test target and no #[path] line in tests/suite.rs declares {orphans:?}",
+    "{}: nothing compiles {orphans:?}. Declare each one in tests/suite.rs, by a \
+     #[path] line with a mod item after it, or as the path of a [[test]] target",
     crate_dir.display()
   );
 }
@@ -128,7 +135,7 @@ pub fn assert_bins_hold_no_tests(crate_dir: &Path) {
 }
 
 /// The sources that cargo takes as binaries of the crate: `src/main.rs`, and
-/// each file or `main.rs` under `src/bin/`. Each path is relative to the crate.
+/// the target sources under `src/bin/`. Each path is relative to the crate.
 fn bin_sources(crate_dir: &Path) -> Vec<String> {
   let mut sources = Vec::new();
   if crate_dir.join("src/main.rs").is_file() {
@@ -136,19 +143,34 @@ fn bin_sources(crate_dir: &Path) -> Vec<String> {
   }
   let bin_dir = crate_dir.join("src/bin");
   if bin_dir.is_dir() {
-    for path in entries(&bin_dir) {
-      let source = match rust_file_name(&path) {
-        Some(name) => Some(format!("src/bin/{name}")),
-        None if path.join("main.rs").is_file() => path
-          .file_name()
-          .map(|name| format!("src/bin/{}/main.rs", name.to_string_lossy())),
-        None => None,
-      };
-      sources.extend(source);
+    for name in target_sources(&bin_dir) {
+      sources.push(format!("src/bin/{name}"));
     }
   }
   sources.sort();
   sources
+}
+
+/// The sources that cargo's discovery takes as targets in a directory such as
+/// `src/bin/` or `tests/`: each `.rs` file in it, and each `main.rs` one level
+/// down. Each name is relative to the directory, and the list is sorted.
+fn target_sources(dir: &Path) -> Vec<String> {
+  let mut sources: Vec<String> = entries(dir)
+    .iter()
+    .filter_map(|path| rust_file_name(path).or_else(|| main_source(path)))
+    .collect();
+  sources.sort();
+  sources
+}
+
+/// The name `<dir>/main.rs` for the directory at `path`, when the directory
+/// holds a `main.rs`.
+fn main_source(path: &Path) -> Option<String> {
+  if !path.join("main.rs").is_file() {
+    return None;
+  }
+  let dir = path.file_name()?.to_string_lossy();
+  Some(format!("{dir}/main.rs"))
 }
 
 /// Whether a manifest is a workspace manifest: one of its lines is `[workspace]`.
@@ -255,18 +277,44 @@ fn value_of(table: &[&str], key: &str) -> Option<String> {
   })
 }
 
-/// The files directly under `tests/` that nothing compiles. No declared test
-/// target has the file as its root, and no `#[path]` line in the suite names it.
-fn orphans(files: &[String], roots: &[String], suite: &str) -> Vec<String> {
-  files
+/// The test sources that nothing compiles. No declared test target has the
+/// source as its root, and the suite does not declare it as a member.
+fn orphans(sources: &[String], roots: &[String], suite: &str) -> Vec<String> {
+  sources
     .iter()
-    .filter(|name| {
-      let root = format!("tests/{name}");
-      let member = format!("#[path = \"{name}\"]");
-      !roots.contains(&root) && !suite.lines().any(|line| line.trim() == member)
-    })
+    .filter(|name| !roots.contains(&format!("tests/{name}")) && !declares_member(suite, name))
     .cloned()
     .collect()
+}
+
+/// Whether the suite declares the source `name` as a member: a line
+/// `#[path = "<name>"]`, and after it a module item that ends in `;`. Blank
+/// lines, comment lines and other attribute lines can come between the two.
+fn declares_member(suite: &str, name: &str) -> bool {
+  let member = format!("#[path = \"{name}\"]");
+  let lines: Vec<&str> = suite.lines().map(str::trim).collect();
+  lines.iter().enumerate().any(|(index, line)| {
+    *line == member && next_item(&lines[index + 1..]).is_some_and(is_module_item)
+  })
+}
+
+/// The first line that is not blank, a comment or an attribute. An attribute
+/// above these lines applies to the item on that line.
+fn next_item<'a>(lines: &[&'a str]) -> Option<&'a str> {
+  lines.iter().find(|line| !is_between(line)).copied()
+}
+
+/// Whether a line can come between an attribute and its item: a blank line, a
+/// comment or another attribute.
+fn is_between(line: &str) -> bool {
+  line.is_empty() || line.starts_with("//") || line.starts_with("#[")
+}
+
+/// Whether a line declares a module whose source is a file: `mod <ident>;`,
+/// with or without a visibility, and with or without a comment after it.
+fn is_module_item(line: &str) -> bool {
+  let code = line.split("//").next().unwrap_or_default().trim_end();
+  is_module(code) && code.ends_with(';')
 }
 
 /// Each line of a binary's source that holds a test or a module, with its
@@ -419,6 +467,42 @@ path = "tests/suite.rs"
     let roots = ["tests/suite.rs".to_string()];
     let suite = "#[path = \"exec.rs\"]\nmod exec;\n// #[path = \"stray.rs\"]\n";
     assert_eq!(orphans(&files, &roots, suite), vec!["stray.rs".to_string()]);
+  }
+
+  #[test]
+  fn a_path_line_declares_a_member_only_when_a_module_item_follows() {
+    let sources = [
+      "suite.rs",
+      "plain.rs",
+      "stacked.rs",
+      "noted.rs",
+      "func.rs",
+      "inline.rs",
+      "last.rs",
+    ]
+    .map(String::from);
+    let roots = ["tests/suite.rs".to_string()];
+    let suite = [
+      "#[path = \"plain.rs\"]",
+      "mod plain;",
+      "#[path = \"stacked.rs\"]",
+      "#[cfg(unix)]",
+      "mod stacked;",
+      "#[path = \"noted.rs\"]",
+      "",
+      "/// A note.",
+      "pub mod noted; // a note",
+      "#[path = \"func.rs\"]",
+      "fn func() {}",
+      "#[path = \"inline.rs\"]",
+      "mod inline {}",
+      "#[path = \"last.rs\"]",
+    ]
+    .join("\n");
+    assert_eq!(
+      orphans(&sources, &roots, &suite),
+      ["func.rs", "inline.rs", "last.rs"].map(String::from)
+    );
   }
 
   #[test]

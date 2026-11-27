@@ -3,6 +3,7 @@ name = "cybrid"
 description = "The daemon, one for each host."
 version.workspace = true
 edition.workspace = true
+authors.workspace = true
 license.workspace = true
 repository.workspace = true
 # The workspace manifest says why (IN-RS-TEST-003).

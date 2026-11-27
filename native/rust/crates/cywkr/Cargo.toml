@@ -3,6 +3,7 @@ name = "cywkr"
 description = "The task process, one for each task."
 version.workspace = true
 edition.workspace = true
+authors.workspace = true
 license.workspace = true
 repository.workspace = true
 # The workspace manifest says why (IN-RS-TEST-003).

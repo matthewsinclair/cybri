@@ -2,6 +2,10 @@
 //!
 //! The first test checks what the sweep finds, so that a sweep that finds no
 //! crate fails. Each other test runs one check over the crates that it finds.
+//!
+//! A known limit: the checks read lines, and they do not parse Rust. So a
+//! `#[path]` line and its `mod` item inside a block comment still declare a
+//! member, though rustc compiles neither.
 
 use std::path::Path;
 

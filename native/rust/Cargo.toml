@@ -15,6 +15,7 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+authors = ["Matthew Sinclair <hello@matthewsinclair.com>"]
 license = "MIT"
 repository = "https://github.com/matthewsinclair/cybri"
 

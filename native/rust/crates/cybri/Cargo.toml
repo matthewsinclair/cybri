@@ -3,6 +3,7 @@ name = "cybri"
 description = "The client: a command line and an MCP server."
 version.workspace = true
 edition.workspace = true
+authors.workspace = true
 license.workspace = true
 repository.workspace = true
 # The workspace manifest says why (IN-RS-TEST-003).
