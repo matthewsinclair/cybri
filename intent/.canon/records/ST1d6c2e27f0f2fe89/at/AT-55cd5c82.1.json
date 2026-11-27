@@ -1,0 +1,10 @@
+{
+  "id": "AT-55cd5c82.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/job/run.rs",
+  "covers": [
+    "AC-55cd5c82.1"
+  ],
+  "status": "to-write",
+  "note": "The tests in this file that prove AC-55cd5c82.1 come with U3's bank (55cd), on cc/55cd: no shell, a process group of its own, a bound, and the log and the exit status on disk before the fold."
+}

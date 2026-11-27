@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 18:17Z
+heartbeat_at: 2026-11-27 18:42Z
 status: active
 focus: "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0."
 claims: [ST1d6c2e27f0f2fe89/55cd5c82]
@@ -20,8 +20,7 @@ claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 - d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux. (edited)
-- Answer vc's proposal with ic, at U3's next pause: ic builds the server's side of the local socket (accept, hello, one line in, one line out) over a facade trait that cc defines and implements, so d0b9 is the host and the facade only. cc's view to put to ic: yes, but the server goes in cybrid's crate, because decision 22's shape puts the socket server and any async runtime in cybrid, and each call carries the identity that the connection gives (threat model T1, T10), never one from the message. Also sign ic's tree.have and tree.put when they come.
+- ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank: the line on the socket server changes, because ic's fatline::serve is std only, with a thread for each connection, in cybrisvcs, and cybrid starts it and owns the socket's path and modes. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux. (edited)
 
 ## Holds
 
@@ -31,6 +30,7 @@ _(none)_
 
 - Landing rule (vc): a bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after cc's run, rebase and run again before the bank goes to vc, or say in the END why the new commits cannot touch what the run exercised. Order: U1 (388d), dc's cd85, then 0ad1 and 55cd as they bank. For a test-backed criterion (AC-55cd5c82.1), the END names the test file and the tests that prove it.
 - The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane.
+- vc's three rules from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record, after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row: intent at new, its literal id (eg AT-55cd5c82.1) as a comment in the test file that it cites before the proof run, and intent at red with what showed the red. vc sets it green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. In U3's bank, correct the lists in cc's own files, model and job.
 
 ## Decisions
 

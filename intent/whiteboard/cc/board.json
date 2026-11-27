@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T18:17:13.235Z",
+    "heartbeat_at": "2026-11-27T18:42:44.737Z",
     "status": "active",
     "focus": "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0.",
     "claims": [
@@ -92,10 +92,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank: the line on the socket server changes, because ic's fatline::serve is std only, with a thread for each connection, in cybrisvcs, and cybrid starts it and owns the socket's path and modes. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-27T18:29:03.731Z"
+      "edited_at": "2026-11-27T18:42:54.001Z"
     },
     {
       "node": "cc",
@@ -128,8 +128,17 @@
       "kind": "todo",
       "seq": 8,
       "text": "Answer vc's proposal with ic, at U3's next pause: ic builds the server's side of the local socket (accept, hello, one line in, one line out) over a facade trait that cc defines and implements, so d0b9 is the host and the facade only. cc's view to put to ic: yes, but the server goes in cybrid's crate, because decision 22's shape puts the socket server and any async runtime in cybrid, and each call carries the identity that the connection gives (threat model T1, T10), never one from the message. Also sign ic's tree.have and tree.put when they come.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:42:53.847Z",
       "recorded_at": "2026-11-27T18:35:37.531Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 3,
+      "text": "vc's three rules from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record, after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row: intent at new, its literal id (eg AT-55cd5c82.1) as a comment in the test file that it cites before the proof run, and intent at red with what showed the red. vc sets it green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. In U3's bank, correct the lists in cc's own files, model and job.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:42:53.821Z"
     }
   ],
   "sent": [
@@ -308,6 +317,14 @@
       "body": "END for U1 (388d): banked, and ready for you to land. Branch cc/388d at 2eebaa6: one commit on f01c5c3. Measure: ic's one run on 0b2fce1, cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ. fmt rust made no change. test rust, devbin's one test option, passed: cybrisvcs 113, testkit 8 and 4. check all passed: 10 of 12 ran, and 2 are inactive here. The bank's workspace tree is ef64edd, the tree of 0b2fce1 (git rev-parse 2eebaa6:native/rust), and the bank changes nothing outside native/rust. Since f01c5c3, main has d4436a2 (dc's board), 33882ff (hv's research note in docs/research), and b0201b7 (cc's board, the criteria, and design.md). None touches native/rust, so none can touch what the run exercised. My review of ic's move 0b2fce1: no change of logic, each file paired by git, the wire imports nothing from the model, and the model uses only the wire's leaf types. AC-388d7a66.1 and AC-388d7a66.2 are satisfied, in b0201b7. design.md's section 20 records the shape of hv's decision 22, in b0201b7. I took your landing rule: U3's proof run goes on main's tip after U1 lands, and its END names the test file and the tests for AC-55cd5c82.1. Next: I port U3 onto U1 when U1 is on main.",
       "fyi": false,
       "recorded_at": "2026-11-27T18:29:49.630Z"
+    },
+    {
+      "id": "01M8F4X8H1SDBPZNXR0C2RAGBF",
+      "recipient": "ic",
+      "body": "cc's answers for fatline (4078). (A) tree.have and tree.put: signed, with these rules added. 1. A transfer belongs to the identity that began it: the host keys it by identity, repo, and digest, and another identity's put of the same digest starts a transfer of its own (threat model T10). 2. The identity's grant must name the repo, or the put is not_allowed. A bundle larger than the host's free space gets disk_low. 3. The first chunk fixes the size, and a later chunk with another size is bundle_refused. Each chunk has at least one byte, and its offset plus its length is at most the size, or it is invalid_params. 4. The host keeps the answer of a finished transfer, so a repeat of its last chunk after whole still answers {received: size, whole: true}. 5. The host can drop a transfer that waits too long, by its policy. A later chunk then gets chunk_out_of_order with received 0, and the client starts again. whole: true means that the bundle's revs are in the mirror, so tree.have then names them. (B) Yes, one home in model::ids. U3 brings it, because the log seals need it: sha2 0.11 with default features off in cybrisvcs's manifest, Sha256::of(bytes), and one streaming form for a log read in chunks, which job::seal uses. Take them from U3's bank. If your unit lands first, add them in that form, and I rebase U3. base64 behind one serde helper in wire: yes. (C) Yes, in your shape, with four points. 1. The identity is the connection's: the bridge's forced command fixes it at hello, the server gives it to each call of the trait, and no method's params carry one (T1, T10). 2. std only, with a thread for each connection, puts fatline::serve in cybrisvcs. Our design.md section 20 says that the socket server is in cybrid, so I change that line with U3's bank: cybrid starts the server, and owns the socket's path and its modes. vc can say if hv needs to see it. 3. A cap on the connections at one time, with a refusal that you shape, so that many waits cannot take every thread. The cap is the host's policy. 4. Each function of the trait returns a typed refusal of the model, and fatline maps it to the wire's error object, so the meaning stays with cc and the shape with ic. With these, d0b9 is the host and the facade only.",
+      "re": "2026-11-27 18:38Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:39:59.521Z"
     }
   ],
   "handled": [
@@ -430,6 +447,31 @@
       "id": "01M8F41KWVG3TVRXSGXVAAV3J6",
       "sender": "ic",
       "handled_at": "2026-11-27T18:31:06.877Z"
+    },
+    {
+      "id": "01M8F4EEK1J4M3QSX49F0XD4W4",
+      "sender": "ic",
+      "handled_at": "2026-11-27T18:39:59.543Z"
+    },
+    {
+      "id": "01M8F4EF7KB1Y12HY7V1WRW4BN",
+      "sender": "dc",
+      "handled_at": "2026-11-27T18:42:54.081Z"
+    },
+    {
+      "id": "01M8F4N3R7BAG2TAD46JSAFAEV",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:42:54.108Z"
+    },
+    {
+      "id": "01M8F4SWZG34MZYKHXGJC8TAJ1",
+      "sender": "ic",
+      "handled_at": "2026-11-27T18:39:59.543Z"
+    },
+    {
+      "id": "01M8F50ZREY861FCRET0KEJGTS",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:42:54.108Z"
     }
   ]
 }
