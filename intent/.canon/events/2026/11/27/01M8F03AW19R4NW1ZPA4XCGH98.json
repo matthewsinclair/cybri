@@ -1,0 +1,16 @@
+{
+  "id": "01M8F03AW19R4NW1ZPA4XCGH98",
+  "ts": "2026-11-27T17:15:55.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. ic banked the pack and the design system (5612d32) and the canvas record (cef8a0f, hv's decision 17), with its proof and with what stands for each of its six points. vc's read found one fix: the Oxford comma in the pack's text. Released when ic banks again with the fix, after U1, and sends both shas."
+  }
+}

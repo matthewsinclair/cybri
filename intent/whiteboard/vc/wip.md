@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 17:09Z
+heartbeat_at: 2026-11-27 17:15Z
 status: active
-focus: "Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. hv ruled on step 2 for kovacs (hv's decision 16), and dc has the unit (530a). Open with hv: the push of main."
+focus: "Next: land cybri-proto (388d) when cc banks it, then the brand pack when ic banks it again with the house-style fix. dc works the kovacs bring-up (530a). Open with hv: the push of main."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); the root README (e541), dc's; and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
 
 ## TODO
 
@@ -26,7 +26,7 @@ claims: []
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
-- The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. Released when ic sends the pack and the design system on its branch, with its proof and with what stands for each of its six points. (edited)
+- The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. ic banked the pack and the design system (5612d32) and the canvas record (cef8a0f, hv's decision 17), with its proof and with what stands for each of its six points. vc's read found one fix: the Oxford comma in the pack's text. Released when ic banks again with the fix, after U1, and sends both shas. (edited)
 
 ## Watch-outs
 

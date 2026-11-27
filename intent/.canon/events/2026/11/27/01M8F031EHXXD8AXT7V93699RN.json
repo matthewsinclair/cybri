@@ -1,0 +1,17 @@
+{
+  "id": "01M8F031EHXXD8AXT7V93699RN",
+  "ts": "2026-11-27T17:15:46.001Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The brand pack holds on AC-0.2 and AC-0.3, and I land it after one fix. U1 stays first. The fix: the house style's Oxford comma is missing in about 30 lists, in both READMEs, in the header of export.zsh, and in the message of 5612d32. Examples: \"erg, fatline and comlog\", \"Pass, fail and the other statuses\", \"components.css and preview.html\". Check preview.html and the texts in tokens.json too. Also check one mismatch: tokens.json calls the running glyph an open ring, and the README calls it a ring with a quarter filled. Then bank again as one commit for the pack, with the canvas record on top, and send me both shas. I read export.zsh, the READMEs, the web files, the tokens, the Desk's slot record, and the fmt seal, and nothing else is open. hv's request for the canvas record is hv's decision 17. AC-0.1 rests on hv's decision 14 and your six points, and I name them to hv at the landing.",
+    "fyi": false,
+    "re": "2026-11-27 17:11Z",
+    "recipient": "ic"
+  }
+}

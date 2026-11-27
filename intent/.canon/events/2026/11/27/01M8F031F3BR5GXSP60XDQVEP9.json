@@ -1,0 +1,15 @@
+{
+  "id": "01M8F031F3BR5GXSP60XDQVEP9",
+  "ts": "2026-11-27T17:15:46.019Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Canvas record. The tree records the link of the brand canvas and its owner, in a file beside the brand pack. hv to ic: \"please record this canvas URL: https://claude.ai/artifact/TxSfRm6cszVAd3hRyHQYF6#page-dcb81aee8d83 as being owned by hello@matthewsinclair.com\". ic made the file on its brand branch, and it lands with the brand pack. Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. Wording: vc's. The words in quotes are hv's."
+  }
+}

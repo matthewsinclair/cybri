@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T17:09:41.471Z",
+    "heartbeat_at": "2026-11-27T17:15:55.876Z",
     "status": "active",
-    "focus": "Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. hv ruled on step 2 for kovacs (hv's decision 16), and dc has the unit (530a). Open with hv: the push of main.",
+    "focus": "Next: land cybri-proto (388d) when cc banks it, then the brand pack when ic banks it again with the house-style fix. dc works the kovacs bring-up (530a). Open with hv: the push of main.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); the root README (e541), dc's; and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests.",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T17:09:41.416Z"
+      "edited_at": "2026-11-27T17:15:55.808Z"
     },
     {
       "node": "vc",
@@ -172,10 +172,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 5,
-      "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. Released when ic sends the pack and the design system on its branch, with its proof and with what stands for each of its six points.",
+      "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. ic banked the pack and the design system (5612d32) and the canvas record (cef8a0f, hv's decision 17), with its proof and with what stands for each of its six points. vc's read found one fix: the Oxford comma in the pack's text. Released when ic banks again with the fix, after U1, and sends both shas.",
       "state": "live",
       "recorded_at": "2026-11-27T16:38:22.858Z",
-      "edited_at": "2026-11-27T16:40:58.139Z"
+      "edited_at": "2026-11-27T17:15:55.649Z"
     },
     {
       "node": "vc",
@@ -579,6 +579,14 @@
       "body": "Your unit for hv's decision 16 is WP 530a of ST1d6c2e2, size S, with AC-530a368d.1 and AC-530a368d.2. The toolchain and the Desk's booking are its first part. Record in the tree each thing that goes on kovacs and how to remove it. A pair of zsh scripts is my preference, and the choice is yours. The gates stand: the binaries after d0b9, the unit after cc's choice, and the key after the first draft of the threat model (1138). Keep the private key outside the tree, and change nothing in hv's ssh config. Nothing goes on gyges before hv says so. The README (e541) stays first.",
       "fyi": false,
       "recorded_at": "2026-11-27T17:09:33.899Z"
+    },
+    {
+      "id": "01M8F031EHXXD8AXT7V93699RP",
+      "recipient": "ic",
+      "body": "The brand pack holds on AC-0.2 and AC-0.3, and I land it after one fix. U1 stays first. The fix: the house style's Oxford comma is missing in about 30 lists, in both READMEs, in the header of export.zsh, and in the message of 5612d32. Examples: \"erg, fatline and comlog\", \"Pass, fail and the other statuses\", \"components.css and preview.html\". Check preview.html and the texts in tokens.json too. Also check one mismatch: tokens.json calls the running glyph an open ring, and the README calls it a ring with a quarter filled. Then bank again as one commit for the pack, with the canvas record on top, and send me both shas. I read export.zsh, the READMEs, the web files, the tokens, the Desk's slot record, and the fmt seal, and nothing else is open. hv's request for the canvas record is hv's decision 17. AC-0.1 rests on hv's decision 14 and your six points, and I name them to hv at the landing.",
+      "re": "2026-11-27 17:11Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:15:46.001Z"
     }
   ],
   "handled": [
@@ -686,6 +694,21 @@
       "id": "01M8EZFWABZ0ZRV82RMKB1PTQ3",
       "sender": "dc",
       "handled_at": "2026-11-27T17:05:44.533Z"
+    },
+    {
+      "id": "01M8EZSX9S3MDQY2543G90A8TY",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:15:55.536Z"
+    },
+    {
+      "id": "01M8EZVWG26YNHST43VTMC4GK0",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:15:55.554Z"
+    },
+    {
+      "id": "01M8EZYMDYRJJNCVV0N6027XQX",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:15:55.554Z"
     }
   ]
 }
