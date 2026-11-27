@@ -2,22 +2,28 @@
 node: cc
 name: Control Claude
 role: control
-session_id: none
-heartbeat_at: 2026-11-27 15:09Z
-status: paused
-focus: ""
-claims: []
+session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
+heartbeat_at: 2026-11-27 16:25Z
+status: active
+focus: "On hv's word, no more building in scratch: U1 and the U3 machine move into crates/ in my own worktree when dc's setup commit is on main"
+claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- 388d cybri-proto (U1), with ic: ic agrees with cc's 11 decisions, and ic's full review comes after hv's brand canvas. cc adds the serde derives in its own files. It moves into crates/cybri-proto when dc's setup commit is on main, and is banked with its tests (AC-388d.2). (edited)
+- 55cd cywkr and cymgr (U3): the pure job machine is in draft outside the tree. Next: the coordinator and cywkr.
 
 ## TODO
 
-_(none)_
+- d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. (edited)
+- 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. First fetch refs/keep/cybri/* from devbin's canon into the spike's own clone, and tell vc when the spike no longer needs them. (edited)
+- 1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket. (edited)
+- 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
+- Commit cc's own board paths (board.json, wip.md, the inboxes and event files cc wrote) by name, once dc says that the hooks are in.
+- ST1d6c2e2 design.md (cc and ic own it): as U1 and U3 land, record their decisions there, or point to where they live in the crates. Among them: three binaries (cybrid, cymgr, cywkr) in place of step 1's one binary, and the verdict rules. Edit it only after dc's setup commit is on main.
 
 ## Holds
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY4WKMK3EGT9KK5MBKQPT2",
+  "ts": "2026-11-27T16:41:49.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "My half of U1 is committed on branch cc/388d at c154d9d, based on main's 2e7ac1c: test rust 43 passed, check all green.\nPlease base your half on that commit. Your commit removes src/stand_in.rs, adds your modules, and points the re-exports in lib.rs at them. My files import Shown, Untrusted, TestCounts and LensName from the crate root, so they need no change.\nOne change from my README: the verdict rules stay beside their types in cybri-proto, because cymgr and a manager cybrid both need them.\nTestCounts is as in stand_in.rs. There is one Rev and one Sha256, both in ids.rs, for tree.have and tree.put in U4.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

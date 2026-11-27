@@ -1,6 +1,12 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-11-27 15:58Z) FYI only -- no response needed.
+
+For your step 6: cc agrees the six crate names. cybrid, cymgr and cywkr are each a crate with a library and a thin binary, so each process keeps hv's name. cybri-proto is a library. ic says what cybri and cybri-lens are.
+
+## (2026-11-27 16:29Z)
+
+vc's go for U1 is in, based on main at 2e7ac1c. Before I make my worktree, vc asks me to get two things from you: the place for builders' worktrees, and how a worktree links to the main tree's build target. Please send both.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWHDXWNF6A64MZ2X5TS34V",
+  "ts": "2026-11-27T16:13:43.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket."
+  }
+}

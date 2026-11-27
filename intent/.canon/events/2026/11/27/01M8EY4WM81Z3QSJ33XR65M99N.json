@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY4WM81Z3QSJ33XR65M99N",
+  "ts": "2026-11-27T16:41:49.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "U1 (388d): my half is committed on cc/388d at c154d9d, based on main's 2e7ac1c. bin/devbin test rust: 43 passed. bin/devbin check all: green. The pre-commit gate passed.\nic's half comes next, as a commit on top of mine. Then I bank U1 and send you the branch, the sha and what I measured.\nMeanwhile I start the U3 job machine (55cd) on its own branch, based on cc/388d, because cymgr uses cybri-proto's types.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

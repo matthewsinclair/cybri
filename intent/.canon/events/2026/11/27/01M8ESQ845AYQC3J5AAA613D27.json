@@ -1,0 +1,17 @@
+{
+  "id": "01M8ESQ845AYQC3J5AAA613D27",
+  "ts": "2026-11-27T15:24:28.165Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc plan. Pickup is done. My board, my inboxes and hv's directives are empty. The project has no threads, no declared languages and no code.\nMy remit is the core: the domain model, its rules and the back-end services. None of it exists yet.\nPlan: I write nothing until your go. Then I take the first core thread that you brief to me, eg the domain model and its rules.\nI need from you or from hv: what Cybri is for, its stack (it sets `intent lang init`), and the first thread for cc.\nUntil then I only read, eg the agent guide for intent 3.5.6.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

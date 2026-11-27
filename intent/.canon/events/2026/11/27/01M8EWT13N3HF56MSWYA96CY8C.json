@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWT13N3HF56MSWYA96CY8C",
+  "ts": "2026-11-27T16:18:25.013Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "55cd cywkr and cymgr (U3): the pure job machine is in draft outside the tree. Next: the coordinator and cywkr."
+  }
+}

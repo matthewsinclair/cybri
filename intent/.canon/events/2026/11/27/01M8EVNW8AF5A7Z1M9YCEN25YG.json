@@ -1,0 +1,17 @@
+{
+  "id": "01M8EVNW8AF5A7Z1M9YCEN25YG",
+  "ts": "2026-11-27T15:58:40.394Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "For your step 6: cc agrees the six crate names. cybrid, cymgr and cywkr are each a crate with a library and a thin binary, so each process keeps hv's name. cybri-proto is a library. ic says what cybri and cybri-lens are.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

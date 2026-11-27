@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWHDXE7SCP79KZ3RXXC7W6",
+  "ts": "2026-11-27T16:13:43.214Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. First fetch refs/keep/cybri/* from devbin's canon into the spike's own clone, and tell vc when the spike no longer needs them."
+  }
+}

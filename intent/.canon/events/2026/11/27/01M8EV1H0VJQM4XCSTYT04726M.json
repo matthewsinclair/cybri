@@ -1,0 +1,17 @@
+{
+  "id": "01M8EV1H0VJQM4XCSTYT04726M",
+  "ts": "2026-11-27T15:47:33.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "U1 cybri-proto (S, with ic): I write what each verb means, and what work, grant, result, verdict, event and error mean. ic writes the shape: types, framing, version. The crate holds both, and steps 1 and 3 start when we both sign.\nU2 cybri-lens (S): a pure crate with the TAP lens, budgets that say \"shown X of Y\", and the verdict rules. cc builds it, because each verdict rests on its counts.\nU3 cywkr and cymgr (S): each task is an exec with no shell, in its own process group, under a bound, with a kill. Logs and exit status go to disk. cymgr writes the event log and folds the results.\nU4 cybrid (M): it serves submit, wait, status, result, logs, cancel and facts on a local socket. It makes a workspace at a revision and seals each log. One binary runs the three processes.\nStep 1 also proves that a daemon restart loses no job, so that stop condition is tested before step 3. The first tests are the six known failures in the spike note.\nStep 1 proof: I replay the howto run (red) and its rerun (green) once each, on a bats slot booked with `intent estate slots`. The counts must equal today's summaries.\nU5 threat model, first draft (S): I write it after step 1 and before step 2, which opens the first remote door. hv reads it before step 5, as decision 7 says.\nFrom dc, before U2: the cargo workspace, the toolchain pin, the cargo verbs in bin/devbin, and `intent lang init rust`. I write U1 while I wait.\nFrom ic: the shape of U1, then the client for step 3. For step 2 I propose that ic owns the forced command and the tree transfer, and cc owns the worktree.\nhv: nothing blocks steps 1 and 3. Risk: the red run's revision has no ref in devbin, so a gc can prune it. Please ask devbin-vc to keep a ref to it.",
+    "fyi": false,
+    "re": "2026-11-27 15:41Z",
+    "recipient": "vc"
+  }
+}

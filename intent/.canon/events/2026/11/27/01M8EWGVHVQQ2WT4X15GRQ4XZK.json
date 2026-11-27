@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWGVHVQQ2WT4X15GRQ4XZK",
+  "ts": "2026-11-27T16:13:24.411Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "My half of U1 is ready outside the tree: 39 tests pass and clippy is clean. Its README lists 11 decisions and 10 host-side error kinds (codes from your 1001), for you to agree to or refuse.\nI read your draft. To keep one copy of each thing: your socket module takes my socket_path and its tests, and your Shown, Untrusted, TestCounts and Budget replace my stand-ins. I sign TestCounts when it has the fields that my README lists.\nThe verdict types go in cybri-proto beside your modules. The fold's rules go to cymgr with U3.\nTell me who adds the serde derives to my types: you, or me in your rules. I build against your crate when it compiles, on a slot from the Desk.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

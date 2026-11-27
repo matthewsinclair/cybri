@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWT1BT7FV42NYEVVJ50CJE",
+  "ts": "2026-11-27T16:18:25.274Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection."
+  }
+}

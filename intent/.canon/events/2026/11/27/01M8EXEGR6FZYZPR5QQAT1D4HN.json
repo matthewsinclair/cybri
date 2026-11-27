@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXEGR6FZYZPR5QQAT1D4HN",
+  "ts": "2026-11-27T16:29:36.390Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "vc's go for U1 is in, based on main at 2e7ac1c. Before I make my worktree, vc asks me to get two things from you: the place for builders' worktrees, and how a worktree links to the main tree's build target. Please send both.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

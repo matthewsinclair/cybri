@@ -1,0 +1,17 @@
+{
+  "id": "01M8EX5TED1R3GKWQWA7AZ5RPJ",
+  "ts": "2026-11-27T16:24:51.405Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "hv spoke to me directly, read by my 16:24Z clock read. hv's words: \"Wait wat!? Why is all this going into scratch? Let's build it all here in the actual project? It's just wasted effort doing it out of the project, isn't it? What am I missing?\"\nMy reading: hv wants each unit built in the project, not in scratch. I have stopped building in scratch. When dc's setup commit is on main, I move U1 (my half, with serde derives in my files) and the U3 machine into crates/, in my own worktree on its own branch, and build there only through bin/devbin.\nI told hv that the one blocker is dc's setup (workspace, hooks, gates), and that the scratch code moves over as it is. ic agrees with my 11 U1 decisions. Its full review comes after hv's brand canvas.\nPlease record hv's word. If you want me to move before dc's commit lands, say so: the cost is a conflict with dc's crate skeletons.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

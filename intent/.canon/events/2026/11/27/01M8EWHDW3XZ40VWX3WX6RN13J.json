@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWHDW3XZ40VWX3WX6RN13J",
+  "ts": "2026-11-27T16:13:43.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "388d cybri-proto (U1), with ic: ic agrees with cc's 11 decisions, and ic's full review comes after hv's brand canvas. cc adds the serde derives in its own files. It moves into crates/cybri-proto when dc's setup commit is on main, and is banked with its tests (AC-388d.2)."
+  }
+}
