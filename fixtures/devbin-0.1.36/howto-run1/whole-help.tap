@@ -1,0 +1,71 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1234.bats.out
+
+==> tests (bats)
+1..66
+ok 1 the listing is generated from what resolves, not from a hand-written list
+ok 2 a project with only a name still gets a surface, and help says so
+ok 3 the listing names the project in the tagline and the INVOCATION in the usage line
+ok 4 an empty surface says so rather than printing an empty page
+ok 5 groups print in the order config declares
+ok 6 a declared group with nothing in it gets no heading
+ok 7 a group config never named still prints, after the declared ones
+ok 8 a command with no group anywhere lands in Other rather than vanishing
+ok 9 a group entry may carry an annotation, and the command still matches
+ok 10 config's summary beats the handler header and the catalogue
+ok 11 a handler header describes a command config never mentions
+ok 12 the catalogue describes a built-in nobody mentioned
+ok 13 a header is read only from the leading comment block
+ok 14 no lib/cmd handler carries a summary its catalogue row already owns
+ok 15 a dropped-in handler gets a group, options and a synthesised all
+ok 16 a usage hint rides in the left column when declared
+ok 17 help <cmd> prints the authored file when there is one
+ok 18 a sub-topic resolves by the same rule, at depth
+ok 19 a word with no topic behind it stops the descent and the parent answers
+ok 20 with no authored file help <cmd> still answers
+ok 21 help <unknown> fails, says how to see what exists, and prints no page (0255)
+ok 22 help on an INACTIVE command explains rather than denying it exists, and prints devbin's page for it under the line saying why (0255)
+ok 23 help on an opt-in command prints devbin's page for it under the line naming the key that enables it (0255)
+ok 24 help on an opt-in whose cmd/ handler is not executable keeps its refusal, since the chmod it names makes the project own the command (0255)
+ok 25 a built-in not offered here answers its own --help and -h exactly as help does: the not-offered line and its page, at exit 0 (0271)
+ok 26 running a built-in not offered here still refuses at exit 2, and the refusal's one line names help <cmd>, which prints its page (0271)
+ok 27 where help refuses a command not offered here, its --help and -h refuse as help does, and the run's refusal names no page (0271)
+ok 28 0356: a gate command's -h or --help after a declared option prints its usage line, as <cmd> -h does, and runs nothing: not the option's run:, not all
+ok 29 0356: a gate command's -h or --help after a shipped option prints its usage line, as <cmd> -h does, and never reaches the option's tool
+ok 30 0356: a gate command's -h or --help reaches the project's own handler, and its command-level run: line, which read their own flag
+ok 31 0370-1: a project command's -h or --help after a declared option prints help <command>, as help does, and runs nothing
+ok 32 0370: a project command's command-level run: line, and a project command's handler, still read their own -h or --help
+ok 33 an unknown help flag is refused rather than treated as a topic
+ok 34 help still answers when a shared option value is wrong
+ok 35 the preamble renders above the listing
+ok 36 declared shared options render with their values and summary
+ok 37 a framework option is listed even when config never declares it
+ok 38 a framework option is NOT offered where nothing could consume it
+ok 39 an unoffered framework option is treated like any other unowned flag
+ok 40 a project may still declare a framework option its languages do not offer
+ok 41 the alias line appears only when config declares an alias
+ok 42 --why names where each command resolved from
+ok 43 --why explains a command devbin ships and does not offer here
+ok 44 --why explains an inactive OPTION, not just an inactive command
+ok 45 --why names an option the project declared and switched off, not only devbin's own
+ok 46 an unreadable shipped page ends print_topic with a failure, and no trailer follows it (0128)
+ok 47 a command withheld for having nothing to run is ACCOUNTED FOR, not dropped
+ok 48 the dispatcher says why, rather than calling a real command unknown
+ok 49 --why says so plainly when everything ships
+ok 50 --why does not change the listing it annotates
+ok 51 every command the listing names actually resolves
+ok 52 every command that resolves is named in the listing
+ok 53 adding a command to config puts it in help with no second edit
+ok 54 the dispatcher renders nothing itself
+ok 55 every built-in answers with devbin's shipped page or an honest stub, and the two cover the catalogue (0113)
+ok 56 a project's own page wins over devbin's, printed whole with no trailer (0113)
+ok 57 a built-in the project owns by a handler answers with the generated page, not devbin's (0113)
+ok 58 a built-in the project owns by a mapped handler answers with the generated page, not devbin's (0113)
+ok 59 a built-in the project owns by a command-level run: answers with the generated page, not devbin's (0113)
+ok 60 a built-in devbin ships no page for gets the honest stub, on stdout, never an instruction to write devbin's (0113)
+ok 61 the project's page answers a sub-topic even where devbin ships a deeper one (0113)
+ok 62 with no project page, devbin's own sub-page answers its sub-topic, followed by the trailer (0113)
+ok 63 the trailer names what this project added, overrode and switched off, with each origin (0113)
+ok 64 the trailer is narrowed to its own command, and makes no claim about the catalogue (0113)
+ok 65 a shipped page names no docs/, intent/, tests/, lib/ or .lib/ path, no shell-gate and no unqualified issue number (0113)
+ok 66 a declared --iex with no summary of its own keeps devbin's, and a project's own option borrows nothing (0136)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1234.bats.errors

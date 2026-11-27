@@ -1,0 +1,6 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1247-45.bats.out
+
+==> tests (bats)
+1..1
+ok 1 no gate forwards a raw argv: every run_gate call passes the split flags and the split args (0087)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1247-45.bats.errors

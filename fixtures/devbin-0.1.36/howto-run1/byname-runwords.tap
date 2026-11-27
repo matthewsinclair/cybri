@@ -1,0 +1,6 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1241-17.bats.out
+
+==> tests (bats)
+1..1
+ok 1 the documents that describe run: say its words are glob patterns (0082)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1241-17.bats.errors

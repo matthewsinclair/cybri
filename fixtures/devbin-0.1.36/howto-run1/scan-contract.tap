@@ -1,0 +1,16 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229-44.bats.out
+
+==> tests (bats)
+1..11
+ok 1 no handler under lib/cmd exits or returns a literal 2 unless it says it is the dispatcher's meaning: that code is the dispatcher's (0119, 0126, ST0008 WP-08)
+ok 2 every find under lib/ and bin/ that can descend is find_walk, or says why not (0145)
+ok 3 every find under lib/ and bin/ reads its status or says why not (0139)
+ok 4 no wait under lib/, bin/ or tests/lib/ reads the last background job's pid: a job's pid is named, and a process substitution is read by nul_read (0342)
+ok 5 every suite that calls devbin_setup also calls devbin_teardown, so no arm leaks its temp dir (0142)
+ok 6 no reader in a pipe can stop before its writer has finished, unless the comment above it says why (ST0008 AC-7.1, 0031)
+ok 7 the gated-tool stdin rule has one definition: gate_exec, in lib/helpers (0158)
+ok 8 a directory is turned into a path only by physical_dir and logical_dir in lib/, the scan 0162 kept for cd -P widened to every cd (0267)
+ok 9 a tree's kind is read as an install in one place, is_install_tree, and by no other reader (0262)
+ok 10 a manifest's devbin_version is read in one place, manifest_version through manifest_field, and by no other reader (0283)
+ok 11 a colon list is split by colon_split alone: no line in bin, lib or tests sets IFS to a colon but in the one join shape (0248)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229-44.bats.errors

@@ -1,0 +1,7 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1248-18.bats.out
+
+==> tests (bats)
+1..2
+ok 1 no lib/cmd handler carries a summary its catalogue row already owns
+ok 2 a shipped page names no docs/, intent/, tests/, lib/ or .lib/ path, no shell-gate and no unqualified issue number (0113)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1248-18.bats.errors

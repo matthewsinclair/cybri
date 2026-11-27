@@ -1,0 +1,9 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249-19.bats.out
+
+==> tests (bats)
+1..3
+ok 1 every vendored markdown file is prettier-stable: no hard-wrapped paragraphs
+ok 2 the wrap detector detects a wrap (its own red check)
+# checked with prettier 3.10.1
+ok 3 every vendored markdown file is prettier-stable under the default config (0113)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249-19.bats.errors

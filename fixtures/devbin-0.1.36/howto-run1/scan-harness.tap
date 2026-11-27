@@ -1,0 +1,7 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229-52.bats.out
+
+==> tests (bats)
+1..2
+ok 1 no test name contains a backtick or a command substitution
+ok 2 no output assertion is passed a bare end-of-options marker
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229-52.bats.errors

@@ -1,0 +1,45 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1237.bats.out
+
+==> tests (bats)
+1..40
+ok 1 manifest_source and manifest_source_commit still read after the move to helpers
+ok 2 lib/install no longer carries its own copy of the manifest readers
+ok 3 NOT A TERMINAL is silence, even when the source has genuinely moved on
+ok 4 the kill switch silences it
+ok 5 an absent source tree is silence, not an error -- the ordinary consumer case
+ok 6 a project with no manifest at all is silence, not an error
+ok 7 no argument is silence, not an unbound-variable abort
+ok 8 a DIRTY record at the source's own commit says NOTHING -- the field is not a bare sha
+ok 9 a DIRTY record whose commit the source has moved past still SPEAKS, but never as an update
+ok 10 a clean source at the SAME commit says nothing -- the negative control
+ok 11 a record that names NO commit at all says nothing
+ok 12 the remediation names a command that EXISTS
+ok 13 the notice body carries no trailing prompt and both shas differ when shown
+ok 14 ON A TERMINAL the notice actually SPEAKS -- the arm no other test reaches
+ok 15 the terminal is what changed, not the fixture -- the same case is SILENT without one
+ok 16 the kill switch silences it EVEN ON A TERMINAL
+ok 17 ONCE A DAY: the second call on the same terminal is silent
+ok 18 an INSTALL source that has moved on still speaks -- it has no git to ask
+ok 19 an INSTALL source at the SAME commit says nothing -- the negative control
+ok 20 an install whose own manifest names no commit is silence, not a false alarm
+ok 21 devbin_source_state separates LEVEL from CANNOT-TELL, which the notice cannot
+ok 22 devbin_source_state never answers LEVEL when it could not look
+ok 23 0079: a consumer AHEAD of a rewound git source reads ahead, not behind
+ok 24 0079: the notice says the source is BEHIND this project, and never names upgrade
+ok 25 0079: a consumer AHEAD of an install reads ahead through the install's table
+ok 26 0079: a commit the install never held DIFFERS, and is never called an update
+ok 27 0079: a source on a DIFFERENT history differs, and says so
+ok 28 0079: a DIRTY record at the source's own commit is never LEVEL
+ok 29 0079: a record too short to name a commit is unknown, not behind
+ok 30 0079: a record that is a PREFIX of the install's commit is never level
+ok 31 0079: a record that is a PREFIX of a row in the install's table takes no direction from it
+ok 32 0079: one sha check and one direction reader, across lib/, bin/devbin and bin/.devbin/cmd
+ok 33 0224: a source moved on only outside the seam is not an update: the notice is quiet and doctor names no upgrade
+ok 34 0224: a source moved on inside the seam is still an update, in the notice and in doctor
+ok 35 0224: when the bytes cannot be compared, a forward move is still an update
+ok 36 0319: a recorded commit no history places, with every vendored file level, reads matches: the notice is quiet and doctor passes, naming both commits
+ok 37 0319: a recorded commit the source does not hold, with every vendored file level, reads matches, as two installs of one release do
+ok 38 0319: a source rewound past this project with every vendored file level reads matches, and the notice is quiet
+ok 39 0319: commits that differ with a vendored byte changed still differ, and the notice still speaks
+ok 40 0319: when the bytes cannot be compared, commits that differ still differ
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1237.bats.errors

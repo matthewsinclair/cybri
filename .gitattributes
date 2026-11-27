@@ -5,3 +5,7 @@
 bin/devbin text=auto eol=lf
 bin/.devbin/** text=auto eol=lf
 # <<< devbin: line endings <<<
+
+# The fixtures are checked byte for byte against their checksums, so git
+# never changes their line endings.
+fixtures/** -text

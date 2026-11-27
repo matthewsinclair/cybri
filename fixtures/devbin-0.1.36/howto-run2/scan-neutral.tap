@@ -1,0 +1,15 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1248-40.bats.out
+
+==> tests (bats)
+1..10
+ok 1 every file vendored_paths lists is there to scan, and they are not an empty set (0152)
+ok 2 no vendored file cites a commit, another repository's issue, or a CI run (0152)
+ok 3 no vendored file carries a path on one machine (0152)
+ok 4 no vendored file carries a URI with a password in it, an env indirection included (0187)
+ok 5 no vendored file attributes a decision, a review or a finding to anyone (0152)
+ok 6 the owner's licence is vendored and at the repository root, byte for byte, and names the owner only on its copyright line (0152)
+ok 7 no vendored file describes the operator's own fleet or counts its estates (0172)
+ok 8 nothing a user reads cites devbin's tracker: printed lines, pages, the reference yamls, the templates (0172)
+ok 9 no vendored line, comment or code, says how devbin was decided (0202)
+ok 10 a reference yaml's worked example names only reserved example domains, never a real one (0202)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1248-40.bats.errors

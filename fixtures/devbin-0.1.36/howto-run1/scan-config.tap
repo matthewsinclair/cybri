@@ -1,0 +1,6 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229.bats.out
+
+==> tests (bats)
+1..1
+ok 1 0080: every config key the runtime reads as a boolean is a boolean key to the validator
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1229.bats.errors

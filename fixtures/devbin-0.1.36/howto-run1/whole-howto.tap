@@ -1,0 +1,18 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1230-50.bats.out
+
+==> tests (bats)
+1..13
+ok 1 with no word, howto lists every topic of both sources with its source and summary, and prints no topic
+ok 2 an exact project name prints the topic under a first line naming its source and path, without its header
+ok 3 an exact core name prints the topic under a first line naming core, the devbin version and its path
+ok 4 a glob lists the topics whose name, summary or a keyword match, in any case, and never prints a topic
+ok 5 a word that names no topic lists every nearest name, ties included, and exits 1; a glob that matches none exits 1
+ok 6 a project topic overrides a core one: both are listed, the core marked, and --core prints the core copy
+ok 7 forllms is core-only: a project copy is listed as ignored and never printed
+ok 8 a malformed header is refused at exit 1, naming the file and what is wrong, and the list names it beside the rest
+ok 9 no answer carries an escape byte, with colour asked for by the environment
+ok 10 -h exits 0 with the usage, a second word and an unknown option are refused at exit 1
+ok 11 a re-install over the project leaves its own topics as they are, as it leaves cmd/ and help/
+ok 12 a project with no bin/.devbin/howto has no project topics, and the list and a core topic still answer
+ok 13 a keywords list that Prettier wrapped over indented lines is read, and one left unclosed is refused
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1230-50.bats.errors

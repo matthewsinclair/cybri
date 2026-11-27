@@ -1,0 +1,12 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249-08.bats.out
+
+==> tests (bats)
+1..7
+ok 1 tests/shipped.paths lists the shipped tree, and every entry it includes names a tracked file (0216)
+ok 2 no shipped line names a collaborator by handle, in any case, or as a fixture's committer (0216)
+ok 3 no shipped line credits an automated review: a critic by name, or a critic's pass (0216)
+ok 4 no shipped line says how a thing was ruled: ruled, a ruling, rulings (0216)
+ok 5 no shipped line points into intent/: a thread, the registry, a design decision (0216)
+ok 6 no shipped line cites a directive or a contract amendment by number, which a reader of the shipped files cannot look up (0292)
+ok 7 no shipped line names a project on the workroom's list of unshipped names, in any case, inside a session's name or an identifier too, and the list does not ship (0242)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249-08.bats.errors

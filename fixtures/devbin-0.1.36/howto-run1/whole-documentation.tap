@@ -1,0 +1,43 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1233.bats.out
+
+==> tests (bats)
+1..38
+ok 1 the schema key extractor reads the whole schema, not a fragment
+ok 2 the exit-code extractors read code and prose, and neither returns an empty set
+ok 3 the extractor finds no key the validator rejects
+ok 4 the commented-key extractor reads each key the reference documents in a comment, at the path its nesting gives it (0173)
+ok 5 the annotated reference config parses and validates
+ok 6 the configuration reference names the boolean words lib/helpers reads (0080)
+ok 7 every schema key appears in the annotated reference config
+ok 8 every key the annotated reference config documents in a comment is one the schema knows (0173)
+ok 9 every schema key appears in the configuration reference
+ok 10 the configuration reference names no key the schema rejects
+ok 11 every built-in command appears in the README command surface
+ok 12 the README command surface names no command devbin does not ship
+ok 13 the README surface extractor finds a plausible number of commands
+ok 14 the README's offered tables are what a freshly seeded project's help lists, and its language table what each language adds (0256)
+ok 15 the docs install devbin by the formula's full name, never the short name Homebrew refuses from a tap it does not trust (0203)
+ok 16 the README's install example, run as written after its brew lines, seeds the project it names in a fresh home (0258)
+ok 17 the README's dvb example, run as written with the dvb Homebrew's devbin emits, seeds the project it names in a fresh home (0269)
+ok 18 shell-init's usage's dvb example, run as written with the dvb Homebrew's devbin emits, seeds the project it names in a fresh home (0269)
+ok 19 shell-init's page's dvb example, run as written with the dvb Homebrew's devbin emits, seeds the project it names in a fresh home (0269)
+ok 20 no doc a user reads seeds a project from one machine's Devel tree (0210)
+ok 21 the README installs from brew first, and documents dev and opt once, for the maintainer of a dev checkout (0210)
+ok 22 the README's documentation table links every doc under docs/, the dev, opt and brew contract among them
+ok 23 the contract's T4 ends its version-line paragraph on the doctor sentence: doctor prints the same line, unchanged (0246)
+ok 24 T4's Rust reader, as the contract prints it, builds under clippy -D warnings in every edition (0350)
+ok 25 the contract names bin/devbin install and bin/devbin use as the publish and the switch, and no tool's own install, use or version verb (0326)
+ok 26 the contract names Intent only to say that Intent keeps its own publish and switch (I4133a23)
+ok 27 the README's documentation table names no file under intent/, which the published tree does not carry
+ok 28 every exit code the source can return is named in the contract (0241)
+ok 29 the contract names no exit code the source cannot return (0241)
+ok 30 the version extractor reads a real version and finds a real site
+ok 31 devbin's own version is a literal in no file but bin/.devbin/config.yaml, which declares a constraint
+ok 32 devbin's own declared constraint still admits devbin's own VERSION
+ok 33 every relative link in the docs resolves to a file that exists
+ok 34 EVERY command devbin offers in its own tree has authored help, not the generated fallback (0112)
+ok 35 a project's own page replaces the generated answer rather than appending to it
+ok 36 0358-1: configuration.md's release step 6 says each artefact the build: block declares gets its cache line, not the macOS stage's alone
+ok 37 0358-1: new's page says the stub search passes over every copy of devbin's runtime and every work tree below the root, and writes into none (0362)
+ok 38 0365-1: configuration.md names each built-in a cut reaches through bin/devbin, and the macOS page says a project's own macos replaces devbin's there too
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1233.bats.errors

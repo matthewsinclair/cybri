@@ -1,0 +1,6 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249.bats.out
+
+==> tests (bats)
+1..1
+ok 1 0079: one sha check and one direction reader, across lib/, bin/devbin and bin/.devbin/cmd
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1249.bats.errors

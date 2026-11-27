@@ -1,0 +1,49 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1231.bats.out
+
+==> tests (bats)
+1..44
+ok 1 a command-level run: declared in config actually runs
+ok 2 a command with neither run: nor handler nor catalogue default refuses with exit 3, not a lie
+ok 3 config's own run: beats the catalogue default for the same command
+ok 4 a project handler beats a command-level run:
+ok 5 a command declaring log: seals through the same runner a gate uses
+ok 6 a command with no log: runs bare, so a launcher is never teed
+ok 7 a launcher replaces the dispatcher process rather than running beneath it
+ok 8 the catalogue answers a dotless COMMAND row
+ok 9 a command row is never reported as an option
+ok 10 a catalogue row is a gate or it is not, never half of one
+ok 11 builtin_has_default_run distinguishes a shipped command line from a tier-4 dash
+ok 12 iex runs from the catalogue alone, with nothing declared in config
+ok 13 iex passes its arguments through to the shell
+ok 14 a surface is not offered to a project whose language does not declare it
+ok 15 built-in commands carry a summary in help rather than a blank column
+ok 16 a framework option exports DEVBIN_OPT_ with nothing declared in config
+ok 17 a project's own export still fires, alongside devbin's canonical name
+ok 18 a framework option is not passed through to the handler as an argument
+ok 19 an undeclared shared option is still refused a value it does not have
+ok 20 server runs the plain command line, and the iex one under --iex
+ok 21 0066: server reads an iex value of yes or 1 as true, like every other flag
+ok 22 a project's declared run: beats devbin's own lib/cmd handler
+ok 23 a project handler still shadows devbin's own lib/cmd handler
+ok 24 cli composes its command line from the project name
+ok 25 cli follows the project name rather than the directory or the file
+ok 26 every built-in devbin ships with no options answers all for itself, and none writes anything (0128)
+ok 27 repl wraps the cli repl task in rlwrap when rlwrap is present
+ok 28 repl still starts when rlwrap is absent, and says what was lost
+ok 29 repl honours a project-specific history override
+ok 30 config's own summary still overrides the catalogue's wording
+ok 31 a framework option is NOT offered when its consuming command is disabled
+ok 32 a framework option IS offered when its consuming command is active
+ok 33 a framework option given to a command that cannot read it is REFUSED
+ok 34 the refusal names the consumers, so the message is actionable
+ok 35 a project extends the consumer set for its own handler
+ok 36 declaring consumers does not turn the flag into a valued option
+ok 37 an explicit consumer list scopes even when config also declares shape
+ok 38 --iex over a server the project's run: owns is not devbin's: the line gets it as an argument, and help does not offer it (0128)
+ok 39 --iex over a run:-owned server is refused as for any non-reader when another command reads the flag (0128)
+ok 40 listing server under options.iex.commands says its run: line reads the flag, and devbin takes it again (0128)
+ok 41 the cli task defaults to <name>.cli when config says nothing
+ok 42 a project whose mix task is not <name>.cli names it in config
+ok 43 repl uses the declared cli task, and keeps rlwrap
+ok 44 the cli task is exported, because handlers never read config
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1231.bats.errors

@@ -1,0 +1,138 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238-20.bats.out
+
+==> tests (bats)
+1..133
+ok 1 no arguments prints help
+ok 2 identity comes from config, not from the invoked filename
+ok 3 dispatches through a symlink and from any working directory
+ok 4 bin/devbin run by its relative path finds its own runtime, never one through an exported CDPATH holding a bin/, through a relative launcher link too (0267)
+ok 5 a foreign working directory is REFUSED, and the refusal names both trees
+ok 6 the wrong-tree refusal NAMES THE ARGUMENT it was given
+ok 7 it names an argument that is NOT a command, which is the case 0039 was filed for
+ok 8 a BARE invocation says so rather than printing an empty field
+ok 9 the wrong-tree refusal does NOT share an exit code with a usage refusal
+ok 10 standing INSIDE the project is permitted, subdirectories included
+ok 11 install is EXEMPT, because its target is --into and defaults to the cwd
+ok 12 version's WRITING forms are guarded like any writing verb, and the version file is untouched (0124)
+ok 13 version's REPORTING forms still run from a foreign cwd, and bump still works inside -- the controls (0124)
+ok 14 an unknown command exits 2 and says so
+ok 15 a missing config is refused rather than defaulted
+ok 16 a project handler is auto-discovered with no config entry
+ok 17 a project handler shadows a built-in of the same name
+ok 18 config maps a differently-named file to a command
+ok 19 a mapped handler that is not executable is refused by name
+ok 20 an unbuilt built-in exits 3, never a quiet success
+ok 21 all runs every option in declared order
+ok 22 all does not stop at the first breach and names every failure
+ok 23 all reports in_all false options as skipped rather than dropping them
+ok 24 all REFUSES when every option it offers is excluded -- it ran nothing
+ok 25 all prints one count line on the passing path: ran, inactive and skipped against every candidate
+ok 26 all counts a fully active run with nothing inactive and nothing skipped
+ok 27 an option whose platforms: leave this host out is inactive here: all runs the rest and counts it, help --why names it with its reason, and by name it is refused with that reason; one naming this host, or declaring no platforms:, runs (ST0011 WP-17, AC-6.1)
+ok 28 on a host with no platform word an option that declares platforms: runs nowhere, and a command whose every option is inactive, one by its platforms, is refused by name naming each with its reason (ST0011 WP-17)
+ok 29 a platforms: list holding a value that is not a platform word reads as absent, so the option runs on every host, and doctor refuses the value, naming the key and the value (ST0011 WP-17)
+ok 30 a built-in command whose last active option is held back by its platforms: names it with its reason, never a language the project already declares (ST0011 WP-17)
+ok 31 run_all's count line reaches its no-options refusal, with the shipped options counted inactive
+ok 32 all under a project handler counts only the config-declared options, since the handler displaces the catalogue
+ok 33 all counts an option both config-declared and catalogued as ONE candidate, and runs it once
+ok 34 all REFUSES a verdict when an active option vanishes before the loop -- the partition does not sum
+ok 35 the partition names an option that ran but was never a candidate
+ok 36 all REFUSES a verdict when an option is counted twice -- the wide direction
+ok 37 an in_all false option still runs when asked for by name
+ok 38 help lists all for a command with options
+ok 39 a built-in option is inactive when its language is not declared
+ok 40 an Intent-driven built-in is INACTIVE in a project with no intent/, says why, and check all passes over it (0156)
+ok 41 with intent/ there, check critic still runs and fails loudly when Intent's config is missing (0156)
+ok 42 intent/ counts as a directory or a link: a file named intent does not, and a link to nothing does (0156)
+ok 43 what an option needs is asked of the project root, from any directory in it (0156)
+ok 44 a command whose options are switched off or held back names each held-back option with what it needs (0156)
+ok 45 a project that declares check critic runs it, whatever its tree holds (0156)
+ok 46 the language refusal names the list it read and the file that list lives in
+ok 47 a COMMAND refused for its language names the same list and file
+ok 48 a project handler is asked about its own options, not vetted against the catalogue
+ok 49 a built-in option is active when its language is declared
+ok 50 option-level enabled false drops one gate and keeps the command
+ok 51 a project handler displaces the built-in option set entirely
+ok 52 an explicitly declared option is active whatever the languages say
+ok 53 command-level enabled false deactivates the whole command
+ok 54 a deactivated command does not appear in help
+ok 55 a project handler switched off with enabled: false is neither listed nor answered by help
+ok 56 language scoping filters what help offers
+ok 57 all runs only the options the declared languages activate
+ok 58 Devbin's own dispatcher reports its identity and version
+ok 59 devbin --version in a consumer reports the MANIFEST's commit, never the consumer's own HEAD
+ok 60 the manifest's dirty provenance survives WHOLE -- the sentence is not trimmed off
+ok 61 a manifest with no recorded provenance says unrecorded, and does not substitute the local HEAD
+ok 62 Devbin's own help offers no Elixir gate
+ok 63 a shared option is consumed by the dispatcher and reaches the handler as environment
+ok 64 an undeclared option passes straight through to the handler
+ok 65 a bad shared-option value is refused before the handler runs
+ok 66 a command still dispatches when the shared options consume every argument
+ok 67 the dispatcher refuses a bash below the >= 5 floor
+ok 68 the dispatcher refuses when PATH resolves bash below the floor, before any handler runs on it
+ok 69 the dispatcher's refusal of an old PATH bash names Homebrew's bash 5, to go ahead of that old bash's own directory (0253)
+ok 70 the dispatcher refuses a PATH bash that cannot answer its version, before any handler runs on it
+ok 71 the dispatcher refuses a PATH bash whose version answer is not a number, by name rather than by accident
+ok 72 the dispatcher runs handlers when PATH resolves a DIFFERENT bash that meets the floor
+ok 73 issue 0076's measured case: a bash-5 dispatcher under a PATH finding macOS's 3.2 refuses
+ok 74 the whole stack runs under a floor-compliant bash
+ok 75 an unbuilt built-in option reports not-yet and does not abandon the rest of all
+ok 76 a config-declared option is not swallowed by the built-in that owns its command
+ok 77 all points at the seal of every gate that failed
+ok 78 a config-declared run: activates a command whose built-in options are all scoped out
+ok 79 all over a command-level run: with no options is refused, names the bare command, and runs nothing (0128)
+ok 80 test all over a test run: that reads its first word as a filter runs no test and does not pass (0128)
+ok 81 a word typed after devbin's gate flags over a run: line is the same word: all refused with no options and swept with some, an option run as its own (0128)
+ok 82 project_tier and command_tier name each command's tier from one order (0128)
+ok 83 what option_leaf names is what bin/devbin runs, for every tier (0128)
+ok 84 a declared option reaches the same runner named directly and inside all (0128)
+ok 85 clean all under a command-level run: runs no arm of devbin's, and with no options declared is refused (0128)
+ok 86 a built-in option is not active under a command the project owns, whichever way it owns it (0128)
+ok 87 a declared option with no run: of its own goes to the command's run: line, directly and inside all (0128)
+ok 88 a refusal names the config file relative to the project root, not by its absolute path (0128)
+ok 89 fmt_arm_state names each fmt arm by who runs it: a switch config set is disabled, a run of the project's is overridden (0128)
+ok 90 a switched-off option is named switched off, whoever owns the command (0128)
+ok 91 a declared option named directly replaces the dispatcher as a launcher must, and inside all it returns (0128)
+ok 92 inside all, an option whose command's log: cannot be resolved is refused and the loop goes on (0128)
+ok 93 a declared gate's --purge purges prior pairs and never reaches the tool
+ok 94 all --purge fans the flag out to every gate, each keeping its own pair
+ok 95 a CATALOGUE gate's --purge takes the same path as a declared one
+ok 96 --purge-only purges without running the tool at all
+ok 97 --allow-empty reaches run_gate from a gate's argv, and the default stays red
+ok 98 a command-level gate's --purge purges prior pairs and never reaches the tool (0087)
+ok 99 a command-level gate's ordinary arguments still reach the tool, beside a wrapper flag (0087)
+ok 100 a command-level gate's --purge-only purges without running the tool (0087)
+ok 101 a command-level gate's --allow-empty reaches run_gate, and the default stays red (0087)
+ok 102 an @builtin gate's --purge purges prior pairs, and only the ordinary argument reaches the function (0087)
+ok 103 a catalogue command line's --purge purges prior pairs, and only the ordinary argument reaches the tool (0087)
+ok 104 no gate forwards a raw argv: every run_gate call passes the split flags and the split args (0087)
+ok 105 gate_spans reads a call to its last line, splits it at the bare -- outside quotes, names an unterminated one, and opens a call only where a command starts (0316)
+ok 106 an unsealed option named directly hands its tool the whole argv, and says devbin did not act on the flags (0122)
+ok 107 an unsealed COMMAND hands its tool the whole argv too, so git commit's --allow-empty survives (0122)
+ok 108 inside all, an unsealed option drops the flag it could not act on, and says so (0122)
+ok 109 an unsealed run given no wrapper flag passes its arguments and says nothing -- the control (0122)
+ok 110 every function in lib/resolve that hands a tool the raw argv also says what became of devbin's flags (0122)
+ok 111 devbin: the framework's own help names the seam, identity and reference
+ok 112 devbin: every lib path the overview names EXISTS, in an install (0112)
+ok 113 devbin: every lib path the overview names EXISTS, in the devbin checkout too (0112)
+ok 114 devbin: the overview's seam line says which tree it is -- the source here, vendored in a project (0117)
+ok 115 devbin: a project whose recorded source this machine cannot place is still vendored, and the overview says why (0153)
+ok 116 devbin: in the devbin checkout the overview names the checkout's own docs/, and every guide it lists is there (0254)
+ok 117 0358-1: devbin devbin's guide line lists every guide docs/ holds, by its name
+ok 118 devbin: a project whose source this machine cannot place says why its guides are not placed, and once the switch names the checkout, names the checkout's docs/ (0254)
+ok 119 devbin --version answers with DEVBIN's version, not the project's
+ok 120 devbin --version and -v and version all answer, none is a usage error
+ok 121 a manifest that names no devbin_version is REFUSED, never answered from the project
+ok 122 devbin templates lists what new scaffolds from
+ok 123 devbin refuses an unknown sub-topic with its usage
+ok 124 at the project root the invocation stays the short bin/devbin
+ok 125 from a SUBDIRECTORY the invocation becomes a path that resolves
+ok 126 and the command that remediation names is really there and executable
+ok 127 test with its only declared-language option switched off names that, not project.languages (0136)
+ok 128 a command whose own language is undeclared says so first, even with one of its options switched off (0136)
+ok 129 all over a command-level run: with no words says so, and never points at a bare command that cannot run it (0160)
+ok 130 If738d64: check all given arguments refuses before any option runs, naming each option that takes none, and seals nothing
+ok 131 If738d64: a wrapper flag alone on check all is not an argument, so all runs
+ok 132 If738d64: a project's own option takes the arguments under all, and one declaring takes_args: false is named and refused, with nothing run
+ok 133 If738d64: clean all --dry-run still hands its flags to each clean option, all of which take them
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238-20.bats.errors

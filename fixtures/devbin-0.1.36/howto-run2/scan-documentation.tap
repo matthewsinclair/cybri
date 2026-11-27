@@ -1,0 +1,16 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1247-48.bats.out
+
+==> tests (bats)
+1..11
+ok 1 the exit-code extractors read code and prose, and neither returns an empty set
+ok 2 the docs install devbin by the formula's full name, never the short name Homebrew refuses from a tap it does not trust (0203)
+ok 3 no doc a user reads seeds a project from one machine's Devel tree (0210)
+ok 4 the README installs from brew first, and documents dev and opt once, for the maintainer of a dev checkout (0210)
+ok 5 the README's documentation table links every doc under docs/, the dev, opt and brew contract among them
+ok 6 every exit code the source can return is named in the contract (0241)
+ok 7 the contract names no exit code the source cannot return (0241)
+ok 8 the version extractor reads a real version and finds a real site
+ok 9 devbin's own version is a literal in no file but bin/.devbin/config.yaml, which declares a constraint
+ok 10 every relative link in the docs resolves to a file that exists
+ok 11 EVERY command devbin offers in its own tree has authored help, not the generated fallback (0112)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1247-48.bats.errors

@@ -1,0 +1,6 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1230-28.bats.out
+
+==> tests (bats)
+1..1
+ok 1 git_readonly is defined once, in lib/helpers
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1230-28.bats.errors

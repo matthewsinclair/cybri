@@ -1,0 +1,51 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1231-59.bats.out
+
+==> tests (bats)
+1..46
+ok 1 lib/resolve keeps no copy of the built-in tables
+ok 2 the catalogue answers every field for a tier-2 option
+ok 3 a command line keeps its flags intact, including a bare --
+ok 4 a tier-1 option reports @builtin rather than a command line
+ok 5 an option the catalogue does not have returns non-zero from every accessor
+ok 6 builtin_options_for lists a command's options in catalogue order
+ok 7 is_builtin_command and builtin_commands agree
+ok 8 build ships NO option set (tier 4)
+ok 9 check.parity is deliberately absent from the catalogue
+ok 10 every catalogue option names a grammar devbin actually ships
+ok 11 every @builtin row in the catalogue has something implementing it
+ok 12 the catalogue's side tables name only what the catalogue has, and answer for it (0132, 0156, If738d64)
+ok 13 a built-in gate runs its catalogue command line and seals
+ok 14 a failing built-in gate seals red with the right grammar
+ok 15 test shell runs a shell project's tests/ in two lanes through the core's runner, whichever directory it is run from (0339)
+ok 16 0357-2: test shell under DEVBIN_TEST_SHARD runs one shard of a shell project's tests/, and its shards run every file once between them
+ok 17 a project's own runner calls the core's lanes runner by DEVBIN_LIB, with PROJECT_ROOT unset, and both lanes see what it exports (0339)
+ok 18 config overrides a built-in option's command line
+ok 19 an unknown option of a built-in command is refused by name
+ok 20 a built-in gate command with no option prints its usage
+ok 21 built-in commands are discoverable in help with an empty config
+ok 22 help scopes the built-in surface to the declared languages
+ok 23 a project handler still displaces the whole built-in option set
+ok 24 a declared option with log: seals through the same runner as a built-in
+ok 25 a config run: override of a catalogue gate keeps its seal and its grammar
+ok 26 a project-side log: - declines the seal a catalogue gate would otherwise inherit
+ok 27 log: false, no and 0 decline a catalogue gate's seal exactly as - does
+ok 28 an EMPTY log: is not a decline, so an override still inherits the catalogue's seal
+ok 29 a command-level log: - runs the command bare rather than sealing it under the suffix -
+ok 30 0066: an option's declared grammar: - seals with the generic grammar, not a grammar named -
+ok 31 0066: a command-level grammar: - seals with the generic grammar too
+ok 32 0066: gate_grammar reads empty and - as generic, and passes every name through
+ok 33 0066: lib/builtins REFUSES to load without lib/helpers, rather than misreading its own -
+ok 34 a command-level log: true seals under the command's own name
+ok 35 an option with no log: runs bare, so an interactive command is not teed
+ok 36 a declared gate seals RED and its grammar applies
+ok 37 all points at a declared gate's seal, exactly as it does a built-in's
+ok 38 a declared option runs at the project root, not the caller's directory
+ok 39 check critic on a clean tree is NOT APPLICABLE, and SAYS so
+ok 40 staging a doc does not redden a gate about source code
+ok 41 an explicit --files corpus that scans nothing FAILS
+ok 42 a critic that actually scans is judged on its own merits, not waved through
+ok 43 over an index git cannot read, check critic says git could not say what is staged, never that nothing is (0186)
+ok 44 in a project that is not a git checkout, check critic says so in devbin's words, never git's usage error (0186)
+ok 45 over a commit's own index, which git cannot read, check critic gives that index's reason (0186)
+ok 46 a builtin with no gateflags hook is dispatched exactly as before
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1231-59.bats.errors

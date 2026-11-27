@@ -1,0 +1,18 @@
+/work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238.bats.out
+
+==> tests (bats)
+1..3
+not ok 1 every vendored markdown file is prettier-stable: no hard-wrapped paragraphs
+# tags: treescan
+# (in test file tests/unit/vendoredmd.bats, line 53)
+#   `return 1' failed
+# hard-wrapped paragraph(s) in /work/devbin/tmp/wt-cc-howto/lib/howto/closeout/index.md -- a project's prettier hook would rewrite this inside the install commit (issue 0008):
+# 2: summary: Close out a project after a stretch of work, so done work is closed, unfinished work is parked, and the docs say only what is true.
+# 3: keywords: [closeout, close-out, wrap-up, fold, prune, park, lean, shutdown]
+# 4: ---
+ok 2 the wrap detector detects a wrap (its own red check)
+# checked with prettier 3.10.1
+ok 3 every vendored markdown file is prettier-stable under the default config (0113)
+verdict: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238.bats.errors
+-> full log: /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238.bats.out (exit 1)
+-> errors:   /work/devbin/tmp/wt-cc-howto/tmp/test/20261127-1238.bats.errors
