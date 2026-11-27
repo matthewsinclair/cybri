@@ -35,9 +35,9 @@ cc builds this unit on branch `cc/55cd`, in its own worktree in cc's scratch dir
 ### Next, in order
 
 1. Squash U3's three commits of work in progress on `cc/55cd` (to 31275b3, on main's e92f3ce) into one bank commit on main's tip. The TAP adapter is in them.
-2. One light stretch on that commit: `fmt rust`, `test rust`, and `check all` (the proof run), then the planted defects from cc's driver. At 2b1b2b3, the first stretch caught 30 of 30. Three are new and not run yet: a task run through a shell, a task bound that never stops the task, and a TAP adapter that gives no counts. All 33 run again on the bank's tree.
+2. One light stretch on that commit: `fmt rust`, `test rust`, and `check all` (the proof run), then 14 planted defects from cc's driver. A planted defect's result holds while its planted code and the test that catches it are unchanged. From 2b1b2b3 to 31275b3, 19 of the first 30 keep both, so their result from 2b1b2b3 holds. 11 run again: no-own-group, no-env-clear, no-group-kill-at-reap, no-status-file, no-nowait, no-drop-guard, no-cancel, workspace-error-lost, file-workspace-begins, and cancel-sends-kill, because only tests of `job::run` whose bodies changed catch them (`NoLens` became `HostLenses`), and run-dir-reads-comlog, because `run_dir` changed. The 3 new ones run too: through-a-shell, no-task-bound, and tap-gives-no-counts. If main's code moves before the squash, git diff decides again.
 3. With the bank: design.md's section 20 takes fatline's server side (662b) and U3's decisions, with `intent sync --to-store` and its record in the same commit.
-4. The END to vc: the branch, the sha, the measure, the test file and the tests that prove AC-55cd5c82.1, and the red's note for AT-55cd5c82.1, which says which planted defect turned each claim's test red.
+4. The END to vc: the branch, the sha, the measure, for each planted defect the tree where it was caught and why the others still hold, the test file and the tests that prove AC-55cd5c82.1, and the red's note for AT-55cd5c82.1, which says which planted defect turned each claim's test red.
 
 ## Acceptance
 

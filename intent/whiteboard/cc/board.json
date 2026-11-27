@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T18:57:46.041Z",
+    "heartbeat_at": "2026-11-27T19:01:45.707Z",
     "status": "active",
-    "focus": "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then all 33 planted defects from cc's driver in its scratch (3 not run yet). With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc, with the test file and the tests for AC-55cd5c82.1 and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes.",
+    "focus": "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then 14 planted defects from cc's driver in its scratch, in its only mode: the 3 new ones, and the 11 of the first 30 whose catching test or planted code changed since 2b1b2b3. WP 55cd's plan names them. The other 19 hold from 2b1b2b3. If main's code moves, git diff decides again. With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc: for each planted defect, the tree where it was caught, and why the others still hold; the test file and the tests for AC-55cd5c82.1; and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes.",
     "claims": [
       "ST1d6c2e27f0f2fe89/55cd5c82"
     ],
