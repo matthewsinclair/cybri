@@ -1,0 +1,40 @@
+run	revision	kind	bats_file	option	value	plan	ok	not_ok	skipped	exit	seconds_at_most	fixture
+howto-run1	b75db8b480db	scan	tests/unit/config.bats	--filter-tags	treescan	1	1	0	0	0	4	howto-run1/scan-config.tap
+howto-run1	b75db8b480db	scan	tests/unit/contract.bats	--filter-tags	treescan	11	11	0	0	0	6	howto-run1/scan-contract.tap
+howto-run1	b75db8b480db	scan	tests/unit/harness.bats	--filter-tags	treescan	2	2	0	0	0	6	howto-run1/scan-harness.tap
+howto-run1	b75db8b480db	scan	tests/unit/helpers.bats	--filter-tags	treescan	5	5	0	0	0	4	howto-run1/scan-helpers.tap
+howto-run1	b75db8b480db	scan	tests/unit/install.bats	--filter-tags	treescan	2	2	0	0	0	6	howto-run1/scan-install.tap
+howto-run1	b75db8b480db	scan	tests/unit/installhints.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run1/scan-installhints.tap
+howto-run1	b75db8b480db	scan	tests/unit/lineendings.bats	--filter-tags	treescan	2	2	0	0	0	3	howto-run1/scan-lineendings.tap
+howto-run1	b75db8b480db	scan	tests/unit/machinepointer.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run1/scan-machinepointer.tap
+howto-run1	b75db8b480db	scan	tests/unit/neutral.bats	--filter-tags	treescan	10	10	0	0	0	13	howto-run1/scan-neutral.tap
+howto-run1	b75db8b480db	scan	tests/unit/readonlygit.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run1/scan-readonlygit.tap
+howto-run1	b75db8b480db	scan	tests/unit/use.bats	--filter-tags	treescan	1	1	0	0	0	9	howto-run1/scan-use.tap
+howto-run1	b75db8b480db	scan	tests/unit/workroom.bats	--filter-tags	treescan	7	7	0	0	0	11	howto-run1/scan-workroom.tap
+howto-run1	b75db8b480db	whole	tests/unit/howto.bats			13	13	0	0	0	15	howto-run1/whole-howto.tap
+howto-run1	b75db8b480db	whole	tests/unit/surfaces.bats			44	44	0	0	0	54	howto-run1/whole-surfaces.tap
+howto-run1	b75db8b480db	whole	tests/unit/builtins.bats			46	46	0	0	0	79	howto-run1/whole-builtins.tap
+howto-run1	b75db8b480db	whole	tests/unit/documentation.bats			38	38	0	0	0	73	howto-run1/whole-documentation.tap
+howto-run1	b75db8b480db	whole	tests/unit/help.bats			66	66	0	0	0	173	howto-run1/whole-help.tap
+howto-run1	b75db8b480db	whole	tests/unit/updatenotice.bats			40	40	0	0	0	48	howto-run1/whole-updatenotice.tap
+howto-run1	b75db8b480db	whole	tests/unit/vendoredmd.bats			3	2	1	0	1	7	howto-run1/whole-vendoredmd.tap
+howto-run1	b75db8b480db	whole	tests/unit/dispatch.bats			133	133	0	0	0	174	howto-run1/whole-dispatch.tap
+howto-run1	b75db8b480db	byname	tests/unit/formula.bats	--filter	^(every relative link in devbin's README names a file the keg holds: one Homebrew installs as a metafile, or one under a name the rendered formula installs beside it, which devbin ships \(0254\))$	1	1	0	0	0	3	howto-run1/byname-formula.tap
+howto-run1	b75db8b480db	byname	tests/unit/runwords.bats	--filter	^(the documents that describe run: say its words are glob patterns \(0082\))$	1	1	0	0	0	3	howto-run1/byname-runwords.tap
+howto-run2	2e26e1949b97	scan	tests/unit/config.bats	--filter-tags	treescan	1	1	0	0	0	4	howto-run2/scan-config.tap
+howto-run2	2e26e1949b97	scan	tests/unit/contract.bats	--filter-tags	treescan	11	11	0	0	0	6	howto-run2/scan-contract.tap
+howto-run2	2e26e1949b97	scan	tests/unit/dispatch.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run2/scan-dispatch.tap
+howto-run2	2e26e1949b97	scan	tests/unit/documentation.bats	--filter-tags	treescan	11	11	0	0	0	25	howto-run2/scan-documentation.tap
+howto-run2	2e26e1949b97	scan	tests/unit/harness.bats	--filter-tags	treescan	2	2	0	0	0	5	howto-run2/scan-harness.tap
+howto-run2	2e26e1949b97	scan	tests/unit/help.bats	--filter-tags	treescan	2	2	0	0	0	4	howto-run2/scan-help.tap
+howto-run2	2e26e1949b97	scan	tests/unit/helpers.bats	--filter-tags	treescan	5	5	0	0	0	4	howto-run2/scan-helpers.tap
+howto-run2	2e26e1949b97	scan	tests/unit/install.bats	--filter-tags	treescan	2	2	0	0	0	5	howto-run2/scan-install.tap
+howto-run2	2e26e1949b97	scan	tests/unit/installhints.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run2/scan-installhints.tap
+howto-run2	2e26e1949b97	scan	tests/unit/lineendings.bats	--filter-tags	treescan	2	2	0	0	0	3	howto-run2/scan-lineendings.tap
+howto-run2	2e26e1949b97	scan	tests/unit/machinepointer.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run2/scan-machinepointer.tap
+howto-run2	2e26e1949b97	scan	tests/unit/neutral.bats	--filter-tags	treescan	10	10	0	0	0	14	howto-run2/scan-neutral.tap
+howto-run2	2e26e1949b97	scan	tests/unit/readonlygit.bats	--filter-tags	treescan	1	1	0	0	0	2	howto-run2/scan-readonlygit.tap
+howto-run2	2e26e1949b97	scan	tests/unit/updatenotice.bats	--filter-tags	treescan	1	1	0	0	0	9	howto-run2/scan-updatenotice.tap
+howto-run2	2e26e1949b97	scan	tests/unit/use.bats	--filter-tags	treescan	1	1	0	0	0	3	howto-run2/scan-use.tap
+howto-run2	2e26e1949b97	scan	tests/unit/workroom.bats	--filter-tags	treescan	7	7	0	0	0	11	howto-run2/scan-workroom.tap
+howto-run2	2e26e1949b97	whole	tests/unit/vendoredmd.bats			3	3	0	0	0	8	howto-run2/whole-vendoredmd.tap

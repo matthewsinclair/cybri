@@ -1,6 +1,7 @@
 //! The TAP lens's tests. The last group reads devbin 0.1.36's howto run from
 //! the fixtures. That group is the acceptance test AT-0ad18fac.1, for
-//! AC-0ad18fac.1. Each expected count comes from the input it counts: a
+//! AC-0ad18fac.1. The test before it checks step 1's task list against the
+//! same fixtures. Each expected count comes from the input it counts: a
 //! made-up run's own table, a fixture's own plan, a plain count of its lines,
 //! or its runner's own exit.
 
@@ -228,6 +229,66 @@ fn a_failure_longer_than_the_largest_budget_is_counted_and_not_all_kept() {
   assert_eq!(view.total(), comments as u64 + 1);
   assert!(canonical(&view).unwrap().len() <= max);
   assert!(!view.is_whole());
+}
+
+// Step 1's task list (ST1d6c2e2/5b9d): fixtures/devbin-0.1.36/TASKS.tsv holds
+// one row for each call of the two runs. A row that disagrees with its TAP
+// file fails here, and not in step 1.
+
+/// The place of a column in the task list's header.
+fn column(header: &[&str], name: &str) -> usize {
+  header
+    .iter()
+    .position(|heading| *heading == name)
+    .unwrap_or_else(|| panic!("the task list has no column {name}"))
+}
+
+#[test]
+fn each_row_of_the_task_list_agrees_with_its_fixture() {
+  let fixtures = fixtures();
+  let list = fs::read_to_string(fixtures.join("TASKS.tsv")).unwrap();
+  let mut lines = list.lines();
+  let header: Vec<&str> = lines
+    .next()
+    .expect("the task list has a header")
+    .split('\t')
+    .collect();
+  let mut named = BTreeSet::new();
+  for line in lines {
+    let values: Vec<&str> = line.split('\t').collect();
+    assert_eq!(values.len(), header.len(), "{line}");
+    let field = |name: &str| values[column(&header, name)];
+    let number = |name: &str| -> u64 {
+      field(name)
+        .parse()
+        .unwrap_or_else(|_| panic!("{name} is not a number: {line}"))
+    };
+    // The row's run, kind, and test file give the name of its TAP file.
+    let stem = field("bats_file")
+      .strip_prefix("tests/unit/")
+      .and_then(|file| file.strip_suffix(".bats"))
+      .unwrap_or_else(|| panic!("not a file of tests/unit: {line}"));
+    let fixture = format!("{}/{}-{stem}.tap", field("run"), field("kind"));
+    assert_eq!(field("fixture"), fixture, "{line}");
+    let path = fixtures.join(&fixture);
+    let output = fs::read_to_string(&path).unwrap();
+    let counts = read_all(output.as_bytes()).counts();
+    assert_eq!(counts.planned, Some(number("plan")), "{fixture}");
+    assert_eq!(
+      (counts.ok, counts.not_ok, counts.skipped),
+      (number("ok"), number("not_ok"), number("skipped")),
+      "{fixture}"
+    );
+    let failed = number("exit") != 0;
+    assert_eq!(failed, runner_said_it_failed(&output), "{fixture}");
+    assert!(named.insert(path), "{fixture} has two rows");
+  }
+  // Each TAP file of the two runs has its row.
+  let mut files = BTreeSet::new();
+  for (run, _) in runs() {
+    files.extend(tap_files(&run));
+  }
+  assert_eq!(named, files, "a TAP file has no row");
 }
 
 // devbin 0.1.36's howto run: the acceptance test AT-0ad18fac.1, for
