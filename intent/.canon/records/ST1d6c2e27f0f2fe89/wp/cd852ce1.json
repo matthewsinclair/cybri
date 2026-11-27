@@ -3,7 +3,7 @@
   "origin": "01M8F3D4D0JCJNQGZZ87A2G6K7",
   "title": "testkit's sweep closes two gaps, and the workspace manifest names its authors",
   "scope": "XS",
-  "status": "wip",
+  "status": "done",
   "objective": "Close two gaps in testkit's sweep, which cc's critic read of cywkr's guard found. A #[path] line with no mod item after it declares no member. A tests/<dir>/main.rs that no target declares is an orphan. Add authors to [workspace.package], as Intent's manifest has it, and let each crate take it from the workspace. One known limit stays: a pair inside a block comment still passes the sweep.",
   "body": "",
   "preamble": ""

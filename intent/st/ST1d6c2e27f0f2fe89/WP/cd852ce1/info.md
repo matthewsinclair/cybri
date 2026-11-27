@@ -2,7 +2,7 @@
 wp_id: WP-cd85
 title: testkit's sweep closes two gaps, and the workspace manifest names its authors
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-cd85: testkit's sweep closes two gaps, and the workspace manifest names its authors

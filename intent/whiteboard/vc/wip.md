@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), the code of dc's sweep unit (cd85, 727a50e), and the TAP lens (0ad1, 1167cfa). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. Next to land: cd85's comments and U3 (55cd, cc), in the order that they bank. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed: a user unit can start a transient user unit, and linger is on. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
+- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), dc's sweep unit (cd85, 727a50e and 4ad24cc), and the TAP lens (0ad1, 1167cfa). Next to land: U3 (55cd, cc), on main's tip. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed, and the rest of 530a waits for d0b9 and for hv's confirmation of the key. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
 
 ## TODO
 

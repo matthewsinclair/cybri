@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5EPMCP38NT7W6Z6T0A7N1",
+  "ts": "2026-11-27T18:49:31.020Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), dc's sweep unit (cd85, 727a50e and 4ad24cc), and the TAP lens (0ad1, 1167cfa). Next to land: U3 (55cd, cc), on main's tip. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed, and the rest of 530a waits for d0b9 and for hv's confirmation of the key. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24)."
+  }
+}
