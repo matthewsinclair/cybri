@@ -1,0 +1,16 @@
+{
+  "id": "01M8F228SHHX3GSTPHQTJ6QJAQ",
+  "ts": "2026-11-27T17:50:17.905Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the root README (e541), and the threat model's first draft (1138). First now: dc converts the Rust layout and build rules to Intent's (8c7a, hv's decision 20). hv ruled the crate list (decision 22): cybrisvcs, thin cybrid and cybri, cywkr, and testkit, with three binaries. cc and ic move U1 (388d, green at 4240c2e) and U3 (55cd) into that shape in the same rebase as dc's move, and then they bank. ic has started the TAP lens (0ad1). The bring-up of kovacs (530a) waits behind 8c7a."
+  }
+}

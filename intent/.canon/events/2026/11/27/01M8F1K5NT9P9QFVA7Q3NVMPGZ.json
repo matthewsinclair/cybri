@@ -1,0 +1,15 @@
+{
+  "id": "01M8F1K5NT9P9QFVA7Q3NVMPGZ",
+  "ts": "2026-11-27T17:42:03.194Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The crate list of Cybri in Intent's shape (hv's decision 21). cc and ic proposed one library, cybrisvcs, with thin cybrid and cybri over its facade, cywkr as its own small binary, and testkit for tests. vc put it to hv on 2026-11-27 with three options: that shape with cymgr as a mode of cybrid (three binaries), that shape with cymgr as its own binary (four), or the six crates of the handover. Released when hv rules. Until then cybri-proto (388d) and the job manager (55cd) do not bank."
+  }
+}

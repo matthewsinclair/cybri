@@ -1,0 +1,15 @@
+{
+  "id": "01M8F21PRQE4AX525XP7VDPE09",
+  "ts": "2026-11-27T17:49:59.447Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Toolchain on the hosts. Cybri pins no toolchain (hv's decision 20). The rustup toolchain 1.100.0 that the pin put on rhadamanth is removed, and kovacs-sysadm is asked to bring kovacs to Rust 1.100.0, as rhadamanth has. hv, on vc's two host facts: \"Remove it, and ask kovacs-sysadm to update kovacs to 1.100.0\" and \"Ok\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's."
+  }
+}

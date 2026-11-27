@@ -1,0 +1,15 @@
+{
+  "id": "01M8F228PBWBBV6DE4NXCC79NG",
+  "ts": "2026-11-27T17:50:17.803Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Reword the work packages of ST1d6c2e2 that the ruled crate list changes (388d, 0ad1, 55cd, d0b9, 5dcf, 4078), from cc's one-line titles (hv's decision 22)."
+  }
+}

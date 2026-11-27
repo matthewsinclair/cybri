@@ -1,0 +1,15 @@
+{
+  "id": "01M8F228NRYMW9MMCFX13GA4EC",
+  "ts": "2026-11-27T17:50:17.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Toolchain on the hosts (hv's decision 23). dc removes rustup's 1.100.0 toolchain on rhadamanth when the pin is off main and cc and ic have rebased. kovacs comes to Rust 1.100.0 through kovacs-sysadm: vc asked on 2026-11-27, and it confirms with hv in its own window."
+  }
+}

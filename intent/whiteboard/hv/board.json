@@ -184,6 +184,22 @@
       "text": "Shape. Cybri is to take the same kind of shape as Intent has in its daemon, its services, and its command line, and the Team gets that right before more code lands. cc leads a short study with ic, and vc puts their proposal for the crate list to hv, because it changes hv's decision 7. Until hv rules, the units in flight do not bank. hv: \"we might as well get the shape of this right from the beginning: also check out how Intent works with intentd, intent-svc, and intent-cli. We will almost certainly have (or need) the same kind of thing here.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T17:33:48.432Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 22,
+      "text": "Crate list, in Intent's shape. One library, cybrisvcs, holds all of Cybri's logic as modules, behind one facade. cybrid and cybri are thin binaries over that facade: cybrid is the daemon, and cybri is the command line and the MCP server. cywkr is its own small binary and never links the library. testkit holds test helpers and guards, for tests only. cybri-proto and cybri-lens become modules of the library. cymgr becomes a mode of cybrid, started by cybrid's own path, and stays the name of the role and of the process for each job. So three binaries ship: cybri, cybrid, and cywkr. This replaces the crate list of hv's decision 7, and it changes decision 6, which named cymgr as a binary. hv, on the three options that vc put from the proposal of cc and ic (that shape with three binaries, that shape with four, or the six crates of the handover): \"A\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The letter in quotes is hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:49:59.426Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 23,
+      "text": "Toolchain on the hosts. Cybri pins no toolchain (hv's decision 20). The rustup toolchain 1.100.0 that the pin put on rhadamanth is removed, and kovacs-sysadm is asked to bring kovacs to Rust 1.100.0, as rhadamanth has. hv, on vc's two host facts: \"Remove it, and ask kovacs-sysadm to update kovacs to 1.100.0\" and \"Ok\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:49:59.447Z"
     }
   ],
   "sent": [],

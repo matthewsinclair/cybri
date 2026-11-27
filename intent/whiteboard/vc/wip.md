@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 17:33Z
+heartbeat_at: 2026-11-27 17:50Z
 status: active
-focus: "First: land dc's Rust conversion (8c7a). Then the fold of every seat for hv's compact. Open: the crate list in Intent's shape goes to hv when cc and ic propose it; the brand pack lands when ic formats its CSS; the push of main waits for hv's word."
+focus: "First: land dc's Rust conversion (8c7a). Then the fold of every seat for hv's compact. Then U1 in the ruled shape (hv's decision 22). Open with hv: the push of main."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now: dc converts the Rust layout and build rules to Intent's (8c7a, hv's decision 20), on a plan that vc approved. Beside it: cc and ic study Intent's shape and propose the crate list (hv's decision 21). cybri-proto (388d) and the job manager (55cd) hold their banks until hv rules, and they rebase across dc's move. The bring-up of kovacs (530a) waits behind 8c7a. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the root README (e541), and the threat model's first draft (1138). First now: dc converts the Rust layout and build rules to Intent's (8c7a, hv's decision 20). hv ruled the crate list (decision 22): cybrisvcs, thin cybrid and cybri, cywkr, and testkit, with three binaries. cc and ic move U1 (388d, green at 4240c2e) and U3 (55cd) into that shape in the same rebase as dc's move, and then they bank. ic has started the TAP lens (0ad1). The bring-up of kovacs (530a) waits behind 8c7a. (edited)
 
 ## TODO
 
@@ -24,7 +24,8 @@ claims: []
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
 - dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree.
 - After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced. In the fold call: dc declares shell first, because export.zsh is now in the tree, and each seat's next /in-session then picks it up. Close ST282e1fb at that fold if hv asks ic for nothing more. (edited)
-- Put to hv the proposal of cc and ic for Cybri's crate list in Intent's shape (hv's decision 21). Until hv rules, cybri-proto (388d) and the job manager (55cd) do not bank.
+- Toolchain on the hosts (hv's decision 23). dc removes rustup's 1.100.0 toolchain on rhadamanth when the pin is off main and cc and ic have rebased. kovacs comes to Rust 1.100.0 through kovacs-sysadm: vc asked on 2026-11-27, and it confirms with hv in its own window.
+- Reword the work packages of ST1d6c2e2 that the ruled crate list changes (388d, 0ad1, 55cd, d0b9, 5dcf, 4078), from cc's one-line titles (hv's decision 22).
 
 ## Holds
 
