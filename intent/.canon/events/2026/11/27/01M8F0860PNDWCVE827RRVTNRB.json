@@ -1,0 +1,20 @@
+{
+  "id": "01M8F0860PNDWCVE827RRVTNRB",
+  "ts": "2026-11-27T17:18:34.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

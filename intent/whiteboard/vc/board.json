@@ -227,6 +227,14 @@
       "text": "Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.",
       "state": "live",
       "recorded_at": "2026-11-27T17:09:41.330Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 4,
+      "text": "Corral hv's decision 18. cc and ic move their worktrees into their own scratch directories, and dc fixes the convention and the notes that name the old place. Then vc removes the empty directory beside the project and tells hv.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:19:18.973Z"
     }
   ],
   "sent": [
@@ -587,6 +595,34 @@
       "re": "2026-11-27 17:11Z",
       "fyi": false,
       "recorded_at": "2026-11-27T17:15:46.001Z"
+    },
+    {
+      "id": "01M8F0860PNDWCVE827RRVTNRC",
+      "recipient": "cc",
+      "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:18:34.518Z"
+    },
+    {
+      "id": "01M8F0860PNDWCVE827RRVTNRD",
+      "recipient": "ic",
+      "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:18:34.518Z"
+    },
+    {
+      "id": "01M8F0860PNDWCVE827RRVTNRE",
+      "recipient": "ac",
+      "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:18:34.518Z"
+    },
+    {
+      "id": "01M8F0860PNDWCVE827RRVTNRF",
+      "recipient": "dc",
+      "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:18:34.518Z"
     }
   ],
   "handled": [

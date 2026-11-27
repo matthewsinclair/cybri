@@ -1,0 +1,15 @@
+{
+  "id": "01M8F09HDX6N6SJPKRJ725422K",
+  "ts": "2026-11-27T17:19:18.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Corral hv's decision 18. cc and ic move their worktrees into their own scratch directories, and dc fixes the convention and the notes that name the old place. Then vc removes the empty directory beside the project and tells hv."
+  }
+}

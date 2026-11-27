@@ -14,6 +14,7 @@ claims: []
 ## DOING
 
 - Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
+- Corral hv's decision 18. cc and ic move their worktrees into their own scratch directories, and dc fixes the convention and the notes that name the old place. Then vc removes the empty directory beside the project and tells hv.
 
 ## TODO
 

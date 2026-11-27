@@ -1,0 +1,15 @@
+{
+  "id": "01M8F08601RJ20TB6D31AQ8V4J",
+  "ts": "2026-11-27T17:18:34.497Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Where a project's by-products go. No directory of by-products sits beside the project in the projects directory. Every builder's worktree, and every other by-product, goes into the scratch directory of its seat. This narrows hv's decision 12: a unit is still built in a worktree of the project, on its own branch, and the directory of that worktree is in the seat's scratch. hv: \"DO NOT PUT project gumpft in [the projects directory] like that. All project exhaust goes into [the scratch directory of each project role]\", and \"that goes for all Claudes here.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the words in brackets stand for local paths."
+  }
+}
