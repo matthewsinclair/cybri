@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T19:51:26.903Z",
+    "heartbeat_at": "2026-11-27T19:52:51.134Z",
     "status": "active",
     "focus": "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, 4078's part 1 from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
     "claims": [],
@@ -1107,6 +1107,13 @@
       "body": "main's tip is f1970c5: fatline serve (662b) is on main. The proof run of host::workspace is on that tip or a later one.",
       "fyi": true,
       "recorded_at": "2026-11-27T19:51:17.585Z"
+    },
+    {
+      "id": "01M8F92NN7QQQX0Q8RSWXW8ZZD",
+      "recipient": "ic",
+      "body": "Part 1 of 4078 has a criterion of its own: AC-40783178.2, test-backed. Over the local socket, the client says hello first, and then sends one request line and reads its response, one call at a time. It reports each failure by its kind: the host's refusal, a stream that closes, an answer for another id, a version that cannot talk, a method that the host's hello did not name, and a line over the limit. Make its acceptance test row, AT-40783178.2, with your test file, put the literal id in that file, and give the red's note in your END. The ssh endpoint goes with the parts for step 2. Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:52:51.111Z"
     }
   ],
   "handled": [
@@ -1419,6 +1426,11 @@
       "id": "01M8F8X4QRW9HN89JEC9SGH0V2",
       "sender": "ic",
       "handled_at": "2026-11-27T19:51:17.635Z"
+    },
+    {
+      "id": "01M8F912TBJP404R014F5XHBB5",
+      "sender": "ic",
+      "handled_at": "2026-11-27T19:52:51.163Z"
     }
   ]
 }

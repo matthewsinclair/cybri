@@ -1,0 +1,17 @@
+{
+  "id": "01M8F92NN7QQQX0Q8RSWXW8ZZC",
+  "ts": "2026-11-27T19:52:51.111Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Part 1 of 4078 has a criterion of its own: AC-40783178.2, test-backed. Over the local socket, the client says hello first, and then sends one request line and reads its response, one call at a time. It reports each failure by its kind: the host's refusal, a stream that closes, an answer for another id, a version that cannot talk, a method that the host's hello did not name, and a line over the limit. Make its acceptance test row, AT-40783178.2, with your test file, put the literal id in that file, and give the red's note in your END. The ssh endpoint goes with the parts for step 2. Also sent live.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

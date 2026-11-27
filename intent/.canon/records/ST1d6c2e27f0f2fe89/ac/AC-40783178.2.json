@@ -1,0 +1,8 @@
+{
+  "id": "AC-40783178.2",
+  "text": "Over the local socket, the client says hello first, and then sends one request line and reads its response, one call at a time. It reports each failure by its kind: the host's refusal, a stream that closes, an answer for another id, a version that cannot talk, a method that the host's hello did not name, and a line over the limit.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
