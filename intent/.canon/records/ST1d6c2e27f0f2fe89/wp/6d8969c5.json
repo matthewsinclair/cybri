@@ -4,7 +4,7 @@
   "title": "host::workspace: a workspace at a revision, as a git repository of its own",
   "scope": "S",
   "status": "wip",
-  "objective": "",
+  "objective": "A job's commands run in a workspace, and they cannot change the host's repository through it. `host::workspace` makes a workspace at a revision as a git repository of its own. It is a local clone with no remote, and its HEAD is detached at the revision. `check` tells the host at a submit that a repository is unknown or that a revision is missing. `remove` takes away a workspace or an empty directory, and it refuses any other path. dc builds the module behind cc's signature and its eight rules, so that d0b9 stays at its size.",
   "body": "",
   "preamble": ""
 }

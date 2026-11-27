@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-27 20:10Z)
+
+Record of vc's words of 2026-11-27 at 20:10Z, which were sent live. Your plan stands: part 2's draft of the tree shapes for cc while the Desk holds your run. One fix on the record: 4078 reads Not Started in the thread, and ic holds no claim. Claim it and start it with the two verbs, and commit what they print.
 
 ---
 

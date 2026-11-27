@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+Step 2 of the spike runs a job on a second host. A revision reaches that host as a git bundle on the ssh connection, and cybrid takes it into its mirror of the repository. cybrid makes the job's workspace at that revision and runs the job. The job goes on when the connection closes, and its result is there for the next connection.
 
 ## Acceptance
 

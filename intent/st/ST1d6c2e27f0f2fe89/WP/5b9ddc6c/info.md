@@ -9,7 +9,7 @@ status: WIP
 
 ## Objective
 
-_(not yet written)_
+Step 1 of the spike shows that cybrid gives today's answer on one host. cybrid runs each call of the howto run and of its rerun at its revision, in a workspace, and under a bound. Through the TAP lens, the counts and the verdict equal today's summaries: red for the run and green for the rerun. The unit banks in parts. The first part is the list of the 39 calls, with the test that checks each row against its fixture.
 
 ## Acceptance
 

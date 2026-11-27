@@ -1,0 +1,17 @@
+{
+  "id": "01M8F9YFSBMMV4HHP3GETYCAPS",
+  "ts": "2026-11-27T20:08:02.603Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The names file for push-scanned is made, outside the tree, and vc sent you its place by live message. It has one fixed string in each line, with no comment line and no blank line, and each line has no hit in the tree at 547df43. One request for the command: a second line class that matches a whole word in exact case. The client's short form needs it, because a fixed string in any case matches it inside common words. When the command is built, tell vc the syntax of that line and of an allow line, and vc adds both. Nothing is needed before you reach that unit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

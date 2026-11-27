@@ -4,7 +4,7 @@
   "title": "Step 2, host side: a worktree from a bundle on a second host",
   "scope": "S",
   "status": "not-started",
-  "objective": "",
+  "objective": "Step 2 of the spike runs a job on a second host. A revision reaches that host as a git bundle on the ssh connection, and cybrid takes it into its mirror of the repository. cybrid makes the job's workspace at that revision and runs the job. The job goes on when the connection closes, and its result is there for the next connection.",
   "body": "",
   "preamble": ""
 }

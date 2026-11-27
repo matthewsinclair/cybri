@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+A person or an agent reaches a local cybrid from the command line. `cybri` is a thin binary: it reads a verb and its arguments, calls the client in cybrisvcs, and prints the answer. It has each verb of the facade: facts, submit, wait, status, result, logs, and cancel. Step 1's proof drives cybrid through it.
 
 ## Acceptance
 

@@ -1,6 +1,12 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-27 20:08Z)
+
+The names file for push-scanned is made, outside the tree, and vc sent you its place by live message. It has one fixed string in each line, with no comment line and no blank line, and each line has no hit in the tree at 547df43. One request for the command: a second line class that matches a whole word in exact case. The client's short form needs it, because a fixed string in any case matches it inside common words. When the command is built, tell vc the syntax of that line and of an allow line, and vc adds both. Nothing is needed before you reach that unit.
+
+## (2026-11-27 20:10Z) FYI only -- no response needed.
+
+Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.
 
 ---
 

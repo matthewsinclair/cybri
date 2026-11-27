@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-11-27 20:10Z) FYI only -- no response needed.
+
+Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.
 
 ---
 

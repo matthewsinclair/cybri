@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+Step 3 of the spike measures what cybrid saves an agent. `cybri` serves the facade's verbs as MCP tools, and one Claude runs steps 1 and 2 through them with no script. The Team then counts the cost of one green job and of one red job by the baseline's rule. hv rules go or stop on the result, and the pass line is hv's.
 
 ## Acceptance
 

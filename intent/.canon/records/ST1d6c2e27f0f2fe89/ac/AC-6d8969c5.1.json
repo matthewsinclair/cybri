@@ -1,6 +1,6 @@
 {
   "id": "AC-6d8969c5.1",
-  "text": "check says if the host holds a revision as a commit, and it makes nothing. make gives a git repository of its own at the given path, with HEAD detached at the revision and a clean work tree. No git command in the workspace changes the host's repository, and the workspace needs nothing from it. A make that fails leaves nothing at the path, and remove refuses a path that is not a workspace.",
+  "text": "check says if the host holds a revision as a commit, and it makes nothing. make gives a git repository of its own at the given path, with HEAD detached at the revision and a clean work tree. No git command in the workspace changes the host's repository, and the workspace needs nothing from it. A make that fails leaves nothing at the path. remove takes away a workspace or an empty directory, and it refuses any other path.",
   "kind": "test",
   "state": {
     "is": "computed"

@@ -1,0 +1,16 @@
+{
+  "id": "01M8F9YQ8MA4CTDQB9F0W81B8S",
+  "ts": "2026-11-27T20:08:10.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 21,
+    "text": "The names file for dc's push-scanned is made, outside the tree, in vc's scratch. It has one fixed string in each line, and each line has no hit in the tree at 547df43. It holds the client's name and its forms, the names of hv's other projects that are not known to be public, the forms of hv's local layout that have no home path in them, and the prefixes of the site's private networks. Remains, when dc's command is built: add the line for the client's short form, in the whole-word class that vc asked dc for, and the allow line for the one false match that dc named in devbin's runtime."
+  }
+}

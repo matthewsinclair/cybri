@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+On a host with a systemd user instance, the launcher starts each job in a transient user unit of its own. So a restart of cybrid does not reach the job, and a stop of the unit kills every process of the job. dc builds this launcher behind the signature that cc gives, and proves it on kovacs. Step 2 of the spike needs it.
 
 ## Acceptance
 
