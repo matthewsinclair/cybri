@@ -1,0 +1,8 @@
+{
+  "id": "AC-5b9ddc6c.1",
+  "text": "On one host, cybrid runs a verb at a revision in a workspace under a bound. The result through the TAP lens has the same counts and the same verdict as today's summaries of the howto run (red) and of its rerun (green).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

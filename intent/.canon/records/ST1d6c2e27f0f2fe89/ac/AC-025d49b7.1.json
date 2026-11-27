@@ -1,0 +1,8 @@
+{
+  "id": "AC-025d49b7.1",
+  "text": "On a second host, a job runs in a workspace made at a revision that came over the ssh connection, and the job survives a closed connection.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

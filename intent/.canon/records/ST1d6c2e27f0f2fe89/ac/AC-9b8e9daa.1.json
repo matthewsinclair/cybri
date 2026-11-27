@@ -1,0 +1,8 @@
+{
+  "id": "AC-9b8e9daa.1",
+  "text": "The setup has landed. On main, check all, devbin doctor, and intent doctor are green, and test all fails for one reason only: no test exists yet.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

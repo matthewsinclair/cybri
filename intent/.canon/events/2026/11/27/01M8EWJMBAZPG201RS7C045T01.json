@@ -1,0 +1,14 @@
+{
+  "id": "01M8EWJMBAZPG201RS7C045T01",
+  "ts": "2026-11-27T16:14:22.570Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0.3"
+  },
+  "payload": {
+    "evidence": "vc board decision 1 of 2026-11-27: the count by devbin's mediator from the transcripts of the two devbin sessions, with the rule and its five limits"
+  }
+}

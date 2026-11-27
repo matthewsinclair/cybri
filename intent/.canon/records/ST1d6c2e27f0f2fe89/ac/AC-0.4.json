@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.4",
+  "text": "hv has read the threat model before step 5.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

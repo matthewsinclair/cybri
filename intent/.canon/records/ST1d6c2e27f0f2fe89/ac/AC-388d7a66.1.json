@@ -1,0 +1,8 @@
+{
+  "id": "AC-388d7a66.1",
+  "text": "cc has signed what the protocol means, and ic has signed its shape and transport. The protocol carries its version from the first message.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

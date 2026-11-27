@@ -1,0 +1,14 @@
+{
+  "id": "01M8EWX8TS9GRZM847PXFJCDKC",
+  "ts": "2026-11-27T16:20:11.225Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-9b8e9daa.1"
+  },
+  "payload": {
+    "text": "The setup has landed. On main, check all, devbin doctor, and intent doctor are green, and test all fails for one reason only: no test exists yet."
+  }
+}

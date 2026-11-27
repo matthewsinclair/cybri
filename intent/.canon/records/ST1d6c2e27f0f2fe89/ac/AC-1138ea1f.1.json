@@ -1,0 +1,8 @@
+{
+  "id": "AC-1138ea1f.1",
+  "text": "The threat model's first draft exists before the first key goes on a second host.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

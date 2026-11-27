@@ -1,0 +1,8 @@
+{
+  "id": "AC-55cd5c82.1",
+  "text": "Each task runs with no shell, in its own process group, under a bound. Its log and its exit status are on disk before the fold.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

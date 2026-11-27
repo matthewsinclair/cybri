@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.2",
+  "text": "Each of the six known failures is a test that passes: a runner that died with no exit status, a cache that can fill the disk, a run that died with its connection, a skipped test counted as a pass, a runner that ran one file of seven and looked green, and a decision made on a truncated result.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

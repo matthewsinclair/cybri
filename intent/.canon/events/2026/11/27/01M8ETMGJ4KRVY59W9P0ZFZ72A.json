@@ -1,0 +1,14 @@
+{
+  "id": "01M8ETMGJ4KRVY59W9P0ZFZ72A",
+  "ts": "2026-11-27T15:40:27.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "ST1d6c2e27f0f2fe89"
+  },
+  "payload": {
+    "title": "Build spike: one coding agent directs many runs through cybrid"
+  }
+}

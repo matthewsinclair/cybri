@@ -1,0 +1,8 @@
+{
+  "id": "AC-d0b96f83.1",
+  "text": "A restart of the daemon loses no job and no exit status.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

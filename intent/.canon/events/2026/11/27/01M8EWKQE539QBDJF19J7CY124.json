@@ -1,0 +1,14 @@
+{
+  "id": "01M8EWKQE539QBDJF19J7CY124",
+  "ts": "2026-11-27T16:14:58.501Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-9b8e9daa.1"
+  },
+  "payload": {
+    "text": "The setup has landed, and its proof run is green on main: check all, test all, devbin doctor, and intent doctor."
+  }
+}

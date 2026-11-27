@@ -1,0 +1,14 @@
+{
+  "id": "01M8ETMGM6QR6TJZ7WM20G05K6",
+  "ts": "2026-11-27T15:40:27.142Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "ST282e1fb1dbafb4de"
+  },
+  "payload": {
+    "title": "Logo, brand book and basic design system"
+  }
+}

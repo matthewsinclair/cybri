@@ -1,0 +1,9 @@
+{
+  "id": "AC-0.3",
+  "text": "Today's cost of one job is pinned before code lands, with its counting rule and its limits.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "vc board decision 1 of 2026-11-27: the count by devbin's mediator from the transcripts of the two devbin sessions, with the rule and its five limits"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8EWSNZT57EQJJ7HFYC9WSNG",
+  "ts": "2026-11-27T16:18:13.626Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-5b9ddc6c.1"
+  },
+  "payload": {
+    "text": "On one host, cybrid runs a verb at a revision in a workspace under a bound. The result through the TAP lens has the same counts and the same verdict as today's summaries of the howto run (red) and of its rerun (green)."
+  }
+}

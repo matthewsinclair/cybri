@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWERVZ87P6E50RBMTG0PSV",
+  "ts": "2026-11-27T16:12:16.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/a5eb5e67"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "cybri MCP server, and the step 3 measure"
+  }
+}

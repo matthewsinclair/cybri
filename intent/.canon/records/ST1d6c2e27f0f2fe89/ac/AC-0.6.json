@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.6",
+  "text": "Step 5: policy holds on a host. There is an identity for each key, verbs by effect class, one secret by name that is in no log, and one parked approval that only the human's key grants.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

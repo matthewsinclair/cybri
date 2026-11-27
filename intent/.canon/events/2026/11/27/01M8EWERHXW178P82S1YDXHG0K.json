@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWERHXW178P82S1YDXHG0K",
+  "ts": "2026-11-27T16:12:15.805Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/9b8e9daa"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Setup: languages, hooks and gates, cargo workspace, and licence gate"
+  }
+}
