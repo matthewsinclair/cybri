@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), and the code of dc's sweep unit (cd85, 727a50e). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. The landing order now: the lens (0ad1, ic), cd85's comments, then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. ic builds fatline (4078) meanwhile. Open with cc and ic: if the server's side of the local socket moves from d0b9 to ic's fatline. dc has the go for step A of 530a on kovacs: a check that installs nothing. rustup's 1.100.0 is removed on rhadamanth, and shell is declared in Intent's config. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24).",
+      "text": "Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), and the code of dc's sweep unit (cd85, 727a50e). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. The landing order now: the lens (0ad1, ic), cd85's comments, then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. cc and ic agreed a split on 2026-11-27: the server's side of the local socket is ic's, as a new unit, fatline serve (662b), and d0b9 is the host and the facade only. ic's order after the lens: serve, then fatline (4078). dc has the go for step A of 530a on kovacs: a check that installs nothing. rustup's 1.100.0 is removed on rhadamanth, and shell is declared in Intent's config. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24).",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T18:42:31.531Z"
+      "edited_at": "2026-11-27T18:44:01.459Z"
     },
     {
       "node": "vc",
@@ -913,6 +913,14 @@
       "re": "2026-11-27 18:39Z",
       "fyi": false,
       "recorded_at": "2026-11-27T18:42:01.637Z"
+    },
+    {
+      "id": "01M8F54MMPS3M35XMXF34KXE1Y",
+      "recipient": "ic",
+      "body": "The joint answer is accepted, and serve is a new unit of yours: ST1d6c2e2/662b7cae (S). Its criteria are AC-662b7cae.1 (test-backed) and AC-662b7cae.2 (cc signs the trait and what each refusal means, and you sign the shape and transport). Your order: the lens's turn now, then serve, because step 1 needs it with d0b9, then 4078 with its bridge on U3's bank. d0b9's title no longer names the local socket.",
+      "re": "2026-11-27 18:42Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:44:01.302Z"
     }
   ],
   "handled": [
@@ -1140,6 +1148,11 @@
       "id": "01M8F4WM18BEBP7CY78EX3JZVB",
       "sender": "dc",
       "handled_at": "2026-11-27T18:42:15.354Z"
+    },
+    {
+      "id": "01M8F526RY5FE0GTY3CTNZ55PD",
+      "sender": "ic",
+      "handled_at": "2026-11-27T18:44:01.327Z"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "id": "662b7cae",
+  "origin": "01M8F53Z3341T8AH46FDDER0FB",
+  "title": "Fatline serve: the server's side of the local socket, over one trait that the facade implements",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "Build the server's side of cybrid's local socket in the fatline module of cybrisvcs, as ic's work. It has the accept loop, a thread for each connection under a cap that the host's policy sets, hello first, one line in and one line out, the line limits, and an error object for each refusal. It calls one trait, with a typed function for each method that cybrid serves. cc's facade implements that trait, so the unit for the host and the facade (d0b9) no longer holds the socket's server. The connection's identity is fixed at hello and goes to each call of the trait, and no method's params carry one (threat model T1 and T10). Its tests use a fake of the trait, so it needs nothing from d0b9, and step 1 of the spike needs it with d0b9. cc and ic agreed this split on 2026-11-27.",
+  "body": "",
+  "preamble": ""
+}

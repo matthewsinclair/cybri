@@ -1,0 +1,8 @@
+{
+  "id": "AC-662b7cae.1",
+  "text": "serve takes hello first on each connection, and then one request line and one response line at a time. It refuses a call before hello, a line over the limit, and a connection over the cap, each with its error object. A typed refusal from the trait reaches the wire as the error object.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

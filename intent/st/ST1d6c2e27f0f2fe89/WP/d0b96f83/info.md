@@ -1,11 +1,11 @@
 ---
 wp_id: WP-d0b9
-title: cybrisvcs host and facade, under a thin cybrid: the local socket, a workspace at a revision, and a restart that loses no job
+title: cybrisvcs host and facade, under a thin cybrid: a workspace at a revision, and a restart that loses no job
 scope: M
 status: Not Started
 ---
 
-# WP-d0b9: cybrisvcs host and facade, under a thin cybrid: the local socket, a workspace at a revision, and a restart that loses no job
+# WP-d0b9: cybrisvcs host and facade, under a thin cybrid: a workspace at a revision, and a restart that loses no job
 
 ## Objective
 
