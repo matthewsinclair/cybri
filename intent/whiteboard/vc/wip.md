@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 16:19Z
+heartbeat_at: 2026-11-27 16:26Z
 status: active
 focus: "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut."
 claims: []
@@ -18,12 +18,13 @@ claims: []
 
 ## TODO
 
-- Commit vc's own paths after dc reports that the hooks are in, so that the commit passes the gate: the two threads, hv's board, vc's board, and vc's messages. Push nothing without hv's word. (edited)
 - Before step 2 of the spike: ask hv who writes Molt's install of cybrid for the second host.
 - Before step 2 of the spike: put ic's key question to hv. One new ssh key for each agent identity, with a forced command and restrict, on each spike host, installed by dc.
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
-- cargo-deny on the other hosts. It is on rhadamanth. gyges gets it at its next resleeve after hv pushes the Molt change, or from its sleeve agent. kovacs: its sleeve agent has hv's request, relayed by vc, and replies when the tool works there. (edited)
+- cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
+- Push of Cybri's main waits for hv's word. vc's commits cb63a98 and dcd5934 are local.
+- Remove vc's line that sent U1 outside the tree from every later brief: a unit starts in a worktree of the project, on its own branch, or it does not start.
 
 ## Holds
 

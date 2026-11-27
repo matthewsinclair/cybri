@@ -103,6 +103,14 @@
       "text": "Pass line for step 3 of the spike. It stays open, and hv rules on it when the measure is in. hv: \"I don't know what the level should be. I would keep this open-ended and then I'll make a decision about it once we get into it.\" Source: hv on 2026-11-27, in vc's window. The words in quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T16:12:15.706Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 12,
+      "text": "Where work is built. Every unit is built in the project's repository, and no seat drafts a unit as loose files in its scratch. A builder's worktree on its own branch is in order. hv: \"Let's build it all here in the actual project\" and, of builders' worktrees, \"If that's what this is, then that's ok.\" Raw evidence logs stay outside the tree: that part is vc's reading, because the repository is public and the logs carry local paths. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:27:54.733Z"
     }
   ],
   "sent": [],

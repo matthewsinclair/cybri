@@ -1,0 +1,16 @@
+{
+  "id": "01M8EX01BVHJP8FF9NABJXRP87",
+  "ts": "2026-11-27T16:21:41.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs."
+  }
+}

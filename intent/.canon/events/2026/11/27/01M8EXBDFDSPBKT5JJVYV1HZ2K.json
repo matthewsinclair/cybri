@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXBDFDSPBKT5JJVYV1HZ2K",
+  "ts": "2026-11-27T16:27:54.733Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Where work is built. Every unit is built in the project's repository, and no seat drafts a unit as loose files in its scratch. A builder's worktree on its own branch is in order. hv: \"Let's build it all here in the actual project\" and, of builders' worktrees, \"If that's what this is, then that's ok.\" Raw evidence logs stay outside the tree: that part is vc's reading, because the repository is public and the logs carry local paths. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's."
+  }
+}

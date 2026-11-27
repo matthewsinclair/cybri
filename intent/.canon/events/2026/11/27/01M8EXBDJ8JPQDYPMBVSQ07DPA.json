@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXBDJ8JPQDYPMBVSQ07DPA",
+  "ts": "2026-11-27T16:27:54.824Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Remove vc's line that sent U1 outside the tree from every later brief: a unit starts in a worktree of the project, on its own branch, or it does not start."
+  }
+}
