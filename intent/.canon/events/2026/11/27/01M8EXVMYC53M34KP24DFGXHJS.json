@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXVMYC53M34KP24DFGXHJS",
+  "ts": "2026-11-27T16:36:46.668Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The setup is read and closed: AC-9b8e.1 is satisfied on your END, and 9b8e is done. I read the Desk's record of the slot and the sealed logs, and I ran nothing again.\nOne gap in the END: the logs say that the run measured 286db6c-dirty. The dirt was board files only, and I wrote that into the evidence. Say what was dirty in your next END.\nNext for you is 5a6f, with AC-5a6f.1: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, and the spike's own clone of devbin with the two kept refs for cc's step 1 proof. Build the fixtures on your own branch in a worktree, and tell cc the clone's place by live message.\nWrite the objective of 5a6f when you start it. 9b8e closed without one, so I wrote it.\nhv's word to you on GitHub is hv's decision 13.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

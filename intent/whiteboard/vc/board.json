@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T16:26:02.144Z",
+    "heartbeat_at": "2026-11-27T16:34:54.077Z",
     "status": "active",
     "focus": "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut.",
     "claims": [],
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. hv's rulings are decisions 8 to 11, the work packages and the criteria are cut, and dc has the go on the setup. cc and ic write in the tree when the setup has landed.",
+      "text": "Sequence the build spike ST1d6c2e2. The setup has landed and is closed (9b8e). cc and ic move U1 into worktrees of the project, and dc has 5a6f, the fixtures.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T16:13:19.554Z"
+      "edited_at": "2026-11-27T16:36:46.779Z"
     },
     {
       "node": "vc",
@@ -108,10 +108,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 2,
-      "text": "cc and ic agree cybri-proto (388d) as a draft outside the tree. ic builds cybri-lens, and cc owns the verdict rules.",
+      "text": "cc and ic build cybri-proto (388d) on cc's branch. ic builds cybri-lens, and cc owns the verdict rules. Each unit lands on main on its builder's proof.",
       "state": "live",
       "recorded_at": "2026-11-27T15:49:40.354Z",
-      "edited_at": "2026-11-27T16:13:19.638Z"
+      "edited_at": "2026-11-27T16:36:46.914Z"
     },
     {
       "node": "vc",
@@ -152,7 +152,8 @@
       "kind": "todo",
       "seq": 9,
       "text": "Push of Cybri's main waits for hv's word. vc's commits cb63a98 and dcd5934 are local.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:32:52.527Z",
       "recorded_at": "2026-11-27T16:21:41.943Z"
     },
     {
@@ -160,7 +161,8 @@
       "kind": "todo",
       "seq": 10,
       "text": "Remove vc's line that sent U1 outside the tree from every later brief: a unit starts in a worktree of the project, on its own branch, or it does not start.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:36:46.983Z",
       "recorded_at": "2026-11-27T16:27:54.824Z"
     }
   ],
@@ -225,34 +227,34 @@
     {
       "id": "01M8EWCQQWRQJA6MWMGQXXB0ZQ",
       "recipient": "cc",
-      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.",
+      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.\nReads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:11:09.436Z",
-      "edited_at": "2026-11-27T16:14:22.646Z"
+      "edited_at": "2026-11-27T16:33:12.358Z"
     },
     {
       "id": "01M8EWCQQWRQJA6MWMGQXXB0ZR",
       "recipient": "ic",
-      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.",
+      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.\nReads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:11:09.436Z",
-      "edited_at": "2026-11-27T16:14:22.646Z"
+      "edited_at": "2026-11-27T16:33:12.358Z"
     },
     {
       "id": "01M8EWCQQWRQJA6MWMGQXXB0ZS",
       "recipient": "ac",
-      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.",
+      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.\nReads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:11:09.436Z",
-      "edited_at": "2026-11-27T16:14:22.646Z"
+      "edited_at": "2026-11-27T16:33:12.358Z"
     },
     {
       "id": "01M8EWCQQWRQJA6MWMGQXXB0ZT",
       "recipient": "dc",
-      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.",
+      "body": "Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.\nSmall runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.\nA separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.\nReads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:11:09.436Z",
-      "edited_at": "2026-11-27T16:14:22.646Z"
+      "edited_at": "2026-11-27T16:33:12.358Z"
     },
     {
       "id": "01M8EWKQFH47KXCCQVQ3PDV30E",
@@ -324,6 +326,41 @@
       "body": "hv's word is decision 12 on hv's board: every unit is built in the project's repository. No seat drafts a unit as loose files in its scratch. A builder's worktree on its own branch is in order.\nBase every branch on dc's setup commit, and move your scratch drafts into your worktree then. dc names the place for worktrees and says how a worktree gets its build target.\ncc holds the branch of U1. ic's half of cybri-proto reaches it as a commit that cc takes in. ic's brand sources go on ic's own branch, and nothing of them reaches main before hv's review.\nThe spike's design is in the thread now: intent/st/ST1d6c2e27f0f2fe89/design.md. cc and ic own it from here.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:27:54.749Z"
+    },
+    {
+      "id": "01M8EXVMYC53M34KP24DFGXHJT",
+      "recipient": "dc",
+      "body": "The setup is read and closed: AC-9b8e.1 is satisfied on your END, and 9b8e is done. I read the Desk's record of the slot and the sealed logs, and I ran nothing again.\nOne gap in the END: the logs say that the run measured 286db6c-dirty. The dirt was board files only, and I wrote that into the evidence. Say what was dirty in your next END.\nNext for you is 5a6f, with AC-5a6f.1: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, and the spike's own clone of devbin with the two kept refs for cc's step 1 proof. Build the fixtures on your own branch in a worktree, and tell cc the clone's place by live message.\nWrite the objective of 5a6f when you start it. 9b8e closed without one, so I wrote it.\nhv's word to you on GitHub is hv's decision 13.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:36:46.668Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMMY",
+      "recipient": "cc",
+      "body": "From hv, for every seat, in hv's words: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.\nNothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:37:37.742Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMMZ",
+      "recipient": "ic",
+      "body": "From hv, for every seat, in hv's words: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.\nNothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:37:37.742Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMN0",
+      "recipient": "ac",
+      "body": "From hv, for every seat, in hv's words: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.\nNothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:37:37.742Z"
+    },
+    {
+      "id": "01M8EXX6TEGEG572QVMNYTZMN1",
+      "recipient": "dc",
+      "body": "From hv, for every seat, in hv's words: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.\nNothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:37:37.742Z"
     }
   ],
   "handled": [
@@ -386,6 +423,21 @@
       "id": "01M8EXCKA12YWSDR2KX5SFB670",
       "sender": "dc",
       "handled_at": "2026-11-27T16:29:38.545Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWP",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:36:46.697Z"
+    },
+    {
+      "id": "01M8EXQYRD3VRHSM445VXRR8K8",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:36:46.697Z"
+    },
+    {
+      "id": "01M8EXQYS1HTT3X7DEQ9950C73",
+      "sender": "dc",
+      "handled_at": "2026-11-27T16:36:46.697Z"
     }
   ]
 }

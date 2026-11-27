@@ -1,0 +1,16 @@
+{
+  "id": "01M8EXVN626Y0EKGYKFEQWWMRR",
+  "ts": "2026-11-27T16:36:46.914Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "cc and ic build cybri-proto (388d) on cc's branch. ic builds cybri-lens, and cc owns the verdict rules. Each unit lands on main on its builder's proof."
+  }
+}

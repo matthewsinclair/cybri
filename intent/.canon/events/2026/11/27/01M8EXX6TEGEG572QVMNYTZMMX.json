@@ -1,0 +1,20 @@
+{
+  "id": "01M8EXX6TEGEG572QVMNYTZMMX",
+  "ts": "2026-11-27T16:37:37.742Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "From hv, for every seat, in hv's words: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.\nNothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

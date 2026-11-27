@@ -108,9 +108,18 @@
       "node": "hv",
       "kind": "decision",
       "seq": 12,
-      "text": "Where work is built. Every unit is built in the project's repository, and no seat drafts a unit as loose files in its scratch. A builder's worktree on its own branch is in order. hv: \"Let's build it all here in the actual project\" and, of builders' worktrees, \"If that's what this is, then that's ok.\" Raw evidence logs stay outside the tree: that part is vc's reading, because the repository is public and the logs carry local paths. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's.",
+      "text": "Where work is built. hv first asked why work went into scratch: \"Let's build it all here in the actual project\". hv then said that builders' worktrees are in order: \"If that's what this is, then that's ok.\" hv then withdrew the concern: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv rules nothing against a seat's scratch directory. vc's own rule stands, as vc's: a unit is built in a worktree of the project, on its own branch, and raw evidence logs stay outside the tree. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:27:54.733Z"
+      "recorded_at": "2026-11-27T16:27:54.733Z",
+      "edited_at": "2026-11-27T16:37:37.838Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 13,
+      "text": "GitHub. Cybri needs no GitHub account of its own: its repository is matthewsinclair/cybri. hv: \"I don't need a github account for cybri. It's matthewsinclair/cybri\". dc's name check found the account name cybri held by a dormant user. Source: hv on 2026-11-27, directly to dc, relayed to vc by dc. Wording: vc's. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:36:19.413Z"
     }
   ],
   "sent": [],

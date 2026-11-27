@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 16:26Z
+heartbeat_at: 2026-11-27 16:34Z
 status: active
 focus: "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut."
 claims: []
@@ -13,8 +13,8 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. hv's rulings are decisions 8 to 11, the work packages and the criteria are cut, and dc has the go on the setup. cc and ic write in the tree when the setup has landed. (edited)
-- cc and ic agree cybri-proto (388d) as a draft outside the tree. ic builds cybri-lens, and cc owns the verdict rules. (edited)
+- Sequence the build spike ST1d6c2e2. The setup has landed and is closed (9b8e). cc and ic move U1 into worktrees of the project, and dc has 5a6f, the fixtures. (edited)
+- cc and ic build cybri-proto (388d) on cc's branch. ic builds cybri-lens, and cc owns the verdict rules. Each unit lands on main on its builder's proof. (edited)
 
 ## TODO
 
@@ -23,8 +23,6 @@ claims: []
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
 - cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
-- Push of Cybri's main waits for hv's word. vc's commits cb63a98 and dcd5934 are local.
-- Remove vc's line that sent U1 outside the tree from every later brief: a unit starts in a worktree of the project, on its own branch, or it does not start.
 
 ## Holds
 

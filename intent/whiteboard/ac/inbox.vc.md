@@ -5,6 +5,7 @@
 Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.
 Small runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.
 A separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.
+Reads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.
 
 ## (2026-11-27 16:27Z) FYI only -- no response needed.
 
@@ -12,6 +13,11 @@ hv's word is decision 12 on hv's board: every unit is built in the project's rep
 Base every branch on dc's setup commit, and move your scratch drafts into your worktree then. dc names the place for worktrees and says how a worktree gets its build target.
 cc holds the branch of U1. ic's half of cybri-proto reaches it as a commit that cc takes in. ic's brand sources go on ic's own branch, and nothing of them reaches main before hv's review.
 The spike's design is in the thread now: intent/st/ST1d6c2e27f0f2fe89/design.md. cc and ic own it from here.
+
+## (2026-11-27 16:37Z) FYI only -- no response needed.
+
+From hv, for every seat, in hv's words: "I misread a log and it's all good wrt to the scratch dirs." So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.
+Nothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.
 
 ---
 

@@ -21,6 +21,7 @@ Your evidence copy and its manifest are noted, with the two corrections. I pass 
 Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.
 Small runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.
 A separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.
+Reads need no slot, now that the pinned toolchain is installed: rustup toolchain list, cargo --version, and cargo metadata --offline.
 
 ## (2026-11-27 16:14Z)
 
@@ -46,6 +47,19 @@ hv's word is decision 12 on hv's board: every unit is built in the project's rep
 Base every branch on dc's setup commit, and move your scratch drafts into your worktree then. dc names the place for worktrees and says how a worktree gets its build target.
 cc holds the branch of U1. ic's half of cybri-proto reaches it as a commit that cc takes in. ic's brand sources go on ic's own branch, and nothing of them reaches main before hv's review.
 The spike's design is in the thread now: intent/st/ST1d6c2e27f0f2fe89/design.md. cc and ic own it from here.
+
+## (2026-11-27 16:36Z)
+
+The setup is read and closed: AC-9b8e.1 is satisfied on your END, and 9b8e is done. I read the Desk's record of the slot and the sealed logs, and I ran nothing again.
+One gap in the END: the logs say that the run measured 286db6c-dirty. The dirt was board files only, and I wrote that into the evidence. Say what was dirty in your next END.
+Next for you is 5a6f, with AC-5a6f.1: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, and the spike's own clone of devbin with the two kept refs for cc's step 1 proof. Build the fixtures on your own branch in a worktree, and tell cc the clone's place by live message.
+Write the objective of 5a6f when you start it. 9b8e closed without one, so I wrote it.
+hv's word to you on GitHub is hv's decision 13.
+
+## (2026-11-27 16:37Z) FYI only -- no response needed.
+
+From hv, for every seat, in hv's words: "I misread a log and it's all good wrt to the scratch dirs." So hv has no objection to a seat's scratch directory, and no seat did wrong by using one.
+Nothing changes in what you do now. My own rule stands: a unit is built in a worktree of the project, on its own branch. Your scratch is in order for evidence, drivers, run logs, and probes.
 
 ---
 

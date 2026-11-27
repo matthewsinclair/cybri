@@ -1,0 +1,16 @@
+{
+  "id": "01M8EXX6XEYMYCHWEYZ306739H",
+  "ts": "2026-11-27T16:37:37.838Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 12,
+    "text": "Where work is built. hv first asked why work went into scratch: \"Let's build it all here in the actual project\". hv then said that builders' worktrees are in order: \"If that's what this is, then that's ok.\" hv then withdrew the concern: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv rules nothing against a seat's scratch directory. vc's own rule stands, as vc's: a unit is built in a worktree of the project, on its own branch, and raw evidence logs stay outside the tree. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's."
+  }
+}

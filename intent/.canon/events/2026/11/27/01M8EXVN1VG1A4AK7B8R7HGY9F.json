@@ -1,0 +1,16 @@
+{
+  "id": "01M8EXVN1VG1A4AK7B8R7HGY9F",
+  "ts": "2026-11-27T16:36:46.779Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. The setup has landed and is closed (9b8e). cc and ic move U1 into worktrees of the project, and dc has 5a6f, the fixtures."
+  }
+}

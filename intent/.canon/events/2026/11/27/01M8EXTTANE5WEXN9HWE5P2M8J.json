@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXTTANE5WEXN9HWE5P2M8J",
+  "ts": "2026-11-27T16:36:19.413Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "GitHub. Cybri needs no GitHub account of its own: its repository is matthewsinclair/cybri. hv: \"I don't need a github account for cybri. It's matthewsinclair/cybri\". dc's name check found the account name cybri held by a dormant user. Source: hv on 2026-11-27, directly to dc, relayed to vc by dc. Wording: vc's. The words in quotes are hv's."
+  }
+}
