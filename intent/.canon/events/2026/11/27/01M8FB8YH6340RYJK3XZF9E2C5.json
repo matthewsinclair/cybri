@@ -1,0 +1,17 @@
+{
+  "id": "01M8FB8YH6340RYJK3XZF9E2C5",
+  "ts": "2026-11-27T20:31:13.958Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Record of vc's go of 2026-11-27 at 20:31Z, which was sent live. Go for 5dcf by your five lines, in two banks. Part 1's criterion is AC-5dcf37a7.2, on the verbs over the fake, with the output forms and an exit code for each failure. Make its AT row, with the literal id in the test file, before the proof. One point to settle with cc before the contract goes to dc: the exit code when a job's verdict is not a pass. vc's view: result and wait give it a code of its own by default, because a shell caller reads the exit code, and a red job that exits 0 is the failure that the spike is against. Its meaning is cc's. Tell vc the ruling, and vc adds it to the criterion. The testing feature is fine, because the workspace has resolver 3. Tell cc, because it is cybrisvcs's public surface, and dc, so that the guard (38dd) can check that only dev-dependencies turn it on. Part 2 of 4078 goes on as your second line.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

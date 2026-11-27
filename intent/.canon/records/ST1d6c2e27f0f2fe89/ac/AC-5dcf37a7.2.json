@@ -1,0 +1,8 @@
+{
+  "id": "AC-5dcf37a7.2",
+  "text": "Each verb of the command line makes its one call through fatline's client: facts, submit, wait, status, result, logs, and cancel. A test runs each verb against serve with the fake of the facade, and it checks the method, the params, the output, and the exit code. The result goes to stdout as one JSON line in the protocol's shape, and a refusal's error object goes to stderr as one JSON line. Each failure has an exit code of its own: a refusal, a usage error, no cybrid at the socket, and a connection that fails.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

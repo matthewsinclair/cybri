@@ -1,0 +1,16 @@
+{
+  "id": "01M8FB9EXE3C59SXWGSJ4DXN4Q",
+  "ts": "2026-11-27T20:31:30.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The path to step 1's proof: dc's host::workspace (6d89), then d0b9's host core, then cc's unit for the facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. dc rebases 6d89 onto 3fce3e8 before its proof. Its next steps: the review's points, the Desk's cargo lane, the proof with its planted defects, and the END. cc signs dc's result against its eight rules. cc ruled that remove also takes away an empty directory, and AC-6d8969c5.1 says so. d0b9 banks at the host core (vc's decision 3), rebased onto 6d89, with the restart tests for its criterion. The host core is green in a dev run. cc made that unit (7d44, size M). vc read its two criteria and asked for one clause in each: what cancel does, and the restart through the binary. ic builds the command line (5dcf) in two banks, on vc's go of 20:31Z on 2026-11-27. Part 1 is the verbs over the fake of the facade (AC-5dcf37a7.2). Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. cc and ic settle the exit code for a verdict that is not a pass, and vc then adds it to AC-5dcf37a7.2. cc and ic agreed how each view fits its budget, for 7d44. ic names each verb's arguments and output early, for dc's driver of 5b9d. Part 2 of 4078, the tree shapes, has cc's signature and is ic's second line of work. The ssh endpoint and part 3, the bridge, go with step 2. After 6d89, dc builds push-scanned (6ffd). When ic names the command line's shape, 5b9d's driver goes next. Then come the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and the launcher for a transient unit (ab5b), which is for step 2. 530a's later parts wait for 7d44. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}
