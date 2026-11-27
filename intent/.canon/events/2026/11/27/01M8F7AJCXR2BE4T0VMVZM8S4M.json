@@ -1,0 +1,15 @@
+{
+  "id": "01M8F7AJCXR2BE4T0VMVZM8S4M",
+  "ts": "2026-11-27T19:22:12.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "A guard in testkit for the module rules of design section 20 (vc's order 4), after push-scanned. Releases when vc briefs it."
+  }
+}

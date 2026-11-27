@@ -1,0 +1,15 @@
+{
+  "id": "01M8F7AJC6M5W5WE0DCHA4GB4F",
+  "ts": "2026-11-27T19:22:12.742Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "host::workspace (vc's order 2, on the critical path): a new small unit of the daemon's host, a workspace at a revision. Releases when cc sends its signature and rules; cc signs the result. If cc says no to the split, dc skips it."
+  }
+}

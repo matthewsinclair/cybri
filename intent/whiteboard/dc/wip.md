@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 19:21Z
+heartbeat_at: 2026-11-27 19:32Z
 status: active
 focus: "Doing 6: 5b9d's first bank, TASKS.tsv beside the fixtures with its README line, its sum, and one test in the lens's test module. Prepare it now in a worktree from main's tip; measure and bank it on main's tip after U3 lands, on vc's word. Hold 8: the scan command, on vc's go on the plan. ic may disagree with the test. 530a waits for d0b9 and the key (todo 4). dc holds no slot, and claims 530a and 5b9d."
 claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c]
@@ -19,11 +19,13 @@ claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c]
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
+- push-scanned (vc's order 3), on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. The suite is the tree's first, so it also releases hold 7. vc makes the names file, outside the tree.
+- host::workspace (vc's order 2), after TASKS.tsv's bank: cc's signature and eight rules are in cc's message of 19:24Z in dc's inbox. cc said yes to dc's four points (attributes file and empty template for rule 6, a plain path with no --local for rule 3, make creates at itself and a missing parent is an Io error for rules 1 and 7, and no ref in the workspace for rule 2), and signs against them. dc sent vc the plan, for its go and a WP with one AC. cc signs the result, vc lands it, and cc rebases d0b9 onto it. (edited)
 
 ## Holds
 
 - Declare shell in devbin's config (todo 2's second half). Releases when the first bats suite lands in the tree: devbin's shell arms only test shell, and test shell fails with no bats suite. Intent's config declares shell from dc's commit that has this hold. (edited)
-- The scan command for vc's push, bin/devbin push-scanned (hv's decision 27), as dc's five-line plan to vc says. Releases when vc gives its go on that plan.
+- A guard in testkit for the module rules of design section 20 (vc's order 4), after push-scanned. Releases when vc briefs it.
 
 ## Watch-outs
 

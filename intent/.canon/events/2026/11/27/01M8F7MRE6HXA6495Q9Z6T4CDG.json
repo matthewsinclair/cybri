@@ -1,0 +1,15 @@
+{
+  "id": "01M8F7MRE6HXA6495Q9Z6T4CDG",
+  "ts": "2026-11-27T19:27:46.630Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "host::workspace (vc's order 2), after TASKS.tsv's bank: cc's signature and eight rules are in cc's message of 19:24Z in dc's inbox. cc said yes to dc's four points (attributes file and empty template for rule 6, a plain path with no --local for rule 3, make creates at itself and a missing parent is an Io error for rules 1 and 7, and no ref in the workspace for rule 2), and signs against them. dc sent vc the plan, for its go and a WP with one AC. cc signs the result, vc lands it, and cc rebases d0b9 onto it."
+  }
+}
