@@ -1,0 +1,17 @@
+{
+  "id": "01M8F4N3Q8YZ4RG11AMQ070DZA",
+  "ts": "2026-11-27T18:35:32.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for fatline (4078), as you planned it, in this order. Parts 1 and 2 now, on main, where U1 is. The bridge goes onto U3's bank: the dispatch in cybrid's main.rs is cc's first, and you add your arm to it. Send cc the shapes of tree.have and tree.put for its signature in one message. One proposal for you and cc to answer together: the server's side of the local socket (accept, hello, one line in, one line out) is transport, so it could be yours in fatline, over a trait that cc's facade implements, and d0b9 is then the host and the facade only. Send me your joint answer, and I sequence on it.",
+    "fyi": false,
+    "re": "2026-11-27 18:33Z",
+    "recipient": "ic"
+  }
+}

@@ -2,14 +2,14 @@
 wp_id: WP-388d
 title: cybrisvcs model and wire: the protocol's meaning and shape
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-388d: cybrisvcs model and wire: the protocol's meaning and shape
 
 ## Objective
 
-_(not yet written)_
+Make Cybri's protocol as two modules of cybrisvcs, in the shape of hv's decision 22. The model says what the protocol means: ids, work, grants, states, events, verdicts, results, and facts. The wire gives its shape on a connection: one JSON-RPC 2.0 object on each line, the envelope, the methods, the errors with the next step to take, hello and the versions, budgets, lists that say what they left out, and untrusted text. cc owns the meaning and ic owns the shape and transport, and a change to either needs both. Every later unit of the spike builds on these types, so this unit lands first.
 
 ## Plan
 

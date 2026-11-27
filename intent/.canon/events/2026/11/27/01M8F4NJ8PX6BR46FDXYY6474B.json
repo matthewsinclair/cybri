@@ -1,0 +1,16 @@
+{
+  "id": "01M8F4NJ8PX6BR46FDXYY6474B",
+  "ts": "2026-11-27T18:35:47.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a, ba12526), and U1, cybrisvcs's model and wire (388d, on main as 952d74c). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). The landing order now: dc's sweep unit (cd85), then the lens (0ad1, ic, ready at 70caf7d), then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. ic builds fatline (4078) meanwhile: its client's endpoint and the tree shapes on main, and the bridge on U3's bank. Open with cc and ic: if the server's side of the local socket moves from d0b9 to ic's fatline. dc's order after cd85: the removal of rustup's 1.100.0, then the bring-up of kovacs (530a). Shell is declared in Intent's config (55c66fa). A second thread, Agentic Build Swarm, is in elaboration by a subagent of vc for hv's review (hv's decision 24), and no work starts on it."
+  }
+}
