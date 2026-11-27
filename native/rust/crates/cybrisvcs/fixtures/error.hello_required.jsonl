@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":2,"error":{"code":-32001,"message":"facts came before hello","data":{"kind":"hello_required","next":"call hello first, then call again"}}}

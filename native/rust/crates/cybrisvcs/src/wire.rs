@@ -1,0 +1,30 @@
+//! The wire: the shape of the protocol on a connection.
+//!
+//! Every message is one JSON-RPC 2.0 object on one line of UTF-8: see
+//! [`mod@line`] and [`envelope`]. The first call on a connection is `hello`,
+//! which carries each side's [`version`]. Every error names its kind and the
+//! step to take next: see [`error`]. A list that a budget cuts says what it
+//! left out: see [`Shown`]. Text from a run is [`Untrusted`]. While the major
+//! version is 0, every shape refuses fields it does not know.
+
+pub mod budget;
+pub(crate) mod decimal;
+pub mod envelope;
+pub mod error;
+pub mod hello;
+pub mod line;
+pub mod method;
+pub mod rfc3339;
+pub mod shown;
+pub mod socket;
+pub mod untrusted;
+pub mod version;
+pub(crate) mod wire_names;
+
+pub use budget::Budget;
+pub use envelope::{Message, Notification, Request, Response};
+pub use error::{ErrorKind, ErrorObject};
+pub use method::{Method, Reach};
+pub use shown::Shown;
+pub use untrusted::Untrusted;
+pub use version::ProtoVersion;

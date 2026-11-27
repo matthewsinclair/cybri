@@ -1,0 +1,141 @@
+//! States: where a job and a task stand, and how a task ended.
+
+use serde::{Deserialize, Serialize};
+
+use crate::wire::Untrusted;
+
+/// Where a job stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum JobState {
+  /// The host has accepted the job. It waits for its lane.
+  Queued,
+  /// The host has admitted the job, and makes its workspace.
+  Preparing,
+  /// At least one task runs.
+  Running,
+  /// No task runs, and at least one task waits for the human's approval.
+  Waiting,
+  /// Every task has ended. The job has a verdict, and its state never
+  /// changes again.
+  Ended,
+}
+
+/// Where a task stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TaskState {
+  /// It has not started.
+  Planned,
+  /// Its process runs.
+  Running,
+  /// It waits for the human's approval.
+  Waiting,
+  /// It has ended. Its end never changes.
+  Ended,
+}
+
+/// How a task ended.
+///
+/// This is a fact that the host records, never a judgement. The fold makes
+/// the verdict from it: see [`crate::model::verdict`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TaskEnd {
+  /// The process exited by itself, with this code.
+  Exited {
+    /// The exit code.
+    code: i32,
+  },
+  /// A signal that the host did not send stopped the process.
+  Signalled {
+    /// The signal's number.
+    signal: i32,
+  },
+  /// The host stopped the task at its bound, or at its job's bound.
+  Bound,
+  /// The host stopped the task because a client cancelled the job.
+  Cancelled,
+  /// The process is gone, and no exit status was recorded: eg its cymgr
+  /// stopped, or the host restarted. The host never shows such a task as
+  /// running.
+  Lost,
+  /// The task did not start.
+  NotRun {
+    /// Why it did not start.
+    why: NotRun,
+  },
+  /// The task waited for an approval, and the human refused it.
+  Refused,
+  /// The host could not run the task, or could not keep its log whole.
+  HostFault {
+    /// What the host could not do.
+    fault: HostFault,
+    /// The host's words about the fault. They can hold text from a tool,
+    /// eg git, so they are not trusted.
+    detail: Untrusted,
+  },
+}
+
+/// Why a task did not start.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NotRun {
+  /// An earlier step did not pass, and it said to stop.
+  EarlierStep {
+    /// The index of that step.
+    step: u32,
+  },
+  /// A client cancelled the job before the task started.
+  JobCancelled,
+  /// The job reached its bound before the task started.
+  JobBound,
+}
+
+/// What the host could not do.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum HostFault {
+  /// It could not make the workspace.
+  Workspace,
+  /// It could not start the process.
+  Spawn,
+  /// The disk had less free space than the host's policy needs.
+  Disk,
+  /// It could not write the task's log whole. The host stops the task when
+  /// this happens. So the log of each task that ends in another way is
+  /// whole.
+  Log,
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn each_kind_of_end_comes_back_whole_from_the_wire() {
+    let ends = [
+      TaskEnd::Exited { code: 1 },
+      TaskEnd::Signalled { signal: 9 },
+      TaskEnd::Bound,
+      TaskEnd::Cancelled,
+      TaskEnd::Lost,
+      TaskEnd::NotRun {
+        why: NotRun::EarlierStep { step: 2 },
+      },
+      TaskEnd::Refused,
+      TaskEnd::HostFault {
+        fault: HostFault::Disk,
+        detail: Untrusted::from_text("no space left on device"),
+      },
+    ];
+    for end in ends {
+      let json = serde_json::to_string(&end).unwrap();
+      assert_eq!(
+        serde_json::from_str::<TaskEnd>(&json).unwrap(),
+        end,
+        "{json}"
+      );
+    }
+  }
+}

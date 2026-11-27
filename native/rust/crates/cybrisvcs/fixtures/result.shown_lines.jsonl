@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":9,"result":{"lines":{"shown":2,"total":41,"items":[{"untrusted":"not ok 3 - parses a plan"},{"untrusted":"not ok 9 - counts skips"}]}}}

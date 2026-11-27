@@ -1,0 +1,273 @@
+//! A list cut to fit, which says what it left out: "shown 3 of 41".
+
+use serde::ser::SerializeStruct;
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+use crate::wire::budget::Budget;
+use crate::wire::line::EncodeError;
+
+/// The first part of a list, and the length of the whole list. A result is
+/// never cut without saying so: `shown` items are here, of `total`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Shown<T> {
+  items: Vec<T>,
+  total: u64,
+}
+
+/// Why a `Shown` was refused.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum ShownError {
+  /// More items than the whole list has.
+  #[error("{shown} items cannot be shown of a total of {total}")]
+  MoreThanTotal {
+    /// The items given.
+    shown: u64,
+    /// The length of the whole list.
+    total: u64,
+  },
+  /// The count on the wire does not match the items it carries.
+  #[error("the wire says {said} are shown, and it carries {carried}")]
+  CountMismatch {
+    /// The count on the wire.
+    said: u64,
+    /// The items on the wire.
+    carried: u64,
+  },
+}
+
+impl<T> Shown<T> {
+  /// The whole list.
+  pub fn all(items: Vec<T>) -> Self {
+    let total = items.len() as u64;
+    Shown { items, total }
+  }
+
+  /// The first `items` of a list of `total`.
+  pub fn cut(items: Vec<T>, total: u64) -> Result<Self, ShownError> {
+    let shown = items.len() as u64;
+    if shown > total {
+      return Err(ShownError::MoreThanTotal { shown, total });
+    }
+    Ok(Shown { items, total })
+  }
+
+  /// The items shown.
+  pub fn items(&self) -> &[T] {
+    &self.items
+  }
+
+  /// The items shown, taken out.
+  pub fn into_items(self) -> Vec<T> {
+    self.items
+  }
+
+  /// How many items are shown.
+  pub fn shown(&self) -> u64 {
+    self.items.len() as u64
+  }
+
+  /// How many items the whole list has.
+  pub fn total(&self) -> u64 {
+    self.total
+  }
+
+  /// How many items were left out.
+  pub fn omitted(&self) -> u64 {
+    // INVARIANT: every constructor keeps shown <= total.
+    self.total.saturating_sub(self.shown())
+  }
+
+  /// Whether nothing was left out.
+  pub fn is_whole(&self) -> bool {
+    self.omitted() == 0
+  }
+}
+
+impl<T> Default for Shown<T> {
+  fn default() -> Self {
+    Shown::all(Vec::new())
+  }
+}
+
+impl<T: Serialize> Serialize for Shown<T> {
+  fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+    let mut state = serializer.serialize_struct("Shown", 3)?;
+    state.serialize_field("shown", &self.shown())?;
+    state.serialize_field("total", &self.total)?;
+    state.serialize_field("items", &self.items)?;
+    state.end()
+  }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WireShown<T> {
+  shown: u64,
+  total: u64,
+  items: Vec<T>,
+}
+
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Shown<T> {
+  fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+    let wire = WireShown::<T>::deserialize(deserializer)?;
+    let carried = wire.items.len() as u64;
+    if wire.shown != carried {
+      return Err(serde::de::Error::custom(ShownError::CountMismatch {
+        said: wire.shown,
+        carried,
+      }));
+    }
+    Shown::cut(wire.items, wire.total).map_err(serde::de::Error::custom)
+  }
+}
+
+/// Takes items from the front of the list while the `Shown`'s JSON stays
+/// within the budget. What does not fit is left out, and `total` counts it.
+pub fn fit<T: Serialize>(items: Vec<T>, budget: Budget) -> Result<Shown<T>, EncodeError> {
+  let total = items.len() as u64;
+  // The frame with no items. `shown` is written as wide as `total`, because
+  // it is never more, so the frame is never smaller than it will be.
+  let frame = format!("{{\"shown\":{total},\"total\":{total},\"items\":[]}}").len();
+  let limit = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
+  let mut used = frame;
+  let mut taken = Vec::new();
+  for item in items {
+    let size = serde_json::to_vec(&item)?.len();
+    let comma = usize::from(!taken.is_empty());
+    if used + comma + size > limit {
+      break;
+    }
+    used += comma + size;
+    taken.push(item);
+  }
+  // INVARIANT: `taken` is a prefix of the list, so it holds at most `total`.
+  Ok(Shown {
+    items: taken,
+    total,
+  })
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn all_shows_the_whole_list() {
+    let items = vec![1u64, 2, 3];
+    let shown = Shown::all(items.clone());
+    assert_eq!(shown.shown(), items.len() as u64);
+    assert_eq!(shown.total(), items.len() as u64);
+    assert!(shown.is_whole());
+  }
+
+  #[test]
+  fn cut_refuses_more_items_than_the_total() {
+    let items = vec![1u64, 2, 3];
+    let total = items.len() as u64 - 1;
+    assert!(matches!(
+      Shown::cut(items, total),
+      Err(ShownError::MoreThanTotal { .. })
+    ));
+  }
+
+  #[test]
+  fn the_wire_says_shown_and_total_first() {
+    let items = vec![7u64];
+    let total = 3;
+    let shown = Shown::cut(items.clone(), total).unwrap();
+    let json = serde_json::to_string(&shown).unwrap();
+    assert_eq!(json, r#"{"shown":1,"total":3,"items":[7]}"#);
+    let back: Shown<u64> = serde_json::from_str(&json).unwrap();
+    assert_eq!(back, shown);
+    assert_eq!(back.omitted(), total - items.len() as u64);
+  }
+
+  #[test]
+  fn a_wire_shown_that_does_not_add_up_is_refused() {
+    let bad = [
+      r#"{"shown":2,"total":3,"items":[7]}"#,
+      r#"{"shown":1,"total":0,"items":[7]}"#,
+      r#"{"shown":1,"total":3,"items":[7],"more":true}"#,
+      r#"{"total":3,"items":[7]}"#,
+    ];
+    for wire in bad {
+      assert!(
+        serde_json::from_str::<Shown<u64>>(wire).is_err(),
+        "{wire} was taken"
+      );
+    }
+  }
+
+  #[test]
+  fn fit_never_goes_over_the_budget_and_never_hides_a_cut() {
+    let items: Vec<String> = (0..500).map(|n| "x".repeat(n % 37)).collect();
+    let budgets = [
+      Budget::MIN,
+      Budget::DEFAULT,
+      Budget::new(Budget::DEFAULT.bytes() * 3).unwrap(),
+    ];
+    for budget in budgets {
+      let shown = fit(items.clone(), budget).unwrap();
+      let len = serde_json::to_vec(&shown).unwrap().len();
+      assert!(
+        len <= budget.bytes() as usize,
+        "{len} bytes went over a budget of {}",
+        budget.bytes()
+      );
+      assert_eq!(shown.total(), items.len() as u64, "the cut was hidden");
+      assert_eq!(
+        shown.items(),
+        &items[..shown.items().len()],
+        "the items shown are not the first ones"
+      );
+      assert!(
+        !shown.is_whole(),
+        "the test list should not fit {} bytes",
+        budget.bytes()
+      );
+    }
+  }
+
+  #[test]
+  fn fit_takes_every_item_that_fits_to_the_last_byte() {
+    // Fewer than 10 items, so `shown` is as wide as `total`, and the frame
+    // that fit counts is the frame on the wire.
+    let items: Vec<String> = (1..10).map(|n| "x".repeat(n * 30)).collect();
+    let total = items.len() as u64;
+    let mut tried = 0;
+    for count in 1..=items.len() {
+      let exact = Shown::cut(items[..count].to_vec(), total).unwrap();
+      let bytes = serde_json::to_vec(&exact).unwrap().len();
+      let Ok(budget) = Budget::new(u32::try_from(bytes).unwrap()) else {
+        continue;
+      };
+      let shown = fit(items.clone(), budget).unwrap();
+      assert_eq!(
+        shown.items().len(),
+        count,
+        "a budget of exactly {bytes} bytes did not take {count} items"
+      );
+      tried += 1;
+    }
+    assert!(
+      tried > 0,
+      "no count gave a budget in range, so nothing was tried"
+    );
+  }
+
+  #[test]
+  fn fit_keeps_a_list_that_fits_whole() {
+    let items = vec![1u64, 2, 3];
+    let shown = fit(items.clone(), Budget::DEFAULT).unwrap();
+    assert!(shown.is_whole());
+    assert_eq!(shown.into_items(), items);
+  }
+
+  #[test]
+  fn an_item_larger_than_the_budget_is_counted_and_not_shown() {
+    let big = "x".repeat(Budget::MIN.bytes() as usize);
+    let shown = fit(vec![big], Budget::MIN).unwrap();
+    assert_eq!(shown.shown(), 0);
+    assert_eq!(shown.omitted(), shown.total());
+  }
+}

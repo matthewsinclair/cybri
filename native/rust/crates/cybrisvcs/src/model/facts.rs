@@ -1,0 +1,61 @@
+//! Facts: what a host says about itself.
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
+use crate::model::event::Timestamp;
+use crate::model::ids::{HostName, LaneName};
+
+/// What `facts` returns: the host at one time.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Facts {
+  /// The host.
+  pub host: HostName,
+  /// When the host read these facts, by its own clock.
+  pub at: Timestamp,
+  /// The system, eg `macos` or `linux`.
+  pub os: String,
+  /// The machine, eg `aarch64`.
+  pub arch: String,
+  /// The cores that jobs can use.
+  pub cores: u32,
+  /// The memory, in bytes.
+  pub memory_bytes: u64,
+  /// The load over the last 1, 5 and 15 minutes.
+  pub load: [f64; 3],
+  /// Each disk that holds the host's stores.
+  pub disks: Vec<Disk>,
+  /// Each lane and how much of it is in use.
+  pub lanes: Vec<Lane>,
+  /// The version of each tool that the host has for jobs, by the tool's
+  /// name. Each result records the versions that its job used.
+  pub tools: BTreeMap<String, String>,
+  /// The version of cybrid.
+  pub cybrid: String,
+}
+
+/// One disk that holds the host's stores.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Disk {
+  /// Where it is mounted.
+  pub mount: String,
+  /// The free space, in bytes.
+  pub free_bytes: u64,
+  /// The size, in bytes.
+  pub total_bytes: u64,
+}
+
+/// One lane of the host.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Lane {
+  /// The lane.
+  pub lane: LaneName,
+  /// How many jobs the lane admits at one time.
+  pub capacity: u32,
+  /// How many jobs it holds now.
+  pub in_use: u32,
+}

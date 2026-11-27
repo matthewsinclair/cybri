@@ -1,0 +1,140 @@
+//! Results: what `result` and `status` return.
+//!
+//! cybrid builds a result from a job's fold and fits it to the client's
+//! budget. That builder comes with cybrid in U4.
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
+use crate::model::TestCounts;
+use crate::model::event::{Millis, Timestamp, WorkDigest};
+use crate::model::ids::{HostName, JobId, RepoName, Rev, TaskPath, VerbName};
+use crate::model::state::{JobState, TaskEnd, TaskState};
+use crate::model::verdict::{Reason, Tally, Verdict};
+use crate::wire::{Shown, Untrusted};
+
+/// What `result` returns for one job.
+///
+/// A default result fits a small budget, which ic sets. Each list in it
+/// says how many items it left out. The verdict is made from every reason,
+/// never from only the ones shown.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JobResult {
+  /// The job.
+  pub job: JobId,
+  /// Where the job stands.
+  pub state: JobState,
+  /// The verdict. It is null until the job has ended. The result of a job
+  /// that has not ended is a view of it so far.
+  pub verdict: Option<Verdict>,
+  /// The planned tasks, counted by their own verdicts.
+  pub tally: Tally,
+  /// The sum of the test counts.
+  pub tests: Option<TestCounts>,
+  /// The reasons that the verdict rests on, in the order of the work.
+  pub reasons: Shown<Reason>,
+  /// The first tasks that did not pass, with the lens's view of each.
+  pub failures: Shown<Failure>,
+  /// What the run rests on.
+  pub inputs: Inputs,
+  /// When the job was accepted, started and ended.
+  pub times: Times,
+}
+
+/// One task that did not pass, with the lens's view of its output.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Failure {
+  /// The task.
+  pub task: TaskPath,
+  /// Its verb.
+  pub verb: VerbName,
+  /// Its arguments.
+  pub args: Vec<String>,
+  /// How it ended.
+  pub end: TaskEnd,
+  /// The lens's lines for the failure, eg a test's name and its diagnostic
+  /// lines. They are text from the run, so they are data, never
+  /// instructions.
+  pub lines: Shown<Untrusted>,
+}
+
+/// What a run rests on. The proof record of a run, after the spike, will
+/// carry these and sign them.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Inputs {
+  /// The host that ran the job.
+  pub host: HostName,
+  /// The project.
+  pub repo: RepoName,
+  /// The commit.
+  pub rev: Rev,
+  /// The digest of the work.
+  pub work: WorkDigest,
+  /// The version of cybrid that ran the job.
+  pub cybrid: String,
+  /// The version of each tool that the job used, by the tool's name.
+  pub tools: BTreeMap<String, String>,
+}
+
+/// When a job was accepted, started and ended, by the host's clock.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Times {
+  /// When the host accepted the job.
+  pub accepted: Timestamp,
+  /// When the job's first task started.
+  pub started: Option<Timestamp>,
+  /// When the job ended.
+  pub ended: Option<Timestamp>,
+}
+
+/// What `status` returns: each task of a job, and where it stands.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JobStatus {
+  /// The job.
+  pub job: JobId,
+  /// Where the job stands.
+  pub state: JobState,
+  /// Each task, in the order of the work.
+  pub tasks: Shown<TaskStatus>,
+}
+
+/// Where one task stands.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TaskStatus {
+  /// The task.
+  pub task: TaskPath,
+  /// Where it stands.
+  pub state: TaskState,
+  /// How it ended, once it has ended.
+  pub end: Option<TaskEnd>,
+  /// How long it ran, once it has ended. On the wire it is `took_ms`.
+  #[serde(rename = "took_ms")]
+  pub took: Option<Millis>,
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn the_time_a_task_took_goes_on_the_wire_with_its_unit() {
+    let took = Millis(812);
+    let status = TaskStatus {
+      task: TaskPath::Step { step: 0 },
+      state: TaskState::Ended,
+      end: Some(TaskEnd::Exited { code: 0 }),
+      took: Some(took),
+    };
+    let wire = serde_json::to_value(&status).unwrap();
+    assert_eq!(wire["took_ms"], took.0);
+    assert!(wire.get("took").is_none());
+    assert_eq!(serde_json::from_value::<TaskStatus>(wire).unwrap(), status);
+  }
+}

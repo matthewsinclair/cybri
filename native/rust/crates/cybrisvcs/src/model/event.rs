@@ -1,0 +1,229 @@
+//! The comlog: the events of each job, in order.
+//!
+//! The approval events come with step 5 of the spike.
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+use crate::model::TestCounts;
+use crate::model::ids::{IdentityName, JobId, LaneName, RequestId, Rev, Sha256, TaskPath};
+use crate::model::state::TaskEnd;
+use crate::model::verdict::Verdict;
+use crate::wire::rfc3339;
+
+/// A time by the host's clock, to the millisecond. On the wire it has one
+/// text form, RFC 3339 in UTC: see [`crate::wire::rfc3339`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Timestamp {
+  /// Milliseconds since 1970-01-01 00:00:00 UTC.
+  pub unix_ms: i64,
+}
+
+impl Serialize for Timestamp {
+  fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+    let text = rfc3339::format(self.unix_ms).ok_or_else(|| {
+      <S::Error as serde::ser::Error>::custom(format!(
+        "{} ms is outside the years 0000 to 9999, which a time on the wire can hold",
+        self.unix_ms
+      ))
+    })?;
+    serializer.serialize_str(&text)
+  }
+}
+
+impl<'de> Deserialize<'de> for Timestamp {
+  fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+    let text = String::deserialize(deserializer)?;
+    rfc3339::parse(&text)
+      .map(|unix_ms| Timestamp { unix_ms })
+      .ok_or_else(|| {
+        <D::Error as serde::de::Error>::custom(format!(
+          "{text:?} is not a time in its one form, eg {}",
+          rfc3339::EXAMPLE
+        ))
+      })
+  }
+}
+
+/// A length of time in milliseconds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Millis(pub u64);
+
+/// The digest of a work: the SHA-256 of [`crate::wire::line::canonical`] of the
+/// work as the host read it from the submit, never of the client's bytes. So
+/// the client's spacing, its field order, and a default that it leaves out do
+/// not change it. The host keeps it with the request id, and checks a
+/// repeated submit against it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct WorkDigest(pub Sha256);
+
+/// One entry of a job's comlog.
+///
+/// The host writes an event to disk before it acts on what comes next. It
+/// never changes or removes an event while it keeps the job.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Event {
+  /// The job.
+  pub job: JobId,
+  /// The event's place in its job's comlog: 1 for the first event, then 1
+  /// more for each event. A gap means that an event is missing.
+  pub seq: u64,
+  /// The event's place among all the events on the host. A client gives
+  /// `wait` the last one that it has, and gets the events after it. So a
+  /// client misses no change between two calls.
+  pub host_seq: u64,
+  /// When the host recorded the event.
+  pub at: Timestamp,
+  /// What happened.
+  pub kind: EventKind,
+}
+
+/// What happened.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EventKind {
+  /// The host accepted the job.
+  Accepted {
+    /// The client's id for the submit.
+    request: RequestId,
+    /// The identity that sent it.
+    identity: IdentityName,
+    /// The digest of the work.
+    work: WorkDigest,
+  },
+  /// The job got its lane.
+  Admitted {
+    /// The lane.
+    lane: LaneName,
+  },
+  /// The workspace is ready at this commit.
+  WorkspaceReady {
+    /// The commit.
+    rev: Rev,
+  },
+  /// A task's process started.
+  TaskStarted {
+    /// The task.
+    task: TaskPath,
+  },
+  /// A task ended.
+  TaskEnded {
+    /// The task.
+    task: TaskPath,
+    /// How it ended.
+    end: TaskEnd,
+    /// How long it ran. On the wire it is `took_ms`.
+    #[serde(rename = "took_ms")]
+    took: Millis,
+    /// The counts of its test lens, if it has one.
+    counts: Option<TestCounts>,
+  },
+  /// A stream of a task's raw output is whole and sealed.
+  LogSealed {
+    /// The task.
+    task: TaskPath,
+    /// The stream.
+    stream: Stream,
+    /// The seal.
+    seal: LogSeal,
+  },
+  /// A client asked to cancel the job.
+  CancelAsked {
+    /// The identity that asked.
+    by: IdentityName,
+  },
+  /// The job ended with this verdict. It is the last event of the job.
+  JobEnded {
+    /// The verdict.
+    verdict: Verdict,
+  },
+}
+
+/// A stream of a task's output.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Stream {
+  /// Standard output.
+  Stdout,
+  /// Standard error.
+  Stderr,
+}
+
+/// The seal on one stream of one task's raw output.
+///
+/// The raw output stays on the host, whole. A lens makes views of it and
+/// never changes it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LogSeal {
+  /// The length in bytes.
+  pub bytes: u64,
+  /// The number of lines.
+  pub lines: u64,
+  /// The digest of the bytes.
+  pub sha256: Sha256,
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn an_event_comes_back_whole_from_the_wire() {
+    let event = Event {
+      job: JobId::parse("j1").unwrap(),
+      seq: 3,
+      host_seq: 41,
+      at: Timestamp {
+        unix_ms: 1_764_259_200_000,
+      },
+      kind: EventKind::TaskEnded {
+        task: TaskPath::Item { step: 1, item: 4 },
+        end: TaskEnd::Exited { code: 0 },
+        took: Millis(812),
+        counts: Some(TestCounts {
+          planned: Some(3),
+          ok: 3,
+          ..TestCounts::default()
+        }),
+      },
+    };
+    let json = serde_json::to_string(&event).unwrap();
+    assert_eq!(serde_json::from_str::<Event>(&json).unwrap(), event);
+  }
+
+  #[test]
+  fn the_wire_names_carry_their_units_and_a_time_is_text() {
+    let took = Millis(812);
+    let at = Timestamp {
+      unix_ms: 1_764_259_200_000,
+    };
+    let event = Event {
+      job: JobId::parse("j1").unwrap(),
+      seq: 1,
+      host_seq: 1,
+      at,
+      kind: EventKind::TaskEnded {
+        task: TaskPath::Step { step: 0 },
+        end: TaskEnd::Exited { code: 0 },
+        took,
+        counts: None,
+      },
+    };
+    let wire = serde_json::to_value(&event).unwrap();
+    assert_eq!(wire["kind"]["task_ended"]["took_ms"], took.0);
+    assert!(wire["kind"]["task_ended"].get("took").is_none());
+    let text = wire["at"]
+      .as_str()
+      .expect("a time goes on the wire as text");
+    assert_eq!(rfc3339::parse(text), Some(at.unix_ms));
+  }
+
+  #[test]
+  fn a_time_that_the_form_cannot_hold_is_never_written() {
+    let far = Timestamp { unix_ms: i64::MAX };
+    assert!(serde_json::to_string(&far).is_err());
+  }
+}
