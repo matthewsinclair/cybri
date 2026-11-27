@@ -1,0 +1,15 @@
+{
+  "id": "01M8F5WGJ0F0V971EMMSFPVDXH",
+  "ts": "2026-11-27T18:57:03.552Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the replay: send vc a plan of at most five lines for a zsh script for vc's scan before a push. It scans the whole tree and the messages of the commits in range for local paths, names from a pattern file outside the tree, emails that are not hv's, and keys, and then it pushes the scanned commit by its id."
+  }
+}

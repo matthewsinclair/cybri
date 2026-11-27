@@ -1,0 +1,15 @@
+{
+  "id": "01M8F5WGH8577350SX68JQYMQG",
+  "ts": "2026-11-27T18:57:03.528Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Step 1's small replay (vc's go, for ST1d6c2e2/5b9d). Done: the task list, made from the sealed evidence with no run: 39 tasks, 22 of run 1 at devbin b75db8b and 17 of run 2 at 2e26e19. Each is one TSV line: the arguments to bin/devbin test bats, each in its own column, then the plan, the counts, the exit, and an upper bound in seconds (at most 700 s for run 1, 112 s for run 2, and 174 s for the longest task, run 1's whole dispatch.bats). The list and its zsh generator are in dc's scratch, out of the tree. Replayed so far: none. Remains: run 1's one red file, tests/unit/vendoredmd.bats at b75db8b (then exit 1, plan 3, 2 ok, 1 not ok), from the detached worktree that is ready in dc's scratch. Tell devbin-vc first, ask the bats lane again, and record prettier's version (3.10.1 in the run). The full plain replay waits for a count that differs in step 1."
+  }
+}
