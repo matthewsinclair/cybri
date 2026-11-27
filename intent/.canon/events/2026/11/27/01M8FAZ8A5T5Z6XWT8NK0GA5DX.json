@@ -1,0 +1,17 @@
+{
+  "id": "01M8FAZ8A5T5Z6XWT8NK0GA5DX",
+  "ts": "2026-11-27T20:25:56.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. No change to what you do now. One: cc banks d0b9 at the host core, after 6d89, and the facade and cybrid's daemon mode become a new unit of cc's. So 530a's later parts and 5b9d's proof wait for that new unit. Two: ic takes the command line (5dcf) now and sends you each verb's arguments and output early. When you have them, 5b9d's driver for step 1 goes ahead of the testkit guard and ab5b. push-scanned stays where it is. Three: for push-scanned's word class, git grep -E on this host does not take a backslash b as a word boundary, and it gives no hit and no error. Use -w with -F, or -P, and let a planted sample prove the class.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

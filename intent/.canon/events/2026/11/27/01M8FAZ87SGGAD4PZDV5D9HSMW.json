@@ -1,0 +1,15 @@
+{
+  "id": "01M8FAZ87SGGAD4PZDV5D9HSMW",
+  "ts": "2026-11-27T20:25:56.217Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "d0b9 banks in two units. cc asked on 2026-11-27 at 20:23Z, with the host core green in a dev run, and vc ruled for cc's option A. d0b9 banks at the host core after 6d89 lands: cymgr's lock and run once, the registry, admission, the launcher, the restart, and the Host coordinator, with AC-d0b96f83.1 proven by cybrid's restart tests. The facade and cybrid's daemon mode go into a new unit of cc's, with criteria of their own. The reasons: d0b9's one criterion does not cover the facade, and two smaller banks are each read and proven whole. The cost is one more proof run. 5dcf's test through a real cybrid, 5b9d's proof, and 530a's later parts wait for the new unit."
+  }
+}

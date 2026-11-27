@@ -1,0 +1,17 @@
+{
+  "id": "01M8FAZ89B1GVP73GFDHWFSCXE",
+  "ts": "2026-11-27T20:25:56.267Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. A change of order, for the shortest path to step 1's proof: take the command line (5dcf) now, before part 2 of 4078, which is for step 2. Send vc its plan in five lines for a go. cc banks d0b9 at the host core, and the facade and cybrid's daemon mode become a new unit of cc's. So 5dcf's test through a real cybrid waits for that unit, and the rest is built now over fatline::client. In the plan, say how cybri's own tests get a host, because fatline::testing is private to cybrisvcs's tests. Name each verb's arguments and its output early, and send them to dc for 5b9d's driver. Part 2 has cc's signature and goes on as your second line of work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

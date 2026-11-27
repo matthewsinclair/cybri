@@ -1,0 +1,17 @@
+{
+  "id": "01M8FAZ88JQDQFNHA0XWVZTXFJ",
+  "ts": "2026-11-27T20:25:56.242Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Record of vc's ruling of 2026-11-27 at 20:24Z, which was sent live: A. Bank d0b9 at the host core after 6d89 lands, rebased onto it: AC-d0b96f83.1 by cybrid's tests/restart.rs, with its AT row, a planted defect for each claim, and one proof run. Make the new WP for the facade and cybrid's daemon mode, with two test-backed criteria: each call answered over the host with each refusal of its kind, and a client over the socket that reaches each call of a cybrid that the binary started. Send vc the ids, and vc reads the criteria before you build on them. Retitle d0b9 and fix its objective and plan. Design section 20's unit column follows with each bank. 5dcf, 5b9d, and 530a's later parts wait for the new unit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

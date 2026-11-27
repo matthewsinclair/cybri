@@ -1,0 +1,16 @@
+{
+  "id": "01M8FAZ8EDPX5VC4YJGJB6JHX2",
+  "ts": "2026-11-27T20:25:56.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 11,
+    "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree at the commit, the whole history that the commit holds, and each message and author, and then pushes the scanned commit by its id to both remotes. A whole word is scanned with -w and -F, because git grep -E on this host does not take a backslash b as a word boundary. Each pattern must first hit a planted sample. vc's scans had that hole for two patterns until 20:22Z on 2026-11-27. The scan of the whole history at 8df88f6 was clean."
+  }
+}
