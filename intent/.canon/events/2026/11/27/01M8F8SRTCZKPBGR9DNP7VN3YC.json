@@ -1,0 +1,16 @@
+{
+  "id": "01M8F8SRTCZKPBGR9DNP7VN3YC",
+  "ts": "2026-11-27T19:47:59.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer, after serve: parts 1 and 2 in a fresh worktree ic-4078 on serve's bank e5c3332, because the client reads lines through fatline::lines. Part 3, the bridge, is an arm of cc's dispatch in cybrid on U3, which is on main. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. The first build in the new worktree asks the cargo lane."
+  }
+}

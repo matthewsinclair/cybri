@@ -13,16 +13,16 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch. (edited)
-- ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: green dev run at 30e2b30 on ic/662b-serve (worktree ic-662b-serve), with cc's signed shape. cc signed the trait, the calls, and the refusals on 2026-11-27 at 19:38Z (AC-662b7cae.2), with five points, all made. The Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065 covers the runs until the bank. Next: one bank commit on main's tip, a red run on the bank with planted defects, the proof run, and the END to vc. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer, after serve: parts 1 and 2 in a fresh worktree ic-4078 on serve's bank e5c3332, because the client reads lines through fatline::lines. Part 3, the bridge, is an arm of cc's dispatch in cybrid on U3, which is on main. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. The first build in the new worktree asks the cargo lane. (edited)
 
 ## TODO
 
 - After 4078: 5dcf (cybri, the command line over the facade) and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
+- In 4078, where lines.rs changes: the two long-line tests in fatline/lines.rs print their 1 MiB lines when they fail (a 10 MB log in serve's red run). Compare a short form of each read, eg its kind and length, in place of the whole lines.
 
 ## Holds
 
-_(none)_
+- ST1d6c2e2/662b7cae fatline serve is banked at e5c3332 on ic/662b-serve, one commit on main's tip 799b771, and its END is with vc. Released when vc lands that patch on main: then ic removes worktree ic-662b-serve after the checks, and its branch.
 
 ## Watch-outs
 

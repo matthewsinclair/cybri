@@ -1,0 +1,15 @@
+{
+  "id": "01M8F8S8D138M4DN8DYWGC8FER",
+  "ts": "2026-11-27T19:47:42.625Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "In 4078, where lines.rs changes: the two long-line tests in fatline/lines.rs print their 1 MiB lines when they fail (a 10 MB log in serve's red run). Compare a short form of each read, eg its kind and length, in place of the whole lines."
+  }
+}

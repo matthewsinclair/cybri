@@ -1,0 +1,15 @@
+{
+  "id": "01M8F8SRPFZ68BEB7RRBYJZRAV",
+  "ts": "2026-11-27T19:47:59.311Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST1d6c2e2/662b7cae fatline serve is banked at e5c3332 on ic/662b-serve, one commit on main's tip 799b771, and its END is with vc. Released when vc lands that patch on main: then ic removes worktree ic-662b-serve after the checks, and its branch."
+  }
+}

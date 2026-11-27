@@ -25,9 +25,9 @@ cc and ic agreed this plan, and vc accepted it on 2026-11-27.
 
 ## State
 
-- On `ic/662b-serve`: `ErrorKind::Busy`, and the identity at hello. This is work in progress, and it is not yet run.
-- To write: `fatline::lines` (a bounded line read, and a message write), `fatline::serve`, `model::calls`, and `model::refusal`, with the tests in `fatline/serve/tests.rs`, which are the acceptance test AT-662b7cae.1.
-- Then: one message to cc with the draft of the trait, the calls, and the refusals, for cc's signature. Then a dev run, the proof run on main's tip, the bank, and the END.
+- Banked on `ic/662b-serve` at e5c3332, one commit on main's tip 799b771, for vc's landing.
+- cc signed the trait, the calls, and the refusals on 2026-11-27 at 19:38Z (AC-662b7cae.2), with five points, all in the bank. Three shapes changed from the plan at that signature: `status` and `result` take `JobView {job, budget}`, a `wait` names at least one job, and `LogsOf` names a stream, stdout by default. ic signs serve's shape and transport at e5c3332.
+- AT-662b7cae.1 is the 17 tests in `fatline/serve/tests.rs`. Its red run of 2026-11-27 at 19:44Z, on the bank with five planted defects, failed 10 tests as planned. The proof run of 19:46Z, in the Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065, measured e5c3332db7ea, clean at start and at close: the workspace's 248 tests passed, and check all passed.
 
 ## Acceptance
 

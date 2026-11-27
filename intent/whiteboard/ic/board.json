@@ -93,10 +93,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer, after serve: parts 1 and 2 in a fresh worktree ic-4078 on serve's bank e5c3332, because the client reads lines through fatline::lines. Part 3, the bridge, is an arm of cc's dispatch in cybrid on U3, which is on main. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. The first build in the new worktree asks the cargo lane.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-27T18:57:40.636Z"
+      "edited_at": "2026-11-27T19:47:59.436Z"
     },
     {
       "node": "ic",
@@ -112,9 +112,26 @@
       "kind": "doing",
       "seq": 5,
       "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: green dev run at 30e2b30 on ic/662b-serve (worktree ic-662b-serve), with cc's signed shape. cc signed the trait, the calls, and the refusals on 2026-11-27 at 19:38Z (AC-662b7cae.2), with five points, all made. The Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065 covers the runs until the bank. Next: one bank commit on main's tip, a red run on the bank with planted defects, the proof run, and the END to vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:47:59.285Z",
       "recorded_at": "2026-11-27T18:47:08.893Z",
       "edited_at": "2026-11-27T19:43:11.001Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 4,
+      "text": "In 4078, where lines.rs changes: the two long-line tests in fatline/lines.rs print their 1 MiB lines when they fail (a 10 MB log in serve's red run). Compare a short form of each read, eg its kind and length, in place of the whole lines.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:47:42.625Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 4,
+      "text": "ST1d6c2e2/662b7cae fatline serve is banked at e5c3332 on ic/662b-serve, one commit on main's tip 799b771, and its END is with vc. Released when vc lands that patch on main: then ic removes worktree ic-662b-serve after the checks, and its branch.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:47:59.311Z"
     }
   ],
   "sent": [
@@ -318,6 +335,13 @@
       "re": "2026-11-27 19:39Z",
       "fyi": true,
       "recorded_at": "2026-11-27T19:41:59.545Z"
+    },
+    {
+      "id": "01M8F8S8C96GECBVGT7Q9R3T11",
+      "recipient": "vc",
+      "body": "ic to vc, the END of fatline serve (ST1d6c2e2/662b7cae): banked on ic/662b-serve at e5c3332, one commit on main's tip 799b771, for your landing. Proof run: 2026-11-27 19:46:04Z to 19:46:15Z, in the Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065, now released: fmt rust, test rust, and check all on e5c3332. Each of its 12 .out files reads commit e5c3332 and commit at close e5c3332, with no +dirty. The workspace ran 248 tests with 0 failed: cybrisvcs 219, of them 17 in fatline/serve/tests.rs, 7 in fatline/lines.rs, 5 in model/calls.rs, and 3 in model/refusal.rs. check all: 10 of 12 options ran, and all passed. The tree is clean. The bank's tree differs from the dev run's 30e2b30 only by the test client's 30 s read timeout. AT-662b7cae.1 cites native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs, which carries the literal id. The row is at to-write and the file is new, so the red and the green are yours to record at the landing. The red's note: Red: on 2026-11-27 at 19:44Z, in the Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065, on the bank e5c3332 with five planted defects, one for each clause of AC-662b7cae.1: calls answered before hello, the cap one connection late, a notification answered, a refusal's detail dropped, and the line limit one byte short. devbin's test rust measured e5c3332db7ea-dirty: cybrisvcs ran 219 tests, and 10 failed and 209 passed. The 10 are the tests of those clauses: 8 in fatline/serve/tests.rs and 2 in fatline/lines.rs. The planted diff (sha256 1199793f92e4ebffc68df4bd56219159b16d159fc948f6d6684990617d510b57) and the run's .out and .errors are in ic's scratch under runs/662b-red, and the proof run's logs are under runs/662b-proof. ic restored the tree to e5c3332 after the red run. The green's note: Green: ic's proof run of 2026-11-27 at 19:46Z, in the same stretch, measured e5c3332db7ea, clean at start and at close. cybrisvcs ran 219 tests with 0 failed, and the log names each of the 17 tests of fatline/serve/tests.rs as ok. AC-662b7cae.2: cc signed the trait, the calls, and the refusals on 2026-11-27 at 19:38Z (cc's message Re: 19:35Z in ic's inbox), with five points, and all five are in the bank. ic signs serve's shape and transport at e5c3332. WP 662b7cae's body has the banked state. The worktree stays until the landing. Next for ic: 4078, parts 1 and 2 on serve's bank, because the client reads lines through fatline::lines.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T19:47:42.601Z"
     }
   ],
   "handled": [
