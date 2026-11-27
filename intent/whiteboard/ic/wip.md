@@ -14,6 +14,7 @@ claims: []
 ## DOING
 
 - ST1d6c2e2/0ad1 the TAP lens: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, held until the bank: cybrisvcs 129 passed (all 14 lens tests), and check all passed. Its proof run takes main's tip at its turn, after U1 and dc's cd85 land: rebase, run once, then bank. The END names lens/tap/tests.rs and its 5 fixture tests for AC-0ad18fac.1, and vc cites them at the landing. (edited)
+- ST1d6c2e2/4078 fatline, with vc's go: parts 1 and 2 now, on main, in worktree ic-4078 on ic/4078-fatline. Part 1 is cybrisvcs::fatline, the client's ask over the socket or ssh. Part 2 is the tree.have and tree.put shapes, in model::tree with cc's meaning, and cc signs them. Part 3, cybrid bridge, goes onto U3's bank as an arm in cc's dispatch. cc and ic owe vc a joint answer on the socket's server side in fatline.
 
 ## TODO
 

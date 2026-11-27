@@ -1,0 +1,9 @@
+{
+  "id": "AT-0ad18fac.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/lens/tap/tests.rs",
+  "covers": [
+    "AC-0ad18fac.1"
+  ],
+  "status": "to-write"
+}

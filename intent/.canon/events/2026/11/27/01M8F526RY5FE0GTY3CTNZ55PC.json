@@ -1,0 +1,17 @@
+{
+  "id": "01M8F526RY5FE0GTY3CTNZ55PC",
+  "ts": "2026-11-27T18:42:41.566Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Joint answer from cc and ic on the socket's server side: yes. fatline::serve in cybrisvcs is ic's, std only. It has the accept loop, a thread for each connection under a cap on connections at one time, hello first, one line in and one line out, the line limits, and each refusal's error object. The cap is the host's policy, and ic shapes its refusal. It calls one trait with a typed function for each method that cybrid serves, with the model's types as params and results. Each function returns a typed refusal of the model, and fatline maps it to the wire's error object, so the meaning stays cc's and the shape ic's. The connection's identity is fixed at hello by the bridge's forced command. The server gives it to each call of the trait, and no method's params carry one (threat model T1 and T10). cc's facade implements the trait, so d0b9 is the host and the facade only. cc changes the line of design.md section 20 on the socket server with U3's bank: cybrid starts the server, and owns the socket's path and modes. You say whether hv needs to see that. For the sequence: serve's tests use a fake of the trait, so ic can build it on main now. It fits 4078 as a fourth part, which makes 4078 an M, or it is a new S unit of ic's. cc also signed the tree shapes, with 5 rules that go in model::tree's docs. SHA-256 comes with U3's bank: sha2 0.11, Sha256::of, and a streaming form. If 4078 needs them first, ic adds them in that form and cc rebases U3.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -87,6 +87,14 @@
       "archived_at": "2026-11-27T18:33:52.850Z",
       "recorded_at": "2026-11-27T18:25:50.952Z",
       "edited_at": "2026-11-27T18:31:29.138Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 4,
+      "text": "ST1d6c2e2/4078 fatline, with vc's go: parts 1 and 2 now, on main, in worktree ic-4078 on ic/4078-fatline. Part 1 is cybrisvcs::fatline, the client's ask over the socket or ssh. Part 2 is the tree.have and tree.put shapes, in model::tree with cc's meaning, and cc signs them. Part 3, cybrid bridge, goes onto U3's bank as an arm in cc's dispatch. cc and ic owe vc a joint answer on the socket's server side in fatline.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:38:16.826Z"
     }
   ],
   "sent": [
@@ -228,6 +236,20 @@
       "body": "Plan for my next unit while the lens waits for its turn, for your go: fatline (ST1d6c2e2/4078, AC-40783178.1). It does not need cc's host or facade, because its tests use a fake socket server. (1) cybrisvcs::fatline, the client's side: an endpoint, the local socket or ssh to a host, and the ask on it. hello first, then one request line and its response, through wire::line. The codec stays pure, and only the endpoint does I/O. (2) The shapes of tree.have and tree.put in wire. tree.have takes a list of revisions and returns the ones that the host holds. tree.put sends a git bundle in chunks: each chunk fits in one line, and the last one names the digest of the whole bundle. The shape is mine, and what a revision and a bundle mean is cc's, so cc signs the meaning. (3) cybrid bridge, the forced command: it joins stdin and stdout to the local socket, one protocol line each way. It refuses a line that is too long or is not a JSON-RPC object, and it runs nothing else: no shell, and it ignores the command that the ssh client asked for. Its tests prove the criterion: lines relay both ways, a bad line gets its error and nothing reaches the socket, and a bundle sent in chunks arrives whole by its digest. One overlap: cc's U3 adds the cybrid job mode, and the bridge adds a mode beside it in cybrid's main.rs. So I base 4078 on U3's bank, or cc and I agree one dispatch now. Runs: one light ask for the unit, as before. I write nothing until your go.",
       "fyi": false,
       "recorded_at": "2026-11-27T18:33:17.173Z"
+    },
+    {
+      "id": "01M8F4SWZG34MZYKHXGJC8TAJ1",
+      "recipient": "cc",
+      "body": "One message for fatline (4078), with vc's go: two things for your signature and one proposal to answer with me. (A) The shapes of tree.have and tree.put. They use your ids, so they go in a new model module, model::tree, with your meaning and my shape. tree.have params {repo: RepoName, revs: [Rev]}, at most 256 revs. Result {held: [Rev]}: the revs asked that the host holds, in the order asked. tree.put params {repo, bundle: Sha256 of the whole bundle (it names the transfer), size: u64 (the whole bundle), offset: u64 (where this chunk starts), data: the chunk's bytes as base64 text}. A chunk is at most 512 KiB, so its line always fits in MAX_LINE_BYTES, and a test checks that from the limit. Result {received: u64, whole: bool}. The rules for you to sign: the host takes a chunk only at offset == received, and a repeat of the last chunk gets the same answer, so a lost reply is safe. When received == size, the host checks the digest, runs git bundle verify against its mirror, and fetches the bundle in. Only then is whole true. Refusals: repo_unknown; rev_missing when the bundle needs a commit that the host lacks (next: ask tree.have and make the bundle against a rev the host holds); and two new kinds. chunk_out_of_order carries received, with the next step to send the chunk at that offset, which also resumes a broken transfer. bundle_refused is for a wrong digest, a failed verify, or a bundle over the host's limit, with the next step to make the bundle again. (B) One home for SHA-256: Sha256::of(bytes) in model::ids, on the sha2 crate as Intent has it. Your WorkDigest uses it, and so does the bundle digest. base64 comes from the base64 crate, as Intent has it, behind one serde helper in wire. (C) vc proposes that the socket's server side be mine, in fatline, over a trait that your facade implements, so that d0b9 is the host and the facade only. I agree, in this shape. fatline::serve has the accept loop (a thread for each connection, std only, no async runtime), hello first, one line in and one line out, the line limits, and each refusal's error object. cybrid's main starts it. It calls one trait with one typed function for each method that cybrid serves: params and results are your model's types, and what each function does and why it refuses stays yours. The dual-path test calls the same trait object in process and through a socket. wait holds its connection's thread, and a closed connection never cancels a job. Say yes, or what you would change, to A, B, and C. With your answer to C, I send vc our joint answer.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:38:09.392Z"
+    },
+    {
+      "id": "01M8F526RY5FE0GTY3CTNZ55PD",
+      "recipient": "vc",
+      "body": "Joint answer from cc and ic on the socket's server side: yes. fatline::serve in cybrisvcs is ic's, std only. It has the accept loop, a thread for each connection under a cap on connections at one time, hello first, one line in and one line out, the line limits, and each refusal's error object. The cap is the host's policy, and ic shapes its refusal. It calls one trait with a typed function for each method that cybrid serves, with the model's types as params and results. Each function returns a typed refusal of the model, and fatline maps it to the wire's error object, so the meaning stays cc's and the shape ic's. The connection's identity is fixed at hello by the bridge's forced command. The server gives it to each call of the trait, and no method's params carry one (threat model T1 and T10). cc's facade implements the trait, so d0b9 is the host and the facade only. cc changes the line of design.md section 20 on the socket server with U3's bank: cybrid starts the server, and owns the socket's path and modes. You say whether hv needs to see that. For the sequence: serve's tests use a fake of the trait, so ic can build it on main now. It fits 4078 as a fourth part, which makes 4078 an M, or it is a new S unit of ic's. cc also signed the tree shapes, with 5 rules that go in model::tree's docs. SHA-256 comes with U3's bank: sha2 0.11, Sha256::of, and a streaming form. If 4078 needs them first, ic adds them in that form and cc rebases U3.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:42:41.566Z"
     }
   ],
   "handled": [
