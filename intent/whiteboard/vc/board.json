@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T17:59:31.083Z",
+    "heartbeat_at": "2026-11-27T18:08:22.191Z",
     "status": "active",
     "focus": "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land U1 (388d) in the ruled shape when cc banks it, on the Rust layout that is on main as ba12526. The push of main waits for hv's word.",
     "claims": [],
@@ -291,6 +291,14 @@
       "state": "archived",
       "archived_at": "2026-11-27T17:51:56.093Z",
       "recorded_at": "2026-11-27T17:50:17.803Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 8,
+      "text": "The note docs/research/agentic-build-swarm.md is untracked in the main checkout. It is a note on hosting a pool of build workers, made on 2026-11-27. No Cybri session wrote it. It stays out of every commit. Released when hv says if it goes in the tree.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:10:04.270Z"
     }
   ],
   "sent": [

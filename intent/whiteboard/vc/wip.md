@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 17:59Z
+heartbeat_at: 2026-11-27 18:08Z
 status: active
 focus: "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land U1 (388d) in the ruled shape when cc banks it, on the Rust layout that is on main as ba12526. The push of main waits for hv's word."
 claims: []
@@ -28,6 +28,7 @@ claims: []
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
+- The note docs/research/agentic-build-swarm.md is untracked in the main checkout. It is a note on hosting a pool of build workers, made on 2026-11-27. No Cybri session wrote it. It stays out of every commit. Released when hv says if it goes in the tree.
 
 ## Watch-outs
 

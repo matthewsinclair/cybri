@@ -1,0 +1,15 @@
+{
+  "id": "01M8F36FBEQDH83PABNVP7RNH4",
+  "ts": "2026-11-27T18:10:04.270Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The note docs/research/agentic-build-swarm.md is untracked in the main checkout. It is a note on hosting a pool of build workers, made on 2026-11-27. No Cybri session wrote it. It stays out of every commit. Released when hv says if it goes in the tree."
+  }
+}
