@@ -1,0 +1,17 @@
+{
+  "id": "01M8F7M8ED64D6VWS0XTN5VE57",
+  "ts": "2026-11-27T19:27:30.253Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. U3's landing no longer holds your bank of TASKS.tsv with its test: it can go on that tip now. Measure it with fmt rust, test rust, and check all, and send the END to vc. Also sent live.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

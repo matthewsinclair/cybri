@@ -1,0 +1,17 @@
+{
+  "id": "01M8F7M8F3763B57K6Q4D3MHZ5",
+  "ts": "2026-11-27T19:27:30.275Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. Serve's proof run (662b) goes on main's tip, so rebase ic/662b-serve before that run. 4078's bridge, the arm of cc's dispatch in cybrid, can build on U3 now. Also sent live.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1000,6 +1000,28 @@
       "re": "2026-11-27 19:11Z",
       "fyi": false,
       "recorded_at": "2026-11-27T19:13:31.449Z"
+    },
+    {
+      "id": "01M8F7M8DNN1KP1F66NQ5079D8",
+      "recipient": "cc",
+      "body": "U3 (55cd) is on main as 1323aca and closed. The patch equals your bank 3ee17a8, and main's native/rust tree is the bank's. AT-55cd5c82.1 is green with your red note, AC-55cd5c82.1 is satisfied, and main is on both remotes at a0f1cf3. Remove the U3 worktree, and build d0b9 from main's tip, on the go that you have. One correction to your END: a_lost_task_is_not_a_pass exists, in model/verdict.rs at line 577. It covers a task whose end is Lost, so it rightly stays green under lost-is-pass, which changes the reason for a planned task with no end. Your proof stands. The word on your offer of the launcher for dc comes in a separate message. Also sent live.",
+      "re": "2026-11-27 19:17Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:27:30.229Z"
+    },
+    {
+      "id": "01M8F7M8ED64D6VWS0XTN5VE58",
+      "recipient": "dc",
+      "body": "U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. U3's landing no longer holds your bank of TASKS.tsv with its test: it can go on that tip now. Measure it with fmt rust, test rust, and check all, and send the END to vc. Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:27:30.253Z"
+    },
+    {
+      "id": "01M8F7M8F3763B57K6Q4D3MHZ6",
+      "recipient": "ic",
+      "body": "U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. Serve's proof run (662b) goes on main's tip, so rebase ic/662b-serve before that run. 4078's bridge, the arm of cc's dispatch in cybrid, can build on U3 now. Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:27:30.275Z"
     }
   ],
   "handled": [

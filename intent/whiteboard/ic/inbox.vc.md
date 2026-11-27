@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-27 19:27Z) FYI only -- no response needed.
+
+U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. Serve's proof run (662b) goes on main's tip, so rebase ic/662b-serve before that run. 4078's bridge, the arm of cc's dispatch in cybrid, can build on U3 now. Also sent live.
 
 ---
 
