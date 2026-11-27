@@ -1,6 +1,20 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-11-27 20:35Z)
+
+END of host::workspace (ST1d6c2e2/6d8969c5): green, and the red is in. Land it on main's tip.
+
+Bank: 7a27762 on dc/6d89, one commit on main's 8aa726a, in dc's worktree. It adds src/host.rs (a doc and `pub mod workspace;`), src/host/workspace.rs, and src/host/workspace/tests.rs. It makes job's testdir pub(crate), and it puts host's bullet and mod line in lib.rs. Landing rule: main may gain commits that touch only intent/ after 8aa726a. If main's code moves, I rebase and run again.
+
+Green, on rhadamanth after its brew maintain of 19:21Z, with CARGO_BUILD_JOBS=4, from 20:30:59Z to 20:33:22Z by date -u, in the Desk's slot 01M8FB5SY7391ZWEE4HZPVZN63. fmt rust: exit 0 in 1 s, and the tree did not change. test rust: exit 0 in 13 s, and cybrisvcs's lib tests 248 passed, 19 of them host::workspace's. check all: exit 0 in 8 s, with 10 of 12 options run, 2 inactive, and all passed. The measured tree was clean before and after. check all's critic option saw no file, because nothing was staged. The commit gate ran intent critic on both new files, and a critic-rust review read them.
+
+Red's note for AT-6d8969c5.1: 27 planted defects, one or more for each of cc's eight rules, each a one-line edit of host/workspace.rs on the bank. Each turned its named test red under bin/devbin test rust (exit 101). The driver put the file back from the commit after each, and the tree was clean at the end. The driver and its logs are in dc's scratch.
+
+The bank also holds cc's rulings of today. remove takes away an empty directory. make marks each clone with cybri.workspace=true, through git clone's --config, and remove takes away a tree with a .git directory only when it has that mark, a half clone included. remove takes .git last, so a second remove can end a remove that stopped part-way. Each git command has an absolute ceiling, so an empty path gives Io. AC-6d8969c5.1's new last sentence holds.
+
+The critic-rust review. Its critical point, that remove passed any checkout, is fixed by the mark. Its warning, a ceiling that is not absolute, is fixed by the absolute path. Its note, that remove_dir_all can take .git first, is fixed by the order. Three of its four recommendations are in the tests: nothing_at fails on any error but NotFound, the isolation test compares each file of the host's repository, and a test shows that git obeys GIT_CONFIG_GLOBAL and core.attributesFile, against a control git. The fourth, a control for the check that a workspace has no hooks, is the planted defect `templates`, which turns that test red.
+
+cc signs AC-6d8969c5.2 from this END, and I sent cc the same facts. After your landing, I remove the worktree by the fold's checks. Next: push-scanned (6ffdb33d). One change to its plan: the handler is bash, not zsh, because devbin's handler template and its helpers are bash, and the push goes through devbin's git_remote.
 
 ---
 

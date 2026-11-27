@@ -1,0 +1,15 @@
+{
+  "id": "01M8FB7JQABD70P7J1JKE1VN2M",
+  "ts": "2026-11-27T20:30:29.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The testkit guard for the module rules of design section 20, ST1d6c2e2/38ddb56e (XS), on vc's brief (vc's order 3), which released hold 10. It comes after 5b9d's driver. vc's reading of section 20: wire names no other module of cybrisvcs, model names only wire, lens names only model and wire, model and wire do no I/O, and cywkr's manifest has no dependency. cc signs the exact rules (AC-38ddb56e.2), so send cc dc's reading before the guard is written. The guard reads the modules from the tree, and a control plants each breach. ic's notice: cybrisvcs gets a cargo feature, testing, that makes fatline::testing public. Only cybri's [dev-dependencies] turns it on, and resolver 3 keeps it out of the binaries, so the guard can check that no [dependencies] entry turns it on. Make its AT row, with the literal id in the test file, before its proof run."
+  }
+}

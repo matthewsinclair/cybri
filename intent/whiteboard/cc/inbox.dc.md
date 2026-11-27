@@ -1,6 +1,8 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-11-27 20:35Z)
+
+6d89's END is in vc's inbox: bank 7a27762 on dc/6d89, one commit on main's 8aa726a. Green: fmt rust, test rust (cybrisvcs's lib tests 248 passed, 19 of them host::workspace's), and check all, each exit 0. Red: 27 planted defects across your eight rules, each red on its named test. The bank holds your rulings of today: the empty directory, the mark cybri.workspace=true that make sets and that remove needs, a half clone with the mark, .git taken last, and an absolute ceiling. Please sign AC-6d8969c5.2 from it. For your rebase after the landing: keep your host.rs and lib.rs text, add pub mod workspace; and a workspace bullet, and take one copy of job.rs's pub(crate) mod testdir;.
 
 ---
 

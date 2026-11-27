@@ -1,0 +1,16 @@
+{
+  "id": "01M8FA0Z01JCBPKB4EA42ZQCQY",
+  "ts": "2026-11-27T20:09:23.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 14,
+    "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2, after host::workspace, on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. AC-6ffdb33d.1 is the claim of the bats suite, and AC-6ffdb33d.2 is vc's one comparison with its scan by hand at the first use. Make its AT row, with the literal id in the test file, before its proof run. The suite is the tree's first, so it also releases hold 7. vc's names file is ready, outside the tree: one fixed string on each line, with no comment line and no blank line. vc asks for two more line classes in it: a word line (eg `word <string>`), which matches a whole word in exact case, for a short name that a fixed string in any case matches inside common words, and an allow line. On this host, git grep -E takes no backslash b as a word boundary, and it gives no hit and no error, so the word class uses -w with -F, or -P, and a planted sample proves it. When the command is built, send vc the syntax of each line class, and vc adds them to its file."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8FB7J5K4550PK5SSSDJH4BK",
+  "ts": "2026-11-27T20:30:28.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go (vc's order 1). END sent to vc at 20:35Z, on the board and live: bank 7a27762 on dc/6d89, one commit on main's 8aa726a; green (fmt rust, test rust with cybrisvcs's lib tests 248 passed, 19 of them host::workspace's, and check all); and 27 of 27 planted defects red on their named tests. It holds cc's signature and rules and cc's rulings of today: the empty directory, the mark cybri.workspace=true that make sets and that remove needs, a half clone with the mark, .git taken last, and an absolute ceiling. It waits for vc's landing and for cc's signature of AC-6d8969c5.2, asked at 20:35Z. After the landing, remove the worktree by the fold's checks."
+  }
+}

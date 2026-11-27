@@ -1,0 +1,16 @@
+{
+  "id": "01M8FB7JFQXV0D8V1V3QF7WK9V",
+  "ts": "2026-11-27T20:30:28.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, each after its own gate. They wait for cc's new unit for the facade and cybrid's daemon mode, and no longer for d0b9 (vc, 20:25Z); cc sends its id. The binaries (cybrid and cywkr, per hv's decision 22) come after that unit. The install and remove scripts (AC-530a368d.1) come when that unit names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key comes after that unit, in the form of hv's decision 29, which hv confirmed in kovacs-sysadm's window: restrict, a from option with rhadamanth's address on the Parallels network, and the forced command <bin dir>/cybrid bridge, then the public key and the identity. Append it to authorized_keys and never replace the line that is there; Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges."
+  }
+}
