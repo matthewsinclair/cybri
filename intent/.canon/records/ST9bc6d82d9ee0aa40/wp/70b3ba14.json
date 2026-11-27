@@ -1,0 +1,10 @@
+{
+  "id": "70b3ba14",
+  "origin": "01M8F45NTSB762YBEFEHPV211V",
+  "title": "The pool in the client: start it, find its workers, and end it",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Give the cybri client the verbs of a pool: start it at N, list the workers that are ready, and end it. The client learns each worker's address and proves the worker's identity before it sends a verb, and each worker accepts the agents' keys only. A step that starts machines prints its target and its size first, and it runs inside limits that no agent's key can change. This is the agent's side of the pool, as a command line and as MCP tools, so that one Claude runs a session with no script. It needs the target layer, the spike's step 3 (the client), and hv's ruling on who dials whom. Owner: ic, with cc for what ready means.",
+  "body": "",
+  "preamble": ""
+}

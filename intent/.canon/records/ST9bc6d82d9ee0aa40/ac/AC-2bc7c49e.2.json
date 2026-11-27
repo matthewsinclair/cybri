@@ -1,0 +1,8 @@
+{
+  "id": "AC-2bc7c49e.2",
+  "text": "The built image holds no private key, no token, no password hash, and no machine identity, and the image's build stops when a check finds one.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

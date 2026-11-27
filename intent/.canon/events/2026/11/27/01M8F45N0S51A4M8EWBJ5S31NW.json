@@ -1,0 +1,15 @@
+{
+  "id": "01M8F45N0S51A4M8EWBJ5S31NW",
+  "ts": "2026-11-27T18:27:05.882Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST9bc6d82d9ee0aa40/8936fb24"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Project layer: a pinned devShell for the first repositories, and the measure of a build's peak memory and CPU"
+  }
+}

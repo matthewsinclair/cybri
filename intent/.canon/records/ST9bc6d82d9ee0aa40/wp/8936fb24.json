@@ -1,0 +1,10 @@
+{
+  "id": "8936fb24",
+  "origin": "01M8F45N0S51A4M8EWBJ5S31NW",
+  "title": "Project layer: a pinned devShell for the first repositories, and the measure of a build's peak memory and CPU",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "Give Cybri's own repository, and each other repository that hv names as first, a devShell in its own flake. The devShell pins the toolchain and holds every tool that the repository's verb surface calls. Run the check and test verbs inside it, and record the peak memory, the CPU time, and the elapsed time. The note sizes a worker from an assumed starting size, and it says that the real size comes from measured builds (its section \"Purpose and requirements\"). The measure needs no step of the spike, and it can run on a host that hv has today. A devShell in another project's repository is that project's own work. Owner: dc.",
+  "body": "",
+  "preamble": ""
+}

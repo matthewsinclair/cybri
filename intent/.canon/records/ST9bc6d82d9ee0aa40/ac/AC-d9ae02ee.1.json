@@ -1,0 +1,8 @@
+{
+  "id": "AC-d9ae02ee.1",
+  "text": "The package builds the three binaries from a clean checkout with the locked inputs only, and the built cybrid answers facts.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

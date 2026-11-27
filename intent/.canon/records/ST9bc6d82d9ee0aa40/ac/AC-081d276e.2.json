@@ -1,0 +1,8 @@
+{
+  "id": "AC-081d276e.2",
+  "text": "On a host that declares no SOE, facts says that there is none.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-55bab44b.1",
+  "text": "A worker that starts from the image runs cybrid with no step by hand, and its facts give the SOE version of the flake revision that built the image.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

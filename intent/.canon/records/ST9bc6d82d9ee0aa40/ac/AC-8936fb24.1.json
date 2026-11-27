@@ -1,0 +1,8 @@
+{
+  "id": "AC-8936fb24.1",
+  "text": "Cybri's own verbs, check all and test all, run green inside Cybri's devShell with no other program path.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

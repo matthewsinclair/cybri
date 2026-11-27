@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5H0FVM0JCZKK9GHY93K",
+  "ts": "2026-11-27T18:34:28.768Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-42acc6c3.2"
+  },
+  "payload": {
+    "text": "The threat model names the threats that a pool adds, with what closes each one. They include the machine's credentials, a shared cache that a task can write, and the identity of a new worker."
+  }
+}

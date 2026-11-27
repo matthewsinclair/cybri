@@ -1,0 +1,10 @@
+{
+  "id": "177ca2f3",
+  "origin": "01M8F45P7EDKZV7ZA2FAAYJ2QT",
+  "title": "Caches from the first phase: toolchains, compiled objects, and dependencies, cold against warm",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Give a new worker warm caches from the first phase:\n\n- a binary cache for the toolchains of each devShell;\n- a compiler cache for Rust;\n- a cache of a project's dependencies, keyed on its lock file.\n\nMeasure a cold run against a warm run of the first repositories on a new worker. A pool that goes from zero to N starts every worker empty, and the note names this as the main hidden cost of the elastic design. A job is not trusted, so the design says who can write each cache. It needs the project layer, the target layer, and hv's ruling on who writes the shared caches. Owner: dc.",
+  "body": "",
+  "preamble": ""
+}

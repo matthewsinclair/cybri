@@ -1,0 +1,8 @@
+{
+  "id": "AC-55bab44b.2",
+  "text": "The pool never goes above its maximum. With no session, it returns to zero, and a record lists what still bills.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

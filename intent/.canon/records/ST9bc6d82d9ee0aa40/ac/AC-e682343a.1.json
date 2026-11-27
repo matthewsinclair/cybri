@@ -1,0 +1,8 @@
+{
+  "id": "AC-e682343a.1",
+  "text": "A job is done only after its logs, its comlog, its seals, and its result are in the store. The logs verb returns them after the worker is gone.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-e682343a.2",
+  "text": "A second run of one job id leaves one record in the store.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

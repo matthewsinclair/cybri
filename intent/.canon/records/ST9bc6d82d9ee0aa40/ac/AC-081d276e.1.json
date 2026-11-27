@@ -1,0 +1,8 @@
+{
+  "id": "AC-081d276e.1",
+  "text": "facts returns the SOE version that the image declares, and a job's record carries the same version.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

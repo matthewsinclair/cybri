@@ -1,0 +1,10 @@
+{
+  "id": "e682343a",
+  "origin": "01M8F45P39S5JGP2EEGS1XX00A",
+  "title": "Durable results: logs, comlogs, seals, and artefacts leave the worker before a job is done",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Send a job's record off the worker before the job counts as done. The record is the raw logs, the comlog, the seals, the result, and the artefacts that the verb declares. Each part goes to a durable store under the job id, so a second run of the job takes the place of the first. In the spike the raw logs stay on the host. A pool's worker is removed at the end of a session, so the host cannot be the store. The logs verb then reads from the store when the worker is gone. It needs the spike's step 1 (logs, the comlog, and seals) and the target layer. Owners: cc for the record, and dc for the store.",
+  "body": "",
+  "preamble": ""
+}

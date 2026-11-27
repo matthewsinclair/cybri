@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.3",
+  "text": "One coding agent starts a pool of N workers, runs one plan over them through Cybri, and gets one result back. Every worker reported the same SOE version.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

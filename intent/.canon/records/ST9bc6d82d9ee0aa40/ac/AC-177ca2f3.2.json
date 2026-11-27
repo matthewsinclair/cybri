@@ -1,0 +1,8 @@
+{
+  "id": "AC-177ca2f3.2",
+  "text": "The design says who can write each cache, and a task outside that set cannot write it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

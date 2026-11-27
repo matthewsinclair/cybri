@@ -1,0 +1,15 @@
+{
+  "id": "01M8F45N82X8QB4P6VR5ZQAAN0",
+  "ts": "2026-11-27T18:27:06.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST9bc6d82d9ee0aa40/081d276e"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "The SOE version in facts and in each job's record"
+  }
+}

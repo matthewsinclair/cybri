@@ -1,0 +1,8 @@
+{
+  "id": "AC-42acc6c3.1",
+  "text": "A task on a worker cannot read the machine's credentials. It cannot write cybrid's files or the agents' keys. It cannot connect to a host that is not on its grant's list.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

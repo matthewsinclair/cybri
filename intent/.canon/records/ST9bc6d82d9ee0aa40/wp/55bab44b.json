@@ -1,0 +1,10 @@
+{
+  "id": "55bab44b",
+  "origin": "01M8F45NNZTG0D9RFSX1XYBP20",
+  "title": "Target layer for the first cloud: the machine image, and a pool from zero to a hard maximum",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Write the target layer for the first cloud, and build the machine image from the flake on a host of the worker's architecture. Define the pool with a minimum of zero and a hard maximum. Give it a backstop that returns it to zero when a session ends badly. The site's facts are the agents' public keys and the names of the stores. They reach a worker at its start, and they stay out of the image and out of this public tree. A worker's own role in the cloud holds the minimum. It needs the worker layer, and hv's rulings on the account, the region, the limits, and the architecture. Owner: dc.",
+  "body": "",
+  "preamble": ""
+}

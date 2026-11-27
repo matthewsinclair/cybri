@@ -1,0 +1,8 @@
+{
+  "id": "AC-70b3ba14.2",
+  "text": "The client refuses a worker whose identity it cannot prove, and it refuses a pool whose workers report more than one SOE version.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

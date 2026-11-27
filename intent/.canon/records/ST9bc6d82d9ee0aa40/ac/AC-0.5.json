@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.5",
+  "text": "hv has chosen the worker size, the concurrency, and the purchasing mix from the measured cost of each successful run.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

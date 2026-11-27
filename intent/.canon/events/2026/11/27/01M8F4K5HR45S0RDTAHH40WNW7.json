@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5HR45S0RDTAHH40WNW7",
+  "ts": "2026-11-27T18:34:28.793Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-e682343a.1"
+  },
+  "payload": {
+    "text": "A job is done only after its logs, its comlog, its seals, and its result are in the store. The logs verb returns them after the worker is gone."
+  }
+}

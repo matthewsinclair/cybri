@@ -1,0 +1,10 @@
+{
+  "id": "48073dfa",
+  "origin": "01M8F45PGJC86NS3AB7PGW8TSB",
+  "title": "Only past break-even: a dedicated host with microVM guests from the same worker module",
+  "scope": "L",
+  "status": "not-started",
+  "objective": "This package starts only when the measured use passes the note's break-even. It runs the same worker module as microVM guests on one dedicated host, which keeps its caches warm between sessions. The host shares its store with the guests read-only, so a guest's image is small and every guest takes the toolchains that are on the host. The spike's design says that workers that live long and keep their caches suit our suites better than fresh machines. The note says the same of a pool that runs most of the day. It needs the cost record, and hv's word. Owner: dc.",
+  "body": "",
+  "preamble": ""
+}

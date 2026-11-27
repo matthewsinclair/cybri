@@ -1,0 +1,10 @@
+{
+  "id": "004ab58d",
+  "origin": "01M8F45NYYW29EA28WQH1YWG3K",
+  "title": "Leases: a lost worker loses no job and makes no duplicate result",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Make a job safe against the loss of its worker. A job is leased to a worker for a bounded time, and the worker's heartbeat renews the lease. When a lease ends, the job goes to another worker, and its result takes the place of any earlier one under the same job id. A verb of the publish class never runs in the pool that retries. Spot capacity and plain failures make a lost worker a normal event, so correctness cannot depend on a warning. It needs the spike's steps 4 and 5 (plans with a fold, and effect classes) and the pool in the client. It also needs hv's ruling on where the queue lives. Owner: cc.",
+  "body": "",
+  "preamble": ""
+}

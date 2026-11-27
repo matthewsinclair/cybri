@@ -1,0 +1,8 @@
+{
+  "id": "AC-2bc7c49e.1",
+  "text": "In a VM built from the worker module, an agent submits one job through fatline. The job ends with the counts and the verdict of the spike's step 1 proof.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

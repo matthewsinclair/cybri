@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5EQTCXMMRD3R4FJW04E",
+  "ts": "2026-11-27T18:34:28.695Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-8936fb24.2"
+  },
+  "payload": {
+    "text": "For each of the first repositories, a record gives the peak memory, the CPU time, and the elapsed time of its check and test verbs inside the devShell. The record names the host and the revision."
+  }
+}

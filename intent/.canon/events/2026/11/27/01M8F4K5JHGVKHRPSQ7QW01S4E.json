@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5JHGVKHRPSQ7QW01S4E",
+  "ts": "2026-11-27T18:34:28.817Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-48073dfa.2"
+  },
+  "payload": {
+    "text": "The same worker module runs as a guest on the dedicated host. A job in a guest ends with the counts and the verdict of the spike's step 1 proof."
+  }
+}

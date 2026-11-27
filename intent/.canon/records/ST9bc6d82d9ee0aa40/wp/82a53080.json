@@ -1,0 +1,10 @@
+{
+  "id": "82a53080",
+  "origin": "01M8F45PC382C9WHYAZ4EVJFWD",
+  "title": "Spot workers and the cost of a successful run, for hv's choice of size, concurrency, and purchasing mix",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Run the same workload on Spot workers of mixed types, and measure how often a worker is taken back. Then compare On-Demand, Spot, and the sizes that the first measure suggests. For each, record the cost of each successful run, the elapsed time, and the effort to operate. hv chooses the worker size, the concurrency, and the purchasing mix from that record. The measure uses the counting rule of the spike's step 3 for the agent's cost, and worker-hours for the machines' cost. It needs leases, durable results, and the caches, because Spot is safe only when a lost worker loses nothing. Owner: dc for the measure, and vc puts the choice to hv.",
+  "body": "",
+  "preamble": ""
+}

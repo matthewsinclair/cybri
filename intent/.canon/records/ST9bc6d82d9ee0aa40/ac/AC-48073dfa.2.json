@@ -1,0 +1,8 @@
+{
+  "id": "AC-48073dfa.2",
+  "text": "The same worker module runs as a guest on the dedicated host. A job in a guest ends with the counts and the verdict of the spike's step 1 proof.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

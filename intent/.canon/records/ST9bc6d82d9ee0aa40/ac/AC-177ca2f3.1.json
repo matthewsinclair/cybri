@@ -1,0 +1,8 @@
+{
+  "id": "AC-177ca2f3.1",
+  "text": "For each of the first repositories, a record gives the elapsed time of a cold run and of a warm run on a new worker, with each cache's hit rate.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

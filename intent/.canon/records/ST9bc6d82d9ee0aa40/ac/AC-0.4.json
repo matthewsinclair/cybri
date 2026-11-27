@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.4",
+  "text": "On the real pool, a worker that is stopped in the middle of a job loses no job, and makes no duplicate result and no side effect.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

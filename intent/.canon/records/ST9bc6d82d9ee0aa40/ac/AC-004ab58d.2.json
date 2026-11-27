@@ -1,0 +1,8 @@
+{
+  "id": "AC-004ab58d.2",
+  "text": "A pool that retries refuses a verb of the publish class.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5FFGQS4J6R13Z9WG1G2",
+  "ts": "2026-11-27T18:34:28.719Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-2bc7c49e.1"
+  },
+  "payload": {
+    "text": "In a VM built from the worker module, an agent submits one job through fatline. The job ends with the counts and the verdict of the spike's step 1 proof."
+  }
+}

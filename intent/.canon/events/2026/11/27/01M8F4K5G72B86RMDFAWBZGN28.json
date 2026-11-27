@@ -1,0 +1,14 @@
+{
+  "id": "01M8F4K5G72B86RMDFAWBZGN28",
+  "ts": "2026-11-27T18:34:28.744Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-42acc6c3.1"
+  },
+  "payload": {
+    "text": "A task on a worker cannot read the machine's credentials. It cannot write cybrid's files or the agents' keys. It cannot connect to a host that is not on its grant's list."
+  }
+}

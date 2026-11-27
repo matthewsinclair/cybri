@@ -1,0 +1,8 @@
+{
+  "id": "AC-70b3ba14.1",
+  "text": "The client starts a pool at N, waits until N workers answer facts with one SOE version, and ends the pool at zero.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
