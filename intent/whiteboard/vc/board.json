@@ -299,7 +299,8 @@
       "kind": "hold",
       "seq": 8,
       "text": "The note docs/research/agentic-build-swarm.md is hv's own research, and it is the basis of the thread Agentic Build Swarm (hv's decision 24). It is untracked in the main checkout and stays out of every commit. Released when hv says if the note itself goes in the tree.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:29:16.971Z",
       "recorded_at": "2026-11-27T18:10:04.270Z",
       "edited_at": "2026-11-27T18:19:09.310Z"
     }

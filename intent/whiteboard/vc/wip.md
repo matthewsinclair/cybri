@@ -27,7 +27,6 @@ claims: []
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
-- The note docs/research/agentic-build-swarm.md is hv's own research, and it is the basis of the thread Agentic Build Swarm (hv's decision 24). It is untracked in the main checkout and stays out of every commit. Released when hv says if the note itself goes in the tree. (edited)
 
 ## Watch-outs
 

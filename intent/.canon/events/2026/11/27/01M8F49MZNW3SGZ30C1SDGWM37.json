@@ -1,0 +1,15 @@
+{
+  "id": "01M8F49MZNW3SGZ30C1SDGWM37",
+  "ts": "2026-11-27T18:29:16.917Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Names, the note, and Intent's guard. Three rulings on the points that vc put about the thread Agentic Build Swarm. One: the name of the project that built the dev VM is a client's name, and it stays out of the tree, the boards, and the commit messages. The name devvm is allowed for the dev VM project. Two: hv's research note goes in the tree, and it is on main as 33882ff. Three: vc raises dc's finding on Intent's guard for orphan test files as an issue in Intent's own project, for a fix at a later time. It is Intent's issue I3140d68. hv: \"No, don't mention the Client's name there. 'devvm' is ok as a project name as it means nothing and it is already part of the [other project's] material anyway.\" hv: \"It needs to be committed, too.\" hv: \"Please use \"intent issues\" (in [Intent's checkout]) to raise that issue to be fixed in Intent later.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the words in brackets stand for a project's name and for a local path."
+  }
+}
