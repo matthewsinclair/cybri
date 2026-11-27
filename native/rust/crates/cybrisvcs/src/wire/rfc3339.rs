@@ -114,7 +114,7 @@ fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
   era * DAYS_PER_ERA + day_of_era - EPOCH_FROM_0000_03_01
 }
 
-/// The date of a number of days since 1970-01-01, as year, month and day.
+/// The date of a number of days since 1970-01-01, as year, month, and day.
 fn civil_from_days(days: i64) -> (i64, i64, i64) {
   let days = days + EPOCH_FROM_0000_03_01;
   let era = days.div_euclid(DAYS_PER_ERA);

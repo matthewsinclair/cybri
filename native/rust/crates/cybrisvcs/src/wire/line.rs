@@ -88,7 +88,7 @@ impl DecodeError {
 /// spacing or key order.
 ///
 /// The bytes are canonical when the value's type holds no float, no
-/// `serde_json::Value` and no map with unordered keys: a map is a
+/// `serde_json::Value`, and no map with unordered keys: a map is a
 /// `BTreeMap`, so its keys sort.
 pub fn canonical<T: Serialize>(value: &T) -> Result<Vec<u8>, EncodeError> {
   Ok(serde_json::to_vec(value)?)

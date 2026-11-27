@@ -40,7 +40,7 @@ pub enum SocketPathError {
 /// cybrid and fatline both get the path from this one function, so they
 /// always agree. The path is `$XDG_STATE_HOME/cybri/cybrid.sock` when
 /// `XDG_STATE_HOME` is an absolute path. When `XDG_STATE_HOME` is not set, is
-/// empty or is relative, the path is `$HOME/.local/state/cybri/cybrid.sock`,
+/// empty, or is relative, the path is `$HOME/.local/state/cybri/cybrid.sock`,
 /// as the XDG base directory rules say. cybrid makes the directory with mode
 /// [`SOCKET_DIR_MODE`] and the socket with mode [`SOCKET_MODE`].
 ///
