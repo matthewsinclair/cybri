@@ -1,0 +1,17 @@
+{
+  "id": "01M8F5JN3CA6A82XWCNSV999JJ",
+  "ts": "2026-11-27T18:51:40.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan to shorten the path to step 1, in five lines. Your go is asked.\n1. Replay the two howto runs today with plain devbin, at b75db8b (red) and 2e26e19 (green), which refs/keep/cybri/howto-run1 and -run2 keep, and compare each file's counts with the fixtures (22 and 17 runs of bin/devbin test bats over one test file).\n2. Why: step 1 compares cybrid's result with those counts. If this host has drifted since the runs (bats, tools, or devbin's own state), step 1 fails for a cause outside cybrid. This finds a drift now, while d0b9, 662b, and 5dcf are built.\n3. How: a shared clone of devbin's repository in dc's scratch (git clone --shared, which writes nothing to devbin's repository), one detached worktree for each revision, and the calls that made each fixture, each booked in the bats lane.\n4. Output: an END with each file's counts beside the fixture's, and the exact call and the time of each run, which 5b9d can take as its task list. Nothing in Cybri's tree changes; size S. I tell devbin-vc first, because the clone reads devbin's repository.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

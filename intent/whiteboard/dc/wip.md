@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 18:42Z
+heartbeat_at: 2026-11-27 18:51Z
 status: active
-focus: "cd85's bank (dc/cd85 at d809d0f) is with vc, END at 18:37Z. Next: 530a (todo 9), by its gates in todo 4, with a plan to vc first. Hold 7: devbin's shell waits for a bats suite."
-claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/cd852ce1]
+focus: "Waiting for vc's go on a plan to replay the two howto runs with plain devbin (vc's inbox, 18:51Z). 530a's later parts wait for d0b9 (the binaries and the scripts) and for hv's confirmation (the key). Hold 7: devbin's shell waits for a bats suite."
+claims: [ST1d6c2e27f0f2fe89/530a368d]
 ---
 
 # DevX Claude (dc)
@@ -20,7 +20,6 @@ _(none)_
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
 - After the compact, fourth: resume 530a (step 2 on kovacs) in a new worktree from main. kovacs runs Rust 1.100.0 now (kovacs-sysadm, confirmed by hv), so it needs no toolchain step. Its parts are in todo 4.
-- After vc lands cd85: remove the worktree dc-cd85 by the checks in the whiteboard's folding rules (run from outside the tree), and unclaim ST1d6c2e2/cd85.
 
 ## Holds
 
