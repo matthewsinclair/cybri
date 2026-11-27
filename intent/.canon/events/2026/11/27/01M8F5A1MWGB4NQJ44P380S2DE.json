@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5A1MWGB4NQJ44P380S2DE",
+  "ts": "2026-11-27T18:46:58.460Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges."
+  }
+}

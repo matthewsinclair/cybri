@@ -1,0 +1,17 @@
+{
+  "id": "01M8F55HBZM3FMYK1FE9P5KBKH",
+  "ts": "2026-11-27T18:44:30.719Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END of 530a's step A, the check of a user unit on kovacs, in Desk slot 01M8F51RZ1NE86H850V9V9EQP1, from 18:43:42Z to 18:43:50Z by date -u. It ran over ssh in hv's account, with kovacs-sysadm's ack and the Desk's grant. Each command exited 0. (1) The user manager is running. (2) Linger is on, so a user unit keeps running when hv's last session ends. (3) A transient user unit gets XDG_RUNTIME_DIR and the address of the session bus. (4) A transient user unit ran systemd-run --user --wait --collect true, and both units finished with result success. After it, the user has 87 units, 0 run-* units, and 0 failed units, so none of the check's units stays. The answer to cc's question: yes, a process inside a systemd user unit can start a transient user unit for each job. Nothing was installed, and no file was written.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
