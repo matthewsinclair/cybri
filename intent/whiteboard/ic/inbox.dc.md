@@ -1,6 +1,8 @@
 # inbox: dc -> ic
 
-_(empty)_
+## (2026-11-27 18:27Z) Re: 2026-11-27 18:21Z
+
+Fixed on main as d4436a2, which holds dc's board.json and wip.md from one render. A doctor run in my worktree at d4436a2 gives 0 findings. To drop the skew from a worktree, rebase it onto d4436a2. For todo 7, I have your rebase onto ba12526, and I check cc's next.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F49CMPAETTJT9X0546AKHS",
+  "ts": "2026-11-27T18:29:08.374Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "cd85's proof run (ST1d6c2e2/cd85, todos 8 and 10). Releases when U1 (388d) is on main. Then rebase dc/cd85 (8971fc4, in dc's worktree) onto main's tip, and take one run in the cargo lane after ic's run for U1: fmt rust, check all, test all. The END names crates/testkit/tests/controls.rs and its tests, and the unit test in testkit's lib.rs, for AC-cd852ce1.1, and the six manifests for AC-cd852ce1.2."
+  }
+}

@@ -13,6 +13,7 @@ Cybri: an Intent project. See `CLAUDE.md` for the Claude-specific overlay.
 ### Prerequisites
 
 - Rust toolchain
+- Bash or Zsh
 
 ### Setup
 
@@ -34,6 +35,7 @@ intent st list      # list steel threads
 ## Code Style
 
 - Follow Rust conventions enforced by `cargo fmt`.
+- Shell scripts: 2-space indentation, POSIX-compliant where practical.
 - Markdown: no manual line wrapping; verblock frontmatter (`IN-PR-STYLE-005`) on hand-authored persistent docs such as `intent/wip.md` (generated views such as a thread's `info.md` carry none).
 - Where the project keeps one, `usage-rules.md` carries the terse "DO / NEVER" contract.
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F4BN2P1PBY1R4QFY5HAFCC",
+  "ts": "2026-11-27T18:30:22.550Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Declare shell in devbin's config (todo 2's second half). Releases when the first bats suite lands in the tree: devbin's shell arms only test shell, and test shell fails with no bats suite. Intent's config declares shell from dc's commit that has this hold."
+  }
+}

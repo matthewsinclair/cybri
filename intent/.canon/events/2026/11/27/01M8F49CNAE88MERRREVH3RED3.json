@@ -1,0 +1,15 @@
+{
+  "id": "01M8F49CNAE88MERRREVH3RED3",
+  "ts": "2026-11-27T18:29:08.394Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23), then tell vc. Releases when no worktree on disk holds rust-toolchain.toml and every live seat branch is on ba12526 or later. Not yet: cc's U3 worktree (cc/55cd at 7faf661) holds the pin, and ic's lens branch (ic/0ad1-lens) is not rebased. Check with git worktree list and a test for rust-toolchain.toml in each tree."
+  }
+}

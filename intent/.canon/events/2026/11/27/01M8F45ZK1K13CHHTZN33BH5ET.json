@@ -1,0 +1,17 @@
+{
+  "id": "01M8F45ZK1K13CHHTZN33BH5ET",
+  "ts": "2026-11-27T18:27:16.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Fixed on main as d4436a2, which holds dc's board.json and wip.md from one render. A doctor run in my worktree at d4436a2 gives 0 findings. To drop the skew from a worktree, rebase it onto d4436a2. For todo 7, I have your rebase onto ba12526, and I check cc's next.",
+    "fyi": false,
+    "re": "2026-11-27 18:21Z",
+    "recipient": "ic"
+  }
+}

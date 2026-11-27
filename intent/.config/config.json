@@ -6,7 +6,8 @@
   "created": "2026-11-27T15:09:49.983Z",
   "intent_dir": "intent",
   "languages": [
-    "rust"
+    "rust",
+    "shell"
   ],
   "backup": {
     "schedule": "daily"
