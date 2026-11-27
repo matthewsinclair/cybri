@@ -1,0 +1,26 @@
+# Cybri
+
+Cybri lets one coding agent direct many runs on remote hosts. A daemon, cybrid, runs on each host. The agent sends it a verb and the verb's arguments, for a project at a revision. The agent never sends a command line. cybrid runs the verb under a time bound, in a workspace made at that revision. It keeps the whole log on the host and uses no inference. Its result fits a small budget. The result says what its verdict rests on and what it left out. cymgr runs each job, and cywkr runs each task. The client, cybri, is a command line and an MCP server, and it reaches each host over ssh.
+
+## A build spike
+
+Cybri is a build spike. It is not ready for use, and the spike can end in a decision to stop. Do not run cybrid on a host that matters. It runs work for a remote agent, and its policy and its sandbox are not built yet. Its plan and the state of each step are in steel thread ST1d6c2e2, under `intent/`.
+
+## Build and test
+
+Build and test the tree through `bin/devbin` only. Do not run cargo directly. The tree carries its own copy of devbin in `bin/`.
+
+| Command                | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `bin/devbin check all` | Runs every check gate.                                          |
+| `bin/devbin test all`  | Runs every test suite.                                          |
+| `bin/devbin fmt rust`  | Formats the Rust code in place.                                 |
+| `bin/devbin fmt md`    | Formats the Markdown at the root, or the paths given, in place. |
+| `bin/devbin doctor`    | Checks devbin's own install and config.                         |
+| `bin/devbin --help`    | Lists every verb.                                               |
+
+`rust-toolchain.toml` pins the Rust toolchain, and rustup installs that version. The licence gate needs cargo-deny.
+
+## Licence
+
+Cybri is released under the MIT licence. See [LICENSE](LICENSE).
