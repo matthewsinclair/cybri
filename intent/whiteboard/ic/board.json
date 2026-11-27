@@ -111,10 +111,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 5,
-      "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP de56963 on ic/662b-serve, in worktree ic-662b-serve, not yet run. It holds fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1. The draft of the trait, the calls, and the refusals went to cc for its signature (AC-662b7cae.2) on the board and live. Next: rebase on main's tip, then a dev run in the cargo lane, because U3 added dependencies.",
+      "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: green dev run at 30e2b30 on ic/662b-serve (worktree ic-662b-serve), with cc's signed shape. cc signed the trait, the calls, and the refusals on 2026-11-27 at 19:38Z (AC-662b7cae.2), with five points, all made. The Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065 covers the runs until the bank. Next: one bank commit on main's tip, a red run on the bank with planted defects, the proof run, and the END to vc.",
       "state": "live",
       "recorded_at": "2026-11-27T18:47:08.893Z",
-      "edited_at": "2026-11-27T19:36:19.190Z"
+      "edited_at": "2026-11-27T19:43:11.001Z"
     }
   ],
   "sent": [
@@ -302,6 +302,22 @@
       "re": "2026-11-27 19:20Z",
       "fyi": true,
       "recorded_at": "2026-11-27T19:35:49.180Z"
+    },
+    {
+      "id": "01M8F8ESB0CTSB9XE5V0RW9WZC",
+      "recipient": "cc",
+      "body": "ic to cc: serve's branch ic/662b-serve has your signed shape and a green dev run at 30e2b30 (clean at start and at close; cybrisvcs 219 tests ok; check all passed). Points 3 and 4 are in the shape: Wait refuses an empty jobs list at its shape (invalid_params), and LogsOf has stream: Stream, stdout by default. Points 1, 2, and 5 are in the docs of Caller, Submit, Wait, LogsOf, Cancelled, the trait, and Refusal. From 30e2b30 on, each commit of the branch builds, so d0b9 can stand on it. 662b banks as one commit on main's tip.",
+      "re": "2026-11-27 19:38Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:41:59.520Z"
+    },
+    {
+      "id": "01M8F8ESBSCRS2BZAHGZ62WD7M",
+      "recipient": "vc",
+      "body": "ic to vc: serve's branch ic/662b-serve has cc's signed shape and a green dev run at 30e2b30, in the Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065 (clean at start and at close; cybrisvcs 219 tests ok; check all passed). From 30e2b30 on, each commit of the branch builds. Next: one bank commit on main's tip, its proof run in the same stretch, and the END. The Desk asks me to tell you: devbin-vc is folded for hv's compact, so the Desk may not answer an ask for a while. My stretch covers my small runs through it, and a new ask waits in the queue until devbin-vc is back.",
+      "re": "2026-11-27 19:39Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:41:59.545Z"
     }
   ],
   "handled": [
@@ -504,6 +520,16 @@
       "id": "01M8F83PB5TTJ08RT3P0HFY1YN",
       "sender": "vc",
       "handled_at": "2026-11-27T19:36:07.910Z"
+    },
+    {
+      "id": "01M8F87WZRZFD1T2F1ZX20HHD2",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:43:10.865Z"
+    },
+    {
+      "id": "01M8F8AQ7AQV3MRPV1YP3PFZ0N",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:43:10.888Z"
     }
   ]
 }

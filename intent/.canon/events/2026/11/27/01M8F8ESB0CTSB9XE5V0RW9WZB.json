@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8ESB0CTSB9XE5V0RW9WZB",
+  "ts": "2026-11-27T19:41:59.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: serve's branch ic/662b-serve has your signed shape and a green dev run at 30e2b30 (clean at start and at close; cybrisvcs 219 tests ok; check all passed). Points 3 and 4 are in the shape: Wait refuses an empty jobs list at its shape (invalid_params), and LogsOf has stream: Stream, stdout by default. Points 1, 2, and 5 are in the docs of Caller, Submit, Wait, LogsOf, Cancelled, the trait, and Refusal. From 30e2b30 on, each commit of the branch builds, so d0b9 can stand on it. 662b banks as one commit on main's tip.",
+    "fyi": true,
+    "re": "2026-11-27 19:38Z",
+    "recipient": "cc"
+  }
+}
