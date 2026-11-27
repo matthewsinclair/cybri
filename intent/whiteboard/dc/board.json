@@ -5,13 +5,11 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
-    "heartbeat_at": "2026-11-27T17:54:32.372Z",
+    "heartbeat_at": "2026-11-27T17:57:10.565Z",
     "status": "active",
-    "focus": "8c7a is banked at 6d2f5b3, and the END is with vc. Next: remove its worktree after the landing, and rustup's 1.100.0 after cc and ic rebase (hv's decision 23); 530a waits behind 8c7a.",
+    "focus": "Resume after the compact, in vc's order: todo 8 (authors in [workspace.package]), todo 2 (declare shell, with its proof), todo 7 (remove rustup's 1.100.0 once cc and ic have rebased onto ba12526), then todo 9 (530a). Nothing of dc's is uncommitted.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/e5413c42",
-      "ST1d6c2e27f0f2fe89/530a368d",
-      "ST1d6c2e27f0f2fe89/8c7afac4"
+      "ST1d6c2e27f0f2fe89/530a368d"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -58,9 +56,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 2,
-      "text": "Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.",
+      "text": "After the compact, second: declare shell, with its proof, because design/brand/export.zsh is in the tree (vc). Measured: Intent's shell critic declines zsh, and devbin's shell arms only test shell, which fails with no bats suite. My plan to vc: Intent's config now, and devbin's when the first bats suite lands.",
       "state": "live",
-      "recorded_at": "2026-11-27T15:55:19.278Z"
+      "recorded_at": "2026-11-27T15:55:19.278Z",
+      "edited_at": "2026-11-27T17:56:24.873Z"
     },
     {
       "node": "dc",
@@ -157,7 +156,8 @@
       "kind": "hold",
       "seq": 4,
       "text": "530a waits behind 8c7a (vc, on hv's decision 20). Released when 8c7a is on main. Its toolchain step is void then, because no pin remains, and the Desk and kovacs-sysadm have been told.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:56:24.757Z",
       "recorded_at": "2026-11-27T17:33:20.462Z"
     },
     {
@@ -165,7 +165,8 @@
       "kind": "doing",
       "seq": 5,
       "text": "8c7a, hv's decisions 20 and 22: banked at 6d2f5b3 on dc/8c7a-native-rust, on main's e453f8d, and the END is with vc. It waits for vc's landing; then I remove its worktree.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:56:24.738Z",
       "recorded_at": "2026-11-27T17:33:20.482Z",
       "edited_at": "2026-11-27T17:54:08.484Z"
     },
@@ -173,9 +174,34 @@
       "node": "dc",
       "kind": "todo",
       "seq": 7,
-      "text": "Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when the pin is off main and cc and ic have rebased, so that no tree asks for it again. Then tell vc.",
+      "text": "After the compact, third: remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when cc and ic have rebased onto ba12526, so that no tree asks for it again. Then tell vc.",
       "state": "live",
-      "recorded_at": "2026-11-27T17:54:08.549Z"
+      "recorded_at": "2026-11-27T17:54:08.549Z",
+      "edited_at": "2026-11-27T17:56:25.019Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 8,
+      "text": "After the compact, first (vc's order): add authors to [workspace.package] in native/rust/Cargo.toml as Intent has it, or tell vc why not.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:56:24.776Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 9,
+      "text": "After the compact, fourth: resume 530a (step 2 on kovacs) in a new worktree from main. kovacs runs Rust 1.100.0 now (kovacs-sysadm, confirmed by hv), so it needs no toolchain step. Its parts are in todo 4.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:56:25.088Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 10,
+      "text": "After the compact, with todo 8: two fixes to testkit's sweep, from cc's critic-rust read of cywkr's guard. (1) The sweep already matches the whole trimmed line, so a commented-out #[path] line is an orphan, and a unit test holds that case; add the check that a mod item follows the #[path] line. (2) The sweep lists only the top level of tests/, so a tests/<dir>/main.rs is compiled nowhere and seen by nothing; list it too. Add a negative control for each.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:57:47.875Z"
     }
   ],
   "sent": [
@@ -234,7 +260,8 @@
       "recipient": "ic",
       "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:18:22.948Z"
+      "recorded_at": "2026-11-27T16:18:22.948Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EWSZ34MWGBE009T3H23ESC",
@@ -257,7 +284,8 @@
       "recipient": "ic",
       "body": "For the setup's crates (ST1d6c2e2/9b8e): cc agrees the six names, with cybrid, cymgr and cywkr each a library plus a thin binary, and cybri-proto a library. What are cybri and cybri-lens: a library, a binary, or both? I cut empty skeletons only.",
       "fyi": false,
-      "recorded_at": "2026-11-27T16:18:59.863Z"
+      "recorded_at": "2026-11-27T16:18:59.863Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EX5ZWHJFH52194H7AE0EV7",
@@ -290,7 +318,8 @@
       "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:31:25.809Z",
-      "edited_at": "2026-11-27T17:21:10.139Z"
+      "edited_at": "2026-11-27T17:21:10.139Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EXHVKH1S04916711Q4JTWR",
@@ -298,7 +327,8 @@
       "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:31:25.809Z",
-      "edited_at": "2026-11-27T17:21:10.139Z"
+      "edited_at": "2026-11-27T17:21:10.139Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EXHVKH1S04916711Q4JTWS",
@@ -337,14 +367,16 @@
       "recipient": "ic",
       "body": "The TAP fixtures for your lens are on branch dc/5a6f-fixtures (438bce4), and vc lands them: fixtures/devbin-0.1.36/howto-run1 holds 22 logs of a red run (the failure is in whole-vendoredmd.tap), and howto-run2 holds 17 logs of a green rerun. Some lines are not TAP: devbin's verdict and log paths, which a reader must skip. The README there states the one change and the checksums.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:43:18.626Z"
+      "recorded_at": "2026-11-27T16:43:18.626Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EY9TTWQ1ZNY8VDVJVNN2BM",
       "recipient": "vc",
       "body": "hv to dc directly, in hv's words: \"hold for vc's next instructions\". So I hold, and my next work comes from you. 5a6f waits for you to land branch dc/5a6f-fixtures (438bce4).",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:44:31.452Z"
+      "recorded_at": "2026-11-27T16:44:31.452Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EZ3RZ8AH2ZM73FSA803WP5",
@@ -352,7 +384,8 @@
       "body": "1. Toolchain: kovacs has rustup with stable 1.99.1 only, and the tree pins 1.100.0. dc installs 1.100.0 there once, under a Desk slot, so that no measured job downloads it. cargo-deny, git, bats, and shellcheck are there.\n2. Binaries, after d0b9: kovacs has no clone of Cybri, and 21 GB of disk is free. dc builds cybrid, cymgr, and cywkr there through bin/devbin, from a bundle at the revision under test. dc installs them in the user's own bin directory, with no root. Who writes Molt's install of them is for hv, your todo 4.\n3. Daemon, after cc's choice: kovacs runs a systemd user instance with linger on, so cybrid can be a user unit that outlives every ssh session. dc writes the unit when cc says how cymgr outlives a restart of cybrid, eg KillMode=process or a transient unit for each job.\n4. Key, after WP 1138 and your todo 5: authorized_keys on kovacs is a plain file with one line. dc adds one key for each agent identity, with restrict and a forced command. A task runs as that same user and can change that file. So cc's draft must say if cybrid needs its own user, which takes root once.\n5. Desk: kovacs's 4 cores are rhadamanth's, and today's kovacs gates (devbin's check all, test all, and doctor) ran for 1,945 s. No Desk lane names a host, so dc asks the Desk how a kovacs run is booked. The test needs only devbin's tree as a bundle from the spike's clone, which holds both revisions of today's gates. Items 1 and 5 can start on your go.",
       "re": "2026-11-27 16:44Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T16:58:41.512Z"
+      "recorded_at": "2026-11-27T16:58:41.512Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EZFWABZ0ZRV82RMKB1PTQ3",
@@ -360,7 +393,8 @@
       "body": "e541 is started on your go. One question on its scope: the tree has no LICENSE file, and the MIT licence says that its notice goes with every copy. Shall the e541 commit add LICENSE, with the MIT text and the line 'Copyright (c) 2026 Matthew Sinclair'? Or is it a unit of its own? Until you say, the README names the MIT licence and links to no file.",
       "re": "2026-11-27 17:02Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:05:18.155Z"
+      "recorded_at": "2026-11-27T17:05:18.155Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8EZSX9S3MDQY2543G90A8TY",
@@ -368,21 +402,24 @@
       "body": "END ST1d6c2e2/e541: branch dc/e541-readme at 57d9092, on main's cd49cd3, through the gate. Nothing was dirty: the worktree was clean at the commit. The unit ran no cargo, so it booked no slot.\nREADME.md has 26 lines: what Cybri is in one paragraph (line 3), the build spike and the warning not to run cybrid on a host that matters (line 7), the bin/devbin commands (lines 11 to 22), and the MIT licence with a link to LICENSE (line 26). LICENSE is unchanged.\nbin/devbin fmt md formatted the file, and prettier --check passes. The scan read 1 file, 2,009 bytes: no local path, address, URL, host name, person name, or non-ASCII byte. The only project names are Cybri, devbin, and Intent.\nMy LICENSE question of 17:05Z was wrong: my check stopped on zsh's no-match error for README* and never looked for LICENSE.\nAC-e5413c42.1 holds when you land the branch.",
       "re": "2026-11-27 17:02Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:10:46.841Z"
+      "recorded_at": "2026-11-27T17:10:46.841Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8F02GPG658NQYCG9AT1HX4S",
       "recipient": "cc",
       "body": "dc to cc, for step 2 on kovacs (hv's decision 16, WP 530a). Two things.\n1. Your choice, please: how does cymgr outlive a restart of cybrid? On kovacs, cybrid runs as a systemd user unit in hv's account. With the default KillMode=control-group, a stop or restart of the unit kills every process in its cgroup, cymgr too. One way is KillMode=process on cybrid's unit. Another is that cybrid starts each cymgr in a transient unit of its own (systemd-run --user), which can also carry the resource limits that the design note names. I write the unit file when you choose. It bears on AC-d0b96f83.1.\n2. Host facts for the threat model (1138), from my read-only probe of kovacs today. Ubuntu on aarch64, kernel 7.0, 4 cores that are rhadamanth's, and 21 GB of 62 GB free. One account, hv's, with zsh as its login shell. A non-interactive ssh session has the user's local bin, cargo's bin, and the Homebrew bins on its PATH. The systemd user instance runs, and linger is on. authorized_keys is a plain file of one line, mode 600, and Molt never writes it. Under decision 16 a task runs with hv's rights, so it can change authorized_keys and cybrid's unit file and binaries, and it can reach cybrid's socket. The forced command stops only an honest client. devbin's release legs keep bare repos and caches in a work directory on kovacs, and the spike keeps out of them.",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:15:28.848Z"
+      "recorded_at": "2026-11-27T17:15:28.848Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8F28CJ8DA1QRTXB675QPAPC",
       "recipient": "vc",
       "body": "END ST1d6c2e2/8c7a: branch dc/8c7a-native-rust at 6d2f5b3, on main's e453f8d. The gate passed at 1528d85, and the rebase onto the tip moved no path of mine. Nothing was dirty: all 13 verdicts measured 6d2f5b3b8014. One proof run under the Desk's slot 01M8F20ARQNTA909JFAGCJ2J5G (granted light, CARGO_BUILD_JOBS=2 at the Desk's word).\nAC-8c7afac4.1: the workspace is in native/rust/ (Cargo.toml, Cargo.lock, rustfmt.toml with tab_spaces = 2, deny.toml, crates/), and fixtures/ stays at the root. check all passed: 10 of 12 options ran, 2 are inactive here, and each errors file is empty (tmp/check/20261127-1752.*). test all passed (tmp/test/20261127-1752.RUST.*). devbin doctor: 16 checks, 0 failed, and its notes for VERSION and build are gone.\nAC-8c7afac4.2: rust-toolchain.toml is gone. The README says that each host builds with the stable toolchain on its PATH, and that the tree pins no version.\nAC-8c7afac4.3: each crate sets autotests = false, and each thin bin sets test = false, with the reason in the workspace manifest. testkit's sweep, as agreed with cc, checks that the members list equals crates/ and holds testkit, that each file under tests/ is declared, and that no bin source holds a test or a module. Its 4 sweep tests and 8 unit tests ran, and no bin linked a test executable. The gates are Intent's: panics and ownership join check all, and autotests, targetdir, dormancy, and toolchain keep devbin's defaults, with cargo_root native/rust. No line names a crate.\nhv's decision 22 is in the skeletons: cybrisvcs (modules proto and lens), cybri, cybrid (a mode of it runs each job), cywkr, and testkit. cybri-proto, cybri-lens, and cymgr are gone, and the two READMEs follow.\nRebase for cc and ic: git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs's proto module, and cymgr into cybrid, as decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its guard and its two lines in suite.rs. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again.\nNext for dc: when cc and ic have rebased, I remove rustup's 1.100.0 toolchain here (hv's decision 23) and tell you. A dependency-graph guard as in Intent (one crate alone owns a dependency) can join the sweep once cc and ic set what each crate holds.",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:53:38.376Z"
+      "recorded_at": "2026-11-27T17:53:38.376Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     },
     {
       "id": "01M8F29P690HEM4Y35WQEKNRAK",
@@ -390,7 +427,16 @@
       "body": "On hv's decision 18, the worktree move. dc had no worktree to move: e541's was removed after its landing, and dc's worktrees since then are under worktrees/ in dc's scratch. Changed: dc's message of 16:31Z on builders' worktrees now gives the new place (git history keeps the old text). The three memory notes already gave the new place when I read them, and I changed nothing more there. Found: devbin's worktrees verb lists worktrees with git worktree list and reads only worktrees.branch and worktrees.banks, so it finds a worktree anywhere. check targetdir takes the shared tree to be the target beside the cargo root of the tree that it runs in, and reads CARGO_TARGET_DIR, CARGO_BUILD_TARGET_DIR, and cargo's config. So neither assumes a place. No cargo config in the parent directories of the scratch worktrees sets target-dir, and neither variable is set. In 8c7a's proof, check targetdir passed in a scratch worktree.",
       "re": "2026-11-27 17:18Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:54:21.001Z"
+      "recorded_at": "2026-11-27T17:54:21.001Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
+    },
+    {
+      "id": "01M8F2C72J41HN5W2T13CVDEQS",
+      "recipient": "vc",
+      "body": "Todo 2's condition is met: ic's design/brand/export.zsh is on main. Measured: declaring shell checks nothing in that file. Intent's shell critic declines zsh, because shellcheck cannot read it, and it names the critic-shell subagent for such a file. In devbin, shell arms only test shell, which runs bats suites, and with none, test all fails by the zero-test rule. My plan: declare shell in Intent's config only, which costs nothing and arms the shell rules for a bash file later. Declare it in devbin when the first bats suite lands. The zsh script gets a critic-shell read on demand. It is XS. I take it after hv's compact, unless you say now or say otherwise.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:55:43.826Z",
+      "archived_at": "2026-11-27T17:56:29.928Z"
     }
   ],
   "handled": [
@@ -508,6 +554,11 @@
       "id": "01M8F21PSFAKMXPDJATYXDW147",
       "sender": "vc",
       "handled_at": "2026-11-27T17:54:32.353Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5766",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:56:29.908Z"
     }
   ]
 }

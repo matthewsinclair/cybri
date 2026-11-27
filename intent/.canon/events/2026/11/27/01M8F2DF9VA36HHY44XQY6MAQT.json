@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2DF9VA36HHY44XQY6MAQT",
+  "ts": "2026-11-27T17:56:25.019Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "After the compact, third: remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when cc and ic have rebased onto ba12526, so that no tree asks for it again. Then tell vc."
+  }
+}

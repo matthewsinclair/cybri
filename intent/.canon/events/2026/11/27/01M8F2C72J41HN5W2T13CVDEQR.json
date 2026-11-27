@@ -1,0 +1,17 @@
+{
+  "id": "01M8F2C72J41HN5W2T13CVDEQR",
+  "ts": "2026-11-27T17:55:43.826Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Todo 2's condition is met: ic's design/brand/export.zsh is on main. Measured: declaring shell checks nothing in that file. Intent's shell critic declines zsh, because shellcheck cannot read it, and it names the critic-shell subagent for such a file. In devbin, shell arms only test shell, which runs bats suites, and with none, test all fails by the zero-test rule. My plan: declare shell in Intent's config only, which costs nothing and arms the shell rules for a bash file later. Declare it in devbin when the first bats suite lands. The zsh script gets a critic-shell read on demand. It is XS. I take it after hv's compact, unless you say now or say otherwise.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

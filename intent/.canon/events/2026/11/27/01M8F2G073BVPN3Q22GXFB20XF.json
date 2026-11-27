@@ -1,0 +1,15 @@
+{
+  "id": "01M8F2G073BVPN3Q22GXFB20XF",
+  "ts": "2026-11-27T17:57:47.875Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the compact, with todo 8: two fixes to testkit's sweep, from cc's critic-rust read of cywkr's guard. (1) The sweep already matches the whole trimmed line, so a commented-out #[path] line is an orphan, and a unit test holds that case; add the check that a mod item follows the #[path] line. (2) The sweep lists only the top level of tests/, so a tests/<dir>/main.rs is compiled nowhere and seen by nothing; list it too. Add a negative control for each."
+  }
+}

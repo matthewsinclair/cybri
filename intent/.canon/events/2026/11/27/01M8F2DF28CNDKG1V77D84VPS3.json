@@ -1,0 +1,15 @@
+{
+  "id": "01M8F2DF28CNDKG1V77D84VPS3",
+  "ts": "2026-11-27T17:56:24.776Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the compact, first (vc's order): add authors to [workspace.package] in native/rust/Cargo.toml as Intent has it, or tell vc why not."
+  }
+}

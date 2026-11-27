@@ -3,28 +3,31 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 17:54Z
+heartbeat_at: 2026-11-27 17:57Z
 status: active
-focus: "8c7a is banked at 6d2f5b3, and the END is with vc. Next: remove its worktree after the landing, and rustup's 1.100.0 after cc and ic rebase (hv's decision 23); 530a waits behind 8c7a."
-claims: [ST1d6c2e27f0f2fe89/e5413c42, ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/8c7afac4]
+focus: "Resume after the compact, in vc's order: todo 8 (authors in [workspace.package]), todo 2 (declare shell, with its proof), todo 7 (remove rustup's 1.100.0 once cc and ic have rebased onto ba12526), then todo 9 (530a). Nothing of dc's is uncommitted."
+claims: [ST1d6c2e27f0f2fe89/530a368d]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-- 8c7a, hv's decisions 20 and 22: banked at 6d2f5b3 on dc/8c7a-native-rust, on main's e453f8d, and the END is with vc. It waits for vc's landing; then I remove its worktree. (edited)
+_(none)_
 
 ## TODO
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
-- Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
+- After the compact, second: declare shell, with its proof, because design/brand/export.zsh is in the tree (vc). Measured: Intent's shell critic declines zsh, and devbin's shell arms only test shell, which fails with no bats suite. My plan to vc: Intent's config now, and devbin's when the first bats suite lands. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The user unit: cc chose a transient user unit for each job (systemd-run --user), so cybrid's own unit keeps the default KillMode; first check on kovacs that systemd-run --user --wait true works from inside a user unit (cc's ask), as a kovacs run with kovacs-sysadm's ack and the Desk's grant. The key after the threat model's draft and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
-- Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when the pin is off main and cc and ic have rebased, so that no tree asks for it again. Then tell vc.
+- After the compact, third: remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23) when cc and ic have rebased onto ba12526, so that no tree asks for it again. Then tell vc. (edited)
+- After the compact, first (vc's order): add authors to [workspace.package] in native/rust/Cargo.toml as Intent has it, or tell vc why not.
+- After the compact, fourth: resume 530a (step 2 on kovacs) in a new worktree from main. kovacs runs Rust 1.100.0 now (kovacs-sysadm, confirmed by hv), so it needs no toolchain step. Its parts are in todo 4.
+- After the compact, with todo 8: two fixes to testkit's sweep, from cc's critic-rust read of cywkr's guard. (1) The sweep already matches the whole trimmed line, so a commented-out #[path] line is an orphan, and a unit test holds that case; add the check that a mod item follows the #[path] line. (2) The sweep lists only the top level of tests/, so a tests/<dir>/main.rs is compiled nowhere and seen by nothing; list it too. Add a negative control for each.
 
 ## Holds
 
-- 530a waits behind 8c7a (vc, on hv's decision 20). Released when 8c7a is on main. Its toolchain step is void then, because no pin remains, and the Desk and kovacs-sysadm have been told.
+_(none)_
 
 ## Watch-outs
 

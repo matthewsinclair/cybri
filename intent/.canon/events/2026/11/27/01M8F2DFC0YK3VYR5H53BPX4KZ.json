@@ -1,0 +1,15 @@
+{
+  "id": "01M8F2DFC0YK3VYR5H53BPX4KZ",
+  "ts": "2026-11-27T17:56:25.088Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the compact, fourth: resume 530a (step 2 on kovacs) in a new worktree from main. kovacs runs Rust 1.100.0 now (kovacs-sysadm, confirmed by hv), so it needs no toolchain step. Its parts are in todo 4."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2DF59VBQDWFJFK9VG11V0",
+  "ts": "2026-11-27T17:56:24.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After the compact, second: declare shell, with its proof, because design/brand/export.zsh is in the tree (vc). Measured: Intent's shell critic declines zsh, and devbin's shell arms only test shell, which fails with no bats suite. My plan to vc: Intent's config now, and devbin's when the first bats suite lands."
+  }
+}
