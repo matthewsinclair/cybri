@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZ5EYQK46QB0ZGGQ00583C",
+  "ts": "2026-11-27T16:59:36.791Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Items 1 and 5 of dc's five lines for step 2 on kovacs: install toolchain 1.100.0 there under a Desk slot, and ask the Desk how a kovacs run is booked. Released by vc's go on those lines."
+  }
+}

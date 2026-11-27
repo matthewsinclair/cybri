@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 16:51Z
+heartbeat_at: 2026-11-27 16:59Z
 status: active
-focus: "Resume: todo 3, send vc what step 2 needs on kovacs from dc's lane (at most five lines); stand by for cc's and ic's proof bookings. Nothing of dc's is uncommitted."
+focus: "Waiting for vc's go on items 1 and 5 of the five lines for step 2 on kovacs. Standing by for cc's and ic's proof bookings."
 claims: []
 ---
 
@@ -19,11 +19,11 @@ _(none)_
 
 - Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.
 - Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
-- Send vc what step 2 of the spike needs on kovacs from dc's lane, in at most five lines (vc's ask after the landing of 5a6f). Stand by for cc's and ic's proof bookings meanwhile.
+- Items 2 to 4 of dc's five lines for step 2 on kovacs, each after its own gate: the binaries after d0b9, the user unit after cc chooses how cymgr outlives a restart of cybrid, and the key after WP 1138 and hv's answer to ic's key question.
 
 ## Holds
 
-_(none)_
+- Items 1 and 5 of dc's five lines for step 2 on kovacs: install toolchain 1.100.0 there under a Desk slot, and ask the Desk how a kovacs run is booked. Released by vc's go on those lines.
 
 ## Watch-outs
 
