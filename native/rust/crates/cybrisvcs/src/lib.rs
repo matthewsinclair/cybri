@@ -4,6 +4,7 @@
 //! - [`wire`]: the shape of the protocol on a connection.
 //! - [`lens`]: the log filters, which make views of a run's raw log.
 //! - [`job`]: cymgr's code, which runs one job: `cybrid job <dir>`.
+//! - [`host`]: what cybrid does on its host for a job, eg its workspace.
 //! - [`fatline`]: the transport, which carries the protocol's lines on a
 //!   connection.
 //!
@@ -24,6 +25,7 @@
 //! means, and ic signs its shape and its transport.
 
 pub mod fatline;
+pub mod host;
 pub mod job;
 pub mod lens;
 pub mod model;

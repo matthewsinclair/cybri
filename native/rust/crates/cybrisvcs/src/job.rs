@@ -22,4 +22,4 @@ pub mod run;
 pub mod seal;
 
 #[cfg(test)]
-mod testdir;
+pub(crate) mod testdir;
