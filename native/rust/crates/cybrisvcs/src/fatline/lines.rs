@@ -1,0 +1,272 @@
+//! Lines on a stream: one message on each line, within the line limit.
+//!
+//! The reader holds no more of a line than the limit lets through. It reads
+//! a line over the limit to its newline and drops it, so the next read
+//! starts at the next line, and the stream stays in step.
+
+use std::io::{self, BufRead, Write};
+
+use crate::wire::Message;
+use crate::wire::line::{DecodeError, EncodeError, check_line_len, decode_line, encode_line};
+
+/// What one read of a line gives.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LineRead {
+  /// A line, without its newline. A last line with no newline is a line
+  /// too.
+  Line(Vec<u8>),
+  /// A line over the limit. The reader read it to its newline, and dropped
+  /// it.
+  TooLong {
+    /// The line's length, its newline included, whether or not it came.
+    len: usize,
+  },
+  /// The stream ended where a line would start.
+  End,
+}
+
+/// Reads one line from the stream. It holds at most the bytes of a line
+/// that the limit lets through, and makes a read again when the stream says
+/// that a read was interrupted.
+pub fn read_line<R: BufRead>(reader: &mut R) -> io::Result<LineRead> {
+  let mut line = Vec::new();
+  // The bytes of the line so far, its newline not counted.
+  let mut len = 0usize;
+  loop {
+    let buffer = match reader.fill_buf() {
+      Ok(buffer) => buffer,
+      Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+      Err(error) => return Err(error),
+    };
+    if buffer.is_empty() {
+      return Ok(if len == 0 {
+        LineRead::End
+      } else {
+        ended(line, len)
+      });
+    }
+    let newline = buffer.iter().position(|byte| *byte == b'\n');
+    let part = &buffer[..newline.unwrap_or(buffer.len())];
+    len = len.saturating_add(part.len());
+    // Past the limit, the bytes are counted and dropped.
+    if check_line_len(len).is_ok() {
+      line.extend_from_slice(part);
+    }
+    let used = part.len() + usize::from(newline.is_some());
+    reader.consume(used);
+    if newline.is_some() {
+      return Ok(ended(line, len));
+    }
+  }
+}
+
+/// The read of a whole line of `len` bytes, its newline not counted.
+fn ended(line: Vec<u8>, len: usize) -> LineRead {
+  match check_line_len(len) {
+    Ok(()) => LineRead::Line(line),
+    Err(len) => LineRead::TooLong { len },
+  }
+}
+
+/// What one read of a message gives.
+#[derive(Debug)]
+pub enum Received {
+  /// A message.
+  Message(Message),
+  /// A line that is not a message that Cybri takes, or a line over the
+  /// limit.
+  Refused(DecodeError),
+  /// The stream ended where a line would start.
+  End,
+}
+
+/// Reads one line from the stream, and the message on it.
+pub fn read_message<R: BufRead>(reader: &mut R) -> io::Result<Received> {
+  Ok(match read_line(reader)? {
+    LineRead::Line(line) => match decode_line(&line) {
+      Ok(message) => Received::Message(message),
+      Err(error) => Received::Refused(error),
+    },
+    LineRead::TooLong { len } => Received::Refused(DecodeError::TooLong { len }),
+    LineRead::End => Received::End,
+  })
+}
+
+/// Why a message did not go on the stream.
+#[derive(Debug, thiserror::Error)]
+pub enum SendError {
+  /// The message does not go on a line.
+  #[error(transparent)]
+  Encode(#[from] EncodeError),
+  /// The stream did not take the line.
+  #[error("the stream did not take the line: {0}")]
+  Io(#[from] io::Error),
+}
+
+/// Puts the bytes of a line on the stream, and flushes the stream. The bytes
+/// end with the line's newline.
+pub fn write_line<W: Write>(writer: &mut W, line: &[u8]) -> io::Result<()> {
+  writer.write_all(line)?;
+  writer.flush()
+}
+
+/// Puts a message on the stream as one line, and flushes the stream. A
+/// message that does not go on a line puts nothing on the stream.
+pub fn write_message<W: Write>(writer: &mut W, message: &Message) -> Result<(), SendError> {
+  let line = encode_line(message)?;
+  Ok(write_line(writer, &line)?)
+}
+
+#[cfg(test)]
+mod tests {
+  use std::io::{BufReader, Read};
+
+  use serde_json::json;
+
+  use super::*;
+  use crate::wire::envelope::{Id, Notification, Request};
+  use crate::wire::line::MAX_LINE_BYTES;
+  use crate::wire::method::Method;
+
+  /// Every read of a stream, to its end.
+  fn reads(mut reader: impl BufRead) -> Vec<LineRead> {
+    let mut all = Vec::new();
+    loop {
+      let read = read_line(&mut reader).unwrap();
+      let end = read == LineRead::End;
+      all.push(read);
+      if end {
+        return all;
+      }
+    }
+  }
+
+  #[test]
+  fn each_line_comes_without_its_newline_and_then_the_end_whatever_the_buffer() {
+    let input = b"one\n\ntwo\nthree";
+    let want = [
+      LineRead::Line(b"one".to_vec()),
+      LineRead::Line(Vec::new()),
+      LineRead::Line(b"two".to_vec()),
+      LineRead::Line(b"three".to_vec()),
+      LineRead::End,
+    ];
+    for capacity in 1..=input.len() {
+      let reader = BufReader::with_capacity(capacity, &input[..]);
+      assert_eq!(reads(reader), want, "a buffer of {capacity} bytes");
+    }
+  }
+
+  #[test]
+  fn the_longest_line_is_read_and_a_line_one_byte_longer_is_dropped_to_its_newline() {
+    let longest = vec![b'x'; MAX_LINE_BYTES - 1];
+    let over = vec![b'y'; MAX_LINE_BYTES];
+    let mut input = Vec::new();
+    for line in [&longest, &over, &longest] {
+      input.extend_from_slice(line);
+      input.push(b'\n');
+    }
+    let want = [
+      LineRead::Line(longest.clone()),
+      LineRead::TooLong {
+        len: over.len() + 1,
+      },
+      LineRead::Line(longest),
+      LineRead::End,
+    ];
+    assert_eq!(reads(BufReader::new(&input[..])), want);
+  }
+
+  #[test]
+  fn a_line_over_the_limit_at_the_end_counts_the_newline_that_did_not_come() {
+    let over = vec![b'y'; MAX_LINE_BYTES * 2];
+    let want = [
+      LineRead::TooLong {
+        len: over.len() + 1,
+      },
+      LineRead::End,
+    ];
+    assert_eq!(reads(BufReader::new(&over[..])), want);
+  }
+
+  /// A stream that is interrupted before each byte that it gives.
+  struct Interrupted<'a> {
+    bytes: &'a [u8],
+    interrupt: bool,
+  }
+
+  impl Read for Interrupted<'_> {
+    fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
+      self.interrupt = !self.interrupt;
+      if self.interrupt {
+        return Err(io::ErrorKind::Interrupted.into());
+      }
+      match (self.bytes.split_first(), out.first_mut()) {
+        (Some((first, rest)), Some(slot)) => {
+          *slot = *first;
+          self.bytes = rest;
+          Ok(1)
+        }
+        _ => Ok(0),
+      }
+    }
+  }
+
+  #[test]
+  fn a_read_that_is_interrupted_is_made_again() {
+    let stream = Interrupted {
+      bytes: b"one\ntwo",
+      interrupt: false,
+    };
+    let want = [
+      LineRead::Line(b"one".to_vec()),
+      LineRead::Line(b"two".to_vec()),
+      LineRead::End,
+    ];
+    assert_eq!(reads(BufReader::new(stream)), want);
+  }
+
+  #[test]
+  fn a_message_goes_on_the_stream_as_one_line_and_reads_back() {
+    let message = Message::Request(Request::bare(Id::Num(1), Method::Facts));
+    let mut stream = Vec::new();
+    write_message(&mut stream, &message).unwrap();
+    let newlines: Vec<usize> = stream
+      .iter()
+      .enumerate()
+      .filter(|(_, byte)| **byte == b'\n')
+      .map(|(at, _)| at)
+      .collect();
+    assert_eq!(
+      newlines,
+      vec![stream.len() - 1],
+      "a newline is inside the line"
+    );
+    match read_message(&mut &stream[..]).unwrap() {
+      Received::Message(read) => assert_eq!(read, message),
+      other => panic!("the line read back as {other:?}"),
+    }
+  }
+
+  #[test]
+  fn a_message_over_the_limit_puts_nothing_on_the_stream() {
+    let params = json!({ "pad": "x".repeat(MAX_LINE_BYTES) });
+    let message = Message::Notification(Notification::new(Method::Logs, &params).unwrap());
+    let mut stream = Vec::new();
+    assert!(matches!(
+      write_message(&mut stream, &message),
+      Err(SendError::Encode(EncodeError::TooLong { .. }))
+    ));
+    assert!(stream.is_empty(), "a part of the line went on the stream");
+  }
+
+  #[test]
+  fn a_line_over_the_limit_reads_as_line_too_long() {
+    let mut input = vec![b' '; MAX_LINE_BYTES];
+    input.push(b'\n');
+    match read_message(&mut &input[..]).unwrap() {
+      Received::Refused(error) => assert_eq!(error.kind(), crate::wire::ErrorKind::LineTooLong),
+      other => panic!("the line read as {other:?}"),
+    }
+  }
+}

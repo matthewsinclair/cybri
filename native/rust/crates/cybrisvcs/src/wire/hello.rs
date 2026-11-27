@@ -27,6 +27,12 @@ pub struct Hello {
   pub proto: ProtoVersion,
   /// The caller.
   pub peer: Peer,
+  /// The agent's identity, on a connection that came through ssh. The
+  /// bridge's forced command names it, and a client never does: the bridge
+  /// refuses a client's hello that names one. With none, the caller is the
+  /// host's own user on the local socket.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub identity: Option<String>,
 }
 
 /// The result of `hello`.
@@ -102,6 +108,7 @@ mod tests {
     let hello = Hello {
       proto: CURRENT,
       peer: peer("cybri"),
+      identity: None,
     };
     let ok = answer(CURRENT, &peer("cybrid"), &served, &hello).unwrap();
     let names: Vec<&str> = served.iter().map(|method| method.as_str()).collect();
@@ -117,11 +124,26 @@ mod tests {
         minor: 0,
       },
       peer: peer("cybri"),
+      identity: None,
     };
     let error = answer(CURRENT, &peer("cybrid"), &[], &hello).unwrap_err();
     assert_eq!(error.kind(), ErrorKind::ProtoVersion);
     let speaks = error.detail().and_then(|detail| detail.get("host_speaks"));
     assert_eq!(speaks, Some(&Value::String(CURRENT.to_string())));
+  }
+
+  #[test]
+  fn an_identity_goes_on_the_wire_only_when_one_is_named() {
+    let mut hello = Hello {
+      proto: CURRENT,
+      peer: peer("cybri"),
+      identity: None,
+    };
+    let without = serde_json::to_value(&hello).unwrap();
+    assert_eq!(without.get("identity"), None);
+    hello.identity = Some("agent-1".to_owned());
+    let with = serde_json::to_string(&hello).unwrap();
+    assert_eq!(serde_json::from_str::<Hello>(&with).unwrap(), hello);
   }
 
   #[test]

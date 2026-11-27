@@ -28,6 +28,8 @@ wire_names! {
     ProtoVersion => "proto_version",
     /// The line is longer than either side takes.
     LineTooLong => "line_too_long",
+    /// The host has as many connections open as its policy allows.
+    Busy => "busy",
     /// The host does not hold the revision for the project.
     RevMissing => "rev_missing",
     /// The host's policy has no project of that name.
@@ -36,13 +38,13 @@ wire_names! {
     VerbUnknown => "verb_unknown",
     /// The work breaks a rule of its form.
     WorkRefused => "work_refused",
-    /// The identity used this request id for other work.
+    /// The caller used this request id for other work.
     RequestConflict => "request_conflict",
     /// The grant does not allow the work.
     NotAllowed => "not_allowed",
-    /// The host has no job with that id for this identity.
+    /// The caller has no job with that id.
     JobUnknown => "job_unknown",
-    /// The job has no task at that path.
+    /// The job's work plans no task at that path.
     TaskUnknown => "task_unknown",
     /// The host has less free space than its policy needs, so it takes no job.
     DiskLow => "disk_low",
@@ -65,6 +67,7 @@ impl ErrorKind {
       ErrorKind::HelloRequired => -32001,
       ErrorKind::ProtoVersion => -32002,
       ErrorKind::LineTooLong => -32003,
+      ErrorKind::Busy => -32004,
       ErrorKind::RevMissing => 1001,
       ErrorKind::RepoUnknown => 1002,
       ErrorKind::VerbUnknown => 1003,

@@ -1,0 +1,446 @@
+//! The server's side of cybrid's local socket.
+//!
+//! cybrid accepts each connection and gives it to [`serve`], which serves it
+//! on a thread of its own while fewer connections are open than the host's
+//! policy allows. On each connection the first call is `hello`, which fixes
+//! the [`Caller`] while the connection is open. After it, serve reads one
+//! request line, gives the call to the function of [`Answer`] for its
+//! method, and writes one response line, one call at a time.
+//!
+//! serve refuses these, each with its error object:
+//!
+//! - a call before `hello` (`hello_required`), and a second `hello`
+//!   (`invalid_request`);
+//! - a line over the limit (`line_too_long`), after which it reads the next
+//!   line;
+//! - a line that is not a message (`parse_error` or `invalid_request`), and
+//!   a response from a client (`invalid_request`);
+//! - a method that it does not answer (`method_not_found`), and params that
+//!   do not fit their method (`invalid_params`);
+//! - a connection over the cap (`busy`): one error line with no id, and then
+//!   the stream closes.
+//!
+//! The error for a line that serve could not read as a request has no id.
+//! serve does not answer a notification, because JSON-RPC forbids it, and no
+//! method of the protocol is one. A [`Refusal`] from [`Answer`] goes on the
+//! wire as the error object of its kind, with its message, its next step,
+//! and its fields as the detail.
+//!
+//! serve uses std only. cybrid owns the socket: its path, its modes, and its
+//! listener.
+
+use std::io::{self, BufReader};
+use std::os::unix::net::UnixStream;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
+
+use serde::de::DeserializeOwned;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::fatline::lines::{Received, read_message, write_line};
+use crate::model::calls::{
+  Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+};
+use crate::model::facts::Facts;
+use crate::model::ids::{IdError, IdentityName};
+use crate::model::refusal::Refusal;
+use crate::model::result::{JobResult, JobStatus};
+use crate::wire::envelope::{Id, Message, Request, Response};
+use crate::wire::error::{ErrorKind, ErrorObject};
+use crate::wire::hello::{self, Hello, Peer};
+use crate::wire::line::{EncodeError, encode_line};
+use crate::wire::method::Method;
+use crate::wire::version::CURRENT;
+
+/// What cybrid answers: the admission of a caller at `hello`, and one
+/// function for each method that serve answers after it. cc's facade
+/// implements it.
+///
+/// serve gives each function the caller that `hello` fixed. Each function
+/// gives its result, or a [`Refusal`] that says why the host does not do
+/// what the call asks.
+pub trait Answer: Sync {
+  /// Admits the caller at `hello`, or refuses it, eg an identity that the
+  /// host's policy does not have. serve fixes no caller that this refuses.
+  fn admit(&self, caller: &Caller) -> Result<(), Refusal>;
+
+  /// `facts`: the host's facts.
+  fn facts(&self, caller: &Caller) -> Result<Facts, Refusal>;
+
+  /// `submit`: takes work, and gives the job that runs it.
+  fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal>;
+
+  /// `wait`: waits until the jobs end as the call says, or its bound passes.
+  fn wait(&self, caller: &Caller, wait: Wait) -> Result<Waited, Refusal>;
+
+  /// `status`: each task of a job and where it stands, within the budget.
+  fn status(&self, caller: &Caller, view: JobView) -> Result<JobStatus, Refusal>;
+
+  /// `result`: a job's verdict and what it rests on, within the budget. For
+  /// a job that has not ended, it is the view so far, with a null verdict.
+  fn result(&self, caller: &Caller, view: JobView) -> Result<JobResult, Refusal>;
+
+  /// `logs`: lines of one stream of a task's log, through a lens, within
+  /// the budget.
+  fn logs(&self, caller: &Caller, logs: LogsOf) -> Result<LogView, Refusal>;
+
+  /// `cancel`: stops a job, and returns when the cancel is on disk. A
+  /// cancel of a queued job takes it from the queue, and each of its tasks
+  /// ends as not run.
+  fn cancel(&self, caller: &Caller, cancel: JobRef) -> Result<Cancelled, Refusal>;
+}
+
+/// How serve runs.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Config {
+  /// The host's program, which the answer to `hello` names.
+  pub host: Peer,
+  /// The most connections open at one time. The host's policy sets it.
+  pub max_connections: usize,
+}
+
+/// A failure that serve cannot send to a client. serve gives it to cybrid
+/// instead.
+#[derive(Debug, thiserror::Error)]
+pub enum ServeError {
+  /// A connection's stream failed, so the connection closed.
+  #[error("a connection's stream failed, so the connection closed: {0}")]
+  Stream(#[source] io::Error),
+  /// No thread could start for a connection, so it closed with no answer.
+  #[error("no thread could start for a connection, so it closed with no answer: {0}")]
+  Spawn(#[source] io::Error),
+  /// An answer could not go on a line, and nor could the error in its
+  /// place, so the connection closed.
+  #[error("an answer could not go on a line, so the connection closed: {0}")]
+  Encode(#[source] EncodeError),
+}
+
+/// Serves each connection from `incoming` on a thread of its own, while
+/// fewer than [`Config::max_connections`] are open. A connection over the
+/// cap gets one `busy` error line, with no id, and then its stream closes. A
+/// connection's place under the cap is free before its stream closes, so a
+/// client that sees its stream close can connect again at once.
+///
+/// serve gives `report` each failure that it cannot send to a client. It
+/// returns when `incoming` ends, or at the first error from `incoming`,
+/// after each connection that it serves has closed. So cybrid decides which
+/// errors of its listener end serve.
+pub fn serve<I>(
+  incoming: I,
+  answer: &dyn Answer,
+  config: &Config,
+  report: &(dyn Fn(ServeError) + Sync),
+) -> io::Result<()>
+where
+  I: IntoIterator<Item = io::Result<UnixStream>>,
+{
+  let open = AtomicUsize::new(0);
+  thread::scope(|scope| {
+    for stream in incoming {
+      let stream = stream?;
+      if open.load(Ordering::SeqCst) >= config.max_connections {
+        if let Err(error) = refuse_busy(&stream, config) {
+          report(error);
+        }
+        continue;
+      }
+      let slot = Slot::take(&open);
+      let spawned = thread::Builder::new()
+        .name("fatline".to_owned())
+        .spawn_scoped(scope, move || {
+          let outcome = connection(&stream, answer, config);
+          // The place is free before the stream closes.
+          drop(slot);
+          drop(stream);
+          if let Err(error) = outcome {
+            report(error);
+          }
+        });
+      if let Err(error) = spawned {
+        report(ServeError::Spawn(error));
+      }
+    }
+    Ok(())
+  })
+}
+
+/// The methods that serve answers, in the order of [`Method::ALL`]. The
+/// answer to `hello` names them.
+pub fn served() -> Vec<Method> {
+  Method::ALL
+    .into_iter()
+    .filter(|method| route_of(*method).is_some())
+    .collect()
+}
+
+/// One connection's place under the cap. Dropping it frees the place.
+struct Slot<'a>(&'a AtomicUsize);
+
+impl Slot<'_> {
+  /// Takes a place under the cap.
+  fn take(open: &AtomicUsize) -> Slot<'_> {
+    open.fetch_add(1, Ordering::SeqCst);
+    Slot(open)
+  }
+}
+
+impl Drop for Slot<'_> {
+  fn drop(&mut self) {
+    self.0.fetch_sub(1, Ordering::SeqCst);
+  }
+}
+
+/// Serves one connection until its stream ends.
+fn connection(stream: &UnixStream, answer: &dyn Answer, config: &Config) -> Result<(), ServeError> {
+  let mut reader = BufReader::new(stream);
+  let mut writer = stream;
+  let mut caller = None;
+  loop {
+    let line = match read_message(&mut reader).map_err(ServeError::Stream)? {
+      Received::End => return Ok(()),
+      Received::Refused(error) => no_id_line(error.to_error_object())?,
+      Received::Message(Message::Request(request)) => {
+        let outcome = respond(&mut caller, answer, config, &request);
+        answer_line(request.id(), outcome)?
+      }
+      Received::Message(Message::Response(_)) => no_id_line(response_from_client())?,
+      // JSON-RPC forbids an answer to a notification.
+      Received::Message(Message::Notification(_)) => continue,
+    };
+    write_line(&mut writer, &line).map_err(ServeError::Stream)?;
+  }
+}
+
+/// The outcome of one request: its result, or its error object. `caller` is
+/// none until `hello` fixes it.
+fn respond(
+  caller: &mut Option<Caller>,
+  answer: &dyn Answer,
+  config: &Config,
+  request: &Request,
+) -> Result<Value, ErrorObject> {
+  let route = request
+    .known_method()
+    .and_then(route_of)
+    .ok_or_else(|| not_answered(request))?;
+  match route {
+    Route::Hello if caller.is_some() => Err(hello_again()),
+    Route::Hello => {
+      let (result, fixed) = greet(answer, config, request)?;
+      *caller = Some(fixed);
+      Ok(result)
+    }
+    Route::Call(handler) => match caller.as_ref() {
+      Some(caller) => handler(answer, caller, request),
+      None => Err(hello::hello_required(request.method())),
+    },
+  }
+}
+
+/// What serve does with a method that it answers.
+enum Route {
+  /// `hello`, which serve answers itself.
+  Hello,
+  /// A call, which a function of [`Answer`] answers.
+  Call(Handler),
+}
+
+/// A function that answers one method, with the caller that `hello` fixed.
+type Handler = fn(&dyn Answer, &Caller, &Request) -> Result<Value, ErrorObject>;
+
+/// The route of each method that serve answers. The match names each
+/// method, so a method that the protocol adds needs a choice here.
+fn route_of(method: Method) -> Option<Route> {
+  let route = match method {
+    Method::Hello => Route::Hello,
+    Method::Facts => Route::Call(|answer, caller, request| {
+      call(request, |_: Option<NoParams>| answer.facts(caller))
+    }),
+    Method::Submit => {
+      Route::Call(|answer, caller, request| call(request, |submit| answer.submit(caller, submit)))
+    }
+    Method::Wait => {
+      Route::Call(|answer, caller, request| call(request, |wait| answer.wait(caller, wait)))
+    }
+    Method::Status => {
+      Route::Call(|answer, caller, request| call(request, |view| answer.status(caller, view)))
+    }
+    Method::Result => {
+      Route::Call(|answer, caller, request| call(request, |view| answer.result(caller, view)))
+    }
+    Method::Logs => {
+      Route::Call(|answer, caller, request| call(request, |logs| answer.logs(caller, logs)))
+    }
+    Method::Cancel => {
+      Route::Call(|answer, caller, request| call(request, |cancel| answer.cancel(caller, cancel)))
+    }
+    Method::Config
+    | Method::Jobs
+    | Method::TreeHave
+    | Method::TreePut
+    | Method::ApprovalsList
+    | Method::ApprovalsGrant => return None,
+  };
+  Some(route)
+}
+
+/// The params of a method that takes none: no params, or an empty object.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NoParams {}
+
+/// Reads a request's params in the shape `P`, gives them to `function`, and
+/// puts its result in JSON. A refusal becomes its error object.
+fn call<P, R>(
+  request: &Request,
+  function: impl FnOnce(P) -> Result<R, Refusal>,
+) -> Result<Value, ErrorObject>
+where
+  P: DeserializeOwned,
+  R: Serialize,
+{
+  let params = request.params_as::<P>()?;
+  let result = function(params).map_err(|refusal| refusal_object(&refusal))?;
+  json(&result)
+}
+
+/// Answers `hello`: checks the caller's version, fixes the caller from the
+/// identity that the hello names, and asks [`Answer::admit`] to admit it.
+fn greet(
+  answer: &dyn Answer,
+  config: &Config,
+  request: &Request,
+) -> Result<(Value, Caller), ErrorObject> {
+  let greeting = request.params_as::<Hello>()?;
+  let ok = hello::answer(CURRENT, &config.host, &served(), &greeting)?;
+  let caller = match &greeting.identity {
+    None => Caller::Local,
+    Some(name) => Caller::Agent(IdentityName::parse(name).map_err(|error| not_a_name(&error))?),
+  };
+  answer
+    .admit(&caller)
+    .map_err(|refusal| refusal_object(&refusal))?;
+  Ok((json(&ok)?, caller))
+}
+
+/// A value in JSON, or the `internal` error in place of a value that JSON
+/// does not take.
+fn json<T: Serialize>(value: &T) -> Result<Value, ErrorObject> {
+  serde_json::to_value(value).map_err(|error| unsendable(&EncodeError::Json(error)))
+}
+
+/// A refusal's error object: its kind, its message, its next step, and its
+/// fields as the detail.
+fn refusal_object(refusal: &Refusal) -> ErrorObject {
+  match serde_json::to_value(refusal) {
+    Ok(detail) => {
+      ErrorObject::new(refusal.kind(), refusal.to_string(), refusal.next()).with_detail(detail)
+    }
+    Err(error) => unsendable(&EncodeError::Json(error)),
+  }
+}
+
+/// The error for an identity at `hello` that is not a name.
+fn not_a_name(error: &IdError) -> ErrorObject {
+  ErrorObject::new(
+    ErrorKind::InvalidParams,
+    format!("the identity that the hello names is not a name: {error}"),
+    "name an identity as the host's policy names it",
+  )
+}
+
+/// The error for a second `hello` on a connection, whose caller is fixed.
+fn hello_again() -> ErrorObject {
+  let hello = Method::Hello.as_str();
+  ErrorObject::new(
+    ErrorKind::InvalidRequest,
+    format!("{hello} came again, and this connection's caller is fixed"),
+    format!("open a new connection to call {hello} again"),
+  )
+}
+
+/// The error for a method that serve does not answer. It does not repeat a
+/// name that the protocol does not have, because a client can send any
+/// text.
+fn not_answered(request: &Request) -> ErrorObject {
+  let message = match request.known_method() {
+    Some(method) => format!("this host does not answer {}", method.as_str()),
+    None => "the protocol has no method of that name".to_owned(),
+  };
+  ErrorObject::new(
+    ErrorKind::MethodNotFound,
+    message,
+    format!(
+      "call a method that the answer to {} names",
+      Method::Hello.as_str()
+    ),
+  )
+}
+
+/// The error for a response from a client: the host sends no requests, so
+/// a client has none to answer.
+fn response_from_client() -> ErrorObject {
+  ErrorObject::new(
+    ErrorKind::InvalidRequest,
+    "a client sent a response, and the host sends no requests",
+    "send the host requests only",
+  )
+}
+
+/// The `internal` error in place of an answer that cannot go on a line.
+fn unsendable(error: &EncodeError) -> ErrorObject {
+  let next = match error {
+    EncodeError::TooLong { .. } => "call again with a smaller budget",
+    EncodeError::Json(_) | EncodeError::NotObject => {
+      "tell the host's owner: the host made an answer that the wire does not take"
+    }
+  };
+  ErrorObject::new(
+    ErrorKind::Internal,
+    format!("the answer could not go on a line: {error}"),
+    next,
+  )
+}
+
+/// The line that answers a request. An answer that cannot go on a line has
+/// an `internal` error with the same id in its place, so each request gets
+/// one answer.
+fn answer_line(id: &Id, outcome: Result<Value, ErrorObject>) -> Result<Vec<u8>, ServeError> {
+  let line = match outcome {
+    Ok(result) => Response::ok(id.clone(), &result)
+      .and_then(|response| encode_line(&Message::Response(response))),
+    Err(error) => encode_line(&Message::Response(Response::error(Some(id.clone()), error))),
+  };
+  line
+    .or_else(|error| {
+      let response = Response::error(Some(id.clone()), unsendable(&error));
+      encode_line(&Message::Response(response))
+    })
+    .map_err(ServeError::Encode)
+}
+
+/// The line of an error with no id: the answer to a line that serve could
+/// not read as a request, and to a connection over the cap.
+fn no_id_line(error: ErrorObject) -> Result<Vec<u8>, ServeError> {
+  encode_line(&Message::Response(Response::error(None, error))).map_err(ServeError::Encode)
+}
+
+/// Writes the `busy` error, with no id, on a connection over the cap. The
+/// stream closes when serve drops it.
+fn refuse_busy(stream: &UnixStream, config: &Config) -> Result<(), ServeError> {
+  let busy = ErrorObject::new(
+    ErrorKind::Busy,
+    format!(
+      "the host has {} connections open, as many as its policy allows",
+      config.max_connections
+    ),
+    "connect again later",
+  );
+  let line = no_id_line(busy)?;
+  let mut writer = stream;
+  write_line(&mut writer, &line).map_err(ServeError::Stream)
+}
+
+#[cfg(test)]
+mod tests;

@@ -13,13 +13,19 @@
 //! - Results fold up the tree. Each task ends with a [`state::TaskEnd`] and,
 //!   from a test lens, its counts. The fold makes one [`verdict::Verdict`]
 //!   from them, with the reasons it rests on.
+//! - Calls cross the protocol. `hello` fixes the [`calls::Caller`] of a
+//!   connection, and [`calls`] holds the params and results that no other
+//!   type gives. A [`refusal::Refusal`] says why the host does not do what a
+//!   call asks.
 
+pub mod calls;
 pub mod counts;
 pub mod event;
 pub mod facts;
 pub mod grant;
 pub mod ids;
 pub mod lens;
+pub mod refusal;
 pub mod result;
 pub mod state;
 pub mod verdict;

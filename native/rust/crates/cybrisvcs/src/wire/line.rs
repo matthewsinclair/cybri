@@ -99,7 +99,7 @@ pub fn canonical<T: Serialize>(value: &T) -> Result<Vec<u8>, EncodeError> {
 /// last byte.
 pub fn encode_line(message: &Message) -> Result<Vec<u8>, EncodeError> {
   let mut bytes = canonical(message)?;
-  check_line_len(&bytes).map_err(|len| EncodeError::TooLong { len })?;
+  check_line_len(bytes.len()).map_err(|len| EncodeError::TooLong { len })?;
   bytes.push(b'\n');
   Ok(bytes)
 }
@@ -108,7 +108,7 @@ pub fn encode_line(message: &Message) -> Result<Vec<u8>, EncodeError> {
 /// not, and the limit counts it either way.
 pub fn decode_line(line: &[u8]) -> Result<Message, DecodeError> {
   let body = line.strip_suffix(b"\n").unwrap_or(line);
-  check_line_len(body).map_err(|len| DecodeError::TooLong { len })?;
+  check_line_len(body.len()).map_err(|len| DecodeError::TooLong { len })?;
   if body.iter().find(|byte| !byte.is_ascii_whitespace()) == Some(&b'[') {
     return Err(DecodeError::Batch);
   }
@@ -119,12 +119,13 @@ pub fn decode_line(line: &[u8]) -> Result<Message, DecodeError> {
   Ok(Message::try_from(raw)?)
 }
 
-/// Checks the length of the line that holds `body`, its newline included,
-/// and gives that length when it is over the limit. Both sides of the codec
-/// make this one check, so a line that one side sends is a line that the
-/// other side takes.
-fn check_line_len(body: &[u8]) -> Result<(), usize> {
-  let len = body.len() + 1;
+/// Checks the length of a line with a body of `body_len` bytes, its newline
+/// included, and gives that length when it is over the limit. Both sides of
+/// the codec make this one check, and so does the reader in
+/// [`crate::fatline::lines`], so a line that one side sends is a line that
+/// the other side takes.
+pub(crate) fn check_line_len(body_len: usize) -> Result<(), usize> {
+  let len = body_len.saturating_add(1);
   if len > MAX_LINE_BYTES {
     Err(len)
   } else {
@@ -137,8 +138,6 @@ mod tests {
   use super::*;
   use crate::wire::envelope::{Id, Notification, Request, Response};
   use crate::wire::hello::{Hello, Peer, answer, hello_required};
-  use crate::wire::shown::Shown;
-  use crate::wire::untrusted::Untrusted;
   use crate::wire::version::{CURRENT, ProtoVersion};
 
   /// Each fixture's name is written once: it gives the constant's bytes,
@@ -227,6 +226,7 @@ mod tests {
     let hello = Hello {
       proto: CURRENT,
       peer: client(),
+      identity: None,
     };
     let request = Request::new(Id::Num(1), Method::Hello, &hello).unwrap();
     assert_eq!(line(Message::Request(request)), text(HELLO_REQUEST));
@@ -249,27 +249,15 @@ mod tests {
     let newer = Hello {
       proto: ProtoVersion { major: 0, minor: 2 },
       peer: client(),
+      identity: None,
     };
     let error = answer(CURRENT, &host(), &SERVED, &newer).unwrap_err();
     let response = Response::error(Some(Id::Num(1)), error);
     assert_eq!(line(Message::Response(response)), text(ERROR_PROTO_VERSION));
 
-    // The model's TestCounts makes result.counts, so its typed check is in
-    // model::counts: the wire's code does not use the model.
-
-    #[derive(Serialize)]
-    struct Lines {
-      lines: Shown<Untrusted>,
-    }
-    let failures = vec![
-      Untrusted::from_text("not ok 3 - parses a plan"),
-      Untrusted::from_text("not ok 9 - counts skips"),
-    ];
-    let lines = Lines {
-      lines: Shown::cut(failures, 41).unwrap(),
-    };
-    let response = Response::ok(Id::Num(9), &lines).unwrap();
-    assert_eq!(line(Message::Response(response)), text(RESULT_SHOWN_LINES));
+    // The model's TestCounts makes result.counts, and its LogView makes
+    // result.shown_lines, so their typed checks are in model::counts and
+    // model::calls: the wire's code does not use the model.
   }
 
   #[test]
