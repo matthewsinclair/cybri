@@ -5,6 +5,6 @@
   "covers": [
     "AC-6d8969c5.1"
   ],
-  "status": "to-write",
-  "note": "The tests come with dc's bank of host::workspace, on cc's signature and eight rules. dc gives the red's note in its END, with a planted defect for each rule."
+  "status": "green",
+  "note": "The tests come with dc's bank of host::workspace, on cc's signature and eight rules. dc gives the red's note in its END, with a planted defect for each rule. Red, from dc's END of 2026-11-27, which vc read at the landing. 27 planted defects on the bank 7a27762, one or more for each of cc's eight rules, each a one-line edit of host/workspace.rs. Each ran under bin/devbin test rust in the Desk's cargo slot 01M8FB5SY7391ZWEE4HZPVZN63, from 20:31Z to 20:33Z. Each of the 27 logs reads 7a27762568d1-dirty and has 1 to 3 failed tests of host::workspace, and dc's log names the tests that each defect turned red. No defect was missed. The driver put the file back after each, and the tree was clean at the end. Green: the proof run of 2026-11-27 at 20:31Z on the clean bank, in the same slot. bin/devbin fmt rust made no change, test rust passed 277 tests with 0 failed, 19 of them host::workspace's, and each of the 10 options of check all that ran passed. Each of the 12 logs reads 7a27762568d1 with no dirty mark, and each errors file is empty. vc landed the bank on main as 1c7d8e1, with the same patch-id and the same native tree."
 }

@@ -1,0 +1,20 @@
+{
+  "id": "01M8FBNT37X75W0TS8JTWV9YN6",
+  "ts": "2026-11-27T20:38:15.400Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

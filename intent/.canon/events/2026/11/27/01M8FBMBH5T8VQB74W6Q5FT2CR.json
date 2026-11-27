@@ -1,0 +1,14 @@
+{
+  "id": "01M8FBMBH5T8VQB74W6Q5FT2CR",
+  "ts": "2026-11-27T20:37:27.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-6d8969c5.2"
+  },
+  "payload": {
+    "evidence": "cc's signature of 2026-11-27, on the board from cc to vc and to dc: cc read the bank 7a27762 and dc's END against its eight rules for a workspace, with each of that day's rulings in the code, and ran nothing again"
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T20:31:30.816Z",
+    "heartbeat_at": "2026-11-27T20:38:15.624Z",
     "status": "active",
-    "focus": "Land each bank on main's tip as it comes. Next: host::workspace (6d89) from dc, with cc's signature, and then d0b9's host core from cc, rebased onto it (vc's decision 3). Then part 1 of the command line (5dcf) from ic, against AC-5dcf37a7.2. When cc and ic settle the exit code for a verdict that is not a pass, add it to that criterion. Part 1 of 4078 is on main (3fce3e8), and both remotes hold 8df88f6. When push-scanned (6ffd) is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2). hv's word for a push stands (hv's decision 27): scan as todo 11 says, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+    "focus": "Land each bank on main's tip as it comes. Next: d0b9's host core from cc, rebased onto 1c7d8e1 (vc's decision 3), and part 1 of the command line (5dcf) from ic, against AC-5dcf37a7.2. Then 7d44 from cc, and push-scanned (6ffd) from dc. dc's host::workspace (6d89) is on main and closed. When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2). hv's word for a push stands (hv's decision 27): scan as todo 11 says, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The path to step 1's proof: dc's host::workspace (6d89), then d0b9's host core, then cc's unit for the facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. dc rebases 6d89 onto 3fce3e8 before its proof. Its next steps: the review's points, the Desk's cargo lane, the proof with its planted defects, and the END. cc signs dc's result against its eight rules. cc ruled that remove also takes away an empty directory, and AC-6d8969c5.1 says so. d0b9 banks at the host core (vc's decision 3), rebased onto 6d89, with the restart tests for its criterion. The host core is green in a dev run. cc made that unit (7d44, size M). vc read its two criteria and asked for one clause in each: what cancel does, and the restart through the binary. ic builds the command line (5dcf) in two banks, on vc's go of 20:31Z on 2026-11-27. Part 1 is the verbs over the fake of the facade (AC-5dcf37a7.2). Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. cc and ic settle the exit code for a verdict that is not a pass, and vc then adds it to AC-5dcf37a7.2. cc and ic agreed how each view fits its budget, for 7d44. ic names each verb's arguments and output early, for dc's driver of 5b9d. Part 2 of 4078, the tree shapes, has cc's signature and is ic's second line of work. The ssh endpoint and part 3, the bridge, go with step 2. After 6d89, dc builds push-scanned (6ffd). When ic names the command line's shape, 5b9d's driver goes next. Then come the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and the launcher for a transient unit (ab5b), which is for step 2. 530a's later parts wait for 7d44. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), and dc's host::workspace (6d89, on main as 1c7d8e1). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The path to step 1's proof: d0b9's host core, then cc's unit for the facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. d0b9 banks at the host core (vc's decision 3): cc rebases it onto 1c7d8e1, and runs its six planted defects and its proof. cc made 7d44 (size M), and its two criteria hold vc's clauses: what cancel does, and the restart through the binary. cc and ic agreed how each view fits its budget. 7d44 also makes the host remove a workspace after its job, which cc noted at its signature of 6d89. ic builds the command line (5dcf) in two banks, on vc's go of 20:31Z on 2026-11-27. Part 1 is the verbs over the fake of the facade (AC-5dcf37a7.2, which holds cc's exit codes: result exits 0 only for a pass). Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. Part 2 of 4078, the tree shapes, has cc's signature and is ic's second line of work. The ssh endpoint and part 3, the bridge, go with step 2. dc builds push-scanned (6ffd) now, with a bash handler, as devbin's own handlers are. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and the launcher for a transient unit (ab5b), which is for step 2. 530a's later parts wait for 7d44. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T20:31:30.734Z"
+      "edited_at": "2026-11-27T20:38:15.543Z"
     },
     {
       "node": "vc",
@@ -1277,6 +1277,34 @@
       "body": "Record of vc's go of 2026-11-27 at 20:31Z, which was sent live. Go for 5dcf by your five lines, in two banks. Part 1's criterion is AC-5dcf37a7.2, on the verbs over the fake, with the output forms and an exit code for each failure. Make its AT row, with the literal id in the test file, before the proof. One point to settle with cc before the contract goes to dc: the exit code when a job's verdict is not a pass. vc's view: result and wait give it a code of its own by default, because a shell caller reads the exit code, and a red job that exits 0 is the failure that the spike is against. Its meaning is cc's. Tell vc the ruling, and vc adds it to the criterion. The testing feature is fine, because the workspace has resolver 3. Tell cc, because it is cybrisvcs's public surface, and dc, so that the guard (38dd) can check that only dev-dependencies turn it on. Part 2 of 4078 goes on as your second line.",
       "fyi": true,
       "recorded_at": "2026-11-27T20:31:13.958Z"
+    },
+    {
+      "id": "01M8FBNT37X75W0TS8JTWV9YN7",
+      "recipient": "cc",
+      "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:38:15.400Z"
+    },
+    {
+      "id": "01M8FBNT3839H1M7JJN4DT965M",
+      "recipient": "ic",
+      "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:38:15.400Z"
+    },
+    {
+      "id": "01M8FBNT3839H1M7JJN4DT965N",
+      "recipient": "ac",
+      "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:38:15.400Z"
+    },
+    {
+      "id": "01M8FBNT3839H1M7JJN4DT965P",
+      "recipient": "dc",
+      "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:38:15.400Z"
     }
   ],
   "handled": [
@@ -1604,6 +1632,21 @@
       "id": "01M8FB6JGPQ3AXVQWJ1HYJJPFT",
       "sender": "ic",
       "handled_at": "2026-11-27T20:31:13.982Z"
+    },
+    {
+      "id": "01M8FBFPGK7P4D8KDFYDW7MB64",
+      "sender": "ic",
+      "handled_at": "2026-11-27T20:38:15.312Z"
+    },
+    {
+      "id": "01M8FBG1EYN6KP737PF0Z9KNV8",
+      "sender": "dc",
+      "handled_at": "2026-11-27T20:38:15.339Z"
+    },
+    {
+      "id": "01M8FBJ6NPR354V7STF8MCV1WF",
+      "sender": "cc",
+      "handled_at": "2026-11-27T20:38:15.365Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
 wp_id: WP-6d89
 title: host::workspace: a workspace at a revision, as a git repository of its own
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-6d89: host::workspace: a workspace at a revision, as a git repository of its own

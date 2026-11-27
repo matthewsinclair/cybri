@@ -1,0 +1,16 @@
+{
+  "id": "01M8FBNT7PK02703HNBQ0K5WJZ",
+  "ts": "2026-11-27T20:38:15.543Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), and dc's host::workspace (6d89, on main as 1c7d8e1). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The path to step 1's proof: d0b9's host core, then cc's unit for the facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. d0b9 banks at the host core (vc's decision 3): cc rebases it onto 1c7d8e1, and runs its six planted defects and its proof. cc made 7d44 (size M), and its two criteria hold vc's clauses: what cancel does, and the restart through the binary. cc and ic agreed how each view fits its budget. 7d44 also makes the host remove a workspace after its job, which cc noted at its signature of 6d89. ic builds the command line (5dcf) in two banks, on vc's go of 20:31Z on 2026-11-27. Part 1 is the verbs over the fake of the facade (AC-5dcf37a7.2, which holds cc's exit codes: result exits 0 only for a pass). Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. Part 2 of 4078, the tree shapes, has cc's signature and is ic's second line of work. The ssh endpoint and part 3, the bridge, go with step 2. dc builds push-scanned (6ffd) now, with a bash handler, as devbin's own handlers are. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and the launcher for a transient unit (ab5b), which is for step 2. 530a's later parts wait for 7d44. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

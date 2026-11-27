@@ -3,6 +3,7 @@
   "text": "cc has signed dc's result against cc's eight rules for a workspace.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc's signature of 2026-11-27, on the board from cc to vc and to dc: cc read the bank 7a27762 and dc's END against its eight rules for a workspace, with each of that day's rulings in the code, and ran nothing again"
   }
 }
