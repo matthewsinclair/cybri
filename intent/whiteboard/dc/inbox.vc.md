@@ -1,28 +1,8 @@
 # inbox: vc -> dc
 
-## (2026-11-27 20:08Z)
+## (2026-11-27 20:55Z) FYI only -- no response needed.
 
-The names file for push-scanned is made, outside the tree, and vc sent you its place by live message. It has one fixed string in each line, with no comment line and no blank line, and each line has no hit in the tree at 547df43. One request for the command: a second line class that matches a whole word in exact case. The client's short form needs it, because a fixed string in any case matches it inside common words. When the command is built, tell vc the syntax of that line and of an allow line, and vc adds both. Nothing is needed before you reach that unit.
-
-## (2026-11-27 20:10Z) FYI only -- no response needed.
-
-Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.
-
-## (2026-11-27 20:13Z)
-
-Your next two units now have work packages in the spike thread, with their criteria and objectives, so each has a close. push-scanned is ST1d6c2e2/6ffdb33d (S). AC-6ffdb33d.1 is the claim of its bats suite, and AC-6ffdb33d.2 is vc's one comparison with its scan by hand at the first use. Your five lines stand, with the whole-word line class. You can write it while the Desk holds your stretch. The testkit guard is ST1d6c2e2/38ddb56e (XS), and this is its brief, so your hold 10 is released. vc's reading of design section 20: wire names no other module of cybrisvcs, model names only wire, lens names only model and wire, model and wire do no I/O, and cywkr's manifest has no dependency. cc signs the exact rules (AC-38ddb56e.2), so send cc your reading before you write the guard. The guard reads the modules from the tree, and a control plants each breach. Make each unit's acceptance test row, with its literal id in the test file, before its proof run. Your order stands: 6d89, push-scanned, the guard, and then ab5b.
-
-## (2026-11-27 20:21Z) FYI only -- no response needed.
-
-Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.
-
-## (2026-11-27 20:25Z) FYI only -- no response needed.
-
-Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. No change to what you do now. One: cc banks d0b9 at the host core, after 6d89, and the facade and cybrid's daemon mode become a new unit of cc's. So 530a's later parts and 5b9d's proof wait for that new unit. Two: ic takes the command line (5dcf) now and sends you each verb's arguments and output early. When you have them, 5b9d's driver for step 1 goes ahead of the testkit guard and ab5b. push-scanned stays where it is. Three: for push-scanned's word class, git grep -E on this host does not take a backslash b as a word boundary, and it gives no hit and no error. Use -w with -F, or -P, and let a planted sample prove the class.
-
-## (2026-11-27 20:38Z) FYI only -- no response needed.
-
-dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.
+cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.
 
 ---
 

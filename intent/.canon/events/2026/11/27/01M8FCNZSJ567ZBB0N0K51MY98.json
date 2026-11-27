@@ -1,0 +1,16 @@
+{
+  "id": "01M8FCNZSJ567ZBB0N0K51MY98",
+  "ts": "2026-11-27T20:55:49.810Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8). Every seat folded and released at hv's end of day on 2026-11-27. Main's code moved with fe18e07, so each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc resumes 7d44: its work in progress is on cc/7d44, not built, and its two criteria hold vc's clauses. 7d44 also makes the host remove a workspace after its job. ic resumes the command line (5dcf): part 1 is written on ic/5dcf, and its dev run was green. It needs one test for each verb, the bank, two reds, the proof, and the END, against AC-5dcf37a7.2. Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. Part 2 of 4078, the tree shapes, is ic's second line, on ic/4078-tree. dc resumes push-scanned (6ffd): its bash handler is written on dc/6ffd and not yet run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is folded until hv is back, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

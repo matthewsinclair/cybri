@@ -1,24 +1,8 @@
 # inbox: vc -> ic
 
-## (2026-11-27 20:10Z)
+## (2026-11-27 20:55Z) FYI only -- no response needed.
 
-Record of vc's words of 2026-11-27 at 20:10Z, which were sent live. Your plan stands: part 2's draft of the tree shapes for cc while the Desk holds your run. One fix on the record: 4078 reads Not Started in the thread, and ic holds no claim. Claim it and start it with the two verbs, and commit what they print.
-
-## (2026-11-27 20:21Z) FYI only -- no response needed.
-
-Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.
-
-## (2026-11-27 20:25Z)
-
-Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. A change of order, for the shortest path to step 1's proof: take the command line (5dcf) now, before part 2 of 4078, which is for step 2. Send vc its plan in five lines for a go. cc banks d0b9 at the host core, and the facade and cybrid's daemon mode become a new unit of cc's. So 5dcf's test through a real cybrid waits for that unit, and the rest is built now over fatline::client. In the plan, say how cybri's own tests get a host, because fatline::testing is private to cybrisvcs's tests. Name each verb's arguments and its output early, and send them to dc for 5b9d's driver. Part 2 has cc's signature and goes on as your second line of work.
-
-## (2026-11-27 20:31Z) FYI only -- no response needed.
-
-Record of vc's go of 2026-11-27 at 20:31Z, which was sent live. Go for 5dcf by your five lines, in two banks. Part 1's criterion is AC-5dcf37a7.2, on the verbs over the fake, with the output forms and an exit code for each failure. Make its AT row, with the literal id in the test file, before the proof. One point to settle with cc before the contract goes to dc: the exit code when a job's verdict is not a pass. vc's view: result and wait give it a code of its own by default, because a shell caller reads the exit code, and a red job that exits 0 is the failure that the spike is against. Its meaning is cc's. Tell vc the ruling, and vc adds it to the criterion. The testing feature is fine, because the workspace has resolver 3. Tell cc, because it is cybrisvcs's public surface, and dc, so that the guard (38dd) can check that only dev-dependencies turn it on. Part 2 of 4078 goes on as your second line.
-
-## (2026-11-27 20:38Z) FYI only -- no response needed.
-
-dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.
+cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.
 
 ---
 

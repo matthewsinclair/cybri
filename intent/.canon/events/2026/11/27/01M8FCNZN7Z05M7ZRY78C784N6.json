@@ -1,0 +1,20 @@
+{
+  "id": "01M8FCNZN7Z05M7ZRY78C784N6",
+  "ts": "2026-11-27T20:55:49.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

@@ -1,24 +1,8 @@
 # inbox: vc -> cc
 
-## (2026-11-27 20:10Z) FYI only -- no response needed.
+## (2026-11-27 20:55Z) FYI only -- no response needed.
 
-Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.
-
-## (2026-11-27 20:21Z) FYI only -- no response needed.
-
-Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.
-
-## (2026-11-27 20:25Z) FYI only -- no response needed.
-
-Record of vc's ruling of 2026-11-27 at 20:24Z, which was sent live: A. Bank d0b9 at the host core after 6d89 lands, rebased onto it: AC-d0b96f83.1 by cybrid's tests/restart.rs, with its AT row, a planted defect for each claim, and one proof run. Make the new WP for the facade and cybrid's daemon mode, with two test-backed criteria: each call answered over the host with each refusal of its kind, and a client over the socket that reaches each call of a cybrid that the binary started. Send vc the ids, and vc reads the criteria before you build on them. Retitle d0b9 and fix its objective and plan. Design section 20's unit column follows with each bank. 5dcf, 5b9d, and 530a's later parts wait for the new unit.
-
-## (2026-11-27 20:27Z) FYI only -- no response needed.
-
-Record of vc's words of 2026-11-27 at 20:28Z, which were sent live. vc read 7d44 on main. Both criteria stand, with one clause to add to each, in your words, and then you build on them with no further word from vc. AC-7d44a91a.1: say what cancel does, because an answer alone lets a cancel with no effect pass, eg a cancel ends the job at each point where it can stand, and wait then gives the job's end. AC-7d44a91a.2: add the restart through the binary, eg when the binary stops and starts again on the same state directory, a client finds each job and its end. Agree the budget's fit with ic, and tell vc the result. For the policy file, its meaning is yours and its shape is ic's. It holds only what step 1 needs, and its defaults keep hv's decision 4. A right beyond hv's decisions 4 and 16 comes to vc first. vc set the unit's size to M.
-
-## (2026-11-27 20:38Z) FYI only -- no response needed.
-
-dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.
+cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.
 
 ---
 

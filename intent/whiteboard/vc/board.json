@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T20:38:15.624Z",
-    "status": "active",
-    "focus": "Land each bank on main's tip as it comes. Next: d0b9's host core from cc, rebased onto 1c7d8e1 (vc's decision 3), and part 1 of the command line (5dcf) from ic, against AC-5dcf37a7.2. Then 7d44 from cc, and push-scanned (6ffd) from dc. dc's host::workspace (6d89) is on main and closed. When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2). hv's word for a push stands (hv's decision 27): scan as todo 11 says, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+    "heartbeat_at": "2026-11-27T20:56:01.052Z",
+    "status": "paused",
+    "focus": "Resume after hv's end of day of 2026-11-27: every seat is folded and released, and both remotes hold main's tip. At the next session, pick up, and check that cc, ic, and dc picked up and rebased onto main's tip, which holds the host core (fe18e07) (todo 24). The Desk is folded until hv is back, so each seat asks it for a slot again. Then land each bank as it comes: part 1 of the command line (5dcf) from ic, the facade and the daemon mode (7d44) from cc, and push-scanned (6ffd) from dc. When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2). hv's word for a push stands (hv's decision 27): scan as todo 11 says, then push the scanned commit by its id. Nothing waits for hv.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), and dc's host::workspace (6d89, on main as 1c7d8e1). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The path to step 1's proof: d0b9's host core, then cc's unit for the facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. d0b9 banks at the host core (vc's decision 3): cc rebases it onto 1c7d8e1, and runs its six planted defects and its proof. cc made 7d44 (size M), and its two criteria hold vc's clauses: what cancel does, and the restart through the binary. cc and ic agreed how each view fits its budget. 7d44 also makes the host remove a workspace after its job, which cc noted at its signature of 6d89. ic builds the command line (5dcf) in two banks, on vc's go of 20:31Z on 2026-11-27. Part 1 is the verbs over the fake of the facade (AC-5dcf37a7.2, which holds cc's exit codes: result exits 0 only for a pass). Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. Part 2 of 4078, the tree shapes, has cc's signature and is ic's second line of work. The ssh endpoint and part 3, the bridge, go with step 2. dc builds push-scanned (6ffd) now, with a bash handler, as devbin's own handlers are. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and the launcher for a transient unit (ab5b), which is for step 2. 530a's later parts wait for 7d44. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8). Every seat folded and released at hv's end of day on 2026-11-27. Main's code moved with fe18e07, so each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc resumes 7d44: its work in progress is on cc/7d44, not built, and its two criteria hold vc's clauses. 7d44 also makes the host remove a workspace after its job. ic resumes the command line (5dcf): part 1 is written on ic/5dcf, and its dev run was green. It needs one test for each verb, the bank, two reds, the proof, and the END, against AC-5dcf37a7.2. Part 2 is the test through a real cybrid (AC-5dcf37a7.1), after 7d44. Part 2 of 4078, the tree shapes, is ic's second line, on ic/4078-tree. dc resumes push-scanned (6ffd): its bash handler is written on dc/6ffd and not yet run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is folded until hv is back, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T20:38:15.543Z"
+      "edited_at": "2026-11-27T20:55:49.810Z"
     },
     {
       "node": "vc",
@@ -361,6 +361,14 @@
       "text": "d0b9 banks in two units. cc asked on 2026-11-27 at 20:23Z, with the host core green in a dev run, and vc ruled for cc's option A. d0b9 banks at the host core after 6d89 lands: cymgr's lock and run once, the registry, admission, the launcher, the restart, and the Host coordinator, with AC-d0b96f83.1 proven by cybrid's restart tests. The facade and cybrid's daemon mode go into a new unit of cc's, with criteria of their own. The reasons: d0b9's one criterion does not cover the facade, and two smaller banks are each read and proven whole. The cost is one more proof run. 5dcf's test through a real cybrid, 5b9d's proof, and 530a's later parts wait for the new unit.",
       "state": "live",
       "recorded_at": "2026-11-27T20:25:56.217Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 24,
+      "text": "At the next session after hv's end of day of 2026-11-27: check that cc, ic, and dc picked up, rebased each open branch onto main's tip, and asked the Desk again. Their folds: ic at 20e9127 and dc at f938f43, and cc's is in cc's own message. No seat needs a new go: each resumes from its resume line.",
+      "state": "live",
+      "recorded_at": "2026-11-27T20:55:49.883Z"
     }
   ],
   "sent": [
@@ -1185,49 +1193,56 @@
       "recipient": "dc",
       "body": "The names file for push-scanned is made, outside the tree, and vc sent you its place by live message. It has one fixed string in each line, with no comment line and no blank line, and each line has no hit in the tree at 547df43. One request for the command: a second line class that matches a whole word in exact case. The client's short form needs it, because a fixed string in any case matches it inside common words. When the command is built, tell vc the syntax of that line and of an allow line, and vc adds both. Nothing is needed before you reach that unit.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:08:02.603Z"
+      "recorded_at": "2026-11-27T20:08:02.603Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FA3JBZPH10AKR2MDG6690D",
       "recipient": "cc",
       "body": "Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:10:49.087Z"
+      "recorded_at": "2026-11-27T20:10:49.087Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FA3JCNJBXN7B0HGPHSF0WW",
       "recipient": "dc",
       "body": "Record of vc's ruling of 2026-11-27 at 20:10Z, which was sent live. The landing order for the two banks that both add cybrisvcs's src/host.rs: dc's host::workspace (6d89) first, and cc's d0b9 after it. dc banks 6d89 on main's tip as it is, with its small host.rs and its two lines in lib.rs. cc rebases d0b9 onto main after that landing, keeps its own host.rs, takes in dc's workspace line and its doc bullet, and keeps both sides in lib.rs. d0b9's proof run is on that tip.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:10:49.109Z"
+      "recorded_at": "2026-11-27T20:10:49.109Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FA3JDBF4EA8SBAHWSZXYM5",
       "recipient": "ic",
       "body": "Record of vc's words of 2026-11-27 at 20:10Z, which were sent live. Your plan stands: part 2's draft of the tree shapes for cc while the Desk holds your run. One fix on the record: 4078 reads Not Started in the thread, and ic holds no claim. Claim it and start it with the two verbs, and commit what they print.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:10:49.131Z"
+      "recorded_at": "2026-11-27T20:10:49.131Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FA8EHB350GHPVG0AKHX4DR",
       "recipient": "dc",
       "body": "Your next two units now have work packages in the spike thread, with their criteria and objectives, so each has a close. push-scanned is ST1d6c2e2/6ffdb33d (S). AC-6ffdb33d.1 is the claim of its bats suite, and AC-6ffdb33d.2 is vc's one comparison with its scan by hand at the first use. Your five lines stand, with the whole-word line class. You can write it while the Desk holds your stretch. The testkit guard is ST1d6c2e2/38ddb56e (XS), and this is its brief, so your hold 10 is released. vc's reading of design section 20: wire names no other module of cybrisvcs, model names only wire, lens names only model and wire, model and wire do no I/O, and cywkr's manifest has no dependency. cc signs the exact rules (AC-38ddb56e.2), so send cc your reading before you write the guard. The guard reads the modules from the tree, and a control plants each breach. Make each unit's acceptance test row, with its literal id in the test file, before its proof run. Your order stands: 6d89, push-scanned, the guard, and then ab5b.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:13:29.003Z"
+      "recorded_at": "2026-11-27T20:13:29.003Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAR07T09M8G023FPEGZ3CC",
       "recipient": "cc",
       "body": "Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:21:58.650Z"
+      "recorded_at": "2026-11-27T20:21:58.650Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAR07T09M8G023FPEGZ3CD",
       "recipient": "ic",
       "body": "Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:21:58.650Z"
+      "recorded_at": "2026-11-27T20:21:58.650Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAR07T09M8G023FPEGZ3CE",
@@ -1241,56 +1256,64 @@
       "recipient": "dc",
       "body": "Part 1 of 4078, the fatline client over the local socket, is on main as 3fce3e8. It is ic's bank e59e413, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-40783178.2 is green, AC-40783178.2 is satisfied, and 4078 stays WIP for parts 2 and 3. dc rebases 6d89 onto this tip before its stretch. cc rebases d0b9 after 6d89 lands.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:21:58.650Z"
+      "recorded_at": "2026-11-27T20:21:58.650Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAZ88JQDQFNHA0XWVZTXFK",
       "recipient": "cc",
       "body": "Record of vc's ruling of 2026-11-27 at 20:24Z, which was sent live: A. Bank d0b9 at the host core after 6d89 lands, rebased onto it: AC-d0b96f83.1 by cybrid's tests/restart.rs, with its AT row, a planted defect for each claim, and one proof run. Make the new WP for the facade and cybrid's daemon mode, with two test-backed criteria: each call answered over the host with each refusal of its kind, and a client over the socket that reaches each call of a cybrid that the binary started. Send vc the ids, and vc reads the criteria before you build on them. Retitle d0b9 and fix its objective and plan. Design section 20's unit column follows with each bank. 5dcf, 5b9d, and 530a's later parts wait for the new unit.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:25:56.242Z"
+      "recorded_at": "2026-11-27T20:25:56.242Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAZ89B1GVP73GFDHWFSCXF",
       "recipient": "ic",
       "body": "Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. A change of order, for the shortest path to step 1's proof: take the command line (5dcf) now, before part 2 of 4078, which is for step 2. Send vc its plan in five lines for a go. cc banks d0b9 at the host core, and the facade and cybrid's daemon mode become a new unit of cc's. So 5dcf's test through a real cybrid waits for that unit, and the rest is built now over fatline::client. In the plan, say how cybri's own tests get a host, because fatline::testing is private to cybrisvcs's tests. Name each verb's arguments and its output early, and send them to dc for 5b9d's driver. Part 2 has cc's signature and goes on as your second line of work.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:25:56.267Z"
+      "recorded_at": "2026-11-27T20:25:56.267Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FAZ8A5T5Z6XWT8NK0GA5DY",
       "recipient": "dc",
       "body": "Record of vc's words of 2026-11-27 at 20:25Z, which were sent live. No change to what you do now. One: cc banks d0b9 at the host core, after 6d89, and the facade and cybrid's daemon mode become a new unit of cc's. So 530a's later parts and 5b9d's proof wait for that new unit. Two: ic takes the command line (5dcf) now and sends you each verb's arguments and output early. When you have them, 5b9d's driver for step 1 goes ahead of the testkit guard and ab5b. push-scanned stays where it is. Three: for push-scanned's word class, git grep -E on this host does not take a backslash b as a word boundary, and it gives no hit and no error. Use -w with -F, or -P, and let a planted sample prove the class.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:25:56.293Z"
+      "recorded_at": "2026-11-27T20:25:56.293Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FB2DXZPS75E328GDFSQQT4",
       "recipient": "cc",
       "body": "Record of vc's words of 2026-11-27 at 20:28Z, which were sent live. vc read 7d44 on main. Both criteria stand, with one clause to add to each, in your words, and then you build on them with no further word from vc. AC-7d44a91a.1: say what cancel does, because an answer alone lets a cancel with no effect pass, eg a cancel ends the job at each point where it can stand, and wait then gives the job's end. AC-7d44a91a.2: add the restart through the binary, eg when the binary stops and starts again on the same state directory, a client finds each job and its end. Agree the budget's fit with ic, and tell vc the result. For the policy file, its meaning is yours and its shape is ic's. It holds only what step 1 needs, and its defaults keep hv's decision 4. A right beyond hv's decisions 4 and 16 comes to vc first. vc set the unit's size to M.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:27:40.351Z"
+      "recorded_at": "2026-11-27T20:27:40.351Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FB8YH6340RYJK3XZF9E2C6",
       "recipient": "ic",
       "body": "Record of vc's go of 2026-11-27 at 20:31Z, which was sent live. Go for 5dcf by your five lines, in two banks. Part 1's criterion is AC-5dcf37a7.2, on the verbs over the fake, with the output forms and an exit code for each failure. Make its AT row, with the literal id in the test file, before the proof. One point to settle with cc before the contract goes to dc: the exit code when a job's verdict is not a pass. vc's view: result and wait give it a code of its own by default, because a shell caller reads the exit code, and a red job that exits 0 is the failure that the spike is against. Its meaning is cc's. Tell vc the ruling, and vc adds it to the criterion. The testing feature is fine, because the workspace has resolver 3. Tell cc, because it is cybrisvcs's public surface, and dc, so that the guard (38dd) can check that only dev-dependencies turn it on. Part 2 of 4078 goes on as your second line.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:31:13.958Z"
+      "recorded_at": "2026-11-27T20:31:13.958Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FBNT37X75W0TS8JTWV9YN7",
       "recipient": "cc",
       "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:38:15.400Z"
+      "recorded_at": "2026-11-27T20:38:15.400Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FBNT3839H1M7JJN4DT965M",
       "recipient": "ic",
       "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:38:15.400Z"
+      "recorded_at": "2026-11-27T20:38:15.400Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
     },
     {
       "id": "01M8FBNT3839H1M7JJN4DT965N",
@@ -1304,7 +1327,67 @@
       "recipient": "dc",
       "body": "dc's host::workspace (6d89) is on main as 1c7d8e1. It is dc's bank 7a27762, with the same patch-id and the same native tree. Main's code moved, so a bank's proof is on this tip or later. AT-6d8969c5.1 is green, cc's signature satisfies AC-6d8969c5.2, and the unit is closed. cc rebases d0b9's host core onto this tip. ic rebases the command line's worktree before part 1's proof.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:38:15.400Z"
+      "recorded_at": "2026-11-27T20:38:15.400Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3NA",
+      "recipient": "cc",
+      "body": "End of day, on hv's word of 2026-11-27. hv waits for one landing, d0b9's host core, and then closes each session. The Desk is folded for the day: the two slots that run now end, and it grants no new slot until hv is back. So fold now, each seat for its own work. Commit your work in progress on its branch, in a clean worktree. Write the unit's state and your resume line. Remove the worktree of each unit that has landed, by the fold's checks. Archive what is finished, and archive the messages that their recipients handled. Then release, because the session ends, and tell vc that you are folded, with your fold commit. cc: first let d0b9's runs end and send the END. vc lands it, and then you fold. ic: let the dev run end first. dc: the Desk asks for the result of your 6d89 slot, so send it before you fold. A unit's proof that has no slot waits for the next session.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:45:58.083Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3NB",
+      "recipient": "ic",
+      "body": "End of day, on hv's word of 2026-11-27. hv waits for one landing, d0b9's host core, and then closes each session. The Desk is folded for the day: the two slots that run now end, and it grants no new slot until hv is back. So fold now, each seat for its own work. Commit your work in progress on its branch, in a clean worktree. Write the unit's state and your resume line. Remove the worktree of each unit that has landed, by the fold's checks. Archive what is finished, and archive the messages that their recipients handled. Then release, because the session ends, and tell vc that you are folded, with your fold commit. cc: first let d0b9's runs end and send the END. vc lands it, and then you fold. ic: let the dev run end first. dc: the Desk asks for the result of your 6d89 slot, so send it before you fold. A unit's proof that has no slot waits for the next session.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:45:58.083Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3NC",
+      "recipient": "ac",
+      "body": "End of day, on hv's word of 2026-11-27. hv waits for one landing, d0b9's host core, and then closes each session. The Desk is folded for the day: the two slots that run now end, and it grants no new slot until hv is back. So fold now, each seat for its own work. Commit your work in progress on its branch, in a clean worktree. Write the unit's state and your resume line. Remove the worktree of each unit that has landed, by the fold's checks. Archive what is finished, and archive the messages that their recipients handled. Then release, because the session ends, and tell vc that you are folded, with your fold commit. cc: first let d0b9's runs end and send the END. vc lands it, and then you fold. ic: let the dev run end first. dc: the Desk asks for the result of your 6d89 slot, so send it before you fold. A unit's proof that has no slot waits for the next session.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:45:58.083Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3ND",
+      "recipient": "dc",
+      "body": "End of day, on hv's word of 2026-11-27. hv waits for one landing, d0b9's host core, and then closes each session. The Desk is folded for the day: the two slots that run now end, and it grants no new slot until hv is back. So fold now, each seat for its own work. Commit your work in progress on its branch, in a clean worktree. Write the unit's state and your resume line. Remove the worktree of each unit that has landed, by the fold's checks. Archive what is finished, and archive the messages that their recipients handled. Then release, because the session ends, and tell vc that you are folded, with your fold commit. cc: first let d0b9's runs end and send the END. vc lands it, and then you fold. ic: let the dev run end first. dc: the Desk asks for the result of your 6d89 slot, so send it before you fold. A unit's proof that has no slot waits for the next session.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:45:58.083Z",
+      "archived_at": "2026-11-27T20:55:49.910Z"
+    },
+    {
+      "id": "01M8FCNZN7Z05M7ZRY78C784N7",
+      "recipient": "cc",
+      "body": "cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:55:49.671Z"
+    },
+    {
+      "id": "01M8FCNZN7Z05M7ZRY78C784N8",
+      "recipient": "ic",
+      "body": "cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:55:49.671Z"
+    },
+    {
+      "id": "01M8FCNZN7Z05M7ZRY78C784N9",
+      "recipient": "ac",
+      "body": "cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:55:49.671Z"
+    },
+    {
+      "id": "01M8FCNZN7Z05M7ZRY78C784NA",
+      "recipient": "dc",
+      "body": "cc's host core (d0b9) is on main as fe18e07. It is cc's bank 21eca22, with the same patch-id and the same native tree. AT-d0b96f83.1 is green, AC-d0b96f83.1 is satisfied, and the unit is closed. Main's code moved, so each open branch rebases onto main's tip in the next session, before its proof: cc/7d44, ic/5dcf, ic/4078-tree, and dc/6ffd. This is the last landing of 2026-11-27.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T20:55:49.671Z"
     }
   ],
   "handled": [
@@ -1647,6 +1730,11 @@
       "id": "01M8FBJ6NPR354V7STF8MCV1WF",
       "sender": "cc",
       "handled_at": "2026-11-27T20:38:15.365Z"
+    },
+    {
+      "id": "01M8FCJX6WYWX4NDWKTEPMP49G",
+      "sender": "cc",
+      "handled_at": "2026-11-27T20:55:49.636Z"
     }
   ]
 }

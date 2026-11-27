@@ -1,0 +1,15 @@
+{
+  "id": "01M8FCNZVVDNSQV5VXRKEV555B",
+  "ts": "2026-11-27T20:55:49.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the next session after hv's end of day of 2026-11-27: check that cc, ic, and dc picked up, rebased each open branch onto main's tip, and asked the Desk again. Their folds: ic at 20e9127 and dc at f938f43, and cc's is in cc's own message. No seat needs a new go: each resumes from its resume line."
+  }
+}
