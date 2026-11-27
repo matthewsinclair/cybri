@@ -1,0 +1,8 @@
+{
+  "id": "AC-e5413c42.1",
+  "text": "README.md is at the root of the tree. It says what Cybri is in one paragraph. It says that Cybri is a build spike, and it warns the reader not to run cybrid on a host that matters. It names the MIT licence and the bin/devbin commands that build and test the tree. It carries no local path, no client name, and no person's name but hv's own.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-388d
 title: cybri-proto: the protocol's meaning and shape
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-388d: cybri-proto: the protocol's meaning and shape

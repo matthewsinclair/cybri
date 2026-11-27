@@ -2,7 +2,7 @@
 wp_id: WP-55cd
 title: cywkr and cymgr: tasks, bounds, logs, the event log, and the fold
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-55cd: cywkr and cymgr: tasks, bounds, logs, the event log, and the fold
