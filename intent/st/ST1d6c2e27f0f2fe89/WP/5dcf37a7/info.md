@@ -1,11 +1,11 @@
 ---
 wp_id: WP-5dcf
-title: cybri command line against the local socket
+title: cybri, a thin skin: the command line over the facade, through a cybrid
 scope: S
 status: Not Started
 ---
 
-# WP-5dcf: cybri command line against the local socket
+# WP-5dcf: cybri, a thin skin: the command line over the facade, through a cybrid
 
 ## Objective
 

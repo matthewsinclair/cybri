@@ -1,11 +1,11 @@
 ---
 wp_id: WP-0ad1
-title: cybri-lens: the TAP lens, counts, and budgets
+title: cybrisvcs lens: the TAP lens, counts, and budgets
 scope: S
-status: Not Started
+status: WIP
 ---
 
-# WP-0ad1: cybri-lens: the TAP lens, counts, and budgets
+# WP-0ad1: cybrisvcs lens: the TAP lens, counts, and budgets
 
 ## Objective
 

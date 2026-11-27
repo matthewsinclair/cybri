@@ -1,11 +1,11 @@
 ---
 wp_id: WP-4078
-title: Fatline: the forced command and the tree transfer
+title: Fatline: the client's module in cybrisvcs, cybrid bridge as the forced command, and the tree transfer
 scope: S
 status: Not Started
 ---
 
-# WP-4078: Fatline: the forced command and the tree transfer
+# WP-4078: Fatline: the client's module in cybrisvcs, cybrid bridge as the forced command, and the tree transfer
 
 ## Objective
 

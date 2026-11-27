@@ -1,11 +1,11 @@
 ---
 wp_id: WP-388d
-title: cybri-proto: the protocol's meaning and shape
+title: cybrisvcs model and wire: the protocol's meaning and shape
 scope: S
 status: WIP
 ---
 
-# WP-388d: cybri-proto: the protocol's meaning and shape
+# WP-388d: cybrisvcs model and wire: the protocol's meaning and shape
 
 ## Objective
 

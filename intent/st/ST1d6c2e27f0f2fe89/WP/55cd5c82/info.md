@@ -1,11 +1,11 @@
 ---
 wp_id: WP-55cd
-title: cywkr and cymgr: tasks, bounds, logs, the event log, and the fold
+title: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold
 scope: S
 status: WIP
 ---
 
-# WP-55cd: cywkr and cymgr: tasks, bounds, logs, the event log, and the fold
+# WP-55cd: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold
 
 ## Objective
 
