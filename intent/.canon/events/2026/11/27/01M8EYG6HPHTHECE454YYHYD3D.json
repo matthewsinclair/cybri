@@ -1,0 +1,15 @@
+{
+  "id": "01M8EYG6HPHTHECE454YYHYD3D",
+  "ts": "2026-11-27T16:48:00.054Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Send vc what step 2 of the spike needs on kovacs from dc's lane, in at most five lines (vc's ask after the landing of 5a6f). Stand by for cc's and ic's proof bookings meanwhile."
+  }
+}

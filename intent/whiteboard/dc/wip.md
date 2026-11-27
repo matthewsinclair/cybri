@@ -3,22 +3,23 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 16:43Z
+heartbeat_at: 2026-11-27 16:48Z
 status: active
-focus: "5a6f: fixtures on branch dc/5a6f-fixtures (438bce4) and the spike's devbin clone are done. END is with vc."
-claims: [ST1d6c2e27f0f2fe89/5a6fa927]
+focus: "Resume: todo 3, send vc what step 2 needs on kovacs from dc's lane (at most five lines); stand by for cc's and ic's proof bookings. Nothing of dc's is uncommitted."
+claims: []
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-- ST1d6c2e2/5a6f on vc's go: the howto run's TAP logs as fixtures for ic's lens, scanned for names and paths, on dc's own branch in a worktree; and the spike's own clone of devbin with the two kept refs, for cc's step 1 proof.
+_(none)_
 
 ## TODO
 
 - Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.
 - Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
+- Send vc what step 2 of the spike needs on kovacs from dc's lane, in at most five lines (vc's ask after the landing of 5a6f). Stand by for cc's and ic's proof bookings meanwhile.
 
 ## Holds
 
@@ -26,7 +27,6 @@ _(none)_
 
 ## Watch-outs
 
-- No third-party dependency lands in the workspace before the licences gate runs on it (vc's ruling to dc).
 - An END names what made the measured tree dirty (vc, on the setup's END: it was board files only).
 
 ## Decisions
