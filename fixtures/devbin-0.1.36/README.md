@@ -23,6 +23,6 @@ Each absolute path into devbin's own checkout, on the host that ran the tests, n
 
 - `SOURCES.sha256` holds the SHA-256 of each source file as it was sealed, under the name of the fixture that it made.
 - `SHA256SUMS` holds the SHA-256 of each fixture. To check them, run `shasum -a 256 -c SHA256SUMS` in this directory.
-- Before the fixtures entered the tree, a scan looked for person names, client names, email addresses, host names and local paths in them, and found none.
+- Before the fixtures entered the tree, a scan looked for person names, client names, email addresses, host names, and local paths in them, and found none.
 
 The raw logs stay out of the tree, because they hold local paths.

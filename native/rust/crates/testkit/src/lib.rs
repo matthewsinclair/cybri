@@ -289,7 +289,7 @@ fn orphans(sources: &[String], roots: &[String], suite: &str) -> Vec<String> {
 
 /// Whether the suite declares the source `name` as a member: a line
 /// `#[path = "<name>"]`, and after it a module item that ends in `;`. Blank
-/// lines, comment lines and other attribute lines can come between the two.
+/// lines, comment lines, and other attribute lines can come between the two.
 fn declares_member(suite: &str, name: &str) -> bool {
   let member = format!("#[path = \"{name}\"]");
   let lines: Vec<&str> = suite.lines().map(str::trim).collect();
@@ -298,14 +298,14 @@ fn declares_member(suite: &str, name: &str) -> bool {
   })
 }
 
-/// The first line that is not blank, a comment or an attribute. An attribute
+/// The first line that is not blank, a comment, or an attribute. An attribute
 /// above these lines applies to the item on that line.
 fn next_item<'a>(lines: &[&'a str]) -> Option<&'a str> {
   lines.iter().find(|line| !is_between(line)).copied()
 }
 
 /// Whether a line can come between an attribute and its item: a blank line, a
-/// comment or another attribute.
+/// comment, or another attribute.
 fn is_between(line: &str) -> bool {
   line.is_empty() || line.starts_with("//") || line.starts_with("#[")
 }

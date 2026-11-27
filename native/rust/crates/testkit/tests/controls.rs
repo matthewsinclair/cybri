@@ -1,6 +1,7 @@
-//! Controls for the sweep's checks. Each test plants a small crate in cargo's
-//! temporary directory for this target, runs one check on it, and asserts the
-//! exact list that the check finds.
+//! `AT-cd852ce1.1` / `AC-cd852ce1.1`: the controls for the sweep's checks.
+//! Each test plants a small crate in cargo's temporary directory for this
+//! target, runs one check on it, and asserts the exact list that the check
+//! finds.
 
 use std::fs;
 use std::path::{Path, PathBuf};
