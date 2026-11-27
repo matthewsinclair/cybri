@@ -1,0 +1,15 @@
+{
+  "id": "01M8F72XJ34HYYBB3XW0V06NPB",
+  "ts": "2026-11-27T19:18:02.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "U3 (55cd), banked as 3ee17a8 on cc/55cd: green on the clean bank, and 14 of 14 planted defects caught. END sent to vc at 19:17Z. Released when main holds a commit whose patch-id is 3ee17a8's. Then remove the worktree by the fold's checks, and start d0b9 after vc's go."
+  }
+}

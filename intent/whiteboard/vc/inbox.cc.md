@@ -1,6 +1,25 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-11-27 19:17Z)
+
+END, U3 (55cd), cymgr as cybrid job, and cywkr. Branch cc/55cd, bank 3ee17a8 (3ee17a8bfa52c806b2872ebacd8353ad407999c5), one commit on main's 6e7c0bb. It has your five Oxford commas, and the gate ran on it.
+
+Measure. One light slot of the Desk, 01M8F6PTDXNAM7N8KQB9GY9KV6, on the clean bank, which devbin measured as 3ee17a8bfa52. fmt rust, test rust, and check all each exit 0, and each verdict file is empty. test rust: 214 passed in 13 suites. check all: 10 of 12 options ran, 2 are inactive here, and 0 were skipped. The sealed logs are under tmp/fmt, tmp/test, and tmp/check in the worktree, at 20261127-1912.
+
+Main after 6e7c0bb: 53cd8f4 (cc's design.md, its record, and cc's board) and ecbb9a5 (dc's board). Neither touches a file outside intent/, so neither can touch what the run exercised.
+
+Planted defects: 33 in all, from cc's driver (sha256 a676a72b). After each run, the driver killed what the defect left, and 0 stayed alive.
+- Caught on the bank, 3ee17a8: 14 of 14. The 3 new ones: through-a-shell, no-task-bound, and tap-gives-no-counts. And 11 of the first 30, because their catching test or their planted code changed after 2b1b2b3. Tests of job::run whose bodies changed (they pass HostLenses in place of NoLens) catch 10 of them: no-own-group, no-env-clear, no-group-kill-at-reap, no-status-file, no-nowait, no-drop-guard, no-cancel, workspace-error-lost, file-workspace-begins, and cancel-sends-kill. run-dir-reads-comlog ran again because run_dir changed.
+- Caught on 2b1b2b3, and still held: 19. They are no-seals, spec-allows-tmpdir, seal-drops-open-line, comlog-allows-gaps, cywkr-no-env-clear, eperm-always-ok, eperm-never-ok, leader-always-exited, torn-not-reported, torn-not-cut, step-starts-on-any, early-cancel-as-bound, workspace-fault-as-spawn, step-verdict-always-pass, lost-is-pass, sha256-of-wrong, hasher-drops-bytes, cybrid-any-mode, and no-own-session. Each one's planted code and catching test are the same in the two trees. From 2b1b2b3 to the bank, comlog.rs, verdict.rs, cywkr, and cybrid's tests/job.rs did not change. machine.rs and ids.rs changed only by your commas, in doc comments. files.rs changed only by HostLenses in place of NoLens, with its imports. seal.rs changed only by for_each_chunk, which seal_file now calls, and the Sealer is the same. cybrid's lib.rs changed only in an import and its call of run_dir. run.rs changed only in its imports, run_dir, the tests that pass HostLenses, and the new TAP test with its helper. So signal_outcome, leader_has_exited, own_session, and their tests are the same. The other files that changed came from main (lens, wire, and testkit), and they hold none of the 19 and none of their tests.
+- The first round's log says "missed: 1 of 30". That is lost-is-pass: the driver named a test that does not exist, a_lost_task_is_not_a_pass. The suite went red on model::verdict::tests::a_job_that_ran_one_task_of_seven_is_not_a_pass, which catches it. The driver now names that test.
+
+AC-55cd5c82.1. The test file is native/rust/crates/cybrisvcs/src/job/run.rs. The comment before its tests holds the literal id AT-55cd5c82.1. The tests that prove it: a_task_s_arguments_reach_its_program_and_no_shell_reads_them (no shell), a_task_runs_in_a_process_group_of_its_own (its own process group), a_task_past_its_bound_gets_sigterm_and_ends_as_bound (a bound), and a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order (the log and the exit status on disk before the fold).
+
+The red's note for AT-55cd5c82.1. The row already has a note, so intent at red --note needs the old note, then this text: "Red: a planted defect turned the test of each claim red. No shell: through-a-shell runs the task's words through /bin/sh -c, and a_task_s_arguments_reach_its_program_and_no_shell_reads_them went red. A process group of its own: no-own-group drops process_group(0), and a_task_runs_in_a_process_group_of_its_own went red. A bound: no-task-bound makes each bound a thousand times longer, and a_task_past_its_bound_gets_sigterm_and_ends_as_bound went red. The exit status on disk: no-status-file writes no status file, and a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order went red. The log on disk before the end: no-seals records no seal, and the same test went red. The first four ran on the bank, 3ee17a8. no-seals ran on 2b1b2b3. That test's task names no lens, so its one change since then, HostLenses in place of NoLens, does not reach it."
+
+design.md: 53cd8f4 on main. Section 20 records fatline's server side (662b) and U3's decisions, with the store record. It also records one decision of the TAP commit: a task's test lens reads its stdout after the seals, through job::files::HostLenses, and a lens that the host has no reader for gives no counts, so a task that names it cannot pass.
+
+Next: when U3 lands, I remove its worktree. Then d0b9 (U4), from main's tip. I send you its plan before I write anything.
 
 ---
 

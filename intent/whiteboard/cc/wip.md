@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 19:06Z
+heartbeat_at: 2026-11-27 19:18Z
 status: active
-focus: "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then 14 planted defects from cc's driver in its scratch, in its only mode: the 3 new ones, and the 11 of the first 30 whose catching test or planted code changed since 2b1b2b3. WP 55cd's plan names them. The other 19 hold from 2b1b2b3. If main's code moves, git diff decides again. With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc: for each planted defect, the tree where it was caught, and why the others still hold; the test file and the tests for AC-55cd5c82.1; and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes."
+focus: "U3 (55cd) banked as 3ee17a8 on cc/55cd, END sent to vc at 19:17Z: it waits for vc's landing, then cc removes its worktree. Next d0b9 (U4), from main's tip after U3 lands: send its plan to vc, and take the go before writing. Sign ic's trait and its refusals for 662b when ic sends them."
 claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
@@ -13,18 +13,18 @@ claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 
 ## DOING
 
-- 55cd cymgr as cybrid job, and cywkr (U3): ported onto U1 in the ruled shape, as three commits of work in progress on cc/55cd (to 31275b3, on main's e92f3ce), with the TAP adapter and the critic's findings fixed. The first stretch at 2b1b2b3 was green, and caught 30 of 30 planted defects. Next: squash into one bank commit on main's tip, then one light stretch for the proof run and all 33 planted defects (3 not run yet), then design.md's patch with the bank, then the END to vc with AT-55cd5c82.1's red note. WP 55cd's plan has the detail. (edited)
+_(none)_
 
 ## TODO
 
 - d0b9 cybrisvcs host and facade (U4), after 55cd: a workspace at a rev, and a restart that loses no job. The socket's server side is ic's 662b, over one typed trait that cc's facade implements, and cc signs that trait and what each typed refusal means. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient user unit of its own: dc's check on kovacs passed (530a, step A). Each request's identity comes from the connection, and a request id is unique for each identity (threat model T1, T10). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank, apply cc's patch from its scratch (fatline's server side in 662b, and U3's decisions), then intent sync --to-store, and commit the file with its record. As each later unit lands, add its decisions to section 20's list: from d0b9, one transient unit for each job on Linux. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From d0b9: one transient unit for each job on Linux. (edited)
 
 ## Holds
 
-_(none)_
+- U3 (55cd), banked as 3ee17a8 on cc/55cd: green on the clean bank, and 14 of 14 planted defects caught. END sent to vc at 19:17Z. Released when main holds a commit whose patch-id is 3ee17a8's. Then remove the worktree by the fold's checks, and start d0b9 after vc's go.
 
 ## Watch-outs
 

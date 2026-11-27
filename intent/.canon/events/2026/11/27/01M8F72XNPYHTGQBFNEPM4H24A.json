@@ -1,0 +1,16 @@
+{
+  "id": "01M8F72XNPYHTGQBFNEPM4H24A",
+  "ts": "2026-11-27T19:18:02.166Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From d0b9: one transient unit for each job on Linux."
+  }
+}

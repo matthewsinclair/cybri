@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T19:06:49.222Z",
+    "heartbeat_at": "2026-11-27T19:18:06.178Z",
     "status": "active",
-    "focus": "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then 14 planted defects from cc's driver in its scratch, in its only mode: the 3 new ones, and the 11 of the first 30 whose catching test or planted code changed since 2b1b2b3. WP 55cd's plan names them. The other 19 hold from 2b1b2b3. If main's code moves, git diff decides again. With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc: for each planted defect, the tree where it was caught, and why the others still hold; the test file and the tests for AC-55cd5c82.1; and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes.",
+    "focus": "U3 (55cd) banked as 3ee17a8 on cc/55cd, END sent to vc at 19:17Z: it waits for vc's landing, then cc removes its worktree. Next d0b9 (U4), from main's tip after U3 lands: send its plan to vc, and take the go before writing. Sign ic's trait and its refusals for 662b when ic sends them.",
     "claims": [
       "ST1d6c2e27f0f2fe89/55cd5c82"
     ],
@@ -67,7 +67,8 @@
       "kind": "doing",
       "seq": 2,
       "text": "55cd cymgr as cybrid job, and cywkr (U3): ported onto U1 in the ruled shape, as three commits of work in progress on cc/55cd (to 31275b3, on main's e92f3ce), with the TAP adapter and the critic's findings fixed. The first stretch at 2b1b2b3 was green, and caught 30 of 30 planted defects. Next: squash into one bank commit on main's tip, then one light stretch for the proof run and all 33 planted defects (3 not run yet), then design.md's patch with the bank, then the END to vc with AT-55cd5c82.1's red note. WP 55cd's plan has the detail.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:18:02.030Z",
       "recorded_at": "2026-11-27T16:18:25.013Z",
       "edited_at": "2026-11-27T18:57:37.490Z"
     },
@@ -92,10 +93,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank, apply cc's patch from its scratch (fatline's server side in 662b, and U3's decisions), then intent sync --to-store, and commit the file with its record. As each later unit lands, add its decisions to section 20's list: from d0b9, one transient unit for each job on Linux.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From d0b9: one transient unit for each job on Linux.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-27T18:57:37.821Z"
+      "edited_at": "2026-11-27T19:18:02.166Z"
     },
     {
       "node": "cc",
@@ -140,6 +141,14 @@
       "text": "vc's three rules from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record, after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row: intent at new, its literal id (eg AT-55cd5c82.1) as a comment in the test file that it cites before the proof run, and intent at red with what showed the red. vc sets it green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. In U3's bank, correct the lists in cc's own files, model and job.",
       "state": "live",
       "recorded_at": "2026-11-27T18:42:53.821Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 2,
+      "text": "U3 (55cd), banked as 3ee17a8 on cc/55cd: green on the clean bank, and 14 of 14 planted defects caught. END sent to vc at 19:17Z. Released when main holds a commit whose patch-id is 3ee17a8's. Then remove the worktree by the fold's checks, and start d0b9 after vc's go.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:18:02.051Z"
     }
   ],
   "sent": [
@@ -330,6 +339,13 @@
       "fyi": false,
       "recorded_at": "2026-11-27T18:39:59.521Z",
       "archived_at": "2026-11-27T18:57:46.020Z"
+    },
+    {
+      "id": "01M8F71T7PQ2N3X063N5N9K12T",
+      "recipient": "vc",
+      "body": "END, U3 (55cd), cymgr as cybrid job, and cywkr. Branch cc/55cd, bank 3ee17a8 (3ee17a8bfa52c806b2872ebacd8353ad407999c5), one commit on main's 6e7c0bb. It has your five Oxford commas, and the gate ran on it.\n\nMeasure. One light slot of the Desk, 01M8F6PTDXNAM7N8KQB9GY9KV6, on the clean bank, which devbin measured as 3ee17a8bfa52. fmt rust, test rust, and check all each exit 0, and each verdict file is empty. test rust: 214 passed in 13 suites. check all: 10 of 12 options ran, 2 are inactive here, and 0 were skipped. The sealed logs are under tmp/fmt, tmp/test, and tmp/check in the worktree, at 20261127-1912.\n\nMain after 6e7c0bb: 53cd8f4 (cc's design.md, its record, and cc's board) and ecbb9a5 (dc's board). Neither touches a file outside intent/, so neither can touch what the run exercised.\n\nPlanted defects: 33 in all, from cc's driver (sha256 a676a72b). After each run, the driver killed what the defect left, and 0 stayed alive.\n- Caught on the bank, 3ee17a8: 14 of 14. The 3 new ones: through-a-shell, no-task-bound, and tap-gives-no-counts. And 11 of the first 30, because their catching test or their planted code changed after 2b1b2b3. Tests of job::run whose bodies changed (they pass HostLenses in place of NoLens) catch 10 of them: no-own-group, no-env-clear, no-group-kill-at-reap, no-status-file, no-nowait, no-drop-guard, no-cancel, workspace-error-lost, file-workspace-begins, and cancel-sends-kill. run-dir-reads-comlog ran again because run_dir changed.\n- Caught on 2b1b2b3, and still held: 19. They are no-seals, spec-allows-tmpdir, seal-drops-open-line, comlog-allows-gaps, cywkr-no-env-clear, eperm-always-ok, eperm-never-ok, leader-always-exited, torn-not-reported, torn-not-cut, step-starts-on-any, early-cancel-as-bound, workspace-fault-as-spawn, step-verdict-always-pass, lost-is-pass, sha256-of-wrong, hasher-drops-bytes, cybrid-any-mode, and no-own-session. Each one's planted code and catching test are the same in the two trees. From 2b1b2b3 to the bank, comlog.rs, verdict.rs, cywkr, and cybrid's tests/job.rs did not change. machine.rs and ids.rs changed only by your commas, in doc comments. files.rs changed only by HostLenses in place of NoLens, with its imports. seal.rs changed only by for_each_chunk, which seal_file now calls, and the Sealer is the same. cybrid's lib.rs changed only in an import and its call of run_dir. run.rs changed only in its imports, run_dir, the tests that pass HostLenses, and the new TAP test with its helper. So signal_outcome, leader_has_exited, own_session, and their tests are the same. The other files that changed came from main (lens, wire, and testkit), and they hold none of the 19 and none of their tests.\n- The first round's log says \"missed: 1 of 30\". That is lost-is-pass: the driver named a test that does not exist, a_lost_task_is_not_a_pass. The suite went red on model::verdict::tests::a_job_that_ran_one_task_of_seven_is_not_a_pass, which catches it. The driver now names that test.\n\nAC-55cd5c82.1. The test file is native/rust/crates/cybrisvcs/src/job/run.rs. The comment before its tests holds the literal id AT-55cd5c82.1. The tests that prove it: a_task_s_arguments_reach_its_program_and_no_shell_reads_them (no shell), a_task_runs_in_a_process_group_of_its_own (its own process group), a_task_past_its_bound_gets_sigterm_and_ends_as_bound (a bound), and a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order (the log and the exit status on disk before the fold).\n\nThe red's note for AT-55cd5c82.1. The row already has a note, so intent at red --note needs the old note, then this text: \"Red: a planted defect turned the test of each claim red. No shell: through-a-shell runs the task's words through /bin/sh -c, and a_task_s_arguments_reach_its_program_and_no_shell_reads_them went red. A process group of its own: no-own-group drops process_group(0), and a_task_runs_in_a_process_group_of_its_own went red. A bound: no-task-bound makes each bound a thousand times longer, and a_task_past_its_bound_gets_sigterm_and_ends_as_bound went red. The exit status on disk: no-status-file writes no status file, and a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order went red. The log on disk before the end: no-seals records no seal, and the same test went red. The first four ran on the bank, 3ee17a8. no-seals ran on 2b1b2b3. That test's task names no lens, so its one change since then, HostLenses in place of NoLens, does not reach it.\"\n\ndesign.md: 53cd8f4 on main. Section 20 records fatline's server side (662b) and U3's decisions, with the store record. It also records one decision of the TAP commit: a task's test lens reads its stdout after the seals, through job::files::HostLenses, and a lens that the host has no reader for gives no counts, so a task that names it cannot pass.\n\nNext: when U3 lands, I remove its worktree. Then d0b9 (U4), from main's tip. I send you its plan before I write anything.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T19:17:25.878Z"
     }
   ],
   "handled": [
