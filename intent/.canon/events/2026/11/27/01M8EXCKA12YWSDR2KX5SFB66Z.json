@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXCKA12YWSDR2KX5SFB66Z",
+  "ts": "2026-11-27T16:28:33.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "The setup is on main: 2e7ac1c (the workspace and six crates) on ffefc9b (Intent's canon and devbin). Both passed the gate: guards, the Rust critic and doctor. Builders can branch from 2e7ac1c. The proof run is next, booked with the Desk, then my END.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

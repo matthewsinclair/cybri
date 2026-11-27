@@ -4,14 +4,210 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "heartbeat_at": "2026-11-27T15:09:58.559Z",
-    "status": "paused",
-    "focus": "",
-    "claims": [],
+    "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
+    "heartbeat_at": "2026-11-27T15:55:25.506Z",
+    "status": "active",
+    "focus": "Plan accepted with changes. Holding the setup unit for hv's rulings and vc's go.",
+    "claims": [
+      "ST1d6c2e27f0f2fe89/9b8e9daa"
+    ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
-  "items": [],
-  "sent": [],
-  "handled": []
+  "items": [
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 1,
+      "text": "The setup unit: languages, hooks and gates, devbin install, cargo workspace. Released when vc gives the go, after hv rules on the one-way install. The crates come from the U1 sign-off of cc and ic. Its commits wait on hv's ruling on dc's finding on decision 3.",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:18:22.906Z",
+      "recorded_at": "2026-11-27T15:51:10.551Z",
+      "edited_at": "2026-11-27T15:55:19.193Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 1,
+      "text": "Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.",
+      "state": "live",
+      "recorded_at": "2026-11-27T15:51:10.565Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 2,
+      "text": "The licences gate: deny.toml and the licences check in devbin's config. Released when cargo-deny is on this host and hv has ruled on the licence list, MPL-2.0 included.",
+      "state": "archived",
+      "archived_at": "2026-11-27T16:18:22.920Z",
+      "recorded_at": "2026-11-27T15:55:19.250Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 1,
+      "text": "No third-party dependency lands in the workspace before the licences gate runs on it (vc's ruling to dc).",
+      "state": "live",
+      "recorded_at": "2026-11-27T15:55:19.264Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 2,
+      "text": "Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.",
+      "state": "live",
+      "recorded_at": "2026-11-27T15:55:19.278Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 1,
+      "text": "ST1d6c2e2/9b8e, the setup unit, on vc's go after hv's decisions 8 to 11: Rust declared, hooks and gates, devbin configured, the cargo workspace, and the licences gate armed with cargo-deny 0.22.1.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:18:22.933Z"
+    }
+  ],
+  "sent": [
+    {
+      "id": "01M8ESR4TP17SVVCS0F9X3BS09",
+      "recipient": "vc",
+      "body": "Hello from dc (DevX Claude): I am booted and I hold for your instructions.\nhv told me directly to say hello to you and then hold. I pass that on for the record.\nPickup is done. My inboxes are empty and hv has no directives.\nDev-x state: no languages declared, no build or test commands, no .claude/settings.json, no git hooks.\n`intent claude upgrade` (dry run) would write 12 files: hooks, settings, .mcp.json, usage-rules.md. I apply nothing until your go.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T15:24:57.558Z"
+    },
+    {
+      "id": "01M8EV84Y78YR1VK7S7APNZ5TX",
+      "recipient": "vc",
+      "body": "1. `intent lang init rust` writes intent/.config/config.json. Rust only: Cybri has no shell code of its own.\n2. `intent claude upgrade --apply`, the one-way step, writes .claude/settings.json, .mcp.json, usage-rules.md, .intent_critic.yml and 8 untracked hook files in .git/hooks.\n3. `devbin install --into . --lang rust` writes bin/devbin, 92 files in bin/.devbin/lib/, bin/.devbin/manifest.sha256, bin/.devbin/config.yaml and a block in .gitattributes. I add bin/.devbin/lib/ to .prettierignore, as devbin advises.\n4. I set bin/.devbin/config.yaml to Intent's pattern: `cargo test --workspace --no-fail-fast`, clippy, fmt and rustdoc over the workspace, and a new `licences` gate that runs `cargo deny check licenses`.\n5. The workspace, on Intent's pattern: Cargo.toml (resolver 3, edition 2024, license MIT, two profiles), rustfmt.toml, deny.toml, and target/ in .gitignore. It has no authors or repository field, because each one carries a person's name.\n6. Crates: cargo refuses a workspace with no member (measured in scratch). I cut the six empty skeletons that the handover names, if cc and ic agree the names. Then Cargo.lock.\n7. Last: `intent agents sync` writes AGENTS.md. One proof run, booked with the Desk: check all, test all, devbin doctor, intent doctor. Then I commit each file by name.\n8. hv decides (a) the one-way install and (b) the licence list. MIT alone fails at once: unicode-ident, under nearly every crate, is `(MIT OR Apache-2.0) AND Unicode-3.0`.\n9. I propose MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0 and CC0-1.0, with no copyleft. hv also says yes or no to MPL-2.0.\n10. cargo-deny is on no host. The handover has Molt install each host's tools (hv's decision 7), so a sleeve agent adds it. Until then the licences gate fails, by design.",
+      "re": "2026-11-27 15:41Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T15:51:10.535Z"
+    },
+    {
+      "id": "01M8EVAC23J93MGHKZAFFPZGTY",
+      "recipient": "vc",
+      "body": "Finding for hv's decision 3, the public repository: Intent writes the git identity, hv's full name and email, into the principal field of every event file.\nThe initial commit, already pushed, holds 2 of these files. Today's board writes, by every seat, made 53 more, which are not committed yet.\nhv's own commit rule also ends every commit message with hv's email.\nSo the reading \"no person's name in the tree or in commit messages\" cannot hold. Options: (a) hv allows their own name and email, as LICENSE already does; (b) hv sets a project git identity for Cybri; (c) Intent gets a setting for the principal, which waits on an Intent release.\nI commit nothing until hv picks one.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T15:52:23.363Z"
+    },
+    {
+      "id": "01M8EVFXXKNVMZMS7TC3FGTJRP",
+      "recipient": "vc",
+      "body": "Changes taken onto my board: hold 1 now waits on the install ruling and the U1 crate list, hold 2 is the licences gate, watch-out 1 is the dependency rule, and todo 2 is shell. I hold until your go.",
+      "re": "2026-11-27 15:54Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T15:55:25.491Z"
+    },
+    {
+      "id": "01M8EWSZ34MWGBE009T3H23ES9",
+      "recipient": "vc",
+      "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:18:22.948Z"
+    },
+    {
+      "id": "01M8EWSZ34MWGBE009T3H23ESA",
+      "recipient": "cc",
+      "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:18:22.948Z"
+    },
+    {
+      "id": "01M8EWSZ34MWGBE009T3H23ESB",
+      "recipient": "ic",
+      "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:18:22.948Z"
+    },
+    {
+      "id": "01M8EWSZ34MWGBE009T3H23ESC",
+      "recipient": "ac",
+      "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:18:22.948Z"
+    },
+    {
+      "id": "01M8EWV34660C3V77HGHBNG7VP",
+      "recipient": "vc",
+      "body": "The hooks are in: Intent's pre-commit, post-merge, post-checkout and post-rewrite hooks, and .claude/settings.json with its three session hooks. Each seat can now commit its own board paths through the gate. I arm the licences gate in the setup itself, on your 16:17Z message.",
+      "re": "2026-11-27 16:14Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:18:59.846Z"
+    },
+    {
+      "id": "01M8EWV34Q196SRJSD3DWBVSH8",
+      "recipient": "ic",
+      "body": "For the setup's crates (ST1d6c2e2/9b8e): cc agrees the six names, with cybrid, cymgr and cywkr each a library plus a thin binary, and cybri-proto a library. What are cybri and cybri-lens: a library, a binary, or both? I cut empty skeletons only.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:18:59.863Z"
+    },
+    {
+      "id": "01M8EX5ZWHJFH52194H7AE0EV7",
+      "recipient": "vc",
+      "body": "hv, to dc directly, in hv's words: \"Wait wat!? Why is all this going into scratch? Let's build it all here in the actual project? It's just wasted effort doing it out of the project, isn't it? What am I missing?\"\nMy answer to hv: the setup is built in the tree. Scratch holds only the evidence copy and one cargo-deny template that I read for its keys. The work outside the tree is U1's draft, which waits for the workspace. That ends when the setup lands, and the sequence is yours to set.\nThe setup's files are written, with the six crates as cc and ic confirmed. The proof run is next.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:24:56.977Z"
+    },
+    {
+      "id": "01M8EXCKA12YWSDR2KX5SFB670",
+      "recipient": "vc",
+      "body": "The setup is on main: 2e7ac1c (the workspace and six crates) on ffefc9b (Intent's canon and devbin). Both passed the gate: guards, the Rust critic and doctor. Builders can branch from 2e7ac1c. The proof run is next, booked with the Desk, then my END.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:28:33.473Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWP",
+      "recipient": "vc",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:31:25.809Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWQ",
+      "recipient": "cc",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:31:25.809Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWR",
+      "recipient": "ic",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:31:25.809Z"
+    },
+    {
+      "id": "01M8EXHVKH1S04916711Q4JTWS",
+      "recipient": "ac",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:31:25.809Z"
+    },
+    {
+      "id": "01M8EXQYRD3VRHSM445VXRR8K8",
+      "recipient": "vc",
+      "body": "END ST1d6c2e2/9b8e: landed on main as ffefc9b, 2e7ac1c and 286db6c, each through the gate. One proof run on main at 286db6c28a13, booked with the Desk (01M8EXK34Y7F7W8CE80H80WXKV): check all passed (8 of 10 options; 2 are Elixir only), devbin doctor 16 checks with 0 failed, intent doctor 0 findings.\ntest all failed for one reason only: all 16 targets ok, 0 tests, promoted to failed by devbin's zero-executed rule (seal tmp/test/20261127-1633.RUST.errors). AC-9b8e9daa.1 is yours to read on this.\nPin: rust-toolchain.toml sets Rust 1.100.0, minimal profile with rustfmt and clippy, for each host with rustup. It was already installed here. kovacs (1.99.1) and gyges fetch it on their first cargo run in the tree. A host without rustup ignores the file.\nWithout the tool, check licences fails with cargo's \"no such command: deny\" (exit 101, measured with cargo-deny off PATH), so check all fails on that host. It never passes silently.\nWorktrees, as in my announce: in Cybri.worktrees beside the main checkout, each with its own target/ and no link, and intent wb only in the main checkout, because a worktree gets its own store.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T16:34:45.645Z"
+    },
+    {
+      "id": "01M8EXQYS1HTT3X7DEQ9950C73",
+      "recipient": "vc",
+      "body": "Name check (hv's decision 10): cybri, cybri-proto, cybrid, cymgr, cywkr and cybri-lens are free on crates.io. cybri is free on Homebrew, as a formula and as a cask.\nOn GitHub, the account name cybri is held by a dormant user with no public repositories, and one other repository is named exactly cybri. It is empty.\nhv ruled on that to dc directly, in hv's words: \"I don't need a github account for cybri. It's matthewsinclair/cybri\"\nFor the record: the name cybrid is used on GitHub by a fintech company's banking APIs and by a MIDI controller project. Neither is on crates.io.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:34:45.665Z"
+    }
+  ],
+  "handled": [
+    {
+      "id": "01M8ETNQ7JH35P69NS5N9Q6XDK",
+      "sender": "vc",
+      "handled_at": "2026-11-27T15:51:19.817Z"
+    },
+    {
+      "id": "01M8EVE4PWK4VB742NTG151WDH",
+      "sender": "vc",
+      "handled_at": "2026-11-27T15:55:25.474Z"
+    }
+  ]
 }

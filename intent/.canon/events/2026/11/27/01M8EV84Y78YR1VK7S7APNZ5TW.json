@@ -1,0 +1,17 @@
+{
+  "id": "01M8EV84Y78YR1VK7S7APNZ5TW",
+  "ts": "2026-11-27T15:51:10.535Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "1. `intent lang init rust` writes intent/.config/config.json. Rust only: Cybri has no shell code of its own.\n2. `intent claude upgrade --apply`, the one-way step, writes .claude/settings.json, .mcp.json, usage-rules.md, .intent_critic.yml and 8 untracked hook files in .git/hooks.\n3. `devbin install --into . --lang rust` writes bin/devbin, 92 files in bin/.devbin/lib/, bin/.devbin/manifest.sha256, bin/.devbin/config.yaml and a block in .gitattributes. I add bin/.devbin/lib/ to .prettierignore, as devbin advises.\n4. I set bin/.devbin/config.yaml to Intent's pattern: `cargo test --workspace --no-fail-fast`, clippy, fmt and rustdoc over the workspace, and a new `licences` gate that runs `cargo deny check licenses`.\n5. The workspace, on Intent's pattern: Cargo.toml (resolver 3, edition 2024, license MIT, two profiles), rustfmt.toml, deny.toml, and target/ in .gitignore. It has no authors or repository field, because each one carries a person's name.\n6. Crates: cargo refuses a workspace with no member (measured in scratch). I cut the six empty skeletons that the handover names, if cc and ic agree the names. Then Cargo.lock.\n7. Last: `intent agents sync` writes AGENTS.md. One proof run, booked with the Desk: check all, test all, devbin doctor, intent doctor. Then I commit each file by name.\n8. hv decides (a) the one-way install and (b) the licence list. MIT alone fails at once: unicode-ident, under nearly every crate, is `(MIT OR Apache-2.0) AND Unicode-3.0`.\n9. I propose MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0 and CC0-1.0, with no copyleft. hv also says yes or no to MPL-2.0.\n10. cargo-deny is on no host. The handover has Molt install each host's tools (hv's decision 7), so a sleeve agent adds it. Until then the licences gate fails, by design.",
+    "fyi": false,
+    "re": "2026-11-27 15:41Z",
+    "recipient": "vc"
+  }
+}

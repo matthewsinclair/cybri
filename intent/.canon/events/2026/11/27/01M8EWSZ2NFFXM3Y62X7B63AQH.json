@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWSZ2NFFXM3Y62X7B63AQH",
+  "ts": "2026-11-27T16:18:22.933Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/9b8e, the setup unit, on vc's go after hv's decisions 8 to 11: Rust declared, hooks and gates, devbin configured, the cargo workspace, and the licences gate armed with cargo-deny 0.22.1."
+  }
+}

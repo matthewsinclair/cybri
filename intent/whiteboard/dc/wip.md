@@ -2,22 +2,23 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: none
-heartbeat_at: 2026-11-27 15:09Z
-status: paused
-focus: ""
-claims: []
+session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
+heartbeat_at: 2026-11-27 15:55Z
+status: active
+focus: "Plan accepted with changes. Holding the setup unit for hv's rulings and vc's go."
+claims: [ST1d6c2e27f0f2fe89/9b8e9daa]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-_(none)_
+- ST1d6c2e2/9b8e, the setup unit, on vc's go after hv's decisions 8 to 11: Rust declared, hooks and gates, devbin configured, the cargo workspace, and the licences gate armed with cargo-deny 0.22.1.
 
 ## TODO
 
-_(none)_
+- Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.
+- Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
 
 ## Holds
 
@@ -25,7 +26,7 @@ _(none)_
 
 ## Watch-outs
 
-_(none)_
+- No third-party dependency lands in the workspace before the licences gate runs on it (vc's ruling to dc).
 
 ## Decisions
 

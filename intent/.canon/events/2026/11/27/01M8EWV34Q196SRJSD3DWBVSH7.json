@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWV34Q196SRJSD3DWBVSH7",
+  "ts": "2026-11-27T16:18:59.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "For the setup's crates (ST1d6c2e2/9b8e): cc agrees the six names, with cybrid, cymgr and cywkr each a library plus a thin binary, and cybri-proto a library. What are cybri and cybri-lens: a library, a binary, or both? I cut empty skeletons only.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

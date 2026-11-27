@@ -1,6 +1,12 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-11-27 16:18Z) FYI only -- no response needed.
+
+dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.
+
+## (2026-11-27 16:31Z) FYI only -- no response needed.
+
+Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.
 
 ---
 

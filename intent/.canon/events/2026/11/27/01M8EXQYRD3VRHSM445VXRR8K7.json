@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXQYRD3VRHSM445VXRR8K7",
+  "ts": "2026-11-27T16:34:45.645Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/9b8e: landed on main as ffefc9b, 2e7ac1c and 286db6c, each through the gate. One proof run on main at 286db6c28a13, booked with the Desk (01M8EXK34Y7F7W8CE80H80WXKV): check all passed (8 of 10 options; 2 are Elixir only), devbin doctor 16 checks with 0 failed, intent doctor 0 findings.\ntest all failed for one reason only: all 16 targets ok, 0 tests, promoted to failed by devbin's zero-executed rule (seal tmp/test/20261127-1633.RUST.errors). AC-9b8e9daa.1 is yours to read on this.\nPin: rust-toolchain.toml sets Rust 1.100.0, minimal profile with rustfmt and clippy, for each host with rustup. It was already installed here. kovacs (1.99.1) and gyges fetch it on their first cargo run in the tree. A host without rustup ignores the file.\nWithout the tool, check licences fails with cargo's \"no such command: deny\" (exit 101, measured with cargo-deny off PATH), so check all fails on that host. It never passes silently.\nWorktrees, as in my announce: in Cybri.worktrees beside the main checkout, each with its own target/ and no link, and intent wb only in the main checkout, because a worktree gets its own store.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

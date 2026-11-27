@@ -1,0 +1,17 @@
+{
+  "id": "01M8EX5ZWHJFH52194H7AE0EV6",
+  "ts": "2026-11-27T16:24:56.977Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "hv, to dc directly, in hv's words: \"Wait wat!? Why is all this going into scratch? Let's build it all here in the actual project? It's just wasted effort doing it out of the project, isn't it? What am I missing?\"\nMy answer to hv: the setup is built in the tree. Scratch holds only the evidence copy and one cargo-deny template that I read for its keys. The work outside the tree is U1's draft, which waits for the workspace. That ends when the setup lands, and the sequence is yours to set.\nThe setup's files are written, with the six crates as cc and ic confirmed. The proof run is next.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

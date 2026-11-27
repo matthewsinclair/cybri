@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV84YQS148YNM37EJQTD24",
+  "ts": "2026-11-27T15:51:10.551Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The setup unit: languages, hooks and gates, devbin install, cargo workspace. Released when vc gives the go, after hv rules on the one-way install. The crates come from the U1 sign-off of cc and ic. Its commits wait on hv's ruling on dc's finding on decision 3."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8EVAC23J93MGHKZAFFPZGTX",
+  "ts": "2026-11-27T15:52:23.363Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Finding for hv's decision 3, the public repository: Intent writes the git identity, hv's full name and email, into the principal field of every event file.\nThe initial commit, already pushed, holds 2 of these files. Today's board writes, by every seat, made 53 more, which are not committed yet.\nhv's own commit rule also ends every commit message with hv's email.\nSo the reading \"no person's name in the tree or in commit messages\" cannot hold. Options: (a) hv allows their own name and email, as LICENSE already does; (b) hv sets a project git identity for Cybri; (c) Intent gets a setting for the principal, which waits on an Intent release.\nI commit nothing until hv picks one.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

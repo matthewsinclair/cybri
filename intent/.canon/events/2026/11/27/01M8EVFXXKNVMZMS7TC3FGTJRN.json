@@ -1,0 +1,17 @@
+{
+  "id": "01M8EVFXXKNVMZMS7TC3FGTJRN",
+  "ts": "2026-11-27T15:55:25.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Changes taken onto my board: hold 1 now waits on the install ruling and the U1 crate list, hold 2 is the licences gate, watch-out 1 is the dependency rule, and todo 2 is shell. I hold until your go.",
+    "fyi": true,
+    "re": "2026-11-27 15:54Z",
+    "recipient": "vc"
+  }
+}

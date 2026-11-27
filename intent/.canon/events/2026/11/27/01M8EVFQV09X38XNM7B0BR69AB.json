@@ -1,0 +1,15 @@
+{
+  "id": "01M8EVFQV09X38XNM7B0BR69AB",
+  "ts": "2026-11-27T15:55:19.264Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "No third-party dependency lands in the workspace before the licences gate runs on it (vc's ruling to dc)."
+  }
+}

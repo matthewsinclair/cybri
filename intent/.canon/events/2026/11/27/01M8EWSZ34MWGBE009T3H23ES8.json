@@ -1,0 +1,20 @@
+{
+  "id": "01M8EWSZ34MWGBE009T3H23ES8",
+  "ts": "2026-11-27T16:18:22.948Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c2e2/9b8e. After that, every commit in this tree goes through the pre-commit gate.",
+    "recipients": [
+      "vc",
+      "cc",
+      "ic",
+      "ac"
+    ]
+  }
+}

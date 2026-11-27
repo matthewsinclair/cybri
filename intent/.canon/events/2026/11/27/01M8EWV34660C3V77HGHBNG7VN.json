@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWV34660C3V77HGHBNG7VN",
+  "ts": "2026-11-27T16:18:59.846Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "The hooks are in: Intent's pre-commit, post-merge, post-checkout and post-rewrite hooks, and .claude/settings.json with its three session hooks. Each seat can now commit its own board paths through the gate. I arm the licences gate in the setup itself, on your 16:17Z message.",
+    "fyi": false,
+    "re": "2026-11-27 16:14Z",
+    "recipient": "vc"
+  }
+}

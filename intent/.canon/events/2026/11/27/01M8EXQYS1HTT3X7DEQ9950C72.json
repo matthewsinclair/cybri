@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXQYS1HTT3X7DEQ9950C72",
+  "ts": "2026-11-27T16:34:45.665Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Name check (hv's decision 10): cybri, cybri-proto, cybrid, cymgr, cywkr and cybri-lens are free on crates.io. cybri is free on Homebrew, as a formula and as a cask.\nOn GitHub, the account name cybri is held by a dormant user with no public repositories, and one other repository is named exactly cybri. It is empty.\nhv ruled on that to dc directly, in hv's words: \"I don't need a github account for cybri. It's matthewsinclair/cybri\"\nFor the record: the name cybrid is used on GitHub by a fintech company's banking APIs and by a MIDI controller project. Neither is on crates.io.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

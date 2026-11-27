@@ -1,0 +1,20 @@
+{
+  "id": "01M8EXHVKH1S04916711Q4JTWN",
+  "ts": "2026-11-27T16:31:25.809Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+    "recipients": [
+      "vc",
+      "cc",
+      "ic",
+      "ac"
+    ]
+  }
+}

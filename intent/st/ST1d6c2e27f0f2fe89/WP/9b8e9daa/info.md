@@ -2,7 +2,7 @@
 wp_id: WP-9b8e
 title: Setup: languages, hooks and gates, cargo workspace, and licence gate
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-9b8e: Setup: languages, hooks and gates, cargo workspace, and licence gate

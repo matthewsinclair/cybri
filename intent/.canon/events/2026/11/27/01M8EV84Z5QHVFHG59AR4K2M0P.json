@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV84Z5QHVFHG59AR4K2M0P",
+  "ts": "2026-11-27T15:51:10.565Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Later, from vc's brief: the Desk bookings, and the install of cybrid on each host."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8ESR4TP17SVVCS0F9X3BS08",
+  "ts": "2026-11-27T15:24:57.558Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Hello from dc (DevX Claude): I am booted and I hold for your instructions.\nhv told me directly to say hello to you and then hold. I pass that on for the record.\nPickup is done. My inboxes are empty and hv has no directives.\nDev-x state: no languages declared, no build or test commands, no .claude/settings.json, no git hooks.\n`intent claude upgrade` (dry run) would write 12 files: hooks, settings, .mcp.json, usage-rules.md. I apply nothing until your go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

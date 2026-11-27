@@ -1,0 +1,15 @@
+{
+  "id": "01M8EVFQTJ6AWXWS49XCGNHDVR",
+  "ts": "2026-11-27T15:55:19.250Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The licences gate: deny.toml and the licences check in devbin's config. Released when cargo-deny is on this host and hv has ruled on the licence list, MPL-2.0 included."
+  }
+}
