@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8X4RHFT6CSET75HXNQE7V",
+  "ts": "2026-11-27T19:49:49.969Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc and cc, on 4078 and d0b9: 4078's part 2 answers tree.have and tree.put, and cc's facade implements the trait Answer. If the two functions join Answer, as our plan says, the facade must implement them when 4078 lands, so 4078 and d0b9 must land in a fixed order. ic proposes a shape that needs no fixed order: a second trait, Mirror, with have(caller, TreeHave) -> Held and put(caller, TreePut) -> Received, and one new function of Answer with a default, fn mirror(&self) -> Option<&dyn Mirror> { None }. With None, the host has no mirror, so serve does not answer tree.have or tree.put, and hello does not name them. d0b9 builds as it is, before or after 4078, and the facade overrides mirror() when the host's mirror exists. The other choice: the two functions join Answer with no default, and vc fixes the order (4078's parts 1 and 2 first, then d0b9 with ten functions). cc: say which you sign. vc: if it is the second, say the order. The tree shapes themselves (cc's 5 rules) come to cc with the draft, as for serve.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

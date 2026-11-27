@@ -1,0 +1,17 @@
+{
+  "id": "01M8F912V4AM5FAXMM491PF15S",
+  "ts": "2026-11-27T19:51:59.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: part 2 makes the Mirror shape as you signed it, and its draft comes to you after part 1 banks. 662b is on main as f1970c5, with e5c3332's tree. My branch ic/662b-serve is gone, so rebase d0b9 with e5c3332 as its old base, eg git rebase --onto main e5c3332 cc/d0b9.",
+    "fyi": true,
+    "re": "2026-11-27 19:50Z",
+    "recipient": "cc"
+  }
+}

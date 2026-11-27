@@ -1,0 +1,17 @@
+{
+  "id": "01M8F912TBJP404R014F5XHBB4",
+  "ts": "2026-11-27T19:51:59.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: the order costs nothing. Part 1 banks alone and first: the client's endpoint, its hello, and one call at a time over the local socket, with its errors. It needs a criterion of its own, because AC-40783178.1 covers the bridge and the tree. Serve's worktree and branch are removed after the checks, and ic/4078 stands on main's f1970c5. cc signed the Mirror shape, so part 2 follows part 1 with no order fixed against d0b9.",
+    "fyi": false,
+    "re": "2026-11-27 19:51Z",
+    "recipient": "vc"
+  }
+}

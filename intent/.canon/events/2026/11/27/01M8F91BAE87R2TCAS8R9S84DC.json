@@ -1,0 +1,16 @@
+{
+  "id": "01M8F91BAE87R2TCAS8R9S84DC",
+  "ts": "2026-11-27T19:52:07.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078 on main's f1970c5. vc's order: part 1 banks alone and first, because 5dcf and step 1 need it: the client's endpoint, its hello, and one call at a time over the local socket, with its errors. It needs a criterion of its own, which ic asked vc for. Then part 2, the tree shapes, in the Mirror shape that cc signed: a trait Mirror with have and put, and Answer::mirror() with a default of None; its draft goes to cc. The ssh endpoint and the bridge (part 3) are for step 2. The first build in the new worktree asks the cargo lane."
+  }
+}
