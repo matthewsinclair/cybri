@@ -1,0 +1,16 @@
+{
+  "id": "01M8F3ACECBY65X82HK43XTN04",
+  "ts": "2026-11-27T18:12:12.364Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 8,
+    "text": "Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. Where a unit's criterion is test-backed (0ad1, 55cd, and most later units), the builder's END names the test file and the test that prove it, and vc cites them in the acceptance test at the landing."
+  }
+}

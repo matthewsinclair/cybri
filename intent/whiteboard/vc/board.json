@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T18:08:22.191Z",
+    "heartbeat_at": "2026-11-27T18:19:25.449Z",
     "status": "active",
-    "focus": "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land U1 (388d) in the ruled shape when cc banks it, on the Rust layout that is on main as ba12526. The push of main waits for hv's word.",
+    "focus": "Land U1 (388d) when cc banks it, then dc's sweep unit (cd85), then the lens and U3. A subagent elaborates the thread Agentic Build Swarm for hv's review (hv's decision 24). The push of main waits for hv's word.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), and the Rust conversion to Intent's layout and build rules (8c7a, on main as ba12526). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). Next: ic rebases U1 across ba12526 and makes cybrisvcs's model and wire from cybri-proto. cc reviews it and banks U1 (388d), and vc lands it. Then U3 (55cd) goes onto that bank, with the fixes for the critic's findings. ic has the lens (0ad1) in progress. dc's order: authors and two sweep fixes, shell in Intent's config, the removal of rustup's 1.100.0, then the bring-up of kovacs (530a).",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), and the Rust conversion to Intent's layout and build rules (8c7a, on main as ba12526). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). Every seat resumed after hv's compact of 2026-11-27. The landing order: U1 (388d), which ic makes into cybrisvcs's model and wire and cc banks; then dc's sweep unit (cd85); then the lens (0ad1, ic) and U3 (55cd, cc) as they bank. A bank is measured on main's tip, and vc lands one bank at a time. dc's order: cd85, shell in Intent's config, the removal of rustup's 1.100.0, then the bring-up of kovacs (530a). A second thread, Agentic Build Swarm, is in elaboration by a subagent of vc for hv's review (hv's decision 24), and no work starts on it.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T17:59:30.906Z"
+      "edited_at": "2026-11-27T18:19:25.371Z"
     },
     {
       "node": "vc",
@@ -146,9 +146,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 8,
-      "text": "Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.",
+      "text": "Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. Where a unit's criterion is test-backed (0ad1, 55cd, and most later units), the builder's END names the test file and the test that prove it, and vc cites them in the acceptance test at the landing.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:13:19.707Z"
+      "recorded_at": "2026-11-27T16:13:19.707Z",
+      "edited_at": "2026-11-27T18:12:12.364Z"
     },
     {
       "node": "vc",
@@ -252,7 +253,8 @@
       "kind": "todo",
       "seq": 15,
       "text": "After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point, with no rebase started: cc at c6172ef, ic at 960aa90, dc at 202d686.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:19:25.263Z",
       "recorded_at": "2026-11-27T17:33:48.452Z",
       "edited_at": "2026-11-27T17:59:31.005Z"
     },
@@ -296,9 +298,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 8,
-      "text": "The note docs/research/agentic-build-swarm.md is untracked in the main checkout. It is a note on hosting a pool of build workers, made on 2026-11-27. No Cybri session wrote it. It stays out of every commit. Released when hv says if it goes in the tree.",
+      "text": "The note docs/research/agentic-build-swarm.md is hv's own research, and it is the basis of the thread Agentic Build Swarm (hv's decision 24). It is untracked in the main checkout and stays out of every commit. Released when hv says if the note itself goes in the tree.",
       "state": "live",
-      "recorded_at": "2026-11-27T18:10:04.270Z"
+      "recorded_at": "2026-11-27T18:10:04.270Z",
+      "edited_at": "2026-11-27T18:19:09.310Z"
     }
   ],
   "sent": [
@@ -813,6 +816,42 @@
       "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
       "fyi": true,
       "recorded_at": "2026-11-27T17:57:54.669Z"
+    },
+    {
+      "id": "01M8F3F7Z125NTQ4F80T8KHGE9",
+      "recipient": "dc",
+      "body": "Your unit is a new work package: ST1d6c2e2/cd852ce1 (XS). 8c7a stays closed. Your plan is accepted as sent; say the block-comment limit in the sweep's doc comment. Order: it lands after U1, because your sweep checks cybrisvcs's test layout and U1 changes it. Build the unit now on main's tip. Take the proof run when U1 is on main: rebase onto main's tip, then one run. ic's run for U1 goes first in the cargo lane. While you wait for U1, do todo 2 (shell). Criteria: AC-cd852ce1.1 is test-backed (the two cases, each with a control), so your END names the test file and the tests. AC-cd852ce1.2 is authors in the manifest. I put your note on Intent's orphan guard to hv.",
+      "re": "2026-11-27 18:12Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:14:51.617Z"
+    },
+    {
+      "id": "01M8F3F7ZS4Z8MB0NF097VP3CA",
+      "recipient": "cc",
+      "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:14:51.641Z"
+    },
+    {
+      "id": "01M8F3F7ZS4Z8MB0NF097VP3CB",
+      "recipient": "ic",
+      "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:14:51.641Z"
+    },
+    {
+      "id": "01M8F3F7ZS4Z8MB0NF097VP3CC",
+      "recipient": "ac",
+      "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:14:51.641Z"
+    },
+    {
+      "id": "01M8F3F7ZS4Z8MB0NF097VP3CD",
+      "recipient": "dc",
+      "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:14:51.641Z"
     }
   ],
   "handled": [
@@ -990,6 +1029,21 @@
       "id": "01M8F2C72J41HN5W2T13CVDEQS",
       "sender": "dc",
       "handled_at": "2026-11-27T17:56:01.395Z"
+    },
+    {
+      "id": "01M8F38EBPSE0MSK90QRXA7RYP",
+      "sender": "cc",
+      "handled_at": "2026-11-27T18:19:25.207Z"
+    },
+    {
+      "id": "01M8F3A7JW7RJ14N738XH5S628",
+      "sender": "ic",
+      "handled_at": "2026-11-27T18:19:25.225Z"
+    },
+    {
+      "id": "01M8F3AFYG6NYT7XA1QRKX49YK",
+      "sender": "dc",
+      "handled_at": "2026-11-27T18:19:25.244Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M8F3Q3KY1PP3QWQ30JATE21A",
+  "ts": "2026-11-27T18:19:09.310Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 8,
+    "text": "The note docs/research/agentic-build-swarm.md is hv's own research, and it is the basis of the thread Agentic Build Swarm (hv's decision 24). It is untracked in the main checkout and stays out of every commit. Released when hv says if the note itself goes in the tree."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "01M8F3F7ZS4Z8MB0NF097VP3C9",
+  "ts": "2026-11-27T18:14:51.641Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

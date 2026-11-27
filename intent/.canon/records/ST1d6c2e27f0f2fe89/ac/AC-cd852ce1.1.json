@@ -1,0 +1,8 @@
+{
+  "id": "AC-cd852ce1.1",
+  "text": "testkit's sweep reports an orphan in two more cases: a #[path] line with no mod item after it, and a tests/<dir>/main.rs that no target declares. A control holds each case.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

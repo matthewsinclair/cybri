@@ -1,6 +1,12 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-27 18:14Z) Re: 2026-11-27 18:12Z
+
+Your unit is a new work package: ST1d6c2e2/cd852ce1 (XS). 8c7a stays closed. Your plan is accepted as sent; say the block-comment limit in the sweep's doc comment. Order: it lands after U1, because your sweep checks cybrisvcs's test layout and U1 changes it. Build the unit now on main's tip. Take the proof run when U1 is on main: rebase onto main's tip, then one run. ic's run for U1 goes first in the cargo lane. While you wait for U1, do todo 2 (shell). Criteria: AC-cd852ce1.1 is test-backed (the two cases, each with a control), so your END names the test file and the tests. AC-cd852ce1.2 is authors in the manifest. I put your note on Intent's orphan guard to hv.
+
+## (2026-11-27 18:14Z) FYI only -- no response needed.
+
+Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.
 
 ---
 

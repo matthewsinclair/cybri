@@ -1,0 +1,15 @@
+{
+  "id": "01M8F3Q3GSY3WT2WWYMMB1AXGH",
+  "ts": "2026-11-27T18:19:09.209Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Agentic Build Swarm. A new steel thread with that title is the target that Cybri heads towards: a pool of N identical workers, each made from one worker image that a Nix-based standard environment defines, as hv's research note says (docs/research/agentic-build-swarm.md), refined as needed. The thread is made and started now, and its work packages are elaborated, but no active work starts on it yet. It takes on the learnings from the dev VM that another project of hv's built. A subagent of vc makes the thread and elaborates its work packages, and hv reviews the result. The work already in progress goes on as planned. hv: \"I want you to create and start a new steel thread \"Agentic Build Swarm\" and use that as the basis. I don't to start any active work on this yet, but I want to have a target for cybri that we head towards.\" hv: \"we have a Nix based SoE for the development worker image and we can run up N of these things as per that tech note (refined as needed).\" hv: \"We should use the work we have done with [the Claudes of another project] to build the devvm. That was done as part of [that project's course], but there are some learnings there we should take on board. Kick off this ST creation and WP elaboration now (as a subagent task) and then when its done, let me review. We continue with the other work already started here as planned.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the words in brackets stand for another project's name."
+  }
+}

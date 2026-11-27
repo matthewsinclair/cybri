@@ -1,0 +1,8 @@
+{
+  "id": "AC-cd852ce1.2",
+  "text": "[workspace.package] carries authors, as Intent's manifest does, and each crate takes it from the workspace.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
