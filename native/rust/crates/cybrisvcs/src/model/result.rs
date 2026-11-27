@@ -39,7 +39,7 @@ pub struct JobResult {
   pub failures: Shown<Failure>,
   /// What the run rests on.
   pub inputs: Inputs,
-  /// When the job was accepted, started and ended.
+  /// When the job was accepted, started, and ended.
   pub times: Times,
 }
 
@@ -80,7 +80,7 @@ pub struct Inputs {
   pub tools: BTreeMap<String, String>,
 }
 
-/// When a job was accepted, started and ended, by the host's clock.
+/// When a job was accepted, started, and ended, by the host's clock.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Times {

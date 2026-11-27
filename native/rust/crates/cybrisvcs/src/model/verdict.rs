@@ -177,12 +177,31 @@ pub struct Outcome {
   pub counts: Option<TestCounts>,
 }
 
-/// The facts about one task that stop a pass. An empty list means that the
-/// task passed.
+/// The facts about one planned task that stop a pass, from the ends of the
+/// job's tasks. An empty list means that the task passed. A planned task
+/// with no end is lost.
+///
+/// It is the one rule for a planned task: the fold of a job and the close
+/// of each step both call it.
+pub fn planned_reasons(task: &PlannedTask<'_>, ends: &BTreeMap<TaskPath, Outcome>) -> Vec<Reason> {
+  match ends.get(&task.path) {
+    Some(outcome) => {
+      let test_lens = task.lens.is_some_and(|lens| lens.is_test());
+      task_reasons(task.path, outcome, test_lens)
+    }
+    None => vec![Reason {
+      task: task.path,
+      why: Why::Lost,
+    }],
+  }
+}
+
+/// The facts about one task that stop a pass, from its end. An empty list
+/// means that the task passed.
 ///
 /// The counts are read only for a task whose process ran to its end, by an
 /// exit or a signal. A task that the host stopped already has its reason.
-pub fn task_reasons(task: TaskPath, outcome: &Outcome, test_lens: bool) -> Vec<Reason> {
+fn task_reasons(task: TaskPath, outcome: &Outcome, test_lens: bool) -> Vec<Reason> {
   let mut found = Vec::new();
   let ran = match &outcome.end {
     TaskEnd::Exited { code: 0 } => true,
@@ -318,19 +337,10 @@ pub fn fold(planned: &[PlannedTask<'_>], ends: &BTreeMap<TaskPath, Outcome>) -> 
   let mut reasons = Vec::new();
   let mut tests: Option<TestCounts> = None;
   for task in planned {
-    let found = match ends.get(&task.path) {
-      Some(outcome) => {
-        if let Some(counts) = outcome.counts {
-          tests = Some(tests.map_or(counts, |sum| sum + counts));
-        }
-        let test_lens = task.lens.is_some_and(|lens| lens.is_test());
-        task_reasons(task.path, outcome, test_lens)
-      }
-      None => vec![Reason {
-        task: task.path,
-        why: Why::Lost,
-      }],
-    };
+    if let Some(counts) = ends.get(&task.path).and_then(|outcome| outcome.counts) {
+      tests = Some(tests.map_or(counts, |sum| sum + counts));
+    }
+    let found = planned_reasons(task, ends);
     tally.count(classify(&found));
     reasons.extend(found);
   }
@@ -388,7 +398,7 @@ mod tests {
   }
 
   /// The counts of a runner that planned `planned` tests and saw each of
-  /// them, with `not_ok`, `skipped` and `todo` of them marked so and the
+  /// them, with `not_ok`, `skipped`, and `todo` of them marked so and the
   /// rest ok.
   fn counts(planned: u64, not_ok: u64, skipped: u64, todo: u64) -> TestCounts {
     TestCounts {

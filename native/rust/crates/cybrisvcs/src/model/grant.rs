@@ -22,7 +22,7 @@ pub enum EffectClass {
   Build,
   /// It changes a real tree or the host.
   Change,
-  /// It reaches a remote, a registry or a release.
+  /// It reaches a remote, a registry, or a release.
   Publish,
 }
 

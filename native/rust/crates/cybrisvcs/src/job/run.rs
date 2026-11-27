@@ -1,0 +1,1080 @@
+//! The coordinator: it runs one job. It feeds the job machine one input at
+//! a time, and does the machine's actions in the order given.
+//!
+//! A task's process is the launcher. Its arguments are the task's
+//! environment as `K=V` pairs, the verb surface, the verb's words, and the
+//! task's arguments. No shell reads them. It runs in a process group of its
+//! own, in the workspace, with an empty environment of its own, stdin from
+//! `/dev/null`, and its stdout and stderr in the task's files.
+//!
+//! When a task's process exits, the coordinator acts in this order. Its exit
+//! status goes on disk. SIGKILL goes to the rest of its process group, so no
+//! process can write its logs after that. Its process is reaped. Its logs
+//! are sealed, and the lens reads its stdout. Then the machine hears of the
+//! exit, and records the seals and the end in the comlog.
+
+use std::collections::{BTreeMap, VecDeque};
+use std::fs::{self, File};
+use std::io::{self, Write};
+use std::os::unix::process::CommandExt;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use rustix::io::Errno;
+use rustix::process::{
+  Pid, Signal, WaitId, WaitIdOptions, WaitIdStatus, getpid, getsid, kill_process_group, setsid,
+  waitid,
+};
+
+use crate::model::TestCounts;
+use crate::model::event::{Millis, Stream, Timestamp};
+use crate::model::ids::TaskPath;
+use crate::model::state::HostFault;
+use crate::model::verdict::Folded;
+use crate::model::work::{PlannedTask, WorkError};
+use crate::wire::Untrusted;
+
+use crate::job::comlog::{Comlog, ComlogError};
+use crate::job::files::{CancelAsk, HostLenses, JobDir, JobSpec, Lens, SpecError, TaskDir};
+use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
+use crate::job::seal::seal_file;
+
+/// The longest that the coordinator sleeps between two looks at its tasks
+/// and at the cancel file.
+const POLL: Duration = Duration::from_millis(10);
+
+/// Why a job could not run to its end.
+#[derive(Debug, thiserror::Error)]
+pub enum RunError {
+  /// The job's spec cannot be read.
+  #[error("cannot read the job's spec {path}: {source}")]
+  ReadSpec {
+    /// The spec.
+    path: PathBuf,
+    /// The error of the read.
+    #[source]
+    source: io::Error,
+  },
+  /// The job's spec is not a spec.
+  #[error("the job's spec {path} is not a spec: {source}")]
+  ParseSpec {
+    /// The spec.
+    path: PathBuf,
+    /// Why it is not a spec.
+    #[source]
+    source: serde_json::Error,
+  },
+  /// cymgr refuses the job's spec.
+  #[error("the job's spec is refused: {0}")]
+  Spec(#[from] SpecError),
+  /// The work cannot run.
+  #[error("the work cannot run: {0}")]
+  Work(#[from] WorkError),
+  /// The machine refused an input.
+  #[error("the job machine refused an input: {0}")]
+  Machine(#[from] MachineError),
+  /// The comlog failed.
+  #[error(transparent)]
+  Comlog(#[from] ComlogError),
+  /// A signal to a task's process group failed.
+  #[error("cannot signal task {task}: {source}")]
+  Signal {
+    /// The task.
+    task: TaskPath,
+    /// The error of the signal.
+    #[source]
+    source: io::Error,
+  },
+  /// A wait for a task's process failed.
+  #[error("cannot wait for task {task}: {source}")]
+  Wait {
+    /// The task.
+    task: TaskPath,
+    /// The error of the wait.
+    #[source]
+    source: io::Error,
+  },
+  /// A task's process changed state, but it did not exit and no signal
+  /// killed it.
+  #[error("task {task} changed state, but did not exit and was not killed")]
+  Status {
+    /// The task.
+    task: TaskPath,
+  },
+  /// The machine named a task that the work does not plan.
+  #[error("the job machine named task {task}, which the work does not plan")]
+  Unplanned {
+    /// The task.
+    task: TaskPath,
+  },
+  /// The machine named a task that has no process.
+  #[error("the job machine named task {task}, which has no process")]
+  NoProcess {
+    /// The task.
+    task: TaskPath,
+  },
+  /// The cancel file cannot be read.
+  #[error("cannot read the cancel file {path}: {source}")]
+  ReadCancel {
+    /// The cancel file.
+    path: PathBuf,
+    /// The error of the read.
+    #[source]
+    source: io::Error,
+  },
+  /// The cancel file is not a cancel.
+  #[error("the cancel file {path} is not a cancel: {source}")]
+  ParseCancel {
+    /// The cancel file.
+    path: PathBuf,
+    /// Why it is not a cancel.
+    #[source]
+    source: serde_json::Error,
+  },
+}
+
+/// Puts this process in a session of its own, so that a signal to cybrid's
+/// session, eg at a restart of cybrid, does not reach the job. systemd makes
+/// the main process of each unit a session leader, and then `setsid` gives
+/// EPERM: a session that this process leads already is its own.
+pub fn own_session() -> Result<(), Errno> {
+  match setsid() {
+    Ok(_) => Ok(()),
+    Err(Errno::PERM) if getsid(None)? == getpid() => Ok(()),
+    Err(errno) => Err(errno),
+  }
+}
+
+/// Reads the job's spec from its directory, and runs the job to its end.
+/// Each task's test lens reads through the lenses that this host has.
+pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
+  let path = dir.spec();
+  let text = fs::read(&path).map_err(|source| RunError::ReadSpec {
+    path: path.clone(),
+    source,
+  })?;
+  let spec: JobSpec =
+    serde_json::from_slice(&text).map_err(|source| RunError::ParseSpec { path, source })?;
+  run(dir, &spec, &HostLenses)
+}
+
+/// Runs a job to its end, and gives its verdict and what the verdict rests
+/// on. Each event of the job goes in the comlog in the job's directory.
+///
+/// An error stops the job: each task that still runs gets SIGKILL first.
+pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunError> {
+  spec.check()?;
+  let plan: BTreeMap<TaskPath, PlannedTask<'_>> = spec
+    .work
+    .plan()?
+    .into_iter()
+    .map(|task| (task.path, task))
+    .collect();
+  let mut machine = Machine::new(&spec.work, spec.rules)?;
+  let (mut comlog, torn) = Comlog::open(&dir.comlog())?;
+  if let Some(torn) = torn {
+    eprintln!(
+      "cymgr: a crash left a torn last line of {} bytes in the comlog {}, and it is cut",
+      torn.bytes,
+      dir.comlog().display()
+    );
+  }
+  let clock = Clock(Instant::now());
+  let mut tasks = Tasks::default();
+  let mut cancel_seen = false;
+  let mut inbox = VecDeque::from([(first_input(spec), clock.now())]);
+  loop {
+    while let Some((input, at)) = inbox.pop_front() {
+      for action in machine.on(input, at)? {
+        match action {
+          Action::Spawn { task } => {
+            let planned = plan.get(&task).ok_or(RunError::Unplanned { task })?;
+            let input = tasks.spawn(dir, spec, planned);
+            inbox.push_back((input, clock.now()));
+          }
+          Action::Term { task } => tasks.signal(task, Signal::TERM)?,
+          Action::Kill { task } => tasks.signal(task, Signal::KILL)?,
+          Action::Record(kind) => comlog.append(wall_clock(), kind)?,
+          Action::Finish(folded) => return Ok(folded),
+        }
+      }
+    }
+    thread::sleep(pause(machine.next_wake(), clock.now()));
+    let now = clock.now();
+    for (task, status) in tasks.exited()? {
+      let planned = plan.get(&task).ok_or(RunError::Unplanned { task })?;
+      let input = tasks.reap(dir, planned, status, lens)?;
+      inbox.push_back((input, now));
+    }
+    if !cancel_seen && let Some(ask) = read_cancel(dir)? {
+      cancel_seen = true;
+      inbox.push_back((Input::Cancel { by: ask.by }, now));
+    }
+    if machine.next_wake().is_some_and(|wake| wake <= now) {
+      inbox.push_back((Input::Tick, now));
+    }
+  }
+}
+
+/// The first input of a job: `Begin` when its workspace is a directory.
+/// Otherwise the detail says why not, with the error of the look, if any.
+fn first_input(spec: &JobSpec) -> Input {
+  match fs::metadata(&spec.workspace) {
+    Ok(found) if found.is_dir() => Input::Begin,
+    Ok(_) => workspace_failed(spec, "it is not a directory"),
+    Err(error) => workspace_failed(spec, &error.to_string()),
+  }
+}
+
+fn workspace_failed(spec: &JobSpec, why: &str) -> Input {
+  Input::WorkspaceFailed {
+    detail: Untrusted::from_text(&format!(
+      "the workspace {}: {why}",
+      spec.workspace.display()
+    )),
+  }
+}
+
+/// How long to sleep before the next look: until the machine's next wake,
+/// and never longer than [`POLL`].
+fn pause(wake: Option<Millis>, now: Millis) -> Duration {
+  wake.map_or(POLL, |wake| {
+    Duration::from_millis(wake.0.saturating_sub(now.0)).min(POLL)
+  })
+}
+
+/// The machine's clock: the time since the job began.
+struct Clock(Instant);
+
+impl Clock {
+  fn now(&self) -> Millis {
+    Millis(u64::try_from(self.0.elapsed().as_millis()).unwrap_or(u64::MAX))
+  }
+}
+
+/// The time now, for an entry of the comlog.
+fn wall_clock() -> Timestamp {
+  let unix_ms = match SystemTime::now().duration_since(UNIX_EPOCH) {
+    Ok(since) => i64::try_from(since.as_millis()).unwrap_or(i64::MAX),
+    Err(before) => i64::try_from(before.duration().as_millis()).map_or(i64::MIN, |ms| -ms),
+  };
+  Timestamp { unix_ms }
+}
+
+/// The cancel that cybrid asked for, if its file is there.
+fn read_cancel(dir: &JobDir) -> Result<Option<CancelAsk>, RunError> {
+  let path = dir.cancel();
+  match fs::read(&path) {
+    Ok(bytes) => serde_json::from_slice(&bytes)
+      .map(Some)
+      .map_err(|source| RunError::ParseCancel { path, source }),
+    Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+    Err(source) => Err(RunError::ReadCancel { path, source }),
+  }
+}
+
+/// The processes of the tasks that run now, by task.
+#[derive(Default)]
+struct Tasks {
+  running: BTreeMap<TaskPath, Child>,
+}
+
+impl Tasks {
+  /// Starts a task's process, and gives the machine's input: `Started`, or
+  /// `SpawnFailed` with what went wrong.
+  fn spawn(&mut self, dir: &JobDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Input {
+    match start(&dir.task(task.path), spec, task) {
+      Ok(child) => {
+        self.running.insert(task.path, child);
+        Input::Started { task: task.path }
+      }
+      Err(error) => Input::SpawnFailed {
+        task: task.path,
+        detail: Untrusted::from_text(&error.to_string()),
+      },
+    }
+  }
+
+  /// Sends a signal to a task's process group.
+  fn signal(&self, task: TaskPath, signal: Signal) -> Result<(), RunError> {
+    let child = self
+      .running
+      .get(&task)
+      .ok_or(RunError::NoProcess { task })?;
+    signal_group(Pid::from_child(child), signal).map_err(|source| RunError::Signal { task, source })
+  }
+
+  /// The tasks whose process has exited, in the order of the work, with how
+  /// each ended. The processes are not reaped yet, so each process group
+  /// keeps its id until its task is reaped.
+  fn exited(&self) -> Result<Vec<(TaskPath, ExitStatus)>, RunError> {
+    let options = WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT;
+    let mut out = Vec::new();
+    for (&task, child) in &self.running {
+      let found =
+        waitid(WaitId::Pid(Pid::from_child(child)), options).map_err(|errno| RunError::Wait {
+          task,
+          source: errno.into(),
+        })?;
+      if let Some(found) = found {
+        out.push((task, exit_status(task, &found)?));
+      }
+    }
+    Ok(out)
+  }
+
+  /// Reaps a task whose process has exited, and gives the machine's input.
+  /// First the exit status goes on disk. Then SIGKILL goes to the rest of
+  /// the process group, the process is reaped, the logs are sealed, and the
+  /// lens reads the stdout.
+  fn reap(
+    &mut self,
+    dir: &JobDir,
+    task: &PlannedTask<'_>,
+    status: ExitStatus,
+    lens: &dyn Lens,
+  ) -> Result<Input, RunError> {
+    let path = task.path;
+    let files = dir.task(path);
+    let written = serde_json::to_vec(&status)
+      .map_err(io::Error::other)
+      .and_then(|json| write_durably(&files.status(), &json));
+    let child = self
+      .running
+      .get_mut(&path)
+      .ok_or(RunError::NoProcess { task: path })?;
+    signal_group(Pid::from_child(child), Signal::KILL)
+      .map_err(|source| RunError::Signal { task: path, source })?;
+    child
+      .wait()
+      .map_err(|source| RunError::Wait { task: path, source })?;
+    self.running.remove(&path);
+    let (kept, counts) = keep(&files, task, lens, written).unwrap_or_else(|fault| (fault, None));
+    Ok(Input::Exited {
+      task: path,
+      status,
+      kept,
+      counts,
+    })
+  }
+}
+
+impl Drop for Tasks {
+  /// Stops each task that still runs, eg when the job stops on an error, so
+  /// that no process is left that nothing watches.
+  fn drop(&mut self) {
+    for (&task, child) in &mut self.running {
+      stop(task, child);
+    }
+  }
+}
+
+/// Why a task's process did not start. The machine ends the task as a host
+/// fault, with this text as the detail.
+#[derive(Debug, thiserror::Error)]
+enum StartError {
+  /// A file or a directory of the task could not be made.
+  #[error("cannot make {path}: {source}")]
+  Make { path: PathBuf, source: io::Error },
+  /// The launcher could not start.
+  #[error("cannot start {program}: {source}")]
+  Spawn { program: PathBuf, source: io::Error },
+  /// The process started, but its pid could not go on disk, so cymgr
+  /// stopped it.
+  #[error("cannot write {path}: {source}")]
+  Pid { path: PathBuf, source: io::Error },
+}
+
+/// Starts one task's process, then puts its pid on disk.
+fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Child, StartError> {
+  let tmp = files.tmp();
+  fs::create_dir_all(&tmp).map_err(|source| StartError::Make {
+    path: tmp.clone(),
+    source,
+  })?;
+  let stdout = create(&files.log(Stream::Stdout))?;
+  let stderr = create(&files.log(Stream::Stderr))?;
+  let (program, args) = spec.argv(task, &tmp);
+  let mut child = Command::new(program)
+    .args(args)
+    .env_clear()
+    .current_dir(&spec.workspace)
+    .stdin(Stdio::null())
+    .stdout(stdout)
+    .stderr(stderr)
+    .process_group(0)
+    .spawn()
+    .map_err(|source| StartError::Spawn {
+      program: program.to_owned(),
+      source,
+    })?;
+  let path = files.pid();
+  if let Err(source) = write_durably(&path, child.id().to_string().as_bytes()) {
+    stop(task.path, &mut child);
+    return Err(StartError::Pid { path, source });
+  }
+  Ok(child)
+}
+
+fn create(path: &Path) -> Result<File, StartError> {
+  File::create(path).map_err(|source| StartError::Make {
+    path: path.to_owned(),
+    source,
+  })
+}
+
+/// Writes a small file, and returns when the file and its name in its
+/// directory are on disk.
+fn write_durably(path: &Path, bytes: &[u8]) -> io::Result<()> {
+  let mut file = File::create(path)?;
+  file.write_all(bytes)?;
+  file.sync_all()?;
+  let dir = match path.parent() {
+    Some(dir) if !dir.as_os_str().is_empty() => dir,
+    _ => Path::new("."),
+  };
+  File::open(dir)?.sync_all()
+}
+
+/// Whether a signal to a process group whose processes are all zombies
+/// fails with EPERM. macOS does this. Linux sends the signal, which no
+/// zombie gets, and gives no error.
+const ZOMBIES_REFUSE_SIGNALS: bool = cfg!(target_os = "macos");
+
+/// Sends a signal to each process in the group that `leader` leads.
+fn signal_group(leader: Pid, signal: Signal) -> io::Result<()> {
+  signal_outcome(
+    kill_process_group(leader, signal),
+    ZOMBIES_REFUSE_SIGNALS,
+    || leader_has_exited(leader),
+  )
+}
+
+/// What the result of a signal to a task's process group means.
+///
+/// ESRCH means that no process is left in the group. Where zombies refuse
+/// signals, EPERM after the leader has exited means that each process left
+/// in the group is a zombie, which no signal can reach. Any other EPERM
+/// means that a live process refused the signal, eg a set-user-ID program,
+/// and it is an error, so that the job does not wait for that process.
+///
+/// One case is not told apart: on macOS, a live set-user-ID process in a
+/// group whose leader has exited. The threat model covers it (T6).
+fn signal_outcome(
+  sent: Result<(), Errno>,
+  zombies_refuse: bool,
+  leader_exited: impl Fn() -> io::Result<bool>,
+) -> io::Result<()> {
+  match sent {
+    Ok(()) | Err(Errno::SRCH) => Ok(()),
+    Err(Errno::PERM) if zombies_refuse => {
+      if leader_exited()? {
+        Ok(())
+      } else {
+        Err(Errno::PERM.into())
+      }
+    }
+    Err(errno) => Err(errno.into()),
+  }
+}
+
+/// Whether the leader's process has exited and waits to be reaped. It reaps
+/// nothing.
+fn leader_has_exited(leader: Pid) -> io::Result<bool> {
+  let options = WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT;
+  Ok(waitid(WaitId::Pid(leader), options)?.is_some())
+}
+
+/// Kills a task's whole process group and reaps its process. It has no
+/// caller to give an error to, so it reports one on stderr.
+fn stop(task: TaskPath, child: &mut Child) {
+  match signal_group(Pid::from_child(child), Signal::KILL) {
+    Ok(()) => {
+      if let Err(error) = child.wait() {
+        eprintln!("cymgr: cannot reap task {task}: {error}");
+      }
+    }
+    Err(error) => eprintln!("cymgr: cannot kill task {task}: {error}"),
+  }
+}
+
+/// How a process ended, from what `waitid` found.
+fn exit_status(task: TaskPath, found: &WaitIdStatus) -> Result<ExitStatus, RunError> {
+  match (found.exit_status(), found.terminating_signal()) {
+    (Some(code), _) => Ok(ExitStatus::Code(code)),
+    (None, Some(signal)) => Ok(ExitStatus::Signal(signal)),
+    (None, None) => Err(RunError::Status { task }),
+  }
+}
+
+/// What the coordinator keeps of a task whose process group is gone: the
+/// seals of its logs, then the counts of its lens. A failure gives a fault,
+/// which ends the task as a host fault.
+fn keep(
+  files: &TaskDir,
+  task: &PlannedTask<'_>,
+  lens: &dyn Lens,
+  status: io::Result<()>,
+) -> Result<(Kept, Option<TestCounts>), Kept> {
+  status.map_err(|error| fault(HostFault::Disk, "write", &files.status(), &error))?;
+  let stdout_path = files.log(Stream::Stdout);
+  let stderr_path = files.log(Stream::Stderr);
+  let stdout =
+    seal_file(&stdout_path).map_err(|error| fault(HostFault::Log, "seal", &stdout_path, &error))?;
+  let stderr =
+    seal_file(&stderr_path).map_err(|error| fault(HostFault::Log, "seal", &stderr_path, &error))?;
+  let counts = match task.lens {
+    Some(name) => lens
+      .counts(name, &stdout_path)
+      .map_err(|error| fault(HostFault::Log, "count the tests in", &stdout_path, &error))?,
+    None => None,
+  };
+  Ok((Kept::Logs { stdout, stderr }, counts))
+}
+
+fn fault(kind: HostFault, what: &str, path: &Path, error: &io::Error) -> Kept {
+  Kept::Fault {
+    fault: kind,
+    detail: Untrusted::from_text(&format!("cannot {what} {}: {error}", path.display())),
+  }
+}
+
+// AT-55cd5c82.1: these tests prove AC-55cd5c82.1. Each task runs with no
+// shell (a_task_s_arguments_reach_its_program_and_no_shell_reads_them), in a
+// process group of its own (a_task_runs_in_a_process_group_of_its_own), and
+// under a bound (a_task_past_its_bound_gets_sigterm_and_ends_as_bound). Its
+// log and its exit status are on disk before the fold
+// (a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order).
+#[cfg(test)]
+mod tests {
+  use crate::model::event::EventKind;
+  use crate::model::ids::{IdentityName, JobId, RepoName, Rev, VerbName};
+  use crate::model::state::TaskEnd;
+  use crate::model::verdict::{Outcome, Verdict, fold};
+  use crate::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
+
+  use super::*;
+  use crate::job::comlog;
+  use crate::job::files::{Program, TMPDIR};
+  use crate::job::machine::Rules;
+  use crate::job::testdir::TestDir;
+  use crate::model::LensName;
+
+  /// The task of a work of one step.
+  const FIRST: TaskPath = TaskPath::Step { step: 0 };
+
+  /// How long a test waits for a process that should be gone.
+  const PATIENCE: Duration = Duration::from_secs(10);
+
+  fn step(verb: &str, args: &[&str], bound: Option<u64>) -> Step {
+    Step {
+      does: Does::Run(Run {
+        verb: VerbName::parse(verb).unwrap(),
+        args: args.iter().map(|arg| (*arg).to_owned()).collect(),
+        bound: bound.map(Seconds),
+        lens: None,
+      }),
+      on_fail: OnFail::Stop,
+    }
+  }
+
+  /// A step that prints `text`, which the TAP lens reads.
+  fn tap_step(text: &str) -> Step {
+    Step {
+      does: Does::Run(Run {
+        verb: VerbName::parse("printf").unwrap(),
+        args: vec!["%s".to_owned(), text.to_owned()],
+        bound: None,
+        lens: Some(LensName::Tap),
+      }),
+      on_fail: OnFail::Stop,
+    }
+  }
+
+  /// A job whose launcher is `/usr/bin/env -i`, which has the contract of
+  /// cywkr, and whose verb surface is `/usr/bin/env`. So a verb's word is
+  /// the program that the task runs.
+  fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
+    let workspace = dir.path().join("workspace");
+    fs::create_dir_all(&workspace).unwrap();
+    JobSpec {
+      job: JobId::parse("j1").unwrap(),
+      work: Work {
+        workspace: Workspace {
+          repo: RepoName::parse("devbin").unwrap(),
+          rev: Rev::parse(&"a".repeat(40)).unwrap(),
+        },
+        lane: None,
+        bound: None,
+        steps,
+      },
+      rules: Rules {
+        job_bound: Millis(60_000),
+        at_once: 2,
+        grace: Millis(2_000),
+      },
+      workspace,
+      launcher: Program {
+        path: PathBuf::from("/usr/bin/env"),
+        args: vec!["-i".to_owned()],
+      },
+      surface: Program {
+        path: PathBuf::from("/usr/bin/env"),
+        args: vec![],
+      },
+      env: BTreeMap::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
+    }
+  }
+
+  fn job_dir(dir: &TestDir) -> JobDir {
+    let root = dir.path().join("job");
+    fs::create_dir_all(&root).unwrap();
+    JobDir::new(root)
+  }
+
+  fn kinds(job: &JobDir) -> Vec<EventKind> {
+    let contents = comlog::read(&job.comlog()).unwrap();
+    assert_eq!(contents.torn, None);
+    contents
+      .entries
+      .into_iter()
+      .map(|entry| entry.kind)
+      .collect()
+  }
+
+  fn task_ends(job: &JobDir) -> Vec<(TaskPath, TaskEnd)> {
+    kinds(job)
+      .into_iter()
+      .filter_map(|kind| match kind {
+        EventKind::TaskEnded { task, end, .. } => Some((task, end)),
+        _ => None,
+      })
+      .collect()
+  }
+
+  fn status(job: &JobDir) -> ExitStatus {
+    serde_json::from_slice(&fs::read(job.task(FIRST).status()).unwrap()).unwrap()
+  }
+
+  /// Waits until no process has the pid, and says if it is gone.
+  fn gone(pid: Pid) -> bool {
+    let deadline = Instant::now() + PATIENCE;
+    while rustix::process::test_kill_process(pid).is_ok() && Instant::now() < deadline {
+      thread::sleep(POLL);
+    }
+    rustix::process::test_kill_process(pid) == Err(Errno::SRCH)
+  }
+
+  fn pid_in(path: &Path) -> Pid {
+    let text = fs::read_to_string(path).unwrap();
+    Pid::from_raw(text.trim().parse().unwrap()).unwrap()
+  }
+
+  #[test]
+  fn a_task_s_arguments_reach_its_program_and_no_shell_reads_them() {
+    let dir = TestDir::new("run-echo");
+    let args = ["$HOME", "a;b", "*", "`id`", "$(id)", "two words"];
+    let spec = spec(&dir, vec![step("echo", &args, None)]);
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    let stdout = job.task(FIRST).log(Stream::Stdout);
+    assert_eq!(
+      fs::read_to_string(&stdout).unwrap(),
+      format!("{}\n", args.join(" "))
+    );
+    let seal = kinds(&job).into_iter().find_map(|kind| match kind {
+      EventKind::LogSealed {
+        task,
+        stream: Stream::Stdout,
+        seal,
+      } if task == FIRST => Some(seal),
+      _ => None,
+    });
+    assert_eq!(seal, Some(seal_file(&stdout).unwrap()));
+  }
+
+  #[test]
+  fn a_task_s_environment_is_its_pairs_and_its_tmpdir_and_nothing_else() {
+    let dir = TestDir::new("run-env");
+    // This launcher keeps the environment it gets, so the task shows what
+    // cymgr gives the launcher.
+    let spec = JobSpec {
+      launcher: Program {
+        path: PathBuf::from("/usr/bin/env"),
+        args: vec![],
+      },
+      ..spec(&dir, vec![step("env", &[], None)])
+    };
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    let files = job.task(FIRST);
+    let mut got: Vec<String> = fs::read_to_string(files.log(Stream::Stdout))
+      .unwrap()
+      .lines()
+      .map(str::to_owned)
+      .collect();
+    got.sort();
+    let mut want: Vec<String> = spec
+      .env
+      .iter()
+      .map(|(name, value)| format!("{name}={value}"))
+      .chain([format!("{TMPDIR}={}", files.tmp().display())])
+      .collect();
+    want.sort();
+    assert_eq!(got, want);
+  }
+
+  #[test]
+  fn a_task_runs_in_a_process_group_of_its_own() {
+    let dir = TestDir::new("run-pgid");
+    let spec = spec(&dir, vec![step("sh", &["-c", "ps -o pgid= -p $$"], None)]);
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    let files = job.task(FIRST);
+    let pgid = fs::read_to_string(files.log(Stream::Stdout)).unwrap();
+    assert_eq!(pgid.trim(), fs::read_to_string(files.pid()).unwrap());
+  }
+
+  #[test]
+  fn a_task_past_its_bound_gets_sigterm_and_ends_as_bound() {
+    let dir = TestDir::new("run-bound");
+    let (bound, sleep) = (1, 30);
+    let seconds = sleep.to_string();
+    let spec = spec(&dir, vec![step("sleep", &[seconds.as_str()], Some(bound))]);
+    let job = job_dir(&dir);
+    let began = Instant::now();
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    let took = began.elapsed();
+    assert!(took >= Duration::from_secs(bound), "{took:?}");
+    assert!(took < Duration::from_secs(sleep), "{took:?}");
+    assert_eq!(task_ends(&job), [(FIRST, TaskEnd::Bound)]);
+    assert_eq!(status(&job), ExitStatus::Signal(Signal::TERM.as_raw()));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+  }
+
+  #[test]
+  fn a_cancel_stops_a_running_task_and_the_comlog_names_who_asked() {
+    let dir = TestDir::new("run-cancel");
+    let sleep = 30;
+    let seconds = sleep.to_string();
+    let spec = spec(&dir, vec![step("sleep", &[seconds.as_str()], None)]);
+    let job = job_dir(&dir);
+    let by = IdentityName::parse("core").unwrap();
+    let asker = {
+      let (job, by) = (job.clone(), by.clone());
+      thread::spawn(move || {
+        let deadline = Instant::now() + PATIENCE;
+        while !job.task(FIRST).pid().exists() && Instant::now() < deadline {
+          thread::sleep(POLL);
+        }
+        let part = job.root().join("cancel.part");
+        fs::write(&part, serde_json::to_vec(&CancelAsk { by }).unwrap()).unwrap();
+        fs::rename(&part, job.cancel()).unwrap();
+      })
+    };
+
+    let began = Instant::now();
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+    let took = began.elapsed();
+    asker.join().unwrap();
+
+    assert!(took < Duration::from_secs(sleep), "{took:?}");
+    assert_eq!(task_ends(&job), [(FIRST, TaskEnd::Cancelled)]);
+    assert_eq!(status(&job), ExitStatus::Signal(Signal::TERM.as_raw()));
+    assert!(kinds(&job).contains(&EventKind::CancelAsked { by }));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+  }
+
+  #[test]
+  fn a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order() {
+    let dir = TestDir::new("run-false");
+    let spec = spec(&dir, vec![step("false", &[], None)]);
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    let ExitStatus::Code(code) = status(&job) else {
+      panic!("{:?}", status(&job));
+    };
+    assert_ne!(code, 0);
+    let kinds = kinds(&job);
+    let took = kinds.iter().find_map(|kind| match kind {
+      EventKind::TaskEnded { took, .. } => Some(*took),
+      _ => None,
+    });
+    let files = job.task(FIRST);
+    let want = vec![
+      EventKind::TaskStarted { task: FIRST },
+      EventKind::LogSealed {
+        task: FIRST,
+        stream: Stream::Stdout,
+        seal: seal_file(&files.log(Stream::Stdout)).unwrap(),
+      },
+      EventKind::LogSealed {
+        task: FIRST,
+        stream: Stream::Stderr,
+        seal: seal_file(&files.log(Stream::Stderr)).unwrap(),
+      },
+      EventKind::TaskEnded {
+        task: FIRST,
+        end: TaskEnd::Exited { code },
+        took: took.unwrap(),
+        counts: None,
+      },
+      EventKind::JobEnded {
+        verdict: Verdict::Fail,
+      },
+    ];
+    assert_eq!(kinds, want);
+    assert_eq!(folded.verdict, Verdict::Fail);
+  }
+
+  #[test]
+  fn the_comlog_folds_again_to_the_verdict_of_the_run() {
+    let dir = TestDir::new("run-refold");
+    let spec = spec(
+      &dir,
+      vec![step("true", &[], None), step("false", &[], None)],
+    );
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    let ends: BTreeMap<TaskPath, Outcome> = kinds(&job)
+      .into_iter()
+      .filter_map(|kind| match kind {
+        EventKind::TaskEnded {
+          task, end, counts, ..
+        } => Some((task, Outcome { end, counts })),
+        _ => None,
+      })
+      .collect();
+    assert_eq!(fold(&spec.work.plan().unwrap(), &ends), folded);
+  }
+
+  #[test]
+  fn what_is_left_of_a_task_s_process_group_is_killed_when_the_task_exits() {
+    let dir = TestDir::new("run-group");
+    let spec = spec(&dir, vec![step("sh", &["-c", "sleep 30 & echo $!"], None)]);
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    assert!(gone(pid_in(&job.task(FIRST).log(Stream::Stdout))));
+  }
+
+  #[test]
+  fn a_launcher_that_does_not_exist_ends_the_task_as_a_host_fault() {
+    let dir = TestDir::new("run-no-launcher");
+    let spec = JobSpec {
+      launcher: Program {
+        path: dir.path().join("no-such-cywkr"),
+        args: vec![],
+      },
+      ..spec(&dir, vec![step("true", &[], None)])
+    };
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert!(
+      matches!(
+        task_ends(&job).as_slice(),
+        [(task, TaskEnd::HostFault { fault: HostFault::Spawn, .. })] if *task == FIRST
+      ),
+      "{:?}",
+      task_ends(&job)
+    );
+    assert_eq!(folded.verdict, Verdict::Error);
+  }
+
+  /// The detail of each task's end, when each task ended as a host fault of
+  /// the workspace.
+  fn workspace_faults(job: &JobDir) -> Vec<String> {
+    task_ends(job)
+      .into_iter()
+      .map(|(task, end)| match end {
+        TaskEnd::HostFault {
+          fault: HostFault::Workspace,
+          detail,
+        } => detail.as_str().to_owned(),
+        other => panic!("task {task} ended as {other:?}"),
+      })
+      .collect()
+  }
+
+  #[test]
+  fn a_workspace_that_does_not_exist_ends_each_task_as_a_host_fault() {
+    let dir = TestDir::new("run-no-workspace");
+    let spec = JobSpec {
+      workspace: dir.path().join("no-such-workspace"),
+      ..spec(&dir, vec![step("true", &[], None)])
+    };
+    let job = job_dir(&dir);
+    let error = fs::metadata(&spec.workspace).unwrap_err().to_string();
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    let details = workspace_faults(&job);
+    assert_eq!(details.len(), spec.work.plan().unwrap().len());
+    assert!(
+      details.iter().all(|detail| detail.contains(&error)),
+      "{details:?}"
+    );
+    assert!(!job.task(FIRST).root().exists());
+    assert_eq!(folded.verdict, Verdict::Error);
+  }
+
+  #[test]
+  fn a_workspace_that_is_a_file_ends_each_task_as_a_host_fault() {
+    let dir = TestDir::new("run-file-workspace");
+    let file = dir.path().join("a-file");
+    fs::write(&file, "").unwrap();
+    let spec = JobSpec {
+      workspace: file,
+      ..spec(&dir, vec![step("true", &[], None)])
+    };
+    let job = job_dir(&dir);
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    assert_eq!(
+      workspace_faults(&job).len(),
+      spec.work.plan().unwrap().len()
+    );
+    assert!(!job.task(FIRST).root().exists());
+    assert_eq!(folded.verdict, Verdict::Error);
+  }
+
+  #[test]
+  fn esrch_is_no_error_and_another_errno_is_an_error() {
+    let never = || -> io::Result<bool> { panic!("the leader is not looked at") };
+    assert!(signal_outcome(Ok(()), true, never).is_ok());
+    assert!(signal_outcome(Err(Errno::SRCH), true, never).is_ok());
+    let error = signal_outcome(Err(Errno::INVAL), true, never).unwrap_err();
+    assert_eq!(error.raw_os_error(), Some(Errno::INVAL.raw_os_error()));
+  }
+
+  #[test]
+  fn eperm_is_no_error_only_where_zombies_refuse_and_the_leader_has_exited() {
+    let perm = Some(Errno::PERM.raw_os_error());
+    assert!(signal_outcome(Err(Errno::PERM), true, || Ok(true)).is_ok());
+    let alive = signal_outcome(Err(Errno::PERM), true, || Ok(false)).unwrap_err();
+    assert_eq!(alive.raw_os_error(), perm);
+    let elsewhere = signal_outcome(Err(Errno::PERM), false, || Ok(true)).unwrap_err();
+    assert_eq!(elsewhere.raw_os_error(), perm);
+  }
+
+  #[test]
+  fn a_failed_look_at_the_leader_is_an_error() {
+    const LOOK: &str = "the look at the leader failed";
+    let failed = signal_outcome(Err(Errno::PERM), true, || Err(io::Error::other(LOOK)));
+    assert_eq!(failed.unwrap_err().to_string(), LOOK);
+  }
+
+  /// Waits until the process has exited, and reaps nothing. Says if it has
+  /// exited.
+  fn exits(pid: Pid) -> bool {
+    let exited = || leader_has_exited(pid).is_ok_and(|exited| exited);
+    let deadline = Instant::now() + PATIENCE;
+    while !exited() && Instant::now() < deadline {
+      thread::sleep(POLL);
+    }
+    exited()
+  }
+
+  #[test]
+  fn a_leader_has_exited_when_it_is_gone_and_before_it_is_reaped() {
+    let mut child = Command::new("/bin/sleep").arg("30").spawn().unwrap();
+    let pid = Pid::from_child(&child);
+    let while_running = leader_has_exited(pid);
+    child.kill().unwrap();
+    let once_gone = exits(pid);
+    child.wait().unwrap();
+
+    assert!(!while_running.unwrap());
+    assert!(once_gone);
+  }
+
+  #[test]
+  fn an_error_stops_the_job_and_kills_each_task_that_still_runs() {
+    let dir = TestDir::new("run-bad-cancel");
+    let spec = spec(&dir, vec![step("sleep", &["30"], None)]);
+    let job = job_dir(&dir);
+    fs::write(job.cancel(), "not a cancel").unwrap();
+
+    let result = run(&job, &spec, &HostLenses);
+
+    assert!(
+      matches!(result, Err(RunError::ParseCancel { .. })),
+      "{result:?}"
+    );
+    assert!(gone(pid_in(&job.task(FIRST).pid())));
+  }
+
+  #[test]
+  fn a_job_runs_from_the_spec_in_its_directory() {
+    let dir = TestDir::new("run-dir");
+    let spec = spec(&dir, vec![step("true", &[], None)]);
+    let job = job_dir(&dir);
+    fs::write(job.spec(), serde_json::to_vec(&spec).unwrap()).unwrap();
+
+    let folded = run_dir(&job).unwrap();
+
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+  }
+
+  #[test]
+  fn a_spec_that_is_missing_or_not_a_spec_is_refused() {
+    let dir = TestDir::new("run-dir-bad");
+    let job = job_dir(&dir);
+    let missing = run_dir(&job);
+    assert!(
+      matches!(&missing, Err(RunError::ReadSpec { path, .. }) if *path == job.spec()),
+      "{missing:?}"
+    );
+
+    fs::write(job.spec(), "{}").unwrap();
+    let junk = run_dir(&job);
+    assert!(matches!(junk, Err(RunError::ParseSpec { .. })), "{junk:?}");
+    assert_eq!(
+      comlog::read(&job.comlog()).unwrap(),
+      comlog::Contents::default()
+    );
+  }
+
+  #[test]
+  fn a_task_s_tap_reaches_the_fold_through_the_host_s_lens() {
+    let dir = TestDir::new("run-tap");
+    let tests: u64 = 3;
+    let lines: String = (1..=tests).map(|n| format!("ok {n}\n")).collect();
+    let spec = spec(&dir, vec![tap_step(&format!("1..{tests}\n{lines}"))]);
+    let job = job_dir(&dir);
+    fs::write(job.spec(), serde_json::to_vec(&spec).unwrap()).unwrap();
+
+    let folded = run_dir(&job).unwrap();
+
+    let want = TestCounts {
+      planned: Some(tests),
+      ok: tests,
+      ..TestCounts::default()
+    };
+    assert_eq!(folded.tests, Some(want), "{:?}", task_ends(&job));
+    assert_eq!(folded.verdict, Verdict::Pass);
+  }
+}

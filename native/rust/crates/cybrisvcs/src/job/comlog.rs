@@ -1,0 +1,335 @@
+//! The comlog: the events of one job, one JSON object to a line.
+//!
+//! cybrid writes a job's first events, from its acceptance to its
+//! workspace. cymgr adds the rest. Each entry is on disk before the next
+//! act, so a crash loses at most the act that was in progress.
+//!
+//! An entry is in the comlog when its newline is on disk. A crash in the
+//! middle of an append can leave a torn last line: bytes after the last
+//! newline. [`read`] gives the whole entries and reports the torn line.
+//! [`Comlog::open`] cuts the torn line off, and gives it back to its caller,
+//! so that the caller can say so.
+
+use std::fs::{self, File, OpenOptions};
+use std::io::{self, Write};
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+
+use crate::model::event::{EventKind, Timestamp};
+
+/// One line of a job's comlog.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Entry {
+  /// The entry's place in the comlog: 1 for the first entry, then 1 more
+  /// for each entry.
+  pub seq: u64,
+  /// When the entry was written.
+  pub at: Timestamp,
+  /// What happened.
+  pub kind: EventKind,
+}
+
+/// What a comlog holds: its whole entries, and a torn last line, if a crash
+/// left one.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Contents {
+  /// Each whole entry, in order.
+  pub entries: Vec<Entry>,
+  /// The bytes after the last newline, if there are any. They are not an
+  /// entry.
+  pub torn: Option<Torn>,
+}
+
+/// A torn last line of a comlog: the bytes after its last newline.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Torn {
+  /// Where the torn line begins, in bytes from the start of the comlog. It
+  /// is also the length of the comlog's whole entries.
+  pub at: u64,
+  /// How many bytes the torn line has.
+  pub bytes: u64,
+}
+
+/// Why a comlog cannot be read or written.
+#[derive(Debug, thiserror::Error)]
+pub enum ComlogError {
+  /// An I/O call on the comlog failed.
+  #[error("cannot {what} the comlog {path}: {source}")]
+  Io {
+    /// What the call was for.
+    what: &'static str,
+    /// The comlog.
+    path: PathBuf,
+    /// The error of the call.
+    #[source]
+    source: io::Error,
+  },
+  /// A line is not an entry.
+  #[error("line {line} of the comlog {path} is not an entry: {source}")]
+  NotAnEntry {
+    /// The comlog.
+    path: PathBuf,
+    /// The line, from 1.
+    line: u64,
+    /// Why the line is not an entry.
+    #[source]
+    source: serde_json::Error,
+  },
+  /// An entry is not in its place.
+  #[error("line {line} of the comlog {path} has seq {seq}, so an entry is missing or out of order")]
+  OutOfOrder {
+    /// The comlog.
+    path: PathBuf,
+    /// The line, from 1.
+    line: u64,
+    /// The seq that the entry has.
+    seq: u64,
+  },
+  /// An entry cannot be written as JSON.
+  #[error("cannot write an entry of the comlog as JSON: {0}")]
+  Encode(#[source] serde_json::Error),
+}
+
+/// A job's comlog, open to add entries at its end.
+#[derive(Debug)]
+pub struct Comlog {
+  path: PathBuf,
+  file: File,
+  next: u64,
+}
+
+impl Comlog {
+  /// Opens the comlog at `path`, or makes it. Each entry that is there
+  /// already must be whole and in its place.
+  ///
+  /// A torn last line is cut off, and the cut is on disk before `open`
+  /// returns. `open` gives the torn line back, so that the caller can say
+  /// that a crash left it.
+  pub fn open(path: &Path) -> Result<(Self, Option<Torn>), ComlogError> {
+    let Contents { entries, torn } = read(path)?;
+    let file = OpenOptions::new()
+      .create(true)
+      .append(true)
+      .open(path)
+      .map_err(|source| io_error("open", path, source))?;
+    if let Some(torn) = torn {
+      file
+        .set_len(torn.at)
+        .map_err(|source| io_error("cut the torn last line of", path, source))?;
+      file
+        .sync_all()
+        .map_err(|source| io_error("sync", path, source))?;
+    }
+    let comlog = Self {
+      path: path.to_owned(),
+      file,
+      next: count(entries.len()).saturating_add(1),
+    };
+    Ok((comlog, torn))
+  }
+
+  /// Adds one entry at the end of the comlog. It returns when the entry is
+  /// on disk.
+  pub fn append(&mut self, at: Timestamp, kind: EventKind) -> Result<(), ComlogError> {
+    let entry = Entry {
+      seq: self.next,
+      at,
+      kind,
+    };
+    let mut line = serde_json::to_vec(&entry).map_err(ComlogError::Encode)?;
+    line.push(b'\n');
+    self
+      .file
+      .write_all(&line)
+      .map_err(|source| io_error("write", &self.path, source))?;
+    self
+      .file
+      .sync_data()
+      .map_err(|source| io_error("sync", &self.path, source))?;
+    self.next = self.next.saturating_add(1);
+    Ok(())
+  }
+}
+
+/// Reads each whole entry of the comlog at `path`, in order, and reports a
+/// torn last line. A comlog that does not exist has no entries.
+pub fn read(path: &Path) -> Result<Contents, ComlogError> {
+  let bytes = match fs::read(path) {
+    Ok(bytes) => bytes,
+    Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Contents::default()),
+    Err(source) => return Err(io_error("read", path, source)),
+  };
+  let whole = bytes
+    .iter()
+    .rposition(|&byte| byte == b'\n')
+    .map_or(0, |last| last + 1);
+  let (body, rest) = bytes.split_at(whole);
+  let lines = body
+    .strip_suffix(b"\n")
+    .map(|text| text.split(|&byte| byte == b'\n'));
+  let mut entries = Vec::new();
+  for (place, line) in (1..).zip(lines.into_iter().flatten()) {
+    let entry: Entry = serde_json::from_slice(line).map_err(|source| ComlogError::NotAnEntry {
+      path: path.to_owned(),
+      line: place,
+      source,
+    })?;
+    if entry.seq != place {
+      return Err(ComlogError::OutOfOrder {
+        path: path.to_owned(),
+        line: place,
+        seq: entry.seq,
+      });
+    }
+    entries.push(entry);
+  }
+  let torn = (!rest.is_empty()).then(|| Torn {
+    at: count(whole),
+    bytes: count(rest.len()),
+  });
+  Ok(Contents { entries, torn })
+}
+
+fn io_error(what: &'static str, path: &Path, source: io::Error) -> ComlogError {
+  ComlogError::Io {
+    what,
+    path: path.to_owned(),
+    source,
+  }
+}
+
+fn count(n: usize) -> u64 {
+  u64::try_from(n).unwrap_or(u64::MAX)
+}
+
+#[cfg(test)]
+mod tests {
+  use std::fs;
+
+  use crate::model::ids::{IdentityName, TaskPath};
+
+  use super::*;
+  use crate::job::testdir::TestDir;
+
+  fn kinds() -> Vec<EventKind> {
+    vec![
+      EventKind::TaskStarted {
+        task: TaskPath::Step { step: 0 },
+      },
+      EventKind::CancelAsked {
+        by: IdentityName::parse("core").unwrap(),
+      },
+    ]
+  }
+
+  const AT: Timestamp = Timestamp {
+    unix_ms: 1_764_259_200_000,
+  };
+
+  #[test]
+  fn a_comlog_that_does_not_exist_has_no_entries() {
+    let dir = TestDir::new("comlog-none");
+    assert_eq!(
+      read(&dir.path().join("comlog.jsonl")).unwrap(),
+      Contents::default()
+    );
+  }
+
+  #[test]
+  fn entries_come_back_in_order_with_seqs_from_1() {
+    let dir = TestDir::new("comlog-order");
+    let path = dir.path().join("comlog.jsonl");
+    let (mut comlog, torn) = Comlog::open(&path).unwrap();
+    assert_eq!(torn, None);
+    for kind in kinds() {
+      comlog.append(AT, kind).unwrap();
+    }
+
+    let contents = read(&path).unwrap();
+    assert_eq!(contents.torn, None);
+    let got: Vec<_> = contents.entries.iter().map(|e| e.kind.clone()).collect();
+    assert_eq!(got, kinds());
+    let seqs: Vec<u64> = contents.entries.iter().map(|e| e.seq).collect();
+    let want: Vec<u64> = (1..=count(kinds().len())).collect();
+    assert_eq!(seqs, want);
+  }
+
+  #[test]
+  fn a_comlog_opened_again_goes_on_from_its_last_entry() {
+    let dir = TestDir::new("comlog-again");
+    let path = dir.path().join("comlog.jsonl");
+    for kind in kinds() {
+      Comlog::open(&path).unwrap().0.append(AT, kind).unwrap();
+    }
+
+    let entries = read(&path).unwrap().entries;
+    let seqs: Vec<u64> = entries.iter().map(|e| e.seq).collect();
+    let want: Vec<u64> = (1..=count(kinds().len())).collect();
+    assert_eq!(seqs, want);
+  }
+
+  #[test]
+  fn a_torn_last_line_is_reported_and_open_cuts_it() {
+    let dir = TestDir::new("comlog-torn");
+    let path = dir.path().join("comlog.jsonl");
+    let (mut comlog, _) = Comlog::open(&path).unwrap();
+    for kind in kinds() {
+      comlog.append(AT, kind).unwrap();
+    }
+    drop(comlog);
+    let whole = fs::read(&path).unwrap();
+    let first = whole.split(|&byte| byte == b'\n').next().unwrap();
+    let torn = &first[..first.len() / 2];
+    fs::write(&path, [whole.as_slice(), torn].concat()).unwrap();
+    let want = Torn {
+      at: count(whole.len()),
+      bytes: count(torn.len()),
+    };
+
+    let contents = read(&path).unwrap();
+    assert_eq!(contents.torn, Some(want));
+    assert_eq!(contents.entries.len(), kinds().len());
+
+    let (mut comlog, cut) = Comlog::open(&path).unwrap();
+    assert_eq!(cut, Some(want));
+    assert_eq!(fs::read(&path).unwrap(), whole);
+    comlog.append(AT, kinds()[0].clone()).unwrap();
+    let after = read(&path).unwrap();
+    assert_eq!(after.torn, None);
+    let seqs: Vec<u64> = after.entries.iter().map(|e| e.seq).collect();
+    let want: Vec<u64> = (1..=count(kinds().len()) + 1).collect();
+    assert_eq!(seqs, want);
+  }
+
+  #[test]
+  fn a_comlog_with_an_entry_out_of_its_place_is_refused() {
+    let dir = TestDir::new("comlog-gap");
+    let path = dir.path().join("comlog.jsonl");
+    let (mut comlog, _) = Comlog::open(&path).unwrap();
+    for kind in kinds() {
+      comlog.append(AT, kind).unwrap();
+    }
+    let text = fs::read_to_string(&path).unwrap();
+    let first = text.lines().next().unwrap();
+    fs::write(&path, format!("{text}{first}\n")).unwrap();
+
+    let line = count(kinds().len()) + 1;
+    assert!(matches!(
+      Comlog::open(&path),
+      Err(ComlogError::OutOfOrder { line: l, seq: 1, .. }) if l == line
+    ));
+  }
+
+  #[test]
+  fn a_line_that_is_not_an_entry_is_refused() {
+    let dir = TestDir::new("comlog-junk");
+    let path = dir.path().join("comlog.jsonl");
+    fs::write(&path, "{\"seq\":1}\n").unwrap();
+    assert!(matches!(
+      read(&path),
+      Err(ComlogError::NotAnEntry { line: 1, .. })
+    ));
+  }
+}

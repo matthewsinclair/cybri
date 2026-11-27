@@ -6,7 +6,8 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-# The workspace manifest says why (IN-RS-TEST-003).
+# One test target, tests/suite.rs (IN-RS-TEST-003): each file under tests/ is
+# a module of it. The workspace manifest says why.
 autotests = false
 
 # The library carries the docs. The binary of the same name sets doc = false,
@@ -17,3 +18,20 @@ name = "cywkr"
 path = "src/main.rs"
 doc = false
 test = false
+
+[[test]]
+name = "suite"
+path = "tests/suite.rs"
+
+# cywkr becomes each task's program, so it uses only std and never links
+# cybrisvcs (hv's decision 22).
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

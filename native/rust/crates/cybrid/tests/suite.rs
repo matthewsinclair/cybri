@@ -1,0 +1,9 @@
+//! cybrid's one integration-test target (IN-RS-TEST-003).
+//!
+//! Each file under `tests/` is a module of this target, declared here by
+//! `#[path]`. With `autotests = false`, cargo makes no target for a file by
+//! itself, so a file that is not declared here is never compiled. testkit's
+//! sweep fails on such a file.
+
+#[path = "job.rs"]
+mod job;

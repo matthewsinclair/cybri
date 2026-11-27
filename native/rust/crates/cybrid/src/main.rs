@@ -1,8 +1,11 @@
-//! The cybrid binary. It is a placeholder until its unit lands.
+//! The cybrid binary. It gives its arguments to the library, which runs the
+//! mode that they ask for.
 
+use std::env;
+use std::ffi::OsString;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-  eprintln!("cybrid {}: not built yet", env!("CARGO_PKG_VERSION"));
-  ExitCode::from(3)
+  let args: Vec<OsString> = env::args_os().skip(1).collect();
+  cybrid::main(&args)
 }

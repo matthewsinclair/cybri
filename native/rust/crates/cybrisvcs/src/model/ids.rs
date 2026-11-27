@@ -43,10 +43,10 @@ pub enum IdError {
 }
 
 /// Checks a name: 1 to `max` bytes, an ASCII letter or digit first, then
-/// ASCII letters, digits, `-`, `_` or `.`.
+/// ASCII letters, digits, `-`, `_`, or `.`.
 ///
-/// The rule keeps out paths, spaces and each byte that a shell gives a
-/// meaning to. So a name is safe in a path, in a log line and as an argument.
+/// The rule keeps out paths, spaces, and each byte that a shell gives a
+/// meaning to. So a name is safe in a path, in a log line, and as an argument.
 pub fn check_name(s: &str, max: usize) -> Result<(), IdError> {
   let bytes = s.as_bytes();
   let Some(first) = bytes.first() else {
@@ -140,7 +140,7 @@ name_type!(
 
 name_type!(
   /// The name of a secret. Only names cross the protocol. A secret's value
-  /// never does: not in a request, a result, a log, an event or an error.
+  /// never does: not in a request, a result, a log, an event, or an error.
   SecretName,
   max = 64
 );
@@ -177,7 +177,7 @@ fn is_lower_hex(s: &str) -> bool {
 /// A full git object id of a commit: 40 lowercase hex digits for SHA-1, or 64
 /// for SHA-256.
 ///
-/// A short id, a branch and a tag are refused, because each one can name a
+/// A short id, a branch, and a tag are refused, because each one can name a
 /// different commit later. A proof of a run records the full id.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
@@ -261,6 +261,33 @@ impl fmt::Display for Sha256 {
   }
 }
 
+impl Sha256 {
+  /// The SHA-256 of these bytes. This module is the one home of SHA-256:
+  /// each digest that Cybri makes comes from here or from [`Sha256Hasher`].
+  pub fn of(bytes: &[u8]) -> Sha256 {
+    let mut hasher = Sha256Hasher::default();
+    hasher.update(bytes);
+    hasher.finish()
+  }
+}
+
+/// A SHA-256 made from bytes that come a part at a time, eg a log read in
+/// chunks. Where the parts split the bytes does not change the digest.
+#[derive(Default)]
+pub struct Sha256Hasher(sha2::Sha256);
+
+impl Sha256Hasher {
+  /// Takes the next bytes.
+  pub fn update(&mut self, bytes: &[u8]) {
+    sha2::Digest::update(&mut self.0, bytes);
+  }
+
+  /// The SHA-256 of every byte given.
+  pub fn finish(self) -> Sha256 {
+    Sha256(sha2::Digest::finalize(self.0).into())
+  }
+}
+
 /// The words of a project verb, eg `test bats`.
 ///
 /// A verb is defined in its project, where a person reviews it once. The host
@@ -281,7 +308,7 @@ impl VerbName {
   ///
   /// A verb is 1 to [`Self::MAX_WORDS`] words, with one space between two
   /// words. A word starts with a lowercase ASCII letter, then has lowercase
-  /// ASCII letters, digits or `-`. So a word cannot be an option, eg `-rf`.
+  /// ASCII letters, digits, or `-`. So a word cannot be an option, eg `-rf`.
   pub fn parse(s: &str) -> Result<Self, IdError> {
     if s.is_empty() {
       return Err(IdError::Empty);
@@ -549,6 +576,23 @@ mod tests {
     assert_eq!(serde_json::from_str::<Sha256>(&json).unwrap(), digest);
     let upper = format!("\"{}\"", digest.to_string().to_uppercase());
     assert!(serde_json::from_str::<Sha256>(&upper).is_err());
+  }
+
+  #[test]
+  fn the_sha256_of_abc_is_the_standard_s_answer() {
+    // FIPS 180-2, appendix B.1.
+    let want = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    assert_eq!(Sha256::of(b"abc").to_string(), want);
+  }
+
+  #[test]
+  fn a_sha256_made_in_parts_is_the_sha256_of_the_whole() {
+    let bytes = b"one\ntwo\n";
+    let (head, tail) = bytes.split_at(bytes.len() / 2);
+    let mut hasher = Sha256Hasher::default();
+    hasher.update(head);
+    hasher.update(tail);
+    assert_eq!(hasher.finish(), Sha256::of(bytes));
   }
 
   #[test]

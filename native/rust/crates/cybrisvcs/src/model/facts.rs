@@ -23,7 +23,7 @@ pub struct Facts {
   pub cores: u32,
   /// The memory, in bytes.
   pub memory_bytes: u64,
-  /// The load over the last 1, 5 and 15 minutes.
+  /// The load over the last 1, 5, and 15 minutes.
   pub load: [f64; 3],
   /// Each disk that holds the host's stores.
   pub disks: Vec<Disk>,
