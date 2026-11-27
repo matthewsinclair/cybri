@@ -1,0 +1,14 @@
+{
+  "id": "01M8FBQB5GFPNRJFSAGM2M8Q0J",
+  "ts": "2026-11-27T20:39:05.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.unclaim",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "claim": "ST1d6c2e27f0f2fe89/6d8969c5"
+  }
+}

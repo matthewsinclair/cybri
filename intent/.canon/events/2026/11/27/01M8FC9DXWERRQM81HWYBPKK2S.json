@@ -1,0 +1,16 @@
+{
+  "id": "01M8FC9DXWERRQM81HWYBPKK2S",
+  "ts": "2026-11-27T20:48:58.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "5b9d's proof run and its driver (dc's, on vc's word). The driver comes after push-scanned and ahead of the testkit guard and ab5b, because step 1's proof is the next milestone (vc, 20:25Z). ic's contract for the command line (5dcf), with vc's go and cc's ruling on the exit codes: cybri [--socket <path>] <verb>, each verb one call: facts; submit --request <id> --work <file or ->; wait <job>... --bound <seconds> [--until any|all]; status and result <job> [--budget <bytes>]; logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]; and cancel <job>. stdout gets the result as one line of JSON in the protocol's shape, and a refusal puts its error object on stderr as one line of JSON. Exit codes: 0 answered (for result, a pass), 1 refused, 2 usage, 3 no cybrid, 4 the connection failed, 5 not yet, 6 fail, 7 incomplete, 8 error. So the driver runs submit, then wait, then result, reads the verdict from result's exit code, and reads the counts from its stdout. The proof run waits for cc's new unit 7d44, for the facade and cybrid's daemon mode. Step 1 replays the 39 calls of fixtures/devbin-0.1.36/TASKS.tsv (on main since 8146e90) through cybrid on one host, and the result through the TAP lens must have the counts and the verdict of the howto run (red) and its rerun (green), as AC-5b9ddc6c.1 says. 5b9d stays WIP until then."
+  }
+}

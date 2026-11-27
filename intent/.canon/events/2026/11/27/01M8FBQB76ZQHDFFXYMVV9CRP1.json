@@ -1,0 +1,15 @@
+{
+  "id": "01M8FBQB76ZQHDFFXYMVV9CRP1",
+  "ts": "2026-11-27T20:39:05.702Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2, claimed and started. Work in progress 3da8322 on dc/6ffd, in dc's worktree dc-6ffd, on main's 85d4c8d: the handler bin/.devbin/cmd/push-scanned, in bash (vc accepted bash, because devbin's handlers and helpers are bash, and vc tells hv), written and not yet run, and devbin's scaffold of its help. The handler resolves main once and proves each pattern on a planted sample: home, names (any case), word (git grep -w -F, exact case), email (with hv's address, GitHub's noreply addresses, and the reserved example names allowed), and key. Then it scans the tree at that id, its contents and its paths, and each object from git rev-list --objects that a remote does not hold: each commit's message, author, and committer, each blob, and each path. It exits 1 on a finding and 2 when the scan cannot run, and pushes nothing then. On a clean scan it pushes the id by name through git_remote, never with force, and exits 4 if a push fails. Line classes of the names file, to send vc when the suite is green: a plain line, a line word <string>, and a line allow <where>: <text>, where <where> is a path or a commit id. Main's tree today has one finding that vc's file needs an allow line for: the squashed Cargo.lock comment in devbin's helpers, which looks like an address. Still to do: the help, the bats suite tests/push-scanned.bats (the tree's first, so hold 7 also goes: shell in devbin's config), its AT row with the literal id, a check with no slot, then the Desk's bats lane for the red run with planted defects, and the proof. Both remotes hold 8df88f6."
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-6ffd
 title: push-scanned: the scan before a push to the public remotes, as a devbin command with a bats suite
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-6ffd: push-scanned: the scan before a push to the public remotes, as a devbin command with a bats suite
