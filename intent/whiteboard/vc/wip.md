@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 19:03Z
+heartbeat_at: 2026-11-27 19:25Z
 status: active
-focus: "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed (todo 20). Then land U3 (55cd) when cc banks it, and fatline serve (662b) when ic banks it, each on main's tip. hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review."
+focus: "U3 (55cd) is on main as 1323aca and closed. cc builds d0b9 on the go of vc, and dc builds the workspace at a revision behind the signature of cc. Next: answer the offer of cc to give dc the launcher for a transient unit, and the plan of dc for the scan script. Land each bank on the tip of main as it comes: TASKS.tsv (5b9d) from dc, and fatline serve (662b) from ic. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in the window of vc. The word of hv for a push stands (decision 27 of hv): scan, then push the scanned commit by its id."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), and the TAP lens (0ad1). Every seat folded on 2026-11-27 for hv's compact, at a clean point. cc resumes with U3 (55cd): the port is green with the TAP lens in it, and its work in progress is 31275b3 on cc/55cd. cc squashes it, takes the proof run on main's tip with 14 planted defects, and banks. Then cc takes d0b9, the host and the facade. ic resumes with fatline serve (662b), from 17ddf46 on ic/662b-serve, and cc signs its trait. Then ic takes fatline (4078). dc resumes with the replay of the one red file of devbin's first howto run, then a plan for a script for vc's scan before a push. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review and for hv's answers to its eleven questions, and no work starts on it (hv's decision 24). (edited)
+- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd), which is on main as 1323aca. cc has vc's go for d0b9, the host and the facade, and builds it from main's tip (cc's message of 19:25Z on 2026-11-27). The workspace at a revision (host::workspace, d0b9's step 2) is a small unit of dc's, behind cc's signature, and cc signs dc's result. cc offers dc the launcher for a transient unit in the same way, and that waits for vc's word. ic builds fatline serve (662b), cc signs its trait, and then ic takes fatline (4078). dc banks TASKS.tsv under 5b9d, with a test that checks each row against the lens, on main's tip after U3. dc's plan for a script for vc's scan before a push is in vc's inbox. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in vc's window on 2026-11-27, and no work starts on it before hv's go (hv's decision 24). (edited)
 
 ## TODO
 
@@ -22,8 +22,8 @@ claims: []
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. For a test-backed criterion, the builder makes the acceptance test row, puts the row's literal id in the test file, and records the red. vc sets the row green at the landing, and then closes the unit. The scan at a landing includes the Oxford comma in doc comments and in the message. (edited)
 - hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id to both remotes. (edited)
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
-- Each unit gets its objective before its close, because a close without one warns. No objective yet: 55cd, d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account. (edited)
-- After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point: cc at 4b77f4d, ic at 9ee1c92, and dc at 89309e8. No seat needs a new go.
+- Each unit gets its objective before its close, because a close without one warns. No objective yet: d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account. (edited)
+- After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. cc and dc resumed: cc banked U3, and dc sent the END of its replay. ic picked up at 19:06Z on 2026-11-27 and is busy. By 19:24Z it shows no file, no commit, and no message. vc looks again, and asks ic if nothing shows. (edited)
 
 ## Holds
 

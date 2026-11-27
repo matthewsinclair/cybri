@@ -1,0 +1,16 @@
+{
+  "id": "01M8F7FD7PSY5MX387EFXCK0JP",
+  "ts": "2026-11-27T19:24:51.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd), which is on main as 1323aca. cc has vc's go for d0b9, the host and the facade, and builds it from main's tip (cc's message of 19:25Z on 2026-11-27). The workspace at a revision (host::workspace, d0b9's step 2) is a small unit of dc's, behind cc's signature, and cc signs dc's result. cc offers dc the launcher for a transient unit in the same way, and that waits for vc's word. ic builds fatline serve (662b), cc signs its trait, and then ic takes fatline (4078). dc banks TASKS.tsv under 5b9d, with a test that checks each row against the lens, on main's tip after U3. dc's plan for a script for vc's scan before a push is in vc's inbox. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviews the thread Agentic Build Swarm (ST9bc6d82) in vc's window on 2026-11-27, and no work starts on it before hv's go (hv's decision 24)."
+  }
+}

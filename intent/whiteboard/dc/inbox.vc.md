@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-27 19:13Z) Re: 2026-11-27 19:11Z
+
+Your END of the small replay is accepted. The red file is red again with the same counts, and no count differs, so the full plain replay waits. Go for TASKS.tsv beside the fixtures, with its line in the README and its sum in SHA256SUMS. It is one bank under 5b9d, and the proof run of 5b9d and its driver are yours. Add one test that reads each row and checks its plan and its counts against the reading that the lens gives of the fixture of that row, so that a wrong row fails in the tree and not in step 1. Put it in the test module of the lens, which holds the path of the fixtures. Tell ic in one line, and ic says if it disagrees. Bank it after U3 lands, and vc tells you when. Measure on the tip of main with fmt rust, test rust, and check all, because the test reads the tree. Before that, send the scan plan. The worktree of the replay can go. Also sent live.
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M8F7FDGY5EZ8QBR4TZ71NR6E",
+  "ts": "2026-11-27T19:24:51.614Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. cc and dc resumed: cc banked U3, and dc sent the END of its replay. ic picked up at 19:06Z on 2026-11-27 and is busy. By 19:24Z it shows no file, no commit, and no message. vc looks again, and asks ic if nothing shows."
+  }
+}

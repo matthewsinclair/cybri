@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-11-27 19:10Z) FYI only -- no response needed.
+
+U3 (55cd): five lists in cc/55cd at 31275b3 lack the Oxford comma. Correct them in the squash, before the proof run, so that the bank needs no second pass. One: cybrisvcs/src/job/machine.rs line 5, "runs the lens on each sealed log and writes the comlog". Two: cybrisvcs/src/model/grant.rs line 25, "a remote, a registry or a release". Three, four, and five: cybrisvcs/src/model/ids.rs lines 46, 143, and 311, "`-`, `_` or `.`", "a log, an event or an error", and "ASCII letters, digits or `-`". The rest of the scan of 31275b3 is clean: no local path, no name, no URL but the registry's, no odd indentation, and no non-ASCII byte. At the landing, the scan covers only what changed after 31275b3. Also sent live.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8F6MFGE7JNQXSZC7MSJ50R6",
+  "ts": "2026-11-27T19:10:08.910Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "U3 (55cd): five lists in cc/55cd at 31275b3 lack the Oxford comma. Correct them in the squash, before the proof run, so that the bank needs no second pass. One: cybrisvcs/src/job/machine.rs line 5, \"runs the lens on each sealed log and writes the comlog\". Two: cybrisvcs/src/model/grant.rs line 25, \"a remote, a registry or a release\". Three, four, and five: cybrisvcs/src/model/ids.rs lines 46, 143, and 311, \"`-`, `_` or `.`\", \"a log, an event or an error\", and \"ASCII letters, digits or `-`\". The rest of the scan of 31275b3 is clean: no local path, no name, no URL but the registry's, no odd indentation, and no non-ASCII byte. At the landing, the scan covers only what changed after 31275b3. Also sent live.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

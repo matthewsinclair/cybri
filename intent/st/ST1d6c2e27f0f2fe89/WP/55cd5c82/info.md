@@ -2,14 +2,14 @@
 wp_id: WP-55cd
 title: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-55cd: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold
 
 ## Objective
 
-_(not yet written)_
+This unit gives Cybri the part that runs one job on a host. cymgr runs as `cybrid job <dir>`. It runs each task of the job with no shell, in a process group of its own, and under a bound. It keeps each task's logs, their seals, and the exit status on disk, and it records each event in the comlog. cywkr starts a task's program with an exact environment. The fold of the comlog's task ends gives the job's verdict, so a daemon can read a job's result from the job's directory alone.
 
 ## Plan
 
