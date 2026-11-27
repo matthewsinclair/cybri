@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2ERHKJ9TCT5RN80ECP8W8",
+  "ts": "2026-11-27T17:57:07.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "ST1d6c2e2/388d U1: green at 4240c2e on ic/388d-wire (three WIP commits on cc's c154d9d), and cc has signed its meaning. Next, after the compact: rebase the stack across ba12526 (native/rust), make cybrisvcs's model and wire from cybri-proto in one commit with no change of logic, remove cybri-proto and the cybri-lens skeleton, run once in the cargo lane, and send cc the sha for the bank."
+  }
+}

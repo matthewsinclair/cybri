@@ -1,0 +1,15 @@
+{
+  "id": "01M8F2ERKEM291X2AN4E0159CZ",
+  "ts": "2026-11-27T17:57:07.310Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/0ad1 the TAP lens: WIP e55f89e on ic/0ad1-lens, on U1's 4240c2e. It adds fit_first to shown.rs. Run 1: 9 of 14 lens tests pass, and the 5 fixture tests fail only because the base is older than the fixtures (36ade1a). After U1's rebase: move it into cybrisvcs::lens, run, and bank."
+  }
+}

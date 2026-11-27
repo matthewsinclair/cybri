@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2ERPCTJPTGGA6J252Z8PY",
+  "ts": "2026-11-27T17:57:07.404Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After 0ad1: 5dcf (cybri, the command line over the facade), 4078 (fatline: the client module and cybrid bridge), and a5eb (the MCP server and the step 3 measure), as vc sequences them."
+  }
+}

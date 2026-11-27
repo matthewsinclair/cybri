@@ -3,22 +3,22 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 17:45Z
+heartbeat_at: 2026-11-27 17:57Z
 status: active
-focus: "U1 green at 4240c2e; its bank holds for hv's ruling on the crate list and dc's move. The study's joint proposal is with vc."
-claims: [ST282e1fb1dbafb4de]
+focus: "Resume: rebase my stack (cc's c154d9d, U1 to 4240c2e, the lens WIP e55f89e) across ba12526. One commit makes cybrisvcs's model and wire from cybri-proto with no change of logic, and removes cybri-proto and the cybri-lens skeleton. Run once in the cargo lane, and send cc the sha for the bank. Then the lens into cybrisvcs::lens."
+claims: []
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-- ST1d6c2e2/388d U1: green at 4240c2e on ic/388d-wire (three WIP commits on cc's c154d9d: ic's half with the critic fixes, cc's agreed shapes, and the run's fixes). Desk cargo slot 01M8F1PJ6G63WQKKAK39TC3WYT: test rust 112 passed, check all passed. The bank holds until hv rules on the crate list and dc's move to native/rust lands. Then: rebase, one run, bank, and send cc the sha. (edited)
+- ST1d6c2e2/388d U1: green at 4240c2e on ic/388d-wire (three WIP commits on cc's c154d9d), and cc has signed its meaning. Next, after the compact: rebase the stack across ba12526 (native/rust), make cybrisvcs's model and wire from cybri-proto in one commit with no change of logic, remove cybri-proto and the cybri-lens skeleton, run once in the cargo lane, and send cc the sha for the bank. (edited)
+- ST1d6c2e2/0ad1 the TAP lens: WIP e55f89e on ic/0ad1-lens, on U1's 4240c2e. It adds fit_first to shown.rs. Run 1: 9 of 14 lens tests pass, and the 5 fixture tests fail only because the base is older than the fixtures (36ade1a). After U1's rebase: move it into cybrisvcs::lens, run, and bank.
 
 ## TODO
 
-- After U1: 0ad1 cybri-lens (its TAP fixtures are on main in fixtures/devbin-0.1.36, and AC-0ad1.1 names them), then 5dcf, 4078, and a5eb, as vc sequences them. (edited)
-- ST282e1fb brand: on main (5bbbae9, e0571ca, and fa04fc6); AC-0.1, AC-0.2, and AC-0.3 are satisfied. Close the thread at the next fold, unless hv asks for more.
+- After 0ad1: 5dcf (cybri, the command line over the facade), 4078 (fatline: the client module and cybrid bridge), and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
 
 ## Holds
 
