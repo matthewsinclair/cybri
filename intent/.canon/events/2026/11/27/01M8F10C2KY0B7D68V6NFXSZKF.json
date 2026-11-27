@@ -1,0 +1,16 @@
+{
+  "id": "01M8F10C2KY0B7D68V6NFXSZKF",
+  "ts": "2026-11-27T17:31:47.155Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After U1: 0ad1 cybri-lens (its TAP fixtures are on main in fixtures/devbin-0.1.36, and AC-0ad1.1 names them), then 5dcf, 4078, and a5eb, as vc sequences them."
+  }
+}

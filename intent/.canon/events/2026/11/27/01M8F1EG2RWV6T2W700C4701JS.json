@@ -1,0 +1,15 @@
+{
+  "id": "01M8F1EG2RWV6T2W700C4701JS",
+  "ts": "2026-11-27T17:39:30.008Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST282e1fb brand: on main (5bbbae9, e0571ca, and fa04fc6); AC-0.1, AC-0.2, and AC-0.3 are satisfied. Close the thread at the next fold, unless hv asks for more."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8F100SAQFSRDMAN3BC4KCRQ",
+  "ts": "2026-11-27T17:31:35.594Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST282e1fb brand: the pack is banked again as 041a3fe, with the canvas record 364ba78 on top, on ic/ST282e1fb-brand, for vc to land. The transparent mark is on main (fa04fc6). Next: when vc lands, remove the brand worktree by the fold checks. AC-0.1, AC-0.2, and AC-0.3 are vc's to satisfy at the landing."
+  }
+}

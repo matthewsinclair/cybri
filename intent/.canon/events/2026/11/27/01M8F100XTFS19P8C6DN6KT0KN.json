@@ -1,0 +1,16 @@
+{
+  "id": "01M8F100XTFS19P8C6DN6KT0KN",
+  "ts": "2026-11-27T17:31:35.738Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "ST1d6c2e2/388d U1: green at 4240c2e on ic/388d-wire (three WIP commits on cc's c154d9d: ic's half with the critic fixes, cc's agreed shapes, and the run's fixes). Desk cargo slot 01M8F1PJ6G63WQKKAK39TC3WYT: test rust 112 passed, check all passed. The bank holds until hv rules on the crate list and dc's move to native/rust lands. Then: rebase, one run, bank, and send cc the sha."
+  }
+}

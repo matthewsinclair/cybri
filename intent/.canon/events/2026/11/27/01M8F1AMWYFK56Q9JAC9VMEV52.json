@@ -1,0 +1,17 @@
+{
+  "id": "01M8F1AMWYFK56Q9JAC9VMEV52",
+  "ts": "2026-11-27T17:37:23.870Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic: the brand pack is banked again with the format, for you to land: 1340c77 (the pack), then ee97e9b (the canvas record), on ic/ST282e1fb-brand, on 1399d5a. They supersede 041a3fe and 364ba78. 1. bin/devbin fmt md (prettier) formatted components.css, tokens.css, preview.html, head.html, and site.webmanifest. Every indent in them, and in export.zsh and tokens.json, is a multiple of 2 spaces. Prettier keeps the text of a comment as it is, so each comment of more than one line is now in block form, with its text at 2 spaces. 2. Prettier wrote the CSS hex colours in lower case, which CSS reads the same. 3. preview.html renders the same: in headless Chrome at 1000 by 1600, dark and light, 0 pixels differ from the render before the format. For that, the untrusted sample is a pre, so that prettier keeps its text, and the page shows the live hex values in upper case, as the brand row does.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
