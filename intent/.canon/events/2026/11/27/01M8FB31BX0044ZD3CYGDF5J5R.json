@@ -1,0 +1,14 @@
+{
+  "id": "01M8FB31BX0044ZD3CYGDF5J5R",
+  "ts": "2026-11-27T20:28:00.254Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-7d44a91a.1"
+  },
+  "payload": {
+    "text": "The facade answers each call of the protocol over the host: facts, submit, wait, status, result, logs, and cancel. Each refusal that a call gets has its kind. Each answer of status, result, and logs fits its budget, and says what it left out. A cancel ends the job at each point where it can stand, and a wait then gives the job's end."
+  }
+}

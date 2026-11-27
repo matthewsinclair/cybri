@@ -36,9 +36,9 @@ cc builds this unit on branch `cc/7d44`, in its own worktree in cc's scratch dir
 
 ### Points to agree before the build
 
-- With ic: how a result fits a small budget. The frame of a result, with its inputs and times, is larger than `Budget::MIN`.
-- A cancel that comes while the host makes the job's workspace, or while it starts the job's cymgr.
-- The form of the policy file.
+- With ic: how a result fits a small budget. The frame of a result, with its inputs and times, is larger than `Budget::MIN`. cc tells vc what cc and ic agree.
+- A cancel ends the job at each point where it can stand, as AC-7d44a91a.1 says: queued, its workspace being made, its cymgr being started, and its cymgr running. cc sets what the host does at each point.
+- The policy file: its meaning is cc's, and its shape is ic's. It holds only what step 1 of the spike needs. Its defaults keep hv's decision 4, verbs only. A right beyond hv's decisions 4 and 16 goes to vc first.
 
 ### Not in this unit
 

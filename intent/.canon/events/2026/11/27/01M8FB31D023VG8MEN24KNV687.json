@@ -1,0 +1,14 @@
+{
+  "id": "01M8FB31D023VG8MEN24KNV687",
+  "ts": "2026-11-27T20:28:00.289Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-7d44a91a.2"
+  },
+  "payload": {
+    "text": "A client over the socket of a cybrid that the binary started in its daemon mode reaches each call of the protocol. The socket has the mode SOCKET_MODE, and its directory has the mode SOCKET_DIR_MODE. When the binary stops and starts again on the same state directory, a client finds each job and its end."
+  }
+}

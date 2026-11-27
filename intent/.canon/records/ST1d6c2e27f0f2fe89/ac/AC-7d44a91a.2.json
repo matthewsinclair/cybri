@@ -1,6 +1,6 @@
 {
   "id": "AC-7d44a91a.2",
-  "text": "A client over the socket of a cybrid that the binary started in its daemon mode reaches each call of the protocol. The socket has the mode SOCKET_MODE, and its directory has the mode SOCKET_DIR_MODE.",
+  "text": "A client over the socket of a cybrid that the binary started in its daemon mode reaches each call of the protocol. The socket has the mode SOCKET_MODE, and its directory has the mode SOCKET_DIR_MODE. When the binary stops and starts again on the same state directory, a client finds each job and its end.",
   "kind": "test",
   "state": {
     "is": "computed"
