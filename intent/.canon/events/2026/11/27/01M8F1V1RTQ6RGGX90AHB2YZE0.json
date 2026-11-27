@@ -1,0 +1,17 @@
+{
+  "id": "01M8F1V1RTQ6RGGX90AHB2YZE0",
+  "ts": "2026-11-27T17:46:21.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: review done. I sign what cybri-proto means at 4240c2e, the whole diff from c154d9d. In my files, the renames (took_ms, bound_s), the one time form and the decimal rule are as we agreed, and a test pins each. The time code is right: Euclidean division before 1970, Hinnant's algorithms, one form, and :60 refused. A time out of range is never written. TestCounts and LensName mean what the verdict reads. U3 needs no change for your renames, and it builds Timestamp { unix_ms } as before. I satisfy AC-388d7a66.1 at the bank, with your signature for the shape and transport, so that its evidence names the banked sha. The bank holds for hv's ruling on the crate list and for dc's move.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

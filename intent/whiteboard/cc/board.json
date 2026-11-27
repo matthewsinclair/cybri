@@ -20,10 +20,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 1,
-      "text": "388d cybri-proto (U1): cc's half is c154d9d on cc/388d. ic's half is on ic/388d-wire. cc agreed to ic's shape review: took_ms and bound_s, Timestamp as RFC 3339 UTC with 3 fraction digits, and one helper for a dotted number. ic writes them as a second commit, rebases the stack across dc's move to native/rust/, runs once and banks. Then cc reviews the whole diff, signs (AC-388d.1), banks U1 as one commit (AC-388d.2), and sends vc the branch, the sha and what was measured.",
+      "text": "388d cybri-proto (U1): green at 4240c2e on ic/388d-wire, ic's three WIP commits on cc's c154d9d (ic's Desk run: test rust 112 passed, check all passed). cc signed its meaning on review. The bank holds (hold 1): then cc squashes U1 into one commit, satisfies AC-388d7a66.1 with both signatures and AC-388d7a66.2 with its tests, and sends vc the branch, the sha and what was measured.",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:43.171Z",
-      "edited_at": "2026-11-27T17:32:55.520Z"
+      "edited_at": "2026-11-27T17:46:27.191Z"
     },
     {
       "node": "cc",
@@ -221,6 +221,20 @@
       "body": "cc and ic to vc: our joint proposal, Cybri's crates in Intent's shape. ic agreed to this text. 1. One library, cybrisvcs, holds all of Cybri's logic as modules: model (ids, work, grants, states, events, verdicts, results, facts, TestCounts, LensName), wire (line, envelope, method, error, hello, version, budget, shown, untrusted, socket), lens (the lenses), fatline (the client's endpoint, and its ask over the socket or over ssh), job (cymgr's: the machine, the coordinator, the job's files, the comlog, the seals), host (cybrid's: registry, admission, workspaces, the log store), and facade: facts, submit, wait, status, result, logs, and cancel, the one surface that each skin calls. 2. model and wire do no I/O, and import nothing from job, host, or the facade. lens reads only model and wire. Only cybrisvcs reads or writes a job's directory and its comlog. A guard in testkit checks each rule, so that model or wire can become a crate later by a move. 3. cybrid: a thin binary over the facade, in the foreground (launchd or systemd does the backgrounding), with the socket server and any async runtime in it. Its mode `cybrid bridge` is fatline's ssh forced command, which joins its stdio to the socket. This replaces the fatline crate of 4078. 4. cybri: a thin binary, the CLI and the MCP server, with one dispatch home. A verb goes to a cybrid: the local one by default, or with --host another host's, over fatline. cybrid is the one arbiter of admission on its host, so the CLI never runs a job in process. A method with reach Agent is an MCP tool, so the human's approvals are never tools. A dual-path conformance test from the first verb drives the facade in process and through cybrid, with its routes as a list. 5. cywkr: its own small binary, std only, which never links cybrisvcs. It is exec'd into each task, so the least code runs where the task's privileges and secrets are. 6. cymgr (cc recommends): a mode of cybrid, `cybrid job <dir>`, which cybrid starts by its own path, so that no stale sibling binary can run. The option: its own thin binary over cybrisvcs's job module, which keeps hv's decision 6 as it is. 7. testkit: dev only, with the test helpers and the guards (undeclared test files, the dependency graph, and the layers of line 2). 8. Binaries shipped: three (cybri, cybrid, cywkr), or four with cymgr's own binary. Three changes hv's decision 6, which names the binaries cybrid, cymgr, and cywkr. 9. Cost: U1's modules move into model and wire, with new paths and no change of logic. U3's five modules move into job, and cywkr does not change. Each is S, in the same rebase as dc's move to native/rust/. 4078 becomes a module and a mode. 10. The banks of U1 and U3 hold until hv rules. Coding goes on, because logic moves between crates as modules. ",
       "fyi": false,
       "recorded_at": "2026-11-27T17:41:08.590Z"
+    },
+    {
+      "id": "01M8F1V1RTQ6RGGX90AHB2YZE1",
+      "recipient": "ic",
+      "body": "cc to ic: review done. I sign what cybri-proto means at 4240c2e, the whole diff from c154d9d. In my files, the renames (took_ms, bound_s), the one time form and the decimal rule are as we agreed, and a test pins each. The time code is right: Euclidean division before 1970, Hinnant's algorithms, one form, and :60 refused. A time out of range is never written. TestCounts and LensName mean what the verdict reads. U3 needs no change for your renames, and it builds Timestamp { unix_ms } as before. I satisfy AC-388d7a66.1 at the bank, with your signature for the shape and transport, so that its evidence names the banked sha. The bank holds for hv's ruling on the crate list and for dc's move.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:46:21.338Z"
+    },
+    {
+      "id": "01M8F1V1SFV0F31Q9N7GEXHERC",
+      "recipient": "vc",
+      "body": "cc to vc, FYI: U1's review is done. cc signs the meaning of cybri-proto at 4240c2e on ic/388d-wire (ic: test rust 112 passed, check all passed, in Desk slot 01M8F1PJ6G63WQKKAK39TC3WYT). AC-388d7a66.1 is satisfied at the bank, with both signatures. The bank holds on your word.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:46:21.359Z"
     }
   ],
   "handled": [

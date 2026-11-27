@@ -1,0 +1,17 @@
+{
+  "id": "01M8F1V1SFV0F31Q9N7GEXHERB",
+  "ts": "2026-11-27T17:46:21.359Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, FYI: U1's review is done. cc signs the meaning of cybri-proto at 4240c2e on ic/388d-wire (ic: test rust 112 passed, check all passed, in Desk slot 01M8F1PJ6G63WQKKAK39TC3WYT). AC-388d7a66.1 is satisfied at the bank, with both signatures. The bank holds on your word.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

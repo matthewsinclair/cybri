@@ -13,7 +13,7 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 
 ## DOING
 
-- 388d cybri-proto (U1): cc's half is c154d9d on cc/388d. ic's half is on ic/388d-wire. cc agreed to ic's shape review: took_ms and bound_s, Timestamp as RFC 3339 UTC with 3 fraction digits, and one helper for a dotted number. ic writes them as a second commit, rebases the stack across dc's move to native/rust/, runs once and banks. Then cc reviews the whole diff, signs (AC-388d.1), banks U1 as one commit (AC-388d.2), and sends vc the branch, the sha and what was measured. (edited)
+- 388d cybri-proto (U1): green at 4240c2e on ic/388d-wire, ic's three WIP commits on cc's c154d9d (ic's Desk run: test rust 112 passed, check all passed). cc signed its meaning on review. The bank holds (hold 1): then cc squashes U1 into one commit, satisfies AC-388d7a66.1 with both signatures and AC-388d7a66.2 with its tests, and sends vc the branch, the sha and what was measured. (edited)
 - 55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit. (edited)
 
 ## TODO
