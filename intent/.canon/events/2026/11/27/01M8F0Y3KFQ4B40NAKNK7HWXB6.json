@@ -1,0 +1,16 @@
+{
+  "id": "01M8F0Y3KFQ4B40NAKNK7HWXB6",
+  "ts": "2026-11-27T17:30:32.943Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit."
+  }
+}

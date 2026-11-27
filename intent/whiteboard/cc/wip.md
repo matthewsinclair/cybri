@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 16:49Z
+heartbeat_at: 2026-11-27 17:30Z
 status: active
-focus: "Resume: U3 (55cd) in worktree cc-55cd at f6bc99d: wire the machine into cymgr, then job.rs, run.rs, main.rs and cywkr, as WP 55cd's body plans; book the first build in the cargo lane. U1 (388d) at c154d9d waits for ic's half on top of it, then both sign and cc banks it."
+focus: "U3 (55cd) is green at WIP cffe0e1 in cc's scratch worktree. It waits for dc's move to native/rust/ and for U1 (388d), where ic's bank and shape review come next. Then cc rebases U3 and banks it."
 claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
@@ -14,11 +14,11 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ## DOING
 
 - 388d cybri-proto (U1): cc's half is committed on cc/388d at c154d9d (43 tests; check all green). ic's half comes next, as a commit on top of it. Then cc banks U1 with its tests (AC-388d.2) and sends vc the branch, the sha and what it measured. (edited)
-- 55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d. First the job machine from the draft, then the coordinator and cywkr. (edited)
+- 55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit. (edited)
 
 ## TODO
 
-- d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. (edited)
+- d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own (cc's choice for step 2, given to dc). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.

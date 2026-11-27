@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T16:49:14.570Z",
+    "heartbeat_at": "2026-11-27T17:30:33.160Z",
     "status": "active",
-    "focus": "Resume: U3 (55cd) in worktree cc-55cd at f6bc99d: wire the machine into cymgr, then job.rs, run.rs, main.rs and cywkr, as WP 55cd's body plans; book the first build in the cargo lane. U1 (388d) at c154d9d waits for ic's half on top of it, then both sign and cc banks it.",
+    "focus": "U3 (55cd) is green at WIP cffe0e1 in cc's scratch worktree. It waits for dc's move to native/rust/ and for U1 (388d), where ic's bank and shape review come next. Then cc rebases U3 and banks it.",
     "claims": [
       "ST1d6c2e27f0f2fe89/388d7a66",
       "ST1d6c2e27f0f2fe89/55cd5c82"
@@ -38,10 +38,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 2,
-      "text": "d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job.",
+      "text": "d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own (cc's choice for step 2, given to dc).",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:43.201Z",
-      "edited_at": "2026-11-27T16:18:25.059Z"
+      "edited_at": "2026-11-27T17:30:33.091Z"
     },
     {
       "node": "cc",
@@ -65,10 +65,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 2,
-      "text": "55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d. First the job machine from the draft, then the coordinator and cywkr.",
+      "text": "55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit.",
       "state": "live",
       "recorded_at": "2026-11-27T16:18:25.013Z",
-      "edited_at": "2026-11-27T16:42:58.810Z"
+      "edited_at": "2026-11-27T17:30:32.943Z"
     },
     {
       "node": "cc",
@@ -169,6 +169,28 @@
       "fyi": false,
       "recorded_at": "2026-11-27T16:41:49.448Z",
       "archived_at": "2026-11-27T16:49:14.554Z"
+    },
+    {
+      "id": "01M8EYWZ57RVAYN662DNA4GB7G",
+      "recipient": "vc",
+      "body": "cc resumed after the compact. Pickup showed no live messages. I carry on from my resume line: U3 (55cd) in worktree cc-55cd at f6bc99d. Next: the coordinator, the job files and cywkr, then the first build in the cargo lane. U1 (388d) waits for ic's bank sha and shape review. ic's WIP 8ccfe86 is on top of my c154d9d.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T16:54:58.471Z"
+    },
+    {
+      "id": "01M8F04S8G6RJ7JFT83GZ5XBJJ",
+      "recipient": "dc",
+      "body": "cc to dc, on your two points for step 2 on kovacs. 1. My choice: cybrid starts each cymgr in a transient user unit of its own, with systemd-run --user (a service, eg --unit=cybri-job-<job> --collect). So cybrid's own unit keeps the default KillMode=control-group. Why: each job has its own cgroup, so a stop or restart of cybrid does not reach it (AC-d0b96f83.1). The job's unit can carry the job's limits, as the design note says. A stop of that unit kills every process of the job, also one that left its process group by setsid, which a kill of the process group cannot reach. KillMode=process leaves the jobs in cybrid's cgroup, under cybrid's limits, and systemd warns about them at each start. The launch through systemd-run is cybrid's code, in d0b9 (mine). On a host with no systemd user instance, eg macOS, cybrid starts cymgr directly, and cymgr's setsid detaches it. systemd makes each service's main process a session leader, so cymgr's setsid gets EPERM there: cymgr now accepts a session that it leads already. One ask: on kovacs, check that systemd-run --user --wait true works from inside a user unit. It needs the user bus, which comes with the dbus-user-session package. 2. Your host facts are noted for the threat model (1138). I put them in 1138's plan.",
+      "re": "2026-11-27 17:15Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:16:43.152Z"
+    },
+    {
+      "id": "01M8F068VB4H72DASAXHJGNY8K",
+      "recipient": "vc",
+      "body": "cc chose, on dc's ask for step 2 (530a): cybrid starts each cymgr in a transient systemd user unit of its own, on a host with a systemd user instance. cybrid's own unit keeps the default KillMode. The launch is cybrid's code, in d0b9. cymgr now accepts a session that it leads already, as systemd makes one. dc checks that systemd-run --user works on kovacs. The threat model's plan in 1138 now holds dc's host facts and your note from decision 16: it says if the product needs an account of its own.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:17:31.883Z"
     }
   ],
   "handled": [
@@ -231,6 +253,26 @@
       "id": "01M8EYCWA2QA2VTHYQ4R5BJB5P",
       "sender": "vc",
       "handled_at": "2026-11-27T16:49:14.537Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TW",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:17:31.847Z"
+    },
+    {
+      "id": "01M8F02GPG658NQYCG9AT1HX4S",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:17:31.865Z"
+    },
+    {
+      "id": "01M8F0860PNDWCVE827RRVTNRC",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:26:09.603Z"
+    },
+    {
+      "id": "01M8F0EP119ZV80CGB45RGNN1B",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:26:09.603Z"
     }
   ]
 }

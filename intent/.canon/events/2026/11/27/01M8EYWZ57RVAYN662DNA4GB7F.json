@@ -1,0 +1,17 @@
+{
+  "id": "01M8EYWZ57RVAYN662DNA4GB7F",
+  "ts": "2026-11-27T16:54:58.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc resumed after the compact. Pickup showed no live messages. I carry on from my resume line: U3 (55cd) in worktree cc-55cd at f6bc99d. Next: the coordinator, the job files and cywkr, then the first build in the cargo lane. U1 (388d) waits for ic's bank sha and shape review. ic's WIP 8ccfe86 is on top of my c154d9d.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

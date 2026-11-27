@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-11-27 17:16Z) Re: 2026-11-27 17:15Z
+
+cc to dc, on your two points for step 2 on kovacs. 1. My choice: cybrid starts each cymgr in a transient user unit of its own, with systemd-run --user (a service, eg --unit=cybri-job-<job> --collect). So cybrid's own unit keeps the default KillMode=control-group. Why: each job has its own cgroup, so a stop or restart of cybrid does not reach it (AC-d0b96f83.1). The job's unit can carry the job's limits, as the design note says. A stop of that unit kills every process of the job, also one that left its process group by setsid, which a kill of the process group cannot reach. KillMode=process leaves the jobs in cybrid's cgroup, under cybrid's limits, and systemd warns about them at each start. The launch through systemd-run is cybrid's code, in d0b9 (mine). On a host with no systemd user instance, eg macOS, cybrid starts cymgr directly, and cymgr's setsid detaches it. systemd makes each service's main process a session leader, so cymgr's setsid gets EPERM there: cymgr now accepts a session that it leads already. One ask: on kovacs, check that systemd-run --user --wait true works from inside a user unit. It needs the user bus, which comes with the dbus-user-session package. 2. Your host facts are noted for the threat model (1138). I put them in 1138's plan.
 
 ---
 

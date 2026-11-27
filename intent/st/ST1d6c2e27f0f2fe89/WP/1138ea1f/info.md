@@ -11,6 +11,19 @@ status: Not Started
 
 _(not yet written)_
 
+## Plan
+
+cc writes the first draft before the first key goes on a second host. hv reads it before step 5 of the spike (hv's decision 7). It also says if the product needs an account of its own (hv's decision 16).
+
+### Inputs in hand
+
+- A task runs as the same Unix user as cybrid. So a task can reach cybrid's socket and claim any identity.
+- Step 2 on kovacs (hv's decision 16, from dc's read-only probe): Ubuntu on aarch64, kernel 7.0, 4 cores, one account, hv's, with zsh as its login shell. A non-interactive ssh session has the user's local bin, cargo's bin and the Homebrew bins on its PATH. The systemd user instance runs, and linger is on. authorized_keys is a plain file of one line, mode 600, and Molt never writes it.
+- The limit that hv accepted for kovacs: a task runs with hv's rights. So a task can change authorized_keys, cybrid's unit file and its binaries, and it can reach cybrid's socket. The forced command stops only an honest client.
+- devbin's release legs keep bare repos and caches in a work directory on kovacs. The spike keeps out of them.
+- cymgr stops a task by a signal to its process group. A process that leaves the group, eg by setsid, is not stopped by it. On a host with a systemd user instance, each job runs in a transient unit of its own, and a stop of the unit kills every process in its cgroup (cc's choice for step 2, in d0b9).
+- A set-user-ID program in a task's process group cannot get cymgr's signals. On macOS, the same error (EPERM) also means that only zombies are left in the group, so cymgr cannot tell the two cases apart.
+
 ## Acceptance
 
 Acceptance Criteria for this work package are RENDERED into `ST1d6c2e2/acceptance.md`, under the `WP-1138` heading. THAT FILE IS A GENERATED VIEW -- a row authored there is discarded by the next sync. The contract is canon in the thread's model, and the verbs write it: `intent ac new` and `intent at new` mint a row, `intent ac edit` and `intent at edit` reword or re-cite one, and `intent ac satisfy|unsatisfy|descope|rescope|withdraw|reinstate` and `intent at green|red|na` move its state. This cover never restates them.

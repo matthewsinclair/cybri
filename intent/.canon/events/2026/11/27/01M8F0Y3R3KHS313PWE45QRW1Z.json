@@ -1,0 +1,16 @@
+{
+  "id": "01M8F0Y3R3KHS313PWE45QRW1Z",
+  "ts": "2026-11-27T17:30:33.091Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own (cc's choice for step 2, given to dc)."
+  }
+}

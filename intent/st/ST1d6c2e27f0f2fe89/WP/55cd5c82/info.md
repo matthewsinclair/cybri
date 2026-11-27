@@ -13,30 +13,31 @@ _(not yet written)_
 
 ## Plan
 
-cc builds this unit on branch `cc/55cd`, based on `cc/388d`, in its own worktree beside the main checkout.
+cc builds this unit on branch `cc/55cd`, based on `cc/388d`, in its own worktree in cc's scratch directory (hv's decision 18).
 
-### Done
+### Done, at WIP cffe0e1
 
-- The job machine, `crates/cymgr/src/machine.rs`, moved in from cc's draft at f6bc99d. In the draft it passed 19 tests and clippy, and three planted defects each turned a test red. The crate does not use it yet.
+- `machine.rs`, the job machine: the pure rules of a job's run. When a task's process is gone, the seals of its two logs go in the comlog before its end. A task whose exit status or logs the host could not keep ends as a host fault, with no counts.
+- `job.rs`: `JobSpec` (`job.json`, which cybrid writes) and its checks, the argv of a task, `JobDir` and `TaskDir`, `CancelAsk`, and the `Lens` trait with `NoLens` until cybri-lens lands.
+- `comlog.rs`: `Entry` (seq from 1, time, kind) and `Comlog`. A comlog opened again goes on from its last entry, so cybrid can write the first entries. Each entry is synced before the next act.
+- `seal.rs`: the seal of a log (bytes, lines, SHA-256). Where the chunks split the log does not change it.
+- `run.rs`, the coordinator. A task is the launcher with an empty environment, the task's pairs and TMPDIR, the verb surface, the verb's words and the task's arguments. It runs in a process group of its own, in the workspace, with stdin from `/dev/null`. At an exit: `waitid` with WNOWAIT finds it, the status goes on disk, SIGKILL goes to the rest of the group, the process is reaped, the logs are sealed, and the lens reads stdout. A cancel file gives a cancel. An error stops the job and kills each group that still runs.
+- `main.rs`: `cymgr <job-dir>`, in a session of its own. A session that cymgr leads already, as systemd gives one, is accepted.
+- cywkr: `cywkr K=V... program args`, with the contract and the exit codes of `env -i`: a pure parser, the binary, and one declared test target, `tests/suite.rs`, with a guard for files that it does not declare (IN-RS-TEST-003).
+- Green at cffe0e1: tests cybri-proto 43, cymgr 45, cywkr 5 and 4; `check all` green. No test process is left after a run.
+- 13 planted-defect runs, each red as planned: the task's own process group, the cleared environment (cymgr's and cywkr's), the kill of the group at an exit, the status file, WNOWAIT, the stop of each task on an error, the cancel, the seals before the end, the TMPDIR check, a seal's last line, the order of the comlog, and the guard for undeclared test files.
 
-### Next, in order
+### Next
 
-1. Wire the machine in. cymgr depends on cybri-proto, serde, serde_json, thiserror, rustix (feature `process`) and sha2. `Rules` and `ExitStatus` get serde derives.
-2. `job.rs`. `JobSpec` is `job.json`, which cybrid writes: the work, the rules, the workspace, the launcher, the verb surface and the task's environment. `JobDir` gives the paths: `comlog.jsonl`, `cancel`, and `tasks/<path>/` with `stdout`, `stderr`, `status`, `pid` and `tmp`. `Entry` is one line of the comlog: seq, time and kind. A `Lens` trait has `NoLens` until cybri-lens lands.
-3. `run.rs`, the coordinator. It feeds the machine and does the actions, in order.
-   - A task is a `Command` with `env_clear`, the workspace as its directory, stdin from `/dev/null`, stdout and stderr to files, and `process_group(0)`.
-   - Its argv is the launcher, the `K=V` pairs, the surface's program and arguments, the verb's words, then the task's arguments.
-   - At a reap: first the status file, then SIGKILL to the rest of the process group, then a seal of each log (SHA-256, bytes, lines) as a `LogSealed` entry, then the lens, then `Exited`.
-   - `Term` and `Kill` go to the process group through rustix. A `cancel` file in the job's directory gives `Input::Cancel`.
-   - Each comlog entry is flushed and synced before the next act.
-4. `main.rs`: `setsid`, read `job.json`, run, and exit 0 when the job ran to its end.
-5. cywkr: `cywkr K=V... program args`, with the contract of `env -i`. It clears the environment, sets the pairs and execs. It has a pure parser with unit tests, and one declared test target that runs the binary.
-6. The tests in `run.rs` use `/usr/bin/env -i` as the launcher and `/usr/bin/env` as the surface, with real programs:
-   - `echo`: no shell reads the arguments.
-   - `sleep`: the task's own process group, the bound and a cancel.
-   - `false`: the status file and the order of the comlog's entries.
-   - A launcher that does not exist: a host fault.
-7. Book the first build in the cargo lane, for the new dependencies. Then book one light stretch until the unit is banked.
+1. When dc's move of the workspace to `native/rust/` lands, rebase `cc/388d` and `cc/55cd` across it, as dc's END says.
+2. When U1 (388d) is on main: rebase onto main, take in ic's types (`LensName::Tap`, the modules of `TestCounts` and `Untrusted`, and what the shape review changes), and run again.
+3. Bank one commit, and send vc the branch, the sha and what cc measured.
+
+### Decisions, for design.md
+
+- The comlog is the record. cymgr keeps no result file: cybrid folds the comlog's task ends again, and a test shows that this fold gives the run's verdict.
+- On macOS, a kill to a process group whose processes are all zombies gives EPERM. cymgr reads EPERM and ESRCH as "nothing left to signal".
+- On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own, so a restart of cybrid does not reach the job, and a stop of the unit kills every process of the job (d0b9).
 
 ## Acceptance
 

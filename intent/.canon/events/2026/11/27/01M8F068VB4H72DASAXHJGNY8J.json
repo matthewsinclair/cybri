@@ -1,0 +1,17 @@
+{
+  "id": "01M8F068VB4H72DASAXHJGNY8J",
+  "ts": "2026-11-27T17:17:31.884Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc chose, on dc's ask for step 2 (530a): cybrid starts each cymgr in a transient systemd user unit of its own, on a host with a systemd user instance. cybrid's own unit keeps the default KillMode. The launch is cybrid's code, in d0b9. cymgr now accepts a session that it leads already, as systemd makes one. dc checks that systemd-run --user works on kovacs. The threat model's plan in 1138 now holds dc's host facts and your note from decision 16: it says if the product needs an account of its own.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
