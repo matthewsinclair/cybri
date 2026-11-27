@@ -10,3 +10,7 @@ intent/st/*/WP/*/info.md
 intent/issues/*.md
 intent/whiteboard/*/wip.md
 intent/whiteboard/*/inbox.*.md
+
+# devbin's vendored runtime belongs to devbin. Its manifest holds a checksum of
+# each file, so a formatter that rewrote one would read as an edit there.
+bin/.devbin/lib/

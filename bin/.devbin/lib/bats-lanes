@@ -1,0 +1,815 @@
+#!/usr/bin/env bash
+#
+# lib/bats-lanes <test directory> -- a bats suite, run in two lanes (issue 0190).
+#
+# EXECUTED, NEVER SOURCED: it prints, and exits with the run's one verdict.
+# `test shell` runs it over the project's tests/ when it is handed nothing for
+# bats, which is what `test all` hands it (lib/cmd/test), and through run_gate,
+# so the run is sealed like any gate. A project whose suite has a runner of its
+# own calls it in place of bats, the same way, from any command devbin runs,
+# since the dispatcher exports DEVBIN_LIB to every one (issue 0339):
+#
+#   "$DEVBIN_LIB/bats-lanes" <test directory>
+#
+# IT READS THE DIRECTORY WHERE IT IS CALLED, and never changes to the project
+# root: a runner may drop PROJECT_ROOT before it starts its suite. So a caller
+# hands it a directory it can read from where it stands, and devbin's own
+# callers hand it an absolute one. Every variable the caller exports reaches
+# bats in both lanes, which is how a runner gives its suite what it needs, such
+# as a BATS_LIB_PATH.
+#
+# A SUITE RUN ONE TEST AT A TIME leaves every core but one idle. Where each test
+# runs in its own temp directory, writes nothing into the checkout and depends
+# on no other, bats can run them side by side, through GNU parallel.
+#
+# THE PARALLEL LANE runs every test NOT tagged `serial`, N at a time:
+# `bats --jobs N --filter-tags '!serial'`. THE SERIAL LANE runs the tests that
+# ARE tagged serial afterwards, one at a time, with nothing else of this run
+# beside them: a test that cannot share a host, or whose wall-clock margins
+# contention can eat, goes there, and its tag line gives the reason. A test is
+# tagged on the line before it, and every test of a file by a file tag:
+#
+#   # bats test_tags=serial
+#   # bats file_tags=serial
+#
+# ONE VERDICT. The exit is non-zero when either lane fails, and when the two
+# lanes did not run every test exactly once between them. The second is counted
+# here, not assumed: what ran is counted with the counter the seal uses, and
+# held against an untagged `bats --count` taken while the parallel lane runs. So
+# a lane that lost a test fails the run whatever lost it -- a tag bats read
+# differently, a filter mistyped here, a file the serial lane was not given.
+#
+# ONE LANE, AS BEFORE 0190, when GNU parallel is not installed or
+# DEVBIN_TEST_JOBS is 1: `bats <dir>` runs everything one test at a time, and the
+# first line of the run says why.
+#
+# A SHARD OF THE SUITE (issue 0357): DEVBIN_TEST_SHARD=<i>/<n> runs the i-th of
+# n shards of the directory's files, dealt out by their times in the weights
+# file beside them, <dir>/.lanes-weights, so n machines run the suite between
+# them. Both lanes, the count and the verdict are the shard's. Two more calls
+# serve it, and run no test:
+#
+#   "$DEVBIN_LIB/bats-lanes" --weights <dir> <system>=<log>...   # rewrite the file
+#   "$DEVBIN_LIB/bats-lanes" --plan <dir> <shards>              # each file's shard
+#
+# N IS PRINTED ON THE FIRST LINE and DEVBIN_TEST_JOBS sets it, else DEVBIN_JOBS,
+# a shared desk's one cap for every tool a run starts (issue 0303): a whole
+# number, or `all` for one test per CPU the machine has. The default is half
+# the CPUs and never fewer than _LANES_JOBS_FLOOR (issue 0340), more tests at
+# once than most machines have CPUs: a lane's tests spend most of their time
+# waiting, for their own processes and for bats, which looks for a free slot
+# once a second. A four-CPU host ran the lane about four times as fast at
+# sixteen to twenty-four at once as at two, and a sixteen-CPU macOS host ran it
+# fastest at twenty-four; past that, more at once only added contention. Half
+# the CPUs counts only on a machine with more than twice the floor's. `all`
+# counts with cpu_probe, refusing rather than guessing when nothing can count
+# (ST0011 WP-04).
+#
+# BATS 1.12 AND 1.14 BOTH RUN THIS, and they differ where it matters: on a
+# selection of no tests, 1.12 prints `1..0` and exits 0 while 1.14 exits 1 and
+# offers --allow-empty-suite, which 1.12 does not know. So an empty serial lane
+# is never run at all.
+#
+# EACH FILE'S WALL TIME IS RECORDED, AND THE LOAD AT EACH END OF THE RUN, so
+# a run's log names the files that cost it its time and what the machine was
+# doing. bats records neither: it runs the parallel lane's files under GNU
+# parallel with --keep-order, which holds each file's results until every
+# earlier file has printed, and keeps no time of its own. So this runner takes
+# the place of the parallel program bats runs, through bats's own
+# BATS_PARALLEL_BINARY_NAME, and hands GNU parallel each file's command behind
+# a recorder that writes the moment the file starts and the moment it ends.
+# The run's results pass through untouched. Every bats this runner supports
+# (1.12 and 1.14) starts each file as `bats-exec-file ... <file> <test list>`
+# after parallel's `--`; a command of any other shape is run as it is, and the
+# run says it has no times. The serial lane is timed whole.
+#
+# A FILE THAT FAILED ONLY BECAUSE BATS LOST A PASSED TEST'S STATUS IS COUNTED
+# GREEN, and the run says so. Its tests all printed ok, and its one failure is
+# bash's `wait: pid N is not a child of this shell` (lanes_lost_status), which
+# reached a red macOS run with every test ok. The recorder holds each file's
+# output to read it, passes it on whole, and lets that file alone exit 0; any
+# other failure, and any `not ok`, keeps its exit.
+#
+set -euo pipefail
+
+# lanes_progress <record> <test list> <progress file> -- the parallel lane's
+# progress as one line, written whole in place of the file's last: its files
+# done of the files bats's test list names, the tests in them of the list's,
+# and how many of its files are running. A file bats starts with no test of
+# this lane in the list is no file of it. Written to a file beside the
+# progress file and moved over it, so a reader never sees half a line.
+lanes_progress() {
+  LC_ALL=C awk -F '\t' '
+    NR == FNR { tests[$1]++; all++; next }
+    $1 == "start" { started[$3] = 1 }
+    $1 == "end" { ended[$3] = 1 }
+    END {
+      for (f in tests) files++
+      for (f in ended) if (f in tests) { done++; passed += tests[f] }
+      for (f in started) if ((f in tests) && !(f in ended)) running++
+      printf "the parallel lane: %d of %d files done (%d of %d tests), %d running\n", done, files, passed, all, running
+    }
+  ' "$2" "$1" >"$3.$$" 2>/dev/null && mv -f "$3.$$" "$3" 2>/dev/null
+  rm -f "$3.$$"
+  return 0
+}
+
+# lanes_lost_status <stdout> <stderr> <test list> <file> -- whether a file that
+# exited non-zero failed only because bats lost a passed test's status: its
+# stderr holds bash's `wait: pid N is not a child of this shell`, its stdout
+# holds no `not ok`, and its `ok` lines are as many as the tests the list gives
+# the file. Returns 1 for anything else, so every other failure stays one.
+#
+# BATS LOSES IT AT RANDOM, AND ON MACOS MOSTLY. Run N at a time within a file,
+# a test that ends before an earlier one is reaped by bash, which keeps its
+# status until bats waits for it in start order. Bash discards that status when
+# a later fork is given the same pid, so the wait then fails and the file exits
+# 1 though every test printed ok. A long suite wraps macOS's pids within a run;
+# Linux's range is wide enough that it rarely does.
+lanes_lost_status() {
+  local want got
+  grep -qE 'wait: pid [0-9]+ is not a child of this shell' "$2" || return 1
+  ! grep -q '^not ok ' "$1" || return 1
+  want="$(LC_ALL=C awk -F '\t' -v f="$4" '$1 == f { n++ } END { print n + 0 }' "$3")" || return 1
+  got="$(grep -c '^ok ' "$1")" || return 1
+  [ "$want" -gt 0 ] && [ "$got" -eq "$want" ]
+}
+
+# THE RECORDER'S TWO ROLES, taken before anything is sourced, since one runs
+# once per file of the run. _LANES_AS_PARALLEL names the parallel program bats
+# was going to run; it and the caller's own BATS_PARALLEL_BINARY_NAME are put
+# back as they were for everything parallel starts, so a bats that a test runs
+# never reaches the recorder.
+if [ -n "${_LANES_AS_PARALLEL:-}" ]; then
+  real="$_LANES_AS_PARALLEL"
+  unset _LANES_AS_PARALLEL
+  if [ -n "${_LANES_CALLER_PARALLEL+x}" ]; then
+    export BATS_PARALLEL_BINARY_NAME="$_LANES_CALLER_PARALLEL"
+  else
+    unset BATS_PARALLEL_BINARY_NAME
+  fi
+  unset _LANES_CALLER_PARALLEL
+  # A call with no -- is not a run (bats asks for --version first), and one
+  # whose command is not bats-exec-file is run as it is, its run untimed.
+  args=() shape="none"
+  while [ $# -gt 0 ]; do
+    if [ "$1" = -- ] && [ "$shape" = none ]; then
+      shape="other"
+      if [ "${2:-}" = bats-exec-file ]; then
+        # parallel reads what follows -- as shell words, unquoted, so the
+        # recorder's path is quoted here.
+        # The recorder runs under the runner's own bash (_LANES_BASH), so its
+        # times are bash 5's EPOCHREALTIME whatever bash the suite runs
+        # under (issue I5a905ad); the file it starts keeps the PATH's.
+        if [ -n "${_LANES_BASH:-}" ]; then
+          args+=(-- "$(printf '%q' "$_LANES_BASH")" "$(printf '%q' "$0")" --lanes-record-file)
+        else
+          args+=(-- "$(printf '%q' "$0")" --lanes-record-file)
+        fi
+        shape="file"
+        shift
+        continue
+      fi
+    fi
+    args+=("$1")
+    shift
+  done
+  [ "$shape" != other ] || [ -z "${_LANES_RECORD:-}" ] || printf 'shape\n' >>"$_LANES_RECORD"
+  exec "$real" "${args[@]}"
+fi
+if [ "${1:-}" = --lanes-record-file ]; then
+  shift
+  rec="${_LANES_RECORD:-}" prog="${_LANES_PROGRESS:-}"
+  unset _LANES_RECORD _LANES_PROGRESS
+  [ $# -ge 2 ] || exec "$@"
+  file="${*: -2:1}"
+  list="${*: -1}"
+  [ -z "$rec" ] || printf 'start\t%s\t%s\t%s\n' "${EPOCHREALTIME//[!0-9]/}" "$file" "$list" >>"$rec"
+  [ -z "$rec" ] || [ -z "$prog" ] || lanes_progress "$rec" "$list" "$prog"
+  # THE FILE'S OUTPUT IS HELD AND THEN PASSED ON WHOLE, its stdout and then its
+  # stderr, as GNU parallel's grouping passes on every job's: so the recorder
+  # can read a failed file's results before it says what the file exited, and
+  # a file whose only failure is a status bats lost (lanes_lost_status) is
+  # recorded as lost and exits 0. With no record, or nowhere to hold it, the
+  # file runs as it is.
+  rc=0 kept=""
+  if [ -n "$rec" ] && kept="$(mktemp -d "${rec%/*}/file.XXXXXX")"; then
+    "$@" >"$kept/out" 2>"$kept/err" || rc=$?
+    cat "$kept/out"
+    cat "$kept/err" >&2
+  else
+    kept=""
+    "$@" || rc=$?
+  fi
+  [ -z "$rec" ] || printf 'end\t%s\t%s\t%s\n' "${EPOCHREALTIME//[!0-9]/}" "$file" "$rc" >>"$rec"
+  if [ "$rc" -ne 0 ] && [ -n "$kept" ] && lanes_lost_status "$kept/out" "$kept/err" "$list" "$file"; then
+    printf 'lost\t%s\t%s\n' "$file" "$rc" >>"$rec"
+    rc=0
+  fi
+  [ -z "$kept" ] || rm -rf "$kept"
+  [ -z "$rec" ] || [ -z "$prog" ] || lanes_progress "$rec" "$list" "$prog"
+  exit "$rc"
+fi
+
+# A RUNNER BELOW DEVBIN'S FLOOR RUNS ITSELF AGAIN UNDER A BASH THAT MEETS IT
+# (issue I5a905ad). A gate that runs a project's suite under an older bash, eg
+# macOS's /bin/bash 3.2, puts that bash first on PATH, so `env bash` starts
+# this runner under it too, and lib/helpers below refuses it. The floor is the
+# runner's own: so the runner reads the floor alone from lib/helpers, whose
+# head parses under any bash (_DEVBIN_FLOOR_ONLY), finds a bash at the floor,
+# and execs itself under it, with the PATH unchanged, and bats and every test
+# still run under the PATH's bash. AT MOST ONCE: a
+# bash the search found that then runs this below the floor is refused by
+# name, never looked for again. With none found, the refusal names the
+# fallback, one lane under plain bats.
+_DEVBIN_FLOOR_ONLY=1
+# shellcheck source=lib/helpers
+. "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
+unset _DEVBIN_FLOOR_ONLY
+if ! bash_meets_floor "${BASH_VERSINFO[0]:-0}"; then
+  if [ -n "${_LANES_REEXEC:-}" ]; then
+    printf "lanes: %s was found to meet devbin's floor, bash >= %s, and runs this runner as bash %s, so it is refused rather than looked for again\n" \
+      "$_LANES_REEXEC" "$_DEVBIN_BASH_FLOOR" "${BASH_VERSION:-unknown}"
+    exit 1
+  fi
+  # shellcheck disable=SC2218 # lib/helpers, sourced above for the floor alone, defines it
+  if ! lanes_bash="$(bash_floor_find)"; then
+    printf 'lanes: this runner needs bash >= %s, and it was started under bash %s (%s); no bash at the floor is at %s\n' \
+      "$_DEVBIN_BASH_FLOOR" "${BASH_VERSION:-unknown}" "${BASH:-unknown}" "$(bash_floor_candidates | tr '\n' ' ' | sed 's/ $//')"
+    printf "lanes: run the suite in one lane instead, with plain bats and the project's own flags, eg: bats %s\n" "$*"
+    exit 1
+  fi
+  export _LANES_REEXEC="$lanes_bash" _LANES_SUITE_BASH="${BASH_VERSION:-unknown}"
+  exec "$lanes_bash" "$0" "$@"
+fi
+lanes_suite_bash="${_LANES_SUITE_BASH:-}"
+unset _LANES_REEXEC _LANES_SUITE_BASH
+
+# shellcheck source=lib/helpers
+. "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
+# shellcheck source=lib/runlog
+. "${DEVBIN_LIB}/runlog"
+
+# The line bats reads as a test's tags (bats-preprocess), naming `serial` as
+# one of them. Matching more than bats would tag costs nothing, since bats
+# itself decides which tests run; matching less is caught by the count.
+_LANES_SERIAL_TAG='^[[:blank:]]*#[[:blank:]]*bats[[:blank:]]+(test|file)_tags=(.*,)?[[:blank:]]*serial[[:blank:]]*(,.*)?$'
+
+# The fewest tests the parallel lane runs at once by default, however few the
+# CPUs (issue 0340). It is written here and nowhere else, and the lanes' arms
+# read it from this line.
+_LANES_JOBS_FLOOR=24
+
+# lanes_jobs <cpus> <setting> -- how many tests the parallel lane runs at once:
+# <setting> when it is given, which must be a whole number of at least 1, else
+# half of <cpus> and never fewer than _LANES_JOBS_FLOOR. Returns 1 for a
+# setting it cannot use. `all` never reaches it: the caller reads it once, as
+# the probe's count.
+lanes_jobs() {
+  local cpus="$1" set="$2" n
+  if [ -n "$set" ]; then
+    [[ "$set" =~ ^[1-9][0-9]*$ ]] || return 1
+    printf '%s\n' "$set"
+    return 0
+  fi
+  n=$((cpus / 2))
+  [ "$n" -ge "$_LANES_JOBS_FLOOR" ] || n="$_LANES_JOBS_FLOOR"
+  printf '%s\n' "$n"
+}
+
+# gnu_parallel_version <program> -- the first line of `<program> --version` when
+# <program> is GNU parallel, as bats --jobs needs; returns 1 otherwise. A
+# moreutils `parallel` is a different program under the same name.
+gnu_parallel_version() {
+  local v
+  v="$("$1" --version 2>/dev/null </dev/null)" || return 1
+  v="${v%%$'\n'*}"
+  case "$v" in
+    "GNU parallel "*) printf '%s\n' "$v" ;;
+    *) return 1 ;;
+  esac
+}
+
+# serial_files <file>... -- those of the files that carry a serial tag, one
+# per line, in the order given: the run gives the directory's files in the
+# order bats runs them, or a shard's (issue 0357). The serial lane is handed
+# these rather than the whole directory because bats preprocesses every file
+# it is given before it runs one, which costs about 9 s for the whole suite.
+# Returns 1 when a file could not be read.
+serial_files() {
+  local f rc
+  for f in "$@"; do
+    rc=0
+    grep -qE "$_LANES_SERIAL_TAG" "$f" || rc=$?
+    case "$rc" in
+      0) printf '%s\n' "$f" ;;
+      1) ;;
+      *) return 1 ;;
+    esac
+  done
+}
+
+# tap_plan <tap> -- the count in the first plan line (`1..N`) of a TAP stream,
+# or nothing when it has none.
+tap_plan() {
+  log_awk '/^1\.\.[0-9]+$/ { sub(/^1\.\./, ""); print; exit }' "$1"
+}
+
+# tap_ran <tap> -- how many tests a TAP stream reports, by the seal's own
+# counter (count_for, lib/runlog), so this cannot disagree with the seal about
+# what ran. A stream with no plan line counts 0.
+tap_ran() {
+  local n
+  n="$(log_awk "$(count_for shell)" "$1")"
+  printf '%s\n' "${n:-0}"
+}
+
+# lane <tap> <command> [args...] -- run one lane, its output to this run's
+# stdout and a copy to <tap> for counting; returns the command's own status.
+lane() {
+  local tap="$1"
+  local -a rcs
+  shift
+  "$@" | tee "$tap"
+  rcs=("${PIPESTATUS[@]}")
+  [ "${rcs[1]}" -eq 0 ] ||
+    warn "lanes: could not keep a copy of this lane's output in $tap, so its tests will not be counted"
+  return "${rcs[0]}"
+}
+
+# lanes_load -- the machine's load average over the last minute, as the
+# kernel reports it (/proc/loadavg on Linux, vm.loadavg on macOS), or
+# `unknown` where neither answers.
+lanes_load() {
+  local l=""
+  if [ -r /proc/loadavg ]; then
+    read -r l _ </proc/loadavg || l=""
+  elif l="$(sysctl -n vm.loadavg 2>/dev/null)"; then
+    l="${l#"{ "}"
+    l="${l%% *}"
+  fi
+  printf '%s\n' "${l:-unknown}"
+}
+
+# lanes_times <record> <dir> -- the recorder's lines as one line per file, the
+# slowest first: its wall time in seconds to a tenth, its path under <dir>
+# (bats names each file by an absolute path, read here as the shell and the
+# filesystem each spell <dir>),
+# and its exit when that was not 0, or that it never ended. A file the recorder
+# found had only lost a passed test's status says so beside its exit. Prints
+# nothing for a record that holds no file.
+lanes_times() {
+  local logical physical
+  logical_dir "$2" logical 2>/dev/null || logical="$2"
+  physical_dir "$2" physical || physical="$2"
+  LC_ALL=C awk -F '\t' -v d1="$2/" -v d2="$logical/" -v d3="$physical/" '
+    $1 == "start" { start[$3] = $2 }
+    $1 == "end" { end[$3] = $2; rc[$3] = $4 }
+    $1 == "lost" { lost[$2] = 1 }
+    END {
+      for (f in start) {
+        name = f
+        if (index(name, d2) == 1) name = substr(name, length(d2) + 1)
+        else if (index(name, d3) == 1) name = substr(name, length(d3) + 1)
+        else if (index(name, d1) == 1) name = substr(name, length(d1) + 1)
+        if (f in end) {
+          note = ""
+          if (f in lost) note = " (exit " rc[f] ", bats lost the status of a test that passed: counted green)"
+          else if (rc[f] != 0) note = " (exit " rc[f] ")"
+          printf "%d\t%.1fs\t%s%s\n", end[f] - start[f], (end[f] - start[f]) / 1000000, name, note
+        } else {
+          printf "%d\tno end\t%s (it never ended)\n", -1, name
+        }
+      }
+    }
+  ' "$1" | LC_ALL=C sort -t "$(printf '\t')" -k1,1nr | LC_ALL=C cut -f 2-
+}
+
+# THE WEIGHTS FILE (issue 0357) sits beside the suite, <dir>/.lanes-weights,
+# and says how long each file took on each kind of machine, so a run can be cut
+# into shards of about equal time. One line per file and system, as
+# `<system>\t<seconds>\t<file>`: the system is `uname -s` where the times were
+# taken (Darwin, Linux), the seconds are the file's wall time in the parallel
+# lane as the times block prints it, and the file is its name in <dir>. Lines
+# starting # are comments. It is written by `bats-lanes --weights`, from the
+# times blocks of runs' logs, and never by hand.
+_LANES_WEIGHTS=.lanes-weights
+
+# lanes_test_counts <file>... -- each file's tests, by its `@test` lines, as
+# `<count>\t<name>`, its name with the directory taken off. bats reads a test
+# from the same line, so the counts are bats's own for any file whose tests are
+# all written as @test lines. Returns 1 when a file cannot be read.
+lanes_test_counts() {
+  local f n rc
+  for f in "$@"; do
+    rc=0
+    n="$(grep -cE '^[[:blank:]]*@test[[:blank:]]' "$f")" || rc=$?
+    [ "$rc" -le 1 ] || return 1
+    printf '%s\t%s\n' "${n:-0}" "${f##*/}"
+  done
+}
+
+# lanes_weight_rows <weights file> <system> -- the file's rows for <system>,
+# as `<seconds>\t<name>`. A missing file has none. Returns 1, printing the
+# first line it cannot read to stderr, for a line that is not a comment and not
+# three fields of a system, a number of seconds and a .bats name.
+lanes_weight_rows() {
+  [ -e "$1" ] || return 0
+  LC_ALL=C awk -F '\t' -v sys="$2" '
+    /^#/ || /^[[:blank:]]*$/ { next }
+    NF != 3 || $1 !~ /^[A-Za-z0-9_-]+$/ || $2 !~ /^[0-9]+(\.[0-9]+)?$/ || $3 !~ /^[^\/]+\.bats$/ {
+      printf "line %d: %s\n", NR, $0 > "/dev/stderr"
+      bad = 1
+      exit 1
+    }
+    $1 == sys { print $2 "\t" $3 }
+  ' "$1"
+}
+
+# lanes_shard_plan <shards> <weights rows> <test counts> -- every file's shard,
+# as `<shard>\t<weight>\t<name>\t<how>`, <how> being `timed` for a file the
+# rows give a time and `counted` for one they do not. Pure: the same three
+# inputs give the same plan on every machine.
+#
+# A file with no time is weighted by its tests, at the seconds per test of the
+# files that have one, so a new file counts for about what it costs; with no
+# time for any file, every file is weighted by its tests alone. The files are
+# then dealt out the heaviest first, ties by name, each to the shard with the
+# least weight so far, the lowest-numbered of equals.
+lanes_shard_plan() {
+  LC_ALL=C awk -F '\t' '
+    NR == FNR { if ($0 != "") secs[$2] = $1; next }
+    { count[$2] = $1; order[++n] = $2 }
+    END {
+      for (i = 1; i <= n; i++) {
+        f = order[i]
+        if (f in secs) { s += secs[f]; c += count[f] }
+      }
+      rate = (s > 0 && c > 0) ? s / c : 1
+      for (i = 1; i <= n; i++) {
+        f = order[i]
+        if (f in secs) printf "%.1f\t%s\ttimed\n", secs[f], f
+        else printf "%.1f\t%s\tcounted\n", count[f] * rate, f
+      }
+    }
+  ' "$2" "$3" | LC_ALL=C sort -t "$(printf '\t')" -k1,1nr -k2,2 |
+    LC_ALL=C awk -F '\t' -v n="$1" '
+      {
+        b = 1
+        for (i = 2; i <= n; i++) if (load[i] < load[b]) b = i
+        load[b] += $1
+        printf "%d\t%s\t%s\t%s\n", b, $1, $2, $3
+      }
+    '
+}
+
+# lanes_dir_plan <dir> <shards> -- lanes_shard_plan over <dir>'s files, by the
+# times in its weights file for this system (`uname -s`), so a shard of the run
+# and `bats-lanes --plan` read one plan. Exits, saying why, when the weights
+# file has a line it cannot read, a file cannot be read for its tests, or <dir>
+# holds no .bats file.
+lanes_dir_plan() {
+  local dir="$1" weights="$1/$_LANES_WEIGHTS" rows counts f
+  local -a files=()
+  for f in "$dir"/*.bats; do
+    if [ -e "$f" ]; then files+=("$f"); fi
+  done
+  [ "${#files[@]}" -gt 0 ] || die "lanes: $dir holds no .bats file to deal into shards"
+  rows="$(lanes_weight_rows "$weights" "$(uname -s)")" ||
+    die "lanes: $weights holds a line that is not <system> <seconds> <file> (above) -- write it again with bats-lanes --weights"
+  counts="$(lanes_test_counts "${files[@]}")" || die "lanes: a file in $dir could not be read for its tests"
+  lanes_shard_plan "$2" <(printf '%s\n' "$rows") <(printf '%s\n' "$counts") ||
+    die "lanes: the files of $dir could not be dealt into $2 shards"
+}
+
+# lanes_plan_basis <dir> -- what lanes_dir_plan weighed <dir>'s files by, in
+# words.
+lanes_plan_basis() {
+  local weights="$1/$_LANES_WEIGHTS" system rows
+  system="$(uname -s)"
+  if [ ! -e "$weights" ]; then
+    printf 'by test count, since there is no %s\n' "$weights"
+  elif rows="$(lanes_weight_rows "$weights" "$system" 2>/dev/null)" && [ -n "$rows" ]; then
+    printf 'by the times for %s in %s\n' "$system" "$weights"
+  else
+    printf 'by test count, since %s has no time for %s\n' "$weights" "$system"
+  fi
+}
+
+# lanes_weights_from_log <log> -- the times block in a run's log as
+# `<seconds>\t<name>`, one line per file that ended; a file that never ended
+# has no time to give. The log is a lanes run's output, as a seal keeps it or
+# as a CI job's log prints it, each line after a timestamp ending in Z. Returns
+# 1, saying why on stderr, unless the log holds exactly one times block whose
+# file lines number what its header says.
+lanes_weights_from_log() {
+  LC_ALL=C awk '
+    {
+      line = $0
+      p = index(line, "Z lanes: ")
+      if (p > 0) line = substr(line, p + 2)
+      else if (substr(line, 1, 7) != "lanes: ") { inblock = 0; next }
+    }
+    line ~ /^lanes: the [0-9]+ file\(s\) of the parallel lane by wall time, the slowest first:$/ {
+      blocks++
+      want = line
+      sub(/^lanes: the /, "", want)
+      sub(/ .*/, "", want)
+      inblock = 1
+      next
+    }
+    inblock && line ~ /^lanes: +[0-9]+\.[0-9]s  / {
+      got++
+      t = line
+      sub(/^lanes: +/, "", t)
+      name = t
+      sub(/s  .*/, "", t)
+      sub(/^[0-9.]+s  /, "", name)
+      sub(/ \(exit .*$/, "", name)
+      rows[name] = t
+      next
+    }
+    inblock && line ~ /^lanes: +no end  / { got++; next }
+    { inblock = 0 }
+    END {
+      if (blocks != 1) { printf "it holds %d times block(s), not one\n", blocks > "/dev/stderr"; exit 1 }
+      if (got != want) { printf "its times block names %d file(s) under a header that counts %d\n", got, want > "/dev/stderr"; exit 1 }
+      for (f in rows) print rows[f] "\t" f
+    }
+  ' "$1"
+}
+
+# lanes_write_weights <dir> <system>=<log>... -- the weights file in <dir>,
+# rewritten from each log's times block for its system: that system's rows
+# are replaced by its logs', which are one run's shards, so a system may be
+# given several logs and each file is timed in one of them; every other
+# system's are kept, and a row whose file is no longer in <dir> is dropped.
+# Nothing is written unless every log reads, and then by replace_file, so a
+# reader never sees half of the file. Prints what it wrote.
+lanes_write_weights() {
+  local dir="$1" pair sys log work dup
+  local -a systems=()
+  shift
+  [ "$#" -gt 0 ] || die "usage: bats-lanes --weights <test directory> <system>=<log>..."
+  [ -d "$dir" ] || die "lanes: --weights: $dir is not a directory"
+  work="$(mktemp -d "${TMPDIR:-/tmp}/devbin-lanes-weights.XXXXXX")" || die "lanes: --weights: cannot make a scratch directory"
+  # shellcheck disable=SC2064 # the path is fixed now, on purpose
+  trap "rm -rf '$work'" EXIT
+  : >"$work/rows"
+  for pair in "$@"; do
+    sys="${pair%%=*}"
+    log="${pair#*=}"
+    [ "$sys" != "$pair" ] && [[ "$sys" =~ ^[A-Za-z0-9_-]+$ ]] && [ -n "$log" ] ||
+      die "lanes: --weights: '$pair' is not <system>=<log>, the system being uname -s where the log's run was, eg Darwin=macos.log"
+    case " ${systems[*]-} " in
+      *" $sys "*) ;;
+      *) systems+=("$sys") ;;
+    esac
+    [ -r "$log" ] || die "lanes: --weights: cannot read $log"
+    lanes_weights_from_log "$log" | LC_ALL=C awk -F '\t' -v s="$sys" '{ print s "\t" $0 }' >>"$work/rows" ||
+      die "lanes: --weights: $log gives no times for $sys (above)"
+  done
+  # A SYSTEM'S LOGS ARE ONE RUN'S SHARDS, so each file has one time among them:
+  # a file timed in two of them is two runs' times, or one shard's log given
+  # twice, and neither is the file's one weight.
+  dup="$(LC_ALL=C awk -F '\t' '{ k = $1 "\t" $3; if (k in seen) { print $1 " " $3; exit } seen[k] = 1 }' "$work/rows")" ||
+    die "lanes: --weights: cannot read the logs' times back"
+  [ -z "$dup" ] ||
+    die "lanes: --weights: ${dup#* } has a time in two of the logs for ${dup%% *}: the logs of one system are one run's shards, each naming a file once"
+  if [ -e "$dir/$_LANES_WEIGHTS" ]; then
+    LC_ALL=C awk -F '\t' -v keep=" ${systems[*]} " '
+      /^#/ || /^[[:blank:]]*$/ { next }
+      index(keep, " " $1 " ") == 0 { print }
+    ' "$dir/$_LANES_WEIGHTS" >>"$work/rows" || die "lanes: --weights: cannot read $dir/$_LANES_WEIGHTS"
+  fi
+  {
+    printf '# bats-lanes weights: <system> <seconds> <file>, one line per file and system.\n'
+    printf '# Written by bats-lanes --weights from runs'"'"' times blocks; never edit it by hand.\n'
+    while IFS=$'\t' read -r sys secs name; do
+      if [ -f "$dir/$name" ]; then printf '%s\t%s\t%s\n' "$sys" "$secs" "$name"; fi
+    done < <(LC_ALL=C sort -t "$(printf '\t')" -k1,1 -k3,3 -u "$work/rows")
+  } >"$work/new"
+  lanes_weight_rows "$work/new" none >/dev/null || die "lanes: --weights: the file it would write does not read back (above)"
+  replace_file "$dir/$_LANES_WEIGHTS" cat "$work/new" || die "lanes: --weights: cannot write $dir/$_LANES_WEIGHTS (above)"
+  printf 'lanes: wrote %s: %s line(s), for %s\n' "$dir/$_LANES_WEIGHTS" "$(grep -c -v '^#' "$dir/$_LANES_WEIGHTS")" "${systems[*]}"
+}
+
+if [ "${1:-}" = --weights ]; then
+  shift
+  lanes_write_weights "$@"
+  exit 0
+fi
+# `bats-lanes --plan <dir> <shards>` prints the plan a sharded run reads,
+# `<shard>\t<weight>\t<file>\t<how>`, so a reader can hold the shards it ran
+# to every file once.
+if [ "${1:-}" = --plan ]; then
+  [ "$#" -eq 3 ] && [[ "$3" =~ ^[1-9][0-9]*$ ]] || die "usage: bats-lanes --plan <test directory> <shards>"
+  lanes_dir_plan "$2" "$3"
+  exit 0
+fi
+
+dir="${1:?usage: bats-lanes <test directory>}"
+# THE GATE'S PROGRESS FILE, when run_gate gave one, is this run's to write and
+# never a run's that a test starts: it is read here and taken out of
+# everything this run starts, then handed to the recorder by a name of its own.
+progress="${DEVBIN_GATE_PROGRESS:-}"
+unset DEVBIN_GATE_PROGRESS
+# THE SHARD SETTING (issue 0357) is this run's too, read here and taken out of
+# everything it starts: a test that runs a lanes runner of its own, over a
+# fixture suite, runs that suite whole, whichever shard of the outer run it is
+# in.
+shard_setting="${DEVBIN_TEST_SHARD:-}"
+unset DEVBIN_TEST_SHARD
+# `all` IS EVERY CPU THE PROBE COUNTS, never cpu_count's guess of 4: a runner
+# whose CPUs cannot be counted is refused, naming the setting, rather than run
+# at a number nobody measured. It is read here once, and is the probe's count
+# from here on; `every` remembers it was asked for.
+#
+# DEVBIN_TEST_JOBS, ELSE DEVBIN_JOBS (issue 0303): a desk that caps every tool
+# a run starts sets DEVBIN_JOBS once, and the suite takes it where its own
+# setting is unset, which still wins. `var` is the one read, named by every
+# line below that names the setting.
+var=DEVBIN_TEST_JOBS
+setting="${DEVBIN_TEST_JOBS:-}"
+if [ -z "$setting" ] && [ -n "${DEVBIN_JOBS:-}" ]; then
+  var=DEVBIN_JOBS
+  setting="$DEVBIN_JOBS"
+fi
+every=no
+if [ "$setting" = all ]; then
+  cpus="$(cpu_probe)" ||
+    die "$var is 'all', and neither nproc nor getconf could count this machine's CPUs, so every CPU is no number -- set a whole number of jobs instead"
+  setting="$cpus"
+  every=yes
+else
+  cpus="$(cpu_count)"
+fi
+jobs="$(lanes_jobs "$cpus" "$setting")" ||
+  die "$var is '$setting', and it must be a whole number of jobs, 1 or more, or all"
+
+# THE SHARD (issue 0357). DEVBIN_TEST_SHARD=<i>/<n> runs only the i-th of n
+# shards of the suite's files, so n machines can run the suite between them:
+# CI runs one shard per job. lanes_dir_plan deals the files out, so the same
+# files make the same shards on every machine of one system, and every file is
+# in exactly one shard. Everything below runs over the shard's files alone:
+# both lanes, the count that holds them to every test exactly once, and the
+# verdict, which names the shard. Unset, the run is the whole directory.
+targets=("$dir")
+where="$dir"
+shard_say=()
+suite=()
+for f in "$dir"/*.bats; do
+  if [ -e "$f" ]; then suite+=("$f"); fi
+done
+if [ -n "$shard_setting" ]; then
+  [[ "$shard_setting" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]] && [ "${BASH_REMATCH[1]}" -le "${BASH_REMATCH[2]}" ] ||
+    die "DEVBIN_TEST_SHARD is '$shard_setting', and it must be <i>/<n>, the i-th of n shards, 1 <= i <= n, eg 2/4"
+  shard="${BASH_REMATCH[1]}" shards="${BASH_REMATCH[2]}"
+  plan="$(lanes_dir_plan "$dir" "$shards")" || exit 1
+  mine="$(LC_ALL=C awk -F '\t' -v i="$shard" '$1 == i { print $3 }' <<<"$plan" | LC_ALL=C sort)"
+  [ -n "$mine" ] ||
+    die "DEVBIN_TEST_SHARD is $shard_setting, and shard $shard holds no file: $dir has ${#suite[@]} file(s), fewer than $shards shards"
+  targets=() suite=()
+  while IFS= read -r f; do
+    targets+=("$dir/$f")
+    suite+=("$dir/$f")
+  done <<<"$mine"
+  where="shard $shard of $shards of $dir"
+  read -r w_mine w_all n_counted n_all <<<"$(LC_ALL=C awk -F '\t' -v i="$shard" '
+    { all += $2; n++; if ($1 == i) { mine += $2; if ($4 == "counted") c++ } }
+    END { printf "%.0f %.0f %d %d\n", mine, all, c, n }' <<<"$plan")"
+  shard_say+=("lanes: shard $shard of $shards: ${#targets[@]} of the suite's $n_all file(s), weighted $w_mine of $w_all $(lanes_plan_basis "$dir"); $n_counted of them weighted by test count")
+  shard_say+=("lanes: shard $shard of $shards runs: $(tr '\n' ' ' <<<"$mine" | sed 's/ $//')")
+fi
+
+# The program bats --jobs will run, by bats's own setting, so what is probed
+# here is what bats runs.
+parallel_program="${BATS_PARALLEL_BINARY_NAME:-parallel}"
+why="" version=""
+if [ "$jobs" -eq 1 ] && [ "$every" = yes ]; then
+  why="$var is all, and this machine has one CPU"
+elif [ "$jobs" -eq 1 ]; then
+  why="$var is 1"
+elif ! command -v "$parallel_program" >/dev/null 2>&1; then
+  why="GNU parallel is not installed: there is no $parallel_program on PATH (brew install parallel, or apt-get install parallel)"
+elif ! version="$(gnu_parallel_version "$parallel_program")"; then
+  why="the $parallel_program on PATH, $(command -v "$parallel_program"), is not GNU parallel"
+fi
+
+if [ -n "$why" ]; then
+  printf 'lanes: one, serial, because %s: every test runs one at a time\n' "$why"
+  [ "${#shard_say[@]}" -eq 0 ] || printf '%s\n' "${shard_say[@]}"
+  exec bats "${targets[@]}"
+fi
+
+[ -z "$lanes_suite_bash" ] || printf 'lanes: the runner under bash %s (%s), found at devbin'"'"'s floor; the suite under the PATH'"'"'s bash, %s\n' "$BASH_VERSION" "$BASH" "$lanes_suite_bash"
+printf 'lanes: two. First %s tests at a time under %s (%s CPUs here; %s sets the number), then the tests tagged serial, one at a time\n' \
+  "$jobs" "$version" "$cpus" "$var"
+[ "${#shard_say[@]}" -eq 0 ] || printf '%s\n' "${shard_say[@]}"
+load_start="$(lanes_load)"
+
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/devbin-lanes.XXXXXX")" || die "lanes: cannot make a scratch directory"
+# shellcheck disable=SC2064 # the path is fixed now, on purpose
+trap "rm -rf '$scratch'" EXIT
+
+# THE DENOMINATOR, untagged, counted beside the parallel lane rather than
+# before it: the count preprocesses the whole suite too, which is seconds.
+bats --count "${targets[@]}" >"$scratch/count" 2>"$scratch/count.err" &
+count_pid=$!
+
+# EACH LANE'S OWN STATUS IS KEPT AND NAMED when it is not 0: a lane can fail
+# with no `not ok` line to show for it, and the last line here is what the
+# seal's log tail shows of such a run.
+rc_one=0 rc_two=0
+# THE PARALLEL LANE RUNS BEHIND THE RECORDER (the header): bats runs this
+# file as its parallel program, which hands GNU parallel each file's command
+# behind the recorder, and the record is read once the lane ends.
+self_dir=""
+physical_dir "$(dirname "${BASH_SOURCE[0]}")" self_dir || die "lanes: cannot read the directory this runner is in, $(dirname "${BASH_SOURCE[0]}")"
+self="$self_dir/$(basename "${BASH_SOURCE[0]}")"
+: >"$scratch/record"
+(
+  [ -z "${BATS_PARALLEL_BINARY_NAME+x}" ] || export _LANES_CALLER_PARALLEL="$BATS_PARALLEL_BINARY_NAME"
+  export _LANES_AS_PARALLEL="$parallel_program" _LANES_RECORD="$scratch/record" BATS_PARALLEL_BINARY_NAME="$self" _LANES_BASH="$BASH"
+  [ -z "$progress" ] || export _LANES_PROGRESS="$progress"
+  lane "$scratch/one" bats --jobs "$jobs" --filter-tags '!serial' "${targets[@]}"
+) || rc_one=$?
+
+total=""
+if wait "$count_pid"; then
+  total="$(<"$scratch/count")"
+fi
+if ! [[ "$total" =~ ^[0-9]+$ ]]; then
+  printf '\nlanes: bats --count %s gave no count, so this run cannot show that every test ran: %s\n' \
+    "$where" "$(<"$scratch/count.err")"
+  exit 1
+fi
+
+planned="$(tap_plan "$scratch/one")"
+if [ -z "$planned" ]; then
+  printf '\nlanes: the parallel lane printed no plan and exited %s, so it never ran, and the serial lane is not run either\n' "$rc_one"
+  exit 1
+fi
+
+: >"$scratch/two"
+serial=$((total - planned))
+if [ "$serial" -le 0 ]; then
+  printf '\nlanes: no test is tagged serial, so there is no serial lane\n'
+else
+  if ! serial_files ${suite[@]+"${suite[@]}"} >"$scratch/serial"; then
+    printf '\nlanes: a file in %s could not be read for its serial tags\n' "$dir"
+    exit 1
+  fi
+  files=()
+  mapfile -t files <"$scratch/serial"
+  if [ "${#files[@]}" -eq 0 ]; then
+    printf '\nlanes: bats counts %s test(s) outside the parallel lane, but no file in %s carries a serial tag\n' "$serial" "$dir"
+    exit 1
+  fi
+  printf '\nlanes: the serial lane, %s test(s), one at a time\n' "$serial"
+  [ -z "$progress" ] || printf 'the serial lane: %s test(s), one at a time\n' "$serial" >"$progress" 2>/dev/null || true
+  two_start="${EPOCHREALTIME//[!0-9]/}"
+  lane "$scratch/two" bats --jobs 1 --filter-tags serial "${files[@]}" || rc_two=$?
+  two_took=$(((${EPOCHREALTIME//[!0-9]/} - two_start) / 100000))
+fi
+
+# THE TIMES, before the verdict, which stays the run's last line. The lanes
+# have ended, so the progress they wrote says nothing more.
+[ -z "$progress" ] || : >"$progress" 2>/dev/null || true
+times="$(lanes_times "$scratch/record" "$dir")"
+if grep -qx shape "$scratch/record"; then
+  printf '\nlanes: no time per file: this bats starts its files in a way the recorder does not know\n'
+elif [ -z "$times" ]; then
+  printf '\nlanes: no time per file: the recorder saw no file start\n'
+else
+  printf '\nlanes: the %s file(s) of the parallel lane by wall time, the slowest first:\n' "$(grep -c . <<<"$times")"
+  while IFS=$'\t' read -r took name; do
+    printf 'lanes:   %8s  %s\n' "$took" "$name"
+  done <<<"$times"
+fi
+[ -z "${two_took:-}" ] || printf 'lanes: the serial lane took %s.%ss\n' "$((two_took / 10))" "$((two_took % 10))"
+printf 'lanes: load %s at the start and %s at the end, the one-minute average, on %s CPUs\n' "$load_start" "$(lanes_load)" "$cpus"
+# A FILE COUNTED GREEN DESPITE ITS EXIT IS SAID, before the verdict: the times
+# above name it, and this line says why its exit did not fail the run.
+lost="$(grep -c '^lost	' "$scratch/record")" || lost=0
+[ "$lost" -eq 0 ] ||
+  printf 'lanes: %s file(s) exited non-zero only because bats lost the status of a test that passed, when bash gave its process id to a later one; every test of each printed ok, so each is counted green (marked above)\n' "$lost"
+
+failed=""
+[ "$rc_one" -eq 0 ] || failed+="; the parallel lane exited $rc_one"
+[ "$rc_two" -eq 0 ] || failed+="; the serial lane exited $rc_two"
+one="$(tap_ran "$scratch/one")"
+two="$(tap_ran "$scratch/two")"
+if [ "$((one + two))" -ne "$total" ]; then
+  printf '\nlanes: %s test(s) ran in parallel and %s serially, %s in all, but bats counts %s in %s: the lanes did not run every test exactly once%s\n' \
+    "$one" "$two" "$((one + two))" "$total" "$where" "$failed"
+  # bats reports a failed setup_file or teardown_file as a record of its own,
+  # which the count above includes, so on a red lane it can stand for one.
+  [ -z "$failed" ] ||
+    printf 'lanes: a lane that fails in setup_file or teardown_file adds a record for it, which this count includes\n'
+  exit 1
+fi
+printf '\nlanes: %s test(s) ran in parallel and %s serially, all %s that bats counts in %s, each once%s\n' \
+  "$one" "$two" "$total" "$where" "$failed"
+[ -z "$failed" ] || exit 1
+exit 0

@@ -1,0 +1,47 @@
+# cybri -- devbin configuration.
+#
+# Written by: devbin install. Every key, annotated, is vendored beside this
+# file at bin/.devbin/lib/config.reference.yaml.
+
+project:
+  name: cybri
+  languages:
+    - rust
+  # Which tree a verdict describes. devbin prints this beside every verdict
+  # and seals it into the run's log. `--dirty` marks a tree with changes that
+  # are not committed.
+  referent: git describe --always --dirty --abbrev=12
+
+# The devbin this project expects. Enforced by: devbin doctor
+devbin_version: "^0.1.36"
+
+# The cargo workspace is at the project root. Each line below runs over every
+# crate in it, as the lines in Intent's own devbin config do.
+commands:
+  test:
+    options:
+      rust:
+        summary: the workspace suite, with no fail-fast (IN-RS-TEST-004)
+        run: cargo test --workspace --no-fail-fast
+  check:
+    options:
+      clippy:
+        summary: clippy over the workspace, warnings as errors
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      format:
+        summary: rustfmt over the workspace, in check mode
+        run: cargo fmt --all --check
+      doc:
+        summary: rustdoc over the workspace, warnings as errors
+        run: env RUSTDOCFLAGS=-Dwarnings cargo doc --workspace --no-deps --document-private-items
+        log: true
+        grammar: cargo
+      licences:
+        summary: each crate's licence is on the list in deny.toml (hv's decision 9)
+        run: cargo deny --locked check licenses
+        log: true
+  fmt:
+    options:
+      rust:
+        summary: rustfmt over the workspace, in place
+        run: cargo fmt --all

@@ -12,7 +12,7 @@ Cybri: an Intent project. See `CLAUDE.md` for the Claude-specific overlay.
 
 ### Prerequisites
 
-- None declared. Declare the project's languages with `intent lang init <lang>`.
+- Rust toolchain
 
 ### Setup
 
@@ -22,7 +22,7 @@ intent doctor     # verify Intent configuration
 
 ## Build and Test Commands
 
-This project declares no build or test commands, so none is listed here. Its README, and its `usage-rules.md` where it keeps one, say how it builds and tests. `intent config set commands.build` and `intent config set commands.test` declare them.
+This project builds and tests through `bin/devbin`, and only through it: `bin/devbin --help` lists its verbs. Do not run a language's own build or test tools directly. `bin/devbin` books no slot itself, so where `intent estate status` shows the estate has a controller, ask it for one with `intent estate slots ask` before a build or a test.
 
 ### Validation
 
@@ -33,6 +33,7 @@ intent st list      # list steel threads
 
 ## Code Style
 
+- Follow Rust conventions enforced by `cargo fmt`.
 - Markdown: no manual line wrapping; verblock frontmatter (`IN-PR-STYLE-005`) on hand-authored persistent docs such as `intent/wip.md` (generated views such as a thread's `info.md` carry none).
 - Where the project keeps one, `usage-rules.md` carries the terse "DO / NEVER" contract.
 
