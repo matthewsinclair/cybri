@@ -759,6 +759,11 @@
       "id": "01M8F068VB4H72DASAXHJGNY8K",
       "sender": "cc",
       "handled_at": "2026-11-27T17:20:41.096Z"
+    },
+    {
+      "id": "01M8F0CCCEQ6CJ7701ZZQR6YC5",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:21:29.657Z"
     }
   ]
 }

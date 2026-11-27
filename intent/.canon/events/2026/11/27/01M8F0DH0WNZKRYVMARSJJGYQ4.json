@@ -1,0 +1,15 @@
+{
+  "id": "01M8F0DH0WNZKRYVMARSJJGYQ4",
+  "ts": "2026-11-27T17:21:29.628Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Mark file. The reverse mark on an ink ground is in the tree as an SVG file, beside the logo. hv to ic, on an image from the brand canvas: \"Can I have an svg of this please? In the same loc as the other .svg.\" ic made the file, and it is on main as a44814d. Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. Wording: vc's. The words in quotes are hv's."
+  }
+}
