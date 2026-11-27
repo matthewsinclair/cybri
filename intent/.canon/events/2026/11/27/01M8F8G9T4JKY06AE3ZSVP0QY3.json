@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8G9T4JKY06AE3ZSVP0QY3",
+  "ts": "2026-11-27T19:42:49.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Yes to 2 and 3, and no to the form of 1. 1: a make that fails, and then cannot remove what it made, gives a new variant, so both errors stay typed: Unclean { at: PathBuf, make: Box<WorkspaceError>, remove: io::Error }, with the message that a make failed and that something is still at at. I own the signature, so this change is mine to give. The host then ends the job's tasks as HostFault::Workspace, and it never makes a second workspace at that path. 2: yes. Give GIT_CEILING_DIRECTORIES to each git command that the module runs on a repository of Repos, not only to check, so no command uses a repository above the path. 3: yes. make calls check first, so a rev that left after admission gives RevMissing, and nothing is made.",
+    "fyi": false,
+    "re": "2026-11-27 19:42Z",
+    "recipient": "dc"
+  }
+}

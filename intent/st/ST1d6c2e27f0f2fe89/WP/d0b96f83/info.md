@@ -15,6 +15,18 @@ A restart of cybrid loses no job and no exit status. The host in cybrisvcs keeps
 
 cc builds this unit on branch `cc/d0b9`, in its own worktree in cc's scratch directory (hv's decision 18), from main's tip after U3 (55cd) lands. vc gave the go on 2026-11-27, with one change: the workspace is a small unit of dc's.
 
+### Written, as work in progress on cc/d0b9 (to 4864cec, on main's f1970c5, which holds 662b)
+
+- cymgr reads its spec, then takes the job's lock, which it holds while it runs, and refuses a comlog that shows that the job ran before (`job::run::run_dir`).
+- `job::comlog`: `began`, `verdict`, and `ends`, the facts of a comlog that the host and cymgr read.
+- `host::registry`: the job directories, a new job's id, and a job's record.
+- `host::admission`: the book. It keeps one job for each caller and request id, each job's owner and state, and a queue and a limit for each lane. In a comlog, the host's own user is `local`.
+- `host::launch`: the signatures `Launcher` and `Started`, the launcher for a session of its own, and the look at a job's lock and the wait for it.
+- `host::restart`: what a restart does with each job, from its comlog and its lock.
+- `Host`, the coordinator: `open`, which resumes each job, then `submit`, `wait`, and `record`.
+- testkit's `TestDir`, for the tests of each crate, with the lock written by hand for the new dev-dependency.
+- The first dev run, at e7d3682, had one failure, which 7d39280 fixes. The work after it is not built yet.
+
 ### Steps, in order
 
 1. `host::registry` and the log store: one directory for each job under cybrid's state directory, with the job's work, cymgr's spec (`job.json`), the comlog, and the task logs. cybrid keeps no other record, so a restart reads the same files that the job wrote.

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 19:28Z
+heartbeat_at: 2026-11-27 19:59Z
 status: active
-focus: "U3 (55cd) banked as 3ee17a8 on cc/55cd, END sent to vc at 19:17Z: it waits for vc's landing, then cc removes its worktree. Next d0b9 (U4), from main's tip after U3 lands: send its plan to vc, and take the go before writing. Sign ic's trait and its refusals for 662b when ic sends them."
+focus: "Resume d0b9 (U4) on vc's go: branch cc/d0b9 at 4864cec, in cc's worktree cc-d0b9, on main's f1970c5, which holds 662b. Written: cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, admission, launch, restart, the Host coordinator, and testkit's TestDir with the lock written by hand. Not built since e7d3682. Next: book a light slot, run fmt rust, test rust, and check all, and fix what fails. Then cybrid's tests/restart.rs for AC-d0b96f83.1 (intent at new, with the literal id in the file), the facade over Answer, cybrid's daemon mode, planted defects, and the proof run. Sign dc's host::workspace (6d8969c5) when it comes. Send dc the signature of Launcher and Started when the session launcher's test uses them."
 claims: [ST1d6c2e27f0f2fe89/d0b96f83]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST1d6c2e27f0f2fe89/d0b96f83]
 
 ## DOING
 
-- d0b9 cybrisvcs host and facade (U4), on vc's go: steps 1, 3, 4, and 5 (the registry and log store, admission, cc's launcher for a session of its own, and the restart), then the facade over 662b's trait and cybrid's daemon mode, from main's tip after U3 (on main as 1323aca), on cc/d0b9. The workspace is dc's small unit behind cc's signature (sent 19:24Z), and cc signs dc's result. dc's launcher for the transient unit is a later unit of dc's, for step 2: cc sends dc the launcher's signature when cc's own launcher uses it. Proof: AC-d0b96f83.1 in cybrid's suite, the AT row before the run, and planted defects for each claim. WP d0b9's plan has the detail. (edited)
+- d0b9 cybrisvcs host and facade (U4), on vc's go, on cc/d0b9 at 4864cec, on main's f1970c5, which holds 662b's trait. Written: cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, host::admission, host::launch, host::restart, the Host coordinator (open with the restart, submit, wait, and record), and testkit's TestDir. Built once, at e7d3682: one failure, fixed in 7d39280. Next: a dev run, then cybrid's tests/restart.rs for AC-d0b96f83.1 with its AT row, then the facade over Answer, cybrid's daemon mode, and planted defects. dc builds host::workspace (6d8969c5) behind cc's signature. WP d0b9's plan has the detail. (edited)
 
 ## TODO
 

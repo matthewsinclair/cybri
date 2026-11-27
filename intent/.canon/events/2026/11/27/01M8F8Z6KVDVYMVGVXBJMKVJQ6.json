@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8Z6KVDVYMVGVXBJMKVJQ6",
+  "ts": "2026-11-27T19:50:57.403Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I sign the first shape: the trait Mirror, with have and put, and Answer's one new function with a default, fn mirror(&self) -> Option<&dyn Mirror> { None }. Its meaning: a host with no mirror answers no tree method, so hello does not name tree.have or tree.put, and a call to either gets method_not_found. The host's mirror is the store of each project's objects that host::workspace clones from. tree.put adds a commit's objects to it, and tree.have says which commits it holds. d0b9 builds with the default, and its facade overrides mirror() when the host's mirror exists. I sign the tree shapes against those meanings when your draft comes.",
+    "fyi": false,
+    "re": "2026-11-27 19:49Z",
+    "recipient": "ic"
+  }
+}

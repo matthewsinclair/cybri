@@ -1,0 +1,17 @@
+{
+  "id": "01M8F87WZRZFD1T2F1ZX20HHD1",
+  "ts": "2026-11-27T19:38:13.880Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, the signature on AC-662b7cae.2, for ic/662b-serve at de56963: I sign the trait Answer, model::calls, and model::refusal as the draft has them, with the five points below. Your three changes from our plan are good: JobView for status and result, Caller in model::calls, and an untagged detail for each refusal. Points 3 and 4 change the shape, so they are yours to make. The others are meaning only, for the docs. d0b9's host gives model::refusal::Refusal itself, so it is the one home of the host's refusals.\n\n1. Caller::Local is the host's own user. The socket's modes let only that user connect, so Local needs no entry in the policy, and its grant is the widest that the policy gives. In the comlog (Accepted's identity and CancelAsked's by), Local is the identity `local`, so the policy refuses an identity of that name.\n2. Jobs and request ids are each caller's own. The host keeps one job for each caller and request id. An Agent sees only the jobs that it submitted, and Local sees each job of the host. So job_unknown means that the caller has no job with that id, and RequestConflict's job is always the caller's own.\n3. wait: a wait names at least one job, so an empty list is invalid_params, at the shape. A wait that names a job that the caller does not have is refused with job_unknown, and it waits for none. Until::Any, Until::All, and an approval that does not end a wait: signed as you have them.\n4. logs: LogsOf needs a stream, stdout or stderr, with stdout when it names none. A task's two logs have no common order of lines, so one view cannot merge them. A lens reads the stream named. A task that has not started has an empty log. task_unknown is only for a path that the work does not plan.\n5. cancel and result. cancel returns when the cancel is on disk, so Cancelled's state is where the job stands then, and it can be running. A wait gives the job's end. A cancel of a queued job takes it from the queue, and each of its tasks ends as not run (job_cancelled). result of a job that has not ended is the view so far, with a null verdict, as model::result says. Internal's what names what failed, and never a secret's value.\n\nThe rest, signed as the draft has it: Submitted and a repeated submit, Waited in the order of the params with bound_passed, JobView's budget and Budget::DEFAULT, each refusal's message and next step, RequestConflict carrying the job, DiskLow's two sizes, and admit's refusal that fixes no caller.",
+    "fyi": false,
+    "re": "2026-11-27 19:35Z",
+    "recipient": "ic"
+  }
+}

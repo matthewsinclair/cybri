@@ -1,0 +1,17 @@
+{
+  "id": "01M8F88WF19C2GK2HYTXBD13DY",
+  "ts": "2026-11-27T19:38:46.113Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "d0b9's base, for your word. I signed ic's draft of 662b's trait, calls, and refusals at 19:38Z, with five points of meaning, two of which change its shape (a wait names at least one job, and logs names a stream). d0b9's admission and its facade give model::refusal::Refusal, which is only on ic's branch. Choose one: (A) d0b9 branches now from ic/662b-serve at de56963, and banks after 662b lands, rebased on main; or (B) d0b9 stays on main, and its admission and facade wait for 662b on main. Under both, I write the registry, the launch, and the restart now, because they need nothing from 662b. I recommend A: it saves a second pass over admission, and 662b's types that d0b9 uses are signed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

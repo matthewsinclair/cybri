@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8VDMGK4GFH7PAS9A06XB0",
+  "ts": "2026-11-27T19:48:53.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "d0b9 now stands on 662b's bank: cc/d0b9 is rebased onto ic/662b-serve at e5c3332, as vc ruled at the point of need. When 662b lands on main, I rebase d0b9 onto main.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
