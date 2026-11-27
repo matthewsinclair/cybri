@@ -326,16 +326,16 @@ The modules of cybrisvcs, and the unit that brings each one:
 | job     | cymgr's code: the job machine, the coordinator, the job's files, the comlog, and the seals                                                                                 | 55cd       |
 | host    | cybrid's code: the registry, admission, workspaces, and the log store                                                                                                      | d0b9       |
 | facade  | The one surface that each binary calls: facts, submit, wait, status, result, logs, and cancel                                                                              | d0b9, 5dcf |
-| fatline | The client's endpoint, and its ask over the socket or over ssh                                                                                                             | 4078       |
+| fatline | The client's endpoint and its ask over the socket or over ssh, and the server's side of the socket                                                                         | 4078, 662b |
 
 The rules of the shape:
 
 - model and wire do no I/O. They import nothing from job, host, or the facade. wire imports nothing from model: no file under `wire/` names model. model uses wire's types, and the tests of `model::counts` use wire's codec. lens reads only model and wire. These rules keep model and wire free to become crates later, by a move. No guard checks them yet: testkit is where such a guard goes.
 - Only cybrisvcs reads or writes a job's directory and its comlog.
-- cybrid runs in the foreground. launchd or systemd puts it in the background. The socket server, and any async runtime, are in cybrid.
+- cybrid runs in the foreground. launchd or systemd puts it in the background. cybrid starts the socket's server, and owns the socket's path and its modes. The server is `fatline::serve` (662b): it uses only std, with a thread for each connection and no async runtime. It calls one typed trait that the facade implements. Each call carries the identity that its connection gives, and no method's params carry one.
 - A verb always goes to a cybrid: the local one by default, or another host's over fatline. cybrid is the one arbiter of admission on its host, so the command line never runs a job in its own process. A test of each verb drives the facade in process and through a cybrid, with its routes as a list.
 - A method that an agent can call is an MCP tool. The human's approvals are never tools.
-- cymgr is the name of the role and of the process for each job. cybrid starts each job as `cybrid job <dir>` by its own path, with argv[0] `cymgr`, so no old binary beside it can run a job.
+- cymgr is the name of the role and of the process for each job. cybrid starts each job as `cybrid job <dir>` by its own path, with `argv[0]` `cymgr`, so no old binary beside it can run a job.
 - cywkr is exec'd into each task, so the least code runs where a task's privileges and secrets are.
 - Three binaries ship: cybri, cybrid, and cywkr. This changes hv's decision 6, which named cymgr as a binary.
 
@@ -344,3 +344,4 @@ The rules of the shape:
 Each unit's decisions are in the docs of its modules. This list says where.
 
 - 388d, the protocol's types. The verdict rules are in `model::verdict`: a verdict rests on each task's end and the counts of its test lens, a skip is never a pass, and a planned task with no end is lost. The forms on the wire are in `wire`: milliseconds and seconds in the field names, one RFC 3339 form for a time, one rule for a whole number in text, and the canonical line from which a work's digest is made.
+- 55cd, cymgr as `cybrid job`. The comlog is the record: cymgr keeps no result file, cybrid folds the comlog's task ends again, and a test shows that this fold gives the run's verdict (`job::run`). Each task runs in a process group of its own, under its bound, with no shell. On macOS, a signal to a process group whose processes are all zombies gives EPERM, which is no error only when the leader has exited (`job::run`). A task's test lens reads its stdout after the seals, through `job::files::HostLenses`: TAP through `lens::tap`. A lens that the host has no reader for gives no counts, so a task that names it cannot pass. `model::ids` is the one home of SHA-256.
