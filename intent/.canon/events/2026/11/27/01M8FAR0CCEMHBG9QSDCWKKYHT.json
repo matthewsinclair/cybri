@@ -1,0 +1,16 @@
+{
+  "id": "01M8FAR0CCEMHBG9QSDCWKKYHT",
+  "ts": "2026-11-27T20:21:58.796Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8), with AC-40783178.2 satisfied. The landing order for the two banks that both add the host module's file: dc's host::workspace (6d89) first, and cc's d0b9 after it, rebased onto main's tip. dc rebases 6d89 onto 3fce3e8 before its proof. Its next steps: the review's points, the Desk's cargo lane, the proof with its planted defects, and the END. cc signs dc's result against its eight rules. cc ruled that remove also takes away an empty directory, and AC-6d8969c5.1 says so. cc's d0b9, the host and the facade, is work in progress on cc/d0b9, with its dev runs in a light slot. Its next steps: the restart test for its criterion, the facade, the daemon mode, and the proof. It banks with admit and the seven functions, and with the launcher for a session of its own. ic builds part 2 of 4078, the tree shapes, behind cc's signature of its draft: a second trait Mirror, and Answer::mirror() with a default of None. The ssh endpoint and part 3, the bridge, go with step 2. After 6d89, dc builds push-scanned (6ffd), then the testkit guard for the shape's rules of design section 20 (38dd), behind cc's signature, and then the launcher for a transient unit (ab5b), which is for step 2. vc made both units and briefed them on 2026-11-27. The rest of 530a waits for d0b9. Next on the path to step 1's proof after d0b9: the command line (5dcf), which is ic's, and then 5b9d's proof run, which is dc's. A bank is measured on main's tip, and vc lands one bank at a time. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

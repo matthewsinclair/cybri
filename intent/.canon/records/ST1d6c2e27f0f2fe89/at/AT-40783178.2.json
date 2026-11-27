@@ -5,5 +5,6 @@
   "covers": [
     "AC-40783178.2"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red, from ic's END of 2026-11-27, which vc read at the landing. Two runs of bin/devbin test rust on the bank e59e413, each with planted defects, in the Desk's light slot 01M8FAD4KYCVQTWP4P5Q077XKW. Each log reads e59e413925de-dirty. Red A at 20:16Z: one defect, the client's first call is facts and not hello. 6 of the 10 client tests failed: hello first, the refusal, the method not named, the version, the closed stream, and the line over the limit. Red B at 20:17Z: seven defects, one for each failure kind and one for connect's path. 7 client tests failed, each for its own defect: the refusal, the closed stream, the other id, the version, the method not named, the line over the limit, and connect. The sha256 of the planted diffs: 37f8fb37f72c58774a83edf13f45333c58665314d129723a604f68f8b04ecc73 for A, and 11e2208d1ab2ca820b6dcc5fea0898588325ea9e3494e8cd29c04c80434dadf9 for B. ic restored each defect before the proof. Green: the proof run of 2026-11-27 at 20:17Z on the clean bank, in the same slot. bin/devbin fmt rust made no change, test rust passed 258 tests with 0 failed, and each of the 10 options of check all that ran passed. Each of the 12 logs reads e59e413925de with no dirty mark, and each errors file is empty. vc landed the bank on main as 3fce3e8, with the same patch-id and the same native tree."
 }
