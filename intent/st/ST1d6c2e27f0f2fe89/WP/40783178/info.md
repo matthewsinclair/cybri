@@ -25,7 +25,8 @@ vc gave the go on 2026-11-27, in this order: serve (662b7cae) first, then parts 
 
 - vc's order of 2026-11-27: part 1 banks alone and first, over the local socket only, against its own criterion AC-40783178.2, because 5dcf and step 1 need it. Then part 2. The ssh endpoint and part 3 go with step 2.
 - cc signed the shape for the tree methods on 2026-11-27 at 19:50Z: a second trait, `Mirror`, with `have` and `put`, and one function of `Answer` with a default, `fn mirror(&self) -> Option<&dyn Mirror> { None }`. A host with no mirror answers no tree method, so hello does not name `tree.have` or `tree.put`, and a call to either gets `method_not_found`. So 4078 and d0b9 land in either order.
-- Part 1 is written on `ic/4078` at f74c3cf, on main's f1970c5, and is not yet run: `fatline::client`, `fatline::testing` (the fake of the facade and the serve harness, which the serve tests and the client tests share), and the tests in `fatline/client/tests.rs`, which are AT-40783178.2. Its row is at to-write.
+- Part 1 is banked at e59e413 on `ic/4078`, on main's f3fd8f9, and its END is with vc. It holds `fatline::client`, `fatline::testing` (the fake of the facade and the serve harness, which the serve tests and the client tests share), and the tests in `fatline/client/tests.rs`, which are AT-40783178.2. Two red runs on the bank had planted defects: one for hello first (6 tests failed), and one for each failure kind (7 tests failed). Then the proof run was green (258 tests passed). The evidence is in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof.
+- Part 2 is next: its draft of the tree shapes goes to cc for its signature.
 
 ## Acceptance
 

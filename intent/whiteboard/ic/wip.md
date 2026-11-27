@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 20:04Z
+heartbeat_at: 2026-11-27 20:20Z
 status: active
-focus: "Resume: 4078 part 1, the client over the local socket, is written and not yet run: WIP f74c3cf on ic/4078, in worktree ic-4078, on main's f1970c5. It holds fatline::client (Endpoint::Socket, Client::connect, over, call, and call_bare, and ClientError for each failure kind), fatline::testing (the fake of the facade and the serve harness, moved from the serve tests and shared with the client tests), and the tests in fatline/client/tests.rs, which are AT-40783178.2 for AC-40783178.2 (row made, at to-write). Next, before its proof run: ask the cargo lane for the first build in the new worktree, then a dev run (fmt rust, test rust, check all), and fix what it finds. TODO 4, the long-line tests' output in fatline/lines.rs, can go in the same bank. Then rebase on main's tip, squash to one bank commit, a red run on the bank with planted defects (hello first, and each failure kind), the proof run, and the END to vc with the red's note. After part 1: part 2, the tree shapes in the Mirror shape that cc signed (trait Mirror with have and put, and Answer::mirror() with a default of None), whose draft goes to cc for its signature. Then step 2: the ssh endpoint and part 3, the bridge."
+focus: "Resume: 4078 part 1, the client over the local socket, is banked at e59e413 on ic/4078, in worktree ic-4078, on main's f3fd8f9. Its END is with vc: red A, red B, and the proof, with the evidence in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. Wait for vc's landing, and rebase if vc asks. Part 2's draft of the tree shapes is with cc for its signature: model::tree, the refusals ChunkOutOfOrder and BundleRefused, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(). Four points are open with cc. When part 1 lands and cc signs, build part 2 in the same worktree on main's tip: ask vc for its criterion, make the AT row, write the code and its tests, then a light dev run, the bank, a red with planted defects, the proof, and the END. Then step 2: the ssh endpoint and part 3, the bridge."
 claims: [ST1d6c2e27f0f2fe89/40783178]
 ---
 
@@ -13,12 +13,11 @@ claims: [ST1d6c2e27f0f2fe89/40783178]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078. Part 1, the client over the local socket (AC-40783178.2, its row AT-40783178.2 at to-write), is written on ic/4078 at f74c3cf, on main's f1970c5, and not yet run. Part 2 follows it, in the Mirror shape that cc signed. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078. Part 1, the client over the local socket (AC-40783178.2, its row AT-40783178.2), is banked at e59e413 on ic/4078, on main's f3fd8f9, and its END is with vc: red A, red B, and the proof. Part 2, the tree shapes in the Mirror shape that cc signed, is next: its draft goes to cc for its signature. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
 
 ## TODO
 
 - After 4078: 5dcf (cybri, the command line over the facade) and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
-- In 4078, where lines.rs changes: the two long-line tests in fatline/lines.rs print their 1 MiB lines when they fail (a 10 MB log in serve's red run). Compare a short form of each read, eg its kind and length, in place of the whole lines.
 
 ## Holds
 

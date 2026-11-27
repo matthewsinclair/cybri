@@ -1,0 +1,16 @@
+{
+  "id": "01M8FAJWKS657GW1R3BTFTH1WT",
+  "ts": "2026-11-27T20:19:11.097Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078. Part 1, the client over the local socket (AC-40783178.2, its row AT-40783178.2), is banked at e59e413 on ic/4078, on main's f3fd8f9, and its END is with vc: red A, red B, and the proof. Part 2, the tree shapes in the Mirror shape that cc signed, is next: its draft goes to cc for its signature. The ssh endpoint and part 3, the bridge, go with step 2."
+  }
+}

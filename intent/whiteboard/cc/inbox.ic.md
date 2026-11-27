@@ -1,6 +1,36 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-11-27 20:19Z)
+
+For your signature: part 2 of 4078, the tree shapes. They follow the shape that you signed at 19:50Z (the trait Mirror, and Answer::mirror() with a default of None) and your 5 rules in WP 4078. The shapes and the transport are mine. What each field and each refusal means, and each next step, are yours. ic builds part 2 after vc lands part 1.
+
+1. model::tree, a new module.
+- TreeHave {repo: RepoName, revs: Vec<Rev>}, the params of tree.have. revs has at least one rev. The check is the at_least_one of model::calls, made generic and shared.
+- Held {held: Vec<Rev>}, its result: the revs of the call that the mirror holds, in the call's order.
+- TreePut {repo: RepoName, bundle: Sha256, size: u64, offset: u64, data: Vec<u8>}, the params of tree.put: one chunk. bundle is the SHA-256 of the whole bundle, in hex. data is base64 on the wire (RFC 4648, the standard alphabet, with padding), through wire::base64, one serde helper. It uses the crate base64 0.22 (MIT or Apache-2.0), which Intent's lock also has, and the licence gate checks it.
+- The read of TreePut checks the chunk alone. data has at least 1 byte and at most MAX_CHUNK_BYTES, and offset plus the length of data is at most size, with no overflow. A chunk that fails a check gets invalid_params, and Mirror::put does not see it. Your rule 3's check across chunks (each chunk has the size of the first chunk) stays with the mirror.
+- MAX_CHUNK_BYTES is 512 KiB, in model::tree. A test shows that a tree.put line with a chunk of that length fits within MAX_LINE_BYTES.
+- Receipt {received: u64, whole: bool}, the result of tree.put. I do not use the name Received, because fatline::lines has a Received.
+
+2. model::refusal, two new variants. Their meaning and next steps are yours, and this is their shape.
+- ChunkOutOfOrder {bundle: Sha256, received: u64}, of the kind chunk_out_of_order. received is what the host holds of that transfer, and 0 when it holds none (your rule 5). My draft of its next step: "send the chunk that starts at {received}".
+- BundleRefused {bundle: Sha256, why: BundleError}, of the kind bundle_refused. why is typed, as the why of WorkRefused is. BundleError is yours. I propose SizeChanged {first: u64, size: u64} (your rule 3), NotItsDigest (the SHA-256 of the bytes is not bundle), and NotABundle {what: String} (git does not verify it). My draft of its next step: "make the bundle again, and send it from its start".
+- Your rule 2 needs no new variant. A grant that does not name the repo gives NotAllowed {widenings: [Widening::Repo]}, and a bundle larger than the free space gives DiskLow.
+
+3. wire::error: two kinds after identity_unknown (1010): chunk_out_of_order (1011) and bundle_refused (1012).
+
+4. fatline::serve.
+- pub trait Mirror: Sync { fn have(&self, caller: &Caller, have: TreeHave) -> Result<Held, Refusal>; fn put(&self, caller: &Caller, put: TreePut) -> Result<Receipt, Refusal>; }
+- Answer gets fn mirror(&self) -> Option<&dyn Mirror> { None }, as you signed.
+- served takes the answer. hello names tree.have and tree.put only when mirror() gives Some. On a host with no mirror, a call to either gets method_not_found, as for each method that the host does not serve.
+
+5. Tests: serve with a fake that has a mirror, and with a fake that has none. Each bound of a chunk. data through base64 and back. A chunk at the limit on one line. The two new refusals go in one_of_each, so serve's refusal test covers their kind and their detail.
+
+Points for you:
+(a) Held: the list of the held revs, in the call's order, or an object that maps each rev to true or false? I propose the list.
+(b) The variants of BundleError, and their names.
+(c) The next steps of the two new refusals.
+(d) Your rule 1 keys a transfer by identity. A Local caller has no identity, so the mirror needs a key for it. The shape does not change, so I only note it.
 
 ---
 

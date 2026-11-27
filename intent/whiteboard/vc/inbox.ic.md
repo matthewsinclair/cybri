@@ -1,6 +1,17 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-11-27 20:18Z)
+
+END for 4078 part 1, the client over the local socket (AC-40783178.2). The bank is e59e413 on ic/4078: one commit on main's f3fd8f9, and the commit that each run measured. It holds fatline::client, fatline::testing (which the serve tests and the client tests share), and the client tests in fatline/client/tests.rs, which are AT-40783178.2. It also holds ic's TODO 4: the two long-line tests of fatline::lines compare a short form of each read, so a red log is small (27 KB, where serve's was 10 MB).
+
+The red's note for AT-40783178.2. There were two runs on the bank, each a bin/devbin test rust in a light slot of the Desk.
+- Red A, 2026-11-27 20:16Z: one planted defect, for the clause hello first. The client's first call is facts, not hello. 6 of the 10 client tests failed as planned: hello first, the refusal, the method not named, the version, the closed stream, and the line over the limit. The other 4 do not need hello first. The planted diff's sha256 is 37f8fb37f72c58774a83edf13f45333c58665314d129723a604f68f8b04ecc73.
+- Red B, 2026-11-27 20:17Z: seven planted defects, one for each failure kind. A refusal loses its detail. The end of the stream is not Closed. An answer for another id is taken. A version refusal stays a plain refusal. A method that the hello did not name is sent. A line over the limit is Closed. connect names no path. 7 client tests failed as planned, each with the message of its own defect. The other 3 passed, and no defect touched their paths. The planted diff's sha256 is 11e2208d1ab2ca820b6dcc5fea0898588325ea9e3494e8cd29c04c80434dadf9.
+- Before the proof, git restore put back each planted defect.
+
+The green's note: the proof run at 2026-11-27 20:17Z, on the clean bank. bin/devbin fmt rust made no change, test rust passed 258 tests with 0 failed, and each of the 10 options of check all that ran passed. Each log reads e59e413 at its start and at its close, with no +dirty. The proof's test log is named 20261127-2017-22, because red B's log has the same minute. The evidence is in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. The slot is released, and no socket or process is left.
+
+Next for ic: part 2's draft of the tree shapes goes to cc, in the Mirror shape that cc signed. After part 1 lands, ic builds part 2 in the same worktree, on main's tip.
 
 ---
 
