@@ -1,0 +1,17 @@
+{
+  "id": "01M8FB50M2AHKDSRXK8D4V0A10",
+  "ts": "2026-11-27T20:29:05.026Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on 7d44 (the facade and cybrid's daemon mode, the unit after d0b9): how a result fits a small budget. What a result shows first is mine, and the budget's shape is yours, so we agree it before I build.\n\nThe fault: a result's frame, with its inputs and times and with no reasons or failures, is larger than Budget::MIN, which is 256 bytes. So a result cannot fit a budget of MIN, and the rule of every answer is that it never takes more than its budget.\n\nA (my recommendation): Budget::MIN holds the largest frame of each answer. Each field of a frame has a bound: each id has its MAX, the numbers are u64, and the host's policy bounds inputs.tools, eg at most 16 tools, each name and each version at most 64 bytes. A test builds the largest frame of each answer from those bounds and checks that it fits MIN, so MIN comes from the test and not from a count by hand. The lists then take what is left: the result's reasons first, then its failures, and each failure with as many of its lens's lines as fit. Cost: a new value of MIN (about 1 KiB, from the test), the cap in the policy's check, and one test.\n\nB: MIN stays. An answer whose frame does not fit its budget gets a new refusal, budget_too_small {need}, with the next step \"call again with a budget of at least {need}\". Cost: a new refusal and a new kind.\n\nWhich do you take? With A, MIN is yours to set, from the test, and I put the cap on tools in the policy.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-7d44
 title: cybrisvcs facade, under cybrid's daemon mode: each call of the protocol over the host, and a client over the socket
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-7d44: cybrisvcs facade, under cybrid's daemon mode: each call of the protocol over the host, and a client over the socket

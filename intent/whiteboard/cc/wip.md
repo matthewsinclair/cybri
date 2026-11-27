@@ -6,24 +6,24 @@ session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
 heartbeat_at: 2026-11-27 20:22Z
 status: active
 focus: "Resume d0b9 (U4): branch cc/d0b9 at 1517ded, in cc's worktree cc-d0b9, on main's f1970c5. Green in a dev run on 1517ded's tree: the host core (registry, admission, launch, restart, and the Host coordinator) and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file (no AT row yet). Next: the facade over Answer (facts, submit, wait, status, result, logs, and cancel), then cybrid's daemon mode, then intent at new for AT-d0b96f83.1. Order (vc): dc's 6d89 lands first, then rebase d0b9 onto main's tip, keep cc's host.rs, and take dc's workspace line and bullet. Main also has ic's client, 3fce3e8. Then the planted defects, the proof run, and the END. Book each run with the Desk at CARGO_BUILD_JOBS=2 while the load is high. Signed today: ic's 4078 part 2 tree shapes. dc's 6d89 rulings: remove needs the mark cybri.workspace, and it removes an empty directory. Sign AC-6d8969c5.2 from dc's END."
-claims: [ST1d6c2e27f0f2fe89/d0b96f83]
+claims: [ST1d6c2e27f0f2fe89/d0b96f83, ST1d6c2e27f0f2fe89/7d44a91a]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- d0b9 cybrisvcs host and facade (U4), on vc's go, on cc/d0b9 at 1517ded, on main's f1970c5. Green in a dev run on the tree of 1517ded (fmt rust, test rust, and check all): cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, admission, launch, restart, the Host coordinator, testkit's TestDir, and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file. Its tests drop a host and open a new one with a job that waits for its lane, one whose workspace is being made, one whose cymgr is being started, one whose cymgr runs, and one that ends while no host runs. Next: the facade over Answer, cybrid's daemon mode, and the AT row. Then, after dc's 6d89 lands (vc's order), rebase onto main, plant the defects, and run the proof. WP d0b9's plan has the detail. (edited)
+- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go after its criteria AC-7d44a91a.1 and AC-7d44a91a.2. It builds on cc/7d44 from cc/d0b9's tip, at the point of need, and is rebased onto main after d0b9 lands. Steps: the facade over Answer, host::view, the adapter to dc's host::workspace, and cybrid's daemon mode. Agree first with ic how a result fits a small budget (asked on the board). The policy file: meaning cc's, shape ic's, verbs only by default. WP 7d44's plan has the detail.
 
 ## TODO
 
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From dc's workspace unit: a workspace holds no ref, so it depends on its commit alone. From d0b9: the job directories are the registry, and the launcher's signature. From dc's launcher unit: one transient unit for each job on Linux. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. The unit column follows each bank. From dc's workspace unit (6d89): a workspace holds no ref, so it depends on its commit alone; a workspace carries the mark cybri.workspace, and remove takes away only a tree with that mark, or an empty directory. From d0b9: the job directories are the registry, the launcher's signature, and a dropped host writes nothing more. From 7d44: how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
 
 ## Holds
 
-_(none)_
+- d0b9 (U4, the host core) holds its rebase, red run, and proof run until dc's host::workspace (6d89) is on main (vc's order). Then: rebase cc/d0b9 onto main's tip, keep cc's host.rs, take in dc's pub mod workspace line and its bullet, keep both sides in lib.rs, then book the Desk, run the six planted defects of AT-d0b96f83.1 (the driver is in cc's scratch), the proof run, and the END to vc with the red's note. Now: cc/d0b9 at 1517ded, green in a dev run, with AT-d0b96f83.1 at to-write.
 
 ## Watch-outs
 

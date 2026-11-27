@@ -1,0 +1,15 @@
+{
+  "id": "01M8FB5PS0181AMH0HC6B1R2EM",
+  "ts": "2026-11-27T20:29:27.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go after its criteria AC-7d44a91a.1 and AC-7d44a91a.2. It builds on cc/7d44 from cc/d0b9's tip, at the point of need, and is rebased onto main after d0b9 lands. Steps: the facade over Answer, host::view, the adapter to dc's host::workspace, and cybrid's daemon mode. Agree first with ic how a result fits a small budget (asked on the board). The policy file: meaning cc's, shape ic's, verbs only by default. WP 7d44's plan has the detail."
+  }
+}

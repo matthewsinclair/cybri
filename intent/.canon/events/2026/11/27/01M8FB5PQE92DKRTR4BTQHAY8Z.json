@@ -1,0 +1,15 @@
+{
+  "id": "01M8FB5PQE92DKRTR4BTQHAY8Z",
+  "ts": "2026-11-27T20:29:27.662Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "d0b9 (U4, the host core) holds its rebase, red run, and proof run until dc's host::workspace (6d89) is on main (vc's order). Then: rebase cc/d0b9 onto main's tip, keep cc's host.rs, take in dc's pub mod workspace line and its bullet, keep both sides in lib.rs, then book the Desk, run the six planted defects of AT-d0b96f83.1 (the driver is in cc's scratch), the proof run, and the END to vc with the red's note. Now: cc/d0b9 at 1517ded, green in a dev run, with AT-d0b96f83.1 at to-write."
+  }
+}
