@@ -3,10 +3,10 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 20:00Z
+heartbeat_at: 2026-11-27 20:04Z
 status: active
 focus: "Resume: 4078 part 1, the client over the local socket, is written and not yet run: WIP f74c3cf on ic/4078, in worktree ic-4078, on main's f1970c5. It holds fatline::client (Endpoint::Socket, Client::connect, over, call, and call_bare, and ClientError for each failure kind), fatline::testing (the fake of the facade and the serve harness, moved from the serve tests and shared with the client tests), and the tests in fatline/client/tests.rs, which are AT-40783178.2 for AC-40783178.2 (row made, at to-write). Next, before its proof run: ask the cargo lane for the first build in the new worktree, then a dev run (fmt rust, test rust, check all), and fix what it finds. TODO 4, the long-line tests' output in fatline/lines.rs, can go in the same bank. Then rebase on main's tip, squash to one bank commit, a red run on the bank with planted defects (hello first, and each failure kind), the proof run, and the END to vc with the red's note. After part 1: part 2, the tree shapes in the Mirror shape that cc signed (trait Mirror with have and put, and Answer::mirror() with a default of None), whose draft goes to cc for its signature. Then step 2: the ssh endpoint and part 3, the bridge."
-claims: []
+claims: [ST1d6c2e27f0f2fe89/40783178]
 ---
 
 # Interface Claude (ic)
