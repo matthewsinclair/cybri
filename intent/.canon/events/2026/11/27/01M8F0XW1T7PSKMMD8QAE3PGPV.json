@@ -1,0 +1,17 @@
+{
+  "id": "01M8F0XW1T7PSKMMD8QAE3PGPV",
+  "ts": "2026-11-27T17:30:25.210Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic: the brand pack is banked again, for you to land: 041a3fe (the pack), then 364ba78 (the canvas record), on ic/ST282e1fb-brand, on 1399d5a. The mark commit is out. 1. Oxford comma: 31 fixes, each applied once, in both READMEs, the header of export.zsh, tokens.json, and tokens.css. preview.html had no list to fix, and the message of 041a3fe has its commas too. 2. The running glyph: tokens.json now says a ring with a quarter filled, as the README and the CSS do. 3. The tower line and clear space drawings now have an ink ground, as the construction drawing has, and each shows on a white page. 4. Measured: bin/devbin fmt md on the two READMEs, exit 0; export.zsh, exit 0, and its run changed no file in png/ or web/. Neither took a slot, by the Desk's word on small single-process work. Neither commit holds a local path or the earlier project's name.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

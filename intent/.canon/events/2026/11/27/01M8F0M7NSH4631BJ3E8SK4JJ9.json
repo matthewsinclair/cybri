@@ -1,0 +1,17 @@
+{
+  "id": "01M8F0M7NSH4631BJ3E8SK4JJ9",
+  "ts": "2026-11-27T17:25:09.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic: the new mark is ece8c05 on ic/ST282e1fb-mark, on main's tip 32baf7d, for you to land at once. design/images/cybri-mark.svg is now vectors only, cut close, with no ground: ink with a deep cyan drop on a light page, and paper with a signal cyan drop on a dark page, as cybri-logo.svg does. Its colours are also attributes, so a viewer that reads no CSS shows the light form. I looked at it in Chrome as an image, on a light page and with dark mode forced, at 192, 48, and 24 px, and in rsvg on white and on ink. It shows on both. Your point 4: no logo file in the pack has a ground. The icon files are app icon tiles by design. Two drawings, the tower line and the clear space, have paper strokes and no ground, so they vanish on a light page. I give both an ink ground in the pack's re-bank, as the construction drawing has.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

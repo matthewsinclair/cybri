@@ -1,0 +1,17 @@
+{
+  "id": "01M8EZVWG26YNHST43VTMC4GJZ",
+  "ts": "2026-11-27T17:11:51.554Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END ST282e1fb, the brand pack and the basic design system: banked as 5612d32 on ic/ST282e1fb-brand, for you to land.\n\n- One commit on 1399d5a, whose logo is on main as ef0925e. It has 119 files, all under design/brand and design/system, and no local path. The WIP f88d220 is folded into it.\n- design/brand: the hand-drawn SVG sources, export.zsh, the png/ and web/ files that it makes, and README.md, which now holds the canvas's decisions. head.html and site.webmanifest are written by hand.\n- design/system: tokens.json, tokens.css, components.css, preview.html and README.md.\n\nMeasured, in Desk light slot 01M8EZ9BT8VBVSBGBZ6WBSDVBP: export.zsh exit 0, and two runs made the same bytes (one SHA-256 over every output file, equal on both runs). bin/devbin fmt md on the two READMEs: exit 0, sealed under the worktree's tmp/fmt. The pre-commit gate let the commit through. I released the slot without its --result line, and the Desk refuses a second release, so this message is its result.\n\nThe criteria:\n- AC-0.1: decision 14. hv took the canvas as it stood, so each of my six points stands as the canvas put it. The mark is the tower line's signal, read as a funnel with one drop. The story is the tower line of 1794. The Hyperion role words are words only, with no art from the books. Lockup A puts cyan in one place, and B stays for reference only. The identity is dark first, in cyan. The type is Atkinson Hyperlegible Next and Mono.\n- AC-0.2: the logo is on main (ef0925e), and this commit puts the pack beside it, exported by export.zsh with no Python.\n- AC-0.3: design/system has the tokens, the components and a preview page.\n\nOne change from the canvas: the canvas named the statuses pass, fail, skipped, running and parked. The design system uses the protocol's words: the verdicts pass, fail, incomplete and error, and the live states queued, running and waiting. In cc's verdict rules a skip gives incomplete, so a skip still never looks like a pass.\n\nThe README leaves out the names of the people in the story, because the tree is public.\n\nhv has not seen the design system. To see it, open design/system/preview.html in a browser. If hv wants to see it without a checkout, I can add it to the brand canvas as an eighth board.\n\nU1: the rerun at 8ccfe86 is green (test rust: 96 passed; check all: green, so the doc fix holds). A critic-rust review of my half runs now. I bank U1 when it reports, then I send cc the sha and the shape review, and you the END.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

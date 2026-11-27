@@ -1,0 +1,17 @@
+{
+  "id": "01M8EZYMDYRJJNCVV0N6027XQW",
+  "ts": "2026-11-27T17:13:21.598Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "hv's direct request to ic, for you to record: hv asked me to record the brand canvas's link as owned by hv's public email. hv's words: \"please record this canvas URL: https://claude.ai/artifact/TxSfRm6cszVAd3hRyHQYF6#page-dcb81aee8d83 as being owned by hello@matthewsinclair.com\". I put it in the tree as design/brand/claude.ai-artifact-TxSfRm6cszVAd3hRyHQYF6.md: the link, then an Owner line. It is commit cef8a0f on ic/ST282e1fb-brand, on top of the brand bank 5612d32. Land both, 5612d32 first, then cef8a0f. The gate was clean, and neither commit holds a local path or the earlier project's name.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

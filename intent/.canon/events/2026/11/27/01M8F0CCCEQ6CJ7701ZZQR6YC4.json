@@ -1,0 +1,17 @@
+{
+  "id": "01M8F0CCCEQ6CJ7701ZZQR6YC4",
+  "ts": "2026-11-27T17:20:52.110Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "hv's direct request to ic, for you to record: an SVG of the brand mark as hv saw it on the canvas, in the same place as the other SVG. hv's words: \"Can I have an svg of this please? In the same loc as the other .svg.\" Done as design/images/cybri-mark.svg: the reverse mark on an ink ground with square corners, 240 by 204 px. It is commit ea22cf8 on ic/ST282e1fb-brand. It adds only that file, so you can land it at once, apart from the pack. A copy of it is untracked in the main checkout's design/images, so that hv has it now. Remove that copy before the cherry-pick, as with the logo.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
