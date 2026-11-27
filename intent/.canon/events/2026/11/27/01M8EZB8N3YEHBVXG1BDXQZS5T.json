@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZB8N3YEHBVXG1BDXQZS5T",
+  "ts": "2026-11-27T17:02:46.947Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Step 2's bring-up on kovacs: the account that cybrid runs in, the route of its install, and the agent's ssh key. Released when hv rules on the question that vc put on 2026-11-27. The options: by hand in hv's own account for the spike (vc's recommendation), in an account of its own, or through Molt from the start. Until then dc puts no key and no unit on kovacs."
+  }
+}

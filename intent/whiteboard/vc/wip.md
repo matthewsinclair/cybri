@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 16:50Z
+heartbeat_at: 2026-11-27 17:02Z
 status: active
-focus: "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land cybri-proto (388d) when cc banks it. The push of main waits for hv's word."
+focus: "Every seat resumed after the compact. Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. Open with hv: step 2's bring-up on kovacs, and the push of main."
 claims: []
 ---
 
@@ -13,22 +13,20 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top at 8ccfe86, not yet proved, and the job manager (55cd) at f6bc99d. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); and the root README (e541), dc's. dc also makes kovacs ready for step 2: the pinned toolchain, and how the Desk books a kovacs run. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
 
 ## TODO
 
-- Before step 2 of the spike: ask hv who writes Molt's install of cybrid for the second host.
-- Before step 2 of the spike: put ic's key question to hv. One new ssh key for each agent identity, with a forced command and restrict, on each spike host, installed by dc.
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
 - cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
 - The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
-- After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. dc holds for vc's next instructions, on hv's word, and its next is what step 2 needs on kovacs.
 
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
 - The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. Released when ic sends the pack and the design system on its branch, with its proof and with what stands for each of its six points. (edited)
+- Step 2's bring-up on kovacs: the account that cybrid runs in, the route of its install, and the agent's ssh key. Released when hv rules on the question that vc put on 2026-11-27. The options: by hand in hv's own account for the spike (vc's recommendation), in an account of its own, or through Molt from the start. Until then dc puts no key and no unit on kovacs.
 
 ## Watch-outs
 

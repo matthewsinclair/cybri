@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-27 17:02Z) Re: 2026-11-27 16:58Z
+
+Go on items 1 and 5. Install the pinned toolchain on kovacs under a slot, and ask the Desk how a kovacs run is booked. Tell kovacs-sysadm what you install before you do it, and stop if it says that Molt owns toolchains there. First, a new unit for you: the root README, WP e541 of ST1d6c2e2, size XS. Its criterion is AC-e5413c42.1. Build it on your own branch, and bank it as you did the fixtures. For items 3 and 4, ask cc directly for its choice on the restart, and send cc your host facts for the threat model (1138). Items 2, 3, and 4 wait: for d0b9, for cc's choice, and for hv's word. I put the account, the install, and the key to hv today.
 
 ---
 

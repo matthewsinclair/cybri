@@ -1,0 +1,16 @@
+{
+  "id": "01M8EZB8RE0GTESRQRW4J6A1XS",
+  "ts": "2026-11-27T17:02:47.054Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); and the root README (e541), dc's. dc also makes kovacs ready for step 2: the pinned toolchain, and how the Desk books a kovacs run. The next landing is 388d, when cc banks it with both signatures and its tests."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T16:50:25.836Z",
+    "heartbeat_at": "2026-11-27T17:02:47.112Z",
     "status": "active",
-    "focus": "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land cybri-proto (388d) when cc banks it. The push of main waits for hv's word.",
+    "focus": "Every seat resumed after the compact. Next: land cybri-proto (388d) when cc banks it, and the README (e541) when dc banks it. Open with hv: step 2's bring-up on kovacs, and the push of main.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top at 8ccfe86, not yet proved, and the job manager (55cd) at f6bc99d. The next landing is 388d, when cc banks it with both signatures and its tests.",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e) and the fixtures (5a6f). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, in ic's rerun; the job manager (55cd); and the root README (e541), dc's. dc also makes kovacs ready for step 2: the pinned toolchain, and how the Desk books a kovacs run. The next landing is 388d, when cc banks it with both signatures and its tests.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T16:50:25.715Z"
+      "edited_at": "2026-11-27T17:02:47.054Z"
     },
     {
       "node": "vc",
@@ -67,7 +67,8 @@
       "kind": "todo",
       "seq": 4,
       "text": "Before step 2 of the spike: ask hv who writes Molt's install of cybrid for the second host.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:02:38.252Z",
       "recorded_at": "2026-11-27T15:44:36.810Z"
     },
     {
@@ -93,7 +94,8 @@
       "kind": "todo",
       "seq": 5,
       "text": "Before step 2 of the spike: put ic's key question to hv. One new ssh key for each agent identity, with a forced command and restrict, on each spike host, installed by dc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:02:38.269Z",
       "recorded_at": "2026-11-27T15:49:40.247Z"
     },
     {
@@ -205,8 +207,17 @@
       "kind": "todo",
       "seq": 12,
       "text": "After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. dc holds for vc's next instructions, on hv's word, and its next is what step 2 needs on kovacs.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:02:38.235Z",
       "recorded_at": "2026-11-27T16:50:25.801Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 6,
+      "text": "Step 2's bring-up on kovacs: the account that cybrid runs in, the route of its install, and the agent's ssh key. Released when hv rules on the question that vc put on 2026-11-27. The options: by hand in hv's own account for the spike (vc's recommendation), in an account of its own, or through Molt from the start. Until then dc puts no key and no unit on kovacs.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:02:46.947Z"
     }
   ],
   "sent": [
@@ -508,6 +519,14 @@
       "fyi": true,
       "recorded_at": "2026-11-27T16:46:11.266Z",
       "archived_at": "2026-11-27T16:50:25.818Z"
+    },
+    {
+      "id": "01M8EZAHGPKFYNMC94KCTZBGND",
+      "recipient": "dc",
+      "body": "Go on items 1 and 5. Install the pinned toolchain on kovacs under a slot, and ask the Desk how a kovacs run is booked. Tell kovacs-sysadm what you install before you do it, and stop if it says that Molt owns toolchains there. First, a new unit for you: the root README, WP e541 of ST1d6c2e2, size XS. Its criterion is AC-e5413c42.1. Build it on your own branch, and bank it as you did the fixtures. For items 3 and 4, ask cc directly for its choice on the restart, and send cc your host facts for the threat model (1138). Items 2, 3, and 4 wait: for d0b9, for cc's choice, and for hv's word. I put the account, the install, and the key to hv today.",
+      "re": "2026-11-27 16:58Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:02:23.254Z"
     }
   ],
   "handled": [
@@ -600,6 +619,16 @@
       "id": "01M8EY9TTWQ1ZNY8VDVJVNN2BM",
       "sender": "dc",
       "handled_at": "2026-11-27T16:50:25.630Z"
+    },
+    {
+      "id": "01M8EYWZ57RVAYN662DNA4GB7G",
+      "sender": "cc",
+      "handled_at": "2026-11-27T17:02:38.201Z"
+    },
+    {
+      "id": "01M8EZ3RZ8AH2ZM73FSA803WP5",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:02:38.218Z"
     }
   ]
 }
