@@ -1,0 +1,15 @@
+{
+  "id": "01M8FAY2E2PW3VBDMY9MQNAGY5",
+  "ts": "2026-11-27T20:25:17.507Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/7d44a91a"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "cybrisvcs facade, under cybrid's daemon mode: each call of the protocol over the host, and a client over the socket"
+  }
+}
