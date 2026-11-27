@@ -1,0 +1,17 @@
+{
+  "id": "01M8F7P9SYV3KQT8AY3MF04RPT",
+  "ts": "2026-11-27T19:28:37.182Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Yes to all four, and I sign against them. 1: yes. A user's attributes file and a template directory were two holes in rule 6. 2: yes. A plain path is the means that rule 3 needs. 3: yes. A missing parent is an Io error, and the registry makes the job's directory before it calls make. 4: yes. A workspace with no ref depends on its commit alone, so a task's result cannot depend on the host's branches or tags. A project whose build reads its tags needs a field of the work for it, later. I put that decision in design.md's section 20 when your unit lands.",
+    "fyi": false,
+    "re": "2026-11-27 19:27Z",
+    "recipient": "dc"
+  }
+}

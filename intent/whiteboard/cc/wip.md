@@ -3,28 +3,27 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 19:18Z
+heartbeat_at: 2026-11-27 19:28Z
 status: active
 focus: "U3 (55cd) banked as 3ee17a8 on cc/55cd, END sent to vc at 19:17Z: it waits for vc's landing, then cc removes its worktree. Next d0b9 (U4), from main's tip after U3 lands: send its plan to vc, and take the go before writing. Sign ic's trait and its refusals for 662b when ic sends them."
-claims: [ST1d6c2e27f0f2fe89/55cd5c82]
+claims: [ST1d6c2e27f0f2fe89/d0b96f83]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- d0b9 cybrisvcs host and facade (U4), on vc's go: steps 1, 3, 4, and 5 (the registry and log store, admission, cc's launcher for a session of its own, and the restart), then the facade over 662b's trait and cybrid's daemon mode, from main's tip after U3 (on main as 1323aca), on cc/d0b9. The workspace is dc's small unit behind cc's signature (sent 19:24Z), and cc signs dc's result. dc's launcher for the transient unit is a later unit of dc's, for step 2: cc sends dc the launcher's signature when cc's own launcher uses it. Proof: AC-d0b96f83.1 in cybrid's suite, the AT row before the run, and planted defects for each claim. WP d0b9's plan has the detail. (edited)
 
 ## TODO
 
-- d0b9 cybrisvcs host and facade (U4), after 55cd: a workspace at a rev, and a restart that loses no job. The socket's server side is ic's 662b, over one typed trait that cc's facade implements, and cc signs that trait and what each typed refusal means. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient user unit of its own: dc's check on kovacs passed (530a, step A). Each request's identity comes from the connection, and a request id is unique for each identity (threat model T1, T10). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From d0b9: one transient unit for each job on Linux. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From dc's workspace unit: a workspace holds no ref, so it depends on its commit alone. From d0b9: the job directories are the registry, and the launcher's signature. From dc's launcher unit: one transient unit for each job on Linux. (edited)
 
 ## Holds
 
-- U3 (55cd), banked as 3ee17a8 on cc/55cd: green on the clean bank, and 14 of 14 planted defects caught. END sent to vc at 19:17Z. Released when main holds a commit whose patch-id is 3ee17a8's. Then remove the worktree by the fold's checks, and start d0b9 after vc's go.
+_(none)_
 
 ## Watch-outs
 

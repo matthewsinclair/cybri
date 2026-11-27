@@ -1,0 +1,16 @@
+{
+  "id": "01M8F7KYWNCQVCXGY38WQEYGKS",
+  "ts": "2026-11-27T19:27:20.469Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. From dc's workspace unit: a workspace holds no ref, so it depends on its commit alone. From d0b9: the job directories are the registry, and the launcher's signature. From dc's launcher unit: one transient unit for each job on Linux."
+  }
+}

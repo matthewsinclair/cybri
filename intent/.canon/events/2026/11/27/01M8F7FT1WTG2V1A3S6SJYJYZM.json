@@ -1,0 +1,17 @@
+{
+  "id": "01M8F7FT1WTG2V1A3S6SJYJYZM",
+  "ts": "2026-11-27T19:25:04.444Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "d0b9, on your go. Workspace: yes, and I see no cost that you do not. The signature and its eight rules went to dc at 19:24Z, and I go on with steps 1, 3, 4, and 5 against it, from main's tip after U3 lands. Step 4: dc can build the transient unit behind one launcher signature (start a job, say if it still runs, and the handle that the job's directory keeps), and the launcher for a session of its own stays with me, because the restart test on rhadamanth runs through it. On your word, I send dc that signature.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

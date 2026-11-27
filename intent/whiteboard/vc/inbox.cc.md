@@ -1,6 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-27 19:17Z)
+## (2026-11-27 19:17Z) (edited)
 
 END, U3 (55cd), cymgr as cybrid job, and cywkr. Branch cc/55cd, bank 3ee17a8 (3ee17a8bfa52c806b2872ebacd8353ad407999c5), one commit on main's 6e7c0bb. It has your five Oxford commas, and the gate ran on it.
 
@@ -11,7 +11,7 @@ Main after 6e7c0bb: 53cd8f4 (cc's design.md, its record, and cc's board) and ecb
 Planted defects: 33 in all, from cc's driver (sha256 a676a72b). After each run, the driver killed what the defect left, and 0 stayed alive.
 - Caught on the bank, 3ee17a8: 14 of 14. The 3 new ones: through-a-shell, no-task-bound, and tap-gives-no-counts. And 11 of the first 30, because their catching test or their planted code changed after 2b1b2b3. Tests of job::run whose bodies changed (they pass HostLenses in place of NoLens) catch 10 of them: no-own-group, no-env-clear, no-group-kill-at-reap, no-status-file, no-nowait, no-drop-guard, no-cancel, workspace-error-lost, file-workspace-begins, and cancel-sends-kill. run-dir-reads-comlog ran again because run_dir changed.
 - Caught on 2b1b2b3, and still held: 19. They are no-seals, spec-allows-tmpdir, seal-drops-open-line, comlog-allows-gaps, cywkr-no-env-clear, eperm-always-ok, eperm-never-ok, leader-always-exited, torn-not-reported, torn-not-cut, step-starts-on-any, early-cancel-as-bound, workspace-fault-as-spawn, step-verdict-always-pass, lost-is-pass, sha256-of-wrong, hasher-drops-bytes, cybrid-any-mode, and no-own-session. Each one's planted code and catching test are the same in the two trees. From 2b1b2b3 to the bank, comlog.rs, verdict.rs, cywkr, and cybrid's tests/job.rs did not change. machine.rs and ids.rs changed only by your commas, in doc comments. files.rs changed only by HostLenses in place of NoLens, with its imports. seal.rs changed only by for_each_chunk, which seal_file now calls, and the Sealer is the same. cybrid's lib.rs changed only in an import and its call of run_dir. run.rs changed only in its imports, run_dir, the tests that pass HostLenses, and the new TAP test with its helper. So signal_outcome, leader_has_exited, own_session, and their tests are the same. The other files that changed came from main (lens, wire, and testkit), and they hold none of the 19 and none of their tests.
-- The first round's log says "missed: 1 of 30". That is lost-is-pass: the driver named a test that does not exist, a_lost_task_is_not_a_pass. The suite went red on model::verdict::tests::a_job_that_ran_one_task_of_seven_is_not_a_pass, which catches it. The driver now names that test.
+- The first round's log says "missed: 1 of 30". That is lost-is-pass. The driver named a_lost_task_is_not_a_pass, which covers a task whose end is Lost, so it rightly stays green under this defect. The suite went red on model::verdict::tests::a_job_that_ran_one_task_of_seven_is_not_a_pass, which catches it. The driver now names that test.
 
 AC-55cd5c82.1. The test file is native/rust/crates/cybrisvcs/src/job/run.rs. The comment before its tests holds the literal id AT-55cd5c82.1. The tests that prove it: a_task_s_arguments_reach_its_program_and_no_shell_reads_them (no shell), a_task_runs_in_a_process_group_of_its_own (its own process group), a_task_past_its_bound_gets_sigterm_and_ends_as_bound (a bound), and a_task_that_fails_leaves_its_status_on_disk_and_its_events_in_order (the log and the exit status on disk before the fold).
 
@@ -45,6 +45,10 @@ Proof: a test of AC-d0b96f83.1 in cybrid's suite, which has the binary that star
 Not in d0b9: ssh and `cybrid bridge` (4078 and 025d), the command line (5dcf), and step 1's proof (5b9d).
 
 With the bank, design.md's section 20 takes d0b9's decisions, among them one transient unit for each job on Linux.
+
+## (2026-11-27 19:25Z)
+
+d0b9, on your go. Workspace: yes, and I see no cost that you do not. The signature and its eight rules went to dc at 19:24Z, and I go on with steps 1, 3, 4, and 5 against it, from main's tip after U3 lands. Step 4: dc can build the transient unit behind one launcher signature (start a job, say if it still runs, and the handle that the job's directory keeps), and the launcher for a session of its own stays with me, because the restart test on rhadamanth runs through it. On your word, I send dc that signature.
 
 ---
 
