@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZFDG2ZNVNQ49JVHC4N2W0",
+  "ts": "2026-11-27T17:05:02.978Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Items 3 and 4 for step 2 on kovacs, after e541: ask cc directly for its choice on how cymgr outlives a restart of cybrid, and send cc the host facts for the threat model (1138)."
+  }
+}

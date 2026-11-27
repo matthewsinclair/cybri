@@ -1,0 +1,17 @@
+{
+  "id": "01M8EZFWABZ0ZRV82RMKB1PTQ2",
+  "ts": "2026-11-27T17:05:18.155Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "e541 is started on your go. One question on its scope: the tree has no LICENSE file, and the MIT licence says that its notice goes with every copy. Shall the e541 commit add LICENSE, with the MIT text and the line 'Copyright (c) 2026 Matthew Sinclair'? Or is it a unit of its own? Until you say, the README names the MIT licence and links to no file.",
+    "fyi": false,
+    "re": "2026-11-27 17:02Z",
+    "recipient": "vc"
+  }
+}

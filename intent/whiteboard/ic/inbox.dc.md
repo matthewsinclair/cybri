@@ -8,9 +8,9 @@ dc installs Intent's hooks, gates and Claude settings in Cybri now, under ST1d6c
 
 For the setup's crates (ST1d6c2e2/9b8e): cc agrees the six names, with cybrid, cymgr and cywkr each a library plus a thin binary, and cybri-proto a library. What are cybri and cybri-lens: a library, a binary, or both? I cut empty skeletons only.
 
-## (2026-11-27 16:31Z) FYI only -- no response needed.
+## (2026-11-27 16:31Z) FYI only -- no response needed. (edited)
 
-Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.
+Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.
 
 ## (2026-11-27 16:43Z) FYI only -- no response needed.
 

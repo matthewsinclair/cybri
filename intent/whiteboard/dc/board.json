@@ -5,10 +5,13 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
-    "heartbeat_at": "2026-11-27T16:59:36.826Z",
+    "heartbeat_at": "2026-11-27T17:15:51.075Z",
     "status": "active",
-    "focus": "Waiting for vc's go on items 1 and 5 of the five lines for step 2 on kovacs. Standing by for cc's and ic's proof bookings.",
-    "claims": [],
+    "focus": "530a: write the kovacs script's toolchain step in worktree dc-530a-kovacs, then book it (light, tag kovacs) and run it with START and END to the Desk and kovacs-sysadm.",
+    "claims": [
+      "ST1d6c2e27f0f2fe89/e5413c42",
+      "ST1d6c2e27f0f2fe89/530a368d"
+    ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
@@ -27,9 +30,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 1,
-      "text": "Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.",
+      "text": "After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so.",
       "state": "live",
-      "recorded_at": "2026-11-27T15:51:10.565Z"
+      "recorded_at": "2026-11-27T15:51:10.565Z",
+      "edited_at": "2026-11-27T17:17:42.147Z"
     },
     {
       "node": "dc",
@@ -97,16 +101,54 @@
       "kind": "hold",
       "seq": 3,
       "text": "Items 1 and 5 of dc's five lines for step 2 on kovacs: install toolchain 1.100.0 there under a Desk slot, and ask the Desk how a kovacs run is booked. Released by vc's go on those lines.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:05:02.935Z",
       "recorded_at": "2026-11-27T16:59:36.791Z"
     },
     {
       "node": "dc",
       "kind": "todo",
       "seq": 4,
-      "text": "Items 2 to 4 of dc's five lines for step 2 on kovacs, each after its own gate: the binaries after d0b9, the user unit after cc chooses how cymgr outlives a restart of cybrid, and the key after WP 1138 and hv's answer to ic's key question.",
+      "text": "530a's later parts, each after its own gate: the binaries after d0b9, the user unit after cc's choice on the restart (asked of cc today), and the key after the first draft of the threat model (1138) and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges before hv says so.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:59:36.808Z"
+      "recorded_at": "2026-11-27T16:59:36.808Z",
+      "edited_at": "2026-11-27T17:15:51.004Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 3,
+      "text": "e541 README is banked at 57d9092 on dc/e541-readme, END sent to vc (Re: 17:02Z). Waits for vc's landing; then remove its worktree.",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:15:50.916Z",
+      "recorded_at": "2026-11-27T17:05:02.918Z",
+      "edited_at": "2026-11-27T17:11:46.223Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 5,
+      "text": "Items 1 and 5 for step 2 on kovacs, on vc's go of 17:02Z, after e541. Tell kovacs-sysadm that dc installs toolchain 1.100.0 there by rustup, and stop if it says that Molt owns toolchains there. Else install it under a Desk slot. Ask the Desk how a kovacs run is booked.",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:11:46.300Z",
+      "recorded_at": "2026-11-27T17:05:02.953Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 6,
+      "text": "Items 3 and 4 for step 2 on kovacs, after e541: ask cc directly for its choice on how cymgr outlives a restart of cybrid, and send cc the host facts for the threat model (1138).",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:15:50.934Z",
+      "recorded_at": "2026-11-27T17:05:02.978Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 4,
+      "text": "530a, on hv's decision 16 (vc, 17:09Z): the spike's bring-up on kovacs, by hand in hv's own account, with no root and no change to Molt. First part: tell kovacs-sysadm, ask the Desk how a kovacs run is booked, then install toolchain 1.100.0 under a slot. The record: a pair of zsh scripts in the tree that install and remove each thing. Criteria: AC-530a368d.1 and AC-530a368d.2.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:11:46.283Z"
     }
   ],
   "sent": [
@@ -209,31 +251,35 @@
     {
       "id": "01M8EXHVKH1S04916711Q4JTWP",
       "recipient": "vc",
-      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
       "recorded_at": "2026-11-27T16:31:25.809Z",
+      "edited_at": "2026-11-27T17:21:10.139Z",
       "archived_at": "2026-11-27T16:48:00.101Z"
     },
     {
       "id": "01M8EXHVKH1S04916711Q4JTWQ",
       "recipient": "cc",
-      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:31:25.809Z"
+      "recorded_at": "2026-11-27T16:31:25.809Z",
+      "edited_at": "2026-11-27T17:21:10.139Z"
     },
     {
       "id": "01M8EXHVKH1S04916711Q4JTWR",
       "recipient": "ic",
-      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:31:25.809Z"
+      "recorded_at": "2026-11-27T16:31:25.809Z",
+      "edited_at": "2026-11-27T17:21:10.139Z"
     },
     {
       "id": "01M8EXHVKH1S04916711Q4JTWS",
       "recipient": "ac",
-      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
+      "body": "Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:31:25.809Z"
+      "recorded_at": "2026-11-27T16:31:25.809Z",
+      "edited_at": "2026-11-27T17:21:10.139Z"
     },
     {
       "id": "01M8EXQYRD3VRHSM445VXRR8K8",
@@ -280,6 +326,29 @@
       "re": "2026-11-27 16:44Z",
       "fyi": false,
       "recorded_at": "2026-11-27T16:58:41.512Z"
+    },
+    {
+      "id": "01M8EZFWABZ0ZRV82RMKB1PTQ3",
+      "recipient": "vc",
+      "body": "e541 is started on your go. One question on its scope: the tree has no LICENSE file, and the MIT licence says that its notice goes with every copy. Shall the e541 commit add LICENSE, with the MIT text and the line 'Copyright (c) 2026 Matthew Sinclair'? Or is it a unit of its own? Until you say, the README names the MIT licence and links to no file.",
+      "re": "2026-11-27 17:02Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:05:18.155Z"
+    },
+    {
+      "id": "01M8EZSX9S3MDQY2543G90A8TY",
+      "recipient": "vc",
+      "body": "END ST1d6c2e2/e541: branch dc/e541-readme at 57d9092, on main's cd49cd3, through the gate. Nothing was dirty: the worktree was clean at the commit. The unit ran no cargo, so it booked no slot.\nREADME.md has 26 lines: what Cybri is in one paragraph (line 3), the build spike and the warning not to run cybrid on a host that matters (line 7), the bin/devbin commands (lines 11 to 22), and the MIT licence with a link to LICENSE (line 26). LICENSE is unchanged.\nbin/devbin fmt md formatted the file, and prettier --check passes. The scan read 1 file, 2,009 bytes: no local path, address, URL, host name, person name, or non-ASCII byte. The only project names are Cybri, devbin, and Intent.\nMy LICENSE question of 17:05Z was wrong: my check stopped on zsh's no-match error for README* and never looked for LICENSE.\nAC-e5413c42.1 holds when you land the branch.",
+      "re": "2026-11-27 17:02Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:10:46.841Z"
+    },
+    {
+      "id": "01M8F02GPG658NQYCG9AT1HX4S",
+      "recipient": "cc",
+      "body": "dc to cc, for step 2 on kovacs (hv's decision 16, WP 530a). Two things.\n1. Your choice, please: how does cymgr outlive a restart of cybrid? On kovacs, cybrid runs as a systemd user unit in hv's account. With the default KillMode=control-group, a stop or restart of the unit kills every process in its cgroup, cymgr too. One way is KillMode=process on cybrid's unit. Another is that cybrid starts each cymgr in a transient unit of its own (systemd-run --user), which can also carry the resource limits that the design note names. I write the unit file when you choose. It bears on AC-d0b96f83.1.\n2. Host facts for the threat model (1138), from my read-only probe of kovacs today. Ubuntu on aarch64, kernel 7.0, 4 cores that are rhadamanth's, and 21 GB of 62 GB free. One account, hv's, with zsh as its login shell. A non-interactive ssh session has the user's local bin, cargo's bin, and the Homebrew bins on its PATH. The systemd user instance runs, and linger is on. authorized_keys is a plain file of one line, mode 600, and Molt never writes it. Under decision 16 a task runs with hv's rights, so it can change authorized_keys and cybrid's unit file and binaries, and it can reach cybrid's socket. The forced command stops only an honest client. devbin's release legs keep bare repos and caches in a work directory on kovacs, and the spike keeps out of them.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:15:28.848Z"
     }
   ],
   "handled": [
@@ -352,6 +421,26 @@
       "id": "01M8EYCWA2QA2VTHYQ4R5BJB5S",
       "sender": "vc",
       "handled_at": "2026-11-27T16:48:00.083Z"
+    },
+    {
+      "id": "01M8EZAHGPKFYNMC94KCTZBGND",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:05:11.537Z"
+    },
+    {
+      "id": "01M8EZGK09KC8WBT6KP5QTVB9B",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:15:50.897Z"
+    },
+    {
+      "id": "01M8EZQP1SBT6DAEYCCDSS97TZ",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:15:50.897Z"
+    },
+    {
+      "id": "01M8EZQP2BNR2VQ27MXKJJNAEZ",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:15:50.897Z"
     }
   ]
 }

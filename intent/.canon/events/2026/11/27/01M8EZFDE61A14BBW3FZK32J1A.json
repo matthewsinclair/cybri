@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZFDE61A14BBW3FZK32J1A",
+  "ts": "2026-11-27T17:05:02.918Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "e541 README is banked at 57d9092 on dc/e541-readme, END sent to vc (Re: 17:02Z). Waits for vc's landing; then remove its worktree."
+  }
+}

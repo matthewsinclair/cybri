@@ -3,27 +3,27 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 16:59Z
+heartbeat_at: 2026-11-27 17:15Z
 status: active
-focus: "Waiting for vc's go on items 1 and 5 of the five lines for step 2 on kovacs. Standing by for cc's and ic's proof bookings."
-claims: []
+focus: "530a: write the kovacs script's toolchain step in worktree dc-530a-kovacs, then book it (light, tag kovacs) and run it with START and END to the Desk and kovacs-sysadm."
+claims: [ST1d6c2e27f0f2fe89/e5413c42, ST1d6c2e27f0f2fe89/530a368d]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-_(none)_
+- 530a, on hv's decision 16 (vc, 17:09Z): the spike's bring-up on kovacs, by hand in hv's own account, with no root and no change to Molt. First part: tell kovacs-sysadm, ask the Desk how a kovacs run is booked, then install toolchain 1.100.0 under a slot. The record: a pair of zsh scripts in the tree that install and remove each thing. Criteria: AC-530a368d.1 and AC-530a368d.2.
 
 ## TODO
 
-- Later, from vc's brief: the Desk bookings, and the install of cybrid on each host.
+- After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - Declare shell when ic's zsh export script for the brand pack lands in the tree (vc's ruling). Check first what devbin's shell test gate needs: it runs bats suites.
-- Items 2 to 4 of dc's five lines for step 2 on kovacs, each after its own gate: the binaries after d0b9, the user unit after cc chooses how cymgr outlives a restart of cybrid, and the key after WP 1138 and hv's answer to ic's key question.
+- 530a's later parts, each after its own gate: the binaries after d0b9, the user unit after cc's choice on the restart (asked of cc today), and the key after the first draft of the threat model (1138) and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges before hv says so. (edited)
 
 ## Holds
 
-- Items 1 and 5 of dc's five lines for step 2 on kovacs: install toolchain 1.100.0 there under a Desk slot, and ask the Desk how a kovacs run is booked. Released by vc's go on those lines.
+_(none)_
 
 ## Watch-outs
 

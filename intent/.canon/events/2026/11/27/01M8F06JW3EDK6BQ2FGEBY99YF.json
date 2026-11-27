@@ -1,0 +1,16 @@
+{
+  "id": "01M8F06JW3EDK6BQ2FGEBY99YF",
+  "ts": "2026-11-27T17:17:42.147Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 1,
+    "text": "After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so."
+  }
+}

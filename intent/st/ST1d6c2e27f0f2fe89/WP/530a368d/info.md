@@ -2,7 +2,7 @@
 wp_id: WP-530a
 title: Step 2 bring-up on kovacs: the toolchain, the binaries, the unit, the key, and their removal
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-530a: Step 2 bring-up on kovacs: the toolchain, the binaries, the unit, the key, and their removal

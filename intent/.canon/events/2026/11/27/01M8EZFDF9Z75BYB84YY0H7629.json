@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZFDF9Z75BYB84YY0H7629",
+  "ts": "2026-11-27T17:05:02.953Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Items 1 and 5 for step 2 on kovacs, on vc's go of 17:02Z, after e541. Tell kovacs-sysadm that dc installs toolchain 1.100.0 there by rustup, and stop if it says that Molt owns toolchains there. Else install it under a Desk slot. Ask the Desk how a kovacs run is booked."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8EZVQBBGHDYYC9Z5NPYYWGA",
+  "ts": "2026-11-27T17:11:46.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "530a, on hv's decision 16 (vc, 17:09Z): the spike's bring-up on kovacs, by hand in hv's own account, with no root and no change to Molt. First part: tell kovacs-sysadm, ask the Desk how a kovacs run is booked, then install toolchain 1.100.0 under a slot. The record: a pair of zsh scripts in the tree that install and remove each thing. Criteria: AC-530a368d.1 and AC-530a368d.2."
+  }
+}

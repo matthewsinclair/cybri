@@ -1,0 +1,16 @@
+{
+  "id": "01M8EZFDKCAC41KCFBA6FRZZCN",
+  "ts": "2026-11-27T17:05:03.084Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, each after its own gate: the binaries after d0b9, the user unit after cc's choice on the restart (asked of cc today), and the key after the first draft of the threat model (1138) and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges before hv says so."
+  }
+}

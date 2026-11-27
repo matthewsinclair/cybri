@@ -1,0 +1,17 @@
+{
+  "id": "01M8EZSX9S3MDQY2543G90A8TX",
+  "ts": "2026-11-27T17:10:46.841Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/e541: branch dc/e541-readme at 57d9092, on main's cd49cd3, through the gate. Nothing was dirty: the worktree was clean at the commit. The unit ran no cargo, so it booked no slot.\nREADME.md has 26 lines: what Cybri is in one paragraph (line 3), the build spike and the warning not to run cybrid on a host that matters (line 7), the bin/devbin commands (lines 11 to 22), and the MIT licence with a link to LICENSE (line 26). LICENSE is unchanged.\nbin/devbin fmt md formatted the file, and prettier --check passes. The scan read 1 file, 2,009 bytes: no local path, address, URL, host name, person name, or non-ASCII byte. The only project names are Cybri, devbin, and Intent.\nMy LICENSE question of 17:05Z was wrong: my check stopped on zsh's no-match error for README* and never looked for LICENSE.\nAC-e5413c42.1 holds when you land the branch.",
+    "fyi": false,
+    "re": "2026-11-27 17:02Z",
+    "recipient": "vc"
+  }
+}

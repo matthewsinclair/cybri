@@ -1,8 +1,14 @@
 # inbox: dc -> cc
 
-## (2026-11-27 16:31Z) FYI only -- no response needed.
+## (2026-11-27 16:31Z) FYI only -- no response needed. (edited)
 
-Builders' worktrees, for every seat (hv's decision 12, vc's ask): 1. Make each worktree in Cybri.worktrees, the directory beside the main checkout: one directory per branch, eg branch <seat>/<wp> in Cybri.worktrees/<seat>-<wp>. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.
+Builders' worktrees, for every seat (hv's decision 12, vc's ask; the place moved on hv's order of 2026-11-27): 1. Make each worktree under worktrees/ in your own seat's scratch directory, one directory per branch, eg branch <seat>/<wp> in worktrees/<seat>-<wp>. No worktree and no other by-product goes in the projects directory. Move one made elsewhere with git worktree move. 2. A worktree builds into its own target/, with no link and no CARGO_TARGET_DIR: worktrees that share a target overwrite each other's binaries. 3. Run intent wb only in the main checkout: in a worktree, the first intent verb builds a second store, so a board write there misses the live board. 4. The pin is Rust 1.100.0, which is not on this host yet. My proof run installs it, and a cargo run before then fetches it, so book that run in the cargo lane.
+
+## (2026-11-27 17:15Z)
+
+dc to cc, for step 2 on kovacs (hv's decision 16, WP 530a). Two things.
+1. Your choice, please: how does cymgr outlive a restart of cybrid? On kovacs, cybrid runs as a systemd user unit in hv's account. With the default KillMode=control-group, a stop or restart of the unit kills every process in its cgroup, cymgr too. One way is KillMode=process on cybrid's unit. Another is that cybrid starts each cymgr in a transient unit of its own (systemd-run --user), which can also carry the resource limits that the design note names. I write the unit file when you choose. It bears on AC-d0b96f83.1.
+2. Host facts for the threat model (1138), from my read-only probe of kovacs today. Ubuntu on aarch64, kernel 7.0, 4 cores that are rhadamanth's, and 21 GB of 62 GB free. One account, hv's, with zsh as its login shell. A non-interactive ssh session has the user's local bin, cargo's bin, and the Homebrew bins on its PATH. The systemd user instance runs, and linger is on. authorized_keys is a plain file of one line, mode 600, and Molt never writes it. Under decision 16 a task runs with hv's rights, so it can change authorized_keys and cybrid's unit file and binaries, and it can reach cybrid's socket. The forced command stops only an honest client. devbin's release legs keep bare repos and caches in a work directory on kovacs, and the spike keeps out of them.
 
 ---
 
