@@ -141,6 +141,38 @@ mod tests {
     }
   }
 
+  /// A read in a short form that keeps all of it: a line is the runs of
+  /// its bytes, each run a byte and its count. A test of long lines compares
+  /// this form, so a failure prints a few runs, and not each byte of a line.
+  #[derive(Debug, PartialEq, Eq)]
+  enum Short {
+    Line(Vec<(char, usize)>),
+    TooLong { len: usize },
+    End,
+  }
+
+  fn short(read: LineRead) -> Short {
+    match read {
+      LineRead::Line(line) => {
+        let mut runs: Vec<(char, usize)> = Vec::new();
+        for byte in line.into_iter().map(char::from) {
+          match runs.last_mut() {
+            Some((last, count)) if *last == byte => *count += 1,
+            _ => runs.push((byte, 1)),
+          }
+        }
+        Short::Line(runs)
+      }
+      LineRead::TooLong { len } => Short::TooLong { len },
+      LineRead::End => Short::End,
+    }
+  }
+
+  /// Every read of a stream, to its end, in the short form.
+  fn shorts(reader: impl BufRead) -> Vec<Short> {
+    reads(reader).into_iter().map(short).collect()
+  }
+
   #[test]
   fn each_line_comes_without_its_newline_and_then_the_end_whatever_the_buffer() {
     let input = b"one\n\ntwo\nthree";
@@ -166,27 +198,30 @@ mod tests {
       input.extend_from_slice(line);
       input.push(b'\n');
     }
-    let want = [
+    let want: Vec<Short> = [
       LineRead::Line(longest.clone()),
       LineRead::TooLong {
         len: over.len() + 1,
       },
       LineRead::Line(longest),
       LineRead::End,
-    ];
-    assert_eq!(reads(BufReader::new(&input[..])), want);
+    ]
+    .into_iter()
+    .map(short)
+    .collect();
+    assert_eq!(shorts(BufReader::new(&input[..])), want);
   }
 
   #[test]
   fn a_line_over_the_limit_at_the_end_counts_the_newline_that_did_not_come() {
     let over = vec![b'y'; MAX_LINE_BYTES * 2];
     let want = [
-      LineRead::TooLong {
+      Short::TooLong {
         len: over.len() + 1,
       },
-      LineRead::End,
+      Short::End,
     ];
-    assert_eq!(reads(BufReader::new(&over[..])), want);
+    assert_eq!(shorts(BufReader::new(&over[..])), want);
   }
 
   /// A stream that is interrupted before each byte that it gives.

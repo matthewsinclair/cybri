@@ -1,0 +1,307 @@
+//! What fatline's tests share: a fake of the facade, and serve on a thread
+//! of its own, with a connector that gives it connections.
+
+use std::collections::BTreeMap;
+use std::io;
+use std::os::unix::net::UnixStream;
+use std::sync::Mutex;
+use std::sync::mpsc::{self, Sender};
+use std::thread;
+use std::time::Duration;
+
+use serde::Serialize;
+use serde_json::Value;
+
+use crate::fatline::serve::{Answer, Config, ServeError, serve};
+use crate::model::calls::{
+  Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+};
+use crate::model::event::{Timestamp, WorkDigest};
+use crate::model::facts::Facts;
+use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, VerbName};
+use crate::model::refusal::Refusal;
+use crate::model::result::{Inputs, JobResult, JobStatus, Times};
+use crate::model::state::JobState;
+use crate::model::verdict::Tally;
+use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
+use crate::wire::hello::Peer;
+use crate::wire::method::Method;
+use crate::wire::shown::Shown;
+use crate::wire::untrusted::Untrusted;
+
+/// The longest time that a test's client waits for a line from the host. A
+/// host that sends no line fails its test, and does not hang the suite.
+pub(crate) const REPLY_WAIT: Duration = Duration::from_secs(30);
+
+pub(crate) fn client_peer() -> Peer {
+  Peer {
+    name: "cybri".to_owned(),
+    version: "0.1.0".to_owned(),
+  }
+}
+
+pub(crate) fn host_peer() -> Peer {
+  Peer {
+    name: "cybrid".to_owned(),
+    version: "0.1.0".to_owned(),
+  }
+}
+
+pub(crate) fn agent(name: &str) -> IdentityName {
+  IdentityName::parse(name).unwrap()
+}
+
+pub(crate) fn job() -> JobId {
+  JobId::parse("j1").unwrap()
+}
+
+fn host_name() -> HostName {
+  HostName::parse("host-1").unwrap()
+}
+
+pub(crate) fn work() -> Work {
+  Work {
+    workspace: Workspace {
+      repo: RepoName::parse("devbin").unwrap(),
+      rev: Rev::parse(&"a".repeat(40)).unwrap(),
+    },
+    lane: None,
+    bound: None,
+    steps: vec![Step {
+      does: Does::Run(Run {
+        verb: VerbName::parse("lint").unwrap(),
+        args: Vec::new(),
+        bound: None,
+        lens: None,
+      }),
+      on_fail: OnFail::Stop,
+    }],
+  }
+}
+
+/// One call that the fake took: the method, the caller that serve gave it,
+/// the params as they came, and the result that it gave, if it gave one.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Call {
+  pub(crate) method: Method,
+  pub(crate) caller: Caller,
+  pub(crate) params: Value,
+  pub(crate) result: Option<Value>,
+}
+
+/// A fake of the facade. It records each call that serve makes, and gives
+/// a fixed result, or the refusal that the test sets.
+#[derive(Default)]
+pub(crate) struct Fake {
+  calls: Mutex<Vec<Call>>,
+  /// The refusal that each function but `admit` gives, while it is set.
+  refusal: Mutex<Option<Refusal>>,
+  /// An identity that `admit` refuses.
+  stranger: Option<IdentityName>,
+}
+
+impl Fake {
+  pub(crate) fn refusing(stranger: &str) -> Fake {
+    Fake {
+      stranger: Some(agent(stranger)),
+      ..Fake::default()
+    }
+  }
+
+  pub(crate) fn refuse(&self, refusal: Option<Refusal>) {
+    *self.refusal.lock().unwrap() = refusal;
+  }
+
+  pub(crate) fn calls(&self) -> Vec<Call> {
+    self.calls.lock().unwrap().clone()
+  }
+
+  pub(crate) fn methods(&self) -> Vec<Method> {
+    self.calls().into_iter().map(|call| call.method).collect()
+  }
+
+  /// Records a call, and gives the refusal if the test set one, or else the
+  /// result.
+  fn answer<P: Serialize, R: Serialize>(
+    &self,
+    method: Method,
+    caller: &Caller,
+    params: &P,
+    result: R,
+  ) -> Result<R, Refusal> {
+    let refusal = self.refusal.lock().unwrap().clone();
+    self.calls.lock().unwrap().push(Call {
+      method,
+      caller: caller.clone(),
+      params: serde_json::to_value(params).unwrap(),
+      result: refusal
+        .is_none()
+        .then(|| serde_json::to_value(&result).unwrap()),
+    });
+    match refusal {
+      Some(refusal) => Err(refusal),
+      None => Ok(result),
+    }
+  }
+}
+
+impl Answer for Fake {
+  fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
+    self.calls.lock().unwrap().push(Call {
+      method: Method::Hello,
+      caller: caller.clone(),
+      params: Value::Null,
+      result: None,
+    });
+    match caller {
+      Caller::Agent(identity) if Some(identity) == self.stranger.as_ref() => {
+        Err(Refusal::IdentityUnknown {
+          identity: identity.clone(),
+        })
+      }
+      _ => Ok(()),
+    }
+  }
+
+  fn facts(&self, caller: &Caller) -> Result<Facts, Refusal> {
+    let facts = Facts {
+      host: host_name(),
+      at: Timestamp { unix_ms: 0 },
+      os: "linux".to_owned(),
+      arch: "aarch64".to_owned(),
+      cores: 1,
+      memory_bytes: 1 << 30,
+      load: [0.0; 3],
+      disks: Vec::new(),
+      lanes: Vec::new(),
+      tools: BTreeMap::new(),
+      cybrid: "0.1.0".to_owned(),
+    };
+    self.answer(Method::Facts, caller, &Value::Null, facts)
+  }
+
+  fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
+    self.answer(Method::Submit, caller, &submit, Submitted { job: job() })
+  }
+
+  fn wait(&self, caller: &Caller, wait: Wait) -> Result<Waited, Refusal> {
+    let waited = Waited {
+      jobs: vec![JobNow {
+        job: job(),
+        state: JobState::Ended,
+      }],
+      bound_passed: false,
+    };
+    self.answer(Method::Wait, caller, &wait, waited)
+  }
+
+  fn status(&self, caller: &Caller, view: JobView) -> Result<JobStatus, Refusal> {
+    let status = JobStatus {
+      job: job(),
+      state: JobState::Queued,
+      tasks: Shown::default(),
+    };
+    self.answer(Method::Status, caller, &view, status)
+  }
+
+  fn result(&self, caller: &Caller, view: JobView) -> Result<JobResult, Refusal> {
+    let result = JobResult {
+      job: job(),
+      state: JobState::Queued,
+      verdict: None,
+      tally: Tally::default(),
+      tests: None,
+      reasons: Shown::default(),
+      failures: Shown::default(),
+      inputs: Inputs {
+        host: host_name(),
+        repo: RepoName::parse("devbin").unwrap(),
+        rev: Rev::parse(&"a".repeat(40)).unwrap(),
+        work: WorkDigest(Sha256::of(b"work")),
+        cybrid: "0.1.0".to_owned(),
+        tools: BTreeMap::new(),
+      },
+      times: Times {
+        accepted: Timestamp { unix_ms: 0 },
+        started: None,
+        ended: None,
+      },
+    };
+    self.answer(Method::Result, caller, &view, result)
+  }
+
+  fn logs(&self, caller: &Caller, logs: LogsOf) -> Result<LogView, Refusal> {
+    let view = LogView {
+      lines: Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]),
+    };
+    self.answer(Method::Logs, caller, &logs, view)
+  }
+
+  fn cancel(&self, caller: &Caller, cancel: JobRef) -> Result<Cancelled, Refusal> {
+    let cancelled = Cancelled {
+      state: JobState::Ended,
+    };
+    self.answer(Method::Cancel, caller, &cancel, cancelled)
+  }
+}
+
+/// Gives connections to serve.
+pub(crate) struct Connector {
+  sender: Sender<io::Result<UnixStream>>,
+}
+
+impl Connector {
+  /// A new connection, which serve takes. It gives the client's end.
+  pub(crate) fn stream(&self) -> UnixStream {
+    let (ours, theirs) = UnixStream::pair().unwrap();
+    self.sender.send(Ok(theirs)).unwrap();
+    ours
+  }
+
+  /// Gives serve an error in the place of a connection, as a listener that
+  /// failed would.
+  pub(crate) fn fail(&self, error: io::Error) {
+    self.sender.send(Err(error)).unwrap();
+  }
+}
+
+/// What a test's serve did: what it returned, and each failure that it
+/// reported.
+pub(crate) struct Served {
+  pub(crate) ended: io::Result<()>,
+  pub(crate) reports: Vec<String>,
+}
+
+impl Served {
+  /// serve returned when its connections ended, and reported no failure.
+  pub(crate) fn assert_clean(self) {
+    assert!(self.ended.is_ok(), "serve returned {:?}", self.ended);
+    assert!(self.reports.is_empty(), "serve reported {:?}", self.reports);
+  }
+}
+
+/// Runs serve with `fake` and a cap of `max_connections`, and gives the test
+/// a connector. When the test returns, its clients and the connector are
+/// gone, so serve's connections end, and then serve returns.
+pub(crate) fn serving(
+  fake: &Fake,
+  max_connections: usize,
+  test: impl FnOnce(&Connector),
+) -> Served {
+  let (sender, receiver) = mpsc::channel();
+  let config = Config {
+    host: host_peer(),
+    max_connections,
+  };
+  let reports = Mutex::new(Vec::new());
+  let report = |error: ServeError| reports.lock().unwrap().push(error.to_string());
+  let ended = thread::scope(|scope| {
+    let server = scope.spawn(|| serve(receiver, fake, &config, &report));
+    test(&Connector { sender });
+    server.join().unwrap()
+  });
+  Served {
+    ended,
+    reports: reports.into_inner().unwrap(),
+  }
+}

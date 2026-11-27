@@ -1,0 +1,302 @@
+//! The acceptance test AT-40783178.2, for AC-40783178.2: over the local
+//! socket, the client says hello first, and then sends one request line and
+//! reads its response, one call at a time. It reports each failure by its
+//! kind: the host's refusal, a stream that closes, an answer for another id,
+//! a version that cannot talk, a method that the host's hello did not name,
+//! and a line over the limit.
+//!
+//! Some tests run the client against serve, with a fake of the facade. The
+//! others run it against a scripted host: a thread that reads the lines that
+//! the client sends, and answers with the lines that the test gives.
+
+use std::thread;
+
+use serde_json::json;
+
+use super::*;
+use crate::fatline::lines::{LineRead, read_line, write_line};
+use crate::fatline::serve::served;
+use crate::fatline::testing::{
+  Connector, Fake, REPLY_WAIT, client_peer, host_peer, job, serving, work,
+};
+use crate::model::calls::{JobRef, Submit, Submitted};
+use crate::model::facts::Facts;
+use crate::model::ids::RequestId;
+use crate::model::refusal::Refusal;
+use crate::wire::envelope::Response;
+use crate::wire::line::{MAX_LINE_BYTES, decode_line, encode_line};
+use crate::wire::version::ProtoVersion;
+
+/// A connection that serve takes, with the client's wait bounded.
+fn connected(connector: &Connector) -> UnixStream {
+  let stream = connector.stream();
+  stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  stream
+}
+
+/// One step of a scripted host.
+enum Step {
+  /// Read the client's next line, then write this line.
+  Answer(Vec<u8>),
+  /// Write this line, and read nothing.
+  Say(Vec<u8>),
+  /// Read the client's next line, then close the stream.
+  ReadThenClose,
+}
+
+/// A host that runs the script on a thread of its own, and then closes its
+/// stream. It gives the client's end of the stream, and a handle whose join
+/// gives each line that the host read.
+fn scripted(script: Vec<Step>) -> (UnixStream, thread::JoinHandle<Vec<Vec<u8>>>) {
+  let (ours, theirs) = UnixStream::pair().unwrap();
+  ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  theirs.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  let host = thread::spawn(move || {
+    let mut reader = BufReader::new(theirs.try_clone().unwrap());
+    let mut writer = theirs;
+    let mut read = Vec::new();
+    for step in script {
+      match step {
+        Step::Say(line) => write_line(&mut writer, &line).unwrap(),
+        Step::Answer(line) => match read_line(&mut reader).unwrap() {
+          LineRead::Line(got) => {
+            read.push(got);
+            write_line(&mut writer, &line).unwrap();
+          }
+          other => panic!("the host read {other:?}, and a line was due"),
+        },
+        Step::ReadThenClose => {
+          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
+            read.push(got);
+          }
+          break;
+        }
+      }
+    }
+    read
+  });
+  (ours, host)
+}
+
+/// A response on one line.
+fn line(response: Response) -> Vec<u8> {
+  encode_line(&Message::Response(response)).unwrap()
+}
+
+/// The host's answer to hello, as serve gives it.
+fn hello_ok() -> Vec<u8> {
+  let ok = HelloOk {
+    proto: CURRENT,
+    peer: host_peer(),
+    methods: served()
+      .into_iter()
+      .map(|method| method.as_str().to_owned())
+      .collect(),
+  };
+  line(Response::ok(Id::Num(1), &ok).unwrap())
+}
+
+/// Each request that a scripted host read, in order.
+fn requests(lines: &[Vec<u8>]) -> Vec<Request> {
+  lines
+    .iter()
+    .map(|line| match decode_line(line).unwrap() {
+      Message::Request(request) => request,
+      other => panic!("the host read {other:?}, and a request was due"),
+    })
+    .collect()
+}
+
+/// The method of each request that a scripted host read, in order.
+fn methods(lines: &[Vec<u8>]) -> Vec<String> {
+  requests(lines)
+    .iter()
+    .map(|request| request.method().to_owned())
+    .collect()
+}
+
+#[test]
+fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve() {
+  let fake = Fake::default();
+  serving(&fake, 1, |connector| {
+    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    let names: Vec<&str> = served().into_iter().map(Method::as_str).collect();
+    assert_eq!(client.host().methods, names);
+    assert_eq!(client.host().peer, host_peer());
+    let submit = Submit {
+      request: RequestId::parse("r1").unwrap(),
+      work: work(),
+    };
+    let submitted: Submitted = client.call(Method::Submit, &submit).unwrap();
+    assert_eq!(submitted.job, job());
+    let facts: Facts = client.call_bare(Method::Facts).unwrap();
+    let last = fake.calls().pop().unwrap();
+    assert_eq!(last.result, Some(serde_json::to_value(&facts).unwrap()));
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello, Method::Submit, Method::Facts]
+  );
+}
+
+#[test]
+fn a_refusal_reaches_the_client_with_its_kind_and_its_detail() {
+  let fake = Fake::default();
+  let want = Refusal::JobUnknown { job: job() };
+  fake.refuse(Some(want.clone()));
+  serving(&fake, 1, |connector| {
+    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    match client.call::<_, Value>(Method::Cancel, &JobRef { job: job() }) {
+      Err(ClientError::Refused(error)) => {
+        assert_eq!(error.kind(), want.kind());
+        let detail = serde_json::to_value(&want).unwrap();
+        assert_eq!(error.detail(), Some(&detail), "{want:?}");
+      }
+      other => panic!("a refusal was due, and the call gave {other:?}"),
+    }
+  })
+  .assert_clean();
+}
+
+#[test]
+fn a_method_that_the_hello_does_not_name_is_refused_and_not_sent() {
+  let fake = Fake::default();
+  let served = served();
+  let unserved: Vec<Method> = Method::ALL
+    .into_iter()
+    .filter(|method| !served.contains(method))
+    .collect();
+  assert!(
+    !unserved.is_empty(),
+    "serve answers each method, so this test refuses none"
+  );
+  serving(&fake, 1, |connector| {
+    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    for method in unserved {
+      assert!(
+        matches!(
+          client.call_bare::<Value>(method),
+          Err(ClientError::NotServed(refused)) if refused == method
+        ),
+        "{} was not refused",
+        method.as_str()
+      );
+    }
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello],
+    "a method not served was sent"
+  );
+}
+
+#[test]
+fn a_host_that_speaks_another_version_is_a_version_error() {
+  let newer = ProtoVersion {
+    major: CURRENT.major + 1,
+    minor: 0,
+  };
+  let error = ErrorObject::new(
+    ErrorKind::ProtoVersion,
+    format!("this host speaks {newer}"),
+    format!("connect with a client that speaks {newer}"),
+  );
+  let reply = line(Response::error(Some(Id::Num(1)), error));
+  let (stream, host) = scripted(vec![Step::Answer(reply)]);
+  assert!(matches!(
+    Client::over(stream, &client_peer()),
+    Err(ClientError::Version(object)) if object.kind() == ErrorKind::ProtoVersion
+  ));
+  assert_eq!(methods(&host.join().unwrap()), ["hello"]);
+}
+
+#[test]
+fn a_stream_that_closes_before_the_answer_is_closed() {
+  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::ReadThenClose]);
+  let mut client = Client::over(stream, &client_peer()).unwrap();
+  assert!(matches!(
+    client.call_bare::<Value>(Method::Facts),
+    Err(ClientError::Closed)
+  ));
+  assert_eq!(methods(&host.join().unwrap()), ["hello", "facts"]);
+}
+
+#[test]
+fn an_answer_for_another_id_is_other_id() {
+  let other = Id::Num(u64::MAX);
+  let reply = line(Response::ok(other.clone(), &json!({})).unwrap());
+  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(reply)]);
+  let mut client = Client::over(stream, &client_peer()).unwrap();
+  let outcome = client.call_bare::<Value>(Method::Facts);
+  let read = requests(&host.join().unwrap());
+  match outcome {
+    Err(ClientError::OtherId { sent, got }) => {
+      assert_eq!(got, Some(other));
+      assert_eq!(read.last().map(Request::id), Some(&sent));
+    }
+    other => panic!("another id was due, and the call gave {other:?}"),
+  }
+}
+
+#[test]
+fn a_line_over_the_limit_from_the_host_is_unreadable_and_a_call_over_it_sends_nothing() {
+  let mut over = vec![b' '; MAX_LINE_BYTES];
+  over.push(b'\n');
+  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(over)]);
+  let mut client = Client::over(stream, &client_peer()).unwrap();
+  let big = json!({ "pad": "x".repeat(MAX_LINE_BYTES) });
+  assert!(matches!(
+    client.call::<_, Value>(Method::Submit, &big),
+    Err(ClientError::Encode(EncodeError::TooLong { .. }))
+  ));
+  match client.call_bare::<Value>(Method::Facts) {
+    Err(ClientError::Unreadable(error)) => assert_eq!(error.kind(), ErrorKind::LineTooLong),
+    other => panic!("a line over the limit was due, and the call gave {other:?}"),
+  }
+  assert_eq!(
+    methods(&host.join().unwrap()),
+    ["hello", "facts"],
+    "the call over the limit was sent"
+  );
+}
+
+#[test]
+fn a_connection_that_the_host_refuses_at_once_is_refused_with_its_kind() {
+  let busy = ErrorObject::new(
+    ErrorKind::Busy,
+    "the host has as many connections open as its policy allows",
+    "connect again later",
+  );
+  let (stream, host) = scripted(vec![Step::Say(line(Response::error(None, busy)))]);
+  assert!(matches!(
+    Client::over(stream, &client_peer()),
+    Err(ClientError::Refused(object)) if object.kind() == ErrorKind::Busy
+  ));
+  host.join().unwrap();
+}
+
+#[test]
+fn a_host_that_sends_a_request_in_place_of_an_answer_is_not_a_response() {
+  let request = encode_line(&Message::Request(Request::bare(Id::Num(1), Method::Facts))).unwrap();
+  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(request)]);
+  let mut client = Client::over(stream, &client_peer()).unwrap();
+  assert!(matches!(
+    client.call_bare::<Value>(Method::Facts),
+    Err(ClientError::NotResponse)
+  ));
+  host.join().unwrap();
+}
+
+#[test]
+fn connect_reports_a_socket_where_no_cybrid_listens() {
+  let path = std::env::temp_dir()
+    .join(format!("cybri-no-cybrid-{}", std::process::id()))
+    .join("cybrid.sock");
+  match Client::connect(&Endpoint::Socket(path.clone()), &client_peer()) {
+    Err(ClientError::Connect { path: got, .. }) => assert_eq!(got, path),
+    Err(other) => panic!("a connect error was due, and the client gave {other}"),
+    Ok(_) => panic!("a client reached a cybrid at {}", path.display()),
+  }
+}
