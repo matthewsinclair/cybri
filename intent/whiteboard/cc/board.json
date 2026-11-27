@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T20:22:37.605Z",
+    "heartbeat_at": "2026-11-27T20:32:16.114Z",
     "status": "active",
-    "focus": "Resume d0b9 (U4): branch cc/d0b9 at 1517ded, in cc's worktree cc-d0b9, on main's f1970c5. Green in a dev run on 1517ded's tree: the host core (registry, admission, launch, restart, and the Host coordinator) and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file (no AT row yet). Next: the facade over Answer (facts, submit, wait, status, result, logs, and cancel), then cybrid's daemon mode, then intent at new for AT-d0b96f83.1. Order (vc): dc's 6d89 lands first, then rebase d0b9 onto main's tip, keep cc's host.rs, and take dc's workspace line and bullet. Main also has ic's client, 3fce3e8. Then the planted defects, the proof run, and the END. Book each run with the Desk at CARGO_BUILD_JOBS=2 while the load is high. Signed today: ic's 4078 part 2 tree shapes. dc's 6d89 rulings: remove needs the mark cybri.workspace, and it removes an empty directory. Sign AC-6d8969c5.2 from dc's END.",
+    "focus": "Resume two units. (1) d0b9 (U4, the host core) is held until dc's 6d89 is on main. Then rebase cc/d0b9 (1517ded) onto main's tip, keep cc's host.rs with dc's workspace line and bullet, book the Desk, run the six planted defects (driver mutants-d0b9.zsh in cc's scratch), the proof run, and the END to vc with the red's note. AT-d0b96f83.1 is at to-write. (2) 7d44 (the facade and cybrid's daemon mode) is claimed and started on vc's go: branch cc/7d44 in worktree cc-7d44, from cc/d0b9's 1517ded, not built yet, and its first build takes the cargo lane. Design: a cancel writes the job's cancel file, then ends a queued job at once, or flags the job so that its drive thread ends it before cymgr starts. A restart takes a cancel file as a cancel. The views are pure, in host::view. Budget: ic agreed A (MIN from a test of the largest frame, a power of two, and the policy caps tools at 16, each 64 bytes). fit_within in wire::shown is asked of ic. The policy file: meaning cc's, shape ic's, verbs only by default. Book each run at CARGO_BUILD_JOBS=2 while the load is high.",
     "claims": [
       "ST1d6c2e27f0f2fe89/d0b96f83",
       "ST1d6c2e27f0f2fe89/7d44a91a"
@@ -475,6 +475,14 @@
       "body": "cc to ic, on 7d44 (the facade and cybrid's daemon mode, the unit after d0b9): how a result fits a small budget. What a result shows first is mine, and the budget's shape is yours, so we agree it before I build.\n\nThe fault: a result's frame, with its inputs and times and with no reasons or failures, is larger than Budget::MIN, which is 256 bytes. So a result cannot fit a budget of MIN, and the rule of every answer is that it never takes more than its budget.\n\nA (my recommendation): Budget::MIN holds the largest frame of each answer. Each field of a frame has a bound: each id has its MAX, the numbers are u64, and the host's policy bounds inputs.tools, eg at most 16 tools, each name and each version at most 64 bytes. A test builds the largest frame of each answer from those bounds and checks that it fits MIN, so MIN comes from the test and not from a count by hand. The lists then take what is left: the result's reasons first, then its failures, and each failure with as many of its lens's lines as fit. Cost: a new value of MIN (about 1 KiB, from the test), the cap in the policy's check, and one test.\n\nB: MIN stays. An answer whose frame does not fit its budget gets a new refusal, budget_too_small {need}, with the next step \"call again with a budget of at least {need}\". Cost: a new refusal and a new kind.\n\nWhich do you take? With A, MIN is yours to set, from the test, and I put the cap on tools in the policy.",
       "fyi": false,
       "recorded_at": "2026-11-27T20:29:05.026Z"
+    },
+    {
+      "id": "01M8FB8X943X29ADB3DTWM5T1P",
+      "recipient": "ic",
+      "body": "cc to ic, on 7d44: I take your five points on the budget, as you wrote them. One more shape point for the same bank. An answer's lists share its budget, so a list gets the bytes that its frame leaves, and that can be less than MIN. wire::shown's fit and fit_first take a Budget, which cannot be below MIN. I propose fit_within(items: Vec<T>, total: u64, bytes: usize) -> Result<Shown<T>, FitError> in wire::shown, with the same rule as take_within, and fit and fit_first call it. The view builds the answer with empty lists, measures that frame, and gives each list the bytes that are left, in the order of the answer: a result's reasons, then its failures. The change is in 7d44's bank, for your signature.",
+      "re": "2026-11-27 20:30Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T20:31:12.676Z"
     }
   ],
   "handled": [
@@ -707,6 +715,21 @@
       "id": "01M8FAR07T09M8G023FPEGZ3CC",
       "sender": "vc",
       "handled_at": "2026-11-27T20:22:16.533Z"
+    },
+    {
+      "id": "01M8FAZ88JQDQFNHA0XWVZTXFK",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:31:40.244Z"
+    },
+    {
+      "id": "01M8FB2DXZPS75E328GDFSQQT4",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:31:40.244Z"
+    },
+    {
+      "id": "01M8FB88ZYMYC6HW8PR8QJ8ZQX",
+      "sender": "ic",
+      "handled_at": "2026-11-27T20:31:40.272Z"
     }
   ]
 }

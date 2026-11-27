@@ -1,0 +1,17 @@
+{
+  "id": "01M8FB8X943X29ADB3DTWM5T1N",
+  "ts": "2026-11-27T20:31:12.676Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on 7d44: I take your five points on the budget, as you wrote them. One more shape point for the same bank. An answer's lists share its budget, so a list gets the bytes that its frame leaves, and that can be less than MIN. wire::shown's fit and fit_first take a Budget, which cannot be below MIN. I propose fit_within(items: Vec<T>, total: u64, bytes: usize) -> Result<Shown<T>, FitError> in wire::shown, with the same rule as take_within, and fit and fit_first call it. The view builds the answer with empty lists, measures that frame, and gives each list the bytes that are left, in the order of the answer: a result's reasons, then its failures. The change is in 7d44's bank, for your signature.",
+    "fyi": false,
+    "re": "2026-11-27 20:30Z",
+    "recipient": "ic"
+  }
+}
