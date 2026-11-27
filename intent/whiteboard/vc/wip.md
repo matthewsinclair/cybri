@@ -14,7 +14,6 @@ claims: []
 ## DOING
 
 - Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
-- Corral hv's decision 18. cc and ic move their worktrees into their own scratch directories, and dc fixes the convention and the notes that name the old place. Then vc removes the empty directory beside the project and tells hv.
 
 ## TODO
 
@@ -23,6 +22,7 @@ claims: []
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
 - The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
+- dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree.
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F0C1NVS7VHG45XCT6KR3PN",
+  "ts": "2026-11-27T17:20:41.147Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree."
+  }
+}

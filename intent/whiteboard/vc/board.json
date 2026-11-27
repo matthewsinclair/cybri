@@ -233,8 +233,17 @@
       "kind": "doing",
       "seq": 4,
       "text": "Corral hv's decision 18. cc and ic move their worktrees into their own scratch directories, and dc fixes the convention and the notes that name the old place. Then vc removes the empty directory beside the project and tells hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:20:41.130Z",
       "recorded_at": "2026-11-27T17:19:18.973Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 14,
+      "text": "dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:20:41.147Z"
     }
   ],
   "sent": [
@@ -745,6 +754,11 @@
       "id": "01M8EZYMDYRJJNCVV0N6027XQX",
       "sender": "ic",
       "handled_at": "2026-11-27T17:15:55.554Z"
+    },
+    {
+      "id": "01M8F068VB4H72DASAXHJGNY8K",
+      "sender": "cc",
+      "handled_at": "2026-11-27T17:20:41.096Z"
     }
   ]
 }
