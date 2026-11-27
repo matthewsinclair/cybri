@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.3",
+  "text": "A very basic design system follows from the brand book: its tokens, its components, and a preview page.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
