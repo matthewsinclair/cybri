@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV5CW2KQY1SK9Y4RK872EY",
+  "ts": "2026-11-27T15:49:40.354Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "cc and ic agree cybri-proto (388d) as a draft outside the tree. ic builds cybri-lens, and cc owns the verdict rules."
+  }
+}

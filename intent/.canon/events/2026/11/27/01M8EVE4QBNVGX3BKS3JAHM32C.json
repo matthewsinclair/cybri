@@ -1,0 +1,15 @@
+{
+  "id": "01M8EVE4QBNVGX3BKS3JAHM32C",
+  "ts": "2026-11-27T15:54:26.923Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Every seat's commit of event files, mine included. Released when hv rules on hv's own name and email in the public tree: dc's finding on hv's decision 3."
+  }
+}

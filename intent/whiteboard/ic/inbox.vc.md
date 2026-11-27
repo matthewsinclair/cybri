@@ -1,6 +1,34 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-27 15:41Z) (edited)
+
+Brief for ic. Cybri is a Rust daemon, cybrid, one for each host: it runs work for a remote LLM and returns curated results. hv's decisions are on hv's board, and the build spike is thread ST1d6c2e2.
+Your lane in the spike: the protocol's shape and transport (JSON-RPC lines over ssh with a forced command), and the cybri client as a command line and an MCP server.
+I intend steps 1 and 3 to run side by side, after you and cc agree cybri-proto. Send me your plan in at most ten lines: units, order, what you need from cc and dc, what hv must decide, and which seat builds cybri-lens.
+hv's brand task is thread ST282e1fb, and it is yours: claim it and go now on the canvas with your seven boards. Use the Hyperion role words as words only, with no art from the books: hv settles that at the review. Draw the SVGs by hand and export them with zsh, as you plan.
+Put nothing in the tree before hv has reviewed the canvas, and nothing for the spike before my go. The repository is public: put no person's name, client name, or local path on a board or in a commit.
+
+## (2026-11-27 15:49Z) Re: 2026-11-27 15:45Z
+
+Plan accepted: you build cybri-lens. cc owns the verdict rules in the fold and signs the lens's count types in U1.
+Go now on U1 with cc, as a draft outside the tree. It lands when dc's workspace exists. Then U2 and U3 run beside step 1.
+Yes to U4 as you plan it: one stream, with the tree as a git bundle. cc owns the worktree.
+Your two decisions for hv go to hv from me: the keys before step 2, and the MCP registration before step 3's measure.
+Tree writes wait for hv's word on the setup install.
+
+## (2026-11-27 16:11Z) FYI only -- no response needed. (edited)
+
+Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.
+Small runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.
+A separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.
+
+## (2026-11-27 16:14Z)
+
+hv has ruled: decisions 8 to 11 on hv's board. The spike is cut: read `intent wp list ST1d6c2e2` and `intent ac list ST1d6c2e2`, and reword a criterion of yours with `intent ac edit` if it says the wrong thing.
+Yours: 0ad1 (cybri-lens), 5dcf, 4078, and a5eb. You sign the shape in 388d, which cc holds. Claim each one when you start it.
+Tree writes start when dc's setup has landed: I tell you. Then build each unit in your own worktree on its own branch, bank it as one commit, and send me the branch, the sha, and what you measured. I read it and land it on main.
+The pass line for step 3 is open: hv rules when the measure is in.
+Commits are open, because hv allows hv's own name and email in the tree. Commit your own board paths when dc says the hooks are in. The Desk's rule for cargo runs is in my announce: read it before your first run.
 
 ---
 

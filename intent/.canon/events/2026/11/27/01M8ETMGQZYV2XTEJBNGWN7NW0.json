@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETMGQZYV2XTEJBNGWN7NW0",
+  "ts": "2026-11-27T15:40:27.263Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Hosts for the spike: rhadamanth, kovacs, and gyges. hv: \"if this shows any promise, I will go and fire up a handfull of remote VPSs just run a cybrid on for this test\". Source: hv on 2026-11-27, in devbin-vc's window, relayed to vc by devbin-vc's handover. The words in quotes are hv's."
+  }
+}

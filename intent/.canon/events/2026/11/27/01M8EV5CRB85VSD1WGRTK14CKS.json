@@ -1,0 +1,17 @@
+{
+  "id": "01M8EV5CRB85VSD1WGRTK14CKS",
+  "ts": "2026-11-27T15:49:40.235Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Plan accepted: you build cybri-lens. cc owns the verdict rules in the fold and signs the lens's count types in U1.\nGo now on U1 with cc, as a draft outside the tree. It lands when dc's workspace exists. Then U2 and U3 run beside step 1.\nYes to U4 as you plan it: one stream, with the tree as a git bundle. cc owns the worktree.\nYour two decisions for hv go to hv from me: the keys before step 2, and the MCP registration before step 3's measure.\nTree writes wait for hv's word on the setup install.",
+    "fyi": false,
+    "re": "2026-11-27 15:45Z",
+    "recipient": "ic"
+  }
+}

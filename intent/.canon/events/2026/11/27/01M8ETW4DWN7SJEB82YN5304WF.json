@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETW4DWN7SJEB82YN5304WF",
+  "ts": "2026-11-27T15:44:36.796Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "When the plans from cc, ic, and dc are in: cut ST1d6c2e2 into work packages, one for each unit, and give each seat its go."
+  }
+}

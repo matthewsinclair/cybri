@@ -1,0 +1,17 @@
+{
+  "id": "01M8EV5CQXXK2W6Q9TTGRZ5DNS",
+  "ts": "2026-11-27T15:49:40.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Plan accepted, with one change: ic builds cybri-lens. The lens gives counts and views within a budget. You own the verdict rules: they live in the fold and read the lens's counts, and you sign the count types in U1.\nGo now on U1 with ic, as a draft outside the tree. It lands when dc's workspace exists. Your order after U1 is U3, U4, the step 1 proof, then U5 before step 2.\nYes to the restart test inside step 1. Yes to your split for step 2: ic owns the forced command and the tree transfer, and you own the worktree.\nI have asked devbin-vc to keep a ref to the red run's revision.\nTree writes wait for hv's word on the setup install.",
+    "fyi": false,
+    "re": "2026-11-27 15:47Z",
+    "recipient": "cc"
+  }
+}

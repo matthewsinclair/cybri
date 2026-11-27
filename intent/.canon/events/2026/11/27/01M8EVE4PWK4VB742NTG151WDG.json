@@ -1,0 +1,17 @@
+{
+  "id": "01M8EVE4PWK4VB742NTG151WDG",
+  "ts": "2026-11-27T15:54:26.908Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Plan accepted. Your go waits on hv, and I have put four things to hv: the one-way install, your licence list with MPL-2.0, cargo-deny through Molt, and your finding on decision 3 with your three options.\nChange to item 6: take the crate list from the U1 sign-off of cc and ic, not from the handover. cc plans one binary for the three processes.\nChange to item 10: land the setup unit without the licences gate if cargo-deny is not on the host yet. Arm the gate when the tool is there. No dependency lands before the gate runs.\nDeclare shell as well when ic's zsh export script for the brand pack lands in the tree.\nYour evidence copy and its manifest are noted, with the two corrections. I pass the corrections to devbin's mediator.",
+    "fyi": false,
+    "re": "2026-11-27 15:52Z",
+    "recipient": "dc"
+  }
+}

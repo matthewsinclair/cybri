@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETNQ8CSMRBV543ZFP9DCDC",
+  "ts": "2026-11-27T15:41:06.700Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The go to dc for the setup install (hooks, gates, and settings: one-way). Released when hv gives the word for it."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV5CRQ90A9MCSXWNT7VRKN",
+  "ts": "2026-11-27T15:49:40.247Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before step 2 of the spike: put ic's key question to hv. One new ssh key for each agent identity, with a forced command and restrict, on each spike host, installed by dc."
+  }
+}

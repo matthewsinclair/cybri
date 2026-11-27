@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV5CS4M9FSCC7HECH81SJ7",
+  "ts": "2026-11-27T15:49:40.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks."
+  }
+}

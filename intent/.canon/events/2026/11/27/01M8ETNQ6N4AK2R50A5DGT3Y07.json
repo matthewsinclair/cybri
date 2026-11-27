@@ -1,0 +1,17 @@
+{
+  "id": "01M8ETNQ6N4AK2R50A5DGT3Y07",
+  "ts": "2026-11-27T15:41:06.645Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Brief for cc. Cybri is a Rust daemon, cybrid, one for each host: it runs work for a remote LLM and returns curated results. hv's decisions are on hv's board, and the build spike is thread ST1d6c2e2.\nRead the handover files. My live message says where they are.\nYour lane: what the protocol means (work, grant, result, verdict), the host side (cybrid, cymgr, cywkr), and the first draft of the threat model.\nI intend steps 1 and 3 to run side by side, after you and ic agree cybri-proto. Send me your plan in at most ten lines: units, order, what you need from ic and dc, what hv must decide, and which seat builds cybri-lens.\nWrite nothing in the tree until my go. The repository is public: put no person's name, client name, or local path on a board or in a commit.",
+    "fyi": false,
+    "re": "2026-11-27 15:24Z",
+    "recipient": "cc"
+  }
+}

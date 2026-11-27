@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETNQ7ZFNFZ9MW58TVG5MPV",
+  "ts": "2026-11-27T15:41:06.687Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Sequence the build spike ST1d6c2e2. hv's rulings are decisions 8 to 11, the work packages and the criteria are cut, and dc has the go on the setup. cc and ic write in the tree when the setup has landed."
+  }
+}

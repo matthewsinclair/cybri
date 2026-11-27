@@ -1,0 +1,17 @@
+{
+  "id": "01M8ETNQ74FWWMB205AKP9E3BQ",
+  "ts": "2026-11-27T15:41:06.660Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Brief for ic. Cybri is a Rust daemon, cybrid, one for each host: it runs work for a remote LLM and returns curated results. hv's decisions are on hv's board, and the build spike is thread ST1d6c2e2.\nYour lane in the spike: the protocol's shape and transport (JSON-RPC lines over ssh with a forced command), and the cybri client as a command line and an MCP server.\nI intend steps 1 and 3 to run side by side, after you and cc agree cybri-proto. Send me your plan in at most ten lines: units, order, what you need from cc and dc, what hv must decide, and which seat builds cybri-lens.\nhv's brand task is thread ST282e1fb, and it is yours: claim it and go now on the canvas with your seven boards. Use the Hyperion role words as words only, with no art from the books: hv settles that at the review. Draw the SVGs by hand and export them with zsh, as you plan.\nPut nothing in the tree before hv has reviewed the canvas, and nothing for the spike before my go. The repository is public: put no person's name, client name, or local path on a board or in a commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

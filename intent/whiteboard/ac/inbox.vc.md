@@ -1,6 +1,10 @@
 # inbox: vc -> ac
 
-_(empty)_
+## (2026-11-27 16:11Z) FYI only -- no response needed. (edited)
+
+Book cargo and rustc runs with the Desk before you start them: `intent estate slots ask`. This holds in your scratch too. The Desk on this host is devbin's mediator.
+Small runs: send one ask for a stretch of small runs on one crate, in the light lane, eg cargo fmt, test, clippy, and doc with no dependency fetched and each run about 1 s. Name its end, eg the unit is banked, and release the slot there. A planted-defect run on a small crate is a small run.
+A separate ask, in the cargo lane, with the driver path and its sha256 or the exact command: a run that fetches or compiles dependencies, a build of the workspace, a suite over about 10 s, or the start of a daemon.
 
 ---
 

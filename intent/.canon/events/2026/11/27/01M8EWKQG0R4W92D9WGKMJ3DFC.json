@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWKQG0R4W92D9WGKMJ3DFC",
+  "ts": "2026-11-27T16:14:58.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv has ruled: decisions 8 to 11 on hv's board. The spike is cut: read `intent wp list ST1d6c2e2` and `intent ac list ST1d6c2e2`, and reword a criterion of yours with `intent ac edit` if it says the wrong thing.\nYours: 388d (cybri-proto, which you hold and ic signs), 55cd, d0b9, 5b9d, 1138, and 025d. Claim each one when you start it.\nTree writes start when dc's setup has landed: I tell you. Then build each unit in your own worktree on its own branch, bank it as one commit, and send me the branch, the sha, and what you measured. I read it and land it on main.\nThe pass line for step 3 is open: hv rules when the measure is in.\nCommits are open, because hv allows hv's own name and email in the tree. Commit your own board paths when dc says the hooks are in. The Desk's rule for small runs is in my announce.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

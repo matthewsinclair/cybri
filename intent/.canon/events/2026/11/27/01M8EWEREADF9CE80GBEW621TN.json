@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWEREADF9CE80GBEW621TN",
+  "ts": "2026-11-27T16:12:15.690Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Name check. dc checks the name cybri on crates.io, Homebrew, and GitHub. The project's name is cybri, and cybrid is the name of its daemon. Source: hv on 2026-11-27, in vc's window. Wording: vc's. hv's words, exact, to the end of this item: Ok, but it's \"cybri\" not \"cybrid\". \"cybrid\" is the the name of the running daemon, as in \"cybri daemon\""
+  }
+}

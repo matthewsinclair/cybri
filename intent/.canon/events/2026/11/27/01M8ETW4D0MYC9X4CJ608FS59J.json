@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETW4D0MYC9X4CJ608FS59J",
+  "ts": "2026-11-27T15:44:36.768Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Commit vc's own paths after dc reports that the hooks are in, so that the commit passes the gate: the two threads, hv's board, vc's board, and vc's messages. Push nothing without hv's word."
+  }
+}

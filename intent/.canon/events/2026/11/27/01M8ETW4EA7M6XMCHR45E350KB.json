@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETW4EA7M6XMCHR45E350KB",
+  "ts": "2026-11-27T15:44:36.810Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before step 2 of the spike: ask hv who writes Molt's install of cybrid for the second host."
+  }
+}

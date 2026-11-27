@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWR37K9E7AQ6VPA0J1R9WA",
+  "ts": "2026-11-27T16:17:21.651Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cargo-deny is on rhadamanth now: version 0.22.1 from Homebrew, through Molt, on hv's yes. Arm the licences gate in the setup unit itself, so the setup lands with it. gyges gets the tool at its next resleeve after hv's push of the Molt change. kovacs has no route yet, so say in your END what a gate does on a host that lacks the tool.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETMGRVE49RGTAB1WV9NQJX",
+  "ts": "2026-11-27T15:40:27.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Accepted as devbin-vc put it to hv. hv: \"yes to all of that above\". It covers four things. The handover's crate list is the starting point. A cybrid's state is seen in three ways, built in this order: the client's verbs, a terminal view, a web page. hv reads a threat model before step 5 of the spike. The protocol carries its version from the first message, cybrid runs with no root, and Molt installs it on each host. Source: hv on 2026-11-27, in devbin-vc's window, relayed to vc by devbin-vc's handover. Wording: vc's. The words in quotes are hv's."
+  }
+}

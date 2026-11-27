@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWERETC2PRB6ARVKYZZKT7",
+  "ts": "2026-11-27T16:12:15.706Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Pass line for step 3 of the spike. It stays open, and hv rules on it when the measure is in. hv: \"I don't know what the level should be. I would keep this open-ended and then I'll make a decision about it once we get into it.\" Source: hv on 2026-11-27, in vc's window. The words in quotes are hv's."
+  }
+}

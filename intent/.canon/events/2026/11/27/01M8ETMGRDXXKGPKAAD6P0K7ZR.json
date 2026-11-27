@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETMGRDXXKGPKAAD6P0K7ZR",
+  "ts": "2026-11-27T15:40:27.277Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Role words, from the Hyperion books. The Core is the LLM far away. The Voice is the boss on a host. A templar is a manager. An erg is a worker. Fatline is the transport. Comlog is the semantic log. The binaries keep their names: cybrid, cymgr, and cywkr. hv: \"Go with the Hyperion inspired vocab.\" Source: hv on 2026-11-27, in devbin-vc's window, relayed to vc by devbin-vc's handover. Wording: vc's. The words in quotes are hv's."
+  }
+}

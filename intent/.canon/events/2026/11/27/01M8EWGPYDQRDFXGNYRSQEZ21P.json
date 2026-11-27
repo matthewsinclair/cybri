@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWGPYDQRDFXGNYRSQEZ21P",
+  "ts": "2026-11-27T16:13:19.693Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cargo-deny on the other hosts. It is on rhadamanth. gyges gets it at its next resleeve after hv pushes the Molt change, or from its sleeve agent. kovacs: its sleeve agent has hv's request, relayed by vc, and replies when the tool works there."
+  }
+}

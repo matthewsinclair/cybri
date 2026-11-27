@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETW4F6F0Z6ETQCY65SMYBF",
+  "ts": "2026-11-27T15:44:36.838Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv."
+  }
+}

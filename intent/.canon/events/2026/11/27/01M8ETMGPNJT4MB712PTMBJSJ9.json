@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETMGPNJT4MB712PTMBJSJ9",
+  "ts": "2026-11-27T15:40:27.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Home. Cybri is its own project and is not part of devbin. Four seats run in it: vc, cc, ic, and dc. Source: hv on 2026-11-27, in devbin-vc's window, relayed to vc by devbin-vc's handover. Wording: vc's."
+  }
+}

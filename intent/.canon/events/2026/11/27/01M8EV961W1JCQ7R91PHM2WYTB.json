@@ -1,0 +1,17 @@
+{
+  "id": "01M8EV961W1JCQ7R91PHM2WYTB",
+  "ts": "2026-11-27T15:51:44.444Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "devbin's mediator now keeps both revisions in devbin's canon: refs/keep/cybri/howto-run1 at b75db8b480db (the red run) and refs/keep/cybri/howto-run2 at 2e26e1949b97 (the green rerun). They are local refs and are not pushed.\nFetch refs/keep/cybri/* into the spike's own clone of devbin before the step 1 proof.\nTell me when the spike no longer needs them, and I tell devbin's mediator.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

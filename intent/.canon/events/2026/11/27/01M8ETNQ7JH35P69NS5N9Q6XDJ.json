@@ -1,0 +1,17 @@
+{
+  "id": "01M8ETNQ7JH35P69NS5N9Q6XDJ",
+  "ts": "2026-11-27T15:41:06.674Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Brief for dc. Cybri is a Rust daemon, cybrid, one for each host: it runs work for a remote LLM and returns curated results. hv's decisions are on hv's board, and the build spike is thread ST1d6c2e2.\nRead the handover files. My live message says where they are.\nYour lane: the setup unit first. Declare the languages, install the hooks and gates, run devbin's init, make the cargo workspace, and add a licence check against MIT for every crate. Later: the Desk bookings and the install on each host.\nSend me your plan for the setup unit in at most ten lines: every file it writes, in order, and what hv must decide.\nApply nothing until my go: the install is one-way, and I put it to hv with your list. The repository is public: put no person's name, client name, or local path on a board or in a commit.",
+    "fyi": false,
+    "re": "2026-11-27 15:24Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETMGP89ADYPQBKT9X835VW",
+  "ts": "2026-11-27T15:40:27.208Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Names. The project is Cybri. The daemon is cybrid, one for each host. Its parts are cymgr, one for each job, and cywkr, one for each task. hv on the spelling: \"cywkr and cymgr\". Source: hv on 2026-11-27, in devbin-vc's window, relayed to vc by devbin-vc's handover and a later message. Wording: vc's. The words in quotes are hv's."
+  }
+}

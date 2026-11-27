@@ -1,0 +1,15 @@
+{
+  "id": "01M8ETW4ERAPYKJMHM49M72SQ6",
+  "ts": "2026-11-27T15:44:36.824Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The name check for cybri, cybrid, cymgr, and cywkr on crates.io, Homebrew, and GitHub. Released when hv gives the word for it."
+  }
+}

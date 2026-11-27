@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWERDV7VWP4B043CKFACWQ",
+  "ts": "2026-11-27T16:12:15.676Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Setup. hv installed devbin in the tree. dc does the rest: the one-way install of the hooks, gates, and settings, and the cargo workspace. The licence gate allows MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0, and CC0-1.0, with no copyleft. MPL-2.0 stays out, so a crate that carries it comes to hv by name. cargo-deny goes on each host through Molt, and no dependency lands before the gate runs. hv: \"I've already installed devbin here now. The rest: yes\". Source: hv on 2026-11-27, in vc's window, on the options that vc put. Wording: vc's. The words in quotes are hv's."
+  }
+}

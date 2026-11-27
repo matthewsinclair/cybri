@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: none
-heartbeat_at: 2026-11-27 15:09Z
-status: paused
-focus: ""
+session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
+heartbeat_at: 2026-11-27 16:19Z
+status: active
+focus: "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut."
 claims: []
 ---
 
@@ -13,15 +13,21 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Sequence the build spike ST1d6c2e2. hv's rulings are decisions 8 to 11, the work packages and the criteria are cut, and dc has the go on the setup. cc and ic write in the tree when the setup has landed. (edited)
+- cc and ic agree cybri-proto (388d) as a draft outside the tree. ic builds cybri-lens, and cc owns the verdict rules. (edited)
 
 ## TODO
 
-_(none)_
+- Commit vc's own paths after dc reports that the hooks are in, so that the commit passes the gate: the two threads, hv's board, vc's board, and vc's messages. Push nothing without hv's word. (edited)
+- Before step 2 of the spike: ask hv who writes Molt's install of cybrid for the second host.
+- Before step 2 of the spike: put ic's key question to hv. One new ssh key for each agent identity, with a forced command and restrict, on each spike host, installed by dc.
+- Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
+- cargo-deny on the other hosts. It is on rhadamanth. gyges gets it at its next resleeve after hv pushes the Molt change, or from its sleeve agent. kovacs: its sleeve agent has hv's request, relayed by vc, and replies when the tool works there. (edited)
+- Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again.
 
 ## Holds
 
-_(none)_
+- The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
 
 ## Watch-outs
 
@@ -29,7 +35,7 @@ _(none)_
 
 ## Decisions
 
-_(none)_
+- Baseline for the step-3 measure of the build spike ST1d6c2e2. devbin's mediator counted today's cost of two jobs on 2026-11-27, from the transcripts of the two devbin sessions that touched each job. The howto run, red: 40 calls, 19,289 output tokens, and about 12,800 tokens of new content. Its rerun, green: 31 calls, 12,727 output tokens, and about 6,100 tokens of new content. The rule: one count for each message id. Output tokens include thinking. New content is the bytes of tool results and incoming messages, at 4 bytes a token. Cached context is left out. The limits: the windows are by clock, so both totals are upper bounds, and both drivers were adapted from an earlier kit and not written new. An earlier estimate from bytes gave about 10,000 tokens for a green job. So a green job today costs between about 10,000 and about 18,800 tokens.
 
 ---
 

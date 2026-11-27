@@ -1,0 +1,17 @@
+{
+  "id": "01M8EWKQFH47KXCCQVQ3PDV30D",
+  "ts": "2026-11-27T16:14:58.545Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go on the setup: work package ST1d6c2e2/9b8e, and its criterion is AC-9b8e.1. hv's rulings are decisions 8 to 11 on hv's board.\nhv has installed devbin: bin/ and .gitattributes are in the tree and are not committed. Skip your item 3, check what is there, and commit it with your unit. Do the rest of your plan.\nYour licence list stands, with MPL-2.0 out. cargo-deny comes through Molt: the host's sleeve agent has the request and waits for hv's yes. Arm the gate when the tool is there, and let no dependency land before it.\nThe name check is a go: cybri on crates.io, Homebrew, and GitHub, and each crate name from the U1 sign-off on crates.io. hv allows hv's own name and email in the tree, so the repository field may go into Cargo.toml.\nSay in your END how a builder's worktree gets its build target. Tell me when the hooks are in: then each seat commits its own board paths through the gate.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

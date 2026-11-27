@@ -1,0 +1,15 @@
+{
+  "id": "01M8EV961D2T6DFTEXR5PZ2EKG",
+  "ts": "2026-11-27T15:51:44.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Baseline for the step-3 measure of the build spike ST1d6c2e2. devbin's mediator counted today's cost of two jobs on 2026-11-27, from the transcripts of the two devbin sessions that touched each job. The howto run, red: 40 calls, 19,289 output tokens, and about 12,800 tokens of new content. Its rerun, green: 31 calls, 12,727 output tokens, and about 6,100 tokens of new content. The rule: one count for each message id. Output tokens include thinking. New content is the bytes of tool results and incoming messages, at 4 bytes a token. Cached context is left out. The limits: the windows are by clock, so both totals are upper bounds, and both drivers were adapted from an earlier kit and not written new. An earlier estimate from bytes gave about 10,000 tokens for a green job. So a green job today costs between about 10,000 and about 18,800 tokens."
+  }
+}

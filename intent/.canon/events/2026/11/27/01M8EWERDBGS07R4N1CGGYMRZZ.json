@@ -1,0 +1,15 @@
+{
+  "id": "01M8EWERDBGS07R4N1CGGYMRZZ",
+  "ts": "2026-11-27T16:12:15.659Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Identity. hv's own name and email are allowed in the public tree and in commit messages. hv: \"That's fine. It's my public email address (hello@matthewsinclair.com).\" This narrows vc's reading in decision 3. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's."
+  }
+}
