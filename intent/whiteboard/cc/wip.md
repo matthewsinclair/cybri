@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 17:30Z
+heartbeat_at: 2026-11-27 17:57Z
 status: active
-focus: "U3 (55cd) is green at WIP cffe0e1 in cc's scratch worktree. It waits for dc's move to native/rust/ and for U1 (388d), where ic's bank and shape review come next. Then cc rebases U3 and banks it."
+focus: "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0."
 claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
@@ -14,19 +14,18 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 ## DOING
 
 - 388d cybri-proto (U1): green at 4240c2e on ic/388d-wire, ic's three WIP commits on cc's c154d9d (ic's Desk run: test rust 112 passed, check all passed). cc signed its meaning on review. The bank holds (hold 1): then cc squashes U1 into one commit, satisfies AC-388d7a66.1 with both signatures and AC-388d7a66.2 with its tests, and sends vc the branch, the sha and what was measured. (edited)
-- 55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit. (edited)
+- 55cd cymgr as cybrid job, and cywkr (U3): WIP cffe0e1 on cc/55cd is green in the old layout, and 13 planted defects went red. Next: rebase onto U1's bank across dc's move (ba12526), move cymgr's lib into cybrisvcs::job and its main into cybrid job (argv[0] cymgr), remove cymgr's crate, fix the critic's findings listed in WP 55cd's plan, then run and bank. (edited)
 
 ## TODO
 
-- d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own (cc's choice for step 2, given to dc). (edited)
+- d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
-- 1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as U1 and U3 land, record their decisions there, or point to where they live in the crates. Among them: three binaries (cybrid, cymgr, cywkr) in place of step 1's one binary, and the verdict rules. Edit it only after dc's setup commit is on main.
+- ST1d6c2e2 design.md (cc and ic own it): with U1's bank, record the shape of hv's decision 22: cybrisvcs (model, wire, lens, fatline, job, host, facade), the thin binaries cybrid and cybri, cymgr as cybrid job, cywkr on its own, and testkit for tests. As each unit lands, record its decisions, or point to where they live: the verdict rules, the comlog as the record, EPERM from a group of zombies, and one transient unit for each job on Linux. (edited)
 
 ## Holds
 
-- The banks of U1 (388d) and U3 (55cd), on vc's word. Released when hv rules on Cybri's crate list (the joint proposal of cc and ic, in Intent's shape) and dc's move of the workspace to native/rust/ (8c7a) is on main. Coding goes on meanwhile.
+- The banks of U1 (388d) and U3 (55cd). hv ruled on the crate list (decision 22). Released for U1 when dc's move to native/rust/ (8c7a) is on main and ic sends the sha of its commit that makes cybrisvcs; for U3, when U1's bank is on main. Coding goes on meanwhile. (edited)
 
 ## Watch-outs
 

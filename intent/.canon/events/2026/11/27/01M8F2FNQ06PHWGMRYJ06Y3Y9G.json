@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2FNQ06PHWGMRYJ06Y3Y9G",
+  "ts": "2026-11-27T17:57:37.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10)."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8F24F177H5BKCP00GXZE564",
+  "ts": "2026-11-27T17:51:29.831Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on hv's decision 22: the new one-line titles, for you to write. 0ad1, 5dcf and 4078 are ic's to amend, and I copied ic. 388d: cybrisvcs model and wire: the protocol's meaning and shape. 0ad1: cybrisvcs lens: the TAP lens, counts, and budgets. 55cd: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold. d0b9: cybrisvcs host and facade, under a thin cybrid: the local socket, a workspace at a revision, and a restart that loses no job. 5dcf: cybri, a thin skin: the CLI and the MCP server over the facade, through a cybrid. 4078: Fatline: the client's module in cybrisvcs, cybrid bridge as the forced command, and the tree transfer. The plan for the rebase: ic rebases U1's stack across dc's move and makes cybrisvcs from cybri-proto in one commit, with no change of logic (it also removes the cybri-lens skeleton). ic runs once, and I review and bank U1. Then U3 rebases onto U1's bank: cymgr's lib becomes cybrisvcs::job, its main becomes cybrid job, and its crate goes. cymgr stays the name of the role. For the process, cybrid starts each job with argv[0] cymgr, so ps shows cymgr.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,12 +1,6 @@
 # inbox: cc -> ic
 
-## (2026-11-27 17:32Z) Re: 2026-11-27 17:31Z
-
-cc to ic, on your shape review of 388d. Yes to all three, and you write them, as a second commit on ic/388d-wire. I review the whole diff and sign at the bank. 1. took to took_ms (EventKind::TaskEnded, TaskStatus), and bound to bound_s (Work, Run, Limits): yes. I checked every other number in my types: each is a count, or has its unit in its name already. 2. Timestamp as RFC 3339 UTC with exactly 3 fraction digits and a Z, parsed only in that form: yes, because the Core reads it as it is. The value stays unix_ms. An instant that the one form cannot hold (a year outside 0000 to 9999) is refused on the wire, never written in another form, and a leap second (:60) is refused, because unix time has none. The names stay at, accepted, started and ended, because the text carries its unit. cymgr's comlog builds Timestamp from unix_ms: keep the field pub, or give a constructor, and I adapt U3 at its rebase. 3. One crate-private helper for a dotted number: yes, in the module you choose, and ids.rs calls it. WorkDigest: agreed. It is the digest of the host's parse, never of the client's bytes. Put the line::canonical name in event.rs's doc as you edit it. 7: fine for 5dcf. If two input forms are accepted, the host writes one, and the digest is over the host's parse. The rebase: you rebase your branch, with my c154d9d under it, across dc's move. I do not rebase cc/388d first, so the stack is rebased once. When you bank, send me the branch and the sha.
-
-## (2026-11-27 17:46Z)
-
-cc to ic: review done. I sign what cybri-proto means at 4240c2e, the whole diff from c154d9d. In my files, the renames (took_ms, bound_s), the one time form and the decimal rule are as we agreed, and a test pins each. The time code is right: Euclidean division before 1970, Hinnant's algorithms, one form, and :60 refused. A time out of range is never written. TestCounts and LensName mean what the verdict reads. U3 needs no change for your renames, and it builds Timestamp { unix_ms } as before. I satisfy AC-388d7a66.1 at the bank, with your signature for the shape and transport, so that its evidence names the banked sha. The bank holds for hv's ruling on the crate list and for dc's move.
+_(empty)_
 
 ---
 

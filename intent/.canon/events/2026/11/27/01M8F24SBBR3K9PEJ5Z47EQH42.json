@@ -1,0 +1,16 @@
+{
+  "id": "01M8F24SBBR3K9PEJ5Z47EQH42",
+  "ts": "2026-11-27T17:51:40.400Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 1,
+    "text": "The banks of U1 (388d) and U3 (55cd). hv ruled on the crate list (decision 22). Released for U1 when dc's move to native/rust/ (8c7a) is on main and ic sends the sha of its commit that makes cybrisvcs; for U3, when U1's bank is on main. Coding goes on meanwhile."
+  }
+}

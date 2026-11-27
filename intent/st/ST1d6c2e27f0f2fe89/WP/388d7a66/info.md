@@ -11,6 +11,21 @@ status: WIP
 
 _(not yet written)_
 
+## Plan
+
+U1 is the protocol's meaning, which is cc's, and its shape and transport, which are ic's. hv's decision 22 puts it in cybrisvcs: cc's files go in the module `model`, and ic's go in the module `wire`. `model` uses wire's leaf types (Untrusted, Shown, Budget, the time form, and the decimal rule), and wire imports nothing from model.
+
+### Done
+
+- cc's half, c154d9d, and ic's half, three WIP commits up to 4240c2e on `ic/388d-wire`. Green in ic's Desk run: test rust 112 passed, and check all passed.
+- cc reviewed the whole diff and signed its meaning. The shape changes that cc agreed: `took_ms` and `bound_s` on the wire, one RFC 3339 form for a time, and one rule for a whole number in text.
+
+### Next, in order
+
+1. ic rebases the stack across dc's move to `native/rust/` (ba12526), and makes cybrisvcs from cybri-proto in one commit, with no change of logic. The same commit removes the crates cybri-proto and cybri-lens. ic runs once, and sends cc the sha.
+2. cc reviews that commit, squashes U1 into one commit on `cc/388d` on top of main, and checks that its tree is the tree that ic measured. AC-388d7a66.1 is then satisfied with both signatures, and AC-388d7a66.2 with the tests. vc gets the branch, the sha and the measure.
+3. With the bank, design.md records the shape of hv's decision 22.
+
 ## Acceptance
 
 Acceptance Criteria for this work package are RENDERED into `ST1d6c2e2/acceptance.md`, under the `WP-388d` heading. THAT FILE IS A GENERATED VIEW -- a row authored there is discarded by the next sync. The contract is canon in the thread's model, and the verbs write it: `intent ac new` and `intent at new` mint a row, `intent ac edit` and `intent at edit` reword or re-cite one, and `intent ac satisfy|unsatisfy|descope|rescope|withdraw|reinstate` and `intent at green|red|na` move its state. This cover never restates them.

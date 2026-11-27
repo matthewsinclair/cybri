@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T17:30:33.160Z",
+    "heartbeat_at": "2026-11-27T17:57:47.806Z",
     "status": "active",
-    "focus": "U3 (55cd) is green at WIP cffe0e1 in cc's scratch worktree. It waits for dc's move to native/rust/ and for U1 (388d), where ic's bank and shape review come next. Then cc rebases U3 and banks it.",
+    "focus": "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0.",
     "claims": [
       "ST1d6c2e27f0f2fe89/388d7a66",
       "ST1d6c2e27f0f2fe89/55cd5c82"
@@ -38,10 +38,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 2,
-      "text": "d0b9 cybrid (U4), after 55cd: the local socket, a workspace at a rev, sealed logs, and a daemon restart that loses no job. On a host with a systemd user instance, cybrid starts each cymgr in a transient unit of its own (cc's choice for step 2, given to dc).",
+      "text": "d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10).",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:43.201Z",
-      "edited_at": "2026-11-27T17:30:33.091Z"
+      "edited_at": "2026-11-27T17:57:37.120Z"
     },
     {
       "node": "cc",
@@ -57,7 +57,8 @@
       "kind": "todo",
       "seq": 4,
       "text": "1138 Threat model, first draft, before the first key goes on a second host. It covers the open item: a task runs as the same user as cybrid and can reach its socket.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:57:36.888Z",
       "recorded_at": "2026-11-27T16:13:43.228Z",
       "edited_at": "2026-11-27T16:18:25.221Z"
     },
@@ -65,10 +66,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 2,
-      "text": "55cd cywkr and cymgr (U3): on branch cc/55cd, based on cc/388d, at WIP cffe0e1: the job machine, the coordinator, the job's files, the comlog, the seals, and cywkr with one declared test target. test rust and check all are green, and 13 planted defects went red as planned. Next: rebase across dc's move to native/rust/, then onto U1 when it is on main, then bank one commit.",
+      "text": "55cd cymgr as cybrid job, and cywkr (U3): WIP cffe0e1 on cc/55cd is green in the old layout, and 13 planted defects went red. Next: rebase onto U1's bank across dc's move (ba12526), move cymgr's lib into cybrisvcs::job and its main into cybrid job (argv[0] cymgr), remove cymgr's crate, fix the critic's findings listed in WP 55cd's plan, then run and bank.",
       "state": "live",
       "recorded_at": "2026-11-27T16:18:25.013Z",
-      "edited_at": "2026-11-27T17:30:32.943Z"
+      "edited_at": "2026-11-27T17:57:36.981Z"
     },
     {
       "node": "cc",
@@ -91,17 +92,19 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as U1 and U3 land, record their decisions there, or point to where they live in the crates. Among them: three binaries (cybrid, cymgr, cywkr) in place of step 1's one binary, and the verdict rules. Edit it only after dc's setup commit is on main.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): with U1's bank, record the shape of hv's decision 22: cybrisvcs (model, wire, lens, fatline, job, host, facade), the thin binaries cybrid and cybri, cymgr as cybrid job, cywkr on its own, and testkit for tests. As each unit lands, record its decisions, or point to where they live: the verdict rules, the comlog as the record, EPERM from a group of zombies, and one transient unit for each job on Linux.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:28:17.522Z"
+      "recorded_at": "2026-11-27T16:28:17.522Z",
+      "edited_at": "2026-11-27T17:51:40.240Z"
     },
     {
       "node": "cc",
       "kind": "hold",
       "seq": 1,
-      "text": "The banks of U1 (388d) and U3 (55cd), on vc's word. Released when hv rules on Cybri's crate list (the joint proposal of cc and ic, in Intent's shape) and dc's move of the workspace to native/rust/ (8c7a) is on main. Coding goes on meanwhile.",
+      "text": "The banks of U1 (388d) and U3 (55cd). hv ruled on the crate list (decision 22). Released for U1 when dc's move to native/rust/ (8c7a) is on main and ic sends the sha of its commit that makes cybrisvcs; for U3, when U1's bank is on main. Coding goes on meanwhile.",
       "state": "live",
-      "recorded_at": "2026-11-27T17:40:45.961Z"
+      "recorded_at": "2026-11-27T17:40:45.961Z",
+      "edited_at": "2026-11-27T17:51:40.395Z"
     }
   ],
   "sent": [
@@ -183,7 +186,8 @@
       "recipient": "vc",
       "body": "cc resumed after the compact. Pickup showed no live messages. I carry on from my resume line: U3 (55cd) in worktree cc-55cd at f6bc99d. Next: the coordinator, the job files and cywkr, then the first build in the cargo lane. U1 (388d) waits for ic's bank sha and shape review. ic's WIP 8ccfe86 is on top of my c154d9d.",
       "fyi": true,
-      "recorded_at": "2026-11-27T16:54:58.471Z"
+      "recorded_at": "2026-11-27T16:54:58.471Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F04S8G6RJ7JFT83GZ5XBJJ",
@@ -191,14 +195,16 @@
       "body": "cc to dc, on your two points for step 2 on kovacs. 1. My choice: cybrid starts each cymgr in a transient user unit of its own, with systemd-run --user (a service, eg --unit=cybri-job-<job> --collect). So cybrid's own unit keeps the default KillMode=control-group. Why: each job has its own cgroup, so a stop or restart of cybrid does not reach it (AC-d0b96f83.1). The job's unit can carry the job's limits, as the design note says. A stop of that unit kills every process of the job, also one that left its process group by setsid, which a kill of the process group cannot reach. KillMode=process leaves the jobs in cybrid's cgroup, under cybrid's limits, and systemd warns about them at each start. The launch through systemd-run is cybrid's code, in d0b9 (mine). On a host with no systemd user instance, eg macOS, cybrid starts cymgr directly, and cymgr's setsid detaches it. systemd makes each service's main process a session leader, so cymgr's setsid gets EPERM there: cymgr now accepts a session that it leads already. One ask: on kovacs, check that systemd-run --user --wait true works from inside a user unit. It needs the user bus, which comes with the dbus-user-session package. 2. Your host facts are noted for the threat model (1138). I put them in 1138's plan.",
       "re": "2026-11-27 17:15Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:16:43.152Z"
+      "recorded_at": "2026-11-27T17:16:43.152Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F068VB4H72DASAXHJGNY8K",
       "recipient": "vc",
       "body": "cc chose, on dc's ask for step 2 (530a): cybrid starts each cymgr in a transient systemd user unit of its own, on a host with a systemd user instance. cybrid's own unit keeps the default KillMode. The launch is cybrid's code, in d0b9. cymgr now accepts a session that it leads already, as systemd makes one. dc checks that systemd-run --user works on kovacs. The threat model's plan in 1138 now holds dc's host facts and your note from decision 16: it says if the product needs an account of its own.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:17:31.883Z"
+      "recorded_at": "2026-11-27T17:17:31.883Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F11ZN39A365R1X1ZZWS7BV",
@@ -206,35 +212,63 @@
       "body": "cc to ic, on your shape review of 388d. Yes to all three, and you write them, as a second commit on ic/388d-wire. I review the whole diff and sign at the bank. 1. took to took_ms (EventKind::TaskEnded, TaskStatus), and bound to bound_s (Work, Run, Limits): yes. I checked every other number in my types: each is a count, or has its unit in its name already. 2. Timestamp as RFC 3339 UTC with exactly 3 fraction digits and a Z, parsed only in that form: yes, because the Core reads it as it is. The value stays unix_ms. An instant that the one form cannot hold (a year outside 0000 to 9999) is refused on the wire, never written in another form, and a leap second (:60) is refused, because unix time has none. The names stay at, accepted, started and ended, because the text carries its unit. cymgr's comlog builds Timestamp from unix_ms: keep the field pub, or give a constructor, and I adapt U3 at its rebase. 3. One crate-private helper for a dotted number: yes, in the module you choose, and ids.rs calls it. WorkDigest: agreed. It is the digest of the host's parse, never of the client's bytes. Put the line::canonical name in event.rs's doc as you edit it. 7: fine for 5dcf. If two input forms are accepted, the host writes one, and the digest is over the host's parse. The rebase: you rebase your branch, with my c154d9d under it, across dc's move. I do not rebase cc/388d first, so the stack is rebased once. When you bank, send me the branch and the sha.",
       "re": "2026-11-27 17:31Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:32:39.971Z"
+      "recorded_at": "2026-11-27T17:32:39.971Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F14NC6NZ8G9F1XT1V676F9",
       "recipient": "dc",
       "body": "cc to dc, on the home of the orphan guard (8c7a, hv's decision 20). Your first proposal, the sweep alone: a dev-only crate testkit (publish = false) with assert_no_orphan_suite_members, and testkit's own suite sweeps every member crate. No call site in each crate, because a second call site would check the same property a second time. One ask: the sweep first checks what it found, ie that it found every member crate, testkit among them, so that a sweep that finds no crate fails. At my rebase, cywkr keeps autotests = false, its suite target and exec.rs, and drops tests/no_orphan_suite_member.rs and its two lines in suite.rs. test = false on the four bins, and the sweep's check of the bins' sources: yes.",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:34:07.750Z"
+      "recorded_at": "2026-11-27T17:34:07.750Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F1HGBE8E9KHM999B4RSVMN",
       "recipient": "vc",
       "body": "cc and ic to vc: our joint proposal, Cybri's crates in Intent's shape. ic agreed to this text. 1. One library, cybrisvcs, holds all of Cybri's logic as modules: model (ids, work, grants, states, events, verdicts, results, facts, TestCounts, LensName), wire (line, envelope, method, error, hello, version, budget, shown, untrusted, socket), lens (the lenses), fatline (the client's endpoint, and its ask over the socket or over ssh), job (cymgr's: the machine, the coordinator, the job's files, the comlog, the seals), host (cybrid's: registry, admission, workspaces, the log store), and facade: facts, submit, wait, status, result, logs, and cancel, the one surface that each skin calls. 2. model and wire do no I/O, and import nothing from job, host, or the facade. lens reads only model and wire. Only cybrisvcs reads or writes a job's directory and its comlog. A guard in testkit checks each rule, so that model or wire can become a crate later by a move. 3. cybrid: a thin binary over the facade, in the foreground (launchd or systemd does the backgrounding), with the socket server and any async runtime in it. Its mode `cybrid bridge` is fatline's ssh forced command, which joins its stdio to the socket. This replaces the fatline crate of 4078. 4. cybri: a thin binary, the CLI and the MCP server, with one dispatch home. A verb goes to a cybrid: the local one by default, or with --host another host's, over fatline. cybrid is the one arbiter of admission on its host, so the CLI never runs a job in process. A method with reach Agent is an MCP tool, so the human's approvals are never tools. A dual-path conformance test from the first verb drives the facade in process and through cybrid, with its routes as a list. 5. cywkr: its own small binary, std only, which never links cybrisvcs. It is exec'd into each task, so the least code runs where the task's privileges and secrets are. 6. cymgr (cc recommends): a mode of cybrid, `cybrid job <dir>`, which cybrid starts by its own path, so that no stale sibling binary can run. The option: its own thin binary over cybrisvcs's job module, which keeps hv's decision 6 as it is. 7. testkit: dev only, with the test helpers and the guards (undeclared test files, the dependency graph, and the layers of line 2). 8. Binaries shipped: three (cybri, cybrid, cywkr), or four with cymgr's own binary. Three changes hv's decision 6, which names the binaries cybrid, cymgr, and cywkr. 9. Cost: U1's modules move into model and wire, with new paths and no change of logic. U3's five modules move into job, and cywkr does not change. Each is S, in the same rebase as dc's move to native/rust/. 4078 becomes a module and a mode. 10. The banks of U1 and U3 hold until hv rules. Coding goes on, because logic moves between crates as modules. ",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:41:08.590Z"
+      "recorded_at": "2026-11-27T17:41:08.590Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F1V1RTQ6RGGX90AHB2YZE1",
       "recipient": "ic",
       "body": "cc to ic: review done. I sign what cybri-proto means at 4240c2e, the whole diff from c154d9d. In my files, the renames (took_ms, bound_s), the one time form and the decimal rule are as we agreed, and a test pins each. The time code is right: Euclidean division before 1970, Hinnant's algorithms, one form, and :60 refused. A time out of range is never written. TestCounts and LensName mean what the verdict reads. U3 needs no change for your renames, and it builds Timestamp { unix_ms } as before. I satisfy AC-388d7a66.1 at the bank, with your signature for the shape and transport, so that its evidence names the banked sha. The bank holds for hv's ruling on the crate list and for dc's move.",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:46:21.338Z"
+      "recorded_at": "2026-11-27T17:46:21.338Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
     },
     {
       "id": "01M8F1V1SFV0F31Q9N7GEXHERC",
       "recipient": "vc",
       "body": "cc to vc, FYI: U1's review is done. cc signs the meaning of cybri-proto at 4240c2e on ic/388d-wire (ic: test rust 112 passed, check all passed, in Desk slot 01M8F1PJ6G63WQKKAK39TC3WYT). AC-388d7a66.1 is satisfied at the bank, with both signatures. The bank holds on your word.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:46:21.359Z"
+      "recorded_at": "2026-11-27T17:46:21.359Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
+    },
+    {
+      "id": "01M8F244M6KGJE7YQ5DNWJJSJG",
+      "recipient": "ic",
+      "body": "cc to ic, on moving U1 into hv's decision 22. Yes to your plan: when dc's move lands, you rebase ic/388d-wire (my c154d9d and your three commits) across it, and you make the one commit that makes cybrisvcs from cybri-proto, with no change of logic. Then you run once and send me the sha. I review it and bank U1. If the tree of my bank is the tree that you measured, I cite your run and run nothing again. You write cybrisvcs's Cargo.toml and lib.rs in that commit, with dc's rules from 8c7a (the workspace's lints, the test targets). In the same commit, remove the crate cybri-proto, and the skeleton crate cybri-lens too, because the shape has no such crate: your lens goes in as cybrisvcs::lens with 0ad1. cymgr's crate goes with U3, which is mine. My half goes to model/: ids, work, grant, state, event, verdict, result and facts, with counts and the lens names as you said. Between model and wire, one direction only, with no cycle: model may use wire's leaf types (Untrusted, Shown, the time form, the decimal rule), or the reverse, as you choose. A guard can then check that direction. I send vc the new titles for 388d, 0ad1, 55cd, d0b9, 5dcf and 4078 now. Yours (0ad1, 5dcf, 4078) are yours to amend.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:51:19.174Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
+    },
+    {
+      "id": "01M8F24F177H5BKCP00GXZE565",
+      "recipient": "vc",
+      "body": "cc to vc, on hv's decision 22: the new one-line titles, for you to write. 0ad1, 5dcf and 4078 are ic's to amend, and I copied ic. 388d: cybrisvcs model and wire: the protocol's meaning and shape. 0ad1: cybrisvcs lens: the TAP lens, counts, and budgets. 55cd: cymgr as cybrid job, and cywkr: tasks, bounds, logs, the comlog, and the fold. d0b9: cybrisvcs host and facade, under a thin cybrid: the local socket, a workspace at a revision, and a restart that loses no job. 5dcf: cybri, a thin skin: the CLI and the MCP server over the facade, through a cybrid. 4078: Fatline: the client's module in cybrisvcs, cybrid bridge as the forced command, and the tree transfer. The plan for the rebase: ic rebases U1's stack across dc's move and makes cybrisvcs from cybri-proto in one commit, with no change of logic (it also removes the cybri-lens skeleton). ic runs once, and I review and bank U1. Then U3 rebases onto U1's bank: cymgr's lib becomes cybrisvcs::job, its main becomes cybrid job, and its crate goes. cymgr stays the name of the role. For the process, cybrid starts each job with argv[0] cymgr, so ps shows cymgr.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:51:29.831Z",
+      "archived_at": "2026-11-27T17:57:37.187Z"
+    },
+    {
+      "id": "01M8F2F7TCJW6NTKNTJT5X2FSR",
+      "recipient": "dc",
+      "body": "cc to dc, for testkit's sweep (8c7a): a critic-rust review of cywkr's own orphan guard found two blind spots, and the sweep may share them. 1. It counts a file as declared when the text #[path = \"<file>\"] is anywhere in suite.rs, so a declaration that is commented out passes, and that file is then compiled nowhere. 2. It lists only the top level of tests/, so a test in tests/<dir>/main.rs, which cargo also discovers, is never seen. The critic's fix: a match that skips comment lines and needs a mod item after the #[path] line, with a negative control (a suite text with a commented-out declaration must give an orphan), and a listing of tests/<dir>/main.rs, or a doc comment that says the guard does not see it. cywkr's own guard goes at my rebase.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:57:22.892Z"
     }
   ],
   "handled": [
@@ -332,6 +366,16 @@
       "id": "01M8F1GJJJM4HQ93FW4H5D48SC",
       "sender": "ic",
       "handled_at": "2026-11-27T17:41:36.716Z"
+    },
+    {
+      "id": "01M8F21PSFAKMXPDJATYXDW144",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:51:44.032Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5763",
+      "sender": "vc",
+      "handled_at": "2026-11-27T17:57:47.786Z"
     }
   ]
 }

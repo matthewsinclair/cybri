@@ -1,0 +1,17 @@
+{
+  "id": "01M8F244M6KGJE7YQ5DNWJJSJF",
+  "ts": "2026-11-27T17:51:19.174Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on moving U1 into hv's decision 22. Yes to your plan: when dc's move lands, you rebase ic/388d-wire (my c154d9d and your three commits) across it, and you make the one commit that makes cybrisvcs from cybri-proto, with no change of logic. Then you run once and send me the sha. I review it and bank U1. If the tree of my bank is the tree that you measured, I cite your run and run nothing again. You write cybrisvcs's Cargo.toml and lib.rs in that commit, with dc's rules from 8c7a (the workspace's lints, the test targets). In the same commit, remove the crate cybri-proto, and the skeleton crate cybri-lens too, because the shape has no such crate: your lens goes in as cybrisvcs::lens with 0ad1. cymgr's crate goes with U3, which is mine. My half goes to model/: ids, work, grant, state, event, verdict, result and facts, with counts and the lens names as you said. Between model and wire, one direction only, with no cycle: model may use wire's leaf types (Untrusted, Shown, the time form, the decimal rule), or the reverse, as you choose. A guard can then check that direction. I send vc the new titles for 388d, 0ad1, 55cd, d0b9, 5dcf and 4078 now. Yours (0ad1, 5dcf, 4078) are yours to amend.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

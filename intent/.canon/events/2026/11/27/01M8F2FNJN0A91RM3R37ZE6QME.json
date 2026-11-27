@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2FNJN0A91RM3R37ZE6QME",
+  "ts": "2026-11-27T17:57:36.981Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "55cd cymgr as cybrid job, and cywkr (U3): WIP cffe0e1 on cc/55cd is green in the old layout, and 13 planted defects went red. Next: rebase onto U1's bank across dc's move (ba12526), move cymgr's lib into cybrisvcs::job and its main into cybrid job (argv[0] cymgr), remove cymgr's crate, fix the critic's findings listed in WP 55cd's plan, then run and bank."
+  }
+}

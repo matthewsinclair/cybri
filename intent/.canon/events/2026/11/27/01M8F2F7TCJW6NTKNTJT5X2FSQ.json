@@ -1,0 +1,17 @@
+{
+  "id": "01M8F2F7TCJW6NTKNTJT5X2FSQ",
+  "ts": "2026-11-27T17:57:22.892Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for testkit's sweep (8c7a): a critic-rust review of cywkr's own orphan guard found two blind spots, and the sweep may share them. 1. It counts a file as declared when the text #[path = \"<file>\"] is anywhere in suite.rs, so a declaration that is commented out passes, and that file is then compiled nowhere. 2. It lists only the top level of tests/, so a test in tests/<dir>/main.rs, which cargo also discovers, is never seen. The critic's fix: a match that skips comment lines and needs a mod item after the #[path] line, with a negative control (a suite text with a commented-out declaration must give an orphan), and a listing of tests/<dir>/main.rs, or a doc comment that says the guard does not see it. cywkr's own guard goes at my rebase.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

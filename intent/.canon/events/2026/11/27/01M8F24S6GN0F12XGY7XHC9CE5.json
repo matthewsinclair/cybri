@@ -1,0 +1,16 @@
+{
+  "id": "01M8F24S6GN0F12XGY7XHC9CE5",
+  "ts": "2026-11-27T17:51:40.240Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): with U1's bank, record the shape of hv's decision 22: cybrisvcs (model, wire, lens, fatline, job, host, facade), the thin binaries cybrid and cybri, cymgr as cybrid job, cywkr on its own, and testkit for tests. As each unit lands, record its decisions, or point to where they live: the verdict rules, the comlog as the record, EPERM from a group of zombies, and one transient unit for each job on Linux."
+  }
+}
