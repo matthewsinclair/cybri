@@ -26,7 +26,7 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 
 ## Holds
 
-_(none)_
+- The banks of U1 (388d) and U3 (55cd), on vc's word. Released when hv rules on Cybri's crate list (the joint proposal of cc and ic, in Intent's shape) and dc's move of the workspace to native/rust/ (8c7a) is on main. Coding goes on meanwhile.
 
 ## Watch-outs
 

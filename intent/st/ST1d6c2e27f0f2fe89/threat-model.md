@@ -64,7 +64,7 @@ The rest of this draft gives the reasons and the options.
   - What closes it: nothing in Cybri can close it. Trust in a result is trust in the repository at its rev. A proof states the rev and the work's digest, so that a reader knows what the proof rests on.
 - T10. One identity reads or cancels the job of another, eg by a request id that it learns.
   - Today: the socket cannot tell identities apart (T1).
-  - What closes it: a request id is unique for each identity, each job carries the identity that asked for it, and status, result, logs and cancel check that identity.
+  - What closes it: a request id is unique for each identity, each job carries the identity that asked for it, and status, result, logs, and cancel check that identity.
 - T11. A bundle or a binary changes on its way to a host.
   - Today: dc builds the binaries on the host from a bundle that goes over ssh.
   - What closes it: the bundle's digest is checked against the sender's. Later, Molt installs signed builds.
@@ -79,7 +79,7 @@ The rest of this draft gives the reasons and the options.
 ## What the product needs, in order
 
 1. An account of its own on each host, made by Molt. cybrid and its state are in that account. The agents' keys are in a file that the tasks cannot write. (T2, T3)
-2. Tasks under a second account, or in a sandbox that cywkr sets before it becomes the program: on Linux, Landlock, which needs no root, with `no_new_privs`; on macOS, a Seatbelt profile, an API that Apple marks as deprecated. A task writes only its workspace, its tmp and declared caches. (T3, T4, T6)
+2. Tasks under a second account, or in a sandbox that cywkr sets before it becomes the program: on Linux, Landlock, which needs no root, with `no_new_privs`; on macOS, a Seatbelt profile, an API that Apple marks as deprecated. A task writes only its workspace, its tmp, and declared caches. (T3, T4, T6)
 3. Limits for each job: the systemd unit on Linux, and resource limits from cywkr on both systems. (T7)
 4. A network rule in each grant: no network, or a list of hosts. (T4)
 5. The identity of each request from the ssh key, checked at each verb. (T1, T10)

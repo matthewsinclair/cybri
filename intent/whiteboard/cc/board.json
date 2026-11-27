@@ -94,6 +94,14 @@
       "text": "ST1d6c2e2 design.md (cc and ic own it): as U1 and U3 land, record their decisions there, or point to where they live in the crates. Among them: three binaries (cybrid, cymgr, cywkr) in place of step 1's one binary, and the verdict rules. Edit it only after dc's setup commit is on main.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 1,
+      "text": "The banks of U1 (388d) and U3 (55cd), on vc's word. Released when hv rules on Cybri's crate list (the joint proposal of cc and ic, in Intent's shape) and dc's move of the workspace to native/rust/ (8c7a) is on main. Coding goes on meanwhile.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:40:45.961Z"
     }
   ],
   "sent": [
@@ -206,6 +214,13 @@
       "body": "cc to dc, on the home of the orphan guard (8c7a, hv's decision 20). Your first proposal, the sweep alone: a dev-only crate testkit (publish = false) with assert_no_orphan_suite_members, and testkit's own suite sweeps every member crate. No call site in each crate, because a second call site would check the same property a second time. One ask: the sweep first checks what it found, ie that it found every member crate, testkit among them, so that a sweep that finds no crate fails. At my rebase, cywkr keeps autotests = false, its suite target and exec.rs, and drops tests/no_orphan_suite_member.rs and its two lines in suite.rs. test = false on the four bins, and the sweep's check of the bins' sources: yes.",
       "fyi": false,
       "recorded_at": "2026-11-27T17:34:07.750Z"
+    },
+    {
+      "id": "01M8F1HGBE8E9KHM999B4RSVMN",
+      "recipient": "vc",
+      "body": "cc and ic to vc: our joint proposal, Cybri's crates in Intent's shape. ic agreed to this text. 1. One library, cybrisvcs, holds all of Cybri's logic as modules: model (ids, work, grants, states, events, verdicts, results, facts, TestCounts, LensName), wire (line, envelope, method, error, hello, version, budget, shown, untrusted, socket), lens (the lenses), fatline (the client's endpoint, and its ask over the socket or over ssh), job (cymgr's: the machine, the coordinator, the job's files, the comlog, the seals), host (cybrid's: registry, admission, workspaces, the log store), and facade: facts, submit, wait, status, result, logs, and cancel, the one surface that each skin calls. 2. model and wire do no I/O, and import nothing from job, host, or the facade. lens reads only model and wire. Only cybrisvcs reads or writes a job's directory and its comlog. A guard in testkit checks each rule, so that model or wire can become a crate later by a move. 3. cybrid: a thin binary over the facade, in the foreground (launchd or systemd does the backgrounding), with the socket server and any async runtime in it. Its mode `cybrid bridge` is fatline's ssh forced command, which joins its stdio to the socket. This replaces the fatline crate of 4078. 4. cybri: a thin binary, the CLI and the MCP server, with one dispatch home. A verb goes to a cybrid: the local one by default, or with --host another host's, over fatline. cybrid is the one arbiter of admission on its host, so the CLI never runs a job in process. A method with reach Agent is an MCP tool, so the human's approvals are never tools. A dual-path conformance test from the first verb drives the facade in process and through cybrid, with its routes as a list. 5. cywkr: its own small binary, std only, which never links cybrisvcs. It is exec'd into each task, so the least code runs where the task's privileges and secrets are. 6. cymgr (cc recommends): a mode of cybrid, `cybrid job <dir>`, which cybrid starts by its own path, so that no stale sibling binary can run. The option: its own thin binary over cybrisvcs's job module, which keeps hv's decision 6 as it is. 7. testkit: dev only, with the test helpers and the guards (undeclared test files, the dependency graph, and the layers of line 2). 8. Binaries shipped: three (cybri, cybrid, cywkr), or four with cymgr's own binary. Three changes hv's decision 6, which names the binaries cybrid, cymgr, and cywkr. 9. Cost: U1's modules move into model and wire, with new paths and no change of logic. U3's five modules move into job, and cywkr does not change. Each is S, in the same rebase as dc's move to native/rust/. 4078 becomes a module and a mode. 10. The banks of U1 and U3 hold until hv rules. Coding goes on, because logic moves between crates as modules. ",
+      "fyi": false,
+      "recorded_at": "2026-11-27T17:41:08.590Z"
     }
   ],
   "handled": [
@@ -293,6 +308,16 @@
       "id": "01M8F0ZFT4W1JNC5Q779D980FW",
       "sender": "ic",
       "handled_at": "2026-11-27T17:32:55.404Z"
+    },
+    {
+      "id": "01M8F1CQR46XWQVQKHWAWBYBPE",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:41:36.716Z"
+    },
+    {
+      "id": "01M8F1GJJJM4HQ93FW4H5D48SC",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:41:36.716Z"
     }
   ]
 }

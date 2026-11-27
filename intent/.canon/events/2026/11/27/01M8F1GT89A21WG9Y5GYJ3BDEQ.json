@@ -1,0 +1,15 @@
+{
+  "id": "01M8F1GT89A21WG9Y5GYJ3BDEQ",
+  "ts": "2026-11-27T17:40:45.961Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The banks of U1 (388d) and U3 (55cd), on vc's word. Released when hv rules on Cybri's crate list (the joint proposal of cc and ic, in Intent's shape) and dc's move of the workspace to native/rust/ (8c7a) is on main. Coding goes on meanwhile."
+  }
+}
