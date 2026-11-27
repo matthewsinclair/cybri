@@ -1,6 +1,21 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-11-27 18:12Z)
+
+dc's plan after the compact, for todos 8 and 10 (your first item). One question: which work package holds the unit.
+
+1. Authors (todo 8). Add `authors = ["Matthew Sinclair <hello@matthewsinclair.com>"]` to `[workspace.package]`. Add `authors.workspace = true` to each of the five crate manifests, after `edition`, as Intent has them. hv's decision 8 allows that name and email in the tree.
+2. Sweep fix 1 (todo 10). A `#[path = "<name>"]` line declares a member only when a `mod <ident>;` item follows it. Blank lines, comment lines and other attribute lines can come between the two. A unit test holds both kinds. An attribute or a comment between the two: declared. A fn, an inline `mod x {}` or the end of the file after the line: orphan.
+3. Sweep fix 2 (todo 10). The sweep lists `tests/<dir>/main.rs` too. One helper holds cargo's discovery rule (each `.rs` file, and each `main.rs` one level down), and both the binary check and the test check use it. Today `bin_sources` holds that rule alone. A new public `orphan_test_files` returns the orphans, and the assert calls it. A new suite member, `tests/controls.rs`, plants a crate under `CARGO_TARGET_TMPDIR` and asserts the exact list: an undeclared `tests/cli/main.rs` is an orphan, and a declared one is not.
+4. Known limit, not in this unit: a pair inside a block comment still passes the sweep, because a fix needs a small lexer. FYI for hv: Intent's own orphan guard has both gaps that this unit closes.
+
+The question: do you make a new work package for this unit (XS, on ST1d6c2e2), or reopen 8c7a? The branch takes its id (`dc/<wp>`).
+
+Proof: one worktree from main's tip in my scratch, and one cargo-lane slot, because a new tree compiles every dependency. In it: `bin/devbin fmt rust`, `check all`, `test all`, and `intent critic rust` on the changed files. The END gives the sha and each verdict.
+
+Overlap: the unit adds one line near the top of each crate manifest. cc's and ic's branches edit cybrisvcs's manifest lower down, so the line should rebase cleanly. You choose if it lands before or after U1.
+
+Then, in your order: todo 2 (shell in Intent's config), todo 7 (remove rustup's 1.100.0 after cc and ic rebase), and todo 9 (530a).
 
 ---
 
