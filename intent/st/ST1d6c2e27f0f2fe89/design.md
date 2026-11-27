@@ -1,0 +1,305 @@
+# Spike note: an agent-controlled remote host runner
+
+Carried into Cybri on 2026-11-27 from the thinking spike that devbin's mediator wrote on hv's brief. hv named the project Cybri: the daemon is cybrid, and its parts are cymgr and cywkr. Sections 12 and 14 are history: hv has since decided the name, the home, the hosts, and verbs only, and those decisions are on hv's board. Sections 15 to 19 come from the same mediator's handover. The builders own this file from here. No code yet.
+
+## 1. Answer first
+
+The idea is sound, and the estate already has the evidence for it. I recommend a build spike of five small steps, in Rust, in its own project.
+
+Three findings carry that recommendation.
+
+1. **The work exists already, and it is written by hand.** Today's release of devbin 0.1.36 needed 1,871 lines of run scripts and about 20 messages between Claude sessions. All of it did what the daemon would do: run, bound, count, summarise, report.
+2. **The value is in two contracts, more than in remote execution.** One is the result contract: what comes back to the model, how small, and how honest. The other is the authority contract: what a model can cause on a host.
+3. **The hierarchy is right when it means two things.** Results fold up: a manager returns one verdict for many workers. Authority narrows down: a manager can give a worker only part of what it holds.
+
+## 2. Evidence from today (devbin 0.1.36)
+
+| Run                                         | Raw output | What a Claude read |
+| ------------------------------------------- | ---------- | ------------------ |
+| The howto unit's run                        | 47 KB      | 3.4 KB             |
+| Its rerun after one red                     | 13 KB      | 2.7 KB             |
+| The pre-cut: 4 phases, 20 test files        | 306 KB     | 9.5 KB             |
+| The kovacs gates and the dry run            | 362 KB     | 2.8 KB             |
+| The cut: its log, its gates, its kovacs leg | 1,070 KB   | about 2 KB         |
+
+In all, about 1.8 MB of raw output became about 20 KB that a model read: about 90 to 1.
+
+- That reduction was made by scripts that Claudes wrote for these runs: 1,871 lines of bash in 17 files, several adapted from the last release's.
+- Each run cost four messages between sessions (ask, grant, START, END) and a read of its script before the grant.
+- Three seats took part in each run. One seat's whole part in the release needed no inference once its scripts existed: derive a list, run it, count, report.
+
+The remote runner that devbin has today (the release legs on kovacs) has already met the failures a daemon must handle. They are a test list:
+
+- a runner that died with no exit status, so its run read as still going;
+- a cache that could fill the disk;
+- a run that died when the lid closed, because ssh carried it;
+- a skipped test counted as a pass;
+- a runner that ran one file of seven and looked green;
+- a decision made on a truncated search result.
+
+## 3. Why one agent can direct many runners
+
+An agent pays four costs for each job: specify it, wait for it, read the result, judge the result.
+
+| Cost    | Today                                              | With the daemon                      |
+| ------- | -------------------------------------------------- | ------------------------------------ |
+| Specify | A script of about 200 lines, then a read of it     | A verb, its arguments and a revision |
+| Wait    | Messages between sessions, and a waiter script     | One call that blocks until a change  |
+| Read    | A summary that a script made, relayed by a session | A result that fits a small budget    |
+| Judge   | Small when green, large when red                   | The same                             |
+
+A green job then costs the agent a small, fixed amount. A red job costs in proportion to the failure. So the agent's limit becomes the number of failures it must judge, not the number of jobs it runs. That is the thesis in a form a spike can measure.
+
+Two conditions hold it up.
+
+- **Managers must fold results.** 200 shards must come back as one verdict and a list of failures. If 200 results come back, the agent is the bottleneck again.
+- **A recurrent choice must become a named verb.** Half of today's script lines chose what to run (eg which test files a change reaches). That logic belongs in the project, as a verb, written once. If it stays in a script for each run, the agent still writes scripts and only ships them somewhere else.
+
+What the daemon does not remove: the inference that writes code, and the choice of what to do next. Seats that write code stay, or become subagents of the one vc. What goes is the work of running and reporting.
+
+## 4. The model: one contract, used at every level
+
+- **Work** is a plan: a tree of tasks.
+- **A grant** is what a worker is allowed: privileges, limits, and the names of secrets.
+- **A worker** takes work under a grant, and returns events and one result.
+- **A manager** is a worker that splits its work, hands the parts to its own workers under narrower grants, and folds their results into one.
+- **The boss** is the root of a tree. Its grant comes from the human's policy on that host, not from a manager.
+
+The same contract appears twice.
+
+**Inside one host**, as three kinds of process:
+
+| Process | One for each | Duty                                                                                                                                   | Why it is its own process                                                                     |
+| ------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| cybrid  | host         | The interface, identities and policy, admission, workspaces, the log store                                                             | It holds no job's pipes, so a restart or an upgrade loses no job                              |
+| cymgr   | job          | Runs the plan: order, how many at once, bounds, the kill of a whole process group. Writes each log and exit status to disk, then folds | It outlives a daemon restart. It is where results fold                                        |
+| cywkr  | task         | Sets the directory, environment, limits and sandbox, takes the secrets, then becomes the command                                       | Only this process holds a task's privileges and secrets, and only at the start of the command |
+
+This is the split that containerd uses (daemon, shim, runner), and it answers the "runner died with no exit status" failure by design. On Linux, systemd's transient units can supply the resource limits, so the spike should compare the two before it writes its own.
+
+**Across hosts**: a cybrid in manager mode is a worker whose workers are other cybrids. It places work by each host's facts and folds the results, so an agent talks to one address for a whole rack. It speaks to its workers the protocol that the agent speaks to it. This is not needed while the hosts are few: the agent's own client can talk to each one.
+
+## 5. The contract with the model
+
+| Verb                             | What comes back                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| facts                            | The host: system, cores, memory, load, disk, lanes, tool versions                            |
+| submit (plan, request id)        | A job id. The same request id gives the same job                                             |
+| wait (jobs, any or all, a bound) | It blocks until a job changes state. This is the push                                        |
+| status (job)                     | The tree of tasks: state, exit, time taken                                                   |
+| result (job, budget)             | The verdict and what it rests on, counts, the first failures that fit, and what was left out |
+| logs (job or task, lens, budget) | Lines, with "shown X of Y"                                                                   |
+| cancel (job)                     | The job's whole process group is killed                                                      |
+| proof (job), find (input digest) | The signed record of a run. A lookup says whether a tree is already proved                   |
+| approvals: list, grant           | For the human only                                                                           |
+
+Rules for every result:
+
+1. A default result fits a small budget, eg 2 KB.
+2. A result says what it left out, eg "shown 3 of 41 failures". It is never cut without saying so.
+3. A verdict states what it rests on, eg exit 0, 44 planned and 44 ok, 0 skipped, no warning line. A skip is never a pass. The expected count comes from the test runner, never from a number in the plan.
+4. Raw logs stay on the host, whole, and sealed with a checksum. A lens makes a view of a log and never replaces it.
+5. Submit can be repeated safely. Each thing has a stable id. An error says what to do next.
+6. Output from a run is data. Control sequences are removed, and the text is marked as not trusted.
+
+**Lenses** are the log filters of the brief. A lens is a small declared pipeline: select (task, stream, range), match (patterns, or a known format), window (lines of context, first or last N), reduce (count, collapse repeats, group), budget. Known formats get named lenses: TAP, cargo's JSON messages, JUnit XML, compiler diagnostics, panics. The agent sets a lens at submit, so counts are kept while the run goes, or asks with one later. Rust's regex engine runs in linear time, so a pattern from an agent cannot hang the daemon.
+
+**Semantic logs** are two things: a typed event log for each job (accepted, started with its inputs, each task's start and end with its exit reason and resource use, sealed, ended), and the raw output with an index of lines. Lenses read the second. Proofs are built from the first.
+
+A plan should be this small. It is the size that would replace today's pre-cut driver and its phase script (613 lines), which step 4 of the spike tests:
+
+```yaml
+workspace: { repo: devbin, rev: 2a8c48c6 }
+lane: bats
+bound: 3000s
+steps:
+  - run: { verb: lint }
+  - each:
+      {
+        over: files,
+        at_once: 8,
+        run: { verb: test bats, args: ["{file}"] },
+        lens: tap,
+      }
+  - run: { verb: doctor }
+```
+
+## 6. Authority
+
+A daemon that runs commands for a remote model is remote code execution as a service. These rules make that acceptable.
+
+1. An agent holds an identity, never a shell. Its ssh key is bound to one forced command that can only speak the protocol.
+2. Policy lives on the host and the human writes it. No verb of the protocol can change it.
+3. A grant only narrows as it goes down the tree.
+4. Verbs, not command lines. Each project verb has an effect class: read, build or test, change the tree, publish. Policy is written against the class. The right to run any command is a separate grant, off by default.
+5. Secrets go by name. The daemon puts the value into the task at its start, removes it from logs, and never returns it. An agent never sees a secret.
+6. A step that needs the human waits as a parked approval. It shows the exact command, directory and revision. The human approves with a key that no agent holds, and the approval is bound to that exact request. Today a refused push stops a session until the human types the line in that window. This puts the same control in one place.
+7. Work runs in a workspace made at a revision, never in the canon tree. Results come back as proofs, and as patches when a run makes changes.
+8. Every act goes to an append-only log that the host signs.
+
+Curated results also reduce the text from runs that reaches a model, which reduces the room for injected instructions. That is a help and not a defence. The defence is the policy on the host.
+
+## 7. Proof records
+
+Each run leaves a record: the inputs (repository, revision, tree digest, verb, arguments, environment digest, tool versions), the host, the times, the exit reason, the verdict and what it rests on, and each log's checksum, signed by the host.
+
+- A seat can then check another seat's green by a signature and a digest. It does not rerun, and it does not rely on a report in prose.
+- A lookup by input digest says "this tree is already proved". Today a script was written by hand to show that an earlier run still stood after a commit that changed only board files.
+- The safe default digest is the whole tree less the paths a verb declares that it does not read. devbin already has that idea for its release gates.
+
+This comes after the spike. It is the part most worth having.
+
+## 8. Transport
+
+- ssh first. It gives identity, encryption and host keys with nothing new to trust, and the hosts already reach each other.
+- On the host, the forced command passes lines of JSON-RPC to the daemon's local socket.
+- On the agent's side, one client is both a command line and an MCP server. It holds the keys and the list of hosts. A Claude session sees a few tools.
+- No daemon listens on a network port in the first version. A port with its own protocol is worth building only if the cost of ssh for each call is measured as a problem.
+- A job never depends on its connection. A closed lid or a dropped link changes nothing on the host. The result waits.
+
+## 9. Boundaries with what exists
+
+| Thing  | Owns                                                                      | With the daemon                                                                    |
+| ------ | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| devbin | A project's verbs: what can be run here, the same on every host           | It is the verb surface that the daemon runs. Its remote legs become a client of it |
+| Intent | Threads, boards, the census of sessions and, today, the lanes of the Desk | It keeps work and coordination. The lanes need one owner                           |
+| Molt   | What is installed on each host                                            | It installs the daemon, its policy file and the tools                              |
+| cybrid | Execution on a host: admission, workspaces, runs, logs, results, proofs   | New                                                                                |
+
+- The daemon must not depend on devbin or on Intent. They become its clients.
+- devbin's verbs need one new fact each: the effect class. Policy on a host can then be one line for a project.
+- Two things would own admission on a host: the Desk's lanes in Intent's daemon, and this daemon. One must own it. I recommend this daemon for a host's lanes, with the Desk as the policy over hosts.
+
+## 10. Prior art
+
+| Prior art                                    | What it gives                                               | What it lacks here                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| CI runners (GitHub, GitLab, Buildkite)       | Remote jobs and logs                                        | Driven by a push and by YAML in the repository. Raw logs. No run of an unpushed tree |
+| Nomad, Kubernetes jobs, Slurm                | Placement over many hosts                                   | Heavy. Raw logs                                                                      |
+| Salt                                         | Minion, master and syndic: the same shape as this hierarchy | A configuration tool. Results are not made for a model                               |
+| Bazel remote execution                       | Actions keyed by a digest of their inputs, cached results   | Needs hermetic builds. The digest key is worth taking                                |
+| containerd, its shim, runc                   | The split of daemon, job process and task process           | Nothing: it is the process design to copy                                            |
+| systemd transient units                      | Resource limits, the kill of a whole group, exit status     | Linux only. Use it there                                                             |
+| Agent sandboxes as a service (eg E2B, Modal) | Remote execution made for agents                            | Someone else's hosts. No hierarchy and no proofs                                     |
+
+I know of no tool that joins three things: a result contract made for a model, authority that narrows down a tree, and signed proofs of runs. That is the gap.
+
+## 11. Limits and risks
+
+- It writes no code. The gain is on the run-and-report side.
+- The agent's limit moves to failures and to planning. More hosts do not help a task that is mostly thought.
+- A tight loop of edit and run is still best in the agent's own session.
+- More hosts mean more drift: tool versions, cold caches, clocks, full disks. Facts and proofs must carry versions. For our suites, workers that live long and keep their caches are better than fresh machines.
+- The reach of one misled agent grows with the hosts. Hence verbs, policy on the host, and approvals.
+- macOS has no cgroups, so confinement there is weaker. Build confinement for Linux first, and give macOS hosts a lower tier. Signing, notarising and simulator runs still need them.
+- It can grow into a scheduler. Build no fairness, no autoscaling and no tenants.
+
+## 12. Names
+
+- **hydra** fits "many heads". The name is used three times in or near this field: Nix's CI build farm is called Hydra, Ory Hydra ships a binary named `hydra`, and THC-Hydra is a password attack tool that security scanners know by name.
+- **styx**: the three-headed dog is Cerberus, and Styx is the river. In this field Cerberus's name went to Kerberos.
+- **The Hundred-Handers** are the myth that matches the thesis: one will, a hundred hands. They are Briareus, Cottus and Gyges, and the Latin name for the set is the Centimani. gyges is a host in the fleet already, and Briareus is also a name in the Hyperion books. Candidates: `briareus` (long to type) and `cottus` (short).
+- **cybrid**, from the Hyperion books: a body that an AI runs from a distance, while the AI itself stays elsewhere. That is this design in one word. The fleet keeps Hyperion names for physical machines, so it bends that rule.
+- **offsider**: plain Australian for a worker's helper.
+
+My order: cybrid, cottus, offsider. The collisions above are from memory. Check crates.io, Homebrew and GitHub before a name is fixed.
+
+## 13. The build spike
+
+| Step | What it proves                                                                                                                                                                                                               | Size |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1    | One host, one binary. Submit a verb at a revision, run it in a workspace under a bound, keep the raw log and the event log, return a result through the TAP lens, and `wait`. The test: the same counts as today's howto run | M    |
+| 2    | ssh with a forced command, and a workspace made at a revision on kovacs. The job survives a closed connection and a daemon restart. The test: today's kovacs gates                                                           | M    |
+| 3    | The agent's side: one client as command line and MCP server. One Claude runs steps 1 and 2 with no script. Measure the tokens for a green job and a red job against today                                                    | S    |
+| 4    | Plans: a sequence, each-with-a-limit, bounds and a fold. The test: today's pre-cut from one plan, with one result back                                                                                                       | M    |
+| 5    | Policy: an identity for each key, verbs by effect class, one secret by name with removal from logs, and one parked approval                                                                                                  | M    |
+
+Stop conditions:
+
+- After step 3, a green job must cost the agent at least ten times less than today to specify and read. If it does not, stop.
+- After step 4, a plan must be much shorter than the scripts it replaces. If it is not, stop.
+- If step 2 shows that surviving a restart needs more than a small job process, the process design changes before step 3.
+
+After a go, each of these is M to L, and the first product in all is XL: resource limits by cgroup, proofs with digests and signatures, approvals out of band, manager mode across hosts, one owner for lanes, and the macOS tier.
+
+## 14. Decisions for hv
+
+1. **Verbs only, or any command?** I recommend verbs only by default, with the right to run any command as a separate grant.
+2. **Hosts for the spike.** I recommend rhadamanth and kovacs, then gyges for macOS. Cloud machines come after a go.
+3. **Home.** I recommend its own project. It is in Rust, it has its own security surface, and devbin and Intent must be its clients. Until hv decides, the code is in scratch and the record is in the thread.
+4. **Who builds step 1.** A builder seat in the new project, on hv's word. devbin's two builder seats are shut down.
+5. **The owner of a host's lanes**, once the daemon exists.
+6. **The name.**
+
+## 15. Role names from the Hyperion books
+
+The picture: a Templar treeship. Its captain is the True Voice of the Tree. Templars crew it. Ergs, the energy binders, do the work that moves it. yggdrasil, the treeship, is already a machine in hv's fleet.
+
+| Role               | Name      | Why                                                           |
+| ------------------ | --------- | ------------------------------------------------------------- |
+| The LLM far away   | the Core  | The TechnoCore's AIs stay in the Core and act through cybrids |
+| The Boss on a host | the Voice | The True Voice of the Tree commands one ship                  |
+| A manager          | a templar | Templars direct the ergs                                      |
+| A worker           | an erg    | Ergs do the work and decide nothing                           |
+| The transport      | fatline   | The books' link between worlds                                |
+| The semantic log   | comlog    | The books' personal log device                                |
+
+The binaries keep hv's names: cybrid, cymgr, cywkr. The role names are for the docs, the logs and the protocol's words.
+
+## 16. Verbs only, elaborated
+
+- An agent never sends a command line. It sends a verb's name and arguments, eg `test bats` with a list of files, for a project at a revision.
+- A verb is defined in the project, where a person reviews it once: in a devbin project it is a `bin/devbin` verb. cybrid's policy for a project is then one rule: this identity can run this project's verbs of these classes.
+- Each verb has an effect class: read (no change), build or test (changes only its workspace), change (changes a real tree or host), publish (reaches a remote, a registry or a release). Policy is written against the class.
+- A publish verb, or any verb above an identity's classes, is not refused. It parks as an approval that shows the exact command, and the human grants it with a key that no agent holds.
+- The right to run any command is its own grant, off by default, given to one identity on one host for a stated purpose (eg a probe while debugging).
+- Why: an agent that reads a run's output can be misled by text in that output. With verbs, a misled agent can only ask for things a person already reviewed.
+- Arguments are data, checked against the verb's declared shape. No argument is ever passed through a shell.
+
+## 17. Rust layout and crates
+
+Layout: one cargo workspace with a `crates/` directory, built and tested with cargo's own commands through `bin/devbin`. Suggested crates of our own: `cybri-proto` (the types of the protocol), `cybrid`, `cymgr`, `cywkr`, `cybri` (the client: command line and MCP server), `cybri-lens` (the log filters).
+
+Crates to pull in. This list is from memory: check each one's state and licence before it is added, and take the latest version.
+
+| Need                               | Crate                                          |
+| ---------------------------------- | ---------------------------------------------- |
+| Async runtime                      | tokio                                          |
+| Command line                       | clap                                           |
+| Data formats                       | serde, serde_json, toml                        |
+| Errors                             | thiserror, anyhow                              |
+| Logs and spans                     | tracing, tracing-subscriber                    |
+| MCP server                         | rmcp, the official Rust SDK                    |
+| Status page and local HTTP         | axum, with server-sent events for a live tail  |
+| Store                              | rusqlite, or redb for a pure Rust store        |
+| Log patterns                       | regex (linear time)                            |
+| Processes, groups, signals, limits | rustix or nix; process-wrap for process groups |
+| Sandbox on Linux                   | landlock; cgroups-rs for limits                |
+| Host facts                         | sysinfo                                        |
+| Checksums and signatures           | sha2 or blake3; ed25519-dalek                  |
+| Secrets in memory                  | secrecy, zeroize                               |
+| git                                | call git itself first; gix later if needed     |
+| Cargo's JSON messages              | cargo_metadata                                 |
+| Terminal view                      | ratatui                                        |
+| Tests                              | assert_cmd, tempfile, insta                    |
+
+Do not pull in an ssh library. Call the system's OpenSSH: it holds the keys, the host keys and the agent already.
+
+## 18. Seeing a cybrid's state
+
+Three ways, in this order of building.
+
+1. **The client's verbs** (S, in the spike): `cybri status <host>` for load, lanes, jobs and disk; `cybri jobs`; `cybri logs <job> --follow`; `cybri config <host>`, which shows the policy in effect and the names of secrets, never a value. The same verbs are MCP tools, so a Claude and a person read the same thing.
+2. **A terminal view** (S): one screen for all hosts, from the same calls.
+3. **A web page** (M, after the spike): cybrid serves a read-only page on localhost only, with a live tail. Reach it through an ssh tunnel or the tailnet. It never takes a command: the page is for eyes, and the protocol is for acts.
+
+## 19. Other things to settle early
+
+- Write the threat model before step 5 of the spike, and have hv read it.
+- Version the protocol from the first message, and make each side say its version.
+- A cybrid runs as an ordinary user at first, with no root.
+- Molt installs cybrid, its policy file and the tools on each host.
+- Each cybrid reports its tool versions, and each result records them.
+- Real logs to test lenses against are in the paths the spike note's evidence names. Scan a log for names before it becomes a fixture.
+- The failures listed in the spike note's section 2 are the first tests to write.
+- Cybri's own howto topics go in its `bin/.devbin/howto/`, once devbin 0.1.36 or later is installed there.
