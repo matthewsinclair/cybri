@@ -14,7 +14,7 @@
 //! exit, and records the seals and the end in the comlog.
 
 use std::collections::{BTreeMap, VecDeque};
-use std::fs::{self, File};
+use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, Write};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
@@ -36,7 +36,7 @@ use crate::model::verdict::Folded;
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 
-use crate::job::comlog::{Comlog, ComlogError};
+use crate::job::comlog::{self, Comlog, ComlogError};
 use crate::job::files::{CancelAsk, HostLenses, JobDir, JobSpec, Lens, SpecError, TaskDir};
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
 use crate::job::seal::seal_file;
@@ -133,6 +133,28 @@ pub enum RunError {
     #[source]
     source: serde_json::Error,
   },
+  /// Another cymgr holds the job's lock, so it runs the job.
+  #[error("another cymgr holds the job's lock {path}")]
+  Locked {
+    /// The lock.
+    path: PathBuf,
+  },
+  /// The job's lock cannot be opened or taken.
+  #[error("cannot take the job's lock {path}: {source}")]
+  Lock {
+    /// The lock.
+    path: PathBuf,
+    /// The error of the call.
+    #[source]
+    source: io::Error,
+  },
+  /// The comlog shows that the job ran before. cymgr runs a job once, so no
+  /// task runs twice.
+  #[error("the comlog {path} shows that the job ran before")]
+  RanBefore {
+    /// The comlog.
+    path: PathBuf,
+  },
 }
 
 /// Puts this process in a session of its own, so that a signal to cybrid's
@@ -149,6 +171,10 @@ pub fn own_session() -> Result<(), Errno> {
 
 /// Reads the job's spec from its directory, and runs the job to its end.
 /// Each task's test lens reads through the lenses that this host has.
+///
+/// After it reads the spec, it takes the job's lock, and holds it until it
+/// returns. So a host can see if a cymgr still runs the job, after a
+/// restart too. Then it refuses a comlog that shows that the job ran before.
 pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   let path = dir.spec();
   let text = fs::read(&path).map_err(|source| RunError::ReadSpec {
@@ -157,7 +183,32 @@ pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   })?;
   let spec: JobSpec =
     serde_json::from_slice(&text).map_err(|source| RunError::ParseSpec { path, source })?;
+  let _lock = take_lock(dir)?;
+  let before = comlog::read(&dir.comlog())?.entries;
+  if comlog::began(&before) || comlog::verdict(&before).is_some() {
+    return Err(RunError::RanBefore { path: dir.comlog() });
+  }
   run(dir, &spec, &HostLenses)
+}
+
+/// Takes the job's lock, which this process holds while the file is open.
+/// The lock goes when the process exits, in whatever way it exits.
+fn take_lock(dir: &JobDir) -> Result<File, RunError> {
+  let path = dir.lock();
+  let file = OpenOptions::new()
+    .create(true)
+    .truncate(false)
+    .write(true)
+    .open(&path)
+    .map_err(|source| RunError::Lock {
+      path: path.clone(),
+      source,
+    })?;
+  match file.try_lock() {
+    Ok(()) => Ok(file),
+    Err(TryLockError::WouldBlock) => Err(RunError::Locked { path }),
+    Err(TryLockError::Error(source)) => Err(RunError::Lock { path, source }),
+  }
 }
 
 /// Runs a job to its end, and gives its verdict and what the verdict rests
@@ -255,7 +306,7 @@ impl Clock {
 }
 
 /// The time now, for an entry of the comlog.
-fn wall_clock() -> Timestamp {
+pub(crate) fn wall_clock() -> Timestamp {
   let unix_ms = match SystemTime::now().duration_since(UNIX_EPOCH) {
     Ok(since) => i64::try_from(since.as_millis()).unwrap_or(i64::MAX),
     Err(before) => i64::try_from(before.duration().as_millis()).map_or(i64::MIN, |ms| -ms),
@@ -427,7 +478,7 @@ fn create(path: &Path) -> Result<File, StartError> {
 
 /// Writes a small file, and returns when the file and its name in its
 /// directory are on disk.
-fn write_durably(path: &Path, bytes: &[u8]) -> io::Result<()> {
+pub(crate) fn write_durably(path: &Path, bytes: &[u8]) -> io::Result<()> {
   let mut file = File::create(path)?;
   file.write_all(bytes)?;
   file.sync_all()?;
@@ -550,16 +601,15 @@ fn fault(kind: HostFault, what: &str, path: &Path, error: &io::Error) -> Kept {
 #[cfg(test)]
 mod tests {
   use crate::model::event::EventKind;
-  use crate::model::ids::{IdentityName, JobId, RepoName, Rev, VerbName};
+  use crate::model::ids::{IdentityName, VerbName};
   use crate::model::state::TaskEnd;
   use crate::model::verdict::{Outcome, Verdict, fold};
-  use crate::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
+  use crate::model::work::{Does, OnFail, Run, Step};
 
   use super::*;
   use crate::job::comlog;
   use crate::job::files::{Program, TMPDIR};
-  use crate::job::machine::Rules;
-  use crate::job::testdir::TestDir;
+  use crate::job::testdir::{TestDir, spec, step};
   use crate::model::LensName;
 
   /// The task of a work of one step.
@@ -567,18 +617,6 @@ mod tests {
 
   /// How long a test waits for a process that should be gone.
   const PATIENCE: Duration = Duration::from_secs(10);
-
-  fn step(verb: &str, args: &[&str], bound: Option<u64>) -> Step {
-    Step {
-      does: Does::Run(Run {
-        verb: VerbName::parse(verb).unwrap(),
-        args: args.iter().map(|arg| (*arg).to_owned()).collect(),
-        bound: bound.map(Seconds),
-        lens: None,
-      }),
-      on_fail: OnFail::Stop,
-    }
-  }
 
   /// A step that prints `text`, which the TAP lens reads.
   fn tap_step(text: &str) -> Step {
@@ -590,41 +628,6 @@ mod tests {
         lens: Some(LensName::Tap),
       }),
       on_fail: OnFail::Stop,
-    }
-  }
-
-  /// A job whose launcher is `/usr/bin/env -i`, which has the contract of
-  /// cywkr, and whose verb surface is `/usr/bin/env`. So a verb's word is
-  /// the program that the task runs.
-  fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
-    let workspace = dir.path().join("workspace");
-    fs::create_dir_all(&workspace).unwrap();
-    JobSpec {
-      job: JobId::parse("j1").unwrap(),
-      work: Work {
-        workspace: Workspace {
-          repo: RepoName::parse("devbin").unwrap(),
-          rev: Rev::parse(&"a".repeat(40)).unwrap(),
-        },
-        lane: None,
-        bound: None,
-        steps,
-      },
-      rules: Rules {
-        job_bound: Millis(60_000),
-        at_once: 2,
-        grace: Millis(2_000),
-      },
-      workspace,
-      launcher: Program {
-        path: PathBuf::from("/usr/bin/env"),
-        args: vec!["-i".to_owned()],
-      },
-      surface: Program {
-        path: PathBuf::from("/usr/bin/env"),
-        args: vec![],
-      },
-      env: BTreeMap::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
     }
   }
 
@@ -1056,6 +1059,62 @@ mod tests {
       comlog::read(&job.comlog()).unwrap(),
       comlog::Contents::default()
     );
+  }
+
+  /// A job directory with a spec of one step that runs `true`.
+  fn job_with_spec(dir: &TestDir) -> JobDir {
+    let spec = spec(dir, vec![step("true", &[], None)]);
+    let job = job_dir(dir);
+    fs::write(job.spec(), serde_json::to_vec(&spec).unwrap()).unwrap();
+    job
+  }
+
+  #[test]
+  fn a_second_cymgr_is_refused_while_the_first_holds_the_job_s_lock() {
+    let dir = TestDir::new("run-dir-locked");
+    let job = job_with_spec(&dir);
+    let held = File::create(job.lock()).unwrap();
+    held.try_lock().unwrap();
+
+    let second = run_dir(&job);
+
+    assert!(
+      matches!(&second, Err(RunError::Locked { path }) if *path == job.lock()),
+      "{second:?}"
+    );
+    assert_eq!(
+      comlog::read(&job.comlog()).unwrap(),
+      comlog::Contents::default()
+    );
+  }
+
+  #[test]
+  fn the_job_s_lock_is_free_when_cymgr_returns() {
+    let dir = TestDir::new("run-dir-free");
+    let job = job_with_spec(&dir);
+
+    run_dir(&job).unwrap();
+
+    File::open(job.lock()).unwrap().try_lock().unwrap();
+  }
+
+  #[test]
+  fn a_job_whose_comlog_shows_a_task_s_start_is_not_run_again() {
+    let dir = TestDir::new("run-dir-again");
+    let job = job_with_spec(&dir);
+    let (mut log, _) = Comlog::open(&job.comlog()).unwrap();
+    log
+      .append(wall_clock(), EventKind::TaskStarted { task: FIRST })
+      .unwrap();
+    let before = kinds(&job);
+
+    let again = run_dir(&job);
+
+    assert!(
+      matches!(again, Err(RunError::RanBefore { .. })),
+      "{again:?}"
+    );
+    assert_eq!(kinds(&job), before);
   }
 
   #[test]

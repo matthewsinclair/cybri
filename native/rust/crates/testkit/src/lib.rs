@@ -1,4 +1,7 @@
-//! testkit: the checks that hold the workspace's test layout.
+//! testkit: the test helpers that the crates' tests share, and the checks that
+//! hold the workspace's test layout.
+//!
+//! [`dir::TestDir`] gives each test a directory of its own.
 //!
 //! Each crate turns off cargo's discovery of test targets (`autotests = false`,
 //! IN-RS-TEST-003). So a file under `tests/` that no target declares is never
@@ -12,6 +15,8 @@
 // A check fails by panic, as a test does. So this crate alone allows the panic
 // lint that the workspace's `panics` gate denies.
 #![allow(clippy::panic)]
+
+pub mod dir;
 
 use std::fs;
 use std::path::{Path, PathBuf};

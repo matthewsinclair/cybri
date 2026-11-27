@@ -10,6 +10,7 @@
 //! [`Comlog::open`] cuts the torn line off, and gives it back to its caller,
 //! so that the caller can say so.
 
+use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -17,6 +18,8 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::model::event::{EventKind, Timestamp};
+use crate::model::ids::TaskPath;
+use crate::model::verdict::{Outcome, Verdict};
 
 /// One line of a job's comlog.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -192,6 +195,46 @@ pub fn read(path: &Path) -> Result<Contents, ComlogError> {
   Ok(Contents { entries, torn })
 }
 
+/// True if the entries show that cymgr began the job: a task's start, a
+/// task's end, or the seal of a log. Only cymgr writes these, and the host
+/// writes the entries before them.
+pub fn began(entries: &[Entry]) -> bool {
+  entries.iter().any(|entry| {
+    matches!(
+      entry.kind,
+      EventKind::TaskStarted { .. } | EventKind::TaskEnded { .. } | EventKind::LogSealed { .. }
+    )
+  })
+}
+
+/// Each task's end that the entries hold, by task. The fold of a job reads
+/// these.
+pub fn ends(entries: &[Entry]) -> BTreeMap<TaskPath, Outcome> {
+  entries
+    .iter()
+    .filter_map(|entry| match &entry.kind {
+      EventKind::TaskEnded {
+        task, end, counts, ..
+      } => Some((
+        *task,
+        Outcome {
+          end: end.clone(),
+          counts: *counts,
+        },
+      )),
+      _ => None,
+    })
+    .collect()
+}
+
+/// The job's verdict, if the entries hold the job's end.
+pub fn verdict(entries: &[Entry]) -> Option<Verdict> {
+  entries.iter().find_map(|entry| match entry.kind {
+    EventKind::JobEnded { verdict } => Some(verdict),
+    _ => None,
+  })
+}
+
 fn io_error(what: &'static str, path: &Path, source: io::Error) -> ComlogError {
   ComlogError::Io {
     what,
@@ -208,7 +251,9 @@ fn count(n: usize) -> u64 {
 mod tests {
   use std::fs;
 
+  use crate::model::event::Millis;
   use crate::model::ids::{IdentityName, TaskPath};
+  use crate::model::state::{NotRun, TaskEnd};
 
   use super::*;
   use crate::job::testdir::TestDir;
@@ -235,6 +280,44 @@ mod tests {
       read(&dir.path().join("comlog.jsonl")).unwrap(),
       Contents::default()
     );
+  }
+
+  /// Entries of the kinds given, with seqs from 1.
+  fn entries(kinds: Vec<EventKind>) -> Vec<Entry> {
+    (1..)
+      .zip(kinds)
+      .map(|(seq, kind)| Entry { seq, at: AT, kind })
+      .collect()
+  }
+
+  #[test]
+  fn a_comlog_says_if_cymgr_began_the_job_and_what_the_job_s_verdict_is() {
+    let begun = entries(kinds());
+    assert!(began(&begun));
+    assert_eq!(verdict(&begun), None);
+
+    let task = TaskPath::Step { step: 0 };
+    let ended_task = entries(vec![EventKind::TaskEnded {
+      task,
+      end: TaskEnd::NotRun {
+        why: NotRun::JobCancelled,
+      },
+      took: Millis(0),
+      counts: None,
+    }]);
+    assert!(began(&ended_task));
+
+    let asked = entries(vec![EventKind::CancelAsked {
+      by: IdentityName::parse("core").unwrap(),
+    }]);
+    assert!(!began(&asked));
+    assert_eq!(verdict(&asked), None);
+
+    let ended = entries(vec![EventKind::JobEnded {
+      verdict: Verdict::Fail,
+    }]);
+    assert!(!began(&ended));
+    assert_eq!(verdict(&ended), Some(Verdict::Fail));
   }
 
   #[test]

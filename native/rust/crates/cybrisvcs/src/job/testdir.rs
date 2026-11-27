@@ -1,33 +1,63 @@
-//! A directory of its own for each test, removed when the test ends.
+//! Test helpers: testkit's directory of its own for each test, and the spec
+//! of a job whose steps run programs that each host has.
 
+use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
-/// A new, empty directory for one test. It is removed when the test ends.
-pub struct TestDir(PathBuf);
+pub use testkit::dir::TestDir;
 
-impl TestDir {
-  /// The directory for the test named. Each test gives its own name, so
-  /// tests that run at the same time do not share a directory.
-  pub fn new(name: &str) -> Self {
-    let path = std::env::temp_dir().join(format!("cymgr-{name}-{}", std::process::id()));
-    if path.exists() {
-      fs::remove_dir_all(&path).unwrap();
-    }
-    fs::create_dir_all(&path).unwrap();
-    Self(path)
-  }
+use crate::job::files::{JobSpec, Program};
+use crate::job::machine::Rules;
+use crate::model::event::Millis;
+use crate::model::ids::{JobId, RepoName, Rev, VerbName};
+use crate::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
 
-  /// The directory.
-  pub fn path(&self) -> &Path {
-    &self.0
+/// A step that runs the verb `verb` with `args`, under a bound of `bound`
+/// seconds if it has one. A failure stops the job.
+pub fn step(verb: &str, args: &[&str], bound: Option<u64>) -> Step {
+  Step {
+    does: Does::Run(Run {
+      verb: VerbName::parse(verb).unwrap(),
+      args: args.iter().map(|arg| (*arg).to_owned()).collect(),
+      bound: bound.map(Seconds),
+      lens: None,
+    }),
+    on_fail: OnFail::Stop,
   }
 }
 
-impl Drop for TestDir {
-  fn drop(&mut self) {
-    if let Err(error) = fs::remove_dir_all(&self.0) {
-      eprintln!("cannot remove {}: {error}", self.0.display());
-    }
+/// A job whose launcher is `/usr/bin/env -i`, which has the contract of
+/// cywkr, and whose verb surface is `/usr/bin/env`. So a verb's word is
+/// the program that the task runs. Its workspace is made in `dir`.
+pub fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
+  let workspace = dir.path().join("workspace");
+  fs::create_dir_all(&workspace).unwrap();
+  JobSpec {
+    job: JobId::parse("j1").unwrap(),
+    work: Work {
+      workspace: Workspace {
+        repo: RepoName::parse("devbin").unwrap(),
+        rev: Rev::parse(&"a".repeat(40)).unwrap(),
+      },
+      lane: None,
+      bound: None,
+      steps,
+    },
+    rules: Rules {
+      job_bound: Millis(60_000),
+      at_once: 2,
+      grace: Millis(2_000),
+    },
+    workspace,
+    launcher: Program {
+      path: PathBuf::from("/usr/bin/env"),
+      args: vec!["-i".to_owned()],
+    },
+    surface: Program {
+      path: PathBuf::from("/usr/bin/env"),
+      args: vec![],
+    },
+    env: BTreeMap::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
   }
 }

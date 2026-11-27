@@ -1,6 +1,6 @@
 [package]
 name = "testkit"
-description = "The checks that hold the workspace's test layout. For tests only."
+description = "The test helpers that the crates' tests share, and the checks that hold the workspace's test layout. For tests only."
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

@@ -16,6 +16,10 @@ serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = { version = "0.11", default-features = false }
 thiserror = "2"
 
+# testkit holds the test helpers that the crates' tests share.
+[dev-dependencies]
+testkit = { path = "../testkit" }
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"

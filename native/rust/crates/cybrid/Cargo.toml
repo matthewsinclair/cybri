@@ -27,6 +27,10 @@ path = "tests/suite.rs"
 cybrisvcs = { path = "../cybrisvcs" }
 thiserror = "2"
 
+# testkit holds the test helpers that the crates' tests share.
+[dev-dependencies]
+testkit = { path = "../testkit" }
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"

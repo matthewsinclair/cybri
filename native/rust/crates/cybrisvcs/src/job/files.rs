@@ -222,6 +222,17 @@ impl JobDir {
     self.root.join("cancel")
   }
 
+  /// The lock that cymgr holds while it runs the job. So a host that can
+  /// take it knows that no cymgr runs the job.
+  pub fn lock(&self) -> PathBuf {
+    self.root.join("lock")
+  }
+
+  /// cymgr's own output, eg why it could not run the job.
+  pub fn cymgr_log(&self) -> PathBuf {
+    self.root.join("cymgr.log")
+  }
+
   /// The directory of one task.
   pub fn task(&self, task: TaskPath) -> TaskDir {
     TaskDir {
