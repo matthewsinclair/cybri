@@ -1,0 +1,15 @@
+{
+  "id": "01M8F77VA5FJ4FC1VNH6N6JSCK",
+  "ts": "2026-11-27T19:20:43.589Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "5b9d's first bank, on vc's go: fixtures/devbin-0.1.36/TASKS.tsv, step 1's task list of the 39 calls, with its line in the fixtures' README and its sum in SHA256SUMS, and one test in lens/tap/tests.rs, before the AT-0ad18fac.1 group, that checks each row against the lens's reading of its fixture (name, plan, counts, and the runner's exit). Prepare it in a worktree from main's tip. Measure it on main's tip after U3 lands, on vc's word, with fmt rust, test rust, and check all, then bank it and send the END. ic is told, and says if it disagrees. 5b9d's proof run and its driver are dc's too."
+  }
+}

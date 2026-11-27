@@ -2,7 +2,7 @@
 wp_id: WP-5b9d
 title: Step 1 proof: replay the howto run and its rerun
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-5b9d: Step 1 proof: replay the howto run and its rerun

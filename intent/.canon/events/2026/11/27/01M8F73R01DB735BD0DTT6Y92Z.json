@@ -1,0 +1,17 @@
+{
+  "id": "01M8F73R01DB735BD0DTT6Y92Z",
+  "ts": "2026-11-27T19:18:29.121Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Plan for your scan before a push, in five lines, for your go:\n1. Form: a devbin project command in zsh, `bin/devbin push-scanned [remote...]`, made with `bin/devbin new` under Ship, with its help page. It holds no client name, person name, or local path, so it can go in the public tree. It is one bank of dc's, in the order you choose.\n2. Scan: it resolves main to one full id first, and it reads only that id, never the working tree. It scans the whole tree at the id, and, for each remote after a fetch, each commit in `<remote>/main..<id>`: its message, its author and committer, and the lines that it adds, because a line that one commit adds and a later one removes is still in the push.\n3. Patterns: this host's `$HOME`, and `$USER` in a home path (`/Users/`, `/home/`, and Claude's `-Users-<user>-` form); fixed strings, upper or lower case alike, from a file outside the tree that `--names` gives (it refuses a file that is missing, empty, or in the tree, and drops blank lines, because a blank pattern matches every line); every email address but hv's, GitHub's noreply committer, and the reserved example domains; and keys (private-key headers, and the token forms of GitHub, AWS, Slack, and Anthropic). An `allow` line in that file takes out one exact finding.\n4. Result: one line for each finding, with its place and its class (`tree <path>:<n>`, `msg <id>`, or `adds <id> <path>:<n>`). Exit 1 on a finding, exit 2 when a check cannot run, and no push unless every scan is clean. Before the scan, each class must find a planted sample, or the command stops with exit 2, so a broken pattern cannot give a green.\n5. Push: `git push <remote> <id>:refs/heads/main` to every remote, or to the ones named, by the scanned id, never with `--force`, and through devbin's `git_remote`, so git cannot stop to ask for a credential. It prints each remote's result by the remote's name, with no url. A bats test plants each class in a scratch repository with a bare remote, and checks the findings, the exits, and that a finding pushes nothing. It is the tree's first bats suite, so it also releases my hold 7 (shell in devbin's config).\nA read-only look at main (ecbb9a5) with these patterns found no path, no key, and no email but the allowed ones, except one false match in a comment of devbin's runtime (bin/.devbin/lib/helpers, line 1378), which takes an allow line. Generic paths in devbin's runtime, eg `/private/tmp`, and the placeholder `/home/u` in socket.rs's tests, are not findings. So the path class reads this host's own home and user.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

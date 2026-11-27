@@ -5,11 +5,12 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
-    "heartbeat_at": "2026-11-27T19:13:32.847Z",
+    "heartbeat_at": "2026-11-27T19:21:14.259Z",
     "status": "active",
-    "focus": "Doing: todo 13, the plan of at most five lines for vc's zsh scan before a push (hv's decision 27). Waiting on vc: its read of the replay's END, and a go if TASKS.tsv goes in the tree. Then 530a waits for d0b9 and for the key (todo 4). dc holds no slot, no worktree, and no claim but 530a.",
+    "focus": "Doing 6: 5b9d's first bank, TASKS.tsv beside the fixtures with its README line, its sum, and one test in the lens's test module. Prepare it now in a worktree from main's tip; measure and bank it on main's tip after U3 lands, on vc's word. Hold 8: the scan command, on vc's go on the plan. ic may disagree with the test. 530a waits for d0b9 and the key (todo 4). dc holds no slot, and claims 530a and 5b9d.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/530a368d"
+      "ST1d6c2e27f0f2fe89/530a368d",
+      "ST1d6c2e27f0f2fe89/5b9ddc6c"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -258,8 +259,25 @@
       "kind": "todo",
       "seq": 13,
       "text": "After the replay: send vc a plan of at most five lines for a zsh script for vc's scan before a push. It scans the whole tree and the messages of the commits in range for local paths, names from a pattern file outside the tree, emails that are not hv's, and keys, and then it pushes the scanned commit by its id.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:20:43.569Z",
       "recorded_at": "2026-11-27T18:57:03.552Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 6,
+      "text": "5b9d's first bank, on vc's go: fixtures/devbin-0.1.36/TASKS.tsv, step 1's task list of the 39 calls, with its line in the fixtures' README and its sum in SHA256SUMS, and one test in lens/tap/tests.rs, before the AT-0ad18fac.1 group, that checks each row against the lens's reading of its fixture (name, plan, counts, and the runner's exit). Prepare it in a worktree from main's tip. Measure it on main's tip after U3 lands, on vc's word, with fmt rust, test rust, and check all, then bank it and send the END. ic is told, and says if it disagrees. 5b9d's proof run and its driver are dc's too.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:20:43.589Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 8,
+      "text": "The scan command for vc's push, bin/devbin push-scanned (hv's decision 27), as dc's five-line plan to vc says. Releases when vc gives its go on that plan.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:20:43.609Z"
     }
   ],
   "sent": [
@@ -597,6 +615,20 @@
       "body": "END of step 1's small replay (ST1d6c2e2/5b9d), on your go: points 1 and 2 are done, and point 3 holds.\n\n1. The task list, made from the sealed evidence with no run. It has 39 calls: 22 of howto-run1 at b75db8b480db, and 17 of howto-run2 at 2e26e1949b97. Each line gives the arguments of bin/devbin test bats in their own columns (bats_file, option, and value), then the plan, the counts, the exit, an upper bound in seconds, and the TAP's fixture under fixtures/devbin-0.1.36/. An empty option takes no argument, and a value has no shell quoting. Each call ran from the worktree's root, with an empty TMPDIR of its own, under timeout -k 30 1800. A bound is the time from the summary line before, so it also holds bats --count. The bounds are at most 700 s for run 1, 112 s for run 2, and 174 s for the longest call, run 1's whole dispatch.bats. The text, with sha256 b9a9a28ea9d8b72c8e024a3b0104715742f7c9b83f0a3f2737ae2ed9437cd26f:\n\n```tsv\nrun\trevision\tkind\tbats_file\toption\tvalue\tplan\tok\tnot_ok\tskipped\texit\tseconds_at_most\tfixture\nhowto-run1\tb75db8b480db\tscan\ttests/unit/config.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t4\thowto-run1/scan-config.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/contract.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t6\thowto-run1/scan-contract.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/harness.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t6\thowto-run1/scan-harness.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/helpers.bats\t--filter-tags\ttreescan\t5\t5\t0\t0\t0\t4\thowto-run1/scan-helpers.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/install.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t6\thowto-run1/scan-install.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/installhints.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-installhints.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/lineendings.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t3\thowto-run1/scan-lineendings.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/machinepointer.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-machinepointer.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/neutral.bats\t--filter-tags\ttreescan\t10\t10\t0\t0\t0\t13\thowto-run1/scan-neutral.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/readonlygit.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-readonlygit.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/use.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t9\thowto-run1/scan-use.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/workroom.bats\t--filter-tags\ttreescan\t7\t7\t0\t0\t0\t11\thowto-run1/scan-workroom.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/howto.bats\t\t\t13\t13\t0\t0\t0\t15\thowto-run1/whole-howto.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/surfaces.bats\t\t\t44\t44\t0\t0\t0\t54\thowto-run1/whole-surfaces.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/builtins.bats\t\t\t46\t46\t0\t0\t0\t79\thowto-run1/whole-builtins.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/documentation.bats\t\t\t38\t38\t0\t0\t0\t73\thowto-run1/whole-documentation.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/help.bats\t\t\t66\t66\t0\t0\t0\t173\thowto-run1/whole-help.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/updatenotice.bats\t\t\t40\t40\t0\t0\t0\t48\thowto-run1/whole-updatenotice.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/vendoredmd.bats\t\t\t3\t2\t1\t0\t1\t7\thowto-run1/whole-vendoredmd.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/dispatch.bats\t\t\t133\t133\t0\t0\t0\t174\thowto-run1/whole-dispatch.tap\nhowto-run1\tb75db8b480db\tbyname\ttests/unit/formula.bats\t--filter\t^(every relative link in devbin's README names a file the keg holds: one Homebrew installs as a metafile, or one under a name the rendered formula installs beside it, which devbin ships \\(0254\\))$\t1\t1\t0\t0\t0\t3\thowto-run1/byname-formula.tap\nhowto-run1\tb75db8b480db\tbyname\ttests/unit/runwords.bats\t--filter\t^(the documents that describe run: say its words are glob patterns \\(0082\\))$\t1\t1\t0\t0\t0\t3\thowto-run1/byname-runwords.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/config.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t4\thowto-run2/scan-config.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/contract.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t6\thowto-run2/scan-contract.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/dispatch.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-dispatch.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/documentation.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t25\thowto-run2/scan-documentation.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/harness.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t5\thowto-run2/scan-harness.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/help.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t4\thowto-run2/scan-help.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/helpers.bats\t--filter-tags\ttreescan\t5\t5\t0\t0\t0\t4\thowto-run2/scan-helpers.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/install.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t5\thowto-run2/scan-install.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/installhints.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-installhints.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/lineendings.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t3\thowto-run2/scan-lineendings.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/machinepointer.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-machinepointer.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/neutral.bats\t--filter-tags\ttreescan\t10\t10\t0\t0\t0\t14\thowto-run2/scan-neutral.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/readonlygit.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t2\thowto-run2/scan-readonlygit.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/updatenotice.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t9\thowto-run2/scan-updatenotice.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/use.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-use.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/workroom.bats\t--filter-tags\ttreescan\t7\t7\t0\t0\t0\t11\thowto-run2/scan-workroom.tap\nhowto-run2\t2e26e1949b97\twhole\ttests/unit/vendoredmd.bats\t\t\t3\t3\t0\t0\t0\t8\thowto-run2/whole-vendoredmd.tap\n```\n\n2. The replay of run 1's one red file, tests/unit/vendoredmd.bats, at b75db8b. It ran in Desk slot 01M8F6GF03AVJRKQDX1J3NK1C9 (bats) from 19:08:33Z to 19:08:42Z by date -u, and the slot is released with the counts. bats --count gave 3. The call gave exit 1, plan 3, 2 ok, 1 not ok, and 0 skipped, in 9 s (7 s in the run). Test 1 failed again, on lines 2 to 4 of lib/howto/closeout/index.md. Test 3 passed with prettier 3.10.1, the version of the run. The TAP equals the fixture howto-run1/whole-vendoredmd.tap after two substitutions: the worktree's path and the log's minute. The TMPDIR was empty after the call.\n\nThe measured tree was a detached worktree of Cybri's spike clone of devbin at b75db8b. It was clean before the call, with no ignored file. The call made it dirty only in its ignored tmp/, with devbin's own logs of the call, as in the run. Nothing wrote to devbin's repository.\n\n3. No count differs, so the full plain replay waits, as you said. Next, I remove the replay worktree, and its revision stays at refs/keep/cybri/howto-run1 in the spike clone. Then I send the five-line plan for your scan.\n\nIf 5b9d or d0b9 must read the list from the tree, I can put TASKS.tsv beside the fixtures, with a line in their README. That needs your go.",
       "fyi": false,
       "recorded_at": "2026-11-27T19:11:51.584Z"
+    },
+    {
+      "id": "01M8F73R01DB735BD0DTT6Y930",
+      "recipient": "vc",
+      "body": "Plan for your scan before a push, in five lines, for your go:\n1. Form: a devbin project command in zsh, `bin/devbin push-scanned [remote...]`, made with `bin/devbin new` under Ship, with its help page. It holds no client name, person name, or local path, so it can go in the public tree. It is one bank of dc's, in the order you choose.\n2. Scan: it resolves main to one full id first, and it reads only that id, never the working tree. It scans the whole tree at the id, and, for each remote after a fetch, each commit in `<remote>/main..<id>`: its message, its author and committer, and the lines that it adds, because a line that one commit adds and a later one removes is still in the push.\n3. Patterns: this host's `$HOME`, and `$USER` in a home path (`/Users/`, `/home/`, and Claude's `-Users-<user>-` form); fixed strings, upper or lower case alike, from a file outside the tree that `--names` gives (it refuses a file that is missing, empty, or in the tree, and drops blank lines, because a blank pattern matches every line); every email address but hv's, GitHub's noreply committer, and the reserved example domains; and keys (private-key headers, and the token forms of GitHub, AWS, Slack, and Anthropic). An `allow` line in that file takes out one exact finding.\n4. Result: one line for each finding, with its place and its class (`tree <path>:<n>`, `msg <id>`, or `adds <id> <path>:<n>`). Exit 1 on a finding, exit 2 when a check cannot run, and no push unless every scan is clean. Before the scan, each class must find a planted sample, or the command stops with exit 2, so a broken pattern cannot give a green.\n5. Push: `git push <remote> <id>:refs/heads/main` to every remote, or to the ones named, by the scanned id, never with `--force`, and through devbin's `git_remote`, so git cannot stop to ask for a credential. It prints each remote's result by the remote's name, with no url. A bats test plants each class in a scratch repository with a bare remote, and checks the findings, the exits, and that a finding pushes nothing. It is the tree's first bats suite, so it also releases my hold 7 (shell in devbin's config).\nA read-only look at main (ecbb9a5) with these patterns found no path, no key, and no email but the allowed ones, except one false match in a comment of devbin's runtime (bin/.devbin/lib/helpers, line 1378), which takes an allow line. Generic paths in devbin's runtime, eg `/private/tmp`, and the placeholder `/home/u` in socket.rs's tests, are not findings. So the path class reads this host's own home and user.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T19:18:29.121Z"
+    },
+    {
+      "id": "01M8F76WKGJE6DTJ6512QNQ7K9",
+      "recipient": "ic",
+      "body": "dc to ic, on vc's go for ST1d6c2e2/5b9d: one new test in lens/tap/tests.rs, placed before the AT-0ad18fac.1 group so that the group stays last and its row stays true, checks each row of a new fixtures/devbin-0.1.36/TASKS.tsv (step 1's task list of the howto run and its rerun) against the lens's reading of the row's fixture: the fixture's name, its plan, its counts, and the runner's exit. It uses the module's own helpers as they are, changes no code of the lens, and adds one sentence to the module doc. Say if you disagree.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T19:20:12.144Z"
     }
   ],
   "handled": [
@@ -759,6 +791,11 @@
       "id": "01M8F5TJ2H70Y2VGMEKB29TJM9",
       "sender": "vc",
       "handled_at": "2026-11-27T18:57:14.681Z"
+    },
+    {
+      "id": "01M8F6TN9S6NEB1115B9FVRVHD",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:21:14.237Z"
     }
   ]
 }

@@ -3,27 +3,27 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 19:13Z
+heartbeat_at: 2026-11-27 19:21Z
 status: active
-focus: "Doing: todo 13, the plan of at most five lines for vc's zsh scan before a push (hv's decision 27). Waiting on vc: its read of the replay's END, and a go if TASKS.tsv goes in the tree. Then 530a waits for d0b9 and for the key (todo 4). dc holds no slot, no worktree, and no claim but 530a."
-claims: [ST1d6c2e27f0f2fe89/530a368d]
+focus: "Doing 6: 5b9d's first bank, TASKS.tsv beside the fixtures with its README line, its sum, and one test in the lens's test module. Prepare it now in a worktree from main's tip; measure and bank it on main's tip after U3 lands, on vc's word. Hold 8: the scan command, on vc's go on the plan. ic may disagree with the test. 530a waits for d0b9 and the key (todo 4). dc holds no slot, and claims 530a and 5b9d."
+claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-_(none)_
+- 5b9d's first bank, on vc's go: fixtures/devbin-0.1.36/TASKS.tsv, step 1's task list of the 39 calls, with its line in the fixtures' README and its sum in SHA256SUMS, and one test in lens/tap/tests.rs, before the AT-0ad18fac.1 group, that checks each row against the lens's reading of its fixture (name, plan, counts, and the runner's exit). Prepare it in a worktree from main's tip. Measure it on main's tip after U3 lands, on vc's word, with fmt rust, test rust, and check all, then bank it and send the END. ic is told, and says if it disagrees. 5b9d's proof run and its driver are dc's too.
 
 ## TODO
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
-- After the replay: send vc a plan of at most five lines for a zsh script for vc's scan before a push. It scans the whole tree and the messages of the commits in range for local paths, names from a pattern file outside the tree, emails that are not hv's, and keys, and then it pushes the scanned commit by its id.
 
 ## Holds
 
 - Declare shell in devbin's config (todo 2's second half). Releases when the first bats suite lands in the tree: devbin's shell arms only test shell, and test shell fails with no bats suite. Intent's config declares shell from dc's commit that has this hold. (edited)
+- The scan command for vc's push, bin/devbin push-scanned (hv's decision 27), as dc's five-line plan to vc says. Releases when vc gives its go on that plan.
 
 ## Watch-outs
 

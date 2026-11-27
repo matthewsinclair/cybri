@@ -1,0 +1,15 @@
+{
+  "id": "01M8F77VASA41HSRVCK7S4WD38",
+  "ts": "2026-11-27T19:20:43.609Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The scan command for vc's push, bin/devbin push-scanned (hv's decision 27), as dc's five-line plan to vc says. Releases when vc gives its go on that plan."
+  }
+}
