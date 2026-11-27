@@ -330,7 +330,7 @@ The modules of cybrisvcs, and the unit that brings each one:
 
 The rules of the shape:
 
-- model and wire do no I/O. They import nothing from job, host, or the facade. model uses wire's leaf types, and wire imports nothing from model. lens reads only model and wire. These rules keep model and wire free to become crates later, by a move. No guard checks them yet: testkit is where such a guard goes.
+- model and wire do no I/O. They import nothing from job, host, or the facade. wire imports nothing from model: no file under `wire/` names model. model uses wire's types, and the tests of `model::counts` use wire's codec. lens reads only model and wire. These rules keep model and wire free to become crates later, by a move. No guard checks them yet: testkit is where such a guard goes.
 - Only cybrisvcs reads or writes a job's directory and its comlog.
 - cybrid runs in the foreground. launchd or systemd puts it in the background. The socket server, and any async runtime, are in cybrid.
 - A verb always goes to a cybrid: the local one by default, or another host's over fatline. cybrid is the one arbiter of admission on its host, so the command line never runs a job in its own process. A test of each verb drives the facade in process and through a cybrid, with its routes as a list.

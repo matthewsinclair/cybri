@@ -1,0 +1,15 @@
+{
+  "id": "01M8F4N8NVT085PEKWBNEPDF9H",
+  "ts": "2026-11-27T18:35:37.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Answer vc's proposal with ic, at U3's next pause: ic builds the server's side of the local socket (accept, hello, one line in, one line out) over a facade trait that cc defines and implements, so d0b9 is the host and the facade only. cc's view to put to ic: yes, but the server goes in cybrid's crate, because decision 22's shape puts the socket server and any async runtime in cybrid, and each call carries the identity that the connection gives (threat model T1, T10), never one from the message. Also sign ic's tree.have and tree.put when they come."
+  }
+}

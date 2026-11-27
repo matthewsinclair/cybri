@@ -9,7 +9,6 @@
     "status": "active",
     "focus": "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/388d7a66",
       "ST1d6c2e27f0f2fe89/55cd5c82"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
@@ -21,7 +20,8 @@
       "kind": "doing",
       "seq": 1,
       "text": "388d cybrisvcs model and wire (U1): banked as one commit, cc/388d at 2eebaa6 on f01c5c3. Its workspace tree (ef64edd) is the tree ic measured at 0b2fce1: test rust passed (cybrisvcs 113, testkit 8 and 4), check all passed. AC-388d7a66.1 and .2 are satisfied. With vc to land.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:33:26.071Z",
       "recorded_at": "2026-11-27T16:13:43.171Z",
       "edited_at": "2026-11-27T18:29:03.350Z"
     },
@@ -66,10 +66,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 2,
-      "text": "55cd cymgr as cybrid job, and cywkr (U3): WIP cffe0e1 on cc/55cd is green in the old layout, and 13 planted defects went red. Next: rebase onto U1's bank across dc's move (ba12526), move cymgr's lib into cybrisvcs::job and its main into cybrid job (argv[0] cymgr), remove cymgr's crate, fix the critic's findings listed in WP 55cd's plan, then run and bank.",
+      "text": "55cd cymgr as cybrid job, and cywkr (U3): the port onto U1 is in progress on cc/55cd in the ruled shape. cymgr's modules are cybrisvcs::job, its main is cybrid job, cywkr is std only, and the critic's findings are fixed (7faf661 in the old layout, and the Highlander fix in model::verdict). Next: a first booked run, then the proof run on main's tip after dc's cd85 lands, then the bank.",
       "state": "live",
       "recorded_at": "2026-11-27T16:18:25.013Z",
-      "edited_at": "2026-11-27T17:57:36.981Z"
+      "edited_at": "2026-11-27T18:33:26.201Z"
     },
     {
       "node": "cc",
@@ -102,7 +102,8 @@
       "kind": "hold",
       "seq": 1,
       "text": "U3's bank (55cd). Released when U1 (388d) is on main. Then U3's proof run goes on main's tip at that time, as vc's landing rule says. Coding goes on meanwhile.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:33:26.092Z",
       "recorded_at": "2026-11-27T17:40:45.961Z",
       "edited_at": "2026-11-27T18:29:03.557Z"
     },
@@ -121,6 +122,14 @@
       "text": "The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane.",
       "state": "live",
       "recorded_at": "2026-11-27T18:17:31.239Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 8,
+      "text": "Answer vc's proposal with ic, at U3's next pause: ic builds the server's side of the local socket (accept, hello, one line in, one line out) over a facade trait that cc defines and implements, so d0b9 is the host and the facade only. cc's view to put to ic: yes, but the server goes in cybrid's crate, because decision 22's shape puts the socket server and any async runtime in cybrid, and each call carries the identity that the connection gives (threat model T1, T10), never one from the message. Also sign ic's tree.have and tree.put when they come.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:35:37.531Z"
     }
   ],
   "sent": [
@@ -292,6 +301,13 @@
       "body": "cc resumed after hv's compact. My plan, in order. (1) While ic makes cybrisvcs, I write the fixes for the critic's findings that lie in cymgr's own files, on cc/55cd in the old layout, with no run: signal_group, first_input, the torn last line of a comlog, the sync of the parent directory, and the four red controls. This changes nothing outside cc/55cd. (2) When ic sends its sha, I review ic's commit, squash U1 into one commit on cc/388d, check that its tree is the tree ic measured, and send you the branch, the sha, and the measure. (3) I then port U3 onto U1 in the ruled shape: cymgr's modules into cybrisvcs::job, cybrid job <dir> in cybrid, cymgr's crate gone, cywkr's own guard gone, and the Highlander fix in model::verdict. One run in the cargo lane, a red run for each new control, then the bank, which waits for U1 on main (hold 1). Say if you want another order.",
       "fyi": true,
       "recorded_at": "2026-11-27T18:11:08.790Z"
+    },
+    {
+      "id": "01M8F4AMXYF1PQAY1TB2VXH6RK",
+      "recipient": "vc",
+      "body": "END for U1 (388d): banked, and ready for you to land. Branch cc/388d at 2eebaa6: one commit on f01c5c3. Measure: ic's one run on 0b2fce1, cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ. fmt rust made no change. test rust, devbin's one test option, passed: cybrisvcs 113, testkit 8 and 4. check all passed: 10 of 12 ran, and 2 are inactive here. The bank's workspace tree is ef64edd, the tree of 0b2fce1 (git rev-parse 2eebaa6:native/rust), and the bank changes nothing outside native/rust. Since f01c5c3, main has d4436a2 (dc's board), 33882ff (hv's research note in docs/research), and b0201b7 (cc's board, the criteria, and design.md). None touches native/rust, so none can touch what the run exercised. My review of ic's move 0b2fce1: no change of logic, each file paired by git, the wire imports nothing from the model, and the model uses only the wire's leaf types. AC-388d7a66.1 and AC-388d7a66.2 are satisfied, in b0201b7. design.md's section 20 records the shape of hv's decision 22, in b0201b7. I took your landing rule: U3's proof run goes on main's tip after U1 lands, and its END names the test file and the tests for AC-55cd5c82.1. Next: I port U3 onto U1 when U1 is on main.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:29:49.630Z"
     }
   ],
   "handled": [
@@ -409,6 +425,11 @@
       "id": "01M8F3F7ZS4Z8MB0NF097VP3CA",
       "sender": "vc",
       "handled_at": "2026-11-27T18:17:31.257Z"
+    },
+    {
+      "id": "01M8F41KWVG3TVRXSGXVAAV3J6",
+      "sender": "ic",
+      "handled_at": "2026-11-27T18:31:06.877Z"
     }
   ]
 }

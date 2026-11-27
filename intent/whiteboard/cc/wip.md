@@ -6,15 +6,14 @@ session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
 heartbeat_at: 2026-11-27 18:17Z
 status: active
 focus: "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0."
-claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
+claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 388d cybrisvcs model and wire (U1): banked as one commit, cc/388d at 2eebaa6 on f01c5c3. Its workspace tree (ef64edd) is the tree ic measured at 0b2fce1: test rust passed (cybrisvcs 113, testkit 8 and 4), check all passed. AC-388d7a66.1 and .2 are satisfied. With vc to land. (edited)
-- 55cd cymgr as cybrid job, and cywkr (U3): WIP cffe0e1 on cc/55cd is green in the old layout, and 13 planted defects went red. Next: rebase onto U1's bank across dc's move (ba12526), move cymgr's lib into cybrisvcs::job and its main into cybrid job (argv[0] cymgr), remove cymgr's crate, fix the critic's findings listed in WP 55cd's plan, then run and bank. (edited)
+- 55cd cymgr as cybrid job, and cywkr (U3): the port onto U1 is in progress on cc/55cd in the ruled shape. cymgr's modules are cybrisvcs::job, its main is cybrid job, cywkr is std only, and the critic's findings are fixed (7faf661 in the old layout, and the Highlander fix in model::verdict). Next: a first booked run, then the proof run on main's tip after dc's cd85 lands, then the bank. (edited)
 
 ## TODO
 
@@ -22,10 +21,11 @@ claims: [ST1d6c2e27f0f2fe89/388d7a66, ST1d6c2e27f0f2fe89/55cd5c82]
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
 - ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux. (edited)
+- Answer vc's proposal with ic, at U3's next pause: ic builds the server's side of the local socket (accept, hello, one line in, one line out) over a facade trait that cc defines and implements, so d0b9 is the host and the facade only. cc's view to put to ic: yes, but the server goes in cybrid's crate, because decision 22's shape puts the socket server and any async runtime in cybrid, and each call carries the identity that the connection gives (threat model T1, T10), never one from the message. Also sign ic's tree.have and tree.put when they come.
 
 ## Holds
 
-- U3's bank (55cd). Released when U1 (388d) is on main. Then U3's proof run goes on main's tip at that time, as vc's landing rule says. Coding goes on meanwhile. (edited)
+_(none)_
 
 ## Watch-outs
 
