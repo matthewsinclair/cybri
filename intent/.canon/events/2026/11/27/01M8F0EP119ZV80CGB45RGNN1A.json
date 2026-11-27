@@ -1,0 +1,20 @@
+{
+  "id": "01M8F0EP119ZV80CGB45RGNN1A",
+  "ts": "2026-11-27T17:22:07.521Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

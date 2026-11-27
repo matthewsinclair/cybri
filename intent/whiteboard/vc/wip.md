@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 17:15Z
+heartbeat_at: 2026-11-27 17:27Z
 status: active
-focus: "Next: land cybri-proto (388d) when cc banks it, then the brand pack when ic banks it again with the house-style fix. dc works the kovacs bring-up (530a). Open with hv: the push of main."
+focus: "First: land dc's Rust conversion (8c7a), by hv's decision 20. Then cybri-proto (388d) and the brand pack, each rebased across the move. Open with hv: the push of main."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now, by hv's decision 20: dc converts the Rust layout and build rules to Intent's (8c7a). In progress beside it: cybri-proto (388d), green in ic's rerun; and the job manager (55cd). cc and ic rebase across dc's move before they bank. The bring-up of kovacs (530a) waits behind 8c7a. (edited)
 
 ## TODO
 

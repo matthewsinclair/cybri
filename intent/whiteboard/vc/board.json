@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T17:15:55.876Z",
+    "heartbeat_at": "2026-11-27T17:27:26.163Z",
     "status": "active",
-    "focus": "Next: land cybri-proto (388d) when cc banks it, then the brand pack when ic banks it again with the house-style fix. dc works the kovacs bring-up (530a). Open with hv: the push of main.",
+    "focus": "First: land dc's Rust conversion (8c7a), by hv's decision 20. Then cybri-proto (388d) and the brand pack, each rebased across the move. Open with hv: the push of main.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541, on main as 3a1688d). In progress: cybri-proto (388d), with cc's half at c154d9d and ic's half on top, green in ic's rerun and in a critic review; the job manager (55cd); and the bring-up of kovacs for step 2 (530a), dc's, under hv's decision 16. The next landing is 388d, when cc banks it with both signatures and its tests.",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now, by hv's decision 20: dc converts the Rust layout and build rules to Intent's (8c7a). In progress beside it: cybri-proto (388d), green in ic's rerun; and the job manager (55cd). cc and ic rebase across dc's move before they bank. The bring-up of kovacs (530a) waits behind 8c7a.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T17:15:55.808Z"
+      "edited_at": "2026-11-27T17:27:26.099Z"
     },
     {
       "node": "vc",
@@ -632,6 +632,34 @@
       "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
       "fyi": true,
       "recorded_at": "2026-11-27T17:18:34.518Z"
+    },
+    {
+      "id": "01M8F0EP119ZV80CGB45RGNN1B",
+      "recipient": "cc",
+      "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:22:07.521Z"
+    },
+    {
+      "id": "01M8F0EP119ZV80CGB45RGNN1C",
+      "recipient": "ic",
+      "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:22:07.521Z"
+    },
+    {
+      "id": "01M8F0EP119ZV80CGB45RGNN1D",
+      "recipient": "ac",
+      "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:22:07.521Z"
+    },
+    {
+      "id": "01M8F0EP119ZV80CGB45RGNN1E",
+      "recipient": "dc",
+      "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:22:07.521Z"
     }
   ],
   "handled": [
@@ -764,6 +792,11 @@
       "id": "01M8F0CCCEQ6CJ7701ZZQR6YC5",
       "sender": "ic",
       "handled_at": "2026-11-27T17:21:29.657Z"
+    },
+    {
+      "id": "01M8F0M7NSH4631BJ3E8SK4JJA",
+      "sender": "ic",
+      "handled_at": "2026-11-27T17:27:43.113Z"
     }
   ]
 }

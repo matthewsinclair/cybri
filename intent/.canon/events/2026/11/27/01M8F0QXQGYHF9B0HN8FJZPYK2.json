@@ -1,0 +1,15 @@
+{
+  "id": "01M8F0QXQGYHF9B0HN8FJZPYK2",
+  "ts": "2026-11-27T17:27:10.320Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Rust conventions. Cybri builds Rust as the other projects of the estate do, with Intent as the model: the place of the workspace, the toolchain, and the build rules that keep the count of executables down. dc converts the layout. hv: \"this project is NOT following the rust conventions! PLEASE go and look at how EVERY OTHER PROJECT HERE builds rust and follow that. Start with [Intent].\" hv: \"please get DC to sort out the rust project layout.\" hv: \"You also need to follow the build rules that Intent uses so we don't get a ridulous blowout in executables.\" This fills in hv's decision 4, \"the default rust build pattern\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the word in brackets stands for a local path."
+  }
+}

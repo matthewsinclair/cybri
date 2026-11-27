@@ -1,0 +1,16 @@
+{
+  "id": "01M8F0RD4KQF3MFT0NZ9WHRES1",
+  "ts": "2026-11-27T17:27:26.099Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now, by hv's decision 20: dc converts the Rust layout and build rules to Intent's (8c7a). In progress beside it: cybri-proto (388d), green in ic's rerun; and the job manager (55cd). cc and ic rebase across dc's move before they bank. The bring-up of kovacs (530a) waits behind 8c7a."
+  }
+}
