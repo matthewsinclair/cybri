@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 18:32Z
+heartbeat_at: 2026-11-27 18:57Z
 status: active
-focus: "Resume: the lens (0ad1) is 70caf7d, green in its dev run. At its turn, after U1 (cc/388d, 2eebaa6) and dc's cd85 land, rebase it onto main's tip, run once in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, and bank it with an END that names the tests for AC-0ad18fac.1. Then 5dcf, 4078, and a5eb, as vc sequences them."
+focus: "Resume: serve (662b7cae) is WIP 17ddf46 on ic/662b-serve, not yet run. Next, write fatline::lines, fatline::serve, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs (AT-662b7cae.1), as WP 662b7cae's plan says. The trait's state with cc: cc agreed the split and the shape of the trait, and the draft of the trait, the calls, and the refusals is not yet sent to cc for its signature. Then a dev run, the proof run on main's tip, the bank, and the END. Then 4078 in a fresh worktree."
 claims: []
 ---
 
@@ -13,12 +13,12 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2/0ad1 the TAP lens: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, held until the bank: cybrisvcs 129 passed (all 14 lens tests), and check all passed. Its proof run takes main's tip at its turn, after U1 and dc's cd85 land: rebase, run once, then bank. The END names lens/tap/tests.rs and its 5 fixture tests for AC-0ad18fac.1, and vc cites them at the landing. (edited)
-- ST1d6c2e2/4078 fatline, with vc's go: parts 1 and 2 now, on main, in worktree ic-4078 on ic/4078-fatline. Part 1 is cybrisvcs::fatline, the client's ask over the socket or ssh. Part 2 is the tree.have and tree.put shapes, in model::tree with cc's meaning, and cc signs them. Part 3, cybrid bridge, goes onto U3's bank as an arm in cc's dispatch. cc and ic owe vc a joint answer on the socket's server side in fatline.
+- ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch. (edited)
+- ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP 17ddf46 on ic/662b-serve, in worktree ic-662b-serve. It holds the busy kind and the identity at hello, and it is not yet run. The rest is in WP 662b7cae's plan: fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1, whose row is made at to-write. The draft of the trait, the calls, and the refusals goes to cc in one message for its signature, and it is not sent yet. For AC-662b7cae.2, cc signs the trait and what each refusal means, and ic signs the shape and transport. (edited)
 
 ## TODO
 
-- After 0ad1: 5dcf (cybri, the command line over the facade), 4078 (fatline: the client module and cybrid bridge), and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
+- After 4078: 5dcf (cybri, the command line over the facade) and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
 
 ## Holds
 

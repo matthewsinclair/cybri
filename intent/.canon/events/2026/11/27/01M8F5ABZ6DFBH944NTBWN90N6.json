@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5ABZ6DFBH944NTBWN90N6",
+  "ts": "2026-11-27T18:47:09.030Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch."
+  }
+}

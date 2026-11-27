@@ -1,0 +1,17 @@
+{
+  "id": "01M8F59N8B27DSHJD06F1KSB5R",
+  "ts": "2026-11-27T18:46:45.772Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/0ad1: the lens is banked as ic/0ad1-lens at 3e6cd57, on main's tip aed685c. One proof run on the clean tree in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, released with its result: bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 129, with all 14 lens tests and the 2 fit_first tests, and testkit 9 unit and 7 suite. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 3e6cd57a9d12, and each errors file is empty. AC-0ad18fac.1 is test-backed by AT-0ad18fac.1, in native/rust/crates/cybrisvcs/src/lens/tap/tests.rs, which names the id in two comments. Its tests: each_file_of_both_runs_gives_the_counts_of_its_own_plan, a_plain_count_of_the_test_lines_agrees_with_the_lens, the_lens_finds_a_failure_where_the_runner_said_so_and_nowhere_else, the_counts_of_each_run_add_up_to_its_plans, and the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out. The budget part also rests on fit_first_stays_within_the_budget_when_the_total_is_wider in wire/shown.rs. The row is on main in aed685c, at to-write. intent at red refuses while the test file is not on main, because a red row that cites a missing file would refuse every commit. So the red goes in after your landing, with this note: Red at e55f89e, in the Desk's light slot 01M8F2APRM9XZK0GXC6JPY46V4: the five tests of this group failed, and the lens's other 9 tests passed. They failed because that base held no fixtures/devbin-0.1.36, which came to main later with 36ade1a. So the group fails when its evidence is missing. Say if you record it before your green, or if I record it at once after your landing. Oxford comma: three lists in wire's doc comments are corrected, in line.rs, rfc3339.rs, and socket.rs, and the commit message says so. The lens's own files had no list without it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

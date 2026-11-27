@@ -1,0 +1,15 @@
+{
+  "id": "01M8F5ABTX651095Q7NJAABZ26",
+  "ts": "2026-11-27T18:47:08.894Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP 17ddf46 on ic/662b-serve, in worktree ic-662b-serve. It holds the busy kind and the identity at hello, and it is not yet run. The rest is in WP 662b7cae's plan: fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1, whose row is made at to-write. The draft of the trait, the calls, and the refusals goes to cc in one message for its signature, and it is not sent yet. For AC-662b7cae.2, cc signs the trait and what each refusal means, and ic signs the shape and transport."
+  }
+}

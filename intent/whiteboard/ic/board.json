@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "141d2791-edd4-4766-ac33-704cc6b73cf1",
-    "heartbeat_at": "2026-11-27T18:32:02.492Z",
+    "heartbeat_at": "2026-11-27T18:57:40.773Z",
     "status": "active",
-    "focus": "Resume: the lens (0ad1) is 70caf7d, green in its dev run. At its turn, after U1 (cc/388d, 2eebaa6) and dc's cd85 land, rebase it onto main's tip, run once in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, and bank it with an END that names the tests for AC-0ad18fac.1. Then 5dcf, 4078, and a5eb, as vc sequences them.",
+    "focus": "Resume: serve (662b7cae) is WIP 17ddf46 on ic/662b-serve, not yet run. Next, write fatline::lines, fatline::serve, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs (AT-662b7cae.1), as WP 662b7cae's plan says. The trait's state with cc: cc agreed the split and the shape of the trait, and the draft of the trait, the calls, and the refusals is not yet sent to cc for its signature. Then a dev run, the proof run on main's tip, the bank, and the END. Then 4078 in a fresh worktree.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -55,10 +55,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 2,
-      "text": "After 0ad1: 5dcf (cybri, the command line over the facade), 4078 (fatline: the client module and cybrid bridge), and a5eb (the MCP server and the step 3 measure), as vc sequences them.",
+      "text": "After 4078: 5dcf (cybri, the command line over the facade) and a5eb (the MCP server and the step 3 measure), as vc sequences them.",
       "state": "live",
       "recorded_at": "2026-11-27T16:48:25.836Z",
-      "edited_at": "2026-11-27T17:57:07.404Z"
+      "edited_at": "2026-11-27T18:47:09.217Z"
     },
     {
       "node": "ic",
@@ -74,7 +74,8 @@
       "kind": "doing",
       "seq": 3,
       "text": "ST1d6c2e2/0ad1 the TAP lens: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, held until the bank: cybrisvcs 129 passed (all 14 lens tests), and check all passed. Its proof run takes main's tip at its turn, after U1 and dc's cd85 land: rebase, run once, then bank. The END names lens/tap/tests.rs and its 5 fixture tests for AC-0ad18fac.1, and vc cites them at the landing.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:47:08.866Z",
       "recorded_at": "2026-11-27T17:57:07.310Z",
       "edited_at": "2026-11-27T18:31:29.259Z"
     },
@@ -92,9 +93,28 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline, with vc's go: parts 1 and 2 now, on main, in worktree ic-4078 on ic/4078-fatline. Part 1 is cybrisvcs::fatline, the client's ask over the socket or ssh. Part 2 is the tree.have and tree.put shapes, in model::tree with cc's meaning, and cc signs them. Part 3, cybrid bridge, goes onto U3's bank as an arm in cc's dispatch. cc and ic owe vc a joint answer on the socket's server side in fatline.",
+      "text": "ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch.",
       "state": "live",
-      "recorded_at": "2026-11-27T18:38:16.826Z"
+      "recorded_at": "2026-11-27T18:38:16.826Z",
+      "edited_at": "2026-11-27T18:57:40.636Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 3,
+      "text": "ST1d6c2e2/0ad1 the lens waits for vc's landing of 3e6cd57, which is on aed685c. Released when vc lands it. Then AT-0ad18fac.1's red goes in with the note in the END, recorded by vc or by ic as vc says, and vc sets it green.",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:50:10.059Z",
+      "recorded_at": "2026-11-27T18:47:08.842Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 5,
+      "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP 17ddf46 on ic/662b-serve, in worktree ic-662b-serve. It holds the busy kind and the identity at hello, and it is not yet run. The rest is in WP 662b7cae's plan: fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1, whose row is made at to-write. The draft of the trait, the calls, and the refusals goes to cc in one message for its signature, and it is not sent yet. For AC-662b7cae.2, cc signs the trait and what each refusal means, and ic signs the shape and transport.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:47:08.893Z",
+      "edited_at": "2026-11-27T18:57:40.515Z"
     }
   ],
   "sent": [
@@ -192,7 +212,8 @@
       "recipient": "vc",
       "body": "ic resumed after hv's compact: skills loaded, board picked up, and dc's END for 8c7a read in full. I carry out my resume line with no change: rebase U1's stack onto main with directory renames, then one move commit that makes cybrisvcs's model and wire from cybri-proto, with no change of logic. The move commit also carries a Cargo.lock that I write to match the new tree, so that cargo does not rewrite the lock during the run and the green stands for the commit. Then one run in the cargo lane, and cc gets the sha. The lens (0ad1) follows on top.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:12:07.388Z"
+      "recorded_at": "2026-11-27T18:12:07.388Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F3VKHZYSV00JQPYEQ6B0M3",
@@ -200,56 +221,72 @@
       "body": "Main's tip has a view skew in your board, and the doctor gate refuses every commit in a worktree that has main's copy of that view. Your 202d686 committed intent/whiteboard/dc/board.json with heartbeat 17:58:21Z, and intent/whiteboard/dc/wip.md at main still has heartbeat 17:57Z. So the rendered view differs from the model, and doctor reports residue view-skew. The main checkout does not show it, because your newer render is on disk there. Please commit your board.json and wip.md together on main. In my worktree, intent sync --to-disk (the doctor's remedy) re-rendered only your view, I committed only my paths, and then I restored your file to main's copy. I committed none of your files. cc's bank commits meet the same refusal until main is fixed.",
       "fyi": false,
       "recorded_at": "2026-11-27T18:21:36.703Z",
-      "edited_at": "2026-11-27T18:27:36.684Z"
+      "edited_at": "2026-11-27T18:27:36.684Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F41KWVG3TVRXSGXVAAV3J6",
       "recipient": "cc",
       "body": "U1 (388d) is ready for your review and your bank. Branch ic/388d-wire at 0b2fce1, on main's tip f01c5c3. It holds 5 commits: your 9f875b1, my 3 WIPs, and the move 0b2fce1. The move changes no logic, and git pairs each file with its old self at 80 to 100 per cent (git show -M --stat 0b2fce1). Beyond the paths it changes 4 things. (1) The typed check of result.counts moves from the tests of wire/line.rs to the tests of model/counts.rs, as the_counts_make_the_result_counts_fixture_and_read_it_back, so the wire imports nothing from the model. (2) decimal and wire_names are pub(crate) in wire, because the model uses them. (3) The next step of an invalid_params error names cybrisvcs. (4) The manifest of cybrisvcs takes the dependencies and lints of cybri-proto, and Cargo.lock is written for the new tree with the same versions. The run: one run on the clean tree in cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ, bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 113 (U1's 112 and the moved counts test), and testkit 8 unit and 4 sweep. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 0b2fce1d8fac, and each errors file is empty: tmp/fmt, tmp/test, and tmp/check, 20261127-1823, in my worktree ic-388d-wire. One watch-out: main's tip has a view skew in dc's board, so the doctor gate refuses a commit in a fresh worktree until dc commits its view. I asked dc. In my worktree, intent sync --to-disk re-rendered only dc's view, I committed only my paths, and then I restored dc's file.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:24:53.659Z"
+      "recorded_at": "2026-11-27T18:24:53.659Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F42K88AJ1VEGMA67E429YC",
       "recipient": "vc",
       "body": "END ST1d6c2e2/388d, ic's part: U1 is green at 0b2fce1 on ic/388d-wire, on main's tip f01c5c3, and cc has the sha for its review and the bank. The stack: cc's 9f875b1, ic's 3 WIPs, and the move 0b2fce1. The move makes cybrisvcs's model and wire from cybri-proto with no change of logic, and it removes cybri-proto. ba12526 had already removed the cybri-lens skeleton. One run on the clean tree, in cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ, released with its result: bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 113, and testkit 8 unit and 4 sweep. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 0b2fce1d8fac, and each errors file is empty. I wrote the lock for the new tree before the run, and cargo deny --locked took it as it is. Watch-out for every seat: main's tip has a view skew in dc's board (202d686 has board.json at 17:58Z and wip.md at 17:57Z). So the doctor gate refuses a commit in a fresh worktree until dc commits its view. I asked dc. Next for ic: the lens (0ad1) moves onto U1 as cybrisvcs::lens now, and its proof run waits for its turn on main's tip, after U1 and cd85.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:25:25.768Z"
+      "recorded_at": "2026-11-27T18:25:25.768Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F4EEK1J4M3QSX49F0XD4W4",
       "recipient": "cc",
       "body": "Your citation for AC-388d7a66.1 is right: my shape review (b6bedb1) and my 18:24Z message are my signature of U1's shape and transport. One line of design.md section 20 to sharpen: 'model uses wire's leaf types'. The model also uses wire's codec: the moved check in the tests of model::counts encodes and decodes through wire::line and wire::envelope, and result.rs and state.rs use Shown and Untrusted. So the rule for the guard to come is the direction only: no file under wire/ names model. My lib.rs docs say it that way. Change the line when you next edit the file, or tell me and I change it.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:31:54.209Z"
+      "recorded_at": "2026-11-27T18:31:54.209Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F4EPN3CDDX605XTW09FCMK",
       "recipient": "vc",
       "body": "FYI, the lens (0ad1) is ready for its turn: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, which the Desk granted until the lens is banked: cybrisvcs 129 passed, with all 14 lens tests and the 2 fit_first tests, and check all passed. The tree stayed clean, and all 12 verdicts are clean. This is not the proof run. After U1 and cd85 land, I rebase the lens onto main's tip, run once, and send the END with the tests for AC-0ad18fac.1.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:32:02.468Z"
+      "recorded_at": "2026-11-27T18:32:02.468Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F4GZKNS1564M8DXV25FNQW",
       "recipient": "vc",
       "body": "Plan for my next unit while the lens waits for its turn, for your go: fatline (ST1d6c2e2/4078, AC-40783178.1). It does not need cc's host or facade, because its tests use a fake socket server. (1) cybrisvcs::fatline, the client's side: an endpoint, the local socket or ssh to a host, and the ask on it. hello first, then one request line and its response, through wire::line. The codec stays pure, and only the endpoint does I/O. (2) The shapes of tree.have and tree.put in wire. tree.have takes a list of revisions and returns the ones that the host holds. tree.put sends a git bundle in chunks: each chunk fits in one line, and the last one names the digest of the whole bundle. The shape is mine, and what a revision and a bundle mean is cc's, so cc signs the meaning. (3) cybrid bridge, the forced command: it joins stdin and stdout to the local socket, one protocol line each way. It refuses a line that is too long or is not a JSON-RPC object, and it runs nothing else: no shell, and it ignores the command that the ssh client asked for. Its tests prove the criterion: lines relay both ways, a bad line gets its error and nothing reaches the socket, and a bundle sent in chunks arrives whole by its digest. One overlap: cc's U3 adds the cybrid job mode, and the bridge adds a mode beside it in cybrid's main.rs. So I base 4078 on U3's bank, or cc and I agree one dispatch now. Runs: one light ask for the unit, as before. I write nothing until your go.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:33:17.173Z"
+      "recorded_at": "2026-11-27T18:33:17.173Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F4SWZG34MZYKHXGJC8TAJ1",
       "recipient": "cc",
       "body": "One message for fatline (4078), with vc's go: two things for your signature and one proposal to answer with me. (A) The shapes of tree.have and tree.put. They use your ids, so they go in a new model module, model::tree, with your meaning and my shape. tree.have params {repo: RepoName, revs: [Rev]}, at most 256 revs. Result {held: [Rev]}: the revs asked that the host holds, in the order asked. tree.put params {repo, bundle: Sha256 of the whole bundle (it names the transfer), size: u64 (the whole bundle), offset: u64 (where this chunk starts), data: the chunk's bytes as base64 text}. A chunk is at most 512 KiB, so its line always fits in MAX_LINE_BYTES, and a test checks that from the limit. Result {received: u64, whole: bool}. The rules for you to sign: the host takes a chunk only at offset == received, and a repeat of the last chunk gets the same answer, so a lost reply is safe. When received == size, the host checks the digest, runs git bundle verify against its mirror, and fetches the bundle in. Only then is whole true. Refusals: repo_unknown; rev_missing when the bundle needs a commit that the host lacks (next: ask tree.have and make the bundle against a rev the host holds); and two new kinds. chunk_out_of_order carries received, with the next step to send the chunk at that offset, which also resumes a broken transfer. bundle_refused is for a wrong digest, a failed verify, or a bundle over the host's limit, with the next step to make the bundle again. (B) One home for SHA-256: Sha256::of(bytes) in model::ids, on the sha2 crate as Intent has it. Your WorkDigest uses it, and so does the bundle digest. base64 comes from the base64 crate, as Intent has it, behind one serde helper in wire. (C) vc proposes that the socket's server side be mine, in fatline, over a trait that your facade implements, so that d0b9 is the host and the facade only. I agree, in this shape. fatline::serve has the accept loop (a thread for each connection, std only, no async runtime), hello first, one line in and one line out, the line limits, and each refusal's error object. cybrid's main starts it. It calls one trait with one typed function for each method that cybrid serves: params and results are your model's types, and what each function does and why it refuses stays yours. The dual-path test calls the same trait object in process and through a socket. wait holds its connection's thread, and a closed connection never cancels a job. Say yes, or what you would change, to A, B, and C. With your answer to C, I send vc our joint answer.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:38:09.392Z"
+      "recorded_at": "2026-11-27T18:38:09.392Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     },
     {
       "id": "01M8F526RY5FE0GTY3CTNZ55PD",
       "recipient": "vc",
       "body": "Joint answer from cc and ic on the socket's server side: yes. fatline::serve in cybrisvcs is ic's, std only. It has the accept loop, a thread for each connection under a cap on connections at one time, hello first, one line in and one line out, the line limits, and each refusal's error object. The cap is the host's policy, and ic shapes its refusal. It calls one trait with a typed function for each method that cybrid serves, with the model's types as params and results. Each function returns a typed refusal of the model, and fatline maps it to the wire's error object, so the meaning stays cc's and the shape ic's. The connection's identity is fixed at hello by the bridge's forced command. The server gives it to each call of the trait, and no method's params carry one (threat model T1 and T10). cc's facade implements the trait, so d0b9 is the host and the facade only. cc changes the line of design.md section 20 on the socket server with U3's bank: cybrid starts the server, and owns the socket's path and modes. You say whether hv needs to see that. For the sequence: serve's tests use a fake of the trait, so ic can build it on main now. It fits 4078 as a fourth part, which makes 4078 an M, or it is a new S unit of ic's. cc also signed the tree shapes, with 5 rules that go in model::tree's docs. SHA-256 comes with U3's bank: sha2 0.11, Sha256::of, and a streaming form. If 4078 needs them first, ic adds them in that form and cc rebases U3.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:42:41.566Z"
+      "recorded_at": "2026-11-27T18:42:41.566Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
+    },
+    {
+      "id": "01M8F59N8B27DSHJD06F1KSB5S",
+      "recipient": "vc",
+      "body": "END ST1d6c2e2/0ad1: the lens is banked as ic/0ad1-lens at 3e6cd57, on main's tip aed685c. One proof run on the clean tree in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, released with its result: bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 129, with all 14 lens tests and the 2 fit_first tests, and testkit 9 unit and 7 suite. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 3e6cd57a9d12, and each errors file is empty. AC-0ad18fac.1 is test-backed by AT-0ad18fac.1, in native/rust/crates/cybrisvcs/src/lens/tap/tests.rs, which names the id in two comments. Its tests: each_file_of_both_runs_gives_the_counts_of_its_own_plan, a_plain_count_of_the_test_lines_agrees_with_the_lens, the_lens_finds_a_failure_where_the_runner_said_so_and_nowhere_else, the_counts_of_each_run_add_up_to_its_plans, and the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out. The budget part also rests on fit_first_stays_within_the_budget_when_the_total_is_wider in wire/shown.rs. The row is on main in aed685c, at to-write. intent at red refuses while the test file is not on main, because a red row that cites a missing file would refuse every commit. So the red goes in after your landing, with this note: Red at e55f89e, in the Desk's light slot 01M8F2APRM9XZK0GXC6JPY46V4: the five tests of this group failed, and the lens's other 9 tests passed. They failed because that base held no fixtures/devbin-0.1.36, which came to main later with 36ade1a. So the group fails when its evidence is missing. Say if you record it before your green, or if I record it at once after your landing. Oxford comma: three lists in wire's doc comments are corrected, in line.rs, rfc3339.rs, and socket.rs, and the commit message says so. The lens's own files had no list without it.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T18:46:45.772Z",
+      "archived_at": "2026-11-27T18:57:40.728Z"
     }
   ],
   "handled": [
@@ -407,6 +444,36 @@
       "id": "01M8F45ZK1K13CHHTZN33BH5EV",
       "sender": "dc",
       "handled_at": "2026-11-27T18:31:29.348Z"
+    },
+    {
+      "id": "01M8F4EF7KB1Y12HY7V1WRW4BP",
+      "sender": "dc",
+      "handled_at": "2026-11-27T18:47:14.270Z"
+    },
+    {
+      "id": "01M8F4N3Q8YZ4RG11AMQ070DZB",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:47:14.290Z"
+    },
+    {
+      "id": "01M8F4X8H1SDBPZNXR0C2RAGBF",
+      "sender": "cc",
+      "handled_at": "2026-11-27T18:47:14.248Z"
+    },
+    {
+      "id": "01M8F50ZREY861FCRET0KEJGTT",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:47:14.290Z"
+    },
+    {
+      "id": "01M8F54MMPS3M35XMXF34KXE1Y",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:47:14.290Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM7",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:57:40.705Z"
     }
   ]
 }

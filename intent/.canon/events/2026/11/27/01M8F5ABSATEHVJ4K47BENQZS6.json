@@ -1,0 +1,15 @@
+{
+  "id": "01M8F5ABSATEHVJ4K47BENQZS6",
+  "ts": "2026-11-27T18:47:08.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST1d6c2e2/0ad1 the lens waits for vc's landing of 3e6cd57, which is on aed685c. Released when vc lands it. Then AT-0ad18fac.1's red goes in with the note in the END, recorded by vc or by ic as vc says, and vc sets it green."
+  }
+}
