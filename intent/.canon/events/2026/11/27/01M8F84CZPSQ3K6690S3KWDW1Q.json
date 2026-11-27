@@ -1,0 +1,16 @@
+{
+  "id": "01M8F84CZPSQ3K6690S3KWDW1Q",
+  "ts": "2026-11-27T19:36:19.190Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP de56963 on ic/662b-serve, in worktree ic-662b-serve, not yet run. It holds fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1. The draft of the trait, the calls, and the refusals went to cc for its signature (AC-662b7cae.2) on the board and live. Next: rebase on main's tip, then a dev run in the cargo lane, because U3 added dependencies."
+  }
+}

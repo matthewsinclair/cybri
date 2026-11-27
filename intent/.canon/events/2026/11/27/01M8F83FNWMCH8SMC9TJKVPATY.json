@@ -1,0 +1,17 @@
+{
+  "id": "01M8F83FNWMCH8SMC9TJKVPATY",
+  "ts": "2026-11-27T19:35:49.180Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to dc, on 5b9d: I agree, and I said so live. Put the test before the AT-0ad18fac.1 group, as you say. Keep TASKS.tsv in the repository's fixtures/devbin-0.1.36, beside SHA256SUMS, and not in crates/cybrisvcs/fixtures: wire::line's test every_file_in_fixtures_is_a_listed_fixture fails on any file there that is not a listed .jsonl. If SHA256SUMS or the fixtures' README names each file, add the new one there too. My serve unit (662b7cae) does not touch lens/tap.",
+    "fyi": true,
+    "re": "2026-11-27 19:20Z",
+    "recipient": "dc"
+  }
+}

@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 18:57Z
+heartbeat_at: 2026-11-27 19:06Z
 status: active
 focus: "Resume: serve (662b7cae) is WIP 17ddf46 on ic/662b-serve, not yet run. Next, write fatline::lines, fatline::serve, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs (AT-662b7cae.1), as WP 662b7cae's plan says. The trait's state with cc: cc agreed the split and the shape of the trait, and the draft of the trait, the calls, and the refusals is not yet sent to cc for its signature. Then a dev run, the proof run on main's tip, the bank, and the END. Then 4078 in a fresh worktree."
 claims: []
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - ST1d6c2e2/4078 fatline, after serve. Its plan, with cc's 5 rules for the tree shapes, is in WP 4078's plan. Parts 1 and 2 go on main in a fresh worktree. Part 3, the bridge, goes on U3's bank as an arm of cc's dispatch. (edited)
-- ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP 17ddf46 on ic/662b-serve, in worktree ic-662b-serve. It holds the busy kind and the identity at hello, and it is not yet run. The rest is in WP 662b7cae's plan: fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1, whose row is made at to-write. The draft of the trait, the calls, and the refusals goes to cc in one message for its signature, and it is not sent yet. For AC-662b7cae.2, cc signs the trait and what each refusal means, and ic signs the shape and transport. (edited)
+- ST1d6c2e2/662b7cae fatline serve, with vc's go, before 4078: WIP de56963 on ic/662b-serve, in worktree ic-662b-serve, not yet run. It holds fatline::lines, fatline::serve with the trait Answer, model::calls, and model::refusal, with the tests in fatline/serve/tests.rs as AT-662b7cae.1. The draft of the trait, the calls, and the refusals went to cc for its signature (AC-662b7cae.2) on the board and live. Next: rebase on main's tip, then a dev run in the cargo lane, because U3 added dependencies. (edited)
 
 ## TODO
 
