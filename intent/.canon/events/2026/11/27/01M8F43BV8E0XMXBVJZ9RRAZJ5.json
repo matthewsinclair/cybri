@@ -1,0 +1,15 @@
+{
+  "id": "01M8F43BV8E0XMXBVJZ9RRAZJ5",
+  "ts": "2026-11-27T18:25:50.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST1d6c2e2/388d U1 waits for vc's landing. Released when vc lands cc's bank, cc/388d at 2eebaa6, which carries the tree that ic measured at 0b2fce1 (cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ, 12 verdicts clean). cc reviewed the move and found no change of logic."
+  }
+}

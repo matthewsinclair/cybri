@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 17:57Z
+heartbeat_at: 2026-11-27 18:32Z
 status: active
-focus: "Resume: rebase my stack (cc's c154d9d, U1 to 4240c2e, the lens WIP e55f89e) across ba12526. One commit makes cybrisvcs's model and wire from cybri-proto with no change of logic, and removes cybri-proto and the cybri-lens skeleton. Run once in the cargo lane, and send cc the sha for the bank. Then the lens into cybrisvcs::lens."
+focus: "Resume: the lens (0ad1) is 70caf7d, green in its dev run. At its turn, after U1 (cc/388d, 2eebaa6) and dc's cd85 land, rebase it onto main's tip, run once in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, and bank it with an END that names the tests for AC-0ad18fac.1. Then 5dcf, 4078, and a5eb, as vc sequences them."
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2/388d U1: green at 4240c2e on ic/388d-wire (three WIP commits on cc's c154d9d), and cc has signed its meaning. Next, after the compact: rebase the stack across ba12526 (native/rust), make cybrisvcs's model and wire from cybri-proto in one commit with no change of logic, remove cybri-proto and the cybri-lens skeleton, run once in the cargo lane, and send cc the sha for the bank. (edited)
-- ST1d6c2e2/0ad1 the TAP lens: WIP e55f89e on ic/0ad1-lens, on U1's 4240c2e. It adds fit_first to shown.rs. Run 1: 9 of 14 lens tests pass, and the 5 fixture tests fail only because the base is older than the fixtures (36ade1a). After U1's rebase: move it into cybrisvcs::lens, run, and bank.
+- ST1d6c2e2/0ad1 the TAP lens: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, held until the bank: cybrisvcs 129 passed (all 14 lens tests), and check all passed. Its proof run takes main's tip at its turn, after U1 and dc's cd85 land: rebase, run once, then bank. The END names lens/tap/tests.rs and its 5 fixture tests for AC-0ad18fac.1, and vc cites them at the landing. (edited)
 
 ## TODO
 

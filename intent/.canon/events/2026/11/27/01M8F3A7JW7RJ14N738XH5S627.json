@@ -1,0 +1,17 @@
+{
+  "id": "01M8F3A7JW7RJ14N738XH5S627",
+  "ts": "2026-11-27T18:12:07.388Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic resumed after hv's compact: skills loaded, board picked up, and dc's END for 8c7a read in full. I carry out my resume line with no change: rebase U1's stack onto main with directory renames, then one move commit that makes cybrisvcs's model and wire from cybri-proto, with no change of logic. The move commit also carries a Cargo.lock that I write to match the new tree, so that cargo does not rewrite the lock during the run and the green stands for the commit. Then one run in the cargo lane, and cc gets the sha. The lens (0ad1) follows on top.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

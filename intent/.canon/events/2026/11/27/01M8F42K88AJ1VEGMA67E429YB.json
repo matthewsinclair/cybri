@@ -1,0 +1,17 @@
+{
+  "id": "01M8F42K88AJ1VEGMA67E429YB",
+  "ts": "2026-11-27T18:25:25.768Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END ST1d6c2e2/388d, ic's part: U1 is green at 0b2fce1 on ic/388d-wire, on main's tip f01c5c3, and cc has the sha for its review and the bank. The stack: cc's 9f875b1, ic's 3 WIPs, and the move 0b2fce1. The move makes cybrisvcs's model and wire from cybri-proto with no change of logic, and it removes cybri-proto. ba12526 had already removed the cybri-lens skeleton. One run on the clean tree, in cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ, released with its result: bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 113, and testkit 8 unit and 4 sweep. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 0b2fce1d8fac, and each errors file is empty. I wrote the lock for the new tree before the run, and cargo deny --locked took it as it is. Watch-out for every seat: main's tip has a view skew in dc's board (202d686 has board.json at 17:58Z and wip.md at 17:57Z). So the doctor gate refuses a commit in a fresh worktree until dc commits its view. I asked dc. Next for ic: the lens (0ad1) moves onto U1 as cybrisvcs::lens now, and its proof run waits for its turn on main's tip, after U1 and cd85.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

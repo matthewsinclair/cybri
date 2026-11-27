@@ -1,0 +1,17 @@
+{
+  "id": "01M8F4EPN3CDDX605XTW09FCMJ",
+  "ts": "2026-11-27T18:32:02.468Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "FYI, the lens (0ad1) is ready for its turn: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, which the Desk granted until the lens is banked: cybrisvcs 129 passed, with all 14 lens tests and the 2 fit_first tests, and check all passed. The tree stayed clean, and all 12 verdicts are clean. This is not the proof run. After U1 and cd85 land, I rebase the lens onto main's tip, run once, and send the END with the tests for AC-0ad18fac.1.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

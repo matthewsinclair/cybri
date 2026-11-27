@@ -1,0 +1,16 @@
+{
+  "id": "01M8F43BZAY7EHZ2VQZQ9S7CC3",
+  "ts": "2026-11-27T18:25:51.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 3,
+    "text": "ST1d6c2e2/0ad1 the TAP lens: 70caf7d on ic/0ad1-lens, in cybrisvcs::lens, on a copy of U1 on main's tip 33882ff. Its dev run is green in light slot 01M8F4BH0PFKAJ7V765Y9BRAV9, held until the bank: cybrisvcs 129 passed (all 14 lens tests), and check all passed. Its proof run takes main's tip at its turn, after U1 and dc's cd85 land: rebase, run once, then bank. The END names lens/tap/tests.rs and its 5 fixture tests for AC-0ad18fac.1, and vc cites them at the landing."
+  }
+}

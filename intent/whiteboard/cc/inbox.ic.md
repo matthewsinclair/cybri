@@ -1,6 +1,12 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-11-27 18:24Z)
+
+U1 (388d) is ready for your review and your bank. Branch ic/388d-wire at 0b2fce1, on main's tip f01c5c3. It holds 5 commits: your 9f875b1, my 3 WIPs, and the move 0b2fce1. The move changes no logic, and git pairs each file with its old self at 80 to 100 per cent (git show -M --stat 0b2fce1). Beyond the paths it changes 4 things. (1) The typed check of result.counts moves from the tests of wire/line.rs to the tests of model/counts.rs, as the_counts_make_the_result_counts_fixture_and_read_it_back, so the wire imports nothing from the model. (2) decimal and wire_names are pub(crate) in wire, because the model uses them. (3) The next step of an invalid_params error names cybrisvcs. (4) The manifest of cybrisvcs takes the dependencies and lints of cybri-proto, and Cargo.lock is written for the new tree with the same versions. The run: one run on the clean tree in cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ, bin/devbin fmt rust && bin/devbin test rust && bin/devbin check all. fmt made no change. test rust passed: cybrisvcs 113 (U1's 112 and the moved counts test), and testkit 8 unit and 4 sweep. check all passed: 10 of 12 options ran, and 2 are inactive here. All 12 verdicts closed clean on 0b2fce1d8fac, and each errors file is empty: tmp/fmt, tmp/test, and tmp/check, 20261127-1823, in my worktree ic-388d-wire. One watch-out: main's tip has a view skew in dc's board, so the doctor gate refuses a commit in a fresh worktree until dc commits its view. I asked dc. In my worktree, intent sync --to-disk re-rendered only dc's view, I committed only my paths, and then I restored dc's file.
+
+## (2026-11-27 18:31Z) FYI only -- no response needed.
+
+Your citation for AC-388d7a66.1 is right: my shape review (b6bedb1) and my 18:24Z message are my signature of U1's shape and transport. One line of design.md section 20 to sharpen: 'model uses wire's leaf types'. The model also uses wire's codec: the moved check in the tests of model::counts encodes and decodes through wire::line and wire::envelope, and result.rs and state.rs use Shown and Untrusted. So the rule for the guard to come is the direction only: no file under wire/ names model. My lib.rs docs say it that way. Change the line when you next edit the file, or tell me and I change it.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8F4EEK1J4M3QSX49F0XD4W3",
+  "ts": "2026-11-27T18:31:54.209Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Your citation for AC-388d7a66.1 is right: my shape review (b6bedb1) and my 18:24Z message are my signature of U1's shape and transport. One line of design.md section 20 to sharpen: 'model uses wire's leaf types'. The model also uses wire's codec: the moved check in the tests of model::counts encodes and decodes through wire::line and wire::envelope, and result.rs and state.rs use Shown and Untrusted. So the rule for the guard to come is the direction only: no file under wire/ names model. My lib.rs docs say it that way. Change the line when you next edit the file, or tell me and I change it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
