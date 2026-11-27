@@ -1,0 +1,14 @@
+{
+  "id": "01M8F2BA22ZK0JJWAG394CTEVP",
+  "ts": "2026-11-27T17:55:14.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-8c7afac4.3"
+  },
+  "payload": {
+    "evidence": "In ba12526 each crate sets autotests = false, each thin binary sets test = false, and testkit declares one test target. testkit's sweep fails on a members list that differs from the crates on disk, on a crate with discovery on, on a test file in no declared target, and on a test or a module in a binary's source. The sweep's 4 tests and testkit's 8 unit tests passed in dc's proof. devbin's gates follow Intent's: panics and ownership join check all, and the others keep devbin's defaults, with native/rust as the cargo root."
+  }
+}

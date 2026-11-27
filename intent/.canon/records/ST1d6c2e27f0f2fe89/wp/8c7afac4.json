@@ -3,7 +3,7 @@
   "origin": "01M8F0QGK52Z068BFD5RZ15Q13",
   "title": "Rust layout and build rules as Intent's: native/rust, no toolchain pin, and one test target for each crate",
   "scope": "S",
-  "status": "wip",
+  "status": "done",
   "objective": "Make Cybri build Rust as the other projects of the estate do, with Intent as the model. hv ordered it on 2026-11-27 (hv's decision 20).\n\nThe workspace moves from the project root into native/rust: its manifest, its lock file, its rustfmt config, and its crates. devbin's cargo lines name that manifest. The toolchain pin goes, because Intent has none by hv's ruling and the fleet's Rust is the one that Homebrew installs. Each crate follows Intent's build rules, so that the count of executables does not grow with each test file: one declared test target for each crate (IN-RS-TEST-003), and the profile and the test flags of IN-RS-TEST-004.\n\ndc makes it one commit of moves and config on main's tip. cc and ic rebase their branches across the move before they bank.",
   "body": "",
   "preamble": ""

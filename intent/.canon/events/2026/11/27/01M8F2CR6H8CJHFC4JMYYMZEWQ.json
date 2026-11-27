@@ -1,0 +1,14 @@
+{
+  "id": "01M8F2CR6H8CJHFC4JMYYMZEWQ",
+  "ts": "2026-11-27T17:56:01.361Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0.7"
+  },
+  "payload": {
+    "text": "At the spike's end, dc removes what the spike installed on a host under hv's decision 16: the binaries, the unit, and each key line. A read-only probe of the host finds none of them."
+  }
+}

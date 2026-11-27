@@ -1,0 +1,14 @@
+{
+  "id": "01M8F2BA087F4ZGFEMY4203XXB",
+  "ts": "2026-11-27T17:55:14.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-8c7afac4.1"
+  },
+  "payload": {
+    "evidence": "On main as ba12526, the same patch as dc's bank 6d2f5b3. vc read the commit: the manifest, the lock file, rustfmt.toml, deny.toml, and the crates are in native/rust, no Rust build file stays at the root, and each cargo line of devbin names the manifest. The proof is dc's, in the Desk's slot 01M8F20ARQNTA909JFAGCJ2J5G: the seals of check all (10 options) and of test all measured 6d2f5b3b8014, and each errors file is empty. vc ran nothing again."
+  }
+}

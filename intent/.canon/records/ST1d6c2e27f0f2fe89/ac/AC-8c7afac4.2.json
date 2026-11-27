@@ -3,6 +3,7 @@
   "text": "The tree has no toolchain pin, as hv ruled for Intent. The README says which toolchain builds Cybri.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "ba12526 removes rust-toolchain.toml. The README says that each host builds with the stable Rust toolchain on its PATH, and that the tree pins no version."
   }
 }

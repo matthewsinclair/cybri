@@ -1,0 +1,14 @@
+{
+  "id": "01M8F2BA157N5MZH8V0BZMR41B",
+  "ts": "2026-11-27T17:55:14.085Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-8c7afac4.2"
+  },
+  "payload": {
+    "evidence": "ba12526 removes rust-toolchain.toml. The README says that each host builds with the stable Rust toolchain on its PATH, and that the tree pins no version."
+  }
+}

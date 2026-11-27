@@ -2,7 +2,7 @@
 wp_id: WP-8c7a
 title: Rust layout and build rules as Intent's: native/rust, no toolchain pin, and one test target for each crate
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-8c7a: Rust layout and build rules as Intent's: native/rust, no toolchain pin, and one test target for each crate

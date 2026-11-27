@@ -1,17 +1,17 @@
 ---
 wp_id: WP-530a
-title: Step 2 bring-up on kovacs: the toolchain, the binaries, the unit, the key, and their removal
+title: Step 2 bring-up on kovacs: the binaries, the unit, the key, and their removal
 scope: S
 status: WIP
 ---
 
-# WP-530a: Step 2 bring-up on kovacs: the toolchain, the binaries, the unit, the key, and their removal
+# WP-530a: Step 2 bring-up on kovacs: the binaries, the unit, the key, and their removal
 
 ## Objective
 
-Make kovacs ready for step 2 of the spike, as hv ruled on 2026-11-27 (hv's decision 16): by hand, in hv's own account, with no root and no change to Molt. dc installs the pinned toolchain, builds cybrid, cymgr, and cywkr there from a bundle at the revision under test, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. The tree records everything that goes on kovacs, so that its removal at the spike's end is exact.
+Make kovacs ready for step 2 of the spike, as hv ruled on 2026-11-27 (hv's decision 16): by hand, in hv's own account, with no root and no change to Molt. dc builds cybrid and cywkr there from a bundle at the revision under test, with the stable toolchain on kovacs's PATH. dc runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. The tree records everything that goes on kovacs, so that its removal at the spike's end is exact.
 
-The parts wait on different gates. The toolchain and the Desk's booking of a kovacs run can start now. The binaries wait for cybrid (d0b9). The unit waits for cc's choice of how a job outlives a restart of cybrid. The key waits for the first draft of the threat model (1138).
+The parts wait on different gates. How the Desk books a kovacs run comes first. The binaries wait for cybrid (d0b9). The unit follows cc's choice: cybrid starts each job in a transient systemd unit of its own. The key's gate is met, because the first draft of the threat model (1138) is on main.
 
 ## Acceptance
 

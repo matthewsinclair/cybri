@@ -1,6 +1,6 @@
 {
   "id": "AC-0.7",
-  "text": "At the spike's end, dc removes what the spike installed on a host under hv's decision 16: the binaries, the unit, and each key line. A read-only probe of the host finds none of them. The record also names the toolchain, and hv says at the end if it stays.",
+  "text": "At the spike's end, dc removes what the spike installed on a host under hv's decision 16: the binaries, the unit, and each key line. A read-only probe of the host finds none of them.",
   "kind": "non-test",
   "state": {
     "is": "unsatisfied"
