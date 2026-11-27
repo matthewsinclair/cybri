@@ -28,7 +28,7 @@ The five steps:
 4. Plans: a sequence, each-with-a-limit, bounds, and a fold. One plan replaces the scripts of a release's pre-cut and returns one result.
 5. Policy: an identity for each key, verbs by effect class, one secret by name with its removal from logs, and one parked approval.
 
-The design reasoning, the evidence, and the test for each step are in the note from the thinking spike. The builders carry that note into this thread's design.md as their first unit.
+The design reasoning, the evidence, and the test for each step are in this thread's design.md. It came from the note of the thinking spike and from the handover, and cc and ic own it.
 
 ## Work Packages
 
