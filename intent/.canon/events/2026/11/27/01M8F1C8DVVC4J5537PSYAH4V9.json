@@ -1,0 +1,14 @@
+{
+  "id": "01M8F1C8DVVC4J5537PSYAH4V9",
+  "ts": "2026-11-27T17:38:16.635Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST282e1fb1dbafb4de/AC-0.1"
+  },
+  "payload": {
+    "evidence": "hv's decision 14: hv accepted the brand canvas as it stood. ic's END of 2026-11-27 17:11Z says what stands from it: the mark is the tower line's signal, read as a funnel with one drop; lockup A, with B for reference only; dark first, in cyan; Atkinson Hyperlegible Next and Mono. vc named these to hv on 2026-11-27, and hv asked for no change to them. hv did reject one file, the mark on an ink ground, and ic redid it on a transparent ground (fa04fc6)."
+  }
+}

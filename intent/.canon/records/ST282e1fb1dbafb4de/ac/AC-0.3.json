@@ -3,6 +3,7 @@
   "text": "A very basic design system follows from the brand book: its tokens, its components, and a preview page.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "design/system is on main as 5bbbae9: tokens.json, tokens.css, components.css, preview.html, and a README. vc read the README and the tokens against the brand pack. ic's END of 2026-11-27 says that preview.html renders the same after the format, with 0 pixels of difference in both themes."
   }
 }

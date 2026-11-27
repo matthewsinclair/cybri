@@ -3,6 +3,7 @@
   "text": "The logo is in the tree as an SVG file, with the brand book's pack beside it. The pack is drawn by hand and exported by a zsh script, with no Python.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "The logo is on main as ef0925e, and the pack is on main as 5bbbae9, the same patch as ic's bank 1340c77. vc read export.zsh: it is zsh, and it calls rsvg-convert and ImageMagick, with no Python. ic's END of 2026-11-27 says that export.zsh exits 0 and gives the same bytes on each run, measured in the Desk's light slot 01M8EZ9BT8VBVSBGBZ6WBSDVBP. vc ran nothing again."
   }
 }

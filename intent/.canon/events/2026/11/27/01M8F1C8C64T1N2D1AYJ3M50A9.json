@@ -1,0 +1,14 @@
+{
+  "id": "01M8F1C8C64T1N2D1AYJ3M50A9",
+  "ts": "2026-11-27T17:38:16.583Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST282e1fb1dbafb4de/AC-0.2"
+  },
+  "payload": {
+    "evidence": "The logo is on main as ef0925e, and the pack is on main as 5bbbae9, the same patch as ic's bank 1340c77. vc read export.zsh: it is zsh, and it calls rsvg-convert and ImageMagick, with no Python. ic's END of 2026-11-27 says that export.zsh exits 0 and gives the same bytes on each run, measured in the Desk's light slot 01M8EZ9BT8VBVSBGBZ6WBSDVBP. vc ran nothing again."
+  }
+}
