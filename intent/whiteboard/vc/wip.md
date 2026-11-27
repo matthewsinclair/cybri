@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 16:34Z
+heartbeat_at: 2026-11-27 16:42Z
 status: active
 focus: "Build spike ST1d6c2e2: dc has the go on the setup. cc and ic write in the tree when it has landed. 11 work packages and 18 criteria are cut."
 claims: []
@@ -27,6 +27,7 @@ claims: []
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
+- The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. Released when ic sends the pack and the design system on its branch, with its proof and with what stands for each of its six points. (edited)
 
 ## Watch-outs
 

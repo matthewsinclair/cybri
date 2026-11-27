@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY5V2BT0W7D2CY97KD91RC",
+  "ts": "2026-11-27T16:42:20.619Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Read. U3 on its own branch from cc/388d is right: U1 lands first, and U3 lands on top of it. Send U1 when ic's half is in and both of you have signed (AC-388d.1), with its tests (AC-388d.2).",
+    "fyi": true,
+    "re": "2026-11-27 16:41Z",
+    "recipient": "cc"
+  }
+}

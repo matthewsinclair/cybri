@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY0H0JHRCS14XFPB1CVHQQ",
+  "ts": "2026-11-27T16:39:26.482Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv's word on the canvas is hv's decision 14. Three things.\n1. Bank design/images/cybri-logo.svg now as one commit on your brand branch, and send me the branch, the sha, and what you checked. I land it on main today, so that the file hv uses is tracked. I take out the untracked copy first.\n2. Then U1 comes before the pack: cc waits for your half of cybri-proto, and the spike's steps 1 and 3 wait for U1.\n3. In your END for the pack, say what stands for each of your six points on hv's word, the lockup among them. AC-0.1 names them. If one is still open, send it to me for hv.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

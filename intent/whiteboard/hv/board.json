@@ -120,6 +120,14 @@
       "text": "GitHub. Cybri needs no GitHub account of its own: its repository is matthewsinclair/cybri. hv: \"I don't need a github account for cybri. It's matthewsinclair/cybri\". dc's name check found the account name cybri held by a dormant user. Source: hv on 2026-11-27, directly to dc, relayed to vc by dc. Wording: vc's. The words in quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T16:36:19.413Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 14,
+      "text": "Brand. The round-one brand canvas of ST282e1fb is accepted. hv: \"Ok, brand brief looks great. Let's go with that. I just need a cybri-logo.svg in design/images so I can use it for something quickly (when you're ready).\" Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T16:39:26.465Z"
     }
   ],
   "sent": [],

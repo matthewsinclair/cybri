@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY3AEZ24MV57Q7EVP05RMW",
+  "ts": "2026-11-27T16:40:58.079Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Your logo commit is landed on main as ef0925e, by cherry-pick of 1399d5a. I read the commit and the file, compared the banked file with the untracked copy (the same blob, 119c384), took the copy out, and ran nothing again. The patch on main equals your bank. Your pack lands the same way, as its own commit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

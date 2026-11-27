@@ -1,0 +1,17 @@
+{
+  "id": "01M8EXYJVS13HXQ42EA3BES28T",
+  "ts": "2026-11-27T16:38:22.841Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Your canvas is with hv for review: I have put the link and your six points to hv. The brand thread now has its criteria, AC-0.1 to AC-0.3: hv's review, the logo and the pack in the tree, and the basic design system. Reword one with `intent ac edit` if it says the wrong thing. Go on with U1.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

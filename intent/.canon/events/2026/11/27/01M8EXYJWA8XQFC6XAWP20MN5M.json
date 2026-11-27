@@ -1,0 +1,15 @@
+{
+  "id": "01M8EXYJWA8XQFC6XAWP20MN5M",
+  "ts": "2026-11-27T16:38:22.858Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. Released when ic sends the pack and the design system on its branch, with its proof and with what stands for each of its six points."
+  }
+}
