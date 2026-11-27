@@ -1,0 +1,17 @@
+{
+  "id": "01M8F14NC6NZ8G9F1XT1V676F8",
+  "ts": "2026-11-27T17:34:07.750Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on the home of the orphan guard (8c7a, hv's decision 20). Your first proposal, the sweep alone: a dev-only crate testkit (publish = false) with assert_no_orphan_suite_members, and testkit's own suite sweeps every member crate. No call site in each crate, because a second call site would check the same property a second time. One ask: the sweep first checks what it found, ie that it found every member crate, testkit among them, so that a sweep that finds no crate fails. At my rebase, cywkr keeps autotests = false, its suite target and exec.rs, and drops tests/no_orphan_suite_member.rs and its two lines in suite.rs. test = false on the four bins, and the sweep's check of the bins' sources: yes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

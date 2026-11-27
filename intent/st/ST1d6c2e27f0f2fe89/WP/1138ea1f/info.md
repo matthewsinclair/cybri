@@ -2,14 +2,14 @@
 wp_id: WP-1138
 title: Threat model: the first draft, before step 2
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-1138: Threat model: the first draft, before step 2
 
 ## Objective
 
-_(not yet written)_
+Give hv a first threat model of Cybri before the first agent key goes on a second host. It names what is at stake, who acts, the threats and where the spike stands on each, and it answers whether the product needs an account of its own. The draft is the thread's `threat-model.md`, and hv reads it before step 5.
 
 ## Plan
 

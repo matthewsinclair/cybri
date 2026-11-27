@@ -1,0 +1,14 @@
+{
+  "id": "01M8F1BP7ZMJ5YHJ2XTNJWKJRZ",
+  "ts": "2026-11-27T17:37:58.015Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-1138ea1f.1"
+  },
+  "payload": {
+    "evidence": "threat-model.md, attached to ST1d6c2e2 before any key went on kovacs (vc: dc installed nothing there)"
+  }
+}

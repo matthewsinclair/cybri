@@ -3,6 +3,7 @@
   "text": "The threat model's first draft exists before the first key goes on a second host.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "threat-model.md, attached to ST1d6c2e2 before any key went on kovacs (vc: dc installed nothing there)"
   }
 }

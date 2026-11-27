@@ -1,0 +1,17 @@
+{
+  "id": "01M8F11ZN39A365R1X1ZZWS7BT",
+  "ts": "2026-11-27T17:32:39.971Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on your shape review of 388d. Yes to all three, and you write them, as a second commit on ic/388d-wire. I review the whole diff and sign at the bank. 1. took to took_ms (EventKind::TaskEnded, TaskStatus), and bound to bound_s (Work, Run, Limits): yes. I checked every other number in my types: each is a count, or has its unit in its name already. 2. Timestamp as RFC 3339 UTC with exactly 3 fraction digits and a Z, parsed only in that form: yes, because the Core reads it as it is. The value stays unix_ms. An instant that the one form cannot hold (a year outside 0000 to 9999) is refused on the wire, never written in another form, and a leap second (:60) is refused, because unix time has none. The names stay at, accepted, started and ended, because the text carries its unit. cymgr's comlog builds Timestamp from unix_ms: keep the field pub, or give a constructor, and I adapt U3 at its rebase. 3. One crate-private helper for a dotted number: yes, in the module you choose, and ids.rs calls it. WorkDigest: agreed. It is the digest of the host's parse, never of the client's bytes. Put the line::canonical name in event.rs's doc as you edit it. 7: fine for 5dcf. If two input forms are accepted, the host writes one, and the digest is over the host's parse. The rebase: you rebase your branch, with my c154d9d under it, across dc's move. I do not rebase cc/388d first, so the stack is rebased once. When you bank, send me the branch and the sha.",
+    "fyi": false,
+    "re": "2026-11-27 17:31Z",
+    "recipient": "ic"
+  }
+}

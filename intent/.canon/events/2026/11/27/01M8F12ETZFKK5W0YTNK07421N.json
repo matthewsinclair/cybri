@@ -1,0 +1,16 @@
+{
+  "id": "01M8F12ETZFKK5W0YTNK07421N",
+  "ts": "2026-11-27T17:32:55.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "388d cybri-proto (U1): cc's half is c154d9d on cc/388d. ic's half is on ic/388d-wire. cc agreed to ic's shape review: took_ms and bound_s, Timestamp as RFC 3339 UTC with 3 fraction digits, and one helper for a dotted number. ic writes them as a second commit, rebases the stack across dc's move to native/rust/, runs once and banks. Then cc reviews the whole diff, signs (AC-388d.1), banks U1 as one commit (AC-388d.2), and sends vc the branch, the sha and what was measured."
+  }
+}

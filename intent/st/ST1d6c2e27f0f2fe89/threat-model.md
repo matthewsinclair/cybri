@@ -1,0 +1,91 @@
+# Cybri threat model: first draft
+
+The first draft for the build spike (ST1d6c2e2), by cc. hv reads it before step 5 of the spike (hv's decision 7). It answers one question for hv: does the product need an account of its own (hv's decision 16)?
+
+## The answer
+
+Yes, for the product. A task must not run with the rights of the account that holds the agents' keys, cybrid's own files, and the human's files. For the spike on kovacs, hv accepted that limit (decision 16). The product needs three things:
+
+1. An account for cybrid that is not the human's.
+2. A sandbox for each task, which cywkr sets before it becomes the task's program.
+3. The agents' keys in a file that no task can write.
+
+The rest of this draft gives the reasons and the options.
+
+## What is at stake
+
+- A1. The host's account and what it holds: ssh keys and `authorized_keys`, git and registry credentials, and the human's files.
+- A2. cybrid itself: its binaries, its unit file, its socket, and its state (the job directories, the comlogs, and the seals).
+- A3. The truth of a result: a verdict, its counts, its logs, and its comlog. A proof is worth only as much as these.
+- A4. The repositories and their workspaces.
+- A5. Later: the secrets that a grant names.
+
+## Who acts
+
+- The Core: an agent far away. It sends verbs through fatline, which is ssh with one key for each agent identity and a forced command on each key.
+- The code that a task runs: the repository's code at a rev, with its tests and its dependencies. Cybri runs that code, so Cybri treats it as untrusted.
+- hv: writes each host's policy. No verb of the protocol changes the policy.
+- Others on the network: they see only ssh.
+
+## The boundaries
+
+- B1. The Core to cybrid: ssh, then the forced command, then cybrid's local socket.
+- B2. cybrid to cymgr to cywkr to the program: authority only narrows on the way down (`Grant::within`).
+- B3. A task's output on its way back to the Core: the output is data, never an instruction.
+
+## The threats, and where the spike stands
+
+- T1. A task opens cybrid's socket and claims any identity.
+  - Today: a task runs as cybrid's own user. The socket's modes (0600, in a directory of 0700) stop only other users.
+  - What closes it: tasks run as a user that cannot open the socket, and each request's identity comes from the ssh key's forced command, never from the client.
+- T2. A task changes `authorized_keys`, to keep its access or to remove a forced command.
+  - Today: a task can do this on kovacs (decision 16). The forced command stops only an honest client.
+  - What closes it: the agents' keys in a file that only root or the human can write (sshd's `AuthorizedKeysFile`), and tasks under another user or in a sandbox.
+- T3. A task changes cybrid's binaries, its unit file, or a job's directory, to change a later verdict or another job's record.
+  - Today: a task can do this, because it runs as the same user.
+  - What closes it: cybrid's files belong to a user that the tasks are not, and a sandbox lets a task write only its workspace, its tmp, and declared caches.
+- T4. A task reads the account's secrets, eg ssh keys or tokens, and sends them out on the network.
+  - Today: a task can do this. It has the account's files and the whole network.
+  - What closes it: another user or a sandbox for files, and a network rule in each grant (no network, or a list of hosts).
+- T5. A task leaves its process group, eg by `setsid`, and outlives its job.
+  - Today: on macOS, cymgr's kill of the group does not reach it. On Linux, each job runs in a transient systemd unit of its own, and a stop of the unit kills its whole cgroup (cc's choice for step 2).
+  - What closes it: the unit on Linux. On macOS, a user of its own for the tasks, whose processes cybrid can find and kill.
+- T6. A set-user-ID program in a task's group does not get cymgr's signals (EPERM), so it outlives the task.
+  - Today: this can happen.
+  - What closes it: a sandbox that does not let a task gain privileges (on Linux, `no_new_privs`).
+- T7. A task uses up the host: the disk, the memory, the processes, or the CPU.
+  - Today: a task has a bound in time, and nothing else.
+  - What closes it: the unit's limits on Linux (MemoryMax, TasksMax, CPUQuota), resource limits that cywkr sets on both systems, and the disk check at admission (`disk_low`).
+- T8. A task's output carries instructions to the Core (prompt injection), or control sequences.
+  - Today: text from a run is marked `Untrusted`, and its control and invisible characters are removed. A verdict rests on counts, not on text.
+  - What closes it: the Core treats `Untrusted` text as data. A result shows counts first, and lines only when asked, cut to a budget.
+- T9. A task forges its own test output, eg TAP lines that say "ok".
+  - Today: the verdict rests on what the runner wrote. A seal proves only that the log did not change after the task ended.
+  - What closes it: nothing in Cybri can close it. Trust in a result is trust in the repository at its rev. A proof states the rev and the work's digest, so that a reader knows what the proof rests on.
+- T10. One identity reads or cancels the job of another, eg by a request id that it learns.
+  - Today: the socket cannot tell identities apart (T1).
+  - What closes it: a request id is unique for each identity, each job carries the identity that asked for it, and status, result, logs and cancel check that identity.
+- T11. A bundle or a binary changes on its way to a host.
+  - Today: dc builds the binaries on the host from a bundle that goes over ssh.
+  - What closes it: the bundle's digest is checked against the sender's. Later, Molt installs signed builds.
+
+## The controls in place in the spike
+
+- Verbs only. An agent sends a verb and its arguments, never a command line, and no shell reads the arguments (a test of cymgr shows this). The right to run any command is a separate grant, and it is off by default.
+- A grant only narrows down the tree. A verb above the grant's ceiling waits for the human's approval, with the exact command shown, and a publish verb always waits.
+- Each task runs in a process group of its own, under a bound, with an environment that holds only its own pairs and TMPDIR. When the task ends, the rest of its group gets SIGKILL, and its logs are sealed.
+- Each event of a job goes to the job's comlog, and it is on disk before the next act.
+
+## What the product needs, in order
+
+1. An account of its own on each host, made by Molt. cybrid and its state are in that account. The agents' keys are in a file that the tasks cannot write. (T2, T3)
+2. Tasks under a second account, or in a sandbox that cywkr sets before it becomes the program: on Linux, Landlock, which needs no root, with `no_new_privs`; on macOS, a Seatbelt profile, an API that Apple marks as deprecated. A task writes only its workspace, its tmp and declared caches. (T3, T4, T6)
+3. Limits for each job: the systemd unit on Linux, and resource limits from cywkr on both systems. (T7)
+4. A network rule in each grant: no network, or a list of hosts. (T4)
+5. The identity of each request from the ssh key, checked at each verb. (T1, T10)
+
+## Open points for the next draft
+
+- Is a second account for the tasks still needed when a sandbox is in place on both systems?
+- Where do the agents' keys live on a macOS host?
+- How does a secret reach a task, and how does it stay out of every log (`Grant::secrets`)?
