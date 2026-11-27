@@ -3,7 +3,7 @@
   "origin": "01M8EZ3X7H162KSQDW1SBWZ21Z",
   "title": "README: what Cybri is, the spike warning, and how to build",
   "scope": "XS",
-  "status": "not-started",
+  "status": "done",
   "objective": "Give the public repository a short README. A reader learns what Cybri is, that it is a build spike, and that cybrid must not run on a host that matters. The README names the licence and the commands that build and test the tree.",
   "body": "",
   "preamble": ""

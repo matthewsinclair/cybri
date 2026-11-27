@@ -1,0 +1,14 @@
+{
+  "id": "01M8EZX0VTNN87D6GPEXKRZZ1P",
+  "ts": "2026-11-27T17:12:28.795Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-e5413c42.1"
+  },
+  "payload": {
+    "evidence": "README.md on main at 3a1688d, the same patch as the bank 57d9092 on dc/e541-readme. vc read it against the criterion on 2026-11-27: what Cybri is (line 3), the build spike and the warning (line 7), the bin/devbin commands (lines 11 to 22), and MIT with a link to LICENSE (line 26). vc's scan of the commit found no absolute path, URL, or address. The file is 2,009 bytes of ASCII, as dc's END says."
+  }
+}

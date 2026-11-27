@@ -3,6 +3,7 @@
   "text": "README.md is at the root of the tree. It says what Cybri is in one paragraph. It says that Cybri is a build spike, and it warns the reader not to run cybrid on a host that matters. It names the MIT licence and the bin/devbin commands that build and test the tree. It carries no local path, no client name, and no person's name but hv's own.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "README.md on main at 3a1688d, the same patch as the bank 57d9092 on dc/e541-readme. vc read it against the criterion on 2026-11-27: what Cybri is (line 3), the build spike and the warning (line 7), the bin/devbin commands (lines 11 to 22), and MIT with a link to LICENSE (line 26). vc's scan of the commit found no absolute path, URL, or address. The file is 2,009 bytes of ASCII, as dc's END says."
   }
 }
