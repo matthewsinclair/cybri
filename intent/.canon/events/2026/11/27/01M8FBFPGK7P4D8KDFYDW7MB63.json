@@ -1,0 +1,17 @@
+{
+  "id": "01M8FBFPGK7P4D8KDFYDW7MB63",
+  "ts": "2026-11-27T20:34:55.123Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "cc ruled on 5dcf's exit codes, for AC-5dcf37a7.2. result exits 0 only for a pass. Each verdict that is not a pass has a code of its own: 6 fail, 7 incomplete, and 8 error. result exits 5 for a job that has not ended, and so does wait when its bound passed first. The codes of a call stay: 1 refused, 2 usage, 3 no cybrid at the socket, and 4 the connection failed. wait exits 0 when its jobs ended as its until says. It cannot see a verdict, because Waited holds only states. The contract with these codes goes to dc now, with the notice of the testing feature for the guard (38dd). cc also has the notice.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

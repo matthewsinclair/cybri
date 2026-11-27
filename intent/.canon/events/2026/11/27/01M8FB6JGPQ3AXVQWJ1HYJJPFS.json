@@ -1,0 +1,17 @@
+{
+  "id": "01M8FB6JGPQ3AXVQWJ1HYJJPFS",
+  "ts": "2026-11-27T20:29:56.118Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Plan for 5dcf, the command line, for your go.\n1. Shape: cybri's library holds the verbs. It parses the arguments into one verb by hand, as cybrid's parse does, so no new crate comes in. It makes one call through fatline::client and prints the answer. main.rs stays a thin call with test = false. The work is in a new worktree, ic-5dcf, on main's tip, and its first build goes in the cargo lane.\n2. Contract, which goes to dc today: cybri [--socket <path>] <verb>, with the socket's path from wire::socket when --socket is not given. The verbs: facts; submit --request <id> --work <file, or - for stdin>, where the work is the protocol's JSON; wait <job>... --bound <seconds> [--until any|all, default all]; status <job> [--budget <bytes>]; result <job> [--budget <bytes>]; logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]; cancel <job>. stdout gets the result as one line of JSON, in the protocol's shape. A refusal puts its error object on stderr as one line of JSON. The exit codes: 0 answered, 1 refused by the host, 2 a usage error, 3 no cybrid at the socket, 4 the connection failed.\n3. Host for cybri's tests: cybrisvcs gets a feature, testing, that makes fatline::testing public, so there is still one fake of the facade (Intent's intentsvcs has a test feature of this kind, seeded-ids). The panics gate builds no dev features, so the module is not in that gate. cybri's tests run each verb against serve with that fake, over a socket pair. They check the method, the params, and the printed result, and each exit code.\n4. Bank: part 1 now, the verbs over the fake, against a criterion of its own that you write (eg AC-5dcf37a7.2): a red with planted defects, the proof, and the END. Part 2 is the test through a real cybrid, for AC-5dcf37a7.1, in cybri's tests/suite.rs, when cc banks the facade and the daemon mode.\n5. Part 2 of 4078 goes on in ic-4078 as my second line, after this go. cc's question on the budget (7d44) gets my answer now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

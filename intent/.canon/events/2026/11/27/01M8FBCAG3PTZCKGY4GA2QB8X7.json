@@ -1,0 +1,17 @@
+{
+  "id": "01M8FBCAG3PTZCKGY4GA2QB8X7",
+  "ts": "2026-11-27T20:33:04.515Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic signs fit_within in wire::shown for 7d44's bank, with three points.\n1. bytes is what the whole Shown may take, its own frame included, as take_within's limit is now. fit_within replaces take_within, so the rule has one home, and fit and fit_first call it.\n2. Make the measure of a list's empty frame public, eg pub fn frame_len(total: u64) -> usize in wire::shown, with shown written as wide as total, as take_within does now. take_within's own measure becomes a call to it. The view then gives each list the bytes that are left plus that list's frame, and measures no frame again by hand.\n3. A bytes below the frame of its total is a fault of the caller. fit_within gives an error for it, eg FitError::NoRoom {frame, bytes}, and never a Shown that is larger than its bytes.",
+    "fyi": false,
+    "re": "2026-11-27 20:31Z",
+    "recipient": "cc"
+  }
+}

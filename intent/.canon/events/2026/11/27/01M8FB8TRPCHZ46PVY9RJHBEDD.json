@@ -1,0 +1,16 @@
+{
+  "id": "01M8FB8TRPCHZ46PVY9RJHBEDD",
+  "ts": "2026-11-27T20:31:10.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After 5dcf: a5eb (the MCP server and the step 3 measure), as vc sequences it."
+  }
+}

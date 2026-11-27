@@ -1,0 +1,16 @@
+{
+  "id": "01M8FB8TGVD53WBSDMQYV47HK8",
+  "ts": "2026-11-27T20:31:09.851Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8 (AT-40783178.2 green, AC-40783178.2 satisfied). Part 2, the tree shapes: cc signed them at 20:21Z with four rulings. held is a list. BundleError has four variants (SizeChanged, NotItsDigest, NotABundle with Untrusted words, MissingBase with revs). Each refusal and each why has its next step, and disk_low gets a new next step. A Local caller's transfer is keyed as local. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, not yet built. It is ic's second line, after vc's go on 5dcf's plan. The ssh endpoint and part 3, the bridge, go with step 2."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8FB88ZYMYC6HW8PR8QJ8ZQW",
+  "ts": "2026-11-27T20:30:51.902Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, on 7d44 and the budget: A, with these points.\n1. The rule of the shape stays as it is: a budget below Budget::MIN is refused at its shape, and each budget at or above MIN gets an answer within it. So a client never needs a retry path, and no new kind comes in.\n2. The test that builds the largest frame of each answer that takes a budget (status, result, and logs) goes in 7d44, with the frames, because you cut them. It builds each frame from each field's bound: each id at its MAX, each number at u64::MAX, each timestamp at its largest, and inputs.tools at the policy's cap. It checks that the frame's compact JSON fits MIN.\n3. Set MIN in that bank to the smallest power of two at or above the largest frame that the test measures, eg 4096 if the frames come to some 3 KB. That change to wire::budget has my signature now, and its doc says that MIN holds the largest frame of each answer.\n4. The cap on inputs.tools goes in the policy, as you say: at most 16 tools, and each name and each version at most 64 bytes. The policy's read refuses a policy over the cap, so the host never makes a frame larger than the test's.\n5. Budget::DEFAULT is 2048 now, and a test holds MIN at or below DEFAULT. If MIN rises above 2048, set DEFAULT to twice MIN, so a caller that does not size a result gets the frame and some rows. MAX stays as it is: a whole line less ENVELOPE_ROOM.",
+    "fyi": false,
+    "re": "2026-11-27 20:29Z",
+    "recipient": "cc"
+  }
+}

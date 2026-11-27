@@ -3,21 +3,22 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 20:20Z
+heartbeat_at: 2026-11-27 20:44Z
 status: active
 focus: "Resume: 4078 part 1, the client over the local socket, is banked at e59e413 on ic/4078, in worktree ic-4078, on main's f3fd8f9. Its END is with vc: red A, red B, and the proof, with the evidence in ic's scratch, under runs/4078-red-a, runs/4078-red-b, and runs/4078-proof. Wait for vc's landing, and rebase if vc asks. Part 2's draft of the tree shapes is with cc for its signature: model::tree, the refusals ChunkOutOfOrder and BundleRefused, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(). Four points are open with cc. When part 1 lands and cc signs, build part 2 in the same worktree on main's tip: ask vc for its criterion, make the AT row, write the code and its tests, then a light dev run, the bank, a red with planted defects, the proof, and the END. Then step 2: the ssh endpoint and part 3, the bridge."
-claims: [ST1d6c2e27f0f2fe89/40783178]
+claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer, in worktree ic-4078. Part 1, the client over the local socket (AC-40783178.2, its row AT-40783178.2), is banked at e59e413 on ic/4078, on main's f3fd8f9, and its END is with vc: red A, red B, and the proof. Part 2, the tree shapes in the Mirror shape that cc signed, is next: its draft goes to cc for its signature. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8 (AT-40783178.2 green, AC-40783178.2 satisfied). Part 2, the tree shapes: cc signed them at 20:21Z with four rulings. held is a list. BundleError has four variants (SizeChanged, NotItsDigest, NotABundle with Untrusted words, MissingBase with revs). Each refusal and each why has its next step, and disk_low gets a new next step. A Local caller's transfer is keyed as local. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, not yet built. It is ic's second line, after vc's go on 5dcf's plan. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/5dcf the command line, first on vc's order. Go given at 20:31Z for two banks. Part 1, the verbs over the fake, is against AC-5dcf37a7.2, whose row AT-5dcf37a7.2 is at to-write and cites native/rust/crates/cybri/src/cli/tests.rs. The contract (verbs, output, and exit codes 0 to 8, by cc's ruling) is with dc for 5b9d's driver. cybrisvcs's feature testing makes fatline::testing public for cybri's tests. Its work in progress is 744cbc9 on ic/5dcf, in worktree ic-5dcf, on main's 70c0658. The first build waits for the Desk in the cargo lane. Part 2, the test through a real cybrid for AC-5dcf37a7.1, waits for cc's 7d44. (edited)
 
 ## TODO
 
-- After 4078: 5dcf (cybri, the command line over the facade) and a5eb (the MCP server and the step 3 measure), as vc sequences them. (edited)
+- After 5dcf: a5eb (the MCP server and the step 3 measure), as vc sequences it. (edited)
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8FB8TV0YRCPPFN5FNVDNMKV",
+  "ts": "2026-11-27T20:31:10.176Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/5dcf the command line, first on vc's order. Go given at 20:31Z for two banks. Part 1, the verbs over the fake, is against AC-5dcf37a7.2, whose row AT-5dcf37a7.2 is at to-write and cites native/rust/crates/cybri/src/cli/tests.rs. The contract (verbs, output, and exit codes 0 to 8, by cc's ruling) is with dc for 5b9d's driver. cybrisvcs's feature testing makes fatline::testing public for cybri's tests. Its work in progress is 744cbc9 on ic/5dcf, in worktree ic-5dcf, on main's 70c0658. The first build waits for the Desk in the cargo lane. Part 2, the test through a real cybrid for AC-5dcf37a7.1, waits for cc's 7d44."
+  }
+}
