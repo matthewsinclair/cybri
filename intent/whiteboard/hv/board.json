@@ -241,6 +241,14 @@
       "state": "live",
       "recorded_at": "2026-11-27T19:32:10.175Z",
       "edited_at": "2026-11-27T19:32:17.136Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 29,
+      "text": "The agent key on kovacs. hv confirmed the form of the key line and its limits for step 2 of the build spike, with one addition: each line also carries a from option with the one address that every ssh login to kovacs comes from today, which is rhadamanth's address on the virtual network. So a line has restrict, that from option, and the forced command cybrid bridge, then the public key and the identity. dc appends each line to authorized_keys in hv's own account and does not replace the line that is there. Molt needs no record, because Molt does not manage that file. dc sends kovacs-sysadm each exact line before it writes it. The limits are those of hv's decision 16. The address itself stays out of this public tree: dc's install script takes it as an argument. Source: hv on 2026-11-27, in kovacs-sysadm's window, relayed to vc by kovacs-sysadm's message. vc had sent kovacs-sysadm the request after hv said that it had nothing for hv. Wording: vc's, from kovacs-sysadm's relay. hv's own words there did not reach vc.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:48:46.926Z"
     }
   ],
   "sent": [],

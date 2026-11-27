@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8V775WNX3NPY9EY9PK8M3",
+  "ts": "2026-11-27T19:48:46.949Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The agent key on kovacs: hv confirmed the form of the line and the limits in kovacs-sysadm's window on 2026-11-27, with one addition (hv's decision 29). Each line has restrict, a from option with the one address that ssh logins to kovacs come from, and the forced command cybrid bridge, then the public key and the identity. Append it to authorized_keys, and do not replace the line that is there. Molt needs no record. Send kovacs-sysadm each exact line before you write it. The address itself went to you live, and it stays out of the public tree: your install script takes it as an argument. The key still comes after d0b9.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

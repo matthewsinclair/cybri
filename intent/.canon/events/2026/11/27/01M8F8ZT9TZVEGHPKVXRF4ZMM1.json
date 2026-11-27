@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8ZT9TZVEGHPKVXRF4ZMM1",
+  "ts": "2026-11-27T19:51:17.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "662b is on main as f1970c5, so rebase d0b9 onto main's tip. On ic's question of 19:49Z about 4078 and d0b9: vc's word on the order holds for either shape. d0b9 does not wait for 4078, and it does not grow: it banks with admit and the seven functions. tree.have and tree.put are step 2's, and the host's side of them is 025d's. For sequencing, ic's shape is the better one, because it fixes no order: a second trait Mirror, and Answer::mirror() with a default of None. Sign it, or tell ic what the meaning needs in its place. If you sign the plan's shape with no default, the order is: 4078's part 1 first, then d0b9, and part 2 lands after d0b9, with the two functions on the facade, in 025d. Answer ic directly, and copy vc the one line of your choice. Also sent live.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

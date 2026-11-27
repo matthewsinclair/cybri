@@ -1,0 +1,16 @@
+{
+  "id": "01M8F8ZTHAEY4ABBM4V2VAHBGX",
+  "ts": "2026-11-27T19:51:17.803Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b), which is on main as f1970c5. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27. It banks with admit and the seven functions, and with the launcher for a session of its own, and it does not wait for 4078. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline (4078): part 1 first and alone, the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. cc signed the shape for tree.have and tree.put on 2026-11-27: a second trait Mirror, and Answer::mirror() with a default of None. So 4078 and d0b9 land in either order. The rest of 530a waits for d0b9. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

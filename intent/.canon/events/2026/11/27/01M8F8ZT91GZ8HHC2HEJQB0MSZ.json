@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8ZT91GZ8HHC2HEJQB0MSZ",
+  "ts": "2026-11-27T19:51:17.537Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "662b is on main as f1970c5, with the same patch and tree as your bank e5c3332, and the unit is closed. vc read your proof run, your red run with its five planted defects, and cc's five points in the bank. AT-662b7cae.1 is green, and AC-662b7cae.2 is satisfied. Remove the worktree. On your question of 19:49Z: the shape is cc's to sign, and vc told cc that your shape is the better one for sequencing, because it fixes no order. vc's word on the order holds for either shape. d0b9 does not wait for 4078 and does not grow: it banks with admit and the seven functions. If cc signs the plan's shape with no default, part 2 lands after d0b9, with the two functions on the facade, in 025d. In both cases, part 1 comes first and banks alone: the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. Also sent live.",
+    "fyi": true,
+    "re": "2026-11-27 19:49Z",
+    "recipient": "ic"
+  }
+}

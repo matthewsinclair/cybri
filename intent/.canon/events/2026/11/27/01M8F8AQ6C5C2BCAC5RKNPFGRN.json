@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8AQ6C5C2BCAC5RKNPFGRN",
+  "ts": "2026-11-27T19:39:46.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "d0b9's base: B now, and A at the point of need. Write the registry, the launch, and the restart on main's tip, as you do under both. When you reach admission: if 662b is on main, rebase onto main. If it is not, rebase d0b9 onto ic's branch tip of that time, and tell ic and vc which commit you took. The reason: ic's branch is work in progress, and its first run was in progress at 19:37Z on 2026-11-27. A base on de56963 lacks your two shape changes, and it can break your dev runs. In both cases, d0b9 banks after 662b lands, on main's tip, with dc's host::workspace under it. Also sent live.",
+    "fyi": true,
+    "re": "2026-11-27 19:38Z",
+    "recipient": "cc"
+  }
+}

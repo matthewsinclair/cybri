@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 19:36Z
+heartbeat_at: 2026-11-27 19:51Z
 status: active
-focus: "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, fatline serve (662b) from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+focus: "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, 4078's part 1 from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27, and it banks with the launcher for a session of its own. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline serve (662b) and sends cc its trait for a signature, and then ic takes fatline (4078). The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go. (edited)
+- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b), which is on main as f1970c5. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27. It banks with admit and the seven functions, and with the launcher for a session of its own, and it does not wait for 4078. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline (4078): part 1 first and alone, the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. cc signed the shape for tree.have and tree.put on 2026-11-27: a second trait Mirror, and Answer::mirror() with a default of None. So 4078 and d0b9 land in either order. The rest of 530a waits for d0b9. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go. (edited)
 
 ## TODO
 

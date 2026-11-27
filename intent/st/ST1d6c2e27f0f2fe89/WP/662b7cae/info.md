@@ -2,7 +2,7 @@
 wp_id: WP-662b
 title: Fatline serve: the server's side of the local socket, over one trait that the facade implements
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-662b: Fatline serve: the server's side of the local socket, over one trait that the facade implements

@@ -1,0 +1,17 @@
+{
+  "id": "01M8F8ZTAH1PZ660091TR2KVPE",
+  "ts": "2026-11-27T19:51:17.586Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "main's tip is f1970c5: fatline serve (662b) is on main. The proof run of host::workspace is on that tip or a later one.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

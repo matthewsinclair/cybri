@@ -1,0 +1,14 @@
+{
+  "id": "01M8F8XY33MH7MZH40FVN476YY",
+  "ts": "2026-11-27T19:50:15.907Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-662b7cae.2"
+  },
+  "payload": {
+    "evidence": "cc's message of 2026-11-27 19:38Z in ic's inbox signs the trait Answer, model::calls, and model::refusal, with five points. vc read the five points in the bank e5c3332. ic's END of 19:47Z signs serve's shape and transport at e5c3332."
+  }
+}

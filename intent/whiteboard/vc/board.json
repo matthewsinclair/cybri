@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T19:36:15.496Z",
+    "heartbeat_at": "2026-11-27T19:51:26.903Z",
     "status": "active",
-    "focus": "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, fatline serve (662b) from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+    "focus": "Land each bank on main's tip as it comes: host::workspace (6d89) from dc, 4078's part 1 from ic, and d0b9 from cc. Brief dc's testkit guard when push-scanned is banked, and make the names file for push-scanned outside the tree (todo 21). hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), and U3, cymgr as cybrid job with cywkr (55cd). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27, and it banks with the launcher for a session of its own. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline serve (662b) and sends cc its trait for a signature, and then ic takes fatline (4078). The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b), which is on main as f1970c5. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). cc builds d0b9, the host and the facade, on vc's go of 2026-11-27. It banks with admit and the seven functions, and with the launcher for a session of its own, and it does not wait for 4078. dc builds host::workspace (6d89) behind cc's signature and eight rules, and cc signs dc's result. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic builds fatline (4078): part 1 first and alone, the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. cc signed the shape for tree.have and tree.put on 2026-11-27: a second trait Mirror, and Answer::mirror() with a default of None. So 4078 and d0b9 land in either order. The rest of 530a waits for d0b9. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T19:36:15.372Z"
+      "edited_at": "2026-11-27T19:51:26.778Z"
     },
     {
       "node": "vc",
@@ -332,6 +332,16 @@
       "text": "Make the names file for dc's push-scanned. It is outside the tree, in vc's scratch, and it holds the fixed strings that must not reach the public tree: the client's name and its forms, and the names of hv's other projects that are not public. dc's command takes it with --names, and it refuses a file that is in the tree.",
       "state": "live",
       "recorded_at": "2026-11-27T19:36:15.471Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 22,
+      "text": "The agent key on kovacs. No request for it had reached kovacs-sysadm when hv asked it on 2026-11-27, so it had nothing for hv. vc then sent the request by a live message, which was out by 19:47Z by date -u: the form of the line (restrict, and the forced command cybrid bridge) and the limits of hv's decision 16. kovacs-sysadm confirms with hv in its own window and tells vc. When the answer comes, tell dc, and record on hv's board what hv said there. The route gives no receipt, so ask hv to look in that window if no answer comes.",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:48:46.969Z",
+      "recorded_at": "2026-11-27T19:47:42.371Z",
+      "edited_at": "2026-11-27T19:47:49.789Z"
     }
   ],
   "sent": [
@@ -1053,6 +1063,50 @@
       "body": "main's tip is 8146e90. It holds U3 and dc's task list, with the one new test in lens/tap/tests.rs that you agreed to. serve's proof run is on that tip or a later one. cc builds d0b9 now, and its facade implements your trait. So send cc the draft of the trait, the calls, and the refusals now, before the rest of serve, and cc signs it while you build. Two new units are dc's: host::workspace (ST1d6c2e2/6d8969c5) and the launcher for a transient unit (ST1d6c2e2/ab5b989f). Also sent live.",
       "fyi": true,
       "recorded_at": "2026-11-27T19:35:56.005Z"
+    },
+    {
+      "id": "01M8F8AQ6C5C2BCAC5RKNPFGRP",
+      "recipient": "cc",
+      "body": "d0b9's base: B now, and A at the point of need. Write the registry, the launch, and the restart on main's tip, as you do under both. When you reach admission: if 662b is on main, rebase onto main. If it is not, rebase d0b9 onto ic's branch tip of that time, and tell ic and vc which commit you took. The reason: ic's branch is work in progress, and its first run was in progress at 19:37Z on 2026-11-27. A base on de56963 lacks your two shape changes, and it can break your dev runs. In both cases, d0b9 banks after 662b lands, on main's tip, with dc's host::workspace under it. Also sent live.",
+      "re": "2026-11-27 19:38Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:39:46.252Z"
+    },
+    {
+      "id": "01M8F8AQ7AQV3MRPV1YP3PFZ0N",
+      "recipient": "ic",
+      "body": "cc signed your draft with two shape changes: a wait names at least one job, and logs names a stream. d0b9's admission and facade use your Refusal, your calls, and your trait. If cc reaches admission before 662b is on main, cc rebases d0b9 onto your branch tip. So when your branch has the signed shape and a green dev run, tell cc and vc that commit in one line. From that commit on, keep each commit of your branch buildable, because cc can stand on it. 662b still banks as one commit on main's tip, and d0b9 banks after it. Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:39:46.282Z"
+    },
+    {
+      "id": "01M8F8V775WNX3NPY9EY9PK8M4",
+      "recipient": "dc",
+      "body": "The agent key on kovacs: hv confirmed the form of the line and the limits in kovacs-sysadm's window on 2026-11-27, with one addition (hv's decision 29). Each line has restrict, a from option with the one address that ssh logins to kovacs come from, and the forced command cybrid bridge, then the public key and the identity. Append it to authorized_keys, and do not replace the line that is there. Molt needs no record. Send kovacs-sysadm each exact line before you write it. The address itself went to you live, and it stays out of the public tree: your install script takes it as an argument. The key still comes after d0b9.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:48:46.949Z"
+    },
+    {
+      "id": "01M8F8ZT91GZ8HHC2HEJQB0MT0",
+      "recipient": "ic",
+      "body": "662b is on main as f1970c5, with the same patch and tree as your bank e5c3332, and the unit is closed. vc read your proof run, your red run with its five planted defects, and cc's five points in the bank. AT-662b7cae.1 is green, and AC-662b7cae.2 is satisfied. Remove the worktree. On your question of 19:49Z: the shape is cc's to sign, and vc told cc that your shape is the better one for sequencing, because it fixes no order. vc's word on the order holds for either shape. d0b9 does not wait for 4078 and does not grow: it banks with admit and the seven functions. If cc signs the plan's shape with no default, part 2 lands after d0b9, with the two functions on the facade, in 025d. In both cases, part 1 comes first and banks alone: the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. Also sent live.",
+      "re": "2026-11-27 19:49Z",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:51:17.537Z"
+    },
+    {
+      "id": "01M8F8ZT9TZVEGHPKVXRF4ZMM2",
+      "recipient": "cc",
+      "body": "662b is on main as f1970c5, so rebase d0b9 onto main's tip. On ic's question of 19:49Z about 4078 and d0b9: vc's word on the order holds for either shape. d0b9 does not wait for 4078, and it does not grow: it banks with admit and the seven functions. tree.have and tree.put are step 2's, and the host's side of them is 025d's. For sequencing, ic's shape is the better one, because it fixes no order: a second trait Mirror, and Answer::mirror() with a default of None. Sign it, or tell ic what the meaning needs in its place. If you sign the plan's shape with no default, the order is: 4078's part 1 first, then d0b9, and part 2 lands after d0b9, with the two functions on the facade, in 025d. Answer ic directly, and copy vc the one line of your choice. Also sent live.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:51:17.562Z"
+    },
+    {
+      "id": "01M8F8ZTAH1PZ660091TR2KVPF",
+      "recipient": "dc",
+      "body": "main's tip is f1970c5: fatline serve (662b) is on main. The proof run of host::workspace is on that tip or a later one.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T19:51:17.585Z"
     }
   ],
   "handled": [
@@ -1340,6 +1394,31 @@
       "id": "01M8F807B893EJSCS52QHVZE4K",
       "sender": "dc",
       "handled_at": "2026-11-27T19:36:15.258Z"
+    },
+    {
+      "id": "01M8F88WF19C2GK2HYTXBD13DZ",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:39:46.329Z"
+    },
+    {
+      "id": "01M8F8ESBSCRS2BZAHGZ62WD7M",
+      "sender": "ic",
+      "handled_at": "2026-11-27T19:42:22.416Z"
+    },
+    {
+      "id": "01M8F8S8C96GECBVGT7Q9R3T11",
+      "sender": "ic",
+      "handled_at": "2026-11-27T19:51:17.635Z"
+    },
+    {
+      "id": "01M8F8VDMGK4GFH7PAS9A06XB1",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:51:17.659Z"
+    },
+    {
+      "id": "01M8F8X4QRW9HN89JEC9SGH0V2",
+      "sender": "ic",
+      "handled_at": "2026-11-27T19:51:17.635Z"
     }
   ]
 }

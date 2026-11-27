@@ -1,0 +1,15 @@
+{
+  "id": "01M8F8S853FP2VXBRD8KAZTZS5",
+  "ts": "2026-11-27T19:47:42.371Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The agent key on kovacs. No request for it had reached kovacs-sysadm when hv asked it on 2026-11-27, so it had nothing for hv. vc then sent the request by a live message, which was out by 19:47Z by date -u: the form of the line (restrict, and the forced command cybrid bridge) and the limits of hv's decision 16. kovacs-sysadm confirms with hv in its own window and tells vc. When the answer comes, tell dc, and record on hv's board what hv said there. The route gives no receipt, so ask hv to look in that window if no answer comes."
+  }
+}

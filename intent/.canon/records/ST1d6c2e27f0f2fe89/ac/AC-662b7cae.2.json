@@ -3,6 +3,7 @@
   "text": "cc has signed the trait and what each typed refusal means, and ic has signed serve's shape and transport.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc's message of 2026-11-27 19:38Z in ic's inbox signs the trait Answer, model::calls, and model::refusal, with five points. vc read the five points in the bank e5c3332. ic's END of 19:47Z signs serve's shape and transport at e5c3332."
   }
 }

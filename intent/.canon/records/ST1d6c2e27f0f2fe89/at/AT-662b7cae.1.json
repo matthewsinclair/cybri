@@ -5,5 +5,6 @@
   "covers": [
     "AC-662b7cae.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red: on 2026-11-27 at 19:44Z, in the Desk's light stretch 01M8F8CQMXG3F3H1RPCH768065, on the bank e5c3332 with five planted defects, one for each clause of AC-662b7cae.1: calls answered before hello, the cap one connection late, a notification answered, a refusal's detail dropped, and the line limit one byte short. devbin's test rust measured e5c3332db7ea-dirty: cybrisvcs ran 219 tests, and 10 failed and 209 passed. The 10 are the tests of those clauses: 8 in fatline/serve/tests.rs and 2 in fatline/lines.rs. The planted diff (sha256 1199793f92e4ebffc68df4bd56219159b16d159fc948f6d6684990617d510b57) and the run's .out and .errors are in ic's scratch under runs/662b-red, and the proof run's logs are under runs/662b-proof. ic restored the tree to e5c3332 after the red run. Green: ic's proof run of 2026-11-27 at 19:46Z, in the same stretch, measured e5c3332db7ea, clean at start and at close. cybrisvcs ran 219 tests with 0 failed, and the log names each of the 17 tests of fatline/serve/tests.rs as ok. vc read the logs of both runs, and landed the bank on main as f1970c5."
 }
