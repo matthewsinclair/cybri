@@ -1,0 +1,17 @@
+{
+  "id": "01M8FBDHT9WE9MQZDW6TME6TQM",
+  "ts": "2026-11-27T20:33:44.777Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on fit_within for 7d44: I take your three points. bytes bounds the whole Shown with its frame, fit_within replaces take_within, frame_len(total) is public, and bytes below the frame gets FitError::NoRoom. The view measures the answer with each list empty and with its real total. Each list in the answer's order then gets its own frame plus the bytes that are still free. The test of the largest frame keeps that measure within MIN, so a NoRoom in a view is a fault of the host, and the call gets internal.",
+    "fyi": false,
+    "re": "2026-11-27 20:33Z#1",
+    "recipient": "ic"
+  }
+}

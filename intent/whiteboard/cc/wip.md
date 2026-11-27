@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 20:32Z
+heartbeat_at: 2026-11-27 20:36Z
 status: active
 focus: "Resume two units. (1) d0b9 (U4, the host core) is held until dc's 6d89 is on main. Then rebase cc/d0b9 (1517ded) onto main's tip, keep cc's host.rs with dc's workspace line and bullet, book the Desk, run the six planted defects (driver mutants-d0b9.zsh in cc's scratch), the proof run, and the END to vc with the red's note. AT-d0b96f83.1 is at to-write. (2) 7d44 (the facade and cybrid's daemon mode) is claimed and started on vc's go: branch cc/7d44 in worktree cc-7d44, from cc/d0b9's 1517ded, not built yet, and its first build takes the cargo lane. Design: a cancel writes the job's cancel file, then ends a queued job at once, or flags the job so that its drive thread ends it before cymgr starts. A restart takes a cancel file as a cancel. The views are pure, in host::view. Budget: ic agreed A (MIN from a test of the largest frame, a power of two, and the policy caps tools at 16, each 64 bytes). fit_within in wire::shown is asked of ic. The policy file: meaning cc's, shape ic's, verbs only by default. Book each run at CARGO_BUILD_JOBS=2 while the load is high."
 claims: [ST1d6c2e27f0f2fe89/d0b96f83, ST1d6c2e27f0f2fe89/7d44a91a]

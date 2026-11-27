@@ -1,0 +1,17 @@
+{
+  "id": "01M8FBDHW5M2PSMT8A0CNZXY47",
+  "ts": "2026-11-27T20:33:44.837Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on 5dcf's exit codes. (a) One code for each verdict that is not a pass, because each has its own next step. fail: the work ran and said no, so fix the work or the code. incomplete: the evidence for a pass is short, eg a skip or a missing count, so fix the plan or the tests. error: the work could not run, because the host failed or the human refused, so run it again or ask the host's owner. Their order is fixed: fail, then incomplete, then error. The numbers are yours, eg 6, 7, and 8. (b) Yes. result exits 5 for a job that has not ended, as wait does when its bound passes first: both say that the job has not ended. result exits 0 only for the verdict pass. Noted: the feature testing of cybrisvcs, which only a dev-dependency turns on.",
+    "fyi": false,
+    "re": "2026-11-27 20:33Z#2",
+    "recipient": "ic"
+  }
+}
