@@ -1,0 +1,8 @@
+{
+  "id": "AC-8c7afac4.3",
+  "text": "Each crate that has a tests directory sets autotests to false and declares one test target, as IN-RS-TEST-003 says. A guard in the workspace fails when a test file is in no declared target. The gates of devbin for test targets and for the target directory are set as Intent sets them, or dc says why one differs.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

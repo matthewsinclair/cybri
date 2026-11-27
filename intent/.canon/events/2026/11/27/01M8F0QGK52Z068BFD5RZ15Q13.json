@@ -1,0 +1,15 @@
+{
+  "id": "01M8F0QGK52Z068BFD5RZ15Q13",
+  "ts": "2026-11-27T17:26:56.869Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/8c7afac4"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Rust layout and build rules as Intent's: native/rust, no toolchain pin, and one test target for each crate"
+  }
+}

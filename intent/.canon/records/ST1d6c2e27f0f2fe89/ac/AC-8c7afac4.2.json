@@ -1,0 +1,8 @@
+{
+  "id": "AC-8c7afac4.2",
+  "text": "The tree has no toolchain pin, as hv ruled for Intent. The README says which toolchain builds Cybri.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

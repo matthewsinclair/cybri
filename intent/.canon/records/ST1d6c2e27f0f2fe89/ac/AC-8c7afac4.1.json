@@ -1,0 +1,8 @@
+{
+  "id": "AC-8c7afac4.1",
+  "text": "The Rust workspace is in native/rust, as Intent's is: its manifest, its lock file, its rustfmt config, and its crates. No Rust build file stays at the project root. devbin's cargo lines name the manifest in native/rust. check all and test all are green on the moved tree.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
