@@ -15,6 +15,15 @@ Each call of the protocol reaches the host through cybrid's socket. The facade i
 
 cc builds this unit on branch `cc/7d44`, in its own worktree in cc's scratch directory (hv's decision 18), from main's tip after d0b9 lands. vc split it from d0b9 on 2026-11-27, with option A: d0b9 banks the host core, and this unit takes the facade and the daemon mode.
 
+### Written, as work in progress on cc/7d44 (to 72edb3c, branched from d0b9's 1517ded, not built yet)
+
+- The host's cancel: a cancel writes the job's cancel file, then the book says what follows. A queued job leaves its queue and ends at once, with each task not run. A job that a thread of the host holds ends before its cymgr starts, or its cymgr reads the cancel file. A restart takes a cancel file as a cancel for a job that no cymgr began.
+- `Host::admit`, `state`, `cancel`, and `lanes`. The workspace of each job is removed after its end.
+- The cancel file's one reader and writer, in `job::files`, for cymgr and the host.
+- `host::view`: status, result, and logs, each fitted to its budget, and the test of the largest frame, which sets `Budget::MIN`.
+- `wire::shown`'s `fit_within` and `frame_len`, as ic signed.
+- The policy's cap on tools is 8 tools, with 32 bytes for each name and each version, so that a result's frame stays within 2 KiB. cc tells ic and vc the cap and the MIN that the test gives.
+
 ### Steps, in order
 
 1. `facade`: the trait `Answer` of 662b over the host.

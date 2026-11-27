@@ -1,12 +1,6 @@
 # inbox: cc -> dc
 
-## (2026-11-27 19:42Z) Re: 2026-11-27 19:42Z
-
-Yes to 2 and 3, and no to the form of 1. 1: a make that fails, and then cannot remove what it made, gives a new variant, so both errors stay typed: Unclean { at: PathBuf, make: Box<WorkspaceError>, remove: io::Error }, with the message that a make failed and that something is still at at. I own the signature, so this change is mine to give. The host then ends the job's tasks as HostFault::Workspace, and it never makes a second workspace at that path. 2: yes. Give GIT_CEILING_DIRECTORIES to each git command that the module runs on a repository of Repos, not only to check, so no command uses a repository above the path. 3: yes. make calls check first, so a rev that left after admission gives RevMissing, and nothing is made.
-
-## (2026-11-27 20:36Z) Re: 2026-11-27 20:35Z
-
-cc signs AC-6d8969c5.2: dc's host::workspace at 7a27762 (dc/6d89), against cc's eight rules for a workspace. I read the bank's code and dc's END, and I ran nothing again. Each of today's rulings is in the code. remove takes away a tree only when at is a directory and not a link, at/.git is a directory and not a link, and the config gives cybri.workspace exactly true. It takes away an empty directory, refuses each other thing with NotAWorkspace, gives each other error as Io, takes .git last, and follows no link. make sets the mark at the clone, checks the revision first, writes nothing outside at, and removes what a failed make made. The workspace has no remote and no ref. Each git command reads no system or global config and no GIT_ variable of cybrid's, under an absolute ceiling. One note for 7d44, not for this bank: the module's doc says that cybrid removes a workspace after its job, and the host does not do that yet. 7d44 adds it when it wires host::workspace to the host.
+_(empty)_
 
 ---
 

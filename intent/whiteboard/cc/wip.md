@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 20:36Z
-status: active
-focus: "Resume two units. (1) d0b9 (U4, the host core) is held until dc's 6d89 is on main. Then rebase cc/d0b9 (1517ded) onto main's tip, keep cc's host.rs with dc's workspace line and bullet, book the Desk, run the six planted defects (driver mutants-d0b9.zsh in cc's scratch), the proof run, and the END to vc with the red's note. AT-d0b96f83.1 is at to-write. (2) 7d44 (the facade and cybrid's daemon mode) is claimed and started on vc's go: branch cc/7d44 in worktree cc-7d44, from cc/d0b9's 1517ded, not built yet, and its first build takes the cargo lane. Design: a cancel writes the job's cancel file, then ends a queued job at once, or flags the job so that its drive thread ends it before cymgr starts. A restart takes a cancel file as a cancel. The views are pure, in host::view. Budget: ic agreed A (MIN from a test of the largest frame, a power of two, and the policy caps tools at 16, each 64 bytes). fit_within in wire::shown is asked of ic. The policy file: meaning cc's, shape ic's, verbs only by default. Book each run at CARGO_BUILD_JOBS=2 while the load is high."
+heartbeat_at: 2026-11-27 20:55Z
+status: paused
+focus: "Resume 7d44 (the facade and cybrid's daemon mode) with no new go: vc gave it, and its criteria AC-7d44a91a.1 and AC-7d44a91a.2 hold vc's clauses. Branch cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded, not built. d0b9's bank 21eca22 went to vc with its END at 20:54Z; check that it landed (main's log), then rebase cc/7d44 onto main: drop d0b9's four WIP commits, which main holds as one, and keep 7d44's two. Book the cargo lane for the worktree's first build, at CARGO_BUILD_JOBS=2 while the load is high, and fix what fails. Set Budget::MIN from the test of the largest frame, then tell ic and vc the tools cap (8 tools, 32 bytes each, in place of the 16 and 64 that ic took) and the MIN that it gives. Then write the facade over Answer (facts through a host::system module for memory, load, and disk), the adapter to dc's host::workspace, cybrid's daemon mode with the policy file (meaning cc's, shape ic's, verbs only by default, and a right beyond hv's decisions 4 and 16 goes to vc first), and the tests of both criteria, then the planted defects and the proof run. Today's rulings: 5dcf's exit codes (one for each verdict that is not a pass, and 5 for a job not ended), and ic's fit_within. The Desk folded for the night: ask it for a slot when hv is back."
 claims: [ST1d6c2e27f0f2fe89/d0b96f83, ST1d6c2e27f0f2fe89/7d44a91a]
 ---
 
@@ -13,17 +13,17 @@ claims: [ST1d6c2e27f0f2fe89/d0b96f83, ST1d6c2e27f0f2fe89/7d44a91a]
 
 ## DOING
 
-- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go after its criteria AC-7d44a91a.1 and AC-7d44a91a.2. It builds on cc/7d44 from cc/d0b9's tip, at the point of need, and is rebased onto main after d0b9 lands. Steps: the facade over Answer, host::view, the adapter to dc's host::workspace, and cybrid's daemon mode. Agree first with ic how a result fits a small budget (asked on the board). The policy file: meaning cc's, shape ic's, verbs only by default. WP 7d44's plan has the detail.
+- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go, with AC-7d44a91a.1 and AC-7d44a91a.2 (vc's clauses in). Work in progress on cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded and not built yet: the host's cancel at each point where a job can stand (a cancel file, then the book: Dequeued, Held, or Ended, and the drive thread ends a cancelled job before cymgr starts), admit, state, lanes, the cancel file's one reader and writer in job::files, the workspace's removal after each job, host::view (status, result, and logs fitted to a budget, with the test of the largest frame), and wire::shown's fit_within and frame_len. Next: rebase cc/7d44 onto main after d0b9 lands, book the cargo lane for the first build, and fix what fails. Set Budget::MIN from the frame test, then tell ic and vc the tools cap of the WIP (8 tools, 32 bytes each, in place of 16 and 64) and the MIN that it gives. Then the facade over Answer (facts with host::system), the adapter to host::workspace, cybrid's daemon mode with the policy file (shape ic's), and the tests of both criteria. (edited)
 
 ## TODO
 
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. The unit column follows each bank. From dc's workspace unit (6d89): a workspace holds no ref, so it depends on its commit alone; a workspace carries the mark cybri.workspace, and remove takes away only a tree with that mark, or an empty directory. From d0b9: the job directories are the registry, the launcher's signature, and a dropped host writes nothing more. From 7d44: how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89 and d0b9 are in, on main as 0d64ab3. Next: from 7d44, the cancel at each point where a job can stand, how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
 
 ## Holds
 
-- d0b9 (U4, the host core) holds its rebase, red run, and proof run until dc's host::workspace (6d89) is on main (vc's order). Then: rebase cc/d0b9 onto main's tip, keep cc's host.rs, take in dc's pub mod workspace line and its bullet, keep both sides in lib.rs, then book the Desk, run the six planted defects of AT-d0b96f83.1 (the driver is in cc's scratch), the proof run, and the END to vc with the red's note. Now: cc/d0b9 at 1517ded, green in a dev run, with AT-d0b96f83.1 at to-write.
+_(none)_
 
 ## Watch-outs
 

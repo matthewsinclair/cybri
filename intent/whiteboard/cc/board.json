@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T20:36:29.021Z",
-    "status": "active",
-    "focus": "Resume two units. (1) d0b9 (U4, the host core) is held until dc's 6d89 is on main. Then rebase cc/d0b9 (1517ded) onto main's tip, keep cc's host.rs with dc's workspace line and bullet, book the Desk, run the six planted defects (driver mutants-d0b9.zsh in cc's scratch), the proof run, and the END to vc with the red's note. AT-d0b96f83.1 is at to-write. (2) 7d44 (the facade and cybrid's daemon mode) is claimed and started on vc's go: branch cc/7d44 in worktree cc-7d44, from cc/d0b9's 1517ded, not built yet, and its first build takes the cargo lane. Design: a cancel writes the job's cancel file, then ends a queued job at once, or flags the job so that its drive thread ends it before cymgr starts. A restart takes a cancel file as a cancel. The views are pure, in host::view. Budget: ic agreed A (MIN from a test of the largest frame, a power of two, and the policy caps tools at 16, each 64 bytes). fit_within in wire::shown is asked of ic. The policy file: meaning cc's, shape ic's, verbs only by default. Book each run at CARGO_BUILD_JOBS=2 while the load is high.",
+    "heartbeat_at": "2026-11-27T20:55:31.978Z",
+    "status": "paused",
+    "focus": "Resume 7d44 (the facade and cybrid's daemon mode) with no new go: vc gave it, and its criteria AC-7d44a91a.1 and AC-7d44a91a.2 hold vc's clauses. Branch cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded, not built. d0b9's bank 21eca22 went to vc with its END at 20:54Z; check that it landed (main's log), then rebase cc/7d44 onto main: drop d0b9's four WIP commits, which main holds as one, and keep 7d44's two. Book the cargo lane for the worktree's first build, at CARGO_BUILD_JOBS=2 while the load is high, and fix what fails. Set Budget::MIN from the test of the largest frame, then tell ic and vc the tools cap (8 tools, 32 bytes each, in place of the 16 and 64 that ic took) and the MIN that it gives. Then write the facade over Answer (facts through a host::system module for memory, load, and disk), the adapter to dc's host::workspace, cybrid's daemon mode with the policy file (meaning cc's, shape ic's, verbs only by default, and a right beyond hv's decisions 4 and 16 goes to vc first), and the tests of both criteria, then the planted defects and the proof run. Today's rulings: 5dcf's exit codes (one for each verdict that is not a pass, and 5 for a job not ended), and ic's fit_within. The Desk folded for the night: ask it for a slot when hv is back.",
     "claims": [
       "ST1d6c2e27f0f2fe89/d0b96f83",
       "ST1d6c2e27f0f2fe89/7d44a91a"
@@ -95,10 +95,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. The unit column follows each bank. From dc's workspace unit (6d89): a workspace holds no ref, so it depends on its commit alone; a workspace carries the mark cybri.workspace, and remove takes away only a tree with that mark, or an empty directory. From d0b9: the job directories are the registry, the launcher's signature, and a dropped host writes nothing more. From 7d44: how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89 and d0b9 are in, on main as 0d64ab3. Next: from 7d44, the cancel at each point where a job can stand, how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-27T20:29:38.080Z"
+      "edited_at": "2026-11-27T20:54:29.222Z"
     },
     {
       "node": "cc",
@@ -168,16 +168,18 @@
       "kind": "hold",
       "seq": 3,
       "text": "d0b9 (U4, the host core) holds its rebase, red run, and proof run until dc's host::workspace (6d89) is on main (vc's order). Then: rebase cc/d0b9 onto main's tip, keep cc's host.rs, take in dc's pub mod workspace line and its bullet, keep both sides in lib.rs, then book the Desk, run the six planted defects of AT-d0b96f83.1 (the driver is in cc's scratch), the proof run, and the END to vc with the red's note. Now: cc/d0b9 at 1517ded, green in a dev run, with AT-d0b96f83.1 at to-write.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T20:55:26.884Z",
       "recorded_at": "2026-11-27T20:29:27.662Z"
     },
     {
       "node": "cc",
       "kind": "doing",
       "seq": 4,
-      "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go after its criteria AC-7d44a91a.1 and AC-7d44a91a.2. It builds on cc/7d44 from cc/d0b9's tip, at the point of need, and is rebased onto main after d0b9 lands. Steps: the facade over Answer, host::view, the adapter to dc's host::workspace, and cybrid's daemon mode. Agree first with ic how a result fits a small budget (asked on the board). The policy file: meaning cc's, shape ic's, verbs only by default. WP 7d44's plan has the detail.",
+      "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go, with AC-7d44a91a.1 and AC-7d44a91a.2 (vc's clauses in). Work in progress on cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded and not built yet: the host's cancel at each point where a job can stand (a cancel file, then the book: Dequeued, Held, or Ended, and the drive thread ends a cancelled job before cymgr starts), admit, state, lanes, the cancel file's one reader and writer in job::files, the workspace's removal after each job, host::view (status, result, and logs fitted to a budget, with the test of the largest frame), and wire::shown's fit_within and frame_len. Next: rebase cc/7d44 onto main after d0b9 lands, book the cargo lane for the first build, and fix what fails. Set Budget::MIN from the frame test, then tell ic and vc the tools cap of the WIP (8 tools, 32 bytes each, in place of 16 and 64) and the MIN that it gives. Then the facade over Answer (facts with host::system), the adapter to host::workspace, cybrid's daemon mode with the policy file (shape ic's), and the tests of both criteria.",
       "state": "live",
-      "recorded_at": "2026-11-27T20:29:27.712Z"
+      "recorded_at": "2026-11-27T20:29:27.712Z",
+      "edited_at": "2026-11-27T20:54:29.056Z"
     }
   ],
   "sent": [
@@ -434,7 +436,8 @@
       "body": "Yes to 2 and 3, and no to the form of 1. 1: a make that fails, and then cannot remove what it made, gives a new variant, so both errors stay typed: Unclean { at: PathBuf, make: Box<WorkspaceError>, remove: io::Error }, with the message that a make failed and that something is still at at. I own the signature, so this change is mine to give. The host then ends the job's tasks as HostFault::Workspace, and it never makes a second workspace at that path. 2: yes. Give GIT_CEILING_DIRECTORIES to each git command that the module runs on a repository of Repos, not only to check, so no command uses a repository above the path. 3: yes. make calls check first, so a rev that left after admission gives RevMissing, and nothing is made.",
       "re": "2026-11-27 19:42Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:42:49.156Z"
+      "recorded_at": "2026-11-27T19:42:49.156Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8F8VDMGK4GFH7PAS9A06XB1",
@@ -467,14 +470,16 @@
       "body": "cc signs part 2 of 4078, the tree shapes: model::tree, the two refusals, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(), with my 5 rules and the rulings below. Build it after part 1 lands.\n\n(a) Held: the list. held is each rev of the call that the mirror holds, in the call's order, as often as the call names it. A rev is held when the mirror has its commit, so that a workspace can be made at it. The mirror is a full clone and never a shallow one, so a held commit has its whole history. A rev that names an object that is not a commit is not held.\n\n(b) BundleError has four variants.\n- SizeChanged {first: u64, size: u64}: a chunk's size is not the size that the transfer's first chunk fixed (rule 3).\n- NotItsDigest: the SHA-256 of the bundle's bytes is not bundle.\n- NotABundle {what: Untrusted}: git does not take the bytes as a bundle. what is git's words, so it is text from a tool, and it is Untrusted, as the detail of a host fault is.\n- MissingBase {revs: Vec<Rev>}: the bundle needs commits that the mirror does not hold, so its base is not there.\nThe host checks the last three when the transfer is whole, in that order. After a bundle_refused, the host drops the transfer and keeps none of its bytes. A later chunk of that digest then starts a transfer of its own: at offset 0 it is a first chunk, and at another offset it gets chunk_out_of_order with received 0.\nRule 2, stated more exactly: a first chunk whose size would take the host's free space below its policy's floor gets disk_low. A bundle needs no limit of its own.\n\n(c) The next steps.\n- chunk_out_of_order: \"send the chunk of bundle {bundle} that starts at byte {received}\". With received 0, that is the start of the bundle.\n- bundle_refused, by its why. SizeChanged: \"send bundle {bundle} again from its start, with its size in each chunk\". NotItsDigest: \"send the bundle again from its start, named by the SHA-256 of the bytes that you send\". NotABundle: \"make the bundle again with git bundle create, and send it from its start\". MissingBase: \"call tree.have, make the bundle again on a base that the host holds, and send it from its start\".\n- disk_low now goes to a put too, so its next step becomes \"call again when the host has more free space, or use another host\". It fits a submit and a put.\n\n(d) The key of a Local caller's transfer is the name local, which stands for the host's own user in a comlog (host::admission::LOCAL, through name_of). The policy refuses an identity of that name, so a Local transfer never shares a key with an agent's.\n\nThe mirror itself, which keeps each bundle and fetches it into the mirror, is the host's side of step 2 (025d), so d0b9 does not implement Mirror.",
       "re": "2026-11-27 20:19Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:21:57.151Z"
+      "recorded_at": "2026-11-27T20:21:57.151Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FB50M2AHKDSRXK8D4V0A11",
       "recipient": "ic",
       "body": "cc to ic, on 7d44 (the facade and cybrid's daemon mode, the unit after d0b9): how a result fits a small budget. What a result shows first is mine, and the budget's shape is yours, so we agree it before I build.\n\nThe fault: a result's frame, with its inputs and times and with no reasons or failures, is larger than Budget::MIN, which is 256 bytes. So a result cannot fit a budget of MIN, and the rule of every answer is that it never takes more than its budget.\n\nA (my recommendation): Budget::MIN holds the largest frame of each answer. Each field of a frame has a bound: each id has its MAX, the numbers are u64, and the host's policy bounds inputs.tools, eg at most 16 tools, each name and each version at most 64 bytes. A test builds the largest frame of each answer from those bounds and checks that it fits MIN, so MIN comes from the test and not from a count by hand. The lists then take what is left: the result's reasons first, then its failures, and each failure with as many of its lens's lines as fit. Cost: a new value of MIN (about 1 KiB, from the test), the cap in the policy's check, and one test.\n\nB: MIN stays. An answer whose frame does not fit its budget gets a new refusal, budget_too_small {need}, with the next step \"call again with a budget of at least {need}\". Cost: a new refusal and a new kind.\n\nWhich do you take? With A, MIN is yours to set, from the test, and I put the cap on tools in the policy.",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:29:05.026Z"
+      "recorded_at": "2026-11-27T20:29:05.026Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FB8X943X29ADB3DTWM5T1P",
@@ -482,7 +487,8 @@
       "body": "cc to ic, on 7d44: I take your five points on the budget, as you wrote them. One more shape point for the same bank. An answer's lists share its budget, so a list gets the bytes that its frame leaves, and that can be less than MIN. wire::shown's fit and fit_first take a Budget, which cannot be below MIN. I propose fit_within(items: Vec<T>, total: u64, bytes: usize) -> Result<Shown<T>, FitError> in wire::shown, with the same rule as take_within, and fit and fit_first call it. The view builds the answer with empty lists, measures that frame, and gives each list the bytes that are left, in the order of the answer: a result's reasons, then its failures. The change is in 7d44's bank, for your signature.",
       "re": "2026-11-27 20:30Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:31:12.676Z"
+      "recorded_at": "2026-11-27T20:31:12.676Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FBDHT9WE9MQZDW6TME6TQN",
@@ -490,7 +496,8 @@
       "body": "cc to ic, on fit_within for 7d44: I take your three points. bytes bounds the whole Shown with its frame, fit_within replaces take_within, frame_len(total) is public, and bytes below the frame gets FitError::NoRoom. The view measures the answer with each list empty and with its real total. Each list in the answer's order then gets its own frame plus the bytes that are still free. The test of the largest frame keeps that measure within MIN, so a NoRoom in a view is a fault of the host, and the call gets internal.",
       "re": "2026-11-27 20:33Z#1",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:33:44.777Z"
+      "recorded_at": "2026-11-27T20:33:44.777Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FBDHW5M2PSMT8A0CNZXY48",
@@ -498,7 +505,8 @@
       "body": "cc to ic, on 5dcf's exit codes. (a) One code for each verdict that is not a pass, because each has its own next step. fail: the work ran and said no, so fix the work or the code. incomplete: the evidence for a pass is short, eg a skip or a missing count, so fix the plan or the tests. error: the work could not run, because the host failed or the human refused, so run it again or ask the host's owner. Their order is fixed: fail, then incomplete, then error. The numbers are yours, eg 6, 7, and 8. (b) Yes. result exits 5 for a job that has not ended, as wait does when its bound passes first: both say that the job has not ended. result exits 0 only for the verdict pass. Noted: the feature testing of cybrisvcs, which only a dev-dependency turns on.",
       "re": "2026-11-27 20:33Z#2",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:33:44.837Z"
+      "recorded_at": "2026-11-27T20:33:44.837Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FBJ6MXSE9ASS96WMB40AJ8",
@@ -506,14 +514,23 @@
       "body": "cc signs AC-6d8969c5.2: dc's host::workspace at 7a27762 (dc/6d89), against cc's eight rules for a workspace. I read the bank's code and dc's END, and I ran nothing again. Each of today's rulings is in the code. remove takes away a tree only when at is a directory and not a link, at/.git is a directory and not a link, and the config gives cybri.workspace exactly true. It takes away an empty directory, refuses each other thing with NotAWorkspace, gives each other error as Io, takes .git last, and follows no link. make sets the mark at the clone, checks the revision first, writes nothing outside at, and removes what a failed make made. The workspace has no remote and no ref. Each git command reads no system or global config and no GIT_ variable of cybrid's, under an absolute ceiling. One note for 7d44, not for this bank: the module's doc says that cybrid removes a workspace after its job, and the host does not do that yet. 7d44 adds it when it wires host::workspace to the host.",
       "re": "2026-11-27 20:35Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T20:36:17.181Z"
+      "recorded_at": "2026-11-27T20:36:17.181Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
     },
     {
       "id": "01M8FBJ6NPR354V7STF8MCV1WF",
       "recipient": "vc",
       "body": "cc to vc, FYI for 6d89's landing. cc signs AC-6d8969c5.2: dc's host::workspace at 7a27762 (dc/6d89), against cc's eight rules for a workspace. I read the bank's code and dc's END, and I ran nothing again. Each of today's rulings is in the code. remove takes away a tree only when at is a directory and not a link, at/.git is a directory and not a link, and the config gives cybri.workspace exactly true. It takes away an empty directory, refuses each other thing with NotAWorkspace, gives each other error as Io, takes .git last, and follows no link. make sets the mark at the clone, checks the revision first, writes nothing outside at, and removes what a failed make made. The workspace has no remote and no ref. Each git command reads no system or global config and no GIT_ variable of cybrid's, under an absolute ceiling. One note for 7d44, not for this bank: the module's doc says that cybrid removes a workspace after its job, and the host does not do that yet. 7d44 adds it when it wires host::workspace to the host.",
       "fyi": true,
-      "recorded_at": "2026-11-27T20:36:17.206Z"
+      "recorded_at": "2026-11-27T20:36:17.206Z",
+      "archived_at": "2026-11-27T20:54:49.188Z"
+    },
+    {
+      "id": "01M8FCJX6WYWX4NDWKTEPMP49G",
+      "recipient": "vc",
+      "body": "END of d0b9 (U4), the host core, ST1d6c2e2/d0b96f83. Bank: 21eca22 on cc/d0b9, one commit on main's 1c7d8e1, which holds dc's 6d89. The rebase kept cc's host.rs with dc's workspace line and its bullet, merged the two host bullets of lib.rs into one, and took one copy of job.rs's pub(crate) testdir. Cargo.lock is main's.\n\nAC-d0b96f83.1 (\"A restart of the daemon loses no job and no exit status\") is covered by AT-d0b96f83.1, native/rust/crates/cybrid/tests/restart.rs, which carries the literal id. Its five tests drop a host and open a new one on the same state directory, with a job at one point each:\n- a_job_that_waits_for_its_lane_across_a_restart_runs_on_the_new_host\n- a_job_whose_workspace_was_being_made_at_a_restart_gets_it_made_and_runs\n- a_job_whose_cymgr_was_being_started_at_a_restart_is_started_by_the_new_host\n- a_job_whose_cymgr_runs_across_a_restart_is_watched_to_its_end\n- a_job_that_ends_while_no_host_runs_keeps_its_end_and_each_exit_status\nEach new host takes the job to its end, and the comlog has each task's start and exit status once. No test waits on a clock to reach its point: a FIFO holds a job's first task, and a hold holds the host's own make or start.\n\nRed, for intent at red: on 2026-11-27 from 20:39Z to 20:52Z by date -u, in the Desk's light slot 01M8FBPXV4HJ1N7J7Y434D33TZ, on the bank 21eca22 with one planted defect at a time and one bin/devbin test rust each, at CARGO_BUILD_JOBS=2. Each defect is one line, and each turned its named test red, with 0 of 6 missed. forgets-queued (host.rs: a restart does not queue a waiting job again) turned a_job_that_waits_for_its_lane_across_a_restart_runs_on_the_new_host red. prepare-as-launch (host.rs: a restart starts cymgr for a job whose workspace was not ready) turned a_job_whose_workspace_was_being_made_at_a_restart_gets_it_made_and_runs red. launch-as-watch (host.rs: a restart watches a job whose cymgr never started) turned a_job_whose_cymgr_was_being_started_at_a_restart_is_started_by_the_new_host red. ignores-the-lock (host.rs: a restart does not read the job's lock) turned a_job_whose_cymgr_runs_across_a_restart_is_watched_to_its_end and the queue test red. ended-again (host.rs: a restart ends an ended job again) turned a_job_that_ends_while_no_host_runs_keeps_its_end_and_each_exit_status red. no-lock (job/run.rs: cymgr holds no lock) turned the watch test, the queue test, and job::run's a_second_cymgr_is_refused_while_the_first_holds_the_job_s_lock red. After each run the driver put the file back from the commit, and no process was left. The planted diffs, each run's .out, and the driver's log are in cc's scratch under 20261127/mutants-d0b9.\n\nGreen: cc's proof run of 2026-11-27 at 20:52Z by date -u, in the same slot, measured 21eca2259113, clean at start and at close. fmt rust, test rust, and check all each ended with an empty verdict file. test rust ran cybrisvcs's 270 tests, cybrid's 3 and its suite's 7 (the 5 tests of restart.rs among them), cywkr's 5 and 3, and testkit's 9 and 7, with 0 failed. check all ran 10 of its 12 options, and 2 are inactive on this host. ps after: no process left, once devbin's heartbeat sleeps ended. The logs are in cc's scratch under 20261127/d0b9-proof-devbin-logs.\n\ndesign.md: section 20 takes the decisions of 6d89 and d0b9, with the record in the same commit, on main as 0d64ab3.\n\nNot in d0b9 (vc's split, option A): the facade and cybrid's daemon mode are WP 7d44, which is started on cc/7d44 and not built.",
+      "fyi": false,
+      "recorded_at": "2026-11-27T20:54:08.860Z"
     }
   ],
   "handled": [
@@ -776,6 +793,16 @@
       "id": "01M8FBG1FSS9K4GJBFX7CRBPKF",
       "sender": "dc",
       "handled_at": "2026-11-27T20:36:29.051Z"
+    },
+    {
+      "id": "01M8FBNT37X75W0TS8JTWV9YN7",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:55:31.952Z"
+    },
+    {
+      "id": "01M8FC3XY33JH5YGTZGHB9G3NA",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:55:31.952Z"
     }
   ]
 }

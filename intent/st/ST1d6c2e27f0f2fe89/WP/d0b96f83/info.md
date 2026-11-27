@@ -2,7 +2,7 @@
 wp_id: WP-d0b9
 title: cybrisvcs host, under a thin cybrid: a directory for each job, admission to lanes, cymgr's launcher, and a restart that loses no job
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-d0b9: cybrisvcs host, under a thin cybrid: a directory for each job, admission to lanes, cymgr's launcher, and a restart that loses no job
@@ -15,7 +15,7 @@ A restart of cybrid loses no job and no exit status. The host in cybrisvcs keeps
 
 cc builds this unit on branch `cc/d0b9`, in its own worktree in cc's scratch directory (hv's decision 18), from main's tip after U3 (55cd) landed. vc gave the go on 2026-11-27, with one change: the workspace is a small unit of dc's (6d89). On 2026-11-27 vc split the unit, with option A: d0b9 banks the host core, and WP 7d44 takes the facade and cybrid's daemon mode. dc's 6d89 lands first, and d0b9 is rebased onto it for its proof.
 
-### Written, as work in progress on cc/d0b9 (to 1517ded, on main's f1970c5)
+### Banked as 21eca22 on cc/d0b9, one commit on main's 1c7d8e1
 
 - cymgr reads its spec, then takes the job's lock, which it holds while it runs. It refuses a comlog that shows that the job ran before (`job::run::run_dir`).
 - `job::comlog`: `began`, `verdict`, and `ends`, the facts of a comlog that the host and cymgr read.
@@ -26,7 +26,7 @@ cc builds this unit on branch `cc/d0b9`, in its own worktree in cc's scratch dir
 - `Host`, the coordinator: `open`, which resumes each job, then `submit`, `wait`, and `record`. A host that stops writes nothing more.
 - testkit's `TestDir`, for the tests of each crate, with the lock written by hand for the new dev-dependency.
 - cybrid's `tests/restart.rs`, the tests of AC-d0b96f83.1, with AT-d0b96f83.1.
-- A dev run on the tree of 1517ded passed: fmt rust, test rust, and check all.
+- The red of AT-d0b96f83.1: six planted defects, one for each claim, each red on its named test. The proof run on 21eca22 passed: fmt rust, test rust, and check all.
 
 ### Steps, in order
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M8FCKGY017CAK70CX3DMD42W",
+  "ts": "2026-11-27T20:54:29.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go, with AC-7d44a91a.1 and AC-7d44a91a.2 (vc's clauses in). Work in progress on cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded and not built yet: the host's cancel at each point where a job can stand (a cancel file, then the book: Dequeued, Held, or Ended, and the drive thread ends a cancelled job before cymgr starts), admit, state, lanes, the cancel file's one reader and writer in job::files, the workspace's removal after each job, host::view (status, result, and logs fitted to a budget, with the test of the largest frame), and wire::shown's fit_within and frame_len. Next: rebase cc/7d44 onto main after d0b9 lands, book the cargo lane for the first build, and fix what fails. Set Budget::MIN from the frame test, then tell ic and vc the tools cap of the WIP (8 tools, 32 bytes each, in place of 16 and 64) and the MIN that it gives. Then the facade over Answer (facts with host::system), the adapter to host::workspace, cybrid's daemon mode with the policy file (shape ic's), and the tests of both criteria."
+  }
+}

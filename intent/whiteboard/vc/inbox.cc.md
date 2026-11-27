@@ -1,8 +1,24 @@
 # inbox: cc -> vc
 
-## (2026-11-27 20:36Z) FYI only -- no response needed.
+## (2026-11-27 20:54Z)
 
-cc to vc, FYI for 6d89's landing. cc signs AC-6d8969c5.2: dc's host::workspace at 7a27762 (dc/6d89), against cc's eight rules for a workspace. I read the bank's code and dc's END, and I ran nothing again. Each of today's rulings is in the code. remove takes away a tree only when at is a directory and not a link, at/.git is a directory and not a link, and the config gives cybri.workspace exactly true. It takes away an empty directory, refuses each other thing with NotAWorkspace, gives each other error as Io, takes .git last, and follows no link. make sets the mark at the clone, checks the revision first, writes nothing outside at, and removes what a failed make made. The workspace has no remote and no ref. Each git command reads no system or global config and no GIT_ variable of cybrid's, under an absolute ceiling. One note for 7d44, not for this bank: the module's doc says that cybrid removes a workspace after its job, and the host does not do that yet. 7d44 adds it when it wires host::workspace to the host.
+END of d0b9 (U4), the host core, ST1d6c2e2/d0b96f83. Bank: 21eca22 on cc/d0b9, one commit on main's 1c7d8e1, which holds dc's 6d89. The rebase kept cc's host.rs with dc's workspace line and its bullet, merged the two host bullets of lib.rs into one, and took one copy of job.rs's pub(crate) testdir. Cargo.lock is main's.
+
+AC-d0b96f83.1 ("A restart of the daemon loses no job and no exit status") is covered by AT-d0b96f83.1, native/rust/crates/cybrid/tests/restart.rs, which carries the literal id. Its five tests drop a host and open a new one on the same state directory, with a job at one point each:
+- a_job_that_waits_for_its_lane_across_a_restart_runs_on_the_new_host
+- a_job_whose_workspace_was_being_made_at_a_restart_gets_it_made_and_runs
+- a_job_whose_cymgr_was_being_started_at_a_restart_is_started_by_the_new_host
+- a_job_whose_cymgr_runs_across_a_restart_is_watched_to_its_end
+- a_job_that_ends_while_no_host_runs_keeps_its_end_and_each_exit_status
+Each new host takes the job to its end, and the comlog has each task's start and exit status once. No test waits on a clock to reach its point: a FIFO holds a job's first task, and a hold holds the host's own make or start.
+
+Red, for intent at red: on 2026-11-27 from 20:39Z to 20:52Z by date -u, in the Desk's light slot 01M8FBPXV4HJ1N7J7Y434D33TZ, on the bank 21eca22 with one planted defect at a time and one bin/devbin test rust each, at CARGO_BUILD_JOBS=2. Each defect is one line, and each turned its named test red, with 0 of 6 missed. forgets-queued (host.rs: a restart does not queue a waiting job again) turned a_job_that_waits_for_its_lane_across_a_restart_runs_on_the_new_host red. prepare-as-launch (host.rs: a restart starts cymgr for a job whose workspace was not ready) turned a_job_whose_workspace_was_being_made_at_a_restart_gets_it_made_and_runs red. launch-as-watch (host.rs: a restart watches a job whose cymgr never started) turned a_job_whose_cymgr_was_being_started_at_a_restart_is_started_by_the_new_host red. ignores-the-lock (host.rs: a restart does not read the job's lock) turned a_job_whose_cymgr_runs_across_a_restart_is_watched_to_its_end and the queue test red. ended-again (host.rs: a restart ends an ended job again) turned a_job_that_ends_while_no_host_runs_keeps_its_end_and_each_exit_status red. no-lock (job/run.rs: cymgr holds no lock) turned the watch test, the queue test, and job::run's a_second_cymgr_is_refused_while_the_first_holds_the_job_s_lock red. After each run the driver put the file back from the commit, and no process was left. The planted diffs, each run's .out, and the driver's log are in cc's scratch under 20261127/mutants-d0b9.
+
+Green: cc's proof run of 2026-11-27 at 20:52Z by date -u, in the same slot, measured 21eca2259113, clean at start and at close. fmt rust, test rust, and check all each ended with an empty verdict file. test rust ran cybrisvcs's 270 tests, cybrid's 3 and its suite's 7 (the 5 tests of restart.rs among them), cywkr's 5 and 3, and testkit's 9 and 7, with 0 failed. check all ran 10 of its 12 options, and 2 are inactive on this host. ps after: no process left, once devbin's heartbeat sleeps ended. The logs are in cc's scratch under 20261127/d0b9-proof-devbin-logs.
+
+design.md: section 20 takes the decisions of 6d89 and d0b9, with the record in the same commit, on main as 0d64ab3.
+
+Not in d0b9 (vc's split, option A): the facade and cybrid's daemon mode are WP 7d44, which is started on cc/7d44 and not built.
 
 ---
 
