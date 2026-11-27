@@ -1,0 +1,14 @@
+{
+  "id": "01M8ERWEGWGJSW8DKXX9S16Q7E",
+  "ts": "2026-11-27T15:09:49.983Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "Cybri",
+  "op": "init",
+  "subject": {
+    "type": "project",
+    "id": "Cybri"
+  },
+  "payload": {
+    "intent_version": "3.5.6"
+  }
+}
