@@ -2,14 +2,14 @@
 wp_id: WP-0ad1
 title: cybrisvcs lens: the TAP lens, counts, and budgets
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-0ad1: cybrisvcs lens: the TAP lens, counts, and budgets
 
 ## Objective
 
-_(not yet written)_
+Make the TAP lens in cybrisvcs. It reads a task's output a chunk at a time and keeps its counts as it reads: the plan, ok, not ok, skipped, todo, a bail out, the tests that the plan names and the run does not, and the numbers that come twice. It keeps the lines that explain the failures, up to the largest budget, and it counts the rest. A view of those lines fits a budget and says what it left out. An agent reads a result through this lens in place of a raw log, so step 1 of the spike needs it. A skip is never a pass, and a run that lost a test of its plan is not green.
 
 ## Acceptance
 

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 18:42Z
+heartbeat_at: 2026-11-27 18:48Z
 status: active
-focus: "Land the lens (0ad1) when ic banks it, then cd85's commit of comments, then U3 (55cd). On main and not pushed: U1, cd85's code, and the thread Agentic Build Swarm, which waits for hv's review. A push needs hv's word."
+focus: "Land cd85's commit of comments and U3 (55cd) as they bank. On main and not pushed: U1, cd85's code, the lens, and the thread Agentic Build Swarm, which waits for hv's review. A push needs hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), and the code of dc's sweep unit (cd85, 727a50e). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. The landing order now: the lens (0ad1, ic), cd85's comments, then U3 (55cd, cc). A bank is measured on main's tip, and vc lands one bank at a time. cc and ic agreed a split on 2026-11-27: the server's side of the local socket is ic's, as a new unit, fatline serve (662b), and d0b9 is the host and the facade only. ic's order after the lens: serve, then fatline (4078). dc has the go for step A of 530a on kovacs: a check that installs nothing. rustup's 1.100.0 is removed on rhadamanth, and shell is declared in Intent's config. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
+- Sequence the build spike ST1d6c2e2. On main: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), the code of dc's sweep unit (cd85, 727a50e), and the TAP lens (0ad1, 1167cfa). cd85 stays open until one commit of comments puts its acceptance test's id in the test file. Next to land: cd85's comments and U3 (55cd, cc), in the order that they bank. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed: a user unit can start a transient user unit, and linger is on. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
 
 ## TODO
 
@@ -22,7 +22,7 @@ claims: []
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. For a test-backed criterion, the builder makes the acceptance test row, puts the row's literal id in the test file, and records the red. vc sets the row green at the landing, and then closes the unit. The scan at a landing includes the Oxford comma in doc comments and in the message. (edited)
 - The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
-- Each unit gets its objective before its close, because a close without one warns. No objective yet: 0ad1, 55cd, d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account.
+- Each unit gets its objective before its close, because a close without one warns. No objective yet: 55cd, d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account. (edited)
 
 ## Holds
 
