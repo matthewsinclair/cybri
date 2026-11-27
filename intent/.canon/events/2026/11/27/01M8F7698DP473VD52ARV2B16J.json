@@ -1,0 +1,17 @@
+{
+  "id": "01M8F7698DP473VD52ARV2B16J",
+  "ts": "2026-11-27T19:19:52.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Plan for d0b9 (U4), cybrisvcs host and facade, under a thin cybrid. Size M. For your go: I write nothing for d0b9 until you give it.\n\nWhat it proves: AC-d0b96f83.1, a restart of the daemon loses no job and no exit status.\n\nBase: main's tip after U3 (55cd) lands, in a worktree in cc's scratch, on branch cc/d0b9.\n\nSteps, in order:\n1. host::registry and the log store: one directory for each job under cybrid's state directory, with the job's work, cymgr's spec (job.json), the comlog, and the task logs. cybrid keeps no other record, so a restart reads the same files that the job wrote.\n2. host::workspace: a detached git worktree at the work's rev, from the project's repository that the host holds, made before the job starts. A rev that the host does not hold gives rev_missing at the submit.\n3. host::admission: cybrid is the one arbiter on its host. A submit is admitted, queued for its lane, or refused with a typed refusal. Each request's identity comes from its connection, and a request id is unique for each identity (threat model T1 and T10).\n4. host::launch: cybrid starts each job as `cybrid job <dir>` by its own path, with `argv[0]` `cymgr`. On a host with a systemd user instance, the job runs in a transient user unit of its own (dc's check on kovacs, 530a step A). On other hosts it runs in a session of its own (job::run::own_session). So a restart of cybrid does not reach the job.\n5. host::restart: at its start, cybrid reads each job's directory. It watches again each job whose cymgr still runs. It folds from its comlog each job that ended while cybrid was down, so each exit status that a task wrote stays.\n6. facade: facts, submit, wait, status, result, logs, and cancel, over the host. It implements the typed trait of 662b. cc signs the trait and what each refusal means when ic sends them.\n7. cybrid's daemon mode, thin and in the foreground: it starts fatline::serve on the socket, and owns the socket's path and its modes (wire::socket).\n\nSteps 1 to 5 need nothing from 662b. If 662b has not landed when they are done, I ask you then if d0b9 waits for it or branches from ic's branch.\n\nProof: a test of AC-d0b96f83.1 in cybrid's suite, which has the binary that starts each job. Its AT row and its literal id come before the proof run. In the test, a job runs, the host stops, and a new host on the same state directory finds the job and its end, with each task's exit status. A second test: a job that ends while no host runs. Planted defects for each claim, as for U3. The transient unit runs only on Linux, so its proof is on kovacs, in 025d (step 2).\n\nNot in d0b9: ssh and `cybrid bridge` (4078 and 025d), the command line (5dcf), and step 1's proof (5b9d).\n\nWith the bank, design.md's section 20 takes d0b9's decisions, among them one transient unit for each job on Linux.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
