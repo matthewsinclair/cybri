@@ -1,0 +1,10 @@
+{
+  "id": "6ffdb33d",
+  "origin": "01M8FA7CXRMD54ZQH2962229DQ",
+  "title": "push-scanned: the scan before a push to the public remotes, as a devbin command with a bats suite",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "A push to Cybri's public remotes is permanent, so one command scans before it pushes. `bin/devbin push-scanned` takes vc's scan by hand into the tree: the classes of a finding, the names file from outside the tree, and the push of the scanned commit by its id. Each seat then gets the same scan. A broken pattern cannot give a green, because each class must first find a planted sample.",
+  "body": "",
+  "preamble": ""
+}

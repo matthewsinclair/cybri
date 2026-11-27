@@ -1,0 +1,8 @@
+{
+  "id": "AC-38ddb56e.1",
+  "text": "A test in testkit's suite fails when a file of wire names another module of cybrisvcs, when a file of model names a module that its rule does not allow, when a file of lens names a module other than model and wire, when a file of model or wire does I/O, and when cywkr's manifest names a dependency. It reads cybrisvcs's modules from the tree, and it fails when a module is there that the rules do not name. A control plants each breach, as testkit's controls do, and the guard finds it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

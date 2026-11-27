@@ -1,0 +1,8 @@
+{
+  "id": "AC-6ffdb33d.2",
+  "text": "At its first use, the command and vc's scan by hand agree on main's tip and on the range to each remote. vc records the comparison.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

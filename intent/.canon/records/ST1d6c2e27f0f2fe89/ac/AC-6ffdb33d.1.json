@@ -1,0 +1,8 @@
+{
+  "id": "AC-6ffdb33d.1",
+  "text": "The command reads one commit id and never the working tree. It scans the whole tree at that id, and each commit that a remote does not hold: its message, its author, its committer, and the lines that it adds. A bats test plants each class in a scratch repository with a bare remote: a home path, a fixed string of the names file, a whole word in exact case, an email address that is not allowed, and a key. The command finds each one. A finding pushes nothing, and a check that cannot run pushes nothing. A clean scan pushes the scanned id to each remote, and never with force.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

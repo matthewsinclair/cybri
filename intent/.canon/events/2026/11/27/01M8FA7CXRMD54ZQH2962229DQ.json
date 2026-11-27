@@ -1,0 +1,15 @@
+{
+  "id": "01M8FA7CXRMD54ZQH2962229DQ",
+  "ts": "2026-11-27T20:12:54.585Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/6ffdb33d"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "push-scanned: the scan before a push to the public remotes, as a devbin command with a bats suite"
+  }
+}
