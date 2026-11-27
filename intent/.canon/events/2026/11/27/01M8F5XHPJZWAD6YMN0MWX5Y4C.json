@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5XHPJZWAD6YMN0MWX5Y4C",
+  "ts": "2026-11-27T18:57:37.490Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "55cd cymgr as cybrid job, and cywkr (U3): ported onto U1 in the ruled shape, as three commits of work in progress on cc/55cd (to 31275b3, on main's e92f3ce), with the TAP adapter and the critic's findings fixed. The first stretch at 2b1b2b3 was green, and caught 30 of 30 planted defects. Next: squash into one bank commit on main's tip, then one light stretch for the proof run and all 33 planted defects (3 not run yet), then design.md's patch with the bank, then the END to vc with AT-55cd5c82.1's red note. WP 55cd's plan has the detail."
+  }
+}

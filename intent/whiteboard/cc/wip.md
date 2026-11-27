@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 18:42Z
+heartbeat_at: 2026-11-27 18:57Z
 status: active
-focus: "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0."
+focus: "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then all 33 planted defects from cc's driver in its scratch (3 not run yet). With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc, with the test file and the tests for AC-55cd5c82.1 and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes."
 claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 ---
 
@@ -13,14 +13,14 @@ claims: [ST1d6c2e27f0f2fe89/55cd5c82]
 
 ## DOING
 
-- 55cd cymgr as cybrid job, and cywkr (U3): the port onto U1 is in progress on cc/55cd in the ruled shape. cymgr's modules are cybrisvcs::job, its main is cybrid job, cywkr is std only, and the critic's findings are fixed (7faf661 in the old layout, and the Highlander fix in model::verdict). Next: a first booked run, then the proof run on main's tip after dc's cd85 lands, then the bank. (edited)
+- 55cd cymgr as cybrid job, and cywkr (U3): ported onto U1 in the ruled shape, as three commits of work in progress on cc/55cd (to 31275b3, on main's e92f3ce), with the TAP adapter and the critic's findings fixed. The first stretch at 2b1b2b3 was green, and caught 30 of 30 planted defects. Next: squash into one bank commit on main's tip, then one light stretch for the proof run and all 33 planted defects (3 not run yet), then design.md's patch with the bank, then the END to vc with AT-55cd5c82.1's red note. WP 55cd's plan has the detail. (edited)
 
 ## TODO
 
-- d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10). (edited)
+- d0b9 cybrisvcs host and facade (U4), after 55cd: a workspace at a rev, and a restart that loses no job. The socket's server side is ic's 662b, over one typed trait that cc's facade implements, and cc signs that trait and what each typed refusal means. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient user unit of its own: dc's check on kovacs passed (530a, step A). Each request's identity comes from the connection, and a request id is unique for each identity (threat model T1, T10). (edited)
 - 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank: the line on the socket server changes, because ic's fatline::serve is std only, with a thread for each connection, in cybrisvcs, and cybrid starts it and owns the socket's path and modes. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank, apply cc's patch from its scratch (fatline's server side in 662b, and U3's decisions), then intent sync --to-store, and commit the file with its record. As each later unit lands, add its decisions to section 20's list: from d0b9, one transient unit for each job on Linux. (edited)
 
 ## Holds
 
@@ -29,7 +29,6 @@ _(none)_
 ## Watch-outs
 
 - Landing rule (vc): a bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after cc's run, rebase and run again before the bank goes to vc, or say in the END why the new commits cannot touch what the run exercised. Order: U1 (388d), dc's cd85, then 0ad1 and 55cd as they bank. For a test-backed criterion (AC-55cd5c82.1), the END names the test file and the tests that prove it.
-- The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane.
 - vc's three rules from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record, after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row: intent at new, its literal id (eg AT-55cd5c82.1) as a comment in the test file that it cites before the proof run, and intent at red with what showed the red. vc sets it green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. In U3's bank, correct the lists in cc's own files, model and job.
 
 ## Decisions

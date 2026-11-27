@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5XHVNVYXFYE2421FCDT7Q",
+  "ts": "2026-11-27T18:57:37.653Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "d0b9 cybrisvcs host and facade (U4), after 55cd: a workspace at a rev, and a restart that loses no job. The socket's server side is ic's 662b, over one typed trait that cc's facade implements, and cc signs that trait and what each typed refusal means. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient user unit of its own: dc's check on kovacs passed (530a, step A). Each request's identity comes from the connection, and a request id is unique for each identity (threat model T1, T10)."
+  }
+}

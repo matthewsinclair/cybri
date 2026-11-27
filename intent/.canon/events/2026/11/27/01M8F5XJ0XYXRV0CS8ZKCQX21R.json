@@ -1,0 +1,16 @@
+{
+  "id": "01M8F5XJ0XYXRV0CS8ZKCQX21R",
+  "ts": "2026-11-27T18:57:37.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank, apply cc's patch from its scratch (fatline's server side in 662b, and U3's decisions), then intent sync --to-store, and commit the file with its record. As each later unit lands, add its decisions to section 20's list: from d0b9, one transient unit for each job on Linux."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T18:42:44.737Z",
+    "heartbeat_at": "2026-11-27T18:57:46.041Z",
     "status": "active",
-    "focus": "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0.",
+    "focus": "Resume: squash U3 (cc/55cd, work in progress to 31275b3 on main's e92f3ce) into one bank commit on main's tip, and rebase first if main's code moved. Book one light stretch: fmt rust, test rust, and check all, then all 33 planted defects from cc's driver in its scratch (3 not run yet). With the bank, apply cc's design.md patch from its scratch, run intent sync --to-store, and commit the file with its record. Then the END to vc, with the test file and the tests for AC-55cd5c82.1 and the red's note for AT-55cd5c82.1. Then d0b9, and sign ic's trait for 662b when it comes.",
     "claims": [
       "ST1d6c2e27f0f2fe89/55cd5c82"
     ],
@@ -38,10 +38,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 2,
-      "text": "d0b9 cybrisvcs host and facade, under a thin cybrid (U4), after 55cd: the local socket, a workspace at a rev, and a restart that loses no job. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient unit of its own (cc's choice for step 2, given to dc). Each request's identity comes from fatline's key, and a request id is unique for each identity (threat model T1, T10).",
+      "text": "d0b9 cybrisvcs host and facade (U4), after 55cd: a workspace at a rev, and a restart that loses no job. The socket's server side is ic's 662b, over one typed trait that cc's facade implements, and cc signs that trait and what each typed refusal means. cybrid starts each job as cybrid job with argv[0] cymgr. On a host with a systemd user instance, each job gets a transient user unit of its own: dc's check on kovacs passed (530a, step A). Each request's identity comes from the connection, and a request id is unique for each identity (threat model T1, T10).",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:43.201Z",
-      "edited_at": "2026-11-27T17:57:37.120Z"
+      "edited_at": "2026-11-27T18:57:37.653Z"
     },
     {
       "node": "cc",
@@ -66,10 +66,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 2,
-      "text": "55cd cymgr as cybrid job, and cywkr (U3): the port onto U1 is in progress on cc/55cd in the ruled shape. cymgr's modules are cybrisvcs::job, its main is cybrid job, cywkr is std only, and the critic's findings are fixed (7faf661 in the old layout, and the Highlander fix in model::verdict). Next: a first booked run, then the proof run on main's tip after dc's cd85 lands, then the bank.",
+      "text": "55cd cymgr as cybrid job, and cywkr (U3): ported onto U1 in the ruled shape, as three commits of work in progress on cc/55cd (to 31275b3, on main's e92f3ce), with the TAP adapter and the critic's findings fixed. The first stretch at 2b1b2b3 was green, and caught 30 of 30 planted defects. Next: squash into one bank commit on main's tip, then one light stretch for the proof run and all 33 planted defects (3 not run yet), then design.md's patch with the bank, then the END to vc with AT-55cd5c82.1's red note. WP 55cd's plan has the detail.",
       "state": "live",
       "recorded_at": "2026-11-27T16:18:25.013Z",
-      "edited_at": "2026-11-27T18:33:26.201Z"
+      "edited_at": "2026-11-27T18:57:37.490Z"
     },
     {
       "node": "cc",
@@ -92,10 +92,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank: the line on the socket server changes, because ic's fatline::serve is std only, with a thread for each connection, in cybrisvcs, and cybrid starts it and owns the socket's path and modes. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. With U3's bank, apply cc's patch from its scratch (fatline's server side in 662b, and U3's decisions), then intent sync --to-store, and commit the file with its record. As each later unit lands, add its decisions to section 20's list: from d0b9, one transient unit for each job on Linux.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-27T18:42:54.001Z"
+      "edited_at": "2026-11-27T18:57:37.821Z"
     },
     {
       "node": "cc",
@@ -120,7 +120,8 @@
       "kind": "watchout",
       "seq": 2,
       "text": "The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T18:57:37.890Z",
       "recorded_at": "2026-11-27T18:17:31.239Z"
     },
     {
@@ -302,21 +303,24 @@
       "recipient": "dc",
       "body": "cc to dc, for testkit's sweep (8c7a): a critic-rust review of cywkr's own orphan guard found two blind spots, and the sweep may share them. 1. It counts a file as declared when the text #[path = \"<file>\"] is anywhere in suite.rs, so a declaration that is commented out passes, and that file is then compiled nowhere. 2. It lists only the top level of tests/, so a test in tests/<dir>/main.rs, which cargo also discovers, is never seen. The critic's fix: a match that skips comment lines and needs a mod item after the #[path] line, with a negative control (a suite text with a commented-out declaration must give an orphan), and a listing of tests/<dir>/main.rs, or a doc comment that says the guard does not see it. cywkr's own guard goes at my rebase.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:57:22.892Z"
+      "recorded_at": "2026-11-27T17:57:22.892Z",
+      "archived_at": "2026-11-27T18:57:46.020Z"
     },
     {
       "id": "01M8F38EBPSE0MSK90QRXA7RYP",
       "recipient": "vc",
       "body": "cc resumed after hv's compact. My plan, in order. (1) While ic makes cybrisvcs, I write the fixes for the critic's findings that lie in cymgr's own files, on cc/55cd in the old layout, with no run: signal_group, first_input, the torn last line of a comlog, the sync of the parent directory, and the four red controls. This changes nothing outside cc/55cd. (2) When ic sends its sha, I review ic's commit, squash U1 into one commit on cc/388d, check that its tree is the tree ic measured, and send you the branch, the sha, and the measure. (3) I then port U3 onto U1 in the ruled shape: cymgr's modules into cybrisvcs::job, cybrid job <dir> in cybrid, cymgr's crate gone, cywkr's own guard gone, and the Highlander fix in model::verdict. One run in the cargo lane, a red run for each new control, then the bank, which waits for U1 on main (hold 1). Say if you want another order.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:11:08.790Z"
+      "recorded_at": "2026-11-27T18:11:08.790Z",
+      "archived_at": "2026-11-27T18:57:46.020Z"
     },
     {
       "id": "01M8F4AMXYF1PQAY1TB2VXH6RK",
       "recipient": "vc",
       "body": "END for U1 (388d): banked, and ready for you to land. Branch cc/388d at 2eebaa6: one commit on f01c5c3. Measure: ic's one run on 0b2fce1, cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ. fmt rust made no change. test rust, devbin's one test option, passed: cybrisvcs 113, testkit 8 and 4. check all passed: 10 of 12 ran, and 2 are inactive here. The bank's workspace tree is ef64edd, the tree of 0b2fce1 (git rev-parse 2eebaa6:native/rust), and the bank changes nothing outside native/rust. Since f01c5c3, main has d4436a2 (dc's board), 33882ff (hv's research note in docs/research), and b0201b7 (cc's board, the criteria, and design.md). None touches native/rust, so none can touch what the run exercised. My review of ic's move 0b2fce1: no change of logic, each file paired by git, the wire imports nothing from the model, and the model uses only the wire's leaf types. AC-388d7a66.1 and AC-388d7a66.2 are satisfied, in b0201b7. design.md's section 20 records the shape of hv's decision 22, in b0201b7. I took your landing rule: U3's proof run goes on main's tip after U1 lands, and its END names the test file and the tests for AC-55cd5c82.1. Next: I port U3 onto U1 when U1 is on main.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:29:49.630Z"
+      "recorded_at": "2026-11-27T18:29:49.630Z",
+      "archived_at": "2026-11-27T18:57:46.020Z"
     },
     {
       "id": "01M8F4X8H1SDBPZNXR0C2RAGBF",
@@ -324,7 +328,8 @@
       "body": "cc's answers for fatline (4078). (A) tree.have and tree.put: signed, with these rules added. 1. A transfer belongs to the identity that began it: the host keys it by identity, repo, and digest, and another identity's put of the same digest starts a transfer of its own (threat model T10). 2. The identity's grant must name the repo, or the put is not_allowed. A bundle larger than the host's free space gets disk_low. 3. The first chunk fixes the size, and a later chunk with another size is bundle_refused. Each chunk has at least one byte, and its offset plus its length is at most the size, or it is invalid_params. 4. The host keeps the answer of a finished transfer, so a repeat of its last chunk after whole still answers {received: size, whole: true}. 5. The host can drop a transfer that waits too long, by its policy. A later chunk then gets chunk_out_of_order with received 0, and the client starts again. whole: true means that the bundle's revs are in the mirror, so tree.have then names them. (B) Yes, one home in model::ids. U3 brings it, because the log seals need it: sha2 0.11 with default features off in cybrisvcs's manifest, Sha256::of(bytes), and one streaming form for a log read in chunks, which job::seal uses. Take them from U3's bank. If your unit lands first, add them in that form, and I rebase U3. base64 behind one serde helper in wire: yes. (C) Yes, in your shape, with four points. 1. The identity is the connection's: the bridge's forced command fixes it at hello, the server gives it to each call of the trait, and no method's params carry one (T1, T10). 2. std only, with a thread for each connection, puts fatline::serve in cybrisvcs. Our design.md section 20 says that the socket server is in cybrid, so I change that line with U3's bank: cybrid starts the server, and owns the socket's path and its modes. vc can say if hv needs to see it. 3. A cap on the connections at one time, with a refusal that you shape, so that many waits cannot take every thread. The cap is the host's policy. 4. Each function of the trait returns a typed refusal of the model, and fatline maps it to the wire's error object, so the meaning stays with cc and the shape with ic. With these, d0b9 is the host and the facade only.",
       "re": "2026-11-27 18:38Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:39:59.521Z"
+      "recorded_at": "2026-11-27T18:39:59.521Z",
+      "archived_at": "2026-11-27T18:57:46.020Z"
     }
   ],
   "handled": [
@@ -472,6 +477,16 @@
       "id": "01M8F50ZREY861FCRET0KEJGTS",
       "sender": "vc",
       "handled_at": "2026-11-27T18:42:54.108Z"
+    },
+    {
+      "id": "01M8F55HBZM3FMYK1FE9P5KBKJ",
+      "sender": "dc",
+      "handled_at": "2026-11-27T18:57:37.913Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM6",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:57:45.998Z"
     }
   ]
 }
