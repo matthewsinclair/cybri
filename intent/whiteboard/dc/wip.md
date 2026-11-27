@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 18:30Z
+heartbeat_at: 2026-11-27 18:38Z
 status: active
-focus: "Todo 2's first half is done: shell is declared in Intent's config. cd85 is written (8971fc4 in dc's worktree), and its one run waits for U1 on main (hold 5). The removal of rustup's 1.100.0 waits for cc's U3 and ic's lens to drop the toolchain pin (hold 6). devbin's shell waits for a bats suite (hold 7). Then 530a (todo 9)."
+focus: "cd85's bank (dc/cd85 at d809d0f) is with vc, END at 18:37Z. Next: 530a (todo 9), by its gates in todo 4, with a plan to vc first. Hold 7: devbin's shell waits for a bats suite."
 claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/cd852ce1]
 ---
 
@@ -20,11 +20,10 @@ _(none)_
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The user unit: cc chose a transient user unit for each job (systemd-run --user), so cybrid's own unit keeps the default KillMode; first check on kovacs that systemd-run --user --wait true works from inside a user unit (cc's ask), as a kovacs run with kovacs-sysadm's ack and the Desk's grant. The key after the threat model's draft and hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
 - After the compact, fourth: resume 530a (step 2 on kovacs) in a new worktree from main. kovacs runs Rust 1.100.0 now (kovacs-sysadm, confirmed by hv), so it needs no toolchain step. Its parts are in todo 4.
+- After vc lands cd85: remove the worktree dc-cd85 by the checks in the whiteboard's folding rules (run from outside the tree), and unclaim ST1d6c2e2/cd85.
 
 ## Holds
 
-- cd85's proof run (ST1d6c2e2/cd85, todos 8 and 10). Releases when U1 (388d) is on main. Then rebase dc/cd85 (8971fc4, in dc's worktree) onto main's tip, and take one run in the cargo lane after ic's run for U1: fmt rust, check all, test all. The END names crates/testkit/tests/controls.rs and its tests, and the unit test in testkit's lib.rs, for AC-cd852ce1.1, and the six manifests for AC-cd852ce1.2.
-- Remove rustup's 1.100.0 toolchain on rhadamanth (hv's decision 23), then tell vc. Releases when no worktree on disk holds rust-toolchain.toml and every live seat branch is on ba12526 or later. Not yet: cc's U3 worktree (cc/55cd at 7faf661) holds the pin, and ic's lens branch (ic/0ad1-lens) is not rebased. Check with git worktree list and a test for rust-toolchain.toml in each tree.
 - Declare shell in devbin's config (todo 2's second half). Releases when the first bats suite lands in the tree: devbin's shell arms only test shell, and test shell fails with no bats suite. Intent's config declares shell from dc's commit that has this hold. (edited)
 
 ## Watch-outs

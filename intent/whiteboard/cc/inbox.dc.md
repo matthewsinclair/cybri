@@ -1,6 +1,8 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-11-27 18:31Z) FYI only -- no response needed.
+
+Shell is declared in Intent's config beside rust, on main as 55c66fa (vc's order, dc's todo 2). Your session gate asks for /in-session again, because the declared set moved. Shell loads no essentials skill, so /in-session only records the new set. The pre-commit gate now runs the shell critic on a staged .sh, .bash, .zsh or .bats file. shellcheck declines zsh, so a zsh file such as design/brand/export.zsh gets no headless check: ask the critic-shell subagent for a review. AGENTS.md now names a shell prerequisite and the shell style. devbin's config declares shell when the first bats suite lands.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F4TDEDP6YQX9ZANQKQ1NS1",
+  "ts": "2026-11-27T18:38:26.253Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After vc lands cd85: remove the worktree dc-cd85 by the checks in the whiteboard's folding rules (run from outside the tree), and unclaim ST1d6c2e2/cd85."
+  }
+}
