@@ -1,0 +1,676 @@
+#!/usr/bin/env bash
+#
+# devbin: summary = Scan main for what must stay out of the public tree, then push it to each remote by its id
+# devbin: group = Ship
+#
+# push-scanned -- the scan before a push of main to the public remotes
+# (ST1d6c2e2/6ffdb33d). bin/.devbin/help/push-scanned.md says what it finds,
+# how to write its names file, and how it exits.
+#
+# This runs as a SEPARATE PROCESS, with the environment that devbin gives a
+# handler: DEVBIN_NAME, PROJECT_ROOT, DEVBIN_LIB, DEVBIN_COMMAND, and
+# DEVBIN_INVOKE. It resolves main to one commit id at its start, and asks each
+# url that a push goes to for its main, with git ls-remote. Each git command
+# of the scan reads that commit, or an object that a remote does not hold, and
+# never the working tree, the index, or a replacement ref.
+#
+# Exit 1 always means a finding. Each exit that no verdict plans, eg an unset
+# variable or a command that fails where nothing checks it, leaves with 2, as
+# a scan that cannot run.
+#
+# This file writes out no address, key, or home path whole, because the scan
+# reads this file too: each sample is put together from its parts at run
+# time.
+#
+set -euo pipefail
+
+# The verdict of the exit to come, set just before each planned exit. The
+# scratch directory, once it is made.
+VERDICT=""
+TMP=""
+
+# leave: on each exit, removes the scratch directory. An exit that is not 0
+# and that no verdict planned leaves with 2, so that exit 1 always means a
+# finding. An exit in the middle of the push leaves with 4, because a remote
+# can hold the id then.
+leave() {
+  local rc=$?
+  if [ -n "$TMP" ]; then
+    rm -rf -- "$TMP" || printf '%s: cannot remove its scratch directory %s\n' "${0##*/}" "$TMP" >&2
+  fi
+  [ "$rc" -ne 0 ] || return 0
+  case "$VERDICT" in
+    "")
+      printf '%s: stopped with exit %s before a verdict, so the scan cannot run, and nothing is pushed\n' \
+        "${0##*/}" "$rc" >&2
+      exit 2
+      ;;
+    pushing)
+      printf '%s: stopped during the push (exit %s), so a remote can hold the id\n' "${0##*/}" "$rc" >&2
+      exit 4
+      ;;
+  esac
+}
+trap leave EXIT
+
+: "${DEVBIN_LIB:?run me through the devbin dispatcher}" "${DEVBIN_NAME:?run me through the devbin dispatcher}"
+: "${DEVBIN_COMMAND:?run me through the devbin dispatcher}" "${DEVBIN_INVOKE:?run me through the devbin dispatcher}"
+: "${PROJECT_ROOT:?run me through the devbin dispatcher}"
+# shellcheck source=/dev/null
+. "$DEVBIN_LIB/helpers"
+
+# hv's own address, which hv's decision 8 allows in the public tree.
+readonly HV_EMAIL='hello@matthewsinclair.com'
+
+# An address: a local part, an @, and a domain whose last label is letters.
+readonly EMAIL_ERE='[[:alnum:]._%+-]+@[[:alnum:]-]+(\.[[:alnum:]-]+)*\.[[:alpha:]]{2,}'
+
+# The private keys, public ssh keys, and tokens that the key class finds.
+# key_samples gives a sample for each one, in the same order.
+readonly -a KEY_ERES=(
+  '-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----'
+  '(ssh-(rsa|dss|ed25519)|ecdsa-sha2-nistp(256|384|521)|sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com) AAAA[0-9A-Za-z+/]{16,}'
+  'AKIA[0-9A-Z]{16}'
+  'gh[pousr]_[0-9A-Za-z]{36}'
+  'github_pat_[0-9A-Za-z_]{22,}'
+  'glpat-[0-9A-Za-z_-]{20,}'
+  'xox[abprs]-[0-9A-Za-z-]{10,}'
+  'sk-ant-[0-9A-Za-z_-]{20,}'
+)
+
+usage() {
+  cat <<EOF
+usage: $DEVBIN_INVOKE $DEVBIN_COMMAND --names <file> [--check] [<remote>...]
+
+Scans main for what must stay out of the public tree, then pushes it to each
+remote by its id. With no remote named, it pushes to each remote of the
+repository. --check scans, and pushes nothing. $DEVBIN_INVOKE help $DEVBIN_COMMAND
+says what it finds, how to write the names file, and how it exits.
+EOF
+}
+
+say() { printf '%s %s: %s\n' "$DEVBIN_NAME" "$DEVBIN_COMMAND" "$*"; }
+
+# fault <words>: the scan cannot run. It pushes nothing, and exits 2.
+fault() {
+  printf '%s %s: %s\n' "$DEVBIN_NAME" "$DEVBIN_COMMAND" "$*" >&2
+  VERDICT=fault
+  exit 2
+}
+
+usage_error() {
+  printf '%s %s: %s\n' "$DEVBIN_NAME" "$DEVBIN_COMMAND" "$*" >&2
+  usage >&2
+  VERDICT=fault
+  exit 2
+}
+
+# git in the repository, as its own config says, with no replacement ref.
+repo_git() { git --no-replace-objects -C "$PROJECT_ROOT" "$@"; }
+
+# git for the scan, in the repository: no system or global config file, no
+# user attributes file, no replacement ref, and the attributes of the scanned
+# commit. A push sends the objects that a replacement ref hides, so the scan
+# reads those objects too.
+scan_git() {
+  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+    git --no-replace-objects -C "$PROJECT_ROOT" --attr-source="$ID" -c core.attributesFile=/dev/null "$@"
+}
+
+# git for the scan of files in the scratch directory, outside each repository.
+loose_git() {
+  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+    git -c core.attributesFile=/dev/null "$@"
+}
+
+parse() {
+  NAMES=""
+  CHECK=0
+  REMOTES=()
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      -h | --help)
+        usage
+        exit 0
+        ;;
+      --check)
+        CHECK=1
+        shift
+        ;;
+      --names)
+        [ "$#" -ge 2 ] || usage_error "--names needs a file"
+        NAMES="$2"
+        shift 2
+        ;;
+      --names=*)
+        NAMES="${1#--names=}"
+        shift
+        ;;
+      --)
+        shift
+        REMOTES+=("$@")
+        break
+        ;;
+      -*) usage_error "no such option: $1" ;;
+      *)
+        REMOTES+=("$1")
+        shift
+        ;;
+    esac
+  done
+  [ -n "$NAMES" ] || usage_error "--names <file> is needed"
+}
+
+# The id of main, read once, and each remote to push to.
+resolve() {
+  ID="$(repo_git rev-parse --verify --quiet 'refs/heads/main^{commit}')" ||
+    fault "the repository has no branch main"
+  local list
+  if [ "${#REMOTES[@]}" -eq 0 ]; then
+    list="$(repo_git remote)" || fault "git remote failed"
+    [ -n "$list" ] || fault "the repository has no remote"
+    mapfile -t REMOTES <<<"$list"
+  fi
+  local remote
+  for remote in "${REMOTES[@]}"; do
+    repo_git remote get-url "$remote" >/dev/null 2>&1 || fault "the repository has no remote named $remote"
+  done
+}
+
+# Reads the names file. A plain line is a fixed string in any case. A line
+# `word <string>` is a whole word in exact case. A line `allow <where>:
+# <text>` takes out the findings at <where> whose whole line is <text>.
+read_names() {
+  [ -f "$NAMES" ] && [ -r "$NAMES" ] || fault "cannot read the names file $NAMES"
+  ANY=()
+  WORDS=()
+  ALLOWS=()
+  local line n=0
+  while IFS= read -r line || [ -n "$line" ]; do
+    n=$((n + 1))
+    case "$line" in
+      "") fault "line $n of the names file is blank" ;;
+      *$'\r'*) fault "line $n of the names file holds a carriage return" ;;
+      "word "?*) WORDS+=("${line#word }") ;;
+      "allow "?*": "?*) ALLOWS+=("${line#allow }") ;;
+      "word "* | "allow "*) fault "line $n of the names file is a word line or an allow line with no string" ;;
+      *) ANY+=("$line") ;;
+    esac
+  done <"$NAMES"
+  [ "$((${#ANY[@]} + ${#WORDS[@]}))" -gt 0 ] || fault "the names file holds no string to find"
+}
+
+# The patterns of each class, one in each line of $TMP/pat/<class>.
+write_patterns() {
+  mkdir "$TMP/pat"
+  local home="${HOME%/}" user="${USER:-}"
+  [ -n "$user" ] || user="$(id -un)"
+  case "$home" in
+    /?*) ;;
+    *) fault "HOME is not a directory below /, so the home class has no pattern" ;;
+  esac
+  [ -n "$user" ] || fault "the user name is empty, so the home class has no pattern"
+  printf '%s\n' "$home" "/Users/$user" "/home/$user" | awk '!seen[$0]++' >"$TMP/pat/home"
+  CLASSES=(home)
+  if [ "${#ANY[@]}" -gt 0 ]; then
+    printf '%s\n' "${ANY[@]}" >"$TMP/pat/names"
+    CLASSES+=(names)
+  fi
+  if [ "${#WORDS[@]}" -gt 0 ]; then
+    printf '%s\n' "${WORDS[@]}" >"$TMP/pat/word"
+    CLASSES+=(word)
+  fi
+  printf '%s\n' "$EMAIL_ERE" >"$TMP/pat/email"
+  printf '%s\n' "${KEY_ERES[@]}" >"$TMP/pat/key"
+  CLASSES+=(email key)
+}
+
+# The git grep options of a class, in OPTS.
+options_of() {
+  case "$1" in
+    home) OPTS=(-F) ;;
+    names) OPTS=(-F -i) ;;
+    word) OPTS=(-F -w) ;;
+    email | key) OPTS=(-E) ;;
+    *) fault "no class named $1" ;;
+  esac
+}
+
+# grep_into <out> <command...>: runs a git grep with its stdout in <out>. An
+# exit but 0 (a hit) or 1 (no hit) stops the scan.
+grep_into() {
+  local out="$1" status=0
+  shift
+  "$@" >"$out" 2>"$out.err" || status=$?
+  [ "$status" -le 1 ] || fault "git grep failed with exit $status: $(head -n 3 "$out.err")"
+}
+
+# The ASCII letters of a string, each in the other case.
+swapcase() { printf '%s' "$1" | tr 'a-zA-Z' 'A-Za-z'; }
+
+# control <class> <pattern> <what>: greps a sample with the class's options
+# and that one pattern. The sample is each line of HITS, which the pattern
+# must find, then each line of MISSES, which it must not find: two arrays
+# that the caller sets. The scan stops unless the pattern finds each line of
+# HITS and no line of MISSES. So a pattern that cannot match, eg a word
+# boundary that git grep does not take, never passes as a clean scan.
+control() {
+  local class="$1" pattern="$2" what="$3"
+  local out="$TMP/control/out" lineno n
+  local -A got=()
+  [ "${#HITS[@]}" -gt 0 ] || fault "the $class class has no sample for $what"
+  printf '%s\n' "${HITS[@]}" ${MISSES[@]+"${MISSES[@]}"} >"$TMP/control/sample"
+  printf '%s\n' "$pattern" >"$TMP/control/pattern"
+  options_of "$class"
+  grep_into "$out" loose_git -C "$TMP/control" grep --no-index -z -n -I "${OPTS[@]}" \
+    -f pattern -- sample
+  while IFS= read -r -d '' _ && IFS= read -r -d '' lineno && IFS= read -r _; do
+    got["$lineno"]=1
+  done <"$out"
+  for ((n = 1; n <= ${#HITS[@]}; n++)); do
+    [ -n "${got[$n]+set}" ] || fault "the $class class cannot find its sample for $what"
+  done
+  for ((n = ${#HITS[@]} + 1; n <= ${#HITS[@]} + ${#MISSES[@]}; n++)); do
+    [ -z "${got[$n]+set}" ] || fault "the $class class finds a sample for $what that it must not find"
+  done
+  CONTROLS=$((CONTROLS + 1))
+}
+
+# A sample for each key pattern, in the order of KEY_ERES, put together from
+# its parts, in KEY_SAMPLES.
+key_samples() {
+  local dashes='-----'
+  KEY_SAMPLES=(
+    "$(printf 'a %s%s %s %s%s b' "$dashes" BEGIN OPENSSH 'PRIVATE KEY' "$dashes")"
+    "$(printf 'a %s %s%s b' ssh-ed25519 AAAA C3NzaC1lZDI1NTE5AAAAIPlantedPlanted)"
+    "$(printf 'a %s%s b' AKIA PLANTED0PLANTED0)"
+    "$(printf 'a %s_%s b' ghp Planted0123456789Planted0123456789ab)"
+    "$(printf 'a %s_%s b' github_pat Planted_0123456789_Planted)"
+    "$(printf 'a %s-%s b' glpat Planted-0123456789-Planted)"
+    "$(printf 'a %s-%s b' xoxb Planted-0123456789)"
+    "$(printf 'a %s-%s b' sk-ant Planted_0123456789-Planted)"
+  )
+  [ "${#KEY_SAMPLES[@]}" -eq "${#KEY_ERES[@]}" ] ||
+    fault "the key class has ${#KEY_ERES[@]} patterns and ${#KEY_SAMPLES[@]} samples"
+}
+
+# Proves each pattern on a sample in the scratch directory before the scan.
+run_controls() {
+  mkdir "$TMP/control"
+  CONTROLS=0
+  local pattern n swapped
+  n=0
+  while IFS= read -r pattern; do
+    n=$((n + 1))
+    HITS=("at $pattern/x")
+    MISSES=()
+    control home "$pattern" "home path $n"
+  done <"$TMP/pat/home"
+  n=0
+  for pattern in "${ANY[@]+"${ANY[@]}"}"; do
+    n=$((n + 1))
+    HITS=("_${pattern}_" "_$(swapcase "$pattern")_")
+    MISSES=()
+    control names "$pattern" "the names file's string $n"
+  done
+  n=0
+  for pattern in "${WORDS[@]+"${WORDS[@]}"}"; do
+    n=$((n + 1))
+    swapped="$(swapcase "$pattern")"
+    HITS=("a $pattern b")
+    MISSES=("x${pattern}x")
+    [ "$swapped" = "$pattern" ] || MISSES+=("a $swapped b")
+    control word "$pattern" "the names file's word $n"
+  done
+  # An address to report, three that are allowed, and a schema name that is
+  # no address at all.
+  local -a report allowed
+  report=("$(printf 'a %s@%s b' planted mail.private-host.net)")
+  allowed=(
+    "a $HV_EMAIL b"
+    "$(printf 'a %s@%s b' planted users.noreply.github.com)"
+    "$(printf 'a %s@%s b' planted example.com)"
+  )
+  HITS=("${report[@]}" "${allowed[@]}")
+  MISSES=("$(printf '"schema": "intent/board@%s"' 4.1)")
+  control email "$EMAIL_ERE" "an address"
+  local line
+  for line in "${report[@]}"; do
+    unallowed_emails "$line" || fault "the email class allows the address that it must report"
+  done
+  for line in "${allowed[@]}"; do
+    ! unallowed_emails "$line" || fault "the email class reports an allowed address in: $line"
+  done
+  key_samples
+  for n in "${!KEY_ERES[@]}"; do
+    HITS=("${KEY_SAMPLES[$n]}")
+    MISSES=()
+    control key "${KEY_ERES[$n]}" "key pattern $((n + 1))"
+  done
+}
+
+# Whether an address is one that the public tree may hold.
+email_allowed() {
+  local address="${1,,}"
+  local domain="${address#*@}"
+  case "$address" in
+    "$HV_EMAIL" | noreply@github.com) return 0 ;;
+  esac
+  case "$domain" in
+    users.noreply.github.com) return 0 ;;
+    example.com | example.net | example.org | *.example.com | *.example.net | *.example.org) return 0 ;;
+    *.example | *.test | *.invalid | *.localhost | localhost) return 0 ;;
+  esac
+  return 1
+}
+
+# Whether a line holds an address that is not allowed. git grep saw an
+# address in it, so a line in which this shell's regex sees none is reported
+# too.
+unallowed_emails() {
+  local rest="$1" address found=0
+  while [[ "$rest" =~ $EMAIL_ERE ]]; do
+    found=1
+    address="${BASH_REMATCH[0]}"
+    email_allowed "$address" || return 0
+    rest="${rest#*"$address"}"
+  done
+  [ "$found" -eq 1 ] || return 0
+  return 1
+}
+
+# add_finding <class> <where> <place> <text>: keeps a finding, unless its
+# addresses are all allowed, or an allow line names its <where> and <text>.
+# No allow line takes out a key.
+add_finding() {
+  local class="$1" where="$2" place="$3" text="$4" allow
+  if [ "$class" = email ] && ! unallowed_emails "$text"; then
+    return 0
+  fi
+  if [ "$class" != key ]; then
+    for allow in "${ALLOWS[@]+"${ALLOWS[@]}"}"; do
+      [ "$allow" != "$where: $text" ] || return 0
+    done
+  fi
+  F_CLASS+=("$class")
+  F_PLACE+=("$place")
+  F_TEXT+=("$text")
+}
+
+# The files with a hit that git grep reads as binary: each one in <all> and
+# not in <text>, as NUL-separated paths.
+binary_paths() {
+  local all="$1" text="$2" path
+  local -A in_text=()
+  while IFS= read -r -d '' path; do in_text["$path"]=1; done <"$text"
+  while IFS= read -r -d '' path; do
+    [ -n "${in_text[$path]+set}" ] || printf '%s\0' "$path"
+  done <"$all"
+}
+
+# scan_tree <class>: each file of the tree at the id.
+scan_tree() {
+  local class="$1" out="$TMP/out" path lineno line
+  options_of "$class"
+  grep_into "$out" scan_git grep -z -n -I "${OPTS[@]}" -f "$TMP/pat/$class" "$ID" --
+  while IFS= read -r -d '' path && IFS= read -r -d '' lineno && IFS= read -r line; do
+    [[ "$lineno" =~ ^[0-9]+$ ]] || fault "cannot read the output of git grep"
+    path="${path#"$ID":}"
+    add_finding "$class" "$path" "$path:$lineno" "$line"
+  done <"$out"
+  grep_into "$out.all" scan_git grep -z -l "${OPTS[@]}" -f "$TMP/pat/$class" "$ID" --
+  grep_into "$out.text" scan_git grep -z -l -I "${OPTS[@]}" -f "$TMP/pat/$class" "$ID" --
+  binary_paths "$out.all" "$out.text" >"$out.binary" ||
+    fault "cannot list the binary files that the $class class finds in the tree"
+  while IFS= read -r -d '' path; do
+    path="${path#"$ID":}"
+    add_finding "$class" "$path" "$path" "(a binary file)"
+  done <"$out.binary"
+}
+
+# plural <n> <word>: the number and the word, with an s when n is not 1.
+plural() {
+  if [ "$1" -eq 1 ]; then
+    printf '%s %s' "$1" "$2"
+  else
+    printf '%s %ss' "$1" "$2"
+  fi
+}
+
+# push_urls <remote>: each url that a push to the remote goes to, in URLS, as
+# git expands pushurl, pushInsteadOf, and insteadOf.
+push_urls() {
+  local list
+  list="$(repo_git remote get-url --push --all "$1")" || fault "git remote get-url --push failed for $1"
+  [ -n "$list" ] || fault "the remote $1 has no url to push to"
+  mapfile -t URLS <<<"$list"
+}
+
+# remote_main <url> <where>: the id of main at the url, as the url gives it
+# now, in TIP, or nothing when it has no main. It asks the url that a push
+# goes to, and never reads a remote-tracking ref, so a ref that is out of date
+# hides no commit. <where> names the url in each message, because a url can
+# hold a credential.
+remote_main() {
+  local url="$1" where="$2" status=0
+  git_remote -C "$PROJECT_ROOT" ls-remote --refs "$url" refs/heads/main \
+    >"$TMP/ls-remote" 2>"$TMP/ls-remote.err" || status=$?
+  [ "$status" -eq 0 ] ||
+    fault "git ls-remote failed for $where with exit $status: $(text_shown "$(head -n 3 "$TMP/ls-remote.err")")"
+  TIP="$(awk -F '\t' '$2 == "refs/heads/main" { print $1 }' "$TMP/ls-remote")" ||
+    fault "cannot read what git ls-remote gave for $where"
+  case "$TIP" in
+    "") return 0 ;;
+    *[!0-9a-f]*) fault "cannot read the main of $where from git ls-remote" ;;
+  esac
+  [ "${#TIP}" -eq 40 ] || [ "${#TIP}" -eq 64 ] || fault "cannot read the main of $where from git ls-remote"
+}
+
+# The objects that each push url does not hold, in $TMP/scan: each commit's
+# message, author, and committer, each blob, and the path of each tree and
+# blob. For a url with no main, it is the whole history. A url whose main
+# this repository does not hold stops the scan, because what that url holds
+# cannot be known here.
+collect_range() {
+  local remote url where count against i objects="$TMP/objects"
+  local -a not
+  : >"$objects"
+  RANGE=()
+  for remote in "${REMOTES[@]}"; do
+    push_urls "$remote"
+    i=0
+    for url in "${URLS[@]}"; do
+      i=$((i + 1))
+      where="$remote"
+      [ "${#URLS[@]}" -eq 1 ] || where="$remote, push url $i of ${#URLS[@]}"
+      remote_main "$url" "$where"
+      if [ -z "$TIP" ]; then
+        not=()
+        against="it has no main, so this is the whole history"
+      else
+        scan_git cat-file -e "$TIP^{commit}" 2>/dev/null ||
+          fault "the main of $where is $TIP, which this repository does not hold: fetch from $remote first"
+        not=(--not "$TIP")
+        against="against its main ${TIP:0:12}"
+      fi
+      scan_git rev-list --objects "$ID" ${not[@]+"${not[@]}"} >>"$objects" ||
+        fault "git rev-list failed for $where"
+      count="$(scan_git rev-list --count "$ID" ${not[@]+"${not[@]}"})" ||
+        fault "git rev-list failed for $where"
+      RANGE+=("$where: $(plural "$count" commit) that it does not hold, $against")
+    done
+  done
+  awk '!seen[$1]++' "$objects" |
+    scan_git cat-file --batch-check='%(objectname) %(objecttype) %(rest)' >"$objects.typed" ||
+    fault "git cat-file failed on the objects that a remote does not hold"
+  mkdir -p "$TMP/scan/commit" "$TMP/scan/blob"
+  : >"$TMP/scan/paths"
+  declare -gA BLOB_PATH=()
+  local sha type path
+  while IFS=' ' read -r sha type path; do
+    case "$type" in
+      commit)
+        mkdir "$TMP/scan/commit/$sha"
+        scan_git show -s --format=%B "$sha" >"$TMP/scan/commit/$sha/message" || fault "git show failed for $sha"
+        scan_git show -s --format='%an <%ae>' "$sha" >"$TMP/scan/commit/$sha/author" || fault "git show failed for $sha"
+        scan_git show -s --format='%cn <%ce>' "$sha" >"$TMP/scan/commit/$sha/committer" || fault "git show failed for $sha"
+        ;;
+      blob)
+        BLOB_PATH["$sha"]="$path"
+        scan_git cat-file blob "$sha" >"$TMP/scan/blob/$sha" || fault "git cat-file failed for $sha"
+        printf '%s\n' "$path" >>"$TMP/scan/paths"
+        ;;
+      tree) [ -z "$path" ] || printf '%s\n' "$path" >>"$TMP/scan/paths" ;;
+      *) fault "git cat-file gave the type $type for $sha" ;;
+    esac
+  done <"$objects.typed"
+  scan_git ls-tree -r -z --name-only "$ID" | tr '\0' '\n' >>"$TMP/scan/paths" ||
+    fault "git ls-tree failed for $ID"
+}
+
+# Where a hit in $TMP/scan is, as a finding says it and as an allow line
+# names it, in PLACE and WHERE.
+place_of() {
+  local file="$1" lineno="$2" sha
+  case "$file" in
+    commit/*/message)
+      sha="${file#commit/}"
+      sha="${sha%/message}"
+      WHERE="$sha"
+      PLACE="commit ${sha:0:12} message:$lineno"
+      ;;
+    commit/*/author | commit/*/committer)
+      sha="${file#commit/}"
+      WHERE="${sha%/*}"
+      PLACE="commit ${WHERE:0:12} ${file##*/}"
+      ;;
+    blob/*)
+      sha="${file#blob/}"
+      WHERE="${BLOB_PATH[$sha]}"
+      PLACE="$WHERE (blob ${sha:0:12} that a remote does not hold):$lineno"
+      ;;
+    paths)
+      WHERE="(path)"
+      PLACE="a path"
+      ;;
+    *) fault "a hit in the scratch directory has no place: $file" ;;
+  esac
+}
+
+# scan_range <class>: each object that a remote does not hold, and each
+# path.
+scan_range() {
+  local class="$1" out="$TMP/out" file lineno line
+  options_of "$class"
+  grep_into "$out" loose_git -C "$TMP/scan" grep --no-index -z -n -I "${OPTS[@]}" \
+    -f "$TMP/pat/$class" -- .
+  while IFS= read -r -d '' file && IFS= read -r -d '' lineno && IFS= read -r line; do
+    [[ "$lineno" =~ ^[0-9]+$ ]] || fault "cannot read the output of git grep"
+    place_of "$file" "$lineno"
+    if [ "$WHERE" = "(path)" ]; then
+      WHERE="$line"
+    fi
+    add_finding "$class" "$WHERE" "$PLACE" "$line"
+  done <"$out"
+  grep_into "$out.all" loose_git -C "$TMP/scan" grep --no-index -z -l "${OPTS[@]}" \
+    -f "$TMP/pat/$class" -- .
+  grep_into "$out.text" loose_git -C "$TMP/scan" grep --no-index -z -l -I "${OPTS[@]}" \
+    -f "$TMP/pat/$class" -- .
+  binary_paths "$out.all" "$out.text" >"$out.binary" ||
+    fault "cannot list the binary files that the $class class finds in the range"
+  while IFS= read -r -d '' file; do
+    place_of "$file" 0
+    add_finding "$class" "$WHERE" "${PLACE%:0}" "(a binary file)"
+  done <"$out.binary"
+}
+
+# Prints each finding once, in order, and says if the scan is clean.
+report() {
+  local i seen="" key text
+  FOUND=0
+  for i in "${!F_CLASS[@]}"; do
+    text="${F_TEXT[$i]}"
+    [ "${F_CLASS[$i]}" != key ] || text="(a key, not shown)"
+    key="${F_PLACE[$i]}: ${F_CLASS[$i]}: $text"
+    case "$seen" in
+      *$'\n'"$key"$'\n'*) continue ;;
+    esac
+    seen+=$'\n'"$key"$'\n'
+    printf '%s\n' "$key"
+    FOUND=$((FOUND + 1))
+  done
+}
+
+# Pushes the id to each remote, never with force, through devbin's
+# git_remote, so no remote can ask for anything.
+push_each() {
+  local remote out status failed=0
+  VERDICT=pushing
+  for remote in "${REMOTES[@]}"; do
+    status=0
+    out="$(git_remote -C "$PROJECT_ROOT" push --quiet "$remote" "$ID:refs/heads/main" 2>&1)" ||
+      status=$?
+    if [ "$status" -eq 0 ]; then
+      say "pushed $ID to $remote"
+    else
+      failed=1
+      say "the push to $remote failed with exit $status: $(text_shown "$out")"
+    fi
+  done
+  if [ "$failed" -ne 0 ]; then
+    VERDICT=push-failed
+    exit 4
+  fi
+  VERDICT=pushed
+}
+
+main() {
+  parse "$@"
+  # A git variable of the caller's could point the scan at another
+  # repository, or change what it reads. devbin's helper clears each one that
+  # git lists, and names each one that it cleared. git does not list the last
+  # two.
+  git_local_env_clear_named "$DEVBIN_NAME $DEVBIN_COMMAND" "$PROJECT_ROOT" ||
+    fault "cannot clear the git variables of the caller"
+  unset GIT_NAMESPACE GIT_ATTR_SOURCE
+  export LC_ALL=C
+  resolve
+  read_names
+  TMP="$(mktemp -d "${TMPDIR:-/tmp}/push-scanned.XXXXXX")" || fault "cannot make a scratch directory"
+  write_patterns
+  run_controls
+  F_CLASS=()
+  F_PLACE=()
+  F_TEXT=()
+  local class files
+  for class in "${CLASSES[@]}"; do
+    scan_tree "$class"
+  done
+  collect_range
+  for class in "${CLASSES[@]}"; do
+    scan_range "$class"
+  done
+  files="$(scan_git ls-tree -r --name-only "$ID" | wc -l | tr -d ' ')" ||
+    fault "git ls-tree failed for $ID"
+  say "main is $ID"
+  say "the tree at it has $(plural "$files" file)"
+  local line
+  for line in "${RANGE[@]}"; do
+    say "$line"
+  done
+  say "$(plural "$CONTROLS" pattern), each proven on its sample, in the classes: ${CLASSES[*]}"
+  report
+  if [ "$FOUND" -gt 0 ]; then
+    say "$(plural "$FOUND" finding), so nothing is pushed"
+    VERDICT=finding
+    exit 1
+  fi
+  if [ "$CHECK" -eq 1 ]; then
+    say "clean, and --check pushes nothing"
+    exit 0
+  fi
+  say "clean"
+  push_each
+}
+
+main "$@"

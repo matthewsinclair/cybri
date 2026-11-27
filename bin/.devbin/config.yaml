@@ -7,6 +7,7 @@ project:
   name: cybri
   languages:
     - rust
+    - shell
   # Which tree a verdict describes. devbin prints this beside every verdict
   # and seals it into the run's log. `--dirty` marks a tree with changes that
   # are not committed.
