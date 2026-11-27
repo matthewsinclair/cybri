@@ -1,0 +1,10 @@
+{
+  "id": "AT-d0b96f83.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/restart.rs",
+  "covers": [
+    "AC-d0b96f83.1"
+  ],
+  "status": "to-write",
+  "note": "The tests of AC-d0b96f83.1 come with d0b9's bank, on cc/d0b9: a host is dropped and a new one opens on the same state directory, with a job at each point where it can stand (queued, its workspace being made, its cymgr being started, its cymgr running, and ended while no host ran). Each new host takes the job to its end, and the comlog has each task's start and exit status once."
+}
