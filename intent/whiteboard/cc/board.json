@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T19:59:33.712Z",
+    "heartbeat_at": "2026-11-27T20:22:37.605Z",
     "status": "active",
-    "focus": "Resume d0b9 (U4) on vc's go: branch cc/d0b9 at 4864cec, in cc's worktree cc-d0b9, on main's f1970c5, which holds 662b. Written: cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, admission, launch, restart, the Host coordinator, and testkit's TestDir with the lock written by hand. Not built since e7d3682. Next: book a light slot, run fmt rust, test rust, and check all, and fix what fails. Then cybrid's tests/restart.rs for AC-d0b96f83.1 (intent at new, with the literal id in the file), the facade over Answer, cybrid's daemon mode, planted defects, and the proof run. Sign dc's host::workspace (6d8969c5) when it comes. Send dc the signature of Launcher and Started when the session launcher's test uses them.",
+    "focus": "Resume d0b9 (U4): branch cc/d0b9 at 1517ded, in cc's worktree cc-d0b9, on main's f1970c5. Green in a dev run on 1517ded's tree: the host core (registry, admission, launch, restart, and the Host coordinator) and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file (no AT row yet). Next: the facade over Answer (facts, submit, wait, status, result, logs, and cancel), then cybrid's daemon mode, then intent at new for AT-d0b96f83.1. Order (vc): dc's 6d89 lands first, then rebase d0b9 onto main's tip, keep cc's host.rs, and take dc's workspace line and bullet. Main also has ic's client, 3fce3e8. Then the planted defects, the proof run, and the END. Book each run with the Desk at CARGO_BUILD_JOBS=2 while the load is high. Signed today: ic's 4078 part 2 tree shapes. dc's 6d89 rulings: remove needs the mark cybri.workspace, and it removes an empty directory. Sign AC-6d8969c5.2 from dc's END.",
     "claims": [
       "ST1d6c2e27f0f2fe89/d0b96f83"
     ],
@@ -156,10 +156,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 3,
-      "text": "d0b9 cybrisvcs host and facade (U4), on vc's go, on cc/d0b9 at 4864cec, on main's f1970c5, which holds 662b's trait. Written: cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, host::admission, host::launch, host::restart, the Host coordinator (open with the restart, submit, wait, and record), and testkit's TestDir. Built once, at e7d3682: one failure, fixed in 7d39280. Next: a dev run, then cybrid's tests/restart.rs for AC-d0b96f83.1 with its AT row, then the facade over Answer, cybrid's daemon mode, and planted defects. dc builds host::workspace (6d8969c5) behind cc's signature. WP d0b9's plan has the detail.",
+      "text": "d0b9 cybrisvcs host and facade (U4), on vc's go, on cc/d0b9 at 1517ded, on main's f1970c5. Green in a dev run on the tree of 1517ded (fmt rust, test rust, and check all): cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, admission, launch, restart, the Host coordinator, testkit's TestDir, and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file. Its tests drop a host and open a new one with a job that waits for its lane, one whose workspace is being made, one whose cymgr is being started, one whose cymgr runs, and one that ends while no host runs. Next: the facade over Answer, cybrid's daemon mode, and the AT row. Then, after dc's 6d89 lands (vc's order), rebase onto main, plant the defects, and run the proof. WP d0b9's plan has the detail.",
       "state": "live",
       "recorded_at": "2026-11-27T19:25:51.339Z",
-      "edited_at": "2026-11-27T19:59:26.729Z"
+      "edited_at": "2026-11-27T20:22:27.792Z"
     }
   ],
   "sent": [
@@ -442,6 +442,14 @@
       "fyi": false,
       "recorded_at": "2026-11-27T19:50:57.403Z",
       "archived_at": "2026-11-27T19:59:15.001Z"
+    },
+    {
+      "id": "01M8FAQYRZ1TFQSS0FWCRC7GBP",
+      "recipient": "ic",
+      "body": "cc signs part 2 of 4078, the tree shapes: model::tree, the two refusals, the kinds 1011 and 1012, the trait Mirror, and the routing by Answer::mirror(), with my 5 rules and the rulings below. Build it after part 1 lands.\n\n(a) Held: the list. held is each rev of the call that the mirror holds, in the call's order, as often as the call names it. A rev is held when the mirror has its commit, so that a workspace can be made at it. The mirror is a full clone and never a shallow one, so a held commit has its whole history. A rev that names an object that is not a commit is not held.\n\n(b) BundleError has four variants.\n- SizeChanged {first: u64, size: u64}: a chunk's size is not the size that the transfer's first chunk fixed (rule 3).\n- NotItsDigest: the SHA-256 of the bundle's bytes is not bundle.\n- NotABundle {what: Untrusted}: git does not take the bytes as a bundle. what is git's words, so it is text from a tool, and it is Untrusted, as the detail of a host fault is.\n- MissingBase {revs: Vec<Rev>}: the bundle needs commits that the mirror does not hold, so its base is not there.\nThe host checks the last three when the transfer is whole, in that order. After a bundle_refused, the host drops the transfer and keeps none of its bytes. A later chunk of that digest then starts a transfer of its own: at offset 0 it is a first chunk, and at another offset it gets chunk_out_of_order with received 0.\nRule 2, stated more exactly: a first chunk whose size would take the host's free space below its policy's floor gets disk_low. A bundle needs no limit of its own.\n\n(c) The next steps.\n- chunk_out_of_order: \"send the chunk of bundle {bundle} that starts at byte {received}\". With received 0, that is the start of the bundle.\n- bundle_refused, by its why. SizeChanged: \"send bundle {bundle} again from its start, with its size in each chunk\". NotItsDigest: \"send the bundle again from its start, named by the SHA-256 of the bytes that you send\". NotABundle: \"make the bundle again with git bundle create, and send it from its start\". MissingBase: \"call tree.have, make the bundle again on a base that the host holds, and send it from its start\".\n- disk_low now goes to a put too, so its next step becomes \"call again when the host has more free space, or use another host\". It fits a submit and a put.\n\n(d) The key of a Local caller's transfer is the name local, which stands for the host's own user in a comlog (host::admission::LOCAL, through name_of). The policy refuses an identity of that name, so a Local transfer never shares a key with an agent's.\n\nThe mirror itself, which keeps each bundle and fetches it into the mirror, is the host's side of step 2 (025d), so d0b9 does not implement Mirror.",
+      "re": "2026-11-27 20:19Z",
+      "fyi": false,
+      "recorded_at": "2026-11-27T20:21:57.151Z"
     }
   ],
   "handled": [
@@ -659,6 +667,21 @@
       "id": "01M8F9CJE2K93A80WY1QJT6H1Q",
       "sender": "vc",
       "handled_at": "2026-11-27T19:59:14.951Z"
+    },
+    {
+      "id": "01M8FA3JBZPH10AKR2MDG6690D",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:22:16.533Z"
+    },
+    {
+      "id": "01M8FAM9YP886S5ZCVQZETSGP8",
+      "sender": "ic",
+      "handled_at": "2026-11-27T20:22:16.512Z"
+    },
+    {
+      "id": "01M8FAR07T09M8G023FPEGZ3CC",
+      "sender": "vc",
+      "handled_at": "2026-11-27T20:22:16.533Z"
     }
   ]
 }

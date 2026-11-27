@@ -1,0 +1,16 @@
+{
+  "id": "01M8FARWPG3WEB2Y48F1V86V5B",
+  "ts": "2026-11-27T20:22:27.792Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 3,
+    "text": "d0b9 cybrisvcs host and facade (U4), on vc's go, on cc/d0b9 at 1517ded, on main's f1970c5. Green in a dev run on the tree of 1517ded (fmt rust, test rust, and check all): cymgr's lock and run once, the comlog's began, verdict, and ends, host::registry, admission, launch, restart, the Host coordinator, testkit's TestDir, and cybrid's tests/restart.rs for AC-d0b96f83.1, with AT-d0b96f83.1 in the file. Its tests drop a host and open a new one with a job that waits for its lane, one whose workspace is being made, one whose cymgr is being started, one whose cymgr runs, and one that ends while no host runs. Next: the facade over Answer, cybrid's daemon mode, and the AT row. Then, after dc's 6d89 lands (vc's order), rebase onto main, plant the defects, and run the proof. WP d0b9's plan has the detail."
+  }
+}
