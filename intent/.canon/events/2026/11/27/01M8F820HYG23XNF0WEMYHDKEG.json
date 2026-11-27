@@ -1,0 +1,15 @@
+{
+  "id": "01M8F820HYG23XNF0WEMYHDKEG",
+  "ts": "2026-11-27T19:35:00.926Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go by dc's five points: cybrisvcs::host::workspace with cc's signature and eight rules (cc's message of 19:24Z in dc's inbox), and cc's yes to dc's four points. AC-6d8969c5.1 is test-backed by AT-6d8969c5.1 (to-write), which cites native/rust/crates/cybrisvcs/src/host/workspace/tests.rs: put the literal id in that file, and give the red's note in the END. AC-6d8969c5.2 is cc's signature. Then one planted defect for each rule, and the proof on main's tip."
+  }
+}

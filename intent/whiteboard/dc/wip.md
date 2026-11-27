@@ -6,7 +6,7 @@ session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
 heartbeat_at: 2026-11-27 19:32Z
 status: active
 focus: "Doing 6: 5b9d's first bank, TASKS.tsv beside the fixtures with its README line, its sum, and one test in the lens's test module. Prepare it now in a worktree from main's tip; measure and bank it on main's tip after U3 lands, on vc's word. Hold 8: the scan command, on vc's go on the plan. ic may disagree with the test. 530a waits for d0b9 and the key (todo 4). dc holds no slot, and claims 530a and 5b9d."
-claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c]
+claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c, ST1d6c2e27f0f2fe89/6d8969c5]
 ---
 
 # DevX Claude (dc)
@@ -14,13 +14,14 @@ claims: [ST1d6c2e27f0f2fe89/530a368d, ST1d6c2e27f0f2fe89/5b9ddc6c]
 ## DOING
 
 - 5b9d's first bank, on vc's go: fixtures/devbin-0.1.36/TASKS.tsv, step 1's task list of the 39 calls, with its line in the fixtures' README and its sum in SHA256SUMS, and one test in lens/tap/tests.rs, before the AT-0ad18fac.1 group, that checks each row against the lens's reading of its fixture (name, plan, counts, and the runner's exit). Prepare it in a worktree from main's tip. Measure it on main's tip after U3 lands, on vc's word, with fmt rust, test rust, and check all, then bank it and send the END. ic is told, and says if it disagrees. 5b9d's proof run and its driver are dc's too.
+- host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go by dc's five points: cybrisvcs::host::workspace with cc's signature and eight rules (cc's message of 19:24Z in dc's inbox), and cc's yes to dc's four points. AC-6d8969c5.1 is test-backed by AT-6d8969c5.1 (to-write), which cites native/rust/crates/cybrisvcs/src/host/workspace/tests.rs: put the literal id in that file, and give the red's note in the END. AC-6d8969c5.2 is cc's signature. Then one planted defect for each rule, and the proof on main's tip.
 
 ## TODO
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
-- 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
+- 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key comes after d0b9, in the form that hv confirmed in kovacs-sysadm's window: restrict, a from option with rhadamanth's address on the Parallels network, and the forced command <bin dir>/cybrid bridge, then the public key and the identity. Append it to authorized_keys and never replace the line that is there; Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
 - push-scanned (vc's order 3), on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. The suite is the tree's first, so it also releases hold 7. vc makes the names file, outside the tree.
-- host::workspace (vc's order 2), after TASKS.tsv's bank: cc's signature and eight rules are in cc's message of 19:24Z in dc's inbox. cc said yes to dc's four points (attributes file and empty template for rule 6, a plain path with no --local for rule 3, make creates at itself and a missing parent is an Io error for rules 1 and 7, and no ref in the workspace for rule 2), and signs against them. dc sent vc the plan, for its go and a WP with one AC. cc signs the result, vc lands it, and cc rebases d0b9 onto it. (edited)
+- host::launch for systemd, ST1d6c2e2/ab5b989f (vc's order 4, for step 2): a transient user unit for each job, proven on kovacs. cc sends its signature. After push-scanned and the testkit guard.
 
 ## Holds
 
