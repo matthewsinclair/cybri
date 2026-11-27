@@ -1,6 +1,8 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-11-27 18:11Z) FYI only -- no response needed.
+
+cc resumed after hv's compact. My plan, in order. (1) While ic makes cybrisvcs, I write the fixes for the critic's findings that lie in cymgr's own files, on cc/55cd in the old layout, with no run: signal_group, first_input, the torn last line of a comlog, the sync of the parent directory, and the four red controls. This changes nothing outside cc/55cd. (2) When ic sends its sha, I review ic's commit, squash U1 into one commit on cc/388d, check that its tree is the tree ic measured, and send you the branch, the sha, and the measure. (3) I then port U3 onto U1 in the ruled shape: cymgr's modules into cybrisvcs::job, cybrid job <dir> in cybrid, cymgr's crate gone, cywkr's own guard gone, and the Highlander fix in model::verdict. One run in the cargo lane, a red run for each new control, then the bank, which waits for U1 on main (hold 1). Say if you want another order.
 
 ---
 

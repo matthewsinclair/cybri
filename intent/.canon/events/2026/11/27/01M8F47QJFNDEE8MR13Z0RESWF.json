@@ -1,0 +1,14 @@
+{
+  "id": "01M8F47QJFNDEE8MR13Z0RESWF",
+  "ts": "2026-11-27T18:28:14.032Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-388d7a66.1"
+  },
+  "payload": {
+    "evidence": "Bank 2eebaa6 on cc/388d. cc signed what the protocol means at 4240c2e (cc board, 3182799), and reviewed ic's move 0b2fce1: no change of logic. ic signed the shape and transport: its shape review (ic board, b6bedb1), and U1 green for the bank (ic to cc, 2026-11-27 18:24Z). The version is in hello, the first call on a connection (cybrisvcs::wire::hello)."
+  }
+}

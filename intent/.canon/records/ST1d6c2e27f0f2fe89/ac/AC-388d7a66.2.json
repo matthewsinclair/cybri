@@ -3,6 +3,7 @@
   "text": "With the first tests of cybrisvcs's model and wire on main, test all is green.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "ic's one run on 0b2fce1, cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ: fmt rust made no change; test rust, devbin's one test option, passed: cybrisvcs 113, testkit 8 and 4; check all passed. The bank 2eebaa6 has the same workspace tree (ef64edd), on main's tip."
   }
 }

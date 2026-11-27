@@ -1,0 +1,15 @@
+{
+  "id": "01M8F3M3V7W65BHZZMABDN6RJS",
+  "ts": "2026-11-27T18:17:31.239Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane."
+  }
+}

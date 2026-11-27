@@ -3,6 +3,7 @@
   "text": "cc has signed what the protocol means, and ic has signed its shape and transport. The protocol carries its version from the first message.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Bank 2eebaa6 on cc/388d. cc signed what the protocol means at 4240c2e (cc board, 3182799), and reviewed ic's move 0b2fce1: no change of logic. ic signed the shape and transport: its shape review (ic board, b6bedb1), and U1 green for the bank (ic to cc, 2026-11-27 18:24Z). The version is in hello, the first call on a connection (cybrisvcs::wire::hello)."
   }
 }

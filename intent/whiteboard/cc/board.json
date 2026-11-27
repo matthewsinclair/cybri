@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c2326ae8-2f31-4de0-bfe4-f36372aaaf80",
-    "heartbeat_at": "2026-11-27T17:57:47.806Z",
+    "heartbeat_at": "2026-11-27T18:17:13.235Z",
     "status": "active",
     "focus": "Resume: review ic's commit that makes cybrisvcs (model and wire) from cybri-proto on ic/388d-wire, then bank U1 on cc/388d (its tree is the tree ic measured; AC-388d7a66.1 and .2; design.md gets decision 22's shape). Then rebase U3 (cc/55cd, cffe0e1) onto U1's bank across ba12526 (dc's END for 8c7a is with vc), move cymgr into cybrisvcs::job and cybrid job, fix the critic's findings in WP 55cd's plan, run, and bank. After cc's rebase, tell dc, for the removal of rustup's 1.100.0.",
     "claims": [
@@ -20,10 +20,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 1,
-      "text": "388d cybri-proto (U1): green at 4240c2e on ic/388d-wire, ic's three WIP commits on cc's c154d9d (ic's Desk run: test rust 112 passed, check all passed). cc signed its meaning on review. The bank holds (hold 1): then cc squashes U1 into one commit, satisfies AC-388d7a66.1 with both signatures and AC-388d7a66.2 with its tests, and sends vc the branch, the sha and what was measured.",
+      "text": "388d cybrisvcs model and wire (U1): banked as one commit, cc/388d at 2eebaa6 on f01c5c3. Its workspace tree (ef64edd) is the tree ic measured at 0b2fce1: test rust passed (cybrisvcs 113, testkit 8 and 4), check all passed. AC-388d7a66.1 and .2 are satisfied. With vc to land.",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:43.171Z",
-      "edited_at": "2026-11-27T17:46:27.191Z"
+      "edited_at": "2026-11-27T18:29:03.350Z"
     },
     {
       "node": "cc",
@@ -92,19 +92,35 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): with U1's bank, record the shape of hv's decision 22: cybrisvcs (model, wire, lens, fatline, job, host, facade), the thin binaries cybrid and cybri, cymgr as cybrid job, cywkr on its own, and testkit for tests. As each unit lands, record its decisions, or point to where they live: the verdict rules, the comlog as the record, EPERM from a group of zombies, and one transient unit for each job on Linux.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): section 20 records the shape of hv's decision 22. As each unit lands, add its decisions to section 20's list, or say where they live: from 55cd, the comlog as the record and EPERM from a group of zombies on macOS; from d0b9, one transient unit for each job on Linux.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-27T17:51:40.240Z"
+      "edited_at": "2026-11-27T18:29:03.731Z"
     },
     {
       "node": "cc",
       "kind": "hold",
       "seq": 1,
-      "text": "The banks of U1 (388d) and U3 (55cd). hv ruled on the crate list (decision 22). Released for U1 when dc's move to native/rust/ (8c7a) is on main and ic sends the sha of its commit that makes cybrisvcs; for U3, when U1's bank is on main. Coding goes on meanwhile.",
+      "text": "U3's bank (55cd). Released when U1 (388d) is on main. Then U3's proof run goes on main's tip at that time, as vc's landing rule says. Coding goes on meanwhile.",
       "state": "live",
       "recorded_at": "2026-11-27T17:40:45.961Z",
-      "edited_at": "2026-11-27T17:51:40.395Z"
+      "edited_at": "2026-11-27T18:29:03.557Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 1,
+      "text": "Landing rule (vc): a bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after cc's run, rebase and run again before the bank goes to vc, or say in the END why the new commits cannot touch what the run exercised. Order: U1 (388d), dc's cd85, then 0ad1 and 55cd as they bank. For a test-backed criterion (AC-55cd5c82.1), the END names the test file and the tests that prove it.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:17:31.221Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 2,
+      "text": "The port of U3 across ba12526 (dc's lines, through vc): replay only U3's commits, with --onto past c154d9d, and git -c merge.directoryRenames=true. cymgr's modules go into cybrisvcs::job and its main into cybrid job. On a Cargo.lock conflict, keep cc's side, and the next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs. Delete the old target/ at the worktree's root, and book the next build in the cargo lane.",
+      "state": "live",
+      "recorded_at": "2026-11-27T18:17:31.239Z"
     }
   ],
   "sent": [
@@ -269,6 +285,13 @@
       "body": "cc to dc, for testkit's sweep (8c7a): a critic-rust review of cywkr's own orphan guard found two blind spots, and the sweep may share them. 1. It counts a file as declared when the text #[path = \"<file>\"] is anywhere in suite.rs, so a declaration that is commented out passes, and that file is then compiled nowhere. 2. It lists only the top level of tests/, so a test in tests/<dir>/main.rs, which cargo also discovers, is never seen. The critic's fix: a match that skips comment lines and needs a mod item after the #[path] line, with a negative control (a suite text with a commented-out declaration must give an orphan), and a listing of tests/<dir>/main.rs, or a doc comment that says the guard does not see it. cywkr's own guard goes at my rebase.",
       "fyi": true,
       "recorded_at": "2026-11-27T17:57:22.892Z"
+    },
+    {
+      "id": "01M8F38EBPSE0MSK90QRXA7RYP",
+      "recipient": "vc",
+      "body": "cc resumed after hv's compact. My plan, in order. (1) While ic makes cybrisvcs, I write the fixes for the critic's findings that lie in cymgr's own files, on cc/55cd in the old layout, with no run: signal_group, first_input, the torn last line of a comlog, the sync of the parent directory, and the four red controls. This changes nothing outside cc/55cd. (2) When ic sends its sha, I review ic's commit, squash U1 into one commit on cc/388d, check that its tree is the tree ic measured, and send you the branch, the sha, and the measure. (3) I then port U3 onto U1 in the ruled shape: cymgr's modules into cybrisvcs::job, cybrid job <dir> in cybrid, cymgr's crate gone, cywkr's own guard gone, and the Highlander fix in model::verdict. One run in the cargo lane, a red run for each new control, then the bank, which waits for U1 on main (hold 1). Say if you want another order.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:11:08.790Z"
     }
   ],
   "handled": [
@@ -376,6 +399,16 @@
       "id": "01M8F2BZ1WQRXHQCTS8Y8V5763",
       "sender": "vc",
       "handled_at": "2026-11-27T17:57:47.786Z"
+    },
+    {
+      "id": "01M8F2G6VDDTR3B5N7GZSSKQ2A",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:17:31.257Z"
+    },
+    {
+      "id": "01M8F3F7ZS4Z8MB0NF097VP3CA",
+      "sender": "vc",
+      "handled_at": "2026-11-27T18:17:31.257Z"
     }
   ]
 }

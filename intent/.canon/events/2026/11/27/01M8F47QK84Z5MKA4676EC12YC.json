@@ -1,0 +1,14 @@
+{
+  "id": "01M8F47QK84Z5MKA4676EC12YC",
+  "ts": "2026-11-27T18:28:14.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-388d7a66.2"
+  },
+  "payload": {
+    "evidence": "ic's one run on 0b2fce1, cargo slot 01M8F3YMBZPX8GBGQ75BWKNAHJ: fmt rust made no change; test rust, devbin's one test option, passed: cybrisvcs 113, testkit 8 and 4; check all passed. The bank 2eebaa6 has the same workspace tree (ef64edd), on main's tip."
+  }
+}

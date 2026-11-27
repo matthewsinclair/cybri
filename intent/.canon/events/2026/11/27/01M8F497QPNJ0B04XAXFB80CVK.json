@@ -1,0 +1,16 @@
+{
+  "id": "01M8F497QPNJ0B04XAXFB80CVK",
+  "ts": "2026-11-27T18:29:03.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "388d cybrisvcs model and wire (U1): banked as one commit, cc/388d at 2eebaa6 on f01c5c3. Its workspace tree (ef64edd) is the tree ic measured at 0b2fce1: test rust passed (cybrisvcs 113, testkit 8 and 4), check all passed. AC-388d7a66.1 and .2 are satisfied. With vc to land."
+  }
+}

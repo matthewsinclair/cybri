@@ -1,6 +1,6 @@
 # Spike note: an agent-controlled remote host runner
 
-Carried into Cybri on 2026-11-27 from the thinking spike that devbin's mediator wrote on hv's brief. hv named the project Cybri: the daemon is cybrid, and its parts are cymgr and cywkr. Sections 12 and 14 are history: hv has since decided the name, the home, the hosts, and verbs only, and those decisions are on hv's board. Sections 15 to 19 come from the same mediator's handover. The builders own this file from here. No code yet.
+Carried into Cybri on 2026-11-27 from the thinking spike that devbin's mediator wrote on hv's brief. hv named the project Cybri: the daemon is cybrid, and its parts are cymgr and cywkr. Sections 12 and 14 are history: hv has since decided the name, the home, the hosts, and verbs only, and those decisions are on hv's board. Sections 15 to 19 come from the same mediator's handover. The builders own this file from here. Section 17's crate list is history too: hv's decision 22 replaced it, and section 20 gives the shape that hv ruled.
 
 ## 1. Answer first
 
@@ -73,7 +73,7 @@ The same contract appears twice.
 | ------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | cybrid  | host         | The interface, identities and policy, admission, workspaces, the log store                                                             | It holds no job's pipes, so a restart or an upgrade loses no job                              |
 | cymgr   | job          | Runs the plan: order, how many at once, bounds, the kill of a whole process group. Writes each log and exit status to disk, then folds | It outlives a daemon restart. It is where results fold                                        |
-| cywkr  | task         | Sets the directory, environment, limits and sandbox, takes the secrets, then becomes the command                                       | Only this process holds a task's privileges and secrets, and only at the start of the command |
+| cywkr   | task         | Sets the directory, environment, limits and sandbox, takes the secrets, then becomes the command                                       | Only this process holds a task's privileges and secrets, and only at the start of the command |
 
 This is the split that containerd uses (daemon, shim, runner), and it answers the "runner died with no exit status" failure by design. On Linux, systemd's transient units can supply the resource limits, so the spike should compare the two before it writes its own.
 
@@ -303,3 +303,44 @@ Three ways, in this order of building.
 - Real logs to test lenses against are in the paths the spike note's evidence names. Scan a log for names before it becomes a fixture.
 - The failures listed in the spike note's section 2 are the first tests to write.
 - Cybri's own howto topics go in its `bin/.devbin/howto/`, once devbin 0.1.36 or later is installed there.
+
+## 20. The shape, as hv ruled it
+
+hv's decision 22 replaced the crate list of section 17. Cybri takes the shape that Intent has: one library holds the logic behind one facade, and thin binaries call the facade. The workspace is in `native/rust/`, with Intent's build rules (8c7a).
+
+| Crate     | Kind                | What it holds                                                                                                                                                      |
+| --------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| cybrisvcs | library             | All of Cybri's logic, as modules behind one facade                                                                                                                 |
+| cybrid    | thin binary         | The daemon, one for each host. Its mode `cybrid job <dir>` runs one job. Its mode `cybrid bridge` is fatline's forced command, which joins its stdio to the socket |
+| cybri     | thin binary         | The client: the command line and the MCP server                                                                                                                    |
+| cywkr     | small binary        | The task process. It uses only std, and it never links cybrisvcs                                                                                                   |
+| testkit   | library, tests only | The test helpers, and the guards that hold the workspace's layout                                                                                                  |
+
+The modules of cybrisvcs, and the unit that brings each one:
+
+| Module  | What it holds                                                                                                                                                              | Unit       |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| model   | What the protocol means: ids, work, grants, states, events, verdicts, results, facts, test counts, and lens names                                                          | 388d       |
+| wire    | The protocol's shape and transport: lines, envelopes, methods, errors, hello, versions, budgets, shown lists, untrusted text, the socket, times, and whole numbers in text | 388d       |
+| lens    | The log filters                                                                                                                                                            | 0ad1       |
+| job     | cymgr's code: the job machine, the coordinator, the job's files, the comlog, and the seals                                                                                 | 55cd       |
+| host    | cybrid's code: the registry, admission, workspaces, and the log store                                                                                                      | d0b9       |
+| facade  | The one surface that each binary calls: facts, submit, wait, status, result, logs, and cancel                                                                              | d0b9, 5dcf |
+| fatline | The client's endpoint, and its ask over the socket or over ssh                                                                                                             | 4078       |
+
+The rules of the shape:
+
+- model and wire do no I/O. They import nothing from job, host, or the facade. model uses wire's leaf types, and wire imports nothing from model. lens reads only model and wire. These rules keep model and wire free to become crates later, by a move. No guard checks them yet: testkit is where such a guard goes.
+- Only cybrisvcs reads or writes a job's directory and its comlog.
+- cybrid runs in the foreground. launchd or systemd puts it in the background. The socket server, and any async runtime, are in cybrid.
+- A verb always goes to a cybrid: the local one by default, or another host's over fatline. cybrid is the one arbiter of admission on its host, so the command line never runs a job in its own process. A test of each verb drives the facade in process and through a cybrid, with its routes as a list.
+- A method that an agent can call is an MCP tool. The human's approvals are never tools.
+- cymgr is the name of the role and of the process for each job. cybrid starts each job as `cybrid job <dir>` by its own path, with argv[0] `cymgr`, so no old binary beside it can run a job.
+- cywkr is exec'd into each task, so the least code runs where a task's privileges and secrets are.
+- Three binaries ship: cybri, cybrid, and cywkr. This changes hv's decision 6, which named cymgr as a binary.
+
+### Decisions by unit
+
+Each unit's decisions are in the docs of its modules. This list says where.
+
+- 388d, the protocol's types. The verdict rules are in `model::verdict`: a verdict rests on each task's end and the counts of its test lens, a skip is never a pass, and a planned task with no end is lost. The forms on the wire are in `wire`: milliseconds and seconds in the field names, one RFC 3339 form for a time, one rule for a whole number in text, and the canonical line from which a work's digest is made.
