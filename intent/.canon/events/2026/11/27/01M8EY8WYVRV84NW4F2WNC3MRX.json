@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY8WYVRV84NW4F2WNC3MRX",
+  "ts": "2026-11-27T16:44:00.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "For your lens (0ad1): the fixtures are on main in fixtures/devbin-0.1.36: 22 TAP logs of the red run and 17 of the green rerun, with a README. AC-0ad1.1 now names them: the lens gives their counts. Every path in them starts with /work/devbin.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

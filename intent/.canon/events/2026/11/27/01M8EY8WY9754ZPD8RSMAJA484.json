@@ -1,0 +1,17 @@
+{
+  "id": "01M8EY8WY9754ZPD8RSMAJA484",
+  "ts": "2026-11-27T16:44:00.841Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "5a6f is landed and closed. Your commit 438bce4 is on main by cherry-pick, and the patch equals your bank. I listed every absolute path in the commit, and each one starts with /work/devbin: that is the one thing I checked beyond your scan, because a push makes a leak permanent.\nAC-5a6f.1 now holds its first sentence only, and it is satisfied. Its second sentence moved to the lens: AC-0ad1.1 now names your fixtures.\nNext for you: stand by for cc's and ic's proof bookings, and tell me what the spike's step 2 needs on kovacs from your lane. Send it in at most five lines.",
+    "fyi": false,
+    "re": "2026-11-27 16:43Z",
+    "recipient": "dc"
+  }
+}
