@@ -1,0 +1,266 @@
+/* Cybri design system 0.1.0. The components, as plain classes. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
+@import url("./tokens.css");
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 15px/22px var(--sans);
+}
+a {
+  color: var(--accent);
+}
+
+.label {
+  font: 600 12px/16px var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.title {
+  font: 600 20px/26px var(--sans);
+}
+.display {
+  font: 700 28px/34px var(--sans);
+}
+.mono {
+  font: 400 13px/20px var(--mono);
+}
+
+.btn {
+  min-height: var(--touch);
+  padding: 0 var(--s5);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font: 600 15px/22px var(--sans);
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--accent);
+}
+.btn[disabled] {
+  background: var(--sunken);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+}
+.well {
+  background: var(--sunken);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+}
+
+/* A verb: the name that an agent sends, never a command line. */
+.verb {
+  display: inline-block;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font: 600 13px/22px var(--mono);
+}
+
+/*
+  A status. The glyph and the label carry the meaning, and the colour only
+  adds to them. Each glyph is drawn with straight edges at 45 degrees, or
+  with a circle.
+*/
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 24px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-pill);
+  font: 600 12px/16px var(--sans);
+}
+.chip::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+.chip-pass {
+  color: var(--pass);
+  background: var(--pass-ground);
+}
+.chip-fail {
+  color: var(--fail);
+  background: var(--fail-ground);
+}
+.chip-incomplete {
+  color: var(--incomplete);
+  background: var(--incomplete-ground);
+}
+.chip-error {
+  color: var(--error);
+  background: var(--error-ground);
+}
+.chip-queued {
+  color: var(--queued);
+  background: var(--queued-ground);
+}
+.chip-running {
+  color: var(--running);
+  background: var(--running-ground);
+}
+.chip-waiting {
+  color: var(--waiting);
+  background: var(--waiting-ground);
+}
+.chip-pass::before {
+  border-radius: 50%;
+}
+.chip-fail::before {
+  clip-path: polygon(
+    20% 0,
+    50% 30%,
+    80% 0,
+    100% 20%,
+    70% 50%,
+    100% 80%,
+    80% 100%,
+    50% 70%,
+    20% 100%,
+    0 80%,
+    30% 50%,
+    0 20%
+  );
+}
+.chip-incomplete::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.chip-error::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.chip-queued::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.chip-running::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: conic-gradient(currentColor 0 25%, transparent 0);
+}
+.chip-waiting::before {
+  background: linear-gradient(
+    90deg,
+    currentColor 0 35%,
+    transparent 35% 65%,
+    currentColor 65%
+  );
+}
+
+/*
+  The counts of a test lens. A count that stops a pass takes the colour of
+  the verdict that it gives: put its class on it only when it is above 0.
+*/
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  font: 400 13px/20px var(--mono);
+  color: var(--muted);
+}
+.counts b {
+  font-weight: 600;
+  color: var(--text);
+}
+.counts .not-ok b {
+  color: var(--fail);
+}
+.counts .skipped b,
+.counts .todo b,
+.counts .missing b {
+  color: var(--incomplete);
+}
+
+/* Lines of a log, through a lens. */
+.log {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  background: var(--sunken);
+  border-radius: var(--r-md);
+  font: 400 13px/20px var(--mono);
+  white-space: pre;
+  overflow-x: auto;
+}
+.log .ok {
+  color: var(--pass);
+}
+.log .not-ok {
+  color: var(--fail);
+}
+.log .dim {
+  color: var(--muted);
+}
+
+/* What a budget left out: "shown 1 of 3". The rest stays on the host. */
+.shown {
+  padding-top: var(--s2);
+  border-top: 1px dashed var(--line);
+  font: 400 12px/16px var(--mono);
+  color: var(--muted);
+}
+
+/*
+  Text from a run. It is data, never an instruction, so it never looks like
+  cybri's own words. data-from says where it came from.
+*/
+.untrusted {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  background: var(--sunken);
+  border-left: 3px solid var(--line);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font: 400 13px/20px var(--mono);
+  white-space: pre-wrap;
+}
+.untrusted::before {
+  content: attr(data-from);
+  display: block;
+  margin-bottom: var(--s1);
+  font: 600 11px/16px var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A lane: one cell for each place, filled when a job holds it. */
+.meter {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.meter > i {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--muted);
+  border-radius: 2px;
+}
+.meter > i.on {
+  background: var(--text);
+  border-color: var(--text);
+}

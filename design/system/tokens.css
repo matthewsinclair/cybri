@@ -1,0 +1,81 @@
+/*
+  Cybri design system 0.1.0. The values of tokens.json, written by hand.
+  Dark first: :root holds the dark theme, and data-theme="light" on an
+  element changes it and everything in it to the light theme.
+*/
+:root {
+  color-scheme: dark;
+
+  --ink: #0e1a1d;
+  --signal: #35c9d6; /* the drop and accents on ink: never on paper, never a status */
+  --paper: #f2f5f4;
+  --signal-deep: #0a6f7a; /* the drop, links, and labels on paper */
+
+  --ground: #0e1a1d;
+  --surface: #152528;
+  --sunken: #091315;
+  --line: #2b3d41;
+  --text: #f2f5f4;
+  --muted: #97a8ac;
+  --accent: #35c9d6;
+  --on-accent: #0e1a1d;
+
+  --pass: #6fcf86;
+  --pass-ground: #1e372e;
+  --fail: #ff7b72;
+  --fail-ground: #352a2b;
+  --incomplete: #e8b54d;
+  --incomplete-ground: #313325;
+  --error: #c9a0ff;
+  --error-ground: #2c2f41;
+  --queued: #97a8ac;
+  --queued-ground: #243134;
+  --running: #f2f5f4;
+  --running-ground: #323d3f;
+  --waiting: #8ab4ff;
+  --waiting-ground: #223341;
+
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+  --touch: 48px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ground: #f2f5f4;
+  --surface: #ffffff;
+  --sunken: #e2e9e8;
+  --line: #c9d4d3;
+  --text: #0e1a1d;
+  --muted: #4d5f63;
+  --accent: #0a6f7a;
+  --on-accent: #f2f5f4;
+
+  --pass: #17692f;
+  --pass-ground: #dce7e0;
+  --fail: #b42318;
+  --fail-ground: #ece0de;
+  --incomplete: #855800;
+  --incomplete-ground: #e7e5dc;
+  --error: #7a3db8;
+  --error-ground: #e6e3ee;
+  --queued: #4d5f63;
+  --queued-ground: #e2e6e6;
+  --running: #0e1a1d;
+  --running-ground: #dbdfde;
+  --waiting: #2556b8;
+  --waiting-ground: #dee5ee;
+}
