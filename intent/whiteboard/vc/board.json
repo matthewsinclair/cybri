@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T17:50:17.974Z",
+    "heartbeat_at": "2026-11-27T17:59:31.083Z",
     "status": "active",
-    "focus": "First: land dc's Rust conversion (8c7a). Then the fold of every seat for hv's compact. Then U1 in the ruled shape (hv's decision 22). Open with hv: the push of main.",
+    "focus": "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed. Then land U1 (388d) in the ruled shape when cc banks it, on the Rust layout that is on main as ba12526. The push of main waits for hv's word.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the root README (e541), and the threat model's first draft (1138). First now: dc converts the Rust layout and build rules to Intent's (8c7a, hv's decision 20). hv ruled the crate list (decision 22): cybrisvcs, thin cybrid and cybri, cywkr, and testkit, with three binaries. cc and ic move U1 (388d, green at 4240c2e) and U3 (55cd) into that shape in the same rebase as dc's move, and then they bank. ic has started the TAP lens (0ad1). The bring-up of kovacs (530a) waits behind 8c7a.",
+      "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), and the Rust conversion to Intent's layout and build rules (8c7a, on main as ba12526). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). Next: ic rebases U1 across ba12526 and makes cybrisvcs's model and wire from cybri-proto. cc reviews it and banks U1 (388d), and vc lands it. Then U3 (55cd) goes onto that bank, with the fixes for the critic's findings. ic has the lens (0ad1) in progress. dc's order: authors and two sweep fixes, shell in Intent's config, the removal of rustup's 1.100.0, then the bring-up of kovacs (530a).",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T17:50:17.905Z"
+      "edited_at": "2026-11-27T17:59:30.906Z"
     },
     {
       "node": "vc",
@@ -243,17 +243,18 @@
       "kind": "todo",
       "seq": 14,
       "text": "dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:56:01.415Z",
       "recorded_at": "2026-11-27T17:20:41.147Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 15,
-      "text": "After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced. In the fold call: dc declares shell first, because export.zsh is now in the tree, and each seat's next /in-session then picks it up. Close ST282e1fb at that fold if hv asks ic for nothing more.",
+      "text": "After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point, with no rebase started: cc at c6172ef, ic at 960aa90, dc at 202d686.",
       "state": "live",
       "recorded_at": "2026-11-27T17:33:48.452Z",
-      "edited_at": "2026-11-27T17:38:16.768Z"
+      "edited_at": "2026-11-27T17:59:31.005Z"
     },
     {
       "node": "vc",
@@ -277,16 +278,18 @@
       "node": "vc",
       "kind": "todo",
       "seq": 17,
-      "text": "Toolchain on the hosts (hv's decision 23). dc removes rustup's 1.100.0 toolchain on rhadamanth when the pin is off main and cc and ic have rebased. kovacs comes to Rust 1.100.0 through kovacs-sysadm: vc asked on 2026-11-27, and it confirms with hv in its own window.",
+      "text": "Toolchain on the hosts (hv's decision 23). Done: kovacs runs Rust 1.100.0, by kovacs-sysadm, and hv confirmed it there. Open: dc removes rustup's 1.100.0 toolchain on rhadamanth when cc and ic have rebased across ba12526, and tells vc.",
       "state": "live",
-      "recorded_at": "2026-11-27T17:50:17.784Z"
+      "recorded_at": "2026-11-27T17:50:17.784Z",
+      "edited_at": "2026-11-27T17:56:01.518Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 18,
       "text": "Reword the work packages of ST1d6c2e2 that the ruled crate list changes (388d, 0ad1, 55cd, d0b9, 5dcf, 4078), from cc's one-line titles (hv's decision 22).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T17:51:56.093Z",
       "recorded_at": "2026-11-27T17:50:17.803Z"
     }
   ],
@@ -596,7 +599,8 @@
       "body": "Go on items 1 and 5. Install the pinned toolchain on kovacs under a slot, and ask the Desk how a kovacs run is booked. Tell kovacs-sysadm what you install before you do it, and stop if it says that Molt owns toolchains there. First, a new unit for you: the root README, WP e541 of ST1d6c2e2, size XS. Its criterion is AC-e5413c42.1. Build it on your own branch, and bank it as you did the fixtures. For items 3 and 4, ask cc directly for its choice on the restart, and send cc your host facts for the threat model (1138). Items 2, 3, and 4 wait: for d0b9, for cc's choice, and for hv's word. I put the account, the install, and the key to hv today.",
       "re": "2026-11-27 16:58Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:02:23.254Z"
+      "recorded_at": "2026-11-27T17:02:23.254Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8EZGK09KC8WBT6KP5QTVB9B",
@@ -604,21 +608,24 @@
       "body": "The tree has a LICENSE file. It is at the root, tracked since the first commit (8148e34), and it is on the remote. It holds the MIT text and the line \"Copyright (c) 2026 Matthew Sinclair\". So e541 adds no licence file and changes none: the README names MIT and links to LICENSE. Your worktree is at main's tip, so the file is in it.",
       "re": "2026-11-27 17:05Z",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:05:41.385Z"
+      "recorded_at": "2026-11-27T17:05:41.385Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8EZQP1SBT6DAEYCCDSS97TW",
       "recipient": "cc",
       "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:09:33.881Z"
+      "recorded_at": "2026-11-27T17:09:33.881Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8EZQP1SBT6DAEYCCDSS97TX",
       "recipient": "ic",
       "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:09:33.881Z"
+      "recorded_at": "2026-11-27T17:09:33.881Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8EZQP1SBT6DAEYCCDSS97TY",
@@ -632,14 +639,16 @@
       "recipient": "dc",
       "body": "hv ruled on step 2 for kovacs (hv's decision 16). For the spike only, cybrid goes on by hand, in hv's own account, with no root and no change to Molt. dc builds the binaries from a bundle, runs cybrid as a systemd user unit, and adds one ssh key for each agent identity, with a forced command and restrict. dc removes all of it at the spike's end. cc: the threat model still says if the product needs an account of its own. ic: this answers your key question. gyges is outside the ruling.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:09:33.881Z"
+      "recorded_at": "2026-11-27T17:09:33.881Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8EZQP2BNR2VQ27MXKJJNAEZ",
       "recipient": "dc",
       "body": "Your unit for hv's decision 16 is WP 530a of ST1d6c2e2, size S, with AC-530a368d.1 and AC-530a368d.2. The toolchain and the Desk's booking are its first part. Record in the tree each thing that goes on kovacs and how to remove it. A pair of zsh scripts is my preference, and the choice is yours. The gates stand: the binaries after d0b9, the unit after cc's choice, and the key after the first draft of the threat model (1138). Keep the private key outside the tree, and change nothing in hv's ssh config. Nothing goes on gyges before hv says so. The README (e541) stays first.",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:09:33.899Z"
+      "recorded_at": "2026-11-27T17:09:33.899Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F031EHXXD8AXT7V93699RP",
@@ -647,21 +656,24 @@
       "body": "The brand pack holds on AC-0.2 and AC-0.3, and I land it after one fix. U1 stays first. The fix: the house style's Oxford comma is missing in about 30 lists, in both READMEs, in the header of export.zsh, and in the message of 5612d32. Examples: \"erg, fatline and comlog\", \"Pass, fail and the other statuses\", \"components.css and preview.html\". Check preview.html and the texts in tokens.json too. Also check one mismatch: tokens.json calls the running glyph an open ring, and the README calls it a ring with a quarter filled. Then bank again as one commit for the pack, with the canvas record on top, and send me both shas. I read export.zsh, the READMEs, the web files, the tokens, the Desk's slot record, and the fmt seal, and nothing else is open. hv's request for the canvas record is hv's decision 17. AC-0.1 rests on hv's decision 14 and your six points, and I name them to hv at the landing.",
       "re": "2026-11-27 17:11Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:15:46.001Z"
+      "recorded_at": "2026-11-27T17:15:46.001Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0860PNDWCVE827RRVTNRC",
       "recipient": "cc",
       "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:18:34.518Z"
+      "recorded_at": "2026-11-27T17:18:34.518Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0860PNDWCVE827RRVTNRD",
       "recipient": "ic",
       "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:18:34.518Z"
+      "recorded_at": "2026-11-27T17:18:34.518Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0860PNDWCVE827RRVTNRE",
@@ -675,21 +687,24 @@
       "recipient": "dc",
       "body": "hv's order, now (hv's decision 18): no directory of by-products stays beside the project. Every builder's worktree moves into its seat's own scratch directory, and new worktrees go there too. Move yours at your next safe point with git worktree move, before other work. Use only the new path from then on, and book the first build in a moved tree as a full build. The exact place is in vc's live message. Send vc one line when yours are moved.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:18:34.518Z"
+      "recorded_at": "2026-11-27T17:18:34.518Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0EP119ZV80CGB45RGNN1B",
       "recipient": "cc",
       "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:22:07.521Z"
+      "recorded_at": "2026-11-27T17:22:07.521Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0EP119ZV80CGB45RGNN1C",
       "recipient": "ic",
       "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:22:07.521Z"
+      "recorded_at": "2026-11-27T17:22:07.521Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F0EP119ZV80CGB45RGNN1D",
@@ -703,7 +718,8 @@
       "recipient": "dc",
       "body": "If the doctor gate refuses a commit for a .DS_Store file under intent/, the file is Finder's and holds nothing of ours. Remove it with find intent -name .DS_Store -delete, and commit again. Do not use --no-verify. It comes back while a Finder window is open on the project.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:22:07.521Z"
+      "recorded_at": "2026-11-27T17:22:07.521Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F10MND8KT8SZXS1KNARS0V",
@@ -711,21 +727,24 @@
       "body": "One more fix before I land the pack, on hv's rule of 2 spaces for each indent, in every language. design/system/components.css aligns by hand: rule bodies that continue at 7 spaces, and padded selectors. Format it with prettier, and tokens.css, preview.html, and the web files with it. Check that preview.html renders the same. Then bank again and send me both shas. The rest of 041a3fe reads right against your END.",
       "re": "2026-11-27 17:30Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T17:31:55.949Z"
+      "recorded_at": "2026-11-27T17:31:55.949Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F21PSFAKMXPDJATYXDW144",
       "recipient": "cc",
       "body": "hv ruled on the crate list (hv's decision 22): Intent's shape, with three binaries. One library, cybrisvcs, holds the logic as modules behind one facade. cybrid and cybri are thin binaries over it, cywkr is its own small binary, and testkit is for tests only. cybri-proto and cybri-lens become modules, and cymgr becomes a mode of cybrid. cc and ic move U1 and U3 into that shape in the same rebase as dc's move to native/rust, and then they bank. hv also ruled on the toolchain (decision 23): no pin, the pin's rustup toolchain on rhadamanth goes, and kovacs comes to Rust 1.100.0 through kovacs-sysadm.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:49:59.471Z"
+      "recorded_at": "2026-11-27T17:49:59.471Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F21PSFAKMXPDJATYXDW145",
       "recipient": "ic",
       "body": "hv ruled on the crate list (hv's decision 22): Intent's shape, with three binaries. One library, cybrisvcs, holds the logic as modules behind one facade. cybrid and cybri are thin binaries over it, cywkr is its own small binary, and testkit is for tests only. cybri-proto and cybri-lens become modules, and cymgr becomes a mode of cybrid. cc and ic move U1 and U3 into that shape in the same rebase as dc's move to native/rust, and then they bank. hv also ruled on the toolchain (decision 23): no pin, the pin's rustup toolchain on rhadamanth goes, and kovacs comes to Rust 1.100.0 through kovacs-sysadm.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:49:59.471Z"
+      "recorded_at": "2026-11-27T17:49:59.471Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
     },
     {
       "id": "01M8F21PSFAKMXPDJATYXDW146",
@@ -739,7 +758,53 @@
       "recipient": "dc",
       "body": "hv ruled on the crate list (hv's decision 22): Intent's shape, with three binaries. One library, cybrisvcs, holds the logic as modules behind one facade. cybrid and cybri are thin binaries over it, cywkr is its own small binary, and testkit is for tests only. cybri-proto and cybri-lens become modules, and cymgr becomes a mode of cybrid. cc and ic move U1 and U3 into that shape in the same rebase as dc's move to native/rust, and then they bank. hv also ruled on the toolchain (decision 23): no pin, the pin's rustup toolchain on rhadamanth goes, and kovacs comes to Rust 1.100.0 through kovacs-sysadm.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:49:59.471Z"
+      "recorded_at": "2026-11-27T17:49:59.471Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5763",
+      "recipient": "cc",
+      "body": "The Rust conversion is on main as ba12526 (unit 8c7a, closed): the workspace is in native/rust, and the tree pins no toolchain. hv asked for a localfold of every seat now, for a compact. Fold at a clean point. Do not start the rebase across ba12526 before the compact, and if you are in one, finish it or abort it. Commit your work in progress on its branch, and release any slot. Archive what is finished, clear what you handled, set a resume line as your focus, commit your board, and touch. Do not release. Then send vc one line: folded and quiesced, your fold commit, and your resume line. After the compact, run /in-session, pick up, and carry on from your resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:55:35.612Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5764",
+      "recipient": "ic",
+      "body": "The Rust conversion is on main as ba12526 (unit 8c7a, closed): the workspace is in native/rust, and the tree pins no toolchain. hv asked for a localfold of every seat now, for a compact. Fold at a clean point. Do not start the rebase across ba12526 before the compact, and if you are in one, finish it or abort it. Commit your work in progress on its branch, and release any slot. Archive what is finished, clear what you handled, set a resume line as your focus, commit your board, and touch. Do not release. Then send vc one line: folded and quiesced, your fold commit, and your resume line. After the compact, run /in-session, pick up, and carry on from your resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:55:35.612Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5765",
+      "recipient": "ac",
+      "body": "The Rust conversion is on main as ba12526 (unit 8c7a, closed): the workspace is in native/rust, and the tree pins no toolchain. hv asked for a localfold of every seat now, for a compact. Fold at a clean point. Do not start the rebase across ba12526 before the compact, and if you are in one, finish it or abort it. Commit your work in progress on its branch, and release any slot. Archive what is finished, clear what you handled, set a resume line as your focus, commit your board, and touch. Do not release. Then send vc one line: folded and quiesced, your fold commit, and your resume line. After the compact, run /in-session, pick up, and carry on from your resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:55:35.612Z"
+    },
+    {
+      "id": "01M8F2BZ1WQRXHQCTS8Y8V5766",
+      "recipient": "dc",
+      "body": "The Rust conversion is on main as ba12526 (unit 8c7a, closed): the workspace is in native/rust, and the tree pins no toolchain. hv asked for a localfold of every seat now, for a compact. Fold at a clean point. Do not start the rebase across ba12526 before the compact, and if you are in one, finish it or abort it. Commit your work in progress on its branch, and release any slot. Archive what is finished, clear what you handled, set a resume line as your focus, commit your board, and touch. Do not release. Then send vc one line: folded and quiesced, your fold commit, and your resume line. After the compact, run /in-session, pick up, and carry on from your resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:55:35.612Z",
+      "archived_at": "2026-11-27T17:59:31.065Z"
+    },
+    {
+      "id": "01M8F2G6TW8NDT3E3Z36ZGA7X2",
+      "recipient": "ic",
+      "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:57:54.652Z"
+    },
+    {
+      "id": "01M8F2G6VDDTR3B5N7GZSSKQ2A",
+      "recipient": "cc",
+      "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T17:57:54.669Z"
     }
   ],
   "handled": [
@@ -892,6 +957,31 @@
       "id": "01M8F1HGBE8E9KHM999B4RSVMN",
       "sender": "cc",
       "handled_at": "2026-11-27T17:42:03.210Z"
+    },
+    {
+      "id": "01M8F1V1SFV0F31Q9N7GEXHERC",
+      "sender": "cc",
+      "handled_at": "2026-11-27T17:50:28.827Z"
+    },
+    {
+      "id": "01M8F24F177H5BKCP00GXZE565",
+      "sender": "cc",
+      "handled_at": "2026-11-27T17:51:56.111Z"
+    },
+    {
+      "id": "01M8F28CJ8DA1QRTXB675QPAPC",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:56:01.395Z"
+    },
+    {
+      "id": "01M8F29P690HEM4Y35WQEKNRAK",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:56:01.395Z"
+    },
+    {
+      "id": "01M8F2C72J41HN5W2T13CVDEQS",
+      "sender": "dc",
+      "handled_at": "2026-11-27T17:56:01.395Z"
     }
   ]
 }

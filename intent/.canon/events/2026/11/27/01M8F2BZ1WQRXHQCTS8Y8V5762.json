@@ -1,0 +1,20 @@
+{
+  "id": "01M8F2BZ1WQRXHQCTS8Y8V5762",
+  "ts": "2026-11-27T17:55:35.612Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The Rust conversion is on main as ba12526 (unit 8c7a, closed): the workspace is in native/rust, and the tree pins no toolchain. hv asked for a localfold of every seat now, for a compact. Fold at a clean point. Do not start the rebase across ba12526 before the compact, and if you are in one, finish it or abort it. Commit your work in progress on its branch, and release any slot. Archive what is finished, clear what you handled, set a resume line as your focus, commit your board, and touch. Do not release. Then send vc one line: folded and quiesced, your fold commit, and your resume line. After the compact, run /in-session, pick up, and carry on from your resume line with no new go from vc.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

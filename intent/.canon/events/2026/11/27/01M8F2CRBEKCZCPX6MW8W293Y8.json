@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2CRBEKCZCPX6MW8W293Y8",
+  "ts": "2026-11-27T17:56:01.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "Toolchain on the hosts (hv's decision 23). Done: kovacs runs Rust 1.100.0, by kovacs-sysadm, and hv confirmed it there. Open: dc removes rustup's 1.100.0 toolchain on rhadamanth when cc and ic have rebased across ba12526, and tells vc."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8F2G6VDDTR3B5N7GZSSKQ29",
+  "ts": "2026-11-27T17:57:54.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

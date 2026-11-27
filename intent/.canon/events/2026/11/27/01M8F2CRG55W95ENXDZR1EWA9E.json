@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2CRG55W95ENXDZR1EWA9E",
+  "ts": "2026-11-27T17:56:01.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 15,
+    "text": "After hv's compact of every seat: check that cc, ic, and dc have picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point, with no rebase started: cc at c6172ef, ic at 960aa90, dc at 202d686."
+  }
+}

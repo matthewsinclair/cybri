@@ -1,0 +1,16 @@
+{
+  "id": "01M8F2K4TTKXDY93VEV0SZN3TC",
+  "ts": "2026-11-27T17:59:30.906Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), and the Rust conversion to Intent's layout and build rules (8c7a, on main as ba12526). The brand thread ST282e1fb is closed. Ruled: the crate list in Intent's shape, with three binaries (hv's decision 22). Next: ic rebases U1 across ba12526 and makes cybrisvcs's model and wire from cybri-proto. cc reviews it and banks U1 (388d), and vc lands it. Then U3 (55cd) goes onto that bank, with the fixes for the critic's findings. ic has the lens (0ad1) in progress. dc's order: authors and two sweep fixes, shell in Intent's config, the removal of rustup's 1.100.0, then the bring-up of kovacs (530a)."
+  }
+}
