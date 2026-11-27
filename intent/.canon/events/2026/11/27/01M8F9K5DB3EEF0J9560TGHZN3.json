@@ -1,0 +1,16 @@
+{
+  "id": "01M8F9K5DB3EEF0J9560TGHZN3",
+  "ts": "2026-11-27T20:01:51.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), and fatline serve (662b). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90). Every seat folded on 2026-11-27 for hv's second compact, at a clean point with no slot held. cc resumes d0b9, the host and the facade: its work in progress is 4864cec on cc/d0b9, on main's f1970c5. It banks with admit and the seven functions, and with the launcher for a session of its own, and it does not wait for 4078. dc resumes host::workspace (6d89): its work in progress is de2eb63 on dc/6d89, not yet built or run, and its proof ask is withdrawn until after the compact. cc signs dc's result against its eight rules. Then dc builds push-scanned, which is vc's scan before a push as a devbin command with a bats suite. Then dc builds the testkit guard for the module rules of design section 20, on vc's brief, and the launcher for a transient unit (ab5b), which is for step 2. ic resumes fatline (4078), part 1 first and alone: the client over the local socket, with AC-40783178.2 as its criterion. Its work in progress is f74c3cf on ic/4078. cc signed the shape for tree.have and tree.put on 2026-11-27: a second trait Mirror, and Answer::mirror() with a default of None. So 4078 and d0b9 land in either order. The rest of 530a waits for d0b9. hv confirmed the form of the agent key's line on kovacs (hv's decision 29). A bank is measured on main's tip, and vc lands one bank at a time. hv reviewed the thread Agentic Build Swarm (ST9bc6d82) on 2026-11-27 and accepted it as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

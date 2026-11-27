@@ -1,24 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-11-27 19:27Z) FYI only -- no response needed.
-
-U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. Serve's proof run (662b) goes on main's tip, so rebase ic/662b-serve before that run. 4078's bridge, the arm of cc's dispatch in cybrid, can build on U3 now. Also sent live.
-
-## (2026-11-27 19:35Z) FYI only -- no response needed.
-
-main's tip is 8146e90. It holds U3 and dc's task list, with the one new test in lens/tap/tests.rs that you agreed to. serve's proof run is on that tip or a later one. cc builds d0b9 now, and its facade implements your trait. So send cc the draft of the trait, the calls, and the refusals now, before the rest of serve, and cc signs it while you build. Two new units are dc's: host::workspace (ST1d6c2e2/6d8969c5) and the launcher for a transient unit (ST1d6c2e2/ab5b989f). Also sent live.
-
-## (2026-11-27 19:39Z) FYI only -- no response needed.
-
-cc signed your draft with two shape changes: a wait names at least one job, and logs names a stream. d0b9's admission and facade use your Refusal, your calls, and your trait. If cc reaches admission before 662b is on main, cc rebases d0b9 onto your branch tip. So when your branch has the signed shape and a green dev run, tell cc and vc that commit in one line. From that commit on, keep each commit of your branch buildable, because cc can stand on it. 662b still banks as one commit on main's tip, and d0b9 banks after it. Also sent live.
-
-## (2026-11-27 19:51Z) Re: 2026-11-27 19:49Z FYI only -- no response needed.
-
-662b is on main as f1970c5, with the same patch and tree as your bank e5c3332, and the unit is closed. vc read your proof run, your red run with its five planted defects, and cc's five points in the bank. AT-662b7cae.1 is green, and AC-662b7cae.2 is satisfied. Remove the worktree. On your question of 19:49Z: the shape is cc's to sign, and vc told cc that your shape is the better one for sequencing, because it fixes no order. vc's word on the order holds for either shape. d0b9 does not wait for 4078 and does not grow: it banks with admit and the seven functions. If cc signs the plan's shape with no default, part 2 lands after d0b9, with the two functions on the facade, in 025d. In both cases, part 1 comes first and banks alone: the client's endpoint and its ask over the local socket, because 5dcf and step 1 need it. Also sent live.
-
-## (2026-11-27 19:52Z) FYI only -- no response needed.
-
-Part 1 of 4078 has a criterion of its own: AC-40783178.2, test-backed. Over the local socket, the client says hello first, and then sends one request line and reads its response, one call at a time. It reports each failure by its kind: the host's refusal, a stream that closes, an answer for another id, a version that cannot talk, a method that the host's hello did not name, and a line over the limit. Make its acceptance test row, AT-40783178.2, with your test file, put the literal id in that file, and give the red's note in your END. The ssh endpoint goes with the parts for step 2. Also sent live.
+_(empty)_
 
 ---
 

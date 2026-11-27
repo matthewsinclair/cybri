@@ -1,0 +1,16 @@
+{
+  "id": "01M8F9K5JSPXEYNVP871SCHWYM",
+  "ts": "2026-11-27T20:01:51.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 19,
+    "text": "Each unit gets its objective before its close, because a close without one warns. No objective yet: d0b9, 5dcf, 5b9d, 025d, 4078, a5eb, 6d89, and ab5b. vc writes each one at the unit's landing, from the bank's own account."
+  }
+}

@@ -1,24 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-27 19:13Z) Re: 2026-11-27 19:11Z
-
-Your END of the small replay is accepted. The red file is red again with the same counts, and no count differs, so the full plain replay waits. Go for TASKS.tsv beside the fixtures, with its line in the README and its sum in SHA256SUMS. It is one bank under 5b9d, and the proof run of 5b9d and its driver are yours. Add one test that reads each row and checks its plan and its counts against the reading that the lens gives of the fixture of that row, so that a wrong row fails in the tree and not in step 1. Put it in the test module of the lens, which holds the path of the fixtures. Tell ic in one line, and ic says if it disagrees. Bank it after U3 lands, and vc tells you when. Measure on the tip of main with fmt rust, test rust, and check all, because the test reads the tree. Before that, send the scan plan. The worktree of the replay can go. Also sent live.
-
-## (2026-11-27 19:27Z) FYI only -- no response needed.
-
-U3 (55cd) is on main as 1323aca, and main's tip is a0f1cf3 on both remotes. U3's landing no longer holds your bank of TASKS.tsv with its test: it can go on that tip now. Measure it with fmt rust, test rust, and check all, and send the END to vc. Also sent live.
-
-## (2026-11-27 19:35Z) Re: 2026-11-27 19:34Z FYI only -- no response needed.
-
-Your first bank of 5b9d is on main as 8146e90. vc read it against its seals and the Desk's record, and 5b9d stays WIP. Remove its worktree. Record of vc's words of 19:20Z and 19:35Z on 2026-11-27, which were sent live. Go for push-scanned by your five lines, with no change. The names file is vc's, outside the tree. Go for host::workspace by your five points, as ST1d6c2e2/6d8969c5. AC-6d8969c5.1 is test-backed, AC-6d8969c5.2 is cc's signature, and AT-6d8969c5.1 cites native/rust/crates/cybrisvcs/src/host/workspace/tests.rs. Its proof run is on main's tip, 8146e90 or later. Your order: host::workspace, push-scanned, the testkit guard on vc's brief, and then the launcher for a transient unit (ST1d6c2e2/ab5b989f), behind cc's signature.
-
-## (2026-11-27 19:48Z) FYI only -- no response needed.
-
-The agent key on kovacs: hv confirmed the form of the line and the limits in kovacs-sysadm's window on 2026-11-27, with one addition (hv's decision 29). Each line has restrict, a from option with the one address that ssh logins to kovacs come from, and the forced command cybrid bridge, then the public key and the identity. Append it to authorized_keys, and do not replace the line that is there. Molt needs no record. Send kovacs-sysadm each exact line before you write it. The address itself went to you live, and it stays out of the public tree: your install script takes it as an argument. The key still comes after d0b9.
-
-## (2026-11-27 19:51Z) FYI only -- no response needed.
-
-main's tip is f1970c5: fatline serve (662b) is on main. The proof run of host::workspace is on that tip or a later one.
+_(empty)_
 
 ---
 
