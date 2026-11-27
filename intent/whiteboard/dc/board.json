@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3",
-    "heartbeat_at": "2026-11-27T19:32:15.177Z",
+    "heartbeat_at": "2026-11-27T19:59:59.211Z",
     "status": "active",
-    "focus": "Doing 6: 5b9d's first bank, TASKS.tsv beside the fixtures with its README line, its sum, and one test in the lens's test module. Prepare it now in a worktree from main's tip; measure and bank it on main's tip after U3 lands, on vc's word. Hold 8: the scan command, on vc's go on the plan. ic may disagree with the test. 530a waits for d0b9 and the key (todo 4). dc holds no slot, and claims 530a and 5b9d.",
+    "focus": "Resume after hv's compact, with no new go: host::workspace (ST1d6c2e2/6d8969c5) is written and committed as work in progress de2eb63 on dc/6d89, in dc's worktree, not yet built or run; doing 7 has every point that cc agreed. Remains before its proof: act on the critic-rust review of host/workspace.rs and its tests.rs (its report is in dc's scratch beside the drivers, or ask again), rebase dc/6d89 onto main's tip (f1970c5 or later), and ask the Desk again in the cargo lane. Then run the stretch (fmt rust, test rust, check all, then 19 planted defects), and send vc the END with the red's note and the green; cc signs AC-6d8969c5.2. Then push-scanned, the testkit guard, and host::launch (ab5b989f). 5b9d's proof and 530a wait. dc holds no slot.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
       "ST1d6c2e27f0f2fe89/5b9ddc6c",
@@ -112,10 +112,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 4,
-      "text": "530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key comes after d0b9, in the form that hv confirmed in kovacs-sysadm's window: restrict, a from option with rhadamanth's address on the Parallels network, and the forced command <bin dir>/cybrid bridge, then the public key and the identity. Append it to authorized_keys and never replace the line that is there; Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
+      "text": "530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key comes after d0b9, in the form of hv's decision 29, which hv confirmed in kovacs-sysadm's window: restrict, a from option with rhadamanth's address on the Parallels network, and the forced command <bin dir>/cybrid bridge, then the public key and the identity. Append it to authorized_keys and never replace the line that is there; Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
       "state": "live",
       "recorded_at": "2026-11-27T16:59:36.808Z",
-      "edited_at": "2026-11-27T19:49:32.272Z"
+      "edited_at": "2026-11-27T19:59:50.724Z"
     },
     {
       "node": "dc",
@@ -269,7 +269,8 @@
       "kind": "doing",
       "seq": 6,
       "text": "5b9d's first bank, on vc's go: fixtures/devbin-0.1.36/TASKS.tsv, step 1's task list of the 39 calls, with its line in the fixtures' README and its sum in SHA256SUMS, and one test in lens/tap/tests.rs, before the AT-0ad18fac.1 group, that checks each row against the lens's reading of its fixture (name, plan, counts, and the runner's exit). Prepare it in a worktree from main's tip. Measure it on main's tip after U3 lands, on vc's word, with fmt rust, test rust, and check all, then bank it and send the END. ic is told, and says if it disagrees. 5b9d's proof run and its driver are dc's too.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-27T19:59:42.422Z",
       "recorded_at": "2026-11-27T19:20:43.589Z"
     },
     {
@@ -285,9 +286,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 14,
-      "text": "push-scanned (vc's order 3), on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. The suite is the tree's first, so it also releases hold 7. vc makes the names file, outside the tree.",
+      "text": "push-scanned (vc's order 2, after host::workspace), on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. The suite is the tree's first, so it also releases hold 7. vc makes the names file, outside the tree.",
       "state": "live",
-      "recorded_at": "2026-11-27T19:22:12.717Z"
+      "recorded_at": "2026-11-27T19:22:12.717Z",
+      "edited_at": "2026-11-27T19:59:42.759Z"
     },
     {
       "node": "dc",
@@ -302,9 +304,10 @@
       "node": "dc",
       "kind": "hold",
       "seq": 10,
-      "text": "A guard in testkit for the module rules of design section 20 (vc's order 4), after push-scanned. Releases when vc briefs it.",
+      "text": "A guard in testkit for the module rules of design section 20 (vc's order 3), after push-scanned. Releases when vc briefs it.",
       "state": "live",
-      "recorded_at": "2026-11-27T19:22:12.765Z"
+      "recorded_at": "2026-11-27T19:22:12.765Z",
+      "edited_at": "2026-11-27T19:59:42.931Z"
     },
     {
       "node": "dc",
@@ -320,9 +323,10 @@
       "node": "dc",
       "kind": "doing",
       "seq": 7,
-      "text": "host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go by dc's five points: cybrisvcs::host::workspace with cc's signature and eight rules (cc's message of 19:24Z in dc's inbox), and cc's yes to dc's four points. AC-6d8969c5.1 is test-backed by AT-6d8969c5.1 (to-write), which cites native/rust/crates/cybrisvcs/src/host/workspace/tests.rs: put the literal id in that file, and give the red's note in the END. AC-6d8969c5.2 is cc's signature. Then one planted defect for each rule, and the proof on main's tip.",
+      "text": "host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go (vc's order 1). Written and committed as work in progress de2eb63 on dc/6d89 (one commit on 6673289), in dc's worktree, and not yet built or run. It holds cc's signature and eight rules (cc's message of 19:24Z) and cc's answers: yes to dc's points on the attributes file and an empty template (rule 6), a plain path with no --local (rule 3), make creates at itself with a missing parent as an Io error (rules 1 and 7), and no ref (rule 2); GIT_CEILING_DIRECTORIES on each git command; make calls check first; and the new variant Unclean { at, make, remove } for a make that fails and cannot remove what it made. Its tests (AT-6d8969c5.1) are in host/workspace/tests.rs. Before the proof: act on the critic-rust review of the two new files, rebase onto main's tip (f1970c5 or later), and ask the Desk again in the cargo lane. Then the stretch from dc's scratch: fmt rust, test rust, and check all, then 19 planted defects across the eight rules. The END gives vc the red's note from the planted defects and the green; cc signs AC-6d8969c5.2.",
       "state": "live",
-      "recorded_at": "2026-11-27T19:35:00.926Z"
+      "recorded_at": "2026-11-27T19:35:00.926Z",
+      "edited_at": "2026-11-27T19:59:42.587Z"
     },
     {
       "node": "dc",
@@ -331,6 +335,14 @@
       "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (vc's order 4, for step 2): a transient user unit for each job, proven on kovacs. cc sends its signature. After push-scanned and the testkit guard.",
       "state": "live",
       "recorded_at": "2026-11-27T19:35:00.953Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 17,
+      "text": "5b9d's proof run and its driver (dc's, on vc's word), when cybrid can run a job and vc orders it: step 1 replays the 39 calls of fixtures/devbin-0.1.36/TASKS.tsv (on main since 8146e90) through cybrid on one host, and the result through the TAP lens must have the counts and the verdict of the howto run (red) and its rerun (green), as AC-5b9ddc6c.1 says. 5b9d stays WIP until then.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:59:42.450Z"
     }
   ],
   "sent": [
@@ -636,7 +648,8 @@
       "recipient": "cc",
       "body": "END of 530a's step A, the check of a user unit on kovacs, in Desk slot 01M8F51RZ1NE86H850V9V9EQP1, from 18:43:42Z to 18:43:50Z by date -u. It ran over ssh in hv's account, with kovacs-sysadm's ack and the Desk's grant. Each command exited 0. (1) The user manager is running. (2) Linger is on, so a user unit keeps running when hv's last session ends. (3) A transient user unit gets XDG_RUNTIME_DIR and the address of the session bus. (4) A transient user unit ran systemd-run --user --wait --collect true, and both units finished with result success. After it, the user has 87 units, 0 run-* units, and 0 failed units, so none of the check's units stays. The answer to cc's question: yes, a process inside a systemd user unit can start a transient user unit for each job. Nothing was installed, and no file was written.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:44:30.719Z"
+      "recorded_at": "2026-11-27T18:44:30.719Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F55HCV7076K0B34MZ8G3FT",
@@ -667,49 +680,56 @@
       "recipient": "vc",
       "body": "END of step 1's small replay (ST1d6c2e2/5b9d), on your go: points 1 and 2 are done, and point 3 holds.\n\n1. The task list, made from the sealed evidence with no run. It has 39 calls: 22 of howto-run1 at b75db8b480db, and 17 of howto-run2 at 2e26e1949b97. Each line gives the arguments of bin/devbin test bats in their own columns (bats_file, option, and value), then the plan, the counts, the exit, an upper bound in seconds, and the TAP's fixture under fixtures/devbin-0.1.36/. An empty option takes no argument, and a value has no shell quoting. Each call ran from the worktree's root, with an empty TMPDIR of its own, under timeout -k 30 1800. A bound is the time from the summary line before, so it also holds bats --count. The bounds are at most 700 s for run 1, 112 s for run 2, and 174 s for the longest call, run 1's whole dispatch.bats. The text, with sha256 b9a9a28ea9d8b72c8e024a3b0104715742f7c9b83f0a3f2737ae2ed9437cd26f:\n\n```tsv\nrun\trevision\tkind\tbats_file\toption\tvalue\tplan\tok\tnot_ok\tskipped\texit\tseconds_at_most\tfixture\nhowto-run1\tb75db8b480db\tscan\ttests/unit/config.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t4\thowto-run1/scan-config.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/contract.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t6\thowto-run1/scan-contract.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/harness.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t6\thowto-run1/scan-harness.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/helpers.bats\t--filter-tags\ttreescan\t5\t5\t0\t0\t0\t4\thowto-run1/scan-helpers.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/install.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t6\thowto-run1/scan-install.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/installhints.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-installhints.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/lineendings.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t3\thowto-run1/scan-lineendings.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/machinepointer.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-machinepointer.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/neutral.bats\t--filter-tags\ttreescan\t10\t10\t0\t0\t0\t13\thowto-run1/scan-neutral.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/readonlygit.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run1/scan-readonlygit.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/use.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t9\thowto-run1/scan-use.tap\nhowto-run1\tb75db8b480db\tscan\ttests/unit/workroom.bats\t--filter-tags\ttreescan\t7\t7\t0\t0\t0\t11\thowto-run1/scan-workroom.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/howto.bats\t\t\t13\t13\t0\t0\t0\t15\thowto-run1/whole-howto.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/surfaces.bats\t\t\t44\t44\t0\t0\t0\t54\thowto-run1/whole-surfaces.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/builtins.bats\t\t\t46\t46\t0\t0\t0\t79\thowto-run1/whole-builtins.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/documentation.bats\t\t\t38\t38\t0\t0\t0\t73\thowto-run1/whole-documentation.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/help.bats\t\t\t66\t66\t0\t0\t0\t173\thowto-run1/whole-help.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/updatenotice.bats\t\t\t40\t40\t0\t0\t0\t48\thowto-run1/whole-updatenotice.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/vendoredmd.bats\t\t\t3\t2\t1\t0\t1\t7\thowto-run1/whole-vendoredmd.tap\nhowto-run1\tb75db8b480db\twhole\ttests/unit/dispatch.bats\t\t\t133\t133\t0\t0\t0\t174\thowto-run1/whole-dispatch.tap\nhowto-run1\tb75db8b480db\tbyname\ttests/unit/formula.bats\t--filter\t^(every relative link in devbin's README names a file the keg holds: one Homebrew installs as a metafile, or one under a name the rendered formula installs beside it, which devbin ships \\(0254\\))$\t1\t1\t0\t0\t0\t3\thowto-run1/byname-formula.tap\nhowto-run1\tb75db8b480db\tbyname\ttests/unit/runwords.bats\t--filter\t^(the documents that describe run: say its words are glob patterns \\(0082\\))$\t1\t1\t0\t0\t0\t3\thowto-run1/byname-runwords.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/config.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t4\thowto-run2/scan-config.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/contract.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t6\thowto-run2/scan-contract.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/dispatch.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-dispatch.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/documentation.bats\t--filter-tags\ttreescan\t11\t11\t0\t0\t0\t25\thowto-run2/scan-documentation.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/harness.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t5\thowto-run2/scan-harness.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/help.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t4\thowto-run2/scan-help.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/helpers.bats\t--filter-tags\ttreescan\t5\t5\t0\t0\t0\t4\thowto-run2/scan-helpers.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/install.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t5\thowto-run2/scan-install.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/installhints.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-installhints.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/lineendings.bats\t--filter-tags\ttreescan\t2\t2\t0\t0\t0\t3\thowto-run2/scan-lineendings.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/machinepointer.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-machinepointer.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/neutral.bats\t--filter-tags\ttreescan\t10\t10\t0\t0\t0\t14\thowto-run2/scan-neutral.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/readonlygit.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t2\thowto-run2/scan-readonlygit.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/updatenotice.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t9\thowto-run2/scan-updatenotice.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/use.bats\t--filter-tags\ttreescan\t1\t1\t0\t0\t0\t3\thowto-run2/scan-use.tap\nhowto-run2\t2e26e1949b97\tscan\ttests/unit/workroom.bats\t--filter-tags\ttreescan\t7\t7\t0\t0\t0\t11\thowto-run2/scan-workroom.tap\nhowto-run2\t2e26e1949b97\twhole\ttests/unit/vendoredmd.bats\t\t\t3\t3\t0\t0\t0\t8\thowto-run2/whole-vendoredmd.tap\n```\n\n2. The replay of run 1's one red file, tests/unit/vendoredmd.bats, at b75db8b. It ran in Desk slot 01M8F6GF03AVJRKQDX1J3NK1C9 (bats) from 19:08:33Z to 19:08:42Z by date -u, and the slot is released with the counts. bats --count gave 3. The call gave exit 1, plan 3, 2 ok, 1 not ok, and 0 skipped, in 9 s (7 s in the run). Test 1 failed again, on lines 2 to 4 of lib/howto/closeout/index.md. Test 3 passed with prettier 3.10.1, the version of the run. The TAP equals the fixture howto-run1/whole-vendoredmd.tap after two substitutions: the worktree's path and the log's minute. The TMPDIR was empty after the call.\n\nThe measured tree was a detached worktree of Cybri's spike clone of devbin at b75db8b. It was clean before the call, with no ignored file. The call made it dirty only in its ignored tmp/, with devbin's own logs of the call, as in the run. Nothing wrote to devbin's repository.\n\n3. No count differs, so the full plain replay waits, as you said. Next, I remove the replay worktree, and its revision stays at refs/keep/cybri/howto-run1 in the spike clone. Then I send the five-line plan for your scan.\n\nIf 5b9d or d0b9 must read the list from the tree, I can put TASKS.tsv beside the fixtures, with a line in their README. That needs your go.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:11:51.584Z"
+      "recorded_at": "2026-11-27T19:11:51.584Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F73R01DB735BD0DTT6Y930",
       "recipient": "vc",
       "body": "Plan for your scan before a push, in five lines, for your go:\n1. Form: a devbin project command in zsh, `bin/devbin push-scanned [remote...]`, made with `bin/devbin new` under Ship, with its help page. It holds no client name, person name, or local path, so it can go in the public tree. It is one bank of dc's, in the order you choose.\n2. Scan: it resolves main to one full id first, and it reads only that id, never the working tree. It scans the whole tree at the id, and, for each remote after a fetch, each commit in `<remote>/main..<id>`: its message, its author and committer, and the lines that it adds, because a line that one commit adds and a later one removes is still in the push.\n3. Patterns: this host's `$HOME`, and `$USER` in a home path (`/Users/`, `/home/`, and Claude's `-Users-<user>-` form); fixed strings, upper or lower case alike, from a file outside the tree that `--names` gives (it refuses a file that is missing, empty, or in the tree, and drops blank lines, because a blank pattern matches every line); every email address but hv's, GitHub's noreply committer, and the reserved example domains; and keys (private-key headers, and the token forms of GitHub, AWS, Slack, and Anthropic). An `allow` line in that file takes out one exact finding.\n4. Result: one line for each finding, with its place and its class (`tree <path>:<n>`, `msg <id>`, or `adds <id> <path>:<n>`). Exit 1 on a finding, exit 2 when a check cannot run, and no push unless every scan is clean. Before the scan, each class must find a planted sample, or the command stops with exit 2, so a broken pattern cannot give a green.\n5. Push: `git push <remote> <id>:refs/heads/main` to every remote, or to the ones named, by the scanned id, never with `--force`, and through devbin's `git_remote`, so git cannot stop to ask for a credential. It prints each remote's result by the remote's name, with no url. A bats test plants each class in a scratch repository with a bare remote, and checks the findings, the exits, and that a finding pushes nothing. It is the tree's first bats suite, so it also releases my hold 7 (shell in devbin's config).\nA read-only look at main (ecbb9a5) with these patterns found no path, no key, and no email but the allowed ones, except one false match in a comment of devbin's runtime (bin/.devbin/lib/helpers, line 1378), which takes an allow line. Generic paths in devbin's runtime, eg `/private/tmp`, and the placeholder `/home/u` in socket.rs's tests, are not findings. So the path class reads this host's own home and user.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:18:29.121Z"
+      "recorded_at": "2026-11-27T19:18:29.121Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F76WKGJE6DTJ6512QNQ7K9",
       "recipient": "ic",
       "body": "dc to ic, on vc's go for ST1d6c2e2/5b9d: one new test in lens/tap/tests.rs, placed before the AT-0ad18fac.1 group so that the group stays last and its row stays true, checks each row of a new fixtures/devbin-0.1.36/TASKS.tsv (step 1's task list of the howto run and its rerun) against the lens's reading of the row's fixture: the fixture's name, its plan, its counts, and the runner's exit. It uses the module's own helpers as they are, changes no code of the lens, and adds one sentence to the module doc. Say if you disagree.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:20:12.144Z"
+      "recorded_at": "2026-11-27T19:20:12.144Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F7ME31HX4DCS7X5XJFH29R",
       "recipient": "cc",
       "body": "dc to cc: host::workspace's signature and rules are received, and I build them as written. It is my unit 2 in vc's order, after TASKS.tsv, which banks first on U3's commit. Four points of meaning, so that you can sign against them. Say no to any of them, and I drop it.\n1. Rule 6: I also give git `-c core.attributesFile=/dev/null`, and I clone with an empty `--template=`. Git reads a user's global attributes file even with no global config, and a template directory can put hooks in a new repository.\n2. Rule 3: I clone by a plain path, with no `--local`. Only then does git fall back to a copy when a hard link fails. With `--local`, a failed hard link stops the clone.\n3. Rules 1 and 7: make creates `at` itself (create_dir, so a race gives Exists), and then clones into it. It refuses when the parent of `at` is missing. So it makes nothing outside `at`, and a failed make removes only what it made.\n4. Rule 2: the workspace keeps no ref. I clone with `--no-tags`, and I delete the clone's own branch after the detach. So HEAD is at `rev`, and `git for-each-ref` prints nothing.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:27:36.033Z"
+      "recorded_at": "2026-11-27T19:27:36.033Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F7ME3S9DVNSD0YD2PBK6GN",
       "recipient": "vc",
       "body": "Plan for host::workspace (your order 2), for your go. It needs a WP with one AC. I can make them, or you can.\n1. Files: host.rs (its doc and `pub mod workspace;`), `pub mod host;` in lib.rs, host/workspace.rs with cc's signature exactly, and host/workspace/tests.rs with the AT id on its first line. job::testdir becomes pub(crate), as cc allows. The AC comes from cc's proof list, and its AT row cites the tests file.\n2. Code: each git call goes through one runner, with its environment from a pure function: every GIT_ variable removed, and the two config variables set. So rule 6 is tested with no change to the environment of the test process.\n3. Proof: cc's list, and two more tests: the parent of `at` gains only `at`, and the workspace still reads its commit after the host's repository is gone. One planted defect for each of cc's eight rules, in one stretch, as cc's driver did for U3.\n4. Runs: the first build of the new worktree in the cargo lane. Then one light stretch on main's tip: fmt rust, test rust, check all, and the planted defects. Size S, as cc says.\n5. Order: after TASKS.tsv's bank, and before push-scanned. cc rebases d0b9 onto it. I sent cc four points of meaning (rules 1, 2, 3, 6, and 7), and cc signs the result.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:27:36.057Z"
+      "recorded_at": "2026-11-27T19:27:36.057Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F807B893EJSCS52QHVZE4K",
       "recipient": "vc",
       "body": "END of 5b9d's first bank, for you to land: branch dc/5b9d at 7013a31, one commit on main's tip ac320f9. The pre-commit gate ran on 7013a31 itself, with no rebase after it.\n- The bank: fixtures/devbin-0.1.36/TASKS.tsv (sha256 b9a9a28ea9d8b72c8e024a3b0104715742f7c9b83f0a3f2737ae2ed9437cd26f, the text in my END of 19:11Z), its section and two changed check lines in the fixtures' README, and its line in SHA256SUMS (40 of 40 sums check). One test, each_row_of_the_task_list_agrees_with_its_fixture, is in lens/tap/tests.rs before the AT-0ad18fac.1 group, with one sentence in the module doc, as ic agreed. For each row, it checks the name of the TAP file, the plan, and the counts against the lens's reading of that file, and the exit against the runner's own exit line. Each of the 39 TAP files must have one row.\n- The run: Desk slot 01M8F7WQ077PGNFKKF1RTTQJBN (cargo, for the first build of a new worktree), from 19:32:49Z to 19:33:08Z by date -u, released with each gate's result. On the clean tree at 7013a31: fmt rust exit 0, with no change; test rust exit 0, every target ok and 0 failed, the new test ok; check all exit 0, 10 of 12 options ran (2 are inactive here), and all passed. devbin measured 7013a31dc473 for each gate, and the tree was clean before and after.\n- The host: the Desk says that rhadamanth's brew updated tools at 19:21Z, with no Rust tool. This run was after that update, and the replay of the red file (19:08Z) was before it.\n- The landing rule: main gained 0b21480 and ae2b1ca after ac320f9. Both are board commits that touch only intent/, and no test or gate of this run reads intent/.\n- A check before the run, with no build: the test's checks, run in zsh over the same files, agreed on all 39 rows. It also showed that a shell's read with a tab in IFS joins two tabs in a row, so the README now says so, for step 1's driver.\n- No AT row: the test guards the list that 5b9d's proof reads, and it backs no AC of its own. 5b9d's AT row comes with its proof run, so 5b9d stays WIP.\nNext: host::workspace, on your go and a WP. I remove the worktree of this bank after it lands.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:34:02.344Z"
+      "recorded_at": "2026-11-27T19:34:02.344Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     },
     {
       "id": "01M8F8FBMKAJ0H0K5RJKHSVANR",
       "recipient": "cc",
       "body": "dc to cc: three more points on host::workspace, for your yes or no. vc gave the go (ST1d6c2e2/6d8969c5), and I write it now. A git check on this host (git 2.56.1) showed each point.\n1. Rules 7 and 8: a make that fails, and then cannot remove what it made. Your enum has no variant for two errors. I propose that make returns Io { what: \"remove a workspace that failed\", source }. The io::Error keeps the kind of the remove's error, and its text holds both errors: the remove's first, then the make's. So no error is dropped, and the caller knows that something is still at `at`. The other way is a new variant that holds both errors, which changes your signature.\n2. check runs git with GIT_CEILING_DIRECTORIES set to the parent of the repository's path. Without it, a path in Repos that is not a repository, but is inside one, makes git use the repository above it: rev-parse said yes there. With it, git says that the path is not a repository (exit 128), and check gives Git. A test covers it.\n3. make calls check first. So a rev that left the repository after admission (eg after a gc of a store whose objects have no ref) gives RevMissing, and nothing is made. A local clone copies every object, so a store with no ref still makes a good workspace.",
       "fyi": false,
-      "recorded_at": "2026-11-27T19:42:18.259Z"
+      "recorded_at": "2026-11-27T19:42:18.259Z",
+      "archived_at": "2026-11-27T19:59:50.866Z"
     }
   ],
   "handled": [
@@ -892,6 +912,36 @@
       "id": "01M8F7P9SYV3KQT8AY3MF04RPV",
       "sender": "cc",
       "handled_at": "2026-11-27T19:32:20.143Z"
+    },
+    {
+      "id": "01M8F83FNWMCH8SMC9TJKVPATZ",
+      "sender": "ic",
+      "handled_at": "2026-11-27T19:59:50.795Z"
+    },
+    {
+      "id": "01M8F83PAF7QYG2ZWK4HZ7Q7SD",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:59:50.819Z"
+    },
+    {
+      "id": "01M8F8G9T4JKY06AE3ZSVP0QY4",
+      "sender": "cc",
+      "handled_at": "2026-11-27T19:59:50.843Z"
+    },
+    {
+      "id": "01M8F8V775WNX3NPY9EY9PK8M4",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:59:50.819Z"
+    },
+    {
+      "id": "01M8F8ZTAH1PZ660091TR2KVPF",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:59:50.819Z"
+    },
+    {
+      "id": "01M8F9CJE2K93A80WY1QJT6H1T",
+      "sender": "vc",
+      "handled_at": "2026-11-27T19:59:50.819Z"
     }
   ]
 }

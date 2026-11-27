@@ -1,0 +1,16 @@
+{
+  "id": "01M8F9F7N7S4JVB0R57Y69P5YN",
+  "ts": "2026-11-27T19:59:42.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 14,
+    "text": "push-scanned (vc's order 2, after host::workspace), on vc's go with no change to dc's five-line plan: bin/devbin push-scanned, a devbin project command in zsh, as one bank with its bats suite. The suite is the tree's first, so it also releases hold 7. vc makes the names file, outside the tree."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F9F7BJNK3MKTX1Q6JKMEJ0",
+  "ts": "2026-11-27T19:59:42.450Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "5b9d's proof run and its driver (dc's, on vc's word), when cybrid can run a job and vc orders it: step 1 replays the 39 calls of fixtures/devbin-0.1.36/TASKS.tsv (on main since 8146e90) through cybrid on one host, and the result through the TAP lens must have the counts and the verdict of the howto run (red) and its rerun (green), as AC-5b9ddc6c.1 says. 5b9d stays WIP until then."
+  }
+}

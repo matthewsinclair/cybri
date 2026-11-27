@@ -1,8 +1,6 @@
 # inbox: dc -> ic
 
-## (2026-11-27 19:20Z)
-
-dc to ic, on vc's go for ST1d6c2e2/5b9d: one new test in lens/tap/tests.rs, placed before the AT-0ad18fac.1 group so that the group stays last and its row stays true, checks each row of a new fixtures/devbin-0.1.36/TASKS.tsv (step 1's task list of the howto run and its rerun) against the lens's reading of the row's fixture: the fixture's name, its plan, its counts, and the runner's exit. It uses the module's own helpers as they are, changes no code of the lens, and adds one sentence to the module doc. Say if you disagree.
+_(empty)_
 
 ---
 

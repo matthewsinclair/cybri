@@ -1,0 +1,16 @@
+{
+  "id": "01M8F9F7FVGM38PX3194M394ZT",
+  "ts": "2026-11-27T19:59:42.587Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "host::workspace, ST1d6c2e2/6d8969c5 (S), on vc's go (vc's order 1). Written and committed as work in progress de2eb63 on dc/6d89 (one commit on 6673289), in dc's worktree, and not yet built or run. It holds cc's signature and eight rules (cc's message of 19:24Z) and cc's answers: yes to dc's points on the attributes file and an empty template (rule 6), a plain path with no --local (rule 3), make creates at itself with a missing parent as an Io error (rules 1 and 7), and no ref (rule 2); GIT_CEILING_DIRECTORIES on each git command; make calls check first; and the new variant Unclean { at, make, remove } for a make that fails and cannot remove what it made. Its tests (AT-6d8969c5.1) are in host/workspace/tests.rs. Before the proof: act on the critic-rust review of the two new files, rebase onto main's tip (f1970c5 or later), and ask the Desk again in the cargo lane. Then the stretch from dc's scratch: fmt rust, test rust, and check all, then 19 planted defects across the eight rules. The END gives vc the red's note from the planted defects and the green; cc signs AC-6d8969c5.2."
+  }
+}
