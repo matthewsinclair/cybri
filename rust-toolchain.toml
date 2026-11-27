@@ -1,0 +1,7 @@
+# Each host with rustup builds Cybri with this one toolchain, so clippy and
+# rustfmt give each host the same verdict. Move the pin on purpose, in a
+# commit of its own.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

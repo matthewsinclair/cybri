@@ -1,0 +1,25 @@
+# cargo-deny's configuration. Cybri uses its licence check only:
+# `bin/devbin check licences` runs `cargo deny --locked check licenses`.
+
+[graph]
+# Check each crate that any feature can bring in, not only the default set.
+all-features = true
+
+[licenses]
+# hv's decision 9: these permissive licences, and no copyleft. A licence that
+# is not on this list fails the check. A crate that needs another licence,
+# MPL-2.0 included, goes to hv by name before it lands.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "CC0-1.0",
+]
+
+[licenses.private]
+# Cybri's own crates are checked too. Each one is MIT.
+ignore = false

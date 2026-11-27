@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/matthewsinclair/cybri"
+
+# `cargo test` inherits the dev profile, so this one key reaches every test
+# target. A backtrace keeps its file and line, and the detail that only a
+# debugger reads is not made (IN-RS-TEST-004).
+[profile.dev]
+debug = "line-tables-only"
+
+# The shipped binaries, as Intent measured its own: fat LTO and one codegen
+# unit for size. The symbol table stays, so that a panic names its frames.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"
