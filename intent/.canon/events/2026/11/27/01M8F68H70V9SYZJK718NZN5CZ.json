@@ -1,0 +1,16 @@
+{
+  "id": "01M8F68H70V9SYZJK718NZN5CZ",
+  "ts": "2026-11-27T19:03:37.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 11,
+    "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id to both remotes."
+  }
+}

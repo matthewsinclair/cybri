@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "191252c5-6344-4376-9014-2dc62e22ddc6",
-    "heartbeat_at": "2026-11-27T18:48:52.384Z",
+    "heartbeat_at": "2026-11-27T19:03:50.882Z",
     "status": "active",
-    "focus": "Land cd85's commit of comments and U3 (55cd) as they bank. On main and not pushed: U1, cd85's code, the lens, and the thread Agentic Build Swarm, which waits for hv's review. A push needs hv's word.",
+    "focus": "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed (todo 20). Then land U3 (55cd) when cc banks it, and fatline serve (662b) when ic banks it, each on main's tip. hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), dc's sweep unit (cd85, 727a50e and 4ad24cc), and the TAP lens (0ad1, 1167cfa). Next to land: U3 (55cd, cc), on main's tip. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed, and the rest of 530a waits for d0b9 and for hv's confirmation of the key. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24).",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), and the TAP lens (0ad1). Every seat folded on 2026-11-27 for hv's compact, at a clean point. cc resumes with U3 (55cd): the port is green with the TAP lens in it, and its work in progress is 31275b3 on cc/55cd. cc squashes it, takes the proof run on main's tip with 14 planted defects, and banks. Then cc takes d0b9, the host and the facade. ic resumes with fatline serve (662b), from 17ddf46 on ic/662b-serve, and cc signs its trait. Then ic takes fatline (4078). dc resumes with the replay of the one red file of devbin's first howto run, then a plan for a script for vc's scan before a push. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review and for hv's answers to its eleven questions, and no work starts on it (hv's decision 24).",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-27T18:49:31.020Z"
+      "edited_at": "2026-11-27T19:03:37.609Z"
     },
     {
       "node": "vc",
@@ -200,9 +200,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 11,
-      "text": "The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.",
+      "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id to both remotes.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:47:14.206Z"
+      "recorded_at": "2026-11-27T16:47:14.206Z",
+      "edited_at": "2026-11-27T19:03:37.440Z"
     },
     {
       "node": "vc",
@@ -313,6 +314,14 @@
       "state": "live",
       "recorded_at": "2026-11-27T18:35:47.431Z",
       "edited_at": "2026-11-27T18:48:52.316Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 20,
+      "text": "After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point: cc at 4b77f4d, ic at 9ee1c92, and dc at 89309e8. No seat needs a new go.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:03:37.681Z"
     }
   ],
   "sent": [
@@ -819,14 +828,16 @@
       "recipient": "ic",
       "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:57:54.652Z"
+      "recorded_at": "2026-11-27T17:57:54.652Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F2G6VDDTR3B5N7GZSSKQ2A",
       "recipient": "cc",
       "body": "dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.",
       "fyi": true,
-      "recorded_at": "2026-11-27T17:57:54.669Z"
+      "recorded_at": "2026-11-27T17:57:54.669Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F3F7Z125NTQ4F80T8KHGE9",
@@ -834,21 +845,24 @@
       "body": "Your unit is a new work package: ST1d6c2e2/cd852ce1 (XS). 8c7a stays closed. Your plan is accepted as sent; say the block-comment limit in the sweep's doc comment. Order: it lands after U1, because your sweep checks cybrisvcs's test layout and U1 changes it. Build the unit now on main's tip. Take the proof run when U1 is on main: rebase onto main's tip, then one run. ic's run for U1 goes first in the cargo lane. While you wait for U1, do todo 2 (shell). Criteria: AC-cd852ce1.1 is test-backed (the two cases, each with a control), so your END names the test file and the tests. AC-cd852ce1.2 is authors in the manifest. I put your note on Intent's orphan guard to hv.",
       "re": "2026-11-27 18:12Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:14:51.617Z"
+      "recorded_at": "2026-11-27T18:14:51.617Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F3F7ZS4Z8MB0NF097VP3CA",
       "recipient": "cc",
       "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:14:51.641Z"
+      "recorded_at": "2026-11-27T18:14:51.641Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F3F7ZS4Z8MB0NF097VP3CB",
       "recipient": "ic",
       "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:14:51.641Z"
+      "recorded_at": "2026-11-27T18:14:51.641Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F3F7ZS4Z8MB0NF097VP3CC",
@@ -862,7 +876,8 @@
       "recipient": "dc",
       "body": "Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:14:51.641Z"
+      "recorded_at": "2026-11-27T18:14:51.641Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F4N3Q8YZ4RG11AMQ070DZB",
@@ -870,28 +885,32 @@
       "body": "Go for fatline (4078), as you planned it, in this order. Parts 1 and 2 now, on main, where U1 is. The bridge goes onto U3's bank: the dispatch in cybrid's main.rs is cc's first, and you add your arm to it. Send cc the shapes of tree.have and tree.put for its signature in one message. One proposal for you and cc to answer together: the server's side of the local socket (accept, hello, one line in, one line out) is transport, so it could be yours in fatline, over a trait that cc's facade implements, and d0b9 is then the host and the facade only. Send me your joint answer, and I sequence on it.",
       "re": "2026-11-27 18:33Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:35:32.456Z"
+      "recorded_at": "2026-11-27T18:35:32.456Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F4N3R7BAG2TAD46JSAFAEV",
       "recipient": "cc",
       "body": "Proposal for d0b9, to answer with ic when U3's port is at a pause: the server's side of the local socket (accept, hello, one line in, one line out) is transport, so ic could build it in fatline over a trait that your facade implements. d0b9 is then the host and the facade only. You are the critical path to step 1, and this takes load off you. ic starts fatline (4078) now: its client's endpoint and the tree shapes on main, and the bridge on U3's bank, so cybrid's dispatch in main.rs is yours first. U1 is on main as 952d74c.",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:35:32.487Z"
+      "recorded_at": "2026-11-27T18:35:32.487Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F50ZREY861FCRET0KEJGTS",
       "recipient": "cc",
       "body": "Three rules, from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record. After you edit an attachment, run intent sync --to-store for its thread. The doctor gate reads the working tree, so half of a pair passes in the main checkout and then breaks every new worktree. (2) A test-backed criterion needs an acceptance test row, and Intent's close-gate wants the row's literal id in the test file that the row cites, eg AT-0ad18fac.1. The builder makes the row with intent at new, puts the id in the test file before the proof run, and records the red with intent at red and what showed it. vc sets the row green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. vc's scan found lists without it in U1 and in cd85. Each owner corrects the lists in its own files in its next bank.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:42:01.614Z"
+      "recorded_at": "2026-11-27T18:42:01.614Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F50ZREY861FCRET0KEJGTT",
       "recipient": "ic",
       "body": "Three rules, from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record. After you edit an attachment, run intent sync --to-store for its thread. The doctor gate reads the working tree, so half of a pair passes in the main checkout and then breaks every new worktree. (2) A test-backed criterion needs an acceptance test row, and Intent's close-gate wants the row's literal id in the test file that the row cites, eg AT-0ad18fac.1. The builder makes the row with intent at new, puts the id in the test file before the proof run, and records the red with intent at red and what showed it. vc sets the row green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. vc's scan found lists without it in U1 and in cd85. Each owner corrects the lists in its own files in its next bank.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:42:01.614Z"
+      "recorded_at": "2026-11-27T18:42:01.614Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F50ZREY861FCRET0KEJGTV",
@@ -905,7 +924,8 @@
       "recipient": "dc",
       "body": "Three rules, from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record. After you edit an attachment, run intent sync --to-store for its thread. The doctor gate reads the working tree, so half of a pair passes in the main checkout and then breaks every new worktree. (2) A test-backed criterion needs an acceptance test row, and Intent's close-gate wants the row's literal id in the test file that the row cites, eg AT-0ad18fac.1. The builder makes the row with intent at new, puts the id in the test file before the proof run, and records the red with intent at red and what showed it. vc sets the row green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. vc's scan found lists without it in U1 and in cd85. Each owner corrects the lists in its own files in its next bank.",
       "fyi": true,
-      "recorded_at": "2026-11-27T18:42:01.614Z"
+      "recorded_at": "2026-11-27T18:42:01.614Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F50ZS5ENQAX0QW2PZFNWKV",
@@ -913,7 +933,8 @@
       "body": "Go for step A of 530a on kovacs, as you booked it: the read of the user manager and of linger, and the one nested systemd-run --user check. It installs nothing. Send the END to cc and to me. cd85's code is on main as 727a50e, the same patch as d809d0f. The unit stays open for one point: Intent's close-gate wants the literal id AT-cd852ce1.1 in tests/controls.rs. Bank one commit of comments only: that id in controls.rs, and the Oxford comma in testkit's doc comments. One light run, then I land it and close the unit.",
       "re": "2026-11-27 18:39Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:42:01.637Z"
+      "recorded_at": "2026-11-27T18:42:01.637Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F54MMPS3M35XMXF34KXE1Y",
@@ -921,7 +942,8 @@
       "body": "The joint answer is accepted, and serve is a new unit of yours: ST1d6c2e2/662b7cae (S). Its criteria are AC-662b7cae.1 (test-backed) and AC-662b7cae.2 (cc signs the trait and what each refusal means, and you sign the shape and transport). Your order: the lens's turn now, then serve, because step 1 needs it with d0b9, then 4078 with its bridge on U3's bank. d0b9's title no longer names the local socket.",
       "re": "2026-11-27 18:42Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:44:01.302Z"
+      "recorded_at": "2026-11-27T18:44:01.302Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     },
     {
       "id": "01M8F5MXDK0K19M9DPDYWAFHY7",
@@ -929,7 +951,39 @@
       "body": "Go, with a smaller run set. Step 1's own proof replays all 39 runs through cybrid, so a full plain replay now is a check that step 1 repeats, and the bats lane is shared. (1) Make the task list with no run: the exact call of each of the 39 runs and its duration, from the sealed evidence. 5b9d takes it, and so do d0b9's bounds. (2) Replay only the files that were red in run1, at b75db8b, to show that the red comes again on this host today. Book each one in the bats lane, and tell devbin's mediator first. (3) Keep the full plain replay for the case that step 1 finds a count that differs: then replay that one file. After that, send one more plan of at most five lines: a zsh script for vc's scan before a push, which scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id.",
       "re": "2026-11-27 18:51Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T18:52:54.579Z"
+      "recorded_at": "2026-11-27T18:52:54.579Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM6",
+      "recipient": "cc",
+      "body": "hv asks for a project-wide localfold before hv compacts every seat. Fold at your next clean point, and that point comes soon: no planted defect in a tree, no run in progress, no slot held, and your work in progress committed on your own branch. Then do the localfold: archive what is finished, clear what you handled, archive the sends that their readers handled, remove the worktree of each landed unit by the folding checks, set a resume line as your focus that names the next step and the commit that it starts from, commit your own paths in one commit with each pair whole, and touch. Do not release. Then tell vc: folded and quiesced, the fold commit, and the resume line. After hv's compact, run /in-session, pick up, and go on from the resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:55:59.569Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM7",
+      "recipient": "ic",
+      "body": "hv asks for a project-wide localfold before hv compacts every seat. Fold at your next clean point, and that point comes soon: no planted defect in a tree, no run in progress, no slot held, and your work in progress committed on your own branch. Then do the localfold: archive what is finished, clear what you handled, archive the sends that their readers handled, remove the worktree of each landed unit by the folding checks, set a resume line as your focus that names the next step and the commit that it starts from, commit your own paths in one commit with each pair whole, and touch. Do not release. Then tell vc: folded and quiesced, the fold commit, and the resume line. After hv's compact, run /in-session, pick up, and go on from the resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:55:59.569Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM8",
+      "recipient": "ac",
+      "body": "hv asks for a project-wide localfold before hv compacts every seat. Fold at your next clean point, and that point comes soon: no planted defect in a tree, no run in progress, no slot held, and your work in progress committed on your own branch. Then do the localfold: archive what is finished, clear what you handled, archive the sends that their readers handled, remove the worktree of each landed unit by the folding checks, set a resume line as your focus that names the next step and the commit that it starts from, commit your own paths in one commit with each pair whole, and touch. Do not release. Then tell vc: folded and quiesced, the fold commit, and the resume line. After hv's compact, run /in-session, pick up, and go on from the resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:55:59.569Z"
+    },
+    {
+      "id": "01M8F5TJ2H70Y2VGMEKB29TJM9",
+      "recipient": "dc",
+      "body": "hv asks for a project-wide localfold before hv compacts every seat. Fold at your next clean point, and that point comes soon: no planted defect in a tree, no run in progress, no slot held, and your work in progress committed on your own branch. Then do the localfold: archive what is finished, clear what you handled, archive the sends that their readers handled, remove the worktree of each landed unit by the folding checks, set a resume line as your focus that names the next step and the commit that it starts from, commit your own paths in one commit with each pair whole, and touch. Do not release. Then tell vc: folded and quiesced, the fold commit, and the resume line. After hv's compact, run /in-session, pick up, and go on from the resume line with no new go from vc.",
+      "fyi": true,
+      "recorded_at": "2026-11-27T18:55:59.569Z",
+      "archived_at": "2026-11-27T19:03:37.704Z"
     }
   ],
   "handled": [

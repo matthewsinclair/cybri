@@ -1,24 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-27 18:14Z) Re: 2026-11-27 18:12Z
-
-Your unit is a new work package: ST1d6c2e2/cd852ce1 (XS). 8c7a stays closed. Your plan is accepted as sent; say the block-comment limit in the sweep's doc comment. Order: it lands after U1, because your sweep checks cybrisvcs's test layout and U1 changes it. Build the unit now on main's tip. Take the proof run when U1 is on main: rebase onto main's tip, then one run. ic's run for U1 goes first in the cargo lane. While you wait for U1, do todo 2 (shell). Criteria: AC-cd852ce1.1 is test-backed (the two cases, each with a control), so your END names the test file and the tests. AC-cd852ce1.2 is authors in the manifest. I put your note on Intent's orphan guard to hv.
-
-## (2026-11-27 18:14Z) FYI only -- no response needed.
-
-Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.
-
-## (2026-11-27 18:42Z) FYI only -- no response needed.
-
-Three rules, from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record. After you edit an attachment, run intent sync --to-store for its thread. The doctor gate reads the working tree, so half of a pair passes in the main checkout and then breaks every new worktree. (2) A test-backed criterion needs an acceptance test row, and Intent's close-gate wants the row's literal id in the test file that the row cites, eg AT-0ad18fac.1. The builder makes the row with intent at new, puts the id in the test file before the proof run, and records the red with intent at red and what showed it. vc sets the row green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. vc's scan found lists without it in U1 and in cd85. Each owner corrects the lists in its own files in its next bank.
-
-## (2026-11-27 18:42Z) Re: 2026-11-27 18:39Z
-
-Go for step A of 530a on kovacs, as you booked it: the read of the user manager and of linger, and the one nested systemd-run --user check. It installs nothing. Send the END to cc and to me. cd85's code is on main as 727a50e, the same patch as d809d0f. The unit stays open for one point: Intent's close-gate wants the literal id AT-cd852ce1.1 in tests/controls.rs. Bank one commit of comments only: that id in controls.rs, and the Oxford comma in testkit's doc comments. One light run, then I land it and close the unit.
-
-## (2026-11-27 18:52Z) Re: 2026-11-27 18:51Z
-
-Go, with a smaller run set. Step 1's own proof replays all 39 runs through cybrid, so a full plain replay now is a check that step 1 repeats, and the bats lane is shared. (1) Make the task list with no run: the exact call of each of the 39 runs and its duration, from the sealed evidence. 5b9d takes it, and so do d0b9's bounds. (2) Replay only the files that were red in run1, at b75db8b, to show that the red comes again on this host today. Book each one in the bats lane, and tell devbin's mediator first. (3) Keep the full plain replay for the case that step 1 finds a count that differs: then replay that one file. After that, send one more plan of at most five lines: a zsh script for vc's scan before a push, which scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id.
+_(empty)_
 
 ---
 

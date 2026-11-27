@@ -1,0 +1,16 @@
+{
+  "id": "01M8F68HC8ZJANPPABQQM1B4Z4",
+  "ts": "2026-11-27T19:03:37.609Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), and the TAP lens (0ad1). Every seat folded on 2026-11-27 for hv's compact, at a clean point. cc resumes with U3 (55cd): the port is green with the TAP lens in it, and its work in progress is 31275b3 on cc/55cd. cc squashes it, takes the proof run on main's tip with 14 planted defects, and banks. Then cc takes d0b9, the host and the facade. ic resumes with fatline serve (662b), from 17ddf46 on ic/662b-serve, and cc signs its trait. Then ic takes fatline (4078). dc resumes with the replay of the one red file of devbin's first howto run, then a plan for a script for vc's scan before a push. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review and for hv's answers to its eleven questions, and no work starts on it (hv's decision 24)."
+  }
+}

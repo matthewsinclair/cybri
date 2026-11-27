@@ -224,6 +224,14 @@
       "text": "Push. hv gives the word for a push of main to every remote. vc pushes what is on main at that time, with the research note in it. hv: \"We can bank, commit, and push to all remotes now.\" vc's reading: the word covers this push, and a later push needs hv's word again, unless hv says that the word stands. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T18:29:16.944Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 27,
+      "text": "Push, and the word stands. hv gives the word for a push of main, and says that the word stands. So vc pushes main after each landing with no new word: vc scans the tree and the commit messages first, and pushes the scanned commit by its id. hv also says yes to two more issues in Intent's own project, for a fix at a later time: its pre-commit doctor gate reads the working tree (Intent's issue I841398a), and its doctor fails on Finder's files (Intent's issue I61ca708). hv: \"push, the word stands, and yes to both Intent issues\". vc's reading: the word also covers the push of the board commits of a fold. The thread Agentic Build Swarm went to the remotes with this push, at 9ee1c92: vc had asked if the thread waits for hv's review, and hv said push. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T19:03:37.328Z"
     }
   ],
   "sent": [],

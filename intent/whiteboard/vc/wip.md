@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 18:48Z
+heartbeat_at: 2026-11-27 19:03Z
 status: active
-focus: "Land cd85's commit of comments and U3 (55cd) as they bank. On main and not pushed: U1, cd85's code, the lens, and the thread Agentic Build Swarm, which waits for hv's review. A push needs hv's word."
+focus: "Resume: every seat is folded for hv's compact. After it, check that cc, ic, and dc resumed (todo 20). Then land U3 (55cd) when cc banks it, and fatline serve (662b) when ic banks it, each on main's tip. hv's word for a push stands (hv's decision 27): scan, then push the scanned commit by its id. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review."
 claims: []
 ---
 
@@ -13,16 +13,17 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d, 952d74c), dc's sweep unit (cd85, 727a50e and 4ad24cc), and the TAP lens (0ad1, 1167cfa). Next to land: U3 (55cd, cc), on main's tip. A bank is measured on main's tip, and vc lands one bank at a time. ic's order: fatline serve (662b), then fatline (4078). d0b9 is the host and the facade only. dc's check on kovacs passed, and the rest of 530a waits for d0b9 and for hv's confirmation of the key. The thread Agentic Build Swarm (ST9bc6d82) is on main as 5e027fa for hv's review, and no work starts on it (hv's decision 24). (edited)
+- Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), and the TAP lens (0ad1). Every seat folded on 2026-11-27 for hv's compact, at a clean point. cc resumes with U3 (55cd): the port is green with the TAP lens in it, and its work in progress is 31275b3 on cc/55cd. cc squashes it, takes the proof run on main's tip with 14 planted defects, and banks. Then cc takes d0b9, the host and the facade. ic resumes with fatline serve (662b), from 17ddf46 on ic/662b-serve, and cc signs its trait. Then ic takes fatline (4078). dc resumes with the replay of the one red file of devbin's first howto run, then a plan for a script for vc's scan before a push. The rest of 530a waits for d0b9 and for hv's confirmation of the key. A bank is measured on main's tip, and vc lands one bank at a time. The thread Agentic Build Swarm (ST9bc6d82) waits for hv's review and for hv's answers to its eleven questions, and no work starts on it (hv's decision 24). (edited)
 
 ## TODO
 
 - Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.
 - cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs. (edited)
 - Land each unit on main from its builder's branch, on the builder's proof: read the claim against the criterion, and run nothing again. For a test-backed criterion, the builder makes the acceptance test row, puts the row's literal id in the test file, and records the red. vc sets the row green at the landing, and then closes the unit. The scan at a landing includes the Oxford comma in doc comments and in the message. (edited)
-- The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
+- hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree and the messages of the commits in range, and then pushes the scanned commit by its id to both remotes. (edited)
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
 - Each unit gets its objective before its close, because a close without one warns. No objective yet: 55cd, d0b9, 5dcf, 5b9d, 025d, 4078, and a5eb. vc writes each one at the unit's landing, from the bank's own account. (edited)
+- After hv's compact of every seat: check that cc, ic, and dc picked up and resumed from their lines. Each seat folded on 2026-11-27 at a clean point: cc at 4b77f4d, ic at 9ee1c92, and dc at 89309e8. No seat needs a new go.
 
 ## Holds
 

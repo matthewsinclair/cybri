@@ -1,0 +1,15 @@
+{
+  "id": "01M8F68H3G50CX3V4N7MP3H40Y",
+  "ts": "2026-11-27T19:03:37.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push, and the word stands. hv gives the word for a push of main, and says that the word stands. So vc pushes main after each landing with no new word: vc scans the tree and the commit messages first, and pushes the scanned commit by its id. hv also says yes to two more issues in Intent's own project, for a fix at a later time: its pre-commit doctor gate reads the working tree (Intent's issue I841398a), and its doctor fails on Finder's files (Intent's issue I61ca708). hv: \"push, the word stands, and yes to both Intent issues\". vc's reading: the word also covers the push of the board commits of a fold. The thread Agentic Build Swarm went to the remotes with this push, at 9ee1c92: vc had asked if the thread waits for hv's review, and hv said push. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's."
+  }
+}

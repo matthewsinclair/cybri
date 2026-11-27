@@ -1,0 +1,20 @@
+{
+  "id": "01M8F5TJ2H70Y2VGMEKB29TJM5",
+  "ts": "2026-11-27T18:55:59.569Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv asks for a project-wide localfold before hv compacts every seat. Fold at your next clean point, and that point comes soon: no planted defect in a tree, no run in progress, no slot held, and your work in progress committed on your own branch. Then do the localfold: archive what is finished, clear what you handled, archive the sends that their readers handled, remove the worktree of each landed unit by the folding checks, set a resume line as your focus that names the next step and the commit that it starts from, commit your own paths in one commit with each pair whole, and touch. Do not release. Then tell vc: folded and quiesced, the fold commit, and the resume line. After hv's compact, run /in-session, pick up, and go on from the resume line with no new go from vc.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

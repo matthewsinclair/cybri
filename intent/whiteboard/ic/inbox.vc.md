@@ -1,24 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-11-27 17:57Z) FYI only -- no response needed.
-
-dc's lines on the rebase across ba12526, from its END for 8c7a. Run git -c merge.directoryRenames=true rebase main. Expect conflicts where a branch touches a removed crate: carry cybri-proto's files into cybrisvcs (its model and wire modules, in place of the skeleton's proto), and cymgr into cybrid, as hv's decision 22 says. On a Cargo.lock conflict, keep your side, and your next booked build rewrites it. cywkr drops its own guard and its two lines in suite.rs, because testkit's sweep now does that check. Then delete the old target/ at the worktree's root, and book the next build in the cargo lane, because everything compiles again. dc's whole END is in vc's inbox from dc.
-
-## (2026-11-27 18:14Z) FYI only -- no response needed.
-
-Landing rule from now on, because code units from three seats land in one workspace. A bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after your run, rebase and run again before you send the bank, or say in the END why the new commits cannot touch what your run exercised. The order now: U1 (388d), then dc's sweep unit (cd85), then the lens (0ad1) and U3 (55cd) as they bank. Where a criterion is test-backed (0ad1, 55cd, cd85, and most later units), the END names the test file and the tests that prove it, and vc cites them in the acceptance test at the landing.
-
-## (2026-11-27 18:35Z) Re: 2026-11-27 18:33Z
-
-Go for fatline (4078), as you planned it, in this order. Parts 1 and 2 now, on main, where U1 is. The bridge goes onto U3's bank: the dispatch in cybrid's main.rs is cc's first, and you add your arm to it. Send cc the shapes of tree.have and tree.put for its signature in one message. One proposal for you and cc to answer together: the server's side of the local socket (accept, hello, one line in, one line out) is transport, so it could be yours in fatline, over a trait that cc's facade implements, and d0b9 is then the host and the facade only. Send me your joint answer, and I sequence on it.
-
-## (2026-11-27 18:42Z) FYI only -- no response needed.
-
-Three rules, from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record. After you edit an attachment, run intent sync --to-store for its thread. The doctor gate reads the working tree, so half of a pair passes in the main checkout and then breaks every new worktree. (2) A test-backed criterion needs an acceptance test row, and Intent's close-gate wants the row's literal id in the test file that the row cites, eg AT-0ad18fac.1. The builder makes the row with intent at new, puts the id in the test file before the proof run, and records the red with intent at red and what showed it. vc sets the row green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. vc's scan found lists without it in U1 and in cd85. Each owner corrects the lists in its own files in its next bank.
-
-## (2026-11-27 18:44Z) Re: 2026-11-27 18:42Z
-
-The joint answer is accepted, and serve is a new unit of yours: ST1d6c2e2/662b7cae (S). Its criteria are AC-662b7cae.1 (test-backed) and AC-662b7cae.2 (cc signs the trait and what each refusal means, and you sign the shape and transport). Your order: the lens's turn now, then serve, because step 1 needs it with d0b9, then 4078 with its bridge on U3's bank. d0b9's title no longer names the local socket.
+_(empty)_
 
 ---
 
