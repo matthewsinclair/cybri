@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a6c1fec4-e4df-4ec4-96b7-d64744a3c0d3
-heartbeat_at: 2026-11-27 18:57Z
+heartbeat_at: 2026-11-27 19:13Z
 status: active
-focus: "Resume after hv's compact, with no new go: todo 12, the replay of run 1's red file, tests/unit/vendoredmd.bats at devbin b75db8b, from the worktree in dc's scratch. Tell devbin-vc, ask the bats lane, record prettier's version, then the END to vc with the task list. Then todo 13, the five-line plan for vc's pre-push scan. 530a waits for d0b9 and for the key (todo 4). dc holds no slot, no claim but 530a, and no work in progress outside its board."
+focus: "Doing: todo 13, the plan of at most five lines for vc's zsh scan before a push (hv's decision 27). Waiting on vc: its read of the replay's END, and a go if TASKS.tsv goes in the tree. Then 530a waits for d0b9 and for the key (todo 4). dc holds no slot, no worktree, and no claim but 530a."
 claims: [ST1d6c2e27f0f2fe89/530a368d]
 ---
 
@@ -19,7 +19,6 @@ _(none)_
 
 - After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
 - 530a's later parts, each after its own gate. The binaries (cybrid and cywkr, per hv's decision 22) after d0b9. The install and remove scripts (AC-530a368d.1) when d0b9 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key after hv's confirmation in kovacs-sysadm's window. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. (edited)
-- Step 1's small replay (vc's go, for ST1d6c2e2/5b9d). Done: the task list, made from the sealed evidence with no run: 39 tasks, 22 of run 1 at devbin b75db8b and 17 of run 2 at 2e26e19. Each is one TSV line: the arguments to bin/devbin test bats, each in its own column, then the plan, the counts, the exit, and an upper bound in seconds (at most 700 s for run 1, 112 s for run 2, and 174 s for the longest task, run 1's whole dispatch.bats). The list and its zsh generator are in dc's scratch, out of the tree. Replayed so far: none. Remains: run 1's one red file, tests/unit/vendoredmd.bats at b75db8b (then exit 1, plan 3, 2 ok, 1 not ok), from the detached worktree that is ready in dc's scratch. Tell devbin-vc first, ask the bats lane again, and record prettier's version (3.10.1 in the run). The full plain replay waits for a count that differs in step 1.
 - After the replay: send vc a plan of at most five lines for a zsh script for vc's scan before a push. It scans the whole tree and the messages of the commits in range for local paths, names from a pattern file outside the tree, emails that are not hv's, and keys, and then it pushes the scanned commit by its id.
 
 ## Holds
