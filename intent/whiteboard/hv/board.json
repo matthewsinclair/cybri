@@ -176,6 +176,14 @@
       "text": "Rust conventions. Cybri builds Rust as the other projects of the estate do, with Intent as the model: the place of the workspace, the toolchain, and the build rules that keep the count of executables down. dc converts the layout. hv: \"this project is NOT following the rust conventions! PLEASE go and look at how EVERY OTHER PROJECT HERE builds rust and follow that. Start with [Intent].\" hv: \"please get DC to sort out the rust project layout.\" hv: \"You also need to follow the build rules that Intent uses so we don't get a ridulous blowout in executables.\" This fills in hv's decision 4, \"the default rust build pattern\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the word in brackets stands for a local path.",
       "state": "live",
       "recorded_at": "2026-11-27T17:27:10.320Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 21,
+      "text": "Shape. Cybri is to take the same kind of shape as Intent has in its daemon, its services, and its command line, and the Team gets that right before more code lands. cc leads a short study with ic, and vc puts their proposal for the crate list to hv, because it changes hv's decision 7. Until hv rules, the units in flight do not bank. hv: \"we might as well get the shape of this right from the beginning: also check out how Intent works with intentd, intent-svc, and intent-cli. We will almost certainly have (or need) the same kind of thing here.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-27T17:33:48.432Z"
     }
   ],
   "sent": [],

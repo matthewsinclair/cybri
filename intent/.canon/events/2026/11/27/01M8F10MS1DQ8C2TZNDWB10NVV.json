@@ -1,0 +1,16 @@
+{
+  "id": "01M8F10MS1DQ8C2TZNDWB10NVV",
+  "ts": "2026-11-27T17:31:56.066Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14). The logo and the mark are on main. ic banked the pack and the design system again (041a3fe) with the Oxford comma fixed, and the canvas record on top (364ba78, hv's decision 17). One fix is open, on hv's rule of 2 spaces: a CSS file that aligns by hand. Released when ic banks again with the CSS formatted, and sends both shas."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8F142HQB9MHGQB1N74AR95W",
+  "ts": "2026-11-27T17:33:48.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Put to hv the proposal of cc and ic for Cybri's crate list in Intent's shape (hv's decision 21). Until hv rules, cybri-proto (388d) and the job manager (55cd) do not bank."
+  }
+}

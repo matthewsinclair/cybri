@@ -1,0 +1,15 @@
+{
+  "id": "01M8F142GG1T2VD3AXCFMBQ0P2",
+  "ts": "2026-11-27T17:33:48.432Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Shape. Cybri is to take the same kind of shape as Intent has in its daemon, its services, and its command line, and the Team gets that right before more code lands. cc leads a short study with ic, and vc puts their proposal for the crate list to hv, because it changes hv's decision 7. Until hv rules, the units in flight do not bank. hv: \"we might as well get the shape of this right from the beginning: also check out how Intent works with intentd, intent-svc, and intent-cli. We will almost certainly have (or need) the same kind of thing here.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 191252c5-6344-4376-9014-2dc62e22ddc6
-heartbeat_at: 2026-11-27 17:27Z
+heartbeat_at: 2026-11-27 17:33Z
 status: active
-focus: "First: land dc's Rust conversion (8c7a), by hv's decision 20. Then cybri-proto (388d) and the brand pack, each rebased across the move. Open with hv: the push of main."
+focus: "First: land dc's Rust conversion (8c7a). Then the fold of every seat for hv's compact. Open: the crate list in Intent's shape goes to hv when cc and ic propose it; the brand pack lands when ic formats its CSS; the push of main waits for hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now, by hv's decision 20: dc converts the Rust layout and build rules to Intent's (8c7a). In progress beside it: cybri-proto (388d), green in ic's rerun; and the job manager (55cd). cc and ic rebase across dc's move before they bank. The bring-up of kovacs (530a) waits behind 8c7a. (edited)
+- Sequence the build spike ST1d6c2e2. Done: the setup (9b8e), the fixtures (5a6f), and the root README (e541). First now: dc converts the Rust layout and build rules to Intent's (8c7a, hv's decision 20), on a plan that vc approved. Beside it: cc and ic study Intent's shape and propose the crate list (hv's decision 21). cybri-proto (388d) and the job manager (55cd) hold their banks until hv rules, and they rebase across dc's move. The bring-up of kovacs (530a) waits behind 8c7a. (edited)
 
 ## TODO
 
@@ -23,11 +23,13 @@ claims: []
 - The push of main waits for hv's word each time. hv gave it once, on 2026-11-27, for the first seven commits.
 - Before anything of the spike goes on gyges: put it to hv. hv's decision 16 covers kovacs only.
 - dc's report on hv's decision 18: what it changed in the notes, and if devbin's targetdir check and its worktrees verb assume the old place of a worktree.
+- After dc's Rust conversion (8c7a) is on main and cc and ic have rebased across it: corral a localfold of every seat for hv's compact. hv asked on 2026-11-27, and hv runs the compact in each seat when it is folded and quiesced.
+- Put to hv the proposal of cc and ic for Cybri's crate list in Intent's shape (hv's decision 21). Until hv rules, cybri-proto (388d) and the job manager (55cd) do not bank.
 
 ## Holds
 
 - The question of who owns a host's lanes: cybrid, or the Desk. Released when the spike reaches a go, and then it goes to hv.
-- The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14), and the logo is landed as ef0925e. ic banked the pack and the design system (5612d32) and the canvas record (cef8a0f, hv's decision 17), with its proof and with what stands for each of its six points. vc's read found one fix: the Oxford comma in the pack's text. Released when ic banks again with the fix, after U1, and sends both shas. (edited)
+- The brand pack of ST282e1fb on main. hv accepted the canvas (hv's decision 14). The logo and the mark are on main. ic banked the pack and the design system again (041a3fe) with the Oxford comma fixed, and the canvas record on top (364ba78, hv's decision 17). One fix is open, on hv's rule of 2 spaces: a CSS file that aligns by hand. Released when ic banks again with the CSS formatted, and sends both shas. (edited)
 
 ## Watch-outs
 

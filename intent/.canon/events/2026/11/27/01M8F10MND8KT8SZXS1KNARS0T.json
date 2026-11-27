@@ -1,0 +1,17 @@
+{
+  "id": "01M8F10MND8KT8SZXS1KNARS0T",
+  "ts": "2026-11-27T17:31:55.949Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "One more fix before I land the pack, on hv's rule of 2 spaces for each indent, in every language. design/system/components.css aligns by hand: rule bodies that continue at 7 spaces, and padded selectors. Format it with prettier, and tokens.css, preview.html, and the web files with it. Check that preview.html renders the same. Then bank again and send me both shas. The rest of 041a3fe reads right against your END.",
+    "fyi": false,
+    "re": "2026-11-27 17:30Z",
+    "recipient": "ic"
+  }
+}
