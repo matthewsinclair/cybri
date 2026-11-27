@@ -3,6 +3,7 @@
   "text": "The setup has landed. On main, check all, devbin doctor, and intent doctor are green, and test all fails for one reason only: no test exists yet.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "dc's END of 2026-11-27. One proof run under the Desk's slot 01M8EXK34Y7F7W8CE80H80WXKV, in the main checkout at 286db6c with uncommitted board files only. Sealed logs: tmp/check/20261127-1633.* (8 options, each errors file empty) and tmp/test/20261127-1633.RUST.* (16 targets ok, 0 tests, exit 1)."
   }
 }

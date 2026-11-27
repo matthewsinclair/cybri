@@ -1,0 +1,14 @@
+{
+  "id": "01M8EXTT8EYHVBYC684KEBT0PR",
+  "ts": "2026-11-27T16:36:19.342Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-9b8e9daa.1"
+  },
+  "payload": {
+    "evidence": "dc's END of 2026-11-27. One proof run under the Desk's slot 01M8EXK34Y7F7W8CE80H80WXKV, in the main checkout at 286db6c with uncommitted board files only. Sealed logs: tmp/check/20261127-1633.* (8 options, each errors file empty) and tmp/test/20261127-1633.RUST.* (16 targets ok, 0 tests, exit 1)."
+  }
+}

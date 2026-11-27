@@ -2,14 +2,14 @@
 wp_id: WP-9b8e
 title: Setup: languages, hooks and gates, cargo workspace, and licence gate
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-9b8e: Setup: languages, hooks and gates, cargo workspace, and licence gate
 
 ## Objective
 
-_(not yet written)_
+Set the project up so that the first code commit passes the gates. Declare Rust, install Intent's hooks, gates, and session settings, take devbin's install, make the cargo workspace with its six crates, pin the toolchain, and arm the licence gate.
 
 ## Acceptance
 
