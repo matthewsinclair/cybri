@@ -2,7 +2,7 @@
 wp_id: WP-5a6f
 title: Evidence into fixtures: scanned TAP logs for the lens, and the spike's clone of devbin
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-5a6f: Evidence into fixtures: scanned TAP logs for the lens, and the spike's clone of devbin

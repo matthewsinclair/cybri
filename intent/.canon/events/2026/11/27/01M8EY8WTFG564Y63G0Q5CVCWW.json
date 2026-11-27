@@ -1,0 +1,14 @@
+{
+  "id": "01M8EY8WTFG564Y63G0Q5CVCWW",
+  "ts": "2026-11-27T16:44:00.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-5a6fa927.1"
+  },
+  "payload": {
+    "text": "The fixtures in the tree come from the sealed evidence, and they hold no person's name, no client name, and no local path of the host that they came from."
+  }
+}

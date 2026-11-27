@@ -1,0 +1,14 @@
+{
+  "id": "01M8EY8WVPH06VB06XPHW315TH",
+  "ts": "2026-11-27T16:44:00.758Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0ad18fac.1"
+  },
+  "payload": {
+    "text": "The TAP lens gives the counts of the fixtures in fixtures/devbin-0.1.36, the red run and the green rerun. It stays within its budget, and it says what it left out."
+  }
+}

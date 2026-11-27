@@ -1,6 +1,6 @@
 {
   "id": "AC-0ad18fac.1",
-  "text": "The TAP lens gives the counts of a real log, stays within its budget, and says what it left out.",
+  "text": "The TAP lens gives the counts of the fixtures in fixtures/devbin-0.1.36, the red run and the green rerun. It stays within its budget, and it says what it left out.",
   "kind": "test",
   "state": {
     "is": "computed"

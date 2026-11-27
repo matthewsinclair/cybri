@@ -1,0 +1,14 @@
+{
+  "id": "01M8EY8WV3RV1820Y0YMNAK71Y",
+  "ts": "2026-11-27T16:44:00.739Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-5a6fa927.1"
+  },
+  "payload": {
+    "evidence": "dc's END of 2026-11-27 for branch dc/5a6f-fixtures at 438bce4, landed on main by cherry-pick. 39 TAP logs with SOURCES.sha256 and SHA256SUMS. dc's scan read 41 files and found no name, address, host name, or local path. vc listed every absolute path in the commit: each one starts with /work/devbin."
+  }
+}
