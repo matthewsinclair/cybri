@@ -1,0 +1,14 @@
+{
+  "id": "01M8GM51E0PEB0YQXKF9NN2R45",
+  "ts": "2026-11-28T08:25:37.472Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-4b71720b.1"
+  },
+  "payload": {
+    "text": "The client's send puts a revision of a local git repository into the host's mirror, through a client of the facade, over any endpoint. It resolves the revision to a commit. In one tree.have, it asks for the commit and for its first-parent ancestors, up to a bound. If the host holds the commit, it sends nothing. If not, its bundle holds the commits from the newest ancestor that the host holds up to the commit, or the whole history of the commit when the host holds none. It sends the bundle in chunks of at most 512 KiB, in order. A chunk whose answer did not come ends the send with the client's error, and the send makes no second attempt. It ends well only when the last answer says that the transfer is whole and a tree.have then gives the commit as held."
+  }
+}

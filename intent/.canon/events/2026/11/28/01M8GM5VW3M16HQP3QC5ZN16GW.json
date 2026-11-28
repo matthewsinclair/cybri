@@ -1,0 +1,16 @@
+{
+  "id": "01M8GM5VW3M16HQP3QC5ZN16GW",
+  "ts": "2026-11-28T08:26:04.547Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven (7ec360c). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. Ten banks landed on 2026-11-28, and six units closed: 6ffd, 7d44, 5dcf, 5b9d, 38dd, and 1c95. On main and open: parts 1 and 2 of 4078, part 1 of 025d (c4cdc19), and ab5b (a3f1ee7, landed at 08:18Z; its criterion is proven on kovacs). The path to step 2, as of 08:26Z. ic: part 3 of 4078, the bridge and the ssh endpoint, is staged on a3f1ee7 and green, and waits for the commit by hv (todo 29). ic restages it on the tip of main after each landing. After it come the fix of two tests that can hang, the trace flag, which gives the transcript for hv, and the unit cybri over ssh (4cfb). ic builds the client send in cybrisvcs (4b71) now: it does not need the bridge, and cc signs its meaning. cc: the TAP lens must read one TAP stream after another (3f40), with a fixture from the log of the release gates of devbin and a test of the lens over it. Then cc writes tests/step2.bats for part 2 of 025d, which replays once on kovacs. dc: the scripts of 530a, and the first window on kovacs. Two windows go on kovacs. The first is the bring-up by dc: the build, the install, the probe, and the proof of ab5b. It does not wait for the bridge. The second is the proof of step 2 by cc, at the bank with the bridge and both client units. Each window needs the go of hv in the session of kovacs-sysadm (todo 33), the ack of kovacs-sysadm, and the grant of the Desk, and no run goes on rhadamanth beside it. The criteria of step 2 for the real sshd are made: AC-025d49b7.4, AC-025d49b7.5, and AC-025d49b7.6. The rules: the first END lands first, and each other bank in flight then goes onto the new tip and runs its proof again. A red plan makes each new test of the cited file fail in at least one red. vc lands one bank at a time, and pushes after each landing. Open with hv, and each blocks: the commit for the bank of ic (todo 29), and the go for kovacs (todo 33). Open with hv, and blocking nothing now: the graceful stop (todo 31), and the question from dc on the key of hv (todo 34). vc gave hv these four as its list of 08:25Z. For hv with the units after step 2: the gap in the floor that cc found (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (decision 28 of hv), and no package starts before the go of hv."
+  }
+}
