@@ -1,0 +1,10 @@
+{
+  "id": "AT-5dcf37a7.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/cli.rs",
+  "covers": [
+    "AC-5dcf37a7.1"
+  ],
+  "status": "to-write",
+  "note": "made by ic on vc's go after 7d44's landing: the test runs the binary cybrid serve and drives cybri's library against it, so it is in cybrid's tests, with support's Home and Daemon, on cc's word"
+}

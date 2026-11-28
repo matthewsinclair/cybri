@@ -58,10 +58,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 2,
-      "text": "a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note. ic's proposal of its tools is on main as docs/research/cybri-mcp-tools.md (003ced9): one server for each host of the client's own list, seven tools with a host argument, and cybri_submit sends the tree itself on rev_missing. cc's word on the meaning of the host list and of the tree is asked, and vc names the proposal in the note for hv, with ic's three points and ic's MCP question.",
+      "text": "a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one: hv reads ic's tool list now (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4), and reviews a transcript of one real job when it exists, and ic starts a5eb after that review. The transcript needs the trace flag, which is the bank after 4078 part 3 in vc's order. vc holds ic's MCP question and ic's three points for hv.",
       "state": "live",
       "recorded_at": "2026-11-27T16:48:25.836Z",
-      "edited_at": "2026-11-28T06:17:13.925Z"
+      "edited_at": "2026-11-28T06:42:23.213Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b, and AC-5dcf37a7.2 is satisfied. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1), goes first when cc's 7d44 lands (vc's order of 06:20Z), with no trace flag and no change in fatline::client. On cc's yes (06:28Z): ic's file cybrid/tests/cli.rs with its line in suite.rs, cybri in cybrid's dev-dependencies, and Home, Daemon, and client moved from daemon.rs into support.rs with their names, so that daemon.rs keeps its tests alone. It drives cybri's library against the binary cybrid serve. The worktree ic-5dcf is kept for it. The trace flag is a bank of its own after 4078 part 3.",
+      "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1, row AT-5dcf37a7.1 in cybrid/tests/cli.rs), on vc's go after 7d44's landing: written on ic/5dcf at f1acc92, in worktree ic-5dcf, on main's cdabf93, with support's Home, Daemon, and client moved from daemon.rs on cc's word, and cybri and serde_json in cybrid's dev-dependencies. Its light dev stretch 01M8GE774NJ68PB4X1A7Y3V8M9 is asked of the Desk. Then the bank, two reds, the proof, and the END. It is the next bank on step 1's path. Then 4078 part 3, then the trace flag.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T06:29:49.365Z"
+      "edited_at": "2026-11-28T06:42:08.610Z"
     },
     {
       "node": "ic",
@@ -1010,6 +1010,16 @@
       "id": "01M8GDET8PYRR9MJB9EJ2KV178",
       "sender": "cc",
       "handled_at": "2026-11-28T06:29:49.204Z"
+    },
+    {
+      "id": "01M8GDXZRDEYMFSMMTJMPRYZYG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:42:08.462Z"
+    },
+    {
+      "id": "01M8GE2RTPPRSPAZV4S2ADC2G3",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:42:08.462Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GE80BDEJPNW8ZSR0G2WBKX",
+  "ts": "2026-11-28T06:42:23.213Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one: hv reads ic's tool list now (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4), and reviews a transcript of one real job when it exists, and ic starts a5eb after that review. The transcript needs the trace flag, which is the bank after 4078 part 3 in vc's order. vc holds ic's MCP question and ic's three points for hv."
+  }
+}
