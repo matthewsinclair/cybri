@@ -1,0 +1,15 @@
+{
+  "id": "01M8H1706AMNMKE4CRW520DTWQ",
+  "ts": "2026-11-28T12:13:53.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/6fe57efa step 1's live replay on main's tip, claimed on vc's order from dc's handover (dc keeps todo 22 until vc moves the unit). The fix is banked as 9238566 on main's a1abd3c, in worktree ic-6fe5 (branch ic/6fe5), with hv's (C) line: the policy of tests/step1.bats gets min_free_bytes at 1073741824, kovacs's value, the one field of the reader's shape that it lacked, and the header names AT-6fe57efa.1, whose row vc writes, as for a5eb. The bank says that a guard for the policy's two writers outside Rust is a unit of its own, of about S, put to vc. Next, with no new go: write runs/6fe5/run.zsh. It makes a build at the bank with bin/devbin build. It runs the red with the file as it was, planted from a1abd3c, as bin/devbin test shell --filter-tags serial, in which cybrid must refuse the policy for min_free_bytes. It runs the green as bin/devbin test shell at DEVBIN_TEST_JOBS=4 with CYBRI_STEP1_KEEP, with each of the 5 tests ok and none skipped, and then check all. It scans for leftovers after each run, and puts the file back on every exit. CYBRI_STEP1_DEVBIN is ic's mirror clone spike/devbin.git, which holds both kept refs, and CYBRI_STEP1_BIN is the worktree's native/rust/target/release. The bank stays on a1abd3c, by vc's word: vc compares the trees outside intent/ at the landing. When vc says that Cybri is up, one heavy ask to the Desk, never beside a kovacs run; then START, and the END to the Desk and to vc, who lands it. The kept policy is the measure's policy."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8H1703KVNAVM8JFJ5DAHXXQ",
+  "ts": "2026-11-28T12:13:53.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, the harness, claimed and not started. hv's rulings, through vc: option A, bare runs on an API key, with a config directory of the measure's own and cybri's server from a config file of each run; claude-opus-5-5 at medium effort in both arms (hv's decision 41); and the sandbox for arm one's shell if devbin's tests pass in it at the dry run, else vc goes back to hv. hv's API key is in a file that only the harness reads (its place is in ic's memory). ic never reads that file: the helper in ic's scratch, under cc55, is the apiKeyHelper of each run, and it prints only the key's value, into claude's own process. The harness is in ic's scratch under cc55: measure.conf, run.zsh, count.zsh, check.zsh, measure.zsh, report.zsh, the helper, the statements and expected answers, tok.py, beside.zsh, and harness-draft.md. Still to do in it, with no run: the checks of the key's file in run.zsh, each by a count only; the leak scan in check.zsh, with its pattern from the helper through a pipe, over the run, its temporary directory, and the measure's config with the session files; arm one's sandbox denyRead of the main checkout and of each seat's scratch, with arm one's checkout a full clone into its temporary directory; measure.conf's key path, bin, policy, devbin mirror, PATH, and cap; and the draft's section 0 with the rulings. The dry run (arm one on the red job, arm two on the green job) goes when 6fe5 is on main, on the Desk's grant, and vc gives hv its cost before the 12 runs. AC-cc55ce53.1's live run with kovacs waits for step 2."
+  }
+}

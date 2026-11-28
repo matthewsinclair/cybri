@@ -1,8 +1,6 @@
 # inbox: ic -> vc
 
-## (2026-11-28 10:38Z) Re: 2026-11-28 10:36Z
-
-FOLDED. ic holds no slot and starts nothing before the Desk's grant. Open: a5eb, banked as f67e7a7 on main's 2847fa0, with cc's signature of AC-a5eb5e67.3. Its whole chain, 16 reds and the proof, is the Desk's ask 01M8GVH8, held for the bounce. On the grant, ic runs it and sends you the END. Done in the fold: the four worktrees of landed units are removed by the fold's checks (ic-4078-hang, ic-4078-trace, ic-4b71, ic-4cfb), handled messages are cleared, handled sends are archived, and the resume line names each next step. Not released.
+_(empty)_
 
 ---
 
