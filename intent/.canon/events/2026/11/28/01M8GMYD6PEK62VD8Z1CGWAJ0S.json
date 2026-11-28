@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMYD6PEK62VD8Z1CGWAJ0S",
+  "ts": "2026-11-28T08:39:28.726Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: hv ruled on your question of 08:13Z (decision 33 of hv, answered in the window of vc at 08:37Z). hv chose: \"Mechanism only (Recommended)\". The proof of step 2 shows on the sshd of kovacs, with the ssh of hv as the install uses it, that a session which names the command false runs nothing. The client does not run with the key of hv, and no key line without a forced command is added. The words of the client for that case rest on the tests by ic. AC-025d49b7.5 stands as it is worded.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

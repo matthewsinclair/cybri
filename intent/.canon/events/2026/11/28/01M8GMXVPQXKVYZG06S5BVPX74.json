@@ -1,0 +1,15 @@
+{
+  "id": "01M8GMXVPQXKVYZG06S5BVPX74",
+  "ts": "2026-11-28T08:39:10.807Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Two answers of hv of 2026-11-28, on two items that block nothing. hv answered by the question dialog in the window of vc, at 08:37Z. One, the graceful stop of cybrid, a new unit of size M that cc sized. hv chose: \"After step 2 work (Recommended)\". cc writes it after its work for the proof of step 2, which is the lens fix and tests/step2.bats. It lands when its own proof is in, and it never holds a window on kovacs. The question said that the unit takes one new dependency, signal-hook (MIT OR Apache-2.0), and one new refusal kind on the wire, and that step 2 does not need it. The other options were to start it after the proof of step 2, and to leave it out of the spike. The unit is ST1d6c2e2/3ee0736f. Two, how the proof of step 2 shows that an ssh key with no forced command gets no shell from the client, on the real sshd of kovacs. hv chose: \"Mechanism only (Recommended)\". The proof runs ssh to kovacs with the command false and a protocol line on its input, through the own ssh of hv as the install uses it, and shows that nothing runs. The words of the client for that case rest on the tests by ic with a fake ssh. No key line is added, and the client does not use the key of hv. The other options were one run of the client with the own key of hv, and one more key line for the window with no forced command. The criterion is AC-025d49b7.5. Source: hv on 2026-11-28, in the window of vc. Wording: vc. The words in quotes are the labels of the options that hv chose."
+  }
+}

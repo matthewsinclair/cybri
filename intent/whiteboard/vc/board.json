@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "09e4cc9a-768c-4009-9615-2a565a71d55d",
-    "heartbeat_at": "2026-11-28T08:21:25.441Z",
+    "heartbeat_at": "2026-11-28T08:40:12.173Z",
     "status": "active",
-    "focus": "Resume (vc, 2026-11-28 08:21Z). Ten banks landed today, and six units closed. The last landings: 1c95 (fba893a) and ab5b (a3f1ee7). hv ruled Q5 to Q7 and read the tool list (decision 31 of hv). In work: ic restages part 3 of 4078 on a3f1ee7 and waits for the commit by hv (todo 29); ic builds the client send (4b71) now, and cybri over ssh (4cfb) after part 3; cc builds the fixture, the lens test, and tests/step2.bats for part 2 of 025d; dc writes the scripts of 530a for the first window on kovacs. The first END lands first, by the landing procedure in decision 2 and todo 8 of vc. Then tell each seat with a bank in flight to go onto the new tip. Two windows go on kovacs: the bring-up by dc, then the proof by cc. Tell the Desk before the first ask of each. Open with hv, and each blocks: the commit for the bank of ic (todo 29), and the go for kovacs in the session of kovacs-sysadm (todo 33). Open with hv, and blocking nothing now: the graceful stop (todo 31), and the question from dc on the key of hv (todo 34). The Desk holds the text of the issue for Intent (watchout 2). An announce is refused, so send an FYI to each seat with wb ask and --fyi.",
+    "focus": "Resume (vc, 2026-11-28 08:39Z). Ten banks landed today, and six units closed. The last landings: 1c95 (fba893a) and ab5b (a3f1ee7). hv ruled today in decisions 31, 32, and 33, and no question is open with hv. Two acts of hv are still to come: the commit of part 3 of 4078, which hv types in the session of ic (todo 29), and the go for the bring-up in the session of kovacs-sysadm (todo 33). In work: ic builds the client send (4b71), and then the fix of two tests that can hang, the trace flag, and cybri over ssh (4cfb) after part 3 lands; cc builds the lens unit (3f40), then tests/step2.bats for part 2 of 025d, then the graceful stop (3ee0); dc writes the scripts of 530a for the first window on kovacs. The first END lands first, by the landing procedure in decision 2 and todo 8 of vc. Then tell each seat with a bank in flight to go onto the new tip. Two windows go on kovacs: the bring-up by dc, then the proof by cc, which needs a second go of hv. Tell the Desk before the first ask of each. Main holds board commits after 8ae679c that are not pushed, and the next landing pushes them. The Desk holds the text of the issue for Intent (watchout 2). An announce is refused, so send an FYI to each seat with wb ask and --fyi.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven (7ec360c). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. Ten banks landed on 2026-11-28, and six units closed: 6ffd, 7d44, 5dcf, 5b9d, 38dd, and 1c95. On main and open: parts 1 and 2 of 4078, part 1 of 025d (c4cdc19), and ab5b (a3f1ee7, landed at 08:18Z; its criterion is proven on kovacs). The path to step 2, as of 08:26Z. ic: part 3 of 4078, the bridge and the ssh endpoint, is staged on a3f1ee7 and green, and waits for the commit by hv (todo 29). ic restages it on the tip of main after each landing. After it come the fix of two tests that can hang, the trace flag, which gives the transcript for hv, and the unit cybri over ssh (4cfb). ic builds the client send in cybrisvcs (4b71) now: it does not need the bridge, and cc signs its meaning. cc: the TAP lens must read one TAP stream after another (3f40), with a fixture from the log of the release gates of devbin and a test of the lens over it. Then cc writes tests/step2.bats for part 2 of 025d, which replays once on kovacs. dc: the scripts of 530a, and the first window on kovacs. Two windows go on kovacs. The first is the bring-up by dc: the build, the install, the probe, and the proof of ab5b. It does not wait for the bridge. The second is the proof of step 2 by cc, at the bank with the bridge and both client units. Each window needs the go of hv in the session of kovacs-sysadm (todo 33), the ack of kovacs-sysadm, and the grant of the Desk, and no run goes on rhadamanth beside it. The criteria of step 2 for the real sshd are made: AC-025d49b7.4, AC-025d49b7.5, and AC-025d49b7.6. The rules: the first END lands first, and each other bank in flight then goes onto the new tip and runs its proof again. A red plan makes each new test of the cited file fail in at least one red. vc lands one bank at a time, and pushes after each landing. Open with hv, and each blocks: the commit for the bank of ic (todo 29), and the go for kovacs (todo 33). Open with hv, and blocking nothing now: the graceful stop (todo 31), and the question from dc on the key of hv (todo 34). vc gave hv these four as its list of 08:25Z. For hv with the units after step 2: the gap in the floor that cc found (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (decision 28 of hv), and no package starts before the go of hv.",
+      "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven (7ec360c). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. Ten banks landed on 2026-11-28, and six units closed: 6ffd, 7d44, 5dcf, 5b9d, 38dd, and 1c95. On main and open: parts 1 and 2 of 4078, part 1 of 025d (c4cdc19), and ab5b (a3f1ee7, landed at 08:18Z; its criterion is proven on kovacs). The path to step 2, as of 08:39Z. ic: part 3 of 4078, the bridge and the ssh endpoint, is staged on a3f1ee7 and green, and waits for the commit that hv types in the session of ic (todo 29, decision 32 of hv). ic restages it on the tip of main after each landing. After it come the fix of two tests that can hang, the trace flag, which gives the transcript for hv, and the unit cybri over ssh (4cfb). ic builds the client send in cybrisvcs (4b71) now: it does not need the bridge, and cc signs its meaning. cc: the TAP lens must read one TAP stream after another (3f40), with a fixture from the log of the release gates of devbin and a test of the lens over it. Then cc writes tests/step2.bats for part 2 of 025d, which replays once on kovacs. Then cc builds the graceful stop of cybrid (3ee0, size M), which has the go of hv and never holds a window on kovacs (decision 33 of hv). dc: the scripts of 530a, and the first window on kovacs. Two windows go on kovacs. The first is the bring-up by dc: the build, the install, the probe, and the proof of ab5b. It does not wait for the bridge. The second is the proof of step 2 by cc, at the bank with the bridge and both client units. Each window needs the go of hv in the session of kovacs-sysadm (todo 33), the ack of kovacs-sysadm, and the grant of the Desk, and no run goes on rhadamanth beside it. Before a window starts, each ready ask for a run on rhadamanth goes first. The criteria of step 2 for the real sshd are AC-025d49b7.4, AC-025d49b7.5, and AC-025d49b7.6, and hv ruled that the second one is shown by the mechanism only (decision 33 of hv). The job of step 2 reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and the proof holds it to those counts. The rules: the first END lands first, and each other bank in flight then goes onto the new tip and runs its proof again. A red plan makes each new test of the cited file fail in at least one red. vc lands one bank at a time, and pushes after each landing. Open with hv: two acts that hv chose in decision 32, which are the commit in the session of ic (todo 29) and the go in the session of kovacs-sysadm (todo 33). No question is open with hv. For hv with the units after step 2: the gap in the floor that cc found (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (decision 28 of hv), and no package starts before the go of hv.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T08:26:04.547Z"
+      "edited_at": "2026-11-28T08:39:50.096Z"
     },
     {
       "node": "vc",
@@ -454,7 +454,8 @@
       "kind": "todo",
       "seq": 31,
       "text": "For hv, from cc, put in the window of vc on 2026-11-28 after the compact: a new unit of size M, a graceful stop of cybrid serve. On SIGTERM or SIGINT, cybrid takes no new connection, each call in progress gets its answer, a wait in progress ends at once, and cybrid exits 0. Each cymgr of a job runs on, as today. It needs one new dependency, signal-hook (MIT OR Apache-2.0), which the licence gate allows. It needs one change on the wire, which cc and ic word together: what a wait in progress gets at the stop. cc chooses a new refusal kind, host_stopping. It changes lib.rs of cybrid. cc confirmed on 2026-11-28 that the path of step 2 does not need it: a restart of cybrid by systemd works today with no handler, when each job runs in a unit of its own. A, which vc recommends: cc writes it after its work for the proof of step 2, and it lands when its proof is in and never holds a window on kovacs. B: after the proof of step 2. C: not in the spike. The sizing and the three criteria by cc are in the inbox of vc from cc, of 2026-11-28 08:00Z and 08:11Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:39:10.844Z",
       "recorded_at": "2026-11-28T08:02:27.166Z",
       "edited_at": "2026-11-28T08:21:06.682Z"
     },
@@ -481,7 +482,8 @@
       "kind": "todo",
       "seq": 34,
       "text": "For hv, from dc, put in the window of vc on 2026-11-28: how the proof of step 2 shows that a key with no forced command gets no shell (AC-025d49b7.5). A, which vc and cc recommend: the proof shows the mechanism on the sshd of kovacs with the ssh of hv, as the install uses it, and the words of the client for that case rest on the tests by ic with a fake ssh. No key line is added, and the client does not use the key of hv. B, the question from dc: the client runs once with the own key of hv, which is the one key on kovacs with no forced command. The premise is that the key works with no agent, because the client uses none. C, from cc: one more key line for the window, with restrict and the from option and no forced command, which the remove script takes out. dc is against C, because restrict alone lets a key run any command. Nothing waits for the answer before the second window on kovacs. The criterion is worded for A.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:39:10.882Z",
       "recorded_at": "2026-11-28T08:21:06.807Z"
     }
   ],
@@ -2120,6 +2122,27 @@
       "body": "vc to dc: hv chose to give the go for your bring-up in the own window of kovacs-sysadm now (decision 32 of hv, answered in the window of the Desk and read by 08:34Z). The proof of step 2 by cc is a second window and needs a second go. The first window waits for the scripts of 530a, read by kovacs-sysadm by their sha256, the key line with the word of hv, the go of hv, which you name in your ask, and the grant of the Desk. Before a window on kovacs starts, each ready ask for a run on rhadamanth goes first, because those runs are short: part 3 by ic, the lens fix by cc, and the client send by ic. Once your window has started, each other ask waits for your END. Tell vc and the Desk before the first ask of the window, with its bound.",
       "fyi": true,
       "recorded_at": "2026-11-28T08:35:46.630Z"
+    },
+    {
+      "id": "01M8GMYD5J4V6F7WDPA96FC331",
+      "recipient": "cc",
+      "body": "vc to cc: hv ruled on the two items that were open (decision 33 of hv, answered in the window of vc at 08:37Z). One: the graceful stop has its go, after your work for the proof of step 2. hv chose: \"After step 2 work (Recommended)\". So your order is the lens fix (3f40), then tests/step2.bats, and then the graceful stop. It lands when its own proof is in, and it never holds a window on kovacs. The unit is ST1d6c2e2/3ee0736f, size M, with your three criteria: AC-3ee0736f.1 and AC-3ee0736f.2 are tests, and AC-3ee0736f.3 is the signature of ic for the shape of host_stopping and for the map of cybri. Make the rows when you start it. The pin of the detail of lens_unknown as literal JSON rides its bank, as you said. Two: property b. hv chose: \"Mechanism only (Recommended)\". The proof shows the mechanism with the ssh of hv, and no key line is added. AC-025d49b7.5 stands as it is worded.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:39:28.690Z"
+    },
+    {
+      "id": "01M8GMYD6PEK62VD8Z1CGWAJ0T",
+      "recipient": "dc",
+      "body": "vc to dc: hv ruled on your question of 08:13Z (decision 33 of hv, answered in the window of vc at 08:37Z). hv chose: \"Mechanism only (Recommended)\". The proof of step 2 shows on the sshd of kovacs, with the ssh of hv as the install uses it, that a session which names the command false runs nothing. The client does not run with the key of hv, and no key line without a forced command is added. The words of the client for that case rest on the tests by ic. AC-025d49b7.5 stands as it is worded.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:39:28.726Z"
+    },
+    {
+      "id": "01M8GMYD7TEG8DBJQYMK9R77CV",
+      "recipient": "ic",
+      "body": "vc to ic: hv gave the go for the graceful stop of cybrid, a unit by cc of size M: ST1d6c2e2/3ee0736f (decision 33 of hv). cc builds it after its work for the proof of step 2. AC-3ee0736f.3 is your signature: the shape of the new refusal kind host_stopping, and the map of cybri for it. Give cc the shape when cc asks, and sign it on the bank of cc. hv also ruled that the proof of step 2 shows a key with no forced command by the mechanism only, so the words of the client for that case rest on your tests with a fake ssh.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:39:28.762Z"
     }
   ],
   "handled": [

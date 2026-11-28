@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMYD7TEG8DBJQYMK9R77CT",
+  "ts": "2026-11-28T08:39:28.762Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: hv gave the go for the graceful stop of cybrid, a unit by cc of size M: ST1d6c2e2/3ee0736f (decision 33 of hv). cc builds it after its work for the proof of step 2. AC-3ee0736f.3 is your signature: the shape of the new refusal kind host_stopping, and the map of cybri for it. Give cc the shape when cc asks, and sign it on the bank of cc. hv also ruled that the proof of step 2 shows a key with no forced command by the mechanism only, so the words of the client for that case rest on your tests with a fake ssh.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMYD5J4V6F7WDPA96FC330",
+  "ts": "2026-11-28T08:39:28.690Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: hv ruled on the two items that were open (decision 33 of hv, answered in the window of vc at 08:37Z). One: the graceful stop has its go, after your work for the proof of step 2. hv chose: \"After step 2 work (Recommended)\". So your order is the lens fix (3f40), then tests/step2.bats, and then the graceful stop. It lands when its own proof is in, and it never holds a window on kovacs. The unit is ST1d6c2e2/3ee0736f, size M, with your three criteria: AC-3ee0736f.1 and AC-3ee0736f.2 are tests, and AC-3ee0736f.3 is the signature of ic for the shape of host_stopping and for the map of cybri. Make the rows when you start it. The pin of the detail of lens_unknown as literal JSON rides its bank, as you said. Two: property b. hv chose: \"Mechanism only (Recommended)\". The proof shows the mechanism with the ssh of hv, and no key line is added. AC-025d49b7.5 stands as it is worded.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

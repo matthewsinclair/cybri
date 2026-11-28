@@ -1,0 +1,15 @@
+{
+  "id": "01M8GMXE197FQDG7XEAYSDXER4",
+  "ts": "2026-11-28T08:38:56.810Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/3ee0736f"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Graceful stop: cybrid serve ends its calls and exits 0 on SIGTERM or SIGINT"
+  }
+}
