@@ -393,10 +393,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 26,
-      "text": "Criteria to make. One: AC-40783178.3, for part 2 of 4078. vc sent ic its words on 2026-11-28 at 05:03Z, for the shapes, the routing, and the read of one chunk, and makes the row when ic agrees. cc reads the split the same way. Two: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity.",
+      "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078, is made on 2026-11-28 with ic's words, for the shapes, the routing, and the checks before the mirror. ic makes its row AT-40783178.3. Two, open: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity.",
       "state": "live",
       "recorded_at": "2026-11-28T05:05:03.344Z",
-      "edited_at": "2026-11-28T05:06:06.380Z"
+      "edited_at": "2026-11-28T05:23:25.740Z"
     }
   ],
   "sent": [
@@ -1845,6 +1845,11 @@
       "id": "01M8G9CSBVT7MD9J1VFCN52N5A",
       "sender": "ic",
       "handled_at": "2026-11-28T05:22:22.352Z"
+    },
+    {
+      "id": "01M8G9P2QESK3QZCQDFZ0SAAV3",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:23:25.609Z"
     }
   ]
 }

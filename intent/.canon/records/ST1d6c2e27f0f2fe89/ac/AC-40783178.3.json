@@ -1,0 +1,8 @@
+{
+  "id": "AC-40783178.3",
+  "text": "Through serve, a host with a mirror names tree.have and tree.put in its hello. A host with no mirror names neither, and a call to either gets method_not_found. tree.have carries its repo and its revs to the mirror, with the connection's identity, and gives held as the mirror answers. tree.put carries one chunk to the mirror, with the connection's identity and with its data decoded from base64, and gives received and whole as the mirror answers. A tree.have that names no revision gets invalid_params, and so does a chunk with no byte, with more than 512 KiB, that ends past the size, or whose data is not base64 in the standard form. So do params of either method that carry an identity. None of these reaches the mirror. Each refusal that a mirror gives reaches the client by its kind, with its data and its next step: not_allowed, disk_low, chunk_out_of_order with the bundle and received, and bundle_refused with the bundle and each of its four reasons.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

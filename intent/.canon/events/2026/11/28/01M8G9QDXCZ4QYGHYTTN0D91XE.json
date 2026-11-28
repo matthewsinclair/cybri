@@ -1,0 +1,16 @@
+{
+  "id": "01M8G9QDXCZ4QYGHYTTN0D91XE",
+  "ts": "2026-11-28T05:23:25.740Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078, is made on 2026-11-28 with ic's words, for the shapes, the routing, and the checks before the mirror. ic makes its row AT-40783178.3. Two, open: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity."
+  }
+}
