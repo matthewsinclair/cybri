@@ -1,0 +1,15 @@
+{
+  "id": "01M8GMPQDZ43MCAMYFK9N9NSY5",
+  "ts": "2026-11-28T08:35:17.055Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Two answers of hv of 2026-11-28, on the two items that block step 2. hv answered by the question dialog in the window of devbin-vc, the Desk, which read the answers by 08:34Z and gave vc the choices and the text that hv read. One, the commit of the bank of part 3 of 4078, the bridge and the ssh endpoint. hv chose: \"A: you type ic's line (Recommended)\". hv types one line with ! in the session of ic, as the window of ic shows it now, and the line commits the staged bank with its message and the (C) line of hv. The other options were a bank with no (C) line, and a change to the settings of the privacy plugin. Two, the first window on kovacs, the bring-up by dc. hv chose: \"Go in its window now (Recommended)\". hv types the go for the bring-up in the own window of kovacs-sysadm, which acked the plan of dc at 08:10Z. The other option was that the Desk asks hv again when the bring-up is ready. The proof of step 2 by cc is a second window and needs a second go. Source: hv on 2026-11-28, in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc, from that relay. The words in quotes are the labels of the options that hv chose, in the wording of devbin-vc. Each answer is an act of hv that is still to come: vc checks the commit in the worktree of ic, and dc names the go of hv in its ask to the Desk."
+  }
+}

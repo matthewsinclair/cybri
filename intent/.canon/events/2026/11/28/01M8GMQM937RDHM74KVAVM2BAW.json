@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMQM937RDHM74KVAVM2BAW",
+  "ts": "2026-11-28T08:35:46.595Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: hv chose option A for the commit of part 3 (decision 32 of hv, answered in the window of the Desk and read by 08:34Z): hv types your line with ! in your session, as your window shows it now. When the commit is there, check that its tree is aa50e7b0, ask the Desk for the light slot for the 21 reds and the proof, and send vc the END. Your ask goes before the bring-up by dc on kovacs if both come together. A commit by an older line is good too: move it onto a3f1ee7 by a rebase and check the tree. Tell vc when you see the commit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMQMA6V5WBA81WT27AMJ0W",
+  "ts": "2026-11-28T08:35:46.630Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: hv chose to give the go for your bring-up in the own window of kovacs-sysadm now (decision 32 of hv, answered in the window of the Desk and read by 08:34Z). The proof of step 2 by cc is a second window and needs a second go. The first window waits for the scripts of 530a, read by kovacs-sysadm by their sha256, the key line with the word of hv, the go of hv, which you name in your ask, and the grant of the Desk. Before a window on kovacs starts, each ready ask for a run on rhadamanth goes first, because those runs are short: part 3 by ic, the lens fix by cc, and the client send by ic. Once your window has started, each other ask waits for your END. Tell vc and the Desk before the first ask of the window, with its bound.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

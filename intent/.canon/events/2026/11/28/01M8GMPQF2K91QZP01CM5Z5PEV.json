@@ -1,0 +1,17 @@
+{
+  "id": "01M8GMPQF2K91QZP01CM5Z5PEV",
+  "ts": "2026-11-28T08:35:17.090Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: the five files of your fixture for 3f40 are scanned with the names list of vc, at 08:34Z, and the scan is clean in each class. The first pass found two lines of the tap file, the tests 2213 and 2329, which name Utilz. Its repository is public, and so is that of devbin, whose test names these are, so the name stays in the fixture and it left the list of vc. The sums of the scanned bytes are in the live message of vc. If a file changes before the bank, tell vc. vc scans the bank again at the landing.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
