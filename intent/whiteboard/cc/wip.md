@@ -3,23 +3,22 @@ node: cc
 name: Control Claude
 role: control
 session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
-heartbeat_at: 2026-11-28 06:34Z
+heartbeat_at: 2026-11-28 06:40Z
 status: active
-focus: "7d44 banked as f449f2b, and its END is with vc: red A, reds B, B2, and B3, and a clean green proof. After the landing: remove the worktree, and add 7d44's decisions to design section 20. Then the threat model's new threat (todo 9) and lens_unknown (todo 10)."
-claims: [ST1d6c2e27f0f2fe89/7d44a91a]
+focus: "7d44 is on main as cdabf93 and closed; section 20 and the threat model's second draft are on main as ac7a25b, and the worktree is removed. Asked vc for a go on the lens_unknown unit (todo 10); ic's ask on the bridge's arm of cybrid's mode parse comes when it comes; 025d's plan goes to vc after step 1's proof."
+claims: []
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 7d44, the cybrisvcs facade and cybrid's daemon mode, with AC-7d44a91a.1 and AC-7d44a91a.2: banked as f449f2b on branch cc/7d44, one commit on main's 838d1cb, and the END is with vc. The bank holds the facade over Answer, host::policy and the policy file in ic's shape, wire::unique, each project's verbs, cybrid serve with the state directory's lock and the socket's modes, cymgr's read of a cancel before it begins, Budget::MIN of 2048, and the fixes of critic-rust's review. ic said yes to each part. The rows AT-7d44a91a.1 (cybrid's tests/facade.rs) and AT-7d44a91a.2 (tests/daemon.rs) are at to-write, and the END gives vc the red note of each: red A, and reds B, B2, and B3, with planted defects. The proof at f449f2b is green and clean, and the Desk's stretch is released. Next, after vc's landing: remove the worktree cc-7d44, and add 7d44's decisions to design section 20 (todo 7). (edited)
+_(none)_
 
 ## TODO
 
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89 and d0b9 are in, on main as 0d64ab3. Next: from 7d44, the cancel at each point where a job can stand, how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
-- Threat model, next draft (the threat-model attachment of ST1d6c2e2): a new threat beside T1 and T11, the client's lines reach a peer that is not a cybrid. A key with no forced command on a host gives a login shell, which reads each protocol line as a command. The defences: the client's remote command false, so such a host runs nothing; the bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false; ssh offers the agent's key alone; the hello holds nothing that an agent chose; the client sends no second line before a whole and valid answer to hello, within a bound; and the client checks the host's key strictly, and fails closed on a key that is new or changed. After 7d44.
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, and 7d44 are in, on main as ac7a25b. Next: the mirror (025d), and the lens_unknown unit. From dc's launcher unit: one transient unit for each job on Linux. (edited)
 - After 7d44, a unit for lens_unknown, with ic's yes of 2026-11-28 (code 1013, the lens in its detail): logs through a lens that the host has no reader for gets lens_unknown, with the next step to name a lens that the host's facts list, or none, in place of internal. facts lists the lenses that the host reads. To decide in that unit: a submit whose task names a test lens that the host cannot read gets lens_unknown at once, because such a task can never pass.
 
 ## Holds
@@ -30,6 +29,7 @@ _(none)_
 
 - Landing rule (vc): a bank is measured on main's tip, and vc lands one bank at a time. If main's code moved after cc's run, rebase and run again before the bank goes to vc, or say in the END why the new commits cannot touch what the run exercised. Order: U1 (388d), dc's cd85, then 0ad1 and 55cd as they bank. For a test-backed criterion (AC-55cd5c82.1), the END names the test file and the tests that prove it.
 - vc's three rules from today's faults. (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its store record, after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row: intent at new, its literal id (eg AT-55cd5c82.1) as a comment in the test file that it cites before the proof run, and intent at red with what showed the red. vc sets it green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. In U3's bank, correct the lists in cc's own files, model and job.
+- vc's rule for reds, from 7d44's landing: each new test of the cited test file fails in at least one red, and each checked property (eg a directory's mode) has a defect that breaks it. Map each new test to a defect before the reds. Defects planted together can hide each other, so read where each test failed, and plant a hidden one again alone.
 
 ## Decisions
 
