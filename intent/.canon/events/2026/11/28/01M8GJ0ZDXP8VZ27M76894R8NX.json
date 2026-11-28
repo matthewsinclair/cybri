@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJ0ZDXP8VZ27M76894R8NX",
+  "ts": "2026-11-28T07:48:27.197Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 28,
+    "text": "Step 2's criteria, when dc and cc reach step 2 on kovacs (530a and part 2 of 025d): the proof there shows the real sshd's part of the bridge's session, which part 3 of 4078 cannot show with a fake ssh. One: a key with the forced command runs the bridge in place of the client's remote command false. Two: a key with no forced command gets no shell, and no protocol line reaches a process that is not the bridge (cc's property). Three: the client fails on a host key that is new or changed. vc words them with dc and cc when kovacs-sysadm is there. Each other criterion of 2026-11-28 is made: AC-40783178.3, AC-40783178.1, AC-025d49b7.2, AC-025d49b7.3, and the two of 1c95."
+  }
+}

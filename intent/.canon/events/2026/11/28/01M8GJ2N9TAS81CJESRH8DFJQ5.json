@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJ2N9TAS81CJESRH8DFJQ5",
+  "ts": "2026-11-28T07:49:22.362Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven: dc's replay (5b9d) is on main as 7ec360c, closed on 2026-11-28. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9), dc's push-scanned (6ffd), cc's facade and cybrid's daemon mode (7d44), ic's command line (5dcf), step 1's proof (5b9d), and dc's testkit guard of the shape's rules (38dd). On main and open: parts 1 and 2 of 4078 (3fce3e8 and bc2c06f), and part 1 of 025d, step 2's host side on one host (c4cdc19). Each seat folded on 2026-11-28, on hv's word for an estate-wide localfold before hv compacts each window, and no seat is released. What each seat holds open for the bounce. ic: the bank of part 3 of 4078, the bridge and the ssh endpoint, staged and untouched in ic's worktree ic-4078-p3 on main's 55b8522, with the staged tree e8a6375900f3; it waits for hv's commit (todo 29). Behind it: the fix of two tests that can hang, at 129878a, and the trace flag, at ecc774c, each on its own branch, and each banks on main's tip after the one before it lands. ic also signs the shape of lens_unknown (AC-1c95694d.2). cc: the lens_unknown unit (1c95) is banked as 1a311e9 on cc/1c95, and its END is live in vc's inbox; vc lands it after ic's signature. Part 2 of 025d waits for kovacs. cc's two points to size with vc: 1c95's entry in section 20, and a graceful stop of cybrid on SIGTERM. dc: the launcher for a transient unit (ab5b) is written and green in two dev runs at 81ea89e on dc/ab5b, not banked; it waits for cc's check of the unit's wait and for a critic's review, and then come its bank, its red, its proof, and its END. 530a's later parts come after it. The next milestone is step 2 on kovacs, which waits for hv to start kovacs-sysadm. a5eb's code waits for hv's review of a real job's transcript (hv's decision 30). The Desk is devbin-vc, and it grants nothing until the seats are back from the compact. A bank is measured on main's tip, and vc lands one bank at a time. A red plan makes each new test of the cited file fail in at least one red. Open with hv: the commit for ic's bank (todo 29). Open with hv and blocking nothing: the MCP server's registration (todo 6), the bash handler (todo 25), and vc's refused announces (watchout 2). For hv with the units after step 2: cc's gap in the floor (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

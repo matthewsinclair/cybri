@@ -1,0 +1,16 @@
+{
+  "id": "01M8GH86DCMVE0H70JDVS5CWT0",
+  "ts": "2026-11-28T07:34:55.148Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "For hv, put in vc's window on 2026-11-28 at 07:02Z and through the Desk for hv's phone, from ic: the bank of part 3 of 4078 needs one commit that only hv can make. A privacy plugin in ic's session refused ic's two writes of the bank's message with hv's (C) line: it reads something in the message as a client's identity beside hv's address. ic's scan found no private name, and the word client there is fatline's software client. The plugin's remedy is that the person runs the command, and ic did not word the message again to get past it. The bank is now staged on main's tip, in ic's fresh worktree ic-4078-p3, with 11 paths under native/ and a green dev run of 465 tests, so hv's one commit is the final bank. A, which ic and vc recommend: hv runs one command in ic's terminal with !, as ic's terminal shows it now. B: hv rules that this bank's message goes with no (C) line, which hv can do by phone. C: hv changes the plugin's settings. Blocked until then: the bank, its red and proof, its END, the fix of the two tests that can hang, and the trace flag."
+  }
+}

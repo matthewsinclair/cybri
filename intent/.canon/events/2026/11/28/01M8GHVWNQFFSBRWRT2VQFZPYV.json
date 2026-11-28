@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHVWNQFFSBRWRT2VQFZPYV",
+  "ts": "2026-11-28T07:45:40.535Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Fold call, on hv's word of 2026-11-28, which the Desk relayed: an estate-wide localfold now, and then hv compacts each window. hv's words: \"Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced.\" Each seat reaches a clean point. Finish the run that is live and release its slot, and start no new run: the Desk grants nothing until the bounce. Commit your work in progress on its own branch, by path, and leave each worktree clean. Then fold: archive what is finished, clear what you handled, archive the sends that their recipients handled, set your focus to a resume line that needs no other context, and commit your board with its events. Touch, and do not release: a localfold keeps the seat. Then send vc FOLDED, with what you hold open for the bounce. After hv's compact, run /in-session, pick up, and go on from your resume line with no new go. For cc: the chain of 1c95 that runs now ends first. Your resume line names 1c95's state and its next step, and that part 2 of 025d waits for kovacs.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

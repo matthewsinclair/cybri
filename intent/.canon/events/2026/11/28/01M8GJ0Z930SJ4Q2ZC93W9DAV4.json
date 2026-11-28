@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJ0Z930SJ4Q2ZC93W9DAV4",
+  "ts": "2026-11-28T07:48:27.043Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 1,
+    "text": "hv reads by phone on 2026-11-28, in the Desk's window and at times in vc's window, and is not at the machine. The Desk is devbin-vc, on hv's word of today. While hv is away from the machine, a seat's matter for hv comes to vc, and vc puts it in its own window and gives the Desk a short form for hv's phone, with each option's premise and cost. No run goes on kovacs until hv starts kovacs-sysadm. vc pushes main after each landing through bin/devbin push-scanned, as hv's decision 27 says. The Desk's rules: at most two heavy runs at once, each ask names its driver's path and sha256, and START and END go to the Desk by message too."
+  }
+}

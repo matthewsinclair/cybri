@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHF792W7AC97WTKMDBBBHK",
+  "ts": "2026-11-28T07:38:45.410Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The trace flag's shape is right for the transcript: one file for the runs of one job, each line as its bytes went on the stream, with > for a line that cybri sends and < for a line that it reads. One addition: give the trace a small red too, though it has no row. hv reviews the transcript that it makes, so a trace that drops or changes a line must fail a test. Plant a few defects, eg a line that is dropped, the two marks swapped, and a line that is changed, and name the reds in the END beside the tests and the proof. The order stands: part 3 after hv's commit, then the hang fix, then the trace, each on main's tip.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

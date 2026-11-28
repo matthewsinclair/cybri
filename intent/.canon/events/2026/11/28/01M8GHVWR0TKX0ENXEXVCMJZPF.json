@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHVWR0TKX0ENXEXVCMJZPF",
+  "ts": "2026-11-28T07:45:40.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Fold call, on hv's word of 2026-11-28, which the Desk relayed: an estate-wide localfold now, and then hv compacts each window. hv's words: \"Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced.\" Each seat reaches a clean point. Finish the run that is live and release its slot, and start no new run: the Desk grants nothing until the bounce. Commit your work in progress on its own branch, by path, and leave each worktree clean. Then fold: archive what is finished, clear what you handled, archive the sends that their recipients handled, set your focus to a resume line that needs no other context, and commit your board with its events. Touch, and do not release: a localfold keeps the seat. Then send vc FOLDED, with what you hold open for the bounce. After hv's compact, run /in-session, pick up, and go on from your resume line with no new go. For ic: the staged bank of part 3 in ic-4078-p3 stays staged and untouched. It is the one worktree that is not clean, on purpose, because it waits for hv's commit. Put in your resume line that worktree, the id of the staged tree from git write-tree, and the exact command for hv, so that the command lasts through the compact. Commit the work in progress of the hang fix and of the trace on their branches.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
