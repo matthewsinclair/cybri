@@ -1,0 +1,16 @@
+{
+  "id": "01M8GTD04CTEKC2JFXC3CTDJ7W",
+  "ts": "2026-11-28T10:14:49.740Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. The final bank is 4dcf531 on c17bbf1, with no bridge (vc's word), on branch dc/530a in worktree dc-530a, whose tree is clean. It replaces f5fd1bb. It holds each fix of the first critic-shell review (6 critical points), and of the second review of f5fd1bb (each of the six fixed, no new critical fault; its high and medium faults in the remove, 12 of 13 low points, and 4 style points fixed; L9, a reset-failed of cybrid.service, not taken). dc's try.zsh at 10:11Z: 35 of 35 cases pass, and each of 38 planted defects makes the cases that it names fail, at the matching check. The report, with what changed for each point, is in dc's scratch, under 20261128/530a/critic-shell-findings.md. The bundle cybri-4dcf531.bundle (sha256 a75def32) is in kovacs's work dir, with its sum checked there. The notice, with the findings, the new sums, the call, and the question whether hv's go covers the rerun, went to kovacs-sysadm and is queued: kovacs-sysadm is offline. Next: kovacs-sysadm's ack and its word on hv's go; then vc first, and a new ask to the Desk (heavy, alone, 3600 s, the call in the notice), last in the Desk's queue; then START, the run, and END. window1.zsh (3c75872b), approved-line.txt, and core.pub stay. On kovacs, ~/work/cybri-dc holds the clone with its warm target, runs/, the bundles, the driver, the line, and the key, and no place of the install. Window 2 is cc's proof of 025d part 2, at main's tip when dc makes its bundle (068ff42 or later), with its own notice, kovacs-sysadm's read, and hv's second go. cc and dc agree what its install writes: the agent's grant, the gates' HOME (an empty dir in the install's data dir), RUSTUP_HOME as the real rustup dir, PATH by the real bin dirs, and the names of the test's variables. The install gets a form that writes a new policy and restarts the unit."
+  }
+}

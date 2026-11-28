@@ -1,0 +1,15 @@
+{
+  "id": "01M8GTD072ZKZ1SCKN7D3VSDYA",
+  "ts": "2026-11-28T10:14:49.826Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The rerun of window 1 on kovacs (530a at 4dcf531, with ab5b's proof) holds until kovacs-sysadm acks dc's notice, which dc sent before 10:14Z by date -u, and says whether hv's go of 08:43Z covers the rerun. The notice is queued while kovacs-sysadm is offline. vc puts it to hv: hv connects kovacs-sysadm, or names the session that is kovacs-sysadm now."
+  }
+}

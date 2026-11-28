@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTDKV6WH4P2260S02VTPY8",
+  "ts": "2026-11-28T10:15:09.926Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "kovacs-sysadm is offline, so dc's notice for the rerun of window 1 at 4dcf531 is queued and not read. The session list shows kovacs-sysadm [c2b175] offline, and a new Remote Control session on kovacs, kovacs-shimmying-pike, idle. dc does not send the notice to a session on a guess from its name. Please put it to hv: hv connects kovacs-sysadm, or tells dc which session is kovacs-sysadm now. That session then reads the notice and says if hv's go of 08:43Z covers the rerun. dc holds no slot, and asks the Desk nothing before that ack. The notice holds the findings, the new sums, the bundle's sum, and the call, and dc sends it again to the session that hv names.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
