@@ -1,0 +1,15 @@
+{
+  "id": "01M8HRRBR4XB55CB570VM3PDNW",
+  "ts": "2026-11-28T19:05:19.364Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The two parts of the thesis of hv, and the machines for the test of the second part. On 2026-11-28, while the 12 runs of the measure of step 3 ended, hv wrote three times outside the window of vc, and each text came to vc word for word. One, in the window of devbin-vc, the Desk, after the reading of vc at 10 of the 12 runs, relayed at 18:44Z by the clock of the Desk: \"the result so far <-- so that's _bad_ right!?\" The Desk answered yes: as built, the tools miss the line. Two, in the same window, read by the Desk by 18:49Z: \"ok, LMK when the 12 runs end. also, the above is only one dimension: the other dimension is time. my thesis was always  twofold: 1) reduce token processing by filtering output algorithmically rather than relying on inference, and 2) reduce time taken by spawning out work in parallel to worker nodes. Nothing we've done so far tests 2. And so if we can get any level of improvement on 1, then anything we get from 2 is pure cream. Right?\" The Desk answered yes, with two conditions: part 1 has to show a gain first, and part 2 is a pure gain only if the agent spends few calls to drive the workers. hv then asked the Desk to pass that exchange to vc, and the Desk did. Three, in the window of cc, at 18:56:06Z by the record of the session of cc: \"we need to use gyges and rhad as two workers to test the paralellisation\". The text on the screen of hv was the report of cc of three facts on parallel work, and it ended with the text between the marks. BEGIN: A fair test needs a second machine with its own hardware, ie gyges or a VPS. Setting up cybrid there is size M, and the measure is size S. It needs nothing on kovacs. :END. The reading of cc, and of vc: the test of part 2 runs on gyges and rhadamanth as two workers, and not on a VPS. The reading of vc, which vc told hv in the window of vc before the dialog of decision 55: the word sets the machines of the test, and it is no go for an act on gyges. Each act on gyges takes the ruling of hv on the plan, the ACK of the sysadmin of gyges, the go of hv through the Desk (decision 52), and the grant of the Desk. For the plan alone, this is the word that decision 16 of hv asks for before anything of the spike goes on gyges. cc drafts the plan. Its first finding: the green job of the measure is too small for the test, because rhadamanth has 16 cores for 17 tasks, so one host that runs them at once already ends near the longest task. So the plan proposes a larger workload, and hv rules on it. Source: hv on 2026-11-28, in the window of devbin-vc, relayed by devbin-vc, and in the window of cc, relayed by cc. Wording: vc's, from the relays. The words in quotes are those of hv, and the text between the marks is that of cc."
+  }
+}

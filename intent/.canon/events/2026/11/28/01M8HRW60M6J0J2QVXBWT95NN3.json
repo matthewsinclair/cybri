@@ -1,0 +1,15 @@
+{
+  "id": "01M8HRW60M6J0J2QVXBWT95NN3",
+  "ts": "2026-11-28T19:07:24.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The test of part 2 of the thesis of hv: less time by parallel work on two workers, gyges and rhadamanth (decision 54 of hv). cc drafts the plan in its scratch, at 20261128/two-workers/plan.md: the workload, the arms by ic (size S), the setup on gyges by dc (size M, with a launchd agent in place of the systemd unit of kovacs), and the order. The facts of gyges, by its sysadmin through the Desk on 2026-11-28: 8 cores, of which 4 are efficiency cores, 16 GiB of memory, bats and git as on rhadamanth, no GNU parallel, and Remote Login on. rhadamanth has 16 cores, so by the rule of cc the test shows at best 1.5 times less wall time, and only for a workload that one host cannot run at once; the green job of the measure is too small for it. vc told hv the ceiling. Put the plan to hv with the ceiling first: the workload, the arms, the cap, and whether GNU parallel goes on gyges. The plan follows the bank of the four changes, because the agent's calls must not grow with the workers."
+  }
+}

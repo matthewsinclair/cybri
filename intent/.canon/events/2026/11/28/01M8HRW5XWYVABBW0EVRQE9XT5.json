@@ -1,0 +1,16 @@
+{
+  "id": "01M8HRW5XWYVABBW0EVRQE9XT5",
+  "ts": "2026-11-28T19:07:24.476Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 41,
+    "text": "The step shape in the tool cybri_submit. hv placed it (decision 55 of hv): it goes first, before the live run, in one bank of size S by cc and ic, with three more changes: the counts of each task in cybri_status, a cap of 240 s on a wait, and one sentence on the lens tap with an enum of the lens names. The schema of a work comes from the Rust types by the crate schemars, which hv allowed. In the 12 runs of the measure, each run of arm two sent 5 or 6 refused submits to find the shape, and 3 of the 6 sent a trial job that the host accepted and that the Claude cancelled. The counts in cybri_wait, a fifth change that cc names for the line of ten times, are not in the bank, because hv did not choose that line. The bank must hold for the cybrid that is on kovacs now, whose status of a task has no counts: cc and ic answer that premise before any edit."
+  }
+}

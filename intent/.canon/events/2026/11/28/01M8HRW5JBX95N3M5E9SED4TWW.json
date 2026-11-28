@@ -1,0 +1,16 @@
+{
+  "id": "01M8HRW5JBX95N3M5E9SED4TWW",
+  "ts": "2026-11-28T19:07:24.107Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 13,
+    "text": "gyges. hv set gyges and rhadamanth as the two workers of the test of part 2 of its thesis (decision 54 of hv). That word covers the plan alone, and it is the word that decision 16 of hv asks for. Each act on gyges takes the ruling of hv on the plan of cc, the ACK of the sysadmin of gyges, the go of hv through the Desk (decision 52 of hv), and the grant of the Desk. A read-only ask of facts is not an act, and it goes through the Desk. The host key of gyges goes by live message only, and it goes on no board, in no commit message, and in no file before the setup needs one."
+  }
+}
