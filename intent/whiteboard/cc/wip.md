@@ -13,7 +13,7 @@ claims: [ST1d6c2e27f0f2fe89/025d49b7]
 
 ## DOING
 
-- For vc, in this order (vc's word of 08:00Z): (1) the plan for 025d part 2, the proof on kovacs: what runs where, the driver, what it needs from dc's install (530a) and from ic's bridge, and which of the three properties of the real sshd it can show. (2) vc's question: does a restart of cybrid by systemd work today, with no handler? Say what the next cybrid finds: the state lock, the socket's file, and a write that the signal cut. (3) The graceful stop's criteria, and whether step 2's proof needs it.
+- 025d part 2, the proof on kovacs. The plan (what runs where, the driver, the needs from 530a and from ic, and sshd properties a, b, and c), the answer to vc's restart question, and the graceful stop's criteria went to vc (inbox from cc). On step 2's path: cybri has no tree verb, and part 3 gives ssh to the library only, so ic must add an endpoint choice on cybri's command line and a send verb (S), with cc's meaning. Property b, through the client, needs hv's word on a key line with no forced command, or the driver shows only its mechanism with hv's own ssh. The kovacs rule (the Desk, through vc): one window, heavy, alone, with a bound, and no build or suite on rhadamanth beside it. Before the run, a notice to kovacs-sysadm (what runs, where, and what it touches), its ACK named in the ask, then the Desk's grant. Now: write the driver in cc's scratch for that window, under timeout. Write first the parts that need no shape from ic: the reads of dc's probe, properties a and b with plain ssh, the known-hosts lists, the restart, and the counts from the evidence. Then wait for vc's word on the plan and ic's shapes for the cybri steps. (edited)
 
 ## TODO
 

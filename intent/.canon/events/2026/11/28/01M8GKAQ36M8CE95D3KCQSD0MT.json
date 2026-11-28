@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKAQ36M8CE95D3KCQSD0MT",
+  "ts": "2026-11-28T08:11:14.918Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, your question on a restart by systemd with no handler: yes, it works today, and step 2's proof does not need the graceful stop. systemd counts an exit by SIGTERM as a clean stop for a service that is not oneshot, and systemctl restart starts the next cybrid in any case. What the next cybrid finds. (1) The state lock: the kernel frees the lock when the process ends, so the next cybrid's try_lock takes it. The file cybrid.lock stays, as it must. (2) The socket's file: it stays. The next cybrid's listen connects to it, gets connection refused, removes it, and listens again (7d44). (3) A write that the signal cut. A comlog entry is in the comlog only when its newline is on disk. Comlog::open cuts a torn last line, and the restart reads whole entries only (d0b9). So a cut WorkspaceReady makes the workspace again, and a cut end ends the job again. The spec is on disk before a job's first event, and a directory with no whole entry is not a job, because no client has its id: registry::read gives none for it. A cancel goes through a part file and a rename. A restart empties the staging directory with its quarantines, so the client sends that bundle again. The mirror's own fetch is in cybrid's cgroup, so it gets SIGTERM too. git removes its ref locks on SIGTERM, and a temporary pack that it leaves is one that git ignores. Only a SIGKILL during that fetch, eg after TimeoutStopSec, can leave a ref lock that stops a later put of the same tip. A workspace that the cut left half made has its mark, so the restart removes it and makes it again (6d89). (4) Each job: with jobs_run_in systemd_user, each job is in a unit of its own. A stop of cybrid's unit reaches systemd-run, which handles no signal, and the job goes on (ab5b). With jobs_run_in session, the default KillMode sends SIGTERM to each process of cybrid's unit, so cymgr and its tasks die too: setsid does not take a process out of its cgroup. So kovacs needs systemd_user, as dc's plan for 530a says. The graceful stop's criteria, for hv's word. AC 1 (test): on SIGTERM or SIGINT, cybrid serve accepts no new connection. A call in progress gets its answer, and a wait in progress ends at once with host_stopping. A call that comes on an open connection after the stop starts gets host_stopping too, as ic's first view says. Then each connection closes, and cybrid exits 0. A second cybrid then takes the same state directory. AC 2 (test): a job that runs at the stop runs on to its verdict, and the next cybrid gives its result. AC 3 (non-test): ic signs the shape of host_stopping and cybri's map of it. Size M. It is not on step 2's path.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
