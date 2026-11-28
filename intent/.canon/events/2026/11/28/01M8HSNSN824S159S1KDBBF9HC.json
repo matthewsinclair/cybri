@@ -1,0 +1,15 @@
+{
+  "id": "01M8HSNSN824S159S1KDBBF9HC",
+  "ts": "2026-11-28T19:21:23.881Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/cceb6251"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "The agent's side after the measure: a work's schema in cybri_submit, each task's counts in cybri_status, a longer wait, and the tap lens's words"
+  }
+}

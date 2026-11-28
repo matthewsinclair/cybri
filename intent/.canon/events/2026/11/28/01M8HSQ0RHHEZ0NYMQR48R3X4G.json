@@ -1,0 +1,14 @@
+{
+  "id": "01M8HSQ0RHHEZ0NYMQR48R3X4G",
+  "ts": "2026-11-28T19:22:03.922Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cceb6251.1"
+  },
+  "payload": {
+    "text": "The MCP tools of cybri tell a fresh Claude what the 12 runs of the measure showed that it had to find by trial. The tool cybri_submit gives the whole schema of a work, made from the Rust types of the model, inline, with the lenses that the host reads. The schema of each view gives the smallest value, the largest value, and the default of its budget. The lens of cybri_logs is one of the lenses that a host reads. cybri_wait takes a bound up to its cap and refuses a larger one."
+  }
+}

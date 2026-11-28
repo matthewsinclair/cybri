@@ -1,0 +1,8 @@
+{
+  "id": "AC-cceb6251.1",
+  "text": "The MCP tools of cybri tell a fresh Claude what the 12 runs of the measure showed that it had to find by trial. The tool cybri_submit gives the whole schema of a work, made from the Rust types of the model, inline, with the lenses that the host reads. The schema of each view gives the smallest value, the largest value, and the default of its budget. The lens of cybri_logs is one of the lenses that a host reads. cybri_wait takes a bound up to its cap and refuses a larger one.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

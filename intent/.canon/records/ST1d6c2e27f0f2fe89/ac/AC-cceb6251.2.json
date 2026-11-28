@@ -1,0 +1,8 @@
+{
+  "id": "AC-cceb6251.2",
+  "text": "The status of a task holds its test counts once the task has ended, with the same names as the counts of a result. A status answer of a host older than this unit, which holds no counts, is read as it is.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
