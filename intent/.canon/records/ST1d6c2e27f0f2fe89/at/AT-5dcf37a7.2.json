@@ -5,5 +5,6 @@
   "covers": [
     "AC-5dcf37a7.2"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red: on 2026-11-28 at 05:15Z, in the Desk's light slot 01M8G91N42H1DHTWFDZTWANN9Z, at the bank f11e6ba with planted defects in cybri's cli.rs, one bin/devbin test rust for each set. Red A has 7 one-line defects, one for each verb's path: exit 101, and 8 of 319 tests failed, the seven verbs' tests and the verdict test. Red B has 8 one-line defects, one for each failure path and rule: exit 101, and 9 of 319 failed, the tests of the verdict, the refusal, the usage, the unread work, no cybrid, the connection, the endpoint, the exit codes, and the one line. In each red the failed tests are the planned ones, and each of the 15 tests of cli/tests.rs failed in at least one red. devbin measured f11e6ba54a1a-dirty for both. cli.rs went back from the bank after each red. The planted diffs (sha256 7edeef7d6cda5685f4f7e9c6cf0bda0f048bfd8b8c322444aacbb15030cec298 and d72d2ad11c04c6c463e8ea58e2ed2fbd303e0da59b703537825b109238169a6e), the lists, and each run's logs are in ic's scratch under runs/5dcf/slot. Green: ic's proof run in the same slot, at f11e6ba, on a clean tree. fmt rust exit 0 with no change, test rust exit 0 with 319 passed and 0 failed, and check all exit 0. Each of the 12 logs opened and closed at f11e6ba with no dirty mark, and each errors file is empty. vc landed the bank on main as ca2218b on 2026-11-28 at 05:21Z, with the same patch-id and the same native tree."
 }

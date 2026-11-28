@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8). On 2026-11-28 each seat picked up at 04:56Z and sent its plan, and each has vc's go since 05:03Z. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: the rebase, the worktree's first build in the cargo lane, the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. cc's tools cap and Budget::MIN need ic's word. ic banks part 1 of the command line (5dcf) first: seven tests, one for each verb, the rebase, one bank, red A, red B, the proof, and the END, against AC-5dcf37a7.2. Part 2 is the test through a real cybrid (AC-5dcf37a7.1), and it goes ahead of all else of ic's when 7d44 lands. ic writes part 2 of 4078, the tree shapes, on ic/4078-tree, with no build until 5dcf lands. dc banks push-scanned (6ffd): the check with no slot, the help, the bats suite, shell in devbin's config, and the red run and the proof in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), part 1 of 4078, the fatline client over the local socket (3fce3e8), and part 1 of the command line (5dcf, on main as ca2218b since 2026-11-28 05:21Z), which proves each verb's one call and each exit code over the fake. On 2026-11-28 each seat has vc's go since 05:03Z. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: its first build is done, and Budget::MIN is 2048. cc's tools cap (8 tools, 32 bytes each), the MIN, and the shape of the policy file have ic's word, but for one helper in wire that ic reads before cc's bank. Next for cc: the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 2 of 4078, the tree shapes, on ic/4078-tree, and its criterion AC-40783178.3 waits for ic's word on vc's text. Part 2 of 5dcf is the test through a real cybrid (AC-5dcf37a7.1), and it goes ahead of all else of ic's when 7d44 lands. dc banks push-scanned (6ffd) next: its suite of 27 tests was green in a dev run, and the red run and the proof go in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T05:05:15.809Z"
+      "edited_at": "2026-11-28T05:22:22.256Z"
     },
     {
       "node": "vc",
@@ -137,10 +137,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 7,
-      "text": "cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. gyges gets it at its next resleeve after hv pushes the Molt change. Two local commits in Molt wait for hv's push and must merge: one on rhadamanth, one on kovacs.",
+      "text": "cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. The two commits for it, in Molt's user stack, are on its remote, as vc saw on 2026-11-28. gyges gets cargo-deny at its next resleeve, and that matters only before anything of the spike goes on gyges (todo 13).",
       "state": "live",
       "recorded_at": "2026-11-27T16:13:19.693Z",
-      "edited_at": "2026-11-27T16:21:41.883Z"
+      "edited_at": "2026-11-28T05:07:21.291Z"
     },
     {
       "node": "vc",
@@ -1440,6 +1440,34 @@
       "re": "2026-11-28 04:59Z",
       "fyi": false,
       "recorded_at": "2026-11-28T05:03:48.515Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8C",
+      "recipient": "cc",
+      "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:21:56.397Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8D",
+      "recipient": "ic",
+      "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:21:56.397Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8E",
+      "recipient": "ac",
+      "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:21:56.397Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8F",
+      "recipient": "dc",
+      "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:21:56.397Z"
     }
   ],
   "handled": [
@@ -1807,6 +1835,16 @@
       "id": "01M8G8NX7B4M3VA309PMYZFM4X",
       "sender": "cc",
       "handled_at": "2026-11-28T05:06:06.466Z"
+    },
+    {
+      "id": "01M8G99P1J9A1G0RXH49DEWMVG",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:22:22.376Z"
+    },
+    {
+      "id": "01M8G9CSBVT7MD9J1VFCN52N5A",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:22:22.352Z"
     }
   ]
 }

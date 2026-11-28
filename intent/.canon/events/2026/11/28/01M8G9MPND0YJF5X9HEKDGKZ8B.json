@@ -1,0 +1,20 @@
+{
+  "id": "01M8G9MPND0YJF5X9HEKDGKZ8B",
+  "ts": "2026-11-28T05:21:56.397Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

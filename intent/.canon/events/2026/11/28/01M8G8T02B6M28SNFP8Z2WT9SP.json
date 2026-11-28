@@ -1,0 +1,16 @@
+{
+  "id": "01M8G8T02B6M28SNFP8Z2WT9SP",
+  "ts": "2026-11-28T05:07:21.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "cargo-deny on the other hosts. It is on rhadamanth and on kovacs, both through Molt. The two commits for it, in Molt's user stack, are on its remote, as vc saw on 2026-11-28. gyges gets cargo-deny at its next resleeve, and that matters only before anything of the spike goes on gyges (todo 13)."
+  }
+}
