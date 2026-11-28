@@ -11,13 +11,18 @@
 //! A task that has not started has no log yet, and so no lines. A task that
 //! has started has its log, so the host refuses a call that finds no log for
 //! it.
+//!
+//! A facade with the host's mirror ([`Facade::with_mirror`]) answers the
+//! tree methods, as [`host::mirror`](crate::host::mirror) says. cybrid
+//! serve's facade always has it.
 
 use std::collections::BTreeMap;
 use std::env;
 use std::io;
 use std::path::Path;
 
-use crate::fatline::serve::Answer;
+use crate::fatline::serve::{Answer, Mirror};
+use crate::host::mirror::HostMirror;
 use crate::host::view::{self, About, LineCount, Lines};
 use crate::host::{Host, system};
 use crate::job::files::HostLenses;
@@ -37,13 +42,27 @@ use crate::wire::budget::Budget;
 pub struct Facade {
   host: Host,
   about: About,
+  mirror: Option<HostMirror>,
 }
 
 impl Facade {
   /// The facade over `host`, which says `about` of itself in its facts and
-  /// in each result.
+  /// in each result. It has no mirror, so it answers no tree method.
   pub fn new(host: Host, about: About) -> Self {
-    Self { host, about }
+    Self {
+      host,
+      about,
+      mirror: None,
+    }
+  }
+
+  /// The same facade, with the host's mirror, which answers the tree
+  /// methods.
+  pub fn with_mirror(self, mirror: HostMirror) -> Self {
+    Self {
+      mirror: Some(mirror),
+      ..self
+    }
   }
 }
 
@@ -123,6 +142,10 @@ impl Answer for Facade {
   fn cancel(&self, caller: &Caller, asked: JobRef) -> Result<Cancelled, Refusal> {
     let state = self.host.cancel(caller, &asked.job)?;
     Ok(Cancelled { state })
+  }
+
+  fn mirror(&self) -> Option<&dyn Mirror> {
+    self.mirror.as_ref().map(|mirror| mirror as &dyn Mirror)
   }
 }
 

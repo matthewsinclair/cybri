@@ -7,7 +7,7 @@
 use std::assert_matches;
 use std::os::unix::fs::{PermissionsExt, symlink};
 
-use crate::job::testdir::TestDir;
+use crate::job::testdir::{TestDir, commit, git_ok};
 
 use super::*;
 
@@ -27,29 +27,6 @@ fn at_rev(rev: &Rev) -> Workspace {
     repo: project(),
     rev: rev.clone(),
   }
-}
-
-/// Runs git in `dir` as the module runs it, and gives its stdout without
-/// its last newline. A commit needs a name and an email, and no config file
-/// gives them here.
-fn git_ok(dir: &Path, args: &[&str]) -> String {
-  let output = git(dir)
-    .unwrap()
-    .args(["-c", "user.name=cybri"])
-    .args(["-c", "user.email=cybri@example.com"])
-    .args(args)
-    .output()
-    .unwrap();
-  assert!(
-    output.status.success(),
-    "git {args:?} in {}: {}",
-    dir.display(),
-    String::from_utf8_lossy(&output.stderr)
-  );
-  String::from_utf8(output.stdout)
-    .unwrap()
-    .trim_end()
-    .to_owned()
 }
 
 /// Whether git in `dir` exits with 0.
@@ -105,15 +82,6 @@ fn snapshot(dir: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
     }
   }
   files
-}
-
-/// Adds the file `name` to the repository at `repo`, commits it, and gives
-/// the id of the commit.
-fn commit(repo: &Path, name: &str) -> Rev {
-  fs::write(repo.join(name), format!("{name}\n")).unwrap();
-  git_ok(repo, &["add", name]);
-  git_ok(repo, &["commit", "--quiet", "--message", name]);
-  rev(&git_ok(repo, &["rev-parse", "HEAD"]))
 }
 
 /// A host's repository with two commits, in a directory of its own.

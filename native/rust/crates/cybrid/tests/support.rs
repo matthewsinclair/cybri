@@ -36,7 +36,7 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
 use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::view::About;
-use cybrisvcs::host::{Config, Host, Policy, Project, Workspaces};
+use cybrisvcs::host::{Config, Grant, Host, Policy, Project, Workspaces};
 use cybrisvcs::job::files::{JobDir, Program};
 use cybrisvcs::job::machine::Rules;
 use cybrisvcs::model::calls::{Caller, Submit, Until, Wait};
@@ -145,17 +145,23 @@ pub(crate) fn seen_by(
 
 /// The host's policy: one project, whose verb surface is `/usr/bin/env`, so
 /// that a verb's word is the program that its task runs, one lane, and one
-/// agent. The launcher `/usr/bin/env -i` has the contract of cywkr.
+/// agent, whose grant names the project. The launcher `/usr/bin/env -i` has
+/// the contract of cywkr. It keeps no floor of free space.
 pub(crate) fn policy() -> Result<Policy, IdError> {
   let lane = LaneName::parse(LANE)?;
   let verbs = VERBS
     .into_iter()
     .map(VerbName::parse)
     .collect::<Result<_, _>>()?;
+  let repo = RepoName::parse(REPO)?;
+  let grant = Grant {
+    projects: BTreeSet::from([repo.clone()]),
+  };
   Ok(Policy {
-    identities: BTreeSet::from([IdentityName::parse(AGENT)?]),
+    identities: BTreeMap::from([(IdentityName::parse(AGENT)?, grant)]),
+    min_free_bytes: 0,
     projects: BTreeMap::from([(
-      RepoName::parse(REPO)?,
+      repo,
       Project {
         lane: lane.clone(),
         surface: Program {
@@ -543,6 +549,7 @@ impl Home {
   "host": "{HOST}",
   "state_dir": "{state}",
   "max_connections": 4,
+  "min_free_bytes": 0,
   "lanes": {{"{LANE}": {{"jobs_at_once": 1}}}},
   "launcher": {{"path": "/usr/bin/env", "args": ["-i"]}},
   "rules": {{"job_bound_s": 60, "tasks_at_once": 2, "grace_ms": 2000}},

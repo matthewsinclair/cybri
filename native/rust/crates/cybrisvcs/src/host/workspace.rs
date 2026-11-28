@@ -50,7 +50,7 @@ impl Repos {
   }
 
   /// The path of the repository of `repo`.
-  fn path(&self, repo: &RepoName) -> Result<&Path, WorkspaceError> {
+  pub(crate) fn path(&self, repo: &RepoName) -> Result<&Path, WorkspaceError> {
     self
       .repos
       .get(repo)
@@ -338,7 +338,7 @@ where
 }
 
 /// A git command that runs in the repository at `dir`.
-fn git(dir: &Path) -> Result<Command, WorkspaceError> {
+pub(crate) fn git(dir: &Path) -> Result<Command, WorkspaceError> {
   let mut command = git_command(env::vars_os(), dir)?;
   command.arg("-C").arg(dir);
   Ok(command)
@@ -361,7 +361,7 @@ fn run(command: &mut Command, what: &'static str) -> Result<Vec<u8>, WorkspaceEr
 }
 
 /// Runs a git command to its end, and gives its exit and what it wrote.
-fn exec(command: &mut Command, what: &'static str) -> Result<Output, WorkspaceError> {
+pub(crate) fn exec(command: &mut Command, what: &'static str) -> Result<Output, WorkspaceError> {
   command
     .output()
     .map_err(|source| WorkspaceError::Io { what, source })

@@ -1,6 +1,12 @@
 //! AT-7d44a91a.2: a client over the socket of a cybrid that the binary
 //! started in its daemon mode reaches each call of the protocol.
 //!
+//! AT-025d49b7.3: on one host, a client of cybrid serve sends a revision
+//! that the host lacks with tree.put, and a submit at that revision then
+//! runs in a workspace at that revision. The client closes its connection,
+//! the job goes on, and a client on a new connection finds the job and its
+//! end.
+//!
 //! Each test starts this crate's binary as `cybrid serve <policy file>`, on
 //! a state directory and a socket of its own, and calls it through
 //! fatline's client. Its project is a git repository that the test makes,
@@ -22,10 +28,11 @@ use cybrisvcs::model::calls::{
 };
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
-use cybrisvcs::model::ids::{JobId, RequestId, Rev, TaskPath};
+use cybrisvcs::model::ids::{JobId, RepoName, RequestId, Rev, Sha256, TaskPath};
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::state::{JobState, TaskState};
+use cybrisvcs::model::tree::{Held, Receipt, TreeHave, TreePut};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::budget::Budget;
@@ -33,7 +40,9 @@ use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::method::Method;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE};
 
-use crate::support::{Daemon, Fallible, Gate, HELD, HOST, Home, PATIENCE, POLL, client, wait_all};
+use crate::support::{
+  Daemon, Fallible, Gate, HELD, HOST, Home, PATIENCE, POLL, REPO, client, git, wait_all,
+};
 
 /// The lines that the TAP lens gives of the failure of `fail`.
 const FAILURE: [&str; 2] = ["not ok 1 - it fails", "# why it fails"];
@@ -246,4 +255,110 @@ fn a_second_cybrid_on_the_same_state_directory_is_refused() {
     "{said}"
   );
   assert!(home.state_dir.join(cybrid::STATE_LOCK).exists());
+}
+
+/// The line that `pass` prints at the client's new commit, in place of
+/// `ok 1 - it passes`.
+const MOVED: &str = "ok 1 - it passes at the new commit";
+
+/// A clone of the home's repository, with a new commit that changes the
+/// line that `pass` prints to [`MOVED`]. Gives the commit and a bundle of
+/// it, as git makes it, with the home's commit as its base.
+fn new_commit(home: &Home) -> Fallible<(Rev, Vec<u8>)> {
+  let dir = home.dir.path();
+  let repo = dir.join("repo").display().to_string();
+  git(dir, &["clone", "-q", &repo, "clone"])?;
+  let clone = dir.join("clone");
+  let surface = clone.join("bin").join("surface");
+  let text = fs::read_to_string(&surface)?.replace("ok 1 - it passes", MOVED);
+  fs::write(&surface, text)?;
+  git(&clone, &["commit", "-q", "-a", "-m", "a new line for pass"])?;
+  let rev = Rev::parse(&git(&clone, &["rev-parse", "HEAD"])?)?;
+  let bundle = dir.join("new.bundle").display().to_string();
+  let range = format!("{}..HEAD", home.rev);
+  git(&clone, &["bundle", "create", "-q", &bundle, &range])?;
+  Ok((rev, fs::read(&bundle)?))
+}
+
+#[test]
+fn a_revision_that_a_client_sends_with_tree_put_runs_and_its_job_goes_on_after_the_client_closes() {
+  let home = Home::new("dmn-mirror").unwrap();
+  let gate = Gate::new(home.dir.path()).unwrap();
+  let (rev, bytes) = new_commit(&home).unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let mut first = client(&home).unwrap();
+  for method in [Method::TreeHave, Method::TreePut] {
+    assert!(
+      first
+        .host()
+        .methods
+        .iter()
+        .any(|name| name == method.as_str()),
+      "hello does not name {}: {:?}",
+      method.as_str(),
+      first.host()
+    );
+  }
+
+  let repo = RepoName::parse(REPO).unwrap();
+  let have = TreeHave {
+    repo: repo.clone(),
+    revs: vec![rev.clone(), home.rev.clone()],
+  };
+  let held: Held = first.call(Method::TreeHave, &have).unwrap();
+  assert_eq!(held.held, slice::from_ref(&home.rev));
+  let bundle = Sha256::of(&bytes);
+  let size = u64::try_from(bytes.len()).unwrap();
+  let (front, back) = bytes.split_at(bytes.len() / 2);
+  for (offset, data) in [(0, front), (front.len(), back)] {
+    let put = TreePut {
+      repo: repo.clone(),
+      bundle,
+      size,
+      offset: u64::try_from(offset).unwrap(),
+      data: data.to_vec(),
+    };
+    let receipt: Receipt = first.call(Method::TreePut, &put).unwrap();
+    let received = u64::try_from(offset + data.len()).unwrap();
+    assert_eq!(
+      receipt,
+      Receipt {
+        received,
+        whole: received == size,
+      }
+    );
+  }
+  let held: Held = first.call(Method::TreeHave, &have).unwrap();
+  assert_eq!(held.held, [rev.clone(), home.rev.clone()]);
+
+  let steps: &[(&str, &[&str], Option<LensName>)] = &[
+    ("hold", &[gate.path()], None),
+    ("pass", &[], Some(LensName::Tap)),
+  ];
+  let mut work = home.work(steps).unwrap();
+  work.workspace.rev = rev.clone();
+  let job = submit(&mut first, "r1", work).unwrap();
+  holding(&mut first, &job).unwrap();
+  drop(first);
+
+  gate.open();
+  let mut second = client(&home).unwrap();
+  ended(&mut second, slice::from_ref(&job)).unwrap();
+  let end = result(&mut second, &job).unwrap();
+  assert_eq!(end.verdict, Some(Verdict::Pass), "{end:?}");
+  assert_eq!(end.inputs.rev, rev);
+  let logs = LogsOf {
+    job: job.clone(),
+    task: TaskPath::Step { step: 1 },
+    stream: Stream::Stdout,
+    lens: None,
+    budget: Budget::DEFAULT,
+  };
+  let view: LogView = second.call(Method::Logs, &logs).unwrap();
+  let lines: Vec<&str> = view.lines.items().iter().map(|l| l.as_str()).collect();
+  assert_eq!(
+    lines,
+    ["1..1", MOVED],
+    "the task ran at the client's commit"
+  );
 }

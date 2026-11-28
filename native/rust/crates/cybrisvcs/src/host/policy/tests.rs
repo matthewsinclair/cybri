@@ -6,13 +6,18 @@ use crate::model::ids::Rev;
 use crate::model::work::{Does, OnFail, Run, Step, Workspace};
 use crate::wire::ErrorKind;
 
-/// A whole policy file, with each field.
+/// The floor of free space in the test's file.
+const FLOOR: u64 = 1 << 30;
+
+/// A whole policy file, with each field. The identity `core` can use the
+/// project `devbin`, and the identity `idle` can use no project.
 fn file() -> Value {
   json!({
     "host": "rhadamanth",
     "state_dir": "/var/cybri/state",
     "max_connections": 16,
-    "identities": ["core"],
+    "identities": {"core": {"projects": ["devbin"]}, "idle": {"projects": []}},
+    "min_free_bytes": FLOOR,
     "lanes": {"bats": {"jobs_at_once": 1}, "cargo": {"jobs_at_once": 2}},
     "launcher": {"path": "/opt/cybri/bin/cywkr", "args": []},
     "rules": {"job_bound_s": 3600, "tasks_at_once": 4, "grace_ms": 10000},
@@ -59,10 +64,20 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
   assert_eq!(read.max_connections, 16);
 
   let policy = &read.policy;
+  let devbin = RepoName::parse("devbin").unwrap();
   assert_eq!(
     policy.identities,
-    BTreeSet::from([IdentityName::parse("core").unwrap()])
+    BTreeMap::from([
+      (
+        IdentityName::parse("core").unwrap(),
+        Grant {
+          projects: BTreeSet::from([devbin.clone()]),
+        },
+      ),
+      (IdentityName::parse("idle").unwrap(), Grant::default()),
+    ])
   );
+  assert_eq!(policy.min_free_bytes, FLOOR);
   assert_eq!(
     policy.lanes,
     BTreeMap::from([
@@ -79,7 +94,6 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
       grace: Millis(10_000),
     }
   );
-  let devbin = RepoName::parse("devbin").unwrap();
   let project = &policy.projects[&devbin];
   assert_eq!(project.lane, LaneName::parse("bats").unwrap());
   assert_eq!(project.surface.path, PathBuf::from("bin/devbin"));
@@ -107,6 +121,12 @@ fn a_file_with_no_identities_takes_only_the_host_s_own_user() {
 }
 
 #[test]
+fn a_floor_of_0_keeps_no_floor() {
+  let read = parse(&with(&["min_free_bytes"], json!(0))).unwrap();
+  assert_eq!(read.policy.min_free_bytes, 0);
+}
+
+#[test]
 fn a_key_that_comes_twice_in_a_map_is_refused() {
   let text = file().to_string();
   for (once, twice) in [
@@ -118,6 +138,10 @@ fn a_key_that_comes_twice_in_a_map_is_refused() {
     (
       r#""PATH":"/usr/bin:/bin""#,
       r#""PATH":"/usr/bin:/bin","PATH":"/bin""#,
+    ),
+    (
+      r#""core":{"projects":["devbin"]}"#,
+      r#""core":{"projects":["devbin"]},"core":{"projects":[]}"#,
     ),
   ] {
     assert!(text.contains(once), "{once} is not in {text}");
@@ -142,8 +166,11 @@ fn a_key_that_comes_twice_in_a_map_is_refused() {
 
 #[test]
 fn an_item_that_comes_twice_in_a_list_is_refused() {
-  for path in [&["identities"][..], &["projects", "devbin", "verbs"]] {
-    let text = with(path, json!(["core", "core"]));
+  for path in [
+    &["identities", "core", "projects"][..],
+    &["projects", "devbin", "verbs"],
+  ] {
+    let text = with(path, json!(["devbin", "devbin"]));
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
   }
 }
@@ -155,6 +182,7 @@ fn a_field_that_the_file_does_not_know_or_does_not_have_is_refused() {
     &["rules", "job_bound_ms"],
     &["lanes", "bats", "capacity"],
     &["projects", "devbin", "command"],
+    &["identities", "core", "lanes"],
   ] {
     let text = with(path, json!(1));
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
@@ -162,8 +190,10 @@ fn a_field_that_the_file_does_not_know_or_does_not_have_is_refused() {
   for path in [
     &["host"][..],
     &["state_dir"],
+    &["min_free_bytes"],
     &["rules", "grace_ms"],
     &["projects", "devbin", "verbs"],
+    &["identities", "core", "projects"],
   ] {
     let text = without(path);
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
@@ -288,11 +318,19 @@ fn a_policy_that_breaks_a_rule_of_the_host_is_refused() {
     parse(&lane),
     Err(FileError::Policy(PolicyError::NoLane { .. }))
   ));
-  let local = with(&["identities"], json!([LOCAL]));
+  let local = with(&["identities"], json!({ LOCAL: {"projects": []} }));
   assert!(matches!(
     parse(&local),
     Err(FileError::Policy(PolicyError::LocalIdentity))
   ));
+  let elsewhere = with(&["identities", "core", "projects"], json!(["nothere"]));
+  assert!(
+    matches!(
+      parse(&elsewhere),
+      Err(FileError::Policy(PolicyError::NoProject { .. }))
+    ),
+    "a grant names only a project of the policy"
+  );
 }
 
 /// A work of the project `repo`, with one step for each verb, and the lane
@@ -328,15 +366,22 @@ fn the_policy_places_a_work_in_its_project_and_its_lane_or_says_why_not() {
   let bats = LaneName::parse("bats").unwrap();
   let cargo = LaneName::parse("cargo").unwrap();
 
-  let (project, lane) = policy.place(&work("devbin", &["test"], None)).unwrap();
+  let (project, lane) = policy
+    .place(&Caller::Local, &work("devbin", &["test"], None))
+    .unwrap();
   assert_eq!(project, &policy.projects[&devbin]);
   assert_eq!(lane, bats);
   let (_, named) = policy
-    .place(&work("devbin", &["test"], Some("cargo")))
+    .place(&Caller::Local, &work("devbin", &["test"], Some("cargo")))
     .unwrap();
   assert_eq!(named, cargo);
 
-  let kind = |work: Work| policy.place(&work).err().map(|refusal| refusal.kind());
+  let kind = |work: Work| {
+    policy
+      .place(&Caller::Local, &work)
+      .err()
+      .map(|refusal| refusal.kind())
+  };
   assert_eq!(
     kind(work("devbin", &[], None)),
     Some(ErrorKind::WorkRefused)
@@ -362,6 +407,53 @@ fn the_policy_places_a_work_in_its_project_and_its_lane_or_says_why_not() {
     kind(work("devbin", &["clean"], Some("nolane"))),
     Some(ErrorKind::VerbUnknown),
     "the verb comes before the lane"
+  );
+}
+
+#[test]
+fn an_agent_reaches_only_the_projects_of_its_grant_and_the_host_s_own_user_each_one() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let devbin = RepoName::parse("devbin").unwrap();
+  let nothere = RepoName::parse("nothere").unwrap();
+  let agent = |name: &str| Caller::Agent(IdentityName::parse(name).unwrap());
+  let kind = |caller: &Caller, repo: &RepoName| {
+    policy
+      .reach(caller, repo)
+      .err()
+      .map(|refusal| refusal.kind())
+  };
+
+  assert_eq!(
+    policy.reach(&agent("core"), &devbin).unwrap(),
+    &policy.projects[&devbin]
+  );
+  assert_eq!(
+    kind(&agent("idle"), &devbin),
+    Some(ErrorKind::NotAllowed),
+    "a project outside the grant"
+  );
+  assert_eq!(
+    kind(&agent("core"), &nothere),
+    Some(ErrorKind::NotAllowed),
+    "an agent learns nothing of a project outside its grant"
+  );
+  assert_eq!(
+    kind(&agent("stranger"), &devbin),
+    Some(ErrorKind::IdentityUnknown)
+  );
+  assert_eq!(
+    policy.reach(&Caller::Local, &devbin).unwrap(),
+    &policy.projects[&devbin]
+  );
+  assert_eq!(kind(&Caller::Local, &nothere), Some(ErrorKind::RepoUnknown));
+  assert_eq!(
+    policy
+      .place(&agent("idle"), &work("devbin", &["test"], None))
+      .err()
+      .map(|refusal| refusal.kind()),
+    Some(ErrorKind::NotAllowed),
+    "a submit outside the grant"
   );
 }
 

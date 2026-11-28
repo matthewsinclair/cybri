@@ -28,6 +28,7 @@ use std::process::ExitCode;
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::{self, ServeError};
 use cybrisvcs::host::launch::Session;
+use cybrisvcs::host::mirror::HostMirror;
 use cybrisvcs::host::policy::{self, FileError};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::{Config, Host, HostError, VERSION};
@@ -208,13 +209,23 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
     path: PathBuf::from(NAME),
     source,
   })?;
+  let state = StateDir::new(&file.state_dir);
+  let transfers = state.transfers();
+  let mirror =
+    HostMirror::open(file.policy.clone(), file.repos.clone(), &transfers).map_err(|source| {
+      DaemonError::Io {
+        what: "make the directory of the transfers",
+        path: transfers,
+        source,
+      }
+    })?;
   let host = Host::open(Config {
-    state: StateDir::new(&file.state_dir),
+    state,
     policy: file.policy,
     launcher: Box::new(Session::new(cybrid)),
     workspaces: Box::new(file.repos),
   })?;
-  let facade = Facade::new(host, file.about);
+  let facade = Facade::new(host, file.about).with_mirror(mirror);
   let config = serve::Config {
     host: Peer {
       name: NAME.to_owned(),

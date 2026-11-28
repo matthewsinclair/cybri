@@ -97,6 +97,12 @@ impl StateDir {
     self.root.join("jobs")
   }
 
+  /// The directory that holds the bytes of each transfer of a bundle that
+  /// the host's mirror takes (`host::mirror`).
+  pub fn transfers(&self) -> PathBuf {
+    self.root.join("transfers")
+  }
+
   /// The directory of the job `id`.
   pub fn job(&self, id: &JobId) -> JobDir {
     JobDir::new(self.jobs().join(id.as_str()))

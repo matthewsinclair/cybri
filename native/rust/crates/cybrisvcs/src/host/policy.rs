@@ -26,6 +26,7 @@ use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
 use crate::job::files::{Program, SpecError, check_programs};
 use crate::job::machine::Rules;
+use crate::model::calls::Caller;
 use crate::model::event::Millis;
 use crate::model::grant::{Widening, Widenings};
 use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, VerbName};
@@ -36,9 +37,10 @@ use crate::wire::unique;
 /// What the host's policy says.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Policy {
-  /// The agents' identities that the host takes. The host's own user is not
-  /// one of them: it needs no entry.
-  pub identities: BTreeSet<IdentityName>,
+  /// The agents' identities that the host takes, each with its grant. The
+  /// host's own user is not one of them: it needs no entry, and it can use
+  /// each project of the policy.
+  pub identities: BTreeMap<IdentityName, Grant>,
   /// Each project that the host serves.
   pub projects: BTreeMap<RepoName, Project>,
   /// Each lane, and how many jobs it runs at one time.
@@ -47,6 +49,19 @@ pub struct Policy {
   pub launcher: Program,
   /// What the host gives each job.
   pub rules: Rules,
+  /// The free space, in bytes, that the host keeps on the disk of its state
+  /// directory. A first chunk of a bundle whose size would take the free
+  /// space below it gets `disk_low`. 0 keeps no floor.
+  pub min_free_bytes: u64,
+}
+
+/// What the host's policy gives one agent identity: the projects that it
+/// can use. It is the host's own grant, not a grant that an agent hands
+/// down (`model::grant`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Grant {
+  /// The projects that the identity can submit work for and send trees to.
+  pub projects: BTreeSet<RepoName>,
 }
 
 /// What the host's policy says of one project.
@@ -85,6 +100,14 @@ pub enum PolicyError {
     /// The lane.
     lane: LaneName,
   },
+  /// An identity's grant names a project that the policy does not have.
+  #[error("identity {identity}'s grant names project {repo}, which the policy does not have")]
+  NoProject {
+    /// The identity.
+    identity: IdentityName,
+    /// The project.
+    repo: RepoName,
+  },
 }
 
 impl Policy {
@@ -92,10 +115,22 @@ impl Policy {
   pub fn check(&self) -> Result<(), PolicyError> {
     if self
       .identities
-      .iter()
+      .keys()
       .any(|identity| identity.as_str() == LOCAL)
     {
       return Err(PolicyError::LocalIdentity);
+    }
+    for (identity, grant) in &self.identities {
+      if let Some(repo) = grant
+        .projects
+        .iter()
+        .find(|repo| !self.projects.contains_key(*repo))
+      {
+        return Err(PolicyError::NoProject {
+          identity: identity.clone(),
+          repo: repo.clone(),
+        });
+      }
     }
     for (repo, project) in &self.projects {
       if !self.lanes.contains_key(&project.lane) {
@@ -108,6 +143,33 @@ impl Policy {
     Ok(())
   }
 
+  /// The project that the caller can use. The host's own user can use each
+  /// project of the policy, and an agent only a project that its grant
+  /// names. For an agent, an identity that the policy does not have gets
+  /// `identity_unknown`, and a project that its grant does not name gets
+  /// `not_allowed`, whether the policy has the project or not, so an agent
+  /// learns nothing of a project outside its grant. For the host's own
+  /// user, a project that the policy does not have gets `repo_unknown`.
+  pub fn reach(&self, caller: &Caller, repo: &RepoName) -> Result<&Project, Refusal> {
+    if let Caller::Agent(identity) = caller {
+      let grant = self
+        .identities
+        .get(identity)
+        .ok_or_else(|| Refusal::IdentityUnknown {
+          identity: identity.clone(),
+        })?;
+      if !grant.projects.contains(repo) {
+        return Err(Refusal::NotAllowed {
+          widenings: Widenings(vec![Widening::Repo]),
+        });
+      }
+    }
+    self
+      .projects
+      .get(repo)
+      .ok_or_else(|| Refusal::RepoUnknown { repo: repo.clone() })
+  }
+
   /// The lane of a job: the one that its work names, or its project's.
   /// `None` if the work names none and the policy has no such project.
   pub fn lane_of(&self, work: &Work) -> Option<LaneName> {
@@ -117,18 +179,16 @@ impl Policy {
     }
   }
 
-  /// Where the policy puts a work: its project and its lane. In this order,
-  /// a work whose plan breaks a rule of its form gets `work_refused`, a
-  /// project that the policy does not name gets `repo_unknown`, a task whose
-  /// verb its project does not list gets `verb_unknown`, and a lane that the
-  /// policy does not have gets `not_allowed`.
-  pub fn place(&self, work: &Work) -> Result<(&Project, LaneName), Refusal> {
+  /// Where the policy puts the caller's work: its project and its lane. In
+  /// this order, a work whose plan breaks a rule of its form gets
+  /// `work_refused`, a project that the caller cannot use gets what
+  /// [`Policy::reach`] gives, a task whose verb its project does not list
+  /// gets `verb_unknown`, and a lane that the policy does not have gets
+  /// `not_allowed`.
+  pub fn place(&self, caller: &Caller, work: &Work) -> Result<(&Project, LaneName), Refusal> {
     let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
     let repo = &work.workspace.repo;
-    let project = self
-      .projects
-      .get(repo)
-      .ok_or_else(|| Refusal::RepoUnknown { repo: repo.clone() })?;
+    let project = self.reach(caller, repo)?;
     if let Some(task) = plan.iter().find(|task| !project.verbs.contains(task.verb)) {
       return Err(Refusal::VerbUnknown {
         repo: repo.clone(),
@@ -237,8 +297,9 @@ struct FileShape {
   host: HostName,
   state_dir: PathBuf,
   max_connections: usize,
-  #[serde(default, deserialize_with = "unique::set")]
-  identities: BTreeSet<IdentityName>,
+  #[serde(default, deserialize_with = "unique::map")]
+  identities: BTreeMap<IdentityName, GrantShape>,
+  min_free_bytes: u64,
   #[serde(deserialize_with = "unique::map")]
   lanes: BTreeMap<LaneName, LaneShape>,
   launcher: Program,
@@ -247,6 +308,13 @@ struct FileShape {
   tools: BTreeMap<String, String>,
   #[serde(deserialize_with = "unique::map")]
   projects: BTreeMap<RepoName, ProjectShape>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GrantShape {
+  #[serde(deserialize_with = "unique::set")]
+  projects: BTreeSet<RepoName>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -289,8 +357,13 @@ pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
 /// - `host`: the host's name, which its facts and each result give.
 /// - `state_dir`: the absolute path of cybrid's state directory.
 /// - `max_connections`: the most connections that serve holds open.
-/// - `identities`: the agents' identities that the host takes, none if the
-///   field is not there. The host's own user needs no entry.
+/// - `identities`: each agent identity that the host takes, by its name,
+///   with its grant, as `{"projects": [...]}`: the projects that the
+///   identity can use, each one a project of `projects`. None if the field
+///   is not there. The host's own user needs no entry, and it can use each
+///   project.
+/// - `min_free_bytes`: the free space, in bytes, that the host keeps on the
+///   disk of its state directory. 0 keeps no floor.
 /// - `lanes`: each lane, as `{"jobs_at_once": n}`.
 /// - `launcher`: the program that starts each task (cywkr), as `{"path":
 ///   <absolute>, "args": [...]}`.
@@ -348,8 +421,19 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
       },
     );
   }
+  let identities = file
+    .identities
+    .into_iter()
+    .map(|(identity, grant)| {
+      let grant = Grant {
+        projects: grant.projects,
+      };
+      (identity, grant)
+    })
+    .collect();
   let policy = Policy {
-    identities: file.identities,
+    identities,
+    min_free_bytes: file.min_free_bytes,
     projects,
     lanes,
     launcher: file.launcher,

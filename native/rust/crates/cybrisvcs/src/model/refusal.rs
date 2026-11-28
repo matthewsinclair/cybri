@@ -81,8 +81,9 @@ pub enum Refusal {
     /// The task.
     task: TaskPath,
   },
-  /// The host has less free space than its policy needs, so it takes no
-  /// job.
+  /// The host has less free space than its policy needs: a first chunk of
+  /// a bundle whose size would take the free space below the policy's floor
+  /// gets it.
   #[error("the host has {free_bytes} bytes free, and its policy needs {need_bytes}")]
   DiskLow {
     /// The free space, in bytes.

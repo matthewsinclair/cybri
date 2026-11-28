@@ -33,6 +33,7 @@
 
 pub mod admission;
 pub mod launch;
+pub mod mirror;
 pub mod policy;
 pub mod registry;
 pub mod restart;
@@ -40,7 +41,7 @@ pub mod system;
 pub mod view;
 pub mod workspace;
 
-pub use policy::{Policy, PolicyError, Project};
+pub use policy::{Grant, Policy, PolicyError, Project};
 
 use std::error::Error;
 use std::io;
@@ -242,7 +243,7 @@ impl Host {
   /// the host's policy names.
   pub fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
     match caller {
-      Caller::Agent(identity) if !self.shared.policy.identities.contains(identity) => {
+      Caller::Agent(identity) if !self.shared.policy.identities.contains_key(identity) => {
         Err(Refusal::IdentityUnknown {
           identity: identity.clone(),
         })
@@ -256,7 +257,7 @@ impl Host {
     let shared = &self.shared;
     self.admit(caller)?;
     let Submit { request, work } = submit;
-    let (project, lane) = shared.policy.place(&work)?;
+    let (project, lane) = shared.policy.place(caller, &work)?;
     shared.workspaces.check(&work.workspace)?;
     let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
     let who = name_of(caller).map_err(Refusal::internal)?;
