@@ -1,0 +1,57 @@
+# The MCP tools of `cybri mcp`: a proposal for hv's review
+
+Date: 28 November 2026.
+
+ic wrote this proposal for unit a5eb of the build spike (ST1d6c2e2), and no code is written yet. hv reviews how a Claude instructs a cybrid (question 1 of [the note on the agent's contract](agent-contract-logs-and-views.md)), and a5eb's code waits for hv's word. cc says what each tool means, and ic says its shape.
+
+## The rules of the list
+
+- `cybri mcp` is a stdio MCP server in the cybri binary (hv's decision 22). One server serves every host that the client's list names, so a second host adds no tool to a Claude's context.
+- Each tool is one method of the facade. The method's params are its arguments, and the method's result is its answer, in the protocol's shape. So the command line, the MCP server, and the wire take the same thing, and one test can drive all three.
+- A method that an agent can call is a tool. The human's approvals are never tools (design section 20). `hello` is the server's own work, and so are the tree methods: see "The tree" below.
+- Each answer is the method's result as one JSON object, in the tool result's text and in its structured content. A refusal is a tool error, with the error object: its kind, its message, its next step, and its detail. So the Claude reads what to do next.
+- Text from a run keeps its mark as untrusted (`{"untrusted": "..."}`), as on the wire, so a Claude can tell the run's words from the host's.
+- A tool that takes a budget has the protocol's default, 2048 bytes, which is also the smallest budget. A Claude asks for more only when it needs more.
+- Each tool's description is one or two sentences, because each Claude session carries every description in its context, and step 3 of the spike counts those tokens too.
+
+## The tools
+
+| Tool           | Arguments                                                                                     | Answer                                                                                       | Budget                |
+| -------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------- |
+| `cybri_facts`  | `host`                                                                                        | The host: its name, the system, cores, memory, load, disks, lanes, and tool versions         | none: facts are small |
+| `cybri_submit` | `host`, `request` (an id that the Claude chooses, so that a retry gives the same job), `work` | `{job}`                                                                                      | none                  |
+| `cybri_wait`   | `host`, `jobs`, `until` (`any` or `all`), `bound_s`                                           | Each job and its state, and whether the bound passed first                                   | none                  |
+| `cybri_status` | `host`, `job`, `budget`                                                                       | Each task of the job and where it stands, cut to the budget, with "shown X of Y"             | default 2048 bytes    |
+| `cybri_result` | `host`, `job`, `budget`                                                                       | The verdict and what it rests on: counts, the first failures that fit, and what was left out | default 2048 bytes    |
+| `cybri_logs`   | `host`, `job`, `task`, `stream` (`stdout` or `stderr`), `lens`, `budget`                      | Lines of one stream through a lens, cut to the budget, with "shown X of Y"                   | default 2048 bytes    |
+| `cybri_cancel` | `host`, `job`                                                                                 | The job's state after the cancel is on disk                                                  | none                  |
+
+## The host
+
+AC-a5eb5e67.1 covers steps 1 and 2, so one Claude reaches two hosts, and hv's target is a pool of N workers. A server for each host would put the seven tools in the Claude's context once for each host. So the proposal is one server, and a `host` argument on each tool.
+
+- The client keeps its own list of hosts, in a file that the human writes: each host's name, and its endpoint. An endpoint is the local socket, or an ssh destination with the agent's key and the known hosts file, as fatline's client takes them.
+- `cybri mcp` reads the list when it starts, and each tool's schema gives `host` as one of the list's names. So a Claude sees the names in the schema, and no call is needed to learn them.
+- A Claude can only name a host of the list. It cannot give an endpoint, a path, or a key, so the list is the whole of what it can reach.
+- With one host in the list, `host` is that host by default.
+- Cost: XS for ic, the list's shape and the argument. cc says what the list means, eg if each host has a grant of its own.
+
+## The tree
+
+A Claude cannot send a bundle's chunks: that is binary data, and many calls. The protocol's next step for `rev_missing` is to send the revision with `tree.put` and then to submit again. So the proposal is that `cybri_submit` does that step itself.
+
+- When the host refuses a submit with `rev_missing`, the server asks the host with `tree.have` which revisions it holds, makes a git bundle of the missing commits from the client's own clone of the project, sends it with `tree.put` in chunks, and submits again, once.
+- The client's list names the local clone of each project, so the Claude names no path.
+- The Claude sees only the submit's answer, or a refusal: the host's, or the transfer's, with its next step.
+- Cost: S for ic: the bundle, the chunks, and one retry, over fatline's client, which part 2 of 4078 has. cc says what it means, eg that a submit may send a tree that the Claude did not ask for by name, because the work names its revision.
+- The other choice is one tool, `cybri_push`, which the Claude calls after a `rev_missing`. It costs one more tool in each context and two more calls for each push, so ic does not propose it.
+
+## Points for hv
+
+1. `cybri_wait`'s bound and the MCP client's own time limit. A tool call that waits longer than the Claude's client allows fails on the client's side. So the server caps `bound_s` below that limit, and a Claude waits again for a longer job. ic proposes a cap of 50 s in the spike, and the measure says if it is right.
+2. The `work` argument of `cybri_submit` is the protocol's whole work: a workspace (a project at a commit), a lane, a bound, and the steps. For step 3, a Claude writes it from a project's verbs. A smaller tool, eg `cybri_run` with one verb and its arguments, is a later choice, if the measure shows that a whole work costs too many tokens.
+3. Where the server is registered for the Claude of the measure is a question that vc holds for hv.
+
+## What a5eb's criteria then claim
+
+AC-a5eb5e67.1 stays as it is: one Claude runs steps 1 and 2 through the tools, with no script. A test of the server drives each tool through the fake of the facade, as the command line's tests do, and checks the arguments, the answer, and a refusal as a tool error.
