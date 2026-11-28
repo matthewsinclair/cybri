@@ -1,0 +1,16 @@
+{
+  "id": "01M8H5KJAG2RFHASYX4PJJ9547",
+  "ts": "2026-11-28T13:30:39.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1's install at 4dcf531, and window 2's install at 8d6ed41, whose Rust tree is 068ff42's. 530a's first bank landed as a40883a; AC-530a368d.2 is satisfied, and AC-530a368d.1 stays open until the new bank lands. hv's decision 42: no brew for the gates. The new bank is 5b5fca0 on main's bc2341e, one commit in spike/kovacs/ (branch dc/530a-w3, worktree dc-530a-w3). It holds the gates' links dir, with gates.zsh and cc's list of 26 tools: a tool gets a link only if its first file in window 2's PATH order is outside the system's dirs and can run with the new PATH, and brew never does. It also holds window 2's update form, devbin's PATH of gates-bin and the system's dirs, the remove's fixes, the probe's checks of kovacs-sysadm's three points, and each fix of the third critic-shell review. Its light proof passed at 13:26Z: the critic and doctor clean, try.zsh 51 of 51 cases and 86 of 86 planted defects, and window3-try.zsh's two runs of act 1's driver. Window 3, act 1: install.zsh --policy alone from the bank, by window3.zsh, with no binary change. Its notice and files are in ~/work/cybri-dc/w3-cc/ on kovacs since 13:29Z, and vc relays them to kovacs-sysadm. hv's go for window 3's three acts came at 13:18:02Z (hv's decision 46). Act 1 waits for kovacs-sysadm's ACK, vc's word that act 1's list is on hv's screen, and the Desk's grant. The review, the decisions, the notice, and the drivers are in dc's scratch, 20261128/530a/."
+  }
+}
