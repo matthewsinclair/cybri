@@ -2,7 +2,7 @@
 
 Date: 28 November 2026.
 
-hv gave six ideas on that day, and parked them until hv's review. vc wrote this skim from the spike's design note, the threat model, the swarm thread's design, and the code on main at bc2c06f. cc, ic, and dc sent corrections of fact on 28 November 2026, and they are in this text. No work starts from this note. The spike is the build spike (ST1d6c2e2), and the swarm is the thread Agentic Build Swarm (ST9bc6d82). A section number is a section of the spike's design note, and T1 to T11 are the threats of the threat model.
+hv gave six ideas on that day, and parked them until hv's review. vc wrote this skim from the spike's design note, the threat model, the swarm thread's design, and the code on main at bc2c06f. cc, ic, and dc sent corrections of fact on 28 November 2026, and they are in this text. hv ruled on the four questions on the same day, and chose option A in each (hv's decision 30). No work starts from this note: vc proposes where each ruling lands, and hv gives each package its go. The spike is the build spike (ST1d6c2e2), and the swarm is the thread Agentic Build Swarm (ST9bc6d82). A section number is a section of the spike's design note, and T1 to T11 are the threats of the threat model.
 
 ## Answer first
 
@@ -168,6 +168,8 @@ Three points are open. Where does the follower's state live when the Claude sess
 ## Decisions for hv
 
 Each question says first what it is for. The option that vc recommends is first.
+
+**Ruled.** On 28 November 2026, hv chose option A in each of the four questions. hv's words: "All A is fine." The record is hv's decision 30.
 
 **Question 1, idea 1: the review of how a Claude instructs a cybrid.** It is for hv's confidence in that contract before the tools that a Claude sees are fixed. To decide: when hv reviews it, and if the MCP server (a5eb) waits for the review.
 
