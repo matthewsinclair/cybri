@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T10:20:35Z:v0.11: vc - the path with the graceful stop on main"
+verblock: "2026-11-28T10:24:09Z:v0.12: vc - hv named the kovacs-sysadm session"
 ---
 
 # Work In Progress
@@ -40,7 +40,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Notes
 
-- One question is open with hv: which session is kovacs-sysadm now. The session of that name is offline, and dc's notice for the first window waits for it. hv's second go for kovacs comes with the second window.
+- No question is open with hv. hv named the session that is kovacs-sysadm now (hv's decision 37), and vc relays dc's notice for the first window to it. hv's go for each window on kovacs is given in kovacs-sysadm's session.
 - Step 2's job reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to those counts.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
 - Later gates are hv's: the spike's go, the owner of a host's lanes, and anything on gyges.
