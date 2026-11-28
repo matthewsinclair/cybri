@@ -9,8 +9,7 @@
     "status": "active",
     "focus": "Resume (cc, after the fold of 2026-11-28): 1c95 (lens_unknown) is banked as 1a311e9 on main's 5a23ec4, with its reds and its proof green, and its END is with vc. It waits for ic's signature (AC-1c95694d.2) and vc's landing, then cc removes the worktree cc-1c95 and adds its decisions to section 20 (todo 7). 025d part 2 (hold 4) waits for kovacs-sysadm, dc's install (530a), and ic's bridge. Next unit, with vc: a graceful stop of cybrid serve on SIGTERM (todo 12). cc holds no slot.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/025d49b7",
-      "ST1d6c2e27f0f2fe89/3f403ab0"
+      "ST1d6c2e27f0f2fe89/025d49b7"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -97,10 +96,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, and ab5b are in, and the rule on cymgr's argv[0] names both launchers. Next: 4b71 and 4cfb (ic's units for the client's send and cybri over ssh) as they land, and 025d part 2 with step 2's proof.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, and 3f40 are in. Next: 4b71 and 4cfb (ic's units for the client's send and cybri over ssh) as they land, 4078 part 3 (the bridge) as ic or vc asks, and 025d part 2 with step 2's proof.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T08:23:14.968Z"
+      "edited_at": "2026-11-28T08:55:01.612Z"
     },
     {
       "node": "cc",
@@ -287,7 +286,8 @@
       "kind": "doing",
       "seq": 8,
       "text": "3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0, size S): banked as 007329c on main's c57341c (patch-id bacaffa4b261), on branch cc/3f40 in worktree cc-3f40, whose tree is clean. dev-1 was green (462 passed, check all 0). The chain on the bank (Desk slot 01M8GN7DF1G4SZ61KWA1VGP0P3, 08:46Z to 08:47Z): reds A to E failed 3, 2, 5, 4, and 3 tests, each the tests that red-map.md names, at its own defect, and the proof was green (462 passed, check all 0, clean after). The Desk read the logs set by set and found them as reported. The END went to vc at 08:49Z. It waits for ic's signature (AC-3f403ab0.2) and vc's landing. After the landing: remove cc-3f40 by the fold's checks, delete cc/3f40 after git cherry, and add 3f40's decisions to section 20 (todo 7).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:55:01.709Z",
       "recorded_at": "2026-11-28T08:27:24.975Z",
       "edited_at": "2026-11-28T08:49:46.643Z"
     }
