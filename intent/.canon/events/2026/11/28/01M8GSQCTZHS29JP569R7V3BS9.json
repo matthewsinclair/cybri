@@ -1,0 +1,15 @@
+{
+  "id": "01M8GSQCTZHS29JP569R7V3BS9",
+  "ts": "2026-11-28T10:03:01.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The null hypothesis of the measure of step 3, a question of hv of 2026-11-28 in the window of vc, at 10:00Z: \"Ok, so what are we comparing against here? We need a null-hypothesis as a baseline. What is that? Just a Claude running things in a subshell and grepping?\" vc answered at 10:03Z: yes, the cost today (decision 1 of vc), which is one count of one red job and one green job from the sessions of devbin on 2026-11-27, as upper bounds, with the booking and the drivers of the estate in it. vc put three options to hv for the measure. A, which vc recommends: two arms that run fresh at step 3, with the same Claude, the same task statement, and the same counting rule; arm one is the null, a shell and the verbs of the project with no cybrid; arm two is the MCP tools of cybri; a green job and a red job in each arm, three runs each; the count of 2026-11-27 stays as a second reference. B: the count of 2026-11-27 alone. C: arm one once for each job. Nothing waits for the answer before step 3. vc records the choice of hv as a decision of hv, and then writes it into the criteria of a5eb. vc archives this item when hv has ruled."
+  }
+}

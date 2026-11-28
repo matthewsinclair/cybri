@@ -1,0 +1,15 @@
+{
+  "id": "01M8GSYDEEFE2SCP1S96C9G1W2",
+  "ts": "2026-11-28T10:06:51.854Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The null hypothesis of the measure of step 3 of the build spike. hv asked in the window of vc: \"Ok, so what are we comparing against here? We need a null-hypothesis as a baseline. What is that? Just a Claude running things in a subshell and grepping?\" vc answered that it is the cost today, which decision 1 of vc counted once on 2026-11-27, said where that count is weak as a null, and put three options. hv chose option A: \"Ok, go with (A).\" Option A, as hv read it: the null runs fresh, as a second arm of the measure. Both arms have the same Claude, the same task statement, and the same counting rule. Arm one has a shell and the verbs of the project, with no cybrid. Arm two has only the MCP tools of cybri. Each arm runs a green job and a red job three times. The count of 2026-11-27 stays as a second reference. The cost that vc gave: about S more in the unit of the measure, and about 1.5 hours of machine time. hv did not choose B, the count of 2026-11-27 as the only null, or C, arm one once for each job. The pass line stays open (decision 11). Source: hv on 2026-11-28, in the window of vc. By the record of the session, hv typed the question at 10:01Z and the answer at 10:05Z. Wording: vc's, from its option A. The words in quotes are hv's."
+  }
+}

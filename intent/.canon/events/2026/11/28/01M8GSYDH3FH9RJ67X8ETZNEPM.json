@@ -1,0 +1,15 @@
+{
+  "id": "01M8GSYDH3FH9RJ67X8ETZNEPM",
+  "ts": "2026-11-28T10:06:51.939Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The review of how a Claude instructs a cybrid (decision 30, question one): hv finds the contract good. vc made a transcript of one real job on 2026-11-28 and sent it to hv as a private file in two parts, with a summary in the window of vc. Part one, made by 09:56Z, is run 1 of step 1 through one cybrid on rhadamanth, at the code of main with the trace flag: 21 calls of cybri, with each line on the wire and each answer. Part two, in the whole file made by 10:02Z, is 14 more calls: a result after a restart of cybrid, a list that the budget cuts, three refusals, a submit sent twice, the same request id with another work, and a cancel. vc gave six points as facts: the instruction is one call; one result call is enough for that job; a wait that ends at its bound says only that the job runs; the status names a task by its number; the status of 22 tasks is near the default budget; and the logs through the TAP lens repeat the lines of the result. vc named one gap: the refusal of the host for a lens that it cannot read is not in the file. vc wrote: \"Your review of the contract is still the thing that ic's MCP server waits for.\" hv quoted that line and answered: \"Yep, LGTM.\" vc's reading: the contract stands as the transcript shows it, with no change first, and ic starts the MCP server (a5eb) after its bank of cybri over ssh. Source: hv on 2026-11-28, in the window of vc, typed at 10:05Z by the record of the session. Wording: vc's. The answer in quotes is hv's."
+  }
+}

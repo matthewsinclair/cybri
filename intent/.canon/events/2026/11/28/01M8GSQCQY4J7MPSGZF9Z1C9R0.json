@@ -1,0 +1,16 @@
+{
+  "id": "01M8GSQCQY4J7MPSGZF9Z1C9R0",
+  "ts": "2026-11-28T10:03:01.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 27,
+    "text": "The six ideas of hv of 2026-11-28. hv ruled on the four questions of the note: option A in each (decision 30 of hv). hv read the tool list by ic and finds it good (decision 31 of hv). hv reviewed the transcript of one real job and finds the contract good (decision 36 of hv), so the code of a5eb has its go, and ic starts it after 4cfb. The note is docs/research/agent-contract-logs-and-views.md. The transcript is a private file in the scratch of vc, under 20261128/transcript, with local paths, so it is not in the tree. What is left for vc. One: a proposal to hv of where the lens records with the declared filters, and the follow mode of the client, land: the thread of the spike, the thread of the swarm, or a new one. Both come after the measure of step 3, and no package is made before the go of hv. Two: signed submits come up again with the proof records, after a go."
+  }
+}

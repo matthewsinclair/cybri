@@ -1,0 +1,15 @@
+{
+  "id": "01M8GSZD3Y1EW20GBJBGG1T73H",
+  "ts": "2026-11-28T10:07:24.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Place the measure of step 3, which has two arms by decision 35 of hv: the same Claude, the same task statement, and the same counting rule in both arms; arm one a shell and the verbs of the project with no cybrid; arm two the MCP tools of cybri alone; a green job and a red job in each arm, three times each; the count of 2026-11-27 (decision 1 of vc) as a second reference. AC-a5eb5e67.2 has those words. vc makes it a unit of its own when the server of a5eb is on main and step 2 is proven: the task statement, the counting rule as devbin-vc used it, who starts each fresh Claude, and the slots of about 1.5 hours of machine time. 6fe5 lands before it, because the measure replays step 1. hv rules go or stop on its result, and the pass line is open (decision 11 of hv)."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8GSYDM96Y3Y937JMN0A5NQN",
+  "ts": "2026-11-28T10:06:52.042Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-a5eb5e67.2"
+  },
+  "payload": {
+    "text": "The measure of step 3 has two arms, by hv's decision 35. Both arms have the same Claude, the same task statement, and the same counting rule, which is the baseline's rule. Arm one is the null: a shell on the host and the verbs of the project, with no cybrid. Arm two has only the MCP tools of cybri. Each arm runs one green job and one red job three times. The count of 2026-11-27 stays as a second reference. hv has ruled go or stop on the result. The pass line is hv's, and it is open until then."
+  }
+}

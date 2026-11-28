@@ -1,0 +1,17 @@
+{
+  "id": "01M8GSZCWHBS094210YDQRF5YR",
+  "ts": "2026-11-28T10:07:24.049Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Two rulings of hv of 2026-11-28, in the window of vc at 10:05Z. One, decision 36 of hv: hv reviewed how a Claude instructs a cybrid, on a transcript of one real job (run 1 of step 1 through one cybrid, 21 traced calls, and 14 more calls for refusals, a repeated submit, a cancel, a cut list, and a result after a restart), and finds the contract good: \"Yep, LGTM.\" No change to the meaning of a call comes first, and ic starts the MCP server (a5eb) after 4cfb. Two, decision 35 of hv: the measure of step 3 has two arms, with the same Claude, the same task statement, and the same counting rule: a shell and the verbs of the project with no cybrid, against the MCP tools of cybri alone; a green job and a red job in each arm, three times each. Two facts from the transcript for your notes: the result of a job was the same after a restart of cybrid, value for value; and a job that was cancelled ended in 5 s with the verdict incomplete and the reason cancelled.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

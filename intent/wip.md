@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T09:51:27Z:v0.8: vc - the path with the client's send on main"
+verblock: "2026-11-28T10:07:47Z:v0.9: vc - hv's review of the contract, and the measure's two arms"
 ---
 
 # Work In Progress
@@ -22,9 +22,8 @@ The path to step 2, in order:
 Beside that path:
 
 - cc: a graceful stop of cybrid (3ee0, size M). It has hv's go, and it never holds a window on kovacs (hv's decision 33). Its bank waits for 4cfb on main, because both change cybri's command line. Then it moves once, and its chain runs once.
-- ic: the MCP server (a5eb) waits for hv's review of a real job's transcript (hv's decision 30).
+- ic: the MCP server (a5eb) has its go. hv reviewed the contract on the transcript of one real job and finds it good (hv's decision 36). ic starts it after cybri over ssh.
 - dc: step 1's replay on main's tip (6fe5, size XS), after the first window on kovacs. The policy that `tests/step1.bats` writes lacks a field that main now needs, so the replay cannot start a cybrid. It lands before step 3's measure.
-- vc: the transcript of one real job for hv's review, from a build at main's code, on a slot from the Desk. It is step 1's failing run through one cybrid on rhadamanth, with each call of cybri traced.
 - vc: lands each bank on its builder's proof, one bank at a time. ic's banks land first, because they are the path. A bank that another seat's landing overtakes goes onto the new tip, and it runs only its proof again when the two share no file. After each landing, vc pushes through `bin/devbin push-scanned`.
 
 Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth, and it needs kovacs-sysadm's ack and hv's go there.
@@ -36,7 +35,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- Step 3, the measure: the MCP server (a5eb), registered in local scope (hv's decision 31). hv rules on the pass line when the measure is in (hv's decision 11).
+- Step 3, the measure: the MCP server (a5eb), registered in local scope (hv's decision 31). The measure has two arms, with the same Claude, the same task statement, and the same counting rule: a shell and the project's verbs with no cybrid, against cybri's MCP tools alone (hv's decision 35). Each arm runs a green and a red job three times. vc places it as a unit of its own when the server is on main and step 2 is proven. hv rules on the pass line when the measure is in (hv's decision 11).
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
 - After step 2, for hv to place: a unit of size S that counts the bytes of open transfers against the floor of free bytes, and a unit of size XS that lets a send go on after an interrupted one.
 - After step 3, from hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.

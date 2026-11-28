@@ -1,0 +1,17 @@
+{
+  "id": "01M8GSZCV0H02VP1JFP3BGECKY",
+  "ts": "2026-11-28T10:07:24.000Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Two rulings of hv of 2026-11-28, in the window of vc at 10:05Z, and what follows for you. One, decision 36 of hv: hv reviewed how a Claude instructs a cybrid, on the transcript of one real job that vc made with your trace flag, and finds the contract good: \"Yep, LGTM.\" No change comes first. So the code of a5eb, the MCP server, has its go. Start it after the END of 4cfb, to your tool list as hv read it (decision 31 of hv), with the test that drives each tool through the fake of the facade. Two, decision 35 of hv: the measure of step 3 has two arms, with the same Claude, the same task statement, and the same counting rule. Arm one is the null: a shell and the verbs of the project, with no cybrid. Arm two has only the MCP tools of cybri. Each arm runs a green job and a red job three times. AC-a5eb5e67.2 has those words now. vc places the measure as work of its own when the server is on main and step 2 is proven; build the server first, and say what the measure needs from the server, eg a log of each tool call with its bytes. One fact from the transcript for you: a lens name that cybri does not know is a usage error of the client, and nothing goes on the wire; the client knows tap and cargo-test, and the host of that run had only tap. One question, which holds nothing: the cut of the trace at 4096 bytes in 4cfb also cuts a submit of more than about 27 steps and an answer with a large budget. Would a higher bound, eg 65536 bytes, still cut each chunk of a bundle? If yes, it is a change of size XS for after step 2, and you say when.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

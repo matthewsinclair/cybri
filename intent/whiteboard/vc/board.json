@@ -408,10 +408,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 27,
-      "text": "The six ideas of hv of 2026-11-28. hv ruled on the four questions of the note: option A in each (decision 30 of hv). hv read the tool list by ic and finds it good (decision 31 of hv). The note is docs/research/agent-contract-logs-and-views.md. What is left for vc. One: the transcript of one real job for the review by hv, from the trace flag of ic. vc makes it when the trace flag is on main, so that the review does not wait for step 2: run 1 of step 1 through one cybrid on rhadamanth, with each call of cybri traced, with the default budgets, and with the logs of the failed task through the TAP lens. The driver is in the scratch of vc, and the run takes a slot from the Desk, after the runs of the path. The code of a5eb starts after the review by hv. Two: a proposal to hv of where the lens records with the declared filters, and the follow mode of the client, land: the thread of the spike, the thread of the swarm, or a new one. Both come after the measure of step 3, and no package is made before the go of hv. Three: signed submits come up again with the proof records, after a go.",
+      "text": "The six ideas of hv of 2026-11-28. hv ruled on the four questions of the note: option A in each (decision 30 of hv). hv read the tool list by ic and finds it good (decision 31 of hv). hv reviewed the transcript of one real job and finds the contract good (decision 36 of hv), so the code of a5eb has its go, and ic starts it after 4cfb. The note is docs/research/agent-contract-logs-and-views.md. The transcript is a private file in the scratch of vc, under 20261128/transcript, with local paths, so it is not in the tree. What is left for vc. One: a proposal to hv of where the lens records with the declared filters, and the follow mode of the client, land: the thread of the spike, the thread of the swarm, or a new one. Both come after the measure of step 3, and no package is made before the go of hv. Two: signed submits come up again with the proof records, after a go.",
       "state": "live",
       "recorded_at": "2026-11-28T05:24:27.577Z",
-      "edited_at": "2026-11-28T09:26:58.350Z"
+      "edited_at": "2026-11-28T10:07:24.192Z"
     },
     {
       "node": "vc",
@@ -511,6 +511,23 @@
       "text": "A limit of the send that cc found on 2026-11-28, to place after the proof of step 2, with the gap in the floor (todo 30). The mirror keys a transfer by the caller, the project, and the digest of the bundle, and it keeps a stopped transfer for 600 s. git can make the same bundle bytes again. So after an interrupted send of more than one chunk, the first chunk of a new send gets chunk_out_of_order, and the send fails, for up to 600 s or until a restart of cybrid. The bank of 4b71 says this limit in its doc (fix A, by the order of vc). The fix B is a unit of size XS for ic: the send goes on from the byte that chunk_out_of_order names, at its first chunk only, with a test and a red. The proof of step 2 makes no interrupted send, so B waits. vc puts it to hv with todo 30.",
       "state": "live",
       "recorded_at": "2026-11-28T09:45:06.154Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 37,
+      "text": "The null hypothesis of the measure of step 3, a question of hv of 2026-11-28 in the window of vc, at 10:00Z: \"Ok, so what are we comparing against here? We need a null-hypothesis as a baseline. What is that? Just a Claude running things in a subshell and grepping?\" vc answered at 10:03Z: yes, the cost today (decision 1 of vc), which is one count of one red job and one green job from the sessions of devbin on 2026-11-27, as upper bounds, with the booking and the drivers of the estate in it. vc put three options to hv for the measure. A, which vc recommends: two arms that run fresh at step 3, with the same Claude, the same task statement, and the same counting rule; arm one is the null, a shell and the verbs of the project with no cybrid; arm two is the MCP tools of cybri; a green job and a red job in each arm, three runs each; the count of 2026-11-27 stays as a second reference. B: the count of 2026-11-27 alone. C: arm one once for each job. Nothing waits for the answer before step 3. vc records the choice of hv as a decision of hv, and then writes it into the criteria of a5eb. vc archives this item when hv has ruled.",
+      "state": "archived",
+      "archived_at": "2026-11-28T10:07:24.329Z",
+      "recorded_at": "2026-11-28T10:03:01.855Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 38,
+      "text": "Place the measure of step 3, which has two arms by decision 35 of hv: the same Claude, the same task statement, and the same counting rule in both arms; arm one a shell and the verbs of the project with no cybrid; arm two the MCP tools of cybri alone; a green job and a red job in each arm, three times each; the count of 2026-11-27 (decision 1 of vc) as a second reference. AC-a5eb5e67.2 has those words. vc makes it a unit of its own when the server of a5eb is on main and step 2 is proven: the task statement, the counting rule as devbin-vc used it, who starts each fresh Claude, and the slots of about 1.5 hours of machine time. 6fe5 lands before it, because the measure replays step 1. hv rules go or stop on its result, and the pass line is open (decision 11 of hv).",
+      "state": "live",
+      "recorded_at": "2026-11-28T10:07:24.287Z"
     }
   ],
   "sent": [
@@ -2441,6 +2458,27 @@
       "body": "The code of main moved: the client send by ic is on main as e03f7b6, and 4b71 is closed. Nothing changes for the bank of 530a (f5fd1bb on c17bbf1) and its bundle for the first window. For the second window: the bank for the proof of step 2 is the tip of main after 4cfb by ic lands, which is the next bank of the path.",
       "fyi": true,
       "recorded_at": "2026-11-28T09:50:44.193Z"
+    },
+    {
+      "id": "01M8GSZCV0H02VP1JFP3BGECKZ",
+      "recipient": "ic",
+      "body": "Two rulings of hv of 2026-11-28, in the window of vc at 10:05Z, and what follows for you. One, decision 36 of hv: hv reviewed how a Claude instructs a cybrid, on the transcript of one real job that vc made with your trace flag, and finds the contract good: \"Yep, LGTM.\" No change comes first. So the code of a5eb, the MCP server, has its go. Start it after the END of 4cfb, to your tool list as hv read it (decision 31 of hv), with the test that drives each tool through the fake of the facade. Two, decision 35 of hv: the measure of step 3 has two arms, with the same Claude, the same task statement, and the same counting rule. Arm one is the null: a shell and the verbs of the project, with no cybrid. Arm two has only the MCP tools of cybri. Each arm runs a green job and a red job three times. AC-a5eb5e67.2 has those words now. vc places the measure as work of its own when the server is on main and step 2 is proven; build the server first, and say what the measure needs from the server, eg a log of each tool call with its bytes. One fact from the transcript for you: a lens name that cybri does not know is a usage error of the client, and nothing goes on the wire; the client knows tap and cargo-test, and the host of that run had only tap. One question, which holds nothing: the cut of the trace at 4096 bytes in 4cfb also cuts a submit of more than about 27 steps and an answer with a large budget. Would a higher bound, eg 65536 bytes, still cut each chunk of a bundle? If yes, it is a change of size XS for after step 2, and you say when.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:07:24.000Z"
+    },
+    {
+      "id": "01M8GSZCWHBS094210YDQRF5YS",
+      "recipient": "cc",
+      "body": "Two rulings of hv of 2026-11-28, in the window of vc at 10:05Z. One, decision 36 of hv: hv reviewed how a Claude instructs a cybrid, on a transcript of one real job (run 1 of step 1 through one cybrid, 21 traced calls, and 14 more calls for refusals, a repeated submit, a cancel, a cut list, and a result after a restart), and finds the contract good: \"Yep, LGTM.\" No change to the meaning of a call comes first, and ic starts the MCP server (a5eb) after 4cfb. Two, decision 35 of hv: the measure of step 3 has two arms, with the same Claude, the same task statement, and the same counting rule: a shell and the verbs of the project with no cybrid, against the MCP tools of cybri alone; a green job and a red job in each arm, three times each. Two facts from the transcript for your notes: the result of a job was the same after a restart of cybrid, value for value; and a job that was cancelled ended in 5 s with the verdict incomplete and the reason cancelled.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T10:07:24.049Z"
+    },
+    {
+      "id": "01M8GSZCXVXCDVZXJ7P0WCD0ET",
+      "recipient": "dc",
+      "body": "Two rulings of hv of 2026-11-28, in the window of vc at 10:05Z, for your notes. Decision 36 of hv: hv reviewed how a Claude instructs a cybrid, on a transcript of one real job, and finds the contract good; ic starts the MCP server (a5eb) after 4cfb. Decision 35 of hv: the measure of step 3 has two arms, with the same Claude, the same task statement, and the same counting rule: a shell and the verbs of the project with no cybrid, against the MCP tools of cybri alone; a green job and a red job in each arm, three times each. The measure replays step 1, so 6fe5 lands before it, as planned. Nothing changes for the first window on kovacs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T10:07:24.091Z"
     }
   ],
   "handled": [
