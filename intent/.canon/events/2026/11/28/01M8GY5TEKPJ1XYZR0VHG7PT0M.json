@@ -1,0 +1,16 @@
+{
+  "id": "01M8GY5TEKPJ1XYZR0VHG7PT0M",
+  "ts": "2026-11-28T11:20:48.851Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 10,
+    "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit, and cc signed it on f67e7a7. The measure is unit cc55 (vc). cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>], the 7 tools, the cap of 50 s on a wait, and the log of tool calls; the trace's bound is 65536 bytes. Banked as f67e7a7 (tree 67f08df8, dev-4's tree with fmt's layout) on main's 2847fa0, in worktree ic-a5eb (branch ic/a5eb), with hv's (C) line; WIP on branch ic/a5eb-wip-2847. It has cc's fix: a refusal of the host during the send is a tool error with its error object, with a test on a full disk (disk_low). 12 new tests by the two trees' names; 16 defects plan all 12 (plant.zsh sha256 0750532c). dev-4 was green (528 passed). Its chain 01M8GVH8 stopped at red 6 of 16 on a short plan, and X_SEND_REFUSED is now in the plans of refusal-not-an-error and rev-missing-not-sent; the stop's evidence is runs/a5eb/slot-f67e7a7-stop6. The whole chain again, the Desk's ask 01M8GXTP (light), is green, from 11:15:56Z to 11:19:00Z by its summary: 16 of 16 reds as planned, and the proof (528 passed, and check all). The END is with the Desk and with vc, who lands it. The bank d498d91 is superseded, and its stopped chain's evidence is runs/a5eb/slot-d498d91."
+  }
+}
