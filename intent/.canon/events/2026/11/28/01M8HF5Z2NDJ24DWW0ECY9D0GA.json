@@ -1,0 +1,16 @@
+{
+  "id": "01M8HF5Z2NDJ24DWW0ECY9D0GA",
+  "ts": "2026-11-28T16:17:59.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): cc's draft plan is in cc's scratch at 20261128/cc55-live/plan.md (sha256 260f9ccc), changed at 16:16Z by date -u on hv's decision 51, and sent to vc. hv's decision 50 gives the go for the run's one job on kovacs. hv's decision 51 rules: the three pairs go in after the live run, all three together, as one unit with a record run, with no act on the policy before it; the cap is USD 6; and the run does not wait for the fix of cybri_submit. vc's reading of question 4 takes in cc's case: a not ok test that cybri causes fails the criterion, and one whose cause the output does not show goes to hv. kovacs-sysadm's condition stays in each later change: read 3 before the session, with cargo --version and cargo clippy --version under env -i with RUSTUP_AUTO_INSTALL=0, and a failure stops the run before any job. Made, with no slot and nothing on kovacs: the clone, a bare repository in cc's scratch at 20261128/cc55-live/devbin-live.git, with refs/heads/live at the new empty commit 53e23470cd71 on 2a8c48c6; and the known-hosts file, a byte copy of act 3's checked file. Left: ic's read at the wait of the 12 runs, and its answers to its five questions; then cc sends vc the notice as one file in cc's scratch with its sha256, and the plan's last hash; and the run's values go by live message to the seat that runs it."
+  }
+}
