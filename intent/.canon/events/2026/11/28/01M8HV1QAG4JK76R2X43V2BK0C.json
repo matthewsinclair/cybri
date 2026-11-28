@@ -1,0 +1,16 @@
+{
+  "id": "01M8HV1QAG4JK76R2X43V2BK0C",
+  "ts": "2026-11-28T19:45:23.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 3f7a612c. hv chose the workload W1 with 8 revisions, in cc's window at 19:42:27Z (\"go with W1, 8 revisions\"); cc passed it to vc, which records it. The 8 revisions are 2e26e194 and its 7 first-parent parents on devbin's main, each with all 17 files. The first lines give the ceiling of 1.5 times, (16 + 8) / 16, lower with gyges's 4 efficiency cores. Still open for hv, each with its cost: two arms or three, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, tasks_at_once 8, and keep the setup after the test, each recommended, with its other option). From gyges's two read-only answers, by vc's relay: no GNU parallel, which W1 does not need; no findutils; each tool of the treescan tests is there; a user-domain agent does not come back after a restart; and the window keeps away from gyges's 00:00 backup. The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup comes after the live run."
+  }
+}
