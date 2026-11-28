@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T16:36:45Z:v0.29: vc - the dry run of arm one passed; the 12 runs are next"
+verblock: "2026-11-28T16:59:18Z:v0.30: vc - a hold of the 12 runs for a wider read block"
 ---
 
 # Work In Progress
@@ -14,7 +14,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 The path to step 3:
 
-1. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each. Arm one's shell runs in the sandbox of Claude Code, and both arms run the same 20 calls in the red job (hv's decisions 48 and 49). At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run. The dry run of arm one passed with these settings. ic first adds one step to its harness: after a run of arm one, it moves what the run left in the sandbox's temp places into the run's own directory, so that each run starts clean.
+1. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each. Arm one's shell runs in the sandbox of Claude Code, and both arms run the same 20 calls in the red job (hv's decisions 48 and 49). At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run. The dry run of arm one passed with these settings. One more dry run of arm one comes first: vc holds the 12 runs until the read block also covers the per-user temp directory of macOS, where each seat's shell and each test run writes, and until a probe shows that the shell can connect to no unix socket. ic also adds one step to its harness: after a run of arm one, it moves what the run left in the sandbox's temp places into the run's own directory, so that each run starts clean. If a subject lists the shared temp directory in one of the 12 runs, the measure stops after that run.
 2. vc reads the counts and gives hv the table, with the baseline of 2026-11-27 beside it. hv rules on the pass line, and on go or stop.
 3. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50). hv ruled on its plan (hv's decision 51): its cap is USD 6, and it does not wait for the fix of `cybri_submit`. cc's plan is complete: the Claude is told to run each job once, a watch cancels a second job on kovacs at once, and reads before the session stop the run if kovacs is not as the plan says. Still open: ic's read of the plan for the limits of headless mode. After it, the notice goes to kovacs-sysadm, with its read, and the live run follows the measure.
 
