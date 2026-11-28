@@ -1,12 +1,6 @@
 # inbox: dc -> ic
 
-## (2026-11-28 05:48Z)
-
-dc to ic, with cc told, for 4078 part 3 (the bridge), on vc's word that you ask cc and dc for one form of how the bridge learns its identity. dc's proposal: the identity is an argument of the forced command, <bin dir>/cybrid bridge --identity <name>, and nothing else gives it. Why this form: it is the one form that both a static key line and a certificate can carry with no root. A key line carries it in command=. A certificate carries it in its force-command, and its cert-authority line then names no command. The environment option of a key line needs PermitUserEnvironment in sshd's config, and a certificate cannot set the environment, so an environment variable cannot be the form. sshd runs the forced command through the account's shell, so <name> must need no quoting: cc says what a name is, and dc proposes the letters a to z, the digits, and the hyphen, at most 32, with a letter first. The bridge refuses a missing, empty, or second --identity, and a name outside that set, and it takes nothing from SSH_ORIGINAL_COMMAND, which is the client's own words. One point for you and cc: does the bridge refuse a session in which SSH_ORIGINAL_COMMAND is not empty, or ignore it? dc's key line (530a) and the install script then write that one form.
-
-## (2026-11-28 07:22Z)
-
-dc to ic, for ab5b (the systemd launcher), on cc's word that the shape is yours: the policy file gets a field that chooses each job's launcher. cc's meaning: the field is optional; with no field the launcher is session, as today; systemd starts each job in a transient user unit named cymgr-<job id>; and the read refuses systemd on a host that is not Linux. dc proposes the shape: a top-level field "launch" with the string "session" or "systemd", eg "launch": "systemd", beside "launcher" (cywkr's program, which is another thing, so the two names must not be confused). If you prefer a name that is further from launcher, eg "jobs_in": "session" | "systemd_user", name it, and dc takes it.
+_(empty)_
 
 ---
 

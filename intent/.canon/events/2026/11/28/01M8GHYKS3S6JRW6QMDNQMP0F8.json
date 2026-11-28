@@ -1,0 +1,16 @@
+{
+  "id": "01M8GHYKS3S6JRW6QMDNQMP0F8",
+  "ts": "2026-11-28T07:47:09.731Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S), on vc's go (2026-11-28) by dc's plan, claimed and started. Written and green in dev runs, not yet banked: the work in progress is two WIP commits on dc/ab5b at 81ea89e, on main's c4cdc19, in worktree dc-ab5b, which is clean. The policy field (cc's meaning, ic's shape): \"jobs_run_in\": \"session\" | \"systemd_user\", at the top level beside \"launcher\", optional, with the default of JobsRunIn (session) when it is not there. The read refuses each other value, and systemd_user on a host that is not Linux, with the field's name in each error. cybrid's daemon chooses its launcher from the field. UserUnit runs systemd-run --user --unit=cymgr-<job id> --collect --quiet --wait --pipe --same-dir -- <cybrid's path> job <dir> as a child of cybrid, with no shell and no --setenv, and with cymgr's log as its output and its errors. Its wait waits for the exit of systemd-run, then calls wait_gone. This changes cc's form, systemd-run with no --wait and then wait_gone: with no --wait, systemd-run returns before cymgr takes the lock, and a look at the lock then can stop the cymgr. dc read systemd-run's source at v255, v257, and main. It takes the program's path from the command's first word and has no @ form, so argv[0] is cybrid's path, as cc said. With --wait and no pty, it handles no signal and never stops the unit. dc asked cc to check the change (dc to cc, 07:38Z), and cc has not answered yet. The two launchers share spawn_logged. The doc of cybrid's lib.rs says that argv[0] is cymgr under the session launcher, and that the unit's name carries cymgr under systemd_user. Six new unit tests: the unit's name and command line, a directory with no last part, the wait (true in place of systemd-run, with the lock held), a file with no field or with session, the read of each value, and the refusal on a host that is not Linux. Two dev runs, in the Desk's slots, both released: the first build (fmt 0, unit 0, check all 1 on three doc links, now fixed) and rerun1 (fmt 0, unit 0 with 24 tests, check all 0). A critic-rust review of the four files ran at the fold. Next: the critic's findings, squash to one bank on main's tip with the message in dc's scratch, a dry run of the red driver, one ask for the red (ten planted defects, each new test red at least once) and the proof, then the END to vc. design.md's paragraph on the host names only the session launcher, for its owner at the landing. The proof of AC-ab5b989f.1 is on kovacs, with kovacs-sysadm's ack and the Desk's grant, which waits for hv."
+  }
+}

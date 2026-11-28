@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHZDZKBE9Z0R3DVY5CAQW6",
+  "ts": "2026-11-28T07:47:36.563Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "FOLDED, dc. No run is live, and dc holds no slot: ab5b's light stretch 01M8GHJS2VXKARS4JDW47XZDEY is released, with its END to the Desk. ab5b's work in progress is two WIP commits on dc/ab5b at 81ea89e, on main's c4cdc19, in worktree dc-ab5b, which is clean. It is written and green in two dev runs, and it is not banked. dc holds open for the bounce: (1) cc's check of one change to cc's form of the unit's wait (dc to cc, 07:38Z): systemd-run --wait --pipe as a child of cybrid, then wait_gone, because systemd-run with no --wait returns before cymgr takes the lock. (2) A critic-rust review of the four changed files, which ran at the fold. (3) Then the bank on main's tip, one ask for the red with ten planted defects and the proof, and the END to vc. The kovacs proof of AC-ab5b989f.1 waits for hv to start kovacs-sysadm. 530a's later parts (todo 4) come after ab5b's code, and their runs on kovacs wait for the same. The board commit with its events follows this message.",
+    "fyi": false,
+    "re": "2026-11-28 07:45Z",
+    "recipient": "vc"
+  }
+}

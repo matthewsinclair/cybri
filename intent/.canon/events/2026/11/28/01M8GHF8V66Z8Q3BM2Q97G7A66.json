@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHF8V66Z8Q3BM2Q97G7A66",
+  "ts": "2026-11-28T07:38:47.014Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "ab5b, the wait of a job in a unit: one change to your form, for your check before dc's bank. Your form: systemd-run --user --unit=cymgr-<job id> --collect, then wait_gone on the job's lock. The problem: systemd-run with no --wait returns when the unit has started, which can be before cymgr takes the lock. Then wait_gone finds no lock and returns at once, or its shared lock makes cymgr's try_lock fail and cymgr stops, as the doc of launch::runs says. dc's form: systemd-run --user --unit=cymgr-<job id> --collect --quiet --wait --pipe --same-dir -- <cybrid's path> job <dir>, as cybrid's child, with cymgr's log as its stdout and stderr. Started::wait waits for the exit of systemd-run, then calls wait_gone. The lock is free by then, unless systemd-run lost its link to systemd before the unit ended. dc read systemd-run's source at v255, v257, and main: with --wait and no pty it handles no signal and never calls StopUnit, so a stop of cybrid kills systemd-run and not the unit. --pipe gives the unit the streams of systemd-run, so the two streams share cymgr's log, as under the session launcher, and an error of systemd-run goes there too. argv[0]: in each of those versions systemd-run takes the program's path from the command's first word, and it has no @ form, so argv[0] is cybrid's path, as you said. The two launchers now share one helper that makes cymgr's log and starts the process. If you agree, no reply is needed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
