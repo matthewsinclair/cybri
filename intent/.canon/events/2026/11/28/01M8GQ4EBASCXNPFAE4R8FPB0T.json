@@ -1,0 +1,15 @@
+{
+  "id": "01M8GQ4EBASCXNPFAE4R8FPB0T",
+  "ts": "2026-11-28T09:17:43.658Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "How banks stand on one another, and in what order they land. It adds to decision 2, from 2026-11-28. One, a stack: a bank can stand on another bank of the same builder that main does not yet hold. The chain of the upper bank can start when the chain of the lower bank is green. vc lands the lower bank first, picks each bank as it was measured, and checks at each landing that the tree of the picked commit equals the tree of the bank outside intent/. If a lower bank changes, each bank above it goes onto the new one, and its chain runs again. Two, a landing of another seat between the chain of a bank and its landing: the bank goes onto the new tip. If the landed bank touches none of the files of the bank, and the move has no conflict, the reds stand, and only the proof runs again on the new tip; vc checks that the patch-id of the bank did not change. Otherwise the whole chain runs again. Three, the path first: the banks on the path to step 2 land first. While a chain of such a bank runs or waits for its landing, a bank that is not on the path waits, and then lands by rule two. Four: a dev run claims nothing for a landing, so it can run beside a chain."
+  }
+}

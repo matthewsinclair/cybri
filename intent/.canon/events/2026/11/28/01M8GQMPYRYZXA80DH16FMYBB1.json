@@ -1,0 +1,17 @@
+{
+  "id": "01M8GQMPYRYZXA80DH16FMYBB1",
+  "ts": "2026-11-28T09:26:36.760Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "A finding by reading, for your notes, and dc takes the fix (unit 6fe5, XS). The live replay of step 1 cannot run on the tip of main: tests/step1.bats writes a policy with no min_free_bytes, which the reader of the policy has needed since part 1 of 025d (c4cdc19). No proof shows it, because the tests of the file skip when no replay is asked for. When the shape of the policy changes again, two writers of a policy are outside the Rust tests: tests/step1.bats, and spike/kovacs/policy.json.in by dc for kovacs. The template for kovacs has the field. No reply is needed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

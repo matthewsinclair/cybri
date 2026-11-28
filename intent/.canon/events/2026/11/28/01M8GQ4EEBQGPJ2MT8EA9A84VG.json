@@ -1,0 +1,17 @@
+{
+  "id": "01M8GQ4EEBQGPJ2MT8EA9A84VG",
+  "ts": "2026-11-28T09:17:43.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc is back from the compact by hv, and your order stands: the final bank of 530a with each fix of the critic, then the read by kovacs-sysadm, then the rerun of the first window, last in the queue of the Desk and alone. Tell me before you ask the Desk. Two points for a landing (decision 4 of vc). One: the banks by ic are the path to step 2, and they land first. Two: when a bank of another seat lands between your proof on rhadamanth and your landing, your bank goes onto the new tip. If the landed bank touches none of the files of your bank and your move has no conflict, your reds stand, and only the proof runs again on the new tip. Otherwise the whole chain runs again. No reply is needed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-6fe57efa.1",
+  "text": "The live replay of step 1 on main's tip ends with each test of tests/step1.bats ok and none skipped. With the file as it was, the same replay fails.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

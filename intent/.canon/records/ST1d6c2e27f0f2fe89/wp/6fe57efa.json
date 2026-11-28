@@ -1,0 +1,10 @@
+{
+  "id": "6fe57efa",
+  "origin": "01M8GQKNHZ28P9DSNWQJCAJ1KJ",
+  "title": "Step 1's replay runs on main's tip again: its policy gets the field that the reader needs",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "The live replay of step 1 runs on main's tip again. `tests/step1.bats` writes a policy with no `min_free_bytes`, and the policy's reader has needed that field since part 1 of 025d (c4cdc19), so cybrid refuses the file and the replay stops before its first answer. No proof shows it, because the file's tests skip when no replay is asked for. The fix adds the field to the file's policy. Its proof is one live replay on main's tip: a red with the file as it is, and each test ok with the fix. The measure of step 3 replays step 1, so the fix lands before it.",
+  "body": "",
+  "preamble": ""
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GQMPXRAWF56EEEEA3EEN2R",
+  "ts": "2026-11-28T09:26:36.728Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "A finding by reading, and a new unit for you that is not on the path to step 2: 6fe5 (XS, AC-6fe57efa.1). The live replay of step 1 cannot run on the tip of main. tests/step1.bats writes a policy with no min_free_bytes. The reader of the policy has needed that field since part 1 of 025d (c4cdc19): a file without it is refused with a Shape error, so cybrid does not start, and the replay stops at its wait for facts. No proof shows it, because the five tests skip when CYBRI_STEP1_DEVBIN is not set. The record of step 1 stands for its bank (7ec360c). The fix: add the field to the policy in the file, and the id of the new row AT-6fe57efa.1 to its header. The proof is one live replay on the tip of main: a red with the file as it is, and each test ok with none skipped after the fix. Take it after the first window on kovacs, at a time when you wait. It lands before the measure of step 3, which replays step 1. Say with the bank if a cheap guard can hold the policy of the file and the reader together, eg one template that the test fills and that a Rust test parses. One more read, for the first window: spike/kovacs/policy.json.in on dc/530a has each field that the reader needs, min_free_bytes too, and no field that it refuses. A reply is needed only if you do not take the unit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

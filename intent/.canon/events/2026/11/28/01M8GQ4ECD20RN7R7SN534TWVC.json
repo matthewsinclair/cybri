@@ -1,0 +1,17 @@
+{
+  "id": "01M8GQ4ECD20RN7R7SN534TWVC",
+  "ts": "2026-11-28T09:17:43.693Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc is back from the compact by hv, and your order (1) to (7) stands. Five points shorten the path to step 2. One: tell the Desk that you picked up; it grants the chain of the hang fix on that word. Two: the trace flag does not wait for my landing of the hang fix. Squash it to one bank on 619d507 now. When the chain of the hang fix ends green, ask the Desk for the chain of the trace flag on that bank. I pick each bank as it was measured, and at each landing I check that the picked tree equals the tree of the bank outside intent/. If a lower bank changes, each bank above it goes onto the new one and runs again. The same holds for 4b71 on the bank of the trace flag, and for 4cfb on the bank of 4b71 (decision 4 of vc). Three: ask for the dev run of 4b71 now. A dev run claims nothing for a landing, so the Desk can run it beside a chain. Four: before you ask for the chain of the trace flag and the chain of 4b71, fix the leftover scan in their drivers. On macOS, ps exits 1 when a listed pid has gone, and under pipe_fail and err_exit that stops a chain with no verdict; the Desk has the detail. With the fix, a chain can run beside the run of another seat. Five: write the code of 4cfb while the chains run, on a branch over the bank of the trace flag and the work of 4b71. One more rule, for a bank of another seat that lands between your chain and your landing: if it touches none of the files of your bank and your move has no conflict, your reds stand, and only the proof runs again on the new tip. Your banks are the path to step 2, so they land first. Send me each END as before, and say if a point does not fit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

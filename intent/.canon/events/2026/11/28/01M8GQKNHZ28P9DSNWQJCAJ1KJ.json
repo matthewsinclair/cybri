@@ -1,0 +1,15 @@
+{
+  "id": "01M8GQKNHZ28P9DSNWQJCAJ1KJ",
+  "ts": "2026-11-28T09:26:02.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/6fe57efa"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Step 1's replay runs on main's tip again: its policy gets the field that the reader needs"
+  }
+}

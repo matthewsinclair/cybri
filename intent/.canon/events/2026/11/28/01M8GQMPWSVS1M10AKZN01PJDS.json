@@ -1,0 +1,15 @@
+{
+  "id": "01M8GQMPWSVS1M10AKZN01PJDS",
+  "ts": "2026-11-28T09:26:36.697Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The live replay of step 1 cannot run on the tip of main, a finding of vc by reading on 2026-11-28. tests/step1.bats writes a policy with no min_free_bytes, and the reader of the policy has needed that field since part 1 of 025d (c4cdc19), so cybrid refuses the file. No proof shows it, because the tests of the file skip when no replay is asked for. The record of step 1 stands for its bank (7ec360c). The fix is the unit 6fe5 (XS, dc, AC-6fe57efa.1): the field in the policy of the file, with one live replay on the tip of main as its proof. It is not on the path to step 2. dc takes it after the first window on kovacs, and it lands before the measure of step 3, which replays step 1. vc archives this item when the unit is closed."
+  }
+}
