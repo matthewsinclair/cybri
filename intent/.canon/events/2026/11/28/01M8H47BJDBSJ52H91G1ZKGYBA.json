@@ -1,0 +1,15 @@
+{
+  "id": "01M8H47BJDBSJ52H91G1ZKGYBA",
+  "ts": "2026-11-28T13:06:30.605Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Three pairs for the environment of a job, to place after the proof of step 2, with todo 30, todo 36, and todo 39. The read of cargo by cc in the gates of devbin proposes them for the env of devbin in the policy: RUSTUP_TOOLCHAIN with the name of the stable toolchain of the host, RUSTUP_AUTO_INSTALL=0, and CARGO_NET_OFFLINE=true. With them, a fetch by cargo and an install by rustup are impossible, and not only absent. vc left them out of the bank of the third window on kovacs, because the first replay ran the job to its end with the environment as it is, and the install of that window changes one thing: no brew in reach. kovacs-sysadm agreed, and it asks that RUSTUP_AUTO_INSTALL=0 comes first, because the rustup home is the toolchain of the account. No run has shown yet that the pairs change no result of a test. vc puts them to hv with the next units after step 2, and makes no package before that. The base is the list by cc of what the gates can write outside the job or fetch: gates-list.md in the scratch of cc, under 20261128/025d-p2/notices."
+  }
+}
