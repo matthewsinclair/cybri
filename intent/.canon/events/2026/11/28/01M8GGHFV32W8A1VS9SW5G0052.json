@@ -1,0 +1,16 @@
+{
+  "id": "01M8GGHFV32W8A1VS9SW5G0052",
+  "ts": "2026-11-28T07:22:31.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S, vc's order 4, for step 2): a transient user unit for each job, proven on kovacs. dc's plan is with vc. cc's signature (2026-11-28): a policy field chooses the launcher, and not a detection; it is optional, with session when it is not there, and its read refuses systemd on a host that is not Linux. The shape of the field is ic's, and dc asked ic for it. Under systemd, start runs systemd-run --user with the unit cymgr-<job id> and --collect, and the job's command cybrid job <dir> by cybrid's own path, with argv[0] as that path; no shell, and no --setenv for cybrid's own variables. wait uses launch::wait_gone on the job's lock. Unit tests of the command here; the proof of AC-ab5b989f.1 on kovacs, which waits for kovacs-sysadm and hv."
+  }
+}

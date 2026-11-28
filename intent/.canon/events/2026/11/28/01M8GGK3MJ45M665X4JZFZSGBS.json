@@ -1,0 +1,16 @@
+{
+  "id": "01M8GGK3MJ45M665X4JZFZSGBS",
+  "ts": "2026-11-28T07:23:24.178Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, on vc's go (2026-11-28), after ab5b's code. The install and remove scripts, in zsh, in the tree, are the record of AC-530a368d.1. The install puts the three binaries (cybri, cybrid, and cywkr) from a bundle in the account's bin dir. It writes cybrid's user unit, which keeps the default KillMode, with cybrid serve <policy file>. It makes each project's mirror repository, because cybrid makes no repository (cc's 025d). It writes the policy file in the form that cc gives at that time, because 025d adds a grant for each identity and a floor of free bytes. It appends each agent's key line, in hv's decision 29 with the bridge's form: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\" by its absolute path, then the public key and the identity. Lines stay static, with no certificate (hv's decision 30). <name> is the model's IdentityName, the policy names it, and the bridge refuses a session whose SSH_ORIGINAL_COMMAND is not empty. Each exact line goes to kovacs-sysadm before it is written, and the line that is there is never replaced. The address stays an argument, so the tree's record says only that the line has a from option. The remove script takes out only the lines and the files that the install made. AC-530a368d.2's read-only probe shows the binaries, the user unit, and each key line with restrict, the from option, and the forced command. The real sshd's part of the bridge's session is step 2's proof, which vc words with dc and cc. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. Each kovacs run needs kovacs-sysadm's ack and the Desk's grant, so it waits for hv."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GGJSHQG7JXMD7GDDJQXBF6",
+  "ts": "2026-11-28T07:23:13.847Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S), on vc's go (2026-11-28) by dc's plan, claimed and started, not yet written. The policy field (cc's meaning, ic's shape): \"jobs_run_in\": \"session\" | \"systemd_user\", at the file's top level beside \"launcher\", optional, with session when it is not there. The read refuses each other value, and systemd_user on a host that is not Linux, with the field's name in its error. session is today's launcher: cymgr is a child of cybrid in a session of its own. systemd_user starts each job in a transient unit of the user's systemd: systemd-run --user --unit=cymgr-<job id> --collect, then cybrid job <dir> by cybrid's own path, with no shell and no --setenv for cybrid's own variables, so the unit gets no more of cybrid's environment than cymgr gets today. wait uses launch::wait_gone on the job's lock. argv[0] may be cybrid's path, because nothing reads it, but first check if a transient unit can set it with ExecStart's @ form. The doc of cybrid's lib.rs then says that argv[0] is cymgr under the session launcher. The unit tests of the unit's command line run here, and each new test fails in at least one red. The proof of AC-ab5b989f.1 is on kovacs, with kovacs-sysadm's ack and the Desk's grant, which waits for hv."
+  }
+}

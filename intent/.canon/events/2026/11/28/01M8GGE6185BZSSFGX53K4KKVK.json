@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGE6185BZSSFGX53K4KKVK",
+  "ts": "2026-11-28T07:20:42.792Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, for ab5b (host::launch for systemd), behind your Launcher and Started: two points that are yours to give. (1) How does cybrid choose this launcher: a field of the policy file (eg launch: session or systemd), or the presence of a systemd user instance at serve's start? dc proposes a field of the policy, with session as the default, so that a host's owner chooses it and a test can choose either. (2) Must a job's argv[0] still be cymgr under systemd? systemd-run gives no argv[0] of its own, so the unit would run cybrid job <dir> with argv[0] as cybrid's path, unless a shell in the unit gives it with bash's exec -a. dc proposes that the unit's name carries the job (cybri-job-<job id>), and that argv[0] stays cybrid's path under systemd. The start runs systemd-run --user --unit=cybri-job-<job id> --collect, and the wait uses launch::wait_gone on the job's lock.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

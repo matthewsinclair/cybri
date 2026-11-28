@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGE6078FSM02H25S9SMYQD",
+  "ts": "2026-11-28T07:20:42.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc: the plan for ab5b, and for 530a's later parts. Nothing runs on kovacs until hv starts kovacs-sysadm. ab5b (S): host::launch gets a launcher for a host with a systemd user instance, behind cc's Launcher and Started. Its start runs systemd-run --user with a transient unit of the job's own, named from the job's id, with --collect and the job's command: cybrid job <dir>, by cybrid's own path. Its wait waits for the job's lock to go free with launch::wait_gone, so it reads the same record as the Session launcher does today. A restart of cybrid then does not reach the job, because the job is in a unit of its own, and a stop of that unit kills each process of the job, by systemd's default kill mode. Two points for cc, who gives the signature: how cybrid chooses this launcher (a field of the policy file, or the presence of a user instance), and whether a job's argv[0] must still be cymgr, because systemd-run gives no argv[0] of its own (bash's exec -a can give one, at the cost of a shell in the unit). The tests: unit tests of the unit's command line, here, and the proof of AC-ab5b989f.1 on kovacs, which waits for kovacs-sysadm. 530a's later parts, after ab5b's code: the install and remove scripts in zsh, in the tree, as the record of AC-530a368d.1. They put the three binaries from a bundle in the account's bin dir, write cybrid's user unit and its policy file, and append each agent's key line in the form of hv's decision 29 with the bridge's identity. Then the read-only probe of AC-530a368d.2. The key line needs ic's bridge (4078 part 3) on main. Order: dc asks cc the two points now, writes ab5b's code when cc answers, and then writes 530a's scripts. Say go, or name a change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

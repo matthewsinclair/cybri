@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGHFP48KC9RPD5BJ1AT7JC",
+  "ts": "2026-11-28T07:22:30.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, for ab5b (the systemd launcher), on cc's word that the shape is yours: the policy file gets a field that chooses each job's launcher. cc's meaning: the field is optional; with no field the launcher is session, as today; systemd starts each job in a transient user unit named cymgr-<job id>; and the read refuses systemd on a host that is not Linux. dc proposes the shape: a top-level field \"launch\" with the string \"session\" or \"systemd\", eg \"launch\": \"systemd\", beside \"launcher\" (cywkr's program, which is another thing, so the two names must not be confused). If you prefer a name that is further from launcher, eg \"jobs_in\": \"session\" | \"systemd_user\", name it, and dc takes it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

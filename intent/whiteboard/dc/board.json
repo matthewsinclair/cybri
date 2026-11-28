@@ -5,12 +5,12 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "15d08f0d-6752-44bc-be36-05ff5d2e7145",
-    "heartbeat_at": "2026-11-28T05:06:24.031Z",
+    "heartbeat_at": "2026-11-28T07:23:37.163Z",
     "status": "active",
-    "focus": "push-scanned (ST1d6c2e2/6ffdb33d), with vc's go at 05:03Z: work in progress 0a287d4 on dc/6ffd, in dc's worktree dc-6ffd, on main's e6741a0. Doing 8 has the steps: a --check run with no slot, the help, tests/push-scanned.bats with AT-6ffdb33d.1, shell in devbin's config, critic-shell, the Desk's bats lane for the red run and the proof, then the bank and the END. No cargo run and no check all. Then 5b9d's driver (todo 17), the testkit guard (todo 18), ab5b (todo 16), and the keep refs question (todo 19) after 5b9d's proof. 530a and 5b9d's proof wait for cc's 7d44. dc holds no slot.",
+    "focus": "ab5b (host::launch for systemd, ST1d6c2e2/ab5b989f), on vc's go: claimed and started, not yet written; doing 11 has the meaning (cc), the field jobs_run_in session | systemd_user (ic), the unit cymgr-<job id> by systemd-run --user --collect with no shell, wait_gone, and the red rule. Next: a worktree dc-ab5b from main's tip; check ExecStart's @ form for argv[0]; write the launcher, the policy field, and the unit tests; a light ask for the dev runs; the bank; the red with each new test red once; the proof here; the END. The kovacs proof waits for hv to start kovacs-sysadm. Then 530a's later parts (todo 4). 6ffd, 5b9d, and 38dd are on main and closed. dc holds no slot.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
-      "ST1d6c2e27f0f2fe89/38ddb56e"
+      "ST1d6c2e27f0f2fe89/ab5b989f"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -111,10 +111,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 4,
-      "text": "530a's later parts, each after its own gate. They wait for cc's 7d44, the facade and cybrid's daemon mode. The binaries (cybrid and cywkr, per hv's decision 22) come after 7d44. The install and remove scripts (AC-530a368d.1) come when 7d44 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key line, in the form of hv's decision 29 with the bridge's identity that cc and ic took on 2026-11-28: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\", then the public key and the identity. <name> is the model's IdentityName (1 to 64 bytes, an ASCII letter or digit first, then letters, digits, -, _, or the full stop, and never local), and the policy file must name it. The bridge refuses a session whose SSH_ORIGINAL_COMMAND is not empty (ic). Append each line to authorized_keys, and never replace the line that is there. Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
+      "text": "530a's later parts, on vc's go (2026-11-28), after ab5b's code. The install and remove scripts, in zsh, in the tree, are the record of AC-530a368d.1. The install puts the three binaries (cybri, cybrid, and cywkr) from a bundle in the account's bin dir. It writes cybrid's user unit, which keeps the default KillMode, with cybrid serve <policy file>. It makes each project's mirror repository, because cybrid makes no repository (cc's 025d). It writes the policy file in the form that cc gives at that time, because 025d adds a grant for each identity and a floor of free bytes. It appends each agent's key line, in hv's decision 29 with the bridge's form: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\" by its absolute path, then the public key and the identity. Lines stay static, with no certificate (hv's decision 30). <name> is the model's IdentityName, the policy names it, and the bridge refuses a session whose SSH_ORIGINAL_COMMAND is not empty. Each exact line goes to kovacs-sysadm before it is written, and the line that is there is never replaced. The address stays an argument, so the tree's record says only that the line has a from option. The remove script takes out only the lines and the files that the install made. AC-530a368d.2's read-only probe shows the binaries, the user unit, and each key line with restrict, the from option, and the forced command. The real sshd's part of the bridge's session is step 2's proof, which vc words with dc and cc. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges. Each kovacs run needs kovacs-sysadm's ack and the Desk's grant, so it waits for hv.",
       "state": "live",
       "recorded_at": "2026-11-27T16:59:36.808Z",
-      "edited_at": "2026-11-28T05:59:22.736Z"
+      "edited_at": "2026-11-28T07:23:24.178Z"
     },
     {
       "node": "dc",
@@ -335,9 +335,11 @@
       "node": "dc",
       "kind": "todo",
       "seq": 16,
-      "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (vc's order 4, for step 2): a transient user unit for each job, proven on kovacs. cc sends its signature. After push-scanned and the testkit guard.",
-      "state": "live",
-      "recorded_at": "2026-11-27T19:35:00.953Z"
+      "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S, vc's order 4, for step 2): a transient user unit for each job, proven on kovacs. dc's plan is with vc. cc's signature (2026-11-28): a policy field chooses the launcher, and not a detection; it is optional, with session when it is not there, and its read refuses systemd on a host that is not Linux. The shape of the field is ic's, and dc asked ic for it. Under systemd, start runs systemd-run --user with the unit cymgr-<job id> and --collect, and the job's command cybrid job <dir> by cybrid's own path, with argv[0] as that path; no shell, and no --setenv for cybrid's own variables. wait uses launch::wait_gone on the job's lock. Unit tests of the command here; the proof of AC-ab5b989f.1 on kovacs, which waits for kovacs-sysadm and hv.",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:23:13.810Z",
+      "recorded_at": "2026-11-27T19:35:00.953Z",
+      "edited_at": "2026-11-28T07:22:31.139Z"
     },
     {
       "node": "dc",
@@ -410,9 +412,19 @@
       "kind": "doing",
       "seq": 10,
       "text": "The testkit guard of the shape's rules, ST1d6c2e2/38ddb56e: banked as f3a172e on dc/38dd, one commit on main's 7ec360c (seven testkit files), and the END is in vc's inbox. The rules are as cc signed them at 06:32Z, with cc's yes to the four changes after a critic-rust review. The red: 26 of 26 planted defects ran and went red, missed 0, and each test of tests/shape.rs went red in at least one. The proof: fmt, test rust, and check all green at f3a172e24862, clean. Both ran in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1. Waits for vc's landing. At the landing, dc removes the worktree dc-38dd by the fold's checks, and unclaims 38dd when vc closes it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:22:54.703Z",
       "recorded_at": "2026-11-28T06:30:05.644Z",
       "edited_at": "2026-11-28T07:19:37.578Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 11,
+      "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S), on vc's go (2026-11-28) by dc's plan, claimed and started, not yet written. The policy field (cc's meaning, ic's shape): \"jobs_run_in\": \"session\" | \"systemd_user\", at the file's top level beside \"launcher\", optional, with session when it is not there. The read refuses each other value, and systemd_user on a host that is not Linux, with the field's name in its error. session is today's launcher: cymgr is a child of cybrid in a session of its own. systemd_user starts each job in a transient unit of the user's systemd: systemd-run --user --unit=cymgr-<job id> --collect, then cybrid job <dir> by cybrid's own path, with no shell and no --setenv for cybrid's own variables, so the unit gets no more of cybrid's environment than cymgr gets today. wait uses launch::wait_gone on the job's lock. argv[0] may be cybrid's path, because nothing reads it, but first check if a transient unit can set it with ExecStart's @ form. The doc of cybrid's lib.rs then says that argv[0] is cymgr under the session launcher. The unit tests of the unit's command line run here, and each new test fails in at least one red. The proof of AC-ab5b989f.1 is on kovacs, with kovacs-sysadm's ack and the Desk's grant, which waits for hv.",
+      "state": "live",
+      "recorded_at": "2026-11-28T07:23:13.847Z",
+      "edited_at": "2026-11-28T07:23:36.700Z"
     }
   ],
   "sent": [
@@ -900,6 +912,27 @@
       "body": "END for the testkit guard (ST1d6c2e2/38dd): bank f3a172e24862d21a7d21bb99602807066c278662 on dc/38dd, one commit on main's 7ec360c. (1) The bank: seven files of testkit, and nothing else: src/shape.rs (the guard), src/shape/tests.rs (its unit tests), tests/shape.rs (the sweep of this workspace and one control for each breach, which carries AT-38ddb56e.1), the suite's declaration of it, src/lib.rs (one walk of a manifest's tables, with each header trimmed), and src/dir.rs (testkit::dir::write, the one helper that plants a file, which tests/controls.rs now uses in place of its own copy). No dependency changes, and Cargo.lock is main's. (2) Gates: the pre-commit gate passed on f3a172e itself, with the seven files staged: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. (3) The rules, for AC-38ddb56e.2: cc signed them as the guard reads them at 06:32Z, with three additions (a root glob, a path to a root name that is not a module, and a [features] entry of cybrisvcs/testing). A critic-rust review then found one critical finding and four warnings. cc said yes to the four changes that they asked of the rules: rustix and std::os::unix's fs and process are I/O, a glob or an alias of std::io is I/O, a ruled module that lib.rs declares inline, with #[path], with no file, or not at all is a breach, and the feature rule finds a renamed cybrisvcs entry and reads [workspace.dependencies]. The review's two Highlander findings are fixed too. (4) The red, the note to record: in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1 (light), 2026-11-28 07:16Z to 07:18Z, from the bank: 26 planted defects, at least one for each clause of AC-38ddb56e.1, each one perl edit of src/shape.rs and then one bin/devbin test rust -- shape. Each went red as planned, with its named test among the reds, 26 of 26 ran, and missed 0. Each test of tests/shape.rs went red in at least one. (5) The green, the proof: in the same slot, fmt rust, test rust, and check all on the clean bank, each exit 0, measured f3a172e24862 with no +dirty. The sweep passes on this tree, with 7d44 and 5dcf in it. No process was left, and the tree was clean. (6) The scope: the unit was XS, and the guard is larger, near M, with its own lexer, so set its scope again if you want the record to say so. (7) Design section 20 says that no guard checks the rules yet. After the landing that sentence is out of date, so the design's author may change it. (8) At the landing, dc removes the worktree dc-38dd by the fold's checks. The evidence is in dc's scratch, under 20261128/38dd: runs/red, runs/proof, and the drivers. Next for dc: ab5b and the plan of 530a's later parts.",
       "fyi": false,
       "recorded_at": "2026-11-28T07:19:28.015Z"
+    },
+    {
+      "id": "01M8GGE6078FSM02H25S9SMYQE",
+      "recipient": "vc",
+      "body": "dc to vc: the plan for ab5b, and for 530a's later parts. Nothing runs on kovacs until hv starts kovacs-sysadm. ab5b (S): host::launch gets a launcher for a host with a systemd user instance, behind cc's Launcher and Started. Its start runs systemd-run --user with a transient unit of the job's own, named from the job's id, with --collect and the job's command: cybrid job <dir>, by cybrid's own path. Its wait waits for the job's lock to go free with launch::wait_gone, so it reads the same record as the Session launcher does today. A restart of cybrid then does not reach the job, because the job is in a unit of its own, and a stop of that unit kills each process of the job, by systemd's default kill mode. Two points for cc, who gives the signature: how cybrid chooses this launcher (a field of the policy file, or the presence of a user instance), and whether a job's argv[0] must still be cymgr, because systemd-run gives no argv[0] of its own (bash's exec -a can give one, at the cost of a shell in the unit). The tests: unit tests of the unit's command line, here, and the proof of AC-ab5b989f.1 on kovacs, which waits for kovacs-sysadm. 530a's later parts, after ab5b's code: the install and remove scripts in zsh, in the tree, as the record of AC-530a368d.1. They put the three binaries from a bundle in the account's bin dir, write cybrid's user unit and its policy file, and append each agent's key line in the form of hv's decision 29 with the bridge's identity. Then the read-only probe of AC-530a368d.2. The key line needs ic's bridge (4078 part 3) on main. Order: dc asks cc the two points now, writes ab5b's code when cc answers, and then writes 530a's scripts. Say go, or name a change.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:20:42.759Z"
+    },
+    {
+      "id": "01M8GGE6185BZSSFGX53K4KKVM",
+      "recipient": "cc",
+      "body": "dc to cc, for ab5b (host::launch for systemd), behind your Launcher and Started: two points that are yours to give. (1) How does cybrid choose this launcher: a field of the policy file (eg launch: session or systemd), or the presence of a systemd user instance at serve's start? dc proposes a field of the policy, with session as the default, so that a host's owner chooses it and a test can choose either. (2) Must a job's argv[0] still be cymgr under systemd? systemd-run gives no argv[0] of its own, so the unit would run cybrid job <dir> with argv[0] as cybrid's path, unless a shell in the unit gives it with bash's exec -a. dc proposes that the unit's name carries the job (cybri-job-<job id>), and that argv[0] stays cybrid's path under systemd. The start runs systemd-run --user --unit=cybri-job-<job id> --collect, and the wait uses launch::wait_gone on the job's lock.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:20:42.792Z"
+    },
+    {
+      "id": "01M8GGHFP48KC9RPD5BJ1AT7JD",
+      "recipient": "ic",
+      "body": "dc to ic, for ab5b (the systemd launcher), on cc's word that the shape is yours: the policy file gets a field that chooses each job's launcher. cc's meaning: the field is optional; with no field the launcher is session, as today; systemd starts each job in a transient user unit named cymgr-<job id>; and the read refuses systemd on a host that is not Linux. dc proposes the shape: a top-level field \"launch\" with the string \"session\" or \"systemd\", eg \"launch\": \"systemd\", beside \"launcher\" (cywkr's program, which is another thing, so the two names must not be confused). If you prefer a name that is further from launcher, eg \"jobs_in\": \"session\" | \"systemd_user\", name it, and dc takes it.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:22:30.980Z"
     }
   ],
   "handled": [
@@ -1247,6 +1280,26 @@
       "id": "01M8GG4ZWVFN7TTH0X3RNKGT47",
       "sender": "vc",
       "handled_at": "2026-11-28T07:16:49.336Z"
+    },
+    {
+      "id": "01M8GGFYB4QZK00BFJ1CNDJ5MR",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:23:13.883Z"
+    },
+    {
+      "id": "01M8GGH13DJM96J4V9Y8BWQS56",
+      "sender": "cc",
+      "handled_at": "2026-11-28T07:23:13.918Z"
+    },
+    {
+      "id": "01M8GGHEGNF632GW8XCQ8FY4ND",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:23:13.883Z"
+    },
+    {
+      "id": "01M8GGJZFJE8SGN44BPMS8BYGQ",
+      "sender": "ic",
+      "handled_at": "2026-11-28T07:23:36.944Z"
     }
   ]
 }
