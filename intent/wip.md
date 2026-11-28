@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T17:52:31Z:v0.33: vc - the 12 runs go; kovacs-sysadm ACKed the live run's notice"
+verblock: "2026-11-28T18:13:23Z:v0.34: vc - the eighth localfold; the 12 runs go on in the background"
 ---
 
 # Work In Progress
@@ -12,13 +12,13 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST1d6c2e2: the build spike. Steps 1 and 2 are proven. The next milestone is step 3: the cost of a job to an agent, measured in two arms, and one live run by one Claude through the MCP tools.**
 
-The 12 runs of the measure go since 2026-11-28 17:39:23Z, after hv's seventh compact of the day, and vc told hv at their start. kovacs-sysadm read the notice of the live run and gave its ACK.
+Each seat folds for hv's eighth compact of 2026-11-28, and no seat is released. After the compact, each seat runs `/in-session`, picks up, and goes on from its resume line with no new go. The Desk grants no new run until then. The 12 runs of the measure go since 17:39:23Z and keep going in the background through the fold. kovacs-sysadm read the notice of the live run and gave its ACK.
 
 The path to step 3:
 
 1. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each. Arm one's shell runs in the sandbox of Claude Code, and both arms run the same 20 calls in the red job (hv's decisions 48 and 49). At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run. The dry run of arm one passed with these settings. A second dry run of arm one passed with the wider read block that the Notes describe. The probe also checks that a request of the shell through Claude Code's own proxy to an outside host fails, and that check held at the first probe of the 12 runs. After a run of arm one, the harness moves what the run left in the sandbox's temp places into the run's own directory, so that each run starts clean. If a subject lists the shared temp directory in one of the 12 runs, the measure stops after that run.
 2. vc reads the counts and gives hv the table, with the baseline of 2026-11-27 beside it. hv rules on the pass line, and on go or stop.
-3. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50). hv ruled on its plan (hv's decision 51): its cap is USD 6, and it does not wait for the fix of `cybri_submit`. cc's plan is complete: the Claude is told to run each job once, a watch cancels a second job on kovacs at once, and reads before the session stop the run if kovacs is not as the plan says. ic read the plan and found no limit of headless mode that changes the run, and ic runs it in a live mode of the measure's harness. The job on kovacs is expected to read as incomplete, as step 2's job does, and that by itself does not fail the run. kovacs-sysadm read the notice and gave its ACK with no objection. The live run follows the measure and dc's light slot, on the Desk's grant.
+3. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50). hv ruled on its plan (hv's decision 51): its cap is USD 6, and it does not wait for the fix of `cybri_submit`. cc's plan is complete: the Claude is told to run each job once, a watch cancels a second job on kovacs at once, and reads before the session stop the run if kovacs is not as the plan says. In the measure, a Claude sent a trial job and cancelled it before a test ran. hv ruled that the rule of one job on kovacs stays in that case too (hv's decision 53), and the Claude is told to send no trial job there. ic read the plan and found no limit of headless mode that changes the run, and ic runs it in a live mode of the measure's harness. The job on kovacs is expected to read as incomplete, as step 2's job does, and that by itself does not fail the run. kovacs-sysadm read the notice and gave its ACK with no objection. The live run follows the measure and dc's light slot, on the Desk's grant.
 
 Beside the path:
 
@@ -39,7 +39,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 - For hv to place: the units that waited for step 2's proof. vc holds them until hv rules go or stop on step 3, because none is on the path, and hv can ask for one sooner. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.
 - After the live run (hv's decision 51): three settings for a job's environment that forbid a fetch by cargo and an install by rustup. They go in together, as one small unit: dc changes the policy's template (size XS), one act on kovacs installs it, and a record run shows that no test result changes. That act needs hv's go.
-- After the measure: the shape of a job's steps in the tool `cybri_submit`, which a fresh Claude had to probe (size XS as a worked example with a test, or size S through the schema). hv ruled that the measure takes the interface as it is on main (hv's decision 47), and that the live run does not wait for the fix (hv's decision 51).
+- After the measure: the shape of a job's steps in the tool `cybri_submit`, which a fresh Claude had to probe (size XS as a worked example with a test, or size S through the schema). In the measure, 2 of the first 4 sessions of arm two sent a trial job that the host accepted, and cancelled it before a test ran. hv ruled that the measure takes the interface as it is on main (hv's decision 47), and that the live run does not wait for the fix (hv's decision 51).
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
 - After step 3, from hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
 

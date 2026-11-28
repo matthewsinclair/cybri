@@ -1,8 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-11-28 16:14Z) FYI only -- no response needed.
-
-Decision 51 of hv, of 2026-11-28: the live run of step 3 does not wait for the fix of cybri_submit, its cap is USD 6, the three pairs go onto kovacs after it, and the crates stay. Nothing in it changes the measure. The plan of cc is at sha256 f15f27b417a5c981, in the scratch of cc at 20261128/cc55-live/plan.md, with five questions for ic; ic reads it at the wait of the 12 runs. vc told hv that the read for limits of headless mode is not yet done.
+_(empty)_
 
 ---
 

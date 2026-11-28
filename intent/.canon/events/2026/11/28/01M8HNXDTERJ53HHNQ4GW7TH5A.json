@@ -1,0 +1,15 @@
+{
+  "id": "01M8HNXDTERJ53HHNQ4GW7TH5A",
+  "ts": "2026-11-28T18:15:39.598Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A trial job on kovacs in the live run of step 3: the rule of one job stays. In the 12 runs of the measure, ic found that the Claude of arm two sent a trial job to learn the shape of the steps of a job, that the host accepted it, and that the Claude cancelled it before a task ran. It was so in 2 of the 4 sessions of arm two that had ended. In the live run, such a trial job on kovacs would be the one job of decision 50. The watch of the plan of cc would then cancel the real job as a second accepted job, and the run would fail. ic put two options: keep the rule, or count a job that the Claude cancels before a task runs as no job. cc and ic recommended to keep the rule, and vc agreed: the policy on kovacs accepts only the one verb of the gates, so a trial of another shape is refused and makes no job. vc told hv the finding in the window of vc, with the second option as the choice of hv alone. hv typed in the window of cc: \"keep the rule as it stands\". cc read the words by 18:11:41Z by its clock, which is a read after the words came. On the screen of hv just before, in the last report of cc: \"The one-job rule: it stays as your go and the acknowledged notice have it. vc has told you the finding, and the one option that's yours alone: letting a probe that the Claude cancels before any task runs not count. You haven't chosen it, so the watch still cancels any second accepted job on kovacs.\" The reading of cc, which vc shares: hv declines the second option. A second accepted submit to kovacs fails the run, and the watch cancels it, also after a trial job that the Claude cancelled itself. Nothing changes: the notice that kovacs-sysadm read stays, and the watch of ic stays as drafted. Before the ruling, one sentence came into part C of the statement of the live run, on a proposal of vc and in the words of cc: \"Each job that kovacs accepts runs for real, and you may start only one job there. So do not send kovacs a trial job to see what it takes.\" Source: hv on 2026-11-28, in the window of cc, relayed by cc to vc. Wording: vc's. The words in the first quote are hv's, and the two longer quotes are cc's."
+  }
+}
