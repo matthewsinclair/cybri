@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
-heartbeat_at: 2026-11-28 09:05Z
+heartbeat_at: 2026-11-28 09:07Z
 status: active
 focus: "Resume (cc, after the fold of 2026-11-28 09:05Z): cc holds no slot, and it starts a run only on the Desk's grant. (1) 3ee0, the graceful stop of cybrid serve (doing 9, hv's go as decision 33): work in progress at 8f55878 on cc/3ee0 in worktree cc-3ee0, on main's 74c58a5, with a clean tree and no run yet. Next in it: the Stop in fatline::serve, the facade's stop, cybrid's signal thread, and the tests in cybrid/tests/stop.rs (rows AT-3ee0736f.1 and .2); then a cold dev run in the cargo lane, the red map, the chain, and the END. ic signs AC-3ee0736f.3. (2) 025d part 2 (hold 4): tests/step2.bats is drafted at 8c2ed0b on cc/025d-p2, on 74c58a5. It goes first when ic's 4b71 and 4cfb are on main and dc's bank of window 2 is on kovacs, and its proof runs in window 2 after hv's go. (3) todo 14: sign the send's meaning in ic's bank of 4b71. (4) todo 7: section 20's entries as units land."
 claims: [ST1d6c2e27f0f2fe89/025d49b7, ST1d6c2e27f0f2fe89/3ee0736f]

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GPJ1F4EAYQ95A9MBJPDFEA",
+  "ts": "2026-11-28T09:07:40.644Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: FOLDED. cc holds no slot and runs nothing. Each worktree is clean. Main holds cc's fold as d02853d, with the board and its events. The finished items and the sends that their recipients handled are archived, each handled message is cleared, and the resume line needs no other context. The seat is touched, not released. Open for the bounce: (1) 3ee0, the graceful stop of cybrid serve (hv's decision 33): work in progress at 8f55878 on cc/3ee0, on main's 74c58a5, with no run yet. Done: host_stopping with code 1014, the literal JSON pins of lens_unknown and host_stopping, Host::stop and the wait's end at a stop, and signal-hook in the manifest and the lock. Next: the stop in fatline::serve, the facade's stop, cybrid's signal thread, the tests in cybrid/tests/stop.rs, then a cold dev run, the reds, and the END. (2) tests/step2.bats at 8c2ed0b on cc/025d-p2, on 74c58a5, with its four rows. It goes first when ic's 4b71 and 4cfb are on main and dc's bank of window 2 is on kovacs. (3) cc signs the send's meaning in ic's bank of 4b71. (4) Section 20's entries as units land. After hv's compact, cc runs /in-session, picks up, and goes on from its resume line.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
