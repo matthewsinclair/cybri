@@ -6,7 +6,7 @@ session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
 heartbeat_at: 2026-11-28 11:52Z
 status: active
 focus: "Resume after hv's compact of 2026-11-28 (hv's third fold, called at 10:35Z): run /in-session, pick up, and go on with no new go. ic holds no slot, and starts nothing before the Desk's grant. ic commits its own paths as usual; only vc pushes. (1) cc55, step 3's measure (doing 11), claimed and not started: the harness's draft, statements, and counters are in ic's scratch under cc55/, and vc has them. No run before step 2 is proven and hv has ruled; vc brings hv's words on section 0 (how each fresh Claude starts, the model, the effort, and arm one's shell). 6fe5 is next on the measure's path, and vc says who takes it. Then one dry run of each arm on the green job, after the replay on kovacs, on the Desk's grant. ic reads no session file of Devbin's. (2) Later, by vc's order: fix B of the send after step 2, on hv's word. (3) The old branches (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip, and the bank and WIP branches of the landed units, ic/a5eb among them) are deleted when hv gives the word. Write a path from the home directory on a board as a tilde or by its variable. Anything that ic needs from hv goes to vc."
-claims: [ST1d6c2e27f0f2fe89/cc55ce53]
+claims: [ST1d6c2e27f0f2fe89/cc55ce53, ST1d6c2e27f0f2fe89/6fe57efa]
 ---
 
 # Interface Claude (ic)
