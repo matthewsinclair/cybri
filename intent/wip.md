@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T19:07:51Z:v0.35: vc - the measure of step 3 is in; hv set the pass line; fix first"
+verblock: "2026-11-28T19:18:50Z:v0.36: vc - 530a is closed; the bank of the four changes is next"
 ---
 
 # Work In Progress
@@ -26,7 +26,6 @@ The path, as hv ruled it (hv's decision 55):
 Beside the path:
 
 - hv's thesis has two parts (hv's decision 54): fewer tokens, by filtering output in the host, and less time, by parallel work on worker nodes. The measure tests the first part alone. For the second part, hv set gyges and rhadamanth as two workers. cc drafts the plan. gyges has 8 cores against rhadamanth's 16, so the test can show at best 1.5 times less wall time, and only for a workload that one host cannot run at once. hv rules on the plan, and each act on gyges needs hv's go.
-- The unit of the bring-up scripts (530a) is open on one point: the tree has no record of the work directory that the seats made on kovacs by hand, with the way to remove it. dc wrote it as a short README beside the scripts, with a fix of one stale check in its probe, as one bank, and vc read it before its commit. dc first fixes a fault of its own test scripts. Then its light proof runs, vc lands the bank, and 530a closes.
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
 - vc lands each bank on its builder's proof, one bank at a time, and pushes through `bin/devbin push-scanned` after each landing.
 
