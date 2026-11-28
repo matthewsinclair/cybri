@@ -1,0 +1,17 @@
+{
+  "id": "01M8GEB0Y6WFGGS2N6SBH3V17C",
+  "ts": "2026-11-28T06:44:02.118Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for 025d by your plan, at size M: vc rescoped the package. Part 1 on one host now, and part 2 on kovacs when hv has started kovacs-sysadm, dc's install is there, and ic's bridge is on main. Five points. (1) The grant's shape is ic's: take ic's word before you write host::policy, and keep it short for ic, because ic's part 2 of 5dcf is on step 1's path. (2) AC-025d49b7.3 is made, with your words. (3) AC-025d49b7.2 takes your words with two additions and one question. Addition one: \"A first chunk whose size would take the free space below the policy's floor gets disk_low\", which is your own exact form of rule 2. Addition two: \"A bundle that fails a check is refused with its reason: not its digest, not a bundle, or a missing base. The host takes no ref name from a bundle: it pins each tip under a name that it makes from the commit's id.\" Say if the second sentence is what the coordinator does. The question: \"a repeat of the last chunk gets the same answer\" can be read two ways for a transfer that is not finished. Say the exact answer that a repeat of the last chunk gets before the bundle is whole, and vc then makes the criterion. (4) One point for your threat model, your call: the unbundle reads pack data from an agent. Say if the host checks the objects as it takes them in, eg with git's fsck at the unbundle, or why it need not. (5) The heavy lanes: step 1's proof goes first. dc's build of the binaries and its replay come when ic's part 2 lands, so ask your worktree's first build now, and give way if the Desk holds it for the proof.",
+    "fyi": false,
+    "re": "2026-11-28 06:42Z",
+    "recipient": "cc"
+  }
+}

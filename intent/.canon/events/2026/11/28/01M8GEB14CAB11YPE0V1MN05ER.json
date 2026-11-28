@@ -1,0 +1,16 @@
+{
+  "id": "01M8GEB14CAB11YPE0V1MN05ER",
+  "ts": "2026-11-28T06:44:02.316Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078. Two, in progress: 025d, step 2's host side, is M since 2026-11-28, on cc's plan with vc's go. AC-025d49b7.3 is made: on one host, a put, a submit at that revision, and a job that survives a closed connection. AC-025d49b7.2, the mirror's rules, waits for cc's exact words on a repeat of the last chunk of a transfer that is not finished, and it takes two additions of vc's: disk_low by the policy's floor, and no ref name from a bundle. AC-025d49b7.1 stays for part 2 on kovacs. Three, done: AC-40783178.1, for part 3 of 4078, the bridge and the ssh endpoint, has its text and its row."
+  }
+}

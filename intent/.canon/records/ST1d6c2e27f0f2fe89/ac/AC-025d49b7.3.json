@@ -1,0 +1,8 @@
+{
+  "id": "AC-025d49b7.3",
+  "text": "On one host, a client of cybrid serve sends a revision that the host lacks with tree.put, and a submit at that revision then runs in a workspace at that revision. The client closes its connection, the job goes on, and a client on a new connection finds the job and its end.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
