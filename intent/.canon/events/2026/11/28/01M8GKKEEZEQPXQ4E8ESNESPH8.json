@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKKEEZEQPXQ4E8ESNESPH8",
+  "ts": "2026-11-28T08:16:00.991Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S), on vc's go (2026-11-28). Banked as b36d146 on dc/ab5b, on main's 2dfd826 (patch-id c4465e1ee004), in worktree dc-ab5b, whose tree is clean. cc signed the launcher and its wait (07:59Z). The critic's fixes are in the bank: one line in cybrid's log when the process that a launcher waits for ends with a fault, for both launchers; the wait's test of the order, systemd-run's exit first and then the lock; the docs of Launcher, Session, and UserUnit, with cc's limit on the unit's name; a null refused in jobs_run_in; the unit's test from StateDir::job; and a Linux twin of the read of systemd_user, whose red is on kovacs. The line in cybrid's log goes past cc's form, so dc asked cc for a yes (08:14Z). The chain in the Desk's light slot, 08:11Z to 08:14Z and released: the base 8 of 8 ok, 14 of 14 planted defects red as planned, and the proof fmt 0, test 0 (457 passed), check all 0, with a clean tree and no leftovers. The END went to vc at 08:15Z, and vc lands it by cherry-pick when cc says yes. After the landing: remove dc-ab5b by the fold's checks. AC-ab5b989f.1 is proven on kovacs in the window, with cc's restart of cybrid's unit (025d part 2), dc's own stop of a job's unit, and the Linux twin's red (false in place of the host's test)."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKKEPHSAHM2N7CZWGV85JE",
+  "ts": "2026-11-28T08:16:01.233Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 4,
+    "text": "530a's later parts, on vc's go (2026-11-28), after ab5b's code. The install and remove scripts, in zsh, in the tree, are the record of AC-530a368d.1. dc writes them on a branch on main, and they land after the kovacs window with the probe's output. The install puts the three binaries (cybri, cybrid, and cywkr) from the build in the account's bin dir. It writes cybrid's user unit, which keeps the default KillMode, with cybrid serve <policy file>. It makes each project's mirror repository, because cybrid makes no repository (cc's 025d). It writes the policy file in 025d's form: identities is a map from each name to its grant, min_free_bytes is at the top level, and jobs_run_in is systemd_user (ab5b). It appends each agent's key line, in hv's decision 29 with the bridge's form: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\" by its absolute path, then the public key and the identity. Lines stay static, with no certificate (hv's decision 30). <name> is the model's IdentityName, and the policy names it. The bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false (AC-40783178.1, cc's correction). The address stays an argument, so the tree's record says only that the line has a from option. The remove script takes out only the lines and the files that the install made. AC-530a368d.2's read-only probe shows the binaries, the user unit, and each key line with restrict, the from option, and the forced command. cc's needs for 025d part 2: the policy with jobs_run_in systemd_user, devbin with the verb of its kovacs gates, an empty mirror for devbin, and the agent's private key in rhadamanth's scratch. kovacs-sysadm acked the plan at 08:10Z, with three conditions: the window needs hv's go in kovacs-sysadm's session as well as the Desk's grant; kovacs-sysadm takes each exact key line to hv before dc writes it; and kovacs-sysadm reads the install and remove scripts, by path and sha256, before they run. The build and the bundle go in the work directory that kovacs-sysadm named. The window is one heavy run, alone, with a bound: the build (bin/devbin test rust at a main with ab5b and the bridge), the install, the probe, the proofs of AC-ab5b989f.1 and of 025d part 2, and the sshd's three properties (dc to vc, 08:13Z). Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges."
+  }
+}
