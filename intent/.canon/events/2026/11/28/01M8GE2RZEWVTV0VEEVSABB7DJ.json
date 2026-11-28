@@ -1,0 +1,16 @@
+{
+  "id": "01M8GE2RZEWVTV0VEEVSABB7DJ",
+  "ts": "2026-11-28T06:39:31.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 27,
+    "text": "hv's six ideas of 2026-11-28. hv ruled on the note's four questions on 2026-11-28, by phone through the Desk: option A in each (hv's decision 30). The note is docs/research/agent-contract-logs-and-views.md. What is left for vc. One: the transcript of one real job for hv's review, after ic's part 2 of 5dcf, part 3 of 4078, and the trace flag. a5eb's code starts after hv's review of it. Two: a proposal to hv of where the lens records with the declared filters, and the client's follow mode, land: the spike's thread, the swarm's thread, or a new one. Both come after step 3's measure, and no package is made before hv's go. Three: signed submits come up again with the proof records, after a go. Four: hv has vc's own short form with three more items, through the Desk: the MCP server's registration (todo 6), the bash handler of push-scanned (todo 25), and vc's refused announces (watchout 2). vc records each answer when the Desk relays it."
+  }
+}
