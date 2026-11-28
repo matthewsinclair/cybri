@@ -1,0 +1,16 @@
+{
+  "id": "01M8H5JT55J2RXPC0PHCSK93X5",
+  "ts": "2026-11-28T13:30:14.565Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, the harness, claimed. hv's rulings, through vc: option A, bare runs on an API key, with a config directory of the measure's own and cybri's server from a config file of each run; claude-opus-5-5 at medium effort in both arms (hv's decision 41); the sandbox for arm one's shell if devbin's tests pass in it at the dry run, else vc goes back to hv; a cap of USD 10 a run for the dry run (hv's decision 44); and go ahead as ruled (hv's decision 45). hv's API key is in a file that only the harness reads (its place is in ic's memory). The helper in ic's scratch, under cc55, is the apiKeyHelper of each run, and it prints only the key's value, into claude's own process. The harness is ready in ic's scratch under cc55: 17 files by its manifest, with the binaries and the kept policy of 6fe5's green chain. A stub try with no API call ran both parts of the dry run end to end. The dry run goes in two parts, by vc's order. Part one, arm two alone on the green job, runs on the Desk's ask 01M8H5E9C11NGYYV48ZA1KQ10T. Part two, arm one on the red job, is one heavy ask after window 3's act 3 on kovacs. The START and the END of each go to the Desk and to vc. Each END gives the cost that claude reports, the four usage counts, the rule's count, the result's subtype, and the key's count. A run that the cap cuts is void, and vc hears of it at once. hv sets the cap of the 12 runs on the dry run's report. AC-cc55ce53.1's live run with kovacs waits for step 2."
+  }
+}
