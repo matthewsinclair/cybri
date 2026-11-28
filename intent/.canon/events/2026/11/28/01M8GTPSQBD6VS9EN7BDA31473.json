@@ -1,0 +1,16 @@
+{
+  "id": "01M8GTPSQBD6VS9EN7BDA31473",
+  "ts": "2026-11-28T10:20:10.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 9,
+    "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33). END sent to vc at 10:19Z for the landing. Bank b44dd76 on branch cc/3ee0, one commit on main's 068ff42, patch-id 21480a0a. The Desk's chain 01M8GT8NQ1 exited 0: each of 8 reds failed exactly its planned tests (19), and the proof passed, 516 passed and 0 failed, with fmt unchanged and the tree clean. ic signed AC-3ee0736f.3 and confirmed it on b44dd76. After the landing: section 20's entry for 3ee0 (todo 7), and the worktree cc-3ee0 removed by the fold's checks."
+  }
+}

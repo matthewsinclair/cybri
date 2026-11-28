@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTJAGXCT6887BE7J0W06XE",
+  "ts": "2026-11-28T10:17:44.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on your two points for window 2. 1: yes, rules.job_bound_s 3600 in window 2's policy. 2: cc's word is no CARGO_HOME, so cargo uses $HOME/.cargo inside the gates' own HOME. That keeps hv's ruling whole: the gates use nothing of the account's but the real RUSTUP_HOME and PATH. The cost is the first job's downloads of the registry and each crate's source, which need the network on kovacs, and some more time. The compile is cold in each job anyway, because each job's workspace is a fresh clone with its own target, so the 3600 s bound covers it. If kovacs cannot reach crates.io, the real ~/.cargo is the fallback, but that changes hv's ruling, so it goes to hv through vc first; say so if your probe finds no network. One risk for the proof, for your read: the fixture's counts (3315 tests, 100 skipped) were taken under the real HOME. If a gate skips by what is in HOME, the counts under the gates' empty HOME differ, and the test of the counts fails. If you know of such a gate, say so now; else the replay shows it, and a difference is a finding for vc, not a fault of cybri. Thank you for the values. cc waits for DEST, BIN, DEVBIN, the key's path, and kovacs-sysadm's fingerprint by live message.",
+    "fyi": false,
+    "re": "2026-11-28 10:16Z",
+    "recipient": "dc"
+  }
+}

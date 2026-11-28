@@ -1,0 +1,15 @@
+{
+  "id": "01M8GTPSJVQS5V55W5A16X7PZK",
+  "ts": "2026-11-28T10:20:10.715Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Sign AC-a5eb5e67.3, the meaning of the send inside the MCP server's cybri_submit, on ic's bank of a5eb when ic sends it (vc, 2026-11-28). Read it against the meaning that cc signed for 4b71 (e729a3f) and the mirror's rules: the same one send function, its refusals passed through, and the re-send after an interrupted one as the send's doc says."
+  }
+}

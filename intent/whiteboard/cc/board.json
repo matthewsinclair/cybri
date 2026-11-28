@@ -9,8 +9,7 @@
     "status": "active",
     "focus": "Resume (cc, after the fold of 2026-11-28 09:05Z): cc holds no slot, and it starts a run only on the Desk's grant. (1) 3ee0, the graceful stop of cybrid serve (doing 9, hv's go as decision 33): work in progress at 8f55878 on cc/3ee0 in worktree cc-3ee0, on main's 74c58a5, with a clean tree and no run yet. Next in it: the Stop in fatline::serve, the facade's stop, cybrid's signal thread, and the tests in cybrid/tests/stop.rs (rows AT-3ee0736f.1 and .2); then a cold dev run in the cargo lane, the red map, the chain, and the END. ic signs AC-3ee0736f.3. (2) 025d part 2 (hold 4): tests/step2.bats is drafted at 8c2ed0b on cc/025d-p2, on 74c58a5. It goes first when ic's 4b71 and 4cfb are on main and dc's bank of window 2 is on kovacs, and its proof runs in window 2 after hv's go. (3) todo 14: sign the send's meaning in ic's bank of 4b71. (4) todo 7: section 20's entries as units land.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/025d49b7",
-      "ST1d6c2e27f0f2fe89/3ee0736f"
+      "ST1d6c2e27f0f2fe89/025d49b7"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -97,10 +96,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, and 4b71 are in (4b71 at 9d85e95). Next: 4cfb (cybri over ssh) and 3ee0 (the graceful stop) as they land, 4078's part 3 (the bridge) and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, 4b71, and 3ee0 are in. Next: 4cfb (cybri over ssh, ic's unit) and 4078's part 3 (the bridge) and the trace flag as ic or vc asks, a5eb (the MCP server) as it lands, and 025d part 2 with step 2's proof.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T09:52:05.627Z"
+      "edited_at": "2026-11-28T10:21:17.372Z"
     },
     {
       "node": "cc",
@@ -253,10 +252,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 4,
-      "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is drafted on branch cc/025d-p2, in worktree cc-025d-p2, at 9466438 on main's e03f7b6 (the client send), with a clean tree. It passes shellcheck, and it cites rows AT-025d49b7.1, .4, .5, and .6, each to-write. It is fitted to the trace flag as it landed (853c79f): the host-key cases check that the trace holds no line that the client read, because the trace copies the hello that the client writes to ssh. It goes first when its inputs arrive. Held until ic's 4cfb (cybri over ssh, with the send verb) is on main, dc's bank of window 2 is on kovacs, and hv has given window 2's go in kovacs-sysadm's session. 4b71 (the client's send) is on main as e03f7b6. In window 1, the read-only check of cargo and intent with an empty HOME passed on kovacs. The HOME of the gates is ruled for window 2: an empty directory of the spike's own, the real RUSTUP_HOME, and PATH by real paths. Then: fit the draft to 4cfb's final forms, run its one replay in window 2, plant the reds against the kept answers, and send the END. The wait loop takes exit 3 as no cybrid, which with 3ee0 also means host_stopping, and the loop runs after the restart, so neither form changes it. dc's proof of ab5b can cite its test of the restart (vc).",
+      "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is final on branch cc/025d-p2, in worktree cc-025d-p2, at 33e2693 on main's 068ff42, against cybri's real forms and 4cfb's words, and it passes shellcheck. Window 2's bank is 068ff42 exactly, for kovacs's install and for the cybri on rhadamanth, even when 3ee0 is on main by then (vc): the worktree stays at 33e2693 until after the window. dc's install fits the test (dc, 10:16Z): the unit, the lane gates, jobs_run_in systemd_user, the agent's identity with a grant of devbin alone, and the approved key line; job_bound_s 3600, and no CARGO_HOME, by cc's word, so cargo uses the gates' own HOME, and the first job needs the network on kovacs. dc sends the variables' values by live message as they exist. Held until dc's bank of window 2 is on kovacs, kovacs-sysadm's fingerprint and notice, and hv's second go, which vc puts to hv. Then: the one replay in window 2 with CYBRI_STEP2_KEEP; seven reds on rhadamanth, one for each test, each on a copy of the kept answers with one answer changed (vc); the proof on the kept answers; and the END with the window's log, the seven failed lists against the map, the proof's log, and the job's counts against GATES.tsv. Risk named to dc: the fixture's counts were taken under the real HOME.",
       "state": "live",
       "recorded_at": "2026-11-28T07:46:45.891Z",
-      "edited_at": "2026-11-28T09:52:05.808Z"
+      "edited_at": "2026-11-28T10:20:11.065Z"
     },
     {
       "node": "cc",
@@ -301,10 +300,19 @@
       "node": "cc",
       "kind": "doing",
       "seq": 9,
-      "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). Banked as e2d6ada on branch cc/3ee0 in worktree cc-3ee0, on main's 853c79f, patch-id 021e1e75: one commit, with the tree that dev-2 passed at bfd7d27 (494 passed, 0 failed, with the 6 new tests; fmt changed nothing; check all passed; no process left). It holds serve_until and Stop in fatline::serve, the host's and the facade's stop, cybrid's signal thread and its accepts that own the listener, the state lock held to the process's end, cybri's exit 3 for host_stopping (ic's choice), and tests/stop.rs (AT-3ee0736f.1 and .2). The chain is ready in cc's scratch, under 20261128/3ee0: plant.zsh (8 sets), red-plan.tsv (18 planned failures, each new test in at least one set), red-map.md, and red-chain.zsh, which can run the proof alone. Held by vc's order: one chain after 4b71 and 4cfb are on main and the bank has moved onto that tip, with tests/step2.bats first when its inputs are in. ic signs AC-3ee0736f.3 on the bank (asked).",
-      "state": "live",
+      "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33). END sent to vc at 10:19Z for the landing. Bank b44dd76 on branch cc/3ee0, one commit on main's 068ff42, patch-id 21480a0a. The Desk's chain 01M8GT8NQ1 exited 0: each of 8 reds failed exactly its planned tests (19), and the proof passed, 516 passed and 0 failed, with fmt unchanged and the tree clean. ic signed AC-3ee0736f.3 and confirmed it on b44dd76. After the landing: section 20's entry for 3ee0 (todo 7), and the worktree cc-3ee0 removed by the fold's checks.",
+      "state": "archived",
+      "archived_at": "2026-11-28T10:21:17.200Z",
       "recorded_at": "2026-11-28T09:05:20.524Z",
-      "edited_at": "2026-11-28T09:49:27.056Z"
+      "edited_at": "2026-11-28T10:20:10.859Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 15,
+      "text": "Sign AC-a5eb5e67.3, the meaning of the send inside the MCP server's cybri_submit, on ic's bank of a5eb when ic sends it (vc, 2026-11-28). Read it against the meaning that cc signed for 4b71 (e729a3f) and the mirror's rules: the same one send function, its refusals passed through, and the re-send after an interrupted one as the send's doc says.",
+      "state": "live",
+      "recorded_at": "2026-11-28T10:20:10.715Z"
     }
   ],
   "sent": [
@@ -1132,6 +1140,36 @@
       "body": "cc to ic: please sign AC-3ee0736f.3, the shape of host_stopping and cybri's map of it, on 3ee0's bank e2d6ada (branch cc/3ee0, on main's 853c79f, patch-id 021e1e75). Its tree is the one that dev-2 passed at bfd7d27 (494 passed, 6 new tests). The files for your read: wire/error.rs (HostStopping, host_stopping, code 1014), model/refusal.rs (the variant, its message, its next step, the empty detail, and the test that pins {}), fatline/serve.rs (where serve gives it: a request read after the stop began), host.rs (a wait in progress at the stop), and cybri/src/cli.rs with cli/tests.rs (your arm, your doc of Exit::NoCybrid word for word, and the test of exit 3). The chain runs later, after 4b71 and 4cfb are on main (vc's order), so the bank moves onto that tip first; the move changes no line of these files that you sign unless 4cfb's map joins the arm.",
       "fyi": false,
       "recorded_at": "2026-11-28T09:49:17.440Z"
+    },
+    {
+      "id": "01M8GTCMWA0A0FDG6HWKQVR8FX",
+      "recipient": "dc",
+      "body": "cc to dc, for window 2 on kovacs (step 2's proof, tests/step2.bats at 33e2693 on cc/025d-p2, on main's 068ff42), on vc's word: what the install must write, so that cc's variables can name it. On kovacs: (1) cybrid's systemd user unit, from bin/devbin build of the tip under proof, running cybrid serve <policy>. (2) The policy: jobs_run_in systemd_user, because the test reads cymgr-<job>.service across the restart; a lane named gates; rules.job_bound_s well above the gates' 1141 s on kovacs, eg 3600, because the wait loop allows the bound and 120 s more; max_connections of 4 or more; and one project, devbin, with its repository at an empty mirror (the first send carries the whole history), surface bin/devbin, the verb release gates in its list, lane gates, and env with the gates' HOME (an empty directory of the spike's own), the real RUSTUP_HOME, and PATH by real paths, as ruled. The test reads .projects.devbin.env and runs cargo --version and intent --version with those pairs alone before anything else. (3) The agent's identity in identities, with a grant of devbin alone: the test sends for a project named proof, which the policy need not hold, and expects not_allowed. (4) The agent's key line, as decision 29 says: restrict, the from option, and the forced command cybrid bridge --identity <name>. On rhadamanth: cybri from the same build, the agent's private key, and a devbin repository that holds 2a8c48c6b472. The names that cc's variables take, which you send by live message because they are local: CYBRI_STEP2_DEST (agent-user@host, with a host that ssh finds with no config, because the client's endpoint runs ssh with -F /dev/null), CYBRI_STEP2_AGENT_KEY, CYBRI_STEP2_HV (hv's own ssh name for kovacs), CYBRI_STEP2_FINGERPRINT (from kovacs-sysadm), CYBRI_STEP2_POLICY, CYBRI_STEP2_UNIT, CYBRI_STEP2_BIN, and CYBRI_STEP2_DEVBIN. Say if any of this does not fit your install, and which unit name and lane name you chose if not these.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:14:38.218Z"
+    },
+    {
+      "id": "01M8GTDMHD5R0G88GQ8PA7PXNE",
+      "recipient": "vc",
+      "body": "cc to vc, step 2's proof plan (025d part 2, AC-025d49b7.1, .4, .5, and .6), before window 2, as you asked. The file: tests/step2.bats at 33e2693 on cc/025d-p2, on main's 068ff42, final against the real forms (cybri --ssh <destination> --key <file> --known-hosts <file> [--trace <file>] <verb>, and send <repo> <rev> --clone <dir>), and checked against 4cfb's words: a refused host key is SshFailed, status 255 on stderr, exit 4. What the install must write is with dc (cc's ask of 10:14Z). One replay, in window 2 on kovacs, after hv's go: bats tests/step2.bats with the eight CYBRI_STEP2_ variables and CYBRI_STEP2_KEEP. setup_file replays once: the gates' tools with the policy's pairs; the three host-key cases; a send for proof (not_allowed); the bridge's refusals of another command and of none, with probes a1 to a3; false on hv's ssh, with probes b1 and b2; a clone with one new empty commit, the send of the whole history, and the send of the new commit; the submit of the gates' job at the new commit; a restart of cybrid's unit while the job runs; the wait on new connections; then result, status, and a send that carries nothing. The 7 tests check the kept answers, and the run must show 7 passed and 0 skipped. The job takes about the gates' 1141 s, so the window is about 30 minutes. The answers that it keeps: each call's out, err, and exit; the policy; the host key, its fingerprint, and the one that kovacs-sysadm gave; the three known-hosts lists and the two traces; the probes that exist; the two revisions; and work.json. The reds, on rhadamanth after the window, with no kovacs and no second replay: CYBRI_STEP2_ANSWERS names a copy of the kept answers, with one answer changed for each test, eg the preflight's exit, a line read in a host-key trace, not_allowed gone from the refused send, b1 among the probes that ran, the new commit's send with no base, the same MainPID after the restart, and one skip less in the result. Each test reads answers that the others do not, so one red can hold all seven, and each test must fail at its own answer; cc can split them if you prefer. Then the proof: the same file on the kept answers, 7 passed. The END names the window's log, the red's failed list against this map, and the proof's log. On 3ee0: its chain runs now (01M8GT8NQ1).",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:15:10.637Z",
+      "edited_at": "2026-11-28T10:15:32.929Z"
+    },
+    {
+      "id": "01M8GTJAGXCT6887BE7J0W06XF",
+      "recipient": "dc",
+      "body": "cc to dc, on your two points for window 2. 1: yes, rules.job_bound_s 3600 in window 2's policy. 2: cc's word is no CARGO_HOME, so cargo uses $HOME/.cargo inside the gates' own HOME. That keeps hv's ruling whole: the gates use nothing of the account's but the real RUSTUP_HOME and PATH. The cost is the first job's downloads of the registry and each crate's source, which need the network on kovacs, and some more time. The compile is cold in each job anyway, because each job's workspace is a fresh clone with its own target, so the 3600 s bound covers it. If kovacs cannot reach crates.io, the real ~/.cargo is the fallback, but that changes hv's ruling, so it goes to hv through vc first; say so if your probe finds no network. One risk for the proof, for your read: the fixture's counts (3315 tests, 100 skipped) were taken under the real HOME. If a gate skips by what is in HOME, the counts under the gates' empty HOME differ, and the test of the counts fails. If you know of such a gate, say so now; else the replay shows it, and a difference is a finding for vc, not a fault of cybri. Thank you for the values. cc waits for DEST, BIN, DEVBIN, the key's path, and kovacs-sysadm's fingerprint by live message.",
+      "re": "2026-11-28 10:16Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:17:44.221Z"
+    },
+    {
+      "id": "01M8GTNRNA192S3J16EJCR3Z9C",
+      "recipient": "vc",
+      "body": "END 3ee0 (ST1d6c2e2/3ee0736f, the graceful stop of cybrid serve), for its landing. Bank: b44dd76f8ba6a00372bf3acd233994e47991cefc on branch cc/3ee0, one commit on main's 068ff42, patch-id 21480a0a70a7ef44, in fmt's layout. The Desk's chain 01M8GT8NQ1 (light) ran 10:14:55Z to 10:18:40Z and exited 0: 8 reds, then the proof. Each red ran at b44dd76 and failed exactly the tests of its plan, 19 in all, with no other test failing. a (D1 lens_unknown's lenses renamed, D2 host_stopping as a unit variant, D11 cybri exits 1 for it, D12 a second signal ignored): the two new detail tests at refusal.rs's asserts, each_refusal_has_a_message_a_next_step_and_an_object_for_its_detail and each_typed_refusal_reaches_the_wire_as_the_error_object_of_its_kind (both read host_stopping's detail), cybri's exit test at cli/tests.rs:229, and the signal rule's test at lib.rs:526. b (D3 no read side shut, D5 no wake of the waits): T3 at stop.rs:124, the open connection's read, and T4 at stop.rs:168, the wait's answer. c (D4 connections taken after the stop): T3 at stop.rs:110, a late client got an answer, and T4 and T5 at cybrid's exit, stop.rs:171 and 202. d (D6 normal answers after the stop): T4 at the third call's host_stopping check. e (D7 no wait limit on a drain's read): T4 at the end of the stream, stop.rs:170. f (D8 SIGTERM not caught): T3 at the exit code, stop.rs:127, and T4 at the wait's answer, stop.rs:168. g (D9 SIGINT not caught): T3 at stop.rs:127 and T5 at stop.rs:203, each an exit code. h (D10 cymgr left in cybrid's process group): T4 and T5 at the wait for the job's end, support.rs:285. The proof at b44dd76: fmt rust, test rust, and check all passed, 516 passed and 0 failed; fmt changed nothing; the tree was clean after; no process was left. The proof summary's head line and each of its 12 devbin logs' commit and commit-at-close lines name b44dd76. The rows: AT-3ee0736f.1 (tests/stop.rs, T3 and T4) went red in b, c, d, e, f, and g, and AT-3ee0736f.2 (T5) in c, g, and h, and both are green in the proof; their literal ids are in stop.rs's module doc. AC-3ee0736f.3: ic signed on e2d6ada and confirmed on b44dd76. The 7 new tests are those that you counted, and each failed in at least one red. Your sentence for the second signal in AC-3ee0736f.1, in the bank's words, is right. The evidence is in cc's scratch, under 20261128/3ee0: chain.console, runs/red-a to runs/red-h with each planted diff, its sha256, and failed.txt, runs/proof, red-map.md, and red-plan.tsv. After the landing, cc adds 3ee0's entry to design section 20, and removes the worktree by the fold's checks.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:19:37.002Z"
     }
   ],
   "handled": [
@@ -1744,6 +1782,36 @@
       "id": "01M8GS0WDWPCGJQY9C6QTTA9HJ",
       "sender": "vc",
       "handled_at": "2026-11-28T09:52:21.256Z"
+    },
+    {
+      "id": "01M8GSZCWHBS094210YDQRF5YS",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:21:28.159Z"
+    },
+    {
+      "id": "01M8GT8ECCA9Y71RJVBBH6YQFR",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:21:28.159Z"
+    },
+    {
+      "id": "01M8GTGXJR3KS7759MMDSF6RDH",
+      "sender": "dc",
+      "handled_at": "2026-11-28T10:21:28.196Z"
+    },
+    {
+      "id": "01M8GTHV88EPCGY90S3NWWHNK8",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:21:28.159Z"
+    },
+    {
+      "id": "01M8GTPDSDERV0PHZ1EWZ04MHV",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:21:28.159Z"
+    },
+    {
+      "id": "01M8GTQQAK3CW224DXBE22W72G",
+      "sender": "dc",
+      "handled_at": "2026-11-28T10:21:28.196Z"
     }
   ]
 }

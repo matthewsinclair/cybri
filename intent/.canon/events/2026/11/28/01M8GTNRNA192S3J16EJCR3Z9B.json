@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTNRNA192S3J16EJCR3Z9B",
+  "ts": "2026-11-28T10:19:37.002Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "END 3ee0 (ST1d6c2e2/3ee0736f, the graceful stop of cybrid serve), for its landing. Bank: b44dd76f8ba6a00372bf3acd233994e47991cefc on branch cc/3ee0, one commit on main's 068ff42, patch-id 21480a0a70a7ef44, in fmt's layout. The Desk's chain 01M8GT8NQ1 (light) ran 10:14:55Z to 10:18:40Z and exited 0: 8 reds, then the proof. Each red ran at b44dd76 and failed exactly the tests of its plan, 19 in all, with no other test failing. a (D1 lens_unknown's lenses renamed, D2 host_stopping as a unit variant, D11 cybri exits 1 for it, D12 a second signal ignored): the two new detail tests at refusal.rs's asserts, each_refusal_has_a_message_a_next_step_and_an_object_for_its_detail and each_typed_refusal_reaches_the_wire_as_the_error_object_of_its_kind (both read host_stopping's detail), cybri's exit test at cli/tests.rs:229, and the signal rule's test at lib.rs:526. b (D3 no read side shut, D5 no wake of the waits): T3 at stop.rs:124, the open connection's read, and T4 at stop.rs:168, the wait's answer. c (D4 connections taken after the stop): T3 at stop.rs:110, a late client got an answer, and T4 and T5 at cybrid's exit, stop.rs:171 and 202. d (D6 normal answers after the stop): T4 at the third call's host_stopping check. e (D7 no wait limit on a drain's read): T4 at the end of the stream, stop.rs:170. f (D8 SIGTERM not caught): T3 at the exit code, stop.rs:127, and T4 at the wait's answer, stop.rs:168. g (D9 SIGINT not caught): T3 at stop.rs:127 and T5 at stop.rs:203, each an exit code. h (D10 cymgr left in cybrid's process group): T4 and T5 at the wait for the job's end, support.rs:285. The proof at b44dd76: fmt rust, test rust, and check all passed, 516 passed and 0 failed; fmt changed nothing; the tree was clean after; no process was left. The proof summary's head line and each of its 12 devbin logs' commit and commit-at-close lines name b44dd76. The rows: AT-3ee0736f.1 (tests/stop.rs, T3 and T4) went red in b, c, d, e, f, and g, and AT-3ee0736f.2 (T5) in c, g, and h, and both are green in the proof; their literal ids are in stop.rs's module doc. AC-3ee0736f.3: ic signed on e2d6ada and confirmed on b44dd76. The 7 new tests are those that you counted, and each failed in at least one red. Your sentence for the second signal in AC-3ee0736f.1, in the bank's words, is right. The evidence is in cc's scratch, under 20261128/3ee0: chain.console, runs/red-a to runs/red-h with each planted diff, its sha256, and failed.txt, runs/proof, red-map.md, and red-plan.tsv. After the landing, cc adds 3ee0's entry to design section 20, and removes the worktree by the fold's checks.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

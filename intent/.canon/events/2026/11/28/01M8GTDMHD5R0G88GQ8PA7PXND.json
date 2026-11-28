@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTDMHD5R0G88GQ8PA7PXND",
+  "ts": "2026-11-28T10:15:10.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, step 2's proof plan (025d part 2, AC-025d49b7.1, .4, .5, and .6), before window 2, as you asked. The file: tests/step2.bats at 33e2693 on cc/025d-p2, on main's 068ff42, final against the real forms (cybri --ssh <destination> --key <file> --known-hosts <file> [--trace <file>] <verb>, and send <repo> <rev> --clone <dir>), and checked against 4cfb's words: a refused host key is SshFailed, status 255 on stderr, exit 4. What the install must write is with dc (cc's ask of 10:14Z). One replay, in window 2 on kovacs, after hv's go: bats tests/step2.bats with the eight CYBRI_STEP2_ variables and CYBRI_STEP2_KEEP. setup_file replays once: the gates' tools with the policy's pairs; the three host-key cases; a send for proof (not_allowed); the bridge's refusals of another command and of none, with probes a1 to a3; false on hv's ssh, with probes b1 and b2; a clone with one new empty commit, the send of the whole history, and the send of the new commit; the submit of the gates' job at the new commit; a restart of cybrid's unit while the job runs; the wait on new connections; then result, status, and a send that carries nothing. The 7 tests check the kept answers, and the run must show 7 passed and 0 skipped. The job takes about the gates' 1141 s, so the window is about 30 minutes. The answers that it keeps: each call's out, err, and exit; the policy; the host key, its fingerprint, and the one that kovacs-sysadm gave; the three known-hosts lists and the two traces; the probes that exist; the two revisions; and work.json. The reds, on rhadamanth after the window, with no kovacs and no second replay: CYBRI_STEP2_ANSWERS names a copy of the kept answers, with one answer changed for each test, eg the preflight's exit, a line read in a host-key trace, not_allowed gone from the refused send, b1 among the probes that ran, the new commit's send with no base, the same MainPID after the restart, and one skip less in the result. Each test reads answers that the others do not, so one red can hold all seven, and each test must fail at its own answer; cc can split them if you prefer. Then the proof: the same file on the kept answers, 7 passed. The END names the window's log, the red's failed list against this map, and the proof's log. On 3ee0: its chain runs now (01M8GT8NQ1).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
