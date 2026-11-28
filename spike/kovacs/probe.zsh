@@ -1,11 +1,12 @@
 #!/usr/bin/env zsh
 # probe.zsh: shows each place that install.zsh put on kovacs, and changes
 # nothing (ST1d6c2e2/530a, AC-530a368d.2). It reads the install's record,
-# the binaries, the policy file, cybrid's user unit, the mirrors, and
-# authorized_keys, and it asks cybrid for its facts. Each check gives one
-# line, ok or NOT, and the probe exits 0 only when each check holds. A grep
-# that cannot read its file gives NOT. A key line shows its address as
-# <address>, so that the probe's output can go in a public record.
+# the binaries, the policy file, the gates' HOME and their links dir
+# (gates.zsh), cybrid's user unit, the mirrors, and authorized_keys, and it
+# asks cybrid for its facts. Each check gives one line, ok or NOT, and the
+# probe exits 0 only when each check holds. A grep that cannot read its file
+# gives NOT. A key line shows its address as <address>, so that the probe's
+# output can go in a public record.
 #
 # Usage: probe.zsh
 emulate -R zsh
@@ -14,6 +15,7 @@ setopt err_exit pipe_fail no_unset
 who=probe
 here=${0:A:h}
 source $here/layout.zsh
+source $here/gates.zsh
 
 (( $# == 0 )) || {
   print -r -- "usage: probe.zsh" >&2
@@ -80,6 +82,31 @@ key_lines_recorded() {
   (( rc == 1 ))
 }
 
+# True if the entry of the gates' links dir is a link with the name of a
+# tool of gates_tools, to a file that is there and runs with devbin's PATH
+# (gates_runs), by an absolute path outside the install's data dir, where
+# each job's workspace is, and if the real file is not one that the gates
+# must not run (gates_never).
+gates_link() {
+  local link=$1
+  local -a target
+  [[ -L $link && -f $link && -x $link ]] || return 1
+  (( ${gates_tools[(Ie)${link:t}]} )) || return 1
+  zstat -A target +link -- $link
+  [[ $target[1] == /* ]] || return 1
+  [[ $target[1] != $cybri_data_dir/* && ${link:A} != ${cybri_data_dir:A}/* ]] || return 1
+  gates_runs $link || return 1
+  (( ! ${gates_never[(Ie)${link:A:t}]} ))
+}
+
+# True if a shell with only the gates' PATH and HOME finds no command of the
+# name. A shell that cannot run gives NOT.
+not_on_gates_path() {
+  local found
+  found=$(env -i PATH=$gates_path HOME=$gates_home /bin/sh -c 'command -v "$1" || true' sh $1) || return 1
+  [[ -z $found ]]
+}
+
 # True if the key line is in authorized_keys, and no other line there holds
 # its key.
 one_line() {
@@ -110,6 +137,33 @@ fi
 check "the policy file is at $cybri_policy" test -f $cybri_policy
 check "the policy runs each job in a unit of the user's systemd" \
   cybri_grep -qF -- '"jobs_run_in": "systemd_user"' $cybri_policy
+check "the policy gives devbin the gates' HOME, $gates_home" \
+  cybri_grep -qF -- "\"HOME\": \"$gates_home\"" $cybri_policy
+check "the policy gives devbin the PATH of the gates' links dir and the system's dirs, $gates_path" \
+  cybri_grep -qF -- "\"PATH\": \"$gates_path\"" $cybri_policy
+
+# The gates' HOME and their links dir (hv's decision 42).
+check "the gates' HOME is a directory" test -d $gates_home
+check "the gates' links dir is a directory" test -d $gates_bin
+for link in $gates_bin/*(DN); do
+  check "the gates' link ${link:t} is for a tool of gates.zsh, to a file that runs with devbin's PATH, by an absolute path outside the install's data dir, and its real file is not ${(j: or :)gates_never}" \
+    gates_link $link
+done
+for tool in $gates_never; do
+  check "the gates do not find $tool on devbin's PATH" not_on_gates_path $tool
+done
+in_system=() not_found=()
+for tool in $gates_tools; do
+  if [[ -L $gates_bin/$tool ]]; then
+    continue
+  elif not_on_gates_path $tool; then
+    not_found+=($tool)
+  else
+    in_system+=($tool)
+  fi
+done
+say "devbin's PATH finds these tools of gates.zsh in the system's dirs, with no link: ${(j:, :)in_system:-no tool}"
+say "devbin's PATH finds no file for these tools of gates.zsh: ${(j:, :)not_found:-no tool}"
 
 check "cybrid's unit file is at $cybri_unit_file" test -f $cybri_unit_file
 check "cybrid's unit runs cybrid serve with the policy file" \
@@ -132,7 +186,7 @@ if [[ -f $cybri_keys_record ]]; then
   check "the record of the key lines holds a line, and no empty line" key_lines_recorded
   for line in "${(@f)$(<$cybri_keys_record)}"; do
     [[ -n $line ]] || continue
-    name=${line##*cybri:}
+    name=${line##* cybri:}
     say "key line of $name: $(cybri_masked $line)"
     check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
     check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line"

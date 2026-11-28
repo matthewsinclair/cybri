@@ -1,34 +1,41 @@
 #!/usr/bin/env zsh
 # install.zsh: the spike's install of Cybri on kovacs, in hv's own account
-# (ST1d6c2e2/530a, hv's decisions 16 and 29). With remove.zsh, it is the
-# tree's record of each file and each line that the spike puts on kovacs.
-# Nothing in it needs root or changes Molt, and no private key goes through
-# it: --key takes the file of a public key.
+# (ST1d6c2e2/530a, hv's decisions 16, 29, and 42). With remove.zsh, it is
+# the tree's record of each file and each line that the spike puts on
+# kovacs. Nothing in it needs root or changes Molt, and no private key goes
+# through it: --key takes the file of a public key.
 #
 # Run it on kovacs, in a clean checkout of the Cybri tree at the revision
 # under test, after bin/devbin build has built the release binaries there.
 #
 # Usage:
 #   install.zsh [--dry-run] --from <address> --key <name>=<public key file>...
-#   install.zsh [--dry-run] --binaries
+#   install.zsh [--dry-run] [--binaries] [--policy]
 #
 # The first form refuses to start if one of the install's places is there
 # already (layout.zsh), so that each place that remove.zsh takes away is the
 # install's own. It also refuses an authorized_keys that is not one plain
 # file of this user's own, and a user manager that sets XDG_STATE_HOME to
-# another place than the layout's. It writes each record before the thing
-# that the record names, so that a stop part way leaves nothing that the
-# remove cannot find. Then it puts these in place, in this order:
-#   1. the binaries cybri, cybrid, and cywkr of this checkout's build, in the
+# another place than the layout's. It makes each check before its first
+# change, and it writes each record before the thing that the record names,
+# so that a stop part way leaves nothing that the remove cannot find. Then it
+# puts these in place, in this order:
+#   1. devbin's gates' HOME and their links dir, in the install's data dir
+#      (gates.zsh): one link for each tool that the gates run whose file,
+#      the first in the dirs of devbin's PATH in window 2, is not in a
+#      system dir, to that file, and none to brew;
+#   2. the binaries cybri, cybrid, and cywkr of this checkout's build, in the
 #      bin dir, with the revision and the sha256 of each in the record;
-#   2. the policy file, from policy.json.in, with this account's places and
-#      one identity for each key, which can use the project devbin;
-#   3. a bare mirror for each project: devbin's is empty, and proof's holds
+#   3. the policy file, from policy.json.in, with this account's places, the
+#      gates' HOME, and a PATH for devbin of the links dir and the system's
+#      dirs alone, and one identity for each key, which can use the project
+#      devbin;
+#   4. a bare mirror for each project: devbin's is empty, and proof's holds
 #      one commit of proof/, whose id is the same on each install;
-#   4. cybrid's user unit, which runs cybrid serve <policy file> with the
+#   5. cybrid's user unit, which runs cybrid serve <policy file> with the
 #      default KillMode, then systemctl --user daemon-reload and
 #      enable --now, and a check that cybrid answers facts;
-#   5. one line for each key, appended to authorized_keys after it is in the
+#   6. one line for each key, appended to authorized_keys after it is in the
 #      record, in the form of hv's decision 29: restrict, from="<address>",
 #      and command="<bin dir>/cybrid bridge --identity <name>", then the
 #      public key and the comment cybri:<name>. If the file's last line has
@@ -36,9 +43,22 @@
 #      ends that line.
 # The address is an argument, so the tree does not hold it.
 #
-# The second form puts this checkout's binaries in place of the ones in the
+# The second form changes an install, from a checkout whose layout.zsh is
+# the install's. It makes each check of each part before the first change.
+# --binaries puts this checkout's binaries in place of the ones in the
 # record, each by a rename, so that the running cybrid's file is not
-# written, and restarts cybrid's unit. Each job runs on in its own unit.
+# written. --policy makes the gates' HOME and their links dir again, and
+# writes the policy from this checkout's template, for the identities in the
+# record of the key lines, by a rename. Then the form restarts cybrid's unit
+# once. Each job runs on in its own unit. --policy alone writes this
+# checkout's template for the binaries that are in place, so those binaries
+# must read it; else give --binaries too.
+#
+# A build is this checkout's when each source file that cargo's dep-info
+# file beside a binary lists is there and no newer than that binary. cargo
+# relinks a binary only when one of its own inputs changes, so a change that
+# no binary reads needs no new build. cargo does not list Cargo.lock or a
+# Cargo.toml, so a change to them alone, with no build after it, is not seen.
 #
 # --dry-run prints each step, with each exact key line, and changes nothing.
 emulate -R zsh
@@ -47,29 +67,57 @@ setopt err_exit pipe_fail no_unset
 who=install
 here=${0:A:h}
 source $here/layout.zsh
+source $here/gates.zsh
 checkout=${here:h:h}
 build=$checkout/native/rust/target/release
 
 usage() {
   print -r -- "usage: install.zsh [--dry-run] --from <address> --key <name>=<public key file>..." >&2
-  print -r -- "       install.zsh [--dry-run] --binaries" >&2
+  print -r -- "       install.zsh [--dry-run] [--binaries] [--policy]" >&2
   exit 2
 }
 
-dry=() from=() keys=() binaries=()
-zparseopts -D -F -- -dry-run=dry -from:=from -key+:=keys -binaries=binaries || usage
+dry=() from=() keys=() binaries=() policy=()
+zparseopts -D -F -- -dry-run=dry -from:=from -key+:=keys -binaries=binaries -policy=policy || usage
 (( $# == 0 )) || usage
 
-# The revision of this checkout. The checkout must be clean, and no file of
-# the Rust tree may be newer than the build, so that the binaries are the
-# revision's: a checkout gives each file that it changes the time of the
-# checkout.
-revision() {
-  local state newer
+# Refuses a checkout that is not clean, so that each file that the install
+# takes from it is the revision's.
+clean_checkout() {
+  local state
   state=$(git -C $checkout status --porcelain)
   [[ -z $state ]] || die "the checkout $checkout is not clean"
-  newer=$(find $checkout/native/rust -path $checkout/native/rust/target -prune -o -type f -newer $build/cybrid -print -quit)
-  [[ -z $newer ]] || die "$newer is newer than the build: run bin/devbin build again"
+}
+
+# Refuses the build of the binary $1 if it is not this checkout's: cargo's
+# dep-info file beside it must list each source file that the build read,
+# and each one must be there and no newer than the binary. cargo writes the
+# file as one line, "<binary>: <source> <source>...". The lines go into an
+# array first: a split that gives one line is a scalar in zsh, and its [1]
+# is the line's first character.
+check_fresh() {
+  local name=$1 bin=$build/$1 dep=$build/$1.d text src
+  local -a lines srcs
+  [[ -f $dep ]] || die "no $dep beside the build of $name: run bin/devbin build again"
+  text=$(<$dep)
+  lines=(${(f)text})
+  srcs=(${(s: :)${${lines[1]-}#*: }})
+  (( ${#srcs} )) || die "$dep lists no source file of $name"
+  for src in $srcs; do
+    [[ $src != *\\* ]] || die "$dep has a path with a backslash, which this check cannot read: $src"
+    [[ -e $src ]] || die "$src, which the build of $name read, is not there: run bin/devbin build again"
+    [[ ! $src -nt $bin ]] || die "$src is newer than the build of $name: run bin/devbin build again"
+  done
+}
+
+# The revision of this checkout. The checkout must be clean, and each binary
+# must be its build.
+revision() {
+  local name
+  clean_checkout
+  for name in $cybri_binaries; do
+    check_fresh $name
+  done
   git -C $checkout rev-parse HEAD
 }
 
@@ -104,12 +152,26 @@ check_state_home() {
     die "the user manager sets XDG_STATE_HOME=$state_home, so cybrid's socket would not be in $cybri_socket_dir"
 }
 
+# Refuses a list of the gates' tools that names a tool that the gates must
+# not run.
+check_gates_tools() {
+  local tool
+  for tool in $gates_never; do
+    (( ! ${gates_tools[(Ie)$tool]} )) || die "gates.zsh names $tool among the gates' tools, which the gates must not run"
+  done
+}
+
+# True if the name keeps the rule of the model's IdentityName (model::ids):
+# 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits,
+# -, _, or '.'.
+identity_name() {
+  [[ $1 =~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' ]]
+}
+
 # Each identity's name and its key line, from each --key <name>=<file>, as
-# zparseopts keeps them: an option, then its value. A name takes the rule of
-# the model's IdentityName (model::ids): 1 to 64 bytes, an ASCII letter or
-# digit first, then ASCII letters, digits, -, _, or '.'. The file holds one
-# ed25519 public key that authorized_keys does not hold, and that no other
-# --key of this install names.
+# zparseopts keeps them: an option, then its value. A name keeps the rule of
+# identity_name. The file holds one ed25519 public key that authorized_keys
+# does not hold, and that no other --key of this install names.
 names=() seen=() lines=()
 read_keys() {
   local opt spec name file type key rest
@@ -117,7 +179,7 @@ read_keys() {
   for opt spec in "${keys[@]}"; do
     [[ $spec == ?*=?* ]] || usage
     name=${spec%%=*} file=${spec#*=}
-    [[ $name =~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' ]] || die "the identity $name breaks the rule of an IdentityName"
+    identity_name $name || die "the identity $name breaks the rule of an IdentityName"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice"
     [[ -f $file ]] || die "no public key file $file"
     if cybri_holds -F -- 'PRIVATE KEY' $file; then
@@ -137,8 +199,30 @@ read_keys() {
   done
 }
 
+# The identities' names, from the record of the key lines: the comment
+# cybri:<name> at the end of each line. It refuses a record that it cannot
+# read, an empty line, a name that breaks the rule, a name that comes twice,
+# and a record with no name. grep finds an empty line, as in the remove's
+# check of the record, because a read by $(<file) drops the empty lines at
+# the file's end.
+read_names() {
+  local text line name
+  [[ -s $cybri_keys_record ]] || die "no line in $cybri_keys_record: run the first form first"
+  ! cybri_holds -x '' -- $cybri_keys_record || die "$cybri_keys_record has an empty line"
+  text=$(<$cybri_keys_record)
+  for line in "${(@f)text}"; do
+    name=${line##* cybri:}
+    identity_name $name ||
+      die "a line of $cybri_keys_record ends in no identity's name: $(cybri_masked $line)"
+    (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice in $cybri_keys_record"
+    names+=($name)
+  done
+  (( ${#names} )) || die "no identity's name in $cybri_keys_record"
+}
+
 # Puts one binary in place by a rename in the bin dir, so that no running
-# program's file is written.
+# program's file is written. remove.zsh's binary_next names the same new
+# file, which it takes away if a stop leaves it.
 put_binary() {
   local name=$1 next=$cybri_bin_dir/.$1.cybri-next
   run install -m 0755 $build/$name $next
@@ -162,9 +246,11 @@ put_binaries() {
   done
 }
 
-# Writes the policy file from its template, with this account's places, and
-# one identity for each key, with a grant for the project devbin.
-put_policy() {
+# Prints the policy from its template, with this account's places, the
+# gates' HOME and PATH, and one identity for each name, with a grant for the
+# project devbin. It changes nothing, and it refuses a template with a place
+# that it does not fill.
+fill_policy() {
   local text identities="" map name
   text=$(<$here/policy.json.in)
   for name in $names; do
@@ -172,14 +258,64 @@ put_policy() {
   done
   map="{$identities}"
   text=${text//@IDENTITIES@/$map}
+  text=${text//@GATES_HOME@/$gates_home}
+  text=${text//@GATES_PATH@/$gates_path}
   text=${text//@HOME@/$HOME}
   text=${text//@BIN_DIR@/$cybri_bin_dir}
   text=${text//@STATE_DIR@/$cybri_state_dir}
   text=${text//@REPOS_DIR@/$cybri_repos_dir}
   text=${text//@CACHE_DIR@/$cybri_cache_dir}
   [[ $text != *@* ]] || die "policy.json.in has a place that the install does not fill"
+  print -r -- $text
+}
+
+# Writes the filled policy $1 beside the policy, and puts it in the policy's
+# place by a rename, so that cybrid never reads half a file. remove.zsh's
+# policy_next names the same new file, which it takes away if a stop leaves
+# it.
+write_policy() {
+  local next=$cybri_policy.cybri-next
   say "write $cybri_policy"
-  (( ${#dry} )) || print -r -- $text >$cybri_policy
+  (( ${#dry} )) || {
+    print -r -- $1 >$next
+    mv -f -- $next $cybri_policy
+  }
+}
+
+# Makes the gates' HOME and their links dir, if they are not there, and puts
+# in the links dir one link for each tool of gates_tools whose first file in
+# gates_sources is not in a system dir, to that file (gates.zsh). A tool gets
+# no link if it has no file, if its file is in a system dir, which devbin's
+# PATH holds, or if its file cannot run with devbin's PATH. A link that is
+# not made again goes away.
+put_gates_dirs() {
+  local tool target link
+  local -a linked in_system missing cannot
+  run mkdir -p -m 0700 $gates_home $gates_bin
+  for tool in $gates_tools; do
+    if ! target=$(gates_target $tool); then
+      missing+=($tool)
+    elif gates_in_system $target; then
+      in_system+=($tool)
+    elif ! gates_runs $target; then
+      cannot+=($tool)
+    else
+      run ln -sfn -- $target $gates_bin/$tool
+      linked+=($tool)
+      continue
+    fi
+    [[ ! -L $gates_bin/$tool ]] || run rm -f -- $gates_bin/$tool
+  done
+  for link in $gates_bin/*(N@); do
+    (( ${gates_tools[(Ie)${link:t}]} )) || run rm -f -- $link
+  done
+  say "the gates' links dir has a link for: ${(j:, :)linked:-no tool}"
+  (( ! ${#in_system} )) ||
+    say "devbin's PATH finds these tools in the system's dirs, with no link: ${(j:, :)in_system}"
+  (( ! ${#cannot} )) ||
+    say "no link for these tools, whose file cannot run with devbin's PATH: ${(j:, :)cannot}"
+  (( ! ${#missing} )) ||
+    say "no file for these tools in devbin's PATH of window 2: ${(j:, :)missing}: the gates' tests that need them skip"
 }
 
 # Makes the one commit of proof/, from the files that the checkout's HEAD
@@ -258,11 +394,13 @@ WantedBy=default.target"
 # second check of the file. If the file's last line has no newline, the
 # install first records the file's sha256, and then ends that line. So the
 # remove can take the newline away again when the file is that file with
-# the newline.
+# the newline. The last byte comes by an assignment, so that a tail that
+# fails stops the install.
 put_key_lines() {
-  local line
+  local line last_byte=
   cybri_check_keys_file
-  if [[ -s $cybri_authorized_keys && -n "$(tail -c 1 -- $cybri_authorized_keys)" ]]; then
+  [[ ! -s $cybri_authorized_keys ]] || last_byte=$(tail -c 1 -- $cybri_authorized_keys)
+  if [[ -n $last_byte ]]; then
     say "end the last line of $cybri_authorized_keys, after its sha256 is in $cybri_newline_record"
     (( ${#dry} )) || {
       cybri_digest $cybri_authorized_keys >$cybri_newline_record
@@ -278,24 +416,34 @@ put_key_lines() {
   done
 }
 
-if (( ${#binaries} )); then
-  (( ${#from} == 0 && ${#keys} == 0 )) || usage
-  [[ -f $cybri_binaries_record ]] || die "no record at $cybri_binaries_record: run the first form first"
-  cybri_layout_recorded || die "no record of the install's layout at $cybri_layout_record"
-  check_state_home
+# The second form's checks, which change nothing: check_binaries sets rev
+# and the new record, and check_policy sets names and the filled policy.
+check_binaries() {
+  local name line
   check_build
   rev=$(revision)
   for name in $cybri_binaries; do
     line=$(cybri_record_line $cybri_bin_dir/$name $name)
     cybri_holds -xF -- "$line" $cybri_binaries_record || die "$cybri_bin_dir/$name is not the binary in the record"
   done
-  # The record holds the old binaries and the new ones while the binaries
-  # change, and then the new ones alone.
   new=("revision $rev")
   for name in $cybri_binaries; do
     line=$(cybri_record_line $build/$name $name)
     new+=($line)
   done
+}
+check_policy() {
+  clean_checkout
+  read_names
+  check_gates_tools
+  policy_text=$(fill_policy)
+}
+
+# The second form's changes, after each check. The record holds the old
+# binaries and the new ones while the binaries change, and then the new ones
+# alone.
+change_binaries() {
+  local name
   say "add the new binaries to $cybri_binaries_record"
   (( ${#dry} )) || print -rl -- ${new[2,-1]} >>$cybri_binaries_record
   for name in $cybri_binaries; do
@@ -303,9 +451,27 @@ if (( ${#binaries} )); then
   done
   say "keep only the new binaries in $cybri_binaries_record"
   (( ${#dry} )) || print -rl -- $new >$cybri_binaries_record
+  done_words+=("the binaries of $rev")
+}
+change_policy() {
+  put_gates_dirs
+  write_policy $policy_text
+  done_words+=("the policy of $(git -C $checkout rev-parse HEAD), for the identities ${(j:, :)names}")
+}
+
+if (( ${#binaries} || ${#policy} )); then
+  (( ${#from} == 0 && ${#keys} == 0 )) || usage
+  [[ -f $cybri_binaries_record ]] || die "no record at $cybri_binaries_record: run the first form first"
+  cybri_layout_recorded || die "no record of the install's layout at $cybri_layout_record"
+  check_state_home
+  rev= new=() policy_text= done_words=()
+  (( ! ${#binaries} )) || check_binaries
+  (( ! ${#policy} )) || check_policy
+  (( ! ${#binaries} )) || change_binaries
+  (( ! ${#policy} )) || change_policy
   run systemctl --user restart $cybri_unit
   (( ${#dry} )) || check_active
-  say "done: the binaries of $rev are in place"
+  say "done: ${(j: and :)done_words} in place"
   exit 0
 fi
 
@@ -315,8 +481,10 @@ address=${from[-1]}
 check_free
 check_state_home
 check_build
+check_gates_tools
 rev=$(revision)
 read_keys
+policy_text=$(fill_policy)
 absent=()
 for place in $cybri_parent_dirs; do
   [[ -e $place ]] || absent+=($place)
@@ -333,8 +501,9 @@ say "write $cybri_dirs_record and $cybri_layout_record"
 }
 run mkdir -p -m 0700 $cybri_data_dir
 run mkdir -p $cybri_bin_dir $cybri_state_dir $cybri_repos_dir $cybri_cache_dir/devbin-gate
+put_gates_dirs
 put_binaries $rev
-put_policy
+write_policy $policy_text
 put_mirrors
 put_unit
 put_key_lines

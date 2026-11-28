@@ -6,7 +6,7 @@
   "min_free_bytes": 1073741824,
   "lanes": {"gates": {"jobs_at_once": 1}, "proof": {"jobs_at_once": 2}},
   "launcher": {"path": "@BIN_DIR@/cywkr", "args": []},
-  "rules": {"job_bound_s": 1800, "tasks_at_once": 4, "grace_ms": 10000},
+  "rules": {"job_bound_s": 3600, "tasks_at_once": 4, "grace_ms": 10000},
   "tools": {},
   "projects": {
     "devbin": {
@@ -15,8 +15,9 @@
       "verbs": ["release gates"],
       "lane": "gates",
       "env": {
-        "PATH": "@HOME@/.local/bin:@HOME@/.cargo/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-        "HOME": "@HOME@",
+        "PATH": "@GATES_PATH@",
+        "HOME": "@GATES_HOME@",
+        "RUSTUP_HOME": "@HOME@/.rustup",
         "DEVBIN_GATE_CACHE": "@CACHE_DIR@/devbin-gate"
       }
     },

@@ -6,8 +6,10 @@
 #
 # Usage: remove.zsh [--dry-run]
 #
-# First it reads each record and makes each check. If a check fails, the
-# remove stops and changes nothing:
+# First, also in a dry run, it takes away the temp files of a remove that
+# stopped: they hold a copy of authorized_keys, and the remove needs their
+# fixed names for its own temp files. Then it reads each record and makes
+# each check. If a check fails, the remove stops and changes nothing more:
 #   - this checkout's layout.zsh must have the sha256 in the install's
 #     record. With no such record, the remove goes on only if the install
 #     stopped before it wrote its later records;
@@ -24,26 +26,32 @@
 #     line, and the new file is the file of that time with the newline, the
 #     remove takes the newline away again.
 # Then, in this order, it:
-#   1. stops and disables cybrid's user unit, removes its file, and reloads
-#      the user manager;
+#   1. stops and disables cybrid's user unit, removes its file and the link
+#      to it in default.target.wants that enable made, and reloads the user
+#      manager. It does this step if the file or the link is there: a person
+#      can take the file away and leave the link. If the file is not there,
+#      it stops the unit only if the unit is active;
 #   2. stops each job's unit cymgr-<job id> that runs this bin dir's cybrid
 #      job, so that each process of each job ends, and keeps each other one;
 #   3. puts the new authorized_keys in place of the old one, by a rename, if
 #      the old file did not change after the check. If the new file is the
 #      old one, byte for byte, the old file stays as it is;
 #   4. removes each binary that is the one in the record, and each new
-#      binary that the install left part way;
-#   5. removes the install's directories: the state, the mirrors and the
-#      cache, the directory of cybrid's socket, and then the policy and the
-#      records. If the remove keeps a binary, or a line of authorized_keys
-#      that runs this bin dir's cybrid bridge, it keeps the records;
+#      binary and the new policy that the install left part way;
+#   5. removes the install's directories: first the data dir, which holds
+#      the state, the mirrors, the cache, the gates' HOME, the gates' links
+#      dir, and a work tree of the proof that a stopped install left; then
+#      the directory of cybrid's socket; and last the config dir, which holds
+#      the policy and the records. If the remove keeps a binary, or a line of
+#      authorized_keys that runs this bin dir's cybrid bridge, it keeps the
+#      config dir with the records;
 #   6. removes each directory that the install made, from the inside out,
 #      if it is empty.
 # Then it says what is left: a place of the install, an empty directory that
 # the install made, or a line of authorized_keys that runs this bin dir's
-# cybrid bridge. It fails if something is left. --dry-run makes each check,
-# prints each step, and changes nothing: its new authorized_keys goes away
-# when it ends.
+# cybrid bridge. It fails if something is left. --dry-run makes each check
+# and prints each step. It takes away only the temp files of a remove that
+# stopped, and its own new authorized_keys goes away when it ends.
 emulate -R zsh
 setopt err_exit pipe_fail no_unset
 zmodload zsh/system
@@ -132,7 +140,7 @@ keys_old= planned=
 plan_keys() {
   local keys=$cybri_authorized_keys record=$cybri_keys_record
   local line count rc before matched after digest end last trim
-  local -a size mode
+  local -a size mode trimmed
   if [[ ! -e $keys && ! -L $keys ]]; then
     say "there is no $keys, so there is no line to take out"
     return 0
@@ -187,10 +195,15 @@ plan_keys() {
     (( rc <= 1 )) || die "grep cannot read $record"
     (( rc == 0 )) || trim="the old file's last line has no newline"
   fi
+  # The count check below counts lines, so it cannot see a trim that cuts a
+  # byte too many. So the trimmed file's size is checked too.
   if [[ -n $trim ]]; then
     say "take the last newline off the new $keys: $trim"
     ( setopt no_clobber; : >$keys_trim )
     head -c $(( size[1] - 1 )) -- $keys_new >$keys_trim
+    zstat -A trimmed +size -- $keys_trim
+    (( trimmed[1] == size[1] - 1 )) ||
+      die "the trimmed $keys would have $trimmed[1] bytes, not the $(( size[1] - 1 )) of the new file less its last newline: nothing changed"
     mv -f -- $keys_trim $keys_new
   fi
 
@@ -204,10 +217,18 @@ plan_keys() {
 }
 plan_keys
 
-# 1. cybrid's unit.
-if [[ -e $cybri_unit_file || -L $cybri_unit_file ]]; then
-  run systemctl --user disable --now $cybri_unit
-  run rm -f -- $cybri_unit_file
+# 1. cybrid's unit, and the link to it in default.target.wants, which
+# systemctl --user enable made. With no unit file, the step does not use
+# systemctl's disable: it takes the link away itself, and it stops the unit
+# if the unit is active.
+wants=${cybri_unit_file:h}/default.target.wants/$cybri_unit
+if [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $wants || -L $wants ]]; then
+  if [[ -e $cybri_unit_file ]]; then
+    run systemctl --user disable --now $cybri_unit
+  elif systemctl --user is-active --quiet $cybri_unit; then
+    run systemctl --user stop $cybri_unit
+  fi
+  run rm -f -- $wants $cybri_unit_file
   run systemctl --user daemon-reload
 fi
 
@@ -244,11 +265,17 @@ keys_after=$cybri_authorized_keys
 bridge_count=0
 [[ ! -f $keys_after ]] || bridge_count=$(cybri_count -F -- "$cybri_bridge_start" $keys_after)
 
+# binary_next <name>: the new file of a binary that install.zsh's put_binary
+# writes beside the binary, and then renames. A stop part way leaves it.
+binary_next() {
+  print -r -- $cybri_bin_dir/.$1.cybri-next
+}
+
 # 4. Each binary that is the one in the record, and each new binary that the
 # install left part way.
 kept=()
 for name in $cybri_binaries; do
-  bin=$cybri_bin_dir/$name next=$cybri_bin_dir/.$name.cybri-next
+  bin=$cybri_bin_dir/$name next=$(binary_next $name)
   if [[ -f $bin && ! -L $bin && -f $cybri_binaries_record ]] &&
     cybri_holds -xF -- "$(cybri_record_line $bin $name)" $cybri_binaries_record; then
     run rm -f -- $bin
@@ -260,6 +287,14 @@ for name in $cybri_binaries; do
     run rm -f -- $next
   fi
 done
+
+# The new policy that the install left part way: install.zsh's write_policy
+# writes it beside the policy, and then renames it. Step 5 takes it away with
+# the config dir, but not when the remove keeps that dir, so it goes here.
+policy_next=$cybri_policy.cybri-next
+if [[ -e $policy_next || -L $policy_next ]]; then
+  run rm -f -- $policy_next
+fi
 
 # 5. The install's directories, and the directory of cybrid's socket, with
 # the config dir last (layout.zsh). The records stay if the remove keeps a
@@ -296,11 +331,11 @@ fi
 
 # What is left.
 left=()
-for place in $cybri_dirs $cybri_unit_file; do
+for place in $cybri_dirs $cybri_unit_file $wants $policy_next; do
   [[ ! -e $place && ! -L $place ]] || left+=($place)
 done
 for name in $cybri_binaries; do
-  for place in $cybri_bin_dir/$name $cybri_bin_dir/.$name.cybri-next; do
+  for place in $cybri_bin_dir/$name "$(binary_next $name)"; do
     [[ ! -e $place && ! -L $place ]] || left+=($place)
   done
 done
