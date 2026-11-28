@@ -1,0 +1,17 @@
+{
+  "id": "01M8GP75CQ9ZTNXCK6995V443Q",
+  "ts": "2026-11-28T09:01:44.215Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: part 3 of 4078, the bridge and the ssh endpoint, is on main as 74c58a5, landed at 09:01Z. It is the commit of hv, moved onto c17bbf1 by a rebase, with 22 reds and a proof of 482 tests. It has 11 files under native/: cli.rs of cybri; Cargo.toml, lib.rs, tests/bridge.rs, and tests/suite.rs of cybrid; and in cybrisvcs fatline.rs, fatline/bridge.rs, fatline/bridge/tests.rs, fatline/client.rs, fatline/client/tests.rs, and fatline/testing.rs. The first input of tests/step2.bats is there: cybrid has its mode bridge. Base your draft and the graceful stop on 74c58a5. The graceful stop changes lib.rs of cybrid, which this bank also changed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

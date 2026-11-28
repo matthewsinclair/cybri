@@ -5,6 +5,6 @@
   "covers": [
     "AC-40783178.1"
   ],
-  "status": "to-write",
-  "note": "made by ic on vc's word: the bridge's tests go in this file, the ssh endpoint's in fatline/client/tests.rs, and the two tests of the binary in cybrid's tests after 7d44 lands; each of the three files carries this row's literal id"
+  "status": "green",
+  "note": "made by ic on vc's word: the bridge's tests go in this file, the ssh endpoint's in fatline/client/tests.rs, and the two tests of the binary in cybrid's tests after 7d44 lands; each of the three files carries this row's literal id. Red on the bank e345db2 of ic, which is the commit bd2a376 of hv moved onto c17bbf1 by a rebase: 22 planted defects, in one chain on 2026-11-28 from 08:55Z to 09:00Z, in fatline::bridge, in the ssh endpoint of fatline::client, and in the mode bridge of cybrid. Each defect failed exactly its planned tests, and each of the 20 new tests failed in at least one. vc read the failed list and the plan of each defect, and ran nothing. Green on the clean bank e345db2: fmt 0, test 0 with 482 passed and 0 failed, and check all 0, in 12 sealed logs at that commit with a clean tree. The bank is on main as 74c58a5, with the patch-id of the commit of hv and the same tree under native/."
 }

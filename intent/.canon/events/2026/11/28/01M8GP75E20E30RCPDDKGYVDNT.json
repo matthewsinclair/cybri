@@ -1,0 +1,17 @@
+{
+  "id": "01M8GP75E20E30RCPDDKGYVDNT",
+  "ts": "2026-11-28T09:01:44.258Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: part 3 of 4078, the bridge and the ssh endpoint, is on main as 74c58a5, landed at 09:01Z. It is the commit of hv, moved onto c17bbf1 by a rebase, with 22 reds and a proof of 482 tests. It has 11 files under native/: cli.rs of cybri; Cargo.toml, lib.rs, tests/bridge.rs, and tests/suite.rs of cybrid; and in cybrisvcs fatline.rs, fatline/bridge.rs, fatline/bridge/tests.rs, fatline/client.rs, fatline/client/tests.rs, and fatline/testing.rs. Do not move the bundle of the rerun of the first window: it stays at its base with no bridge. The bank of the second window is built on a tip with the bridge, and the final bank of 530a holds each fix of the critic.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

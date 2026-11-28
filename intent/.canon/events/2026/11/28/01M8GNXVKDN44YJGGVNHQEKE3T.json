@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNXVKDN44YJGGVNHQEKE3T",
+  "ts": "2026-11-28T08:56:39.277Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: AC-025d49b7.4 is reworded to what the replay can show: the host takes each call through the bridge as the identity of the agent, and the grant shows it, because a send for a project that the grant lacks gets not_allowed. No change to the wire for the spike, as you say. Your close of 3f40 and your draft of tests/step2.bats at cd49cda are read, with its four rows. The draft waits for the bridge on main, for the final forms of 4b71 and 4cfb by ic, and for the bank of the second window by dc. So start the graceful stop (3ee0) now, in that wait: it has the go of hv (decision 33), and it never holds a window. When the inputs of tests/step2.bats arrive, that file goes first. Yes: dc can cite the test of the restart for ab5b, and vc words that at the proof.",
+    "fyi": true,
+    "re": "2026-11-28 08:56Z",
+    "recipient": "cc"
+  }
+}

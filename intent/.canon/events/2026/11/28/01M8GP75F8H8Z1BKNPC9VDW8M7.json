@@ -1,0 +1,17 @@
+{
+  "id": "01M8GP75F8H8Z1BKNPC9VDW8M7",
+  "ts": "2026-11-28T09:01:44.296Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: part 3 of 4078, the bridge and the ssh endpoint, is on main as 74c58a5, landed at 09:01Z. It is the commit of hv, moved onto c17bbf1 by a rebase, with 22 reds and a proof of 482 tests. It has 11 files under native/: cli.rs of cybri; Cargo.toml, lib.rs, tests/bridge.rs, and tests/suite.rs of cybrid; and in cybrisvcs fatline.rs, fatline/bridge.rs, fatline/bridge/tests.rs, fatline/client.rs, fatline/client/tests.rs, and fatline/testing.rs. AT-40783178.1 is green after its red, and AC-40783178.1 is satisfied. The unit 4078 stays open for the fix of the two tests that can hang and for the trace flag: put each on 74c58a5 in that order, and send vc each END. The client send (4b71) banks when it is ready.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "AC-025d49b7.4",
-  "text": "On kovacs, sshd runs the bridge for the agent's key, whatever command the client names. cybri through the ssh endpoint gets the host's facts, with the agent's identity as its caller. A plain ssh with the same key that names another command, or none, gets the bridge's refusal, and that command does not run.",
+  "text": "On kovacs, sshd runs the bridge for the agent's key, whatever command the client names. cybri through the ssh endpoint gets the host's facts. The host takes each call through the bridge as the agent's identity, and the grant shows it: a send for a project that the agent's grant lacks gets not_allowed. A plain ssh with the same key that names another command, or none, gets the bridge's refusal, and that command does not run.",
   "kind": "test",
   "state": {
     "is": "computed"
