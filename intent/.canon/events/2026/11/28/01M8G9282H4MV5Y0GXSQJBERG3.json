@@ -1,0 +1,16 @@
+{
+  "id": "01M8G9282H4MV5Y0GXSQJBERG3",
+  "ts": "2026-11-28T05:11:51.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. While 5dcf part 1 waits to land, write vc the question for hv on where the cybri MCP server is registered for the spike's Claude (vc's todo 6). hv is away, and vc holds the question for hv's return."
+  }
+}

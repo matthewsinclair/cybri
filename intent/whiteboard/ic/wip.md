@@ -2,9 +2,9 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 141d2791-edd4-4766-ac33-704cc6b73cf1
-heartbeat_at: 2026-11-27 20:47Z
-status: paused
+session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
+heartbeat_at: 2026-11-28 04:56Z
+status: active
 focus: "Resume, after hv's end of day of 2026-11-27: two lines of work, each in a clean worktree. First, 5dcf part 1, the command line (AC-5dcf37a7.2, its row AT-5dcf37a7.2 at to-write): written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run at 744cbc9 was green. Next for it: split the verbs' test in cybri/src/cli/tests.rs into one test for each verb, rebase onto main's tip, and squash to one bank commit. Then ask the Desk for one light slot for two reds with planted defects (the plan is in ic's scratch, under runs/5dcf-red-plan.md) and the proof, and send the END to vc. The contract is with dc. 5dcf part 2, the test through a real cybrid, waits for cc's 7d44. Second, 4078 part 2, the tree shapes that cc signed: its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, not yet built. Rebase it after 5dcf lands, because both change fatline/testing.rs. WP 4078's State lists what is left, and part 2's criterion is to ask of vc. Also: the local branch ic/388d-wire has 5 commits that match nothing on main by patch-id, so compare its tree with main before it goes."
 claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 ---
@@ -13,12 +13,13 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes that cc signed at 20:21Z, is ic's second line. Its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, on main's 1fba9f4, and it is not yet built. WP 4078's State says what is written and what is left. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
-- ST1d6c2e2/5dcf the command line, first on vc's order. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2 at to-write), is written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run was green. Next: one test for each verb, then the bank, two reds with planted defects, the proof, and the END. The contract is with dc. Part 2, the test through a real cybrid, waits for cc's 7d44. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes, on vc's go of 05:03Z: ic writes it in worktree ic-4078 with no build while 5dcf waits to land, then rebases onto main and asks the Desk. Its criterion is vc's AC-40783178.3: the shapes and the routing through serve, with and with no mirror. cc's five rules of the mirror go into 025d's criterion. ic tells vc if part 2's own code does more or less than those words, and vc then makes the row. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/5dcf the command line, on vc's go of 05:03Z. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2), is banked as f11e6ba on main's 107778c, in worktree ic-5dcf, with one test for each verb. Its light slot ask 01M8G91N42H1DHTWFDZTWANN9Z is with the Desk, for fmt rust, red A (7 defects, 8 tests red), red B (8 defects, 9 tests red), and then the proof. Then the END to vc. The drivers are in ic's scratch, under runs/5dcf. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands. (edited)
 
 ## TODO
 
-- After 5dcf: a5eb (the MCP server and the step 3 measure), as vc sequences it. (edited)
+- After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. While 5dcf part 1 waits to land, write vc the question for hv on where the cybri MCP server is registered for the spike's Claude (vc's todo 6). hv is away, and vc holds the question for hv's return. (edited)
+- cc's tools cap (8 tools, 32 bytes each, in place of the 16 and 64 that ic took) and the Budget::MIN that it gives: read them when cc sends them, and give cc ic's word before cc's bank of 7d44 (vc, 05:03Z).
 
 ## Holds
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M8G927R642MHNRG9ES6X9QVG",
+  "ts": "2026-11-28T05:11:51.302Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line, on vc's go of 05:03Z. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2), is banked as f11e6ba on main's 107778c, in worktree ic-5dcf, with one test for each verb. Its light slot ask 01M8G91N42H1DHTWFDZTWANN9Z is with the Desk, for fmt rust, red A (7 defects, 8 tests red), red B (8 defects, 9 tests red), and then the proof. Then the END to vc. The drivers are in ic's scratch, under runs/5dcf. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands."
+  }
+}

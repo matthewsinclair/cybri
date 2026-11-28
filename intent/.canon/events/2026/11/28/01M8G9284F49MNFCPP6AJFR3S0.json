@@ -1,0 +1,15 @@
+{
+  "id": "01M8G9284F49MNFCPP6AJFR3S0",
+  "ts": "2026-11-28T05:11:51.695Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cc's tools cap (8 tools, 32 bytes each, in place of the 16 and 64 that ic took) and the Budget::MIN that it gives: read them when cc sends them, and give cc ic's word before cc's bank of 7d44 (vc, 05:03Z)."
+  }
+}
