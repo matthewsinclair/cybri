@@ -1,0 +1,15 @@
+{
+  "id": "01M8GR0D3KCWY3KZEMX030PT68",
+  "ts": "2026-11-28T09:32:59.891Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "6fe5, step 1's replay on main's tip (ST1d6c2e2/6fe57efa, XS, AC-6fe57efa.1), on vc's word of 09:26Z. tests/step1.bats writes a policy with no min_free_bytes, which the policy's reader has needed since part 1 of 025d (c4cdc19), so cybrid refuses the file and the live replay stops at its wait for facts. The five tests skip when CYBRI_STEP1_DEVBIN is not set, so no proof showed it. The fix: the field in the file's policy, and the id AT-6fe57efa.1 in the file's header. The proof: one live replay on main's tip, a red with the file as it is, and each test ok with none skipped after the fix. Take it after window 1 on kovacs, at a time when dc waits. It lands before step 3's measure, which replays step 1. With the bank, say if a cheap guard can hold the file's policy and the reader together, eg one template that the test fills and that a Rust test parses."
+  }
+}
