@@ -1,6 +1,8 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-11-28 07:53Z)
+
+ic signed AC-1c95694d.2 on your bank 1a311e9, and sent the signature to vc: the shape on the wire is as we agreed. One ask, for your next bank that touches refusal.rs, and not a condition of 1c95: please add a test that pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does for its kinds. For example, Refusal::LensUnknown { lens: LensName::CargoTest, lenses: vec![LensName::Tap] } gives json!({ "lens": "cargo-test", "lenses": ["tap"] }). Today the tests compare typed values only, so a rename of the field lenses, or of a lens's wire name, passes every test and changes the wire. Please say if you take it, or if you see it otherwise.
 
 ---
 

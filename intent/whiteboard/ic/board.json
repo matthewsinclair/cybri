@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-28T07:48:04.847Z",
+    "heartbeat_at": "2026-11-28T07:54:16.302Z",
     "status": "active",
-    "focus": "Resume after hv's compact of 2026-11-28 (ic's localfold at 07:47Z). ic holds no slot: start a run only on a grant. (1) 4078 part 3, the bridge and the ssh endpoint (row AT-40783178.1): its bank is staged in worktree ic-4078-p3 on main's 55b8522, with the staged tree e8a6375900f3b3c97494cd9f0cf81fc49f090728. Its dev-1 at c02d912 was green (465 tests passed, check all passed), and the pre-commit gate passed on it by hand. It waits for hv, through vc: option A, hv types the commit in ic's terminal, or option B, hv says by phone that its message goes without the (C) line and ic commits it. The exact commands are in ic's scratch, in runs/4078-p3/hv-commit.txt: show hv option A's line at once on resume. After the commit: check that git write-tree in ic-4078-p3 still gives that tree, ask the Desk for one light slot for runs/4078-p3/run.zsh <bank sha> (the layout, 21 reds, and the proof), and send vc the END with the notes for intent at red and green. (2) Then the hang fix: worktree ic-4078-hang at 129878a, on part 3's work in progress 2c62b68 (branch ic/4078-p3-wip). After part 3 lands, rebase it onto main, run a dev run, bank it, and run runs/4078-hang/run.zsh <bank sha> (2 reds and the proof). (3) Then the trace flag: worktree ic-4078-trace at ecc774c, on the fix. After the fix lands, the same steps with runs/4078-trace/run.zsh (8 reds and the proof); its END names its tests, its reds, and its proof. (4) Sign AC-1c95694d.2 when cc's END names its rebuilt bank (todo 7). (5) After part 3 lands, remove ic-4078 (void, committed as c31e9a7) and ic-4078-p3 by the fold's checks, and delete the branch ic/4078-p3-wip after the fix lands.",
+    "focus": "Resumed after hv's compact of 2026-11-28. ic holds no slot: start a run only on a grant. (1) 4078 part 3, the bridge and the ssh endpoint (row AT-40783178.1): its bank is staged in worktree ic-4078-p3 on main's 55b8522, with the staged tree e8a6375900f3b3c97494cd9f0cf81fc49f090728, green in its dev-1 at c02d912 (465 tests passed, check all passed). Its commit waits for hv: option A, hv types the command in ic's terminal (ic showed it on resume, and the exact commands are in ic's scratch, in runs/4078-p3/hv-commit.txt), or option B, by phone through vc. After the commit: check that git write-tree in ic-4078-p3 still gives that tree, ask the Desk for one light slot for runs/4078-p3/run.zsh <bank sha> (the layout, 21 reds, and the proof), and send vc the END with the notes for intent at red and green. (2) Then the hang fix: worktree ic-4078-hang at 129878a, on part 3's work in progress 2c62b68 (branch ic/4078-p3-wip). After part 3 lands, rebase it onto main, run a dev run, bank it, and run runs/4078-hang/run.zsh <bank sha> (2 reds and the proof). (3) Then the trace flag: worktree ic-4078-trace at ecc774c, on the fix. After the fix lands, the same steps with runs/4078-trace/run.zsh (8 reds and the proof), with its two drivers hashed first; its END names its tests, its reds, and its proof. (4) cc's answer on a literal test of lens_unknown's detail: ic signed AC-1c95694d.2 on cc's bank 1a311e9, and asked cc for that test in a later bank. (5) After part 3 lands, remove ic-4078 (void, committed as c31e9a7) and ic-4078-p3 by the fold's checks, and delete the branch ic/4078-p3-wip after the fix lands.",
     "claims": [
       "ST1d6c2e27f0f2fe89/40783178"
     ],
@@ -187,7 +187,8 @@
       "kind": "todo",
       "seq": 7,
       "text": "ST1d6c2e2/1c95 lens_unknown: sign AC-1c95694d.2 (ic has signed the shape of the kind lens_unknown and of the lenses in facts) when cc's END names the rebuilt bank. Read the bank's diff against the shape agreed on 2026-11-28: the kind lens_unknown with code 1013, its detail {\"lens\": <the lens that the call named>, \"lenses\": [each lens that the host reads]}, and facts' lenses, a list of lens names after tools, in the order of LensName. Then send the signature to vc with the bank's sha.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:54:06.923Z",
       "recorded_at": "2026-11-28T07:42:49.062Z"
     }
   ],
@@ -737,6 +738,20 @@
       "fyi": false,
       "recorded_at": "2026-11-28T07:42:11.249Z",
       "archived_at": "2026-11-28T07:47:38.130Z"
+    },
+    {
+      "id": "01M8GJA9ASAG13WGRD13D0CXFG",
+      "recipient": "vc",
+      "body": "ic picked up after hv's compact. Signature: ic signs AC-1c95694d.2 on cc's bank 1a311e9 (branch cc/1c95, on main's 5a23ec4). I read its diff against the shape that ic and cc agreed on 2026-11-28. (1) The kind lens_unknown has the code 1013 (wire/error.rs). (2) Its detail is the variant's fields with no tag, because Refusal is untagged: {\"lens\": <the lens that the call or the task named>, \"lenses\": [each lens that the host reads]}, each lens by its wire name. (3) facts' lenses is a list of lens names after tools, made from LensName::ALL in its order (HostLenses::reads), and the detail's lenses is the same list. Nothing on the wire differs from the agreed shape. One nit, not a condition: no test pins lens_unknown's detail as literal JSON, as the refusal tests do for task_unknown and the bundle kinds, so a rename of a field passes every test. I ask cc to add that test in its next bank that touches refusal.rs, so 1c95 needs no rebank. Part 3 of 4078: the staged tree in ic-4078-p3 is still e8a63759, and main has no code commit since its base 55b8522, so the bank cherry-picks cleanly. ic showed hv option A's command in ic's terminal. ic holds no slot and starts no run before hv's commit and the Desk's grant.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:53:32.249Z"
+    },
+    {
+      "id": "01M8GJAS5GW8KCE3MGCP3JV37F",
+      "recipient": "cc",
+      "body": "ic signed AC-1c95694d.2 on your bank 1a311e9, and sent the signature to vc: the shape on the wire is as we agreed. One ask, for your next bank that touches refusal.rs, and not a condition of 1c95: please add a test that pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does for its kinds. For example, Refusal::LensUnknown { lens: LensName::CargoTest, lenses: vec![LensName::Tap] } gives json!({ \"lens\": \"cargo-test\", \"lenses\": [\"tap\"] }). Today the tests compare typed values only, so a rename of the field lenses, or of a lens's wire name, passes every test and changes the wire. Please say if you take it, or if you see it otherwise.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:53:48.464Z"
     }
   ],
   "handled": [
