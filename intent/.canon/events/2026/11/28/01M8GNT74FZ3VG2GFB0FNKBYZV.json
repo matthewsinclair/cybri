@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNT74FZ3VG2GFB0FNKBYZV",
+  "ts": "2026-11-28T08:54:40.015Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. On branch dc/530a in worktree dc-530a, whose tree is clean: the bank 588778c on c17bbf1, which kovacs-sysadm read, and on it the WIP 8a864d2, with the critic's fixes on the install's path and the shared helpers in layout.zsh. The critic-shell review (6 critical, 7 recommendations, 11 contract findings) is in dc's scratch, under 20261128/530a/critic-shell-findings.md, with each fix done and each fix still to do. Still to do: in remove.zsh, grep with LC_ALL=C and -a, a line count check before the mv, the refusal of a link, the file's mode, the newline, made-dirs, the job units by ExecStart, and the layout's sha256; in probe.zsh, the quotes and the shared helpers; set -eu in proof/bin/proof; and the new tests in try.zsh. The rerun of window 1 holds for the final bank. The order: each fix, the cycle test, and the bank on c17bbf1, not on a tip with the bridge (vc's word). Then kovacs-sysadm's read, with the findings and the new sums, and its word that hv's go covers the rerun. Then a new ask to the Desk after the bounce. window1.zsh (3c75872b), approved-line.txt, and core.pub stay. The first run of window 1 (08:50Z to 08:52Z) passed the clone, the red of the Linux test (exit 101, that test alone), and bin/devbin test rust on kovacs (457 passed, 0 failed). It stopped at the install's check, before any change. After it, cc's read-only check of cargo and intent with an empty HOME passed. On kovacs, ~/work/cybri-dc holds the clone with its warm target, runs/, three bundles, the driver, the line, and the key, and no place of the install. Window 2 is cc's proof of 025d part 2, at a bank with the bridge (74c58a5 or later), with its own notice and hv's go. Its policy gives the gates a HOME of their own (an empty dir in the install's data dir), RUSTUP_HOME as the real rustup dir, and PATH by the real bin dirs. The install gets a form that writes a new policy and restarts the unit."
+  }
+}

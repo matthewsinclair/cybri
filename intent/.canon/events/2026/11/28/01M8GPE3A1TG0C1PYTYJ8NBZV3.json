@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPE3A1TG0C1PYTYJ8NBZV3",
+  "ts": "2026-11-28T09:05:31.461Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "host::launch for systemd (ST1d6c2e2/ab5b989f, S): on main as a3f1ee7 since 08:18Z, with cc's signature of the launcher and of its line for cybrid's log, and its worktree is removed. The unit stays open for AC-ab5b989f.1 on kovacs. Window 1's rerun runs ab5b's proof: a restart of cybrid's unit while job A of the project proof runs, and a stop of job B's unit. The Linux twin's red is done, in window 1's first run: exit 101, with that test alone red."
+  }
+}

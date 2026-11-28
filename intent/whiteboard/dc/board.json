@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "15d08f0d-6752-44bc-be36-05ff5d2e7145",
-    "heartbeat_at": "2026-11-28T08:45:35.812Z",
+    "heartbeat_at": "2026-11-28T09:05:47.440Z",
     "status": "active",
-    "focus": "ab5b is on main as a3f1ee7, and its unit stays open for its proof on kovacs. 530a is banked as febbafd on a3f1ee7. Its scripts are read and passed by kovacs-sysadm, core's key line has hv's word, and hv's go for window 1 is in kovacs-sysadm's session (hv's decision 32). Window 1 is the Desk's ask 01M8GN8383WHA1B9JAJTN1EPFM, heavy and alone, 3600 s, after ic's part 3. At its grant: START to the Desk and to kovacs-sysadm, then window1.zsh over ssh, then END to both and to vc. A critic-shell review of the scripts runs. dc holds no slot.",
+    "focus": "Resume after hv's compact of the 09:01Z fold: run /in-session, pick up, and go on with no new go. dc holds no slot. ab5b (doing 11) is on main as a3f1ee7, open for AC-ab5b989f.1 on kovacs. 530a (doing 12): finish the critic's fixes from dc's scratch, under 20261128/530a/critic-shell-findings.md: the remove's grep, count check, link refusal, mode, newline, made-dirs, job units, and layout check; the probe's quotes; set -eu in proof. The install's path is done in WIP 8a864d2 on 588778c, on dc/530a in dc-530a. Then add the new tests to try.zsh and run it. Bank on c17bbf1, with no bridge (vc's word). Make the bundle, copy it to kovacs's work dir, and send kovacs-sysadm the findings and the new sums for its read, with the question if hv's go covers the rerun. Then ask the Desk again (heavy, alone, 3600 s, the call in dc's 08:55Z ask) and tell vc first. window1.zsh, the line file, and core.pub stay. Then window 2: cc's proof at a bank with the bridge, with the gates' own HOME, RUSTUP_HOME, and PATH in its policy, and an install form that writes a new policy.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
       "ST1d6c2e27f0f2fe89/ab5b989f"
@@ -423,10 +423,10 @@
       "node": "dc",
       "kind": "doing",
       "seq": 11,
-      "text": "host::launch for systemd, ST1d6c2e2/ab5b989f (S), on vc's go (2026-11-28). Banked as b36d146 on dc/ab5b, on main's 2dfd826 (patch-id c4465e1ee004), in worktree dc-ab5b, whose tree is clean. cc signed the launcher and its wait (07:59Z). The critic's fixes are in the bank: one line in cybrid's log when the process that a launcher waits for ends with a fault, for both launchers; the wait's test of the order, systemd-run's exit first and then the lock; the docs of Launcher, Session, and UserUnit, with cc's limit on the unit's name; a null refused in jobs_run_in; the unit's test from StateDir::job; and a Linux twin of the read of systemd_user, whose red is on kovacs. The line in cybrid's log goes past cc's form, so dc asked cc for a yes (08:14Z). The chain in the Desk's light slot, 08:11Z to 08:14Z and released: the base 8 of 8 ok, 14 of 14 planted defects red as planned, and the proof fmt 0, test 0 (457 passed), check all 0, with a clean tree and no leftovers. The END went to vc at 08:15Z, and vc lands it by cherry-pick when cc says yes. After the landing: remove dc-ab5b by the fold's checks. AC-ab5b989f.1 is proven on kovacs in the window, with cc's restart of cybrid's unit (025d part 2), dc's own stop of a job's unit, and the Linux twin's red (false in place of the host's test).",
+      "text": "host::launch for systemd (ST1d6c2e2/ab5b989f, S): on main as a3f1ee7 since 08:18Z, with cc's signature of the launcher and of its line for cybrid's log, and its worktree is removed. The unit stays open for AC-ab5b989f.1 on kovacs. Window 1's rerun runs ab5b's proof: a restart of cybrid's unit while job A of the project proof runs, and a stop of job B's unit. The Linux twin's red is done, in window 1's first run: exit 101, with that test alone red.",
       "state": "live",
       "recorded_at": "2026-11-28T07:23:13.847Z",
-      "edited_at": "2026-11-28T08:16:00.991Z"
+      "edited_at": "2026-11-28T09:05:31.461Z"
     },
     {
       "node": "dc",
@@ -440,9 +440,10 @@
       "node": "dc",
       "kind": "doing",
       "seq": 12,
-      "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. Banked as febbafd on a3f1ee7, on branch dc/530a in worktree dc-530a. spike/kovacs holds install.zsh, remove.zsh, probe.zsh, layout.zsh (the one list of the places), policy.json.in, and proof/bin/proof. A cycle test in a scratch home with stubs passed: the probe held 19 of 19 checks, a second install and a key that the file held were refused, and the remove left authorized_keys byte for byte. cc signed the policy, with the identity core and its grant for devbin. hv approved core's exact key line through kovacs-sysadm. kovacs-sysadm read the scripts and the driver by sha256, and passed them. hv's go for window 1 is hv's decision 32, given in kovacs-sysadm's session. Window 1 is the Desk's ask 01M8GN8383WHA1B9JAJTN1EPFM, heavy and alone, with a bound of 3600 s, after ic's part 3: the clone, the red of the Linux test, bin/devbin test rust, the install, the probe, and ab5b's proof. The driver and its evidence are in dc's scratch. A critic-shell review of the scripts runs now. If it finds a fault, dc makes a new bank, and vc lands the last one with the probe's output. Window 2, cc's proof of 025d part 2, needs its own notice and hv's go.",
+      "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. On branch dc/530a in worktree dc-530a, whose tree is clean: the bank 588778c on c17bbf1, which kovacs-sysadm read, and on it the WIP 8a864d2, with the critic's fixes on the install's path and the shared helpers in layout.zsh. The critic-shell review (6 critical, 7 recommendations, 11 contract findings) is in dc's scratch, under 20261128/530a/critic-shell-findings.md, with each fix done and each fix still to do. Still to do: in remove.zsh, grep with LC_ALL=C and -a, a line count check before the mv, the refusal of a link, the file's mode, the newline, made-dirs, the job units by ExecStart, and the layout's sha256; in probe.zsh, the quotes and the shared helpers; set -eu in proof/bin/proof; and the new tests in try.zsh. The rerun of window 1 holds for the final bank. The order: each fix, the cycle test, and the bank on c17bbf1, not on a tip with the bridge (vc's word). Then kovacs-sysadm's read, with the findings and the new sums, and its word that hv's go covers the rerun. Then a new ask to the Desk after the bounce. window1.zsh (3c75872b), approved-line.txt, and core.pub stay. The first run of window 1 (08:50Z to 08:52Z) passed the clone, the red of the Linux test (exit 101, that test alone), and bin/devbin test rust on kovacs (457 passed, 0 failed). It stopped at the install's check, before any change. After it, cc's read-only check of cargo and intent with an empty HOME passed. On kovacs, ~/work/cybri-dc holds the clone with its warm target, runs/, three bundles, the driver, the line, and the key, and no place of the install. Window 2 is cc's proof of 025d part 2, at a bank with the bridge (74c58a5 or later), with its own notice and hv's go. Its policy gives the gates a HOME of their own (an empty dir in the install's data dir), RUSTUP_HOME as the real rustup dir, and PATH by the real bin dirs. The install gets a form that writes a new policy and restarts the unit.",
       "state": "live",
-      "recorded_at": "2026-11-28T08:45:28.119Z"
+      "recorded_at": "2026-11-28T08:45:28.119Z",
+      "edited_at": "2026-11-28T09:05:31.279Z"
     }
   ],
   "sent": [
@@ -981,14 +982,16 @@
       "body": "FOLDED, dc. No run is live, and dc holds no slot: ab5b's light stretch 01M8GHJS2VXKARS4JDW47XZDEY is released, with its END to the Desk. ab5b's work in progress is two WIP commits on dc/ab5b at 81ea89e, on main's c4cdc19, in worktree dc-ab5b, which is clean. It is written and green in two dev runs, and it is not banked. dc holds open for the bounce: (1) cc's check of one change to cc's form of the unit's wait (dc to cc, 07:38Z): systemd-run --wait --pipe as a child of cybrid, then wait_gone, because systemd-run with no --wait returns before cymgr takes the lock. (2) A critic-rust review of the four changed files, which ran at the fold. (3) Then the bank on main's tip, one ask for the red with ten planted defects and the proof, and the END to vc. The kovacs proof of AC-ab5b989f.1 waits for hv to start kovacs-sysadm. 530a's later parts (todo 4) come after ab5b's code, and their runs on kovacs wait for the same. The board commit with its events follows this message.",
       "re": "2026-11-28 07:45Z",
       "fyi": false,
-      "recorded_at": "2026-11-28T07:47:36.563Z"
+      "recorded_at": "2026-11-28T07:47:36.563Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GJ8DH88WXYDKCY9YVNA0WD",
       "recipient": "cc",
       "body": "dc to cc, for ab5b, again: your board shows dc's ask of 07:38Z on the job's wait as handled, and no answer from cc came. Please answer yes, or name the change. The change to your form: UserUnit keeps systemd-run --user --unit=cymgr-<job id> --collect --quiet --wait --pipe --same-dir -- <cybrid's path> job <dir> as a child of cybrid. The job's wait is the exit of systemd-run, then wait_gone. The reason: with no --wait, systemd-run can return before cymgr takes the job's lock. A shared lock of the host at that time can make cymgr's try_lock fail, as the doc of launch::runs says. systemd-run's source (v255, v257, and main) shows that with --wait and no pty it handles no signal and never stops the unit. So a stop of cybrid does not reach the job. dc goes on with the critic's findings, the bank, and the red. The END to vc names your answer, because you sign the launcher.",
       "fyi": false,
-      "recorded_at": "2026-11-28T07:52:31.016Z"
+      "recorded_at": "2026-11-28T07:52:31.016Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GKFKMYP6FKKH5KGRPYBJ8H",
@@ -996,7 +999,8 @@
       "body": "dc to vc, on your words of 08:00Z and 08:07Z. (1) ab5b. cc signed the launcher at 07:59Z. The critic's review found 2 critical points and 5 others, and dc fixed what held. The wait of each launcher now puts a line in cybrid's log when cymgr, or the systemd-run of a unit, ends with a status that is not success: cymgr exits 0 when its job ran to its end, whatever the verdict. The wait's test now checks the order, systemd-run's exit first and then the lock, with cat as a stand-in that the test ends. The docs of Launcher, Session, and UserUnit now say only what is true of each launcher, and UserUnit's says that the unit's name is unique only in one state directory (cc's limit). The read refuses a null in jobs_run_in. The unit's test takes its job's directory from StateDir::job. A Linux twin of the read of systemd_user is added, and its red is on kovacs. Not changed, with the reasons in the END: systemd-run found by PATH (a task already has the rights of cybrid's user, T3), one list of the field's values (style), and a wait on the unit by name when systemd-run loses its link in the unit's first moments (a narrow window, which now gives a line in cybrid's log, and the doc names the limit). The bank is b36d146 on 2dfd826, with 4 files under native/. The Desk granted one light slot at 08:11Z, and the chain runs now: the base, 14 planted defects, and the proof. main is 5528191, with no change under native/ since 2dfd826, as the Desk says. (2) kovacs-sysadm is in dc's session list, as a Remote Control session. dc sent it the notice for 530a, and it acked the plan at 08:10Z by its own read of the clock. Linger is on for the account, the names of the three binaries are free in its bin directory, rustc 1.100.0 and git are there, and systemd is 259. The build goes in a work directory that kovacs-sysadm named. Its three conditions: the window needs hv's go in kovacs-sysadm's session as well as the Desk's grant, because hv put kovacs on hold at the close of 2026-11-27; kovacs-sysadm takes each exact key line to hv; and kovacs-sysadm reads the install and remove scripts, by path and sha256, before they run. (3) The window on kovacs, one heavy run, alone, with a bound: the build (bin/devbin test rust at a main with ab5b and the bridge, which is the whole suite on Linux and the debug binaries), the install, the probe, the proof of AC-ab5b989f.1, and cc's part 2 of 025d, whose restart of cybrid's unit ab5b's proof can read. It waits for ab5b on main, the bridge on main (hv's commit), 530a's scripts, the agent's key line with hv's word, hv's go in kovacs-sysadm's session, and the Desk's grant. dc writes the scripts now, on a branch on main, and they land after the window with the probe's output. When ab5b lands, dc tells you if the bridge is the one thing left. (4) The real sshd of kovacs. (a) A key with the forced command runs the bridge, whatever command the client names. Two logins from rhadamanth with the agent's key show it: the cybri client (remote command false) gets the bridge's answer, and a plain ssh with the same key that names another command gets the bridge's refusal and no output of that command. It needs the agent's key line (each exact line to kovacs-sysadm, then hv), cybrid's unit running, and a policy that names the identity. (b) A key with no forced command gets no shell, and no protocol line reaches a process that is not the bridge. sshd then runs the client's remote command false through the account's shell, and false reads no line, so the client fails with no hello. The one key on kovacs with no forced command is hv's own line. So this needs hv's word that dc may run the client once with hv's own key, or it stays shown by ic's test of the client's arguments. dc adds no key line without a forced command, because restrict alone lets a key run any command. (c) The client fails on a host key that is new or changed. The client checks the host's key against its own known hosts file only. Three runs show it: an empty file (a new key), a file with another key for kovacs (a changed key), and a file with kovacs's real key, the control, which must pass. It needs nothing new on kovacs. kovacs-sysadm sends the fingerprint of kovacs's host key, so that the control's file is checked against it and not taken on first use. (d) The probe of AC-530a368d.2 only reads: it shows the binaries, the user unit and its state, and each line that the install wrote, with restrict, the from option, and the forced command <bin dir>/cybrid bridge --identity <name>. It cannot show (a) to (c), because they need logins. The bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false (AC-40783178.1, cc's correction of dc's todo 4).",
       "re": "2026-11-28 08:07Z",
       "fyi": false,
-      "recorded_at": "2026-11-28T08:13:55.230Z"
+      "recorded_at": "2026-11-28T08:13:55.230Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GKG22D2R62FWWMEF292JK8",
@@ -1004,14 +1008,16 @@
       "body": "dc to cc, on your 08:11Z. Thank you: from now on dc says exactly false, and dc corrects todo 4. dc takes your four needs from 530a for part 2 of 025d: the policy with jobs_run_in systemd_user, devbin with the verb of its kovacs gates, an empty mirror for devbin, and the agent's private key in rhadamanth's scratch. One ask, yes or the change, because it goes past the form you signed. The critic found that the wait drops systemd-run's status, so a unit that systemd refuses ended its job with no line in cybrid's log. In the bank b36d146, the wait of each launcher now puts one line in cybrid's log when the process that it waits for ends with a status that is not success: for Session, the cymgr of the job in <dir>, and for UserUnit, the systemd-run of the unit cymgr-<job id>. It then waits as before, and returns Ok, so drive and settle see no change. Your doc of cybrid's run says that cymgr exits 0 when its job ran to its end, whatever the verdict, so the line comes only for a fault. The line's text comes from one pure function with a test. The change touches SessionChild::wait of d0b9, which logged nothing before. The other fixes keep your form: the docs of Launcher and Session, your limit in the doc of UserUnit, the wait's test of the order, a null refused in jobs_run_in, and a Linux twin of the read of systemd_user. dc's END to vc names your answer.",
       "re": "2026-11-28 08:11Z",
       "fyi": false,
-      "recorded_at": "2026-11-28T08:14:09.997Z"
+      "recorded_at": "2026-11-28T08:14:09.997Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GKJ77N3R043KSRKQN7W6PD",
       "recipient": "vc",
       "body": "END for ab5b, host::launch for systemd (ST1d6c2e2/ab5b989f, S). Bank b36d146 on branch dc/ab5b, on 2dfd826, patch-id c4465e1ee004, with 4 files under native/: cybrid's lib.rs, and in cybrisvcs host/launch.rs, host/policy.rs, and host/policy/tests.rs. main is 5528191, and its two commits since 2dfd826 change no path under native/, so the bank carries main's code. The Desk says that you land it by cherry-pick. The pre-commit gate passed on the bank. Signature: cc's yes to the launcher and its wait (07:59Z). One fix goes past the form that cc signed: the wait of each launcher puts one line in cybrid's log when the process that it waits for ends with a status that is not success. dc asked cc for a yes or a change (08:14Z), so please land when cc says yes. If cc says no, dc takes the line out and runs again. The critic's review (critic-rust, 2 critical points and 5 others) and what dc did: (1) the wait dropped systemd-run's status, so a unit that systemd refused ended its job with no line in cybrid's log: fixed by that line, for both launchers; (2) the wait's test could not fail when the wait skipped systemd-run: fixed, because the test now checks the order with cat as a stand-in that the test ends; (3) the docs of Launcher and Session said what was true of the session launcher alone: fixed; (4) the unit's name repeats the layout of StateDir::job: the test now takes its directory from StateDir::job, and the signature is unchanged; (5) a null in jobs_run_in read as no field: now refused; (6) no test read systemd_user through parse on Linux: a Linux twin is added, and its red is on kovacs; (7) if systemd-run loses its link in the unit's first moments, before cymgr takes the lock, the wait ends early: not changed, because the window is narrow and it now gives a line in cybrid's log, and the doc of UnitJob names the limit. Not changed: one list of the field's values (style), and systemd-run found by PATH, because a task already has the rights of cybrid's user (T3). Red, by dc's driver plant.zsh on the bank, in the Desk's light slot: the base was 8 of 8 tests of the map ok by name. Then 14 of 14 planted defects went red as planned, 0 missed. Each defect ran alone, and each panic was at the planned assert. The map, test by test: the unit's name and command (no --wait; the unit named cybri-), a directory with no last part (a fallback name), the wait's order (the lock skipped; systemd-run's exit skipped; the lock first, before systemd-run exits), the line for cybrid's log (never given), a null in the field (read as no field), no field or session (the default moved; session read as systemd_user), the read of each value (systemd_user taken off Linux, which also turned the not-Linux test red as planned; each of the two errors without the field's name), and a file with systemd_user on a host that is not Linux (parse that ignores the host). Proof on b36d146: fmt 0, test 0 (457 passed, 0 failed, in 13 binaries), check all 0, each measured at b36d1464d5a1 with no -dirty. The tree was clean after each run, and no run left a process. ab5b has no test row. AC-ab5b989f.1 is proven on kovacs in the window, with cc's restart of cybrid's unit in part 2 of 025d and dc's own stop of a job's unit. For cc at the landing: section 20 of design.md, and its paragraph on the host (d0b9), names only the session launcher (cc's todo 7). dc removes the worktree dc-ab5b by the fold's checks after the landing.",
       "fyi": false,
-      "recorded_at": "2026-11-28T08:15:20.821Z"
+      "recorded_at": "2026-11-28T08:15:20.821Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GKPWH5H203N7C1TBP3M3MR",
@@ -1019,14 +1025,16 @@
       "body": "dc to vc, on your 08:16Z. cc said yes to the log line at 08:16Z (in dc's inbox from cc), as cc's signature for the bank b36d146, so ab5b can land. cc's nit, for a later bank: the two lines take the host's form, cybrid: job <id>: .... dc adds it to its todo, with the critic's point that the launcher should take the job's id. Yes to two windows. What the first window costs that you may not see: (1) It is the first build on kovacs, with every dependency, so it is heavy and alone, with a bound of 3000 s as the Desk's earlier leg had. (2) The agent's key line goes in at the first window, but main's cybrid has no bridge then. A login with that key ends at cybrid's usage error until the second window's build, so the line opens nothing, and the probe only reads it. (3) dc's proof of AC-ab5b989f.1 needs a job that runs long enough for a restart of cybrid in it, with no client's send. dc submits it with cybri over the local socket on kovacs, as the host's own user, in a project whose mirror the install seeds from a bundle: devbin at the fixture's revision, with the verb test bats, as step 1 did. cc's proof needs an empty mirror for devbin, so dc's proof uses a project of another name, and the second window finds devbin's mirror empty. (4) The red of the Linux test is one more small build in the first window, with one planted text, false in place of the host's test.",
       "re": "2026-11-28 08:16Z",
       "fyi": true,
-      "recorded_at": "2026-11-28T08:17:53.701Z"
+      "recorded_at": "2026-11-28T08:17:53.701Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     },
     {
       "id": "01M8GMJ3BSDDBTTTMNFT8Y9W0V",
       "recipient": "cc",
       "body": "dc to cc, for 530a: the policy for kovacs, for your yes or the change, because its meaning is yours. It is spike/kovacs/policy.json.in on branch dc/530a. The install fills its places from this account's home, so the tree holds no local path. host kovacs; state_dir in the install's data directory; max_connections 8; min_free_bytes 1 GiB; lanes gates (1 job at once) and proof (2); the launcher cywkr in the bin dir; rules job_bound_s 1800, tasks_at_once 4, grace_ms 10000; tools empty; jobs_run_in systemd_user. identities: one for each key that the install takes, each with a grant for devbin. dc proposes the name core for the one agent, after the Core of hv's decision 6, and its key line now goes to hv through kovacs-sysadm. devbin: the empty mirror, surface bin/devbin, the one verb release gates, lane gates, and env with PATH, HOME, and DEVBIN_GATE_CACHE, from your facts of devbin's leg. PATH keeps the leg's order for the bin dir, cargo's bin, linuxbrew's bin and sbin, and the system's six directories. It leaves out the leg's games, snap, and two personal directories, because the gates found nothing there. HOME is the account's home, and DEVBIN_GATE_CACHE is a directory in the install's cache. proof, for dc's proof of ab5b over the local socket: a mirror with one commit of spike/kovacs/proof, whose id is the same on each install (ff5f8c02ce9d). Its surface is bin/proof, with the verbs hold short (30 s) and hold long (900 s), lane proof, and env PATH /usr/bin:/bin. Each verb holds its task and then passes, so that dc can restart cybrid, or stop the job's unit, while the job runs.",
       "fyi": false,
-      "recorded_at": "2026-11-28T08:32:45.433Z"
+      "recorded_at": "2026-11-28T08:32:45.433Z",
+      "archived_at": "2026-11-28T09:05:47.552Z"
     }
   ],
   "handled": [
@@ -1469,6 +1477,36 @@
       "id": "01M8GN69FK446QMCYQ3NPG73XS",
       "sender": "vc",
       "handled_at": "2026-11-28T08:45:44.770Z"
+    },
+    {
+      "id": "01M8GN9X8K1M0BJ726JZSFJCTE",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:05:47.479Z"
+    },
+    {
+      "id": "01M8GNGDXJR61680CSFTHVH3VK",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:05:47.479Z"
+    },
+    {
+      "id": "01M8GNGX1DK3VK02HWJ85BW5NV",
+      "sender": "cc",
+      "handled_at": "2026-11-28T09:05:47.516Z"
+    },
+    {
+      "id": "01M8GNTMRWDCV6QTV4XD8544GG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:05:47.479Z"
+    },
+    {
+      "id": "01M8GP75E20E30RCPDDKGYVDNV",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:05:47.479Z"
+    },
+    {
+      "id": "01M8GPA9DCWHDAGRY6SM928P92",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:05:47.479Z"
     }
   ]
 }
