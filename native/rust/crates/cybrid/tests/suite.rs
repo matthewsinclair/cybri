@@ -15,6 +15,8 @@ mod daemon;
 mod facade;
 #[path = "job.rs"]
 mod job;
+#[path = "mcp.rs"]
+mod mcp;
 #[path = "restart.rs"]
 mod restart;
 #[path = "send.rs"]

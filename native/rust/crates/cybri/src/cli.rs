@@ -61,7 +61,8 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   result <job> [--budget <bytes>]
   logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]
   cancel <job>
-  send <repo> <rev> --clone <dir>";
+  send <repo> <rev> --clone <dir>
+       cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
 
 /// The flag that names the socket of the cybrid. It comes before the verb.
 const SOCKET: &str = "--socket";
@@ -86,6 +87,9 @@ const BEFORE_THE_VERB: [&str; 5] = [SOCKET, SSH, KEY, KNOWN_HOSTS, TRACE];
 
 /// The one verb that is not a method of the protocol: the client's send.
 const SEND: &str = "send";
+
+/// The word that runs the MCP server, in the place of a verb and its flags.
+const MCP: &str = "mcp";
 
 /// How a run of cybri ends. Its code is the exit code of the process.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -550,7 +554,13 @@ pub fn run(
 }
 
 /// Runs cybri on its arguments, without `argv[0]`, and gives its exit code.
+/// `cybri mcp` runs the MCP server of [`crate::mcp`] until stdin ends.
 pub fn main(args: &[OsString]) -> ExitCode {
+  if let Some((first, rest)) = args.split_first()
+    && first == MCP
+  {
+    return crate::mcp::main(rest);
+  }
   let report = match parse(args).and_then(|command| {
     let opened = opened(&command)?;
     Ok((command, opened))

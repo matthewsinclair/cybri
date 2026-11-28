@@ -522,6 +522,21 @@ pub(crate) fn commit_file(repository: &Path, name: &str, bytes: &[u8]) -> Fallib
   Ok(Rev::parse(&git(repository, &["rev-parse", "HEAD"])?)?)
 }
 
+/// The home of a host whose policy keeps a floor of free space that no
+/// disk has, so its mirror refuses the first chunk of each bundle with
+/// disk_low.
+pub(crate) fn full_home(name: &str) -> Fallible<Home> {
+  let home = Home::new(name)?;
+  let policy = fs::read_to_string(&home.policy)?;
+  let floor = r#""min_free_bytes": 0"#;
+  if !policy.contains(floor) {
+    return Err(format!("the home's policy has no {floor}: {policy}").into());
+  }
+  let full = format!(r#""min_free_bytes": {}"#, u64::MAX);
+  fs::write(&home.policy, policy.replace(floor, &full))?;
+  Ok(home)
+}
+
 /// The verb surface of the test project of a [`Home`]. Each verb is one
 /// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
 /// test opens it.

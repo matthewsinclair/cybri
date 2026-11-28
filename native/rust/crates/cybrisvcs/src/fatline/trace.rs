@@ -24,7 +24,7 @@ pub const SENT: &[u8] = b"> ";
 pub const READ: &[u8] = b"< ";
 
 /// The most bytes of one line that the trace keeps, after its mark.
-pub const KEPT_BYTES: usize = 4096;
+pub const KEPT_BYTES: usize = 65536;
 
 /// Where a trace goes. Its clones write to the same place, so the lines of
 /// both directions go there in the order that they passed.

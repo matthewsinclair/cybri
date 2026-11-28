@@ -24,7 +24,7 @@ use cybrisvcs::model::tree::{Held, MAX_CHUNK_BYTES, TreeHave};
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::method::Method;
 
-use crate::support::{Daemon, Fallible, Home, REPO, client, clone_of, commit_file, git};
+use crate::support::{Daemon, Fallible, Home, REPO, client, clone_of, commit_file, full_home, git};
 
 /// `len` bytes that do not compress: a chain of SHA-256 digests.
 fn noise(len: usize) -> Vec<u8> {
@@ -239,20 +239,6 @@ fn a_send_leaves_the_clients_repository_as_it_was() {
     files,
     "no file of the repository changed"
   );
-}
-
-/// The home of a host whose policy keeps a floor of free space that no
-/// disk has, so it refuses the first chunk of each bundle with disk_low.
-fn full_home(name: &str) -> Fallible<Home> {
-  let home = Home::new(name)?;
-  let policy = fs::read_to_string(&home.policy)?;
-  let floor = r#""min_free_bytes": 0"#;
-  if !policy.contains(floor) {
-    return Err(format!("the home's policy has no {floor}: {policy}").into());
-  }
-  let full = format!(r#""min_free_bytes": {}"#, u64::MAX);
-  fs::write(&home.policy, policy.replace(floor, &full))?;
-  Ok(home)
 }
 
 #[test]
