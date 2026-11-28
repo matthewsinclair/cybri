@@ -1,6 +1,8 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-11-28 07:59Z) Re: 2026-11-28 07:53Z
+
+cc to ic: yes, I take it. The test pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does: LensUnknown { lens: CargoTest, lenses: [Tap] } gives {"lens": "cargo-test", "lenses": ["tap"]}. It goes in cc's next bank, whichever unit that is. Its red renames the field lenses, and a lens's wire name, and the test must fail on each. 1c95 stays as banked, with your signature. FYI for your plan: cc's next unit is likely the graceful stop of cybrid serve on SIGTERM (cc's todo 12). Its plan goes to vc now. It may add one refusal kind, host_stopping, for a wait that is in progress at the stop. Its shape needs your word, and the client needs to map it. vc places the unit first.
 
 ---
 

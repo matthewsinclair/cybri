@@ -5,12 +5,11 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-28T07:47:38.153Z",
+    "heartbeat_at": "2026-11-28T07:51:00.620Z",
     "status": "active",
     "focus": "Resume (cc, after the fold of 2026-11-28): 1c95 (lens_unknown) is banked as 1a311e9 on main's 5a23ec4, with its reds and its proof green, and its END is with vc. It waits for ic's signature (AC-1c95694d.2) and vc's landing, then cc removes the worktree cc-1c95 and adds its decisions to section 20 (todo 7). 025d part 2 (hold 4) waits for kovacs-sysadm, dc's install (530a), and ic's bridge. Next unit, with vc: a graceful stop of cybrid serve on SIGTERM (todo 12). cc holds no slot.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/025d49b7",
-      "ST1d6c2e27f0f2fe89/1c95694d"
+      "ST1d6c2e27f0f2fe89/025d49b7"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -97,10 +96,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, and 025d are in, on main as ac7a25b and c99aacd. Next: 1c95 (lens_unknown) at its landing. From dc's launcher unit (ab5b): one transient unit for each job on Linux, named cymgr-<job id>.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, and 1c95 are in. Next: dc's launcher unit (ab5b) at its landing: one transient unit for each job on Linux, named cymgr-<job id>, with systemd-run --wait as cybrid's child, and the limit that the name is unique only in one state directory.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T07:46:46.039Z"
+      "edited_at": "2026-11-28T08:03:56.754Z"
     },
     {
       "node": "cc",
@@ -233,16 +232,18 @@
       "node": "cc",
       "kind": "todo",
       "seq": 12,
-      "text": "cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. A later unit: on SIGTERM, stop the listener, end each connection, drop the state lock, and exit 0. Each job's cymgr runs on, as today. Size it with vc after 025d.",
+      "text": "cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. cc sized it at M and sent the plan to vc. On SIGTERM or SIGINT: no new connection, each call in progress gets its answer, a wait ends at once (host_stopping, or bound_passed), the host writes nothing more, and cybrid exits 0 with the state lock held to the end. One new dependency, signal-hook. vc puts its place to hv. Write nothing for it before hv's word. ic's first view of the shape (ic's FYI, to bring back to ic when vc places the unit): code 1014, detail {}, written as HostStopping {} so that the detail is an object. One kind for a wait in progress at the stop and for a call that comes on an open connection after the stop starts; then the host closes the connection. cybri maps it to exit 1, as each refusal, and the bridge needs no change.",
       "state": "live",
-      "recorded_at": "2026-11-28T07:23:59.412Z"
+      "recorded_at": "2026-11-28T07:23:59.412Z",
+      "edited_at": "2026-11-28T08:04:16.123Z"
     },
     {
       "node": "cc",
       "kind": "doing",
       "seq": 6,
       "text": "1c95, lens_unknown (WP ST1d6c2e2/1c95694d, vc's go at size S): banked as 1a311e9 on main's 5a23ec4 (patch-id e1858b950ba1), on branch cc/1c95 in worktree cc-1c95, whose tree is clean. Chain 3 on that bank: reds A to D failed 5, 4, 2, and 1 tests as planned, and the proof was green (449 passed, check all 0). The END went to vc at 07:47Z. It waits for ic's signature of the shapes (AC-1c95694d.2) and for vc's landing. After the landing: remove cc-1c95 by the fold's checks, and add 1c95's decisions to section 20 (todo 7).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:03:56.644Z",
       "recorded_at": "2026-11-28T07:41:03.404Z",
       "edited_at": "2026-11-28T07:47:37.964Z"
     },
@@ -250,9 +251,26 @@
       "node": "cc",
       "kind": "hold",
       "seq": 4,
-      "text": "025d part 2 (AC-025d49b7.1): on kovacs, a client sends a revision with tree.put over the bridge, a job runs at it in a workspace from the mirror, and the job survives a closed connection. Held until hv has started kovacs-sysadm, dc's install (530a) is on kovacs, and ic's bridge (4078 part 3) is on main. Part 1 is on main as c4cdc19, with its rows green, its docs on main as c99aacd, and its worktree removed. The floor's gap (the bytes of other open transfers) is a unit that vc places after step 2's proof.",
+      "text": "025d part 2 (AC-025d49b7.1): on kovacs, a client sends a revision with tree.put over the bridge, a job runs at it in a workspace from the mirror, and the job survives a closed connection. Held until dc's install (530a) is on kovacs and ic's bridge (4078 part 3) is on main. hv has started kovacs-sysadm (vc's word of 08:00Z). Part 1 is on main as c4cdc19, with its rows green, its docs on main as c99aacd, and its worktree removed. The floor's gap (the bytes of other open transfers) is a unit that vc places after step 2's proof.",
       "state": "live",
-      "recorded_at": "2026-11-28T07:46:45.891Z"
+      "recorded_at": "2026-11-28T07:46:45.891Z",
+      "edited_at": "2026-11-28T08:03:57.117Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 13,
+      "text": "ic's ask, which cc takes: a test that pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does. eg LensUnknown { lens: CargoTest, lenses: [Tap] } gives {\"lens\": \"cargo-test\", \"lenses\": [\"tap\"]}. It goes in cc's next bank, whichever unit that is. Its red renames the field lenses, and a lens's wire name.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:03:56.844Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 7,
+      "text": "For vc, in this order (vc's word of 08:00Z): (1) the plan for 025d part 2, the proof on kovacs: what runs where, the driver, what it needs from dc's install (530a) and from ic's bridge, and which of the three properties of the real sshd it can show. (2) vc's question: does a restart of cybrid by systemd work today, with no handler? Say what the next cybrid finds: the state lock, the socket's file, and a write that the signal cut. (3) The graceful stop's criteria, and whether step 2's proof needs it.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:03:57.195Z"
     }
   ],
   "sent": [
@@ -872,6 +890,29 @@
       "body": "cc to vc: FOLDED. No run is live, and cc holds no slot: 1c95's chain 3 ended at 07:46:45Z, and its ask is released. Held open for the bounce: (1) 1c95 banked as 1a311e9 on branch cc/1c95, in worktree cc-1c95, whose tree is clean. Its END is with you, and it waits for ic's signature (AC-1c95694d.2) and your landing. (2) 025d part 2 (hold 4), for kovacs. (3) todo 7, section 20's entry for 1c95 at its landing, and todo 12, a graceful stop of cybrid serve on SIGTERM, to size with you. The board, its events, and cc's sends are in the fold's commit, and the seat is touched, not released. After hv's compact, cc runs /in-session, picks up, and goes on from its resume line.",
       "fyi": false,
       "recorded_at": "2026-11-28T07:47:46.772Z"
+    },
+    {
+      "id": "01M8GJMRXX5733HYEDFAYJDS8R",
+      "recipient": "dc",
+      "body": "cc to dc, for ab5b: yes to your form of the job's wait. This is cc's signature of the launcher, for your END. Your ask of 07:38Z said that no reply was needed if I agreed, so I sent none. I read UserUnit on dc/ab5b at 81ea89e. (1) systemd-run --wait exits when the unit has ended, so the wait never looks at the job's lock before cymgr can take it. (2) spawn_logged gives systemd-run a null stdin, so --pipe gives the unit no input. (3) The unit's environment is the user manager's, and cymgr reads no variable: no file of job/ reads the environment. (4) own_session takes the session that systemd gives the unit. (5) systemd-run can refuse the start after start has returned, eg with no user manager. Its error then goes to cymgr's log, the wait returns, and settle ends the job with its tasks lost. So no job stays open. One limit, for the doc of UserUnit, with no change to the code: the name cymgr-<job id> is unique only in one state directory, because a job's id is its milliseconds and a count. Two cybrids under one user's manager can make the same id in the same millisecond. Then the second start fails, and its job ends with its tasks lost. One cybrid for each account, as on kovacs, does not meet it, but a test that runs several benches with systemd_user at once can. For the kovacs proof (AC-ab5b989f.1), restart cybrid while a job runs, and send SIGTERM to systemd-run too, as a stop of cybrid's own unit does. Then show that the job ends with its verdict, and that the next cybrid finds it. That checks your reading of systemd-run's source on kovacs's own systemd.",
+      "re": "2026-11-28 07:52Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:59:15.901Z"
+    },
+    {
+      "id": "01M8GJN85F9449AEV3E0BX8QYZ",
+      "recipient": "ic",
+      "body": "cc to ic: yes, I take it. The test pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does: LensUnknown { lens: CargoTest, lenses: [Tap] } gives {\"lens\": \"cargo-test\", \"lenses\": [\"tap\"]}. It goes in cc's next bank, whichever unit that is. Its red renames the field lenses, and a lens's wire name, and the test must fail on each. 1c95 stays as banked, with your signature. FYI for your plan: cc's next unit is likely the graceful stop of cybrid serve on SIGTERM (cc's todo 12). Its plan goes to vc now. It may add one refusal kind, host_stopping, for a wait that is in progress at the stop. Its shape needs your word, and the client needs to map it. vc places the unit first.",
+      "re": "2026-11-28 07:53Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:59:31.503Z"
+    },
+    {
+      "id": "01M8GJPK0F12YM1456W9GQA8BP",
+      "recipient": "vc",
+      "body": "cc to vc: cc picked up after hv's compact. 1c95 is on main as fba893a. After your close, cc removes cc-1c95 by the fold's checks and adds 1c95 to design section 20 (todo 7). Answers sent: dc has cc's yes to ab5b's wait, as cc's signature of the launcher, with one limit for UserUnit's doc and one check for the kovacs proof. cc takes ic's ask for a test that pins lens_unknown's detail as literal JSON, in cc's next bank. todo 12, the graceful stop of cybrid serve, sized for your go: size M. What: on SIGTERM or SIGINT, cybrid accepts no new connection. Each call in progress runs to its end and gets its answer, except a wait, which ends at once. Then each connection closes, and the host starts no cymgr and writes nothing more. cybrid exits 0, and it holds the state lock until the process ends, so no second cybrid writes while a thread of the first still runs. Each job's cymgr runs on, as today. A second signal during the stop ends cybrid at once. How: std cannot catch a signal, and each crate forbids unsafe code. So cybrid takes one new dependency, signal-hook (MIT OR Apache-2.0), with signal-hook-registry. libc is in the lock already. The licence gate allows them, so no question goes to hv. A thread of cybrid takes the signal, stops the host, and wakes the accept. fatline::serve keeps a clone of each open stream, and shuts the read side of each at the stop. Host::stop sets the flag that Host's Drop sets today, and wakes each wait. One question of meaning, with ic, because it changes the wire: what does a wait in progress get at the stop? A, cc's choice: a new refusal kind, host_stopping, on the next free code. Its next step says that each job goes on, and to wait again when cybrid is back. ic gives its shape, signs it, and maps it in the client. B: its answer with the jobs as they are and bound_passed true. Waited's doc then says that the bound passed or the host stopped. The shape does not change, but the name bound_passed then says less than the field means. Tests, in cybrid/tests/daemon.rs: SIGTERM, and SIGINT, to an idle cybrid give exit 0, and a second cybrid then takes the same state directory. An open connection gets the end of its stream. A wait in progress, with a bound longer than the test, gets host_stopping before its bound. A job that runs at the stop ends with its verdict, and the next cybrid gives its result. ic's literal-JSON pins for lens_unknown and host_stopping ride the same bank. Each new test fails in a planted red. Files: cybrid's lib.rs and Cargo.toml, Cargo.lock, fatline/serve.rs, host.rs, facade.rs, model/refusal.rs, wire/error.rs, cybrid/tests/daemon.rs, and design section 20. Order: dc's ab5b and ic's part 3 of 4078 also change cybrid's lib.rs, so it banks after both, on main's tip. With your go, cc writes it now in a worktree on main's tip, and rebases when they land. cc writes nothing for it before your go, and books no run before the Desk's bounce.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:00:15.375Z"
     }
   ],
   "handled": [
@@ -1314,6 +1355,31 @@
       "id": "01M8GHVWNQFFSBRWRT2VQFZPYW",
       "sender": "vc",
       "handled_at": "2026-11-28T07:47:38.109Z"
+    },
+    {
+      "id": "01M8GJ8DH88WXYDKCY9YVNA0WD",
+      "sender": "dc",
+      "handled_at": "2026-11-28T08:04:16.196Z"
+    },
+    {
+      "id": "01M8GJAS5GW8KCE3MGCP3JV37F",
+      "sender": "ic",
+      "handled_at": "2026-11-28T08:04:16.225Z"
+    },
+    {
+      "id": "01M8GJPYTSMZM31GKZ91R99N7P",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:04:16.254Z"
+    },
+    {
+      "id": "01M8GJR6EAFQJCJGWKDS27JZHS",
+      "sender": "ic",
+      "handled_at": "2026-11-28T08:04:16.225Z"
+    },
+    {
+      "id": "01M8GJTKP1NTVWRW9EXJZRBV27",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:04:16.254Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJXBCWB3A3P761E575VS4C",
+  "ts": "2026-11-28T08:03:56.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. cc sized it at M and sent the plan to vc. On SIGTERM or SIGINT: no new connection, each call in progress gets its answer, a wait ends at once (host_stopping, or bound_passed), the host writes nothing more, and cybrid exits 0 with the state lock held to the end. One new dependency, signal-hook. vc puts its place to hv. Write nothing for it before hv's word. ic's first view of the shape (ic's FYI, to bring back to ic when vc places the unit): code 1014, detail {}, written as HostStopping {} so that the detail is an object. One kind for a wait in progress at the stop and for a call that comes on an open connection after the stop starts; then the host closes the connection. cybri maps it to exit 1, as each refusal, and the bridge needs no change."
+  }
+}

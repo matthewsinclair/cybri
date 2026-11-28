@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJXB6J3HVGTVKS44DB2FGN",
+  "ts": "2026-11-28T08:03:56.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, and 1c95 are in. Next: dc's launcher unit (ab5b) at its landing: one transient unit for each job on Linux, named cymgr-<job id>, with systemd-run --wait as cybrid's child, and the limit that the name is unique only in one state directory."
+  }
+}

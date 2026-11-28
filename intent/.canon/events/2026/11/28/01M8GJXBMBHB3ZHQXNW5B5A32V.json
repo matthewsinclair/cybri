@@ -1,0 +1,15 @@
+{
+  "id": "01M8GJXBMBHB3ZHQXNW5B5A32V",
+  "ts": "2026-11-28T08:03:57.195Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "For vc, in this order (vc's word of 08:00Z): (1) the plan for 025d part 2, the proof on kovacs: what runs where, the driver, what it needs from dc's install (530a) and from ic's bridge, and which of the three properties of the real sshd it can show. (2) vc's question: does a restart of cybrid by systemd work today, with no handler? Say what the next cybrid finds: the state lock, the socket's file, and a write that the signal cut. (3) The graceful stop's criteria, and whether step 2's proof needs it."
+  }
+}

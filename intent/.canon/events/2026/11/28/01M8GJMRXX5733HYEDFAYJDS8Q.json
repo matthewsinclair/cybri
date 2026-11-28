@@ -1,0 +1,17 @@
+{
+  "id": "01M8GJMRXX5733HYEDFAYJDS8Q",
+  "ts": "2026-11-28T07:59:15.901Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for ab5b: yes to your form of the job's wait. This is cc's signature of the launcher, for your END. Your ask of 07:38Z said that no reply was needed if I agreed, so I sent none. I read UserUnit on dc/ab5b at 81ea89e. (1) systemd-run --wait exits when the unit has ended, so the wait never looks at the job's lock before cymgr can take it. (2) spawn_logged gives systemd-run a null stdin, so --pipe gives the unit no input. (3) The unit's environment is the user manager's, and cymgr reads no variable: no file of job/ reads the environment. (4) own_session takes the session that systemd gives the unit. (5) systemd-run can refuse the start after start has returned, eg with no user manager. Its error then goes to cymgr's log, the wait returns, and settle ends the job with its tasks lost. So no job stays open. One limit, for the doc of UserUnit, with no change to the code: the name cymgr-<job id> is unique only in one state directory, because a job's id is its milliseconds and a count. Two cybrids under one user's manager can make the same id in the same millisecond. Then the second start fails, and its job ends with its tasks lost. One cybrid for each account, as on kovacs, does not meet it, but a test that runs several benches with systemd_user at once can. For the kovacs proof (AC-ab5b989f.1), restart cybrid while a job runs, and send SIGTERM to systemd-run too, as a stop of cybrid's own unit does. Then show that the job ends with its verdict, and that the next cybrid finds it. That checks your reading of systemd-run's source on kovacs's own systemd.",
+    "fyi": false,
+    "re": "2026-11-28 07:52Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GJXB9CCM705CVWV8WXZWDC",
+  "ts": "2026-11-28T08:03:56.844Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ic's ask, which cc takes: a test that pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does. eg LensUnknown { lens: CargoTest, lenses: [Tap] } gives {\"lens\": \"cargo-test\", \"lenses\": [\"tap\"]}. It goes in cc's next bank, whichever unit that is. Its red renames the field lenses, and a lens's wire name."
+  }
+}
