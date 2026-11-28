@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
-heartbeat_at: 2026-11-28 21:36Z
+heartbeat_at: 2026-11-28 21:38Z
 status: active
-focus: "Resume (ic, written at 21:36Z by date -u on 2026-11-28): run /in-session, pick up, and go on from this line. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) Step 3's measure (doing 11) has its three parts in: the 12 runs, the second measure after cceb (vc read it as meeting hv's pass line), and the live run, which ended at 21:34:30Z with no stop and passed its checks. The ENDs went to vc, cc, and the Desk; vc records the criteria and puts go or stop to hv. ic holds no slot. (2) The live run's cybrid state dir stays in the system's temporary directory until vc says; then remove it and tell the Desk the counts before and after. (3) todo 13: send vc ic's read of the Socratic pass on the review by hv's morning. (4) Later: the arms of hv's decision 58 (cc's plan f0e7370d), and the deletion of the old branches (ic/cc55-fix among them) on hv's word. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
+focus: "Resume (ic, written at 21:38Z by date -u on 2026-11-28): run /in-session, pick up, and go on from this line. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) Step 3's measure (doing 11) has its three parts in: the 12 runs, the second measure after cceb (vc read it as meeting hv's pass line), and the live run, which ended at 21:34:30Z with no stop and passed its checks. The ENDs went to vc, cc, and the Desk; vc records the criteria and puts go or stop to hv. ic holds no slot. (2) The live run's cybrid state dir stays in the system's temporary directory until vc says; then remove it and tell the Desk the counts before and after. (3) ic's reads of vc's review and of its Socratic pass went to vc; vc puts four decisions to hv in the morning, and no edit or package comes before hv's word. (4) Later: the arms of hv's decision 58 (cc's plan f0e7370d), and the deletion of the old branches (ic/cc55-fix among them) on hv's word. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
 claims: [ST1d6c2e27f0f2fe89/cc55ce53, ST1d6c2e27f0f2fe89/6fe57efa, ST1d6c2e27f0f2fe89/cceb6251]
 ---
 
@@ -17,7 +17,7 @@ claims: [ST1d6c2e27f0f2fe89/cc55ce53, ST1d6c2e27f0f2fe89/6fe57efa, ST1d6c2e27f0f
 
 ## TODO
 
-- vc's review of the architecture (hv's decision 57): send vc ic's read of the Socratic pass (vc's scratch, 20261128/arch-review/socrates.md, sha256 e814abf1), where ic disagrees with it and why, by hv's morning; ic's read of findings.md went to vc at 20:57Z. No edit and no package before hv's word.
+_(none)_
 
 ## Holds
 
