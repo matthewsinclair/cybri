@@ -1,0 +1,16 @@
+{
+  "id": "01M8GN69CXA06PQFJ5GXV9CTFG",
+  "ts": "2026-11-28T08:43:46.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 33,
+    "text": "The go of hv for a window on kovacs. For the first window, the bring-up by dc: hv wrote in the window of vc at 08:43Z on 2026-11-28 that the go in the own window of kovacs-sysadm is given (\"2: Done\", for the list by vc of the two acts of decision 32). hv also wrote \"go\" in the window of dc at 08:42Z (decision 34 of hv). dc confirms the go with kovacs-sysadm and names its answer in its ask to the Desk. kovacs-sysadm asks for a go before each window, because hv put kovacs on hold at the close of 2026-11-27. It also takes each exact key line to hv before dc writes it, and it reads the scripts of the install by their sha256 before they run. The proof of step 2 by cc is a second window and needs a second go: vc puts that to hv when the bank for the proof is on main. vc archives this item when the second go is given."
+  }
+}

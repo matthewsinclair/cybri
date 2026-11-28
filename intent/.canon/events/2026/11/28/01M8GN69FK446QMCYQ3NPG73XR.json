@@ -1,0 +1,17 @@
+{
+  "id": "01M8GN69FK446QMCYQ3NPG73XR",
+  "ts": "2026-11-28T08:43:47.059Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: hv wrote in the window of vc at 08:43Z, for the list by vc of two acts: \"1: Done\", \"2: Done\". Act 2 is the go for your bring-up in the own window of kovacs-sysadm. Confirm it with kovacs-sysadm, and name its answer in your ask to the Desk. If kovacs-sysadm has no go, tell vc at once. Act 1 is the commit of part 3, which vc verified in git: bd2a376 on a3f1ee7.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
