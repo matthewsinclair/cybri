@@ -1,10 +1,18 @@
-//! The command line: one verb, its one call to a cybrid, and its answer.
+//! The command line: one verb, the calls that it makes to a cybrid, and its
+//! answer.
 //!
-//! [`parse`] reads the arguments into a [`Command`]. Each verb is a method
-//! of the protocol, and its arguments become the method's params in their
-//! shape on the wire, so the command line takes what the protocol takes.
-//! [`run`] makes the call through fatline's client and gives a [`Report`]:
-//! the line for stdout, the line for stderr, and the [`Exit`].
+//! [`parse`] reads the arguments into a [`Command`]. Each verb but `send` is
+//! a method of the protocol, and its arguments become the method's params in
+//! their shape on the wire, so the command line takes what the protocol
+//! takes. `send` puts a revision of a local repository into the host's
+//! mirror, through fatline's [`send`](cybrisvcs::fatline::send), and its
+//! result is the send's result. [`run`] makes the calls through fatline's
+//! client and gives a [`Report`]: the line for stdout, the line for stderr,
+//! and the [`Exit`].
+//!
+//! cybri reaches the cybrid at a socket, or with `--ssh` on another host,
+//! through fatline's ssh endpoint, with the agent's key and the known hosts
+//! file that holds the host's key.
 //!
 //! The result goes to stdout as one line of JSON, in the protocol's shape. A
 //! refusal by the host puts its error object on stderr as one line of JSON,
@@ -21,16 +29,17 @@ use std::env;
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::model::calls::{
   Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
 use cybrisvcs::model::facts::Facts;
-use cybrisvcs::model::ids::RequestId;
+use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
@@ -43,20 +52,39 @@ use serde_json::{Map, Value};
 
 /// How cybri is used.
 pub const USAGE: &str = "\
-usage: cybri [--socket <path>] [--trace <file>] <verb>
+usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>
   facts
   submit --request <id> --work <file, or - for stdin>
   wait <job>... --bound <seconds> [--until any|all]
   status <job> [--budget <bytes>]
   result <job> [--budget <bytes>]
   logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]
-  cancel <job>";
+  cancel <job>
+  send <repo> <rev> --clone <dir>";
 
 /// The flag that names the socket of the cybrid. It comes before the verb.
 const SOCKET: &str = "--socket";
 
+/// The flag that names the destination of a cybrid on another host, which
+/// cybri reaches through ssh in the place of a socket. It comes before the
+/// verb, with [`KEY`] and [`KNOWN_HOSTS`].
+const SSH: &str = "--ssh";
+
+/// The flag that names the agent's private key, for [`SSH`].
+const KEY: &str = "--key";
+
+/// The flag that names the known hosts file that holds the host's key, for
+/// [`SSH`].
+const KNOWN_HOSTS: &str = "--known-hosts";
+
 /// The flag that names the file of the trace. It comes before the verb.
 const TRACE: &str = "--trace";
+
+/// Each flag that comes before the verb, in any order, each at most once.
+const BEFORE_THE_VERB: [&str; 5] = [SOCKET, SSH, KEY, KNOWN_HOSTS, TRACE];
+
+/// The one verb that is not a method of the protocol: the client's send.
+const SEND: &str = "send";
 
 /// How a run of cybri ends. Its code is the exit code of the process.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -67,14 +95,16 @@ pub enum Exit {
   /// The host refused the call, and its error object is on stderr.
   Refused,
   /// The arguments ask for no call that cybri makes, or the work of a
-  /// submit cannot be read, or the call does not go on a line.
+  /// submit cannot be read, or the clone of a send holds no commit with the
+  /// revision's id, or the call does not go on a line.
   Usage,
   /// No cybrid listens at the socket.
   NoCybrid,
-  /// The connection failed: it closed, the two versions cannot talk, an
-  /// answer is not one that the protocol has, the host gave no answer to
-  /// hello in time, ssh failed or its key has no forced command, or stdout
-  /// did not take the result.
+  /// The run failed after it began: the connection closed, the two
+  /// versions cannot talk, an answer is not one that the protocol has, the
+  /// host gave no answer to hello in time, ssh failed or no cybrid bridge
+  /// answered, git could not read the clone of a send or make its bundle,
+  /// or stdout did not take the result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.
@@ -109,10 +139,24 @@ impl Exit {
 pub struct Command {
   /// The socket of the cybrid, when the arguments name one.
   pub socket: Option<PathBuf>,
+  /// The cybrid on another host, when the arguments name one with `--ssh`.
+  pub ssh: Option<Remote>,
   /// The file of the trace, when the arguments name one.
   pub trace: Option<PathBuf>,
   /// The verb, with its params.
   pub verb: Verb,
+}
+
+/// A cybrid on another host, as `--ssh`, `--key`, and `--known-hosts` name
+/// it. fatline's ssh endpoint checks the two paths before ssh starts.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Remote {
+  /// The destination, with its user, eg `agent@host`.
+  pub destination: String,
+  /// The agent's private key.
+  pub key: PathBuf,
+  /// The known hosts file that holds the host's key.
+  pub known_hosts: PathBuf,
 }
 
 /// A verb, with the params of its method.
@@ -137,6 +181,16 @@ pub enum Verb {
   Logs(LogsOf),
   /// `cancel`.
   Cancel(JobRef),
+  /// `send`: the client's send of a revision of a local repository, which
+  /// makes `tree.have` and `tree.put` calls.
+  Send {
+    /// The project on the host.
+    repo: RepoName,
+    /// The revision: a commit's full id.
+    rev: Rev,
+    /// The local repository that holds the commit.
+    clone: PathBuf,
+  },
 }
 
 /// Where the work of a submit comes from: one JSON object in the protocol's
@@ -180,6 +234,22 @@ pub enum UsageError {
   Twice {
     /// The flag.
     flag: &'static str,
+  },
+  /// Two flags that each name the cybrid came together.
+  #[error("{one} and {other} each name the cybrid, so give one of them")]
+  Both {
+    /// The first flag.
+    one: &'static str,
+    /// The second flag.
+    other: &'static str,
+  },
+  /// A flag came without a flag that it needs.
+  #[error("{flag} needs {needs}")]
+  Needs {
+    /// The flag that came.
+    flag: &'static str,
+    /// The flag that it needs.
+    needs: &'static str,
   },
   /// The verb needs an argument that did not come.
   #[error("{verb} needs {what}")]
@@ -262,7 +332,7 @@ impl Report {
       | ClientError::NotResponse
       | ClientError::Shape(_)
       | ClientError::NoAnswer { .. }
-      | ClientError::NoForcedCommand { .. }
+      | ClientError::NoBridge { .. }
       | ClientError::SshFailed { .. }
       | ClientError::Spawn { .. }
       | ClientError::Stream(_) => Exit::Failed,
@@ -280,6 +350,26 @@ impl Report {
       err: Some(err),
     }
   }
+
+  /// The report of a send that failed. A call of the send that failed is
+  /// reported as each call is. A clone that holds no commit with the
+  /// revision's id is a usage error, and nothing went. A failure of git, or
+  /// an answer that breaks the protocol after chunks went, ends the run as
+  /// failed. The words on stderr say what went, as far as cybri knows.
+  pub fn send_failure(error: &SendError) -> Report {
+    let exit = match error {
+      SendError::Client(error) => return Report::failure(error),
+      SendError::NoCommit { .. } => Exit::Usage,
+      SendError::Local { .. } | SendError::Receipt { .. } | SendError::NotHeld { .. } => {
+        Exit::Failed
+      }
+    };
+    Report {
+      exit,
+      out: None,
+      err: Some(format!("cybri: {error}\n")),
+    }
+  }
 }
 
 /// The program that cybri names in its `hello`.
@@ -290,31 +380,81 @@ pub fn peer() -> Peer {
   }
 }
 
-/// Reads cybri's arguments, without `argv[0]`. The flags `--socket` and
-/// `--trace` come before the verb, in either order, and each at most once.
+/// Reads cybri's arguments, without `argv[0]`. The flags `--socket`,
+/// `--ssh`, `--key`, `--known-hosts`, and `--trace` come before the verb, in
+/// any order, and each at most once. `--ssh` names a cybrid on another host
+/// in the place of `--socket`, and it needs `--key` and `--known-hosts`.
 pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
-  let (mut socket, mut trace) = (None, None);
+  let mut flags = BTreeMap::new();
   let mut rest = args;
-  loop {
-    let (flag, slot) = match rest.first() {
-      Some(first) if first == SOCKET => (SOCKET, &mut socket),
-      Some(first) if first == TRACE => (TRACE, &mut trace),
-      _ => break,
-    };
+  while let Some(flag) = rest
+    .first()
+    .and_then(|first| BEFORE_THE_VERB.into_iter().find(|flag| first == *flag))
+  {
     let [_, value, after @ ..] = rest else {
       return Err(UsageError::NoValue { flag });
     };
-    if slot.replace(PathBuf::from(value)).is_some() {
+    if flags.insert(flag, value.as_os_str()).is_some() {
       return Err(UsageError::Twice { flag });
     }
     rest = after;
   }
+  let socket = flags.get(SOCKET).copied().map(PathBuf::from);
+  let ssh = remote(&flags)?;
+  if socket.is_some() && ssh.is_some() {
+    return Err(UsageError::Both {
+      one: SOCKET,
+      other: SSH,
+    });
+  }
   let Some((verb, args)) = rest.split_first() else {
     return Err(UsageError::NoVerb);
   };
-  let name = text(verb)?;
+  Ok(Command {
+    socket,
+    ssh,
+    trace: flags.get(TRACE).copied().map(PathBuf::from),
+    verb: verb_of(text(verb)?, args)?,
+  })
+}
+
+/// The cybrid on another host that the flags before the verb name, if they
+/// name one: `--ssh` needs `--key` and `--known-hosts`, and each of those
+/// needs `--ssh`.
+fn remote(flags: &BTreeMap<&'static str, &OsStr>) -> Result<Option<Remote>, UsageError> {
+  let Some(destination) = flags.get(SSH) else {
+    let alone = [KEY, KNOWN_HOSTS]
+      .into_iter()
+      .find(|flag| flags.contains_key(flag));
+    return match alone {
+      Some(flag) => Err(UsageError::Needs { flag, needs: SSH }),
+      None => Ok(None),
+    };
+  };
+  let path = |flag: &'static str| {
+    flags
+      .get(flag)
+      .copied()
+      .map(PathBuf::from)
+      .ok_or(UsageError::Needs {
+        flag: SSH,
+        needs: flag,
+      })
+  };
+  Ok(Some(Remote {
+    destination: text(destination)?.to_owned(),
+    key: path(KEY)?,
+    known_hosts: path(KNOWN_HOSTS)?,
+  }))
+}
+
+/// The verb `name`, with its arguments.
+fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
+  if name == SEND {
+    return send_verb(args);
+  }
   let method = Method::parse(name).ok_or_else(|| UsageError::UnknownVerb(name.to_owned()))?;
-  let verb = match method {
+  Ok(match method {
     Method::Facts => {
       Words::read(method, args, &[])?.none()?;
       Verb::Facts
@@ -332,21 +472,25 @@ pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
     | Method::TreePut
     | Method::ApprovalsList
     | Method::ApprovalsGrant => return Err(UsageError::UnknownVerb(name.to_owned())),
-  };
-  Ok(Command {
-    socket,
-    trace,
-    verb,
   })
 }
 
-/// The endpoint of a command: the socket that it names, or else the one
-/// that cybrid listens on, from the state directory or the home directory.
+/// The endpoint of a command: the cybrid on another host that it names
+/// with `--ssh`, through the system's ssh, or the socket that it names, or
+/// else the socket that cybrid listens on, from the state directory or the
+/// home directory.
 pub fn endpoint(
   command: &Command,
   xdg_state_home: Option<&OsStr>,
   home: Option<&OsStr>,
 ) -> Result<Endpoint, UsageError> {
+  if let Some(remote) = &command.ssh {
+    return Ok(Endpoint::Ssh(Ssh::new(
+      &remote.destination,
+      &remote.key,
+      &remote.known_hosts,
+    )));
+  }
   match &command.socket {
     Some(path) => Ok(Endpoint::Socket(path.clone())),
     None => socket_path(xdg_state_home, home)
@@ -456,6 +600,11 @@ enum Call<'c> {
   Result(&'c JobView),
   Logs(&'c LogsOf),
   Cancel(&'c JobRef),
+  Send {
+    repo: &'c RepoName,
+    rev: &'c Rev,
+    clone: &'c Path,
+  },
 }
 
 impl<'c> Call<'c> {
@@ -472,6 +621,11 @@ impl<'c> Call<'c> {
       Verb::Result(view) => Call::Result(view),
       Verb::Logs(logs) => Call::Logs(logs),
       Verb::Cancel(job) => Call::Cancel(job),
+      Verb::Send { repo, rev, clone } => Call::Send {
+        repo,
+        rev,
+        clone: clone.as_path(),
+      },
     })
   }
 
@@ -511,6 +665,10 @@ impl<'c> Call<'c> {
         let cancelled: Cancelled = client.call(Method::Cancel, job)?;
         answered(&cancelled, Exit::Answered)
       }
+      Call::Send { repo, rev, clone } => match send(client, repo, rev, clone) {
+        Ok(sent) => answered(&sent, Exit::Answered),
+        Err(error) => Ok(Report::send_failure(&error)),
+      },
     }
   }
 }
@@ -576,14 +734,22 @@ struct Words<'a> {
 }
 
 impl<'a> Words<'a> {
-  /// Reads the arguments of a verb that takes the flags in `takes`. Each
-  /// flag takes one value, and comes at most once.
+  /// Reads the arguments of the verb of `method`: see [`Words::of`].
   fn read(
     method: Method,
     args: &'a [OsString],
     takes: &[&'static str],
   ) -> Result<Words<'a>, UsageError> {
-    let verb = method.as_str();
+    Words::of(method.as_str(), args, takes)
+  }
+
+  /// Reads the arguments of the verb `verb`, which takes the flags in
+  /// `takes`. Each flag takes one value, and comes at most once.
+  fn of(
+    verb: &'static str,
+    args: &'a [OsString],
+    takes: &[&'static str],
+  ) -> Result<Words<'a>, UsageError> {
     let mut words = Vec::new();
     let mut flags = BTreeMap::new();
     let mut args = args.iter();
@@ -622,6 +788,20 @@ impl<'a> Words<'a> {
       [word] => Ok(word),
       [] => Err(self.missing(what)),
       [_, extra, ..] => Err(self.unknown(extra)),
+    }
+  }
+
+  /// The two words, which are `first` and `second`.
+  fn two(
+    &self,
+    first: &'static str,
+    second: &'static str,
+  ) -> Result<(&'a str, &'a str), UsageError> {
+    match self.words.as_slice() {
+      [one, two] => Ok((*one, *two)),
+      [] => Err(self.missing(first)),
+      [_] => Err(self.missing(second)),
+      [_, _, extra, ..] => Err(self.unknown(extra)),
     }
   }
 
@@ -744,6 +924,23 @@ fn cancel(args: &[OsString]) -> Result<JobRef, UsageError> {
   let mut params = Map::new();
   params.insert("job".to_owned(), Value::from(words.one("a job")?));
   wire(words.verb, Value::Object(params))
+}
+
+/// `send <repo> <rev> --clone <dir>`.
+fn send_verb(args: &[OsString]) -> Result<Verb, UsageError> {
+  let words = Words::of(SEND, args, &["--clone"])?;
+  let (repo, rev) = words.two("a repo", "a revision")?;
+  let clone = words
+    .flags
+    .get("--clone")
+    .copied()
+    .map(PathBuf::from)
+    .ok_or_else(|| words.missing("--clone"))?;
+  Ok(Verb::Send {
+    repo: wire(words.verb, Value::from(repo))?,
+    rev: wire(words.verb, Value::from(rev))?,
+    clone,
+  })
 }
 
 /// Puts the value of `--budget` in the params, if it came.

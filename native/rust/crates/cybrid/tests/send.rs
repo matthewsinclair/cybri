@@ -24,7 +24,7 @@ use cybrisvcs::model::tree::{Held, MAX_CHUNK_BYTES, TreeHave};
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::method::Method;
 
-use crate::support::{Daemon, Fallible, Home, REPO, client, git};
+use crate::support::{Daemon, Fallible, Home, REPO, client, clone_of, commit_file, git};
 
 /// `len` bytes that do not compress: a chain of SHA-256 digests.
 fn noise(len: usize) -> Vec<u8> {
@@ -43,29 +43,12 @@ fn size_of(bytes: &[u8]) -> Fallible<u64> {
   Ok(u64::try_from(bytes.len())?)
 }
 
-/// A clone of the home's repository, at `name` in the home's directory.
-fn clone_of(home: &Home, name: &str) -> Fallible<PathBuf> {
-  let dir = home.dir.path();
-  let repo = dir.join("repo").display().to_string();
-  git(dir, &["clone", "--quiet", &repo, name])?;
-  Ok(dir.join(name))
-}
-
 /// A repository with no commit, at `name` in the home's directory.
 fn new_repository(home: &Home, name: &str) -> Fallible<PathBuf> {
   let path = home.dir.path().join(name);
   fs::create_dir(&path)?;
   git(&path, &["init", "--quiet"])?;
   Ok(path)
-}
-
-/// Commits the file `name`, which holds `bytes`, in the repository, and
-/// gives the commit.
-fn commit_file(repository: &Path, name: &str, bytes: &[u8]) -> Fallible<Rev> {
-  fs::write(repository.join(name), bytes)?;
-  git(repository, &["add", name])?;
-  git(repository, &["commit", "--quiet", "-m", name])?;
-  Ok(Rev::parse(&git(repository, &["rev-parse", "HEAD"])?)?)
 }
 
 /// An empty directory for the send's temporary repository.

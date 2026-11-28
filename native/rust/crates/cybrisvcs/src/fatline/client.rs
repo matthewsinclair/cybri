@@ -171,10 +171,10 @@ impl Ssh {
     }
   }
 
-  /// The failure of a session that gave no answer to `hello`. A session
-  /// that ran and ended first had a key with no forced command, and ran
-  /// `false`. A failure of ssh itself has ssh's exit status, and ssh's own
-  /// words are on stderr.
+  /// The failure of a session that gave no answer to `hello`. A failure of
+  /// ssh itself has ssh's exit status, 255, and ssh's own words are on
+  /// stderr. A session that ended first with another status had no cybrid
+  /// bridge: the client knows that status, and not why.
   fn ended(&self, child: &mut Child, error: ClientError) -> ClientError {
     let closed = match &error {
       ClientError::Closed => true,
@@ -190,8 +190,9 @@ impl Ssh {
         destination: self.destination.clone(),
         status: SSH_FAILED,
       },
-      Some(_) => ClientError::NoForcedCommand {
+      Some(status) => ClientError::NoBridge {
         destination: self.destination.clone(),
+        status,
       },
       None => error,
     }
@@ -297,15 +298,19 @@ pub enum ClientError {
     /// The wait, in milliseconds.
     waited_ms: u128,
   },
-  /// The ssh session ran and ended before an answer to `hello`, so the
-  /// agent's key has no forced command on that host, and ssh ran the remote
-  /// command `false`.
+  /// The ssh session ended before an answer to `hello`, with a status of
+  /// ssh other than 255, so no cybrid bridge answered. The client knows
+  /// that and the status, and not which cause it was: the agent's key has
+  /// no forced command on that host, so ssh ran the remote command `false`,
+  /// or the key's command did not start.
   #[error(
-    "the session with {destination} ended before an answer to hello: the agent's key has no forced command on that host"
+    "no cybrid bridge answered on {destination}: the session ended before an answer to hello, with status {status} of ssh, so the agent's key has no forced command on that host, or its command did not start"
   )]
-  NoForcedCommand {
+  NoBridge {
     /// The destination.
     destination: String,
+    /// ssh's exit status.
+    status: i32,
   },
   /// ssh itself failed, eg on a host key that the known hosts file does not
   /// hold. ssh's own words are on stderr.

@@ -9,14 +9,30 @@
 //! in the protocol's shape, and checks each run's exit code against the
 //! command line's contract.
 //!
-//! The last test is of the trace flag, which no criterion names: each run
-//! with `--trace <file>` adds each line that cybri sent and read to the end
-//! of the file, after its mark, the hello of each session first.
+//! One test is of the trace flag, which no criterion names: each run with
+//! `--trace <file>` adds each line that cybri sent and read to the end of
+//! the file, after its mark, the hello of each session first.
+//!
+//! A part of the acceptance test AT-4cfb96d5.1, for AC-4cfb96d5.1: with
+//! `--ssh`, a verb goes through fatline's ssh endpoint. A fake ssh stands
+//! for ssh and sshd: it runs the binary `cybrid bridge` as the forced
+//! command of the agent's key, against the home's cybrid. The tests of the
+//! flags are in cybri's cli/tests.rs.
+//!
+//! A part of the acceptance test AT-4cfb96d5.2, for AC-4cfb96d5.2: `cybri
+//! send` puts a revision of a clone of the home's repository on the host,
+//! and its line and its exit say that the host holds it. A revision that
+//! the clone does not hold is a usage error, and nothing goes. A refusal of
+//! the host is the refusal's exit, with its error object on stderr.
 
 use std::ffi::OsString;
 use std::fs;
+use std::path::{Path, PathBuf};
 
 use cybri::cli::{Exit, Report, connect, endpoint, parse, run, trace};
+use cybrisvcs::fatline::client::{Endpoint, Ssh};
+use cybrisvcs::fatline::send::Sent;
+use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::model::calls::{Cancelled, LogView, Submitted, Waited};
 use cybrisvcs::model::facts::Facts;
@@ -28,8 +44,11 @@ use cybrisvcs::wire::envelope::Id;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::line::decode_line;
 use cybrisvcs::wire::{Message, Method};
+use serde_json::{Map, Value, json};
 
-use crate::support::{Daemon, Fallible, Gate, HOST, Home, PATIENCE};
+use crate::support::{
+  AGENT, CYBRID, Daemon, Fallible, Gate, HOST, Home, PATIENCE, REPO, clone_of, commit_file,
+};
 
 /// Runs cybri with these words after `--socket` and the home's socket, with
 /// `input` as its stdin, as cybri's main runs it, and gives the report: its
@@ -239,4 +258,156 @@ fn each_run_with_a_trace_adds_each_line_that_cybri_sent_and_read_to_the_end_of_t
   ];
   let want: Vec<Traced> = (0..runs).flat_map(|_| session.clone()).collect();
   assert_eq!(lines, want);
+}
+
+/// A fake ssh that marks that it ran, at `ran`, and then runs the binary
+/// `cybrid bridge --identity <agent>` as sshd runs a key's forced command:
+/// with the remote command that the client named, its last argument, in
+/// `SSH_ORIGINAL_COMMAND`, and with the home's state directory.
+fn bridge_by_ssh(home: &Home, ran: &Path) -> Ssh {
+  let body = format!(
+    "touch '{}'\nfor arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport XDG_STATE_HOME='{}'\nexec '{CYBRID}' bridge --identity {AGENT}",
+    ran.display(),
+    home.xdg.display(),
+  );
+  fake_ssh(home.dir.path(), &body)
+}
+
+/// Names the agent in the home's policy, with a grant of its project, so
+/// that the host takes a call through the bridge, which names the agent.
+/// The home's policy names no identity, because each other test calls as
+/// the local caller. It runs before the home's cybrid starts.
+fn name_the_agent(home: &Home) -> Fallible<()> {
+  let mut policy: Value = serde_json::from_slice(&fs::read(&home.policy)?)?;
+  let mut identities = Map::new();
+  identities.insert(AGENT.to_owned(), json!({ "projects": [REPO] }));
+  policy
+    .as_object_mut()
+    .ok_or("the home's policy is not an object")?
+    .insert("identities".to_owned(), Value::Object(identities));
+  fs::write(&home.policy, serde_json::to_vec_pretty(&policy)?)?;
+  Ok(())
+}
+
+#[test]
+fn a_verb_with_an_ssh_endpoint_goes_through_the_ssh_endpoint_of_fatlines_client() {
+  let home = Home::new("cli-ssh").unwrap();
+  name_the_agent(&home).unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let ran = home.dir.path().join("ran");
+  let fake = bridge_by_ssh(&home, &ran);
+  let words = [
+    "--ssh",
+    fake.destination.as_str(),
+    "--key",
+    fake.key.to_str().unwrap(),
+    "--known-hosts",
+    fake.known_hosts.to_str().unwrap(),
+    "facts",
+  ];
+  let command = parse(&words.map(OsString::from)).unwrap();
+  // The command line names the system's ssh. The test runs the same
+  // endpoint with the fake in the place of the program.
+  let named = Ssh {
+    program: PathBuf::from("ssh"),
+    ..fake.clone()
+  };
+  assert_eq!(
+    endpoint(&command, None, None).unwrap(),
+    Endpoint::Ssh(named)
+  );
+  let report = run(
+    &command,
+    &Endpoint::Ssh(fake),
+    |endpoint| connect(endpoint, None),
+    &mut &b""[..],
+  );
+  assert_eq!(report.exit, Exit::Answered, "{report:?}");
+  let facts: Facts = serde_json::from_str(one_line(report.out.as_deref()).unwrap()).unwrap();
+  assert_eq!(facts.host.to_string(), HOST);
+  assert!(ran.exists(), "the call did not go through ssh");
+}
+
+#[test]
+fn send_puts_a_revision_of_a_clone_on_the_host_and_its_line_and_its_exit_say_that_the_host_holds_it()
+ {
+  let home = Home::new("cli-send").unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let clone = clone_of(&home, "clone").unwrap();
+  let rev = commit_file(&clone, "a-file", b"a line\n").unwrap();
+  let words = [
+    "send",
+    REPO,
+    rev.as_str(),
+    "--clone",
+    clone.to_str().unwrap(),
+  ];
+  let first = cybri(&home, &words, b"").unwrap();
+  assert_eq!(first.exit, Exit::Answered, "{first:?}");
+  let sent: Sent = serde_json::from_str(one_line(first.out.as_deref()).unwrap()).unwrap();
+  let bundle = sent.bundle.expect("a bundle went");
+  assert_eq!(
+    bundle.base.as_ref(),
+    Some(&home.rev),
+    "the bundle is on the commit that the host held"
+  );
+  let again = cybri(&home, &words, b"").unwrap();
+  assert_eq!(again.exit, Exit::Answered, "{again:?}");
+  let held: Sent = serde_json::from_str(one_line(again.out.as_deref()).unwrap()).unwrap();
+  assert_eq!(
+    held,
+    Sent { bundle: None },
+    "the host holds the revision, so nothing went again"
+  );
+}
+
+#[test]
+fn send_of_a_revision_that_the_clone_does_not_hold_is_a_usage_error_and_nothing_goes() {
+  let home = Home::new("cli-send-none").unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let clone = clone_of(&home, "clone").unwrap();
+  let absent = "0".repeat(40);
+  let report = cybri(
+    &home,
+    &[
+      "send",
+      REPO,
+      absent.as_str(),
+      "--clone",
+      clone.to_str().unwrap(),
+    ],
+    b"",
+  )
+  .unwrap();
+  assert_eq!(report.exit, Exit::Usage, "{report:?}");
+  assert_eq!(report.out, None);
+  let err = report.err.unwrap();
+  assert!(
+    err.contains("holds no commit") && err.contains("nothing went"),
+    "{err}"
+  );
+}
+
+#[test]
+fn send_that_the_host_refuses_exits_refused_with_its_error_object_on_stderr() {
+  let home = Home::new("cli-send-refused").unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let clone = clone_of(&home, "clone").unwrap();
+  let rev = commit_file(&clone, "a-file", b"a line\n").unwrap();
+  let report = cybri(
+    &home,
+    &[
+      "send",
+      "elsewhere",
+      rev.as_str(),
+      "--clone",
+      clone.to_str().unwrap(),
+    ],
+    b"",
+  )
+  .unwrap();
+  assert_eq!(report.exit, Exit::Refused, "{report:?}");
+  assert_eq!(report.out, None);
+  let object: ErrorObject = serde_json::from_str(one_line(report.err.as_deref()).unwrap()).unwrap();
+  assert_eq!(object.kind(), ErrorKind::RepoUnknown);
 }

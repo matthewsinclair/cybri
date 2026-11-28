@@ -503,6 +503,23 @@ pub(crate) fn git(dir: &Path, args: &[&str]) -> Fallible<String> {
   Ok(String::from_utf8(output.stdout)?.trim_end().to_owned())
 }
 
+/// A clone of the home's repository, at `name` in the home's directory.
+pub(crate) fn clone_of(home: &Home, name: &str) -> Fallible<PathBuf> {
+  let dir = home.dir.path();
+  let repo = dir.join("repo").display().to_string();
+  git(dir, &["clone", "--quiet", &repo, name])?;
+  Ok(dir.join(name))
+}
+
+/// Commits the file `name`, which holds `bytes`, in the repository, and
+/// gives the commit.
+pub(crate) fn commit_file(repository: &Path, name: &str, bytes: &[u8]) -> Fallible<Rev> {
+  fs::write(repository.join(name), bytes)?;
+  git(repository, &["add", name])?;
+  git(repository, &["commit", "--quiet", "-m", name])?;
+  Ok(Rev::parse(&git(repository, &["rev-parse", "HEAD"])?)?)
+}
+
 /// The verb surface of the test project of a [`Home`]. Each verb is one
 /// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
 /// test opens it.

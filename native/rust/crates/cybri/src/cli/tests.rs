@@ -9,10 +9,17 @@
 //! Two tests here are of the trace flag, which no criterion names: its file
 //! comes before the verb, and a file that cannot be opened is a usage
 //! error. The test of what a trace holds is in cybrid's tests.
+//!
+//! The last four tests are parts of the acceptance tests AT-4cfb96d5.1 and
+//! AT-4cfb96d5.2, for AC-4cfb96d5.1 and AC-4cfb96d5.2: the flags of an ssh
+//! endpoint and their usage errors, and the words and the exits of `send`.
+//! The tests of a verb through ssh and of a send to a host are in cybrid's
+//! tests.
 
 use std::os::unix::net::UnixStream;
 
 use cybrisvcs::fatline::testing::{Connector, Fake, REPLY_WAIT, job, serving, work};
+use cybrisvcs::model::ids::Sha256;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::wire::Budget;
 use cybrisvcs::wire::error::ErrorObject;
@@ -374,4 +381,221 @@ fn a_trace_file_that_cannot_be_opened_is_a_usage_error() {
     "{error}"
   );
   assert_eq!(Report::usage(&error).exit, Exit::Usage);
+}
+
+/// A part of the acceptance test AT-4cfb96d5.1: `--ssh` names a cybrid on
+/// another host with `--key` and `--known-hosts`, before the verb, in any
+/// order, and the endpoint is fatline's ssh endpoint through the system's
+/// ssh.
+#[test]
+fn ssh_names_a_cybrid_on_another_host_with_its_key_and_its_known_hosts_in_any_order() {
+  let remote = Remote {
+    destination: "agent@host".to_owned(),
+    key: PathBuf::from("/keys/agent"),
+    known_hosts: PathBuf::from("/keys/known_hosts"),
+  };
+  let orders: &[&[&str]] = &[
+    &[
+      "--ssh",
+      "agent@host",
+      "--key",
+      "/keys/agent",
+      "--known-hosts",
+      "/keys/known_hosts",
+      "facts",
+    ],
+    &[
+      "--known-hosts",
+      "/keys/known_hosts",
+      "--trace",
+      "t.log",
+      "--key",
+      "/keys/agent",
+      "--ssh",
+      "agent@host",
+      "facts",
+    ],
+  ];
+  for words in orders {
+    let command = parse(&args(words)).unwrap();
+    assert_eq!(command.ssh.as_ref(), Some(&remote), "{words:?}");
+    assert_eq!(command.socket, None, "{words:?}");
+    assert_eq!(
+      endpoint(&command, None, None),
+      Ok(Endpoint::Ssh(Ssh::new(
+        "agent@host",
+        &remote.key,
+        &remote.known_hosts
+      ))),
+      "{words:?}"
+    );
+  }
+}
+
+/// A part of the acceptance test AT-4cfb96d5.1: a command line that names
+/// a socket and ssh, or ssh with no key or no known hosts file, or a key or
+/// a known hosts file with no ssh, is a usage error. The parse makes no
+/// endpoint, so no ssh starts. A path that ssh would not take as it is is
+/// refused before ssh starts, as the tests of fatline's client show.
+#[test]
+fn ssh_with_a_socket_or_with_no_key_or_no_known_hosts_is_a_usage_error() {
+  let cases: &[(&[&str], UsageError)] = &[
+    (
+      &[
+        "--socket",
+        "/s.sock",
+        "--ssh",
+        "a@h",
+        "--key",
+        "/k",
+        "--known-hosts",
+        "/kh",
+        "facts",
+      ],
+      UsageError::Both {
+        one: SOCKET,
+        other: SSH,
+      },
+    ),
+    (
+      &["--ssh", "a@h", "--known-hosts", "/kh", "facts"],
+      UsageError::Needs {
+        flag: SSH,
+        needs: KEY,
+      },
+    ),
+    (
+      &["--ssh", "a@h", "--key", "/k", "facts"],
+      UsageError::Needs {
+        flag: SSH,
+        needs: KNOWN_HOSTS,
+      },
+    ),
+    (
+      &["--key", "/k", "facts"],
+      UsageError::Needs {
+        flag: KEY,
+        needs: SSH,
+      },
+    ),
+    (
+      &["--known-hosts", "/kh", "facts"],
+      UsageError::Needs {
+        flag: KNOWN_HOSTS,
+        needs: SSH,
+      },
+    ),
+    (&["--ssh"], UsageError::NoValue { flag: SSH }),
+    (
+      &[
+        "--ssh",
+        "a@h",
+        "--ssh",
+        "b@h",
+        "--key",
+        "/k",
+        "--known-hosts",
+        "/kh",
+        "facts",
+      ],
+      UsageError::Twice { flag: SSH },
+    ),
+  ];
+  for (words, refused) in cases {
+    let error = parse(&args(words)).unwrap_err();
+    assert_eq!(&error, refused, "{words:?}");
+    assert_eq!(Report::usage(&error).exit, Exit::Usage, "{words:?}");
+  }
+}
+
+/// A part of the acceptance test AT-4cfb96d5.2: `send <repo> <rev> --clone
+/// <dir>` names the project, the commit's full id, and the clone, and it
+/// needs each of them.
+#[test]
+fn send_names_its_repo_its_revision_and_its_clone() {
+  let rev = "a".repeat(40);
+  let command = parse(&args(&[
+    "send",
+    "devbin",
+    rev.as_str(),
+    "--clone",
+    "work/clone",
+  ]))
+  .unwrap();
+  assert_eq!(
+    command.verb,
+    Verb::Send {
+      repo: RepoName::parse("devbin").unwrap(),
+      rev: Rev::parse(&rev).unwrap(),
+      clone: PathBuf::from("work/clone"),
+    }
+  );
+  let refused: &[&[&str]] = &[
+    &["send"],
+    &["send", "devbin"],
+    &["send", "devbin", rev.as_str()],
+    &["send", "devbin", "main", "--clone", "c"],
+    &["send", "not a repo", rev.as_str(), "--clone", "c"],
+    &["send", "devbin", rev.as_str(), "extra", "--clone", "c"],
+    &[
+      "send",
+      "devbin",
+      rev.as_str(),
+      "--clone",
+      "c",
+      "--clone",
+      "d",
+    ],
+    &[
+      "send",
+      "devbin",
+      rev.as_str(),
+      "--budget",
+      "1",
+      "--clone",
+      "c",
+    ],
+  ];
+  for words in refused {
+    assert!(parse(&args(words)).is_err(), "{words:?} was taken");
+  }
+}
+
+/// A part of the acceptance test AT-4cfb96d5.2: a send that fails ends by
+/// what failed. A clone with no commit at the revision is a usage error, a
+/// failure of git or an answer that breaks the protocol ends the run as
+/// failed, and a call that failed ends as each call does.
+#[test]
+fn a_send_that_fails_ends_by_what_failed_with_its_words_on_stderr() {
+  let rev = Rev::parse(&"a".repeat(40)).unwrap();
+  let cases = [
+    (
+      SendError::NoCommit {
+        repository: PathBuf::from("clone"),
+        rev: rev.clone(),
+      },
+      Exit::Usage,
+    ),
+    (
+      SendError::Local {
+        what: "make the bundle",
+        why: "the disk is full".to_owned(),
+      },
+      Exit::Failed,
+    ),
+    (
+      SendError::NotHeld {
+        bundle: Sha256::of(b"bundle"),
+        rev,
+      },
+      Exit::Failed,
+    ),
+    (SendError::Client(ClientError::Closed), Exit::Failed),
+  ];
+  for (error, exit) in cases {
+    let report = Report::send_failure(&error);
+    assert_eq!(report.exit, exit, "{error}");
+    assert_eq!(report.out, None, "{error}");
+    assert_eq!(report.err, Some(format!("cybri: {error}\n")));
+  }
 }

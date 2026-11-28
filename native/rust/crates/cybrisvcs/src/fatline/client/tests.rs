@@ -12,9 +12,12 @@
 //! The tests of the ssh endpoint are a part of the acceptance test
 //! AT-40783178.1, for AC-40783178.1, with the bridge's tests. Each runs a
 //! fake ssh, a script that stands for ssh and its peer: one that records its
-//! arguments and only reads, one that ends as a key with no forced command
-//! does, one that fails as ssh does, and one that gives the bridge's
-//! refusal.
+//! arguments and only reads, one that ends before an answer to hello, one
+//! that fails as ssh does, and one that gives the bridge's refusal. The test
+//! of the session that ends before an answer to hello is the acceptance
+//! test AT-4cfb96d5.3, for AC-4cfb96d5.3: its words say that no cybrid
+//! bridge answered, with ssh's status, and both causes that the client
+//! cannot tell apart.
 
 use std::fs;
 use std::thread;
@@ -448,14 +451,37 @@ fn a_peer_that_only_reads_gets_the_hello_and_no_more_and_the_client_ends_within_
   );
 }
 
+/// AT-4cfb96d5.3: the words of a session that ends before an answer to
+/// hello, with a status of ssh other than 255.
 #[test]
-fn a_session_that_ends_before_an_answer_to_hello_says_the_key_has_no_forced_command() {
-  let dir = TestDir::new("ssh-no-forced-command");
-  // As sshd runs false for a key with no forced command.
-  let ssh = fake_ssh(dir.path(), "exit 1");
-  match failure(&ssh) {
-    ClientError::NoForcedCommand { destination } => assert_eq!(destination, ssh.destination),
-    other => panic!("the client gave {other}"),
+fn a_session_that_ends_before_an_answer_to_hello_says_that_no_bridge_answered_with_the_status_of_ssh()
+ {
+  // 1, as sshd runs false for a key with no forced command, and 127, as a
+  // shell gives for a forced command that it cannot find.
+  for status in [1, 127] {
+    let dir = TestDir::new(&format!("ssh-no-bridge-{status}"));
+    let ssh = fake_ssh(dir.path(), &format!("exit {status}"));
+    let error = failure(&ssh);
+    match &error {
+      ClientError::NoBridge {
+        destination,
+        status: got,
+      } => {
+        assert_eq!(destination, &ssh.destination);
+        assert_eq!(*got, status);
+      }
+      other => panic!("the client gave {other}"),
+    }
+    let words = error.to_string();
+    let said = [
+      "no cybrid bridge answered".to_owned(),
+      format!("with status {status} of ssh"),
+      "has no forced command on that host".to_owned(),
+      "or its command did not start".to_owned(),
+    ];
+    for part in said {
+      assert!(words.contains(&part), "{words:?} does not say {part:?}");
+    }
   }
 }
 
