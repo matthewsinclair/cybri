@@ -369,8 +369,9 @@ pub trait Lens {
 }
 
 /// The lenses that this host has. A test lens that this host has no reader
-/// for gives no counts, so a task that names it cannot pass, and it gives no
-/// lines.
+/// for gives no counts and no lines, so a task that names it could never
+/// pass: the host refuses such a task, and a call for lines through such a
+/// lens, with `lens_unknown`.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct HostLenses;
 
@@ -381,6 +382,15 @@ impl Lens for HostLenses {
 }
 
 impl HostLenses {
+  /// Each lens that this host reads, in the order of [`LensName`]. facts
+  /// lists them, and a lens that is not among them gets `lens_unknown`.
+  pub fn reads() -> Vec<LensName> {
+    LensName::ALL
+      .into_iter()
+      .filter(|lens| reader(*lens).is_some())
+      .collect()
+  }
+
   /// The lines that the named lens gives of a log, as many as the budget
   /// can show, and the count of all of them: for a test lens, the lines that
   /// explain its failures. `None` if this host has no reader for the lens.
@@ -396,17 +406,26 @@ impl HostLenses {
   }
 }
 
+/// The reader of each lens that this host has: the one place that says
+/// which lenses the host reads.
+fn reader(lens: LensName) -> Option<fn(&Path) -> io::Result<Tap>> {
+  match lens {
+    LensName::Tap => Some(read_tap),
+    LensName::CargoTest => None,
+  }
+}
+
+/// Reads a log as TAP, a chunk at a time.
+fn read_tap(log: &Path) -> io::Result<Tap> {
+  let mut tap = Tap::new();
+  for_each_chunk(log, |chunk| tap.feed(chunk))?;
+  tap.finish();
+  Ok(tap)
+}
+
 /// Reads the log through the named lens, if this host has its reader.
 fn read(lens: &LensName, log: &Path) -> io::Result<Option<Tap>> {
-  match lens {
-    LensName::Tap => {
-      let mut tap = Tap::new();
-      for_each_chunk(log, |chunk| tap.feed(chunk))?;
-      tap.finish();
-      Ok(Some(tap))
-    }
-    LensName::CargoTest => Ok(None),
-  }
+  reader(*lens).map(|read| read(log)).transpose()
 }
 
 #[cfg(test)]

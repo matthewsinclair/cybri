@@ -84,6 +84,7 @@ impl Answer for Facade {
       disks: vec![system::disk(self.host.state_dir()).map_err(Refusal::internal)?],
       lanes: self.host.lanes(),
       tools: self.about.tools.clone(),
+      lenses: HostLenses::reads(),
       cybrid: self.about.cybrid.clone(),
     })
   }
@@ -129,12 +130,12 @@ impl Answer for Facade {
     let log = self.host.log(&record.id, asked.task, asked.stream);
     let lines = match asked.lens {
       None => raw_lines(&log, began, asked.budget)?,
-      Some(lens) => lens_lines(lens, &log, began, asked.budget)?.ok_or_else(|| {
-        Refusal::internal(format_args!(
-          "this host has no reader for the lens {}",
-          lens.as_str()
-        ))
-      })?,
+      Some(lens) => {
+        lens_lines(lens, &log, began, asked.budget)?.ok_or_else(|| Refusal::LensUnknown {
+          lens,
+          lenses: HostLenses::reads(),
+        })?
+      }
     };
     view::logs(lines, asked.budget).map_err(Refusal::internal)
   }

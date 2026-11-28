@@ -55,6 +55,8 @@ wire_names! {
     ChunkOutOfOrder => "chunk_out_of_order",
     /// The host does not take the bundle.
     BundleRefused => "bundle_refused",
+    /// The host has no reader for the lens that a call or a task names.
+    LensUnknown => "lens_unknown",
   }
 }
 
@@ -85,6 +87,7 @@ impl ErrorKind {
       ErrorKind::IdentityUnknown => 1010,
       ErrorKind::ChunkOutOfOrder => 1011,
       ErrorKind::BundleRefused => 1012,
+      ErrorKind::LensUnknown => 1013,
     }
   }
 

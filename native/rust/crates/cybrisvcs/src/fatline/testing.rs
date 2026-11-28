@@ -237,6 +237,7 @@ impl Answer for Fake {
       disks: Vec::new(),
       lanes: Vec::new(),
       tools: BTreeMap::new(),
+      lenses: Vec::new(),
       cybrid: "0.1.0".to_owned(),
     };
     self.answer(Method::Facts, caller, &Value::Null, facts)

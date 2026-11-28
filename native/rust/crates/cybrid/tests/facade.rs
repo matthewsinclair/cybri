@@ -9,6 +9,13 @@
 //! cancel ends the job at each point where it can stand: queued, its
 //! workspace being made, its cymgr being started, and its cymgr running. A
 //! wait then gives the job's end.
+//!
+//! AT-1c95694d.1: logs through a lens that the host has no reader for gets
+//! lens_unknown, with the lens in its detail and a next step that names the
+//! lenses of the host's facts. facts lists each lens that the host reads,
+//! and one test holds that list and the host's readers together. A submit
+//! whose task names a lens that the host does not read gets lens_unknown,
+//! and the host makes no job.
 
 use std::collections::BTreeMap;
 use std::env;
@@ -456,7 +463,7 @@ fn logs_give_one_stream_of_a_task_through_a_lens_within_the_budget() {
         Budget::DEFAULT
       ),
     )),
-    Some(ErrorKind::Internal),
+    Some(ErrorKind::LensUnknown),
     "a lens that this host has no reader for"
   );
 }
@@ -706,5 +713,139 @@ fn a_cancel_of_a_job_that_has_ended_changes_nothing() {
   assert!(
     !state.job(&job).cancel().exists(),
     "no cancel file is written"
+  );
+}
+
+/// A job of one task that prints [`TAP`] through the TAP lens, run to its
+/// end on the facade.
+fn tap_job(facade: &dyn Answer) -> Fallible<JobId> {
+  let job = Job {
+    steps: vec![seen_by("printf", &[TAP], Some(LensName::Tap))?],
+    codes: Vec::new(),
+    verdict: Verdict::Fail,
+  };
+  let id = facade.submit(&Caller::Local, submit_of("r1", &job)?)?.job;
+  ended(facade, &Caller::Local, slice::from_ref(&id))?;
+  Ok(id)
+}
+
+/// A lens that the host does not read, as its facts say.
+fn unread(reads: &[LensName]) -> Option<LensName> {
+  LensName::ALL.into_iter().find(|lens| !reads.contains(lens))
+}
+
+#[test]
+fn logs_through_a_lens_that_the_host_does_not_read_gets_lens_unknown_with_the_lenses_that_it_reads()
+{
+  let dir = TestDir::new("facade-lens-logs");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let id = tap_job(&facade).unwrap();
+  let reads = facade.facts(&Caller::Local).unwrap().lenses;
+  let lens = unread(&reads).expect("a lens that the host does not read");
+
+  let asked = logs(&id, 0, Stream::Stdout, Some(lens), Budget::DEFAULT);
+  let refusal = facade.logs(&Caller::Local, asked).unwrap_err();
+  assert_eq!(
+    refusal,
+    Refusal::LensUnknown {
+      lens,
+      lenses: reads.clone(),
+    }
+  );
+  assert_eq!(refusal.kind(), ErrorKind::LensUnknown);
+}
+
+#[test]
+fn the_next_step_of_lens_unknown_names_each_lens_that_facts_list() {
+  let dir = TestDir::new("facade-lens-next");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let reads = facade.facts(&Caller::Local).unwrap().lenses;
+  let lens = unread(&reads).expect("a lens that the host does not read");
+  let next = Refusal::LensUnknown {
+    lens,
+    lenses: reads.clone(),
+  }
+  .next();
+  assert!(
+    !reads.is_empty() && reads.iter().all(|read| next.contains(read.as_str())),
+    "the next step names each lens of facts: {next}"
+  );
+}
+
+#[test]
+fn facts_list_each_lens_that_the_host_reads_and_logs_read_through_those_lenses_alone() {
+  let dir = TestDir::new("facade-lens-facts");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let id = tap_job(&facade).unwrap();
+  let reads = facade.facts(&Caller::Local).unwrap().lenses;
+  assert!(!reads.is_empty(), "the host reads at least one lens");
+
+  let answered: Vec<(LensName, Option<ErrorKind>)> = LensName::ALL
+    .into_iter()
+    .map(|lens| {
+      let asked = logs(&id, 0, Stream::Stdout, Some(lens), Budget::DEFAULT);
+      (lens, kind(facade.logs(&Caller::Local, asked)))
+    })
+    .collect();
+  let read: Vec<LensName> = answered
+    .iter()
+    .filter(|(_, refused)| refused.is_none())
+    .map(|(lens, _)| *lens)
+    .collect();
+  assert_eq!(read, reads, "facts list the lenses that logs read through");
+  let want: Vec<(LensName, Option<ErrorKind>)> = LensName::ALL
+    .into_iter()
+    .map(|lens| {
+      let refused = (!reads.contains(&lens)).then_some(ErrorKind::LensUnknown);
+      (lens, refused)
+    })
+    .collect();
+  assert_eq!(answered, want);
+}
+
+#[test]
+fn a_submit_whose_task_names_a_lens_that_the_host_does_not_read_gets_lens_unknown_and_no_job() {
+  let dir = TestDir::new("facade-lens-submit");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let reads = facade.facts(&Caller::Local).unwrap().lenses;
+  let lens = unread(&reads).expect("a lens that the host does not read");
+  let job = Job {
+    steps: vec![
+      step("true", &[]).unwrap(),
+      seen_by("printf", &[TAP], Some(lens)).unwrap(),
+    ],
+    codes: Vec::new(),
+    verdict: Verdict::Fail,
+  };
+
+  match facade.submit(&Caller::Local, submit_of("r1", &job).unwrap()) {
+    Err(refusal) => assert_eq!(
+      refusal,
+      Refusal::LensUnknown {
+        lens,
+        lenses: reads
+      }
+    ),
+    Ok(made) => panic!("job {} for a lens that the host does not read", made.job),
+  }
+  assert_eq!(
+    state.ids().unwrap(),
+    Vec::<JobId>::new(),
+    "the host makes no job"
+  );
+
+  let unknown_verb = Job {
+    steps: vec![seen_by("nope", &[], Some(lens)).unwrap()],
+    codes: Vec::new(),
+    verdict: Verdict::Fail,
+  };
+  assert_eq!(
+    kind(facade.submit(&Caller::Local, submit_of("r2", &unknown_verb).unwrap())),
+    Some(ErrorKind::VerbUnknown),
+    "the policy's checks come first"
   );
 }

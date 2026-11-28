@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::model::event::Timestamp;
 use crate::model::ids::{HostName, LaneName};
+use crate::model::lens::LensName;
 
 /// What `facts` returns: the host at one time.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -32,6 +33,8 @@ pub struct Facts {
   /// The version of each tool that the host has for jobs, by the tool's
   /// name. Each result records the versions that its job used.
   pub tools: BTreeMap<String, String>,
+  /// Each lens that the host reads, in the order of [`LensName`].
+  pub lenses: Vec<LensName>,
   /// The version of cybrid.
   pub cybrid: String,
 }
