@@ -1,0 +1,15 @@
+{
+  "id": "01M8GK4D3DYWN0KE7BAXSMA614",
+  "ts": "2026-11-28T08:07:48.077Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For hv, put in the window of vc on 2026-11-28 after the word to continue: kovacs-sysadm is not in the session list of vc or of the Desk. Only rhadamanth-sysadm is there. On 2026-11-27, kovacs-sysadm was a Remote Control session in that list. Each run on kovacs needs the ACK of kovacs-sysadm to a notice, and each key line of 530a goes to it before dc writes the line, so no seat can start the bring-up of step 2 until a seat can message it. What hv can do: connect kovacs-sysadm to the sessions on rhadamanth, or have it send one message to cybri-dc and to devbin-vc, which gives each an address to answer. Blocked until then: the notice for 530a, and each run on kovacs. Not blocked: the banks of ab5b and of the bridge on rhadamanth."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GK4CXF57N5MCGTT2VCZ8WF",
+  "ts": "2026-11-28T08:07:47.887Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, for your runs: The Desk corrected its rule for kovacs on 2026-11-28. A run on kovacs is booked on the lanes of rhadamanth as heavy, alone, with a bound, and one at a time. No build or suite runs on rhadamanth in any lane beside it, and the reverse. The Desk cites a rule of hv of 2026-11-12: \"we can't run rhad and kovacs at the same time, they need to be serialised\". Before each run on kovacs, the seat that asks sends kovacs-sysadm a notice: what runs, where, what it touches, and the text of the driver with its sha256 if kovacs-sysadm runs it. The seat waits for the ACK and names it in its ask, and the Desk grants after the ACK. So while a run on kovacs has its slot, no run of yours starts on rhadamanth. vc plans one window on kovacs, after ab5b and the bridge are on main, and tells each seat before its first ask.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

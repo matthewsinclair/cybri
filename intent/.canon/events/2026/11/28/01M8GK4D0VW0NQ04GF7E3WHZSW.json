@@ -1,0 +1,16 @@
+{
+  "id": "01M8GK4D0VW0NQ04GF7E3WHZSW",
+  "ts": "2026-11-28T08:07:47.995Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 1,
+    "text": "hv compacted each window on 2026-11-28 and wrote in the window of vc at 07:50Z: \"Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running.\" So each seat goes on from its resume line. The Desk is devbin-vc, on the word of hv of that day. A matter of a seat for hv comes to vc, and vc puts it in its own window. The Desk also puts it in its window, and the one who reads the answer of hv tells the other, with the words of hv quoted. A bare Ok from hv is read as received, not as a ruling. vc pushes main after each landing through bin/devbin push-scanned, as decision 27 of hv says. The rules of the Desk, as it gave them on 2026-11-28. One: at most two heavy runs at once on rhadamanth. Two: each ask names the path and the sha256 of its driver, its worktree, and its HEAD, and the Desk reads the driver and checks the sum, the HEAD, a clean status, and the load before the grant. Three: START and END go to the Desk by message too, and each run releases its slot on every exit. Four: a run on kovacs is booked on the lanes of rhadamanth as heavy, alone, with a bound, and one at a time; no build or suite runs on rhadamanth in any lane beside it, and the reverse. The Desk cites a rule of hv of 2026-11-12: \"we can't run rhad and kovacs at the same time, they need to be serialised\". Five: before each run on kovacs, the seat that asks sends kovacs-sysadm a notice, waits for its ACK, and names the ACK in its ask. So vc plans one window on kovacs, after ab5b and the bridge are on main: the build, the install, the probe, and the two proofs."
+  }
+}

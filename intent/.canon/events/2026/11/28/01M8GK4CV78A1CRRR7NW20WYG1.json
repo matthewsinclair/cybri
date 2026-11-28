@@ -1,0 +1,17 @@
+{
+  "id": "01M8GK4CV78A1CRRR7NW20WYG1",
+  "ts": "2026-11-28T08:07:47.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: two things for your plan on kovacs.\nOne: The Desk corrected its rule for kovacs on 2026-11-28. A run on kovacs is booked on the lanes of rhadamanth as heavy, alone, with a bound, and one at a time. No build or suite runs on rhadamanth in any lane beside it, and the reverse. The Desk cites a rule of hv of 2026-11-12: \"we can't run rhad and kovacs at the same time, they need to be serialised\". Before each run on kovacs, the seat that asks sends kovacs-sysadm a notice: what runs, where, what it touches, and the text of the driver with its sha256 if kovacs-sysadm runs it. The seat waits for the ACK and names it in its ask, and the Desk grants after the ACK. So plan one window on kovacs, after ab5b and the bridge are on main: the build, the install, the probe, and your proof of AC-ab5b989f.1, and the proof by cc of part 2 of 025d in the same window if it is ready.\nTwo: kovacs-sysadm is not in the session list of vc or of the Desk. Only rhadamanth-sysadm is there. Check your own list. If kovacs-sysadm is not there, write the notice for 530a now, keep it ready, and tell vc. vc has put it to hv to connect kovacs-sysadm. Do not wait for it with ab5b.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
