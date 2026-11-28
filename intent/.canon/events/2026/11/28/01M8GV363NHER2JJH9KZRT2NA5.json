@@ -1,0 +1,16 @@
+{
+  "id": "01M8GV363NHER2JJH9KZRT2NA5",
+  "ts": "2026-11-28T10:26:56.757Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 33,
+    "text": "The go of hv for a window on kovacs, in the own session of kovacs-sysadm, which asks for it before each window because hv put kovacs on hold at the close of 2026-11-27. The session of kovacs-sysadm is the new one that hv named on 2026-11-28 at 10:22Z (decision 37 of hv). For the first window, the bring-up by dc: hv gave the go on 2026-11-28 (decisions 32 and 34 of hv), and the first try stopped at the dry run of the install. The rerun runs the final bank of 530a, 4dcf531 on c17bbf1. kovacs-sysadm and dc cannot reach each other by name, so vc relays between them, word for word. vc sent the notice of dc at 10:25Z, and the ack of kovacs-sysadm came back between 10:25Z and 10:27Z, by the reads of the clock of vc before and after it: every sum matches on kovacs, it read in full what the window runs and found nothing to change, and it reads the go of hv for the first window as covering the rerun, because the scope is the same; hv can withdraw it in that window. The remove is not read for this bank, and it does not run before that read. dc asks the Desk for the window, and vc relays the START and the END of dc to kovacs-sysadm. For the second window, the proof of step 2 by cc: its bank is 068ff42 exactly, with no graceful stop in it. vc puts the second go to hv when dc has the notice of that window ready, with what the window opens: the binary with the bridge on kovacs, the grant of the agent for devbin alone, the release gates of devbin as the user of hv with a HOME of their own, and the restart of the unit of cybrid through the own ssh of hv, inside the limit of decision 16 of hv. The plan of the proof by cc has the yes of vc: one replay of about 30 minutes, then seven reds and the proof on the kept answers, on rhadamanth. vc archives this item when the second go is given."
+  }
+}
