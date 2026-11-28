@@ -1,0 +1,16 @@
+{
+  "id": "01M8GYFM6KNP07SMKEN4HPJAEB",
+  "ts": "2026-11-28T11:26:10.131Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). The install at 4dcf531 is on kovacs from window 1, and its probe gave 21 of 21 checks (AC-530a368d.2's proof). Step 6 alone passed at 11:21Z. Window 2 has hv's go (hv's decision 40), for dc's install and cc's one replay, and kovacs-sysadm's read of its notice passed (notice sha256 a0776807). Its driver is window2.zsh (sha256 fb2ccccc), with the bundle cybri-8d6ed41.bundle (sha256 a32456c1) of dc/530a-w2 at 8d6ed41, whose Rust tree is 068ff42's. Both are in dc's scratch under 20261128/530a/ and in dc's work dir on kovacs. The Desk's ask is 01M8GY6VEEAJ811M69QTMZQBJM (heavy, tag kovacs, 1860 s); its named set is 20261128/530a/window2-named.txt, and the wrapper 20261128/530a/window2-run.zsh takes the slot id. cc has five of its six CYBRI_STEP2_ values by live message, makes BIN and DEVBIN itself, and gets FINGERPRINT from kovacs-sysadm through vc. The landing: 530a's bank is moved onto main's tip as 57cea0b on ae5bcd3, with the six files as at 4dcf531, in worktree dc-530a, which is clean. Its light proof is the Desk's ask 01M8GYCGC8Z61V2RF0W41HDDPB (named set 20261128/530a/land-proof-named-2.txt; the wrapper 20261128/530a/land-proof-run.zsh takes the slot id): the critic gate on the five scripts, intent doctor, and try.zsh's 35 cases once. Then tell vc for the landing."
+  }
+}

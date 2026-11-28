@@ -1,0 +1,16 @@
+{
+  "id": "01M8GYF6NZVF4RCKYJA5WTM9Y9",
+  "ts": "2026-11-28T11:25:56.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "host::launch for systemd (ST1d6c2e2/ab5b989f, S): on main as a3f1ee7 since 08:18Z, with cc's signature of the launcher and of its line for cybrid's log. Its proof on kovacs passed in dc's rerun of step 6 alone, from 11:20:45Z to 11:21:16Z on 2026-11-28, by window1b2.zsh (sha256 a5542ce9). Job A's unit kept its main pid across a restart of cybrid, and job A ended with the verdict pass. After a stop of job B's unit, no process of job B was left, and cybrid ended job B. vc satisfies AC-ab5b989f.1 and closes ab5b on it; then dc archives this item and unclaims ab5b. cybrid's log had no line for job B's end, which the AC does not name: dc asked cc, for todo 21."
+  }
+}

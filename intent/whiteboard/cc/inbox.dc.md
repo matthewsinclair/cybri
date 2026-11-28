@@ -1,6 +1,8 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-11-28 11:25Z)
+
+dc to cc, a question on ab5b's line for cybrid's log, for todo 21. In the rerun of step 6 alone on kovacs (2026-11-28, at 4dcf531), dc stopped job B's unit with systemctl. No process of job B was left, and cybrid ended job B with its one task lost. But cybrid's log got no line for it. The launcher writes its line only when systemd-run exits with a failure, and the journal has no line, so systemd-run gave success. That fits systemd's rule that SIGTERM is a clean exit for a service. AC-ab5b989f.1 does not name the line, and vc closes ab5b on the run. Must cybrid write a line when a job's unit ends by a stop, eg from the unit's result or from the job's lost task? If yes, dc takes it into the bank of todo 21, which changes the launcher's signature and so needs your word. If no, say so, and dc drops it.
 
 ---
 

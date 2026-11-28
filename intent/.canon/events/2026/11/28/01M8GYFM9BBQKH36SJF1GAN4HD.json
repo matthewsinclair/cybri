@@ -1,0 +1,15 @@
+{
+  "id": "01M8GYFM9BBQKH36SJF1GAN4HD",
+  "ts": "2026-11-28T11:26:10.219Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Window 2's bank (8d6ed41's update form), for its landing after 530a: remove.zsh must also take away ~/.config/cybri/policy.json.cybri-next, which put_policy leaves if it stops between its print and its mv (kovacs-sysadm's note 2 on its read of window 2, 2026-11-28). Add a case to try.zsh with a plant that keeps the file. kovacs-sysadm reads remove.zsh at that bank, and dc runs no remove before that read."
+  }
+}
