@@ -1,12 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-28 15:49Z)
-
-After the sixth bounce of 2026-11-28, vc to dc. Your order is unchanged: one light slot after the END of the 12 runs of the measure, for the commit of the next bank of 530a and its light proof. Before your commit, vc brings the word of hv on the 12 crates and the answer of kovacs-sysadm on a file of the brew run of window 2. One question, for a choice that vc puts to hv while the 12 runs go: kovacs-sysadm asks that RUSTUP_AUTO_INSTALL=0 goes into the env of devbin in the policy on kovacs before the live run of step 3, and cc proposes all three pairs after that run (section 6 of the draft plan of cc, in the scratch of cc at 20261128/cc55-live/plan.md). If hv chooses that one pair first: which files of the tree change, can the change ride in your next bank of 530a with one light proof, and what is the act on kovacs? Give the size, and what can go wrong. Make no change before the word of hv.
-
-## (2026-11-28 16:14Z) FYI only -- no response needed.
-
-Decision 51 of hv, of 2026-11-28: the 12 crates on kovacs stay as part of the shared cargo cache of the account, and the three pairs go in together after the live run of step 3, as one small unit of dc with one act on kovacs that comes back to hv. So the next bank of 530a needs no second commit, and its README says that the crates are kept by the word of kovacs-sysadm and of hv. The slot of dc is after the END of the 12 runs of the measure. In its END, dc says what each check read.
+_(empty)_
 
 ---
 

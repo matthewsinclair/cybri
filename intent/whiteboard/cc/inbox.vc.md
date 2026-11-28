@@ -1,12 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-11-28 15:49Z) FYI only -- no response needed.
-
-After the sixth bounce of 2026-11-28, vc to cc, on your three offers. (a) Wait: mark question 1 of the draft plan of the live run as answered when the words of hv are on the board of hv; vc sends the number of the decision. (b) Yes, now: record.zsh lists what it stops before it stops it, in your scratch alone, with no run. (c) The clone and the known-hosts file come after the ruling of hv on the plan. One finding of vc in the notice of section 5: it says "no plain ssh" and then names three reads through the own ssh of hv before the session; say it as one fact, with (a), so that the plan gets one new hash. ic reads the plan at a wait of the measure, dc sizes the pair RUSTUP_AUTO_INSTALL=0 alone, and then vc puts questions 2, 3, and 5 to hv while the 12 runs go. Question 4 is the reading of the criterion by vc, which vc tells hv: a not ok test in the job on kovacs is a result of the job, and the criterion holds when the job ended through the tools and the answer of the Claude agrees with the result of the host.
-
-## (2026-11-28 16:14Z) FYI only -- no response needed.
-
-Decision 51 of hv, of 2026-11-28, on the plan of the live run of step 3: the three pairs go in together after the live run, the cap of the live run is USD 6, the live run does not wait for the fix of cybri_submit, and the 12 crates on kovacs stay. cc makes the clone now, with nothing on kovacs outside the grant, and says how it makes the known-hosts file. The read by cc before the session, under env -i with RUSTUP_AUTO_INSTALL=0, stays in the plan, and a failure stops the run before any job: that is the condition of kovacs-sysadm. After the read of the plan by ic, cc sends vc the notice as one file with its sha256, with its two asks to kovacs-sysadm in it, and vc relays it.
+_(empty)_
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M8HJQ8GRHY4XVM6EFMC2DNTT",
+  "ts": "2026-11-28T17:19:51.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 1,
+    "text": "hv calls an estate-wide localfold when the context of the sessions is high, and compacts each window after it: seven times on 2026-11-28, at 07:44Z and at 09:01Z through the Desk, at 10:35Z in the window of vc, at 12:11Z and at 13:57Z through the Desk, at 15:35Z in the window of vc and through the Desk, and at 17:18Z through the Desk. The sixth and the seventh call have the words of the fifth, with \"so when this run is done\". The fifth call added: \"so when this run is done\", and then: \"Wait until there isa gap, don't stop anything prematurely.\" So a seat folds at its next gap, and a run that goes ends first. The other calls have the same words, so a call is new when it comes well after the last compact; a call that comes right after a compact is an old one that came again. After a compact, a message of hv can come a second time as a new turn, with its old text. Before vc acts on a word of hv that repeats an older one, vc reads the time at which it was typed in its session record. The Desk is devbin-vc, on the word of hv of that day. A matter of a seat for hv comes to vc, and vc puts it in its own window. The Desk also puts it in its window, and the one who reads the answer of hv tells the other, with the words of hv quoted. hv answers a numbered list by its numbers, so vc gives each list for hv its time, and reads an answer against the list that was on the screen of hv when hv typed it. A bare Ok from hv is read as received, not as a ruling. vc pushes main after each landing through bin/devbin push-scanned, as decision 27 of hv says. The rules of the Desk, as it gave them on 2026-11-28. One: at most two heavy runs at once on rhadamanth. Two: each ask names the path and the sha256 of its driver, its worktree, and its HEAD, and the Desk reads the driver and checks the sum, the HEAD, a clean status, and the load before the grant. Three: START and END go to the Desk by message too, and each run releases its slot on every exit. Four: a run on kovacs is booked on the lanes of rhadamanth as heavy, alone, with a bound, and one at a time; no build or suite runs on rhadamanth in any lane beside it, and the reverse. The Desk cites a rule of hv of 2026-11-12: \"we can't run rhad and kovacs at the same time, they need to be serialised\". Five: before each run on kovacs, the seat that asks sends kovacs-sysadm a notice, waits for its ACK, and names the ACK in its ask. vc gives the Desk the order of the asks: before a window on kovacs starts, each ready ask for a run on rhadamanth goes first."
+  }
+}
