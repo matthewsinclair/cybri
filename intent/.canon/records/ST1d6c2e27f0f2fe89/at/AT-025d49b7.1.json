@@ -1,0 +1,10 @@
+{
+  "id": "AT-025d49b7.1",
+  "kind": "test",
+  "file": "tests/step2.bats",
+  "covers": [
+    "AC-025d49b7.1"
+  ],
+  "status": "to-write",
+  "note": "The test file comes with 025d part 2's bank, beside step1.bats, in its form: one replay on kovacs in setup_file, in the second window, keeps the answers, and the reds plant their defects against the kept answers, with no second replay. The file carries this row's literal id."
+}

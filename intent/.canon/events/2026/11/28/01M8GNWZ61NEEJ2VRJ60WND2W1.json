@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNWZ61NEEJ2VRJ60WND2W1",
+  "ts": "2026-11-28T08:56:10.177Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: 3f40 is on main as c17bbf1, and cc removed cc-3f40, deleted cc/3f40, dropped its claim, and wrote its entry in design section 20 (da2a252). tests/step2.bats is drafted as work in progress on branch cc/025d-p2, at cd49cda on main's da2a252, in worktree cc-025d-p2, and shellcheck passes on it. The rows AT-025d49b7.1, .4, .5, and .6 are made, each to-write, and each cites tests/step2.bats. The replay, in order: a check that cargo and intent answer on kovacs with the policy's pairs alone; the host key's three cases; the bridge's refusals; a session that names false on hv's own key, with its control; the send of the whole history of 2a8c48c6 and then of a commit that only the client holds; the job of the release gates at that commit; a restart of cybrid's unit while the job runs; and the wait, the result, and the status on new connections. One point on AC-025d49b7.4: no answer names its caller, because neither facts nor the answer to hello holds an identity. So the test shows the agent's identity by its grant. A send for the project proof, which core's grant lacks and the host's own user has, gets not_allowed. If you want the caller named in an answer, that is a change to the wire for ic and cc, and cc does not propose one for the spike. Before the proof, the draft needs ic's final forms of cybri over ssh (4cfb) and of the send (4b71). It uses ic's announced forms: --ssh, --key, --known-hosts, --trace, and send <repo> <rev> --clone <dir>. It also needs the bridge on main, and dc's bank of window 2 with its HOME. The tests on the gates' counts and on the restart read the same replay, so dc's proof of ab5b and step 2's criterion can cite them if you word them.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

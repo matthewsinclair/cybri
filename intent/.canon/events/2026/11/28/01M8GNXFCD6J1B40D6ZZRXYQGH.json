@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNXFCD6J1B40D6ZZRXYQGH",
+  "ts": "2026-11-28T08:56:26.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "025d part 2, the proof on kovacs: tests/step2.bats is drafted as work in progress at cd49cda on branch cc/025d-p2, on main's da2a252, in worktree cc-025d-p2, and shellcheck passes on it. The rows AT-025d49b7.1, .4, .5, and .6 are made, each to-write, citing tests/step2.bats. Its replay: the check of cargo and intent with the policy's pairs first; the host key's three cases (.6); the bridge's refusals and core's not_allowed for proof, which shows its identity because no answer names the caller (.4); false on hv's own key, with its control (.5); the send of the whole history of 2a8c48c6, then of a commit that only the client holds; the job of the release gates; a restart of cybrid's unit while it runs; and the wait, the result, and the status on new connections (.1, the counts of GATES.tsv, and the verdict incomplete with the skips as its one reason). It waits for ic's final forms of 4cfb (cybri over ssh) and 4b71 (the send), the bridge on main, and dc's bank of window 2. The proof runs in window 2 on kovacs, after hv's go in kovacs-sysadm's session, and the reds plant against its kept answers."
+  }
+}
