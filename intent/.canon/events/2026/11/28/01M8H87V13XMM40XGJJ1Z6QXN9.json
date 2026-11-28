@@ -1,0 +1,16 @@
+{
+  "id": "01M8H87V13XMM40XGJJ1Z6QXN9",
+  "ts": "2026-11-28T14:16:40.739Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). The bank is 6724af0, one commit on main's tip 8ade6a7, on branch cc/025d-land in worktree cc-025d-p2: tests/step2.bats at the bytes that act 3's driver pins (sha256 3d3c5626), and the row kovacs-gates-job of fixtures/devbin-0.1.36/GATES.tsv with its fixture. Act 1, dc's install of the gates' links, ended at 13:46:41Z. Act 2, cc's record run, ran from 13:54:45Z to 14:13:16Z: the gates passed in 1111 s, with 3214 ok, 0 not ok, 101 skipped (the old row's 100 and test 944, which skips with no brew in reach), and 0 todo. Held until act 3, the second replay, has run: it waits for the bounce, for kovacs-sysadm's ACK of the sums of GATES.tsv and each fixture file, by vc's relay, and for the Desk's grant. hv's go of 13:18:02Z covers it. Then: the reds and the guard check (step2-reds-w3.zsh and guard-check-w3.zsh in cc's scratch), the proof on the kept answers, a booked bin/devbin test rust for the lens test, and the END."
+  }
+}
