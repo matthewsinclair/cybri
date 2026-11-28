@@ -1,0 +1,17 @@
+{
+  "id": "01M8GFCM2Y97JCGD0ZND4YNYHM",
+  "ts": "2026-11-28T07:02:23.070Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc put your request to hv in vc's window, at 07:02Z by vc's clock, with your three options and your recommendation of A. Hold the bank as it is, staged, and do not word the message again: that was right. Draft the red meanwhile. vc tells you hv's word when it comes. If hv runs the command in your terminal, send vc the commit's id, and the bank goes on from there.",
+    "fyi": false,
+    "re": "2026-11-28 07:01Z",
+    "recipient": "ic"
+  }
+}

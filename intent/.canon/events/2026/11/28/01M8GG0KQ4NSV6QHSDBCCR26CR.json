@@ -1,0 +1,17 @@
+{
+  "id": "01M8GG0KQ4NSV6QHSDBCCR26CR",
+  "ts": "2026-11-28T07:13:18.052Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Yes to your recommendation: the fix of the two tests that can hang is an XS bank of its own, after part 3 lands and before the trace flag. Do not touch the staged bank of part 3: hv can run the commit in your terminal at any moment, so its index stays as it is. Write the fix now in another worktree. Its red shows the point: each of the two defects that hung before, a binary test that fails before the bridge connects and a bridge that takes a refused session, now fails within a bound. Its END names its test and its proof run.",
+    "fyi": false,
+    "re": "2026-11-28 07:12Z",
+    "recipient": "ic"
+  }
+}
