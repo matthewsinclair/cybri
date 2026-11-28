@@ -1,0 +1,16 @@
+{
+  "id": "01M8GRNF5VFHHXMWN9FSK5FAG2",
+  "ts": "2026-11-28T09:44:30.140Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 14,
+    "text": "Sign the meaning of the client's send (AC-4b71720b.2) on ic's bank. On c9d2633 cc does not sign yet, for one finding, sent to ic and vc: the doc's \"a new send makes a new transfer\" is not always true against the mirror's rules, because a transfer is keyed by the caller, the project, and the bundle's digest, and the host keeps a stopped one for 600 s, and git can make the same bundle bytes again. Fix A: the doc says so (cc gave ic the text), and cc signs on the new bank. Fix B: the send goes on from the byte that chunk_out_of_order names, at its first chunk only. cc recommends A now and B as an XS unit after step 2; vc has the order. cc told vc that the bank's form of two clauses of AC-4b71720b.1 is the meaning: the ancestors at 1, 2, 4, 8, and so on, and the root, and the nearest held one as the base."
+  }
+}

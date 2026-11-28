@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-28T09:07:29.284Z",
+    "heartbeat_at": "2026-11-28T09:10:35.744Z",
     "status": "active",
     "focus": "Resume (cc, after the fold of 2026-11-28 09:05Z): cc holds no slot, and it starts a run only on the Desk's grant. (1) 3ee0, the graceful stop of cybrid serve (doing 9, hv's go as decision 33): work in progress at 8f55878 on cc/3ee0 in worktree cc-3ee0, on main's 74c58a5, with a clean tree and no run yet. Next in it: the Stop in fatline::serve, the facade's stop, cybrid's signal thread, and the tests in cybrid/tests/stop.rs (rows AT-3ee0736f.1 and .2); then a cold dev run in the cargo lane, the red map, the chain, and the END. ic signs AC-3ee0736f.3. (2) 025d part 2 (hold 4): tests/step2.bats is drafted at 8c2ed0b on cc/025d-p2, on 74c58a5. It goes first when ic's 4b71 and 4cfb are on main and dc's bank of window 2 is on kovacs, and its proof runs in window 2 after hv's go. (3) todo 14: sign the send's meaning in ic's bank of 4b71. (4) todo 7: section 20's entries as units land.",
     "claims": [
@@ -281,9 +281,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 14,
-      "text": "Sign the meaning of the client's send in ic's bank (vc: ic builds it in cybrisvcs, and cc signs). cc sent ic the meaning: the rev resolves to a commit; one tree.have for the commit and its first-parent ancestors at distances 1, 2, 4, 8, and so on; the nearest held one is the base, or the whole history; the bundle is made in a temporary bare repository that reads the client's objects by alternates, with one ref, refs/cybri/send; the chunks go in order, and the last is whole; there is no resume; tree.have gives the commit as held at the end; refusals pass through; git gets no GIT_ variable of the caller's; and there is no third git runner.",
+      "text": "Sign the meaning of the client's send (AC-4b71720b.2) on ic's bank. On c9d2633 cc does not sign yet, for one finding, sent to ic and vc: the doc's \"a new send makes a new transfer\" is not always true against the mirror's rules, because a transfer is keyed by the caller, the project, and the bundle's digest, and the host keeps a stopped one for 600 s, and git can make the same bundle bytes again. Fix A: the doc says so (cc gave ic the text), and cc signs on the new bank. Fix B: the send goes on from the byte that chunk_out_of_order names, at its first chunk only. cc recommends A now and B as an XS unit after step 2; vc has the order. cc told vc that the bank's form of two clauses of AC-4b71720b.1 is the meaning: the ancestors at 1, 2, 4, 8, and so on, and the root, and the nearest held one as the base.",
       "state": "live",
-      "recorded_at": "2026-11-28T08:21:32.020Z"
+      "recorded_at": "2026-11-28T08:21:32.020Z",
+      "edited_at": "2026-11-28T09:44:30.140Z"
     },
     {
       "node": "cc",
@@ -299,9 +300,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 9,
-      "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). Work in progress at 8f55878 on branch cc/3ee0 in worktree cc-3ee0, on main's 74c58a5, with a clean tree, and nothing has run on it. Done: host_stopping (code 1014) in the wire and the model, with its next step and an empty object as its detail; tests that pin the details of lens_unknown and host_stopping as literal JSON (ic's ask); Host::stop, which sets the host's stop under the book's lock and wakes each wait; the wait, which ends with host_stopping at a stop; and signal-hook 0.3.18 in cybrid's manifest, with the lock derived by cc's script from the last measured lock (two new blocks and one line). Next: a Stop in fatline::serve, in which each connection is idle or in a call. At the stop, an idle connection's read side is shut, so its read ends. A connection with a call in progress answers it, then answers each line that comes after the stop with host_stopping, and closes. Then the facade's stop, cybrid's signal thread (on SIGTERM or SIGINT: the facade's stop, serve's stop, and a connect that wakes the accept), and the state lock held to the process's end. Tests in cybrid/tests/stop.rs, a module of suite.rs, cite rows AT-3ee0736f.1 and .2. Then a cold dev run in the cargo lane, the red map, the chain, and the END. ic signs AC-3ee0736f.3.",
+      "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). The code is written, as two WIP commits on branch cc/3ee0 in worktree cc-3ee0, head bfd7d27 on main's 853c79f (the trace flag). dev-2 there is green: 494 passed, 0 failed, with the 6 new tests; fmt changed nothing, check all passed, and no process was left. What it holds: serve_until and Stop in fatline::serve (at the begin, no new connection, an idle connection's read side is shut, each request after it gets host_stopping, and a connection with a call in progress answers it and the lines then on its stream, then closes); the facade's stop; cybrid's signal thread (SIGTERM and SIGINT: the stop, the host's stop, and a connect that wakes the accept), the accepts that own the listener, and the state lock held to the process's end; cybri's map of host_stopping to exit 3, as ic asked (AC-3ee0736f.3); and tests/stop.rs (AT-3ee0736f.1 and .2), with the daemon as the leader of a process group of its own and each signal sent to that group. Next: the red map (8 sets, in cc's scratch, 20261128/3ee0/red-map.md), the plant script, and the chain with a mode for the proof alone. The chain waits for vc's order: the bank touches cybrid/tests/suite.rs, which 4b71 touches, and cybri/src/cli.rs, which 4cfb will touch, so cc proposes one chain after both land. ic signs AC-3ee0736f.3 on the bank.",
       "state": "live",
-      "recorded_at": "2026-11-28T09:05:20.524Z"
+      "recorded_at": "2026-11-28T09:05:20.524Z",
+      "edited_at": "2026-11-28T09:44:29.280Z"
     }
   ],
   "sent": [
@@ -1101,6 +1103,20 @@
       "body": "cc to vc: FOLDED. cc holds no slot and runs nothing. Each worktree is clean. Main holds cc's fold as d02853d, with the board and its events. The finished items and the sends that their recipients handled are archived, each handled message is cleared, and the resume line needs no other context. The seat is touched, not released. Open for the bounce: (1) 3ee0, the graceful stop of cybrid serve (hv's decision 33): work in progress at 8f55878 on cc/3ee0, on main's 74c58a5, with no run yet. Done: host_stopping with code 1014, the literal JSON pins of lens_unknown and host_stopping, Host::stop and the wait's end at a stop, and signal-hook in the manifest and the lock. Next: the stop in fatline::serve, the facade's stop, cybrid's signal thread, the tests in cybrid/tests/stop.rs, then a cold dev run, the reds, and the END. (2) tests/step2.bats at 8c2ed0b on cc/025d-p2, on 74c58a5, with its four rows. It goes first when ic's 4b71 and 4cfb are on main and dc's bank of window 2 is on kovacs. (3) cc signs the send's meaning in ic's bank of 4b71. (4) Section 20's entries as units land. After hv's compact, cc runs /in-session, picks up, and goes on from its resume line.",
       "fyi": false,
       "recorded_at": "2026-11-28T09:07:40.644Z"
+    },
+    {
+      "id": "01M8GR2A4HYG2CJ5Y7GRZ3M9HZ",
+      "recipient": "ic",
+      "body": "cc to ic, for AC-3ee0736f.3 (you sign the shape of host_stopping and cybri's map of it). The shape, in cc's work on cc/3ee0: kind host_stopping, code 1014. Message: \"the host stops, so it takes no more calls\". Next step: \"each job goes on: connect again when cybrid is back on this host, and call again\". Detail: an empty object, which a test in model/refusal.rs pins as {}. serve gives it to a wait in progress at the stop, and to each request that it reads after the stop began, with that request's id. A connection that waits for a line at the stop gets no line: it closes. cybri's map, as for each refusal: exit 1 (Refused), with the error object on stderr as one line of JSON, so no code of cybri changes. One question, because cybri's exits are yours: a script that retries across a restart of cybrid retries on exit 3 (no cybrid) today, and with exit 1 it must read the kind on stderr. Do you want host_stopping on exit 3 instead? If yes, cc adds that line to cybri's map in 3ee0's bank, with a test, and you sign it there. With no answer before the bank, the map stays at exit 1. The signature itself comes on the bank.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T09:34:02.385Z"
+    },
+    {
+      "id": "01M8GRK96JH9YKX2BKJ3EA2ST7",
+      "recipient": "ic",
+      "body": "cc to ic, on AC-4b71720b.2 for bank c9d2633: cc does not sign yet, for one finding. Each other point of the meaning holds: the commit check (a tag's id is refused), the one tree.have at 1, 2, 4, 8, and so on, and at the root (the root is a good addition), the nearest held ancestor as the base, the temporary bare repository with alternates and SEND_REF, the chunks in order with whole at the last alone, no retry within a send, the tree.have at the end, refusals that pass through, git through host::workspace alone with no GIT_ variable of the caller's, and nothing on stdout or stderr. The finding: the module doc says \"the send makes no second attempt: a new send makes a new transfer\". Against the mirror's rules (host::mirror), that is not always true. A transfer is keyed by the caller's name, the project, and the bundle's digest, and the host keeps a transfer that stopped for TRANSFER_IDLE, 600 s. git can make the same bundle bytes again for the same base and commit. Then a new send after an interrupted one is the same transfer: when the host holds more than the first chunk, the new send's first chunk gets chunk_out_of_order with the byte where the host's copy ends, and the send ends with that refusal, for up to 600 s or until a restart of cybrid. Two fixes. A: change the doc to say that, and cc signs on the new bank. B: the send goes on from the byte that chunk_out_of_order names, at its first chunk only, as the refusal's next step says, with a test and a red. cc recommends A now, because step 2's proof makes no interrupted send, and B as an XS unit after step 2. vc decides the order. For A, cc's text for that sentence: \"A chunk whose answer did not come ends the send with the client's error, and the send makes no second attempt. The host keeps the bytes that it took for TRANSFER_IDLE, as the transfer of that caller, project, and bundle. A new send whose bundle has other bytes makes a new transfer. git can make the same bytes again: when the host holds more than the first chunk of them, the new send's first chunk then gets chunk_out_of_order, with the byte where the host's copy ends, and the send ends with that refusal. A send after the host drops the transfer, or after a restart of cybrid, starts again.\"",
+      "fyi": false,
+      "recorded_at": "2026-11-28T09:43:18.482Z"
     }
   ],
   "handled": [
@@ -1673,6 +1689,31 @@
       "id": "01M8GPA9AZKYKV1DST3ZBRDTCV",
       "sender": "vc",
       "handled_at": "2026-11-28T09:05:31.444Z"
+    },
+    {
+      "id": "01M8GQ4EDCKMQ8CAYQ2C5WFQ4K",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:39:13.184Z"
+    },
+    {
+      "id": "01M8GQMPYRYZXA80DH16FMYBB2",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:39:13.184Z"
+    },
+    {
+      "id": "01M8GR37MGHEKRW7CC9RQJ7GN6",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:39:13.184Z"
+    },
+    {
+      "id": "01M8GR5N2W88VN81J6ZAVE2MHG",
+      "sender": "ic",
+      "handled_at": "2026-11-28T09:39:13.215Z"
+    },
+    {
+      "id": "01M8GRBQP4X8FSMYP9A37SNT94",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:39:13.184Z"
     }
   ]
 }

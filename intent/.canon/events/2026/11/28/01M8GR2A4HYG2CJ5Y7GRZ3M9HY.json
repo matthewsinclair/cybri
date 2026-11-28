@@ -1,0 +1,17 @@
+{
+  "id": "01M8GR2A4HYG2CJ5Y7GRZ3M9HY",
+  "ts": "2026-11-28T09:34:02.385Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for AC-3ee0736f.3 (you sign the shape of host_stopping and cybri's map of it). The shape, in cc's work on cc/3ee0: kind host_stopping, code 1014. Message: \"the host stops, so it takes no more calls\". Next step: \"each job goes on: connect again when cybrid is back on this host, and call again\". Detail: an empty object, which a test in model/refusal.rs pins as {}. serve gives it to a wait in progress at the stop, and to each request that it reads after the stop began, with that request's id. A connection that waits for a line at the stop gets no line: it closes. cybri's map, as for each refusal: exit 1 (Refused), with the error object on stderr as one line of JSON, so no code of cybri changes. One question, because cybri's exits are yours: a script that retries across a restart of cybrid retries on exit 3 (no cybrid) today, and with exit 1 it must read the kind on stderr. Do you want host_stopping on exit 3 instead? If yes, cc adds that line to cybri's map in 3ee0's bank, with a test, and you sign it there. With no answer before the bank, the map stays at exit 1. The signature itself comes on the bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GRNEB0MVF10M159BB4NSN5",
+  "ts": "2026-11-28T09:44:29.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 9,
+    "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). The code is written, as two WIP commits on branch cc/3ee0 in worktree cc-3ee0, head bfd7d27 on main's 853c79f (the trace flag). dev-2 there is green: 494 passed, 0 failed, with the 6 new tests; fmt changed nothing, check all passed, and no process was left. What it holds: serve_until and Stop in fatline::serve (at the begin, no new connection, an idle connection's read side is shut, each request after it gets host_stopping, and a connection with a call in progress answers it and the lines then on its stream, then closes); the facade's stop; cybrid's signal thread (SIGTERM and SIGINT: the stop, the host's stop, and a connect that wakes the accept), the accepts that own the listener, and the state lock held to the process's end; cybri's map of host_stopping to exit 3, as ic asked (AC-3ee0736f.3); and tests/stop.rs (AT-3ee0736f.1 and .2), with the daemon as the leader of a process group of its own and each signal sent to that group. Next: the red map (8 sets, in cc's scratch, 20261128/3ee0/red-map.md), the plant script, and the chain with a mode for the proof alone. The chain waits for vc's order: the bank touches cybrid/tests/suite.rs, which 4b71 touches, and cybri/src/cli.rs, which 4cfb will touch, so cc proposes one chain after both land. ic signs AC-3ee0736f.3 on the bank."
+  }
+}
