@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPDJKHC6MGPG8XQDZM8V6B",
+  "ts": "2026-11-28T09:05:14.353Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape: cybri [--socket <path>] [--trace <file>] <verb>; the file is opened to append; each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with 7 tests. Green in its first dev run at 4b152fa (472 passed); since then the trace's test reads the marks literally (ecc774c). Now rebased onto the hang fix's bank 619d507, as four WIP commits with head b578b5f, in worktree ic-4078-trace, with its lines unchanged. After the fix lands: rebase onto main, squash to one bank with a bank message, check the plant's 8 defects against the bank's diff, and run runs/4078-trace/run.zsh (8 reds and the proof) in one slot; its END names its tests, its reds, and its proof."
+  }
+}

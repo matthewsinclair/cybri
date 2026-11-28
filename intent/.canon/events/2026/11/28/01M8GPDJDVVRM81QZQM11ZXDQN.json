@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPDJDVVRM81QZQM11ZXDQN",
+  "ts": "2026-11-28T09:05:14.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "ST1d6c2e2/4078 the hang fix, an XS bank of test code only (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within REPLY_WAIT. Banked as 619d507 on main's 74c58a5 (part 3's landing), tree a60eb29b, in worktree ic-4078-hang (branch ic/4078-hang), with hv's (C) line: the privacy plugin let ic's own commit through. It adds no test. Its chain is asked of the Desk as 01M8GP92 (light): runs/4078-hang/run.zsh 619d5073f0db22a0753a399f7cc6f26bff4581e4, the layout, 2 reds (defects that hung a test before the fix), and the proof; run.zsh 2341a084, plant.zsh 1a032b2e. The Desk holds it through hv's fold and grants it first on the bounce. On the grant: take the start with the ask's named set, run it from runs/4078-hang, release, and send the END to vc."
+  }
+}

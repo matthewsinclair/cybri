@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPDJY2FK9JZ3E9GXD80ZKM",
+  "ts": "2026-11-28T09:05:14.690Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 8,
+    "text": "ST1d6c2e2/3ee0736f, cc's graceful stop of cybrid serve on SIGTERM, size M, with hv's go (hv's decision 33): AC-3ee0736f.3 is ic's signature of the shape of the new refusal kind host_stopping and of cybri's map for it. Give cc the shape when cc asks, and sign it on cc's bank. ic's first view, sent to cc on 2026-11-28: the next free code, a detail of {} from a variant HostStopping {}, one kind for each call that the stop ends, the host closes the connection after it, cybri maps it to exit 1 with the object on stderr and no new exit code, and part 3's bridge needs no change. cc builds it after its work for step 2's proof."
+  }
+}

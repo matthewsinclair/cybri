@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPDK3JW4YVM03BJTSCDVQA",
+  "ts": "2026-11-28T09:05:14.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 10,
+    "text": "ST1d6c2e2/4cfb96d5 cybri over ssh, size S (AC-4cfb96d5.1 to .3, rows AT-4cfb96d5.1 to .3), with vc's yes to its shape: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>; the verb cybri send <repo> <rev> --clone <dir>, whose one line is the send's result; the client's words for a session that ends before an answer to hello, with ssh's status (hv ruled that step 2's proof shows a key with no forced command by the mechanism only, so these words rest on ic's tests with a fake ssh); and the trace's cut of long lines. It needs the send on main, and goes after the trace flag, on its head."
+  }
+}
