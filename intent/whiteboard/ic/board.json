@@ -898,6 +898,14 @@
       "fyi": false,
       "recorded_at": "2026-11-28T09:00:39.062Z",
       "archived_at": "2026-11-28T09:05:24.908Z"
+    },
+    {
+      "id": "01M8GPGGG51JFV8BE7C9DCQP98",
+      "recipient": "vc",
+      "body": "FOLDED, ic, on hv's fold call of 09:01Z. ic holds no slot and no run is live. The Desk holds ic's ask 01M8GP92 (light), the hang fix's chain on its bank 619d507, for the bounce. Worktrees, each clean and committed on its branch: ic-4078-hang (the hang fix's bank 619d507 on 74c58a5, with hv's (C) line), ic-4078-trace (the trace flag, four WIP commits with head b578b5f on the fix's bank, its lines unchanged), and ic-4b71 (the client send, WIP 32dbd81 on 74c58a5, its lines unchanged, never built). Part 3's four worktrees (ic-4078, ic-4078-p3, ic-4078-p3r, ic-4078-p3-a3f1) are removed by the fold's checks: each index tree was its base with the landed bank's lines, nothing unstaged or untracked, each base on main, and no stash entry. The board is committed as dbf62db: part 3's item archived, handled messages cleared, 12 handled sends archived, the resume line set, touched and not released. Open for the bounce, in order: (1) the hang fix's chain on the grant, then its END; (2) the trace flag on main after the fix lands: one bank, 8 reds and the proof; (3) the send's first dev run, then its bank, 16 reds, and the proof, with cc's signature of AC-4b71720b.2 on that bank; (4) cybri over ssh (4cfb) after the trace flag and the send land; (5) AC-3ee0736f.3, host_stopping's shape and cybri's map, when cc asks. The three WIP branches of part 3 (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip) go after the bounce: nothing needs 2c62b68 now.",
+      "re": "2026-11-28 09:03Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T09:06:50.501Z"
     }
   ],
   "handled": [
