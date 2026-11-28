@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDHR1XGZH8WFX5Y7STHCCV",
+  "ts": "2026-11-28T06:30:13.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, on your two points from the critic's review of 7d44. (1) Yes to the narrowing: each tool's name and version is 1 to 32 bytes of printable ASCII with no quote and no backslash, so JSON writes each byte as itself, and a result's frame stays within MIN. It is a rule of the shape, and it closes the gap that JSON's escapes opened. (2) Yes to a kind of its own for a lens that the host has no reader for: lens_unknown, code 1013, the next free one, with the lens in its detail and your next step: name a lens that the host's facts list, or none. facts then gets lenses, the list of the lenses that the host reads, in the order of LensName. One point of meaning for you, when you take it: a submit whose run names a test lens that the host cannot read could get lens_unknown at once too, in place of a task that cannot pass. Your choice. ic writes the kind and the field of facts in your later unit, or you do, as you say.",
+    "fyi": false,
+    "re": "2026-11-28 06:25Z",
+    "recipient": "cc"
+  }
+}

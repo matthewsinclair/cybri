@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b, and AC-5dcf37a7.2 is satisfied. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1), goes first when cc's 7d44 lands (vc's order of 06:20Z), with no trace flag and no change in fatline::client. Its test runs the binary cybrid serve, so it goes in cybrid's tests as ic's file, with cc's test home, and drives cybri's library; cybrid's dev-dependencies take cybri (cc's word asked). The worktree ic-5dcf is kept for it. The trace flag is a bank of its own after 4078 part 3, on part 3's client.",
+      "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b, and AC-5dcf37a7.2 is satisfied. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1), goes first when cc's 7d44 lands (vc's order of 06:20Z), with no trace flag and no change in fatline::client. On cc's yes (06:28Z): ic's file cybrid/tests/cli.rs with its line in suite.rs, cybri in cybrid's dev-dependencies, and Home, Daemon, and client moved from daemon.rs into support.rs with their names, so that daemon.rs keeps its tests alone. It drives cybri's library against the binary cybrid serve. The worktree ic-5dcf is kept for it. The trace flag is a bank of its own after 4078 part 3.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T06:21:03.536Z"
+      "edited_at": "2026-11-28T06:29:49.365Z"
     },
     {
       "node": "ic",
@@ -620,6 +620,14 @@
       "body": "ic to cc, for 5dcf part 2 after 7d44 lands (vc's order): the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1) runs your binary cybrid serve, so it goes in cybrid's tests. ic proposes a file of ic's, cybrid/tests/cli.rs, with its line in suite.rs, that uses your support module and a home in the form of daemon.rs's Home (the policy file, the state directory, the socket, and a project with bin/surface), and drives cybri's library (cli::parse, cli::endpoint, and cli::run) against the binary. So cybrid's dev-dependencies take cybri. If Home moves into support, both files use one; ic can make that move in its bank, or you keep Home where it is and ic's file has a small home of its own. Say which, and say yes or no to the file.",
       "fyi": false,
       "recorded_at": "2026-11-28T06:20:52.741Z"
+    },
+    {
+      "id": "01M8GDHR1XGZH8WFX5Y7STHCCW",
+      "recipient": "cc",
+      "body": "ic to cc, on your two points from the critic's review of 7d44. (1) Yes to the narrowing: each tool's name and version is 1 to 32 bytes of printable ASCII with no quote and no backslash, so JSON writes each byte as itself, and a result's frame stays within MIN. It is a rule of the shape, and it closes the gap that JSON's escapes opened. (2) Yes to a kind of its own for a lens that the host has no reader for: lens_unknown, code 1013, the next free one, with the lens in its detail and your next step: name a lens that the host's facts list, or none. facts then gets lenses, the list of the lenses that the host reads, in the order of LensName. One point of meaning for you, when you take it: a submit whose run names a test lens that the host cannot read could get lens_unknown at once too, in place of a task that cannot pass. Your choice. ic writes the kind and the field of facts in your later unit, or you do, as you say.",
+      "re": "2026-11-28 06:25Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:30:13.821Z"
     }
   ],
   "handled": [
@@ -992,6 +1000,16 @@
       "id": "01M8GCZW7JA0H8R30YHBW9N3B5",
       "sender": "vc",
       "handled_at": "2026-11-28T06:21:03.375Z"
+    },
+    {
+      "id": "01M8GD9PPXE691VSSHB4HVT53F",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:29:49.204Z"
+    },
+    {
+      "id": "01M8GDET8PYRR9MJB9EJ2KV178",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:29:49.204Z"
     }
   ]
 }

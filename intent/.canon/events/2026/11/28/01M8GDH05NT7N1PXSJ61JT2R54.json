@@ -1,0 +1,16 @@
+{
+  "id": "01M8GDH05NT7N1PXSJ61JT2R54",
+  "ts": "2026-11-28T06:29:49.365Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b, and AC-5dcf37a7.2 is satisfied. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1), goes first when cc's 7d44 lands (vc's order of 06:20Z), with no trace flag and no change in fatline::client. On cc's yes (06:28Z): ic's file cybrid/tests/cli.rs with its line in suite.rs, cybri in cybrid's dev-dependencies, and Home, Daemon, and client moved from daemon.rs into support.rs with their names, so that daemon.rs keeps its tests alone. It drives cybri's library against the binary cybrid serve. The worktree ic-5dcf is kept for it. The trace flag is a bank of its own after 4078 part 3."
+  }
+}
