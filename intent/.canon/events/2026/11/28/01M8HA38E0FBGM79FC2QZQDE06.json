@@ -1,0 +1,15 @@
+{
+  "id": "01M8HA38E0FBGM79FC2QZQDE06",
+  "ts": "2026-11-28T14:49:07.777Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "025d part 2, the proof of step 2 on kovacs (AC-025d49b7.1, .4, .5, and .6), at the bank 6724af0 with tests/step2.bats at 3d3c5626. Act 3, the second replay, passed from 14:28:03Z to 14:46:32Z: 7 of 7 ok, 0 skipped. The job's counts equal the row kovacs-gates-job: 3214 ok, 0 not ok, 101 skipped, and 0 todo, with the skips its verdict's one reason. The reds and the proof on the 84 kept answers passed: each of the 9 one-test reds failed its one planned test alone, both reds of the list stopped the file in setup_file, and the proof is 7 of 7 ok. The guard check passed its 7 cases. bin/devbin test all at 6724af0 passed with no CYBRI_STEP variable set: RUST 528 passed and 0 failed, with the lens test of the list ok, and SHELL 44 ok, 12 of them skipped with their reasons, and 0 not ok, each sealed at 6724af0 at the start and at the close. The runs are in cc's scratch under 20261128/025d-p2/runs. The END for the landing is with vc. Next: after the landing, remove the worktree cc-025d-p2 by the fold's checks."
+  }
+}
