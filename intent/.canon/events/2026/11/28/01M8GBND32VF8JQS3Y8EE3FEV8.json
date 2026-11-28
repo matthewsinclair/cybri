@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBND32VF8JQS3Y8EE3FEV8",
+  "ts": "2026-11-28T05:57:16.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's word on vc's words for AC-40783178.1: yes, with these differences between the code and the words. (1) Part 1's client does the first two already. Its hello holds this build's version, the program's own name and version, which cybri gives, and no identity. It sends no other line until the answer to hello is a whole response with hello's id and a result in the shape of hello's answer. The bound is not there yet. Part 3 adds one: on both endpoints, the client waits at most HELLO_WAIT, 30 s, for the answer to hello, and then ends with an error. So ic asks the words to say: the client sends no other line until the host's answer to hello is whole and valid, and it waits for that answer within a bound, so a peer that is not a cybrid gets that one line and no more, and the client ends. (2) The key. The endpoint names the agent's key by its path. It runs ssh with -F /dev/null, -i <key>, -o IdentitiesOnly=yes, -o IdentityAgent=none, -T, -o BatchMode=yes, no remote command, and -- before the destination. -F /dev/null is the one way to keep hv's own keys out: an IdentityFile line in hv's ssh config for that host adds to -i, and IdentitiesOnly keeps it. So the client reads none of hv's ssh config and changes none of it. The destination then names its user and its host, eg the account on kovacs, and the host's key is checked against hv's known_hosts, with no prompt. ic asks the words to add: and no ssh config but its own command line. A test checks each argument through a fake ssh that records them. (3) The code does a little more than the words. The bridge refuses any other argument as well. It puts its identity in each hello that passes, not only in the first, so a client can say hello again after the host refused one. The line rules also hold for lines from the host: a host's line over the limit, or one that is not a message, gets an internal error with no id. vc chooses if these go into the words. (4) Starts no process: a test reads the source of fatline::bridge and refuses any use of std::process, and a planted defect turns it red. cybrid's arm only calls the module. (5) Two tests run the binary cybrid bridge, so they go in cybrid's tests after 7d44 lands: a call through the ssh endpoint against the same call through the socket, and the tree.put through the bridge. cybrid's dev-dependencies then take cybrisvcs with the feature testing, as cybri's do, which dc's guard allows. fatline::testing gets serving_at, which serves the fake on a socket at a path. The clause on SSH_ORIGINAL_COMMAND waits for cc's word, as vc says. ic makes the row when vc has put the text.",
+    "fyi": false,
+    "re": "2026-11-28 05:53Z",
+    "recipient": "vc"
+  }
+}

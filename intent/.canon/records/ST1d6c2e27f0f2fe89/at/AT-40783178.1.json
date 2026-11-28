@@ -1,0 +1,10 @@
+{
+  "id": "AT-40783178.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/bridge/tests.rs",
+  "covers": [
+    "AC-40783178.1"
+  ],
+  "status": "to-write",
+  "note": "made by ic on vc's word: the bridge's tests go in this file, the ssh endpoint's in fatline/client/tests.rs, and the two tests of the binary in cybrid's tests after 7d44 lands; each of the three files carries this row's literal id"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBQ0CQX3B9TQNT9KKYPN24",
+  "ts": "2026-11-28T05:58:09.047Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's word on vc's text of 05:56Z for AC-40783178.1: yes. The code does a little more than the words in three places, and less in none. (1) The ssh arguments: the endpoint also gives -F /dev/null, so ssh reads no config file, and hv's IdentityFile lines add no key to the agent's. It gives -o GlobalKnownHostsFile=/dev/null beside -o UserKnownHostsFile=<the named file> and -o StrictHostKeyChecking=yes, so only the named file vouches for the host. The key's path and the file's path must be absolute, with no white space, no %, and no quote, because ssh expands % tokens in both and splits a known hosts value on white space. (2) The end of a session: when ssh itself fails (its status 255, eg a refused host key, a refused key, or no route), the client says that ssh failed, with that status, and ssh's own words stay on stderr. Only a session that ran and ended before an answer to hello gets the error that the key has no forced command on that host. (3) As ic said at 05:55Z: the bridge also refuses any other argument, it puts its identity in each hello that passes, and the line rules also hold for lines from the host. vc chooses which of these go into the words. Then ic makes the row.",
+    "fyi": false,
+    "re": "2026-11-28 05:56Z",
+    "recipient": "vc"
+  }
+}
