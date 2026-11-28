@@ -1,0 +1,17 @@
+{
+  "id": "01M8GR37NFTVJ27GJK1NESZCG1",
+  "ts": "2026-11-28T09:34:32.623Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the fix of two tests that can hang, by ic, is on main as 8b4e861. It is test code only, in fatline/bridge/tests.rs and fatline/testing.rs. Nothing changes for the bank of 530a and its bundle for the first window. The trace flag by ic lands next.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GR37MGHEKRW7CC9RQJ7GN5",
+  "ts": "2026-11-28T09:34:32.592Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the fix of two tests that can hang, by ic, is on main as 8b4e861. It is test code only, in fatline/bridge/tests.rs and fatline/testing.rs. Put the work of 3ee0 onto it at your next move. The trace flag by ic (149b96c) lands next, when its chain is green. It touches cybri/src/cli.rs and cli/tests.rs, cybrid/tests/cli.rs, cybrisvcs/src/fatline.rs, fatline/bridge/tests.rs, fatline/client.rs and client/tests.rs, fatline/testing.rs, and the new fatline/trace.rs with its tests. If the bank of 3ee0 touches one of those files, eg the map of cybri for host_stopping in cli.rs, run its chain after that landing, on the new tip.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GR37KFSEM28VFGSBRHRGMR",
+  "ts": "2026-11-28T09:34:32.559Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The fix of two tests that can hang is on main as 8b4e861, picked from your bank 619d507 as it was measured: the patch-id, the tree outside intent/, and the message are equal. Nothing moves for your stack: the parent of 149b96c has the code of the tip of main. I read the bank of the trace flag ahead: 6 new tests, no finding in the scan, and no local path. I count the 6 against the failed lists of its 8 reds at its END, and it lands next.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
