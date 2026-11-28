@@ -15,6 +15,7 @@ use std::fs;
 use std::io;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
+use std::panic::{self, AssertUnwindSafe};
 use std::path::Path;
 use std::sync::Mutex;
 use std::sync::mpsc::{self, Sender};
@@ -406,7 +407,9 @@ pub fn serving(fake: &Fake, max_connections: usize, test: impl FnOnce(&Connector
 /// Runs serve with `fake` on a socket at `path`, as cybrid does, for
 /// exactly `connections` connections, and gives the test the path. The
 /// test makes that many connections, and serve returns when each of them
-/// has closed.
+/// has closed. A test that fails before it makes each of them would leave
+/// serve waiting on accept, so serving_at then ends that wait, and the
+/// test's failure goes on.
 pub fn serving_at(
   fake: &Fake,
   path: &Path,
@@ -423,12 +426,30 @@ pub fn serving_at(
   let ended = thread::scope(|scope| {
     let incoming = listener.incoming().take(connections);
     let server = scope.spawn(|| serve(incoming, fake, &config, &report));
-    test(path);
+    if let Err(failure) = panic::catch_unwind(AssertUnwindSafe(|| test(path))) {
+      end_the_wait(path, connections);
+      panic::resume_unwind(failure);
+    }
     server.join().unwrap()
   });
   Served {
     ended,
     reports: reports.into_inner().unwrap(),
+  }
+}
+
+/// Ends serve's wait on accept after a test of [`serving_at`] failed, maybe
+/// before it made each of its `connections`. Each connection that this
+/// makes closes at once. One that serve does not take stays in the
+/// listener's backlog until the listener closes.
+fn end_the_wait(path: &Path, connections: usize) {
+  for _ in 0..connections {
+    if let Err(error) = UnixStream::connect(path) {
+      eprintln!(
+        "serving_at: cannot end serve's wait at {}: {error}",
+        path.display()
+      );
+    }
   }
 }
 

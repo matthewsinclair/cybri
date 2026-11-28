@@ -3,9 +3,11 @@
 //! cybrid's tests. These tests check the bridge's arguments and its session,
 //! and run its relay in process: against serve with the fake of the facade,
 //! or against a host that the test plays. A client waits at most
-//! [`REPLY_WAIT`] for a line.
+//! [`REPLY_WAIT`] for a line, and a test that runs the bridge waits at most
+//! as long for it to end.
 
 use std::os::unix::net::UnixListener;
+use std::sync::mpsc;
 use std::thread::JoinHandle;
 
 use serde_json::{Value, json};
@@ -49,6 +51,21 @@ impl Capture {
       .split_inclusive(|byte| *byte == b'\n')
       .map(|line| decode_line(line.strip_suffix(b"\n").unwrap()).unwrap())
       .collect()
+  }
+}
+
+/// Runs the bridge with no input on a thread of its own, and gives its
+/// result. A bridge that took a refused session would wait on the test's
+/// listener, which accepts nothing, so the test waits at most
+/// [`REPLY_WAIT`]. After a time-out the thread waits until the listener
+/// closes, and then it ends.
+fn bounded_run(args: &[OsString], env: &Env, output: &Capture) -> Result<(), BridgeError> {
+  let (sender, result) = mpsc::channel();
+  let (args, env, output) = (args.to_vec(), env.clone(), output.clone());
+  let _bridge = thread::spawn(move || sender.send(run(&args, &env, io::empty(), output)));
+  match result.recv_timeout(REPLY_WAIT) {
+    Ok(ended) => ended,
+    Err(error) => panic!("the bridge did not end within {REPLY_WAIT:?}: {error}"),
   }
 }
 
@@ -226,7 +243,7 @@ fn a_refusal_says_why_on_one_line_with_no_id_and_the_bridge_connects_to_no_socke
   ];
   for (args, env, kind) in cases {
     let output = Capture::default();
-    let ended = run(&args, &env, io::empty(), output.clone());
+    let ended = bounded_run(&args, &env, &output);
     let Err(BridgeError::Refused(object)) = ended else {
       panic!("{args:?} was not refused: {ended:?}");
     };
