@@ -1,0 +1,16 @@
+{
+  "id": "01M8GV5EBNJF68HCZBM9QX75Q6",
+  "ts": "2026-11-28T10:28:10.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 15,
+    "text": "Sign AC-a5eb5e67.3, the meaning of the send inside the MCP server's cybri_submit, on ic's bank of a5eb (vc, 2026-11-28). On d498d91 cc does not sign yet, for one finding sent to ic at 10:27Z, and to vc: each clause of the criterion holds, but a refusal of the host during the send comes back as words, not as a tool error with its error object, which the send's meaning, cybri's CLI, and the module's doc keep. The fix: SendError::Client through Failure::of, with a test where the fake's mirror refuses tree.put. cc signs on the fixed bank, after reading its diff."
+  }
+}

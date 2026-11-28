@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, 4b71, and 3ee0 are in. Next: 4cfb (cybri over ssh, ic's unit) and 4078's part 3 (the bridge) and the trace flag as ic or vc asks, a5eb (the MCP server) as it lands, and 025d part 2 with step 2's proof. (edited)
-- Sign AC-a5eb5e67.3, the meaning of the send inside the MCP server's cybri_submit, on ic's bank of a5eb when ic sends it (vc, 2026-11-28). Read it against the meaning that cc signed for 4b71 (e729a3f) and the mirror's rules: the same one send function, its refusals passed through, and the re-send after an interrupted one as the send's doc says.
+- Sign AC-a5eb5e67.3, the meaning of the send inside the MCP server's cybri_submit, on ic's bank of a5eb (vc, 2026-11-28). On d498d91 cc does not sign yet, for one finding sent to ic at 10:27Z, and to vc: each clause of the criterion holds, but a refusal of the host during the send comes back as words, not as a tool error with its error object, which the send's meaning, cybri's CLI, and the module's doc keep. The fix: SendError::Client through Failure::of, with a test where the fake's mirror refuses tree.put. cc signs on the fixed bank, after reading its diff. (edited)
 
 ## Holds
 

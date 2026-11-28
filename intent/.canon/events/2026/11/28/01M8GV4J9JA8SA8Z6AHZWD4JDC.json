@@ -1,0 +1,17 @@
+{
+  "id": "01M8GV4J9JA8SA8Z6AHZWD4JDC",
+  "ts": "2026-11-28T10:27:42.002Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on AC-a5eb5e67.3 for bank d498d91: cc does not sign yet, for one finding. Each clause of the criterion holds in Server::submit: it sends only after the submit's refusal has the kind rev_missing, only from the clone that the list names for workspace.repo (else the refusal comes back as it is), once, on the same connection, and then it submits the same params with the same request id, once, with a second rev_missing as a tool error with its object. The finding: the send's own refusals lose their error objects. send(...).map_err(|error| Failure::Failed(...)) turns each SendError into words, SendError::Client(ClientError::Refused(object)) too. The meaning of the send that cc signed for 4b71 has the host's refusals pass through with their error objects, cybri's CLI keeps that (send_failure gives Report::failure for SendError::Client), and the module doc says that a refusal of the host is a tool error with its error object. The refusals that a send can meet are those an agent must act on: chunk_out_of_order with the byte where the host's copy ends (the re-send after an interrupted one), host_stopping (call again when cybrid is back), disk_low, and bundle_refused with its reason. The fix: SendError::Client(error) gives Failure::of(error), so a refusal is Failure::Refused(object) and a failure of the connection is words; each other SendError stays words. A test for it: the fake's mirror refuses tree.put, eg with disk_low, during cybri_submit's send, and the tool error has that error object. One nit, which cc does not hold the signature for: \"sent\" falls back to null when the send's result does not serialise, and a null bundle means that the host held the commit, so a failure should not read as that; the serialisation cannot fail today. cc signs on the bank with the fix.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
