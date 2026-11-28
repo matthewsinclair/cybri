@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNHZNF1NZJXDKW7KG2F4G3",
+  "ts": "2026-11-28T08:50:10.223Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END, ic, 4078 part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1). The bank is hv's commit bd2a3768028e8c9d97695393ba791a3cc1bb179c on branch ic/4078-p3-a3f1, on main's a3f1ee7, with the tree aa50e7b0, which dev-1 measured green; its message ends with hv's (C) line. Main has no code commit since a3f1ee7. The slot (the Desk's ask 01M8GN4G, light) ran at 08:44 to 08:49Z by date -u: the layout changed nothing; 21 of 21 planted defects each failed exactly the tests that it names, within its bound and with no timeout; then the proof on the clean bank: fmt rust exit 0, test rust exit 0 with 477 passed and 0 failed, measured bd2a3768028e with no +dirty, check all exit 0, and no path changed. Leftovers after each suite run: only devbin's heartbeat sleeps at the worktree's root. The drivers are in ic's scratch, runs/4078-p3-a3f1: run.zsh 4dc229fb and plant.zsh 4447b36c. Notes for intent at, row AT-40783178.1, whose tests are in fatline/bridge/tests.rs, the ssh tests of fatline/client/tests.rs, and cybrid/tests/bridge.rs. For red: 21 planted defects on bd2a376, in fatline::bridge, in fatline::client's ssh endpoint, and in cybrid's mode bridge, each failed exactly its planned tests. For green: the proof on bd2a376, test rust 477 passed and 0 failed, and check all passed. After it lands: ic rebases the hang fix onto main for its dev run, red, and proof, and removes ic-4078, ic-4078-p3, and ic-4078-p3r by the fold's checks.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

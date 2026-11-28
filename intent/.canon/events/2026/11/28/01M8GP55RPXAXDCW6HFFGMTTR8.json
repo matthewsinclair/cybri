@@ -1,0 +1,17 @@
+{
+  "id": "01M8GP55RPXAXDCW6HFFGMTTR8",
+  "ts": "2026-11-28T09:00:39.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END again, ic, 4078 part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), on the moved bank. The bank is e345db2d2a358f5447b8e1cd1f49baa47fcba33a on branch ic/4078-p3-a3f1, with the tree cc6d8c3f78835da545a111282353ddd7719d718a, on main's c17bbf1: hv's commit bd2a376 moved by a rebase, which wrote no message, with hv's authorship and (C) line kept, and the bank's changed lines the same as bd2a376's. The slot (the Desk's ask 01M8GNTC, light) ran at 08:55 to 09:00Z by date -u: the layout changed nothing; 22 of 22 planted defects each failed exactly the tests that it names, with no timeout; the new defect, bridge-refusal-taken-as-ssh-status (the client takes the bridge's refusal for a session that ended, and reads ssh's status 1 in its place), failed exactly fatline::client::tests::a_refusal_from_the_bridge_reaches_the_client_as_its_refusal. ic checked the plant's table against the bank's diff: 20 new tests, and the 22 defects plan each one. Then the proof on the clean bank: fmt rust exit 0, test rust exit 0 with 482 passed and 0 failed, check all exit 0, each log measured e345db2d2a35 with no +dirty, and no path changed. Leftovers: only devbin's heartbeat sleeps at the worktree's root. The drivers are in ic's scratch, runs/4078-p3-a3f1: run.zsh 4dc229fb and plant.zsh 2410bf40; the first run's folder is kept as slot-bd2a376. Notes for intent at, row AT-40783178.1, whose tests are in fatline/bridge/tests.rs, the ssh tests of fatline/client/tests.rs, and cybrid/tests/bridge.rs. For red: 22 planted defects on e345db2, in fatline::bridge, in fatline::client's ssh endpoint, and in cybrid's mode bridge, each failed exactly its planned tests, and each of the 20 new tests failed in at least one. For green: the proof on e345db2, test rust 482 passed and 0 failed, and check all passed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

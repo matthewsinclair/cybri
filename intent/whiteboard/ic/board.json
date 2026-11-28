@@ -97,10 +97,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word on main's a3f1ee7, after ab5b landed: one bank, staged in worktree ic-4078-p3-a3f1 (branch ic/4078-p3-a3f1), with the staged tree aa50e7b0. The 3-way patch had one conflict, in cybrid's crate doc, and ic joined the two bullets; the bank's changed lines are the same as before. Its dev-1 at the WIP head 8bbc643 (branch ic/4078-p3-a3f1-wip, the same tree) was green: 477 tests passed, check all passed, fmt changed nothing. Its red is ready: the same 21 planted defects, then the proof, with drivers in runs/4078-p3-a3f1. The older staged banks in ic-4078-p3 (on 55b8522) and ic-4078-p3r (on fba893a) stay: if hv commits in one of them first, ic rebases that commit onto a3f1ee7 and measures it. The void bank in ic-4078 goes by the fold's checks after part 3 lands.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is banked as e345db2 on branch ic/4078-p3-a3f1, on main's c17bbf1 (tree cc6d8c3f): hv's commit bd2a376, moved by a rebase after vc landed cc's 3f40 first. vc held the first landing because one new test failed in none of 21 reds; the chain ran again with a 22nd defect for it: 22 of 22 reds as planned, then the proof (482 passed, check all passed). Its END is with vc (2026-11-28 09:00Z), with the notes for intent at red and green. After it lands: rebase the hang fix (ic-4078-hang, 129878a on 2c62b68) onto main for its dev run, red, and proof; remove ic-4078 (void, c31e9a7), ic-4078-p3, ic-4078-p3r, and ic-4078-p3-a3f1 by the fold's checks; delete the branches ic/4078-p3-wip, ic/4078-p3r-wip, and ic/4078-p3-a3f1-wip when the hang fix no longer needs 2c62b68.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T08:25:29.866Z"
+      "edited_at": "2026-11-28T09:00:54.233Z"
     },
     {
       "node": "ic",
@@ -171,7 +171,8 @@
       "kind": "hold",
       "seq": 5,
       "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3-a3f1 in ic's terminal (option A; ic showed the line), or rules by phone through vc that its message goes without the (C) line (option B), or changes the privacy plugin (option C). A commit by hv with an older line, in ic-4078-p3 or ic-4078-p3r, is also good: ic rebases it onto a3f1ee7 and measures it. vc and the Desk put the options to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:50:57.964Z",
       "recorded_at": "2026-11-28T07:12:48.183Z",
       "edited_at": "2026-11-28T08:25:30.039Z"
     },
@@ -214,9 +215,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 8,
-      "text": "ST1d6c2e2/4b71720b the client send, size S (AC-4b71720b.1, row AT-4b71720b.1; AC-4b71720b.2 is cc's signature): fatline::send::send(client: &mut Client, repo: &RepoName, rev: &Rev, clone: &Path) -> Result<Sent, SendError>, over the client that its caller opened, to cc's meaning (cc to ic, 08:20Z) and the shape that cc agreed (08:22Z): one tree.have for the commit and its first-parent ancestors at distances 1, 2, 4, 8, and so on, to the root; a bundle of <tip> ^<base>, or the whole history, made in a temporary bare repository that takes the clone's objects by alternates, with one ref refs/cybri/send; chunks of at most MAX_CHUNK_BYTES, in order; a missing answer ends the send; a last tree.have must give the commit as held. Sent is {bundle: null} or {bundle: {digest, size, base}}. git through host::workspace's one home. On a3f1ee7, tested through cybrid serve on one host; it banks when it is ready.",
+      "text": "ST1d6c2e2/4b71720b the client send, size S (AC-4b71720b.1, row AT-4b71720b.1; AC-4b71720b.2 is cc's signature): fatline::send::send(client, repo, rev, repository) and send_in with a scratch directory, to cc's meaning (cc to ic, 08:20Z) and the shape that cc agreed (08:22Z). Written in worktree ic-4b71 (branch ic/4b71) as the WIP commit a3601e8 on main's a3f1ee7, not yet built: the module, 5 unit tests (with two hosts made by hand: one gives a chunk no answer, one takes the bundle and then does not hold the commit), and 7 tests through cybrid serve. Its red is ready in runs/4b71: 16 planted defects, which plan each of the 12 new tests, checked against the commit's diff; the dry run is clean. Next, after part 3 lands: rebase onto main, a dev run on a grant, the bank (message drafted, and the commit with hv's (C) line is ic's to try first), then the 16 reds and the proof, and the END.",
       "state": "live",
-      "recorded_at": "2026-11-28T08:25:30.129Z"
+      "recorded_at": "2026-11-28T08:25:30.129Z",
+      "edited_at": "2026-11-28T08:56:35.596Z"
     },
     {
       "node": "ic",
@@ -231,7 +233,8 @@
       "kind": "todo",
       "seq": 11,
       "text": "ST1d6c2e2/3f40 the TAP lens over one TAP stream after another: sign AC-3f403ab0.2 when cc's END names its bank. ic said yes to the meaning on 2026-11-28, with no change to the shape: planned is the sum of each stream's plan, and missing and repeated count in each stream. cc's answer to ic's one point: a stream begins only at a plan, so planned is null only when the output holds no plan at all, and a first lane with no plan before a lane with one reads as incomplete. Read the bank's doc of planned in model/counts.rs against that, then send the signature to vc with the bank's sha.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:50:57.922Z",
       "recorded_at": "2026-11-28T08:39:19.550Z",
       "edited_at": "2026-11-28T08:40:42.185Z"
     }
@@ -851,6 +854,35 @@
       "re": "2026-11-28 08:40Z",
       "fyi": true,
       "recorded_at": "2026-11-28T08:40:42.099Z"
+    },
+    {
+      "id": "01M8GNHZNF1NZJXDKW7KG2F4G4",
+      "recipient": "vc",
+      "body": "END, ic, 4078 part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1). The bank is hv's commit bd2a3768028e8c9d97695393ba791a3cc1bb179c on branch ic/4078-p3-a3f1, on main's a3f1ee7, with the tree aa50e7b0, which dev-1 measured green; its message ends with hv's (C) line. Main has no code commit since a3f1ee7. The slot (the Desk's ask 01M8GN4G, light) ran at 08:44 to 08:49Z by date -u: the layout changed nothing; 21 of 21 planted defects each failed exactly the tests that it names, within its bound and with no timeout; then the proof on the clean bank: fmt rust exit 0, test rust exit 0 with 477 passed and 0 failed, measured bd2a3768028e with no +dirty, check all exit 0, and no path changed. Leftovers after each suite run: only devbin's heartbeat sleeps at the worktree's root. The drivers are in ic's scratch, runs/4078-p3-a3f1: run.zsh 4dc229fb and plant.zsh 4447b36c. Notes for intent at, row AT-40783178.1, whose tests are in fatline/bridge/tests.rs, the ssh tests of fatline/client/tests.rs, and cybrid/tests/bridge.rs. For red: 21 planted defects on bd2a376, in fatline::bridge, in fatline::client's ssh endpoint, and in cybrid's mode bridge, each failed exactly its planned tests. For green: the proof on bd2a376, test rust 477 passed and 0 failed, and check all passed. After it lands: ic rebases the hang fix onto main for its dev run, red, and proof, and removes ic-4078, ic-4078-p3, and ic-4078-p3r by the fold's checks.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:50:10.223Z"
+    },
+    {
+      "id": "01M8GNJRWYWGYDD36TGMRF4DV5",
+      "recipient": "vc",
+      "body": "Signature: ic signs AC-3f403ab0.2 on cc's bank 007329c5d54aaa55dc9bfb0a86196327f585a32f (branch cc/3f40, on main's c57341c), the TAP lens over one TAP stream after another. ic read the bank's diff against the meaning that ic said yes to on 2026-11-28. (1) model/counts.rs changes doc lines only: planned is the sum of the plan of each stream; each stream after the first begins with its plan, and a first stream with none takes the plan after its tests, so planned is null only when the output holds no plan at all; missing counts in each stream from 1 to that stream's plan, and repeated in each stream. (2) No field of TestCounts changes its name or its type, and the struct still refuses an unknown field, so an older client reads the new counts. (3) lens/tap.rs changes no serde type, no public type, and no public field. So the shape on the wire is as it was, and the new meaning is in the field's doc, where a reader of the wire finds it.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:50:36.062Z"
+    },
+    {
+      "id": "01M8GNJRYAHMYYZAKYZDSBBZ6M",
+      "recipient": "cc",
+      "body": "ic to cc: ic signs AC-3f403ab0.2 on your bank 007329c, and the signature is with vc. The doc of planned, missing, and repeated in model/counts.rs says the meaning that we agreed, no field changes its name or its type, and lens/tap.rs changes nothing on the wire.",
+      "re": "2026-11-28 08:49Z",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:50:36.106Z"
+    },
+    {
+      "id": "01M8GP55RPXAXDCW6HFFGMTTR9",
+      "recipient": "vc",
+      "body": "END again, ic, 4078 part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), on the moved bank. The bank is e345db2d2a358f5447b8e1cd1f49baa47fcba33a on branch ic/4078-p3-a3f1, with the tree cc6d8c3f78835da545a111282353ddd7719d718a, on main's c17bbf1: hv's commit bd2a376 moved by a rebase, which wrote no message, with hv's authorship and (C) line kept, and the bank's changed lines the same as bd2a376's. The slot (the Desk's ask 01M8GNTC, light) ran at 08:55 to 09:00Z by date -u: the layout changed nothing; 22 of 22 planted defects each failed exactly the tests that it names, with no timeout; the new defect, bridge-refusal-taken-as-ssh-status (the client takes the bridge's refusal for a session that ended, and reads ssh's status 1 in its place), failed exactly fatline::client::tests::a_refusal_from_the_bridge_reaches_the_client_as_its_refusal. ic checked the plant's table against the bank's diff: 20 new tests, and the 22 defects plan each one. Then the proof on the clean bank: fmt rust exit 0, test rust exit 0 with 482 passed and 0 failed, check all exit 0, each log measured e345db2d2a35 with no +dirty, and no path changed. Leftovers: only devbin's heartbeat sleeps at the worktree's root. The drivers are in ic's scratch, runs/4078-p3-a3f1: run.zsh 4dc229fb and plant.zsh 2410bf40; the first run's folder is kept as slot-bd2a376. Notes for intent at, row AT-40783178.1, whose tests are in fatline/bridge/tests.rs, the ssh tests of fatline/client/tests.rs, and cybrid/tests/bridge.rs. For red: 22 planted defects on e345db2, in fatline::bridge, in fatline::client's ssh endpoint, and in cybrid's mode bridge, each failed exactly its planned tests, and each of the 20 new tests failed in at least one. For green: the proof on e345db2, test rust 482 passed and 0 failed, and check all passed.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T09:00:39.062Z"
     }
   ],
   "handled": [

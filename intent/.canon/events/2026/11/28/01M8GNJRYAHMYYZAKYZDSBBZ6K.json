@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNJRYAHMYYZAKYZDSBBZ6K",
+  "ts": "2026-11-28T08:50:36.106Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: ic signs AC-3f403ab0.2 on your bank 007329c, and the signature is with vc. The doc of planned, missing, and repeated in model/counts.rs says the meaning that we agreed, no field changes its name or its type, and lens/tap.rs changes nothing on the wire.",
+    "fyi": true,
+    "re": "2026-11-28 08:49Z",
+    "recipient": "cc"
+  }
+}

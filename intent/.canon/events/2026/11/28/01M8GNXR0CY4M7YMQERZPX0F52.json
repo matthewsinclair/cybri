@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNXR0CY4M7YMQERZPX0F52",
+  "ts": "2026-11-28T08:56:35.596Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 8,
+    "text": "ST1d6c2e2/4b71720b the client send, size S (AC-4b71720b.1, row AT-4b71720b.1; AC-4b71720b.2 is cc's signature): fatline::send::send(client, repo, rev, repository) and send_in with a scratch directory, to cc's meaning (cc to ic, 08:20Z) and the shape that cc agreed (08:22Z). Written in worktree ic-4b71 (branch ic/4b71) as the WIP commit a3601e8 on main's a3f1ee7, not yet built: the module, 5 unit tests (with two hosts made by hand: one gives a chunk no answer, one takes the bundle and then does not hold the commit), and 7 tests through cybrid serve. Its red is ready in runs/4b71: 16 planted defects, which plan each of the 12 new tests, checked against the commit's diff; the dry run is clean. Next, after part 3 lands: rebase onto main, a dev run on a grant, the bank (message drafted, and the commit with hv's (C) line is ic's to try first), then the 16 reds and the proof, and the END."
+  }
+}

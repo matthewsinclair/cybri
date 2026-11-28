@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNJRWYWGYDD36TGMRF4DV4",
+  "ts": "2026-11-28T08:50:36.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Signature: ic signs AC-3f403ab0.2 on cc's bank 007329c5d54aaa55dc9bfb0a86196327f585a32f (branch cc/3f40, on main's c57341c), the TAP lens over one TAP stream after another. ic read the bank's diff against the meaning that ic said yes to on 2026-11-28. (1) model/counts.rs changes doc lines only: planned is the sum of the plan of each stream; each stream after the first begins with its plan, and a first stream with none takes the plan after its tests, so planned is null only when the output holds no plan at all; missing counts in each stream from 1 to that stream's plan, and repeated in each stream. (2) No field of TestCounts changes its name or its type, and the struct still refuses an unknown field, so an older client reads the new counts. (3) lens/tap.rs changes no serde type, no public type, and no public field. So the shape on the wire is as it was, and the new meaning is in the field's doc, where a reader of the wire finds it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

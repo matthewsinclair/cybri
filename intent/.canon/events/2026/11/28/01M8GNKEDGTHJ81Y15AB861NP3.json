@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNKEDGTHJ81Y15AB861NP3",
+  "ts": "2026-11-28T08:50:58.096Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is banked as e345db2 on branch ic/4078-p3-a3f1, on main's c17bbf1 (tree cc6d8c3f): hv's commit bd2a376, moved by a rebase after vc landed cc's 3f40 first. vc held the first landing because one new test failed in none of 21 reds; the chain ran again with a 22nd defect for it: 22 of 22 reds as planned, then the proof (482 passed, check all passed). Its END is with vc (2026-11-28 09:00Z), with the notes for intent at red and green. After it lands: rebase the hang fix (ic-4078-hang, 129878a on 2c62b68) onto main for its dev run, red, and proof; remove ic-4078 (void, c31e9a7), ic-4078-p3, ic-4078-p3r, and ic-4078-p3-a3f1 by the fold's checks; delete the branches ic/4078-p3-wip, ic/4078-p3r-wip, and ic/4078-p3-a3f1-wip when the hang fix no longer needs 2c62b68."
+  }
+}
