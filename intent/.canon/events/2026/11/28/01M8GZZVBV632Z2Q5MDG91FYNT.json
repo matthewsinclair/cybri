@@ -1,0 +1,16 @@
+{
+  "id": "01M8GZZVBV632Z2Q5MDG91FYNT",
+  "ts": "2026-11-28T11:52:30.331Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, the harness, claimed on vc's order and not started: no run before step 2 is proven and hv has ruled. ic's draft is in ic's scratch, cc55/harness-draft.md, with each job's task statement and expected answer, which cc55/make-statements.zsh makes from step 1's task list and the fixtures' TAP (red job howto-run1, 22 calls; green job howto-run2, 17 calls). The count is the Desk's script of the baseline with the date as an argument (cc55/tok.py, whose diff from the Desk's copy is that change alone), with cc55/beside.zsh beside it for the tool_use blocks and the bytes of calls.jsonl, by vc's order. ic reads no session file of Devbin's. vc has put section 0 to hv: how each fresh Claude starts (A, bare runs on an API key with the server from a config file; B, an empty config of the measure's own on a token, with the server in local scope as Q5 says; C, hv's own config with strip flags, not recommended), with the model, the effort, and arm one's shell. 6fe5 is next on the measure's path, because the dry run needs its kept policy, and vc says who takes it after hv answers. Then one dry run of each arm on the green job, after the replay on kovacs, on the Desk's grant, answers the draft's 13 open items. The live run of section 8 with kovacs needs a go of hv for one more job on kovacs, which vc asks after step 2."
+  }
+}
