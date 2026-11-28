@@ -1,0 +1,15 @@
+#!/bin/sh
+# proof: the surface of the project proof, for the spike on kovacs
+# (ST1d6c2e2/530a and ab5b). install.zsh puts this file in one commit of the
+# project's mirror. Each verb holds its task for a set time and then passes,
+# so that a proof can restart cybrid, or stop the job's unit, while the job
+# runs. It has no pipeline, so it sets no pipefail, which dash does not have.
+set -eu
+case "$*" in
+  "hold short") sleep 30 ;;
+  "hold long") sleep 900 ;;
+  *)
+    printf 'proof: no verb is named %s\n' "$*" >&2
+    exit 2
+    ;;
+esac

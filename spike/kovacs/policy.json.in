@@ -1,0 +1,32 @@
+{
+  "host": "kovacs",
+  "state_dir": "@STATE_DIR@",
+  "max_connections": 8,
+  "identities": @IDENTITIES@,
+  "min_free_bytes": 1073741824,
+  "lanes": {"gates": {"jobs_at_once": 1}, "proof": {"jobs_at_once": 2}},
+  "launcher": {"path": "@BIN_DIR@/cywkr", "args": []},
+  "rules": {"job_bound_s": 1800, "tasks_at_once": 4, "grace_ms": 10000},
+  "tools": {},
+  "projects": {
+    "devbin": {
+      "repository": "@REPOS_DIR@/devbin.git",
+      "surface": {"path": "bin/devbin", "args": []},
+      "verbs": ["release gates"],
+      "lane": "gates",
+      "env": {
+        "PATH": "@HOME@/.local/bin:@HOME@/.cargo/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "@HOME@",
+        "DEVBIN_GATE_CACHE": "@CACHE_DIR@/devbin-gate"
+      }
+    },
+    "proof": {
+      "repository": "@REPOS_DIR@/proof.git",
+      "surface": {"path": "bin/proof", "args": []},
+      "verbs": ["hold short", "hold long"],
+      "lane": "proof",
+      "env": {"PATH": "/usr/bin:/bin"}
+    }
+  },
+  "jobs_run_in": "systemd_user"
+}

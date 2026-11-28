@@ -1,0 +1,148 @@
+#!/usr/bin/env zsh
+# probe.zsh: shows each place that install.zsh put on kovacs, and changes
+# nothing (ST1d6c2e2/530a, AC-530a368d.2). It reads the install's record,
+# the binaries, the policy file, cybrid's user unit, the mirrors, and
+# authorized_keys, and it asks cybrid for its facts. Each check gives one
+# line, ok or NOT, and the probe exits 0 only when each check holds. A grep
+# that cannot read its file gives NOT. A key line shows its address as
+# <address>, so that the probe's output can go in a public record.
+#
+# Usage: probe.zsh
+emulate -R zsh
+setopt err_exit pipe_fail no_unset
+
+who=probe
+here=${0:A:h}
+source $here/layout.zsh
+
+(( $# == 0 )) || {
+  print -r -- "usage: probe.zsh" >&2
+  exit 2
+}
+
+checks=0 failed=0
+# check <what> <command>: ok when the command exits with 0.
+check() {
+  local what=$1
+  shift
+  checks=$(( checks + 1 ))
+  if "$@" >/dev/null 2>&1; then
+    say "ok   $what"
+  else
+    say "NOT  $what"
+    failed=$(( failed + 1 ))
+  fi
+}
+
+# True if the binary is a file, runs, and is the one in the record.
+recorded() {
+  local bin=$cybri_bin_dir/$1 line
+  [[ -f $bin && -x $bin ]] || return 1
+  line=$(cybri_record_line $bin $1)
+  cybri_grep -qxF -- "$line" $cybri_binaries_record
+}
+
+# True if cybrid's unit file names no KillMode, so that it keeps the
+# default.
+default_kill_mode() {
+  local rc=0
+  cybri_grep -q '^KillMode=' -- $cybri_unit_file || rc=$?
+  (( rc == 1 ))
+}
+
+# True if the KillMode in force for cybrid's unit, with each drop-in, is
+# control-group, the default.
+kill_mode_in_force() {
+  local mode
+  mode=$(systemctl --user show --property=KillMode --value $cybri_unit)
+  [[ $mode == control-group ]]
+}
+
+# True if the mirror is a bare repository.
+bare() {
+  local answer
+  answer=$(git -C $cybri_repos_dir/$1.git rev-parse --is-bare-repository)
+  [[ $answer == true ]]
+}
+
+# True if the mirror holds no ref. A git that fails gives NOT.
+no_ref() {
+  local refs
+  refs=$(git -C $cybri_repos_dir/$1.git for-each-ref) || return 1
+  [[ -z $refs ]]
+}
+
+# True if the record of the key lines holds a line, and no empty line.
+key_lines_recorded() {
+  local rc=0
+  [[ -s $cybri_keys_record ]] || return 1
+  cybri_grep -qx '' -- $cybri_keys_record || rc=$?
+  (( rc == 1 ))
+}
+
+# True if the key line is in authorized_keys, and no other line there holds
+# its key.
+one_line() {
+  local line=$1 key=${${(s: :)1}[-2]} count
+  cybri_grep -qxF -- "$line" $cybri_authorized_keys || return 1
+  count=$(cybri_grep -cF -- "$key" $cybri_authorized_keys)
+  (( count == 1 ))
+}
+
+# True if the key line has a from option with one IPv4 address, an ed25519
+# key, and an identity's name, and if it is the line that layout.zsh makes
+# of them: restrict, from, and the forced command of the bridge for that
+# identity, by the bin dir's absolute path.
+right_form() {
+  local line=$1
+  [[ $line =~ '^restrict,from="([0-9]{1,3}(\.[0-9]{1,3}){3})",command="[^"]*" (ssh-ed25519) ([A-Za-z0-9+/]+={0,2}) cybri:([A-Za-z0-9][A-Za-z0-9._-]{0,63})$' ]] || return 1
+  [[ $line == "$(cybri_key_line $match[1] $match[5] $match[3] $match[4])" ]]
+}
+
+check "the record of the binaries is at $cybri_binaries_record" test -f $cybri_binaries_record
+if [[ -f $cybri_binaries_record ]]; then
+  say "the record's $(head -n 1 $cybri_binaries_record)"
+  for name in $cybri_binaries; do
+    check "$cybri_bin_dir/$name runs and is the record's binary" recorded $name
+  done
+fi
+
+check "the policy file is at $cybri_policy" test -f $cybri_policy
+check "the policy runs each job in a unit of the user's systemd" \
+  cybri_grep -qF -- '"jobs_run_in": "systemd_user"' $cybri_policy
+
+check "cybrid's unit file is at $cybri_unit_file" test -f $cybri_unit_file
+check "cybrid's unit runs cybrid serve with the policy file" \
+  cybri_grep -qxF -- "ExecStart=$cybri_bin_dir/cybrid serve $cybri_policy" $cybri_unit_file
+check "cybrid's unit file names no KillMode" default_kill_mode
+check "cybrid's unit runs with KillMode control-group, the default" kill_mode_in_force
+check "cybrid's unit is enabled" systemctl --user is-enabled --quiet $cybri_unit
+check "cybrid's unit is active" systemctl --user is-active --quiet $cybri_unit
+check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
+say "cybrid's unit is $(systemctl --user show --property=MainPID --property=ActiveEnterTimestamp --value $cybri_unit | tr '\n' ' ')"
+
+for project in $cybri_projects; do
+  check "the mirror of $project is a bare repository" bare $project
+done
+check "the mirror of devbin holds no ref" no_ref devbin
+say "the main of the mirror of proof is $(git -C $cybri_repos_dir/proof.git rev-parse --verify --quiet main || print -r -- none)"
+
+check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys_record
+if [[ -f $cybri_keys_record ]]; then
+  check "the record of the key lines holds a line, and no empty line" key_lines_recorded
+  for line in "${(@f)$(<$cybri_keys_record)}"; do
+    [[ -n $line ]] || continue
+    name=${line##*cybri:}
+    say "key line of $name: $(cybri_masked $line)"
+    check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
+    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line"
+    check "the policy names the identity $name" \
+      cybri_grep -qF -- "\"$name\": {\"projects\": [\"devbin\"]}" $cybri_policy
+  done
+fi
+
+units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1, $3, $4}')"})
+say "units of jobs: ${#units}${units:+: ${(j:; :)units}}"
+
+say "$(( checks - failed )) of $checks checks hold"
+(( failed == 0 ))
