@@ -1,0 +1,16 @@
+{
+  "id": "01M8H0A6ZG1NNYRRQHSH866YZH",
+  "ts": "2026-11-28T11:58:09.904Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is on branch cc/025d-p2, in worktree cc-025d-p2, at 03c7e70 on 2c0e8a8 on main's 068ff42. Window 2's one replay ran on 2026-11-28 from 11:31Z to 11:50Z, in the Desk's grant of 01M8GYK28DBJ93BVYVH1ADD2ZC, and passed 4 of 7 tests. Its kept answers, with 03c7e70's checks, pass tests 1 to 5, so AT-025d49b7.6, .4, .5, and .1 each pass on kovacs's real answers. Test 3 had read the bridge's refusal on stderr, and the bridge answers on stdout: 03c7e70 reads the error object there. Test 6 failed because the restart came before the job's unit existed: 03c7e70 waits up to UNIT_WAIT_S for the unit, and its request id takes a stamp. Test 7 failed on 1 not ok: devbin's test 944 ran brew style, which made bundler install gems from rubygems.org into Homebrew's vendor bundle on kovacs, and then failed style. cc's answer to kovacs-sysadm had said that no gate runs brew. cc put to vc the options for hv: keep the gems or put them back, and take brew out of the job's reach or record the list of counts again. 03c7e70's seven reds and proof passed on synthetic2. Held until hv decides on test 944 and on the gems through vc. Then: a driver at 03c7e70 with a new label, kovacs-sysadm's read of it and of step2.bats, hv's go, and the Desk's grant of window 3; one replay, the seven reds and the proof on its kept answers, and the END."
+  }
+}
