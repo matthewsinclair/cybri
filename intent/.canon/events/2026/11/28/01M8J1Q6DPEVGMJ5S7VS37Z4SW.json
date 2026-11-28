@@ -1,0 +1,16 @@
+{
+  "id": "01M8J1Q6DPEVGMJ5S7VS37Z4SW",
+  "ts": "2026-11-28T21:41:58.326Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: decisions 41, 44, 45, 47, 48, 49, 51, 53, and 55. Its three parts are in, and vc recorded AC-cc55ce53.1 satisfied (990b9d1). The 12 runs ended at 18:52:25Z (ic's scratch, cc55-end12): medians green, arm one 9 API calls and USD 0.129, arm two 17 and 0.301; red, arm one 8 and 0.143, arm two 19 and 0.367. After the changes of cceb, the second measure of arm two ended at 20:47:15Z (cc55/runs/fix-a2-*): green 5 and 0.081, red 6 and 0.096, which vc read as meeting hv's pass line. The live run ended at 21:34:30Z with no stop and passed its checks (cc55/runs/live-1, with A's and B's comlogs): 16 API calls and USD 0.286, A fail and B pass on rhadamanth, and C incomplete on kovacs (job 1795900569156-1), each as the hosts' results. Each state dir of the runs is removed. AC-cc55ce53.2 is vc's to record; go or stop on the spike waits for hv."
+  }
+}
