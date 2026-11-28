@@ -1,0 +1,15 @@
+{
+  "id": "01M8GBX92AEJZD9HNTMJF9M865",
+  "ts": "2026-11-28T06:01:34.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Unclaim push-scanned (ST1d6c2e2/6ffdb33d) when vc closes it. It is on main as 021ee61, AC-6ffdb33d.1 is satisfied, and dc's worktree dc-6ffd is removed. vc's first use of the command, beside its scan by hand, is AC-6ffdb33d.2 and the last step, and a finding there comes back to dc."
+  }
+}

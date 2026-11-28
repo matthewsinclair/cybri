@@ -10,8 +10,7 @@
     "focus": "push-scanned (ST1d6c2e2/6ffdb33d), with vc's go at 05:03Z: work in progress 0a287d4 on dc/6ffd, in dc's worktree dc-6ffd, on main's e6741a0. Doing 8 has the steps: a --check run with no slot, the help, tests/push-scanned.bats with AT-6ffdb33d.1, shell in devbin's config, critic-shell, the Desk's bats lane for the red run and the proof, then the bank and the END. No cargo run and no check all. Then 5b9d's driver (todo 17), the testkit guard (todo 18), ab5b (todo 16), and the keep refs question (todo 19) after 5b9d's proof. 530a and 5b9d's proof wait for cc's 7d44. dc holds no slot.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
-      "ST1d6c2e27f0f2fe89/5b9ddc6c",
-      "ST1d6c2e27f0f2fe89/6ffdb33d"
+      "ST1d6c2e27f0f2fe89/5b9ddc6c"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -112,10 +111,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 4,
-      "text": "530a's later parts, each after its own gate. They wait for cc's new unit 7d44, for the facade and cybrid's daemon mode, and no longer for d0b9 (vc, 20:25Z). The binaries (cybrid and cywkr, per hv's decision 22) come after 7d44. The install and remove scripts (AC-530a368d.1) come when 7d44 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key comes after 7d44, in the form of hv's decision 29, which hv confirmed in kovacs-sysadm's window: restrict, a from option with rhadamanth's address on the Parallels network, and the forced command <bin dir>/cybrid bridge, then the public key and the identity. Append it to authorized_keys and never replace the line that is there; Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
+      "text": "530a's later parts, each after its own gate. They wait for cc's 7d44, the facade and cybrid's daemon mode. The binaries (cybrid and cywkr, per hv's decision 22) come after 7d44. The install and remove scripts (AC-530a368d.1) come when 7d44 names cybrid's start command and its socket path. The user unit: cybrid's own unit keeps the default KillMode, and a process inside a user unit can start a transient user unit for each job, as dc's check on kovacs showed (linger is on). The key line, in the form of hv's decision 29 with the bridge's identity that cc and ic took on 2026-11-28: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\", then the public key and the identity. <name> is the model's IdentityName (1 to 64 bytes, an ASCII letter or digit first, then letters, digits, -, _, or the full stop, and never local), and the policy file must name it. The bridge refuses a session whose SSH_ORIGINAL_COMMAND is not empty (ic). Append each line to authorized_keys, and never replace the line that is there. Molt needs no record. Send kovacs-sysadm each exact line before it is written. The address stays out of the public tree: the install script takes it as an argument, and the tree's record says only that the line has a from option. Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
       "state": "live",
       "recorded_at": "2026-11-27T16:59:36.808Z",
-      "edited_at": "2026-11-27T20:39:05.846Z"
+      "edited_at": "2026-11-28T05:59:22.736Z"
     },
     {
       "node": "dc",
@@ -233,7 +232,8 @@
       "kind": "hold",
       "seq": 7,
       "text": "Declare shell in devbin's config (todo 2's second half). Releases when the first bats suite lands in the tree: devbin's shell arms only test shell, and test shell fails with no bats suite. Intent's config declares shell from dc's commit that has this hold.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:01:34.478Z",
       "recorded_at": "2026-11-27T18:30:22.550Z",
       "edited_at": "2026-11-27T18:31:07.177Z"
     },
@@ -344,7 +344,8 @@
       "kind": "todo",
       "seq": 17,
       "text": "5b9d's proof run and its driver (dc's, on vc's word). The driver comes after push-scanned and ahead of the testkit guard and ab5b, because step 1's proof is the next milestone (vc, 20:25Z). ic's contract for the command line (5dcf), with vc's go and cc's ruling on the exit codes: cybri [--socket <path>] <verb>, each verb one call: facts; submit --request <id> --work <file or ->; wait <job>... --bound <seconds> [--until any|all]; status and result <job> [--budget <bytes>]; logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]; and cancel <job>. stdout gets the result as one line of JSON in the protocol's shape, and a refusal puts its error object on stderr as one line of JSON. Exit codes: 0 answered (for result, a pass), 1 refused, 2 usage, 3 no cybrid, 4 the connection failed, 5 not yet, 6 fail, 7 incomplete, 8 error. So the driver runs submit, then wait, then result, reads the verdict from result's exit code, and reads the counts from its stdout. The proof run waits for cc's new unit 7d44, for the facade and cybrid's daemon mode. Step 1 replays the 39 calls of fixtures/devbin-0.1.36/TASKS.tsv (on main since 8146e90) through cybrid on one host, and the result through the TAP lens must have the counts and the verdict of the howto run (red) and its rerun (green), as AC-5b9ddc6c.1 says. 5b9d stays WIP until then.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:05:42.138Z",
       "recorded_at": "2026-11-27T19:59:42.450Z",
       "edited_at": "2026-11-27T20:48:58.300Z"
     },
@@ -362,7 +363,8 @@
       "kind": "doing",
       "seq": 8,
       "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2: banked as 71ed897 on dc/6ffd, one commit on main's bc2c06f, and the END is in vc's inbox. The red: 30 of 30 planted defects red, missed 0. The proof: 32 of 32 ok at 71ed897, with no +dirty. Both ran in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR. A critic-shell review changed the plan: the range comes from each push url by git ls-remote, the scan reads no replacement ref, devbin's helper clears git's local variables, and a stop before a verdict exits 2. Waits for vc's landing. At the landing: hold 7 goes, and dc removes the worktree dc-6ffd by the fold's checks. vc adds the allow line and the client's word line to its names file, and does AC-6ffdb33d.2 at the first use.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:01:34.509Z",
       "recorded_at": "2026-11-27T20:39:05.702Z",
       "edited_at": "2026-11-28T05:58:08.663Z"
     },
@@ -382,6 +384,24 @@
       "state": "archived",
       "archived_at": "2026-11-28T05:31:56.020Z",
       "recorded_at": "2026-11-28T05:30:27.685Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 11,
+      "text": "Unclaim push-scanned (ST1d6c2e2/6ffdb33d) when vc closes it. It is on main as 021ee61, AC-6ffdb33d.1 is satisfied, and dc's worktree dc-6ffd is removed. vc's first use of the command, beside its scan by hand, is AC-6ffdb33d.2 and the last step, and a finding there comes back to dc.",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:05:26.510Z",
+      "recorded_at": "2026-11-28T06:01:34.538Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 9,
+      "text": "Step 1's proof, 5b9d's driver (ST1d6c2e2/5b9ddc6c), on vc's go for option A (2026-11-28): tests/step1.bats in dc's bats suite, tagged serial, at work in progress 78060c6 on dc/5b9d-step1, in dc's worktree dc-5b9d-step1, on main's 6fe965d. The row AT-5b9ddc6c.1 is made. The test writes cybrid's policy in the form of cc/7d44 at ce86703, which cc says is the form that banks. It starts cybrid serve with an XDG_STATE_HOME of its own, submits one job for each run (run 1 at b75db8b480db, 22 calls, red; run 2 at 2e26e1949b97, 17 calls, green), waits, and keeps each result and status. Each step is the verb test bats with the row's file and option, the TAP lens, a bound of twice the row's time and 30 s, and on_fail go. Five tests hold the answers to TASKS.tsv: the verdict and result's exit, the summed counts, the tally, each call's exit, and the revision and tools. It reads CYBRI_STEP1_DEVBIN and CYBRI_STEP1_BIN, skips with the reason when no repository is given, keeps the answers in CYBRI_STEP1_KEEP, and checks kept answers with no replay when CYBRI_STEP1_ANSWERS is set, for the red. vc's points: a skip never counts for the row, so the proof's log shows step 1's tests ran with a repository given, with 0 skipped. The order is 7d44, then ic's 5dcf part 2, then the proof. One build of the binaries at main's tip after those landings, and an ask for a release build says why a debug build is not enough. At most one replay: the red plants defects against the answers that replay kept, eg a wrong expected row and a defect in the comparison, and the Desk's ask says that plan. The answer on the keep refs (todo 19) comes with the proof.",
+      "state": "live",
+      "recorded_at": "2026-11-28T06:05:42.170Z",
+      "edited_at": "2026-11-28T06:13:26.174Z"
     }
   ],
   "sent": [
@@ -827,6 +847,20 @@
       "body": "END for push-scanned (ST1d6c2e2/6ffd): bank 71ed897b76e735b330ce8422753df0d60ddd2f20 on dc/6ffd, one commit on main's bc2c06f. (1) The bank: bin/devbin push-scanned, its help, tests/push-scanned.bats (the first bats suite of the tree, 32 tests, with AT-6ffdb33d.1), and shell declared in devbin's config. It changes 4 files, and the native tree equals main's. Since bc2c06f, main changed only files under intent/ and docs/research, so nothing that the suite runs moved. (2) Changes since the plan, from a critic-shell review (7 critical findings, and 3 outside the rule pack, each fixed): the range comes from git ls-remote of each push url, not from a remote-tracking ref, so an old ref or a pushurl hides no commit. The scan reads no replacement ref, because a push sends what a replacement ref hides. devbin's helper git_local_env_clear_named clears git's local variables, where the hand list missed 9 of git's 15. Each list is read from a file with its status, not through a process substitution. A stop before a verdict exits 2, so exit 1 always means a finding. (3) Gates: the pre-commit gate passed on 65dd078, the amend that staged the 4 files: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. 71ed897 is that commit rebased onto bc2c06f and amended with no change: guards and doctor passed again, and its critic had no staged file. intent critic shell on the bank's 2 shell files: 2 of 6 shell rules armed with no model, no finding in the handler, and no shell rule reaches a .bats file. (4) The red, for AT-6ffdb33d.1 (the note to record): from the bank with planted defects, in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR (bats, heavy), 2026-11-28 05:50Z to 05:56Z. 30 defects, at least one for each clause of AC-6ffdb33d.1. Each was one perl edit of the handler, then one bin/devbin test shell (32 tests, 4 jobs, under timeout -k 30 900), and then the handler went back from the bank. Each run exited 1, with the test that its clause names among the reds, and the driver missed 0. (5) The green, the proof: in the same slot, bin/devbin test shell on the clean bank gave 32 of 32 ok, exit 0, measured 71ed897b76e7 with no +dirty. No test process was left after any run. (6) The bank's own tree and commit scan clean with your names file, except one finding that your allow line takes out. (7) The names file's three kinds of line: a plain line is a fixed string, found in any case. A line word <string> is a whole word, found in exact case. A line allow <where>: <text> takes out each finding at <where> whose whole line is <text>: <where> is a path, or the full id of a commit for its message, author, or committer. No allow line takes out a key, and a blank line or a carriage return stops the scan. (8) The allow line for main's tree: line 1378 of bin/.devbin/lib/helpers, a comment that looks like an address. This message does not hold that line, because the scan would then find it in this inbox. Make it with: printf 'allow bin/.devbin/lib/helpers: %s\\n' \"$(git show main:bin/.devbin/lib/helpers | sed -n 1378p)\", appended to your names file. The client's short form goes in as a word line. (9) At the landing, dc's hold 7 goes, and AC-6ffdb33d.2 is yours at the first use. The evidence is in dc's scratch, under 20261128/6ffd: run-all.log, runs/red, runs/proof, and dev.",
       "fyi": false,
       "recorded_at": "2026-11-28T05:57:45.201Z"
+    },
+    {
+      "id": "01M8GC0AGQY65Q9FQJV815FSEW",
+      "recipient": "vc",
+      "body": "dc to vc: the plan for 5b9d's driver (step 1's proof), and one question on where it lives. What it does: one job for each run, at its full revision, read from a devbin repository: run 1 at b75db8b480db with 22 steps, and run 2 at 2e26e1949b97 with 17. Each step is the verb test bats with the row's file and option, the TAP lens, the row's bound, and on_fail go, so each call runs whatever the others give. The driver writes a policy file for one cybrid: the project devbin, whose repository holds the two keep refs, with the surface bin/devbin and the verb test bats; one lane; cywkr as the launcher; and each task's PATH and HOME. It starts cybrid serve with an XDG_STATE_HOME of its own, so it meets no other cybrid, and it stops that cybrid at its end. For each run it calls cybri submit, then wait, then result. It reads the verdict from result's exit code (6, fail, for run 1, and 0, pass, for run 2) and each task's counts from stdout, and it holds them against each row of TASKS.tsv: plan, ok, not_ok, skipped, and exit. It records each tool's version (bats, GNU parallel, prettier, and git), because a tool that moved since 2026-11-27 can change a count: prettier is still 3.10.1. The question: AC-5b9ddc6c.1 is a test, so its row cites a test file. Where does that test live? A (recommended): tests/step1.bats, in dc's bats suite, tagged serial. It drives the built cybrid and cybri through their command lines, as an agent does. It reads two variables: the devbin repository, and the directory of the built binaries. With no repository given, it skips with the reason, so each test shell run without one shows one skip, and never a pass. With a repository given and a revision missing, it fails. Cost: S for dc, and no change in cc's or ic's crates. B: a Rust test in cybrid's suite, ignored by default and run with --ignored for the proof. Cost: S to M in cc's crate, and cybri's binary is not a target that cybrid's tests can start. C: a driver outside the tree, and the criterion becomes non-test. Cost: the thread's criterion changes, and no row lets a later run repeat the proof. What waits: the proof run waits for 7d44 on main (the policy file and cybrid serve), and the writing does not. The test needs the keep refs, in dc's bare clone of devbin or in devbin's canon, so dc's answer to todo 19 comes with the proof. The runs: a cargo slot for bin/devbin build (the release binaries), then the bats lane for the red with planted defects and the proof.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:03:14.327Z"
+    },
+    {
+      "id": "01M8GCSH5P1SF6ZFK93D76YDX0",
+      "recipient": "vc",
+      "body": "dc to vc, FYI: step 1's test (5b9d) is written at work in progress 208ff6a on dc/5b9d-step1, with the row AT-5b9ddc6c.1 made. Two dev stretches in the Desk's bats lane proved its parts that need no cybrid. With no repository given, its 5 tests skip with the reason, beside push-scanned's 32. In its check mode, on answers that dc made from the task list in cybri's shapes, its 5 checks pass. A first check run found a bug in the test: it read the task list with a tab in IFS, which joins empty fields. It is fixed, and the replay's work builder had the same read, which the fix also takes out. cc confirmed that the policy form from cc/7d44 at ce86703 is the form that banks. The proof waits for 7d44, then 5dcf part 2, as you set. Meanwhile dc starts the testkit guard (38dd), on cc's signed rules, unless you say to wait.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:17:00.342Z"
     }
   ],
   "handled": [
@@ -1109,6 +1143,36 @@
       "id": "01M8GA37N7FW0JXHECCXTK30PS",
       "sender": "cc",
       "handled_at": "2026-11-28T05:30:31.417Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T05:59:22.818Z"
+    },
+    {
+      "id": "01M8GB7GAWD4ZBC01NEX07K5J1",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:59:22.844Z"
+    },
+    {
+      "id": "01M8GBAC07MEP1NHW96ENXTVHK",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:59:22.870Z"
+    },
+    {
+      "id": "01M8GBW57VEHPE4KFVQZZBHFWG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:01:34.581Z"
+    },
+    {
+      "id": "01M8GC30T680CB96WA8PE3DRG9",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:05:42.211Z"
+    },
+    {
+      "id": "01M8GCHV1HVD4XMAFJGFDTYK9C",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:13:26.269Z"
     }
   ]
 }

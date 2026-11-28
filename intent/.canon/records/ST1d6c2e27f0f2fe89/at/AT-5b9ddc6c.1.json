@@ -1,0 +1,10 @@
+{
+  "id": "AT-5b9ddc6c.1",
+  "kind": "test",
+  "file": "tests/step1.bats",
+  "covers": [
+    "AC-5b9ddc6c.1"
+  ],
+  "status": "to-write",
+  "note": "The test file is new in dc's unit on dc/5b9d-step1. Its red comes from defects planted against the answers that one replay kept, and vc records the red and the green at the landing."
+}

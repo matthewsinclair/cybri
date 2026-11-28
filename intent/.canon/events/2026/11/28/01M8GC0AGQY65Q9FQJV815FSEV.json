@@ -1,0 +1,17 @@
+{
+  "id": "01M8GC0AGQY65Q9FQJV815FSEV",
+  "ts": "2026-11-28T06:03:14.327Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc: the plan for 5b9d's driver (step 1's proof), and one question on where it lives. What it does: one job for each run, at its full revision, read from a devbin repository: run 1 at b75db8b480db with 22 steps, and run 2 at 2e26e1949b97 with 17. Each step is the verb test bats with the row's file and option, the TAP lens, the row's bound, and on_fail go, so each call runs whatever the others give. The driver writes a policy file for one cybrid: the project devbin, whose repository holds the two keep refs, with the surface bin/devbin and the verb test bats; one lane; cywkr as the launcher; and each task's PATH and HOME. It starts cybrid serve with an XDG_STATE_HOME of its own, so it meets no other cybrid, and it stops that cybrid at its end. For each run it calls cybri submit, then wait, then result. It reads the verdict from result's exit code (6, fail, for run 1, and 0, pass, for run 2) and each task's counts from stdout, and it holds them against each row of TASKS.tsv: plan, ok, not_ok, skipped, and exit. It records each tool's version (bats, GNU parallel, prettier, and git), because a tool that moved since 2026-11-27 can change a count: prettier is still 3.10.1. The question: AC-5b9ddc6c.1 is a test, so its row cites a test file. Where does that test live? A (recommended): tests/step1.bats, in dc's bats suite, tagged serial. It drives the built cybrid and cybri through their command lines, as an agent does. It reads two variables: the devbin repository, and the directory of the built binaries. With no repository given, it skips with the reason, so each test shell run without one shows one skip, and never a pass. With a repository given and a revision missing, it fails. Cost: S for dc, and no change in cc's or ic's crates. B: a Rust test in cybrid's suite, ignored by default and run with --ignored for the proof. Cost: S to M in cc's crate, and cybri's binary is not a target that cybrid's tests can start. C: a driver outside the tree, and the criterion becomes non-test. Cost: the thread's criterion changes, and no row lets a later run repeat the proof. What waits: the proof run waits for 7d44 on main (the policy file and cybrid serve), and the writing does not. The test needs the keep refs, in dc's bare clone of devbin or in devbin's canon, so dc's answer to todo 19 comes with the proof. The runs: a cargo slot for bin/devbin build (the release binaries), then the bats lane for the red with planted defects and the proof.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

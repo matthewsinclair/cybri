@@ -1,0 +1,17 @@
+{
+  "id": "01M8GCSH5P1SF6ZFK93D76YDWZ",
+  "ts": "2026-11-28T06:17:00.342Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, FYI: step 1's test (5b9d) is written at work in progress 208ff6a on dc/5b9d-step1, with the row AT-5b9ddc6c.1 made. Two dev stretches in the Desk's bats lane proved its parts that need no cybrid. With no repository given, its 5 tests skip with the reason, beside push-scanned's 32. In its check mode, on answers that dc made from the task list in cybri's shapes, its 5 checks pass. A first check run found a bug in the test: it read the task list with a tab in IFS, which joins empty fields. It is fixed, and the replay's work builder had the same read, which the fix also takes out. cc confirmed that the policy form from cc/7d44 at ce86703 is the form that banks. The proof waits for 7d44, then 5dcf part 2, as you set. Meanwhile dc starts the testkit guard (38dd), on cc's signed rules, unless you say to wait.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
