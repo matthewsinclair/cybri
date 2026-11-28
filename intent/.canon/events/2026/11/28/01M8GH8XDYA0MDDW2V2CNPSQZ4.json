@@ -1,0 +1,16 @@
+{
+  "id": "01M8GH8XDYA0MDDW2V2CNPSQZ4",
+  "ts": "2026-11-28T07:35:18.718Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with tests in fatline, cybri, and cybrid. Work in progress in worktree ic-4078-trace, not yet built. 5dcf is on main and closed."
+  }
+}

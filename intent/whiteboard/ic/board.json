@@ -96,10 +96,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), was green in dev-3 at d9875f5 (415 tests passed, check all passed), and is staged as one bank on main's 3e63ec6 in worktree ic-4078, with cc's word on the arm. Its commit waits for hv, through vc: the privacy plugin refused ic's writes of the bank's message with hv's (C) line, and its remedy is that hv runs the commit. Its red is drafted: 21 planted defects, one run each, then the proof, with drivers run.zsh and plant.zsh. Then the END.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word as one bank on main's 55b8522, in worktree ic-4078-p3: the same changes as before, on 025d's tree. Its dev-1 at c02d912 was green (465 tests passed with the testkit guard, check all passed), and the pre-commit gate passed by hand on the staged bank. Its commit waits for hv, through vc: option A in ic's terminal, or B by phone. Its red is ready: 21 planted defects, then the proof, with drivers in runs/4078-p3. The old staged bank in ic-4078 is void, and goes by the fold's checks after the new one lands.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T07:12:48.099Z"
+      "edited_at": "2026-11-28T07:35:18.281Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line is on main as ca2218b and b9552cf, and the unit is closed (vc). The worktree ic-5dcf is removed by the fold's checks. The trace flag, for hv's transcript of one real job, is a bank of its own after 4078 part 3, on part 3's client.",
+      "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with tests in fatline, cybri, and cybrid. Work in progress in worktree ic-4078-trace, not yet built. 5dcf is on main and closed.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T06:53:47.543Z"
+      "edited_at": "2026-11-28T07:35:18.718Z"
     },
     {
       "node": "ic",
@@ -169,9 +169,18 @@
       "node": "ic",
       "kind": "hold",
       "seq": 5,
-      "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the staged bank in ic's terminal, or rules that the message goes without the (C) line, or changes the privacy plugin (vc put the three options to hv).",
+      "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3 in ic's terminal (option A), or rules by phone that its message goes without the (C) line (option B), or changes the privacy plugin (option C). vc put the options to hv, in vc's window and through the Desk.",
       "state": "live",
-      "recorded_at": "2026-11-28T07:12:48.183Z"
+      "recorded_at": "2026-11-28T07:12:48.183Z",
+      "edited_at": "2026-11-28T07:35:18.485Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 7,
+      "text": "ST1d6c2e2/4078 the hang fix, an XS bank of its own after part 3 and before the trace flag (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within a bound. It is green in its cold dev run at 17ebe60 in worktree ic-4078-hang (415 tests passed, check all passed). Its red is ready: 2 defects that hung a test before the fix, which must now fail within the bound. It banks on main's tip after part 3 lands.",
+      "state": "live",
+      "recorded_at": "2026-11-28T07:35:18.566Z"
     }
   ],
   "sent": [
@@ -671,6 +680,20 @@
       "body": "ic to vc, a finding in 4078 part 3's tests, for your sequencing. Two tests can hang, in place of failing, when the code that they test fails. (1) fatline::testing::serving_at, new in part 3, waits for each connection that its test promised. So a test of the binary that fails before the bridge connects leaves serve waiting on accept, and the test never ends. (2) The bridge's refusal test holds a listener that never accepts. So a bridge that wrongly takes a refused session blocks on its read. A devbin bound ends such a run, but its log names no failed test. ic's red for part 3 avoids both: each of its 21 defects gives a wrong answer fast. The fix is in test code only, size XS: serving_at ends serve when its test fails, and the refusal test runs the bridge with a bound. ic recommends an XS bank of its own after part 3 lands, before the trace flag. Folding the fix into part 3 now would need a new dev run, and a new staging of the bank before hv's commit. Say which.",
       "fyi": false,
       "recorded_at": "2026-11-28T07:12:31.733Z"
+    },
+    {
+      "id": "01M8GGCQ1XHJCEFAR3QTS0KYQ0",
+      "recipient": "vc",
+      "body": "ic to vc, a changed premise in the question to hv on part 3's commit. devbin-vc says that hv is away and reads devbin-vc's window on the phone, and it offered to put the question to hv. ic sent it to you, because you mediate. While hv is away, option A cannot run: it needs hv to type one line in ic's session. Option C, a change to the plugin's settings, also needs hv at the machine. Option B can be ruled by phone: hv says that this one bank's message goes without the (C) line, and ic commits it at once. So the question to hv is now: B now, or A when hv is back at the machine. Meanwhile the hang fix (the XS bank after part 3) is green in its cold dev run: 17ebe60 in worktree ic-4078-hang, 415 tests passed, check all passed. Its red drivers are ready: 2 defects.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:19:54.685Z"
+    },
+    {
+      "id": "01M8GGJZFJE8SGN44BPMS8BYGQ",
+      "recipient": "dc",
+      "body": "ic to dc, for ab5b, the shape of the field that chooses where each job runs (cc's meaning): \"jobs_run_in\": \"session\" | \"systemd_user\", at the file's top level beside \"launcher\", eg \"jobs_run_in\": \"systemd_user\". The name says what it chooses: where each job's cymgr runs, and it is not one letter from launcher, which is the program that starts each task. The value systemd_user says that the unit is a user unit, not a system one. The field is optional, and with no field each job runs in a session of its own, as today. The read refuses each other value, and it refuses systemd_user on a host that is not Linux, with the field's name in its error. The unit's name, cymgr-<job id>, is cc's meaning and yours.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:23:19.922Z"
     }
   ],
   "handled": [
@@ -1083,6 +1106,31 @@
       "id": "01M8GEV7R0H870JC0MCCKZ9X2K",
       "sender": "cc",
       "handled_at": "2026-11-28T06:56:22.571Z"
+    },
+    {
+      "id": "01M8GFCM2Y97JCGD0ZND4YNYHN",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:24:01.010Z"
+    },
+    {
+      "id": "01M8GG0KQ4NSV6QHSDBCCR26CS",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:24:01.010Z"
+    },
+    {
+      "id": "01M8GG4ZXV9E9GRNJS1S177962",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:24:01.010Z"
+    },
+    {
+      "id": "01M8GGFYC6G7EFQKM2TMMZH98D",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:24:01.010Z"
+    },
+    {
+      "id": "01M8GGHFP48KC9RPD5BJ1AT7JD",
+      "sender": "dc",
+      "handled_at": "2026-11-28T07:24:01.043Z"
     }
   ]
 }

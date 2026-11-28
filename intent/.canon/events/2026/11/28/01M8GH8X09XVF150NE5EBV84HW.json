@@ -1,0 +1,16 @@
+{
+  "id": "01M8GH8X09XVF150NE5EBV84HW",
+  "ts": "2026-11-28T07:35:18.281Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word as one bank on main's 55b8522, in worktree ic-4078-p3: the same changes as before, on 025d's tree. Its dev-1 at c02d912 was green (465 tests passed with the testkit guard, check all passed), and the pre-commit gate passed by hand on the staged bank. Its commit waits for hv, through vc: option A in ic's terminal, or B by phone. Its red is ready: 21 planted defects, then the proof, with drivers in runs/4078-p3. The old staged bank in ic-4078 is void, and goes by the fold's checks after the new one lands."
+  }
+}

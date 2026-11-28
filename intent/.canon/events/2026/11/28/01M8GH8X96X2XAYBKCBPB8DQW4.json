@@ -1,0 +1,15 @@
+{
+  "id": "01M8GH8X96X2XAYBKCBPB8DQW4",
+  "ts": "2026-11-28T07:35:18.566Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/4078 the hang fix, an XS bank of its own after part 3 and before the trace flag (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within a bound. It is green in its cold dev run at 17ebe60 in worktree ic-4078-hang (415 tests passed, check all passed). Its red is ready: 2 defects that hung a test before the fix, which must now fail within the bound. It banks on main's tip after part 3 lands."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGCQ1XHJCEFAR3QTS0KYPZ",
+  "ts": "2026-11-28T07:19:54.685Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, a changed premise in the question to hv on part 3's commit. devbin-vc says that hv is away and reads devbin-vc's window on the phone, and it offered to put the question to hv. ic sent it to you, because you mediate. While hv is away, option A cannot run: it needs hv to type one line in ic's session. Option C, a change to the plugin's settings, also needs hv at the machine. Option B can be ruled by phone: hv says that this one bank's message goes without the (C) line, and ic commits it at once. So the question to hv is now: B now, or A when hv is back at the machine. Meanwhile the hang fix (the XS bank after part 3) is green in its cold dev run: 17ebe60 in worktree ic-4078-hang, 415 tests passed, check all passed. Its red drivers are ready: 2 defects.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

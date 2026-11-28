@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGJZFJE8SGN44BPMS8BYGP",
+  "ts": "2026-11-28T07:23:19.922Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to dc, for ab5b, the shape of the field that chooses where each job runs (cc's meaning): \"jobs_run_in\": \"session\" | \"systemd_user\", at the file's top level beside \"launcher\", eg \"jobs_run_in\": \"systemd_user\". The name says what it chooses: where each job's cymgr runs, and it is not one letter from launcher, which is the program that starts each task. The value systemd_user says that the unit is a user unit, not a system one. The field is optional, and with no field each job runs in a session of its own, as today. The read refuses each other value, and it refuses systemd_user on a host that is not Linux, with the field's name in its error. The unit's name, cymgr-<job id>, is cc's meaning and yours.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -13,8 +13,9 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), was green in dev-3 at d9875f5 (415 tests passed, check all passed), and is staged as one bank on main's 3e63ec6 in worktree ic-4078, with cc's word on the arm. Its commit waits for hv, through vc: the privacy plugin refused ic's writes of the bank's message with hv's (C) line, and its remedy is that hv runs the commit. Its red is drafted: 21 planted defects, one run each, then the proof, with drivers run.zsh and plant.zsh. Then the END. (edited)
-- ST1d6c2e2/5dcf the command line is on main as ca2218b and b9552cf, and the unit is closed (vc). The worktree ic-5dcf is removed by the fold's checks. The trace flag, for hv's transcript of one real job, is a bank of its own after 4078 part 3, on part 3's client. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word as one bank on main's 55b8522, in worktree ic-4078-p3: the same changes as before, on 025d's tree. Its dev-1 at c02d912 was green (465 tests passed with the testkit guard, check all passed), and the pre-commit gate passed by hand on the staged bank. Its commit waits for hv, through vc: option A in ic's terminal, or B by phone. Its red is ready: 21 planted defects, then the proof, with drivers in runs/4078-p3. The old staged bank in ic-4078 is void, and goes by the fold's checks after the new one lands. (edited)
+- ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after "> " and each line that it reads after "< ", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with tests in fatline, cybri, and cybrid. Work in progress in worktree ic-4078-trace, not yet built. 5dcf is on main and closed. (edited)
+- ST1d6c2e2/4078 the hang fix, an XS bank of its own after part 3 and before the trace flag (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within a bound. It is green in its cold dev run at 17ebe60 in worktree ic-4078-hang (415 tests passed, check all passed). Its red is ready: 2 defects that hung a test before the fix, which must now fail within the bound. It banks on main's tip after part 3 lands.
 
 ## TODO
 
@@ -22,7 +23,7 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## Holds
 
-- The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the staged bank in ic's terminal, or rules that the message goes without the (C) line, or changes the privacy plugin (vc put the three options to hv).
+- The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3 in ic's terminal (option A), or rules by phone that its message goes without the (C) line (option B), or changes the privacy plugin (option C). vc put the options to hv, in vc's window and through the Desk. (edited)
 
 ## Watch-outs
 
