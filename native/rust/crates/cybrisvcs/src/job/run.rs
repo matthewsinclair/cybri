@@ -37,7 +37,7 @@ use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 
 use crate::job::comlog::{self, Comlog, ComlogError};
-use crate::job::files::{CancelAsk, HostLenses, JobDir, JobSpec, Lens, SpecError, TaskDir};
+use crate::job::files::{CancelError, HostLenses, JobDir, JobSpec, Lens, SpecError, TaskDir};
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
 use crate::job::seal::seal_file;
 
@@ -115,24 +115,9 @@ pub enum RunError {
     /// The task.
     task: TaskPath,
   },
-  /// The cancel file cannot be read.
-  #[error("cannot read the cancel file {path}: {source}")]
-  ReadCancel {
-    /// The cancel file.
-    path: PathBuf,
-    /// The error of the read.
-    #[source]
-    source: io::Error,
-  },
-  /// The cancel file is not a cancel.
-  #[error("the cancel file {path} is not a cancel: {source}")]
-  ParseCancel {
-    /// The cancel file.
-    path: PathBuf,
-    /// Why it is not a cancel.
-    #[source]
-    source: serde_json::Error,
-  },
+  /// The cancel file cannot be read, or is not a cancel.
+  #[error(transparent)]
+  Cancel(#[from] CancelError),
   /// Another cymgr holds the job's lock, so it runs the job.
   #[error("another cymgr holds the job's lock {path}")]
   Locked {
@@ -234,8 +219,15 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
   }
   let clock = Clock(Instant::now());
   let mut tasks = Tasks::default();
+  // A cancel that the host wrote before this cymgr began goes in first, so
+  // the job starts no task: the machine ends each one as not run.
+  let mut inbox = VecDeque::new();
   let mut cancel_seen = false;
-  let mut inbox = VecDeque::from([(first_input(spec), clock.now())]);
+  if let Some(ask) = dir.read_cancel()? {
+    cancel_seen = true;
+    inbox.push_back((Input::Cancel { by: ask.by }, clock.now()));
+  }
+  inbox.push_back((first_input(spec), clock.now()));
   loop {
     while let Some((input, at)) = inbox.pop_front() {
       for action in machine.on(input, at)? {
@@ -259,7 +251,7 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
       let input = tasks.reap(dir, planned, status, lens)?;
       inbox.push_back((input, now));
     }
-    if !cancel_seen && let Some(ask) = read_cancel(dir)? {
+    if !cancel_seen && let Some(ask) = dir.read_cancel()? {
       cancel_seen = true;
       inbox.push_back((Input::Cancel { by: ask.by }, now));
     }
@@ -312,18 +304,6 @@ pub(crate) fn wall_clock() -> Timestamp {
     Err(before) => i64::try_from(before.duration().as_millis()).map_or(i64::MIN, |ms| -ms),
   };
   Timestamp { unix_ms }
-}
-
-/// The cancel that cybrid asked for, if its file is there.
-fn read_cancel(dir: &JobDir) -> Result<Option<CancelAsk>, RunError> {
-  let path = dir.cancel();
-  match fs::read(&path) {
-    Ok(bytes) => serde_json::from_slice(&bytes)
-      .map(Some)
-      .map_err(|source| RunError::ParseCancel { path, source }),
-    Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
-    Err(source) => Err(RunError::ReadCancel { path, source }),
-  }
 }
 
 /// The processes of the tasks that run now, by task.
@@ -602,13 +582,13 @@ fn fault(kind: HostFault, what: &str, path: &Path, error: &io::Error) -> Kept {
 mod tests {
   use crate::model::event::EventKind;
   use crate::model::ids::{IdentityName, VerbName};
-  use crate::model::state::TaskEnd;
+  use crate::model::state::{NotRun, TaskEnd};
   use crate::model::verdict::{Outcome, Verdict, fold};
   use crate::model::work::{Does, OnFail, Run, Step};
 
   use super::*;
   use crate::job::comlog;
-  use crate::job::files::{Program, TMPDIR};
+  use crate::job::files::{CancelAsk, Program, TMPDIR};
   use crate::job::testdir::{TestDir, spec, step};
   use crate::model::LensName;
 
@@ -783,9 +763,7 @@ mod tests {
         while !job.task(FIRST).pid().exists() && Instant::now() < deadline {
           thread::sleep(POLL);
         }
-        let part = job.root().join("cancel.part");
-        fs::write(&part, serde_json::to_vec(&CancelAsk { by }).unwrap()).unwrap();
-        fs::rename(&part, job.cancel()).unwrap();
+        job.write_cancel(&CancelAsk { by }).unwrap();
       })
     };
 
@@ -799,6 +777,37 @@ mod tests {
     assert_eq!(task_ends(&job), [(FIRST, TaskEnd::Cancelled)]);
     assert_eq!(status(&job), ExitStatus::Signal(Signal::TERM.as_raw()));
     assert!(kinds(&job).contains(&EventKind::CancelAsked { by }));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+  }
+
+  #[test]
+  fn a_cancel_on_disk_before_cymgr_begins_ends_each_task_as_not_run() {
+    let dir = TestDir::new("run-cancel-first");
+    let steps = vec![step("true", &[], None), step("true", &[], None)];
+    let spec = spec(&dir, steps);
+    let job = job_dir(&dir);
+    let by = IdentityName::parse("core").unwrap();
+    job.write_cancel(&CancelAsk { by: by.clone() }).unwrap();
+
+    let folded = run(&job, &spec, &HostLenses).unwrap();
+
+    let not_run = TaskEnd::NotRun {
+      why: NotRun::JobCancelled,
+    };
+    let second = TaskPath::Step { step: 1 };
+    assert_eq!(
+      task_ends(&job),
+      [(FIRST, not_run.clone()), (second, not_run)]
+    );
+    assert!(!job.task(FIRST).pid().exists(), "a task started");
+    let kinds = kinds(&job);
+    assert!(
+      !kinds
+        .iter()
+        .any(|kind| matches!(kind, EventKind::TaskStarted { .. })),
+      "{kinds:?}"
+    );
+    assert!(kinds.contains(&EventKind::CancelAsked { by }));
     assert_eq!(folded.verdict, Verdict::Incomplete);
   }
 
@@ -1019,15 +1028,41 @@ mod tests {
     let dir = TestDir::new("run-bad-cancel");
     let spec = spec(&dir, vec![step("sleep", &["30"], None)]);
     let job = job_dir(&dir);
+    let writer = {
+      let job = job.clone();
+      thread::spawn(move || {
+        let deadline = Instant::now() + PATIENCE;
+        while !job.task(FIRST).pid().exists() && Instant::now() < deadline {
+          thread::sleep(POLL);
+        }
+        fs::write(job.cancel(), "not a cancel").unwrap();
+      })
+    };
+
+    let result = run(&job, &spec, &HostLenses);
+    writer.join().unwrap();
+
+    assert!(
+      matches!(result, Err(RunError::Cancel(CancelError::Parse { .. }))),
+      "{result:?}"
+    );
+    assert!(gone(pid_in(&job.task(FIRST).pid())));
+  }
+
+  #[test]
+  fn a_cancel_file_that_is_not_a_cancel_before_cymgr_begins_stops_the_job_with_no_task() {
+    let dir = TestDir::new("run-bad-cancel-first");
+    let spec = spec(&dir, vec![step("true", &[], None)]);
+    let job = job_dir(&dir);
     fs::write(job.cancel(), "not a cancel").unwrap();
 
     let result = run(&job, &spec, &HostLenses);
 
     assert!(
-      matches!(result, Err(RunError::ParseCancel { .. })),
+      matches!(result, Err(RunError::Cancel(CancelError::Parse { .. }))),
       "{result:?}"
     );
-    assert!(gone(pid_in(&job.task(FIRST).pid())));
+    assert!(!job.task(FIRST).pid().exists(), "a task started");
   }
 
   #[test]

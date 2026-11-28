@@ -1,6 +1,6 @@
 [package]
 name = "cybrisvcs"
-description = "The services that Cybri's binaries share: the protocol's types, the log filters, and cymgr's code for each job."
+description = "The services that Cybri's binaries share: the protocol's types, the log filters, cymgr's code for each job, the host, and the facade."
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
@@ -11,7 +11,7 @@ autotests = false
 
 [dependencies]
 base64 = { version = "0.22", default-features = false, features = ["alloc"] }
-rustix = { version = "1.1.6", features = ["process"] }
+rustix = { version = "1.1.6", features = ["fs", "process"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = { version = "0.11", default-features = false }

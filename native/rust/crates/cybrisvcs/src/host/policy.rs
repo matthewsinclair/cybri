@@ -1,0 +1,407 @@
+//! The host's policy, and the file that cybrid reads it from.
+//!
+//! [`Policy`] is what the host takes from its owner: the identities that it
+//! takes, each project and its verbs, each lane, the launcher, and the rules
+//! of each job. It gives no right to run a command of the agent's own (hv's
+//! decision 4): a task runs only its project's surface with one of the
+//! project's verbs.
+//!
+//! cybrid's daemon mode reads the policy from a file of JSON: see
+//! [`parse`] for its fields. The meaning of each field is cc's, and the
+//! shape is ic's. The read refuses a field that it does not know, a key that
+//! comes twice in a map, and an item that comes twice in a list, so a value
+//! that a person wrote is never dropped. The rules of the read are the
+//! file's: a policy that a test builds in code, eg with `/usr/bin/env` as
+//! its surface, does not pass through them.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io;
+use std::path::{Component, Path, PathBuf};
+
+use serde::Deserialize;
+
+use crate::host::admission::LOCAL;
+use crate::host::view::{About, ToolsError};
+use crate::host::workspace::Repos;
+use crate::job::files::{Program, SpecError, check_programs};
+use crate::job::machine::Rules;
+use crate::model::event::Millis;
+use crate::model::grant::{Widening, Widenings};
+use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, VerbName};
+use crate::model::refusal::Refusal;
+use crate::model::work::Work;
+use crate::wire::unique;
+
+/// What the host's policy says.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Policy {
+  /// The agents' identities that the host takes. The host's own user is not
+  /// one of them: it needs no entry.
+  pub identities: BTreeSet<IdentityName>,
+  /// Each project that the host serves.
+  pub projects: BTreeMap<RepoName, Project>,
+  /// Each lane, and how many jobs it runs at one time.
+  pub lanes: BTreeMap<LaneName, u32>,
+  /// The program that starts each task: cywkr.
+  pub launcher: Program,
+  /// What the host gives each job.
+  pub rules: Rules,
+}
+
+/// What the host's policy says of one project.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Project {
+  /// The lane of a job that names none.
+  pub lane: LaneName,
+  /// The program that runs a verb in the project's workspace, eg
+  /// `bin/devbin`. The policy file's read takes only a path in the
+  /// workspace, so cybrid serve runs only the project's own program at the
+  /// job's revision. That rule is the read's alone: a policy that code
+  /// builds, eg a test's with `/usr/bin/env`, can name any program.
+  pub surface: Program,
+  /// The verbs that a job of the project can run. A task runs only the
+  /// surface with one of them, so the host gives no right to run a command
+  /// of the agent's own (hv's decision 4).
+  pub verbs: BTreeSet<VerbName>,
+  /// The whole environment of each task, with nothing from cybrid's own:
+  /// cymgr starts the launcher with no environment, and cywkr gives the
+  /// task only these variables and `TMPDIR`, which the host sets to the
+  /// task's own directory.
+  pub env: BTreeMap<String, String>,
+}
+
+/// A policy that the host cannot use.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum PolicyError {
+  /// An identity has the name that stands for the host's own user.
+  #[error("the policy has an identity named {LOCAL}, which stands for the host's own user")]
+  LocalIdentity,
+  /// A project's lane is not a lane of the policy.
+  #[error("project {repo}'s lane {lane} is not a lane of the policy")]
+  NoLane {
+    /// The project.
+    repo: RepoName,
+    /// The lane.
+    lane: LaneName,
+  },
+}
+
+impl Policy {
+  /// Checks the rules that the host needs of its policy.
+  pub fn check(&self) -> Result<(), PolicyError> {
+    if self
+      .identities
+      .iter()
+      .any(|identity| identity.as_str() == LOCAL)
+    {
+      return Err(PolicyError::LocalIdentity);
+    }
+    for (repo, project) in &self.projects {
+      if !self.lanes.contains_key(&project.lane) {
+        return Err(PolicyError::NoLane {
+          repo: repo.clone(),
+          lane: project.lane.clone(),
+        });
+      }
+    }
+    Ok(())
+  }
+
+  /// The lane of a job: the one that its work names, or its project's.
+  /// `None` if the work names none and the policy has no such project.
+  pub fn lane_of(&self, work: &Work) -> Option<LaneName> {
+    match self.projects.get(&work.workspace.repo) {
+      Some(project) => Some(lane_in(work, project)),
+      None => work.lane.clone(),
+    }
+  }
+
+  /// Where the policy puts a work: its project and its lane. In this order,
+  /// a work whose plan breaks a rule of its form gets `work_refused`, a
+  /// project that the policy does not name gets `repo_unknown`, a task whose
+  /// verb its project does not list gets `verb_unknown`, and a lane that the
+  /// policy does not have gets `not_allowed`.
+  pub fn place(&self, work: &Work) -> Result<(&Project, LaneName), Refusal> {
+    let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
+    let repo = &work.workspace.repo;
+    let project = self
+      .projects
+      .get(repo)
+      .ok_or_else(|| Refusal::RepoUnknown { repo: repo.clone() })?;
+    if let Some(task) = plan.iter().find(|task| !project.verbs.contains(task.verb)) {
+      return Err(Refusal::VerbUnknown {
+        repo: repo.clone(),
+        verb: task.verb.clone(),
+      });
+    }
+    let lane = lane_in(work, project);
+    if !self.lanes.contains_key(&lane) {
+      return Err(Refusal::NotAllowed {
+        widenings: Widenings(vec![Widening::Lane(lane)]),
+      });
+    }
+    Ok((project, lane))
+  }
+}
+
+/// The lane of a work of the project: the one that the work names, or the
+/// project's.
+fn lane_in(work: &Work, project: &Project) -> LaneName {
+  work.lane.clone().unwrap_or_else(|| project.lane.clone())
+}
+
+/// What the policy file gives cybrid.
+#[derive(Debug, Clone)]
+pub struct PolicyFile {
+  /// cybrid's state directory.
+  pub state_dir: PathBuf,
+  /// The most connections that serve holds open at one time.
+  pub max_connections: usize,
+  /// The host's policy.
+  pub policy: Policy,
+  /// The host's repository of each project.
+  pub repos: Repos,
+  /// What the host says of itself: its name, cybrid's version, and its
+  /// tools.
+  pub about: About,
+}
+
+/// Why cybrid cannot take its policy from the file.
+#[derive(Debug, thiserror::Error)]
+pub enum FileError {
+  /// The file cannot be read.
+  #[error("cannot read the policy file {path}: {source}")]
+  Read {
+    /// The file.
+    path: PathBuf,
+    /// Why the read failed.
+    #[source]
+    source: io::Error,
+  },
+  /// The file is not a policy: it is not JSON, a field is missing or not
+  /// known, a value does not fit its field, or a key or an item comes twice.
+  #[error("the policy file is not a policy: {0}")]
+  Shape(#[from] serde_json::Error),
+  /// A path that must be absolute is not.
+  #[error("{what} is {path}, which is not an absolute path")]
+  NotAbsolute {
+    /// The field.
+    what: String,
+    /// The path.
+    path: PathBuf,
+  },
+  /// A project's surface is not a path in the workspace.
+  #[error(
+    "project {repo}'s surface {path} is not a path in the workspace: it must be relative, not empty, and with no .. part"
+  )]
+  Surface {
+    /// The project.
+    repo: RepoName,
+    /// The surface's path.
+    path: PathBuf,
+  },
+  /// A count is 0, so nothing could run.
+  #[error("{what} is 0, and it must be at least 1")]
+  Zero {
+    /// The field.
+    what: String,
+  },
+  /// The bound of a job is too long to hold in milliseconds.
+  #[error("rules.job_bound_s is {seconds}, which is too long")]
+  Bound {
+    /// The bound, in seconds.
+    seconds: u64,
+  },
+  /// The tools do not fit a result's frame.
+  #[error(transparent)]
+  Tools(#[from] ToolsError),
+  /// A project's programs or environment could not start a task.
+  #[error("project {repo}: {source}")]
+  Spec {
+    /// The project.
+    repo: RepoName,
+    /// Why.
+    #[source]
+    source: SpecError,
+  },
+  /// The policy breaks a rule of the host.
+  #[error(transparent)]
+  Policy(#[from] PolicyError),
+}
+
+/// The file, as its shape is on disk.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FileShape {
+  host: HostName,
+  state_dir: PathBuf,
+  max_connections: usize,
+  #[serde(default, deserialize_with = "unique::set")]
+  identities: BTreeSet<IdentityName>,
+  #[serde(deserialize_with = "unique::map")]
+  lanes: BTreeMap<LaneName, LaneShape>,
+  launcher: Program,
+  rules: RulesShape,
+  #[serde(deserialize_with = "unique::map")]
+  tools: BTreeMap<String, String>,
+  #[serde(deserialize_with = "unique::map")]
+  projects: BTreeMap<RepoName, ProjectShape>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LaneShape {
+  jobs_at_once: u32,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RulesShape {
+  job_bound_s: u64,
+  tasks_at_once: u32,
+  grace_ms: u64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProjectShape {
+  repository: PathBuf,
+  surface: Program,
+  #[serde(deserialize_with = "unique::set")]
+  verbs: BTreeSet<VerbName>,
+  lane: LaneName,
+  #[serde(deserialize_with = "unique::map")]
+  env: BTreeMap<String, String>,
+}
+
+/// Reads the policy file at `path`.
+pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
+  let text = fs::read_to_string(path).map_err(|source| FileError::Read {
+    path: path.to_owned(),
+    source,
+  })?;
+  parse(&text)
+}
+
+/// Reads a policy from the text of its file. The file is one object:
+///
+/// - `host`: the host's name, which its facts and each result give.
+/// - `state_dir`: the absolute path of cybrid's state directory.
+/// - `max_connections`: the most connections that serve holds open.
+/// - `identities`: the agents' identities that the host takes, none if the
+///   field is not there. The host's own user needs no entry.
+/// - `lanes`: each lane, as `{"jobs_at_once": n}`.
+/// - `launcher`: the program that starts each task (cywkr), as `{"path":
+///   <absolute>, "args": [...]}`.
+/// - `rules`: what the host gives each job: `job_bound_s`, `tasks_at_once`,
+///   and `grace_ms`.
+/// - `tools`: the version of each tool that the host has for jobs, by the
+///   tool's name.
+/// - `projects`: each project, by its name: `repository`, the absolute path
+///   of the host's repository of the project; `surface`, the program that
+///   runs a verb, as a path in the workspace with its first arguments;
+///   `verbs`, the verbs that a job can run; `lane`, the lane of a job that
+///   names none; and `env`, the whole environment of each task.
+///
+/// Each count is at least 1.
+pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
+  let file: FileShape = serde_json::from_str(text)?;
+  absolute("state_dir", &file.state_dir)?;
+  absolute("launcher.path", &file.launcher.path)?;
+  at_least_one("max_connections", file.max_connections)?;
+  at_least_one("rules.tasks_at_once", file.rules.tasks_at_once)?;
+  at_least_one("rules.job_bound_s", file.rules.job_bound_s)?;
+  let job_bound = file
+    .rules
+    .job_bound_s
+    .checked_mul(1000)
+    .ok_or(FileError::Bound {
+      seconds: file.rules.job_bound_s,
+    })?;
+  let mut lanes = BTreeMap::new();
+  for (lane, shape) in file.lanes {
+    at_least_one(&format!("lanes.{lane}.jobs_at_once"), shape.jobs_at_once)?;
+    lanes.insert(lane, shape.jobs_at_once);
+  }
+  let mut projects = BTreeMap::new();
+  let mut repositories = BTreeMap::new();
+  for (repo, shape) in file.projects {
+    absolute(&format!("projects.{repo}.repository"), &shape.repository)?;
+    if !in_workspace(&shape.surface.path) {
+      return Err(FileError::Surface {
+        repo,
+        path: shape.surface.path,
+      });
+    }
+    if let Err(source) = check_programs(&file.launcher, &shape.surface, &shape.env) {
+      return Err(FileError::Spec { repo, source });
+    }
+    repositories.insert(repo.clone(), shape.repository);
+    projects.insert(
+      repo,
+      Project {
+        lane: shape.lane,
+        surface: shape.surface,
+        verbs: shape.verbs,
+        env: shape.env,
+      },
+    );
+  }
+  let policy = Policy {
+    identities: file.identities,
+    projects,
+    lanes,
+    launcher: file.launcher,
+    rules: Rules {
+      job_bound: Millis(job_bound),
+      at_once: file.rules.tasks_at_once,
+      grace: Millis(file.rules.grace_ms),
+    },
+  };
+  policy.check()?;
+  Ok(PolicyFile {
+    state_dir: file.state_dir,
+    max_connections: file.max_connections,
+    policy,
+    repos: Repos::new(repositories),
+    about: About::new(file.host, file.tools)?,
+  })
+}
+
+/// True for a path of a program in the workspace: relative, with at least
+/// one normal part, and with no `..` part. So it cannot name a program
+/// outside the workspace, or the workspace itself, eg `.`.
+fn in_workspace(path: &Path) -> bool {
+  let parts: Vec<Component<'_>> = path.components().collect();
+  parts
+    .iter()
+    .any(|part| matches!(part, Component::Normal(_)))
+    && parts
+      .iter()
+      .all(|part| matches!(part, Component::Normal(_) | Component::CurDir))
+}
+
+fn absolute(what: &str, path: &Path) -> Result<(), FileError> {
+  if path.is_absolute() {
+    Ok(())
+  } else {
+    Err(FileError::NotAbsolute {
+      what: what.to_owned(),
+      path: path.to_owned(),
+    })
+  }
+}
+
+fn at_least_one<N: PartialEq + From<u8> + Copy>(what: &str, count: N) -> Result<(), FileError> {
+  if count == N::from(0) {
+    Err(FileError::Zero {
+      what: what.to_owned(),
+    })
+  } else {
+    Ok(())
+  }
+}
+
+#[cfg(test)]
+mod tests;

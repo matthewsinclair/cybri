@@ -9,6 +9,8 @@
 //!   after a restart.
 //! - [`fatline`]: the transport, which carries the protocol's lines on a
 //!   connection.
+//! - [`facade`]: the one surface that each binary calls. It answers each
+//!   call of the protocol over the host.
 //!
 //! # Who owns what
 //!
@@ -27,6 +29,7 @@
 //! each function and refusal means, and ic signs its shape and its
 //! transport.
 
+pub mod facade;
 pub mod fatline;
 pub mod host;
 pub mod job;

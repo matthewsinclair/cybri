@@ -17,7 +17,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::model::event::{EventKind, Timestamp};
+use crate::model::event::{EventKind, Millis, Timestamp};
 use crate::model::ids::TaskPath;
 use crate::model::verdict::{Outcome, Verdict};
 
@@ -207,23 +207,40 @@ pub fn began(entries: &[Entry]) -> bool {
   })
 }
 
-/// Each task's end that the entries hold, by task. The fold of a job reads
-/// these.
-pub fn ends(entries: &[Entry]) -> BTreeMap<TaskPath, Outcome> {
+/// Each task's end that the entries hold, by task, with how long the task
+/// took. This is the one place that says which end is a task's: the last
+/// one. The fold reads these through [`ends`], and the status of a job reads
+/// them whole.
+pub fn task_ends(entries: &[Entry]) -> BTreeMap<TaskPath, (Outcome, Millis)> {
   entries
     .iter()
     .filter_map(|entry| match &entry.kind {
       EventKind::TaskEnded {
-        task, end, counts, ..
+        task,
+        end,
+        took,
+        counts,
       } => Some((
         *task,
-        Outcome {
-          end: end.clone(),
-          counts: *counts,
-        },
+        (
+          Outcome {
+            end: end.clone(),
+            counts: *counts,
+          },
+          *took,
+        ),
       )),
       _ => None,
     })
+    .collect()
+}
+
+/// Each task's end that the entries hold, by task, as [`task_ends`] gives
+/// it. The fold of a job reads these.
+pub fn ends(entries: &[Entry]) -> BTreeMap<TaskPath, Outcome> {
+  task_ends(entries)
+    .into_iter()
+    .map(|(task, (outcome, _))| (task, outcome))
     .collect()
 }
 

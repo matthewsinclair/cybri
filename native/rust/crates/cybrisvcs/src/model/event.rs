@@ -58,10 +58,14 @@ pub struct Millis(pub u64);
 #[serde(transparent)]
 pub struct WorkDigest(pub Sha256);
 
-/// One entry of a job's comlog.
+/// One event of a job, as a call that gives a client the events of a host
+/// puts it on the wire.
 ///
-/// The host writes an event to disk before it acts on what comes next. It
-/// never changes or removes an event while it keeps the job.
+/// The host writes an event to its job's comlog before it acts on what
+/// comes next, with its place in the comlog, its time, and its kind. It
+/// never changes or removes an event while it keeps the job. This type
+/// adds the job and the event's place among all the events on the host. No
+/// call gives events yet, so the host does not assign that place yet.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Event {
@@ -70,8 +74,8 @@ pub struct Event {
   /// The event's place in its job's comlog: 1 for the first event, then 1
   /// more for each event. A gap means that an event is missing.
   pub seq: u64,
-  /// The event's place among all the events on the host. A client gives
-  /// `wait` the last one that it has, and gets the events after it. So a
+  /// The event's place among all the events on the host, for a call that
+  /// gives a client the events after the last one that it has. So the
   /// client misses no change between two calls.
   pub host_seq: u64,
   /// When the host recorded the event.

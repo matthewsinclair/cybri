@@ -3,21 +3,41 @@
 //! The binary is thin. It gives its arguments to [`main`], which reads them
 //! with [`parse`] and runs the mode with [`run`]. Each mode calls cybrisvcs.
 //!
+//! - `cybrid serve <policy file>` is the daemon. It runs in the foreground,
+//!   and launchd or systemd puts it in the background. It reads the host's
+//!   policy from the file, holds the state directory, listens on the socket
+//!   that `wire::socket::socket_path` names, opens the host, and serves the
+//!   facade on the socket until the process gets a signal. A job goes on
+//!   when its cybrid stops, and the next cybrid on the same state directory
+//!   finds it.
 //! - `cybrid job <dir>` runs the job in `dir`. cybrid starts this mode for
 //!   each job, by its own path, with `argv[0]` `cymgr`, so cymgr is the name
 //!   of the process for each job.
 //!
-//! The daemon's own mode is not built yet.
+//! cybrid owns its socket: its path, its modes, and its listener.
 
+use std::env;
 use std::ffi::OsString;
-use std::path::PathBuf;
+use std::fs::{self, File, OpenOptions, Permissions};
+use std::io;
+use std::os::unix::fs::PermissionsExt;
+use std::os::unix::net::{UnixListener, UnixStream};
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use cybrisvcs::facade::Facade;
+use cybrisvcs::fatline::serve::{self, ServeError};
+use cybrisvcs::host::launch::Session;
+use cybrisvcs::host::policy::{self, FileError};
+use cybrisvcs::host::registry::StateDir;
+use cybrisvcs::host::{Config, Host, HostError, VERSION};
 use cybrisvcs::job::files::JobDir;
 use cybrisvcs::job::run::{own_session, run_dir};
+use cybrisvcs::wire::hello::Peer;
+use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
 
 /// How cybrid is used.
-pub const USAGE: &str = "usage: cybrid job <job-dir>";
+pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir>";
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
@@ -25,9 +45,21 @@ pub const USAGE_CODE: u8 = 2;
 /// The exit code when the mode could not run to its end.
 pub const FAILED: u8 = 1;
 
+/// The file in the state directory that a cybrid holds while it runs, so
+/// that no second cybrid takes the same jobs.
+pub const STATE_LOCK: &str = "cybrid.lock";
+
+/// The name that cybrid gives itself at `hello`.
+pub const NAME: &str = "cybrid";
+
 /// What cybrid's arguments ask for.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Mode {
+  /// Serve the host, as its policy file says.
+  Serve {
+    /// The policy file.
+    policy: PathBuf,
+  },
   /// Run the job in this directory.
   Job {
     /// The job's directory.
@@ -44,10 +76,54 @@ pub enum UsageError {
   /// cybrid has no mode of this name.
   #[error("cybrid has no mode {0:?}")]
   UnknownMode(OsString),
+  /// The serve mode takes one argument, the policy file, and this many
+  /// came.
+  #[error("the serve mode takes one policy file, and {0} arguments came")]
+  ServeArgs(usize),
   /// The job mode takes one argument, the job's directory, and this many
   /// came.
   #[error("the job mode takes one job directory, and {0} arguments came")]
   JobArgs(usize),
+}
+
+/// Why the daemon stopped, or could not start.
+#[derive(Debug, thiserror::Error)]
+pub enum DaemonError {
+  /// The policy file cannot be read, or it is not a policy.
+  #[error(transparent)]
+  Policy(#[from] FileError),
+  /// The environment gives no path for the socket.
+  #[error(transparent)]
+  Socket(#[from] SocketPathError),
+  /// Another cybrid holds the state directory.
+  #[error("another cybrid holds the state directory {}", .path.display())]
+  StateHeld {
+    /// The state directory.
+    path: PathBuf,
+  },
+  /// Another cybrid listens on the socket.
+  #[error("another cybrid listens on {}", .path.display())]
+  Listening {
+    /// The socket.
+    path: PathBuf,
+  },
+  /// A file of the daemon cannot be made or read.
+  #[error("cannot {what} {}: {source}", .path.display())]
+  Io {
+    /// What the daemon was to do.
+    what: &'static str,
+    /// The path.
+    path: PathBuf,
+    /// Why it failed.
+    #[source]
+    source: io::Error,
+  },
+  /// The host cannot open on its state directory.
+  #[error(transparent)]
+  Host(#[from] HostError),
+  /// The listener failed, so serve stopped.
+  #[error("the socket's listener failed: {0}")]
+  Listener(#[source] io::Error),
 }
 
 /// Reads cybrid's arguments, without `argv[0]`.
@@ -55,6 +131,14 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
   let Some((mode, rest)) = args.split_first() else {
     return Err(UsageError::NoMode);
   };
+  if mode == "serve" {
+    return match rest {
+      [policy] => Ok(Mode::Serve {
+        policy: PathBuf::from(policy),
+      }),
+      _ => Err(UsageError::ServeArgs(rest.len())),
+    };
+  }
   if mode != "job" {
     return Err(UsageError::UnknownMode(mode.clone()));
   }
@@ -80,9 +164,18 @@ pub fn main(args: &[OsString]) -> ExitCode {
 /// Runs a mode, and gives its exit code.
 ///
 /// The job mode exits with 0 when the job ran to its end, whatever the
-/// verdict: the verdict is in the job's comlog.
+/// verdict: the verdict is in the job's comlog. The serve mode runs until
+/// the process gets a signal, and exits with [`FAILED`] when it cannot
+/// start or its listener fails.
 pub fn run(mode: &Mode) -> ExitCode {
   match mode {
+    Mode::Serve { policy } => match daemon(policy) {
+      Ok(()) => ExitCode::SUCCESS,
+      Err(error) => {
+        eprintln!("cybrid: {error}");
+        ExitCode::from(FAILED)
+      }
+    },
     Mode::Job { dir } => {
       if let Err(errno) = own_session() {
         eprintln!("cymgr: cannot start a session of its own: {errno}");
@@ -97,6 +190,121 @@ pub fn run(mode: &Mode) -> ExitCode {
       }
     }
   }
+}
+
+/// The daemon: it reads the policy, holds the state directory, listens on
+/// the socket, opens the host, and serves the facade. Each job's cymgr is
+/// this program, started by its own path.
+fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
+  let file = policy::read(policy_file)?;
+  let _held = hold(&file.state_dir)?;
+  let socket = socket_path(
+    env::var_os("XDG_STATE_HOME").as_deref(),
+    env::var_os("HOME").as_deref(),
+  )?;
+  let listener = listen(&socket)?;
+  let cybrid = env::current_exe().map_err(|source| DaemonError::Io {
+    what: "find the path of",
+    path: PathBuf::from(NAME),
+    source,
+  })?;
+  let host = Host::open(Config {
+    state: StateDir::new(&file.state_dir),
+    policy: file.policy,
+    launcher: Box::new(Session::new(cybrid)),
+    workspaces: Box::new(file.repos),
+  })?;
+  let facade = Facade::new(host, file.about);
+  let config = serve::Config {
+    host: Peer {
+      name: NAME.to_owned(),
+      version: VERSION.to_owned(),
+    },
+    max_connections: file.max_connections,
+  };
+  eprintln!("cybrid: serves on {}", socket.display());
+  let incoming = listener.incoming().filter(|accepted| match accepted {
+    Err(error) if passing(error) => {
+      eprintln!("cybrid: a connection failed at its accept: {error}");
+      false
+    }
+    _ => true,
+  });
+  let report = |error: ServeError| eprintln!("cybrid: {error}");
+  serve::serve(incoming, &facade, &config, &report).map_err(DaemonError::Listener)
+}
+
+/// True for an error of an accept that ends that connection only, so the
+/// listener goes on.
+fn passing(error: &io::Error) -> bool {
+  matches!(
+    error.kind(),
+    io::ErrorKind::ConnectionAborted | io::ErrorKind::Interrupted | io::ErrorKind::WouldBlock
+  )
+}
+
+/// Makes the state directory if it is not there, and holds its lock for as
+/// long as the file stays open, so that no second cybrid takes its jobs.
+fn hold(state_dir: &Path) -> Result<File, DaemonError> {
+  fs::create_dir_all(state_dir).map_err(|source| DaemonError::Io {
+    what: "make the state directory",
+    path: state_dir.to_owned(),
+    source,
+  })?;
+  let path = state_dir.join(STATE_LOCK);
+  let lock = OpenOptions::new()
+    .create(true)
+    .truncate(false)
+    .write(true)
+    .open(&path)
+    .map_err(|source| DaemonError::Io {
+      what: "open the lock",
+      path: path.clone(),
+      source,
+    })?;
+  match lock.try_lock() {
+    Ok(()) => Ok(lock),
+    Err(fs::TryLockError::WouldBlock) => Err(DaemonError::StateHeld {
+      path: state_dir.to_owned(),
+    }),
+    Err(fs::TryLockError::Error(source)) => Err(DaemonError::Io {
+      what: "take the lock",
+      path,
+      source,
+    }),
+  }
+}
+
+/// Listens on the socket. It makes the socket's directory with mode
+/// `SOCKET_DIR_MODE`, removes a socket that no cybrid listens on, and makes
+/// the socket with mode `SOCKET_MODE`. A socket that a cybrid listens on is
+/// [`DaemonError::Listening`].
+fn listen(socket: &Path) -> Result<UnixListener, DaemonError> {
+  let io_error = |what: &'static str, path: &Path| {
+    let path = path.to_owned();
+    move |source| DaemonError::Io { what, path, source }
+  };
+  if let Some(dir) = socket.parent() {
+    fs::create_dir_all(dir).map_err(io_error("make the socket's directory", dir))?;
+    fs::set_permissions(dir, Permissions::from_mode(SOCKET_DIR_MODE))
+      .map_err(io_error("set the mode of", dir))?;
+  }
+  match UnixStream::connect(socket) {
+    Ok(_) => {
+      return Err(DaemonError::Listening {
+        path: socket.to_owned(),
+      });
+    }
+    Err(error) if error.kind() == io::ErrorKind::ConnectionRefused => {
+      fs::remove_file(socket).map_err(io_error("remove the old socket", socket))?;
+    }
+    Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+    Err(source) => return Err(io_error("look for a cybrid on", socket)(source)),
+  }
+  let listener = UnixListener::bind(socket).map_err(io_error("listen on", socket))?;
+  fs::set_permissions(socket, Permissions::from_mode(SOCKET_MODE))
+    .map_err(io_error("set the mode of", socket))?;
+  Ok(listener)
 }
 
 #[cfg(test)]
@@ -119,22 +327,35 @@ mod tests {
   }
 
   #[test]
-  fn no_mode_or_another_mode_is_refused() {
-    assert_eq!(parse(&args(&[])), Err(UsageError::NoMode));
+  fn serve_and_a_policy_file_ask_for_the_daemon() {
+    let policy = "/etc/cybri/policy.json";
     assert_eq!(
-      parse(&args(&["serve"])),
-      Err(UsageError::UnknownMode(OsString::from("serve")))
+      parse(&args(&["serve", policy])),
+      Ok(Mode::Serve {
+        policy: PathBuf::from(policy)
+      })
     );
   }
 
   #[test]
-  fn the_job_mode_takes_exactly_one_directory() {
-    let none = ["job"];
+  fn no_mode_or_another_mode_is_refused() {
+    assert_eq!(parse(&args(&[])), Err(UsageError::NoMode));
     assert_eq!(
-      parse(&args(&none)),
-      Err(UsageError::JobArgs(none.len() - 1))
+      parse(&args(&["bridge"])),
+      Err(UsageError::UnknownMode(OsString::from("bridge")))
     );
-    let two = ["job", "a", "b"];
-    assert_eq!(parse(&args(&two)), Err(UsageError::JobArgs(two.len() - 1)));
+  }
+
+  #[test]
+  fn each_mode_takes_exactly_one_path() {
+    for (mode, error) in [
+      ("job", UsageError::JobArgs as fn(usize) -> UsageError),
+      ("serve", UsageError::ServeArgs),
+    ] {
+      let none = [mode];
+      assert_eq!(parse(&args(&none)), Err(error(none.len() - 1)));
+      let two = [mode, "a", "b"];
+      assert_eq!(parse(&args(&two)), Err(error(two.len() - 1)));
+    }
   }
 }

@@ -123,6 +123,14 @@ pub enum Refusal {
 }
 
 impl Refusal {
+  /// The refusal for a failure of the host that the call did not cause,
+  /// with what failed.
+  pub fn internal(error: impl std::fmt::Display) -> Refusal {
+    Refusal::Internal {
+      what: error.to_string(),
+    }
+  }
+
   /// The error kind on the wire.
   pub fn kind(&self) -> ErrorKind {
     match self {

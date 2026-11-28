@@ -421,39 +421,52 @@ fn the_counts_of_each_run_add_up_to_its_plans() {
 
 #[test]
 fn the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out() {
+  let mut outputs: Vec<(String, String)> = Vec::new();
+  for (run, _) in runs() {
+    for file in tap_files(&run) {
+      outputs.push((
+        file.display().to_string(),
+        fs::read_to_string(&file).unwrap(),
+      ));
+    }
+  }
+  // Each failure of the fixtures fits the smallest budget, so this one has
+  // more lines than that budget holds.
+  let mut long = "1..1\nnot ok 1 - a failure with a long diagnostic\n".to_owned();
+  while long.len() <= 2 * Budget::MIN.bytes() as usize {
+    long.push_str("# one more line of the diagnostic\n");
+  }
+  outputs.push(("a long failure".to_owned(), long));
+
   let budgets = [Budget::MIN, Budget::DEFAULT, Budget::MAX];
   let mut cut = false;
   let mut whole = false;
-  for (run, _) in runs() {
-    for file in tap_files(&run) {
-      let name = file.display();
-      let output = fs::read_to_string(&file).unwrap();
-      // The failure's lines, by a plain reading: each not ok line, and the
-      // comment lines right after it.
-      let mut want = Vec::new();
-      let mut in_failure = false;
-      for line in output.lines() {
-        in_failure = line.starts_with("not ok ") || (in_failure && line.starts_with('#'));
-        if in_failure {
-          want.push(line);
-        }
+  for (name, output) in &outputs {
+    // The failure's lines, by a plain reading: each not ok line, and the
+    // comment lines right after it.
+    let mut want = Vec::new();
+    let mut in_failure = false;
+    for line in output.lines() {
+      in_failure = line.starts_with("not ok ") || (in_failure && line.starts_with('#'));
+      if in_failure {
+        want.push(line);
       }
-      let tap = read_all(output.as_bytes());
-      for budget in budgets {
-        let view = tap.lines(budget).unwrap();
-        let bytes = canonical(&view).unwrap().len();
-        assert!(
-          bytes <= budget.bytes() as usize,
-          "{name}: {bytes} bytes went over a budget of {}",
-          budget.bytes()
-        );
-        assert_eq!(view.total(), want.len() as u64, "{name}");
-        let shown = shown_text(&view);
-        assert_eq!(shown, want[..shown.len()], "{name}");
-        if !want.is_empty() {
-          cut |= !view.is_whole();
-          whole |= view.is_whole();
-        }
+    }
+    let tap = read_all(output.as_bytes());
+    for budget in budgets {
+      let view = tap.lines(budget).unwrap();
+      let bytes = canonical(&view).unwrap().len();
+      assert!(
+        bytes <= budget.bytes() as usize,
+        "{name}: {bytes} bytes went over a budget of {}",
+        budget.bytes()
+      );
+      assert_eq!(view.total(), want.len() as u64, "{name}");
+      let shown = shown_text(&view);
+      assert_eq!(shown, want[..shown.len()], "{name}");
+      if !want.is_empty() {
+        cut |= !view.is_whole();
+        whole |= view.is_whole();
       }
     }
   }

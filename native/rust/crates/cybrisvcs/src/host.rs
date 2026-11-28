@@ -18,7 +18,11 @@
 //! - [`registry`]: the job directories, and a new job's id.
 //! - [`admission`]: the book of requests, jobs, and lanes.
 //! - [`launch`]: how cymgr starts, and how the host sees that it has gone.
+//! - [`policy`]: the host's policy, and the file that cybrid reads it from.
 //! - [`restart`]: what a restart does with each job that it finds.
+//! - [`system`]: the host's memory, load, and disk, for `facts`.
+//! - [`view`]: the views of a job that status, result, and logs give, each
+//!   fitted to its budget.
 //! - [`workspace`]: checks, makes, and removes the workspace of a job: a git
 //!   repository of its own, at the job's revision, made from the host's
 //!   repository of the project.
@@ -29,11 +33,15 @@
 
 pub mod admission;
 pub mod launch;
+pub mod policy;
 pub mod registry;
 pub mod restart;
+pub mod system;
+pub mod view;
 pub mod workspace;
 
-use std::collections::{BTreeMap, BTreeSet};
+pub use policy::{Policy, PolicyError, Project};
+
 use std::error::Error;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -42,103 +50,39 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use crate::host::admission::{Book, LOCAL, Seen, caller_of, name_of};
+use crate::host::admission::{Asked, Book, Launch, Seen, caller_of, name_of};
 use crate::host::launch::{LaunchError, Launcher, runs, wait_gone};
 use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
-use crate::host::restart::{Resume, accepted, resume};
+use crate::host::restart::{Resume, accepted, asked_by, resume};
+use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError};
-use crate::job::files::{JobDir, JobSpec, Program};
-use crate::job::machine::Rules;
+use crate::job::files::{CancelAsk, CancelError, JobDir, JobSpec};
 use crate::job::run::wall_clock;
 use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
-use crate::model::event::{EventKind, Millis, WorkDigest};
-use crate::model::grant::{Widening, Widenings};
-use crate::model::ids::{IdentityName, JobId, LaneName, RepoName, Sha256};
+use crate::model::event::{EventKind, Millis, Stream, WorkDigest};
+use crate::model::facts::Lane;
+use crate::model::ids::{IdentityName, JobId, Sha256, TaskPath};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
-use crate::model::work::{Work, WorkError, Workspace};
+use crate::model::work::{WorkError, Workspace};
 use crate::wire::line::canonical;
 
-/// What the host's policy says.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Policy {
-  /// The agents' identities that the host takes. The host's own user is not
-  /// one of them: it needs no entry.
-  pub identities: BTreeSet<IdentityName>,
-  /// Each project that the host serves.
-  pub projects: BTreeMap<RepoName, Project>,
-  /// Each lane, and how many jobs it runs at one time.
-  pub lanes: BTreeMap<LaneName, u32>,
-  /// The program that starts each task: cywkr.
-  pub launcher: Program,
-  /// What the host gives each job.
-  pub rules: Rules,
-}
+/// The version of cybrid, which each result and the host's facts name.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// What the host's policy says of one project.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Project {
-  /// The lane of a job that names none.
-  pub lane: LaneName,
-  /// The program that runs a verb in the project's workspace, eg
-  /// `bin/devbin`.
-  pub surface: Program,
-  /// The environment of each task.
-  pub env: BTreeMap<String, String>,
-}
+/// The most tools that a host's policy names, so that a result's frame
+/// stays within the smallest budget.
+pub const TOOLS_MAX: usize = 8;
 
-/// A policy that the host cannot use.
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum PolicyError {
-  /// An identity has the name that stands for the host's own user.
-  #[error("the policy has an identity named {LOCAL}, which stands for the host's own user")]
-  LocalIdentity,
-  /// A project's lane is not a lane of the policy.
-  #[error("project {repo}'s lane {lane} is not a lane of the policy")]
-  NoLane {
-    /// The project.
-    repo: RepoName,
-    /// The lane.
-    lane: LaneName,
-  },
-}
-
-impl Policy {
-  /// Checks the rules that the host needs of its policy.
-  pub fn check(&self) -> Result<(), PolicyError> {
-    if self
-      .identities
-      .iter()
-      .any(|identity| identity.as_str() == LOCAL)
-    {
-      return Err(PolicyError::LocalIdentity);
-    }
-    for (repo, project) in &self.projects {
-      if !self.lanes.contains_key(&project.lane) {
-        return Err(PolicyError::NoLane {
-          repo: repo.clone(),
-          lane: project.lane.clone(),
-        });
-      }
-    }
-    Ok(())
-  }
-
-  /// The lane of a job: the one that its work names, or its project's.
-  /// `None` if the work names none and the policy has no such project.
-  pub fn lane_of(&self, work: &Work) -> Option<LaneName> {
-    work.lane.clone().or_else(|| {
-      self
-        .projects
-        .get(&work.workspace.repo)
-        .map(|project| project.lane.clone())
-    })
-  }
-}
+/// The most bytes of a tool's name, and of its version.
+pub const TOOL_TEXT_MAX: usize = 32;
 
 /// How the host checks and makes a job's workspace. cybrid gives the host
-/// the repositories of `host::workspace`. A test gives its own.
+/// the repositories of `host::workspace`. A test gives its own. The errors of
+/// `make` and `remove` are for the host's log alone: the host gives no client
+/// one of them, and a job whose workspace the host cannot make ends each of
+/// its tasks as a host fault.
 pub trait Workspaces: Send + Sync {
   /// Says if the host can make a workspace for `ws`. Admission calls it at
   /// each submit.
@@ -151,6 +95,29 @@ pub trait Workspaces: Send + Sync {
   /// directory at `at` is removed too, so a make that stopped half-way does
   /// not stop the next one.
   fn remove(&self, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>>;
+}
+
+/// cybrid's workspaces: the git workspaces of [`workspace`], made from the
+/// host's repositories. At a submit, a project that has no repository here
+/// gets `repo_unknown`, and a revision that its repository does not hold
+/// as a commit gets `rev_missing`. Each other failure of the check is the
+/// host's own.
+impl Workspaces for Repos {
+  fn check(&self, ws: &Workspace) -> Result<(), Refusal> {
+    workspace::check(self, ws).map_err(|error| match error {
+      WorkspaceError::RepoUnknown { repo } => Refusal::RepoUnknown { repo },
+      WorkspaceError::RevMissing { repo, rev } => Refusal::RevMissing { repo, rev },
+      other => Refusal::internal(other),
+    })
+  }
+
+  fn make(&self, ws: &Workspace, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>> {
+    Ok(workspace::make(self, ws, at)?)
+  }
+
+  fn remove(&self, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>> {
+    Ok(workspace::remove(at)?)
+  }
 }
 
 /// What a host needs to open.
@@ -177,6 +144,9 @@ pub enum HostError {
   /// A job's comlog cannot be read or written.
   #[error(transparent)]
   Comlog(#[from] ComlogError),
+  /// A job's cancel file cannot be read.
+  #[error(transparent)]
+  Cancel(#[from] CancelError),
   /// cymgr cannot start.
   #[error(transparent)]
   Launch(#[from] LaunchError),
@@ -268,33 +238,28 @@ impl Host {
     Ok(Self { shared })
   }
 
+  /// Admits the caller at `hello`: the host's own user, or an identity that
+  /// the host's policy names.
+  pub fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
+    match caller {
+      Caller::Agent(identity) if !self.shared.policy.identities.contains(identity) => {
+        Err(Refusal::IdentityUnknown {
+          identity: identity.clone(),
+        })
+      }
+      Caller::Agent(_) | Caller::Local => Ok(()),
+    }
+  }
+
   /// Takes a submit from the caller, and gives the job that runs its work.
   pub fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let shared = &self.shared;
-    if let Caller::Agent(identity) = caller
-      && !shared.policy.identities.contains(identity)
-    {
-      return Err(Refusal::IdentityUnknown {
-        identity: identity.clone(),
-      });
-    }
+    self.admit(caller)?;
     let Submit { request, work } = submit;
-    work.plan().map_err(|why| Refusal::WorkRefused { why })?;
-    let repo = &work.workspace.repo;
-    let project = shared
-      .policy
-      .projects
-      .get(repo)
-      .ok_or_else(|| Refusal::RepoUnknown { repo: repo.clone() })?;
-    let lane = work.lane.clone().unwrap_or_else(|| project.lane.clone());
-    if !shared.policy.lanes.contains_key(&lane) {
-      return Err(Refusal::NotAllowed {
-        widenings: Widenings(vec![Widening::Lane(lane)]),
-      });
-    }
+    let (project, lane) = shared.policy.place(&work)?;
     shared.workspaces.check(&work.workspace)?;
-    let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(internal)?));
-    let who = name_of(caller).map_err(internal)?;
+    let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
+    let who = name_of(caller).map_err(Refusal::internal)?;
 
     let mut book = shared.book();
     match book.seen(caller, &request, &digest) {
@@ -302,7 +267,10 @@ impl Host {
       Seen::Conflict(job) => return Err(Refusal::RequestConflict { request, job }),
       Seen::New => {}
     }
-    let (job, dir) = shared.state.claim(wall_clock()).map_err(internal)?;
+    let (job, dir) = shared
+      .state
+      .claim(wall_clock())
+      .map_err(Refusal::internal)?;
     let spec = JobSpec {
       job: job.clone(),
       workspace: dir.root().join("workspace"),
@@ -312,7 +280,7 @@ impl Host {
       env: project.env.clone(),
       work,
     };
-    write_spec(&dir, &spec).map_err(internal)?;
+    write_spec(&dir, &spec).map_err(Refusal::internal)?;
     append(
       &dir,
       EventKind::Accepted {
@@ -321,11 +289,11 @@ impl Host {
         work: digest,
       },
     )
-    .map_err(internal)?;
+    .map_err(Refusal::internal)?;
     book.accept(caller.clone(), request, digest, job.clone());
     book.queue(&job, lane);
     drop(book);
-    Shared::admit(shared).map_err(internal)?;
+    Shared::admit(shared).map_err(Refusal::internal)?;
     Ok(Submitted { job })
   }
 
@@ -368,17 +336,96 @@ impl Host {
     }
   }
 
-  /// The record of the job in its directory, if the caller can see the job.
-  pub fn record(&self, caller: &Caller, job: &JobId) -> Result<Record, Refusal> {
-    let shared = &self.shared;
-    if shared.book().state(caller, job).is_none() {
-      return Err(Refusal::JobUnknown { job: job.clone() });
+  /// Where the job stands, if the caller can see it.
+  pub fn state(&self, caller: &Caller, job: &JobId) -> Result<JobState, Refusal> {
+    self
+      .shared
+      .book()
+      .state(caller, job)
+      .ok_or_else(|| Refusal::JobUnknown { job: job.clone() })
+  }
+
+  /// Where the job stands, and its record in its directory, if the caller
+  /// can see the job. The two agree: the host reads where the job stands
+  /// first, and a record that holds the job's end gives `Ended`. The book
+  /// ends a job after its comlog holds its end, or after the host failed to
+  /// write that end, which its log says. So a job that the book gives as
+  /// ended with no end in its record is a failure of the host, and the call
+  /// gets `internal`, never a result with no verdict.
+  pub fn job(&self, caller: &Caller, job: &JobId) -> Result<(JobState, Record), Refusal> {
+    let state = self.state(caller, job)?;
+    let record = self.shared.read(job).map_err(Refusal::internal)?;
+    if comlog::verdict(&record.entries).is_some() {
+      return Ok((JobState::Ended, record));
     }
-    shared
-      .state
-      .read(job)
-      .map_err(internal)?
-      .ok_or_else(|| internal(HostError::NoRecord { job: job.clone() }))
+    if state == JobState::Ended {
+      return Err(Refusal::internal(format_args!(
+        "job {job} has ended, and its comlog has no end"
+      )));
+    }
+    Ok((state, record))
+  }
+
+  /// The path of one stream of a task's log. The caller checks first that
+  /// it can see the job, as [`Host::job`] does.
+  pub(crate) fn log(&self, job: &JobId, task: TaskPath, stream: Stream) -> PathBuf {
+    self.shared.state.job(job).task(task).log(stream)
+  }
+
+  /// The host's state directory.
+  pub fn state_dir(&self) -> &Path {
+    self.shared.state.root()
+  }
+
+  /// Asks to cancel the job, and returns when the cancel is on disk, with
+  /// where the job stands then. A job that has ended does not change. A
+  /// queued job leaves its queue, and each of its tasks ends as not run. A
+  /// job whose cymgr has not started ends before its cymgr starts. A running
+  /// job's cymgr reads the job's cancel file, and stops the job. So a wait
+  /// then gives the job's end.
+  pub fn cancel(&self, caller: &Caller, job: &JobId) -> Result<JobState, Refusal> {
+    let shared = &self.shared;
+    if self.state(caller, job)? == JobState::Ended {
+      return Ok(JobState::Ended);
+    }
+    let by = name_of(caller).map_err(Refusal::internal)?;
+    let dir = shared.state.job(job);
+    dir
+      .write_cancel(&CancelAsk { by: by.clone() })
+      .map_err(Refusal::internal)?;
+    let asked = shared.book().cancel(caller, job, by.clone());
+    match asked {
+      None => Err(Refusal::JobUnknown { job: job.clone() }),
+      Some(Asked::Ended) => Ok(JobState::Ended),
+      Some(Asked::Held(state)) => Ok(state),
+      Some(Asked::Dequeued) => {
+        let record = shared.read(job).map_err(Refusal::internal)?;
+        shared
+          .end_here(&dir, &record, Some(by))
+          .map_err(Refusal::internal)?;
+        shared.ended(job);
+        Ok(JobState::Ended)
+      }
+    }
+  }
+
+  /// Each lane of the policy: how many jobs it runs at one time, and how
+  /// many it holds now.
+  pub fn lanes(&self) -> Vec<Lane> {
+    let in_use = self.shared.book().in_use();
+    self
+      .shared
+      .policy
+      .lanes
+      .iter()
+      .map(|(lane, &capacity)| Lane {
+        lane: lane.clone(),
+        capacity,
+        in_use: in_use
+          .get(lane)
+          .map_or(0, |&held| u32::try_from(held).unwrap_or(u32::MAX)),
+      })
+      .collect()
   }
 }
 
@@ -397,6 +444,20 @@ impl Shared {
     self.stopped.load(Ordering::SeqCst)
   }
 
+  /// The record of a job that the book holds.
+  fn read(&self, job: &JobId) -> Result<Record, HostError> {
+    self
+      .state
+      .read(job)?
+      .ok_or_else(|| HostError::NoRecord { job: job.clone() })
+  }
+
+  /// The job has ended: it leaves the book's lanes, and each wait sees it.
+  fn ended(&self, job: &JobId) {
+    self.book().end(job);
+    self.changed.notify_all();
+  }
+
   /// Puts a job that the host finds at its start in the book, and says
   /// what its thread does next, if it needs one.
   fn resume(&self, record: &Record) -> Result<Option<Resume>, HostError> {
@@ -404,13 +465,26 @@ impl Shared {
     let dir = self.state.job(id);
     let (request, who, work) =
       accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: id.clone() })?;
+    let cancel = dir.read_cancel()?;
     let mut book = self.book();
     book.accept(caller_of(who), request, work, id.clone());
-    let from = resume(&record.entries, self.cymgr_runs(&dir)?);
+    let from = resume(&record.entries, self.cymgr_runs(&dir)?, cancel.is_some());
     match from {
-      Resume::Ended { .. } => book.end(id),
-      Resume::Lost | Resume::Cancel => {
-        self.end_here(&dir, record, from == Resume::Cancel)?;
+      Resume::Ended { .. } => {
+        self.tidy(record);
+        book.end(id);
+      }
+      Resume::Lost => {
+        self.end_here(&dir, record, None)?;
+        self.tidy(record);
+        book.end(id);
+      }
+      Resume::Cancel => {
+        let by = cancel
+          .map(|ask| ask.by)
+          .or_else(|| asked_by(&record.entries));
+        self.end_here(&dir, record, by)?;
+        self.tidy(record);
         book.end(id);
       }
       Resume::Queue => match self.policy.lane_of(&record.spec.work) {
@@ -471,10 +545,24 @@ impl Shared {
     if self.stopped() {
       return;
     }
-    self.book().end(job);
-    self.changed.notify_all();
+    match self.read(job) {
+      Ok(record) => self.tidy(&record),
+      Err(error) => eprintln!("cybrid: job {job}: cannot remove its workspace: {error}"),
+    }
+    self.ended(job);
     if let Err(error) = Shared::admit(self) {
       eprintln!("cybrid: cannot admit the next job: {error}");
+    }
+  }
+
+  /// Removes the workspace of a job that has ended. A workspace that the
+  /// host cannot remove stays, and the host's log says why.
+  fn tidy(&self, record: &Record) {
+    if let Err(error) = self.workspaces.remove(&record.spec.workspace) {
+      eprintln!(
+        "cybrid: job {}: cannot remove its workspace: {error}",
+        record.id
+      );
     }
   }
 
@@ -493,7 +581,11 @@ impl Shared {
         source,
       });
     }
-    self.book().set(job, JobState::Running);
+    let launch = self.book().launch(job);
+    if let Launch::Cancelled(by) = launch {
+      let record = self.read(job)?;
+      return self.end_here(&dir, &record, Some(by));
+    }
     self
       .launcher
       .start(&dir)?
@@ -510,12 +602,9 @@ impl Shared {
     if self.stopped() || self.cymgr_runs(&dir)? {
       return Ok(());
     }
-    let record = self
-      .state
-      .read(job)?
-      .ok_or_else(|| HostError::NoRecord { job: job.clone() })?;
+    let record = self.read(job)?;
     if comlog::verdict(&record.entries).is_none() {
-      self.end_here(&dir, &record, false)?;
+      self.end_here(&dir, &record, None)?;
     }
     Ok(())
   }
@@ -525,10 +614,7 @@ impl Shared {
   /// host's log says why. A host that stopped while the workspace was made
   /// writes nothing more.
   fn prepare(&self, job: &JobId, dir: &JobDir) -> Result<(), HostError> {
-    let record = self
-      .state
-      .read(job)?
-      .ok_or_else(|| HostError::NoRecord { job: job.clone() })?;
+    let record = self.read(job)?;
     let spec = &record.spec;
     let made = self
       .workspaces
@@ -552,18 +638,26 @@ impl Shared {
   }
 
   /// Ends a job that no cymgr runs: one whose cymgr is gone with no end, or
-  /// one that was asked to stop before its cymgr began it. For a cancel,
-  /// each task with no end ends as not run first. Then the fold of the
-  /// task ends gives the job's verdict, and a planned task with no end is
-  /// lost.
-  fn end_here(&self, dir: &JobDir, record: &Record, cancel: bool) -> Result<(), HostError> {
+  /// one that `cancel` names who asked to stop before its cymgr began it.
+  /// For a cancel, the comlog records the ask, if it has none, and each
+  /// task with no end ends as not run. Then the fold of the task ends gives
+  /// the job's verdict, and a planned task with no end is lost.
+  fn end_here(
+    &self,
+    dir: &JobDir,
+    record: &Record,
+    cancel: Option<IdentityName>,
+  ) -> Result<(), HostError> {
     let plan = record.spec.work.plan().map_err(|source| HostError::Plan {
       job: record.id.clone(),
       source,
     })?;
     let mut ends = comlog::ends(&record.entries);
     let (mut log, _) = Comlog::open(&dir.comlog())?;
-    if cancel {
+    if let Some(by) = cancel {
+      if asked_by(&record.entries).is_none() {
+        log.append(wall_clock(), EventKind::CancelAsked { by })?;
+      }
       for task in &plan {
         if ends.contains_key(&task.path) {
           continue;
@@ -594,11 +688,4 @@ fn append(dir: &JobDir, kind: EventKind) -> Result<(), HostError> {
   let (mut log, _) = Comlog::open(&dir.comlog())?;
   log.append(wall_clock(), kind)?;
   Ok(())
-}
-
-/// A failure of the host that the call did not cause.
-fn internal(error: impl std::fmt::Display) -> Refusal {
-  Refusal::Internal {
-    what: error.to_string(),
-  }
 }

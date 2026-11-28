@@ -1,8 +1,9 @@
 //! What a restart does with each job that it finds.
 //!
-//! A job's comlog, and whether a cymgr holds the job's lock, say where the
-//! job stands. The host never runs a task twice. So a job whose cymgr began
-//! it and is gone, with no end, is lost, and the host ends it.
+//! A job's comlog, whether a cymgr holds the job's lock, and whether the
+//! job's cancel file is there say where the job stands. The host never runs
+//! a task twice. So a job whose cymgr began it and is gone, with no end, is
+//! lost, and the host ends it.
 
 use crate::job::comlog::{self, Entry};
 use crate::model::event::{EventKind, WorkDigest};
@@ -23,8 +24,9 @@ pub enum Resume {
   /// The job's cymgr began it and is gone, and the job has no end. Each
   /// task with no end is lost, and the host ends the job.
   Lost,
-  /// The job was asked to stop before its cymgr began it. Each task ends as
-  /// not run, and the host ends the job.
+  /// The job was asked to stop before its cymgr began it: its cancel file
+  /// is there, or its comlog has the ask. Each task ends as not run, and
+  /// the host ends the job.
   Cancel,
   /// The job has ended.
   Ended {
@@ -33,19 +35,17 @@ pub enum Resume {
   },
 }
 
-/// Says what a restart does with a job, from its comlog's entries and from
-/// whether a cymgr holds the job's lock.
-pub fn resume(entries: &[Entry], cymgr_runs: bool) -> Resume {
+/// Says what a restart does with a job, from its comlog's entries, from
+/// whether a cymgr holds the job's lock, and from whether the job's cancel
+/// file is there.
+pub fn resume(entries: &[Entry], cymgr_runs: bool, cancel_file: bool) -> Resume {
   if let Some(verdict) = comlog::verdict(entries) {
     Resume::Ended { verdict }
   } else if cymgr_runs {
     Resume::Watch
   } else if comlog::began(entries) {
     Resume::Lost
-  } else if entries
-    .iter()
-    .any(|entry| matches!(entry.kind, EventKind::CancelAsked { .. }))
-  {
+  } else if cancel_file || asked_by(entries).is_some() {
     Resume::Cancel
   } else if lane(entries).is_none() {
     Resume::Queue
@@ -57,6 +57,14 @@ pub fn resume(entries: &[Entry], cymgr_runs: bool) -> Resume {
   } else {
     Resume::Prepare
   }
+}
+
+/// The identity that the comlog says asked to cancel the job, if one did.
+pub fn asked_by(entries: &[Entry]) -> Option<IdentityName> {
+  entries.iter().find_map(|entry| match &entry.kind {
+    EventKind::CancelAsked { by } => Some(by.clone()),
+    _ => None,
+  })
 }
 
 /// The lane that admitted the job, if one did.
@@ -134,7 +142,11 @@ mod tests {
       (vec![accepted_kind(), admitted(), ready()], Resume::Launch),
     ];
     for (kinds, want) in cases {
-      assert_eq!(resume(&entries(kinds.clone()), false), want, "{kinds:?}");
+      assert_eq!(
+        resume(&entries(kinds.clone()), false, false),
+        want,
+        "{kinds:?}"
+      );
     }
   }
 
@@ -146,11 +158,11 @@ mod tests {
       ready(),
       EventKind::TaskStarted { task: TASK },
     ]);
-    assert_eq!(resume(&begun, true), Resume::Watch);
-    assert_eq!(resume(&begun, false), Resume::Lost);
+    assert_eq!(resume(&begun, true, false), Resume::Watch);
+    assert_eq!(resume(&begun, false, false), Resume::Lost);
 
     let launched = entries(vec![accepted_kind(), admitted(), ready()]);
-    assert_eq!(resume(&launched, true), Resume::Watch);
+    assert_eq!(resume(&launched, true, false), Resume::Watch);
   }
 
   #[test]
@@ -172,7 +184,7 @@ mod tests {
     ]);
     for cymgr_runs in [false, true] {
       assert_eq!(
-        resume(&ended, cymgr_runs),
+        resume(&ended, cymgr_runs, false),
         Resume::Ended {
           verdict: Verdict::Fail
         }
@@ -183,10 +195,28 @@ mod tests {
   #[test]
   fn a_job_asked_to_stop_before_its_cymgr_began_it_is_cancelled() {
     let queued = entries(vec![accepted_kind(), asked()]);
-    assert_eq!(resume(&queued, false), Resume::Cancel);
-    let ready = entries(vec![accepted_kind(), admitted(), ready(), asked()]);
-    assert_eq!(resume(&ready, false), Resume::Cancel);
-    assert_eq!(resume(&ready, true), Resume::Watch);
+    assert_eq!(resume(&queued, false, false), Resume::Cancel);
+    let made = entries(vec![accepted_kind(), admitted(), ready(), asked()]);
+    assert_eq!(resume(&made, false, false), Resume::Cancel);
+    assert_eq!(resume(&made, true, false), Resume::Watch);
+    assert_eq!(asked_by(&made), Some(IdentityName::parse("core").unwrap()));
+    assert_eq!(asked_by(&entries(vec![accepted_kind()])), None);
+  }
+
+  #[test]
+  fn a_cancel_file_cancels_a_job_that_no_cymgr_began_and_no_other_job() {
+    let queued = entries(vec![accepted_kind()]);
+    assert_eq!(resume(&queued, false, true), Resume::Cancel);
+    let made = entries(vec![accepted_kind(), admitted(), ready()]);
+    assert_eq!(resume(&made, false, true), Resume::Cancel);
+    assert_eq!(resume(&made, true, true), Resume::Watch);
+    let begun = entries(vec![
+      accepted_kind(),
+      admitted(),
+      ready(),
+      EventKind::TaskStarted { task: TASK },
+    ]);
+    assert_eq!(resume(&begun, false, true), Resume::Lost);
   }
 
   #[test]

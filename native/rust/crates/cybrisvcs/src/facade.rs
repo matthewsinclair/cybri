@@ -1,0 +1,165 @@
+//! The facade: the one surface that each binary calls.
+//!
+//! [`Facade`] implements fatline's trait [`Answer`] over the host. Each call
+//! reads what it needs, calls the host, and fits the answer to its budget.
+//! What each call means, and each refusal, is the host's
+//! ([`host`](crate::host)), and each view is a pure function of what the
+//! host read ([`view`]). So the facade holds no rule of its own. cybrid
+//! serves it on its socket, and a test can call it in process.
+//!
+//! A log is the task's own output, so each of its lines is untrusted text.
+//! A task that has not started has no log yet, and so no lines. A task that
+//! has started has its log, so the host refuses a call that finds no log for
+//! it.
+
+use std::collections::BTreeMap;
+use std::env;
+use std::io;
+use std::path::Path;
+
+use crate::fatline::serve::Answer;
+use crate::host::view::{self, About, LineCount, Lines};
+use crate::host::{Host, system};
+use crate::job::files::HostLenses;
+use crate::job::run::wall_clock;
+use crate::job::seal::for_each_chunk;
+use crate::model::calls::{
+  Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+};
+use crate::model::event::Stream;
+use crate::model::facts::Facts;
+use crate::model::lens::LensName;
+use crate::model::refusal::Refusal;
+use crate::model::result::{JobResult, JobStatus};
+use crate::wire::budget::Budget;
+
+/// The facade over one host.
+pub struct Facade {
+  host: Host,
+  about: About,
+}
+
+impl Facade {
+  /// The facade over `host`, which says `about` of itself in its facts and
+  /// in each result.
+  pub fn new(host: Host, about: About) -> Self {
+    Self { host, about }
+  }
+}
+
+impl Answer for Facade {
+  fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
+    self.host.admit(caller)
+  }
+
+  fn facts(&self, _: &Caller) -> Result<Facts, Refusal> {
+    let figures = system::figures().map_err(Refusal::internal)?;
+    Ok(Facts {
+      host: self.about.host.clone(),
+      at: wall_clock(),
+      os: env::consts::OS.to_owned(),
+      arch: env::consts::ARCH.to_owned(),
+      cores: system::cores().map_err(Refusal::internal)?,
+      memory_bytes: figures.memory_bytes,
+      load: figures.load,
+      disks: vec![system::disk(self.host.state_dir()).map_err(Refusal::internal)?],
+      lanes: self.host.lanes(),
+      tools: self.about.tools.clone(),
+      cybrid: self.about.cybrid.clone(),
+    })
+  }
+
+  fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
+    self.host.submit(caller, submit)
+  }
+
+  fn wait(&self, caller: &Caller, wait: Wait) -> Result<Waited, Refusal> {
+    self.host.wait(caller, &wait)
+  }
+
+  fn status(&self, caller: &Caller, asked: JobView) -> Result<JobStatus, Refusal> {
+    let (state, record) = self.host.job(caller, &asked.job)?;
+    view::status(&record, state, asked.budget).map_err(Refusal::internal)
+  }
+
+  fn result(&self, caller: &Caller, asked: JobView) -> Result<JobResult, Refusal> {
+    let (state, record) = self.host.job(caller, &asked.job)?;
+    let started = view::started(&record);
+    let mut lines = BTreeMap::new();
+    for (task, lens) in view::failures(&record).map_err(Refusal::internal)? {
+      let Some(lens) = lens else {
+        continue;
+      };
+      let log = self.host.log(&record.id, task, Stream::Stdout);
+      if let Some(held) = lens_lines(lens, &log, started.contains(&task), asked.budget)? {
+        lines.insert(task, held);
+      }
+    }
+    view::result(&record, state, &self.about, lines, asked.budget).map_err(Refusal::internal)
+  }
+
+  fn logs(&self, caller: &Caller, asked: LogsOf) -> Result<LogView, Refusal> {
+    let (_, record) = self.host.job(caller, &asked.job)?;
+    if !view::plans(&record, asked.task).map_err(Refusal::internal)? {
+      return Err(Refusal::TaskUnknown {
+        job: asked.job,
+        task: asked.task,
+      });
+    }
+    let began = view::started(&record).contains(&asked.task);
+    let log = self.host.log(&record.id, asked.task, asked.stream);
+    let lines = match asked.lens {
+      None => raw_lines(&log, began, asked.budget)?,
+      Some(lens) => lens_lines(lens, &log, began, asked.budget)?.ok_or_else(|| {
+        Refusal::internal(format_args!(
+          "this host has no reader for the lens {}",
+          lens.as_str()
+        ))
+      })?,
+    };
+    view::logs(lines, asked.budget).map_err(Refusal::internal)
+  }
+
+  fn cancel(&self, caller: &Caller, asked: JobRef) -> Result<Cancelled, Refusal> {
+    let state = self.host.cancel(caller, &asked.job)?;
+    Ok(Cancelled { state })
+  }
+}
+
+/// The lines of a log, as [`LineCount`] keeps them within the budget.
+/// `began` says if the task has started.
+fn raw_lines(log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> {
+  let mut count = LineCount::within(budget);
+  match for_each_chunk(log, |chunk| count.feed(chunk)) {
+    Ok(()) => Ok(count.finish()),
+    Err(error) => unread(log, began, &error),
+  }
+}
+
+/// The lines that the lens gives of a log within the budget, or `None` if
+/// this host has no reader for the lens. `began` says if the task has
+/// started.
+fn lens_lines(
+  lens: LensName,
+  log: &Path,
+  began: bool,
+  budget: Budget,
+) -> Result<Option<Lines>, Refusal> {
+  match HostLenses.lines(&lens, log, budget) {
+    Ok(shown) => Ok(shown.map(Lines::of_lens)),
+    Err(error) => unread(log, began, &error).map(Some),
+  }
+}
+
+/// A log that the host could not read. A task that has not started has no
+/// log yet, and so no lines. cymgr makes a task's logs before it starts the
+/// task, so the log of a task that started is lost, and the host says so.
+fn unread(log: &Path, began: bool, error: &io::Error) -> Result<Lines, Refusal> {
+  if error.kind() == io::ErrorKind::NotFound && !began {
+    return Ok(Lines::default());
+  }
+  Err(Refusal::internal(format_args!(
+    "cannot read the log {}: {error}",
+    log.display()
+  )))
+}

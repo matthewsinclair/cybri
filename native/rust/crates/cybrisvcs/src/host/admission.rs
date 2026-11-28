@@ -44,6 +44,30 @@ pub enum Seen {
   Conflict(JobId),
 }
 
+/// What a cancel does with a job, by where the job stands.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Asked {
+  /// The job has ended, so the cancel changes nothing.
+  Ended,
+  /// The job waited in its lane's queue. The book has taken it out, and the
+  /// host ends it now.
+  Dequeued,
+  /// A thread of the host holds the job, which is in this state. The job's
+  /// thread ends it before its cymgr starts, or its cymgr reads the cancel
+  /// file.
+  Held(JobState),
+}
+
+/// What a job's thread does when the job's cymgr could start.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Launch {
+  /// Start the job's cymgr: the job is `Running` now.
+  Go,
+  /// Start no cymgr. This identity asked to cancel the job, so the thread
+  /// ends it.
+  Cancelled(IdentityName),
+}
+
 /// The host's book of requests, jobs, and lanes.
 #[derive(Debug, Default)]
 pub struct Book {
@@ -57,6 +81,8 @@ struct Job {
   owner: Caller,
   state: JobState,
   lane: Option<LaneName>,
+  /// The identity that asked to cancel the job, if one did.
+  cancel: Option<IdentityName>,
 }
 
 #[derive(Debug, Default)]
@@ -88,6 +114,7 @@ impl Book {
         owner: caller,
         state: JobState::Queued,
         lane: None,
+        cancel: None,
       },
     );
   }
@@ -167,6 +194,55 @@ impl Book {
   pub fn state(&self, caller: &Caller, job: &JobId) -> Option<JobState> {
     let held = self.jobs.get(job)?;
     (*caller == Caller::Local || held.owner == *caller).then_some(held.state)
+  }
+
+  /// Takes the cancel that `by` asks for, if the caller can see the job, and
+  /// says what the host does next. A queued job leaves its queue, and no
+  /// thread takes it after this. Only the first cancel of a queued job gets
+  /// `Dequeued`, so one caller alone ends it: a queued job whose cancel was
+  /// taken is that caller's to end, and a later cancel gets `Held`.
+  pub fn cancel(&mut self, caller: &Caller, job: &JobId, by: IdentityName) -> Option<Asked> {
+    let state = self.state(caller, job)?;
+    let held = self.jobs.get_mut(job)?;
+    if state == JobState::Ended {
+      return Some(Asked::Ended);
+    }
+    if state != JobState::Queued || held.cancel.is_some() {
+      held.cancel.get_or_insert(by);
+      return Some(Asked::Held(state));
+    }
+    held.cancel = Some(by);
+    if let Some(lane) = held.lane.as_ref().and_then(|lane| self.lanes.get_mut(lane)) {
+      lane.queue.retain(|queued| queued != job);
+    }
+    Some(Asked::Dequeued)
+  }
+
+  /// Says if the job's thread may start its cymgr. If no cancel was asked,
+  /// the job is `Running` from now on, and a later cancel goes to its cymgr
+  /// through the cancel file.
+  pub fn launch(&mut self, job: &JobId) -> Launch {
+    // INVARIANT: a thread drives only a job that the book holds, because
+    // the host puts each job in the book before it starts the job's thread.
+    // So a job that the book does not hold cannot come here.
+    let Some(held) = self.jobs.get_mut(job) else {
+      return Launch::Go;
+    };
+    if let Some(by) = &held.cancel {
+      return Launch::Cancelled(by.clone());
+    }
+    held.state = JobState::Running;
+    Launch::Go
+  }
+
+  /// How many jobs each lane holds now: those that are being prepared, and
+  /// those that run.
+  pub fn in_use(&self) -> BTreeMap<LaneName, usize> {
+    self
+      .lanes
+      .iter()
+      .map(|(name, lane)| (name.clone(), lane.running.len()))
+      .collect()
   }
 }
 
@@ -283,5 +359,70 @@ mod tests {
       Some(JobState::Queued)
     );
     assert_eq!(book.state(&Caller::Local, &job("j2")), None);
+  }
+
+  #[test]
+  fn a_cancel_takes_a_queued_job_out_of_its_queue_and_marks_a_held_one() {
+    let mut book = Book::default();
+    let cargo = lane("cargo");
+    let core = agent("core");
+    for (n, id) in ["j1", "j2"].into_iter().enumerate() {
+      book.accept(
+        core.clone(),
+        request(&format!("r{n}")),
+        digest("a"),
+        job(id),
+      );
+      book.queue(&job(id), cargo.clone());
+    }
+    let limits = BTreeMap::from([(cargo.clone(), 1)]);
+    assert_eq!(book.admit(&limits), [(job("j1"), cargo.clone())]);
+    let by = IdentityName::parse("core").unwrap();
+
+    assert_eq!(book.cancel(&agent("other"), &job("j2"), by.clone()), None);
+    assert_eq!(
+      book.cancel(&core, &job("j2"), by.clone()),
+      Some(Asked::Dequeued)
+    );
+    assert_eq!(
+      book.cancel(&core, &job("j2"), by.clone()),
+      Some(Asked::Held(JobState::Queued)),
+      "only the first cancel of a queued job ends it"
+    );
+    assert_eq!(
+      book.cancel(&core, &job("j1"), by.clone()),
+      Some(Asked::Held(JobState::Preparing))
+    );
+    assert_eq!(book.launch(&job("j1")), Launch::Cancelled(by.clone()));
+
+    book.end(&job("j1"));
+    assert_eq!(
+      book.admit(&limits),
+      [],
+      "the lane has room, and the cancelled job is not in its queue"
+    );
+    book.end(&job("j2"));
+    assert_eq!(book.cancel(&core, &job("j1"), by), Some(Asked::Ended));
+  }
+
+  #[test]
+  fn a_job_that_no_cancel_asked_for_launches_and_holds_its_place_until_its_end() {
+    let mut book = Book::default();
+    let cargo = lane("cargo");
+    book.accept(agent("core"), request("r1"), digest("a"), job("j1"));
+    book.queue(&job("j1"), cargo.clone());
+    let admitted = book.admit(&BTreeMap::from([(cargo.clone(), 1)]));
+
+    assert_eq!(
+      book.in_use(),
+      BTreeMap::from([(cargo.clone(), admitted.len())])
+    );
+    assert_eq!(book.launch(&job("j1")), Launch::Go);
+    assert_eq!(
+      book.state(&Caller::Local, &job("j1")),
+      Some(JobState::Running)
+    );
+    book.end(&job("j1"));
+    assert_eq!(book.in_use(), BTreeMap::from([(cargo, 0)]));
   }
 }

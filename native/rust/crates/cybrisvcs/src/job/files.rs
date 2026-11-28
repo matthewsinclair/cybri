@@ -13,8 +13,10 @@
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
+use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::{Deserialize, Serialize};
 
@@ -23,8 +25,11 @@ use crate::model::event::Stream;
 use crate::model::ids::{IdentityName, JobId, TaskPath};
 use crate::model::work::{PlannedTask, Work};
 use crate::model::{LensName, TestCounts};
+use crate::wire::budget::Budget;
+use crate::wire::{Shown, Untrusted};
 
 use crate::job::machine::Rules;
+use crate::job::run::write_durably;
 use crate::job::seal::for_each_chunk;
 
 /// The name of the variable that cymgr sets to each task's own temporary
@@ -103,37 +108,7 @@ impl JobSpec {
   /// Checks the parts of the spec that the work does not check.
   pub fn check(&self) -> Result<(), SpecError> {
     absolute("workspace", &self.workspace)?;
-    absolute("launcher", &self.launcher.path)?;
-    if self
-      .surface
-      .path
-      .as_os_str()
-      .as_encoded_bytes()
-      .contains(&b'=')
-    {
-      return Err(SpecError::SurfaceHasEquals {
-        path: self.surface.path.clone(),
-      });
-    }
-    for (name, value) in &self.env {
-      if !is_name(name) {
-        return Err(SpecError::BadName { name: name.clone() });
-      }
-      if name == TMPDIR {
-        return Err(SpecError::SetsTmpdir);
-      }
-      no_nul("value of a variable", value)?;
-    }
-    for (what, program) in [
-      ("launcher", &self.launcher),
-      ("verb surface", &self.surface),
-    ] {
-      no_nul(what, &program.path.to_string_lossy())?;
-      for arg in &program.args {
-        no_nul(what, arg)?;
-      }
-    }
-    Ok(())
+    check_programs(&self.launcher, &self.surface, &self.env)
   }
 
   /// The program of a task's process, and its arguments: the launcher's
@@ -159,6 +134,41 @@ impl JobSpec {
     args.extend(task.args.iter().map(OsString::from));
     (&self.launcher.path, args)
   }
+}
+
+/// Checks the programs and the environment that each task of a job gets, so
+/// that the launcher can read its arguments: the launcher's path is
+/// absolute, the surface's path has no `=`, each variable has a name that a
+/// shell can use and is not [`TMPDIR`], and no text has a NUL. The host's
+/// policy is checked with it too, so a policy that no job could run with is
+/// refused at its read.
+pub fn check_programs(
+  launcher: &Program,
+  surface: &Program,
+  env: &BTreeMap<String, String>,
+) -> Result<(), SpecError> {
+  absolute("launcher", &launcher.path)?;
+  if surface.path.as_os_str().as_encoded_bytes().contains(&b'=') {
+    return Err(SpecError::SurfaceHasEquals {
+      path: surface.path.clone(),
+    });
+  }
+  for (name, value) in env {
+    if !is_name(name) {
+      return Err(SpecError::BadName { name: name.clone() });
+    }
+    if name == TMPDIR {
+      return Err(SpecError::SetsTmpdir);
+    }
+    no_nul("value of a variable", value)?;
+  }
+  for (what, program) in [("launcher", launcher), ("verb surface", surface)] {
+    no_nul(what, &program.path.to_string_lossy())?;
+    for arg in &program.args {
+      no_nul(what, arg)?;
+    }
+  }
+  Ok(())
 }
 
 fn absolute(what: &'static str, path: &Path) -> Result<(), SpecError> {
@@ -286,6 +296,71 @@ pub struct CancelAsk {
   pub by: IdentityName,
 }
 
+/// Why a job's cancel file cannot be read or written.
+#[derive(Debug, thiserror::Error)]
+pub enum CancelError {
+  /// The cancel file cannot be read.
+  #[error("cannot read the cancel file {path}: {source}")]
+  Read {
+    /// The cancel file.
+    path: PathBuf,
+    /// The error of the read.
+    #[source]
+    source: io::Error,
+  },
+  /// The cancel file is not a cancel.
+  #[error("the cancel file {path} is not a cancel: {source}")]
+  Parse {
+    /// The cancel file.
+    path: PathBuf,
+    /// Why it is not a cancel.
+    #[source]
+    source: serde_json::Error,
+  },
+  /// The cancel file cannot be written.
+  #[error("cannot write the cancel file {path}: {source}")]
+  Write {
+    /// The cancel file.
+    path: PathBuf,
+    /// The error of the write.
+    #[source]
+    source: io::Error,
+  },
+}
+
+impl JobDir {
+  /// The cancel that cybrid asked for, if the job's cancel file is there.
+  pub fn read_cancel(&self) -> Result<Option<CancelAsk>, CancelError> {
+    let path = self.cancel();
+    match fs::read(&path) {
+      Ok(bytes) => serde_json::from_slice(&bytes)
+        .map(Some)
+        .map_err(|source| CancelError::Parse { path, source }),
+      Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+      Err(source) => Err(CancelError::Read { path, source }),
+    }
+  }
+
+  /// Writes the job's cancel file whole, by a rename, so that cymgr never
+  /// reads a part of it. It returns when the file is on disk. Each write
+  /// has a part file of its own, so two writes at one time each rename a
+  /// whole file, and the cancel file is always one of them.
+  pub fn write_cancel(&self, ask: &CancelAsk) -> Result<(), CancelError> {
+    static WRITES: AtomicU64 = AtomicU64::new(0);
+    let path = self.cancel();
+    let write = WRITES.fetch_add(1, Ordering::Relaxed);
+    let part = self
+      .root
+      .join(format!("cancel.{}.{write}.part", std::process::id()));
+    let written = serde_json::to_vec(ask)
+      .map_err(io::Error::other)
+      .and_then(|bytes| write_durably(&part, &bytes))
+      .and_then(|()| fs::rename(&part, &path))
+      .and_then(|()| fs::File::open(&self.root)?.sync_all());
+    written.map_err(|source| CancelError::Write { path, source })
+  }
+}
+
 /// Counts the tests in a task's output.
 pub trait Lens {
   /// The counts of the named lens over the task's sealed stdout, or `None`
@@ -294,21 +369,43 @@ pub trait Lens {
 }
 
 /// The lenses that this host has. A test lens that this host has no reader
-/// for gives no counts, so a task that names it cannot pass.
+/// for gives no counts, so a task that names it cannot pass, and it gives no
+/// lines.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct HostLenses;
 
 impl Lens for HostLenses {
   fn counts(&self, lens: &LensName, stdout: &Path) -> io::Result<Option<TestCounts>> {
-    match lens {
-      LensName::Tap => {
-        let mut tap = Tap::new();
-        for_each_chunk(stdout, |chunk| tap.feed(chunk))?;
-        tap.finish();
-        Ok(Some(tap.counts()))
-      }
-      LensName::CargoTest => Ok(None),
+    Ok(read(lens, stdout)?.map(|tap| tap.counts()))
+  }
+}
+
+impl HostLenses {
+  /// The lines that the named lens gives of a log, as many as the budget
+  /// can show, and the count of all of them: for a test lens, the lines that
+  /// explain its failures. `None` if this host has no reader for the lens.
+  pub fn lines(
+    &self,
+    lens: &LensName,
+    log: &Path,
+    budget: Budget,
+  ) -> io::Result<Option<Shown<Untrusted>>> {
+    read(lens, log)?
+      .map(|tap| tap.lines(budget).map_err(io::Error::other))
+      .transpose()
+  }
+}
+
+/// Reads the log through the named lens, if this host has its reader.
+fn read(lens: &LensName, log: &Path) -> io::Result<Option<Tap>> {
+  match lens {
+    LensName::Tap => {
+      let mut tap = Tap::new();
+      for_each_chunk(log, |chunk| tap.feed(chunk))?;
+      tap.finish();
+      Ok(Some(tap))
     }
+    LensName::CargoTest => Ok(None),
   }
 }
 
@@ -457,5 +554,37 @@ mod tests {
     );
     assert_eq!(files.log(Stream::Stdout), files.root().join("stdout"));
     assert_eq!(files.log(Stream::Stderr), files.root().join("stderr"));
+  }
+
+  #[test]
+  fn cancels_that_are_written_at_one_time_each_leave_a_whole_cancel_file() {
+    let dir = crate::job::testdir::TestDir::new("files-cancel-race");
+    let job = JobDir::new(dir.path().join("job"));
+    fs::create_dir_all(job.root()).unwrap();
+    let writes = 50;
+    let writers: Vec<_> = ["core", "local"]
+      .into_iter()
+      .map(|name| {
+        let job = job.clone();
+        let by = IdentityName::parse(name).unwrap();
+        std::thread::spawn(move || {
+          for _ in 0..writes {
+            job.write_cancel(&CancelAsk { by: by.clone() }).unwrap();
+            assert!(job.read_cancel().unwrap().is_some());
+          }
+        })
+      })
+      .collect();
+    for writer in writers {
+      writer.join().unwrap();
+    }
+
+    assert!(job.read_cancel().unwrap().is_some());
+    let parts: Vec<String> = fs::read_dir(job.root())
+      .unwrap()
+      .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+      .filter(|name| name.ends_with(".part"))
+      .collect();
+    assert!(parts.is_empty(), "{parts:?}");
   }
 }

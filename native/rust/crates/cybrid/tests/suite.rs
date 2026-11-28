@@ -5,7 +5,13 @@
 //! itself, so a file that is not declared here is never compiled. testkit's
 //! sweep fails on such a file.
 
+#[path = "daemon.rs"]
+mod daemon;
+#[path = "facade.rs"]
+mod facade;
 #[path = "job.rs"]
 mod job;
 #[path = "restart.rs"]
 mod restart;
+#[path = "support.rs"]
+mod support;

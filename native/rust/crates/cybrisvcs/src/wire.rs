@@ -19,6 +19,7 @@ pub mod method;
 pub mod rfc3339;
 pub mod shown;
 pub mod socket;
+pub mod unique;
 pub mod untrusted;
 pub mod version;
 pub(crate) mod wire_names;

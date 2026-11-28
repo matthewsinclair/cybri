@@ -130,13 +130,21 @@ pub enum FitError {
   /// The list has more items than its total.
   #[error(transparent)]
   Shown(#[from] ShownError),
+  /// The bytes given leave no room for the list's frame.
+  #[error("{bytes} bytes leave no room for the frame of a list, which takes {frame}")]
+  NoRoom {
+    /// The bytes given.
+    bytes: usize,
+    /// The bytes that the frame takes.
+    frame: usize,
+  },
 }
 
 /// Takes items from the front of the list while the `Shown`'s JSON stays
 /// within the budget. What does not fit is left out, and `total` counts it.
-pub fn fit<T: Serialize>(items: Vec<T>, budget: Budget) -> Result<Shown<T>, EncodeError> {
+pub fn fit<T: Serialize>(items: Vec<T>, budget: Budget) -> Result<Shown<T>, FitError> {
   let total = items.len() as u64;
-  take_within(items, total, budget)
+  fit_within(items, total, bytes_of(budget))
 }
 
 /// As [`fit`], for items that are the first of a longer list of `total`, eg
@@ -147,28 +155,39 @@ pub fn fit_first<T: Serialize>(
   total: u64,
   budget: Budget,
 ) -> Result<Shown<T>, FitError> {
+  fit_within(items, total, bytes_of(budget))
+}
+
+/// The bytes that the JSON of a `Shown` with no items takes, for a list of
+/// `total`. `shown` is measured as wide as `total`, because it is never
+/// more, so the frame is never smaller than it will be.
+pub fn frame_len(total: u64) -> usize {
+  format!("{{\"shown\":{total},\"total\":{total},\"items\":[]}}").len()
+}
+
+/// Takes items from the front of `items`, the first of a list of `total`,
+/// while the `Shown`'s JSON, its frame included, stays within `bytes`. What
+/// does not fit is left out, and `total` counts it. An answer whose lists
+/// share its budget gives each list the bytes that are left. Bytes below
+/// the frame get [`FitError::NoRoom`], never a `Shown` over its bytes.
+pub fn fit_within<T: Serialize>(
+  items: Vec<T>,
+  total: u64,
+  bytes: usize,
+) -> Result<Shown<T>, FitError> {
   let shown = items.len() as u64;
   if shown > total {
     return Err(ShownError::MoreThanTotal { shown, total }.into());
   }
-  Ok(take_within(items, total, budget)?)
-}
-
-/// The front of `items` whose `Shown` of `total` stays within the budget.
-/// The caller gives at most `total` items.
-fn take_within<T: Serialize>(
-  items: Vec<T>,
-  total: u64,
-  budget: Budget,
-) -> Result<Shown<T>, EncodeError> {
-  // The frame with no items. `shown` is written as wide as `total`, because
-  // it is never more, so the frame is never smaller than it will be.
-  let frame = format!("{{\"shown\":{total},\"total\":{total},\"items\":[]}}").len();
-  let limit = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
+  let frame = frame_len(total);
+  if bytes < frame {
+    return Err(FitError::NoRoom { bytes, frame });
+  }
+  let limit = bytes;
   let mut used = frame;
   let mut taken = Vec::new();
   for item in items {
-    let size = serde_json::to_vec(&item)?.len();
+    let size = serde_json::to_vec(&item).map_err(EncodeError::from)?.len();
     let comma = usize::from(!taken.is_empty());
     if used + comma + size > limit {
       break;
@@ -182,6 +201,11 @@ fn take_within<T: Serialize>(
     items: taken,
     total,
   })
+}
+
+/// A budget's bytes.
+fn bytes_of(budget: Budget) -> usize {
+  usize::try_from(budget.bytes()).unwrap_or(usize::MAX)
 }
 
 #[cfg(test)]
@@ -268,8 +292,11 @@ mod tests {
   #[test]
   fn fit_takes_every_item_that_fits_to_the_last_byte() {
     // Fewer than 10 items, so `shown` is as wide as `total`, and the frame
-    // that fit counts is the frame on the wire.
-    let items: Vec<String> = (1..10).map(|n| "x".repeat(n * 30)).collect();
+    // that fit counts is the frame on the wire. Each item is a part of the
+    // smallest budget, so the first counts give budgets below it, and the
+    // later ones budgets in range.
+    let step = Budget::MIN.bytes() as usize / 4;
+    let items: Vec<String> = (1..10).map(|n| "x".repeat(n * step)).collect();
     let total = items.len() as u64;
     let mut tried = 0;
     for count in 1..=items.len() {
@@ -336,6 +363,29 @@ mod tests {
       fit_first(items, total, Budget::DEFAULT),
       Err(FitError::Shown(ShownError::MoreThanTotal { .. }))
     ));
+  }
+
+  #[test]
+  fn fit_within_counts_its_frame_and_refuses_bytes_below_it() {
+    let items = vec![1u64, 2, 3];
+    let total = items.len() as u64;
+    let frame = frame_len(total);
+    assert!(matches!(
+      fit_within(items.clone(), total, frame - 1),
+      Err(FitError::NoRoom { .. })
+    ));
+
+    let none = fit_within(items.clone(), total, frame).unwrap();
+    assert_eq!(none.shown(), 0);
+    assert!(serde_json::to_vec(&none).unwrap().len() <= frame);
+
+    let whole = serde_json::to_vec(&Shown::all(items.clone()))
+      .unwrap()
+      .len();
+    let all = fit_within(items.clone(), total, whole).unwrap();
+    assert!(all.is_whole());
+    let short = fit_within(items, total, whole - 1).unwrap();
+    assert!(!short.is_whole());
   }
 
   #[test]

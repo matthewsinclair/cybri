@@ -24,10 +24,12 @@ pub enum BudgetError {
 }
 
 impl Budget {
-  /// The budget of a result the caller did not size: 2 KB.
+  /// The budget of a result the caller did not size: 2 KiB.
   pub const DEFAULT: Budget = Budget(2048);
-  /// The smallest budget a host takes: room for a verdict and its counts.
-  pub const MIN: Budget = Budget(256);
+  /// The smallest budget a host takes: 2 KiB, the power of two that holds
+  /// the largest frame of each answer that takes a budget, with each of its
+  /// lists empty. A test of the host's views measures those frames.
+  pub const MIN: Budget = Budget(2048);
   /// The largest budget: a whole line, less the envelope's room.
   pub const MAX: Budget = Budget(MAX_LINE_BYTES as u32 - ENVELOPE_ROOM);
 
