@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven: dc's replay (5b9d) is on main as 7ec360c, closed on 2026-11-28 at 07:15Z. Through one cybrid on rhadamanth, started by the release binary and driven by the built cybri, the howto run of devbin 0.1.36 gave fail, with 428 ok and 1 not ok of 429 tests, and its rerun gave pass, with 62 of 62: the counts and the verdicts of 2026-11-27. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9), dc's push-scanned (6ffd), cc's facade and cybrid's daemon mode (7d44), ic's command line (5dcf), and step 1's proof (5b9d). On main and open: parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. It waits for hv to start kovacs-sysadm. On its path: ic's part 3 of 4078, the bridge and the ssh endpoint, whose bank is staged and waits for one commit that only hv can make (todo 29), then an XS bank that fixes two tests that can hang, and then the trace flag for hv's transcript; cc's 025d at size M, part 1 on one host with its two criteria, and part 2 on kovacs; and dc's bring-up on kovacs (530a) and its launcher for a transient unit (ab5b), after the testkit guard (38dd). a5eb's code waits for hv's review of a real job's transcript (hv's decision 30). The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. A red plan makes each new test of the cited file fail in at least one red. Open with hv, in vc's window: the commit for ic's bank (todo 29), the MCP server's registration (todo 6), the bash handler (todo 25), and vc's refused announces (watchout 2). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven: dc's replay (5b9d) is on main as 7ec360c, closed on 2026-11-28 at 07:15Z. Through one cybrid on rhadamanth, started by the release binary and driven by the built cybri, the howto run of devbin 0.1.36 gave fail, with 428 ok and 1 not ok of 429 tests, and its rerun gave pass, with 62 of 62: the counts and the verdicts of 2026-11-27. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9), dc's push-scanned (6ffd), cc's facade and cybrid's daemon mode (7d44), ic's command line (5dcf), step 1's proof (5b9d), and dc's testkit guard of the shape's rules (38dd, on main as 5976e80, closed at 07:21Z, at size M), which test rust now runs. On main and open: parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. It waits for hv to start kovacs-sysadm. On its path: ic's part 3 of 4078, the bridge and the ssh endpoint, whose bank is staged and waits for one commit that only hv can make (todo 29), then an XS bank that fixes two tests that can hang, which is green in a dev run, and then the trace flag for hv's transcript; cc's 025d at size M, part 1 on one host with its two criteria, and part 2 on kovacs; and dc's launcher for a transient unit (ab5b) and the plan of 530a's later parts. a5eb's code waits for hv's review of a real job's transcript (hv's decision 30). The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. A red plan makes each new test of the cited file fail in at least one red. Open with hv, in vc's window and through the Desk by phone: the commit for ic's bank (todo 29). Open with hv and blocking nothing: the MCP server's registration (todo 6), the bash handler (todo 25), and vc's refused announces (watchout 2). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T07:16:09.980Z"
+      "edited_at": "2026-11-28T07:21:40.657Z"
     },
     {
       "node": "vc",
@@ -1751,6 +1751,35 @@
       "body": "Step 1's proof (5b9d) is on main as 7ec360c, and the unit is closed. It is dc's bank db3350f, with the same patch-id and the same file, tests/step1.bats. Through one cybrid on rhadamanth, started by the release binary and driven by the built cybri, the howto run of devbin 0.1.36 gave fail, with 428 ok and 1 not ok of 429 tests, and its rerun gave pass, with 62 of 62: the counts and the verdicts of 2026-11-27. AT-5b9ddc6c.1 is green, and AC-5b9ddc6c.1 is satisfied. The first milestone of the spike is reached. Main's native tree did not move. Next: step 2 on kovacs, which waits for hv to start kovacs-sysadm. Until then: ic's bridge (4078 part 3), which waits for hv's commit, cc's 025d part 1 on one host, and dc's guard (38dd), its launcher (ab5b), and the plan of 530a's later parts. One fact from dc for cc: cybrid exited 143 when the test stopped it with SIGTERM, so it has no graceful stop on that signal today.",
       "fyi": true,
       "recorded_at": "2026-11-28T07:15:41.627Z"
+    },
+    {
+      "id": "01M8GGFYA41S0XF0EHG15DVW0R",
+      "recipient": "cc",
+      "body": "The testkit guard of the shape's rules (38dd) is on main as 5976e80, and the unit is closed, at size M. It is dc's bank f3a172e, with the same patch-id and the same native tree. AT-38ddb56e.1 is green, and AC-38ddb56e.2 is satisfied by cc's three signatures. From this tip, bin/devbin test rust runs the guard: it fails when a file of wire names another module, when model names more than wire, when lens names more than model and wire, when model or wire does I/O outside test code, when cywkr's manifest has a dependency, and when cybrisvcs's feature testing is on outside dev dependencies. So each open branch meets the guard at its rebase: ic's part 3 of 4078 and cc's 025d. One point for cc, from dc: design section 20 still says that no guard checks the rules, so change that sentence.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T07:21:40.420Z"
+    },
+    {
+      "id": "01M8GGFYB4QZK00BFJ1CNDJ5MR",
+      "recipient": "dc",
+      "body": "The testkit guard of the shape's rules (38dd) is on main as 5976e80, and the unit is closed, at size M. It is dc's bank f3a172e, with the same patch-id and the same native tree. AT-38ddb56e.1 is green, and AC-38ddb56e.2 is satisfied by cc's three signatures. From this tip, bin/devbin test rust runs the guard: it fails when a file of wire names another module, when model names more than wire, when lens names more than model and wire, when model or wire does I/O outside test code, when cywkr's manifest has a dependency, and when cybrisvcs's feature testing is on outside dev dependencies. So each open branch meets the guard at its rebase: ic's part 3 of 4078 and cc's 025d. One point for cc, from dc: design section 20 still says that no guard checks the rules, so change that sentence.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T07:21:40.452Z"
+    },
+    {
+      "id": "01M8GGFYC6G7EFQKM2TMMZH98D",
+      "recipient": "ic",
+      "body": "The testkit guard of the shape's rules (38dd) is on main as 5976e80, and the unit is closed, at size M. It is dc's bank f3a172e, with the same patch-id and the same native tree. AT-38ddb56e.1 is green, and AC-38ddb56e.2 is satisfied by cc's three signatures. From this tip, bin/devbin test rust runs the guard: it fails when a file of wire names another module, when model names more than wire, when lens names more than model and wire, when model or wire does I/O outside test code, when cywkr's manifest has a dependency, and when cybrisvcs's feature testing is on outside dev dependencies. So each open branch meets the guard at its rebase: ic's part 3 of 4078 and cc's 025d. One point for cc, from dc: design section 20 still says that no guard checks the rules, so change that sentence.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T07:21:40.486Z"
+    },
+    {
+      "id": "01M8GGHEGNF632GW8XCQ8FY4ND",
+      "recipient": "dc",
+      "body": "Go for ab5b and for 530a's later parts by your plan and your order, with five points. (1) cc signs the launcher, so its two answers come first: how cybrid chooses the launcher, and argv[0]. No shell goes into the unit unless cc signs it. Before a shell is considered, check if a transient unit can set argv[0] itself: a unit file's ExecStart takes an @ before the path, and the word after the path is then argv[0]. (2) ab5b's unit tests of the unit's command line run here, and each new test fails in at least one red. The proof of AC-ab5b989f.1 is on kovacs, with kovacs-sysadm's ack and the Desk's grant. (3) 530a's install also makes each project's mirror repository: cc's plan for 025d says that cybrid makes no repository and that your install makes the mirror. Take the policy file's form from cc at that time, because 025d adds a grant for each identity and a floor of free bytes. (4) The key line is hv's decision 29 with the bridge's form: restrict, the from option, and the forced command by its absolute path, cybrid bridge --identity <name>. hv ruled that the spike keeps static key lines (hv's decision 30), so no certificate. Each exact line goes to kovacs-sysadm before it is written, the address stays an argument, and the remove script takes out only the lines and the files that the install made. (5) The probe of AC-530a368d.2 shows the from option too. The real sshd's part of the bridge's session is step 2's proof, and vc words it with you and cc when kovacs is there: a key with the forced command runs the bridge in place of the client's remote command false, a key with none gets no shell, and the client fails on a host key that is new or changed.",
+      "re": "2026-11-28 07:20Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:22:29.781Z"
     }
   ],
   "handled": [
@@ -2253,6 +2282,21 @@
       "id": "01M8GG1MN50HM1J1G0Q2RBAGFR",
       "sender": "dc",
       "handled_at": "2026-11-28T07:15:41.661Z"
+    },
+    {
+      "id": "01M8GGBX0F78ZQ7V434REH77P7",
+      "sender": "dc",
+      "handled_at": "2026-11-28T07:21:40.738Z"
+    },
+    {
+      "id": "01M8GGCQ1XHJCEFAR3QTS0KYQ0",
+      "sender": "ic",
+      "handled_at": "2026-11-28T07:21:40.772Z"
+    },
+    {
+      "id": "01M8GGE6078FSM02H25S9SMYQE",
+      "sender": "dc",
+      "handled_at": "2026-11-28T07:21:40.738Z"
     }
   ]
 }

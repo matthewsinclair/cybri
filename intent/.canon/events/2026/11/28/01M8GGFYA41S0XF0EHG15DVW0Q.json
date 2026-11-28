@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGFYA41S0XF0EHG15DVW0Q",
+  "ts": "2026-11-28T07:21:40.420Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The testkit guard of the shape's rules (38dd) is on main as 5976e80, and the unit is closed, at size M. It is dc's bank f3a172e, with the same patch-id and the same native tree. AT-38ddb56e.1 is green, and AC-38ddb56e.2 is satisfied by cc's three signatures. From this tip, bin/devbin test rust runs the guard: it fails when a file of wire names another module, when model names more than wire, when lens names more than model and wire, when model or wire does I/O outside test code, when cywkr's manifest has a dependency, and when cybrisvcs's feature testing is on outside dev dependencies. So each open branch meets the guard at its rebase: ic's part 3 of 4078 and cc's 025d. One point for cc, from dc: design section 20 still says that no guard checks the rules, so change that sentence.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

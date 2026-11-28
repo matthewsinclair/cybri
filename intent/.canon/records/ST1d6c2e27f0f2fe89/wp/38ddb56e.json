@@ -2,8 +2,8 @@
   "id": "38ddb56e",
   "origin": "01M8FA7CYNG2GJA3KG38QJN4HF",
   "title": "testkit's guard for the shape's rules: what model, wire, and lens may name, and what cywkr links",
-  "scope": "XS",
-  "status": "wip",
+  "scope": "M",
+  "status": "done",
   "objective": "Design section 20 gives the rules of the shape. They keep model and wire free to become crates later, by a move, and they keep cywkr small. No guard checks them yet. This unit puts the guard in testkit, so a breach fails the suite and no review has to find it.",
   "body": "",
   "preamble": ""

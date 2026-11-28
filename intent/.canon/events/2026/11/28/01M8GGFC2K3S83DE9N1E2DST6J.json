@@ -1,0 +1,14 @@
+{
+  "id": "01M8GGFC2K3S83DE9N1E2DST6J",
+  "ts": "2026-11-28T07:21:21.747Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-38ddb56e.2"
+  },
+  "payload": {
+    "evidence": "cc signed the rules as the guard reads them, in three messages to dc on 2026-11-28, which dc's board holds. One: cc signed dc's reading of design section 20, with its corrections on a module's own names, the supers that climb to the root, doc comments, test code, and cywkr's dev dependencies. Two: cc said yes to dc's sharpening of the I/O rule and to three additions, a glob of the root, a path to a root name that is not a module, and a features entry that turns on cybrisvcs's feature testing, with the words: With these, I sign the rules as the guard reads them. Three: after the critic's review, cc said yes to each of four changes: rustix and two unix modules of std are I/O, a glob or an alias of std::io is I/O, a ruled module that lib.rs does not declare as a file of its own is a breach, and the feature rule reads a renamed entry and the workspace's own dependencies. The bank f3a172e, on main as 5976e80, states these rules in its message."
+  }
+}

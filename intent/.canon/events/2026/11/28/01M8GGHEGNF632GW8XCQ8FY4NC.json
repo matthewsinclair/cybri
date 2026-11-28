@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGHEGNF632GW8XCQ8FY4NC",
+  "ts": "2026-11-28T07:22:29.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for ab5b and for 530a's later parts by your plan and your order, with five points. (1) cc signs the launcher, so its two answers come first: how cybrid chooses the launcher, and argv[0]. No shell goes into the unit unless cc signs it. Before a shell is considered, check if a transient unit can set argv[0] itself: a unit file's ExecStart takes an @ before the path, and the word after the path is then argv[0]. (2) ab5b's unit tests of the unit's command line run here, and each new test fails in at least one red. The proof of AC-ab5b989f.1 is on kovacs, with kovacs-sysadm's ack and the Desk's grant. (3) 530a's install also makes each project's mirror repository: cc's plan for 025d says that cybrid makes no repository and that your install makes the mirror. Take the policy file's form from cc at that time, because 025d adds a grant for each identity and a floor of free bytes. (4) The key line is hv's decision 29 with the bridge's form: restrict, the from option, and the forced command by its absolute path, cybrid bridge --identity <name>. hv ruled that the spike keeps static key lines (hv's decision 30), so no certificate. Each exact line goes to kovacs-sysadm before it is written, the address stays an argument, and the remove script takes out only the lines and the files that the install made. (5) The probe of AC-530a368d.2 shows the from option too. The real sshd's part of the bridge's session is step 2's proof, and vc words it with you and cc when kovacs is there: a key with the forced command runs the bridge in place of the client's remote command false, a key with none gets no shell, and the client fails on a host key that is new or changed.",
+    "fyi": false,
+    "re": "2026-11-28 07:20Z",
+    "recipient": "dc"
+  }
+}

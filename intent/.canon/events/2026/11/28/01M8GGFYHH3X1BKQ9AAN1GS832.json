@@ -1,0 +1,16 @@
+{
+  "id": "01M8GGFYHH3X1BKQ9AAN1GS832",
+  "ts": "2026-11-28T07:21:40.657Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven: dc's replay (5b9d) is on main as 7ec360c, closed on 2026-11-28 at 07:15Z. Through one cybrid on rhadamanth, started by the release binary and driven by the built cybri, the howto run of devbin 0.1.36 gave fail, with 428 ok and 1 not ok of 429 tests, and its rerun gave pass, with 62 of 62: the counts and the verdicts of 2026-11-27. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9), dc's push-scanned (6ffd), cc's facade and cybrid's daemon mode (7d44), ic's command line (5dcf), step 1's proof (5b9d), and dc's testkit guard of the shape's rules (38dd, on main as 5976e80, closed at 07:21Z, at size M), which test rust now runs. On main and open: parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. It waits for hv to start kovacs-sysadm. On its path: ic's part 3 of 4078, the bridge and the ssh endpoint, whose bank is staged and waits for one commit that only hv can make (todo 29), then an XS bank that fixes two tests that can hang, which is green in a dev run, and then the trace flag for hv's transcript; cc's 025d at size M, part 1 on one host with its two criteria, and part 2 on kovacs; and dc's launcher for a transient unit (ab5b) and the plan of 530a's later parts. a5eb's code waits for hv's review of a real job's transcript (hv's decision 30). The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. A red plan makes each new test of the cited file fail in at least one red. Open with hv, in vc's window and through the Desk by phone: the commit for ic's bank (todo 29). Open with hv and blocking nothing: the MCP server's registration (todo 6), the bash handler (todo 25), and vc's refused announces (watchout 2). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

@@ -1,8 +1,8 @@
 ---
 wp_id: WP-38dd
 title: testkit's guard for the shape's rules: what model, wire, and lens may name, and what cywkr links
-scope: XS
-status: WIP
+scope: M
+status: Done
 ---
 
 # WP-38dd: testkit's guard for the shape's rules: what model, wire, and lens may name, and what cywkr links

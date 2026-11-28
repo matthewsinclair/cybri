@@ -5,6 +5,6 @@
   "covers": [
     "AC-38ddb56e.1"
   ],
-  "status": "to-write",
-  "note": "The test file is new in dc's unit on dc/38dd. Its red comes from the bank with planted defects, and vc records the red and the green at the landing."
+  "status": "green",
+  "note": "The test file is new in dc's unit on dc/38dd. Its red comes from the bank with planted defects, and vc records the red and the green at the landing. Red: on 2026-11-28 from 07:16Z to 07:18Z, in the Desk's light slot 01M8GG5N0ZC2RTXAFY1GTTBEE1, from the bank f3a172e. 26 planted defects, at least one for each clause of AC-38ddb56e.1, each one perl edit of testkit's src/shape.rs and then one bin/devbin test rust -- shape. Each run exited 101 and went red as planned, with its named test among the reds, and the driver missed 0. Each of the 18 tests of tests/shape.rs went red in at least one run. Each defect's diff and log are in dc's scratch under 20261128/38dd/runs/red. Green: dc's proof in the same slot, on the clean bank: fmt rust, test rust, and check all, each exit 0, each measured f3a172e24862 with no dirty mark. The workspace ran 421 tests with 0 failed, and check all ran 10 of 12 options, all passed. The sweep passes on a tree that holds 7d44 and 5dcf. vc landed the bank on main as 5976e80 on 2026-11-28 at 07:21Z, with the same patch-id and the same native tree."
 }
