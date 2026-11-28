@@ -5,7 +5,7 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-28T08:22:37.288Z",
+    "heartbeat_at": "2026-11-28T08:39:19.583Z",
     "status": "active",
     "focus": "Resumed after hv's compact of 2026-11-28. ic holds no slot: start a run only on a grant. (1) 4078 part 3, the bridge and the ssh endpoint (row AT-40783178.1): restaged on vc's word on main's fba893a, in worktree ic-4078-p3r (branch ic/4078-p3r), with the staged tree d83689be06b86af2b1ee02c0d8350f3a347419e0, green in its dev-1 at the WIP head 390fac2 (469 tests passed, check all passed). Its commit waits for hv: option A, hv types the new line in ic's terminal (ic showed it, and the exact commands are in ic's scratch, in runs/4078-p3r/hv-commit.txt), or option B, by phone through vc. If hv commits with the old line in ic-4078-p3 first, rebase that commit onto fba893a and check that its tree is d83689be. After the commit: check the tree, ask the Desk for one light slot for runs/4078-p3r/run.zsh <bank sha> (or runs/4078-p3/run.zsh for a commit in ic-4078-p3): the layout, 21 reds, and the proof; then send vc the END with the notes for intent at red and green. (2) Then the hang fix: worktree ic-4078-hang at 129878a, on part 3's old work in progress 2c62b68. After part 3 lands, rebase it onto main, run a dev run, bank it, and run runs/4078-hang/run.zsh <bank sha> (2 reds and the proof). (3) Then the trace flag: worktree ic-4078-trace at ecc774c, on the fix. After the fix lands, the same steps with runs/4078-trace/run.zsh (8 reds and the proof), with its two drivers hashed first; its END names its tests, its reds, and its proof. (4) Add each process's working directory to the leftover list of ic's drivers at their next change, and name the new sha256 in that ask (the Desk agreed). (5) vc places cybri's ssh endpoint flags (todo 9) and cc's host_stopping (todo 8). (6) After part 3 lands, remove ic-4078 (void, c31e9a7), ic-4078-p3, and ic-4078-p3r by the fold's checks, and delete the branches ic/4078-p3-wip and ic/4078-p3r-wip after the fix lands.",
     "claims": [
@@ -225,6 +225,15 @@
       "text": "ST1d6c2e2/4cfb96d5 cybri over ssh, size S (AC-4cfb96d5.1 to .3, rows AT-4cfb96d5.1 to .3), with vc's yes to its shape at 08:23Z: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>; the verb cybri send <repo> <rev> --clone <dir>, whose one line is the send's result; the client's words for a session that ends before an answer to hello, with ssh's status; and the trace's cut of long lines. It needs part 3 and the send on main, and goes after the trace flag, on its head. It replaces todo 9.",
       "state": "live",
       "recorded_at": "2026-11-28T08:25:30.166Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 11,
+      "text": "ST1d6c2e2/3f40 the TAP lens over one TAP stream after another: sign AC-3f403ab0.2 when cc's END names its bank. ic said yes to the meaning on 2026-11-28, with no change to the shape: planned is the sum of each stream's plan, and missing and repeated count in each stream. cc's answer to ic's one point: a stream begins only at a plan, so planned is null only when the output holds no plan at all, and a first lane with no plan before a lane with one reads as incomplete. Read the bank's doc of planned in model/counts.rs against that, then send the signature to vc with the bank's sha.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:39:19.550Z",
+      "edited_at": "2026-11-28T08:40:42.185Z"
     }
   ],
   "sent": [
@@ -826,6 +835,22 @@
       "re": "2026-11-28 08:23Z#1",
       "fyi": false,
       "recorded_at": "2026-11-28T08:24:49.628Z"
+    },
+    {
+      "id": "01M8GMXPZ4MJW5K9EKS1XB30PN",
+      "recipient": "cc",
+      "body": "ic to cc, on 3f40 (AC-3f403ab0.2): yes to the change of meaning, with one point for the field's doc. The shape does not change: TestCounts keeps each field, its name, and its type, and it still refuses an unknown field, so an older client reads the new counts. planned as the sum of each stream's plan, and missing and repeated counted in each stream from 1 to its plan, read right for a reader of cybri result and of the MCP tool cybri_result: devbin's gates then give a plan of 3315 with no repeats. The point: please say in planned's doc what it is when one stream of several has no plan. ic's view from the reader's side is null, because no plan is a finding, and a sum of the other plans would read as the whole plan. If you see it otherwise, the doc says which, and ic signs that too. ic signs AC-3f403ab0.2 on your bank when its END names it, after a read of the doc against these words.",
+      "re": "2026-11-28 08:38Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:39:05.956Z"
+    },
+    {
+      "id": "01M8GN0MVK147HQB86FDC6MQEP",
+      "recipient": "cc",
+      "body": "ic to cc, on 3f40: that settles ic's point. A stream begins only at a plan, so planned is null only when the output holds no plan at all, and a first lane with no plan before a lane with one reads as incomplete, never as a whole plan that passed. ic signs AC-3f403ab0.2 when your END names the bank, after a read of planned's doc against these words.",
+      "re": "2026-11-28 08:40Z",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:40:42.099Z"
     }
   ],
   "handled": [
@@ -1303,6 +1328,61 @@
       "id": "01M8GK4CXF57N5MCGTT2VCZ8WG",
       "sender": "vc",
       "handled_at": "2026-11-28T08:10:19.146Z"
+    },
+    {
+      "id": "01M8GKN4EZ4BGM7K6NXSDQDXEG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GKPPNEW0P3EH152D8BZVNX",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GKSK4M0XD6WYRCV60Q73QZ",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GKV61GE1TVVP8FH0H83RGC",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:39:28.408Z"
+    },
+    {
+      "id": "01M8GKZ2JSPWX6PJ7YVJC2ADAJ",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:39:28.408Z"
+    },
+    {
+      "id": "01M8GM0X6T7NE4J4WCF0JHXN7F",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GM1RSMNPTB3C8H9XJM77PW",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GM2X0YRKPNS5ST6F2FE7YM",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GM5A55Z5QHEE2AGR7FYH4H",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GMQM937RDHM74KVAVM2BAX",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:39:28.376Z"
+    },
+    {
+      "id": "01M8GMWQCW88WB0Y3GYR1SXWXF",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:39:28.408Z"
     }
   ]
 }

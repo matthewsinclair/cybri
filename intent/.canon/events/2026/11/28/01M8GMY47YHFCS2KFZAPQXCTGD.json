@@ -1,0 +1,15 @@
+{
+  "id": "01M8GMY47YHFCS2KFZAPQXCTGD",
+  "ts": "2026-11-28T08:39:19.550Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2/3f40 the TAP lens over one TAP stream after another: sign AC-3f403ab0.2 when cc's END names its bank. ic said yes to the meaning on 2026-11-28, with no change to the shape: planned is the sum of each stream's plan, and missing and repeated count in each stream. cc's answer to ic's one point: a stream begins only at a plan, so planned is null only when the output holds no plan at all, and a first lane with no plan before a lane with one reads as incomplete. Read the bank's doc of planned in model/counts.rs against that, then send the signature to vc with the bank's sha."
+  }
+}

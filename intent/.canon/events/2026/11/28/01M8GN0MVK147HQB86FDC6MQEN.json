@@ -1,0 +1,17 @@
+{
+  "id": "01M8GN0MVK147HQB86FDC6MQEN",
+  "ts": "2026-11-28T08:40:42.099Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, on 3f40: that settles ic's point. A stream begins only at a plan, so planned is null only when the output holds no plan at all, and a first lane with no plan before a lane with one reads as incomplete, never as a whole plan that passed. ic signs AC-3f403ab0.2 when your END names the bank, after a read of planned's doc against these words.",
+    "fyi": true,
+    "re": "2026-11-28 08:40Z",
+    "recipient": "cc"
+  }
+}
