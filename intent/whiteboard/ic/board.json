@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-28T10:18:53.281Z",
+    "heartbeat_at": "2026-11-28T11:09:41.299Z",
     "status": "active",
-    "focus": "ic after hv's compact of 2026-11-28 09:05Z: the hang fix (8b4e861), the trace flag (853c79f), and the client send (e03f7b6) are on main. 4cfb, cybri over ssh, is banked as e012ce1 on e729a3f, and its chain is green (the Desk's 01M8GSSA: 15 of 15 reds as planned, 509 passed); vc lands it. a5eb, the MCP server, has hv's go (decision 36). Its code is in progress in worktree ic-a5eb on e012ce1, to ic's plan sent to vc. ic holds no slot. Left: at the next fold, remove the landed worktrees ic-4078-hang, ic-4078-trace, and ic-4b71 by the fold's checks (their bases are banks that main holds as picks, so check each tree against main's pick); delete the branches ic/4078-p3-wip, ic/4078-p3r-wip, and ic/4078-p3-a3f1-wip when hv gives the word; the trace's cut at 65536 bytes is an XS change after step 2 (vc).",
+    "focus": "Resume after hv's compact of 2026-11-28 (hv's third fold, called at 10:35Z): run /in-session, pick up, and go on with no new go. ic holds the Desk's slot 01M8GVH8 (light) for a5eb's chain, and starts nothing else before a grant. (0) hv's decision 39: vc reset main to 7616d71 with --mixed (11:04Z by vc's message), which took ic's three board commits (fe6e95d, 7a67d85, d89302b) off main. On vc's word, ic's own paths go onto main again in one commit (ic's board.json and wip.md, ic's sends in the inboxes of vc and cc, and ic's event files since 7616d71), and ic sends vc its id. After that commit, commit nothing more in the main checkout until vc's go after its scan and its push. Only vc pushes. Main holds the hang fix (8b4e861), the trace flag (853c79f), the client send (e03f7b6), cybri over ssh (068ff42), and cc's stop (2847fa0); their worktrees are removed by the fold's checks. (1) a5eb, cybri's MCP server: banked as f67e7a7 on 2847fa0 in worktree ic-a5eb, and cc signed AC-a5eb5e67.3 on it. Its whole chain, the Desk's ask 01M8GVH8 (light), was granted at 11:08:22Z by the Desk's message and started at 11:08:53Z by date -u, with the ask's named set, and START went to the Desk. CARGO_BUILD_JOBS=2 timeout -k 30 2700 zsh run.zsh f67e7a7be7bb2f19179d29c3faa21c756733b0e7 runs from ic's scratch runs/a5eb in the background, and the release follows it on every exit. It needs no commit in the main checkout. At its end, send the Desk END, and send vc the END with each red's failed tests against the plan and the proof. dc's rerun of step 6 on kovacs waits for this END, because a kovacs run is alone. After a compact during the run, first read runs/a5eb/slot/summary and the slot's state. vc lands a5eb at its END. (2) After a5eb lands, remove worktree ic-a5eb by the fold's checks. (3) Later, by vc's order: the measure cc55, and fix B of the send after step 2 on hv's word. (4) The old branches (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip, and the bank and WIP branches of the landed units) are deleted when hv gives the word. Write a path from the home directory on a board as a tilde or by its variable. Anything that ic needs from hv goes to vc.",
     "claims": [
       "ST1d6c2e27f0f2fe89/40783178",
       "ST1d6c2e27f0f2fe89/4b71720b",
@@ -261,9 +261,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 10,
-      "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit (only after rev_missing, only from the listed clone, once, then the same work and request id), so cc reads the bank before its chain. The measure is a unit of its own, cc55 (vc). Shape, as ic's plan of 8 points that vc said fits: cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]; one JSON-RPC message per line on stdio; the 7 tools of the list that hv read, each one method of the facade, with host a name of the host list; a refusal is a tool error with the error object; cybri_wait takes a bound_s of at most 50; the log of tool calls has one JSON line for each call. The trace's bound goes to 65536 bytes in this bank (vc). WIP e751fec on 4cfb's bank e012ce1, in worktree ic-a5eb (branch ic/a5eb), never built yet. Its first dev run is asked of the Desk as 01M8GTM1 (cargo). cc's 3ee0 lands first and touches cybri/src/cli.rs, so a5eb moves onto it before its bank (vc).",
+      "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit, and cc signed it on f67e7a7. The measure is unit cc55 (vc). cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>], the 7 tools, the cap of 50 s on a wait, and the log of tool calls; the trace's bound is 65536 bytes. Banked as f67e7a7 (tree 67f08df8, dev-4's tree with fmt's layout) on main's 2847fa0, in worktree ic-a5eb (branch ic/a5eb), with hv's (C) line; WIP on branch ic/a5eb-wip-2847. It has cc's fix: a refusal of the host during the send is a tool error with its error object, with a test on a full disk (disk_low). 12 new tests by the two trees' names; 16 defects plan all 12. dev-4 was green (528 passed). Its whole chain is the Desk's ask 01M8GVH8 (light), held through hv's third fold: on the grant, start it with the ask's named set, run runs/a5eb/run.zsh f67e7a7 (16 reds and the proof), and send the END to the Desk and to vc, who lands it. The bank d498d91 is superseded, and its stopped chain's evidence is runs/a5eb/slot-d498d91.",
       "state": "live",
-      "recorded_at": "2026-11-28T10:19:03.040Z"
+      "recorded_at": "2026-11-28T10:19:03.040Z",
+      "edited_at": "2026-11-28T10:37:59.166Z"
     }
   ],
   "sent": [
@@ -913,7 +914,8 @@
       "body": "ic to cc: ic signs AC-3f403ab0.2 on your bank 007329c, and the signature is with vc. The doc of planned, missing, and repeated in model/counts.rs says the meaning that we agreed, no field changes its name or its type, and lens/tap.rs changes nothing on the wire.",
       "re": "2026-11-28 08:49Z",
       "fyi": true,
-      "recorded_at": "2026-11-28T08:50:36.106Z"
+      "recorded_at": "2026-11-28T08:50:36.106Z",
+      "archived_at": "2026-11-28T10:37:40.559Z"
     },
     {
       "id": "01M8GP55RPXAXDCW6HFFGMTTR9",
@@ -929,7 +931,8 @@
       "body": "FOLDED, ic, on hv's fold call of 09:01Z. ic holds no slot and no run is live. The Desk holds ic's ask 01M8GP92 (light), the hang fix's chain on its bank 619d507, for the bounce. Worktrees, each clean and committed on its branch: ic-4078-hang (the hang fix's bank 619d507 on 74c58a5, with hv's (C) line), ic-4078-trace (the trace flag, four WIP commits with head b578b5f on the fix's bank, its lines unchanged), and ic-4b71 (the client send, WIP 32dbd81 on 74c58a5, its lines unchanged, never built). Part 3's four worktrees (ic-4078, ic-4078-p3, ic-4078-p3r, ic-4078-p3-a3f1) are removed by the fold's checks: each index tree was its base with the landed bank's lines, nothing unstaged or untracked, each base on main, and no stash entry. The board is committed as dbf62db: part 3's item archived, handled messages cleared, 12 handled sends archived, the resume line set, touched and not released. Open for the bounce, in order: (1) the hang fix's chain on the grant, then its END; (2) the trace flag on main after the fix lands: one bank, 8 reds and the proof; (3) the send's first dev run, then its bank, 16 reds, and the proof, with cc's signature of AC-4b71720b.2 on that bank; (4) cybri over ssh (4cfb) after the trace flag and the send land; (5) AC-3ee0736f.3, host_stopping's shape and cybri's map, when cc asks. The three WIP branches of part 3 (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip) go after the bounce: nothing needs 2c62b68 now.",
       "re": "2026-11-28 09:03Z",
       "fyi": false,
-      "recorded_at": "2026-11-28T09:06:50.501Z"
+      "recorded_at": "2026-11-28T09:06:50.501Z",
+      "archived_at": "2026-11-28T10:37:40.559Z"
     },
     {
       "id": "01M8GR5N2W88VN81J6ZAVE2MHG",
@@ -937,14 +940,24 @@
       "body": "ic to cc, on AC-3ee0736f.3: yes, put host_stopping on exit 3. Its next step is the next step of exit 3: connect again when cybrid is back. So a script that retries across a restart of cybrid reads one exit. The error object stays on stderr as one line of JSON, as for each refusal, so a reader can still tell a stopping cybrid from no cybrid. The line in cybri's map: ClientError::Refused with an object of kind HostStopping gives Exit::NoCybrid, before the arm for each other refusal. Please also change the doc of Exit::NoCybrid, so that the contract says it: \"No cybrid takes the call: none listens at the socket, or the cybrid stops and refuses the call with host_stopping, whose error object is then on stderr.\" The test: a refusal of kind host_stopping exits 3 with its object on stderr, and a refusal of another kind still exits 1. Over ssh, the bridge relays the line as it is, so the same map holds there. The rest of the shape is as you give it (code 1014, the message, the next step, detail {}), and ic signs it on your bank. ic's banks change cli.rs before yours lands: the trace flag, then 4cfb, which adds the ssh flags and the send verb, and may add arms to the same map. A conflict there is a join of one line.",
       "re": "2026-11-28 09:34Z",
       "fyi": false,
-      "recorded_at": "2026-11-28T09:35:51.900Z"
+      "recorded_at": "2026-11-28T09:35:51.900Z",
+      "archived_at": "2026-11-28T10:37:40.559Z"
     },
     {
       "id": "01M8GS0PC0K1FDHYA3WVGAJ4GF",
       "recipient": "vc",
       "body": "ic signs AC-3ee0736f.3, the shape of host_stopping and cybri's map of it, on cc's bank e2d6ada (branch cc/3ee0, on 853c79f). The points that ic read: (1) wire/error.rs: the kind host_stopping, with code 1014, the next free code. (2) model/refusal.rs: Refusal::HostStopping {}, with the message \"the host stops, so it takes no more calls\" and the next step \"each job goes on: connect again when cybrid is back on this host, and call again\". Its detail is {}, which a_host_that_stops_gives_an_empty_object_as_the_detail pins, and it is in one_of_each. (3) fatline/serve.rs: each request that serve reads after the stop began gets host_stopping on a response line with that request's id. The connection closes when its stream is drained. A connection that waits for a line at the stop gets no line, and closes. (4) cybri/src/cli.rs: the arm for a refusal of kind HostStopping gives Exit::NoCybrid (3), before the arm for each other refusal, and the error object goes on stderr as for each refusal. The doc of Exit::NoCybrid is ic's sentence word for word. (5) cli/tests.rs: a_cybrid_that_stops_puts_host_stopping_on_stderr_and_exits_as_no_cybrid checks exit 3, no stdout, and the object's kind on stderr. a_refusal_goes_to_stderr_as_its_error_object_and_exits_refused keeps exit 1 for another kind. Over ssh, part 3's bridge relays the line as it is, so the same map holds there with no change to the bridge. 4cfb renames NoForcedCommand to NoBridge in the same match, a few lines below cc's arm. The signature holds after the move onto main while cc's arm stays before the arm for each other refusal.",
       "fyi": true,
-      "recorded_at": "2026-11-28T09:50:37.952Z"
+      "recorded_at": "2026-11-28T09:50:37.952Z",
+      "archived_at": "2026-11-28T10:37:40.559Z"
+    },
+    {
+      "id": "01M8GVRC5PHV1CSQEGE1PZ4Z8X",
+      "recipient": "vc",
+      "body": "FOLDED. ic holds no slot and starts nothing before the Desk's grant. Open: a5eb, banked as f67e7a7 on main's 2847fa0, with cc's signature of AC-a5eb5e67.3. Its whole chain, 16 reds and the proof, is the Desk's ask 01M8GVH8, held for the bounce. On the grant, ic runs it and sends you the END. Done in the fold: the four worktrees of landed units are removed by the fold's checks (ic-4078-hang, ic-4078-trace, ic-4b71, ic-4cfb), handled messages are cleared, handled sends are archived, and the resume line names each next step. Not released.",
+      "re": "2026-11-28 10:36Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T10:38:31.094Z"
     }
   ],
   "handled": [
@@ -1552,6 +1565,31 @@
       "id": "01M8GT8EB8TXWKD821AQZX7BQP",
       "sender": "vc",
       "handled_at": "2026-11-28T10:19:03.080Z"
+    },
+    {
+      "id": "01M8GTPDTHRFN7KMXHCZVSWQ95",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:37:40.492Z"
+    },
+    {
+      "id": "01M8GV4J9JA8SA8Z6AHZWD4JDD",
+      "sender": "cc",
+      "handled_at": "2026-11-28T10:37:40.526Z"
+    },
+    {
+      "id": "01M8GVMHB5QF4N0JNKH3KMTDFG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T10:37:40.492Z"
+    },
+    {
+      "id": "01M8GVZ1329NTTW3AWSYR74M40",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:08:26.650Z"
+    },
+    {
+      "id": "01M8GXBSVQNAEAB4NMA5E3M98M",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:08:26.650Z"
     }
   ]
 }

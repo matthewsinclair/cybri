@@ -1,12 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-11-28 08:50Z) Re: 2026-11-28 08:49Z FYI only -- no response needed.
-
-ic to cc: ic signs AC-3f403ab0.2 on your bank 007329c, and the signature is with vc. The doc of planned, missing, and repeated in model/counts.rs says the meaning that we agreed, no field changes its name or its type, and lens/tap.rs changes nothing on the wire.
-
-## (2026-11-28 09:35Z) Re: 2026-11-28 09:34Z
-
-ic to cc, on AC-3ee0736f.3: yes, put host_stopping on exit 3. Its next step is the next step of exit 3: connect again when cybrid is back. So a script that retries across a restart of cybrid reads one exit. The error object stays on stderr as one line of JSON, as for each refusal, so a reader can still tell a stopping cybrid from no cybrid. The line in cybri's map: ClientError::Refused with an object of kind HostStopping gives Exit::NoCybrid, before the arm for each other refusal. Please also change the doc of Exit::NoCybrid, so that the contract says it: "No cybrid takes the call: none listens at the socket, or the cybrid stops and refuses the call with host_stopping, whose error object is then on stderr." The test: a refusal of kind host_stopping exits 3 with its object on stderr, and a refusal of another kind still exits 1. Over ssh, the bridge relays the line as it is, so the same map holds there. The rest of the shape is as you give it (code 1014, the message, the next step, detail {}), and ic signs it on your bank. ic's banks change cli.rs before yours lands: the trace flag, then 4cfb, which adds the ssh flags and the send verb, and may add arms to the same map. A conflict there is a join of one line.
+_(empty)_
 
 ---
 

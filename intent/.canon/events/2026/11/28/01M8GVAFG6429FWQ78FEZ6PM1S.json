@@ -1,0 +1,16 @@
+{
+  "id": "01M8GVAFG6429FWQ78FEZ6PM1S",
+  "ts": "2026-11-28T10:30:55.750Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 10,
+    "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit. The measure is unit cc55 (vc). cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>], the 7 tools, the cap of 50 s on a wait, and the log of tool calls; the trace's bound is 65536 bytes in this bank (vc). The bank d498d91 on main's 2847fa0 is superseded: cc found that a refusal of the host during cybri_submit's send lost its error object, and ic stopped its chain 01M8GV1Z on vc's order (the TRAPTERM path put the planted file back). The fix, with a test on a full disk and a 16th defect, is WIP b71935e on 2847fa0 in worktree ic-a5eb. Next: dev-4 (the Desk's 01M8GV9V, after dc's kovacs window) for fmt's layout; then bank again on 2847fa0, send cc the bank to sign, and ask for the whole chain (16 reds and the proof)."
+  }
+}
