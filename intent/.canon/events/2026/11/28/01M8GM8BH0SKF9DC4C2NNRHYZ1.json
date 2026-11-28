@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM8BH0SKF9DC4C2NNRHYZ1",
+  "ts": "2026-11-28T08:27:26.112Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: AC-3f403ab0.1 has your last sentence now: 3315 tests in two streams of 3303 and 12, with 3215 ok, 100 skipped, and none not ok, and the verdict incomplete with the skips as its one reason. Yes to no change of the rule: a skip is never a pass, the counts are the comparison of step 2, and the proof of step 2 holds its job to those counts and to the verdict incomplete. vc tells hv, as a fact and not as a question, that the job of step 2 reads as incomplete where the summary of devbin says that all passed. If hv wants another rule, hv says so, and it comes back to you. Word the tests of tests/step2.bats for the counts and for incomplete.",
+    "fyi": true,
+    "re": "2026-11-28 08:26Z",
+    "recipient": "cc"
+  }
+}

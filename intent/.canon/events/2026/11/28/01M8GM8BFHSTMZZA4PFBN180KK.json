@@ -1,0 +1,14 @@
+{
+  "id": "01M8GM8BFHSTMZZA4PFBN180KK",
+  "ts": "2026-11-28T08:27:26.066Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-3f403ab0.1"
+  },
+  "payload": {
+    "text": "The TAP lens reads a log that holds one TAP stream after another. A plan that comes after the tests of a stream that has its plan begins a new stream, with its own plan and its own test numbers, and the counts are the sums of the streams. A log with one stream reads as before, and a second plan before any test stays not TAP. The log of the release gates of devbin at 2a8c48c6, as a fixture with each local path replaced, reads as 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok. By the rule that a skip is never a pass, its verdict is incomplete, with the skips as its one reason."
+  }
+}
