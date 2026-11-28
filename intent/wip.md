@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T17:29:39Z:v0.32: vc - the seventh localfold; the dry run passed with the wide block"
+verblock: "2026-11-28T17:52:31Z:v0.33: vc - the 12 runs go; kovacs-sysadm ACKed the live run's notice"
 ---
 
 # Work In Progress
@@ -12,17 +12,17 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST1d6c2e2: the build spike. Steps 1 and 2 are proven. The next milestone is step 3: the cost of a job to an agent, measured in two arms, and one live run by one Claude through the MCP tools.**
 
-Each seat folds for hv's seventh compact of 2026-11-28, at its next gap, and no seat is released. After the compact, each seat runs `/in-session`, picks up, and goes on from its resume line with no new go. The Desk grants no run until then. hv asked the Desk to say when the 12 runs start.
+The 12 runs of the measure go since 2026-11-28 17:39:23Z, after hv's seventh compact of the day, and vc told hv at their start. kovacs-sysadm read the notice of the live run and gave its ACK.
 
 The path to step 3:
 
-1. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each. Arm one's shell runs in the sandbox of Claude Code, and both arms run the same 20 calls in the red job (hv's decisions 48 and 49). At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run. The dry run of arm one passed with these settings. A second dry run of arm one passed with the wider read block that the Notes describe. Before the 12 runs, ic adds one check to the probe: a request of the shell through Claude Code's own proxy to an outside host must fail. ic also adds one step to its harness: after a run of arm one, it moves what the run left in the sandbox's temp places into the run's own directory, so that each run starts clean. If a subject lists the shared temp directory in one of the 12 runs, the measure stops after that run.
+1. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each. Arm one's shell runs in the sandbox of Claude Code, and both arms run the same 20 calls in the red job (hv's decisions 48 and 49). At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run. The dry run of arm one passed with these settings. A second dry run of arm one passed with the wider read block that the Notes describe. The probe also checks that a request of the shell through Claude Code's own proxy to an outside host fails, and that check held at the first probe of the 12 runs. After a run of arm one, the harness moves what the run left in the sandbox's temp places into the run's own directory, so that each run starts clean. If a subject lists the shared temp directory in one of the 12 runs, the measure stops after that run.
 2. vc reads the counts and gives hv the table, with the baseline of 2026-11-27 beside it. hv rules on the pass line, and on go or stop.
-3. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50). hv ruled on its plan (hv's decision 51): its cap is USD 6, and it does not wait for the fix of `cybri_submit`. cc's plan is complete: the Claude is told to run each job once, a watch cancels a second job on kovacs at once, and reads before the session stop the run if kovacs is not as the plan says. Still open: ic's read of the plan for the limits of headless mode. After it, the notice goes to kovacs-sysadm, with its read, and the live run follows the measure.
+3. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50). hv ruled on its plan (hv's decision 51): its cap is USD 6, and it does not wait for the fix of `cybri_submit`. cc's plan is complete: the Claude is told to run each job once, a watch cancels a second job on kovacs at once, and reads before the session stop the run if kovacs is not as the plan says. ic read the plan and found no limit of headless mode that changes the run, and ic runs it in a live mode of the measure's harness. The job on kovacs is expected to read as incomplete, as step 2's job does, and that by itself does not fail the run. kovacs-sysadm read the notice and gave its ACK with no objection. The live run follows the measure and dc's light slot, on the Desk's grant.
 
 Beside the path:
 
-- The unit of the bring-up scripts (530a) is open on one point: the tree has no record of the work directory that the seats made on kovacs by hand, with the way to remove it. dc writes it as a short README beside the scripts, with a fix of one stale check in its probe, as one bank. Its light proof runs after the 12 runs. Then vc lands it, and 530a closes.
+- The unit of the bring-up scripts (530a) is open on one point: the tree has no record of the work directory that the seats made on kovacs by hand, with the way to remove it. dc wrote it as a short README beside the scripts, with a fix of one stale check in its probe, as one bank, and vc read it before its commit. Its light proof runs after the 12 runs. Then vc lands it, and 530a closes.
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
 - vc lands each bank on its builder's proof, one bank at a time, and pushes through `bin/devbin push-scanned` after each landing.
 
