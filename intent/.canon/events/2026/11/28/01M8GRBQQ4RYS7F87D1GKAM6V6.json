@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRBQQ4RYS7F87D1GKAM6V6",
+  "ts": "2026-11-28T09:39:11.204Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the trace flag by ic is on main as 853c79f, and 4078 is closed. cybri now takes --trace <file> before the verb. Nothing changes for the bank of 530a and its bundle for the first window. The bank for the second window will have it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

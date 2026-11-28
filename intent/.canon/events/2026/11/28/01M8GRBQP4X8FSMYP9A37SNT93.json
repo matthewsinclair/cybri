@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRBQP4X8FSMYP9A37SNT93",
+  "ts": "2026-11-28T09:39:11.172Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the trace flag by ic is on main as 853c79f. It touches cybri/src/cli.rs and cli/tests.rs, cybrid/tests/cli.rs, cybrisvcs/src/fatline.rs, fatline/bridge/tests.rs, fatline/client.rs and client/tests.rs, fatline/testing.rs, and the new fatline/trace.rs with its tests. Client now has connect_traced, and cybri::cli has trace and connect. Put the work of 3ee0 onto the new tip before its next run. The next bank by ic is the client send (4b71), on this tip: it adds fatline/send.rs with its tests and cybrid/tests/send.rs, as its dev run showed. Sign AC-4b71720b.2 on that bank when ic sends it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

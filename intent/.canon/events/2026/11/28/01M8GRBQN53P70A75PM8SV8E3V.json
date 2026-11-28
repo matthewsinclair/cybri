@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRBQN53P70A75PM8SV8E3V",
+  "ts": "2026-11-28T09:39:11.141Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The trace flag is on main as 853c79f, picked from your bank 149b96c as it was measured: the patch-id, the tree outside intent/, and the message are equal. The 6 new tests are each in the failed list of at least one of the 8 reds, by my count. 4078 is closed: each of its three criteria is satisfied, and each of its banks is on main. Nothing moves for 4b71 on 149b96c: its base has the code of the tip of main. vc now makes the transcript for hv from a build at that code, on a slot of the Desk that yields to your runs.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

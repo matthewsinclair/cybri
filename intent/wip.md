@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T09:34:21Z:v0.6: vc - the path after the bounce"
+verblock: "2026-11-28T09:39:49Z:v0.7: vc - the path with the trace flag on main"
 ---
 
 # Work In Progress
@@ -14,7 +14,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 The path to step 2, in order:
 
-1. ic: the trace flag, whose bank waits for its chain. Then the client's send in cybrisvcs (4b71), whose meaning cc signs, and cybri over ssh (4cfb): the ssh endpoint on the command line, and the send of a revision. ic's banks stand on one another, and the chain of each one starts when the chain of the bank below it is green.
+1. ic: the client's send in cybrisvcs (4b71), whose meaning cc signs. Then cybri over ssh (4cfb): the ssh endpoint on the command line, and the send of a revision. ic's banks stand on one another, and the chain of each one starts when the chain of the bank below it is green.
 2. cc: `tests/step2.bats` for part 2 of step 2's host side (025d). It is a draft, and it waits for ic's two client units and for dc's bank of the second window. It replays the release gates of devbin once on kovacs.
 3. dc: the final bank of the install, remove, and probe scripts (530a), with each fix from the critic's review. Then the first window on kovacs, the bring-up: the build, the install, the probe, and the launcher's proof (ab5b). kovacs-sysadm reads the scripts before they run.
 4. The second window on kovacs: cc's proof of step 2, at the bank with the bridge and both client units. It needs hv's second go, in kovacs-sysadm's session.
@@ -22,9 +22,9 @@ The path to step 2, in order:
 Beside that path:
 
 - cc: a graceful stop of cybrid (3ee0, size M). It has hv's go, and it never holds a window on kovacs (hv's decision 33).
-- ic: the MCP server (a5eb) waits for hv's review of a real job's transcript (hv's decision 30). The trace flag gives that transcript.
+- ic: the MCP server (a5eb) waits for hv's review of a real job's transcript (hv's decision 30).
 - dc: step 1's replay on main's tip (6fe5, size XS), after the first window on kovacs. The policy that `tests/step1.bats` writes lacks a field that main now needs, so the replay cannot start a cybrid. It lands before step 3's measure.
-- vc: the transcript of one real job for hv's review, when the trace flag is on main. It is step 1's failing run through one cybrid on rhadamanth, with each call of cybri traced.
+- vc: the transcript of one real job for hv's review, from a build at main's code, on a slot from the Desk. It is step 1's failing run through one cybrid on rhadamanth, with each call of cybri traced.
 - vc: lands each bank on its builder's proof, one bank at a time. ic's banks land first, because they are the path. A bank that another seat's landing overtakes goes onto the new tip, and it runs only its proof again when the two share no file. After each landing, vc pushes through `bin/devbin push-scanned`.
 
 Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth, and it needs kovacs-sysadm's ack and hv's go there.
