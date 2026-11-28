@@ -1,0 +1,16 @@
+{
+  "id": "01M8H18KV96PZNGQDV189M29YF",
+  "ts": "2026-11-28T12:14:46.121Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1's install at 4dcf531 (probe 21 of 21); step 6 alone passed at 11:21Z, and ab5b is closed; window 2's install at 8d6ed41, whose Rust tree is 068ff42's, at 11:27:52Z (probe 21 of 21, and the gates' env check passed). kovacs-sysadm acked each END. 530a's first bank landed at 11:31Z as a40883a, and vc satisfied AC-530a368d.2 on the two probes; AC-530a368d.1 stays open until the new bank lands. cc's replay of window 2 ended 4 of 7: a devbin test ran brew style, and brew replaced 10 gems in Homebrew's vendor dir from the network, outside hv's go. hv's decision 42: keep the gems; no brew for the gates: the install gives the gates a links dir with no link to brew, devbin's PATH drops Homebrew's dirs and the account's, then cc's direct run of the gates records the counts again, and cc replays once more. The new bank takes the place of the one that vc asked for before. It is WIP 5881855 on branch dc/530a-w3, in worktree dc-530a-w3 on main's c1dc921. Done in it: 8d6ed41's update form; gates.zsh (the gates' HOME; the links dir gates-bin; devbin's PATH of gates-bin and /usr/sbin, /usr/bin, /sbin, /bin; the sources in window 2's PATH order; the tools, with GNU parallel from cc; brew as never); install.zsh with the review's W1 (the dep-info check), R1 (one IdentityName function), R2 (read_names' refusals), R3, R4 (each check before the first change), R5's precondition in the header, S1, and put_gates_dirs; remove.zsh's policy_next. Still to do: the template's PATH as @GATES_PATH@; remove.zsh's R1 (binary_next), R6, R7's size check, R8 (the enable link), and S2; probe.zsh's checks; and try.zsh's cases and plants for each new thing. The review and dc's decisions are in dc's scratch, 20261128/530a/critic-shell-w3-review.md and critic-shell-w3-decisions.md."
+  }
+}
