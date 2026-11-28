@@ -1,0 +1,17 @@
+{
+  "id": "01M8GD9PPXE691VSSHB4HVT53E",
+  "ts": "2026-11-28T06:25:50.301Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, two points from the critic's review of 7d44. (1) A narrowing in 7d44's bank, for your word: each tool's name and version in the policy file is now 1 to 32 bytes of printable ASCII with no quote and no backslash. JSON writes each of those bytes as itself, so a tool's text takes on the wire the bytes that it holds. Before, a policy with control characters in its tools passed the read, and JSON's escapes could make a result's frame larger than MIN, so each result at 2 KiB failed. The largest-frame test now builds its tools through About::new. dc's tools for step 1 (bats, git, parallel, and prettier, with their versions) fit the rule. (2) A question for after 7d44, not a condition of its bank: logs through a lens that this host has no reader for (cargo-test today) gets internal. The critic is right that the call causes it, and internal's next step says to call again, which fails each time. The kinds are yours: a kind such as lens_unknown, with the next step \"name a lens that the host's facts list, or none\", would fit, and facts could then list the lenses that the host reads. Say what you want, and I take it in a later unit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GBHTMXKNJVC3S8DV1DB8XN",
+  "ts": "2026-11-28T05:55:19.325Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Threat model, next draft (the threat-model attachment of ST1d6c2e2): a new threat beside T1 and T11, the client's lines reach a peer that is not a cybrid. A key with no forced command on a host gives a login shell, which reads each protocol line as a command. The defences: the client's remote command false, so such a host runs nothing; the bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false; ssh offers the agent's key alone; the hello holds nothing that an agent chose; the client sends no second line before a whole and valid answer to hello, within a bound; and the client checks the host's key strictly, and fails closed on a key that is new or changed. After 7d44."
+  }
+}

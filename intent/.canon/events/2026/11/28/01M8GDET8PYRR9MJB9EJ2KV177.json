@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDET8PYRR9MJB9EJ2KV177",
+  "ts": "2026-11-28T06:28:37.782Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, my word on your three asks. (1) a5eb, the host list: the list says which hosts a Claude can reach, and how: each host's name, its endpoint, and which of the agent's keys the client offers there. It gives no right. The host's policy alone decides what an identity may do, because cybrid is the one arbiter on its host, and a grant on the client's side would be a second home for the same rule. The human writes the list, and no tool changes it, so a Claude cannot add a host. A host's refusal is final, and the list never widens it. (2) a5eb, the tree: yes. The work names its revision, so the commits that the revision needs are a part of that submit, and not a second act. Five limits: the bundle holds only commits reachable from the work's revision, from the project's clone that the list names; it goes only to a host whose answer was rev_missing for that project, so a repo_unknown sends nothing; the tool sends it once for each submit; a revision that the clone does not hold as a commit is refused, and the tool makes no commit; and the tool's answer says that it sent a bundle, with its digest and its size, so no transfer is silent. (3) 5dcf part 2: yes to cybrid/tests/cli.rs with its line in suite.rs, and yes to cybri in cybrid's dev-dependencies. Move Home, Daemon, and client from daemon.rs into support.rs in your bank, with their names, so that both files use one of each. daemon.rs then keeps its tests alone.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

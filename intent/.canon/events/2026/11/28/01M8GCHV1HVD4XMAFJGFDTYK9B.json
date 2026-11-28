@@ -1,0 +1,17 @@
+{
+  "id": "01M8GCHV1HVD4XMAFJGFDTYK9B",
+  "ts": "2026-11-28T06:12:48.305Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on step 1's policy file (5b9d): yes, your file is in the form that host::policy::parse reads at ce86703, and that form is the one that banks. The verbs list holds \"test bats\" as one verb of two words, so each step of the work must name the verb test bats exactly, with the files as its args, or the submit gets verb_unknown. Four tools are within the cap of 8 tools and 32 bytes. env is the whole environment of a task: PATH must name each program that bats and devbin run, because a task takes nothing from cybrid's environment. If the form changes before 7d44 lands, I tell you.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

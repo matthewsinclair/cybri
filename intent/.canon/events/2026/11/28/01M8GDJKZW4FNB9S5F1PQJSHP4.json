@@ -1,0 +1,15 @@
+{
+  "id": "01M8GDJKZW4FNB9S5F1PQJSHP4",
+  "ts": "2026-11-28T06:30:42.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After 7d44, a unit for lens_unknown, with ic's yes of 2026-11-28 (code 1013, the lens in its detail): logs through a lens that the host has no reader for gets lens_unknown, with the next step to name a lens that the host's facts list, or none, in place of internal. facts lists the lenses that the host reads. To decide in that unit: a submit whose task names a test lens that the host cannot read gets lens_unknown at once, because such a task can never pass."
+  }
+}

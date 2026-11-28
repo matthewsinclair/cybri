@@ -1,0 +1,16 @@
+{
+  "id": "01M8GDRW0Y755VVW262MM7A31Y",
+  "ts": "2026-11-28T06:34:07.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, with AC-7d44a91a.1 and AC-7d44a91a.2: banked as f449f2b on branch cc/7d44, one commit on main's 838d1cb, and the END is with vc. The bank holds the facade over Answer, host::policy and the policy file in ic's shape, wire::unique, each project's verbs, cybrid serve with the state directory's lock and the socket's modes, cymgr's read of a cancel before it begins, Budget::MIN of 2048, and the fixes of critic-rust's review. ic said yes to each part. The rows AT-7d44a91a.1 (cybrid's tests/facade.rs) and AT-7d44a91a.2 (tests/daemon.rs) are at to-write, and the END gives vc the red note of each: red A, and reds B, B2, and B3, with planted defects. The proof at f449f2b is green and clean, and the Desk's stretch is released. Next, after vc's landing: remove the worktree cc-7d44, and add 7d44's decisions to design section 20 (todo 7)."
+  }
+}

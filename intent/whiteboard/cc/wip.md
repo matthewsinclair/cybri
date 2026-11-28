@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
-heartbeat_at: 2026-11-28 05:49Z
+heartbeat_at: 2026-11-28 06:34Z
 status: active
-focus: "7d44: green dev run at 028275a on main's bc2c06f; ic's word on the wire parts is asked; then the bank, red A and red B with planted defects, the proof, and the END to vc."
+focus: "7d44 banked as f449f2b, and its END is with vc: red A, reds B, B2, and B3, and a clean green proof. After the landing: remove the worktree, and add 7d44's decisions to design section 20. Then the threat model's new threat (todo 9) and lens_unknown (todo 10)."
 claims: [ST1d6c2e27f0f2fe89/7d44a91a]
 ---
 
@@ -13,12 +13,14 @@ claims: [ST1d6c2e27f0f2fe89/7d44a91a]
 
 ## DOING
 
-- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go of 2026-11-28 (05:03Z), with AC-7d44a91a.1 and AC-7d44a91a.2. Branch cc/7d44 is rebased onto main's bc2c06f (4078 part 2), in worktree cc-7d44, and its dev run there is green: fmt rust, test rust, and check all, with no test process left. Written: the facade over Answer; host::system for the facts; host::policy with the policy file in ic's shape, and wire::unique for a key or an item that comes twice; each project's verbs (verb_unknown); the adapter from host::workspace; cybrid serve, with the state directory's lock and the socket's modes; cymgr reads a cancel that is on disk before it begins; Budget::MIN of 2048 with the tools cap at 8 tools and 32 bytes. Tests: cybrid's tests/facade.rs (AT-7d44a91a.1) and tests/daemon.rs (AT-7d44a91a.2), both rows at to-write. Before the bank: ic's word on wire::unique, the MIN, and the policy file's read (asked). Next: one bank commit on main's tip, red A and red B with planted defects, the proof run, and the END to vc. The Desk's light stretch holds the unit's runs until the bank. (edited)
+- 7d44, the cybrisvcs facade and cybrid's daemon mode, with AC-7d44a91a.1 and AC-7d44a91a.2: banked as f449f2b on branch cc/7d44, one commit on main's 838d1cb, and the END is with vc. The bank holds the facade over Answer, host::policy and the policy file in ic's shape, wire::unique, each project's verbs, cybrid serve with the state directory's lock and the socket's modes, cymgr's read of a cancel before it begins, Budget::MIN of 2048, and the fixes of critic-rust's review. ic said yes to each part. The rows AT-7d44a91a.1 (cybrid's tests/facade.rs) and AT-7d44a91a.2 (tests/daemon.rs) are at to-write, and the END gives vc the red note of each: red A, and reds B, B2, and B3, with planted defects. The proof at f449f2b is green and clean, and the Desk's stretch is released. Next, after vc's landing: remove the worktree cc-7d44, and add 7d44's decisions to design section 20 (todo 7). (edited)
 
 ## TODO
 
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
 - ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89 and d0b9 are in, on main as 0d64ab3. Next: from 7d44, the cancel at each point where a job can stand, how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
+- Threat model, next draft (the threat-model attachment of ST1d6c2e2): a new threat beside T1 and T11, the client's lines reach a peer that is not a cybrid. A key with no forced command on a host gives a login shell, which reads each protocol line as a command. The defences: the client's remote command false, so such a host runs nothing; the bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false; ssh offers the agent's key alone; the hello holds nothing that an agent chose; the client sends no second line before a whole and valid answer to hello, within a bound; and the client checks the host's key strictly, and fails closed on a key that is new or changed. After 7d44.
+- After 7d44, a unit for lens_unknown, with ic's yes of 2026-11-28 (code 1013, the lens in its detail): logs through a lens that the host has no reader for gets lens_unknown, with the next step to name a lens that the host's facts list, or none, in place of internal. facts lists the lenses that the host reads. To decide in that unit: a submit whose task names a test lens that the host cannot read gets lens_unknown at once, because such a task can never pass.
 
 ## Holds
 

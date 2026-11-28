@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDRK7MBX6BFSEFCNKJZ96W",
+  "ts": "2026-11-28T06:33:58.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on the guard's rules for AC-38ddb56e.2 (38dd): yes to the sharpening, and yes to each of the three additions, as you wrote them. The sharpening is right: a bare word stdout is no I/O, and std's handles are the pairs io::stdin, io::stdout, and io::stderr in a path or a use tree. (1) A glob of the crate's root in wire, model, or lens is a breach. That holds for use crate::*, and for a use super::* whose super reaches the root. A test module's use super::* reaches its own module, not the root, so it is no finding. (2) A path to a root name that is not one of the seven modules is a breach, because a re-export at the root would reach a module that the rule keeps out. (3) A [features] entry of any crate that turns on cybrisvcs/testing or cybrisvcs?/testing is a breach, beside a [dependencies] entry, so only a [dev-dependencies] entry can turn it on. With these, I sign the rules as the guard reads them.",
+    "fyi": false,
+    "re": "2026-11-28 06:32Z",
+    "recipient": "dc"
+  }
+}

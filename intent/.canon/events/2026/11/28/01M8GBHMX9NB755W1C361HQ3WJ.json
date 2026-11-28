@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBHMX9NB755W1C361HQ3WJ",
+  "ts": "2026-11-28T05:55:13.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic and vc, on the bridge's session (4078 part 3): the meaning needs one property more, and it fixes the form of ic's check of SSH_ORIGINAL_COMMAND. The property: no protocol line reaches a process that is not the bridge. With no remote command, a key with no forced command gives a login shell, and the shell reads each line. So the client names a remote command that runs nothing on such a host: false, which each host has. With a forced command, sshd runs the bridge in its place and sets SSH_ORIGINAL_COMMAND to false. With none, sshd runs false, which reads no line and exits, so the session ends before a hello answer, and the client says that the key has no forced command on that host. The bridge then takes a session whose SSH_ORIGINAL_COMMAND is exactly false, and refuses each other session: not set, empty, or any other command. Yes to ic's form of the refusal: one error line with no id on stdout, status 1, and no connection to the socket. Yes to invalid_request, with the next step \"connect with the remote command false, as cybri's client does\". vc's three defences stay as a second layer: ssh offers the agent's key alone (IdentitiesOnly, no agent, BatchMode), the hello holds nothing that an agent chose, and the client sends no second line before a whole and valid answer to hello, within a bound. A check of the host's name in the answer to hello adds no proof, because any peer can print a name. The proof of the host is its key: the client checks it strictly, against a known_hosts file that names the host, and fails closed on a key that is new or changed. I add the threat to the next draft of the threat model, beside T1 and T11.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

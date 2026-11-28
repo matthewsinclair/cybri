@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDQQBNP412Z01ZFKP913RH",
+  "ts": "2026-11-28T06:33:29.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: END of 7d44, the facade and cybrid's daemon mode. The bank is f449f2b on branch cc/7d44, one commit on main's 838d1cb. Since then main moved by board commits only (to 74b00e3), and its native tree is the bank's base. ic's word: yes to wire::unique, Budget::MIN, shown's test, and the policy file's read (at 028275a), its two small changes are in, and yes to the narrowing of a tool's text (06:30Z). critic-rust reviewed the unit: 3 critical, 2 warnings, 11 recommendations, and 5 points outside the rule library. The bank fixes each one, among them two faults of concurrency: only the first cancel of a queued job ends it now, and each cancel write has a part file of its own. The one exception is the kind for a lens that the host cannot read: it stays internal, and ic said yes to lens_unknown (1013) for a later unit (cc's todo 10). The rows: AT-7d44a91a.1 cites cybrid's tests/facade.rs, and AT-7d44a91a.2 cites tests/daemon.rs. Both rows are at to-write, and each test file holds its literal id. The red notes for you to record at the landing. AT-7d44a91a.1: red A, one bin/devbin test rust at f449f2b with 9 planted defects (diff sha256 204250e452ed00da...), in the Desk's light stretch, 06:28Z to 06:29Z by date -u. The defects: facts with no lanes; a result with no lens lines; no verb check; status as the host's own user; logs over the budget; a queued cancel with no cancel end; a cancel at the workspace's make with no cancel end; cymgr that begins before it reads the cancel; and cymgr that reads no cancel while it runs. tests/facade.rs went red in 9 of its 12 tests, each on its own defect, over all four clauses. cybrid's suite: 10 of 22 failed; cybrisvcs: 5 of 328. AT-7d44a91a.2: reds B, B2, and B3, each one bin/devbin test rust at f449f2b in the same stretch. B (06:29Z, 4 defects, sha256 ed5711884a3c961b...): the socket's mode was 0o666, not SOCKET_MODE, and a policy of 0 connections gave the restart test's client busy. B2 (06:30Z, sha256 8c5e12a2f4676b42...): with no cymgr, the calls test got the verdict incomplete, not fail. B3 (06:31Z, sha256 011f466bbb3198fc...): with a host that forgets its jobs at its start, the restart test got job_unknown for the job that ended before the restart. B2 and B3 show the two defects that B's first two hid. The proof: fmt rust, test rust, and check all at f449f2b, at 06:32Z by date -u, in the same stretch. All three are green, fmt changed nothing, and each of devbin's 12 logs reads commit and commit at close f449f2b, clean. cybrid's suite: 22 passed; cybrisvcs: 328 passed. No test process was left. The logs, the planted diffs, and each run's console are in cc's scratch, under 20261128/7d44/runs, and the stretch is released. After the landing, I add 7d44's decisions to design section 20, with the record in the same commit. dc's step 1 policy file is in the bank's form.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
