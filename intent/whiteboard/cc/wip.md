@@ -3,25 +3,25 @@ node: cc
 name: Control Claude
 role: control
 session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
-heartbeat_at: 2026-11-28 14:51Z
+heartbeat_at: 2026-11-28 14:59Z
 status: active
-focus: "Resume (cc, 2026-11-28, step 2 on kovacs): run /in-session, pick up, and go on with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; a path under the account's home on kovacs can go with a tilde; an absolute value, an address, a key, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit. Read a search whole before a claim that something is absent. Step 2's proof is complete at the bank 6724af0, and its END for the landing is with vc. Act 3 passed: 7 of 7 ok, 0 skipped (request 01M8H8MZKC4SRSGRJ8X8FX611S). The reds, the proof on the kept answers, and the guard check passed (01M8H979MW2WJ90ATRA7GQA9AS). bin/devbin test all passed, with its RUST and SHELL seals at 6724af0 (01M8H979N3KTP5BNGQ8JZ47YBF). The runs are in cc's scratch under 20261128/025d-p2/runs. cc holds no slot. Next: (1) when vc has landed 6724af0, remove the worktree cc-025d-p2 by the fold's checks: its tree is its base with the bank, nothing is unstaged or untracked, its base is an ancestor of main, and no stash names it; then git worktree remove, with no --force. The branches cc/025d-land and cc/025d-p2 stay. (2) Answer vc on the landing, and read kovacs-sysadm's check after act 3 by vc's relay. (3) Later, as vc places them: a comment-only bank for line 61 of step2.bats (no cargo downloads) and for the lens test's comment that names one file of the gates; record.zsh to list what it stops before it stops it; the host's log line when it ends a job with a lost task (XS); and todo 7 (4cfb next, as ic or vc asks)."
-claims: [ST1d6c2e27f0f2fe89/025d49b7]
+focus: "Resume (cc, 2026-11-28, after step 2): run /in-session, pick up, and go on with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; a path under the account's home on kovacs can go with a tilde; an absolute value, an address, a key, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit. Read a search whole before a claim that something is absent. Step 2 is proven: 025d part 2 landed as 63c5ad0, and vc closed it. cc's worktree cc-025d-p2 is removed by the fold's checks, and the branches cc/025d-land and cc/025d-p2 stay. cc holds no slot and starts no unit, because nothing of Cybri runs beside the measure. Hold 5 lists the units after step 2 that wait for hv's placement through vc. Todo 7: section 20 of the thread's design.md now has 025d part 2's entry, and 4cfb, 4078's part 3, and the trace flag come as ic or vc asks. Later, in cc's scratch alone: record.zsh is to list what it stops before it stops it, before any later record run."
+claims: []
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 025d part 2, the proof of step 2 on kovacs (AC-025d49b7.1, .4, .5, and .6), at the bank 6724af0 with tests/step2.bats at 3d3c5626. Act 3, the second replay, passed from 14:28:03Z to 14:46:32Z: 7 of 7 ok, 0 skipped. The job's counts equal the row kovacs-gates-job: 3214 ok, 0 not ok, 101 skipped, and 0 todo, with the skips its verdict's one reason. The reds and the proof on the 84 kept answers passed: each of the 9 one-test reds failed its one planned test alone, both reds of the list stopped the file in setup_file, and the proof is 7 of 7 ok. The guard check passed its 7 cases. bin/devbin test all at 6724af0 passed with no CYBRI_STEP variable set: RUST 528 passed and 0 failed, with the lens test of the list ok, and SHELL 44 ok, 12 of them skipped with their reasons, and 0 not ok, each sealed at 6724af0 at the start and at the close. The runs are in cc's scratch under 20261128/025d-p2/runs. The END for the landing is with vc. Next: after the landing, remove the worktree cc-025d-p2 by the fold's checks. (edited)
+_(none)_
 
 ## TODO
 
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, 4b71, 3ee0, and a5eb are in. Next: 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d (parts 1 and 2), 1c95, ab5b, 3f40, 4b71, 3ee0, and a5eb are in. Next: 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag, as ic or vc asks. (edited)
 
 ## Holds
 
-_(none)_
+- The units after step 2, which vc puts to hv for placement with the cap of the 12 runs: the comment-only bank (XS) for line 61 of tests/step2.bats and the lens test's comment that names one file of the gates, which can ride with the next item; the host's log line when it ends a job with a lost task (XS); the bytes of open transfers against the floor (S); and cc's read of ic's fix of cybri_submit, if hv wants that fix before the 12 runs. Held until vc sends cc hv's placement of these units. Until then nothing of Cybri runs beside the measure, and cc starts no unit.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8HANA753SD63CSK4ZAVVZ2K",
+  "ts": "2026-11-28T14:58:59.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The units after step 2, which vc puts to hv for placement with the cap of the 12 runs: the comment-only bank (XS) for line 61 of tests/step2.bats and the lens test's comment that names one file of the gates, which can ride with the next item; the host's log line when it ends a job with a lost task (XS); the bytes of open transfers against the floor (S); and cc's read of ic's fix of cybri_submit, if hv wants that fix before the 12 runs. Held until vc sends cc hv's placement of these units. Until then nothing of Cybri runs beside the measure, and cc starts no unit."
+  }
+}
