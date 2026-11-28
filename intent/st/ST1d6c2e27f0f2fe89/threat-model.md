@@ -1,6 +1,6 @@
-# Cybri threat model: first draft
+# Cybri threat model: second draft
 
-The first draft for the build spike (ST1d6c2e2), by cc. hv reads it before step 5 of the spike (hv's decision 7). It answers one question for hv: does the product need an account of its own (hv's decision 16)?
+The second draft for the build spike (ST1d6c2e2), by cc. It adds T12, and the state of T10 after the facade (7d44). hv reads it before step 5 of the spike (hv's decision 7). It answers one question for hv: does the product need an account of its own (hv's decision 16)?
 
 ## The answer
 
@@ -63,11 +63,14 @@ The rest of this draft gives the reasons and the options.
   - Today: the verdict rests on what the runner wrote. A seal proves only that the log did not change after the task ended.
   - What closes it: nothing in Cybri can close it. Trust in a result is trust in the repository at its rev. A proof states the rev and the work's digest, so that a reader knows what the proof rests on.
 - T10. One identity reads or cancels the job of another, eg by a request id that it learns.
-  - Today: the socket cannot tell identities apart (T1).
+  - Today: each job carries the identity that submitted it, and wait, status, result, logs, and cancel give `job_unknown` to another identity, so a request id that another identity learns reaches nothing (7d44). The socket still cannot tell identities apart (T1).
   - What closes it: a request id is unique for each identity, each job carries the identity that asked for it, and status, result, logs, and cancel check that identity.
 - T11. A bundle or a binary changes on its way to a host.
   - Today: dc builds the binaries on the host from a bundle that goes over ssh.
   - What closes it: the bundle's digest is checked against the sender's. Later, Molt installs signed builds.
+- T12. The client's lines reach a peer that is not a cybrid. When a key has no forced command on a host, ssh gives a login shell, and the shell reads each protocol line as a command, so a param that an agent chose can run there.
+  - Today: the client's ssh endpoint is not built (4078 part 3).
+  - What closes it: the client names the remote command `false`, so a key with no forced command runs nothing, and the bridge takes only a session whose `SSH_ORIGINAL_COMMAND` is exactly `false`. ssh offers the agent's key alone, reads no ssh config of the user's, and checks the host's key strictly against the client's own list of known hosts, so a key that is new or changed fails closed. The hello holds nothing that an agent chose, and the client sends no second line before a whole and valid answer to hello, within a bound.
 
 ## The controls in place in the spike
 
