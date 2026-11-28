@@ -474,3 +474,51 @@ fn the_lane_of_a_work_is_the_one_that_it_names_or_its_project_s() {
   );
   assert_eq!(policy.lane_of(&work("nothere", &["test"], None)), None);
 }
+
+#[test]
+fn each_job_runs_in_a_session_of_its_own_when_jobs_run_in_is_not_there_or_is_session() {
+  assert_eq!(
+    parse(&file().to_string()).unwrap().jobs_run_in,
+    JobsRunIn::Session
+  );
+  assert_eq!(
+    parse(&with(&["jobs_run_in"], json!("session")))
+      .unwrap()
+      .jobs_run_in,
+    JobsRunIn::Session
+  );
+}
+
+#[test]
+fn jobs_run_in_takes_systemd_user_on_linux_alone_and_refuses_each_other_value_by_its_name() {
+  assert_eq!(
+    jobs_run_in(Some("systemd_user"), true).unwrap(),
+    JobsRunIn::SystemdUser
+  );
+  let off_linux = jobs_run_in(Some("systemd_user"), false).unwrap_err();
+  assert!(matches!(off_linux, FileError::NotLinux), "{off_linux}");
+  assert!(off_linux.to_string().contains("jobs_run_in"), "{off_linux}");
+  let other = jobs_run_in(Some("launchd"), true).unwrap_err();
+  assert!(matches!(other, FileError::JobsRunIn { .. }), "{other}");
+  assert!(other.to_string().contains("jobs_run_in"), "{other}");
+}
+
+#[cfg(not(target_os = "linux"))]
+#[test]
+fn a_host_that_is_not_linux_refuses_a_file_that_names_systemd_user() {
+  let read = parse(&with(&["jobs_run_in"], json!("systemd_user")));
+  assert!(matches!(read, Err(FileError::NotLinux)));
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_linux_host_takes_a_file_that_names_systemd_user() {
+  let read = parse(&with(&["jobs_run_in"], json!("systemd_user"))).unwrap();
+  assert_eq!(read.jobs_run_in, JobsRunIn::SystemdUser);
+}
+
+#[test]
+fn a_file_that_sets_jobs_run_in_to_null_is_refused() {
+  let read = parse(&with(&["jobs_run_in"], json!(null)));
+  assert!(matches!(read, Err(FileError::Shape(_))), "{read:?}");
+}

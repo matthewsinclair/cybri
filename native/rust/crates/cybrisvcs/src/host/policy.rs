@@ -19,9 +19,10 @@ use std::fs;
 use std::io;
 use std::path::{Component, Path, PathBuf};
 
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 
 use crate::host::admission::LOCAL;
+use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
 use crate::job::files::{Program, SpecError, check_programs};
@@ -225,6 +226,8 @@ pub struct PolicyFile {
   /// What the host says of itself: its name, cybrid's version, and its
   /// tools.
   pub about: About,
+  /// How cybrid starts each job's cymgr.
+  pub jobs_run_in: JobsRunIn,
 }
 
 /// Why cybrid cannot take its policy from the file.
@@ -288,6 +291,15 @@ pub enum FileError {
   /// The policy breaks a rule of the host.
   #[error(transparent)]
   Policy(#[from] PolicyError),
+  /// `jobs_run_in` names a way that cybrid does not know.
+  #[error("jobs_run_in is {value}, and it takes session or systemd_user")]
+  JobsRunIn {
+    /// The field's value.
+    value: String,
+  },
+  /// `jobs_run_in` is systemd_user on a host that is not Linux.
+  #[error("jobs_run_in is systemd_user, and only a Linux host has systemd's user units")]
+  NotLinux,
 }
 
 /// The file, as its shape is on disk.
@@ -308,6 +320,8 @@ struct FileShape {
   tools: BTreeMap<String, String>,
   #[serde(deserialize_with = "unique::map")]
   projects: BTreeMap<RepoName, ProjectShape>,
+  #[serde(default, deserialize_with = "not_null")]
+  jobs_run_in: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -376,10 +390,14 @@ pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
 ///   runs a verb, as a path in the workspace with its first arguments;
 ///   `verbs`, the verbs that a job can run; `lane`, the lane of a job that
 ///   names none; and `env`, the whole environment of each task.
+/// - `jobs_run_in`: how cybrid starts each job's cymgr, `session` or
+///   `systemd_user`, and session if the field is not there. Only a Linux
+///   host takes systemd_user.
 ///
 /// Each count is at least 1.
 pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
   let file: FileShape = serde_json::from_str(text)?;
+  let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), cfg!(target_os = "linux"))?;
   absolute("state_dir", &file.state_dir)?;
   absolute("launcher.path", &file.launcher.path)?;
   at_least_one("max_connections", file.max_connections)?;
@@ -450,7 +468,31 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
     policy,
     repos: Repos::new(repositories),
     about: About::new(file.host, file.tools)?,
+    jobs_run_in,
   })
+}
+
+/// How cybrid starts each job's cymgr, from the value of `jobs_run_in`: the
+/// default way when the field is not there. `linux` says if this host is
+/// Linux, because only Linux has systemd's user units.
+fn jobs_run_in(value: Option<&str>, linux: bool) -> Result<JobsRunIn, FileError> {
+  match value {
+    None => Ok(JobsRunIn::default()),
+    Some("session") => Ok(JobsRunIn::Session),
+    Some("systemd_user") if linux => Ok(JobsRunIn::SystemdUser),
+    Some("systemd_user") => Err(FileError::NotLinux),
+    Some(other) => Err(FileError::JobsRunIn {
+      value: other.to_string(),
+    }),
+  }
+}
+
+/// Reads the text of a field that the file can leave out, and refuses a
+/// null in it. With `#[serde(default)]`, a field that is not there is
+/// `None`. So a null that a person wrote is not read as a field that is not
+/// there.
+fn not_null<'de, D: Deserializer<'de>>(de: D) -> Result<Option<String>, D::Error> {
+  String::deserialize(de).map(Some)
 }
 
 /// True for a path of a program in the workspace: relative, with at least

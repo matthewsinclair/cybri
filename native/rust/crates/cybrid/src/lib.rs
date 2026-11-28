@@ -11,8 +11,9 @@
 //!   when its cybrid stops, and the next cybrid on the same state directory
 //!   finds it.
 //! - `cybrid job <dir>` runs the job in `dir`. cybrid starts this mode for
-//!   each job, by its own path, with `argv[0]` `cymgr`, so cymgr is the name
-//!   of the process for each job.
+//!   each job, by its own path, so cymgr is the name of the process for
+//!   each job: by `argv[0]` `cymgr` with the session launcher, and by the
+//!   unit `cymgr-<job id>` when the policy's `jobs_run_in` is systemd_user.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
@@ -27,7 +28,7 @@ use std::process::ExitCode;
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::{self, ServeError};
-use cybrisvcs::host::launch::Session;
+use cybrisvcs::host::launch::{JobsRunIn, Launcher, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
 use cybrisvcs::host::policy::{self, FileError};
 use cybrisvcs::host::registry::StateDir;
@@ -219,10 +220,14 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
         source,
       }
     })?;
+  let launcher: Box<dyn Launcher> = match file.jobs_run_in {
+    JobsRunIn::Session => Box::new(Session::new(cybrid)),
+    JobsRunIn::SystemdUser => Box::new(UserUnit::new(cybrid)),
+  };
   let host = Host::open(Config {
     state,
     policy: file.policy,
-    launcher: Box::new(Session::new(cybrid)),
+    launcher,
     workspaces: Box::new(file.repos),
   })?;
   let facade = Facade::new(host, file.about).with_mirror(mirror);
