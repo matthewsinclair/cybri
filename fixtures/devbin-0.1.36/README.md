@@ -71,6 +71,22 @@ Two changes, each to a local path, and no other byte changed. They add no line a
 
 The exit is 0, because the gates say that each of them passed, in their line that starts with `release: gates:`. The time is from the start line to the end line of devbin's own record of the run, which is not in the tree: from 13:38:03Z to 13:57:04Z. A test of the TAP lens in cybrisvcs checks the line against its file: the plans, the counts, the exit, and the verdict. The verdict is incomplete, because a skip is never a pass.
 
+## The release gates on kovacs, in a job's environment
+
+`kovacs-gates-job/release-gates.tap` is the stdout of one run of `bin/devbin release gates` at `2a8c48c6b472` on kovacs, on 2026-11-28 (from 2026-11-28T13:54:45Z to 2026-11-28T14:13:16Z by the run's date -u). The run had the environment that a cybri job gives its task: the policy's pairs for devbin alone, a TMPDIR of its own, stdin from `/dev/null`, and a session of its own with no terminal. hv's decision 42 gives the gates no brew in reach, so their counts differ from those of the cut leg's log above. Step 2 of the build spike checks a job's counts against this row (WP ST1d6c2e2/025d). cc ran it outside cybrid, from a bundle of devbin at that revision, and made the file from the run's stdout, with no other run.
+
+The file holds what a job's TAP lens reads, the stdout alone. It holds 2 TAP streams, with the plans 3303 12, and 101 tests carry a skip mark. The gates' own lines come before the TAP and after it, and they are not TAP.
+
+Three changes, each to a local path, and no other byte changed. They add no line and remove no line.
+
+- Each path into the run's checkout now starts with `/work/devbin`.
+- Each path into the run's TMPDIR now starts with `/work/devbin.tmp`.
+- Each other path into the account's home now starts with `/home/user`.
+
+Its row in `GATES.tsv` has the columns above. The exit is 0, and the gates' line that starts with `release: gates:` says that each of them passed. The time is the run's own: from the start of `bin/devbin release gates` to its end, in whole seconds, as the run read it, with at most 5 s more for its poll.
+
+When the gates ended, 15 processes were left in their session, and the run stopped them, as cymgr stops what is left of a task. The run counted them, and it did not name them. devbin's own note says that a gate's heartbeat, when it stops, leaves its sleep to run out its interval (devbin's lib/runlog:2198-2204 at `2a8c48c6b472`, issue 0346). So some of them can be such sleeps, but no record of the run shows which they were.
+
 ## Checks
 
 - `SOURCES.sha256` holds the SHA-256 of each source file as it was sealed, under the name of the fixture that it made.

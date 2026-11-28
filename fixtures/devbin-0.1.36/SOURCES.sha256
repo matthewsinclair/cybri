@@ -38,3 +38,4 @@ abb058fe3c3d75dffecf15b7a5421752a188e0e37496cc921a2cec3d7408f2c6  howto-run2/sca
 4838f571aac86d9e4b8ae57a90bfd9d00e9f4c32d0d69874a8ec9cd8b022f5d8  howto-run2/scan-workroom.tap
 5f4ca78360caf6e34d04bd493d794dbdf7f0b0492e77058c45d33bb637ba479c  howto-run2/whole-vendoredmd.tap
 851cef30a18a3958b251b1fa2d1fea6a3fcffd91d8009e696f35fc9be72d55e0  kovacs-gates/release-gates.tap
+a4dcf400bc7e346fc118bc690184e37c9ea88f903b8b60718a2f1c6e791ea3b5  kovacs-gates-job/release-gates.tap

@@ -1,2 +1,3 @@
 run	revision	command	plans	ok	not_ok	skipped	todo	exit	seconds	fixture
 kovacs-gates	2a8c48c6b472	bin/devbin release gates	3303 12	3215	0	100	0	0	1141	kovacs-gates/release-gates.tap
+kovacs-gates-job	2a8c48c6b472	bin/devbin release gates	3303 12	3214	0	101	0	0	1111	kovacs-gates-job/release-gates.tap
