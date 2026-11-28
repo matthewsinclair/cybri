@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKCMRGH19DDJM62J0YJ9F6",
+  "ts": "2026-11-28T08:12:18.064Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "ST1d6c2e2/a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one. hv read ic's tool list (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4): \"done, lgtm\", hv in vc's window at 07:58Z on 2026-11-28, relayed by vc. hv also took vc's recommendation in Q5: the MCP server is registered at local scope, in the one directory where the measure's Claude runs. ic starts a5eb's code after hv reviews a transcript of one real job. The transcript needs the trace flag, which is the bank after the hang fix in vc's order."
+  }
+}

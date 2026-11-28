@@ -57,10 +57,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 2,
-      "text": "a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one: hv reads ic's tool list now (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4), and reviews a transcript of one real job when it exists, and ic starts a5eb after that review. The transcript needs the trace flag, which is the bank after 4078 part 3 in vc's order. vc holds ic's MCP question and ic's three points for hv.",
+      "text": "ST1d6c2e2/a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one. hv read ic's tool list (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4): \"done, lgtm\", hv in vc's window at 07:58Z on 2026-11-28, relayed by vc. hv also took vc's recommendation in Q5: the MCP server is registered at local scope, in the one directory where the measure's Claude runs. ic starts a5eb's code after hv reviews a transcript of one real job. The transcript needs the trace flag, which is the bank after the hang fix in vc's order.",
       "state": "live",
       "recorded_at": "2026-11-27T16:48:25.836Z",
-      "edited_at": "2026-11-28T06:42:23.213Z"
+      "edited_at": "2026-11-28T08:12:18.064Z"
     },
     {
       "node": "ic",
