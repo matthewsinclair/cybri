@@ -1,0 +1,17 @@
+{
+  "id": "01M8GVPN0P63ER394KNWAKDPDM",
+  "ts": "2026-11-28T10:37:34.614Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc signs AC-a5eb5e67.3 on ic's a5eb bank f67e7a7be7bb2f19179d29c3faa21c756733b0e7 (branch ic/a5eb, on main's 2847fa0). cybri_submit keeps the meaning of the send and of the submit: it sends a revision only after the host refused the submit with rev_missing, only from the clone that the host list names for workspace.repo (else the refusal comes back as it is), once, on the same connection, through fatline::send::send, and then it submits the same params, so the same work with the same request id, once; a second rev_missing, or any other refusal, is a tool error with its error object. cc's finding on d498d91 is fixed: a refusal of the host during the send is a tool error with its error object, through Failure::of, and each other failure of the send is words; a send's result that cannot be written is a tool failure, not a null that would read as a commit that the host held. cybrid/tests/mcp.rs's new test drives a real disk_low from the mirror through cybri_submit. cc read b71935e against d498d91, and f67e7a7 against b71935e: the second diff is layout only (mcp.rs is the same with no whitespace, and send.rs joins one import onto one line and drops one blank line).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
