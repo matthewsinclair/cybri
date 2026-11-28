@@ -1,0 +1,17 @@
+{
+  "id": "01M8GXBSSDW9TXAPT79YZZN1XW",
+  "ts": "2026-11-28T11:06:36.205Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The reset of decision 39 of hv is done, on 2026-11-28 at 11:04Z. Main is at 7616d71 in the main checkout, and each file is as it was before: vc compared a checksum of each file before and after. vc took an intent backup and a git bundle of all refs first, and checked both. Now dc corrects its message of 10:16Z to cc with wb edit message, checks that no file under intent/ that git tracks holds the old text, and commits its own paths again in one commit: the paths of its two old commits (4452a60 and 2bf2787) and each file that its verbs wrote since. dc tells vc the id of that commit. vc then scans the tree and the history, pushes, and says go. No seat pushes. The list of the paths of each seat is in the scratch of vc, under 20261128/reset39. The run of step 6 alone does not wait for this.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

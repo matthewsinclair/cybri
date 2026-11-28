@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T10:24:09Z:v0.12: vc - hv named the kovacs-sysadm session"
+verblock: "2026-11-28T11:10:17Z:v0.15: vc - after the bounce of the third fold"
 ---
 
 # Work In Progress
@@ -12,19 +12,24 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST1d6c2e2: the build spike. Step 1 is proven. The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection.**
 
-Main holds each part of the client and of the host that step 2 needs. The path to step 2 is now two windows on kovacs, in order:
+Each seat works from its resume line. After a compact, a seat runs `/in-session`, picks up, and goes on with no new go.
 
-1. dc: the first window, the bring-up. Its bank is the final one of the install, remove, and probe scripts (530a), with each fix from the critic's review, at a base with no bridge. kovacs-sysadm reads the scripts before they run. The window runs the build, the install, the probe, and the launcher's proof (ab5b).
-2. dc: what the second window needs. The window's bank is the one with cybri over ssh (068ff42), with no graceful stop in it (hv's decision 33). dc gives the install a form for that window, with the agent's grant for devbin alone and a HOME of their own for the gates, and makes the bundle. cc's `tests/step2.bats` is final for it, for part 2 of step 2's host side (025d).
-3. The second window on kovacs: cc's proof of step 2. One replay runs the release gates of devbin on kovacs, for about 30 minutes. Then seven reds and the proof run on rhadamanth, on the answers that the replay kept. The window needs its own notice, kovacs-sysadm's read, and hv's second go, in kovacs-sysadm's session.
+Main holds each part of the client and of the host that step 2 needs. The first window's bring-up is in place on kovacs: the binaries, cybrid as a user unit, and the agent's key line. The path to step 2, in order:
+
+1. dc: the launcher's proof (ab5b), as step 6 alone, in a short window on kovacs. Its small driver needs request ids that no earlier run used. kovacs-sysadm reads the changed driver, and then the run goes on the Desk's grant.
+2. dc: what the second window needs. The window's bank is the one with cybri over ssh (068ff42), with no graceful stop in it (hv's decision 33). dc has the install's form for that window in test, with the agent's grant for devbin alone and a HOME of their own for the gates. dc sends vc the window's notice, with each thing that it adds or changes on kovacs. cc's `tests/step2.bats` is final for it, for part 2 of step 2's host side (025d).
+3. The second window on kovacs: cc's proof of step 2. One replay runs the release gates of devbin on kovacs, for about 30 minutes. Then seven reds and the proof run on rhadamanth, on the answers that the replay kept. The window needs its own notice, kovacs-sysadm's read, and hv's second go.
 
 Beside that path:
 
-- ic: the MCP server (a5eb). hv reviewed the contract on the transcript of one real job and finds it good (hv's decision 36). cc signs the send inside its submit tool.
-- dc: step 1's replay on main's tip (6fe5, size XS), after the first window on kovacs. The policy that `tests/step1.bats` writes lacks a field that main now needs, so the replay cannot start a cybrid. It lands before step 3's measure.
+- ic: the MCP server (a5eb). Its bank waits for its chain at the Desk, and cc signed the send inside its submit tool.
+- dc: the bring-up's scripts (530a) go onto main's tip, run their light proof, and land.
+- dc: step 1's replay on main's tip (6fe5, size XS), after the windows on kovacs. The policy that `tests/step1.bats` writes lacks a field that main now needs, so the replay cannot start a cybrid. It lands before step 3's measure.
 - vc: lands each bank on its builder's proof, one bank at a time. The banks on the path land first. A bank that another seat's landing overtakes goes onto the new tip, and it runs only its proof again when the two share no file. After each landing, vc pushes through `bin/devbin push-scanned`.
 
-Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth, and it needs kovacs-sysadm's ack and hv's go there. Before a window starts, each ready run on rhadamanth goes first.
+hv is on an iPad with two windows, vc's and the Desk's. So each request for hv comes through one of them, and hv's go for a window on kovacs reaches kovacs-sysadm by relay, quoted with its time (hv's decision 38). vc also relays between dc and kovacs-sysadm, because the two cannot reach each other by name (hv's decision 37).
+
+Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth, and it needs kovacs-sysadm's ack and hv's go. Before a window starts, each ready run on rhadamanth goes first.
 
 ## Active Steel Threads
 
@@ -40,7 +45,8 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Notes
 
-- No question is open with hv. hv named the session that is kovacs-sysadm now (hv's decision 37), and vc relays dc's notice for the first window to it. hv's go for each window on kovacs is given in kovacs-sysadm's session.
+- No question is open with hv. hv's second go for kovacs comes with the second window, in vc's window or the Desk's.
+- A path under a home directory goes on a board as a tilde or by its variable, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - Step 2's job reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to those counts.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
 - Later gates are hv's: the spike's go, the owner of a host's lanes, and anything on gyges.

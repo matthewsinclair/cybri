@@ -1,0 +1,16 @@
+{
+  "id": "01M8GVBV8GJ66CFR2261G4SCZT",
+  "ts": "2026-11-28T10:31:40.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 37,
+    "text": "The session of kovacs-sysadm. On 2026-11-28 the list of sessions showed kovacs-sysadm offline, and a new Remote Control session on kovacs, kovacs-shimmying-pike, idle. The notice of dc for the first window on kovacs waited, and vc asked hv which session is kovacs-sysadm now. hv answered in the window of vc with the link of a session: \"kovacs-sysadm is here:\". That session then sent vc a ping from the same address, named itself kovacs-sysadm (kovacs), and said that it wrote at the request of hv. vc's reading: the new session is kovacs-sysadm from now, with the same role as before: it reads the scripts of each window on kovacs before they run, and it asks hv for the go of each window in its own session. The link is not written here, because this board is public. A seat takes the address of that session from a message of hv or from the address of a message that the session sends, and from no other seat. hv then answered the same question in the window of devbin-vc, the Desk, which read the answer at 10:30Z and passed it to vc: \"1, the new sessions are the sysadms\". Option 1 was that the new session is the sysadm. So the new session on gyges, gyges-mutable-cake, is gyges-sysadm too; Cybri needs nothing on gyges. Sources: hv on 2026-11-28, in the window of vc, where vc read the clock at 10:22Z when the message came, and in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc's. The words in quotes are hv's."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GXBSVQNAEAB4NMA5E3M98K",
+  "ts": "2026-11-28T11:06:36.279Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The reset of decision 39 of hv is done, on 2026-11-28 at 11:04Z. Main is at 7616d71 in the main checkout, and each file is as it was before: vc compared a checksum of each file before and after. Commit your own paths again now, in one commit: the paths of your old commits that the reset took off main, and each file that your verbs wrote since. Tell vc the id of that commit. vc then scans the tree and the history, pushes, and says go. No seat pushes. The list of the paths of each seat is in the scratch of vc, under 20261128/reset39.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

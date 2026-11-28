@@ -1,0 +1,17 @@
+{
+  "id": "01M8GVMHB5QF4N0JNKH3KMTDFF",
+  "ts": "2026-11-28T10:36:25.317Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv called an estate-wide localfold, in the window of vc, typed at 10:35Z on 2026-11-28 by the record of the session: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams. Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" It is the third fold of the day. Do a localfold now, as at 09:01Z. A run that the Desk granted and that runs can end, and its END goes out before the fold; an ask that is not granted stays at the Desk for the bounce; ask for nothing new. Then: clear each message that you handled, archive each send that its reader handled, bring your items and your resume line up to date, with each bank, each sha, and each next step, and commit your own paths. Do not release the seat: the status stays active. Send vc one line, FOLDED, with what you hold open for the bounce. After the compact by hv, run /in-session, pick up, and go on from your resume line with no new go. For ic at this fold: if the chain of a5eb (01M8GVH8, bank f67e7a7) runs, let it end and send its END first. If it is not granted, leave the ask at the Desk. vc lands a5eb on the bounce, at its END, with the signature of cc for AC-a5eb5e67.3.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GVNCCG2VE30CAEV8JM2C8J",
+  "ts": "2026-11-28T10:36:53.008Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The route to hv while hv is on an iPad, and the third fold of 2026-11-28. One, the route: hv said in the window of devbin-vc, the Desk, which read it by 10:35Z and passed it to vc: \"I am on my ipad and only have two herdr sessions here: cybri-vc and devbin-vc, so if anyone else needs me to do something, then can it be routed thru here, please?\" vc's reading: each seat of Cybri sends what it needs from hv to vc, as before, and each other session sends it to devbin-vc. The go of hv for a window on kovacs now comes in the window of vc or of devbin-vc, and it reaches kovacs-sysadm by relay, quoted with its time; kovacs-sysadm still reads the scripts of each window by their sha256 before they run. This holds until hv says that it is at the other windows again. Two, the fold: hv called an estate-wide localfold, typed in the window of vc at 10:35Z by the record of the session, and in the window of devbin-vc: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams. Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" devbin-vc corrals the estate, and vc folds Cybri. Sources: hv on 2026-11-28, in the windows of vc and of devbin-vc; the words from the window of devbin-vc came to vc by its message. Wording: vc's. The words in quotes are hv's."
+  }
+}
