@@ -46,6 +46,8 @@ On main: the model and the wire, the TAP lens, cymgr and cywkr, serve, the clien
 
 **vc's first reading.** The best review is a transcript of one real job: each command, each line on the wire, and each answer. vc can give it when the command line runs through a real cybrid (5dcf part 2). A transcript with each line on the wire needs a way to see the request lines, because `cybri` prints only the answer on stdout, or the error object on stderr. ic can add a trace flag in 5dcf part 2 that writes each line that `cybri` sends and reads to a file (XS, ic's). vc then makes the transcript from one run, with no other tool. The MCP server fixes the tools that a Claude sees, so the review is worth most before a5eb starts.
 
+ic wrote a proposal for those tools, with no code: `docs/research/cybri-mcp-tools.md`. It has seven tools, one for each method of the facade, each with the method's params and the method's result. One server serves each host of the client's own list, which the human writes, and each tool takes a host by its name in that list, so a Claude can give no endpoint, no path, and no key. `cybri_submit` sends the tree itself when the host lacks the revision. cc's word on the meaning of the host list and of that transfer is asked. ic puts two points to hv with it: a cap of 50 s on the bound of `cybri_wait`, because a tool call that waits longer than the Claude's client allows fails on the client's side, and the whole work as the argument of `cybri_submit`, with a smaller tool for one verb as a later choice.
+
 ## 2. Key-validated ssh
 
 hv: "I want the ssh connection to be key validated so that each cybrid can only talk to and take instructions from a know LLM agent. How does that work?"
@@ -169,8 +171,8 @@ Each question says first what it is for. The option that vc recommends is first.
 
 **Question 1, idea 1: the review of how a Claude instructs a cybrid.** It is for hv's confidence in that contract before the tools that a Claude sees are fixed. To decide: when hv reviews it, and if the MCP server (a5eb) waits for the review.
 
-- A (recommended). hv reviews a transcript of one real job when 5dcf part 2 lands, and ic starts a5eb after the review. `cybri` prints only the answer or the error object, so ic adds a trace flag in 5dcf part 2, which writes each line that `cybri` sends and reads to a file. vc makes the transcript from one run. Cost: XS for ic's flag, a5eb waits, and ic has 4078's bridge meanwhile.
-- B. hv reviews now, from section 1 of this note and the code's shapes. Cost: hv reads no real line. a5eb does not wait.
+- A (recommended). hv reads ic's tool list now (`docs/research/cybri-mcp-tools.md`), and reviews a transcript of one real job when 5dcf part 2 lands. ic starts a5eb after the review. `cybri` prints only the answer or the error object, so ic adds a trace flag in 5dcf part 2, which writes each line that `cybri` sends and reads to a file. vc makes the transcript from one run. Cost: XS for ic's flag, a5eb waits, and ic has 4078's bridge meanwhile.
+- B. hv reviews now, from section 1 of this note, ic's tool list, and the code's shapes. Cost: hv reads no real line. a5eb does not wait.
 - C. hv reviews after step 3's measure, with the MCP tools in the review. Cost: a change then is S to M of rework for ic.
 
 **Question 2, ideas 2 and 3: keys and signatures.** It is for a cybrid that takes work only from a known agent, and for a record of who asked that a later reader can check.

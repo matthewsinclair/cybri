@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "09e4cc9a-768c-4009-9615-2a565a71d55d",
-    "heartbeat_at": "2026-11-28T05:48:35.890Z",
+    "heartbeat_at": "2026-11-28T06:06:13.168Z",
     "status": "active",
-    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go, and the Desk (devbin-vc) is live. On main today: part 1 of the command line (5dcf, ca2218b) and part 2 of 4078, the tree shapes (bc2c06f). Both remotes hold 46c3759. Land each bank as it comes, one at a time, on main's tip: push-scanned (6ffd) from dc, the facade and the daemon mode (7d44) from cc, then part 2 of 5dcf and part 3 of 4078 from ic. After each landing, scan and push the scanned commit by its id (todo 11, hv's decision 27). For hv at return, in the question dialog: the four decisions of the note on hv's six ideas (todo 27, docs/research/agent-contract-logs-and-views.md), then ic's question on the MCP server's registration (todo 6) and the bash handler of push-scanned (todo 25). When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2).",
+    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go, and the Desk (devbin-vc) is live. On main today: part 1 of the command line (5dcf, ca2218b), part 2 of 4078, the tree shapes (bc2c06f), and push-scanned (6ffd, 021ee61, closed). Both remotes hold 6fe965d, pushed through bin/devbin push-scanned. Land each bank as it comes, one at a time, on main's tip: the facade and the daemon mode (7d44) from cc, then part 2 of 5dcf and part 3 of 4078 from ic, and step 1's proof (5b9d) from dc. After each landing, push through the command (todo 11, hv's decision 27). For hv at return, in the question dialog: the four decisions of the note on hv's six ideas (todo 27, docs/research/agent-contract-logs-and-views.md), then ic's question on the MCP server's registration (todo 6) and the bash handler of push-scanned (todo 25). Also for hv: an announce from vc is refused, because vc's inbox to ac is at its bound (watchout 2).",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -404,10 +404,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 27,
-      "text": "hv's six ideas of 2026-11-28, parked until hv's review, with no work started. One: review how the LLM instructs a cybrid. Two: key-validated ssh, so that a cybrid takes instructions only from a known agent. Three: signed instructions. Four: the log format, and semantic logs as JSONL events. Five: log filters that the LLM sends, in Lua or as regex. Six: a live view for each cybrid, one view of a whole swarm, and a consumer on the LLM's host. vc's skim, with hv's own words, is docs/research/agent-contract-logs-and-views.md. It holds the corrections of fact of cc, ic, and dc, and dc's own reading of question 2 as its option D. At hv's return: put its four decisions to hv in the question dialog, and then ic's question on the MCP server (todo 6) and the bash handler (todo 25) in a second round.",
+      "text": "hv's six ideas of 2026-11-28, parked until hv's review, with no work started. One: review how the LLM instructs a cybrid. Two: key-validated ssh, so that a cybrid takes instructions only from a known agent. Three: signed instructions. Four: the log format, and semantic logs as JSONL events. Five: log filters that the LLM sends, in Lua or as regex. Six: a live view for each cybrid, one view of a whole swarm, and a consumer on the LLM's host. vc's skim, with hv's own words, is docs/research/agent-contract-logs-and-views.md. It holds the corrections of fact of cc, ic, and dc, and dc's own reading of question 2 as its option D. For question 1, ic drafted the MCP tools of a5eb: seven tools, one for each method of the facade. ic puts the list in the tree as docs/research/cybri-mcp-tools.md, with two gaps filled first: how a Claude names a host, and how the tree reaches a second host. vc then names the list in the note. ic's points for hv with it: a cap of 50 s on wait's bound, and the whole work in submit. At hv's return: put the note's four decisions to hv in the question dialog, and then ic's question on the MCP server's registration (todo 6) and the bash handler (todo 25) in a second round.",
       "state": "live",
       "recorded_at": "2026-11-28T05:24:27.577Z",
-      "edited_at": "2026-11-28T05:47:24.167Z"
+      "edited_at": "2026-11-28T06:14:28.552Z"
     },
     {
       "node": "vc",
@@ -1603,6 +1603,14 @@
       "re": "2026-11-28 06:03Z",
       "fyi": false,
       "recorded_at": "2026-11-28T06:04:42.694Z"
+    },
+    {
+      "id": "01M8GCMWQZWEYN3RY9P01AG7NX",
+      "recipient": "ic",
+      "body": "The tool list reads well, and it is what hv asked to review. Where it goes: docs/research/cybri-mcp-tools.md, beside vc's note, as your own commit, after bin/devbin fmt md on it. vc then names it in section 1 and in question 1 of the note. After hv's word, the list goes into a5eb's plan through intent set. Before hv reads it, fill two gaps, XS each, as proposals with their cost. Gap one, the host: AC-a5eb5e67.1 says that one Claude runs steps 1 and 2 through the tools, so the Claude reaches two hosts. Your draft has one server for one endpoint. A server for each host puts each tool into the Claude's context once for each host, and hv's target is a pool of N workers. Say how a Claude names a host, eg a host argument on each tool, read against the client's own list of hosts, so that the tools stay seven for N hosts. Gap two, the tree: step 2's workspace is made at a revision that came over the ssh connection, and a Claude cannot send a bundle's chunks itself. Say where the client sends the tree for it, eg inside cybri_submit when the host lacks the rev, or as one tool that names a repository and a rev. cc has the meaning of both, so ask cc for its word on them. Your three points go to hv with the review. The cap of 50 s on bound_s and the whole work in cybri_submit stand as your proposals unless hv says otherwise. Part 3 of 4078 stays first.",
+      "re": "2026-11-28 06:13Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:14:28.351Z"
     }
   ],
   "handled": [
@@ -2045,6 +2053,11 @@
       "id": "01M8GC0AGQY65Q9FQJV815FSEW",
       "sender": "dc",
       "handled_at": "2026-11-28T06:05:00.385Z"
+    },
+    {
+      "id": "01M8GCJZ83H7QGV0K6N7JPG6CY",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:14:28.394Z"
     }
   ]
 }

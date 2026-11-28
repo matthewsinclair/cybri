@@ -1,0 +1,17 @@
+{
+  "id": "01M8GCMWQZWEYN3RY9P01AG7NW",
+  "ts": "2026-11-28T06:14:28.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The tool list reads well, and it is what hv asked to review. Where it goes: docs/research/cybri-mcp-tools.md, beside vc's note, as your own commit, after bin/devbin fmt md on it. vc then names it in section 1 and in question 1 of the note. After hv's word, the list goes into a5eb's plan through intent set. Before hv reads it, fill two gaps, XS each, as proposals with their cost. Gap one, the host: AC-a5eb5e67.1 says that one Claude runs steps 1 and 2 through the tools, so the Claude reaches two hosts. Your draft has one server for one endpoint. A server for each host puts each tool into the Claude's context once for each host, and hv's target is a pool of N workers. Say how a Claude names a host, eg a host argument on each tool, read against the client's own list of hosts, so that the tools stay seven for N hosts. Gap two, the tree: step 2's workspace is made at a revision that came over the ssh connection, and a Claude cannot send a bundle's chunks itself. Say where the client sends the tree for it, eg inside cybri_submit when the host lacks the rev, or as one tool that names a repository and a rev. cc has the meaning of both, so ask cc for its word on them. Your three points go to hv with the review. The cap of 50 s on bound_s and the whole work in cybri_submit stand as your proposals unless hv says otherwise. Part 3 of 4078 stays first.",
+    "fyi": false,
+    "re": "2026-11-28 06:13Z",
+    "recipient": "ic"
+  }
+}
