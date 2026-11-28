@@ -14,3 +14,8 @@ mod sweep;
 // finds.
 #[path = "controls.rs"]
 mod controls;
+
+// The guard of the shape's rules (design section 20) over this workspace,
+// and its controls.
+#[path = "shape.rs"]
+mod shape;

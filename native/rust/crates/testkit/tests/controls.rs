@@ -6,6 +6,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use testkit::dir::write;
+
 /// The manifest of each planted crate: discovery off, and one declared suite.
 const MANIFEST: &str = r#"
 [package]
@@ -31,15 +33,6 @@ fn planted(control: &str, files: &[(&str, &str)]) -> PathBuf {
     write(&dir.join(path), text);
   }
   dir
-}
-
-/// Write the text to the path, and make the directories above it first. A
-/// failure fails the control.
-fn write(path: &Path, text: &str) {
-  if let Some(parent) = path.parent() {
-    fs::create_dir_all(parent).expect("make the directories of a planted file");
-  }
-  fs::write(path, text).expect("write a planted file");
 }
 
 #[test]

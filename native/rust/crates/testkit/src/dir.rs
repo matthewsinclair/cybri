@@ -29,6 +29,17 @@ impl TestDir {
   }
 }
 
+/// Writes the text to the path, and makes the directories above it first.
+/// It is the one helper that plants a file for a test, and a failure fails
+/// the test.
+pub fn write(path: &Path, text: &str) {
+  if let Some(parent) = path.parent() {
+    fs::create_dir_all(parent)
+      .unwrap_or_else(|error| panic!("cannot make {}: {error}", parent.display()));
+  }
+  fs::write(path, text).unwrap_or_else(|error| panic!("cannot write {}: {error}", path.display()));
+}
+
 impl Drop for TestDir {
   fn drop(&mut self) {
     if let Err(error) = fs::remove_dir_all(&self.0) {

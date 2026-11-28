@@ -1,7 +1,12 @@
 //! testkit: the test helpers that the crates' tests share, and the checks that
 //! hold the workspace's test layout.
 //!
-//! [`dir::TestDir`] gives each test a directory of its own.
+//! [`dir::TestDir`] gives each test a directory of its own, and
+//! [`dir::write`] plants a file in it.
+//!
+//! [`shape`] is the guard of the shape's rules (design section 20): what
+//! cybrisvcs's modules model, wire, and lens may name, what counts as I/O in
+//! model and wire, and what cywkr's manifest may hold.
 //!
 //! Each crate turns off cargo's discovery of test targets (`autotests = false`,
 //! IN-RS-TEST-003). So a file under `tests/` that no target declares is never
@@ -17,6 +22,7 @@
 #![allow(clippy::panic)]
 
 pub mod dir;
+pub mod shape;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -256,22 +262,43 @@ fn autotests_off(manifest: &str) -> bool {
     .any(|table| value_of(table, "autotests").as_deref() == Some("false"))
 }
 
-/// The lines of each table with the given header, with comments removed.
-fn tables<'a>(manifest: &'a str, header: &str) -> Vec<Vec<&'a str>> {
-  let mut found = Vec::new();
-  let mut current: Option<Vec<&str>> = None;
-  for line in manifest.lines().map(uncommented) {
-    if line.starts_with('[') {
-      found.extend(current.take());
-      if line == header {
-        current = Some(Vec::new());
-      }
-    } else if let Some(table) = current.as_mut() {
-      table.push(line);
+/// A table's header in one form: its brackets, and the name inside them
+/// with its spaces trimmed, eg `[ features ]` as `[features]` and
+/// `[[ bin ]]` as `[[bin]]`. Nothing for a line that is no header.
+fn header(line: &str) -> Option<String> {
+  let line = uncommented(line);
+  let (open, close) = if line.starts_with("[[") {
+    ("[[", "]]")
+  } else {
+    ("[", "]")
+  };
+  let name = line.strip_prefix(open)?.strip_suffix(close)?.trim();
+  Some(format!("{open}{name}{close}"))
+}
+
+/// Each table of a manifest, in order: its header, in the form that
+/// [`header`] gives, and its lines, with comments removed. The lines before
+/// the first header are in no table. It is the one walk of a manifest's
+/// tables.
+fn sections(manifest: &str) -> Vec<(String, Vec<&str>)> {
+  let mut found: Vec<(String, Vec<&str>)> = Vec::new();
+  for line in manifest.lines() {
+    if let Some(name) = header(line) {
+      found.push((name, Vec::new()));
+    } else if let Some((_, lines)) = found.last_mut() {
+      lines.push(uncommented(line));
     }
   }
-  found.extend(current);
   found
+}
+
+/// The lines of each table with the given header, with comments removed.
+fn tables<'a>(manifest: &'a str, wanted: &str) -> Vec<Vec<&'a str>> {
+  sections(manifest)
+    .into_iter()
+    .filter(|(name, _)| name == wanted)
+    .map(|(_, lines)| lines)
+    .collect()
 }
 
 /// The value of `key = value` among a table's lines, without its quotes.
