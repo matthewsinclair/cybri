@@ -10,6 +10,8 @@
 //!   which relays lines between its stdio and the local socket.
 //! - [`trace`]: a copy of each line of a client's session, in the order that
 //!   the lines passed, for a reader of the session.
+//! - [`send`]: the client's send, which puts a revision of a local git
+//!   repository into a host's mirror, through a client at any endpoint.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -21,6 +23,7 @@
 pub mod bridge;
 pub mod client;
 pub mod lines;
+pub mod send;
 pub mod serve;
 pub mod trace;
 

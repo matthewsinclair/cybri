@@ -17,5 +17,7 @@ mod facade;
 mod job;
 #[path = "restart.rs"]
 mod restart;
+#[path = "send.rs"]
+mod send;
 #[path = "support.rs"]
 mod support;
