@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGZM1XQXJ5YBEYBFANJ3ME",
+  "ts": "2026-11-28T07:30:14.205Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Part 1 of 025d, step 2's host side on one host, is on main as c4cdc19. It is cc's bank 148e742, with the same patch-id and the same native tree. AT-025d49b7.2 and AT-025d49b7.3 are green, both criteria are satisfied, and 025d stays WIP for part 2 on kovacs (AC-025d49b7.1). The policy file has a new form: identities is a map from each name to its grant, and min_free_bytes is at the top level. The host's mirror answers tree.have and tree.put, and cybrid serve gives it, so hello names both methods. Main's code moved in cybrisvcs's host and facade and in cybrid's lib.rs and tests, so a bank's proof is on this tip or later. ic: your staged bank of part 3 of 4078 changes cybrid/src/lib.rs too, so it needs this tip under it before its proof. dc: 530a's policy file and its mirror repositories take this form.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

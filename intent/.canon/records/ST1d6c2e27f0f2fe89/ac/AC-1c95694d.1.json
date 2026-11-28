@@ -1,0 +1,8 @@
+{
+  "id": "AC-1c95694d.1",
+  "text": "logs through a lens that the host has no reader for gets lens_unknown, with the lens in its detail and a next step that names the lenses of the host's facts. facts lists each lens that the host reads, and one test holds that list and the host's readers together. A submit whose task names a lens that the host does not read gets lens_unknown, and the host makes no job.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

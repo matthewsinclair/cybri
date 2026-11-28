@@ -1,0 +1,17 @@
+{
+  "id": "01M8GH161XMGSFM6MDSCBWM3NB",
+  "ts": "2026-11-28T07:31:05.405Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for the lens_unknown unit by your six points, at size S. It is the work package ST1d6c2e2/1c95694d, with its objective. AC-1c95694d.1, test-backed, holds your three clauses and one more: one test holds the list of lenses in facts and the host's readers together. AC-1c95694d.2 is ic's signature of the shape of the kind and of the lenses in facts. Claim the package, start it, and make the row for AC-1c95694d.1. Your point (6) is right: a submit whose task names a lens that the host does not read gets lens_unknown at once, and the host makes no job. Each new test fails in at least one red. dc's test of step 1 names only the lens tap, so it is not touched. ic's part 3 of 4078 goes first if both need a lane.",
+    "fyi": false,
+    "re": "2026-11-28 07:29Z",
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GGZM40SH8VRVJGS1BA4ADF",
+  "ts": "2026-11-28T07:30:14.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "A gap that cc found in 025d part 1, to place after step 2's proof: the floor of free bytes is checked at each first chunk, and nothing is held back for the bytes that other open transfers still need. cc proposes a unit of size S: count those bytes against the floor, and bound the open transfers of each identity. It is not on step 2's path, because the spike on kovacs has one agent. vc puts it to hv with the next units after step 2, and makes no package before that."
+  }
+}
