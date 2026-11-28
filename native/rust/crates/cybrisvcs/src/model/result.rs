@@ -136,11 +136,13 @@ mod tests {
   //! on the wire with their name, and a real status answer from a host
   //! before the counts, which the model reads and writes back to the same
   //! bytes. The test that the host's view gives an ended task its counts is
-  //! in host/view/tests.rs.
+  //! in host/view/tests.rs. The wire fixture status.counts is a status as a
+  //! host of this unit gives it, with a task's counts, and its test here
+  //! makes the fixture and reads it back.
 
   use super::*;
   use crate::wire::Message;
-  use crate::wire::envelope::Response;
+  use crate::wire::envelope::{Id, Response};
   use crate::wire::line::{decode_line, encode_line};
 
   #[test]
@@ -206,5 +208,58 @@ mod tests {
       String::from_utf8(line).unwrap(),
       std::str::from_utf8(fixture).unwrap()
     );
+  }
+
+  /// A part of the acceptance test AT-cceb6251.2: the wire fixture of a
+  /// status as a host of this unit gives it, for a job that runs. Its ended
+  /// task holds its lens's counts as `tests`, and its running task and its
+  /// planned task hold none, so they keep the bytes that they had before
+  /// the field.
+  #[test]
+  fn a_status_with_a_task_s_counts_makes_its_fixture_and_reads_it_back() {
+    let fixture = include_bytes!("../../fixtures/status.counts.jsonl");
+    let running = TaskStatus {
+      task: TaskPath::Step { step: 1 },
+      state: TaskState::Running,
+      end: None,
+      took: None,
+      tests: None,
+    };
+    let tasks = vec![
+      TaskStatus {
+        task: TaskPath::Step { step: 0 },
+        state: TaskState::Ended,
+        end: Some(TaskEnd::Exited { code: 1 }),
+        took: Some(Millis(4173)),
+        tests: Some(TestCounts {
+          planned: Some(3),
+          ok: 2,
+          not_ok: 1,
+          ..TestCounts::default()
+        }),
+      },
+      running.clone(),
+      TaskStatus {
+        task: TaskPath::Step { step: 2 },
+        state: TaskState::Planned,
+        ..running
+      },
+    ];
+    let total = u64::try_from(tasks.len()).unwrap();
+    let status = JobStatus {
+      job: JobId::parse("1795890684485-1").unwrap(),
+      state: JobState::Running,
+      tasks: Shown::cut(tasks, total).unwrap(),
+    };
+    let response = Response::ok(Id::Num(7), &status).unwrap();
+    let line = encode_line(&Message::Response(response)).unwrap();
+    assert_eq!(
+      String::from_utf8(line).unwrap(),
+      std::str::from_utf8(fixture).unwrap()
+    );
+    let Message::Response(response) = decode_line(fixture).unwrap() else {
+      panic!("status.counts is not a response");
+    };
+    assert_eq!(response.into_result::<JobStatus>().unwrap(), status);
   }
 }

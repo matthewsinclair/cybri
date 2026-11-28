@@ -34,11 +34,12 @@ use std::time::Instant;
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
+use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::model::calls::{JobRef, JobView, LogsOf, Submit, Wait};
 use cybrisvcs::model::ids::RepoName;
-use cybrisvcs::wire::Method;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
+use cybrisvcs::wire::{Budget, Method};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -51,10 +52,12 @@ pub const USAGE: &str = "usage: cybri mcp [--hosts <file>] [--trace <file>] [--c
 /// The versions of MCP that the server speaks, newest first.
 pub const VERSIONS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
-/// The longest bound that `cybri_wait` takes, in seconds, so that a wait
-/// ends before the MCP client's own time limit. A Claude waits again for a
-/// longer job.
-pub const WAIT_CAP_S: u64 = 50;
+/// The longest bound that `cybri_wait` takes, in seconds. It keeps the API
+/// call after a wait within the 5 minutes of claude's prompt cache: in step
+/// 3's measure, a gap of 252 s between two calls still read the cache, and
+/// gaps of 347 s and more did not. claude's own limit for one tool call is
+/// far longer. A Claude waits again for a longer job.
+pub const WAIT_CAP_S: u64 = 240;
 
 /// The name of the one host when no list is given: the cybrid on this
 /// host, at its own socket.
@@ -123,7 +126,7 @@ static TOOLS: [Tool; 7] = [
     properties: || {
       json!({
         "request": { "type": "string", "description": "An id that you choose for this submit." },
-        "work": { "type": "object", "description": "The work: workspace (repo and rev), lane, bound_s, and steps." }
+        "work": work_schema()
       })
     },
     required: &["request", "work"],
@@ -132,7 +135,7 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
-    description: "Waits until any or all of the jobs end, or until the bound passes. Wait again for a longer job.",
+    description: "Waits until any or all of the jobs end, or until the bound passes. Wait once in each call, and wait again for a longer job.",
     properties: || {
       json!({
         "jobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
@@ -146,8 +149,8 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_status",
     method: Method::Status,
     params: Params::View,
-    description: "Each task of a job and where it stands, cut to the budget in bytes.",
-    properties: || json!({ "job": { "type": "string" }, "budget": { "type": "integer" } }),
+    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. The answer is cut to the budget in bytes, and a task takes up to about 180.",
+    properties: || json!({ "job": { "type": "string" }, "budget": budget_schema() }),
     required: &["job"],
   },
   Tool {
@@ -155,7 +158,7 @@ static TOOLS: [Tool; 7] = [
     method: Method::Result,
     params: Params::View,
     description: "A job's verdict and what it rests on: counts, and the first failures that fit the budget in bytes.",
-    properties: || json!({ "job": { "type": "string" }, "budget": { "type": "integer" } }),
+    properties: || json!({ "job": { "type": "string" }, "budget": budget_schema() }),
     required: &["job"],
   },
   Tool {
@@ -168,8 +171,8 @@ static TOOLS: [Tool; 7] = [
         "job": { "type": "string" },
         "task": { "type": "string" },
         "stream": { "type": "string", "enum": ["stdout", "stderr"] },
-        "lens": { "type": "string" },
-        "budget": { "type": "integer" }
+        "lens": lens_schema(),
+        "budget": budget_schema()
       })
     },
     required: &["job", "task"],
@@ -183,6 +186,45 @@ static TOOLS: [Tool; 7] = [
     required: &["job"],
   },
 ];
+
+/// The schema of a work, made from the work's own types, with the lenses
+/// that a host reads, so a model reads each field and each closed set of a
+/// work before its first submit.
+fn work_schema() -> Value {
+  cybrisvcs::model::work::schema(&HostLenses::reads())
+}
+
+/// The schema of a view's budget: the bytes that its answer may take, from
+/// the smallest budget that a host takes to the largest, and the budget of
+/// a call that gives none.
+fn budget_schema() -> Value {
+  json!({
+    "type": "integer",
+    "minimum": Budget::MIN.bytes(),
+    "maximum": Budget::MAX.bytes(),
+    "default": Budget::DEFAULT.bytes(),
+    "description": "The most bytes that the answer takes."
+  })
+}
+
+/// The names of the lenses that a host of this build reads, as its facts
+/// list them. A host refuses a lens that is not among them.
+fn lens_names() -> Vec<&'static str> {
+  HostLenses::reads()
+    .into_iter()
+    .map(|lens| lens.as_str())
+    .collect()
+}
+
+/// The schema of a log's lens: one of the lenses that a host reads, and
+/// what the test lens shows.
+fn lens_schema() -> Value {
+  json!({
+    "type": "string",
+    "enum": lens_names(),
+    "description": "Lens tap gives only the lines that explain a failure, so a task that passes gives 0 lines; its counts are in cybri_status."
+  })
+}
 
 /// What `cybri mcp`'s arguments name.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

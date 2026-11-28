@@ -157,6 +157,7 @@ mod tests {
     RESULT_COUNTS = "result.counts",
     RESULT_SHOWN_LINES = "result.shown_lines",
     STATUS_NO_TESTS = "status.no_tests",
+    STATUS_COUNTS = "status.counts",
   }
 
   fn line(message: Message) -> String {

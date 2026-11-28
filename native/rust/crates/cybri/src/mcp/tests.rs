@@ -5,6 +5,14 @@
 //! argument that does not fit is a tool error, with no call. The tests of a
 //! submit that sends a revision through a real cybrid, and of the log of
 //! tool calls, are in cybrid's tests/mcp.rs.
+//!
+//! The acceptance test AT-cceb6251.1, for AC-cceb6251.1, is the tools' side
+//! after step 3's measure: cybri_submit's work is the schema of the model's
+//! work, with the lenses that a host reads; each view's budget runs from the
+//! smallest budget to the largest, with the default; a logs lens is one that
+//! a host reads; and cybri_wait takes a bound up to its cap and refuses a
+//! larger one (the tests of the call with each tool's arguments, and of a
+//! wait over the cap).
 
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, job, serving, work};
 use cybrisvcs::model::ids::Rev;
@@ -106,6 +114,73 @@ fn tools_list_gives_the_seven_tools_with_host_as_a_name_of_the_list() {
       assert_eq!(needs_host, names.len() > 1, "{listed}");
     }
   }
+}
+
+/// The input schema of the tool `name`, as tools/list gives it.
+fn input_schema(name: &str) -> Value {
+  let listed = server_of(&["h1"]).tools();
+  let tool = listed
+    .iter()
+    .find(|tool| tool["name"] == json!(name))
+    .unwrap_or_else(|| panic!("tools/list has no {name}"));
+  tool["inputSchema"].clone()
+}
+
+/// A part of the acceptance test AT-cceb6251.1: each tool that takes a
+/// budget gives its range and its default in its schema, from the budget's
+/// own constants, so a model asks for no budget that a host refuses.
+#[test]
+fn each_view_takes_a_budget_from_the_smallest_to_the_largest_with_the_default() {
+  let views: Vec<&str> = TOOLS
+    .iter()
+    .filter(|tool| matches!(tool.params, Params::View | Params::Logs))
+    .map(|tool| tool.name)
+    .collect();
+  assert!(!views.is_empty(), "no tool takes a budget");
+  for name in views {
+    let budget = &input_schema(name)["properties"]["budget"];
+    assert_eq!(budget["type"], json!("integer"), "{name}: {budget}");
+    assert_eq!(
+      budget["minimum"],
+      json!(Budget::MIN.bytes()),
+      "{name}: {budget}"
+    );
+    assert_eq!(
+      budget["maximum"],
+      json!(Budget::MAX.bytes()),
+      "{name}: {budget}"
+    );
+    assert_eq!(
+      budget["default"],
+      json!(Budget::DEFAULT.bytes()),
+      "{name}: {budget}"
+    );
+  }
+}
+
+/// A part of the acceptance test AT-cceb6251.1: cybri_submit's work is the
+/// one schema that the model makes from the work's types, with the lenses
+/// that a host reads, so the tool and the host's types cannot differ.
+#[test]
+fn a_submits_work_is_the_works_schema_with_the_lenses_that_a_host_reads() {
+  let work = &input_schema("cybri_submit")["properties"]["work"];
+  let model = cybrisvcs::model::work::schema(&HostLenses::reads());
+  assert_eq!(work, &model, "{work}");
+}
+
+/// A part of the acceptance test AT-cceb6251.1: the lens of cybri_logs is
+/// one of the lenses that a host of this build reads, as its facts list
+/// them, and not each lens that the model names.
+#[test]
+fn a_logs_lens_is_one_of_the_lenses_that_a_host_reads() {
+  let reads: Vec<&str> = HostLenses::reads()
+    .into_iter()
+    .map(|lens| lens.as_str())
+    .collect();
+  assert!(!reads.is_empty(), "a host reads no lens");
+  let lens = &input_schema("cybri_logs")["properties"]["lens"];
+  assert_eq!(lens["type"], json!("string"), "{lens}");
+  assert_eq!(lens["enum"], json!(reads), "{lens}");
 }
 
 #[test]
