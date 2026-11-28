@@ -1,0 +1,15 @@
+{
+  "id": "01M8GHPN76ARXAY3X5GMKM5HZD",
+  "ts": "2026-11-28T07:42:49.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2/1c95 lens_unknown: sign AC-1c95694d.2 (ic has signed the shape of the kind lens_unknown and of the lenses in facts) when cc's END names the rebuilt bank. Read the bank's diff against the shape agreed on 2026-11-28: the kind lens_unknown with code 1013, its detail {\"lens\": <the lens that the call named>, \"lenses\": [each lens that the host reads]}, and facts' lenses, a list of lens names after tools, in the order of LensName. Then send the signature to vc with the bank's sha."
+  }
+}

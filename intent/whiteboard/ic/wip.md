@@ -20,6 +20,7 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 ## TODO
 
 - a5eb (the MCP server and the step 3 measure). hv's decision 30, option A of question one: hv reads ic's tool list now (docs/research/cybri-mcp-tools.md, with cc's meaning at f09b4f4), and reviews a transcript of one real job when it exists, and ic starts a5eb after that review. The transcript needs the trace flag, which is the bank after 4078 part 3 in vc's order. vc holds ic's MCP question and ic's three points for hv. (edited)
+- ST1d6c2e2/1c95 lens_unknown: sign AC-1c95694d.2 (ic has signed the shape of the kind lens_unknown and of the lenses in facts) when cc's END names the rebuilt bank. Read the bank's diff against the shape agreed on 2026-11-28: the kind lens_unknown with code 1013, its detail {"lens": <the lens that the call named>, "lenses": [each lens that the host reads]}, and facts' lenses, a list of lens names after tools, in the order of LensName. Then send the signature to vc with the bank's sha.
 
 ## Holds
 
