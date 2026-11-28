@@ -1,0 +1,16 @@
+{
+  "id": "01M8GYTARDT8P80YBNZTHYHPC2",
+  "ts": "2026-11-28T11:32:00.909Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1 put the install at 4dcf531 (probe 21 of 21), step 6 alone passed at 11:21Z, and window 2 (hv's decision 40) put the install at 8d6ed41, whose Rust tree is 068ff42's, at 11:27:52Z (probe 21 of 21, and the gates' env check passed). kovacs-sysadm acked both ENDs. 530a's first bank landed at 11:31Z as a40883a (the files of 4dcf531), on its light proof (intent doctor 0 findings, try.zsh 35 of 35, and the headless critic on proof/bin/proof alone, because shellcheck declines zsh), on the red set, and on two critic-shell reviews at earlier banks; no critic read its last fixes. vc satisfied AC-530a368d.2 on the two probes. AC-530a368d.1 stays open until the next bank lands: window 2's bank, in worktree dc-530a-w3 on main's tip, as one commit with 8d6ed41's update form of install.zsh and its policy template, todo 23's fix of the remove (the new policy left part way), the case stray_policy_next and its plant in try.zsh, and each fault that the critic-shell review of the whole of spike/kovacs/ finds (vc's yes, 2026-11-28; the review runs now, with no slot). Its light proof, try.zsh --window2 --reds with intent doctor and the headless critic, asks for a slot after cc's replay ends, and kovacs-sysadm reads remove.zsh at that bank. The worktree dc-530a stays until then, because try.zsh's window 2 cases install from window 1's scripts there; dc-530a-w2 (8d6ed41) is superseded by dc-530a-w3."
+  }
+}

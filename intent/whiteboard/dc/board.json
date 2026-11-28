@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "15d08f0d-6752-44bc-be36-05ff5d2e7145",
-    "heartbeat_at": "2026-11-28T11:26:19.749Z",
+    "heartbeat_at": "2026-11-28T11:35:35.795Z",
     "status": "active",
-    "focus": "Resume (dc, after 2026-11-28 11:26Z): run /in-session, pick up, and go on with no new go. hv's decision 39 is done: main and both remotes were at 4aec7f0, with dc's commit again 4d4a22d. dc holds no slot, and starts nothing before the Desk's grant. Step 6 alone passed at 11:21Z, and vc closes ab5b on it (doing 11: then archive it and unclaim ab5b). Next, in vc's order. (1) Window 2 (doing 12): hv's go is given (hv's decision 40), and kovacs-sysadm's read passed. On the Desk's grant of 01M8GY6VEEAJ811M69QTMZQBJM: take the start with 20261128/530a/window2-named.txt byte for byte, run zsh 20261128/530a/window2-run.zsh <slot id> in the background, and send vc the START in the same turn. At its exit, send the END to vc and the Desk, and tell cc that window 2 is done. (2) 530a's light proof: on the grant of 01M8GYCGC8Z61V2RF0W41HDDPB, take the start with 20261128/530a/land-proof-named-2.txt, run zsh 20261128/530a/land-proof-run.zsh <slot id>, and tell vc the result for the landing. If main moves before the grant and shares a file with 530a, rebase again and ask again. (3) cc's answer on the log line at a stop (todo 21). (4) todo 23, the remove's fix for window 2's bank. (5) 6fe5 (todo 22) after the windows. Write a path under a home on a board as ~ or by its variable.",
+    "focus": "Resume (dc, after 2026-11-28 11:40Z): run /in-session, pick up, and go on with no new go. dc holds no slot, and starts nothing before the Desk's grant. Done today on the bounce: hv's decision 39 (dc's commit again 4d4a22d); step 6 alone passed at 11:21Z and ab5b is closed; window 2's install passed at 11:27:52Z (8d6ed41 on kovacs, for cc's replay); 530a's first bank landed as a40883a, with AC-530a368d.2 satisfied. cc's replay of step 2 holds the Desk's grant alone since 11:31Z: run nothing on rhadamanth until its END. Next (doing 12): (1) the critic-shell review of the whole of spike/kovacs/ in worktree dc-530a-w3 runs in a subagent; take each fault into the bank, and send vc the review's file, with what dc took and what not, and why. (2) The bank: one commit in dc-530a-w3 on main's tip, with the message in dc's scratch, 20261128/530a/bank-message-w3.txt, and the (C) line as a second -m. (3) Its light proof, after cc's replay ends: a Desk ask (light) for intent critic shell, intent doctor, and zsh 20261128/530a/try.zsh --window2 --reds, all on the bank; then tell vc, who has kovacs-sysadm read remove.zsh at that bank. (4) Then remove the worktrees dc-530a and dc-530a-w2 by the fold's checks, and todo 22 (6fe5). Write a path under a home on a board as ~ or by its variable.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
       "ST1d6c2e27f0f2fe89/ab5b989f"
@@ -432,18 +432,19 @@
       "node": "dc",
       "kind": "todo",
       "seq": 21,
-      "text": "A later bank for host::launch, from cc's nit on ab5b (08:16Z) and the critic's point on unit_name: the launcher takes the job's id, so that the unit's name comes from the id and not from the last part of the job's directory, and the two lines for cybrid's log take the host's form, cybrid: job <id>: .... It changes cc's Launcher signature and the launchers of cybrid's test support, so it needs cc's word, and vc places it.",
+      "text": "A later bank for host::launch, from cc's nit on ab5b (08:16Z) and the critic's point on unit_name: the launcher takes the job's id, so that the unit's name comes from the id and not from the last part of the job's directory, and the two lines for cybrid's log take the host's form, cybrid: job <id>: .... It changes cc's Launcher signature and the launchers of cybrid's test support, so it needs cc's word, and vc places it. Not in it: the line for a job's unit that a stop ends. cc's answer (2026-11-28): the host writes that line in end_here, when it has no cancel, by a pure function; it is a host change in cc's remit, about XS, after step 2, and vc places it.",
       "state": "live",
-      "recorded_at": "2026-11-28T08:18:01.114Z"
+      "recorded_at": "2026-11-28T08:18:01.114Z",
+      "edited_at": "2026-11-28T11:32:00.707Z"
     },
     {
       "node": "dc",
       "kind": "doing",
       "seq": 12,
-      "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). The install at 4dcf531 is on kovacs from window 1, and its probe gave 21 of 21 checks (AC-530a368d.2's proof). Step 6 alone passed at 11:21Z. Window 2 has hv's go (hv's decision 40), for dc's install and cc's one replay, and kovacs-sysadm's read of its notice passed (notice sha256 a0776807). Its driver is window2.zsh (sha256 fb2ccccc), with the bundle cybri-8d6ed41.bundle (sha256 a32456c1) of dc/530a-w2 at 8d6ed41, whose Rust tree is 068ff42's. Both are in dc's scratch under 20261128/530a/ and in dc's work dir on kovacs. The Desk's ask is 01M8GY6VEEAJ811M69QTMZQBJM (heavy, tag kovacs, 1860 s); its named set is 20261128/530a/window2-named.txt, and the wrapper 20261128/530a/window2-run.zsh takes the slot id. cc has five of its six CYBRI_STEP2_ values by live message, makes BIN and DEVBIN itself, and gets FINGERPRINT from kovacs-sysadm through vc. The landing: 530a's bank is moved onto main's tip as 57cea0b on ae5bcd3, with the six files as at 4dcf531, in worktree dc-530a, which is clean. Its light proof is the Desk's ask 01M8GYCGC8Z61V2RF0W41HDDPB (named set 20261128/530a/land-proof-named-2.txt; the wrapper 20261128/530a/land-proof-run.zsh takes the slot id): the critic gate on the five scripts, intent doctor, and try.zsh's 35 cases once. Then tell vc for the landing.",
+      "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1 put the install at 4dcf531 (probe 21 of 21), step 6 alone passed at 11:21Z, and window 2 (hv's decision 40) put the install at 8d6ed41, whose Rust tree is 068ff42's, at 11:27:52Z (probe 21 of 21, and the gates' env check passed). kovacs-sysadm acked both ENDs. 530a's first bank landed at 11:31Z as a40883a (the files of 4dcf531), on its light proof (intent doctor 0 findings, try.zsh 35 of 35, and the headless critic on proof/bin/proof alone, because shellcheck declines zsh), on the red set, and on two critic-shell reviews at earlier banks; no critic read its last fixes. vc satisfied AC-530a368d.2 on the two probes. AC-530a368d.1 stays open until the next bank lands: window 2's bank, in worktree dc-530a-w3 on main's tip, as one commit with 8d6ed41's update form of install.zsh and its policy template, todo 23's fix of the remove (the new policy left part way), the case stray_policy_next and its plant in try.zsh, and each fault that the critic-shell review of the whole of spike/kovacs/ finds (vc's yes, 2026-11-28; the review runs now, with no slot). Its light proof, try.zsh --window2 --reds with intent doctor and the headless critic, asks for a slot after cc's replay ends, and kovacs-sysadm reads remove.zsh at that bank. The worktree dc-530a stays until then, because try.zsh's window 2 cases install from window 1's scripts there; dc-530a-w2 (8d6ed41) is superseded by dc-530a-w3.",
       "state": "live",
       "recorded_at": "2026-11-28T08:45:28.119Z",
-      "edited_at": "2026-11-28T11:26:10.131Z"
+      "edited_at": "2026-11-28T11:35:26.123Z"
     },
     {
       "node": "dc",
@@ -467,9 +468,11 @@
       "node": "dc",
       "kind": "todo",
       "seq": 23,
-      "text": "Window 2's bank (8d6ed41's update form), for its landing after 530a: remove.zsh must also take away ~/.config/cybri/policy.json.cybri-next, which put_policy leaves if it stops between its print and its mv (kovacs-sysadm's note 2 on its read of window 2, 2026-11-28). Add a case to try.zsh with a plant that keeps the file. kovacs-sysadm reads remove.zsh at that bank, and dc runs no remove before that read.",
-      "state": "live",
-      "recorded_at": "2026-11-28T11:26:10.219Z"
+      "text": "Window 2's bank (8d6ed41's update form), for its landing after 530a: only that bank writes ~/.config/cybri/policy.json.cybri-next, which put_policy leaves if it stops between its print and its mv (kovacs-sysadm's note 2 on its read of window 2, 2026-11-28). remove.zsh's step 5 takes it away with the config dir, by rm -rf. But when the remove keeps the config dir, because it keeps a binary or a bridge line, the file stays, and the end check does not name it. The fix: step 4 takes it away with the binaries' .cybri-next files, and the end check names it if it is left. Add a case to try.zsh with a plant that keeps the file. kovacs-sysadm reads remove.zsh at that bank, and dc runs no remove before that read.",
+      "state": "archived",
+      "archived_at": "2026-11-28T11:35:26.208Z",
+      "recorded_at": "2026-11-28T11:26:10.219Z",
+      "edited_at": "2026-11-28T11:27:19.808Z"
     }
   ],
   "sent": [
@@ -1634,6 +1637,36 @@
       "id": "01M8GVMHDD14Q89MHDH5W529MA",
       "sender": "vc",
       "handled_at": "2026-11-28T10:38:40.058Z"
+    },
+    {
+      "id": "01M8GVZ10ZSV67Q1FF4CR3KDV8",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:32:42.784Z"
+    },
+    {
+      "id": "01M8GXBSSDW9TXAPT79YZZN1XX",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:32:42.784Z"
+    },
+    {
+      "id": "01M8GXPDK6YMB1ERZ5DNEWT5PN",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:32:42.784Z"
+    },
+    {
+      "id": "01M8GYGRJ7XPJK0QK0HNYPTDCW",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:32:42.784Z"
+    },
+    {
+      "id": "01M8GYPNTKCC9926ATNHBT7T9S",
+      "sender": "cc",
+      "handled_at": "2026-11-28T11:32:42.825Z"
+    },
+    {
+      "id": "01M8GYSPFQ553CXFZJ2KRXQB2T",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:32:42.784Z"
     }
   ]
 }

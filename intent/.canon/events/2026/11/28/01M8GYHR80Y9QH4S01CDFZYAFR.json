@@ -1,0 +1,16 @@
+{
+  "id": "01M8GYHR80Y9QH4S01CDFZYAFR",
+  "ts": "2026-11-28T11:27:19.808Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 23,
+    "text": "Window 2's bank (8d6ed41's update form), for its landing after 530a: only that bank writes ~/.config/cybri/policy.json.cybri-next, which put_policy leaves if it stops between its print and its mv (kovacs-sysadm's note 2 on its read of window 2, 2026-11-28). remove.zsh's step 5 takes it away with the config dir, by rm -rf. But when the remove keeps the config dir, because it keeps a binary or a bridge line, the file stays, and the end check does not name it. The fix: step 4 takes it away with the binaries' .cybri-next files, and the end check names it if it is left. Add a case to try.zsh with a plant that keeps the file. kovacs-sysadm reads remove.zsh at that bank, and dc runs no remove before that read."
+  }
+}
