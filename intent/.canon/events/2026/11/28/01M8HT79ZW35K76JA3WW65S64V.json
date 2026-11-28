@@ -1,0 +1,16 @@
+{
+  "id": "01M8HT79ZW35K76JA3WW65S64V",
+  "ts": "2026-11-28T19:30:57.660Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): it runs after cceb lands and is built, and after the second measure of arm two ends (hv's decision 55). hv's decisions 50, 51, 53, and 55 cover it, the wire stays at cybri/0.1, so kovacs needs no new install, and vc gives the window. Before then, with no run, the plan in cc's scratch at 20261128/cc55-live/plan.md (sha256 cd4e5bb0) changes for the changed tools: the binary's sha256 (the new build goes to ic's cc55/bin-fix, and cc55/bin stays at c227b8a7); the wait of 240 s over ssh, about 5 waits for the gates' 20 minutes; the statement's words for a wait whose connection drops (the job goes on, so wait again, and never submit again); and the sentence against a trial job stays. The facts call before the session stays the first meeting of the new client and kovacs's cybrid, and a failure stops the run before any job. Keep read 3, kovacs-sysadm's condition. Send vc the new hash and the reason, and say whether a file that kovacs-sysadm read changes: if one does, it gets a new notice and its ACK. In the window: the four calls of section 5, a live message to ic, and after the session the read of the job, a cancel of a kovacs job that still runs, and c-result.json with its sha256 to ic; give vc the START and END times of cc's part and of the job."
+  }
+}

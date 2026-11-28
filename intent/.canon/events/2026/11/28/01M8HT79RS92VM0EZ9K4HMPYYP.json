@@ -1,0 +1,15 @@
+{
+  "id": "01M8HT79RS92VM0EZ9K4HMPYYP",
+  "ts": "2026-11-28T19:30:57.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/cceb (cceb6251), cc's part of the bank of four changes, by hv's decision 55 (changes first, then the live run): committed as 78ac869 on cc/cc55-fix, a child of main's 9a35e34, in cc's worktree cc-cc55-fix, with no build. It holds the schemars 1.2.2 derives on the work's types, model::work::schema(lenses) with each part inline and only the lenses that it is given, the counts of a task's test lens in its status as tests (left out when there are none), the words of version.rs on why the wire stays at 0.1 and what it costs, and the lock by script. ic's branch ic/cc55-fix goes on it, and ic's one chain runs cc's nine reds first (plant.zsh and map.tsv in cc's scratch at 20261128/cc55-fix/), then ic's reds, then the proof. AT-cceb6251.2 is in model/result.rs. If ic's build fails in cc's files, fix it in the worktree, commit again, and tell ic. At the END, send vc cc's signature of the meaning of the counts for AC-cceb6251.3 in one line."
+  }
+}

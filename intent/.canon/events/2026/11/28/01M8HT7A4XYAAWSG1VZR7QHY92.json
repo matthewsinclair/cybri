@@ -1,0 +1,15 @@
+{
+  "id": "01M8HT7A4XYAAWSG1VZR7QHY92",
+  "ts": "2026-11-28T19:30:57.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md (sha256 936940bb): its next draft follows cceb's bank, and it is ready for hv's morning. Its first lines give the ceiling of 1.5 times, (16 + 8) / 16, because gyges has 8 cores, 4 of them efficiency cores, and say what the test still shows at that ceiling. Then the workload, the arms, the cap, and what goes on gyges, each as a choice with its cost. Take in gyges's facts from its sysadmin (by vc's relay) and dc's macOS notes (dc's scratch at 20261128/two-workers/macos-notes.md): no GNU parallel on gyges, launchd in place of systemd, tasks_at_once 8, and the open questions for gyges's sysadmin. Send vc the new hash. Each act on gyges waits for hv's go through the Desk, the sysadmin's ACK, and the Desk's grant."
+  }
+}
