@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T15:17:49Z:v0.24: vc - hv's ruling after the measure's dry run; the cap is USD 2 a run"
+verblock: "2026-11-28T15:28:23Z:v0.25: vc - dc's bank landed; 530a stays open on the work directory's record"
 ---
 
 # Work In Progress
@@ -22,7 +22,7 @@ The path to step 3:
 
 Beside the path:
 
-- dc's bank of the bring-up scripts (530a) is on main's tip in dc's worktree, and its light proof runs. vc lands it on that proof. Then 530a closes.
+- The unit of the bring-up scripts (530a) is open on one point: the tree has no record of the work directory that the seats made on kovacs by hand, with the way to remove it. dc writes it as a short README beside the scripts, with a fix of one stale check in its probe, as one bank. Its light proof runs after the 12 runs. Then vc lands it, and 530a closes.
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
 - vc lands each bank on its builder's proof, one bank at a time, and pushes through `bin/devbin push-scanned` after each landing.
 
@@ -37,7 +37,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- For hv to place: the units that waited for step 2's proof. vc holds them until hv rules go or stop on step 3, because none is on the path, and hv can ask for one sooner. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); three settings for a job's environment that forbid a fetch by cargo and an install by rustup; a guard for the two writers of the policy's shape outside Rust; a comment-only correction in `tests/step2.bats`; and a fix of one stale check in the probe of the bring-up. No package is made before hv's word.
+- For hv to place: the units that waited for step 2's proof. vc holds them until hv rules go or stop on step 3, because none is on the path, and hv can ask for one sooner. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); three settings for a job's environment that forbid a fetch by cargo and an install by rustup; a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.
 - After the measure: the shape of a job's steps in the tool `cybri_submit`, which a fresh Claude had to probe (size XS as a worked example with a test, or size S through the schema). hv ruled that the measure takes the interface as it is on main (hv's decision 47).
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
 - After step 3, from hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
