@@ -1,0 +1,15 @@
+{
+  "id": "01M8J1DQ8DENE964NR346CQD8X",
+  "ts": "2026-11-28T21:36:47.885Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "vc's review of the architecture (hv's decision 57): send vc ic's read of the Socratic pass (vc's scratch, 20261128/arch-review/socrates.md, sha256 e814abf1), where ic disagrees with it and why, by hv's morning; ic's read of findings.md went to vc at 20:57Z. No edit and no package before hv's word."
+  }
+}
