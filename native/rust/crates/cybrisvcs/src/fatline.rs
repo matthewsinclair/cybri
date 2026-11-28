@@ -8,6 +8,8 @@
 //!   calls one method at a time, over the local socket or over ssh.
 //! - [`bridge`]: `cybrid bridge`, the forced command of an agent's ssh key,
 //!   which relays lines between its stdio and the local socket.
+//! - [`trace`]: a copy of each line of a client's session, in the order that
+//!   the lines passed, for a reader of the session.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -20,6 +22,7 @@ pub mod bridge;
 pub mod client;
 pub mod lines;
 pub mod serve;
+pub mod trace;
 
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;

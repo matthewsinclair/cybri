@@ -8,23 +8,32 @@
 //! library, less its main of three lines. The test reads stdout's one line
 //! in the protocol's shape, and checks each run's exit code against the
 //! command line's contract.
+//!
+//! The last test is of the trace flag, which no criterion names: each run
+//! with `--trace <file>` adds each line that cybri sent and read to the end
+//! of the file, after its mark, the hello of each session first.
 
 use std::ffi::OsString;
+use std::fs;
 
-use cybri::cli::{Exit, Report, endpoint, parse, peer, run};
-use cybrisvcs::fatline::client::Client;
+use cybri::cli::{Exit, Report, connect, endpoint, parse, run, trace};
+use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::model::calls::{Cancelled, LogView, Submitted, Waited};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::state::JobState;
 use cybrisvcs::model::verdict::Verdict;
+use cybrisvcs::wire::envelope::Id;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
+use cybrisvcs::wire::line::decode_line;
+use cybrisvcs::wire::{Message, Method};
 
 use crate::support::{Daemon, Fallible, Gate, HOST, Home, PATIENCE};
 
 /// Runs cybri with these words after `--socket` and the home's socket, with
-/// `input` as its stdin, and gives the report: its lines and its exit.
+/// `input` as its stdin, as cybri's main runs it, and gives the report: its
+/// lines and its exit. Words with `--trace <file>` trace the run.
 fn cybri(home: &Home, words: &[&str], input: &[u8]) -> Fallible<Report> {
   let mut args = vec![
     OsString::from("--socket"),
@@ -33,12 +42,50 @@ fn cybri(home: &Home, words: &[&str], input: &[u8]) -> Fallible<Report> {
   args.extend(words.iter().map(OsString::from));
   let command = parse(&args)?;
   let endpoint = endpoint(&command, None, None)?;
+  let trace = trace(&command)?;
   Ok(run(
     &command,
     &endpoint,
-    |endpoint| Client::connect(endpoint, &peer()),
+    |endpoint| connect(endpoint, trace),
     &mut &input[..],
   ))
+}
+
+/// A line of a trace: a request that cybri sent, by its method, or a
+/// response that it read, by its id.
+#[derive(Debug, Clone, PartialEq)]
+enum Traced {
+  Sent(Method),
+  Read(Id),
+}
+
+/// What a line of a trace holds, with its newline.
+fn traced(line: &[u8]) -> Fallible<Traced> {
+  let body = line
+    .strip_suffix(b"\n")
+    .ok_or("a line of the trace has no newline")?;
+  if let Some(sent) = body.strip_prefix(SENT) {
+    return match decode_line(sent)? {
+      Message::Request(request) => Ok(Traced::Sent(
+        request
+          .known_method()
+          .ok_or("cybri sent a method that it has not")?,
+      )),
+      other => Err(format!("cybri sent {other:?}, and a request was due").into()),
+    };
+  }
+  let read = body
+    .strip_prefix(READ)
+    .ok_or("a line of the trace has no mark")?;
+  match decode_line(read)? {
+    Message::Response(response) => Ok(Traced::Read(
+      response
+        .id()
+        .cloned()
+        .ok_or("cybri read a response with no id")?,
+    )),
+    other => Err(format!("cybri read {other:?}, and a response was due").into()),
+  }
 }
 
 /// The one line of a stream: the text before its one newline.
@@ -164,4 +211,32 @@ fn result_exits_by_the_verdict_and_not_yet_while_the_job_runs_and_a_refusal_exit
   let object: ErrorObject =
     serde_json::from_str(one_line(unknown.err.as_deref()).unwrap()).unwrap();
   assert_eq!(object.kind(), ErrorKind::JobUnknown);
+}
+
+#[test]
+fn each_run_with_a_trace_adds_each_line_that_cybri_sent_and_read_to_the_end_of_the_file() {
+  let home = Home::new("cli-trace").unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let file = home.dir.path().join("trace.log");
+  let file_word = file.to_str().unwrap();
+  let runs = 2;
+  for _ in 0..runs {
+    let facts = cybri(&home, &["--trace", file_word, "facts"], b"").unwrap();
+    assert_eq!(facts.exit, Exit::Answered);
+  }
+  let lines: Vec<Traced> = fs::read(&file)
+    .unwrap()
+    .split_inclusive(|byte| *byte == b'\n')
+    .map(traced)
+    .collect::<Fallible<_>>()
+    .unwrap();
+  // Each run is a session of its own: its hello, and then its one call.
+  let session = [
+    Traced::Sent(Method::Hello),
+    Traced::Read(Id::Num(1)),
+    Traced::Sent(Method::Facts),
+    Traced::Read(Id::Num(2)),
+  ];
+  let want: Vec<Traced> = (0..runs).flat_map(|_| session.clone()).collect();
+  assert_eq!(lines, want);
 }

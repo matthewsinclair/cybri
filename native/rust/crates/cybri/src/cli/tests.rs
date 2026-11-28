@@ -5,6 +5,10 @@
 //! output, and the exit code. The result goes to stdout as one JSON line in
 //! the protocol's shape, and a refusal's error object goes to stderr as one
 //! JSON line. Each way that a run ends has an exit code of its own.
+//!
+//! Two tests here are of the trace flag, which no criterion names: its file
+//! comes before the verb, and a file that cannot be opened is a usage
+//! error. The test of what a trace holds is in cybrid's tests.
 
 use std::os::unix::net::UnixStream;
 
@@ -211,6 +215,10 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
     &[],
     &["--socket"],
     &["--socket", "a", "--socket", "b", "facts"],
+    &["--trace"],
+    &["--trace", "a", "--trace", "b", "facts"],
+    &["--socket", "a", "--trace"],
+    &["facts", "--trace", "t.log"],
     &["serve"],
     &["hello"],
     &["tree.have"],
@@ -333,4 +341,37 @@ fn each_exit_has_the_code_that_the_contract_gives_it() {
   for (exit, code) in contract {
     assert_eq!(exit.code(), code, "{exit:?}");
   }
+}
+
+#[test]
+fn the_trace_flag_names_its_file_before_the_verb_in_either_order_with_the_socket() {
+  let file = PathBuf::from("t.log");
+  let file_word = file.to_str().unwrap();
+  let orders: &[&[&str]] = &[
+    &["--trace", file_word, "facts"],
+    &["--socket", "s.sock", "--trace", file_word, "facts"],
+    &["--trace", file_word, "--socket", "s.sock", "facts"],
+  ];
+  for words in orders {
+    let command = parse(&args(words)).unwrap();
+    assert_eq!(command.trace.as_ref(), Some(&file), "{words:?}");
+    assert_eq!(command.verb, Verb::Facts, "{words:?}");
+  }
+  assert_eq!(parse(&args(&["facts"])).unwrap().trace, None);
+}
+
+#[test]
+fn a_trace_file_that_cannot_be_opened_is_a_usage_error() {
+  let path = std::env::temp_dir()
+    .join(format!("cybri-no-trace-{}", std::process::id()))
+    .join("trace.log");
+  let command = parse(&args(&["--trace", path.to_str().unwrap(), "facts"])).unwrap();
+  let Err(error) = trace(&command) else {
+    panic!("{} was opened", path.display());
+  };
+  assert!(
+    matches!(&error, UsageError::TraceFile { path: got, .. } if *got == path),
+    "{error}"
+  );
+  assert_eq!(Report::usage(&error).exit, Exit::Usage);
 }

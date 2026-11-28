@@ -10,16 +10,22 @@
 //! refusal by the host puts its error object on stderr as one line of JSON,
 //! and each other failure puts one line of text there. Each way that a run
 //! ends has an exit code of its own: see [`Exit`].
+//!
+//! With `--trace <file>`, each line that cybri sends and reads also goes to
+//! the end of that file, after `> ` or `< `, so that the runs of one job
+//! make one trace of its lines on the wire: see
+//! [`trace`](cybrisvcs::fatline::trace).
 
 use std::collections::BTreeMap;
 use std::env;
 use std::ffi::{OsStr, OsString};
-use std::fs;
+use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::model::calls::{
   Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
@@ -37,7 +43,7 @@ use serde_json::{Map, Value};
 
 /// How cybri is used.
 pub const USAGE: &str = "\
-usage: cybri [--socket <path>] <verb>
+usage: cybri [--socket <path>] [--trace <file>] <verb>
   facts
   submit --request <id> --work <file, or - for stdin>
   wait <job>... --bound <seconds> [--until any|all]
@@ -48,6 +54,9 @@ usage: cybri [--socket <path>] <verb>
 
 /// The flag that names the socket of the cybrid. It comes before the verb.
 const SOCKET: &str = "--socket";
+
+/// The flag that names the file of the trace. It comes before the verb.
+const TRACE: &str = "--trace";
 
 /// How a run of cybri ends. Its code is the exit code of the process.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -100,6 +109,8 @@ impl Exit {
 pub struct Command {
   /// The socket of the cybrid, when the arguments name one.
   pub socket: Option<PathBuf>,
+  /// The file of the trace, when the arguments name one.
+  pub trace: Option<PathBuf>,
   /// The verb, with its params.
   pub verb: Verb,
 }
@@ -205,6 +216,14 @@ pub enum UsageError {
   /// No socket is named, and cybrid's own path cannot be found.
   #[error("no socket is named, and cybrid's path cannot be found: {0}")]
   Socket(SocketPathError),
+  /// The file of the trace cannot be opened.
+  #[error("cannot open the trace file {}: {why}", .path.display())]
+  TraceFile {
+    /// The file.
+    path: PathBuf,
+    /// Why it cannot be opened.
+    why: String,
+  },
 }
 
 /// What a run prints, and how it ends.
@@ -271,22 +290,29 @@ pub fn peer() -> Peer {
   }
 }
 
-/// Reads cybri's arguments, without `argv[0]`.
+/// Reads cybri's arguments, without `argv[0]`. The flags `--socket` and
+/// `--trace` come before the verb, in either order, and each at most once.
 pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
-  let (socket, rest) = match args.split_first() {
-    Some((first, rest)) if first == SOCKET => match rest.split_first() {
-      Some((path, rest)) => (Some(PathBuf::from(path)), rest),
-      None => return Err(UsageError::NoValue { flag: SOCKET }),
-    },
-    _ => (None, args),
-  };
+  let (mut socket, mut trace) = (None, None);
+  let mut rest = args;
+  loop {
+    let (flag, slot) = match rest.first() {
+      Some(first) if first == SOCKET => (SOCKET, &mut socket),
+      Some(first) if first == TRACE => (TRACE, &mut trace),
+      _ => break,
+    };
+    let [_, value, after @ ..] = rest else {
+      return Err(UsageError::NoValue { flag });
+    };
+    if slot.replace(PathBuf::from(value)).is_some() {
+      return Err(UsageError::Twice { flag });
+    }
+    rest = after;
+  }
   let Some((verb, args)) = rest.split_first() else {
     return Err(UsageError::NoVerb);
   };
   let name = text(verb)?;
-  if name == SOCKET {
-    return Err(UsageError::Twice { flag: SOCKET });
-  }
   let method = Method::parse(name).ok_or_else(|| UsageError::UnknownVerb(name.to_owned()))?;
   let verb = match method {
     Method::Facts => {
@@ -307,7 +333,11 @@ pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
     | Method::ApprovalsList
     | Method::ApprovalsGrant => return Err(UsageError::UnknownVerb(name.to_owned())),
   };
-  Ok(Command { socket, verb })
+  Ok(Command {
+    socket,
+    trace,
+    verb,
+  })
 }
 
 /// The endpoint of a command: the socket that it names, or else the one
@@ -322,6 +352,31 @@ pub fn endpoint(
     None => socket_path(xdg_state_home, home)
       .map(Endpoint::Socket)
       .map_err(UsageError::Socket),
+  }
+}
+
+/// The trace of a command: its file, opened to append, when the command
+/// names one. So each run adds its session to the end of the file.
+pub fn trace(command: &Command) -> Result<Option<Trace>, UsageError> {
+  let Some(path) = &command.trace else {
+    return Ok(None);
+  };
+  OpenOptions::new()
+    .create(true)
+    .append(true)
+    .open(path)
+    .map(|file| Some(Trace::to(file)))
+    .map_err(|error| UsageError::TraceFile {
+      path: path.clone(),
+      why: error.to_string(),
+    })
+}
+
+/// Connects to the endpoint as cybri, with the trace when there is one.
+pub fn connect(endpoint: &Endpoint, trace: Option<Trace>) -> Result<Client, ClientError> {
+  match trace {
+    Some(trace) => Client::connect_traced(endpoint, &peer(), trace),
+    None => Client::connect(endpoint, &peer()),
   }
 }
 
@@ -346,23 +401,28 @@ pub fn run(
 
 /// Runs cybri on its arguments, without `argv[0]`, and gives its exit code.
 pub fn main(args: &[OsString]) -> ExitCode {
-  let report = match parse(args) {
+  let report = match parse(args).and_then(|command| {
+    let opened = opened(&command)?;
+    Ok((command, opened))
+  }) {
     Err(error) => Report::usage(&error),
-    Ok(command) => {
-      let state = env::var_os("XDG_STATE_HOME");
-      let home = env::var_os("HOME");
-      match endpoint(&command, state.as_deref(), home.as_deref()) {
-        Err(error) => Report::usage(&error),
-        Ok(endpoint) => run(
-          &command,
-          &endpoint,
-          |endpoint| Client::connect(endpoint, &peer()),
-          &mut io::stdin().lock(),
-        ),
-      }
-    }
+    Ok((command, (endpoint, trace))) => run(
+      &command,
+      &endpoint,
+      |endpoint| connect(endpoint, trace),
+      &mut io::stdin().lock(),
+    ),
   };
   ExitCode::from(print(&report).code())
+}
+
+/// The endpoint of a command, with the environment's state directory and
+/// home directory, and its trace.
+fn opened(command: &Command) -> Result<(Endpoint, Option<Trace>), UsageError> {
+  let state = env::var_os("XDG_STATE_HOME");
+  let home = env::var_os("HOME");
+  let endpoint = endpoint(command, state.as_deref(), home.as_deref())?;
+  Ok((endpoint, trace(command)?))
 }
 
 /// Writes a report's lines, and gives how the run ends. A line that its

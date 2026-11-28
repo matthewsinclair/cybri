@@ -11,7 +11,8 @@
 //! that the answer names. For each call the client sends one request line
 //! and reads one response line, through [`lines`](crate::fatline::lines),
 //! and gives the result in its shape. It reports each failure by its kind:
-//! see [`ClientError`].
+//! see [`ClientError`]. A client of [`Client::connect_traced`] also writes
+//! each line of its session to a [`Trace`].
 
 use std::ffi::OsString;
 use std::io::{self, BufReader};
@@ -28,6 +29,7 @@ use serde_json::Value;
 
 use crate::fatline::bridge::REMOTE_COMMAND;
 use crate::fatline::lines::{Received, SendError, read_message, write_message};
+use crate::fatline::trace::{READ, SENT, Tee, Trace};
 use crate::wire::envelope::{Id, Message, Outcome, Request, ResultError};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::{Hello, HelloOk, Peer};
@@ -140,8 +142,14 @@ impl Ssh {
   }
 
   /// Starts ssh, says `hello` through it as `peer`, and waits at most
-  /// `wait` for the answer.
-  fn connect(&self, peer: &Peer, wait: Duration) -> Result<Client, ClientError> {
+  /// `wait` for the answer. Each line of the session goes to `trace`, when
+  /// there is one.
+  fn connect(
+    &self,
+    peer: &Peer,
+    wait: Duration,
+    trace: Option<Trace>,
+  ) -> Result<Client, ClientError> {
     self.check()?;
     let (ours, theirs) = UnixStream::pair().map_err(ClientError::Stream)?;
     let input = OwnedFd::from(theirs.try_clone().map_err(ClientError::Stream)?);
@@ -154,7 +162,7 @@ impl Ssh {
         program: self.program.clone(),
         error,
       })?;
-    match Client::greet(ours, peer, Some(wait)) {
+    match Client::greet(ours, peer, Some(wait), trace) {
       Ok(mut client) => {
         client.child = Some(child);
         Ok(client)
@@ -361,15 +369,37 @@ impl Client {
     peer: &Peer,
     wait: Duration,
   ) -> Result<Client, ClientError> {
+    Client::open(endpoint, peer, wait, None)
+  }
+
+  /// As [`Client::connect`], and each line of the session, its hello first,
+  /// goes to `trace` as it goes on the stream: see
+  /// [`trace`](crate::fatline::trace).
+  pub fn connect_traced(
+    endpoint: &Endpoint,
+    peer: &Peer,
+    trace: Trace,
+  ) -> Result<Client, ClientError> {
+    Client::open(endpoint, peer, HELLO_WAIT, Some(trace))
+  }
+
+  /// Reaches the cybrid at the endpoint, says `hello` as `peer`, and waits
+  /// at most `wait` for the answer, with the trace if there is one.
+  fn open(
+    endpoint: &Endpoint,
+    peer: &Peer,
+    wait: Duration,
+    trace: Option<Trace>,
+  ) -> Result<Client, ClientError> {
     match endpoint {
       Endpoint::Socket(path) => {
         let stream = UnixStream::connect(path).map_err(|error| ClientError::Connect {
           path: path.clone(),
           error,
         })?;
-        Client::greet(stream, peer, Some(wait))
+        Client::greet(stream, peer, Some(wait), trace)
       }
-      Endpoint::Ssh(ssh) => ssh.connect(peer, wait),
+      Endpoint::Ssh(ssh) => ssh.connect(peer, wait, trace),
     }
   }
 
@@ -377,23 +407,28 @@ impl Client {
   /// that speaks a version that this build cannot talk to gives
   /// [`ClientError::Version`].
   pub fn over(stream: UnixStream, peer: &Peer) -> Result<Client, ClientError> {
-    Client::greet(stream, peer, None)
+    Client::greet(stream, peer, None, None)
   }
 
   /// Says `hello` as `peer` on the stream, and waits at most `wait` for the
   /// answer, if a wait is given. The stream's own wait comes back after the
-  /// answer.
-  fn greet(stream: UnixStream, peer: &Peer, wait: Option<Duration>) -> Result<Client, ClientError> {
+  /// answer. Each line of the session goes to `trace`, when there is one.
+  fn greet(
+    stream: UnixStream,
+    peer: &Peer,
+    wait: Option<Duration>,
+    trace: Option<Trace>,
+  ) -> Result<Client, ClientError> {
     let before = stream.read_timeout().map_err(ClientError::Stream)?;
     if let Some(wait) = wait {
       stream
         .set_read_timeout(Some(wait))
         .map_err(ClientError::Stream)?;
     }
-    let reader = BufReader::new(stream.try_clone().map_err(ClientError::Stream)?);
+    let from_host = stream.try_clone().map_err(ClientError::Stream)?;
     let mut connection = Connection {
-      reader,
-      writer: stream,
+      reader: BufReader::new(Tee::new(from_host, trace.clone(), READ)),
+      writer: Tee::new(stream, trace, SENT),
       last: 0,
     };
     let greeting = Hello {
@@ -422,6 +457,7 @@ impl Client {
     let host = serde_json::from_value(answer).map_err(ClientError::Shape)?;
     connection
       .writer
+      .stream()
       .set_read_timeout(before)
       .map_err(ClientError::Stream)?;
     Ok(Client {
@@ -466,10 +502,11 @@ impl Client {
   }
 }
 
-/// The streams of a connection, and the id of its last call.
+/// The streams of a connection, each through its tee, and the id of its
+/// last call.
 struct Connection {
-  reader: BufReader<UnixStream>,
-  writer: UnixStream,
+  reader: BufReader<Tee>,
+  writer: Tee,
   /// The id of the last call: `hello` has the id 1.
   last: u64,
 }

@@ -15,7 +15,7 @@ use testkit::dir::TestDir;
 
 use super::*;
 use crate::fatline::lines::{Received, read_message, write_message};
-use crate::fatline::testing::{Connector, Fake, REPLY_WAIT, agent, client_peer, serving};
+use crate::fatline::testing::{Connector, Fake, Kept, REPLY_WAIT, agent, client_peer, serving};
 use crate::model::calls::Caller;
 use crate::model::ids::Sha256;
 use crate::model::tree::TreePut;
@@ -28,30 +28,13 @@ fn words(words: &[&str]) -> Vec<OsString> {
   words.iter().map(OsString::from).collect()
 }
 
-/// A writer that keeps what the bridge writes, for a test to read.
-#[derive(Clone, Default)]
-struct Capture(Arc<Mutex<Vec<u8>>>);
-
-impl Write for Capture {
-  fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-    self.0.lock().unwrap().extend_from_slice(bytes);
-    Ok(bytes.len())
-  }
-
-  fn flush(&mut self) -> io::Result<()> {
-    Ok(())
-  }
-}
-
-impl Capture {
-  /// Each line that the bridge wrote, read as a message.
-  fn messages(&self) -> Vec<Message> {
-    let bytes = self.0.lock().unwrap().clone();
-    bytes
-      .split_inclusive(|byte| *byte == b'\n')
-      .map(|line| decode_line(line.strip_suffix(b"\n").unwrap()).unwrap())
-      .collect()
-  }
+/// Each line that the bridge wrote to `output`, read as a message.
+fn messages(output: &Kept) -> Vec<Message> {
+  output
+    .bytes()
+    .split_inclusive(|byte| *byte == b'\n')
+    .map(|line| decode_line(line.strip_suffix(b"\n").unwrap()).unwrap())
+    .collect()
 }
 
 /// Runs the bridge with no input on a thread of its own, and gives its
@@ -59,7 +42,7 @@ impl Capture {
 /// listener, which accepts nothing, so the test waits at most
 /// [`REPLY_WAIT`]. After a time-out the thread waits until the listener
 /// closes, and then it ends.
-fn bounded_run(args: &[OsString], env: &Env, output: &Capture) -> Result<(), BridgeError> {
+fn bounded_run(args: &[OsString], env: &Env, output: &Kept) -> Result<(), BridgeError> {
   let (sender, result) = mpsc::channel();
   let (args, env, output) = (args.to_vec(), env.clone(), output.clone());
   let _bridge = thread::spawn(move || sender.send(run(&args, &env, io::empty(), output)));
@@ -242,12 +225,12 @@ fn a_refusal_says_why_on_one_line_with_no_id_and_the_bridge_connects_to_no_socke
     ),
   ];
   for (args, env, kind) in cases {
-    let output = Capture::default();
+    let output = Kept::default();
     let ended = bounded_run(&args, &env, &output);
     let Err(BridgeError::Refused(object)) = ended else {
       panic!("{args:?} was not refused: {ended:?}");
     };
-    let messages = output.messages();
+    let messages = messages(&output);
     assert_eq!(messages.len(), 1, "{args:?}: {messages:?}");
     let Message::Response(response) = messages[0].clone() else {
       panic!("{args:?}: the line is not a response");

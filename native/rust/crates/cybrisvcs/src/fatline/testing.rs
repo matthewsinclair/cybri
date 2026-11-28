@@ -12,13 +12,13 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::io;
+use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::panic::{self, AssertUnwindSafe};
 use std::path::Path;
-use std::sync::Mutex;
 use std::sync::mpsc::{self, Sender};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
@@ -47,6 +47,29 @@ use crate::wire::untrusted::Untrusted;
 /// The longest time that a test's client waits for a line from the host. A
 /// host that sends no line fails its test, and does not hang the suite.
 pub const REPLY_WAIT: Duration = Duration::from_secs(30);
+
+/// A writer that keeps what it gets, for a test to read, eg the lines that
+/// the bridge writes, or a trace. Its clones keep to the same place.
+#[derive(Clone, Default)]
+pub struct Kept(Arc<Mutex<Vec<u8>>>);
+
+impl Kept {
+  /// Each byte that the writer got, in order.
+  pub fn bytes(&self) -> Vec<u8> {
+    self.0.lock().unwrap().clone()
+  }
+}
+
+impl Write for Kept {
+  fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+    self.0.lock().unwrap().extend_from_slice(bytes);
+    Ok(bytes.len())
+  }
+
+  fn flush(&mut self) -> io::Result<()> {
+    Ok(())
+  }
+}
 
 /// The program that a test's client names in its `hello`.
 pub fn client_peer() -> Peer {

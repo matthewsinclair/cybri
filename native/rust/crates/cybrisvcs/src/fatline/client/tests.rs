@@ -27,7 +27,7 @@ use super::*;
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Connector, Fake, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
+  Connector, Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
 };
 use crate::model::calls::{JobRef, Submit, Submitted};
 use crate::model::facts::Facts;
@@ -147,6 +147,32 @@ fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve()
   assert_eq!(
     fake.methods(),
     [Method::Hello, Method::Submit, Method::Facts]
+  );
+}
+
+#[test]
+fn a_traced_client_writes_each_line_of_its_session_to_the_trace_as_it_went_on_the_stream() {
+  let facts = line(Response::ok(Id::Num(2), &json!({ "host": "h" })).unwrap());
+  let answers = [hello_ok(), facts];
+  let (stream, host) = scripted(answers.iter().cloned().map(Step::Answer).collect());
+  let kept = Kept::default();
+  let trace = Some(Trace::to(kept.clone()));
+  let mut client = Client::greet(stream, &client_peer(), None, trace).unwrap();
+  client.call_bare::<Value>(Method::Facts).unwrap();
+  drop(client);
+  let read = host.join().unwrap();
+  assert_eq!(read.len(), answers.len(), "the host read {read:?}");
+  let mut want = Vec::new();
+  for (sent, answer) in read.iter().zip(&answers) {
+    want.extend_from_slice(SENT);
+    want.extend_from_slice(sent);
+    want.push(b'\n');
+    want.extend_from_slice(READ);
+    want.extend_from_slice(answer);
+  }
+  assert_eq!(
+    String::from_utf8(kept.bytes()).unwrap(),
+    String::from_utf8(want).unwrap()
   );
 }
 
