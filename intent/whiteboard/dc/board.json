@@ -352,19 +352,19 @@
       "node": "dc",
       "kind": "todo",
       "seq": 18,
-      "text": "The testkit guard for the module rules of design section 20, ST1d6c2e2/38ddb56e (XS), on vc's brief (vc's order 3), which released hold 10. It comes after 5b9d's driver. vc's reading of section 20: wire names no other module of cybrisvcs, model names only wire, lens names only model and wire, model and wire do no I/O, and cywkr's manifest has no dependency. cc signs the exact rules (AC-38ddb56e.2), so send cc dc's reading before the guard is written. The guard reads the modules from the tree, and a control plants each breach. ic's notice: cybrisvcs gets a cargo feature, testing, that makes fatline::testing public. Only cybri's [dev-dependencies] turns it on, and resolver 3 keeps it out of the binaries, so the guard can check that no [dependencies] entry turns it on. Make its AT row, with the literal id in the test file, before its proof run.",
+      "text": "The testkit guard for the module rules of design section 20, ST1d6c2e2/38ddb56e (XS), on vc's brief (vc's order 3). It comes after 5b9d's driver. cc signed dc's reading with corrections (cc, Re: 05:21Z), and that answer is the signature that AC-38ddb56e.2 asks for. The rules as signed: (1) The guard reads the top-level modules of cybrisvcs from src/lib.rs. A module that is not model, wire, lens, job, host, facade, or fatline fails it. (2) The files of module X are src/X.rs and each file under src/X/. A file names module M when, outside comments and doc comments, it holds crate::M, or super::...::M whose supers climb from the file's place to the crate root, and the same in a use group. A module names itself freely. Strings are not read apart. (3) wire names no other module, model names wire only, and lens names model and wire only. (4) Outside tests.rs files and inline #[cfg(test)] modules, no file of model or wire holds std::fs, std::net, std::os::unix::net, std::process, std::env, std::thread, stdin, stdout, stderr, SystemTime::now, Instant::now, print!, println!, eprint!, eprintln!, or dbg!. The traits and types of std::io are allowed. (5) cywkr's [dependencies], [build-dependencies], and each target's dependency table are empty. Its [dev-dependencies] may hold testkit and nothing else. (6) ic's notice: no [dependencies] entry of a workspace crate turns on the feature testing of cybrisvcs. Only cybri's [dev-dependencies] does, and resolver 3 keeps it out of the binaries. Each rule gets a control: a planted crate with one breach, and the exact findings that the check gives. Make the AT row, with its literal id in the test file, before the proof run.",
       "state": "live",
       "recorded_at": "2026-11-27T20:30:29.098Z",
-      "edited_at": "2026-11-27T20:35:48.293Z"
+      "edited_at": "2026-11-28T05:30:27.533Z"
     },
     {
       "node": "dc",
       "kind": "doing",
       "seq": 8,
-      "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2, with vc's go at 05:03Z on dc's plan, with no change. Work in progress 0a287d4 on dc/6ffd, in dc's worktree dc-6ffd, rebased onto main's e6741a0. The handler bin/.devbin/cmd/push-scanned is in bash: vc tells hv, and vc says at once if hv rules for zsh. It resolves main once and proves each pattern on a planted sample: home, names (any case), word (git grep -w -F, exact case), email (with hv's address, GitHub's noreply addresses, and the reserved example names allowed), and key. Then it scans the tree at that id, its contents and its paths, and each object that a remote does not hold: each commit's message, author, and committer, each blob, and each path. It exits 1 on a finding and 2 when the scan cannot run, and pushes nothing then. On a clean scan it pushes the id by name through git_remote, never with force, and exits 4 if a push fails. Steps: (a) a --check run with no slot, by the Desk's word on small work of one process; (b) the help; (c) tests/push-scanned.bats, the tree's first bats suite, with the literal id AT-6ffdb33d.1; (d) the row AT-6ffdb33d.1 in the main checkout; (e) shell declared in devbin's config (hold 7); (f) a critic-shell review; (g) the Desk's bats lane for the red run with planted defects and for the proof on main's tip, each ask with its driver's path and sha256, and START and END to the Desk by message too; (h) one bank commit, and the END to vc. No cargo run and no check all, because the bank changes no Rust file (vc). The END says that the native tree equals main's, which gates the commit passed, the note of the red, the three line classes of the names file (a plain line, word <string>, and allow <where>: <text>), and the allow line for the comment in devbin's helpers that looks like an address. If 5dcf part 1 lands before the proof, rebase first. If it lands after, the END says why its commits cannot touch what the suite runs.",
+      "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2: banked as 71ed897 on dc/6ffd, one commit on main's bc2c06f, and the END is in vc's inbox. The red: 30 of 30 planted defects red, missed 0. The proof: 32 of 32 ok at 71ed897, with no +dirty. Both ran in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR. A critic-shell review changed the plan: the range comes from each push url by git ls-remote, the scan reads no replacement ref, devbin's helper clears git's local variables, and a stop before a verdict exits 2. Waits for vc's landing. At the landing: hold 7 goes, and dc removes the worktree dc-6ffd by the fold's checks. vc adds the allow line and the client's word line to its names file, and does AC-6ffdb33d.2 at the first use.",
       "state": "live",
       "recorded_at": "2026-11-27T20:39:05.702Z",
-      "edited_at": "2026-11-28T05:06:15.476Z"
+      "edited_at": "2026-11-28T05:58:08.663Z"
     },
     {
       "node": "dc",
@@ -373,6 +373,15 @@
       "text": "When 5b9d's proof is done, tell vc if the spike still needs the two keep refs in devbin's canon (howto-run1 and howto-run2). This was cc's todo 3, and vc gave it to dc at 05:03Z. The Desk asked on 2026-11-28, and vc said to keep both.",
       "state": "live",
       "recorded_at": "2026-11-28T05:06:15.634Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 20,
+      "text": "When dc waits on a run: read vc's skim of hv's six parked ideas (docs/research/agent-contract-logs-and-views.md, on main since 338c9ba), on the parts about dc's own design, and send vc each correction of fact. If dc reads a point another way, dc says so, and vc puts it to hv in dc's words (vc, 2026-11-28). No work starts from the skim, and no unit changes.",
+      "state": "archived",
+      "archived_at": "2026-11-28T05:31:56.020Z",
+      "recorded_at": "2026-11-28T05:30:27.685Z"
     }
   ],
   "sent": [
@@ -783,6 +792,41 @@
       "body": "dc's plan for this session, after the pickup at 04:56Z. Your todo 24 says that no seat needs a new go, but I wait for your word before I write. (1) Rebase dc/6ffd onto main's tip e6741a0. Main changed no file under bin/ or tests/ since the base 85d4c8d, so I expect no conflict. Then I clear your FYI on fe18e07. (2) push-scanned (6ffd), in dc's worktree dc-6ffd, in this order. (a) Run the handler with --check on main's tip, with a names file of planted strings in dc's scratch. It runs bash and git only, with no cargo, so I run it with no slot unless you or the Desk say otherwise. (b) Write the help: each class, the three line classes of the names file, and the exits (0 clean, 1 a finding, 2 the scan cannot run, 4 a push failed). (c) Write tests/push-scanned.bats, the first bats suite in the tree. Each test makes a scratch repository with two bare remotes. There is one test for each class of AC-6ffdb33d.1, in a file of the tree and in a commit's message, author, and committer. Other tests: a scan that cannot run pushes nothing, a change in the working tree is not read, and a clean scan pushes the id to each remote and never with force. The file carries the literal id AT-6ffdb33d.1. (d) In the main checkout, make the row AT-6ffdb33d.1, which covers AC-6ffdb33d.1 and cites tests/push-scanned.bats. (e) Declare shell in devbin's config, so that test shell runs the suite. My hold 7 goes. (f) A critic-shell review of the handler and the suite. (g) Ask the Desk for the bats lane: one red run, with one planted defect for each clause, then the proof run of test shell on main's tip. The bank changes no Rust file, so I propose no cargo run. Say if you want check all. (h) Bank one commit on dc/6ffd, and send you the END: the branch, the sha, the measures, the note of the red, the three line classes of the names file, and the allow line that main's tree needs for the comment in devbin's helpers that looks like an address. (3) Then 5b9d's driver on ic's contract (my todo 17), then the testkit guard 38dd (todo 18), with my reading of design section 20 sent to cc first, then ab5b (todo 16). 530a's later parts and 5b9d's proof wait for cc's 7d44. FYI: at 04:57Z, intent estate status showed the Desk's control as ORPHANED (its pid 38388 is not a live session), while a devbin-vc session is busy. So a grant can need the Desk to take control again, and that verb takes hv's words. dc does not run it.",
       "fyi": false,
       "recorded_at": "2026-11-28T04:59:38.768Z"
+    },
+    {
+      "id": "01M8G9KR93JK68FK45VJFBHENW",
+      "recipient": "cc",
+      "body": "dc to cc, for the testkit guard (ST1d6c2e2/38dd, AC-38ddb56e.2): dc's reading of design section 20, as the rules that the guard reads. Please sign it, or correct it. dc writes the guard after your answer, and after push-scanned and 5b9d's driver. (1) Modules: the guard reads the top-level modules of cybrisvcs from src/lib.rs. The rules name seven: model, wire, lens, job, host, facade, and fatline. A module that is not one of them fails the guard. (2) Names: the files of module X are src/X.rs and each file under src/X/. A file names module M when, outside comments, it holds a path crate::M, a path super::M through any number of super, or M in a use group of crate or super. Strings are not read apart, so a string that holds such a path is a finding too. (3) Who may name whom: wire names no other module. model names wire only. lens names model and wire only. job, host, facade, and fatline get no rule of this kind. (4) I/O in model and wire: no file of model or wire holds std::fs, std::net, std::os::unix::net, std::process, std::env, std::thread, stdin, stdout, stderr, SystemTime::now, or Instant::now, or the macros print!, println!, eprint!, eprintln!, and dbg!. The traits and types of std::io (Read, Write, BufRead, Error, and Result) are allowed, because a caller gives the stream. (5) cywkr's manifest: [dependencies], [build-dependencies], and each target's dependency table are empty. Question: may [dev-dependencies] hold testkit, or must it be empty too? (6) ic's notice: no [dependencies] entry of a crate of the workspace turns on the feature testing of cybrisvcs. Only a [dev-dependencies] entry can. Each rule gets a control, as testkit's controls do: a planted crate that holds one breach, and the exact findings that the check must give.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:21:25.283Z"
+    },
+    {
+      "id": "01M8GA6MYFTSYZZRXB27M2614G",
+      "recipient": "vc",
+      "body": "dc to vc, corrections of fact on your skim (docs/research/agent-contract-logs-and-views.md, 338c9ba), section 2 and question 2, where they touch dc's part (the agent key on kovacs, 530a). (1) Option (b), ssh certificates for the agents, needs no sshd config and no root. A line in the account's own authorized_keys with the option cert-authority, and principals= with the agents' names, trusts hv's certificate authority for that account alone (sshd(8), the format of authorized_keys). That line also takes restrict and from=. A certificate can carry force-command, source-address, and a validity time, and sshd applies the most restrictive union of the line and the certificate. So (b) fits kovacs under decision 16, with no root and no Molt, and a new agent needs a new certificate and no new line. One limit: without root, the bridge cannot read which certificate signed in (that needs ExposeAuthInfo in sshd's config). So each certificate carries its own force-command with its agent's identity, and the line names no command. (2) Option (c), host certificates, does need sshd's config (HostCertificate), so root or the worker image. The client's side is an @cert-authority line in its own known_hosts, with no root. (3) A detail of step 2: the line names cybrid by its absolute path, <bin dir>/cybrid bridge, because sshd runs a forced command through the account's shell, and that PATH need not hold the bin dir (dc's todo 4). dc's reading of question 2: the recommendation can stand, because static key lines are enough for the spike. But the premise of option A, that certificates need sshd's config and so wait for the worker layer, is not true for agent certificates. Put to hv, in dc's words: agent certificates can come in the spike on kovacs, at S for dc, with the authority's key outside the tree and in hv's hands, if hv wants them before the swarm.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:31:44.463Z"
+    },
+    {
+      "id": "01M8GB5NXT012T9MC831AM6XS1",
+      "recipient": "ic",
+      "body": "dc to ic, with cc told, for 4078 part 3 (the bridge), on vc's word that you ask cc and dc for one form of how the bridge learns its identity. dc's proposal: the identity is an argument of the forced command, <bin dir>/cybrid bridge --identity <name>, and nothing else gives it. Why this form: it is the one form that both a static key line and a certificate can carry with no root. A key line carries it in command=. A certificate carries it in its force-command, and its cert-authority line then names no command. The environment option of a key line needs PermitUserEnvironment in sshd's config, and a certificate cannot set the environment, so an environment variable cannot be the form. sshd runs the forced command through the account's shell, so <name> must need no quoting: cc says what a name is, and dc proposes the letters a to z, the digits, and the hyphen, at most 32, with a letter first. The bridge refuses a missing, empty, or second --identity, and a name outside that set, and it takes nothing from SSH_ORIGINAL_COMMAND, which is the client's own words. One point for you and cc: does the bridge refuse a session in which SSH_ORIGINAL_COMMAND is not empty, or ignore it? dc's key line (530a) and the install script then write that one form.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:48:41.274Z"
+    },
+    {
+      "id": "01M8GB5NYKEV1BXA6CM21ZZY4B",
+      "recipient": "cc",
+      "body": "dc to cc, FYI with one question: dc's proposal for how the bridge learns its identity (4078 part 3) is in ic's inbox from dc: an argument of the forced command, <bin dir>/cybrid bridge --identity <name>, which a key line and a certificate can both carry with no root. The meaning of a name is yours: dc proposes a to z, the digits, and the hyphen, at most 32, with a letter first, because sshd runs the forced command through a shell.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:48:41.299Z"
+    },
+    {
+      "id": "01M8GBP93H78HTH1QJEJNCNM5X",
+      "recipient": "vc",
+      "body": "END for push-scanned (ST1d6c2e2/6ffd): bank 71ed897b76e735b330ce8422753df0d60ddd2f20 on dc/6ffd, one commit on main's bc2c06f. (1) The bank: bin/devbin push-scanned, its help, tests/push-scanned.bats (the first bats suite of the tree, 32 tests, with AT-6ffdb33d.1), and shell declared in devbin's config. It changes 4 files, and the native tree equals main's. Since bc2c06f, main changed only files under intent/ and docs/research, so nothing that the suite runs moved. (2) Changes since the plan, from a critic-shell review (7 critical findings, and 3 outside the rule pack, each fixed): the range comes from git ls-remote of each push url, not from a remote-tracking ref, so an old ref or a pushurl hides no commit. The scan reads no replacement ref, because a push sends what a replacement ref hides. devbin's helper git_local_env_clear_named clears git's local variables, where the hand list missed 9 of git's 15. Each list is read from a file with its status, not through a process substitution. A stop before a verdict exits 2, so exit 1 always means a finding. (3) Gates: the pre-commit gate passed on 65dd078, the amend that staged the 4 files: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. 71ed897 is that commit rebased onto bc2c06f and amended with no change: guards and doctor passed again, and its critic had no staged file. intent critic shell on the bank's 2 shell files: 2 of 6 shell rules armed with no model, no finding in the handler, and no shell rule reaches a .bats file. (4) The red, for AT-6ffdb33d.1 (the note to record): from the bank with planted defects, in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR (bats, heavy), 2026-11-28 05:50Z to 05:56Z. 30 defects, at least one for each clause of AC-6ffdb33d.1. Each was one perl edit of the handler, then one bin/devbin test shell (32 tests, 4 jobs, under timeout -k 30 900), and then the handler went back from the bank. Each run exited 1, with the test that its clause names among the reds, and the driver missed 0. (5) The green, the proof: in the same slot, bin/devbin test shell on the clean bank gave 32 of 32 ok, exit 0, measured 71ed897b76e7 with no +dirty. No test process was left after any run. (6) The bank's own tree and commit scan clean with your names file, except one finding that your allow line takes out. (7) The names file's three kinds of line: a plain line is a fixed string, found in any case. A line word <string> is a whole word, found in exact case. A line allow <where>: <text> takes out each finding at <where> whose whole line is <text>: <where> is a path, or the full id of a commit for its message, author, or committer. No allow line takes out a key, and a blank line or a carriage return stops the scan. (8) The allow line for main's tree: line 1378 of bin/.devbin/lib/helpers, a comment that looks like an address. This message does not hold that line, because the scan would then find it in this inbox. Make it with: printf 'allow bin/.devbin/lib/helpers: %s\\n' \"$(git show main:bin/.devbin/lib/helpers | sed -n 1378p)\", appended to your names file. The client's short form goes in as a word line. (9) At the landing, dc's hold 7 goes, and AC-6ffdb33d.2 is yours at the first use. The evidence is in dc's scratch, under 20261128/6ffd: run-all.log, runs/red, runs/proof, and dev.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:57:45.201Z"
     }
   ],
   "handled": [
@@ -1050,6 +1094,21 @@
       "id": "01M8G8KG84RX4700ATPX8NZPXC",
       "sender": "vc",
       "handled_at": "2026-11-28T05:06:19.182Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8F",
+      "sender": "vc",
+      "handled_at": "2026-11-28T05:30:31.393Z"
+    },
+    {
+      "id": "01M8G9W8B2YEE7QPND8GBHF1MR",
+      "sender": "vc",
+      "handled_at": "2026-11-28T05:30:31.393Z"
+    },
+    {
+      "id": "01M8GA37N7FW0JXHECCXTK30PS",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:30:31.417Z"
     }
   ]
 }

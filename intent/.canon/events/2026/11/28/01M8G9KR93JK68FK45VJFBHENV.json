@@ -1,0 +1,17 @@
+{
+  "id": "01M8G9KR93JK68FK45VJFBHENV",
+  "ts": "2026-11-28T05:21:25.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, for the testkit guard (ST1d6c2e2/38dd, AC-38ddb56e.2): dc's reading of design section 20, as the rules that the guard reads. Please sign it, or correct it. dc writes the guard after your answer, and after push-scanned and 5b9d's driver. (1) Modules: the guard reads the top-level modules of cybrisvcs from src/lib.rs. The rules name seven: model, wire, lens, job, host, facade, and fatline. A module that is not one of them fails the guard. (2) Names: the files of module X are src/X.rs and each file under src/X/. A file names module M when, outside comments, it holds a path crate::M, a path super::M through any number of super, or M in a use group of crate or super. Strings are not read apart, so a string that holds such a path is a finding too. (3) Who may name whom: wire names no other module. model names wire only. lens names model and wire only. job, host, facade, and fatline get no rule of this kind. (4) I/O in model and wire: no file of model or wire holds std::fs, std::net, std::os::unix::net, std::process, std::env, std::thread, stdin, stdout, stderr, SystemTime::now, or Instant::now, or the macros print!, println!, eprint!, eprintln!, and dbg!. The traits and types of std::io (Read, Write, BufRead, Error, and Result) are allowed, because a caller gives the stream. (5) cywkr's manifest: [dependencies], [build-dependencies], and each target's dependency table are empty. Question: may [dev-dependencies] hold testkit, or must it be empty too? (6) ic's notice: no [dependencies] entry of a crate of the workspace turns on the feature testing of cybrisvcs. Only a [dev-dependencies] entry can. Each rule gets a control, as testkit's controls do: a planted crate that holds one breach, and the exact findings that the check must give.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

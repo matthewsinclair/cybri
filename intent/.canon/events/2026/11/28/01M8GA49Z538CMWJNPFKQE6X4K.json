@@ -1,0 +1,15 @@
+{
+  "id": "01M8GA49Z538CMWJNPFKQE6X4K",
+  "ts": "2026-11-28T05:30:27.685Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "When dc waits on a run: read vc's skim of hv's six parked ideas (docs/research/agent-contract-logs-and-views.md, on main since 338c9ba), on the parts about dc's own design, and send vc each correction of fact. If dc reads a point another way, dc says so, and vc puts it to hv in dc's words (vc, 2026-11-28). No work starts from the skim, and no unit changes."
+  }
+}

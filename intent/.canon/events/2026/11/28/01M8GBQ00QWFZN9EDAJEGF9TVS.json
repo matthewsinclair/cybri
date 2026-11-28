@@ -1,0 +1,16 @@
+{
+  "id": "01M8GBQ00QWFZN9EDAJEGF9TVS",
+  "ts": "2026-11-28T05:58:08.663Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 8,
+    "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2: banked as 71ed897 on dc/6ffd, one commit on main's bc2c06f, and the END is in vc's inbox. The red: 30 of 30 planted defects red, missed 0. The proof: 32 of 32 ok at 71ed897, with no +dirty. Both ran in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR. A critic-shell review changed the plan: the range comes from each push url by git ls-remote, the scan reads no replacement ref, devbin's helper clears git's local variables, and a stop before a verdict exits 2. Waits for vc's landing. At the landing: hold 7 goes, and dc removes the worktree dc-6ffd by the fold's checks. vc adds the allow line and the client's word line to its names file, and does AC-6ffdb33d.2 at the first use."
+  }
+}

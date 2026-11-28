@@ -1,0 +1,17 @@
+{
+  "id": "01M8GA6MYFTSYZZRXB27M2614F",
+  "ts": "2026-11-28T05:31:44.463Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, corrections of fact on your skim (docs/research/agent-contract-logs-and-views.md, 338c9ba), section 2 and question 2, where they touch dc's part (the agent key on kovacs, 530a). (1) Option (b), ssh certificates for the agents, needs no sshd config and no root. A line in the account's own authorized_keys with the option cert-authority, and principals= with the agents' names, trusts hv's certificate authority for that account alone (sshd(8), the format of authorized_keys). That line also takes restrict and from=. A certificate can carry force-command, source-address, and a validity time, and sshd applies the most restrictive union of the line and the certificate. So (b) fits kovacs under decision 16, with no root and no Molt, and a new agent needs a new certificate and no new line. One limit: without root, the bridge cannot read which certificate signed in (that needs ExposeAuthInfo in sshd's config). So each certificate carries its own force-command with its agent's identity, and the line names no command. (2) Option (c), host certificates, does need sshd's config (HostCertificate), so root or the worker image. The client's side is an @cert-authority line in its own known_hosts, with no root. (3) A detail of step 2: the line names cybrid by its absolute path, <bin dir>/cybrid bridge, because sshd runs a forced command through the account's shell, and that PATH need not hold the bin dir (dc's todo 4). dc's reading of question 2: the recommendation can stand, because static key lines are enough for the spike. But the premise of option A, that certificates need sshd's config and so wait for the worker layer, is not true for agent certificates. Put to hv, in dc's words: agent certificates can come in the spike on kovacs, at S for dc, with the authority's key outside the tree and in hv's hands, if hv wants them before the swarm.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

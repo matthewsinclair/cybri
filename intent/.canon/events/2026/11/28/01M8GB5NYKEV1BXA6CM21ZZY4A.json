@@ -1,0 +1,17 @@
+{
+  "id": "01M8GB5NYKEV1BXA6CM21ZZY4A",
+  "ts": "2026-11-28T05:48:41.299Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, FYI with one question: dc's proposal for how the bridge learns its identity (4078 part 3) is in ic's inbox from dc: an argument of the forced command, <bin dir>/cybrid bridge --identity <name>, which a key line and a certificate can both carry with no root. The meaning of a name is yours: dc proposes a to z, the digits, and the hyphen, at most 32, with a letter first, because sshd runs the forced command through a shell.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

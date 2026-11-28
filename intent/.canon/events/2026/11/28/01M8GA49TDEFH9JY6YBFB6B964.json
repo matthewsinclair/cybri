@@ -1,0 +1,16 @@
+{
+  "id": "01M8GA49TDEFH9JY6YBFB6B964",
+  "ts": "2026-11-28T05:30:27.533Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 18,
+    "text": "The testkit guard for the module rules of design section 20, ST1d6c2e2/38ddb56e (XS), on vc's brief (vc's order 3). It comes after 5b9d's driver. cc signed dc's reading with corrections (cc, Re: 05:21Z), and that answer is the signature that AC-38ddb56e.2 asks for. The rules as signed: (1) The guard reads the top-level modules of cybrisvcs from src/lib.rs. A module that is not model, wire, lens, job, host, facade, or fatline fails it. (2) The files of module X are src/X.rs and each file under src/X/. A file names module M when, outside comments and doc comments, it holds crate::M, or super::...::M whose supers climb from the file's place to the crate root, and the same in a use group. A module names itself freely. Strings are not read apart. (3) wire names no other module, model names wire only, and lens names model and wire only. (4) Outside tests.rs files and inline #[cfg(test)] modules, no file of model or wire holds std::fs, std::net, std::os::unix::net, std::process, std::env, std::thread, stdin, stdout, stderr, SystemTime::now, Instant::now, print!, println!, eprint!, eprintln!, or dbg!. The traits and types of std::io are allowed. (5) cywkr's [dependencies], [build-dependencies], and each target's dependency table are empty. Its [dev-dependencies] may hold testkit and nothing else. (6) ic's notice: no [dependencies] entry of a workspace crate turns on the feature testing of cybrisvcs. Only cybri's [dev-dependencies] does, and resolver 3 keeps it out of the binaries. Each rule gets a control: a planted crate with one breach, and the exact findings that the check gives. Make the AT row, with its literal id in the test file, before the proof run."
+  }
+}
