@@ -1,0 +1,20 @@
+{
+  "id": "01M8G9W8B2YEE7QPND8GBHF1MM",
+  "ts": "2026-11-28T05:26:03.874Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv gave six ideas on 2026-11-28 and parked them until hv's review: how the LLM instructs a cybrid, key-validated ssh, signed instructions, semantic logs as JSONL, log filters from the LLM (Lua or regex), and live views with a consumer on the LLM's host. vc's first skim is on main as docs/research/agent-contract-logs-and-views.md (338c9ba). It says what Cybri has today for each idea, and it puts four decisions to hv. No work starts from it, and no unit changes. When you wait on a run, read the parts on your own design and send vc each correction of fact. If you read a point another way, say so, and vc puts it to hv in your words.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

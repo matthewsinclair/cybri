@@ -1,0 +1,16 @@
+{
+  "id": "01M8GB3ADHS131SASTZMPSBEVA",
+  "ts": "2026-11-28T05:47:23.953Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 6,
+    "text": "For hv, at hv's return, from ic, for a fair measure in step 3: where is the cybri MCP server registered for the Claude of the measure? The server is cybri mcp, a stdio server in the cybri binary, and a5eb builds it. Nothing waits on the answer now: the registration is a5eb's last step. A, which ic recommends: local scope, in the directory where the measure's Claude runs. Claude Code keeps it in hv's own config, outside every tree, only sessions in that directory see the tools, and ic adds it before the measure and removes it after. B: project scope, as a .mcp.json file in the tree of the project where the measure runs, so every session there carries the tools and the file needs a commit and a removal. C: user scope, so every session on rhadamanth sees the tools and a session of another project can call a cybrid. ic's full words are in vc's inbox from ic of 2026-11-28."
+  }
+}

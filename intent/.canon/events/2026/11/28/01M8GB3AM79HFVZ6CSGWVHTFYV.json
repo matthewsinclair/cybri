@@ -1,0 +1,16 @@
+{
+  "id": "01M8GB3AM79HFVZ6CSGWVHTFYV",
+  "ts": "2026-11-28T05:47:24.167Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 27,
+    "text": "hv's six ideas of 2026-11-28, parked until hv's review, with no work started. One: review how the LLM instructs a cybrid. Two: key-validated ssh, so that a cybrid takes instructions only from a known agent. Three: signed instructions. Four: the log format, and semantic logs as JSONL events. Five: log filters that the LLM sends, in Lua or as regex. Six: a live view for each cybrid, one view of a whole swarm, and a consumer on the LLM's host. vc's skim, with hv's own words, is docs/research/agent-contract-logs-and-views.md. It holds the corrections of fact of cc, ic, and dc, and dc's own reading of question 2 as its option D. At hv's return: put its four decisions to hv in the question dialog, and then ic's question on the MCP server (todo 6) and the bash handler (todo 25) in a second round."
+  }
+}

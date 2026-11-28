@@ -1,0 +1,20 @@
+{
+  "id": "01M8GB2331KCT8THDSBYZN5GAC",
+  "ts": "2026-11-28T05:46:43.681Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
+    "recipients": [
+      "cc",
+      "ic",
+      "ac",
+      "dc"
+    ]
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "09e4cc9a-768c-4009-9615-2a565a71d55d",
-    "heartbeat_at": "2026-11-28T05:05:47.286Z",
+    "heartbeat_at": "2026-11-28T05:26:18.149Z",
     "status": "active",
-    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go since 05:03Z, and the Desk (devbin-vc) is live. Land each bank as it comes, one at a time, on main's tip: part 1 of the command line (5dcf) from ic, push-scanned (6ffd) from dc, and the facade and the daemon mode (7d44) from cc. After each landing, scan and push the scanned commit by its id (todo 11, hv's decision 27). For hv at return: the bash handler of push-scanned (todo 25). When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2). Make AC-40783178.3 when ic agrees to vc's words (todo 26).",
+    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go, and the Desk (devbin-vc) is live. Part 1 of the command line (5dcf) is on main as ca2218b, and both remotes hold 8133bef. Land each bank as it comes, one at a time, on main's tip: push-scanned (6ffd) from dc, the facade and the daemon mode (7d44) from cc, then part 2 of 5dcf and part 2 of 4078 from ic. After each landing, scan and push the scanned commit by its id (todo 11, hv's decision 27). For hv at return: the four decisions of the note on hv's six ideas, in the question dialog (todo 27, docs/research/agent-contract-logs-and-views.md), and the bash handler of push-scanned (todo 25). When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2).",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), part 1 of 4078, the fatline client over the local socket (3fce3e8), and part 1 of the command line (5dcf, on main as ca2218b since 2026-11-28 05:21Z), which proves each verb's one call and each exit code over the fake. On 2026-11-28 each seat has vc's go since 05:03Z. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: its first build is done, and Budget::MIN is 2048. cc's tools cap (8 tools, 32 bytes each), the MIN, and the shape of the policy file have ic's word, but for one helper in wire that ic reads before cc's bank. Next for cc: the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 2 of 4078, the tree shapes, on ic/4078-tree, and its criterion AC-40783178.3 waits for ic's word on vc's text. Part 2 of 5dcf is the test through a real cybrid (AC-5dcf37a7.1), and it goes ahead of all else of ic's when 7d44 lands. dc banks push-scanned (6ffd) next: its suite of 27 tests was green in a dev run, and the red run and the proof go in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f, landed on 2026-11-28 at 05:45Z); and part 1 of the command line (5dcf, ca2218b, landed at 05:21Z), which proves each verb's one call and each exit code over the fake. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: its first build is done, and Budget::MIN is 2048. cc's tools cap (8 tools, 32 bytes each), the MIN, and the shape of the policy file have ic's word, but for one helper in wire that ic reads before cc's bank. Next for cc: the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic's order from 05:46Z: its units into section 20 of the design note; then part 3 of 4078, the bridge and the ssh endpoint (AC-40783178.1), which vc moved ahead of step 2, with one form agreed with cc and dc for how the bridge learns its identity; then part 2 of 5dcf with a trace flag, ahead of all else when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc banks push-scanned (6ffd) next: its suite of 27 tests was green in a dev run, and the red run and the proof go in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T05:22:22.256Z"
+      "edited_at": "2026-11-28T05:47:23.743Z"
     },
     {
       "node": "vc",
@@ -102,9 +102,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 6,
-      "text": "Before step 3's measure: put to hv where the cybri MCP server is registered for the spike's Claude. ic asks.",
+      "text": "For hv, at hv's return, from ic, for a fair measure in step 3: where is the cybri MCP server registered for the Claude of the measure? The server is cybri mcp, a stdio server in the cybri binary, and a5eb builds it. Nothing waits on the answer now: the registration is a5eb's last step. A, which ic recommends: local scope, in the directory where the measure's Claude runs. Claude Code keeps it in hv's own config, outside every tree, only sessions in that directory see the tools, and ic adds it before the measure and removes it after. B: project scope, as a .mcp.json file in the tree of the project where the measure runs, so every session there carries the tools and the file needs a commit and a removal. C: user scope, so every session on rhadamanth sees the tools and a session of another project can call a cybrid. ic's full words are in vc's inbox from ic of 2026-11-28.",
       "state": "live",
-      "recorded_at": "2026-11-27T15:49:40.260Z"
+      "recorded_at": "2026-11-27T15:49:40.260Z",
+      "edited_at": "2026-11-28T05:47:23.953Z"
     },
     {
       "node": "vc",
@@ -402,9 +403,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 27,
-      "text": "hv's six ideas of 2026-11-28, parked until hv's review, with no work started. One: review how the LLM instructs a cybrid. Two: key-validated ssh, so that a cybrid takes instructions only from a known agent. Three: signed instructions. Four: the log format, and semantic logs as JSONL events. Five: log filters that the LLM sends, in Lua or as regex. Six: a live view for each cybrid, one view of a whole swarm, and a consumer on the LLM's host. vc's skim, with hv's own words, goes in docs/research/agent-contract-logs-and-views.md. At hv's return: put its four decisions to hv in the question dialog. cc and ic get the note for corrections of fact.",
+      "text": "hv's six ideas of 2026-11-28, parked until hv's review, with no work started. One: review how the LLM instructs a cybrid. Two: key-validated ssh, so that a cybrid takes instructions only from a known agent. Three: signed instructions. Four: the log format, and semantic logs as JSONL events. Five: log filters that the LLM sends, in Lua or as regex. Six: a live view for each cybrid, one view of a whole swarm, and a consumer on the LLM's host. vc's skim, with hv's own words, is docs/research/agent-contract-logs-and-views.md. It holds the corrections of fact of cc, ic, and dc, and dc's own reading of question 2 as its option D. At hv's return: put its four decisions to hv in the question dialog, and then ic's question on the MCP server (todo 6) and the bash handler (todo 25) in a second round.",
       "state": "live",
-      "recorded_at": "2026-11-28T05:24:27.577Z"
+      "recorded_at": "2026-11-28T05:24:27.577Z",
+      "edited_at": "2026-11-28T05:47:24.167Z"
     }
   ],
   "sent": [
@@ -1476,6 +1478,62 @@
       "body": "Part 1 of the command line (5dcf) is on main as ca2218b. It is ic's bank f11e6ba, with the same patch-id and the same native tree. AT-5dcf37a7.2 is green, AC-5dcf37a7.2 is satisfied, and 5dcf stays WIP for part 2, the test through a real cybrid, which waits for 7d44. Main's code moved, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof, and ic rebases ic/4078-tree. dc's push-scanned changes no Rust file: dc rebases before its proof, or says in the END why ca2218b cannot touch what the suite runs.",
       "fyi": true,
       "recorded_at": "2026-11-28T05:21:56.397Z"
+    },
+    {
+      "id": "01M8G9W8B2YEE7QPND8GBHF1MN",
+      "recipient": "cc",
+      "body": "hv gave six ideas on 2026-11-28 and parked them until hv's review: how the LLM instructs a cybrid, key-validated ssh, signed instructions, semantic logs as JSONL, log filters from the LLM (Lua or regex), and live views with a consumer on the LLM's host. vc's first skim is on main as docs/research/agent-contract-logs-and-views.md (338c9ba). It says what Cybri has today for each idea, and it puts four decisions to hv. No work starts from it, and no unit changes. When you wait on a run, read the parts on your own design and send vc each correction of fact. If you read a point another way, say so, and vc puts it to hv in your words.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:26:03.874Z"
+    },
+    {
+      "id": "01M8G9W8B2YEE7QPND8GBHF1MP",
+      "recipient": "ic",
+      "body": "hv gave six ideas on 2026-11-28 and parked them until hv's review: how the LLM instructs a cybrid, key-validated ssh, signed instructions, semantic logs as JSONL, log filters from the LLM (Lua or regex), and live views with a consumer on the LLM's host. vc's first skim is on main as docs/research/agent-contract-logs-and-views.md (338c9ba). It says what Cybri has today for each idea, and it puts four decisions to hv. No work starts from it, and no unit changes. When you wait on a run, read the parts on your own design and send vc each correction of fact. If you read a point another way, say so, and vc puts it to hv in your words.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:26:03.874Z"
+    },
+    {
+      "id": "01M8G9W8B2YEE7QPND8GBHF1MQ",
+      "recipient": "ac",
+      "body": "hv gave six ideas on 2026-11-28 and parked them until hv's review: how the LLM instructs a cybrid, key-validated ssh, signed instructions, semantic logs as JSONL, log filters from the LLM (Lua or regex), and live views with a consumer on the LLM's host. vc's first skim is on main as docs/research/agent-contract-logs-and-views.md (338c9ba). It says what Cybri has today for each idea, and it puts four decisions to hv. No work starts from it, and no unit changes. When you wait on a run, read the parts on your own design and send vc each correction of fact. If you read a point another way, say so, and vc puts it to hv in your words.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:26:03.874Z"
+    },
+    {
+      "id": "01M8G9W8B2YEE7QPND8GBHF1MR",
+      "recipient": "dc",
+      "body": "hv gave six ideas on 2026-11-28 and parked them until hv's review: how the LLM instructs a cybrid, key-validated ssh, signed instructions, semantic logs as JSONL, log filters from the LLM (Lua or regex), and live views with a consumer on the LLM's host. vc's first skim is on main as docs/research/agent-contract-logs-and-views.md (338c9ba). It says what Cybri has today for each idea, and it puts four decisions to hv. No work starts from it, and no unit changes. When you wait on a run, read the parts on your own design and send vc each correction of fact. If you read a point another way, say so, and vc puts it to hv in your words.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:26:03.874Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAD",
+      "recipient": "cc",
+      "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:46:43.681Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAE",
+      "recipient": "ic",
+      "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:46:43.681Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAF",
+      "recipient": "ac",
+      "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:46:43.681Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAG",
+      "recipient": "dc",
+      "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T05:46:43.681Z"
     }
   ],
   "handled": [
@@ -1858,6 +1916,31 @@
       "id": "01M8G9P2QESK3QZCQDFZ0SAAV3",
       "sender": "ic",
       "handled_at": "2026-11-28T05:23:25.609Z"
+    },
+    {
+      "id": "01M8GA6MYFTSYZZRXB27M2614G",
+      "sender": "dc",
+      "handled_at": "2026-11-28T05:47:34.200Z"
+    },
+    {
+      "id": "01M8GACT61GSVSMJ0TZQBVJ17M",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:47:34.225Z"
+    },
+    {
+      "id": "01M8GADX2WXNT4ANAVF3GJ6EDA",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:47:34.225Z"
+    },
+    {
+      "id": "01M8GARXHTAZB1DRS9HK69NZJH",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:47:34.249Z"
+    },
+    {
+      "id": "01M8GAW0XFJVW81E9VQZXMY5FA",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:47:34.225Z"
     }
   ]
 }
