@@ -1,0 +1,10 @@
+{
+  "id": "AT-6fe57efa.1",
+  "kind": "test",
+  "file": "tests/step1.bats",
+  "covers": [
+    "AC-6fe57efa.1"
+  ],
+  "status": "green",
+  "note": "tests/step1.bats: the five tests of the live replay of step 1, which runs only where CYBRI_STEP1_DEVBIN names a devbin repository. vc made this row at the landing of the bank 9238566 (on a1abd3c), on the chain of ic. Red on 2026-11-28 on that bank, in the chain of ic, the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F, from 13:05Z to 13:19Z. With tests/step1.bats as it is at a1abd3c planted on the bank (6 changed lines), bin/devbin test shell --filter-tags serial exited 1 in 32 s. The log opened and closed at the bank with the dirty mark, and devbin measured the dirty tree. Its one result line is: not ok 1 setup_file failed. No test of the file was ok, and cybrid said that the policy file is not a policy: missing field min_free_bytes. A first run of the chain, the ask 01M8H2W3ENMTXEWBMN75KJEV19, had a void red: the trap of the driver put the file of the bank back before the red ran. Its directory is kept beside the new one. The evidence is in ic's scratch, runs/6fe5/slot-20261128-1305. Green on 2026-11-28: on the clean bank, bin/devbin test shell at 4 jobs exited 0 in 820 s, with 37 ok, 0 not ok, and no skip. Each of the 5 tests of tests/step1.bats is ok once, by vc's count of the test names against the ok list. bin/devbin check all exited 0, with 10 gates. The 11 logs open and close at the bank with no dirty mark. Landed on main as 8d30c7c: the patch-id equals the bank's, and the tree outside intent/ equals the bank's."
+}

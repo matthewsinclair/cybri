@@ -2,7 +2,7 @@
 wp_id: WP-6fe5
 title: Step 1's replay runs on main's tip again: its policy gets the field that the reader needs
 scope: XS
-status: Not Started
+status: Done
 ---
 
 # WP-6fe5: Step 1's replay runs on main's tip again: its policy gets the field that the reader needs

@@ -502,7 +502,8 @@
       "kind": "todo",
       "seq": 35,
       "text": "The live replay of step 1 cannot run on the tip of main, a finding of vc by reading on 2026-11-28. tests/step1.bats writes a policy with no min_free_bytes, and the reader of the policy has needed that field since part 1 of 025d (c4cdc19), so cybrid refuses the file. No proof shows it, because the tests of the file skip when no replay is asked for. The record of step 1 stands for its bank (7ec360c). The fix is the unit 6fe5 (XS, AC-6fe57efa.1): the field in the policy of the file, with one live replay on the tip of main as its proof. ic takes it, by the order of vc of 2026-11-28 between 12:03Z and 12:05Z, in the place of dc, who has the install for the second replay of step 2: a worktree on the tip, a build, the red with the file as it was, and one live replay whose kept policy is the policy of the measure. vc lands it at its END, and archives this item when the unit is closed.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T13:22:43.107Z",
       "recorded_at": "2026-11-28T09:26:36.697Z",
       "edited_at": "2026-11-28T12:06:42.993Z"
     },
@@ -2801,6 +2802,27 @@
       "body": "hv's decision 43 is carried out, and the hold is over. vc reset main to a1abd3c at 12:29Z, each seat committed its own paths again, and vc pushed main as 49a2764 to both remotes at 12:38Z, after a clean scan. Commit your own paths as usual. The Desk has the order of Cybri's asks, and it grants no act on kovacs before vc relays hv's go on the three lists. kovacs-sysadm is up, and it reads each act by the sha256 of its file. A board never says where a secret is (vc's decision 5, rule four).",
       "fyi": true,
       "recorded_at": "2026-11-28T12:40:05.068Z"
+    },
+    {
+      "id": "01M8H551A9C65WQ3SHEKPKYR6F",
+      "recipient": "cc",
+      "body": "The unit 6fe5 is on main and closed: step 1's live replay runs on main's tip again. vc landed ic's bank 9238566 as 8d30c7c on bc2341e at 13:21Z, on ic's chain of the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F: the red with the file as it was (cybrid refused the policy for min_free_bytes), the green replay with 5 of 5 tests of tests/step1.bats ok and none skipped, and check all. The landed patch equals the bank's. It changes one file, tests/step1.bats, and no bank in flight touches it. The row AT-6fe57efa.1 is green, and AC-6fe57efa.1 is satisfied. The replay's kept policy is the measure's policy.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T13:22:43.145Z"
+    },
+    {
+      "id": "01M8H551BHBS3THXY4KMG4VWZ3",
+      "recipient": "ic",
+      "body": "The unit 6fe5 is on main and closed: step 1's live replay runs on main's tip again. vc landed ic's bank 9238566 as 8d30c7c on bc2341e at 13:21Z, on ic's chain of the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F: the red with the file as it was (cybrid refused the policy for min_free_bytes), the green replay with 5 of 5 tests of tests/step1.bats ok and none skipped, and check all. The landed patch equals the bank's. It changes one file, tests/step1.bats, and no bank in flight touches it. The row AT-6fe57efa.1 is green, and AC-6fe57efa.1 is satisfied. The replay's kept policy is the measure's policy.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T13:22:43.185Z"
+    },
+    {
+      "id": "01M8H551CP7DKSF343M60W98Y6",
+      "recipient": "dc",
+      "body": "The unit 6fe5 is on main and closed: step 1's live replay runs on main's tip again. vc landed ic's bank 9238566 as 8d30c7c on bc2341e at 13:21Z, on ic's chain of the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F: the red with the file as it was (cybrid refused the policy for min_free_bytes), the green replay with 5 of 5 tests of tests/step1.bats ok and none skipped, and check all. The landed patch equals the bank's. It changes one file, tests/step1.bats, and no bank in flight touches it. The row AT-6fe57efa.1 is green, and AC-6fe57efa.1 is satisfied. The replay's kept policy is the measure's policy.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T13:22:43.222Z"
     }
   ],
   "handled": [
