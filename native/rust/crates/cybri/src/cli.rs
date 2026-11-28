@@ -63,8 +63,9 @@ pub enum Exit {
   /// No cybrid listens at the socket.
   NoCybrid,
   /// The connection failed: it closed, the two versions cannot talk, an
-  /// answer is not one that the protocol has, or stdout did not take the
-  /// result.
+  /// answer is not one that the protocol has, the host gave no answer to
+  /// hello in time, ssh failed or its key has no forced command, or stdout
+  /// did not take the result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.
@@ -233,7 +234,7 @@ impl Report {
     let exit = match error {
       ClientError::Refused(_) => Exit::Refused,
       ClientError::Connect { .. } => Exit::NoCybrid,
-      ClientError::Encode(_) => Exit::Usage,
+      ClientError::Encode(_) | ClientError::SshPath { .. } => Exit::Usage,
       ClientError::Version(_)
       | ClientError::NotServed(_)
       | ClientError::Closed
@@ -241,6 +242,10 @@ impl Report {
       | ClientError::Unreadable(_)
       | ClientError::NotResponse
       | ClientError::Shape(_)
+      | ClientError::NoAnswer { .. }
+      | ClientError::NoForcedCommand { .. }
+      | ClientError::SshFailed { .. }
+      | ClientError::Spawn { .. }
       | ClientError::Stream(_) => Exit::Failed,
     };
     let text = format!("cybri: {error}\n");

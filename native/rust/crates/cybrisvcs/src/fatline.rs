@@ -5,7 +5,9 @@
 //! - [`serve`]: the server's side of cybrid's local socket, over the trait
 //!   that the facade implements.
 //! - [`client`]: the client's side, which reaches a cybrid, says `hello`, and
-//!   calls one method at a time.
+//!   calls one method at a time, over the local socket or over ssh.
+//! - [`bridge`]: `cybrid bridge`, the forced command of an agent's ssh key,
+//!   which relays lines between its stdio and the local socket.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -14,6 +16,7 @@
 //! shape of each line, and the [`model`](crate::model) gives what each call
 //! means. cybrid owns the socket: its path, its modes, and its listener.
 
+pub mod bridge;
 pub mod client;
 pub mod lines;
 pub mod serve;

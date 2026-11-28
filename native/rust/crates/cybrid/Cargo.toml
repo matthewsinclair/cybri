@@ -27,11 +27,14 @@ path = "tests/suite.rs"
 cybrisvcs = { path = "../cybrisvcs" }
 thiserror = "2"
 
-# testkit holds the test helpers that the crates' tests share.
-# The tests of the command line drive cybri's library against this binary, and
-# read its lines of JSON.
+# testkit holds the test helpers that the crates' tests share. The tests of
+# the command line drive cybri's library against this binary, and read its
+# lines of JSON. The tests of the bridge serve the fake of the facade, which
+# the feature testing makes public; a dev-dependency's feature stays out of
+# the binary.
 [dev-dependencies]
 cybri = { path = "../cybri" }
+cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 testkit = { path = "../testkit" }
 

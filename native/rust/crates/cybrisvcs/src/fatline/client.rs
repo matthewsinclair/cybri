@@ -1,21 +1,32 @@
 //! The client's side of fatline: it reaches a cybrid, says `hello`, and
 //! calls one method at a time.
 //!
-//! An [`Endpoint`] names a cybrid: for now, the socket of the cybrid on this
-//! host. The client says `hello` first, in this build's version, and keeps
-//! the host's answer. A call names a method that the answer names. For each
-//! call the client sends one request line and reads one response line,
-//! through [`lines`](crate::fatline::lines), and gives the result in its
-//! shape. It reports each failure by its kind: see [`ClientError`].
+//! An [`Endpoint`] names a cybrid: the socket of the cybrid on this host, or
+//! a cybrid on another host through ssh, with an agent's key, where the
+//! key's forced command is `cybrid bridge`. The client says `hello` first,
+//! in this build's version, and keeps the host's answer. Its hello holds
+//! nothing that an agent chose, and it sends no other line until the
+//! answer to hello is whole and valid, within [`HELLO_WAIT`]. So a peer that
+//! is not a cybrid gets that one line and no more. A call names a method
+//! that the answer names. For each call the client sends one request line
+//! and reads one response line, through [`lines`](crate::fatline::lines),
+//! and gives the result in its shape. It reports each failure by its kind:
+//! see [`ClientError`].
 
+use std::ffi::OsString;
 use std::io::{self, BufReader};
+use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
+use crate::fatline::bridge::REMOTE_COMMAND;
 use crate::fatline::lines::{Received, SendError, read_message, write_message};
 use crate::wire::envelope::{Id, Message, Outcome, Request, ResultError};
 use crate::wire::error::{ErrorKind, ErrorObject};
@@ -24,6 +35,17 @@ use crate::wire::line::{DecodeError, EncodeError};
 use crate::wire::method::Method;
 use crate::wire::version::CURRENT;
 
+/// The longest that the client waits for the host's answer to `hello`. A
+/// peer that does not answer in time ends the client's attempt.
+pub const HELLO_WAIT: Duration = Duration::from_secs(30);
+
+/// The exit status of ssh when ssh itself failed, eg on a refused host key.
+const SSH_FAILED: i32 = 255;
+
+/// The longest that the client waits for ssh to exit after its session
+/// ended, to read its exit status.
+const REAP_WAIT: Duration = Duration::from_secs(2);
+
 /// Where a cybrid listens.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Endpoint {
@@ -31,6 +53,184 @@ pub enum Endpoint {
   /// from [`socket_path`](crate::wire::socket::socket_path), as cybrid's
   /// does.
   Socket(PathBuf),
+  /// A cybrid on another host, through ssh.
+  Ssh(Ssh),
+}
+
+/// A cybrid on another host, through ssh with an agent's key. The host's
+/// line for the key runs `cybrid bridge --identity <name>` in the place of
+/// the remote command that the client names, which is `false`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Ssh {
+  /// The program: `ssh`, which the system's `PATH` finds. A test can name
+  /// another one.
+  pub program: PathBuf,
+  /// The destination, with its user, eg `agent@host`.
+  pub destination: String,
+  /// The agent's private key: an absolute path.
+  pub key: PathBuf,
+  /// The known hosts file that holds the host's key: an absolute path.
+  pub known_hosts: PathBuf,
+}
+
+impl Ssh {
+  /// The system's ssh, to `destination`, with the agent's key and the known
+  /// hosts file that holds the host's key.
+  pub fn new(destination: &str, key: &Path, known_hosts: &Path) -> Ssh {
+    Ssh {
+      program: PathBuf::from("ssh"),
+      destination: destination.to_owned(),
+      key: key.to_owned(),
+      known_hosts: known_hosts.to_owned(),
+    }
+  }
+
+  /// The arguments that the client gives ssh. ssh reads no config file, so
+  /// only these arguments count. It opens no terminal, takes no escape, and
+  /// asks nothing. It offers the agent's key alone, with no agent. It
+  /// checks the host's key strictly against the one known hosts file. After
+  /// `--` and the destination, it names the remote command `false`.
+  pub fn args(&self) -> Vec<OsString> {
+    let mut args: Vec<OsString> = [
+      "-F",
+      "/dev/null",
+      "-T",
+      "-e",
+      "none",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "IdentitiesOnly=yes",
+      "-o",
+      "IdentityAgent=none",
+      "-i",
+    ]
+    .into_iter()
+    .map(OsString::from)
+    .collect();
+    args.push(self.key.clone().into_os_string());
+    for option in [
+      "StrictHostKeyChecking=yes",
+      "GlobalKnownHostsFile=/dev/null",
+    ] {
+      args.push(OsString::from("-o"));
+      args.push(OsString::from(option));
+    }
+    let mut known_hosts = OsString::from("UserKnownHostsFile=");
+    known_hosts.push(&self.known_hosts);
+    args.push(OsString::from("-o"));
+    args.push(known_hosts);
+    args.push(OsString::from("--"));
+    args.push(OsString::from(&self.destination));
+    args.push(OsString::from(REMOTE_COMMAND));
+    args
+  }
+
+  /// Refuses a key or a known hosts file that ssh would not take as it is.
+  fn check(&self) -> Result<(), ClientError> {
+    for (what, path) in [("key", &self.key), ("known hosts file", &self.known_hosts)] {
+      if !plain(path) {
+        return Err(ClientError::SshPath {
+          what,
+          path: path.clone(),
+        });
+      }
+    }
+    Ok(())
+  }
+
+  /// Starts ssh, says `hello` through it as `peer`, and waits at most
+  /// `wait` for the answer.
+  fn connect(&self, peer: &Peer, wait: Duration) -> Result<Client, ClientError> {
+    self.check()?;
+    let (ours, theirs) = UnixStream::pair().map_err(ClientError::Stream)?;
+    let input = OwnedFd::from(theirs.try_clone().map_err(ClientError::Stream)?);
+    let mut child = Command::new(&self.program)
+      .args(self.args())
+      .stdin(Stdio::from(input))
+      .stdout(Stdio::from(OwnedFd::from(theirs)))
+      .spawn()
+      .map_err(|error| ClientError::Spawn {
+        program: self.program.clone(),
+        error,
+      })?;
+    match Client::greet(ours, peer, Some(wait)) {
+      Ok(mut client) => {
+        client.child = Some(child);
+        Ok(client)
+      }
+      Err(error) => Err(self.ended(&mut child, error)),
+    }
+  }
+
+  /// The failure of a session that gave no answer to `hello`. A session
+  /// that ran and ended first had a key with no forced command, and ran
+  /// `false`. A failure of ssh itself has ssh's exit status, and ssh's own
+  /// words are on stderr.
+  fn ended(&self, child: &mut Child, error: ClientError) -> ClientError {
+    let closed = match &error {
+      ClientError::Closed => true,
+      ClientError::Stream(error) => error.kind() == io::ErrorKind::BrokenPipe,
+      _ => false,
+    };
+    if !closed {
+      stop(child);
+      return error;
+    }
+    match reap(child) {
+      Some(SSH_FAILED) => ClientError::SshFailed {
+        destination: self.destination.clone(),
+        status: SSH_FAILED,
+      },
+      Some(_) => ClientError::NoForcedCommand {
+        destination: self.destination.clone(),
+      },
+      None => error,
+    }
+  }
+}
+
+/// True for a path that ssh takes as it is: absolute, and with no white
+/// space, which splits a known hosts option, and no `%`, `$`, quote, or
+/// backslash, which ssh reads as a token or a quote.
+fn plain(path: &Path) -> bool {
+  path.is_absolute()
+    && path.to_str().is_some_and(|text| {
+      !text
+        .chars()
+        .any(|c| c.is_whitespace() || matches!(c, '%' | '$' | '"' | '\'' | '\\'))
+    })
+}
+
+/// The exit status of ssh after its session ended, within [`REAP_WAIT`]. An
+/// ssh that has not exited by then is stopped, and has no status.
+fn reap(child: &mut Child) -> Option<i32> {
+  let until = Instant::now() + REAP_WAIT;
+  loop {
+    match child.try_wait() {
+      Ok(Some(status)) => return status.code(),
+      Ok(None) if Instant::now() < until => thread::sleep(Duration::from_millis(10)),
+      Ok(None) => break,
+      Err(error) => {
+        eprintln!("fatline: cannot read the status of ssh: {error}");
+        break;
+      }
+    }
+  }
+  stop(child);
+  None
+}
+
+/// Kills ssh and reaps it. It has no caller to give an error to, so it
+/// reports one on stderr.
+fn stop(child: &mut Child) {
+  if let Err(error) = child.kill() {
+    eprintln!("fatline: cannot stop ssh: {error}");
+    return;
+  }
+  if let Err(error) = child.wait() {
+    eprintln!("fatline: cannot reap ssh: {error}");
+  }
 }
 
 /// Why the client did not get a call's result.
@@ -83,25 +283,93 @@ pub enum ClientError {
   /// The stream failed.
   #[error("the stream failed: {0}")]
   Stream(#[source] io::Error),
+  /// The host gave no answer to `hello` within the wait.
+  #[error("the host gave no answer to hello within {waited_ms} ms")]
+  NoAnswer {
+    /// The wait, in milliseconds.
+    waited_ms: u128,
+  },
+  /// The ssh session ran and ended before an answer to `hello`, so the
+  /// agent's key has no forced command on that host, and ssh ran the remote
+  /// command `false`.
+  #[error(
+    "the session with {destination} ended before an answer to hello: the agent's key has no forced command on that host"
+  )]
+  NoForcedCommand {
+    /// The destination.
+    destination: String,
+  },
+  /// ssh itself failed, eg on a host key that the known hosts file does not
+  /// hold. ssh's own words are on stderr.
+  #[error("ssh to {destination} failed with status {status}, and its words are on stderr")]
+  SshFailed {
+    /// The destination.
+    destination: String,
+    /// ssh's exit status.
+    status: i32,
+  },
+  /// The client could not start ssh.
+  #[error("cannot start {}: {error}", .program.display())]
+  Spawn {
+    /// The program.
+    program: PathBuf,
+    /// Why it could not start.
+    #[source]
+    error: io::Error,
+  },
+  /// A path of the ssh endpoint is not one that ssh takes as it is, so the
+  /// client started nothing.
+  #[error(
+    "the {what} {} is not a path that ssh takes as it is: it must be absolute, with no white space, %, $, quote, or backslash",
+    .path.display()
+  )]
+  SshPath {
+    /// What the path is.
+    what: &'static str,
+    /// The path.
+    path: PathBuf,
+  },
 }
 
 /// A connection to one cybrid, after `hello`.
 pub struct Client {
   connection: Connection,
   host: HelloOk,
+  /// ssh, for a cybrid through ssh. The client stops it when it is dropped.
+  child: Option<Child>,
+}
+
+impl Drop for Client {
+  fn drop(&mut self) {
+    if let Some(child) = &mut self.child {
+      stop(child);
+    }
+  }
 }
 
 impl Client {
-  /// Reaches the cybrid at the endpoint, and says `hello` as `peer`.
+  /// Reaches the cybrid at the endpoint, and says `hello` as `peer`. It
+  /// waits at most [`HELLO_WAIT`] for the answer.
   pub fn connect(endpoint: &Endpoint, peer: &Peer) -> Result<Client, ClientError> {
+    Client::connect_within(endpoint, peer, HELLO_WAIT)
+  }
+
+  /// As [`Client::connect`], with a wait of its own for the answer to
+  /// `hello`.
+  pub fn connect_within(
+    endpoint: &Endpoint,
+    peer: &Peer,
+    wait: Duration,
+  ) -> Result<Client, ClientError> {
     match endpoint {
       Endpoint::Socket(path) => {
         let stream = UnixStream::connect(path).map_err(|error| ClientError::Connect {
           path: path.clone(),
           error,
         })?;
-        Client::over(stream, peer)
+        Client::greet(stream, peer, Some(wait))
       }
+      Endpoint::Ssh(ssh) => ssh.connect(peer, wait),
     }
   }
 
@@ -109,6 +377,19 @@ impl Client {
   /// that speaks a version that this build cannot talk to gives
   /// [`ClientError::Version`].
   pub fn over(stream: UnixStream, peer: &Peer) -> Result<Client, ClientError> {
+    Client::greet(stream, peer, None)
+  }
+
+  /// Says `hello` as `peer` on the stream, and waits at most `wait` for the
+  /// answer, if a wait is given. The stream's own wait comes back after the
+  /// answer.
+  fn greet(stream: UnixStream, peer: &Peer, wait: Option<Duration>) -> Result<Client, ClientError> {
+    let before = stream.read_timeout().map_err(ClientError::Stream)?;
+    if let Some(wait) = wait {
+      stream
+        .set_read_timeout(Some(wait))
+        .map_err(ClientError::Stream)?;
+    }
     let reader = BufReader::new(stream.try_clone().map_err(ClientError::Stream)?);
     let mut connection = Connection {
       reader,
@@ -126,10 +407,28 @@ impl Client {
         ClientError::Refused(object) if object.kind() == ErrorKind::ProtoVersion => {
           ClientError::Version(object)
         }
+        ClientError::Stream(error)
+          if matches!(
+            error.kind(),
+            io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+          ) =>
+        {
+          ClientError::NoAnswer {
+            waited_ms: wait.unwrap_or_default().as_millis(),
+          }
+        }
         other => other,
       })?;
     let host = serde_json::from_value(answer).map_err(ClientError::Shape)?;
-    Ok(Client { connection, host })
+    connection
+      .writer
+      .set_read_timeout(before)
+      .map_err(ClientError::Stream)?;
+    Ok(Client {
+      connection,
+      host,
+      child: None,
+    })
   }
 
   /// The host's answer to `hello`: its version, its program, and the

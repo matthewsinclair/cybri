@@ -11,8 +11,11 @@
 #![allow(clippy::unwrap_used)]
 
 use std::collections::BTreeMap;
+use std::fs;
 use std::io;
-use std::os::unix::net::UnixStream;
+use std::os::unix::fs::PermissionsExt;
+use std::os::unix::net::{UnixListener, UnixStream};
+use std::path::Path;
 use std::sync::Mutex;
 use std::sync::mpsc::{self, Sender};
 use std::thread;
@@ -21,6 +24,7 @@ use std::time::Duration;
 use serde::Serialize;
 use serde_json::Value;
 
+use crate::fatline::client::Ssh;
 use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
 use crate::model::calls::{
   Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
@@ -396,5 +400,49 @@ pub fn serving(fake: &Fake, max_connections: usize, test: impl FnOnce(&Connector
   Served {
     ended,
     reports: reports.into_inner().unwrap(),
+  }
+}
+
+/// Runs serve with `fake` on a socket at `path`, as cybrid does, for
+/// exactly `connections` connections, and gives the test the path. The
+/// test makes that many connections, and serve returns when each of them
+/// has closed.
+pub fn serving_at(
+  fake: &Fake,
+  path: &Path,
+  connections: usize,
+  test: impl FnOnce(&Path),
+) -> Served {
+  let listener = UnixListener::bind(path).unwrap();
+  let config = Config {
+    host: host_peer(),
+    max_connections: connections,
+  };
+  let reports = Mutex::new(Vec::new());
+  let report = |error: ServeError| reports.lock().unwrap().push(error.to_string());
+  let ended = thread::scope(|scope| {
+    let incoming = listener.incoming().take(connections);
+    let server = scope.spawn(|| serve(incoming, fake, &config, &report));
+    test(path);
+    server.join().unwrap()
+  });
+  Served {
+    ended,
+    reports: reports.into_inner().unwrap(),
+  }
+}
+
+/// An ssh endpoint whose program is a fake ssh in `dir`: a script for
+/// `/bin/sh`, with `body` as its lines, which stands for ssh and its peer.
+/// The key and the known hosts file are paths in `dir`.
+pub fn fake_ssh(dir: &Path, body: &str) -> Ssh {
+  let program = dir.join("ssh");
+  fs::write(&program, format!("#!/bin/sh\n{body}\n")).unwrap();
+  fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+  Ssh {
+    program,
+    destination: "agent@host".to_owned(),
+    key: dir.join("agent.key"),
+    known_hosts: dir.join("known_hosts"),
   }
 }

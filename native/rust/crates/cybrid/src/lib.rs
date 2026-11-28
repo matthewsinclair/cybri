@@ -14,6 +14,10 @@
 //!   each job, by its own path, so cymgr is the name of the process for
 //!   each job: by `argv[0]` `cymgr` with the session launcher, and by the
 //!   unit `cymgr-<job id>` when the policy's `jobs_run_in` is systemd_user.
+//! - `cybrid bridge --identity <name>` is the forced command of an agent's
+//!   ssh key. It relays protocol lines between its stdio and the local
+//!   cybrid's socket, and each call through it carries that identity: see
+//!   `cybrisvcs::fatline::bridge`, which reads and refuses its arguments.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
@@ -27,6 +31,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use cybrisvcs::facade::Facade;
+use cybrisvcs::fatline::bridge::{self, BridgeError};
 use cybrisvcs::fatline::serve::{self, ServeError};
 use cybrisvcs::host::launch::{JobsRunIn, Launcher, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
@@ -39,7 +44,8 @@ use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
 
 /// How cybrid is used.
-pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir>";
+pub const USAGE: &str =
+  "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name>";
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
@@ -66,6 +72,12 @@ pub enum Mode {
   Job {
     /// The job's directory.
     dir: PathBuf,
+  },
+  /// Relay an agent's session, as the forced command of its ssh key.
+  Bridge {
+    /// The bridge's own arguments, which the bridge reads and refuses
+    /// itself, with its error line on stdout.
+    args: Vec<OsString>,
   },
 }
 
@@ -141,6 +153,11 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
       _ => Err(UsageError::ServeArgs(rest.len())),
     };
   }
+  if mode == "bridge" {
+    return Ok(Mode::Bridge {
+      args: rest.to_vec(),
+    });
+  }
   if mode != "job" {
     return Err(UsageError::UnknownMode(mode.clone()));
   }
@@ -187,6 +204,17 @@ pub fn run(mode: &Mode) -> ExitCode {
         Ok(_) => ExitCode::SUCCESS,
         Err(error) => {
           eprintln!("cymgr: {error}");
+          ExitCode::from(FAILED)
+        }
+      }
+    }
+    Mode::Bridge { args } => {
+      match bridge::run(args, &bridge::Env::read(), io::stdin(), io::stdout()) {
+        Ok(()) => ExitCode::SUCCESS,
+        // The bridge wrote its error object on stdout, for the client.
+        Err(BridgeError::Refused(_)) => ExitCode::from(FAILED),
+        Err(error) => {
+          eprintln!("cybrid bridge: {error}");
           ExitCode::from(FAILED)
         }
       }
@@ -357,8 +385,21 @@ mod tests {
   fn no_mode_or_another_mode_is_refused() {
     assert_eq!(parse(&args(&[])), Err(UsageError::NoMode));
     assert_eq!(
+      parse(&args(&["shell"])),
+      Err(UsageError::UnknownMode(OsString::from("shell")))
+    );
+  }
+
+  #[test]
+  fn the_bridge_mode_takes_its_own_arguments_as_they_came() {
+    let words = ["--identity", "agent-1"];
+    assert_eq!(
+      parse(&args(&["bridge", words[0], words[1]])),
+      Ok(Mode::Bridge { args: args(&words) })
+    );
+    assert_eq!(
       parse(&args(&["bridge"])),
-      Err(UsageError::UnknownMode(OsString::from("bridge")))
+      Ok(Mode::Bridge { args: Vec::new() })
     );
   }
 

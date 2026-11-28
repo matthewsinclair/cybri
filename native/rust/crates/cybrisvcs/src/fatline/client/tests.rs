@@ -8,16 +8,26 @@
 //! Some tests run the client against serve, with a fake of the facade. The
 //! others run it against a scripted host: a thread that reads the lines that
 //! the client sends, and answers with the lines that the test gives.
+//!
+//! The tests of the ssh endpoint are a part of the acceptance test
+//! AT-40783178.1, for AC-40783178.1, with the bridge's tests. Each runs a
+//! fake ssh, a script that stands for ssh and its peer: one that records its
+//! arguments and only reads, one that ends as a key with no forced command
+//! does, one that fails as ssh does, and one that gives the bridge's
+//! refusal.
 
+use std::fs;
 use std::thread;
+use std::time::{Duration, Instant};
 
 use serde_json::json;
+use testkit::dir::TestDir;
 
 use super::*;
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Connector, Fake, REPLY_WAIT, client_peer, host_peer, job, serving, work,
+  Connector, Fake, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
 };
 use crate::model::calls::{JobRef, Submit, Submitted};
 use crate::model::facts::Facts;
@@ -299,4 +309,195 @@ fn connect_reports_a_socket_where_no_cybrid_listens() {
     Err(other) => panic!("a connect error was due, and the client gave {other}"),
     Ok(_) => panic!("a client reached a cybrid at {}", path.display()),
   }
+}
+
+/// The wait for an answer to hello in the tests of the ssh endpoint: long
+/// enough for a script to start, and short for a peer that never answers.
+const SHORT_WAIT: Duration = Duration::from_millis(500);
+
+/// The failure of a connection through the ssh endpoint, which must fail.
+fn failure(ssh: &Ssh) -> ClientError {
+  match Client::connect_within(&Endpoint::Ssh(ssh.clone()), &client_peer(), SHORT_WAIT) {
+    Err(error) => error,
+    Ok(_) => panic!(
+      "the client reached a cybrid through {}",
+      ssh.program.display()
+    ),
+  }
+}
+
+#[test]
+fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_and_false() {
+  let ssh = Ssh::new(
+    "agent@host",
+    Path::new("/keys/agent"),
+    Path::new("/keys/known_hosts"),
+  );
+  assert_eq!(ssh.program, PathBuf::from("ssh"));
+  let args: Vec<String> = ssh
+    .args()
+    .into_iter()
+    .map(|arg| arg.into_string().unwrap())
+    .collect();
+  assert_eq!(
+    args,
+    [
+      "-F",
+      "/dev/null",
+      "-T",
+      "-e",
+      "none",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "IdentitiesOnly=yes",
+      "-o",
+      "IdentityAgent=none",
+      "-i",
+      "/keys/agent",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "GlobalKnownHostsFile=/dev/null",
+      "-o",
+      "UserKnownHostsFile=/keys/known_hosts",
+      "--",
+      "agent@host",
+      "false",
+    ]
+  );
+}
+
+#[test]
+fn a_peer_that_only_reads_gets_the_hello_and_no_more_and_the_client_ends_within_its_bound() {
+  let dir = TestDir::new("ssh-reads");
+  let args = dir.path().join("args");
+  let input = dir.path().join("input");
+  let ssh = fake_ssh(
+    dir.path(),
+    &format!(
+      "printf '%s\\n' \"$@\" > '{}'\nexec cat > '{}'",
+      args.display(),
+      input.display()
+    ),
+  );
+  let start = Instant::now();
+  let error = failure(&ssh);
+  let took = start.elapsed();
+  assert!(matches!(error, ClientError::NoAnswer { .. }), "{error}");
+  assert!(
+    took >= SHORT_WAIT && took < REPLY_WAIT,
+    "the client ended after {took:?}"
+  );
+  let given: Vec<String> = fs::read_to_string(&args)
+    .unwrap()
+    .lines()
+    .map(str::to_owned)
+    .collect();
+  let want: Vec<String> = ssh
+    .args()
+    .into_iter()
+    .map(|arg| arg.into_string().unwrap())
+    .collect();
+  assert_eq!(given, want);
+  let sent = fs::read(&input).unwrap();
+  assert_eq!(
+    sent.iter().filter(|byte| **byte == b'\n').count(),
+    1,
+    "the peer got more than the hello: {}",
+    String::from_utf8_lossy(&sent)
+  );
+  let Ok(Message::Request(hello)) = decode_line(sent.strip_suffix(b"\n").unwrap()) else {
+    panic!("the peer got a line that is not a request");
+  };
+  assert_eq!(hello.known_method(), Some(Method::Hello));
+  let greeting: Hello = hello.params_as().unwrap();
+  assert_eq!(
+    greeting,
+    Hello {
+      proto: CURRENT,
+      peer: client_peer(),
+      identity: None,
+    }
+  );
+}
+
+#[test]
+fn a_session_that_ends_before_an_answer_to_hello_says_the_key_has_no_forced_command() {
+  let dir = TestDir::new("ssh-no-forced-command");
+  // As sshd runs false for a key with no forced command.
+  let ssh = fake_ssh(dir.path(), "exit 1");
+  match failure(&ssh) {
+    ClientError::NoForcedCommand { destination } => assert_eq!(destination, ssh.destination),
+    other => panic!("the client gave {other}"),
+  }
+}
+
+#[test]
+fn a_failure_of_ssh_itself_says_that_ssh_failed_with_its_status() {
+  let dir = TestDir::new("ssh-failed");
+  let ssh = fake_ssh(dir.path(), &format!("exit {SSH_FAILED}"));
+  match failure(&ssh) {
+    ClientError::SshFailed {
+      destination,
+      status,
+    } => {
+      assert_eq!(destination, ssh.destination);
+      assert_eq!(status, SSH_FAILED);
+    }
+    other => panic!("the client gave {other}"),
+  }
+}
+
+#[test]
+fn a_refusal_from_the_bridge_reaches_the_client_as_its_refusal() {
+  let dir = TestDir::new("ssh-refused");
+  let refusal = ErrorObject::new(
+    ErrorKind::InvalidRequest,
+    "the bridge takes only a session whose remote command is false",
+    "connect with the remote command false",
+  );
+  let line = encode_line(&Message::Response(Response::error(None, refusal.clone()))).unwrap();
+  let answer = dir.path().join("answer");
+  fs::write(&answer, line).unwrap();
+  let ssh = fake_ssh(dir.path(), &format!("cat '{}'\nexit 1", answer.display()));
+  match failure(&ssh) {
+    ClientError::Refused(object) => assert_eq!(object, refusal),
+    other => panic!("the client gave {other}"),
+  }
+}
+
+#[test]
+fn a_path_that_ssh_would_expand_or_split_is_refused_and_no_ssh_starts() {
+  let dir = TestDir::new("ssh-paths");
+  let started = dir.path().join("started");
+  let ssh = fake_ssh(dir.path(), &format!("touch '{}'", started.display()));
+  let paths = [
+    "agent.key",
+    "/keys/an agent",
+    "/keys/%h",
+    "/keys/$HOME",
+    "/keys/a\"b",
+  ];
+  for path in paths {
+    for bad in [
+      Ssh {
+        key: PathBuf::from(path),
+        ..ssh.clone()
+      },
+      Ssh {
+        known_hosts: PathBuf::from(path),
+        ..ssh.clone()
+      },
+    ] {
+      assert!(
+        matches!(failure(&bad), ClientError::SshPath { .. }),
+        "{path:?} was taken"
+      );
+    }
+  }
+  assert!(
+    !started.exists(),
+    "ssh started for a path that it would change"
+  );
 }

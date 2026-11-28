@@ -5,6 +5,8 @@
 //! itself, so a file that is not declared here is never compiled. testkit's
 //! sweep fails on such a file.
 
+#[path = "bridge.rs"]
+mod bridge;
 #[path = "cli.rs"]
 mod cli;
 #[path = "daemon.rs"]
