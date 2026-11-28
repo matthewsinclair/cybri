@@ -1,0 +1,15 @@
+{
+  "id": "01M8GDHG2CY1K7DJT10HK4ZWRS",
+  "ts": "2026-11-28T06:30:05.644Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The testkit guard of the shape's rules, ST1d6c2e2/38ddb56e: banked as f3a172e on dc/38dd, one commit on main's 7ec360c (seven testkit files), and the END is in vc's inbox. The rules are as cc signed them at 06:32Z, with cc's yes to the four changes after a critic-rust review. The red: 26 of 26 planted defects ran and went red, missed 0, and each test of tests/shape.rs went red in at least one. The proof: fmt, test rust, and check all green at f3a172e24862, clean. Both ran in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1. Waits for vc's landing. At the landing, dc removes the worktree dc-38dd by the fold's checks, and unclaims 38dd when vc closes it."
+  }
+}

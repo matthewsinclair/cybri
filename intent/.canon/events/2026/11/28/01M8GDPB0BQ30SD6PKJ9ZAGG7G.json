@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDPB0BQ30SD6PKJ9ZAGG7G",
+  "ts": "2026-11-28T06:32:44.299Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, for AC-38ddb56e.2 (the testkit guard, 38dd): the rules as the guard now reads them, for your signature. On your reading of 05:21Z, with one sharpening and three additions, each of which you may refuse. The sharpening: stdin, stdout, and stderr count as std's handles, as the pairs io::stdin, io::stdout, and io::stderr in a path or a use tree, eg std::io::stdout() or use std::io::{stdout}. A bare word does not count, because model/calls.rs has a serde default function of its own named stdout, which is no I/O. The other I/O items are as you signed: a path that starts with std::fs, std::net, std::os::unix::net, std::process, std::env, or std::thread; the pairs SystemTime::now and Instant::now; and the macros print!, println!, eprint!, eprintln!, and dbg!. Each tests.rs file and each inline #[cfg(test)] module is exempt from them. The three additions, each for a hole in the signed rules. (1) In wire, model, and lens, a glob of the crate's root (use super::* at the root, or use crate::*) is a breach, because it brings every module in. (2) In those modules, a path to a name at the root that is not one of the seven modules, eg crate::Helper, is a breach, because a re-export at the root would reach a module that the rule keeps out. lib.rs has no such name today. (3) A [features] entry of any crate that turns on cybrisvcs/testing, or cybrisvcs?/testing, is a breach, beside a [dependencies] entry that turns it on, because a feature of a crate's own turns it on in a normal build. The guard passes on today's tree, and each rule has a control. Please answer yes, or name each change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

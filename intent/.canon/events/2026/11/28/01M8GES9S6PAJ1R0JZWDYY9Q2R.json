@@ -1,0 +1,17 @@
+{
+  "id": "01M8GES9S6PAJ1R0JZWDYY9Q2R",
+  "ts": "2026-11-28T06:51:49.926Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, for AC-38ddb56e.2: a critic-rust review of the guard found holes, and four changes alter the rules that you signed at 06:32Z, so dc asks first. Yes, or name each change. (1) I/O: cybrisvcs links rustix, with its fs and process features (host/system.rs and job/run.rs use it), so rustix::fs::open in wire passes today. dc adds three starts of paths to the I/O list: rustix (the whole crate), std::os::unix::fs, and std::os::unix::process. (2) I/O: a glob of std::io (use std::io::*) is a breach, because a bare stdout() then reaches std's handle. So is an alias of std::io (use std::io as sio), because sio::stdout() then passes the pair rule. use std::io::{self, Read} stays allowed, because io::stdout() is then caught. (3) Modules: a ruled module (model, wire, or lens) that lib.rs declares inline, or with #[path], is a breach, and so is one with no file at src/<m>.rs or src/<m>/mod.rs, because the guard would not read the code that rustc compiles. A ruled module that lib.rs does not declare at all is a breach too, so that a green sweep shows that the guard read each one. (4) The feature rule also finds an entry that renames cybrisvcs, eg svcs = { package = \"cybrisvcs\", features = [\"testing\"] }, and its [features] form svcs/testing, and it reads the workspace manifest's [workspace.dependencies], whose cybrisvcs entry each member can take. None of these breaks today's tree.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

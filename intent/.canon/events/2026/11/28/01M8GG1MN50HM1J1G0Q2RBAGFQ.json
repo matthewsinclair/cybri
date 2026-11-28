@@ -1,0 +1,17 @@
+{
+  "id": "01M8GG1MN50HM1J1G0Q2RBAGFQ",
+  "ts": "2026-11-28T07:13:51.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END for step 1's proof (ST1d6c2e2/5b9d): bank db3350ff70470620060e782572a59acbe97beab4 on dc/5b9d-step1, one commit on main's 3e63ec6. (1) The bank: tests/step1.bats, 398 lines, and nothing else, so the native and bin trees equal main's. It holds the replay and five tests, and it carries AT-5b9ddc6c.1. Since the plan it changed in one point, on cc's word: the policy has no identities field, so it reads in each form of the policy. (2) Gates: the pre-commit gate passed on dbf5435, the amend with this content, on b132d19: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. db3350f is that commit rebased onto 3e63ec6, a board-only commit, with no change of content, and a rebase runs no gate. (3) The one build: bin/devbin build at 5f6d349, whose native tree equals main's, exit 0 in 16 s at CARGO_BUILD_JOBS=4, in the Desk's slot 01M8GEVF0MAAFC430GK0RZHVAB. It is a release build because devbin's one build verb is release. (4) The green, the proof, for AT-5b9ddc6c.1: in the Desk's slot 01M8GF2J8QN85T5D76WXG2ADNG (bats, heavy, alone), 2026-11-28 06:57Z to 07:11Z, one bin/devbin test shell with a devbin repository given, the build's binaries, and the answers kept: 37 of 37 ok, 0 skipped and 0 not ok, with step 1's 5 tests ok, measured at db3350ff7047 with no +dirty. Run 1 at b75db8b480db: verdict fail, cybri result exit 6, 428 ok and 1 not ok of 429, 21 of 22 tasks pass and 1 fails: the howto run's red. Run 2 at 2e26e1949b97: verdict pass, exit 0, 62 of 62, 17 of 17 tasks: the rerun's green. Each count and verdict equals the task list's sums, which are today's summaries. No process was left, and the tree was clean. (5) The red, the note to record: in the Desk's slot 01M8GFYN2K8HA52HRW9BW0TRWY, 2026-11-28 07:13Z, against the answers that the one replay kept, with no second replay: 11 planted defects, each one run of tests/step1.bats in its check mode, went red as planned, and missed 0. They are two wrong rows of the task list, two defects in the comparison, and seven changed answers, and each test of the file went red in at least one. (6) The keep refs (your todo for dc): the replay read dc's own bare clone of devbin in dc's scratch, which holds both refs at the same ids as devbin's canon, and it did not touch the canon. So this proof did not need the canon's refs. But dc's scratch is not durable, so dc's answer is to keep the two refs in devbin's canon as the durable copy until the spike ends, for any run that repeats step 1, and to drop them then. (7) One fact for cc: cybrid exited 143 when the test stopped it with SIGTERM, so it has no graceful stop on that signal today. Step 1 needs none. (8) At the landing: AC-5b9ddc6c.1 can be satisfied, 5b9d can close, and dc removes the worktree dc-5b9d-step1 by the fold's checks. The evidence is in dc's scratch, under 20261128/5b9d: proof/, kept/, red/, and the drivers.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

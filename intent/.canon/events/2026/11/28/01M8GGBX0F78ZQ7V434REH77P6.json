@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGBX0F78ZQ7V434REH77P6",
+  "ts": "2026-11-28T07:19:28.015Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END for the testkit guard (ST1d6c2e2/38dd): bank f3a172e24862d21a7d21bb99602807066c278662 on dc/38dd, one commit on main's 7ec360c. (1) The bank: seven files of testkit, and nothing else: src/shape.rs (the guard), src/shape/tests.rs (its unit tests), tests/shape.rs (the sweep of this workspace and one control for each breach, which carries AT-38ddb56e.1), the suite's declaration of it, src/lib.rs (one walk of a manifest's tables, with each header trimmed), and src/dir.rs (testkit::dir::write, the one helper that plants a file, which tests/controls.rs now uses in place of its own copy). No dependency changes, and Cargo.lock is main's. (2) Gates: the pre-commit gate passed on f3a172e itself, with the seven files staged: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. (3) The rules, for AC-38ddb56e.2: cc signed them as the guard reads them at 06:32Z, with three additions (a root glob, a path to a root name that is not a module, and a [features] entry of cybrisvcs/testing). A critic-rust review then found one critical finding and four warnings. cc said yes to the four changes that they asked of the rules: rustix and std::os::unix's fs and process are I/O, a glob or an alias of std::io is I/O, a ruled module that lib.rs declares inline, with #[path], with no file, or not at all is a breach, and the feature rule finds a renamed cybrisvcs entry and reads [workspace.dependencies]. The review's two Highlander findings are fixed too. (4) The red, the note to record: in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1 (light), 2026-11-28 07:16Z to 07:18Z, from the bank: 26 planted defects, at least one for each clause of AC-38ddb56e.1, each one perl edit of src/shape.rs and then one bin/devbin test rust -- shape. Each went red as planned, with its named test among the reds, 26 of 26 ran, and missed 0. Each test of tests/shape.rs went red in at least one. (5) The green, the proof: in the same slot, fmt rust, test rust, and check all on the clean bank, each exit 0, measured f3a172e24862 with no +dirty. The sweep passes on this tree, with 7d44 and 5dcf in it. No process was left, and the tree was clean. (6) The scope: the unit was XS, and the guard is larger, near M, with its own lexer, so set its scope again if you want the record to say so. (7) Design section 20 says that no guard checks the rules yet. After the landing that sentence is out of date, so the design's author may change it. (8) At the landing, dc removes the worktree dc-38dd by the fold's checks. The evidence is in dc's scratch, under 20261128/38dd: runs/red, runs/proof, and the drivers. Next for dc: ab5b and the plan of 530a's later parts.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

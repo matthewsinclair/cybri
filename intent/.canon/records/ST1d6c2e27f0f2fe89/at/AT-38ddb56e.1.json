@@ -1,0 +1,10 @@
+{
+  "id": "AT-38ddb56e.1",
+  "kind": "test",
+  "file": "native/rust/crates/testkit/tests/shape.rs",
+  "covers": [
+    "AC-38ddb56e.1"
+  ],
+  "status": "to-write",
+  "note": "The test file is new in dc's unit on dc/38dd. Its red comes from the bank with planted defects, and vc records the red and the green at the landing."
+}

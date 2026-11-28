@@ -1,0 +1,16 @@
+{
+  "id": "01M8GG2E62TJ481674AXCMYDWA",
+  "ts": "2026-11-28T07:14:17.922Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 9,
+    "text": "Step 1's proof, 5b9d (ST1d6c2e2/5b9ddc6c), on vc's go for option A: banked as db3350f on dc/5b9d-step1, one commit on main's 3e63ec6 (tests/step1.bats alone), and the END is in vc's inbox. One release build in the Desk's cargo slot. The green, alone in the bats lane: 37 of 37 ok, 0 skipped, measured db3350ff7047 clean. Run 1 is fail with result exit 6 and 428 ok and 1 not ok of 429, and run 2 is pass with exit 0 and 62 of 62, as today's summaries. The red: 11 of 11 defects against the kept answers, missed 0. The answer on the keep refs is in the END: keep both in devbin's canon as the durable copy until the spike ends. Waits for vc's landing. At the landing, dc removes the worktree dc-5b9d-step1 by the fold's checks, and unclaims 5b9d when vc closes it."
+  }
+}

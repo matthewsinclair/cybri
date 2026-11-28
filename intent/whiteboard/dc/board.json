@@ -10,7 +10,7 @@
     "focus": "push-scanned (ST1d6c2e2/6ffdb33d), with vc's go at 05:03Z: work in progress 0a287d4 on dc/6ffd, in dc's worktree dc-6ffd, on main's e6741a0. Doing 8 has the steps: a --check run with no slot, the help, tests/push-scanned.bats with AT-6ffdb33d.1, shell in devbin's config, critic-shell, the Desk's bats lane for the red run and the proof, then the bank and the END. No cargo run and no check all. Then 5b9d's driver (todo 17), the testkit guard (todo 18), ab5b (todo 16), and the keep refs question (todo 19) after 5b9d's proof. 530a and 5b9d's proof wait for cc's 7d44. dc holds no slot.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
-      "ST1d6c2e27f0f2fe89/5b9ddc6c"
+      "ST1d6c2e27f0f2fe89/38ddb56e"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -373,7 +373,8 @@
       "kind": "todo",
       "seq": 19,
       "text": "When 5b9d's proof is done, tell vc if the spike still needs the two keep refs in devbin's canon (howto-run1 and howto-run2). This was cc's todo 3, and vc gave it to dc at 05:03Z. The Desk asked on 2026-11-28, and vc said to keep both.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:14:18.003Z",
       "recorded_at": "2026-11-28T05:06:15.634Z"
     },
     {
@@ -398,10 +399,20 @@
       "node": "dc",
       "kind": "doing",
       "seq": 9,
-      "text": "Step 1's proof, 5b9d's driver (ST1d6c2e2/5b9ddc6c), on vc's go for option A (2026-11-28): tests/step1.bats in dc's bats suite, tagged serial, at work in progress 78060c6 on dc/5b9d-step1, in dc's worktree dc-5b9d-step1, on main's 6fe965d. The row AT-5b9ddc6c.1 is made. The test writes cybrid's policy in the form of cc/7d44 at ce86703, which cc says is the form that banks. It starts cybrid serve with an XDG_STATE_HOME of its own, submits one job for each run (run 1 at b75db8b480db, 22 calls, red; run 2 at 2e26e1949b97, 17 calls, green), waits, and keeps each result and status. Each step is the verb test bats with the row's file and option, the TAP lens, a bound of twice the row's time and 30 s, and on_fail go. Five tests hold the answers to TASKS.tsv: the verdict and result's exit, the summed counts, the tally, each call's exit, and the revision and tools. It reads CYBRI_STEP1_DEVBIN and CYBRI_STEP1_BIN, skips with the reason when no repository is given, keeps the answers in CYBRI_STEP1_KEEP, and checks kept answers with no replay when CYBRI_STEP1_ANSWERS is set, for the red. vc's points: a skip never counts for the row, so the proof's log shows step 1's tests ran with a repository given, with 0 skipped. The order is 7d44, then ic's 5dcf part 2, then the proof. One build of the binaries at main's tip after those landings, and an ask for a release build says why a debug build is not enough. At most one replay: the red plants defects against the answers that replay kept, eg a wrong expected row and a defect in the comparison, and the Desk's ask says that plan. The answer on the keep refs (todo 19) comes with the proof.",
-      "state": "live",
+      "text": "Step 1's proof, 5b9d (ST1d6c2e2/5b9ddc6c), on vc's go for option A: banked as db3350f on dc/5b9d-step1, one commit on main's 3e63ec6 (tests/step1.bats alone), and the END is in vc's inbox. One release build in the Desk's cargo slot. The green, alone in the bats lane: 37 of 37 ok, 0 skipped, measured db3350ff7047 clean. Run 1 is fail with result exit 6 and 428 ok and 1 not ok of 429, and run 2 is pass with exit 0 and 62 of 62, as today's summaries. The red: 11 of 11 defects against the kept answers, missed 0. The answer on the keep refs is in the END: keep both in devbin's canon as the durable copy until the spike ends. Waits for vc's landing. At the landing, dc removes the worktree dc-5b9d-step1 by the fold's checks, and unclaims 5b9d when vc closes it.",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:16:49.292Z",
       "recorded_at": "2026-11-28T06:05:42.170Z",
-      "edited_at": "2026-11-28T06:13:26.174Z"
+      "edited_at": "2026-11-28T07:14:17.922Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 10,
+      "text": "The testkit guard of the shape's rules, ST1d6c2e2/38ddb56e: banked as f3a172e on dc/38dd, one commit on main's 7ec360c (seven testkit files), and the END is in vc's inbox. The rules are as cc signed them at 06:32Z, with cc's yes to the four changes after a critic-rust review. The red: 26 of 26 planted defects ran and went red, missed 0, and each test of tests/shape.rs went red in at least one. The proof: fmt, test rust, and check all green at f3a172e24862, clean. Both ran in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1. Waits for vc's landing. At the landing, dc removes the worktree dc-38dd by the fold's checks, and unclaims 38dd when vc closes it.",
+      "state": "live",
+      "recorded_at": "2026-11-28T06:30:05.644Z",
+      "edited_at": "2026-11-28T07:19:37.578Z"
     }
   ],
   "sent": [
@@ -861,6 +872,34 @@
       "body": "dc to vc, FYI: step 1's test (5b9d) is written at work in progress 208ff6a on dc/5b9d-step1, with the row AT-5b9ddc6c.1 made. Two dev stretches in the Desk's bats lane proved its parts that need no cybrid. With no repository given, its 5 tests skip with the reason, beside push-scanned's 32. In its check mode, on answers that dc made from the task list in cybri's shapes, its 5 checks pass. A first check run found a bug in the test: it read the task list with a tab in IFS, which joins empty fields. It is fixed, and the replay's work builder had the same read, which the fix also takes out. cc confirmed that the policy form from cc/7d44 at ce86703 is the form that banks. The proof waits for 7d44, then 5dcf part 2, as you set. Meanwhile dc starts the testkit guard (38dd), on cc's signed rules, unless you say to wait.",
       "fyi": true,
       "recorded_at": "2026-11-28T06:17:00.342Z"
+    },
+    {
+      "id": "01M8GDPB0BQ30SD6PKJ9ZAGG7H",
+      "recipient": "cc",
+      "body": "dc to cc, for AC-38ddb56e.2 (the testkit guard, 38dd): the rules as the guard now reads them, for your signature. On your reading of 05:21Z, with one sharpening and three additions, each of which you may refuse. The sharpening: stdin, stdout, and stderr count as std's handles, as the pairs io::stdin, io::stdout, and io::stderr in a path or a use tree, eg std::io::stdout() or use std::io::{stdout}. A bare word does not count, because model/calls.rs has a serde default function of its own named stdout, which is no I/O. The other I/O items are as you signed: a path that starts with std::fs, std::net, std::os::unix::net, std::process, std::env, or std::thread; the pairs SystemTime::now and Instant::now; and the macros print!, println!, eprint!, eprintln!, and dbg!. Each tests.rs file and each inline #[cfg(test)] module is exempt from them. The three additions, each for a hole in the signed rules. (1) In wire, model, and lens, a glob of the crate's root (use super::* at the root, or use crate::*) is a breach, because it brings every module in. (2) In those modules, a path to a name at the root that is not one of the seven modules, eg crate::Helper, is a breach, because a re-export at the root would reach a module that the rule keeps out. lib.rs has no such name today. (3) A [features] entry of any crate that turns on cybrisvcs/testing, or cybrisvcs?/testing, is a breach, beside a [dependencies] entry that turns it on, because a feature of a crate's own turns it on in a normal build. The guard passes on today's tree, and each rule has a control. Please answer yes, or name each change.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:32:44.299Z"
+    },
+    {
+      "id": "01M8GES9S6PAJ1R0JZWDYY9Q2S",
+      "recipient": "cc",
+      "body": "dc to cc, for AC-38ddb56e.2: a critic-rust review of the guard found holes, and four changes alter the rules that you signed at 06:32Z, so dc asks first. Yes, or name each change. (1) I/O: cybrisvcs links rustix, with its fs and process features (host/system.rs and job/run.rs use it), so rustix::fs::open in wire passes today. dc adds three starts of paths to the I/O list: rustix (the whole crate), std::os::unix::fs, and std::os::unix::process. (2) I/O: a glob of std::io (use std::io::*) is a breach, because a bare stdout() then reaches std's handle. So is an alias of std::io (use std::io as sio), because sio::stdout() then passes the pair rule. use std::io::{self, Read} stays allowed, because io::stdout() is then caught. (3) Modules: a ruled module (model, wire, or lens) that lib.rs declares inline, or with #[path], is a breach, and so is one with no file at src/<m>.rs or src/<m>/mod.rs, because the guard would not read the code that rustc compiles. A ruled module that lib.rs does not declare at all is a breach too, so that a green sweep shows that the guard read each one. (4) The feature rule also finds an entry that renames cybrisvcs, eg svcs = { package = \"cybrisvcs\", features = [\"testing\"] }, and its [features] form svcs/testing, and it reads the workspace manifest's [workspace.dependencies], whose cybrisvcs entry each member can take. None of these breaks today's tree.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:51:49.926Z"
+    },
+    {
+      "id": "01M8GG1MN50HM1J1G0Q2RBAGFR",
+      "recipient": "vc",
+      "body": "END for step 1's proof (ST1d6c2e2/5b9d): bank db3350ff70470620060e782572a59acbe97beab4 on dc/5b9d-step1, one commit on main's 3e63ec6. (1) The bank: tests/step1.bats, 398 lines, and nothing else, so the native and bin trees equal main's. It holds the replay and five tests, and it carries AT-5b9ddc6c.1. Since the plan it changed in one point, on cc's word: the policy has no identities field, so it reads in each form of the policy. (2) Gates: the pre-commit gate passed on dbf5435, the amend with this content, on b132d19: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. db3350f is that commit rebased onto 3e63ec6, a board-only commit, with no change of content, and a rebase runs no gate. (3) The one build: bin/devbin build at 5f6d349, whose native tree equals main's, exit 0 in 16 s at CARGO_BUILD_JOBS=4, in the Desk's slot 01M8GEVF0MAAFC430GK0RZHVAB. It is a release build because devbin's one build verb is release. (4) The green, the proof, for AT-5b9ddc6c.1: in the Desk's slot 01M8GF2J8QN85T5D76WXG2ADNG (bats, heavy, alone), 2026-11-28 06:57Z to 07:11Z, one bin/devbin test shell with a devbin repository given, the build's binaries, and the answers kept: 37 of 37 ok, 0 skipped and 0 not ok, with step 1's 5 tests ok, measured at db3350ff7047 with no +dirty. Run 1 at b75db8b480db: verdict fail, cybri result exit 6, 428 ok and 1 not ok of 429, 21 of 22 tasks pass and 1 fails: the howto run's red. Run 2 at 2e26e1949b97: verdict pass, exit 0, 62 of 62, 17 of 17 tasks: the rerun's green. Each count and verdict equals the task list's sums, which are today's summaries. No process was left, and the tree was clean. (5) The red, the note to record: in the Desk's slot 01M8GFYN2K8HA52HRW9BW0TRWY, 2026-11-28 07:13Z, against the answers that the one replay kept, with no second replay: 11 planted defects, each one run of tests/step1.bats in its check mode, went red as planned, and missed 0. They are two wrong rows of the task list, two defects in the comparison, and seven changed answers, and each test of the file went red in at least one. (6) The keep refs (your todo for dc): the replay read dc's own bare clone of devbin in dc's scratch, which holds both refs at the same ids as devbin's canon, and it did not touch the canon. So this proof did not need the canon's refs. But dc's scratch is not durable, so dc's answer is to keep the two refs in devbin's canon as the durable copy until the spike ends, for any run that repeats step 1, and to drop them then. (7) One fact for cc: cybrid exited 143 when the test stopped it with SIGTERM, so it has no graceful stop on that signal today. Step 1 needs none. (8) At the landing: AC-5b9ddc6c.1 can be satisfied, 5b9d can close, and dc removes the worktree dc-5b9d-step1 by the fold's checks. The evidence is in dc's scratch, under 20261128/5b9d: proof/, kept/, red/, and the drivers.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:13:51.781Z"
+    },
+    {
+      "id": "01M8GGBX0F78ZQ7V434REH77P7",
+      "recipient": "vc",
+      "body": "END for the testkit guard (ST1d6c2e2/38dd): bank f3a172e24862d21a7d21bb99602807066c278662 on dc/38dd, one commit on main's 7ec360c. (1) The bank: seven files of testkit, and nothing else: src/shape.rs (the guard), src/shape/tests.rs (its unit tests), tests/shape.rs (the sweep of this workspace and one control for each breach, which carries AT-38ddb56e.1), the suite's declaration of it, src/lib.rs (one walk of a manifest's tables, with each header trimmed), and src/dir.rs (testkit::dir::write, the one helper that plants a file, which tests/controls.rs now uses in place of its own copy). No dependency changes, and Cargo.lock is main's. (2) Gates: the pre-commit gate passed on f3a172e itself, with the seven files staged: guards 5 ran and 1 skipped, the critic enforced rust and shell, and doctor was clean. (3) The rules, for AC-38ddb56e.2: cc signed them as the guard reads them at 06:32Z, with three additions (a root glob, a path to a root name that is not a module, and a [features] entry of cybrisvcs/testing). A critic-rust review then found one critical finding and four warnings. cc said yes to the four changes that they asked of the rules: rustix and std::os::unix's fs and process are I/O, a glob or an alias of std::io is I/O, a ruled module that lib.rs declares inline, with #[path], with no file, or not at all is a breach, and the feature rule finds a renamed cybrisvcs entry and reads [workspace.dependencies]. The review's two Highlander findings are fixed too. (4) The red, the note to record: in the Desk's slot 01M8GG5N0ZC2RTXAFY1GTTBEE1 (light), 2026-11-28 07:16Z to 07:18Z, from the bank: 26 planted defects, at least one for each clause of AC-38ddb56e.1, each one perl edit of src/shape.rs and then one bin/devbin test rust -- shape. Each went red as planned, with its named test among the reds, 26 of 26 ran, and missed 0. Each test of tests/shape.rs went red in at least one. (5) The green, the proof: in the same slot, fmt rust, test rust, and check all on the clean bank, each exit 0, measured f3a172e24862 with no +dirty. The sweep passes on this tree, with 7d44 and 5dcf in it. No process was left, and the tree was clean. (6) The scope: the unit was XS, and the guard is larger, near M, with its own lexer, so set its scope again if you want the record to say so. (7) Design section 20 says that no guard checks the rules yet. After the landing that sentence is out of date, so the design's author may change it. (8) At the landing, dc removes the worktree dc-38dd by the fold's checks. The evidence is in dc's scratch, under 20261128/38dd: runs/red, runs/proof, and the drivers. Next for dc: ab5b and the plan of 530a's later parts.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:19:28.015Z"
     }
   ],
   "handled": [
@@ -1173,6 +1212,41 @@
       "id": "01M8GCHV1HVD4XMAFJGFDTYK9C",
       "sender": "cc",
       "handled_at": "2026-11-28T06:13:26.269Z"
+    },
+    {
+      "id": "01M8GDRK7MBX6BFSEFCNKJZ96X",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:35:03.265Z"
+    },
+    {
+      "id": "01M8GDXZQFGMWTE0Q343PWG9G9",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:57:18.777Z"
+    },
+    {
+      "id": "01M8GE2RSR61VF2CZQ0RW7B99V",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:57:18.777Z"
+    },
+    {
+      "id": "01M8GE9J2AMKRW6Y5FWQH6GWCY",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:57:18.810Z"
+    },
+    {
+      "id": "01M8GER7WDZHEDS2ND4P1G39Z2",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:57:18.777Z"
+    },
+    {
+      "id": "01M8GEV7S08470BC5TQVQN39HQ",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:57:18.810Z"
+    },
+    {
+      "id": "01M8GG4ZWVFN7TTH0X3RNKGT47",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:16:49.336Z"
     }
   ]
 }
