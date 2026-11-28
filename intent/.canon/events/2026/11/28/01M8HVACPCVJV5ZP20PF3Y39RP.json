@@ -1,0 +1,16 @@
+{
+  "id": "01M8HVACPCVJV5ZP20PF3Y39RP",
+  "ts": "2026-11-28T19:50:07.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: decisions 41, 44, 45, 47, 48, 49, and 51 set the harness, the caps, and the interface. The harness is in ic's scratch under cc55: 20 files, by its manifest of sha256 a36e78b7dbce, and it matches that manifest again since ic took the live mode's copy-in out at 19:05Z. The 12 runs ended at 18:52:25Z by date -u with exit 0, each with its expected answer (the END and ic's reads: ic's scratch, cc55-end12). Medians: green, arm one 9 API calls and USD 0.129, arm two 17 calls and USD 0.301; red, arm one 8 calls and USD 0.143, arm two 19 calls and USD 0.367. hv's decision 55: the pass line is arm two's median under arm one's on both jobs, in API calls and in USD, with tokens beside; the changes come first (ST1d6c2e2/cceb, doing 13), then the second measure of arm two's 6 runs on cceb's build (AC-cceb6251.4), then the live run (todo 12). The second measure needs a mode a2 in measure.zsh, measure.conf's CC55_BIN at cc55/bin-fix, a new manifest, and one heavy ask of about 45 minutes, with a cap of USD 2 a run. If the pass line fails, vc goes back to hv with the table."
+  }
+}

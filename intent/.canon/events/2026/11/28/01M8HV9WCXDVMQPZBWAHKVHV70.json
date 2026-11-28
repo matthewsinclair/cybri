@@ -1,0 +1,15 @@
+{
+  "id": "01M8HV9WCXDVMQPZBWAHKVHV70",
+  "ts": "2026-11-28T19:49:50.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/cceb, the agent's side after step 3's measure (size S, hv's decision 55), ic's unit with cc's parts. The bank: cc's commit 43a6582 (a child of 9a35e34) and ic's 0db26d6 on it, in ic's worktree (ic's scratch, worktrees/ic-cc55-fix, branch ic/cc55-fix). ic's part: cybri_submit's tool gives the work's schema from the model's types with the lenses that a host reads; each view's schema gives the budget's smallest, largest, and default; the lens of cybri_logs is one that a host reads, with the tap sentence; cybri_wait's cap is 240 s, with 'wait once in each call'; cybri_status names a task's counts; the wire fixture status.counts; and the design's entries. The wire stays at cybri/0.1 (vc accepted ic's and cc's reading; hv may overrule). The chain ended by 19:48:45Z in the Desk's slot 01M8HT9E, released: cc's sets s1 to s9 and ic's set A each failed exactly the tests that their maps plan (13 new tests, each red at least once), and the proof passed on 0db26d6 (test all and check all, each gate measured clean). The END went to vc and the Desk; its text is in ic's scratch at cc55-fix/end.txt. Next: vc lands the two commits; then ic builds main's tip into cc55/bin-fix (cc55/bin stays at c227b8a7) and runs the second measure of arm two's 6 runs (AC-cceb6251.4), within the cap of USD 2 a run."
+  }
+}

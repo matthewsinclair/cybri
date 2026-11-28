@@ -1,0 +1,16 @@
+{
+  "id": "01M8HVACXAFGZ54XR6QQDFFSM1",
+  "ts": "2026-11-28T19:50:07.530Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "ST1d6c2e2/cc55ce53 step 3's live run (AC-cc55ce53.1), by cc's plan (now c7d6c783, in cc's scratch at 20261128/cc55-live/plan.md) and hv's decisions 50, 51, and 53. It goes after cceb lands and the second measure meets hv's pass line, on cceb's build at cc55/bin-fix, with a cap of USD 6. kovacs-sysadm ACKed cc's notice 6be00747 with three conditions: anything off the notice stops the run, and it waits for hv; kovacs-sysadm ACKs the START only after the Desk's grant and vc's line that the bank landed and the second measure met the pass line; and after the END it checks kovacs against its baseline. The live mode (size S) is drafted in ic's scratch under cc55-live/live and is not in the harness. Before its stub try: live.conf takes the plan's new sha256 and cc55/bin-fix; make-live.zsh builds the statement again with part C's new sentences; the watch keeps its rule of distinct job ids (a retried submit with the same id is the same job), and it gains the fault stop of the plan's section 4 (an error of the kind internal, host_stopping, disk_low, or proto_version; a kovacs task that ends host_fault, lost, or signalled; or the kovacs job's verdict error), in one jq file that the watch and check-live.zsh read; and the stub try gains a case for a retried submit, for each fault, and for a lost wait. Then a new manifest, and one heavy ask with the tags kovacs and cc55, alone."
+  }
+}
