@@ -97,10 +97,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, and 3f40 are in. Next: 4b71 and 4cfb (ic's units for the client's send and cybri over ssh) as they land, 4078 part 3 (the bridge) as ic or vc asks, and 025d part 2 with step 2's proof.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, and 4b71 are in (4b71 at 9d85e95). Next: 4cfb (cybri over ssh) and 3ee0 (the graceful stop) as they land, 4078's part 3 (the bridge) and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T08:55:01.612Z"
+      "edited_at": "2026-11-28T09:52:05.627Z"
     },
     {
       "node": "cc",
@@ -253,10 +253,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 4,
-      "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is drafted at 8c2ed0b on branch cc/025d-p2, in worktree cc-025d-p2, on main's 74c58a5, with a clean tree. It passes shellcheck, and it cites rows AT-025d49b7.1, .4, .5, and .6, each to-write. It goes first when its inputs arrive. Held until ic's 4b71 (the client's send) and 4cfb (cybri over ssh) are on main, dc's bank of window 2 is on kovacs, and hv has given window 2's go in kovacs-sysadm's session. The bridge is on main as 74c58a5. In window 1, the read-only check of cargo and intent with an empty HOME passed on kovacs. The HOME of the gates is ruled for window 2: an empty directory of the spike's own, the real RUSTUP_HOME, and PATH by real paths. Then: fit the draft to ic's final forms, run its one replay in window 2, plant the reds against the kept answers, and send the END. dc's proof of ab5b can cite its test of the restart (vc).",
+      "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is drafted on branch cc/025d-p2, in worktree cc-025d-p2, at 9466438 on main's e03f7b6 (the client send), with a clean tree. It passes shellcheck, and it cites rows AT-025d49b7.1, .4, .5, and .6, each to-write. It is fitted to the trace flag as it landed (853c79f): the host-key cases check that the trace holds no line that the client read, because the trace copies the hello that the client writes to ssh. It goes first when its inputs arrive. Held until ic's 4cfb (cybri over ssh, with the send verb) is on main, dc's bank of window 2 is on kovacs, and hv has given window 2's go in kovacs-sysadm's session. 4b71 (the client's send) is on main as e03f7b6. In window 1, the read-only check of cargo and intent with an empty HOME passed on kovacs. The HOME of the gates is ruled for window 2: an empty directory of the spike's own, the real RUSTUP_HOME, and PATH by real paths. Then: fit the draft to 4cfb's final forms, run its one replay in window 2, plant the reds against the kept answers, and send the END. The wait loop takes exit 3 as no cybrid, which with 3ee0 also means host_stopping, and the loop runs after the restart, so neither form changes it. dc's proof of ab5b can cite its test of the restart (vc).",
       "state": "live",
       "recorded_at": "2026-11-28T07:46:45.891Z",
-      "edited_at": "2026-11-28T09:05:20.648Z"
+      "edited_at": "2026-11-28T09:52:05.808Z"
     },
     {
       "node": "cc",
@@ -1729,6 +1729,21 @@
       "id": "01M8GRBQP4X8FSMYP9A37SNT94",
       "sender": "vc",
       "handled_at": "2026-11-28T09:39:13.184Z"
+    },
+    {
+      "id": "01M8GRHAMBYXG7N1FR6SSF6ZHD",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:52:21.256Z"
+    },
+    {
+      "id": "01M8GRPWE0A4RR383S45J5EEAH",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:52:21.256Z"
+    },
+    {
+      "id": "01M8GS0WDWPCGJQY9C6QTTA9HJ",
+      "sender": "vc",
+      "handled_at": "2026-11-28T09:52:21.256Z"
     }
   ]
 }

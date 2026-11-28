@@ -1,0 +1,16 @@
+{
+  "id": "01M8GS3BZVAZFWESY18CD5DNZW",
+  "ts": "2026-11-28T09:52:05.627Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, and 4b71 are in (4b71 at 9d85e95). Next: 4cfb (cybri over ssh) and 3ee0 (the graceful stop) as they land, 4078's part 3 (the bridge) and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof."
+  }
+}

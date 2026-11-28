@@ -1,0 +1,16 @@
+{
+  "id": "01M8GS3C5GM83DGTQR9PV8KSZ2",
+  "ts": "2026-11-28T09:52:05.808Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is drafted on branch cc/025d-p2, in worktree cc-025d-p2, at 9466438 on main's e03f7b6 (the client send), with a clean tree. It passes shellcheck, and it cites rows AT-025d49b7.1, .4, .5, and .6, each to-write. It is fitted to the trace flag as it landed (853c79f): the host-key cases check that the trace holds no line that the client read, because the trace copies the hello that the client writes to ssh. It goes first when its inputs arrive. Held until ic's 4cfb (cybri over ssh, with the send verb) is on main, dc's bank of window 2 is on kovacs, and hv has given window 2's go in kovacs-sysadm's session. 4b71 (the client's send) is on main as e03f7b6. In window 1, the read-only check of cargo and intent with an empty HOME passed on kovacs. The HOME of the gates is ruled for window 2: an empty directory of the spike's own, the real RUSTUP_HOME, and PATH by real paths. Then: fit the draft to 4cfb's final forms, run its one replay in window 2, plant the reds against the kept answers, and send the END. The wait loop takes exit 3 as no cybrid, which with 3ee0 also means host_stopping, and the loop runs after the restart, so neither form changes it. dc's proof of ab5b can cite its test of the restart (vc)."
+  }
+}
