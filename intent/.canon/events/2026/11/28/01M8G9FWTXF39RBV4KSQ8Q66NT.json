@@ -1,0 +1,16 @@
+{
+  "id": "01M8G9FWTXF39RBV4KSQ8Q66NT",
+  "ts": "2026-11-28T05:19:18.877Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line, on vc's go of 05:03Z. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2), is banked as f11e6ba on main's 107778c, and its END went to vc at 05:17Z: in the Desk's light slot, red A failed 8 of 319 tests and red B 9 of 319, each as planned, and the proof (fmt rust, test rust, and check all) was green and clean at f11e6ba. The evidence is in ic's scratch, under runs/5dcf/slot. Next: vc's landing. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands."
+  }
+}
