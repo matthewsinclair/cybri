@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-28T15:41:20.655Z",
+    "heartbeat_at": "2026-11-28T16:11:27.154Z",
     "status": "active",
-    "focus": "Resume (cc, after hv's sixth fold of 2026-11-28, called at 15:35:39Z): run /in-session, pick up, and go on from this line with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; a path under the account's home on kovacs can go with a tilde; an absolute value, an address, a key, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit. Read a search whole before a claim that something is absent. State: 025d is done and step 2 is proven (63c5ad0). cc's worktree cc-025d-p2 is removed by the fold's checks, and the branches cc/025d-land and cc/025d-p2 stay. cc holds no slot, and it starts no unit before vc's word, because nothing of Cybri runs beside the measure. Hold 5 lists the units that wait for hv's go or stop on step 3: the host's log line at the end of a job with a lost task (XS), with the two comment corrections in its bank; the bytes of open transfers against the floor (S); and cc's read of ic's fix of cybri_submit, if hv says fix first. Todo 16: the draft plan of step 3's live run is complete and with vc, in cc's scratch at 20261128/cc55-live/plan.md (sha256 0fdf1b06). What is left is ic's read for shape and transport after the 12 runs and hv's rulings through vc, and then, before its window, the devbin clone with a new empty commit on 2a8c48c6 and the known-hosts file for kovacs. Todo 7: section 20 of the thread's design.md has 025d part 2's entry, and 4cfb, 4078's part 3, and the trace flag come as ic or vc asks. Later, in cc's scratch alone: record.zsh is to list what it stops before it stops it, before any later record run.",
+    "focus": "Resume (cc, 2026-11-28, after vc's word of the sixth bounce): run /in-session, pick up, and go on from this line with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; a path under the account's home on kovacs can go with a tilde; an absolute value, an address, a key, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit. Read a search whole before a claim that something is absent. State: 025d is done and step 2 is proven (63c5ad0). cc holds no slot, and it starts no unit before vc's word, because nothing of Cybri runs beside the measure. Hold 5 lists the units that wait for hv's go or stop on step 3. Todo 16: the draft plan of step 3's live run is with vc, in cc's scratch at 20261128/cc55-live/plan.md (sha256 f15f27b4); hv's decision 50 gives the go for its one job on kovacs; ic reads the plan, and vc puts questions 2, 3, and 5 to hv. Todo 7: 4cfb, 4078's part 3, and the trace flag come as ic or vc asks. Done in cc's scratch alone, on vc's word: record.zsh lists what it stops before it stops it (sha256 f8c4af37, in cc's scratch at 20261128/025d-p2/record/record.zsh); zsh -n passes and nothing else ran, so the next record run on kovacs is its first real test, and its notice names the change.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -339,9 +339,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 16,
-      "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): cc's draft plan is complete, written at 15:39Z by date -u and sent to vc, in cc's scratch at 20261128/cc55-live/plan.md (sha256 0fdf1b06). It has the one bare Claude, the host list with rhadamanth and kovacs, the task statement, the evidence and the failures, the notice for kovacs-sysadm, cc's view on the three pairs (after this run), the time and the lanes, and 5 questions for hv and 4 for ic. Left: ic's read for shape and transport after the 12 runs, and hv's rulings through vc. Before its window: the devbin clone with one new empty commit on 2a8c48c6, and the known-hosts file for kovacs.",
+      "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): cc's draft plan is in cc's scratch at 20261128/cc55-live/plan.md (sha256 f15f27b4), changed at 16:04Z by date -u on vc's read and hv's decision 50, and sent to vc. hv's decision 50 gives the go for the run's one job on kovacs. The change adds: the statement's sentence that each job runs once; the bounds on the count of jobs on kovacs, with a watch on the session's stream, a cancel at once, and a failure of the run on a second accepted submit; the reads before the session, three through hv's own ssh and one facts call through the agent's key line, with no plain ssh in the session or after it; the facts of devbin's gates at 2a8c48c6 after kovacs's upkeep (no toolchain named, no call of cargo-deny, and the failing paths); and the facts for the three pairs. Left: ic's read for shape and transport at a wait of the measure, with its 5 questions; and hv's rulings through vc on questions 2, 3, and 5, with vc's reading of question 4 and cc's case against it. Before its window: the devbin clone with one new empty commit on 2a8c48c6, and the known-hosts file for kovacs.",
       "state": "live",
-      "recorded_at": "2026-11-28T15:40:50.792Z"
+      "recorded_at": "2026-11-28T15:40:50.792Z",
+      "edited_at": "2026-11-28T16:11:04.921Z"
     }
   ],
   "sent": [
@@ -1951,6 +1952,11 @@
       "id": "01M8HAC0K3Q1XWXVJWNBEP00G7",
       "sender": "vc",
       "handled_at": "2026-11-28T14:59:45.930Z"
+    },
+    {
+      "id": "01M8HDHWG2D297VXQHH3CEDZT0",
+      "sender": "vc",
+      "handled_at": "2026-11-28T16:11:04.710Z"
     }
   ]
 }

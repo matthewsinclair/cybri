@@ -1,0 +1,16 @@
+{
+  "id": "01M8HESAAS8CQJZY35HH59H6N2",
+  "ts": "2026-11-28T16:11:04.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): cc's draft plan is in cc's scratch at 20261128/cc55-live/plan.md (sha256 f15f27b4), changed at 16:04Z by date -u on vc's read and hv's decision 50, and sent to vc. hv's decision 50 gives the go for the run's one job on kovacs. The change adds: the statement's sentence that each job runs once; the bounds on the count of jobs on kovacs, with a watch on the session's stream, a cancel at once, and a failure of the run on a second accepted submit; the reads before the session, three through hv's own ssh and one facts call through the agent's key line, with no plain ssh in the session or after it; the facts of devbin's gates at 2a8c48c6 after kovacs's upkeep (no toolchain named, no call of cargo-deny, and the failing paths); and the facts for the three pairs. Left: ic's read for shape and transport at a wait of the measure, with its 5 questions; and hv's rulings through vc on questions 2, 3, and 5, with vc's reading of question 4 and cc's case against it. Before its window: the devbin clone with one new empty commit on 2a8c48c6, and the known-hosts file for kovacs."
+  }
+}
