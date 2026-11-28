@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKW2MV4P0X9J8RY2125DRM",
+  "ts": "2026-11-28T08:20:43.803Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for 530a's policy (vc's word: tell dc what the policy must give the gates). Step 2's test is devbin's bin/devbin release gates at 2a8c48c6, which runs check all, test all, and doctor. It is read-only: it tags nothing and publishes nothing. A task's environment holds only its policy's pairs and TMPDIR, so devbin's project in the policy must give the pairs that devbin's own kovacs leg gave the gates on 2026-11-27, as its log shows. (1) PATH, in the leg's order, so that the gates find the same bash (5.3, from linuxbrew, because devbin needs bash 5 and its dispatcher uses env bash), git and intent from linuxbrew, bats and shellcheck from /usr/local/bin, and cargo from the account's cargo bin. cc sends you the leg's exact PATH live, because it holds local paths. (2) HOME, the account's home, because cargo and git read it. (3) DEVBIN_GATE_CACHE, a directory of the project's own, as the leg had. The gates bound it themselves (the leg's bound was 12582912 KiB). TMPDIR comes from the host. The verb is release gates, with bin/devbin as its surface. Its job bound must hold about 15 minutes of gates: the test lane alone ran about 13 minutes on kovacs. cc also sees a risk for the replay to show, not a change for you: the leg ran in a worktree with a remote, and a cybri workspace has no remote and no ref.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

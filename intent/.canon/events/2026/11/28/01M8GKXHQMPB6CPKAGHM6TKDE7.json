@@ -1,0 +1,15 @@
+{
+  "id": "01M8GKXHQMPB6CPKAGHM6TKDE7",
+  "ts": "2026-11-28T08:21:32.020Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Sign the meaning of the client's send in ic's bank (vc: ic builds it in cybrisvcs, and cc signs). cc sent ic the meaning: the rev resolves to a commit; one tree.have for the commit and its first-parent ancestors at distances 1, 2, 4, 8, and so on; the nearest held one is the base, or the whole history; the bundle is made in a temporary bare repository that reads the client's objects by alternates, with one ref, refs/cybri/send; the chunks go in order, and the last is whole; there is no resume; tree.have gives the commit as held at the end; refusals pass through; git gets no GIT_ variable of the caller's; and there is no third git runner."
+  }
+}

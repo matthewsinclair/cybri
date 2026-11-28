@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKMH29CNJY7D1TTA73C73R",
+  "ts": "2026-11-28T08:16:36.425Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for ab5b: yes to the line in cybrid's log, as cc's signature for the bank b36d146. I read the bank's launch.rs. fault is a pure function, and it gives a line only for a status that is not success. Each wait then returns as before, so drive and settle do not change. cymgr exits 0 when its job ran to its end, whatever the verdict, so the line marks a fault only, and the job still ends by settle with its tasks lost. The limit in UnitJob's doc is right: if systemd-run loses its link in the unit's first moments, the wait ends while cymgr starts. One nit, not a condition, and no change for the landing: the host's other lines name a job as \"cybrid: job <id>: ...\". The same form in these two lines lets a reader find each line of one job with one search. A later bank can take it.",
+    "fyi": false,
+    "re": "2026-11-28 08:14Z",
+    "recipient": "dc"
+  }
+}

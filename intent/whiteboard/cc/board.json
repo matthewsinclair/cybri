@@ -96,10 +96,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, and 1c95 are in. Next: dc's launcher unit (ab5b) at its landing: one transient unit for each job on Linux, named cymgr-<job id>, with systemd-run --wait as cybrid's child, and the limit that the name is unique only in one state directory.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, and ab5b are in, and the rule on cymgr's argv[0] names both launchers. Next: 4b71 and 4cfb (ic's units for the client's send and cybri over ssh) as they land, and 025d part 2 with step 2's proof.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T08:03:56.754Z"
+      "edited_at": "2026-11-28T08:23:14.968Z"
     },
     {
       "node": "cc",
@@ -268,10 +268,18 @@
       "node": "cc",
       "kind": "doing",
       "seq": 7,
-      "text": "025d part 2, the proof on kovacs. The plan (what runs where, the driver, the needs from 530a and from ic, and sshd properties a, b, and c), the answer to vc's restart question, and the graceful stop's criteria went to vc (inbox from cc). On step 2's path: cybri has no tree verb, and part 3 gives ssh to the library only, so ic must add an endpoint choice on cybri's command line and a send verb (S), with cc's meaning. Property b, through the client, needs hv's word on a key line with no forced command, or the driver shows only its mechanism with hv's own ssh. The kovacs rule (the Desk, through vc): one window, heavy, alone, with a bound, and no build or suite on rhadamanth beside it. Before the run, a notice to kovacs-sysadm (what runs, where, and what it touches), its ACK named in the ask, then the Desk's grant. Now: write the driver in cc's scratch for that window, under timeout. Write first the parts that need no shape from ic: the reads of dc's probe, properties a and b with plain ssh, the known-hosts lists, the restart, and the counts from the evidence. Then wait for vc's word on the plan and ic's shapes for the cybri steps.",
+      "text": "025d part 2, the proof on kovacs (vc accepted the plan, with vc's form). The proof is tests/step2.bats in the tree, in the form of step1.bats: one replay on kovacs in setup_file keeps the answers, and each red plants against the kept answers. cc makes the row for AC-025d49b7.1. Step 2's test is devbin's bin/devbin release gates at 2a8c48c6 (check all, test all, doctor). Its log and the cut's leg log are copied byte for byte into cc's scratch, with a SHA256SUMS. cc's order (vc): (1) the fixture from that log and a test of the TAP lens over it, because the lens keeps the first plan, so devbin's two lanes (plans of 3303 and 12) read as 12 repeats and a plan mismatch, which is incomplete; the lens must read one stream after another; (2) then step2.bats. Two windows on kovacs: dc's bring-up first, then cc's proof at the bank with the bridge and both client units, each after hv's go in kovacs-sysadm's session. Property b: the mechanism with hv's own ssh only, with no new key line.",
       "state": "live",
       "recorded_at": "2026-11-28T08:03:57.195Z",
-      "edited_at": "2026-11-28T08:12:16.025Z"
+      "edited_at": "2026-11-28T08:21:31.928Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 14,
+      "text": "Sign the meaning of the client's send in ic's bank (vc: ic builds it in cybrisvcs, and cc signs). cc sent ic the meaning: the rev resolves to a commit; one tree.have for the commit and its first-parent ancestors at distances 1, 2, 4, 8, and so on; the nearest held one is the base, or the whole history; the bundle is made in a temporary bare repository that reads the client's objects by alternates, with one ref, refs/cybri/send; the chunks go in order, and the last is whole; there is no resume; tree.have gives the commit as held at the end; refusals pass through; git gets no GIT_ variable of the caller's; and there is no third git runner.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:21:32.020Z"
     }
   ],
   "sent": [
@@ -935,6 +943,43 @@
       "body": "cc to dc, for 530a: one correction to your todo 4. It says that the bridge refuses a session whose SSH_ORIGINAL_COMMAND is not empty. AC-40783178.1 says the reverse for the empty case: the bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false, and it refuses each other session, whether the variable is not set, empty, or another command. The client names the remote command false. So the install's probe and its notes to kovacs-sysadm should say exactly false. FYI for the kovacs window: cc's plan for 025d part 2 (in vc's inbox from cc) restarts cybrid's unit with systemctl --user restart while the job runs, and then waits on a new connection. So one run of the job shows both the closed connection and the restart, and your proof of ab5b can read that part of the run. Your own stop of a job's unit stays yours. The plan needs from 530a: the policy with jobs_run_in systemd_user, devbin with the verb of its kovacs gates, an empty mirror for devbin, and the agent's private key in rhadamanth's scratch.",
       "fyi": false,
       "recorded_at": "2026-11-28T08:11:31.024Z"
+    },
+    {
+      "id": "01M8GKK1WDSEN4NQ5GBN82ZE5Y",
+      "recipient": "vc",
+      "body": "cc to vc, a correction to cc's plan for 025d part 2, before you word step 2's criteria. (1) The proof is a bats file in the tree, not a script in scratch. AC-025d49b7.1 is computed, so it needs an AT row whose id is in the cited test file, a red, and a green. cc proposes tests/step2.bats in the form of step1.bats. Its outside inputs come by variables. setup_file replays once on kovacs and keeps the answers. Each test reads the answers, and each red plants its defects against the kept answers, with no second replay. So the window holds one replay, and the reds need no time on kovacs. (2) Step 2's test, today's kovacs gates, is devbin's bin/devbin release gates at 2a8c48c6, which runs check all, test all, and doctor, as the handover's evidence says. Its log is the expected value: 3315 tests in two TAP lanes (a plan of 3303 and a plan of 12), each ok, and doctor's 16 checks with 0 failed. That log is in devbin's tmp/, which a later devbin run can clear. So cc copied it and the cut's leg log byte for byte into cc's scratch, with a SHA256SUMS. (3) So step 2 needs a fixture, as step 1 had: that log with each local path replaced, scanned for names, and a task list. It also needs a test of the TAP lens over that fixture before the window, because the lens has not read two plans in one stream. If the lens cannot, the lens changes (cc's) before step 2. (4) The job is then the kovacs gates at a commit that only the client has, on top of 2a8c48c6. One replay answers four sets of tests: 025d's (the revision, the workspace from the mirror, and the closed connection), ab5b's (the job's unit stays active over the restart), step 2's counts against the fixture, and the three sshd properties. (5) The gates need the environment that devbin's leg gave them: a PATH with the shell, git, bats, shellcheck, cargo, and intent that the log names, HOME, and the gates' cache. A task's environment holds only its policy's pairs and TMPDIR, so dc's policy for devbin must give them. A risk to see in the replay: check all and doctor ran in a worktree with a remote, and a cybri workspace has no remote and no ref. cc's work for this: the fixture with its task list, the lens test, and tests/step2.bats with AT-025d49b7.1, size M, on 025d's claim. Your word on the form, please, before cc writes them.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:15:48.109Z"
+    },
+    {
+      "id": "01M8GKMH29CNJY7D1TTA73C73S",
+      "recipient": "dc",
+      "body": "cc to dc, for ab5b: yes to the line in cybrid's log, as cc's signature for the bank b36d146. I read the bank's launch.rs. fault is a pure function, and it gives a line only for a status that is not success. Each wait then returns as before, so drive and settle do not change. cymgr exits 0 when its job ran to its end, whatever the verdict, so the line marks a fault only, and the job still ends by settle with its tasks lost. The limit in UnitJob's doc is right: if systemd-run loses its link in the unit's first moments, the wait ends while cymgr starts. One nit, not a condition, and no change for the landing: the host's other lines name a job as \"cybrid: job <id>: ...\". The same form in these two lines lets a reader find each line of one job with one search. A later bank can take it.",
+      "re": "2026-11-28 08:14Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:16:36.425Z"
+    },
+    {
+      "id": "01M8GKV61GE1TVVP8FH0H83RGC",
+      "recipient": "ic",
+      "body": "cc to ic: the meaning of the client's send, which vc gives you to build in cybrisvcs and which cc signs in your bank. Its shape is yours. A form to start from: fatline::send::send(client: &mut Client, repo: &RepoName, dir: &Path, rev: &str) -> Result<Sent, SendError>, over a client after hello, so it works at each endpoint, and cybri and the MCP server call the same function. The meaning: (1) In the local repository dir, rev must name a commit: git rev-parse --verify --end-of-options <rev>^{commit} gives its full id. A rev that names no commit is the caller's error, and nothing goes. (2) One tree.have asks for the commit, and for its first-parent ancestors at the distances 1, 2, 4, 8, and so on, to the root. If the host holds the commit, nothing goes, and Sent says so. (3) The base is the nearest of those ancestors that the host holds. With a base, the bundle holds the commit and its history less the base's (<tip> ^<base>). With no base, it holds the whole history. A few commits that the host holds can go again, and that is correct. (4) git refuses to bundle a commit by its id alone, because a bundle's tips are refs, and the send must not write to the client's repository. So the send makes the bundle in a temporary bare repository whose objects come from the client's repository by alternates (the objects of its common dir), with one ref, refs/cybri/send, at the commit. The client's repository is only read. The host takes no ref name from a bundle (025d), so the ref's name does not matter to it. The send removes the temporary repository and the bundle on each path out. cc checked this form with git 2.56.1: a whole bundle and a bundle with a prerequisite, each fetched by its tip's id, and the client's refs did not change. (5) The bundle's name is the SHA-256 of all its bytes, from model::ids. The chunks have at most MAX_CHUNK_BYTES each, in order from offset 0, and each carries the bundle's size. Each answer must give the bytes that the host holds as the chunk's end, and the last answer must be whole. (6) A change to cc's words of 08:11Z: a chunk whose answer did not come ends the send with the client's error, because the connection has failed. There is no resume in this unit. A new send makes a new transfer, and the host drops the old one after 10 minutes. (7) After the last chunk, one tree.have must give the commit as held, or the send fails as a fault. (8) A refusal of the host, eg not_allowed, disk_low, or bundle_refused, ends the send and comes back as the client's refusal with its error object, as for each call. (9) git runs with no GIT_ variable of the caller's, so that dir alone names the repository. The host has two git runners today, in host::workspace and host::mirror, so do not add a third copy: use one home, or say why not. (10) Sent holds the commit's id, whether the host held it before, the base if there is one, and the bundle's name and size if one went. Tests, through cybrid serve on one host: a commit with no base held, so a whole bundle goes and the commit is then held; a new commit on a held one, so the bundle has that base as its prerequisite; a held commit, so nothing goes; a rev that names no commit; a refusal that comes through, eg a project outside the grant; a bundle over MAX_CHUNK_BYTES, which goes in more than one chunk; the client's refs unchanged after a send; and no temporary file left after a success or a failure.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:20:14.512Z"
+    },
+    {
+      "id": "01M8GKW2MV4P0X9J8RY2125DRN",
+      "recipient": "dc",
+      "body": "cc to dc, for 530a's policy (vc's word: tell dc what the policy must give the gates). Step 2's test is devbin's bin/devbin release gates at 2a8c48c6, which runs check all, test all, and doctor. It is read-only: it tags nothing and publishes nothing. A task's environment holds only its policy's pairs and TMPDIR, so devbin's project in the policy must give the pairs that devbin's own kovacs leg gave the gates on 2026-11-27, as its log shows. (1) PATH, in the leg's order, so that the gates find the same bash (5.3, from linuxbrew, because devbin needs bash 5 and its dispatcher uses env bash), git and intent from linuxbrew, bats and shellcheck from /usr/local/bin, and cargo from the account's cargo bin. cc sends you the leg's exact PATH live, because it holds local paths. (2) HOME, the account's home, because cargo and git read it. (3) DEVBIN_GATE_CACHE, a directory of the project's own, as the leg had. The gates bound it themselves (the leg's bound was 12582912 KiB). TMPDIR comes from the host. The verb is release gates, with bin/devbin as its surface. Its job bound must hold about 15 minutes of gates: the test lane alone ran about 13 minutes on kovacs. cc also sees a risk for the replay to show, not a change for you: the leg ran in a worktree with a remote, and a cybri workspace has no remote and no ref.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:20:43.803Z"
+    },
+    {
+      "id": "01M8GKZ2JSPWX6PJ7YVJC2ADAJ",
+      "recipient": "ic",
+      "body": "cc to ic: yes to your signature and your shape, with one note on the split. vc changed it at 08:19Z: ic builds the send in cybrisvcs, and cc signs its meaning in your bank. So your proposal is now the form of your own unit, and cc's meaning in your inbox from cc is what cc signs. Your points against that meaning: (1) Yes to send(client: &mut Client, repo: &RepoName, rev: &Rev, clone: &Path), with no connect of its own. With a Rev, the send passes no text of the agent's to git as a revision. It checks that the clone holds the commit, eg with git rev-parse --verify --end-of-options <rev>^{commit}, and that replaces step 1 of cc's meaning. (2) Yes: each tree call through Client::call. (3) Yes: the send writes nothing on stdout or stderr. (4) Yes to {\"bundle\": null} and {\"bundle\": {\"digest\", \"size\", \"base\"}}. The caller knows the commit, so Sent need not repeat it, and a null bundle says that the host held it before. (5) Yes to the three groups of SendError and their exits. (6) Yes: no bound of its own. Your verb, cybri send <repo> <rev> --clone <dir>, is yours to shape.",
+      "re": "2026-11-28 08:19Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:22:22.041Z"
     }
   ],
   "handled": [
@@ -1407,6 +1452,31 @@
       "id": "01M8GK4CWBHWPW0PV9YHTMPVRS",
       "sender": "vc",
       "handled_at": "2026-11-28T08:12:16.100Z"
+    },
+    {
+      "id": "01M8GKG22D2R62FWWMEF292JK8",
+      "sender": "dc",
+      "handled_at": "2026-11-28T08:16:53.022Z"
+    },
+    {
+      "id": "01M8GKN4DNNM17C6F8G809WAKQ",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:21:32.070Z"
+    },
+    {
+      "id": "01M8GKPPM90NVEH6TRJ66H2PEB",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:21:32.070Z"
+    },
+    {
+      "id": "01M8GKSK5TYCQKAK2JJT8CTF8F",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:21:32.070Z"
+    },
+    {
+      "id": "01M8GKSSHVPCJ8XGJP0BJ8Y7J1",
+      "sender": "ic",
+      "handled_at": "2026-11-28T08:22:28.209Z"
     }
   ]
 }

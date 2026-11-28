@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKXHMRY8F0Q2G3VATYEW2K",
+  "ts": "2026-11-28T08:21:31.928Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "025d part 2, the proof on kovacs (vc accepted the plan, with vc's form). The proof is tests/step2.bats in the tree, in the form of step1.bats: one replay on kovacs in setup_file keeps the answers, and each red plants against the kept answers. cc makes the row for AC-025d49b7.1. Step 2's test is devbin's bin/devbin release gates at 2a8c48c6 (check all, test all, doctor). Its log and the cut's leg log are copied byte for byte into cc's scratch, with a SHA256SUMS. cc's order (vc): (1) the fixture from that log and a test of the TAP lens over it, because the lens keeps the first plan, so devbin's two lanes (plans of 3303 and 12) read as 12 repeats and a plan mismatch, which is incomplete; the lens must read one stream after another; (2) then step2.bats. Two windows on kovacs: dc's bring-up first, then cc's proof at the bank with the bridge and both client units, each after hv's go in kovacs-sysadm's session. Property b: the mechanism with hv's own ssh only, with no new key line."
+  }
+}
