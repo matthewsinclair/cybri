@@ -1,0 +1,15 @@
+{
+  "id": "01M8HD0RKF86EAJ3T1BZZYEKB3",
+  "ts": "2026-11-28T15:40:11.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The measure of step 3 (unit cc55): the temp directory of the shell of arm one. The premise of the option that hv chose in decision 48 proved false in one part. That option said that the run gets a temp directory of its own. ic built that with a variable of Claude Code for its temp directory, and added a probe, which runs in the real sandbox before the subject starts. On 2026-11-28 at 15:33Z by the harness of ic, the probe stopped the new dry run of arm one before the subject started. The variable moved the temp files of Claude Code alone: the sandbox still gave the shell the temp directory that each Claude session of the account shares, and a write there worked. That directory holds the scratchpad of each session. The probe cost USD 0.014, and no part of the key was in a file of the run. The part of the probe on the estate passed: the shell saw no controller. So vc put the choice to hv again, by the question dialog in the window of vc, and read the clock at 15:38:42Z after the answer. hv chose: \"Block the others' files (Recommended)\". The text of that option: keep the sandbox; at the start of each run it also denies the shell reads and writes of what the shared temp directory holds, which is the directory of each other session and each loose file; the shell can still make new entries there, which the tests of devbin need; a probe checks the block in the real sandbox before each run; what stays open is a file that another session writes at the top of that directory during a run; the cost is XS for ic, a stub try, and the dry run of arm one, 13 minutes and about USD 0.20, after the bounce; ic recommends this way. The other options that hv saw: accept the shared temp directory as the first dry run had it, with only the read by ic of the commands of the subject after each run; and look for a setting first, with a paid probe for each test and no promise of a result. The rest of decision 48 stands: the sandbox and its read block, the two calls out of the red job in both arms, and the cap of USD 2 a run. If the probe shows that the block does not hold, vc comes back to hv. Source: hv on 2026-11-28, by the question dialog in the window of vc. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option."
+  }
+}

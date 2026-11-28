@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T15:28:23Z:v0.25: vc - dc's bank landed; 530a stays open on the work directory's record"
+verblock: "2026-11-28T15:40:03Z:v0.26: vc - the sixth localfold; hv's decision 49 on the measure's sandbox"
 ---
 
 # Work In Progress
@@ -12,13 +12,15 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST1d6c2e2: the build spike. Steps 1 and 2 are proven. The next milestone is step 3: the cost of a job to an agent, measured in two arms, and one live run by one Claude through the MCP tools.**
 
+Each seat folds for hv's sixth compact of 2026-11-28, at its next gap, and no seat is released. After the compact, each seat runs `/in-session`, picks up, and goes on from its resume line with no new go. The Desk grants no run until then.
+
 The path to step 3:
 
-1. ic changes the harness by hv's ruling after the dry run (hv's decision 48). The sandbox of Claude Code stays for arm one's shell. The two calls that hold the 4 tests that fail in it come out of the red job in both arms, so both arms run the same 20 calls. The run gets a temp directory of its own.
+1. ic changes the harness by hv's rulings after the dry run (hv's decisions 48 and 49). The sandbox of Claude Code stays for arm one's shell. The two calls that hold the 4 tests that fail in it come out of the red job in both arms, so both arms run the same 20 calls. At each run's start, the sandbox also denies the shell the files of the other sessions in the temp directory that each Claude session shares, and a probe checks that before the run.
 2. A new dry run of arm one on the red job goes alone on rhadamanth. If its answer differs from the expected one again, vc comes back to hv.
 3. The 12 runs go alone on rhadamanth, for about 2 hours, with a cap of USD 2 for each run: two arms, a green and a red job, three times each.
 4. vc reads the counts and gives hv the table, with the baseline of 2026-11-27 beside it. hv rules on the pass line, and on go or stop.
-5. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. It needs hv's go for one more job on kovacs, and a new notice to kovacs-sysadm.
+5. The live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. It needs hv's go for one more job on kovacs, and a new notice to kovacs-sysadm. cc drafts its plan, with no run, for ic's read and for hv with the table.
 
 Beside the path:
 
@@ -46,7 +48,8 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 - The measure's harness is ic's (hv's decision 41): bare headless runs on an API key of hv's, Opus 5.5 at medium effort in both arms. hv confirmed the spend on the key (hv's decision 45). The dry run gave arm one on the red job at USD 0.19, with 11 calls and 4420 output tokens by the measure's rule, and arm two on the green job at USD 0.30, with 15 calls and 8849 output tokens. That is one run of each, on different jobs: a hint that arm two is not below arm one, and no result. The baseline of 2026-11-27 counted 40 calls for the red job and 31 for the green one.
 - hv gave the API key in a file that git ignores. Only ic's harness reads it, and no seat reads or searches that file.
-- In arm one, the sandbox of Claude Code holds the Claude's shell. It denies reads of the main checkout, each seat's scratch, the key's place, hv's key stores, the config directory, the state directory, and each other project of hv. The rest of hv's home stays readable. A block of the whole home costs one more dry run. The sandbox gives no terminal and runs no setuid tool, and the docs of Claude Code name no setting for either.
+- In arm one, the sandbox of Claude Code holds the Claude's shell. It denies reads of the main checkout, each seat's scratch, the key's place, hv's key stores, the config directory, the state directory, and each other project of hv. The rest of hv's home stays readable. A block of the whole home costs one more dry run. The sandbox gives no terminal and runs no setuid tool, and the docs of Claude Code name no setting for either. It gives the shell the temp directory that each Claude session of the account shares, and no variable moves that.
+- For hv with the measure's table: the first build of the spike on kovacs fetched 12 crates into the account's cargo registry. kovacs-sysadm agrees that they stay as a shared cache, and it takes them out at an upkeep on hv's word. hv's decision 16 says that dc removes all of the spike at its end, so this is hv's to accept.
 - hv owes one thing when the measure is in: the pass line, with go or stop.
 - On a board, a seat names a scratch by its seat and a path inside it, never by a path of hv's local directories, and a board never says where a secret is (vc's decision 5).
 - Step 2's job reads as incomplete, because 101 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to the counts of one recorded run of the gates on kovacs, of 2026-11-28. An upgrade of the tools on kovacs can change those counts, and then a new replay needs a new recorded run.

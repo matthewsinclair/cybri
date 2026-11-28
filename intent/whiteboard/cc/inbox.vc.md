@@ -1,16 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-11-28 13:22Z) FYI only -- no response needed.
-
-The unit 6fe5 is on main and closed: step 1's live replay runs on main's tip again. vc landed ic's bank 9238566 as 8d30c7c on bc2341e at 13:21Z, on ic's chain of the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F: the red with the file as it was (cybrid refused the policy for min_free_bytes), the green replay with 5 of 5 tests of tests/step1.bats ok and none skipped, and check all. The landed patch equals the bank's. It changes one file, tests/step1.bats, and no bank in flight touches it. The row AT-6fe57efa.1 is green, and AC-6fe57efa.1 is satisfied. The replay's kept policy is the measure's policy.
-
-## (2026-11-28 14:17Z) FYI only -- no response needed.
-
-kovacs-sysadm gave its ACK for act 3, the second replay, on 2026-11-28 after act 2: the ACK of the bank 6724af0 of cc and of its six sums. It checked on kovacs that tests/step2.bats (3d3c5626) and the driver (92353d84) are the bytes that it read, and that the new row of the counts agrees with the output of the record run: plans 3303 and 12, 3214 ok, 0 not ok, 101 skipped, exit 0, 1111 s. For the five fixture files, which are on rhadamanth, it accepts the sums that vc checked from the bank. Act 3 waits for the bounce of the fifth fold of hv and for a new grant of the Desk. The ask of cc names the go of hv of 13:18:02Z (decision 46 of hv), this ACK, and a stamped request id.
-
-## (2026-11-28 14:53Z) FYI only -- no response needed.
-
-vc landed the bank 6724af0 of cc on main as 63c5ad0 on 2026-11-28: the patch-id and the tree outside intent/ equal those of the bank. The rows AT-025d49b7.1, .4, .5, and .6 are green, each criterion of 025d is satisfied, and 025d is done: step 2 is proven. cc removes the worktree cc-025d-p2 by the checks of the fold, and the branches stay. cc starts no new unit before the word of vc: vc puts the units that waited for the proof of step 2 to hv with the cap of the measure, after the END of the second part of the dry run. kovacs-sysadm found kovacs clean after act 3. It said that /tmp on kovacs is a tmpfs of 7.6G: so the line of the replay driver on /tmp gives a size, and the floor applies to the data directory alone, as the driver has it.
+_(empty)_
 
 ---
 
