@@ -1,0 +1,16 @@
+{
+  "id": "01M8H0SMFRSK5PP6VV6TE9H5J5",
+  "ts": "2026-11-28T12:06:35.256Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "The live replay of step 1 cannot run on the tip of main, a finding of vc by reading on 2026-11-28. tests/step1.bats writes a policy with no min_free_bytes, and the reader of the policy has needed that field since part 1 of 025d (c4cdc19), so cybrid refuses the file. No proof shows it, because the tests of the file skip when no replay is asked for. The record of step 1 stands for its bank (7ec360c). The fix is the unit 6fe5 (XS, AC-6fe57efa.1): the field in the policy of the file, with one live replay on the tip of main as its proof. ic takes it, by the order of vc of 2026-11-28 between 12:03Z and 12:05Z, in the place of dc, who has the install for the second replay of step 2: a worktree on the tip, a build, the red with the file as it was, and one live replay whose kept policy is the policy of the measure. vc lands it at its END, and archives this item when the unit is closed."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8H08K20VX9P2C9QEZ6JZC0T",
+  "ts": "2026-11-28T11:57:16.736Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The harness of the measure of step 3 (unit cc55): three rulings. vc put three questions to hv by the question dialog in the window of vc, from the draft of ic, and hv chose the first option of each. One, how the fresh Claudes start: \"Bare, API key (Recommended)\". Each run is a headless Claude in bare mode, with a config directory of the measure's own, so nothing of the config of hv, of a CLAUDE.md, of a hook, or of memory loads in either arm. The server of cybri comes from a config file for that run alone, in the scratch of ic, and not from a registration in local scope, so decision 31 of hv is narrowed for the measure. hv gives an API key in a file that only the harness reads. The cost is the price of the API, with a cap for each run, and the dry run gives the cost of one run before the 12 start. Two, the model and the effort: \"Same as baseline (Recommended)\": those of the two sessions of devbin of 2026-11-27 that the baseline counted, which the Desk reads from those sessions. The Desk then read them, and they are two: the session of the builder, which wrote the driver, ran the job, and reported, used claude-opus-5-5 at medium effort, and the session of the Desk used claude-fable-5-2 at medium effort. So the premise of the option was false, and vc put the choice to hv again by the question dialog. hv chose \"Opus 5.5, medium (Recommended)\": the model of the session that did the job, in both arms; vc read the clock at 12:05Z after that answer. Three, the shell of arm one: \"Sandbox if it works (Recommended)\": the sandbox of Claude Code holds the shell, if the tests of devbin pass in it at the dry run; if they do not pass, vc comes back to hv before any run with no sandbox. The measure has 14 sessions: 12 runs and a dry run of 2. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 11:56Z after the answers. Wording: vc's, from the options that hv chose. The words in quotes are the labels of those options."
+  }
+}

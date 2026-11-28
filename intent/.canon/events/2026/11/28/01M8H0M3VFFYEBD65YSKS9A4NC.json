@@ -1,0 +1,15 @@
+{
+  "id": "01M8H0M3VFFYEBD65YSKS9A4NC",
+  "ts": "2026-11-28T12:03:34.384Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The replay of step 2 on kovacs, a write in Homebrew, and how step 2 goes on: two rulings. The replay by cc ran on 2026-11-28 from 11:31Z to 11:50Z, inside the go of decision 40, and ended with 4 of 7 tests. The job ran on kovacs to its end: the revision came over ssh, the job ran in a unit of its own, and it outlived its connection. One test of devbin in the job ran brew style, and the bundler of brew fetched 10 gems from the network and replaced the older ones in the vendor directory of Homebrew on kovacs. The go of hv said that the gates write only in the directories of cybri, so this write was outside it, and the remove of the spike does not undo it. cc had told kovacs-sysadm that no gate runs brew, and that was wrong. vc put two questions to hv by the question dialog in the window of vc, with the views of cc and of kovacs-sysadm, and hv chose the first option of each. One, the gems: \"Keep the gems (Recommended)\". They equal the lock of Homebrew, and no act on kovacs follows. Two, how step 2 goes on: \"No brew, replay again (Recommended)\". The install by dc gives the gates a bin directory of links to the named tools alone, with no brew, and the PATH of the policy drops the bin of Homebrew, so the test of brew style skips and no job can write in Homebrew through brew. Then one direct run of the gates records the counts again, and cc replays once more for a green proof. The cost is about M, with three acts on kovacs: the install, a record run of about 20 minutes, and the replay of about 30 minutes, each after the read of kovacs-sysadm and the go of hv on its list. hv did not choose to keep brew in reach, to accept step 2 on this replay, or to wait for devbin. In the same minutes, devbin-vc had its own question on the finding in front of hv, in its window: whether the go for the second window stands for reruns. hv chose \"Go stands (Recommended)\" there, read by devbin-vc by 12:03:35Z. The text of that option said that reruns go ahead, each alone after the reads of kovacs-sysadm, and that brew may change its own gems again. That question named 43 gems installed; the right number is 10 gems changed, of 43 gem directories in all. vc and devbin-vc read the two answers together: the go of decision 40 stands for the second replay, and the way of it is the second ruling here, with no brew in the reach of the gates. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 12:03Z after the answers. Wording: vc's, from the options that hv chose. The words in quotes are the labels of those options."
+  }
+}

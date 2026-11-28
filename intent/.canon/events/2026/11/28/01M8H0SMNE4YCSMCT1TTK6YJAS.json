@@ -1,0 +1,16 @@
+{
+  "id": "01M8H0SMNE4YCSMCT1TTK6YJAS",
+  "ts": "2026-11-28T12:06:35.438Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "The measure of step 3 (unit cc55, M), which has two arms by decision 35 of hv: the same Claude, the same task statement, and the same counting rule in both arms; arm one a shell and the verbs of the project with no cybrid; arm two the MCP tools of cybri alone; a green job and a red job in each arm, three times each; the count of 2026-11-27 (decision 1 of vc) as a second reference. The jobs are the two of step 1, the revisions that the mirror keeps as howto-run1 (red) and howto-run2 (green). hv ruled on the harness (decision 41 of hv): bare runs on an API key of hv, claude-opus-5-5 at medium effort in both arms, and the sandbox of Claude Code for the shell of arm one if the tests of devbin pass in it. ic claimed the unit and has the harness in draft in its scratch, with the script of the Desk as the counter; the notes of vc on the counting rule are in the scratch of vc, under 20261128/cc55. The order: 6fe5 lands (todo 35); hv puts the key in its file, in a plain terminal; one dry run of each arm, on the grant of the Desk, gives the cost of one run; vc gives hv that cost and a cap before the 12 runs; the 12 runs take about 2 hours alone on rhadamanth, never beside a run on kovacs; vc reads the counts and gives hv the table; hv rules go or stop, and the pass line is open (decision 11 of hv). The runs on rhadamanth do not wait for the proof of step 2. The live run of AC-cc55ce53.1, one Claude through the MCP tools on rhadamanth and on kovacs, waits for step 2 and needs a go of hv for one more job on kovacs."
+  }
+}
