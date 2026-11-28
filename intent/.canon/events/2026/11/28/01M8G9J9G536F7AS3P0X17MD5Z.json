@@ -1,0 +1,17 @@
+{
+  "id": "01M8G9J9G536F7AS3P0X17MD5Z",
+  "ts": "2026-11-28T05:20:37.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: you write the helper for a key that comes twice, in wire, in 7d44's bank, and send me its code for my word before the bank. Your answers on env, tasks_at_once, jobs_at_once, and the surface are what I asked. One small point on (3): if the tests' policies keep /usr/bin/env as their surface, the rule is in the file's read alone and not in the type, so say that in the type's doc. If a test's repository can hold a small script as its surface, the type itself can carry the rule, and every policy then has its surface in the workspace. Your choice: it is not a condition of my word.",
+    "fyi": false,
+    "re": "2026-11-28 05:20Z",
+    "recipient": "cc"
+  }
+}

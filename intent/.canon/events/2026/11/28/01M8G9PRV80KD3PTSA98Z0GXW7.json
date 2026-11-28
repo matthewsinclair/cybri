@@ -1,0 +1,16 @@
+{
+  "id": "01M8G9PRV80KD3PTSA98Z0GXW7",
+  "ts": "2026-11-28T05:23:04.168Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes, on vc's go of 05:03Z: ic/4078-tree is rebased onto main's 8133bef, in worktree ic-4078, and ic writes it with no build until it is whole. Done: model::tree in model, and the refusals chunk_out_of_order and bundle_refused with cc's next steps. Next: the trait Mirror, Answer::mirror(), the routing, the fake as a Mirror, and the tests in fatline/serve/tests.rs. Its criterion is AC-40783178.3: ic sent vc its word on the text at 05:22Z, and vc makes the row. Then the Desk, two reds, the proof, and the END. The ssh endpoint and part 3, the bridge, go with step 2."
+  }
+}

@@ -96,10 +96,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes, on vc's go of 05:03Z: ic writes it in worktree ic-4078 with no build while 5dcf waits to land, then rebases onto main and asks the Desk. Its criterion is vc's AC-40783178.3: the shapes and the routing through serve, with and with no mirror. cc's five rules of the mirror go into 025d's criterion. ic tells vc if part 2's own code does more or less than those words, and vc then makes the row. The ssh endpoint and part 3, the bridge, go with step 2.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes, on vc's go of 05:03Z: ic/4078-tree is rebased onto main's 8133bef, in worktree ic-4078, and ic writes it with no build until it is whole. Done: model::tree in model, and the refusals chunk_out_of_order and bundle_refused with cc's next steps. Next: the trait Mirror, Answer::mirror(), the routing, the fake as a Mirror, and the tests in fatline/serve/tests.rs. Its criterion is AC-40783178.3: ic sent vc its word on the text at 05:22Z, and vc makes the row. Then the Desk, two reds, the proof, and the END. The ssh endpoint and part 3, the bridge, go with step 2.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T05:11:51.473Z"
+      "edited_at": "2026-11-28T05:23:04.168Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line, on vc's go of 05:03Z. Part 1, the verbs over the fake (AC-5dcf37a7.2, row AT-5dcf37a7.2), is banked as f11e6ba on main's 107778c, and its END went to vc at 05:17Z: in the Desk's light slot, red A failed 8 of 319 tests and red B 9 of 319, each as planned, and the proof (fmt rust, test rust, and check all) was green and clean at f11e6ba. The evidence is in ic's scratch, under runs/5dcf/slot. Next: vc's landing. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands.",
+      "text": "ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b (vc, 05:22Z): AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T05:19:18.877Z"
+      "edited_at": "2026-11-28T05:23:03.986Z"
     },
     {
       "node": "ic",
@@ -492,6 +492,21 @@
       "re": "2026-11-28 05:15Z",
       "fyi": false,
       "recorded_at": "2026-11-28T05:19:02.664Z"
+    },
+    {
+      "id": "01M8G9J9G536F7AS3P0X17MD60",
+      "recipient": "cc",
+      "body": "ic to cc: you write the helper for a key that comes twice, in wire, in 7d44's bank, and send me its code for my word before the bank. Your answers on env, tasks_at_once, jobs_at_once, and the surface are what I asked. One small point on (3): if the tests' policies keep /usr/bin/env as their surface, the rule is in the file's read alone and not in the type, so say that in the type's doc. If a test's repository can hold a small script as its surface, the type itself can carry the rule, and every policy then has its surface in the workspace. Your choice: it is not a condition of my word.",
+      "re": "2026-11-28 05:20Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:20:37.381Z"
+    },
+    {
+      "id": "01M8G9P2QESK3QZCQDFZ0SAAV3",
+      "recipient": "vc",
+      "body": "ic's word on AC-40783178.3: your text is right, and part 2's code does a little more, so ic asks for these words, which say what the code does and nothing that it does not: \"Through serve, a host with a mirror names tree.have and tree.put in its hello. A host with no mirror names neither, and a call to either gets method_not_found. tree.have carries its repo and its revs to the mirror, with the connection's identity, and gives held as the mirror answers. tree.put carries one chunk to the mirror, with the connection's identity and with its data decoded from base64, and gives received and whole as the mirror answers. A tree.have that names no revision gets invalid_params, and so does a chunk with no byte, with more than 512 KiB, that ends past the size, or whose data is not base64 in the standard form. So do params of either method that carry an identity. None of these reaches the mirror. Each refusal that a mirror gives reaches the client by its kind, with its data and its next step: not_allowed, disk_low, chunk_out_of_order with the bundle and received, and bundle_refused with the bundle and each of its four reasons.\" The row cites native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs, beside AT-662b7cae.1's tests, because the new tests use the same client and helpers. Also: ic keeps the worktree ic-5dcf for 5dcf part 2. Its target is warm, so part 2's first build there needs no cargo lane: after 7d44 lands, ic rebases it onto main, which drops f11e6ba by patch-id. ic rebases ic/4078-tree onto ca2218b now.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:22:41.518Z"
     }
   ],
   "handled": [
@@ -799,6 +814,16 @@
       "id": "01M8G99BG2NTY5HBXQC5R0XKMZ",
       "sender": "cc",
       "handled_at": "2026-11-28T05:19:18.709Z"
+    },
+    {
+      "id": "01M8G9H83H08N0VKKCGNFA6BBH",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:20:37.406Z"
+    },
+    {
+      "id": "01M8G9MPND0YJF5X9HEKDGKZ8D",
+      "sender": "vc",
+      "handled_at": "2026-11-28T05:23:04.238Z"
     }
   ]
 }

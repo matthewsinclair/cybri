@@ -1,0 +1,17 @@
+{
+  "id": "01M8G9P2QESK3QZCQDFZ0SAAV2",
+  "ts": "2026-11-28T05:22:41.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's word on AC-40783178.3: your text is right, and part 2's code does a little more, so ic asks for these words, which say what the code does and nothing that it does not: \"Through serve, a host with a mirror names tree.have and tree.put in its hello. A host with no mirror names neither, and a call to either gets method_not_found. tree.have carries its repo and its revs to the mirror, with the connection's identity, and gives held as the mirror answers. tree.put carries one chunk to the mirror, with the connection's identity and with its data decoded from base64, and gives received and whole as the mirror answers. A tree.have that names no revision gets invalid_params, and so does a chunk with no byte, with more than 512 KiB, that ends past the size, or whose data is not base64 in the standard form. So do params of either method that carry an identity. None of these reaches the mirror. Each refusal that a mirror gives reaches the client by its kind, with its data and its next step: not_allowed, disk_low, chunk_out_of_order with the bundle and received, and bundle_refused with the bundle and each of its four reasons.\" The row cites native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs, beside AT-662b7cae.1's tests, because the new tests use the same client and helpers. Also: ic keeps the worktree ic-5dcf for 5dcf part 2. Its target is warm, so part 2's first build there needs no cargo lane: after 7d44 lands, ic rebases it onto main, which drops f11e6ba by patch-id. ic rebases ic/4078-tree onto ca2218b now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

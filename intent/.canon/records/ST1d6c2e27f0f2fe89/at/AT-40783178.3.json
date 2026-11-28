@@ -1,0 +1,10 @@
+{
+  "id": "AT-40783178.3",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs",
+  "covers": [
+    "AC-40783178.3"
+  ],
+  "status": "to-write",
+  "note": "made by ic on vc's word: the tests of part 2, the tree shapes and the routing by the mirror, go in this file beside AT-662b7cae.1's, and the file gets this row's literal id before the proof run"
+}
