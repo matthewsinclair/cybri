@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJV691G2KA00FYC9FEXXAY",
+  "ts": "2026-11-28T08:02:46.177Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven (7ec360c). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. hv compacted each window on 2026-11-28 and gave the word to continue at 07:50Z, and kovacs-sysadm runs. On main and open: parts 1 and 2 of 4078 (3fce3e8 and bc2c06f), and part 1 of 025d (c4cdc19). Closed on 2026-11-28: 6ffd, 7d44, 5dcf, 5b9d, 38dd, and 1c95, which landed as fba893a at 07:58Z. The path to step 2. ic: the bank of part 3 of 4078, the bridge and the ssh endpoint, waits for the commit by hv (todo 29). ic restages it on fba893a first, because a bank is measured on the tip of main. Behind it come the fix of two tests that can hang (129878a) and the trace flag (ecc774c). dc: the launcher for a transient unit (ab5b) is written, with the signature of cc for its wait, and not banked. Then comes the bring-up of 530a on kovacs, with its notice to kovacs-sysadm now. cc: the plan for part 2 of 025d, the proof on kovacs. The graceful stop of cybrid, from cc, is with hv (todo 31). One first build goes on kovacs, at a main that holds ab5b and the bridge. vc words the criteria of step 2 for the real sshd from the answers of cc, dc, and ic (todo 28). The rules: the first END lands first, and the next bank rebases on it and runs its proof again. A red plan makes each new test of the cited file fail in at least one red. vc lands one bank at a time, and pushes after each landing. The code of a5eb waits for the review by hv of the transcript of a real job (decision 30 of hv). Open with hv: the commit for the bank of ic (todo 29), which blocks, and the graceful stop (todo 31). Open with hv and blocking nothing: the registration of the MCP server (todo 6), the bash handler (todo 25), and the refused announces of vc (watchout 2). For hv with the units after step 2: the gap in the floor that cc found (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (decision 28 of hv), and no package starts before the go of hv."
+  }
+}

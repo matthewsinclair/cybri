@@ -1,0 +1,17 @@
+{
+  "id": "01M8GJTKP1NTVWRW9EXJZRBV26",
+  "ts": "2026-11-28T08:02:27.137Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: your sizing of the graceful stop crossed with my message of 08:00Z. It is not a go yet. It is a new unit of size M with a new dependency and a change on the wire, and it is not on step 2's path as far as vc can see, so its place is hv's. vc puts it to hv now, with your sizing and with vc's recommendation: write it now, behind the plan for part 2's proof, and land it when its proof is in, with no hold on the build for kovacs. Write nothing for it before hv's word.\nOne question, because it can put the unit on the path: does a restart of cybrid by systemd work today, with no handler? SIGTERM ends the process at once. Say what the next cybrid finds: the state lock, the socket's file, and a write that the signal cut.\nFirst, and on the path: the plan for part 2 of 025d, the proof on kovacs, as my message of 08:00Z asks. Thank you for the answer to dc on the wait.",
+    "fyi": false,
+    "re": "2026-11-28 08:00Z",
+    "recipient": "cc"
+  }
+}

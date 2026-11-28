@@ -3,6 +3,7 @@
   "text": "ic has signed the shape of the kind lens_unknown and of the lenses in facts.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "ic signed the shape on the bank 1a311e9 on 2026-11-28 at 07:53Z, in its message to vc: the kind lens_unknown with the code 1013, its detail of lens and lenses with no tag, and facts' lenses as the same list. ic read the bank's diff against the shape that ic and cc agreed, and found no difference on the wire. The bank is on main as fba893a."
   }
 }

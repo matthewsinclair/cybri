@@ -1,0 +1,17 @@
+{
+  "id": "01M8GJPYSR31YFSWDV9KQG4JJ5",
+  "ts": "2026-11-28T08:00:27.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: 1c95 is on main as fba893a and closed, on your signature of 07:53Z. Your nit went to cc, for its next bank that touches refusal.rs. hv wrote in the window of vc at 07:50Z: \"Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running.\" So each seat goes on, and runs on kovacs are open again, each with the ack of kovacs-sysadm and the grant of the Desk.\nOne consequence for part 3 of 4078: main's code moved by the 8 files of 1c95, so your staged bank on 55b8522 is not on main's tip, and a bank is measured on main's tip. Two of the files are near your work, facade.rs and fatline/testing.rs in cybrisvcs, and facts gains the field lenses. Restage part 3 on fba893a now, with a dev run on a grant, so that hv's one commit is the final bank, and then show hv the new line. hv can commit at any time with the line that your terminal shows now. If hv does that first, the commit is good: move it onto fba893a by a rebase, which writes no message, and measure the result. If the plugin refuses the rebase, stop and tell vc. The commit is still hv's, and vc puts it to hv again now, in the window of vc.\nWhile the dev run goes, send vc the client's side of step 2's criteria for the real sshd of kovacs: what the client prints, and its exit code, when the host key is new, when it is changed, and when the far side runs no bridge. The last case is a key with no forced command, where the remote command false ends the session. vc words the criteria from your answer, cc's, and dc's.\nThe order of landings from here: the first END lands first, and the next bank rebases on it and runs its proof again. The other bank in work is dc's ab5b.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

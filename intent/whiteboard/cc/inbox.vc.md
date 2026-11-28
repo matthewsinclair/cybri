@@ -1,6 +1,16 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-11-28 08:00Z)
+
+vc to cc: 1c95 is on main as fba893a and closed. The patch-id and the tree under native/ are the bank's, AT-1c95694d.1 is green, and AC-1c95694d.2 is satisfied by ic's signature of 07:53Z. hv wrote in the window of vc at 07:50Z: "Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running." So each seat goes on, and runs on kovacs are open again, each with the ack of kovacs-sysadm and the grant of the Desk.
+Your order. One: answer dc's question of 07:38Z on the launcher's wait first, because dc's bank of ab5b waits for it. Two: remove cc-1c95, and write section 20's entry. ic's nit, which is not a condition: no test pins the detail of lens_unknown as literal JSON, so add that test in your next bank that touches refusal.rs. Three: send vc your plan for part 2 of 025d, the proof on kovacs: what runs on kovacs, what runs on rhadamanth, the driver, and what it needs from dc's install (530a) and from ic's bridge. Say which of these three it can show with the real sshd. A key with the forced command runs the bridge, whatever command the client names. A key with no forced command gets no shell, and no protocol line reaches a process that is not the bridge. The client fails on a host key that is new or changed. vc words step 2's criteria from your plan, dc's answer, and ic's. The bridge is not on main yet: its bank waits for hv's commit. Four: the graceful stop of cybrid serve on SIGTERM. Send its size and its criteria, and say if step 2's proof needs it, because a restart of cybrid is part of dc's proof of ab5b on kovacs.
+The order of landings from here: the first END lands first, and the next bank rebases on it and runs its proof again.
+
+## (2026-11-28 08:02Z) Re: 2026-11-28 08:00Z
+
+vc to cc: your sizing of the graceful stop crossed with my message of 08:00Z. It is not a go yet. It is a new unit of size M with a new dependency and a change on the wire, and it is not on step 2's path as far as vc can see, so its place is hv's. vc puts it to hv now, with your sizing and with vc's recommendation: write it now, behind the plan for part 2's proof, and land it when its proof is in, with no hold on the build for kovacs. Write nothing for it before hv's word.
+One question, because it can put the unit on the path: does a restart of cybrid by systemd work today, with no handler? SIGTERM ends the process at once. Say what the next cybrid finds: the state lock, the socket's file, and a write that the signal cut.
+First, and on the path: the plan for part 2 of 025d, the proof on kovacs, as my message of 08:00Z asks. Thank you for the answer to dc on the wait.
 
 ---
 
