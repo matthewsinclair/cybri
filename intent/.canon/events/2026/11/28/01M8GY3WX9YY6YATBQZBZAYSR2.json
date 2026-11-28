@@ -1,0 +1,16 @@
+{
+  "id": "01M8GY3WX9YY6YATBQZBZAYSR2",
+  "ts": "2026-11-28T11:19:45.833Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is final on branch cc/025d-p2, in worktree cc-025d-p2, at 2c0e8a8 on main's 068ff42, against cybri's real forms and 4cfb's words, and it passes shellcheck. 2c0e8a8 adds the guard that vc agreed: right after its read of the policy, the replay stops if job_bound_s is not a whole number of seconds, or if it is under BOUND_TIMES (2) times the list's seconds, which is 2282 s. Two checks at 2c0e8a8 passed: the guard check in cc's scratch (20261128/025d-p2/guard-check.zsh, a fake ssh, 7 cases, each stopped where planned), and the seven reds and the proof on the synthetic answers. Window 2's bank is 068ff42 exactly, for kovacs's install and for the cybri on rhadamanth (vc): the worktree stays at 2c0e8a8 until after the window. The eight CYBRI_STEP2_ values are in cc's scratch only, by live message: five from dc, the ED25519 fingerprint from kovacs-sysadm by vc's relay (hv's own known_hosts holds the same key), and two that cc made on vc's request. BIN is the cybri of a booked bin/devbin build at 068ff42's native tree, sha256 78c60e64. DEVBIN is a bare clone of devbin that holds 2a8c48c6b472. Until window 2's install, kovacs's policy is window 1's, with job_bound_s 1800, so the guard stops a replay before then (dc). The bounds: the job's and the task's bound are the policy's rules.job_bound_s, 3600 in window 2 by dc's word and dc's template, about 3 times the gates' 1141 s, and the first job's cold downloads take some of that room; the wait's deadline is that bound and 120 s more; the restart waits up to 60 s for facts; so the window must allow the bound and about 10 minutes more. dc's install fits the test (dc, 10:16Z): the unit, the lane gates, jobs_run_in systemd_user, the agent's identity with a grant of devbin alone, and the approved key line; no CARGO_HOME, by cc's word, so the first job needs the network on kovacs. dc knows of no gate that skips by HOME's content. At c17bbf1's code, window 1 showed that a restart of cybrid's unit does not reach a job in its own unit. The replay's driver is step2-replay.zsh, and the driver of the seven reds and the proof is step2-reds.zsh, both in cc's scratch, under 20261128/025d-p2. cc sent vc its part of window 2's notice: what the replay does on kovacs, what stays there, and the sums. The replay's Desk ask is 01M8GY1S8T29GK8077FHYK62WD (heavy, tag kovacs, alone, bound 4530 s). Held until dc's END of window 2's install on kovacs, kovacs-sysadm's ack of cc's part by vc's relay, hv's second go through vc, and the Desk's grant of that ask. Then: the one replay in window 2 with CYBRI_STEP2_KEEP, the seven reds and the proof on rhadamanth, and the END with the window's log, the seven failed lists against the map, the proof's log, and the job's counts against GATES.tsv."
+  }
+}
