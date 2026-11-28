@@ -1,0 +1,15 @@
+{
+  "id": "01M8HEZ0WEPJ02SGFSQG3E9VDG",
+  "ts": "2026-11-28T16:14:11.854Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After step 3's live run, by hv's decision 51 (its ruling one): the three pairs of a job's environment go in together as one small unit of dc's (size XS). cc's proposal is RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu, RUSTUP_AUTO_INSTALL=0, and CARGO_NET_OFFLINE=true, and the values go to hv with the act. dc changes spike/kovacs/policy.json.in, with a probe check of the pairs, and try.zsh checks the pairs after both install forms, with plants. Then one act on kovacs installs the policy with install.zsh --policy and restarts cybrid's unit once, and a record run shows that no test result changes. The act needs its own notice, kovacs-sysadm's read, the Desk's grant, and hv's go. What concerns the pairs between kovacs-sysadm and Cybri goes through the Desk. The binaries in place (Rust tree 068ff42) accept the pairs, and each task gets them. The act's files in ~/work/cybri-dc need a line in spike/kovacs/README.md in the same bank, so that AC-530a368d.1 stays true after the act."
+  }
+}

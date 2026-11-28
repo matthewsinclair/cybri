@@ -1,0 +1,15 @@
+{
+  "id": "01M8HGSWSQPPA1AWWQKFP96TB9",
+  "ts": "2026-11-28T16:46:20.983Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until the END of the measure's 12 runs: write no file at the top of the temp directory that each Claude session of the account shares, and none in the shell's own TMPDIR; no mktemp with no directory. Write only to the session's scratchpad or dc's scratch (vc, from hv's decision 49: the subject can read a loose file that a session writes there during a run). try.zsh's mktemp -d runs only in the slot after the END. Archive this watchout after the END."
+  }
+}

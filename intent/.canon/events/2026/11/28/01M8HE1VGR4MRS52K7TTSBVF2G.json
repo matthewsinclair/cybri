@@ -1,0 +1,15 @@
+{
+  "id": "01M8HE1VGR4MRS52K7TTSBVF2G",
+  "ts": "2026-11-28T15:58:16.088Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "An END names what each check read: the headless critic's file count as it printed it (it reads only proof/bin/proof, and declines the five zsh scripts), and the critic-shell subagent's report as the evidence for the zsh scripts, with its place in dc's scratch and its findings by severity (vc, 2026-11-28, after the END of 15:20Z said six scripts)."
+  }
+}

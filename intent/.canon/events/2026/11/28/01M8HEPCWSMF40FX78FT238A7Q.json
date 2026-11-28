@@ -1,0 +1,16 @@
+{
+  "id": "01M8HEPCWSMF40FX78FT238A7Q",
+  "ts": "2026-11-28T16:09:29.241Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 24,
+    "text": "530a's next bank (doing 12), on vc's word after the landing of a4bc2c8, written in the worktree dc-530a-w4 and not committed: in spike/kovacs/probe.zsh, the refs of each mirror are a line of the probe's report, with their count and the id of the branch main from one read, and not a check. The old check \"the mirror of devbin holds no ref\" held only before the first job: cc's replay in window 2 filled that mirror (hv's decision 40), so window 3's act 1 stopped at it, 41 of 42. From the critic-shell review of the change (0 critical, 0 warning, 5 recommendation, 1 style; 20261128/530a/critic-shell-w4-review.md in dc's scratch, with dc's decisions beside it): a new check that git reads each ref of each mirror with no words on stderr, and --git-dir for each read of a mirror. try.zsh's case probe_checks keeps its KillMode part. Its case probe_mirrors covers a tag named main, a broken ref, refs that git cannot read, and a directory in a work tree, and 9 plants for the mirror code replace the plant no_ref, so window 2 has 56 plants."
+  }
+}

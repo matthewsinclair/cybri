@@ -1,0 +1,15 @@
+{
+  "id": "01M8HE1VFJ4TM1JGFGCCHWQGZ8",
+  "ts": "2026-11-28T15:58:16.050Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The pair RUSTUP_AUTO_INSTALL=0 in devbin's env of the policy on kovacs, before step 3's live run, which kovacs-sysadm asks for and vc puts to hv with dc's sizing. Released by hv's word through vc. If hv chooses it first: a second commit on dc/530a-w4 in the slot of the next bank, with one light proof on it: spike/kovacs/policy.json.in gets the pair, probe.zsh gets one check of it, install.zsh one header line, and the README one line for the act's directory in ~/work/cybri-dc; try.zsh in dc's scratch checks the pair after both install forms, with one plant that takes it out of the template. Then one act on kovacs as window 3's act 1 was (install.zsh --dry-run --policy, then --policy, which restarts cybrid's unit once while no job runs, then probe.zsh), after kovacs-sysadm's read and ACK, hv's go, and the Desk's grant. The binaries in place (Rust tree 068ff42) accept the pair, and each task gets it. If hv chooses after the live run: nothing now."
+  }
+}
