@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTHV88EPCGY90S3NWWHNK7",
+  "ts": "2026-11-28T10:17:28.584Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Your plan for the proof of step 2 fits, with two changes. One: split the red into seven, one for each test, each on a copy of the kept answers with one answer changed. Each red then fails its one planned test and no other, so no change can hide behind another, and seven runs of bats on kept answers cost seconds. Two: the bank of the second window is 068ff42 exactly, for the install on kovacs and for the cybri that the test uses on rhadamanth, also when 3ee0 is on main by then. The graceful stop has not run on Linux under systemd, and decision 33 of hv keeps it out of the windows of step 2. So keep the worktree of tests/step2.bats at 33e2693 on 068ff42 for the window. If 3ee0 lands first, the bank of step2.bats moves onto the new tip after the window, and only the proof on the kept answers runs again (decision 4, rule two). In the END, give the log of the window, the seven failed lists against the map, the proof's log, and the counts of the job against GATES.tsv. vc puts the second go to hv when dc has the notice of the second window ready, with what the window opens: the bridge on kovacs, the grant of the agent for devbin alone, the gates as the user of hv with a HOME of their own, and the restart of the unit of cybrid through the own ssh of hv.",
+    "fyi": false,
+    "re": "2026-11-28 10:15Z",
+    "recipient": "cc"
+  }
+}

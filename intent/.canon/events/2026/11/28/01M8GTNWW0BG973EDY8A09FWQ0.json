@@ -1,0 +1,14 @@
+{
+  "id": "01M8GTNWW0BG973EDY8A09FWQ0",
+  "ts": "2026-11-28T10:19:41.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-3ee0736f.1"
+  },
+  "payload": {
+    "text": "On SIGTERM or SIGINT, cybrid serve accepts no new connection. A call in progress gets its answer, and a wait in progress ends at once with host_stopping. A call that comes on an open connection after the stop starts gets host_stopping too. Then each connection closes, and cybrid exits 0. A second cybrid then takes the same state directory. A second signal while cybrid stops ends it at once, with exit 1."
+  }
+}

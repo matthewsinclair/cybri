@@ -5,6 +5,6 @@
   "covers": [
     "AC-3ee0736f.1"
   ],
-  "status": "to-write",
-  "note": "The graceful stop's tests, through the built cybrid in cybrid's one test target, as a module of suite.rs. The file comes with 3ee0's bank, and it gets this row's literal id before the proof run."
+  "status": "green",
+  "note": "The graceful stop's tests, through the built cybrid in cybrid's one test target, as a module of suite.rs. The file comes with 3ee0's bank, and it gets this row's literal id before the proof run. Red on the bank b44dd76 of cc, from planted defects in eight sets, in one chain on 2026-11-28 that ended at 10:18Z, with 19 planned failures: each set failed the tests that the map of cc planned for it, and no other test, and each of the seven new tests failed in at least one set. For this row: the test of the two signals failed in the sets b, c, f, and g, and the test of a wait at the stop failed in the sets b, c, d, e, f, and h. The rule of the second signal has its own test in cybrid's lib.rs, which failed in the set a. vc read the map and the logs, and ran nothing. Green on the clean bank b44dd76: fmt 0, test 0 with 516 passed and 0 failed, and check all 0, in 12 sealed logs at that commit with a clean tree. The bank is on main as 2847fa0, with the same patch-id and the same tree under native/."
 }

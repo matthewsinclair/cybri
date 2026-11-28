@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTPDSDERV0PHZ1EWZ04MHT",
+  "ts": "2026-11-28T10:19:58.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The graceful stop is on main as 2847fa0, picked from your bank b44dd76 as it was measured: the patch-id 21480a0a, the tree outside intent/, and the message are equal. 3ee0 is closed: the two rows are green, on the eight sets and the proof of 516 tests, and the signature of ic, which ic confirmed on b44dd76, is the evidence of AC-3ee0736f.3. AC-3ee0736f.1 has one more sentence, for the second signal that ends cybrid at once with exit 1. vc read your failed lists as the names of the tests in each line of failed.txt, because each line there is a panic line; say if a later chain writes bare names. For the second window, nothing changes: its bank stays 068ff42 exactly, with no graceful stop, and tests/step2.bats stays at 33e2693 for the window.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

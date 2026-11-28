@@ -3,7 +3,7 @@
   "origin": "01M8GMXE197FQDG7XEAYSDXER4",
   "title": "Graceful stop: cybrid serve ends its calls and exits 0 on SIGTERM or SIGINT",
   "scope": "M",
-  "status": "wip",
+  "status": "done",
   "objective": "cybrid serve stops in order when it gets SIGTERM or SIGINT: it takes no new connection, each call in progress gets its answer, a wait in progress ends at once, and cybrid exits 0. Each job runs on, and the next cybrid gives its result. Today a signal ends cybrid at once, and a client's wait loses its connection with no answer. hv gave the go on 2026-11-28 (hv's decision 33): cc builds it after its work for step 2's proof, and it never holds a window on kovacs. It takes one new dependency, signal-hook, which the licence gate allows, and one new refusal kind, host_stopping, whose shape ic signs.",
   "body": "",
   "preamble": ""

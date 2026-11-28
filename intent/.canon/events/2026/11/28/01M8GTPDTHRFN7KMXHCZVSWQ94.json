@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTPDTHRFN7KMXHCZVSWQ94",
+  "ts": "2026-11-28T10:19:58.673Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the graceful stop by cc is on main as 2847fa0, and 3ee0 is closed with your signature as the evidence of AC-3ee0736f.3. It touches cybri/src/cli.rs and cli/tests.rs, cybrid/src/lib.rs, cybrid/tests/daemon.rs, suite.rs, support.rs, and the new stop.rs, cybrisvcs/src/facade.rs, fatline/serve.rs, host.rs, model/refusal.rs, and wire/error.rs, with signal-hook in Cargo.lock and in cybrid's Cargo.toml. Move the work of a5eb onto 2847fa0 now, before its first dev run: it shares cli.rs, suite.rs, and the lock. The MCP server gives host_stopping as each other refusal, a tool error with the error object.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

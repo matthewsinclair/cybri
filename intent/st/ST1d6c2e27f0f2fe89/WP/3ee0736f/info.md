@@ -2,7 +2,7 @@
 wp_id: WP-3ee0
 title: Graceful stop: cybrid serve ends its calls and exits 0 on SIGTERM or SIGINT
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-3ee0: Graceful stop: cybrid serve ends its calls and exits 0 on SIGTERM or SIGINT

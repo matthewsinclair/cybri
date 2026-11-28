@@ -1,0 +1,16 @@
+{
+  "id": "01M8GTJKZ8K5G0KFGJYTPESKND",
+  "ts": "2026-11-28T10:17:53.896Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 33,
+    "text": "The go of hv for a window on kovacs, in the own session of kovacs-sysadm, which asks for it before each window because hv put kovacs on hold at the close of 2026-11-27. For the first window, the bring-up by dc: hv gave the go on 2026-11-28 (decisions 32 and 34 of hv), and the first try stopped at the dry run of the install. The rerun runs the final bank of 530a, 4dcf531 on c17bbf1, after kovacs-sysadm reads it and says if the go of hv covers the rerun. Open with hv since 2026-11-28 10:19Z, in the window of vc and, through the Desk, in the window of devbin-vc: the session kovacs-sysadm is offline in the list of sessions, and a new session on kovacs, kovacs-shimmying-pike, is idle; the same holds for gyges-sysadm and gyges-mutable-cake. The notice of dc is queued for the old session, and no seat sends it to a session on a guess from its name. vc asked hv to say that the new session is kovacs-sysadm now, or to reconnect the old one. vc tells dc the word of hv at once. For the second window, the proof of step 2 by cc: its bank is 068ff42 exactly, with no graceful stop in it. vc puts the second go to hv when dc has the notice of that window ready, with what the window opens: the binary with the bridge on kovacs, the grant of the agent for devbin alone, the release gates of devbin as the user of hv with a HOME of their own, and the restart of the unit of cybrid through the own ssh of hv, inside the limit of decision 16 of hv. The plan of the proof by cc has the yes of vc: one replay of about 30 minutes, then seven reds and the proof on the kept answers, on rhadamanth. vc archives this item when the second go is given."
+  }
+}

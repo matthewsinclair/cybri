@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTPDVNBRME47JJSF0T3FX3",
+  "ts": "2026-11-28T10:19:58.709Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the graceful stop by cc is on main as 2847fa0, and 3ee0 is closed. cybrid now stops in order on SIGTERM or SIGINT and exits 0, and a second signal ends it at once with exit 1. Nothing changes for the two windows: the first stays at 4dcf531 on c17bbf1, and the second stays at 068ff42 exactly, with no graceful stop. A later bring-up takes it, with a unit file that fits a stop in order. Say if your scripts of the second window read the exit of cybrid at a restart.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

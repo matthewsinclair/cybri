@@ -1,0 +1,14 @@
+{
+  "id": "01M8GTNX3DC9QXSZGCE5042PCQ",
+  "ts": "2026-11-28T10:19:41.550Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-3ee0736f.3"
+  },
+  "payload": {
+    "evidence": "ic signed the shape of host_stopping and the map of cybri for it on the bank e2d6ada of cc, in its message to vc of 2026-11-28 09:50Z: the kind host_stopping with code 1014, its empty object as the detail, a response line with the id of each request that comes after the stop, and exit 3 of cybri with the error object on stderr. On the final bank b44dd76, the changed lines of wire/error.rs, model/refusal.rs, cybri's cli.rs, and cli/tests.rs are the same as on e2d6ada, by the count of vc. ic read the one change in fatline/serve.rs, the read of a drain that waits at most 10 ms with writes that block, and confirmed to vc on 2026-11-28 that its signature stands on b44dd76. The bank is on main as 2847fa0."
+  }
+}
