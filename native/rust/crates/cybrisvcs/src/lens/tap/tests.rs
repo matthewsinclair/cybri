@@ -1,14 +1,22 @@
-//! The TAP lens's tests. The last group reads devbin 0.1.36's howto run from
-//! the fixtures. That group is the acceptance test AT-0ad18fac.1, for
+//! The TAP lens's tests. One group reads devbin 0.1.36's howto run from the
+//! fixtures. That group is the acceptance test AT-0ad18fac.1, for
 //! AC-0ad18fac.1. The test before it checks step 1's task list against the
-//! same fixtures. Each expected count comes from the input it counts: a
-//! made-up run's own table, a fixture's own plan, a plain count of its lines,
-//! or its runner's own exit.
+//! same fixtures. The tests of one TAP stream after another, and the last
+//! group, which reads devbin's release gates on kovacs from the fixtures,
+//! are the acceptance test AT-3f403ab0.1, for AC-3f403ab0.1. Each expected
+//! count comes from the input it counts: a made-up run's own table, a
+//! fixture's own plan, a plain count of its lines, or its runner's own exit.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::ops::Add;
 use std::path::{Path, PathBuf};
 
+use crate::model::LensName;
+use crate::model::ids::{TaskPath, VerbName};
+use crate::model::state::TaskEnd;
+use crate::model::verdict::{Outcome, Reason, Verdict, Why, classify, planned_reasons};
+use crate::model::work::PlannedTask;
 use crate::wire::line::canonical;
 
 use super::*;
@@ -84,6 +92,16 @@ enum Mark {
   Todo,
 }
 
+/// The TAP line of a test of a made-up run.
+fn tap_line(number: u64, mark: Mark) -> String {
+  match mark {
+    Mark::Pass => format!("ok {number} passes"),
+    Mark::Fail => format!("not ok {number} fails"),
+    Mark::Skip => format!("ok {number} is skipped # skip"),
+    Mark::Todo => format!("not ok {number} is not done # todo"),
+  }
+}
+
 #[test]
 fn the_counts_follow_the_marks_and_the_numbers() {
   // A made-up run: each test's number and mark, in the order it ran. One
@@ -100,13 +118,7 @@ fn the_counts_follow_the_marks_and_the_numbers() {
   let planned: u64 = 6;
   let mut output = format!("1..{planned}\n");
   for (number, mark) in tests {
-    let line = match mark {
-      Mark::Pass => format!("ok {number} passes"),
-      Mark::Fail => format!("not ok {number} fails"),
-      Mark::Skip => format!("ok {number} is skipped # skip"),
-      Mark::Todo => format!("not ok {number} is not done # todo"),
-    };
-    output.push_str(&line);
+    output.push_str(&tap_line(number, mark));
     output.push('\n');
   }
   let counts = read_all(output.as_bytes()).counts();
@@ -137,6 +149,110 @@ fn an_output_with_no_plan_says_so() {
   let counts = read_all(b"ok 1 a\nok 2 b\n").counts();
   assert_eq!(counts.planned, None);
   assert_eq!(counts.missing, 0, "a test went missing from no plan");
+}
+
+// One TAP stream after another (ST1d6c2e2/3f40). These tests and the group
+// of devbin's release gates below are the acceptance test AT-3f403ab0.1, for
+// AC-3f403ab0.1.
+
+/// A made-up stream: its plan, and each test's number and mark, in the
+/// order it ran.
+type MadeUp<'a> = (u64, &'a [(u64, Mark)]);
+
+/// The output of made-up streams, one after the other, each with its plan
+/// first.
+fn streams_output(streams: &[MadeUp<'_>]) -> String {
+  let mut output = String::new();
+  for (planned, tests) in streams {
+    output.push_str(&format!("1..{planned}\n"));
+    for (number, mark) in *tests {
+      output.push_str(&tap_line(*number, *mark));
+      output.push('\n');
+    }
+  }
+  output
+}
+
+/// The test numbers of a made-up stream.
+fn numbers(tests: &[(u64, Mark)]) -> BTreeSet<u64> {
+  tests.iter().map(|(number, _)| *number).collect()
+}
+
+#[test]
+fn streams_one_after_another_give_the_sums_of_their_own_counts() {
+  // Three made-up streams, each with its numbers from 1. The second one
+  // shows a number twice and leaves one number of its plan out, so each
+  // stream's numbers must be its own.
+  let streams: [MadeUp<'_>; 3] = [
+    (3, &[(1, Mark::Pass), (2, Mark::Fail), (3, Mark::Skip)]),
+    (
+      4,
+      &[
+        (1, Mark::Pass),
+        (1, Mark::Todo),
+        (3, Mark::Pass),
+        (4, Mark::Pass),
+      ],
+    ),
+    (2, &[(1, Mark::Pass), (2, Mark::Pass)]),
+  ];
+  let counts = read_all(streams_output(&streams).as_bytes()).counts();
+
+  let count = |mark: Mark| {
+    streams
+      .iter()
+      .flat_map(|(_, tests)| tests.iter())
+      .filter(|(_, m)| *m == mark)
+      .count() as u64
+  };
+  let planned: u64 = streams.iter().map(|(planned, _)| planned).sum();
+  let repeated: u64 = streams
+    .iter()
+    .map(|(_, tests)| (tests.len() - numbers(tests).len()) as u64)
+    .sum();
+  let missing: u64 = streams
+    .iter()
+    .map(|(planned, tests)| {
+      let seen = numbers(tests);
+      (1..=*planned).filter(|n| !seen.contains(n)).count() as u64
+    })
+    .sum();
+  assert_eq!(counts.planned, Some(planned));
+  assert_eq!(counts.ok, count(Mark::Pass));
+  assert_eq!(counts.not_ok, count(Mark::Fail));
+  assert_eq!(counts.skipped, count(Mark::Skip));
+  assert_eq!(counts.todo, count(Mark::Todo));
+  assert_eq!(counts.repeated, repeated);
+  assert_eq!(counts.missing, missing);
+}
+
+#[test]
+fn a_test_line_with_no_number_counts_from_1_again_in_each_stream() {
+  let counts = read_all(b"1..2\nok\nok\n1..2\nok\nok\n").counts();
+  assert_eq!(counts.repeated, 0, "a number came twice in one stream");
+  assert_eq!(
+    counts.missing, 0,
+    "a number of a stream's plan did not come"
+  );
+  assert_eq!(Some(counts.ok), counts.planned);
+}
+
+#[test]
+fn a_plan_after_the_tests_of_a_stream_with_no_plan_is_its_plan() {
+  let counts = read_all(b"ok 1 a\nok 2 b\n1..2\n").counts();
+  assert_eq!(counts.repeated, 0, "a number came twice");
+  assert_eq!(counts.missing, 0, "a number of the plan did not come");
+  assert_eq!(Some(counts.ok), counts.planned);
+}
+
+#[test]
+fn a_second_plan_before_any_test_is_not_tap_and_the_first_one_stands() {
+  let first: u64 = 2;
+  let second = first + 1;
+  let output = format!("1..{first}\n1..{second}\nok 1 a\nok 2 b\n");
+  let counts = read_all(output.as_bytes()).counts();
+  assert_eq!(counts.planned, Some(first));
+  assert_eq!(counts.missing, 0, "the second plan began a stream");
 }
 
 #[test]
@@ -475,4 +591,116 @@ fn the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out() {
     "no failure was cut by a budget, so the cut was not tried"
   );
   assert!(whole, "no failure was shown whole");
+}
+
+// devbin's release gates on kovacs (ST1d6c2e2/3f40): one TAP stream after
+// another, from fixtures/devbin-0.1.36/GATES.tsv and its file in
+// kovacs-gates/. With the made-up streams above, this group is the
+// acceptance test AT-3f403ab0.1, for AC-3f403ab0.1.
+
+/// The plan of each TAP stream of an output, in order, by a plain read of
+/// its lines: each line that is `1..` and digits.
+fn plain_plans(output: &str) -> Vec<u64> {
+  output
+    .lines()
+    .filter_map(|line| line.strip_prefix("1.."))
+    .filter(|digits| !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()))
+    .map(|digits| digits.parse().unwrap())
+    .collect()
+}
+
+/// True if the gates said that each of them passed.
+fn gates_said_they_passed(output: &str) -> bool {
+  output
+    .lines()
+    .any(|line| line.starts_with("release: gates: ") && line.contains(" gate(s) passed on "))
+}
+
+#[test]
+fn the_release_gates_read_as_their_list_says_and_their_skips_make_them_incomplete() {
+  let fixtures = fixtures();
+  let list = fs::read_to_string(fixtures.join("GATES.tsv")).unwrap();
+  let mut lines = list.lines();
+  let header: Vec<&str> = lines
+    .next()
+    .expect("the list has a header")
+    .split('\t')
+    .collect();
+  let rows: Vec<&str> = lines.collect();
+  assert!(!rows.is_empty(), "the list has no run");
+  for line in rows {
+    let values: Vec<&str> = line.split('\t').collect();
+    assert_eq!(values.len(), header.len(), "{line}");
+    let field = |name: &str| values[column(&header, name)];
+    let number = |name: &str| -> u64 {
+      field(name)
+        .parse()
+        .unwrap_or_else(|_| panic!("{name} is not a number: {line}"))
+    };
+    let fixture = field("fixture");
+    let output = fs::read_to_string(fixtures.join(fixture)).unwrap();
+
+    // The row's plans are the file's own, in order, and there is more than
+    // one stream.
+    let plans: Vec<u64> = field("plans")
+      .split(' ')
+      .map(|plan| plan.parse().unwrap())
+      .collect();
+    assert_eq!(plain_plans(&output), plans, "{fixture}");
+    assert!(plans.len() > 1, "{fixture} holds one stream only");
+    let planned: u64 = plans.iter().sum();
+
+    let counts = read_all(output.as_bytes()).counts();
+    assert_eq!(counts.planned, Some(planned), "{fixture}");
+    assert_eq!(counts.seen(), planned, "{fixture}");
+    assert_eq!(
+      (counts.ok, counts.not_ok, counts.skipped, counts.todo),
+      (
+        number("ok"),
+        number("not_ok"),
+        number("skipped"),
+        number("todo")
+      ),
+      "{fixture}"
+    );
+    assert_eq!(counts.missing, 0, "{fixture}: a test of a plan is missing");
+    assert_eq!(counts.repeated, 0, "{fixture}: a number came twice");
+    assert!(!counts.bailed, "{fixture}");
+    let exit: i32 = field("exit").parse().unwrap();
+    assert_eq!(exit == 0, gates_said_they_passed(&output), "{fixture}");
+
+    // The verdict, by the one rule for a planned task: the skips are its
+    // one reason, and a skip is never a pass.
+    let words = field("command")
+      .strip_prefix("bin/devbin ")
+      .unwrap_or_else(|| panic!("not a command of bin/devbin: {line}"));
+    let verb = VerbName::parse(words).unwrap();
+    let lens = LensName::Tap;
+    let task = PlannedTask {
+      path: TaskPath::Step { step: 0 },
+      verb: &verb,
+      args: Vec::new(),
+      bound: None,
+      lens: Some(&lens),
+    };
+    let ends = BTreeMap::from([(
+      task.path,
+      Outcome {
+        end: TaskEnd::Exited { code: exit },
+        counts: Some(counts),
+      },
+    )]);
+    let reasons = planned_reasons(&task, &ends);
+    assert_eq!(
+      reasons,
+      vec![Reason {
+        task: task.path,
+        why: Why::Skipped {
+          count: number("skipped")
+        },
+      }],
+      "{fixture}"
+    );
+    assert_eq!(classify(&reasons), Verdict::Incomplete, "{fixture}");
+  }
 }

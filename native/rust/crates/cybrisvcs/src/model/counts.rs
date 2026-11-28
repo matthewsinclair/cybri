@@ -15,8 +15,12 @@ use serde::{Deserialize, Serialize};
 #[serde(deny_unknown_fields)]
 pub struct TestCounts {
   /// The number of tests that the runner said it would run, eg from TAP's
-  /// `1..N` line. `None` if the runner gave no plan. It is on the wire as
-  /// null then, because no plan is a finding. A plan of 0 is not a pass.
+  /// `1..N` line. An output with one TAP stream after another gives the sum
+  /// of the plan of each stream. Each stream after the first begins with
+  /// its plan, and a first stream with none takes the plan that comes after
+  /// its tests. So it is `None` only if the output holds no plan at all. It
+  /// is on the wire as null then, because no plan is a finding. A plan of 0
+  /// is not a pass.
   pub planned: Option<u64>,
   /// Tests that passed, with no skip or todo mark.
   pub ok: u64,
@@ -28,9 +32,10 @@ pub struct TestCounts {
   pub todo: u64,
   /// True if the runner bailed out.
   pub bailed: bool,
-  /// Test numbers from 1 to the plan that the lens did not see.
+  /// Test numbers from 1 to the plan that the lens did not see, in each
+  /// stream, from 1 to that stream's plan.
   pub missing: u64,
-  /// Test numbers that the lens saw more than once.
+  /// Test numbers that the lens saw more than once, in each stream.
   pub repeated: u64,
 }
 

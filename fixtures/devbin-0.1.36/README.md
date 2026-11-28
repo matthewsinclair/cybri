@@ -1,11 +1,12 @@
-# Fixtures: the TAP logs of devbin 0.1.36's howto run
+# Fixtures: the TAP logs of devbin 0.1.36's howto run and its release gates
 
-These are the TAP logs of two real runs of devbin's test suite. The tests of the log filters in cybrisvcs read them, and so does step 1 of the build spike (ST1d6c2e2). devbin's runner sealed the logs on 2026-11-27. dc made these files from a sealed copy of that evidence (WP ST1d6c2e2/5a6f).
+These are the TAP logs of two real runs of devbin's test suite. The tests of the log filters in cybrisvcs read them, and so does step 1 of the build spike (ST1d6c2e2). devbin's runner sealed the logs on 2026-11-27. dc made these files from a sealed copy of that evidence (WP ST1d6c2e2/5a6f). The log of the release gates on kovacs is in `kovacs-gates/`, and its section is below.
 
-| Directory     | The run                                   | devbin revision                               | Result                                         |
-| ------------- | ----------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
-| `howto-run1/` | The howto unit's run                      | `b75db8b480db` (`refs/keep/cybri/howto-run1`) | Red: one test fails, in `whole-vendoredmd.tap` |
-| `howto-run2/` | Its rerun, after the fix of that red test | `2e26e1949b97` (`refs/keep/cybri/howto-run2`) | Green                                          |
+| Directory       | The run                                     | devbin revision                               | Result                                            |
+| --------------- | ------------------------------------------- | --------------------------------------------- | ------------------------------------------------- |
+| `howto-run1/`   | The howto unit's run                        | `b75db8b480db` (`refs/keep/cybri/howto-run1`) | Red: one test fails, in `whole-vendoredmd.tap`    |
+| `howto-run2/`   | Its rerun, after the fix of that red test   | `2e26e1949b97` (`refs/keep/cybri/howto-run2`) | Green                                             |
+| `kovacs-gates/` | The release gates on kovacs, before the cut | `2a8c48c6b472`                                | Green for devbin, and 100 tests carry a skip mark |
 
 Each TAP file is one run of `bin/devbin test bats` over one test file of devbin:
 
@@ -41,10 +42,39 @@ Each absolute path into devbin's own checkout, on the host that ran the tests, n
 
 Each call ran from the root of devbin's checkout, with an empty `TMPDIR` of its own, under `timeout -k 30 1800`, as `bin/devbin test bats <bats_file> <option> <value>`. Each of the three is one argument, with no shell quoting, and an empty option takes no argument. A line splits at each tab, and two tabs in a row hold an empty field: a shell's `read` with a tab in `IFS` joins them. A `--filter` value is the test's title, escaped and anchored. The bound is the time from the line before in the run's summary, so it also holds the time of `bats --count`. A test of the TAP lens in cybrisvcs checks each line against its TAP file: the name of the file, the plan, the counts, and the exit.
 
+## The release gates on kovacs
+
+`kovacs-gates/release-gates.tap` is the log of devbin's kovacs leg on 2026-11-27. The leg ran `bin/devbin release gates` at `2a8c48c6b472` on kovacs, before the cut of 0.1.36, and the gates are `check all`, `test all`, and `doctor`. Step 2 of the build spike runs the same gates through a cybrid on kovacs, and the tests of the TAP lens read this log (WP ST1d6c2e2/3f40). cc made the file from a byte-for-byte copy of the leg's log, with no run.
+
+The log holds two TAP streams, one after the other. The first is the lane of the tests that run in parallel, with a plan of 3303. The second is the lane of the tests that run one at a time, with a plan of 12. 100 tests carry a skip mark, each for what kovacs cannot run, eg a filesystem that is not case-sensitive. The leg's own lines come before the gates and after them, and they are not TAP.
+
+Two changes, each to a local path, and no other byte changed. They add no line and remove no line.
+
+- Each path into the leg's checkout now starts with `/work/devbin`.
+- Each other path into the account's home now starts with `/home/user`.
+
+`GATES.tsv` holds one line for the run, with these columns:
+
+| Column     | What it holds                                                    |
+| ---------- | ---------------------------------------------------------------- |
+| `run`      | The run, which is also the directory of its file                 |
+| `revision` | The devbin revision of the run                                   |
+| `command`  | The command that ran, from the root of devbin's checkout         |
+| `plans`    | The plan of each TAP stream, in order, with a space between them |
+| `ok`       | The number of tests that passed, with no skip or todo mark       |
+| `not_ok`   | The number of tests that failed, with no skip or todo mark       |
+| `skipped`  | The number of tests with a skip mark                             |
+| `todo`     | The number of tests with a todo mark                             |
+| `exit`     | The exit of the command                                          |
+| `seconds`  | The time of the run, in seconds                                  |
+| `fixture`  | The path of the run's file, in this directory                    |
+
+The exit is 0, because the gates say that each of them passed, in their line that starts with `release: gates:`. The time is from the start line to the end line of devbin's own record of the run, which is not in the tree: from 13:38:03Z to 13:57:04Z. A test of the TAP lens in cybrisvcs checks the line against its file: the plans, the counts, the exit, and the verdict. The verdict is incomplete, because a skip is never a pass.
+
 ## Checks
 
 - `SOURCES.sha256` holds the SHA-256 of each source file as it was sealed, under the name of the fixture that it made.
-- `SHA256SUMS` holds the SHA-256 of each fixture, and of the task list. To check them, run `shasum -a 256 -c SHA256SUMS` in this directory.
+- `SHA256SUMS` holds the SHA-256 of each fixture, and of each list. To check them, run `shasum -a 256 -c SHA256SUMS` in this directory.
 - Before each file entered the tree, a scan looked for person names, client names, email addresses, host names, and local paths in it, and found none.
 
 The raw logs stay out of the tree, because they hold local paths.

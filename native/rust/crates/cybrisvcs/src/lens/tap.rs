@@ -1,4 +1,4 @@
-//! The TAP lens: the counts of a TAP stream, and the lines that explain its
+//! The TAP lens: the counts of a task's TAP, and the lines that explain its
 //! failures.
 //!
 //! TAP is the Test Anything Protocol, which bats writes. The lens reads a
@@ -7,6 +7,14 @@
 //! out, and a comment. Any other line, eg a runner's own verdict or the path
 //! of a log, is not TAP, and the lens skips it. So does an indented line,
 //! eg a subtest or a YAML block, which bats does not write.
+//!
+//! An output can hold one TAP stream after another, eg from a runner that
+//! runs its tests in two lanes, each with a plan of its own. A plan that
+//! comes after the tests of a stream that has its plan begins the next
+//! stream, with its own plan and its own test numbers, and the counts are
+//! the sums of the streams. A plan can also come after the tests of a
+//! stream that has none, and then it is that stream's plan. A second plan
+//! before any test of its stream is not TAP, and the first one stands.
 //!
 //! The lens counts, and decides nothing: the verdict rests on its counts.
 
@@ -24,17 +32,20 @@ pub const READ_LIMIT: usize = 64 * 1024;
 /// Reads TAP, and keeps its counts and the lines of its failures.
 #[derive(Debug, Default)]
 pub struct Tap {
-  planned: Option<u64>,
+  /// The stream that the lens reads now.
+  stream: Stream,
+  /// The sum of the plans of the streams before it.
+  earlier_planned: u64,
+  /// The numbers of the plans of the streams before it that those streams
+  /// did not show.
+  earlier_missing: u64,
   ok: u64,
   not_ok: u64,
   skipped: u64,
   todo: u64,
   bailed: bool,
-  /// Each test number that the lens saw.
-  seen: BTreeSet<u64>,
+  /// The test numbers that a stream showed more than once.
   repeated: u64,
-  /// The number of the last test line, for a test line with no number.
-  last: u64,
   /// The start of a line whose newline has not come yet.
   partial: Vec<u8>,
   /// True while the lines that follow belong to a failure.
@@ -78,24 +89,21 @@ impl Tap {
     }
   }
 
-  /// The counts so far.
+  /// The counts so far: the sums of the streams. Each stream after the
+  /// first begins with its plan, so the counts have a plan when the stream
+  /// that the lens reads now has one.
   pub fn counts(&self) -> TestCounts {
-    let missing = self.planned.map_or(0, |planned| {
-      let seen = self
-        .seen
-        .iter()
-        .filter(|&&number| (1..=planned).contains(&number))
-        .count();
-      planned.saturating_sub(u64::try_from(seen).unwrap_or(u64::MAX))
-    });
     TestCounts {
-      planned: self.planned,
+      planned: self
+        .stream
+        .planned
+        .map(|planned| self.earlier_planned.saturating_add(planned)),
       ok: self.ok,
       not_ok: self.not_ok,
       skipped: self.skipped,
       todo: self.todo,
       bailed: self.bailed,
-      missing,
+      missing: self.earlier_missing.saturating_add(self.stream.missing()),
       repeated: self.repeated,
     }
   }
@@ -121,10 +129,7 @@ impl Tap {
     let text = String::from_utf8_lossy(raw);
     match Line::parse(&text) {
       Line::Plan(planned) => {
-        // A second plan is not TAP, and the first one stands.
-        if self.planned.is_none() {
-          self.planned = Some(planned);
-        }
+        self.plan(planned);
         self.in_failure = false;
       }
       Line::Test(test) => self.test(test, raw),
@@ -142,10 +147,28 @@ impl Tap {
     }
   }
 
+  /// A plan line. A plan that comes after the tests of a stream that has
+  /// its plan begins the next stream. A stream with no plan takes this one,
+  /// before its tests or after them. A second plan before any test of its
+  /// stream is not TAP, and the first one stands.
+  fn plan(&mut self, planned: u64) {
+    match self.stream.planned {
+      None => self.stream.planned = Some(planned),
+      Some(before) if !self.stream.seen.is_empty() => {
+        self.earlier_planned = self.earlier_planned.saturating_add(before);
+        self.earlier_missing = self.earlier_missing.saturating_add(self.stream.missing());
+        self.stream = Stream::with_plan(planned);
+      }
+      Some(_) => {}
+    }
+  }
+
   fn test(&mut self, test: TestLine, raw: &[u8]) {
-    let number = test.number.unwrap_or_else(|| self.last.saturating_add(1));
-    self.last = number;
-    if !self.seen.insert(number) {
+    let number = test
+      .number
+      .unwrap_or_else(|| self.stream.last.saturating_add(1));
+    self.stream.last = number;
+    if !self.stream.seen.insert(number) {
       self.repeated += 1;
     }
     match (test.directive, test.ok) {
@@ -176,6 +199,40 @@ impl Tap {
     }
     self.kept_bytes += size;
     self.kept.push(line);
+  }
+}
+
+/// One TAP stream of an output: its plan, and the test numbers that it
+/// showed.
+#[derive(Debug, Default)]
+struct Stream {
+  planned: Option<u64>,
+  /// Each test number that the stream showed.
+  seen: BTreeSet<u64>,
+  /// The number of the stream's last test line, for a test line with no
+  /// number.
+  last: u64,
+}
+
+impl Stream {
+  /// A stream that begins with its plan.
+  fn with_plan(planned: u64) -> Stream {
+    Stream {
+      planned: Some(planned),
+      ..Stream::default()
+    }
+  }
+
+  /// The numbers from 1 to the plan that the stream did not show.
+  fn missing(&self) -> u64 {
+    self.planned.map_or(0, |planned| {
+      let seen = self
+        .seen
+        .iter()
+        .filter(|&&number| (1..=planned).contains(&number))
+        .count();
+      planned.saturating_sub(u64::try_from(seen).unwrap_or(u64::MAX))
+    })
   }
 }
 
