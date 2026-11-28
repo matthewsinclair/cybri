@@ -1,0 +1,14 @@
+{
+  "id": "01M8GYS36JTTX2E1QVHSXZSZR4",
+  "ts": "2026-11-28T11:31:20.403Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-530a368d.2"
+  },
+  "payload": {
+    "evidence": "dc showed it on kovacs on 2026-11-28 by the read-only probe, spike/kovacs/probe.zsh, twice. In the first window, at the bank 4dcf531, the probe gave 21 of 21 checks: the binaries of that revision by their sha256s, cybrid's user unit active in hv's own account, and the one approved key line with restrict, the from option, and the forced command. In the second window, at 8d6ed41, it gave 21 of 21 again, with the key line unchanged. kovacs-sysadm checked kovacs after each window and agrees: the record's sums equal the binaries, the unit is active, and authorized_keys ends with the approved line. vc landed the probe with the bank's other scripts on main as a40883a, with the patch-id of 4dcf531."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GYT2CC9FV3W3DGTHVET4DX",
+  "ts": "2026-11-28T11:31:52.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "A line in the log of cybrid when a stop ends the unit of a job, to place after the proof of step 2, with todo 30 and todo 36. In the run of step 6 alone by dc on kovacs on 2026-11-28, cybrid ended the job right, with the verdict incomplete and its task lost, but its log had no line for it: the launcher writes its line only when systemd-run exits with a failure, and systemd counts the stop as a clean exit. cc answered dc that the host must write the line: about XS, in the remit of cc, and not part of step 2. The criterion of ab5b does not name the line, so ab5b is closed. vc puts it to hv with the next units after step 2, and makes no package before that."
+  }
+}

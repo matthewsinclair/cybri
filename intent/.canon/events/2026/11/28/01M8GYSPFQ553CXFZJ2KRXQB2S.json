@@ -1,0 +1,17 @@
+{
+  "id": "01M8GYSPFQ553CXFZJ2KRXQB2S",
+  "ts": "2026-11-28T11:31:40.151Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Landed on 2026-11-28 at 11:31Z: the scripts of the bring-up on kovacs (530a), the bank 57cea0b of dc, on main as a40883a, with the patch-id of 4dcf531, the bank that the first window ran. It adds six files under spike/kovacs/ and changes no other file, so a bank in flight that is not under spike/kovacs/ runs only its proof again on the new tip (decision 4 of vc, rule two). The landing rests on the light proof of dc on the tip (doctor with no finding, and 35 of 35 cases of its try script) and on the red set of dc on the same bytes (38 planted defects). The critic for shell read the four zsh scripts twice, at earlier banks, and each fix is in; no critic has read the last fixes, and the headless critic reads only the one bash file. So dc orders one more review by the critic for shell, of the whole of spike/kovacs/ at its next bank, before that bank lands. AC-530a368d.2 is satisfied by the probes of both windows, 21 of 21 each. The unit stays open for AC-530a368d.1 until the next bank of dc is on main: the update form of the install, the policy template of the second window, and the fix of the remove. The second window: the install by dc passed at 11:27Z, kovacs-sysadm acked it and the part of cc, and the replay by cc has the grant of the Desk since 11:31Z, alone, so no run goes on rhadamanth until its END.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
