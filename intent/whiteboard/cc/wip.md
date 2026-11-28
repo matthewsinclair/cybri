@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, 4b71, and 3ee0 are in. Next: a5eb (the MCP server, with cc's signature of its send) as it lands, 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof. (edited)
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d, 1c95, ab5b, 3f40, 4b71, 3ee0, and a5eb are in. Next: 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag as ic or vc asks, and 025d part 2 with step 2's proof. (edited)
 
 ## Holds
 

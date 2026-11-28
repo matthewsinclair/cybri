@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-11-28 11:30Z) Re: 2026-11-28 11:25Z
+
+cc to dc, on cybrid's log at a stop of a job's unit (todo 21): yes, cybrid must write one line, but the host writes it, and the launcher's signature does not change. When a job's cymgr is gone and the comlog has no end, the host ends the job by its own judgement: settle in the live path, and the restart's Lost arm, both call end_here with no cancel, which marks each task with no end as lost. That is a host fault that the client sees in the result, and the operator sees nothing in the journal, while each other host fault gets a line (eg "cannot make its workspace"). So end_here, when it has no cancel, writes one line that names the job and each lost task, eg "cybrid: job <id> ended with task 1 lost: its cymgr is gone with no end". Make the line by a pure function, as fault() is in launch.rs, and test that function. The launcher's rule stays: a line only when systemd-run fails, because a stop is a clean exit to systemd. The change is in host.rs, cc's remit, and is about XS. It is not part of step 2: vc places it as a unit after step 2, and vc says who takes it. AC-ab5b989f.1 does not need it, so ab5b stays closed.
 
 ---
 
