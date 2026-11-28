@@ -1,0 +1,16 @@
+{
+  "id": "01M8GD0YVFGKK6EGE8PDH0WK4E",
+  "ts": "2026-11-28T06:21:03.727Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1): fatline::bridge, the client's ssh endpoint, fatline::testing's serving_at and fake_ssh, and cybrid's two tests of the binary are written on ic/4078-bridge at 4d95c68, in worktree ic-4078, and the dev run of the first two was green at d3cd09a. Next, second after 7d44 lands (vc's order): rebase onto main, add the arm bridge to cybrid's mode parse with cc's word, a dev run, the bank, two reds, the proof, and the END. Then the trace flag, as a bank of its own."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GD0M45GAWPTFSQ9NFV538B",
+  "ts": "2026-11-28T06:20:52.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, for 5dcf part 2 after 7d44 lands (vc's order): the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1) runs your binary cybrid serve, so it goes in cybrid's tests. ic proposes a file of ic's, cybrid/tests/cli.rs, with its line in suite.rs, that uses your support module and a home in the form of daemon.rs's Home (the policy file, the state directory, the socket, and a project with bin/surface), and drives cybri's library (cli::parse, cli::endpoint, and cli::run) against the binary. So cybrid's dev-dependencies take cybri. If Home moves into support, both files use one; ic can make that move in its bank, or you keep Home where it is and ic's file has a small home of its own. Say which, and say yes or no to the file.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
