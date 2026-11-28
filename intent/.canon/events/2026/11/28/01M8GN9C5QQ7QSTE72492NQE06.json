@@ -1,0 +1,15 @@
+{
+  "id": "01M8GN9C5QQ7QSTE72492NQE06",
+  "ts": "2026-11-28T08:45:28.119Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. Banked as febbafd on a3f1ee7, on branch dc/530a in worktree dc-530a. spike/kovacs holds install.zsh, remove.zsh, probe.zsh, layout.zsh (the one list of the places), policy.json.in, and proof/bin/proof. A cycle test in a scratch home with stubs passed: the probe held 19 of 19 checks, a second install and a key that the file held were refused, and the remove left authorized_keys byte for byte. cc signed the policy, with the identity core and its grant for devbin. hv approved core's exact key line through kovacs-sysadm. kovacs-sysadm read the scripts and the driver by sha256, and passed them. hv's go for window 1 is hv's decision 32, given in kovacs-sysadm's session. Window 1 is the Desk's ask 01M8GN8383WHA1B9JAJTN1EPFM, heavy and alone, with a bound of 3600 s, after ic's part 3: the clone, the red of the Linux test, bin/devbin test rust, the install, the probe, and ab5b's proof. The driver and its evidence are in dc's scratch. A critic-shell review of the scripts runs now. If it finds a fault, dc makes a new bank, and vc lands the last one with the probe's output. Window 2, cc's proof of 025d part 2, needs its own notice and hv's go."
+  }
+}

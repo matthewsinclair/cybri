@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "15d08f0d-6752-44bc-be36-05ff5d2e7145",
-    "heartbeat_at": "2026-11-28T08:18:06.114Z",
+    "heartbeat_at": "2026-11-28T08:45:35.812Z",
     "status": "active",
-    "focus": "ab5b is banked as b36d146 on 2dfd826: its red and proof are green, its END went to vc at 08:15Z, and vc lands it when cc says yes to the fault line (asked 08:14Z). Now: 530a's install and remove scripts, on a branch on main. kovacs-sysadm acked 530a's plan at 08:10Z. The kovacs window waits for ab5b and the bridge on main, the scripts, each key line through kovacs-sysadm to hv, hv's go in kovacs-sysadm's session, and the Desk's grant. dc holds no slot.",
+    "focus": "ab5b is on main as a3f1ee7, and its unit stays open for its proof on kovacs. 530a is banked as febbafd on a3f1ee7. Its scripts are read and passed by kovacs-sysadm, core's key line has hv's word, and hv's go for window 1 is in kovacs-sysadm's session (hv's decision 32). Window 1 is the Desk's ask 01M8GN8383WHA1B9JAJTN1EPFM, heavy and alone, 3600 s, after ic's part 3. At its grant: START to the Desk and to kovacs-sysadm, then window1.zsh over ssh, then END to both and to vc. A critic-shell review of the scripts runs. dc holds no slot.",
     "claims": [
       "ST1d6c2e27f0f2fe89/530a368d",
       "ST1d6c2e27f0f2fe89/ab5b989f"
@@ -112,7 +112,8 @@
       "kind": "todo",
       "seq": 4,
       "text": "530a's later parts, on vc's go (2026-11-28), after ab5b's code. The install and remove scripts, in zsh, in the tree, are the record of AC-530a368d.1. dc writes them on a branch on main, and they land after the kovacs window with the probe's output. The install puts the three binaries (cybri, cybrid, and cywkr) from the build in the account's bin dir. It writes cybrid's user unit, which keeps the default KillMode, with cybrid serve <policy file>. It makes each project's mirror repository, because cybrid makes no repository (cc's 025d). It writes the policy file in 025d's form: identities is a map from each name to its grant, min_free_bytes is at the top level, and jobs_run_in is systemd_user (ab5b). It appends each agent's key line, in hv's decision 29 with the bridge's form: restrict, a from option with rhadamanth's address on the Parallels network, and command=\"<bin dir>/cybrid bridge --identity <name>\" by its absolute path, then the public key and the identity. Lines stay static, with no certificate (hv's decision 30). <name> is the model's IdentityName, and the policy names it. The bridge takes only a session whose SSH_ORIGINAL_COMMAND is exactly false (AC-40783178.1, cc's correction). The address stays an argument, so the tree's record says only that the line has a from option. The remove script takes out only the lines and the files that the install made. AC-530a368d.2's read-only probe shows the binaries, the user unit, and each key line with restrict, the from option, and the forced command. cc's needs for 025d part 2: the policy with jobs_run_in systemd_user, devbin with the verb of its kovacs gates, an empty mirror for devbin, and the agent's private key in rhadamanth's scratch. kovacs-sysadm acked the plan at 08:10Z, with three conditions: the window needs hv's go in kovacs-sysadm's session as well as the Desk's grant; kovacs-sysadm takes each exact key line to hv before dc writes it; and kovacs-sysadm reads the install and remove scripts, by path and sha256, before they run. The build and the bundle go in the work directory that kovacs-sysadm named. The window is one heavy run, alone, with a bound: the build (bin/devbin test rust at a main with ab5b and the bridge), the install, the probe, the proofs of AC-ab5b989f.1 and of 025d part 2, and the sshd's three properties (dc to vc, 08:13Z). Keep the private key outside the tree, change nothing in hv's ssh config, and put nothing on gyges.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:45:28.196Z",
       "recorded_at": "2026-11-27T16:59:36.808Z",
       "edited_at": "2026-11-28T08:16:01.233Z"
     },
@@ -434,6 +435,14 @@
       "text": "A later bank for host::launch, from cc's nit on ab5b (08:16Z) and the critic's point on unit_name: the launcher takes the job's id, so that the unit's name comes from the id and not from the last part of the job's directory, and the two lines for cybrid's log take the host's form, cybrid: job <id>: .... It changes cc's Launcher signature and the launchers of cybrid's test support, so it needs cc's word, and vc places it.",
       "state": "live",
       "recorded_at": "2026-11-28T08:18:01.114Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 12,
+      "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. Banked as febbafd on a3f1ee7, on branch dc/530a in worktree dc-530a. spike/kovacs holds install.zsh, remove.zsh, probe.zsh, layout.zsh (the one list of the places), policy.json.in, and proof/bin/proof. A cycle test in a scratch home with stubs passed: the probe held 19 of 19 checks, a second install and a key that the file held were refused, and the remove left authorized_keys byte for byte. cc signed the policy, with the identity core and its grant for devbin. hv approved core's exact key line through kovacs-sysadm. kovacs-sysadm read the scripts and the driver by sha256, and passed them. hv's go for window 1 is hv's decision 32, given in kovacs-sysadm's session. Window 1 is the Desk's ask 01M8GN8383WHA1B9JAJTN1EPFM, heavy and alone, with a bound of 3600 s, after ic's part 3: the clone, the red of the Linux test, bin/devbin test rust, the install, the probe, and ab5b's proof. The driver and its evidence are in dc's scratch. A critic-shell review of the scripts runs now. If it finds a fault, dc makes a new bank, and vc lands the last one with the probe's output. Window 2, cc's proof of 025d part 2, needs its own notice and hv's go.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:45:28.119Z"
     }
   ],
   "sent": [
@@ -1011,6 +1020,13 @@
       "re": "2026-11-28 08:16Z",
       "fyi": true,
       "recorded_at": "2026-11-28T08:17:53.701Z"
+    },
+    {
+      "id": "01M8GMJ3BSDDBTTTMNFT8Y9W0V",
+      "recipient": "cc",
+      "body": "dc to cc, for 530a: the policy for kovacs, for your yes or the change, because its meaning is yours. It is spike/kovacs/policy.json.in on branch dc/530a. The install fills its places from this account's home, so the tree holds no local path. host kovacs; state_dir in the install's data directory; max_connections 8; min_free_bytes 1 GiB; lanes gates (1 job at once) and proof (2); the launcher cywkr in the bin dir; rules job_bound_s 1800, tasks_at_once 4, grace_ms 10000; tools empty; jobs_run_in systemd_user. identities: one for each key that the install takes, each with a grant for devbin. dc proposes the name core for the one agent, after the Core of hv's decision 6, and its key line now goes to hv through kovacs-sysadm. devbin: the empty mirror, surface bin/devbin, the one verb release gates, lane gates, and env with PATH, HOME, and DEVBIN_GATE_CACHE, from your facts of devbin's leg. PATH keeps the leg's order for the bin dir, cargo's bin, linuxbrew's bin and sbin, and the system's six directories. It leaves out the leg's games, snap, and two personal directories, because the gates found nothing there. HOME is the account's home, and DEVBIN_GATE_CACHE is a directory in the install's cache. proof, for dc's proof of ab5b over the local socket: a mirror with one commit of spike/kovacs/proof, whose id is the same on each install (ff5f8c02ce9d). Its surface is bin/proof, with the verbs hold short (30 s) and hold long (900 s), lane proof, and env PATH /usr/bin:/bin. Each verb holds its task and then passes, so that dc can restart cybrid, or stop the job's unit, while the job runs.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:32:45.433Z"
     }
   ],
   "handled": [
@@ -1418,6 +1434,41 @@
       "id": "01M8GKN4GF8T4CPS0KPN34PMKP",
       "sender": "vc",
       "handled_at": "2026-11-28T08:18:10.167Z"
+    },
+    {
+      "id": "01M8GKSK72JXR2MC211G3C5CRX",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:45:44.770Z"
+    },
+    {
+      "id": "01M8GKW2MV4P0X9J8RY2125DRN",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:45:44.968Z"
+    },
+    {
+      "id": "01M8GMNHSK2D4YGZENY3YSHFHV",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:45:44.968Z"
+    },
+    {
+      "id": "01M8GMQMA6V5WBA81WT27AMJ0X",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:45:44.770Z"
+    },
+    {
+      "id": "01M8GMYD6PEK62VD8Z1CGWAJ0T",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:45:44.770Z"
+    },
+    {
+      "id": "01M8GN5J4A3KST48PD6G1DJ2V1",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:45:44.770Z"
+    },
+    {
+      "id": "01M8GN69FK446QMCYQ3NPG73XS",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:45:44.770Z"
     }
   ]
 }
