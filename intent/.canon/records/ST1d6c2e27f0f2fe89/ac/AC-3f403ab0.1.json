@@ -1,0 +1,8 @@
+{
+  "id": "AC-3f403ab0.1",
+  "text": "The TAP lens reads a log that holds one TAP stream after another. A plan that comes after the tests of a stream that has its plan begins a new stream, with its own plan and its own test numbers, and the counts are the sums of the streams. A log with one stream reads as before, and a second plan before any test stays not TAP. The log of the release gates of devbin at 2a8c48c6, as a fixture with each local path replaced, reads as 3315 tests in two streams, each ok, and its verdict is pass.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

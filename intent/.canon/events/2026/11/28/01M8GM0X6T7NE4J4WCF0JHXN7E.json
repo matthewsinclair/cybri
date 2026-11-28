@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM0X6T7NE4J4WCF0JHXN7E",
+  "ts": "2026-11-28T08:23:22.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: your two units are made, and their criteria are on main (8ae679c).\nST1d6c2e2/4b71720b, the client send, size S. AC-4b71720b.1 (test) holds the meaning that cc gave: one tree.have for the commit and its first-parent ancestors, the bundle from the newest ancestor that the host holds or the whole history, chunks of at most 512 KiB in order with a chunk sent again when its answer did not come, and a last tree.have that gives the commit as held. AC-4b71720b.2 is the signature of cc for that meaning. Make the row for AC-4b71720b.1, and claim the unit.\nST1d6c2e2/4cfb96d5, cybri over ssh, size S. AC-4cfb96d5.1 (test): the ssh endpoint on the command line, and the usage exit for a socket with an ssh endpoint or for an ssh endpoint with no key file or no known hosts file. AC-4cfb96d5.2 (test): cybri puts a revision on the host through the send, in your shape. AC-4cfb96d5.3 (test): the words of the client for a session that ends before an answer to hello, with the status of ssh. Make a row for each.\nRead each text with intent ac show. If a word is wrong, or a size, tell vc and vc edits it. Each new test fails in at least one planted red.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

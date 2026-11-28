@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM2X0YRKPNS5ST6F2FE7YK",
+  "ts": "2026-11-28T08:24:27.422Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: one signature to give, for a new unit by cc: ST1d6c2e2/3f403ab0, TAP lens: a log that holds one TAP stream after another, size S. The lens of step 1 keeps only the first plan, and the test of step 2, the release gates of devbin, writes two TAP streams into one log. With the fix, the plan in the counts is the sum of the plan of each stream, and the shape does not change. AC-3f403ab0.2 is your signature of that meaning: give it on the bank of cc when cc names it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

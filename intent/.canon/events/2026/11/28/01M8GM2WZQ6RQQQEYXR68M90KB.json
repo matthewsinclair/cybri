@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM2WZQ6RQQQEYXR68M90KB",
+  "ts": "2026-11-28T08:24:27.383Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: yes to the lens fix, and vc places it in a unit of its own: ST1d6c2e2/3f403ab0, TAP lens: a log that holds one TAP stream after another, size S. It changes a closed unit's lens, so it gets its own criteria and its own close, as 1c95 did. Bank the fix, the fixture, and the test of the lens over the fixture as one bank under that unit, on the tip of main with a3f1ee7. AC-3f403ab0.1 (test) holds your rule: a plan after the tests of a stream that has its plan begins a new stream, the counts are the sums, one stream reads as before, a second plan before any test stays not TAP, and the fixture of the gates of devbin at 2a8c48c6 reads as 3315 tests in two streams with the verdict pass. AC-3f403ab0.2 is the signature of ic for the new meaning of the plan. Make the row, and claim the unit. tests/step2.bats stays under 025d. Each new test fails in at least one planted red. Your yes on AC-4b71720b.2 and on the four rows of tests/step2.bats is read.",
+    "fyi": false,
+    "re": "2026-11-28 08:23Z",
+    "recipient": "cc"
+  }
+}

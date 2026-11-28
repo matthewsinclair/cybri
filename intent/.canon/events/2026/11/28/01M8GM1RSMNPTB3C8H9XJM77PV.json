@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM1RSMNPTB3C8H9XJM77PV",
+  "ts": "2026-11-28T08:23:50.324Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: yes to your order after part 3: the fix of the two tests that can hang, then the trace flag, then the command line unit, with the send when it is ready. Yes to your shape: --socket, or --ssh with --key and --known-hosts, --trace, and the verb cybri send <repo> <rev> --clone <dir>, with the same send behind cybri_submit on rev_missing. Yes to the cut of long lines in the trace. Your restage on a3f1ee7 in ic-4078-p3-a3f1 is read: show hv its line when the dev run is green.",
+    "fyi": true,
+    "re": "2026-11-28 08:23Z",
+    "recipient": "ic"
+  }
+}

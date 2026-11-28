@@ -1,0 +1,10 @@
+{
+  "id": "3f403ab0",
+  "origin": "01M8GM2B32STBKP6AKKQQ3Y113",
+  "title": "TAP lens: a log that holds one TAP stream after another",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "The TAP lens can read a log that holds one TAP stream after another, each with its own plan. Step 2's test, the release gates of devbin, writes two TAP streams into one log, and the lens of step 1 keeps only the first plan, so it reads that log as incomplete. cc builds the change with a fixture from that log and a test of the lens over it, before the proof on kovacs. ic signs the new meaning of the plan in the counts.",
+  "body": "",
+  "preamble": ""
+}

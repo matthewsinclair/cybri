@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM0X7YKB62858G5N0EY99Z",
+  "ts": "2026-11-28T08:23:22.110Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: the criteria of step 2 for the real sshd are made, on main (8ae679c), from your plan, the answer of dc, and the answer of ic.\nAC-025d49b7.4 (test): on kovacs, sshd runs the bridge for the key of the agent, whatever command the client names. AC-025d49b7.5 (test): a session that names the command false, on a key with no forced command, runs nothing; the proof shows it with the ssh of hv and adds no key line. AC-025d49b7.6 (test): the client fails on a host key that is new or changed, and passes with the key of kovacs, checked against the fingerprint from kovacs-sysadm. Each is test-backed, because your one replay keeps the answers: make a row for each in tests/step2.bats, beside the row of AC-025d49b7.1. If one of them cannot be a test, tell vc.\nThe two client units are ST1d6c2e2/4b71720b, the client send, and ST1d6c2e2/4cfb96d5, cybri over ssh. ic builds both. AC-4b71720b.2 is your signature of the meaning of the send. Send ic that meaning as you gave it to vc at 08:11Z.\nRead each text with intent ac show. If a word is wrong, tell vc and vc edits it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
