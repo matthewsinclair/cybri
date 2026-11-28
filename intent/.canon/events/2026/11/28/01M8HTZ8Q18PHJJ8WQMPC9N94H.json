@@ -1,0 +1,15 @@
+{
+  "id": "01M8HTZ8Q18PHJJ8WQMPC9N94H",
+  "ts": "2026-11-28T19:44:02.785Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The word of hv to vc for an architectural review of Cybri. hv wrote in the window of vc on 2026-11-28, read by vc by 19:41:49Z: \"1. we need to localfold and compact here first of all. so lets do that first.2. once the localfold+compact is done, I want you to kick off a background task to do an architectural review of Cybri and work out if there are any things we can to rhe architecture to tighten up the raw (non-paralellised) performance. if necessary, kick off a Socrates subagent to really get into rhe details and come up with material improvements.\" and then: \"ok?\" vc answered yes. The reading of vc. One: vc folds its own board, and hv compacts the window of vc; the other seats do not fold, and they go on with the order of the night. Two: after the compact, vc starts one agent in the background that reads the design, the code, and the runs of the measure of step 3, and that proposes changes to the architecture that cut what one job costs with no parallel work: the calls and the tokens of the agent, and the wall time. It reads only: it runs no build and no test, it takes no slot, and it touches no host. Where a change is of size M or more, or changes the wire or a rule of the design, vc starts a socrates agent that presses it. Then cc and ic read the findings, because the contract is theirs, and vc puts the choices to hv. The brief of vc for it is in the scratch of vc, at 20261128/arch-review/brief.md. Source: hv on 2026-11-28, in the window of vc. Wording: vc's. The words in quotes are those of hv."
+  }
+}

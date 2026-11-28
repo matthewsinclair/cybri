@@ -1,0 +1,15 @@
+{
+  "id": "01M8HTZ8RBFG8ASC97FFPDCF9Q",
+  "ts": "2026-11-28T19:44:02.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The workload of the test on two workers: W1, with 8 revisions. hv wrote in the window of cc on 2026-11-28, at 19:42:27Z by the record of the session of cc: \"go with W1, 8 revisions\". On the screen of hv were two reports of cc. The first said that the plan of cc for the test on two workers was ready for the morning of hv, with its ceiling of 1.5 times in its first lines and each choice with its cost. The second, earlier, gave the recommendation of the plan, and its words are between the marks. BEGIN: the green job's 17 test files at 8 revisions of devbin. That's 136 tasks and about 13 minutes of task time :END. The reading of cc, and of vc: hv chose the workload W1 of section 3.1 of the plan, the 17 files of the green job of step 1 at 8 revisions of devbin, one job for each revision. It rules on nothing else: the arms, the cap of a run, and what goes on gyges stay for hv. It is no go for an act on gyges, and it is no go for a run: the expected answers of the 8 revisions still need one booked run on rhadamanth, in its order. cc proposes the 8 revisions from a read of the history of devbin. The plan is in the scratch of cc, at 20261128/two-workers/plan.md. Source: hv on 2026-11-28, in the window of cc, relayed by cc. Wording: vc's, from the relay. The words in quotes are those of hv, and the text between the marks is that of cc."
+  }
+}
