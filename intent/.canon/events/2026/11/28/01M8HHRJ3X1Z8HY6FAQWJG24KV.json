@@ -1,0 +1,15 @@
+{
+  "id": "01M8HHRJ3X1Z8HY6FAQWJG24KV",
+  "ts": "2026-11-28T17:03:05.853Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The route to hv for what is on kovacs or on gyges. hv wrote in the window of devbin-vc, the Desk, on 2026-11-28, and the Desk read it by 17:02Z and passed it to vc: \"ok, heads up: i cant see gyges or kovacs from here, so if there are issues there, you;ll need to route them thru here, ok?\" The reading of the Desk, and of vc: until hv says otherwise, hv does not type in the window of kovacs-sysadm, as hv did for decisions 46, 50, and 51. What kovacs-sysadm or gyges-sysadm needs from hv goes to the Desk. The go of hv for each act of Cybri on kovacs comes in the window of vc or of the Desk, and it reaches kovacs-sysadm by relay, quoted with its time, as decision 38 of hv says. The go of decision 50 for the one job of the live run of step 3 stands. The notice of the live run still goes from vc to kovacs-sysadm (decisions 37 and 50 of hv). Source: hv on 2026-11-28, in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc's. The words in quotes are those of hv, as devbin-vc quoted them."
+  }
+}
