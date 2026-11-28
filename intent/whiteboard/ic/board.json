@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with tests in fatline, cybri, and cybrid. Work in progress in worktree ic-4078-trace, not yet built. 5dcf is on main and closed.",
+      "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with 7 tests in fatline, cybri, and cybrid. Green in its first dev run: 4b152fa in worktree ic-4078-trace, on the hang fix (472 tests passed, check all passed). It banks after the fix lands, with its proof; it has no criterion. 5dcf is on main and closed.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T07:35:18.718Z"
+      "edited_at": "2026-11-28T07:38:29.409Z"
     },
     {
       "node": "ic",
@@ -178,9 +178,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 7,
-      "text": "ST1d6c2e2/4078 the hang fix, an XS bank of its own after part 3 and before the trace flag (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within a bound. It is green in its cold dev run at 17ebe60 in worktree ic-4078-hang (415 tests passed, check all passed). Its red is ready: 2 defects that hung a test before the fix, which must now fail within the bound. It banks on main's tip after part 3 lands.",
+      "text": "ST1d6c2e2/4078 the hang fix, an XS bank of its own after part 3 and before the trace flag (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within a bound. It was green in its cold dev run at 17ebe60 (415 tests passed, check all passed), and it is now moved onto part 3's new form: 129878a in worktree ic-4078-hang, on part 3's work in progress 2c62b68. Its red is ready: 2 defects that hung a test before the fix, which must now fail within the bound. It banks on main's tip after part 3 lands.",
       "state": "live",
-      "recorded_at": "2026-11-28T07:35:18.566Z"
+      "recorded_at": "2026-11-28T07:35:18.566Z",
+      "edited_at": "2026-11-28T07:38:29.264Z"
     }
   ],
   "sent": [
