@@ -1,0 +1,14 @@
+{
+  "id": "01M8HZ94RT35V3F5TV5JVH2AZW",
+  "ts": "2026-11-28T20:59:20.730Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cceb6251.4"
+  },
+  "payload": {
+    "evidence": "ic measured arm two again on 2026-11-28, from 20:15:09Z to 20:47:15Z by its harness, in the Desk's ask 01M8HWM26K3ZM1PEPX20NRCZR6: six runs of the MCP arm alone, three of the green job and three of the red job, on the build of main at 6c402f5, with the harness of the measure at the manifest 48004654. That manifest differs from the one of the 12 runs in the binaries, in two limits of claude for one MCP call, which the harness sets to 600 s in the environment of the arm, and in a check of the calls after each run. Each run ended with exit 0 and gave its expected answer, for USD 0.54 in all, and the key of hv is in no file of a run, by the END of ic. The medians, with those of arm one of the 12 runs beside them. Green job: 5 API calls (5, 5, 4) and USD 0.0808, against 9 and 0.1291. Red job: 6 API calls (5, 6, 6) and USD 0.0960, against 8 and 0.1432. Output tokens: 2,413 against 3,709, and 2,838 against 3,560. So the pass line of decision 55 of hv holds on both jobs, in API calls and in USD. vc read the figures from the files of each run with its table script, which counts nothing again, and gave hv the table in the window of vc by 20:51Z, with one caveat: net of the calls of arm one to the sandbox of the measure, the red job is 6 calls against 6. The runs are in the scratch of ic, under cc55/runs, as fix-a2-green-1 to fix-a2-red-3, and the table of vc is in the scratch of vc, at 20261128/cc55/table-2nd.out."
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-cceb
 title: The agent's side after the measure: a work's schema in cybri_submit, each task's counts in cybri_status, a longer wait, and the tap lens's words
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-cceb: The agent's side after the measure: a work's schema in cybri_submit, each task's counts in cybri_status, a longer wait, and the tap lens's words
