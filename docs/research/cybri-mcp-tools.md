@@ -19,7 +19,7 @@ ic wrote this proposal for unit a5eb of the build spike (ST1d6c2e2), and no code
 | Tool           | Arguments                                                                                     | Answer                                                                                       | Budget                |
 | -------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------- |
 | `cybri_facts`  | `host`                                                                                        | The host: its name, the system, cores, memory, load, disks, lanes, and tool versions         | none: facts are small |
-| `cybri_submit` | `host`, `request` (an id that the Claude chooses, so that a retry gives the same job), `work` | `{job}`                                                                                      | none                  |
+| `cybri_submit` | `host`, `request` (an id that the Claude chooses, so that a retry gives the same job), `work` | `{job}`, and the digest and the size of a bundle that the tool sent for the work             | none                  |
 | `cybri_wait`   | `host`, `jobs`, `until` (`any` or `all`), `bound_s`                                           | Each job and its state, and whether the bound passed first                                   | none                  |
 | `cybri_status` | `host`, `job`, `budget`                                                                       | Each task of the job and where it stands, cut to the budget, with "shown X of Y"             | default 2048 bytes    |
 | `cybri_result` | `host`, `job`, `budget`                                                                       | The verdict and what it rests on: counts, the first failures that fit, and what was left out | default 2048 bytes    |
@@ -30,11 +30,13 @@ ic wrote this proposal for unit a5eb of the build spike (ST1d6c2e2), and no code
 
 AC-a5eb5e67.1 covers steps 1 and 2, so one Claude reaches two hosts, and hv's target is a pool of N workers. A server for each host would put the seven tools in the Claude's context once for each host. So the proposal is one server, and a `host` argument on each tool.
 
-- The client keeps its own list of hosts, in a file that the human writes: each host's name, and its endpoint. An endpoint is the local socket, or an ssh destination with the agent's key and the known hosts file, as fatline's client takes them.
+- The client keeps its own list of hosts, in a file that the human writes: each host's name, its endpoint, and which of the agent's keys the client offers there. An endpoint is the local socket, or an ssh destination with the agent's key and the known hosts file, as fatline's client takes them.
+- The list gives no right. It says which hosts a Claude can reach, and how. The host's policy alone decides what an identity may do, because cybrid is the one arbiter on its host, and a grant on the client's side would be a second home for the same rule. A host's refusal is final, and the list never widens it (cc's meaning).
+- No tool changes the list, so a Claude cannot add a host.
 - `cybri mcp` reads the list when it starts, and each tool's schema gives `host` as one of the list's names. So a Claude sees the names in the schema, and no call is needed to learn them.
 - A Claude can only name a host of the list. It cannot give an endpoint, a path, or a key, so the list is the whole of what it can reach.
 - With one host in the list, `host` is that host by default.
-- Cost: XS for ic, the list's shape and the argument. cc says what the list means, eg if each host has a grant of its own.
+- Cost: XS for ic: the list's shape and the argument.
 
 ## The tree
 
@@ -42,8 +44,14 @@ A Claude cannot send a bundle's chunks: that is binary data, and many calls. The
 
 - When the host refuses a submit with `rev_missing`, the server asks the host with `tree.have` which revisions it holds, makes a git bundle of the missing commits from the client's own clone of the project, sends it with `tree.put` in chunks, and submits again, once.
 - The client's list names the local clone of each project, so the Claude names no path.
+- The work names its revision, so the commits that the revision needs are a part of that submit, and not a second act (cc's meaning). Five limits hold:
+  - the bundle holds only commits reachable from the work's revision, from the project's clone that the list names;
+  - it goes only to a host whose answer was `rev_missing` for that project, so a `repo_unknown` sends nothing;
+  - the tool sends it once for each submit;
+  - a revision that the clone does not hold as a commit is refused, and the tool makes no commit;
+  - the tool's answer says that it sent a bundle, with its digest and its size, so no transfer is silent.
 - The Claude sees only the submit's answer, or a refusal: the host's, or the transfer's, with its next step.
-- Cost: S for ic: the bundle, the chunks, and one retry, over fatline's client, which part 2 of 4078 has. cc says what it means, eg that a submit may send a tree that the Claude did not ask for by name, because the work names its revision.
+- Cost: S for ic: the bundle, the chunks, and one retry, over fatline's client, which part 2 of 4078 has.
 - The other choice is one tool, `cybri_push`, which the Claude calls after a `rev_missing`. It costs one more tool in each context and two more calls for each push, so ic does not propose it.
 
 ## Points for hv
