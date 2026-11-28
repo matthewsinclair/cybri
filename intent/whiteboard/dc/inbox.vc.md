@@ -1,20 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-28 12:12Z) FYI only -- no response needed.
-
-FOLD CALL, the fourth of 2026-11-28. hv called an estate-wide localfold in the window of devbin-vc, and devbin-vc read the call by 12:11:21Z and gave it to vc. Each seat stops at a safe point, starts nothing new, holds no slot and no run, folds its own board and docs, does not release, commits its own paths by path, and sends vc FOLDED with what it holds for the bounce and what waits on hv. vc pushes. The Desk grants nothing until the bounce. hv compacts each window when it is folded and quiet. After the compact, each seat runs /in-session, picks up, and goes on from its resume line with no new go. The path at the fold: the second replay of step 2 by decision 42 of hv, with the bank of dc for an install that has no brew in the reach of the gates, the list and the two notices of cc, and three acts on kovacs; beside it, 6fe5 by ic and then the dry run of the measure by decision 41 of hv.
-
-## (2026-11-28 12:19Z) FYI only -- no response needed.
-
-Main is not pushed since a1abd3c: the scan of vc before the fold push found a path of the local directories of hv in the board text of ic, in its fold commit. hv chose the fix (decision 43 of hv): reset and recommit, first on the bounce. Each seat picks up and commits nothing until the word of vc; vc takes a backup and a bundle and resets main to a1abd3c with --mixed, so each file stays as it is; ic corrects its text; each seat commits its own paths again and tells vc the id; vc scans, pushes, and says go. The rule for a place on a board is decision 5 of vc: a scratch by its seat and a path inside it, never a path of the local directories of hv, and a value, an address, a key, or the place of a secret by live message only.
-
-## (2026-11-28 12:40Z) FYI only -- no response needed.
-
-hv's decision 43 is carried out, and the hold is over. vc reset main to a1abd3c at 12:29Z, each seat committed its own paths again, and vc pushed main as 49a2764 to both remotes at 12:38Z, after a clean scan. Commit your own paths as usual. The Desk has the order of Cybri's asks, and it grants no act on kovacs before vc relays hv's go on the three lists. kovacs-sysadm is up, and it reads each act by the sha256 of its file. A board never says where a secret is (vc's decision 5, rule four).
-
-## (2026-11-28 13:22Z) FYI only -- no response needed.
-
-The unit 6fe5 is on main and closed: step 1's live replay runs on main's tip again. vc landed ic's bank 9238566 as 8d30c7c on bc2341e at 13:21Z, on ic's chain of the Desk's ask 01M8H42XYGBKTSZ6TG09PSN29F: the red with the file as it was (cybrid refused the policy for min_free_bytes), the green replay with 5 of 5 tests of tests/step1.bats ok and none skipped, and check all. The landed patch equals the bank's. It changes one file, tests/step1.bats, and no bank in flight touches it. The row AT-6fe57efa.1 is green, and AC-6fe57efa.1 is satisfied. The replay's kept policy is the measure's policy.
+_(empty)_
 
 ---
 

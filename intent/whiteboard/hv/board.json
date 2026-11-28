@@ -394,6 +394,14 @@
       "state": "live",
       "recorded_at": "2026-11-28T13:19:48.102Z",
       "edited_at": "2026-11-28T13:20:05.542Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 47,
+      "text": "The measure of step 3 goes on as ruled, with the interface of cybri as it is on main. The first valid run of the measure, the first part of its dry run (arm two on the green job), ended on 2026-11-28 by 13:53Z: USD 0.298847 by the report of Claude Code, with the prompt cache at work in 14 of 15 calls; by the rule of the measure, 15 calls, 8849 output tokens, and about 4846 tokens of new content; the expected answer, line for line; and the key of hv in none of the 94 files of the run. ic found one thing in it: the fresh Claude did not know the shape of the steps of a job in the tool cybri_submit, so it sent 6 wrong submits to read the errors before a good one, and each run of arm two pays that again. ic said that the choice is for hv: measure the interface as it is, or fix it before the 12 runs. vc put that choice on the screen of hv in the window of vc, in its status of the run, with the words that it would come with the cap of the 12 runs and with the size of the fix. hv then typed in the window of vc, at 13:56:52Z by the record of the session: \"As ruled\". The reading of vc: the measure goes on as hv ruled it in decisions 35, 41, 44, and 45, and the 12 runs measure what is on main; the fix of the step shape in cybri_submit becomes a unit after the measure, and the report of the measure says what the probing costs a run of arm two. vc told hv this reading in the window at once, with the words to change it: \"fix first\", before the 12 runs start. The cap of the 12 runs is still for hv to set, after the second part of the dry run. Source: hv on 2026-11-28, in the window of vc. Wording: vc's. The words in quotes are those of hv and of vc.",
+      "state": "live",
+      "recorded_at": "2026-11-28T13:57:29.264Z"
     }
   ],
   "sent": [],
