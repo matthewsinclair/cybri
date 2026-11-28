@@ -1,0 +1,15 @@
+{
+  "id": "01M8GPDRMCBA14DCQYXKTKFPC0",
+  "ts": "2026-11-28T09:05:20.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). Work in progress at 8f55878 on branch cc/3ee0 in worktree cc-3ee0, on main's 74c58a5, with a clean tree, and nothing has run on it. Done: host_stopping (code 1014) in the wire and the model, with its next step and an empty object as its detail; tests that pin the details of lens_unknown and host_stopping as literal JSON (ic's ask); Host::stop, which sets the host's stop under the book's lock and wakes each wait; the wait, which ends with host_stopping at a stop; and signal-hook 0.3.18 in cybrid's manifest, with the lock derived by cc's script from the last measured lock (two new blocks and one line). Next: a Stop in fatline::serve, in which each connection is idle or in a call. At the stop, an idle connection's read side is shut, so its read ends. A connection with a call in progress answers it, then answers each line that comes after the stop with host_stopping, and closes. Then the facade's stop, cybrid's signal thread (on SIGTERM or SIGINT: the facade's stop, serve's stop, and a connect that wakes the accept), and the state lock held to the process's end. Tests in cybrid/tests/stop.rs, a module of suite.rs, cite rows AT-3ee0736f.1 and .2. Then a cold dev run in the cargo lane, the red map, the chain, and the END. ic signs AC-3ee0736f.3."
+  }
+}

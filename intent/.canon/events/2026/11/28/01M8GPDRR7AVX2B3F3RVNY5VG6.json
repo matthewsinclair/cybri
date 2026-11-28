@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPDRR7AVX2B3F3RVNY5VG6",
+  "ts": "2026-11-28T09:05:20.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is drafted at 8c2ed0b on branch cc/025d-p2, in worktree cc-025d-p2, on main's 74c58a5, with a clean tree. It passes shellcheck, and it cites rows AT-025d49b7.1, .4, .5, and .6, each to-write. It goes first when its inputs arrive. Held until ic's 4b71 (the client's send) and 4cfb (cybri over ssh) are on main, dc's bank of window 2 is on kovacs, and hv has given window 2's go in kovacs-sysadm's session. The bridge is on main as 74c58a5. In window 1, the read-only check of cargo and intent with an empty HOME passed on kovacs. The HOME of the gates is ruled for window 2: an empty directory of the spike's own, the real RUSTUP_HOME, and PATH by real paths. Then: fit the draft to ic's final forms, run its one replay in window 2, plant the reds against the kept answers, and send the END. dc's proof of ab5b can cite its test of the restart (vc)."
+  }
+}

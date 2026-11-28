@@ -1,0 +1,10 @@
+{
+  "id": "AT-3ee0736f.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/stop.rs",
+  "covers": [
+    "AC-3ee0736f.1"
+  ],
+  "status": "to-write",
+  "note": "The graceful stop's tests, through the built cybrid in cybrid's one test target, as a module of suite.rs. The file comes with 3ee0's bank, and it gets this row's literal id before the proof run."
+}
