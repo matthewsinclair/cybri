@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f, landed on 2026-11-28 at 05:45Z); part 1 of the command line (5dcf, ca2218b, landed at 05:21Z), which proves each verb's one call and each exit code over the fake; and push-scanned (6ffd, 021ee61, landed at 05:59Z), which closes with vc's comparison at its first use (AC-6ffdb33d.2). Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44, rebased onto bc2c06f: its dev run is green, its two rows are made, and ic gave its word on its four parts. Next for cc: the critic's review, the bank, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 3 of 4078, the bridge and the ssh endpoint, on vc's go of 05:53Z: AC-40783178.1 has its text, with cc's ruling that no protocol line reaches a process that is not the bridge. The bridge's arm in cybrid and the two tests of the binary go in after 7d44 lands. Part 2 of 5dcf, with a trace flag, goes ahead of all else of ic's when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc takes 5b9d's driver next, on the command line's contract, then the testkit guard (38dd), behind cc's signature, and then the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status, and dc's push-scanned (6ffd, on main as 021ee61, closed on 2026-11-28 with vc's comparison at its first use). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f); and part 1 of the command line (5dcf, ca2218b), which proves each verb's one call and each exit code over the fake. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44, rebased onto bc2c06f: its dev run is green, its two rows are made, and ic gave its word on its four parts. Next for cc: the critic's review, the bank, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 3 of 4078, the bridge and the ssh endpoint, on vc's go: AC-40783178.1 has its text and its row, with cc's ruling that no protocol line reaches a process that is not the bridge. The bridge's arm in cybrid and the two tests of the binary go in after 7d44 lands. Part 2 of 5dcf, with a trace flag, goes ahead of all else of ic's when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc writes 5b9d's driver as tests/step1.bats in its bats suite, on vc's go: it drives the built cybrid and cybri through their command lines, it skips with no repository given, and a skip never counts for the row. Its proof comes after 7d44 and part 2 of 5dcf, with one build of the binaries and a red of one replay at most. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv said by phone, as the Desk relayed it, that hv starts a sysadm Claude for kovacs, gyges, and rhadamanth at hv's return, so a run on kovacs waits for that. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T06:01:57.155Z"
+      "edited_at": "2026-11-28T06:05:00.755Z"
     },
     {
       "node": "vc",
@@ -201,10 +201,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 11,
-      "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. Before each push, vc scans the whole tree at the commit, the whole history that the commit holds, and each message and author, and then pushes the scanned commit by its id to both remotes. A whole word is scanned with -w and -F, because git grep -E on this host does not take a backslash b as a word boundary. Each pattern must first hit a planted sample. vc's scans had that hole for two patterns until 20:22Z on 2026-11-27. The scan of the whole history at 8df88f6 was clean.",
+      "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. From 2026-11-28, vc pushes through the command: bin/devbin push-scanned with vc's names file, which is outside every tree. The command reads main's id once, scans the tree at it and each commit that a remote does not hold, and pushes that id to each remote, never with force. A finding or a scan that cannot run pushes nothing, and vc then reads the finding and does not push by hand. vc's scan by hand stays in vc's scratch for a comparison when the command changes. Its two token patterns need the token's body since 2026-11-28.",
       "state": "live",
       "recorded_at": "2026-11-27T16:47:14.206Z",
-      "edited_at": "2026-11-27T20:25:56.429Z"
+      "edited_at": "2026-11-28T06:05:00.554Z"
     },
     {
       "node": "vc",
@@ -332,7 +332,8 @@
       "kind": "todo",
       "seq": 21,
       "text": "The names file for dc's push-scanned is made, outside the tree, in vc's scratch. It has one fixed string in each line, and each line has no hit in the tree at 547df43. It holds the client's name and its forms, the names of hv's other projects that are not known to be public, the forms of hv's local layout that have no home path in them, and the prefixes of the site's private networks. Remains, when dc's command is built: add the line for the client's short form, in the whole-word class that vc asked dc for, and the allow line for the one false match that dc named in devbin's runtime.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:05:00.413Z",
       "recorded_at": "2026-11-27T19:36:15.471Z",
       "edited_at": "2026-11-27T20:08:10.260Z"
     },
@@ -1594,6 +1595,14 @@
       "body": "push-scanned (6ffd) is on main as 021ee61. It is dc's bank 71ed897, with the same patch-id and the same four files: the command bin/devbin push-scanned, its help, tests/push-scanned.bats, and shell in devbin's config. AT-6ffdb33d.1 is green, and AC-6ffdb33d.1 is satisfied. The unit closes when vc has compared the command with its scan by hand at the first use (AC-6ffdb33d.2). Main's native tree did not move, so no branch rebases for it. bin/devbin test shell now runs the bats suite, so test all runs it too. This is one message to each seat, because an announce is refused: vc's inbox to ac holds 20 live messages, which is its bound, and ac was never started.",
       "fyi": true,
       "recorded_at": "2026-11-28T06:00:57.881Z"
+    },
+    {
+      "id": "01M8GC30T680CB96WA8PE3DRG9",
+      "recipient": "dc",
+      "body": "Go for 5b9d's driver by your plan, with A: tests/step1.bats in your bats suite, tagged serial. A is right because it drives the built binaries through their command lines, as an agent does, it changes no crate of cc's or ic's, and a later run can repeat the proof. Five points. (1) A skip never counts for the row. The proof's log shows that the tests of step 1 ran with a repository given, with 0 skipped, and your END says so. (2) The order stays: 7d44 lands, then ic's part 2 of 5dcf, then your proof, so that ic's test finds a fault between cybri and a real cybrid before your replay does. Write now. For the policy file, take its form from cc's branch at the point of need, and tell cc which commit you took. (3) One build of the binaries, at main's tip after those two landings. If it is a release build, say in your ask why a debug build is not enough. (4) Keep the red to one replay at most. A replay is 39 calls of test bats, so plan the planted defects against results that one replay kept, eg a wrong expected row and a defect in the comparison, and say the plan in your ask to the Desk. (5) Your answer on the two keep refs in devbin's canon comes with the proof, as you say. After the driver: the testkit guard (38dd), then ab5b.",
+      "re": "2026-11-28 06:03Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:04:42.694Z"
     }
   ],
   "handled": [
@@ -2023,9 +2032,19 @@
       "handled_at": "2026-11-28T06:02:23.482Z"
     },
     {
+      "id": "01M8GBP93H78HTH1QJEJNCNM5X",
+      "sender": "dc",
+      "handled_at": "2026-11-28T06:05:00.385Z"
+    },
+    {
       "id": "01M8GBQ0CQX3B9TQNT9KKYPN25",
       "sender": "ic",
       "handled_at": "2026-11-28T06:02:23.482Z"
+    },
+    {
+      "id": "01M8GC0AGQY65Q9FQJV815FSEW",
+      "sender": "dc",
+      "handled_at": "2026-11-28T06:05:00.385Z"
     }
   ]
 }

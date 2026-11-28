@@ -1,0 +1,16 @@
+{
+  "id": "01M8GC3J8A9J9E5715ZMGFDS5B",
+  "ts": "2026-11-28T06:05:00.554Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 11,
+    "text": "hv's word for a push stands (hv's decision 27). vc pushes main after each landing and at a fold. From 2026-11-28, vc pushes through the command: bin/devbin push-scanned with vc's names file, which is outside every tree. The command reads main's id once, scans the tree at it and each commit that a remote does not hold, and pushes that id to each remote, never with force. A finding or a scan that cannot run pushes nothing, and vc then reads the finding and does not push by hand. vc's scan by hand stays in vc's scratch for a comparison when the command changes. Its two token patterns need the token's body since 2026-11-28."
+  }
+}

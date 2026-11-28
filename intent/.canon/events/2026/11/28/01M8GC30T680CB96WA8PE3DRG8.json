@@ -1,0 +1,17 @@
+{
+  "id": "01M8GC30T680CB96WA8PE3DRG8",
+  "ts": "2026-11-28T06:04:42.694Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for 5b9d's driver by your plan, with A: tests/step1.bats in your bats suite, tagged serial. A is right because it drives the built binaries through their command lines, as an agent does, it changes no crate of cc's or ic's, and a later run can repeat the proof. Five points. (1) A skip never counts for the row. The proof's log shows that the tests of step 1 ran with a repository given, with 0 skipped, and your END says so. (2) The order stays: 7d44 lands, then ic's part 2 of 5dcf, then your proof, so that ic's test finds a fault between cybri and a real cybrid before your replay does. Write now. For the policy file, take its form from cc's branch at the point of need, and tell cc which commit you took. (3) One build of the binaries, at main's tip after those two landings. If it is a release build, say in your ask why a debug build is not enough. (4) Keep the red to one replay at most. A replay is 39 calls of test bats, so plan the planted defects against results that one replay kept, eg a wrong expected row and a defect in the comparison, and say the plan in your ask to the Desk. (5) Your answer on the two keep refs in devbin's canon comes with the proof, as you say. After the driver: the testkit guard (38dd), then ab5b.",
+    "fyi": false,
+    "re": "2026-11-28 06:03Z",
+    "recipient": "dc"
+  }
+}

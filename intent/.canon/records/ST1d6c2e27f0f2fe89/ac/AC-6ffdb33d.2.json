@@ -3,6 +3,7 @@
   "text": "At its first use, the command and vc's scan by hand agree on main's tip and on the range to each remote. vc records the comparison.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "vc's comparison at the first use, on 2026-11-28 at 06:03Z, on main's id af6d28c3ab51b7a89f044224da3216cc3f13d6d0. The command, bin/devbin push-scanned --check with vc's names file of 24 lines: exit 0 and clean, the tree at the id has 1728 files, and each of the two remotes lacks 5 commits against its main 46c3759. git gives the same: 1728 files in the tree, 46c3759 from git ls-remote of each remote, and 5 commits from 46c3759 to the id. vc's scan by hand on the same id: exit 0, with no finding in the tree or in the whole history of 164 commits, which holds the command's range. So the two agree on main's tip and on the range to each remote. Three differences came out. One: the scan by hand took the command's own two token patterns for keys, because its patterns were bare prefixes, and its patterns now need the token's body, as the command's do. Two: the command's email class needs one allow line, for a comment in devbin's helpers that looks like an address, and the scan by hand lists each address for a read and counts none. Three: the command reads the range to each remote, and the scan by hand reads the whole history. Both outputs are in vc's scratch under 20261128/first-use. vc uses the command for each push from now on."
   }
 }
