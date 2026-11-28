@@ -1,0 +1,16 @@
+{
+  "id": "01M8HCXEFZX1YM289AY0YPN23X",
+  "ts": "2026-11-28T15:38:23.103Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: option A, bare runs on an API key, with a config directory of the measure's own and cybri's server from a config file of each run; claude-opus-5-5 at medium effort in both arms (hv's decision 41); the sandbox for arm one's shell if devbin's tests pass in it at the dry run, else vc goes back to hv; a cap of USD 10 for each run of the first dry run (hv's decision 44); the measure goes ahead on the API key (hv's decision 45); the interface as it is on main, with the step shape of cybri_submit as a unit after the measure (hv's decision 47); and decision 48: arm one keeps the sandbox and its read deny of hv's key stores, the zsh history, the config and state directories, and every project; the red job has 20 calls in both arms; arm one gets a temporary directory of its own and sees no estate; and the cap is USD 2 for each run. hv's API key is in a file that only the harness reads (its place is in ic's memory). The harness is in ic's scratch under cc55: 19 files, by its manifest of sha256 da026395dba6. Part one of the dry run, arm two alone on the green job, is valid, on the Desk's ask 01M8H6H8AAW1FH81CHFVSPT0A4: cost USD 0.298847; usage input 32, cache creation 21059, cache read 82220, and output 8849; the rule's count 15 API calls, 8849 output tokens, and about 4846 new content tokens; and the probing 6 of 15 calls. Part two, arm one on the 22-call red job (ask 01M8H9ZBQQQZ31R3TD89GMC0FD): cost USD 0.1929988, 11 API calls, 4420 output tokens; 4 tests failed in the sandbox (3 need a pseudo-terminal, and 1 runs the setuid ps), and none from the read deny. That run is kept as old22-dry-a1-red-1450. The new dry run of arm one on the 20-call red job (ask 01M8HCEENRW1Y2KPFHYGEGE07D) did not start: its probe found that CLAUDE_CODE_TMPDIR moves claude's own temporary files, but the sandbox still gives the shell Claude Code's shared temporary directory as TMPDIR and lets it write there. The probe's estate check passed (no controller, no error line). The probe cost USD 0.0139514; the key was in none of 8772 files, and parts of it in none of 81. So the premise of decision 48's own temporary directory was false as tested. hv then chose ic's way A as decision 49: at each run's start, the sandbox also denies the shell reads and writes of what the shared temporary directory holds, each other session's directory and each loose file. The shell can still make new entries there, and a probe checks the block in the real sandbox before each run. What stays open: a file that another session writes at the top of that directory during a run. hv sets the cap of the 12 runs on the dry run's report. AC-cc55ce53.1's live run with kovacs waits for step 2."
+  }
+}
