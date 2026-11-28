@@ -1,0 +1,15 @@
+{
+  "id": "01M8H2TZ1YQW1G724427FQEG1B",
+  "ts": "2026-11-28T12:42:15.998Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The cap of the dry run of the measure of step 3 (unit cc55). Decision 41 of hv gives each run of the measure a cap. vc put the cap of the dry run to hv, first as a list in the window of vc and then by the question dialog there, and hv chose the first option: \"USD 10 a run (Recommended)\". As hv read it: the dry run is 2 runs, one of each arm, on the API key of hv; the worst case is USD 20; the cap is about 4 times the estimate of vc, so it stops a runaway and cuts no valid run; a run that the cap cuts is void and takes its 35 minutes of machine time again. The estimate that hv read: USD 1 to 2.50 a run at the list prices of Opus 5.5, and about USD 7 for an inefficient run. The list in the window gave the prices in USD for a million tokens, as the reference of the API lists them: input 4, output 20, a cache write 5, and a cache read 0.20. It also named one premise that vc cannot check before the dry run: that the prompt cache works in a bare headless run; without the cache, a red job costs about USD 5 by the counts of the baseline. hv did not choose USD 5 a run or USD 20 a run. The cap covers the dry run alone: after it, vc gives hv the cost of each run from the report of the harness, and hv sets the cap of the 12 runs. Before the dialog, hv answered the list with \"Ok. Go.\" The reading of vc: those words are the go of hv for the plan of this session, which vc showed in its window after the bounce of the fourth fold, with its two outcomes: step 2 proven by a second replay on kovacs, and the measure of step 3 in. They named no cap, so vc asked again by the dialog. Source: hv on 2026-11-28, in the window of vc; vc read the clock at 12:42Z after the answer of the dialog. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option and the words of hv."
+  }
+}

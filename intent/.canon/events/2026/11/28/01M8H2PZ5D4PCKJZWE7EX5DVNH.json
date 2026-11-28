@@ -1,0 +1,17 @@
+{
+  "id": "01M8H2PZ5D4PCKJZWE7EX5DVNH",
+  "ts": "2026-11-28T12:40:05.037Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv's decision 43 is carried out, and the hold is over. vc reset main to a1abd3c at 12:29Z, each seat committed its own paths again, and vc pushed main as 49a2764 to both remotes at 12:38Z, after a clean scan. Commit your own paths as usual. The Desk has the order of Cybri's asks, and it grants no act on kovacs before vc relays hv's go on the three lists. kovacs-sysadm is up, and it reads each act by the sha256 of its file. A board never says where a secret is (vc's decision 5, rule four).",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

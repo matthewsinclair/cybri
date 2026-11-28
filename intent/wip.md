@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T12:36:44Z:v0.20: vc - after the fourth bounce, hv's decision 43 is carried out"
+verblock: "2026-11-28T12:42:59Z:v0.21: vc - hv's decision 44, the cap of the measure's dry run"
 ---
 
 # Work In Progress
@@ -46,7 +46,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 ## Notes
 
 - No question is open with hv. hv gave the API key for the measure in a file that git ignores. Only ic's harness reads it, and no seat reads or searches that file.
-- hv owes three things when each is ready: one go on the three lists of the acts on kovacs, a cap for the cost of the measure's dry run and then of its 12 runs, and the pass line with go or stop.
+- hv owes three things when each is ready: one go on the three lists of the acts on kovacs, a cap for the measure's 12 runs on the dry run's report, and the pass line with go or stop. The dry run's cap is USD 10 for each run (hv's decision 44).
 - On a board, a seat names a scratch by its seat and a path inside it, never by a path of hv's local directories, and a board never says where a secret is (vc's decision 5).
 - After step 2, for hv to place with the two units above: a line in cybrid's log when a stop ends a job's unit (size XS, cc's).
 - devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. The Desk filed it in devbin's project. Cybri's fix is on its own side: no brew in the reach of a job.
