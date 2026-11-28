@@ -1,0 +1,16 @@
+{
+  "id": "01M8HYR6870D9JH3GC9BS0BSGP",
+  "ts": "2026-11-28T20:50:05.191Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: decisions 41, 44, 45, 47, 48, 49, 51, and 55 set the harness, the caps, the interface, and the pass line. The 12 runs ended at 18:52:25Z (the END and ic's reads: ic's scratch, cc55-end12): medians green, arm one 9 API calls and USD 0.129, arm two 17 and 0.301; red, arm one 8 and 0.143, arm two 19 and 0.367. After the changes (doing 13), the second measure of arm two ended at 20:47:15Z on manifest 48004654 (ic's scratch, cc55/runs/fix-a2-*): green 5 calls and USD 0.081, red 6 and 0.096. vc reads it against hv's pass line (arm two's median under arm one's on both jobs, in calls and in USD, with tokens beside) and goes to hv. The six runs' cybrid state dirs stay in the system's temporary directory for dc's read of row 3 of vc's review; ic removes them when dc says that its read is done, and tells the Desk the counts before and after."
+  }
+}

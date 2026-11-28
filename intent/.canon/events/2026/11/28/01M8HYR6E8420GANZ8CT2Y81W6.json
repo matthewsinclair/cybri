@@ -1,0 +1,16 @@
+{
+  "id": "01M8HYR6E8420GANZ8CT2Y81W6",
+  "ts": "2026-11-28T20:50:05.384Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "ST1d6c2e2/cc55ce53 step 3's live run (AC-cc55ce53.1), by cc's plan c7d6c783 (cc's scratch, 20261128/cc55-live/plan.md) and hv's decisions 50, 51, 53, and 55. It goes only if vc says that the second measure met hv's pass line, on cceb's build at cc55/bin-fix, with a cap of USD 6, by kovacs-sysadm's three conditions on the notice 6be00747. The live mode's second draft is in ic's scratch at cc55-live/live2 (README.txt): the first draft's edits merged onto the harness of manifest 48004654; the fault stop of the plan's section 4 as one jq rule (faults.jq) that the watch and check-live.zsh read; the bound's guard against A's and B's bounds alone; and new stub cases (a retried submit, a lost wait, and each of the 8 faults). Nothing of it has run. Next, on vc's word: copy it into the harness, build the statement with make-live.zsh, the stub try, a new manifest, each changed driver's sum to the Desk, and one heavy ask with the tags kovacs and cc55, alone."
+  }
+}
