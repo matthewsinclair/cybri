@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPC2FG5SQ0E1PSB06QG5PY",
+  "ts": "2026-11-28T09:04:25.073Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 33,
+    "text": "The go of hv for a window on kovacs, in the own session of kovacs-sysadm, which asks for it before each window because hv put kovacs on hold at the close of 2026-11-27. For the first window, the bring-up by dc: hv gave the go on 2026-11-28 (decisions 32 and 34 of hv), and the first try stopped at the dry run of the install. The rerun runs the final bank of 530a, with each fix of the critic, after kovacs-sysadm reads it. dc asks kovacs-sysadm if the go of hv covers that rerun, and tells vc at once if it wants a new go. For the second window, the proof of step 2 by cc: vc puts the second go to hv when the bank for the proof is on main, with what the window opens: the key of the agent then runs the release gates of devbin as the user of hv on kovacs, with a HOME of their own, inside the limit of decision 16 of hv. vc archives this item when the second go is given."
+  }
+}

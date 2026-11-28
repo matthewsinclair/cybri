@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T07:48:34Z:v0.4: vc - the snapshot at the localfold before hv's compact of each seat"
+verblock: "2026-11-28T09:03:49Z:v0.5: vc - the snapshot at the day's second localfold"
 ---
 
 # Work In Progress
@@ -16,18 +16,18 @@ Each seat is folded for hv's compact, and no seat is released. After the compact
 
 The path to step 2, in order:
 
-1. hv: the commit for the bank of ic's bridge (4078 part 3), which only hv can make, and the start of kovacs-sysadm, whose ack each run on kovacs needs.
-2. ic: the bridge and the ssh endpoint (4078 part 3). Its bank is staged on main's tip in ic's worktree `ic-4078-p3`. After hv's commit come its red, its proof, and its END. Then a fix of two tests that can hang (XS), and the trace flag for hv's transcript.
-3. cc: part 2 of step 2's host side (025d), the proof on kovacs. Part 1, the grants and the host's mirror on one host, is on main.
-4. dc: the launcher for a transient unit (ab5b), which is written and not banked, and the bring-up on kovacs (530a): the install and remove scripts, the mirror repositories, and each agent's key line.
+1. ic: a fix of two tests that can hang (XS), and the trace flag. Both stand on the bridge and the ssh endpoint, which main holds. Then the client's send in cybrisvcs (4b71), whose meaning cc signs, and cybri over ssh (4cfb): the ssh endpoint on the command line, and the send of a revision.
+2. cc: `tests/step2.bats` for part 2 of step 2's host side (025d). It is a draft, and it waits for ic's two client units and for dc's bank of the second window. It replays the release gates of devbin once on kovacs.
+3. dc: the final bank of the install, remove, and probe scripts (530a), with each fix from the critic's review. Then the first window on kovacs, the bring-up: the build, the install, the probe, and the launcher's proof (ab5b). kovacs-sysadm reads the scripts before they run.
+4. The second window on kovacs: cc's proof of step 2, at the bank with the bridge and both client units. It needs hv's second go, in kovacs-sysadm's session.
 
 Beside that path:
 
-- cc: the `lens_unknown` unit (1c95) is banked on `cc/1c95`. It waits for ic's signature of its shape, and then for vc's landing.
-- ic: the MCP server (a5eb) waits for hv's review of a real job's transcript (hv's decision 30). ic's proposal for its tools is `docs/research/cybri-mcp-tools.md`.
-- vc: lands each bank on its builder's proof, one bank at a time, on main's tip. After each landing, vc pushes through `bin/devbin push-scanned`.
+- cc: a graceful stop of cybrid (3ee0, size M). It has hv's go, and it never holds a window on kovacs (hv's decision 33).
+- ic: the MCP server (a5eb) waits for hv's review of a real job's transcript (hv's decision 30). The trace flag gives that transcript.
+- vc: lands each bank on its builder's proof, one bank at a time, on main's tip. The first END lands first, and each other bank in flight then goes onto the new tip and runs its proof again. After each landing, vc pushes through `bin/devbin push-scanned`.
 
-Each run of cargo or bats needs a slot from the Desk, which grants nothing until the seats are back from the compact.
+Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth, and it needs kovacs-sysadm's ack and hv's go there.
 
 ## Active Steel Threads
 
@@ -36,13 +36,15 @@ Each run of cargo or bats needs a slot from the Desk, which grants nothing until
 
 ## Upcoming Work
 
-- Step 3, the measure: the MCP server (a5eb). hv rules on the pass line when the measure is in (hv's decision 11).
+- Step 3, the measure: the MCP server (a5eb), registered in local scope (hv's decision 31). hv rules on the pass line when the measure is in (hv's decision 11).
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
-- After step 2, for hv to place: a unit of size S that counts the bytes of open transfers against the floor of free bytes, and a graceful stop of cybrid on SIGTERM.
+- After step 2, for hv to place: a unit of size S that counts the bytes of open transfers against the floor of free bytes.
 - After step 3, from hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
 
 ## Notes
 
-- Open with hv: the commit for the bridge's bank. Open with hv and blocking nothing: where the MCP server is registered for step 3's measure, the bash handler of push-scanned, and vc's refused announces.
+- No question is open with hv. hv's second go for kovacs comes with the second window.
+- Step 2's job reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to those counts.
+- An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
 - Later gates are hv's: the spike's go, the owner of a host's lanes, and anything on gyges.
 - For the pool's package of ST9bc6d82, hv sets its four limits and chooses its architecture from the prices.

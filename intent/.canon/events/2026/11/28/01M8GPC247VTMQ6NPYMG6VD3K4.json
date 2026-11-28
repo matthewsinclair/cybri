@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPC247VTMQ6NPYMG6VD3K4",
+  "ts": "2026-11-28T09:04:24.711Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. Step 1 is proven (7ec360c). The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection. Twelve banks landed on 2026-11-28, and seven units closed: 6ffd, 7d44, 5dcf, 5b9d, 38dd, 1c95, and 3f40. On main and open: 4078, whose three parts are on main (the bridge and the ssh endpoint as 74c58a5), part 1 of 025d (c4cdc19), and ab5b (a3f1ee7; its criterion is proven on kovacs). Each seat folds on 2026-11-28 for the second time, on the word of hv of 09:01Z for an estate-wide localfold before hv compacts each window, and no seat is released. The path to step 2 after the bounce. ic: the fix of two tests that can hang, then the trace flag, which gives the transcript for hv, then cybri over ssh (4cfb), with the client send in cybrisvcs (4b71) when it is ready; cc signs the meaning of the send. cc: tests/step2.bats for part 2 of 025d is a draft at cd49cda, with the rows of AC-025d49b7.1, .4, .5, and .6; it waits for the two client units by ic and for the bank of the second window by dc. In that wait cc builds the graceful stop of cybrid (3ee0, size M), which has the go of hv (decision 33 of hv). dc: the final bank of 530a with each fix from the review by the critic, which found six critical points; kovacs-sysadm reads it, and then the first window on kovacs runs again: the build, the install, the probe, and the proof of ab5b. The first try of that window stopped at the dry run of the install, with nothing installed; the suite passed on kovacs with 457 tests. Two windows go on kovacs. The first does not wait for the bridge, and its bundle stays at a base with no bridge. The second is the proof of step 2 by cc, at the bank with the bridge and both client units, with a HOME of their own for the gates. Each window needs the go of hv in the session of kovacs-sysadm (todo 33), the ack of kovacs-sysadm, and the grant of the Desk, and no run goes on rhadamanth beside it. Before a window starts, each ready ask for a run on rhadamanth goes first. The job of step 2 reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and the proof holds it to those counts. The rules: the first END lands first, and each other bank in flight then goes onto the new tip and runs its proof again. A red plan makes each new test of the cited file fail in at least one red, and vc counts the new tests of a bank against the failed lists of its reds. vc lands one bank at a time, and pushes after each landing. No question is open with hv. For hv with the units after step 2: the gap in the floor that cc found (todo 30). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (decision 28 of hv), and no package starts before the go of hv."
+  }
+}

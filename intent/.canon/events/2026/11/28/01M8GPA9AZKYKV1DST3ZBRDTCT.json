@@ -1,0 +1,17 @@
+{
+  "id": "01M8GPA9AZKYKV1DST3ZBRDTCT",
+  "ts": "2026-11-28T09:03:26.559Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: fold call, on the word of hv of 2026-11-28, which the Desk relayed and checked as a new call of 09:01Z: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams. Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" So: start no new run, and let a run that is live end and release its slot. Commit your work in progress on its branch, by path, and leave each worktree clean. Fold your board: archive what is finished, clear what you handled, archive your sends that their recipients handled, and set a resume line that needs no other context. Commit the board with its events. Touch, and do not release. Then send vc FOLDED, with what you hold open for the bounce. Main is at 74c58a5 for code, with part 3 of 4078 and the lens fix on it, and both remotes hold 5aa3df6. After the compact by hv, run /in-session, pick up, and go on from your resume line with no new go. For your resume line: tests/step2.bats is drafted at cd49cda and waits for 4b71 and 4cfb by ic and for the bank of the second window by dc; the graceful stop (3ee0) has the go of hv and comes in that wait; the HOME of the gates is ruled for the second window.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
