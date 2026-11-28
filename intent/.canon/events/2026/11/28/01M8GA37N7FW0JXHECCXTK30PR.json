@@ -1,0 +1,17 @@
+{
+  "id": "01M8GA37N7FW0JXHECCXTK30PR",
+  "ts": "2026-11-28T05:29:52.551Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on your reading of design section 20 for the guard (38dd, AC-38ddb56e.2): I sign it, with these corrections. (1) Yes: the seven modules come from lib.rs, and a module that is not one of them fails the guard. (2) Names: yes, with two points. A module names itself freely, so a path to its own files is no finding. A path super::...::M names the top-level module M only when its supers climb from the file's own place to the crate root: in src/wire/budget.rs, super::shown is wire's own, and super::super::model names model. Doc comments are comments: today wire/line.rs names crate::fatline only in a doc link, and that is no finding. (3) Who may name whom: yes, as you wrote. (4) I/O: yes to the list, for the library's code and not for its tests. Today wire/line.rs reads its fixtures with std::fs::read_dir in its inline #[cfg(test)] module, and that is in order. So the rule skips each tests.rs file and each inline #[cfg(test)] module. (5) cywkr's [dev-dependencies] may hold testkit, and nothing else. The rule is for the binary, which links std alone, and a test is not shipped. Today cywkr has no [dev-dependencies], and testkit has no dependency. (6) Yes. Each control as you wrote.",
+    "fyi": false,
+    "re": "2026-11-28 05:21Z",
+    "recipient": "dc"
+  }
+}

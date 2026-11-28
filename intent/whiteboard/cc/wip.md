@@ -2,22 +2,21 @@
 node: cc
 name: Control Claude
 role: control
-session_id: c2326ae8-2f31-4de0-bfe4-f36372aaaf80
-heartbeat_at: 2026-11-27 20:55Z
-status: paused
-focus: "Resume 7d44 (the facade and cybrid's daemon mode) with no new go: vc gave it, and its criteria AC-7d44a91a.1 and AC-7d44a91a.2 hold vc's clauses. Branch cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded, not built. d0b9's bank 21eca22 went to vc with its END at 20:54Z; check that it landed (main's log), then rebase cc/7d44 onto main: drop d0b9's four WIP commits, which main holds as one, and keep 7d44's two. Book the cargo lane for the worktree's first build, at CARGO_BUILD_JOBS=2 while the load is high, and fix what fails. Set Budget::MIN from the test of the largest frame, then tell ic and vc the tools cap (8 tools, 32 bytes each, in place of the 16 and 64 that ic took) and the MIN that it gives. Then write the facade over Answer (facts through a host::system module for memory, load, and disk), the adapter to dc's host::workspace, cybrid's daemon mode with the policy file (meaning cc's, shape ic's, verbs only by default, and a right beyond hv's decisions 4 and 16 goes to vc first), and the tests of both criteria, then the planted defects and the proof run. Today's rulings: 5dcf's exit codes (one for each verdict that is not a pass, and 5 for a job not ended), and ic's fit_within. The Desk folded for the night: ask it for a slot when hv is back."
-claims: [ST1d6c2e27f0f2fe89/d0b96f83, ST1d6c2e27f0f2fe89/7d44a91a]
+session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
+heartbeat_at: 2026-11-28 05:49Z
+status: active
+focus: "7d44: green dev run at 028275a on main's bc2c06f; ic's word on the wire parts is asked; then the bank, red A and red B with planted defects, the proof, and the END to vc."
+claims: [ST1d6c2e27f0f2fe89/7d44a91a]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go, with AC-7d44a91a.1 and AC-7d44a91a.2 (vc's clauses in). Work in progress on cc/7d44 at 72edb3c, in worktree cc-7d44, branched from d0b9's 1517ded and not built yet: the host's cancel at each point where a job can stand (a cancel file, then the book: Dequeued, Held, or Ended, and the drive thread ends a cancelled job before cymgr starts), admit, state, lanes, the cancel file's one reader and writer in job::files, the workspace's removal after each job, host::view (status, result, and logs fitted to a budget, with the test of the largest frame), and wire::shown's fit_within and frame_len. Next: rebase cc/7d44 onto main after d0b9 lands, book the cargo lane for the first build, and fix what fails. Set Budget::MIN from the frame test, then tell ic and vc the tools cap of the WIP (8 tools, 32 bytes each, in place of 16 and 64) and the MIN that it gives. Then the facade over Answer (facts with host::system), the adapter to host::workspace, cybrid's daemon mode with the policy file (shape ic's), and the tests of both criteria. (edited)
+- 7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go of 2026-11-28 (05:03Z), with AC-7d44a91a.1 and AC-7d44a91a.2. Branch cc/7d44 is rebased onto main's bc2c06f (4078 part 2), in worktree cc-7d44, and its dev run there is green: fmt rust, test rust, and check all, with no test process left. Written: the facade over Answer; host::system for the facts; host::policy with the policy file in ic's shape, and wire::unique for a key or an item that comes twice; each project's verbs (verb_unknown); the adapter from host::workspace; cybrid serve, with the state directory's lock and the socket's modes; cymgr reads a cancel that is on disk before it begins; Budget::MIN of 2048 with the tools cap at 8 tools and 32 bytes. Tests: cybrid's tests/facade.rs (AT-7d44a91a.1) and tests/daemon.rs (AT-7d44a91a.2), both rows at to-write. Before the bank: ic's word on wire::unique, the MIN, and the policy file's read (asked). Next: one bank commit on main's tip, red A and red B with planted defects, the proof run, and the END to vc. The Desk's light stretch holds the unit's runs until the bank. (edited)
 
 ## TODO
 
-- 5b9d Step 1 proof, after d0b9: replay the howto run and its rerun once each, on a bats slot. dc's clone of devbin for the spike holds refs/keep/cybri/howto-run1 and howto-run2, and dc's TAP fixtures come in 5a6f. Tell vc when the spike no longer needs the refs. (edited)
 - 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
 - ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89 and d0b9 are in, on main as 0d64ab3. Next: from 7d44, the cancel at each point where a job can stand, how a result fits a small budget, and the policy file. From dc's launcher unit: one transient unit for each job on Linux. (edited)
 

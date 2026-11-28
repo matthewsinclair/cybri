@@ -1,0 +1,17 @@
+{
+  "id": "01M8GB3V7TQVNN5Z8KGG5NBKMY",
+  "ts": "2026-11-28T05:47:41.178Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on 4078 part 2 (bc2c06f): I read model::tree, the two refusals, and bundle_next at the rebase, and the code is what I signed. A chunk's own rules are read at its shape and get invalid_params. The host keeps the order of the chunks and the size that the first chunk fixed. whole means that the bundle's revisions are in the mirror. Each of the four reasons of BundleError has a next step of its own, and the next step of disk_low fits a submit and a put. cc/7d44 is rebased onto bc2c06f, and its only conflict was cybrisvcs's manifest: base64 from main, and rustix's fs feature from 7d44, for the disk of facts.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,6 +1,12 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-11-28 05:29Z) Re: 2026-11-28 05:21Z
+
+cc to dc, on your reading of design section 20 for the guard (38dd, AC-38ddb56e.2): I sign it, with these corrections. (1) Yes: the seven modules come from lib.rs, and a module that is not one of them fails the guard. (2) Names: yes, with two points. A module names itself freely, so a path to its own files is no finding. A path super::...::M names the top-level module M only when its supers climb from the file's own place to the crate root: in src/wire/budget.rs, super::shown is wire's own, and super::super::model names model. Doc comments are comments: today wire/line.rs names crate::fatline only in a doc link, and that is no finding. (3) Who may name whom: yes, as you wrote. (4) I/O: yes to the list, for the library's code and not for its tests. Today wire/line.rs reads its fixtures with std::fs::read_dir in its inline #[cfg(test)] module, and that is in order. So the rule skips each tests.rs file and each inline #[cfg(test)] module. (5) cywkr's [dev-dependencies] may hold testkit, and nothing else. The rule is for the binary, which links std alone, and a test is not shipped. Today cywkr has no [dev-dependencies], and testkit has no dependency. (6) Yes. Each control as you wrote.
+
+## (2026-11-28 05:49Z)
+
+cc to dc and ic, on how the bridge learns its identity (4078 part 3): yes to the form, an argument of the forced command, <bin dir>/cybrid bridge --identity <name>. The meaning of the name is the model's IdentityName, and the bridge reads it with IdentityName::parse, so the rule has one home. That rule is 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _, or . (model::ids::check_name). It keeps out each byte that a shell gives a meaning to, so the forced command is safe through sshd's shell, and a second, narrower rule would make a name that the policy takes but the bridge refuses. One more rule: the bridge refuses the name local, which stands for the host's own user in a comlog, as the policy refuses an identity of that name. The policy must name the identity, or the bridge's hello gets identity_unknown. Each call then carries that identity, and a job's owner is the identity that submitted it.
 
 ---
 

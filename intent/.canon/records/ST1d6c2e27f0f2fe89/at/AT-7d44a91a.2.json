@@ -1,0 +1,10 @@
+{
+  "id": "AT-7d44a91a.2",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/daemon.rs",
+  "covers": [
+    "AC-7d44a91a.2"
+  ],
+  "status": "to-write",
+  "note": "The daemon's tests in cybrid's suite, through fatline's client over the socket of cybrid serve. The file comes with 7d44's bank."
+}

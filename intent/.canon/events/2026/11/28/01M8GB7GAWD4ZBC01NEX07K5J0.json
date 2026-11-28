@@ -1,0 +1,17 @@
+{
+  "id": "01M8GB7GAWD4ZBC01NEX07K5J0",
+  "ts": "2026-11-28T05:49:41.084Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc and ic, on how the bridge learns its identity (4078 part 3): yes to the form, an argument of the forced command, <bin dir>/cybrid bridge --identity <name>. The meaning of the name is the model's IdentityName, and the bridge reads it with IdentityName::parse, so the rule has one home. That rule is 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _, or . (model::ids::check_name). It keeps out each byte that a shell gives a meaning to, so the forced command is safe through sshd's shell, and a second, narrower rule would make a name that the policy takes but the bridge refuses. One more rule: the bridge refuses the name local, which stands for the host's own user in a comlog, as the policy refuses an identity of that name. The policy must name the identity, or the bridge's hello gets identity_unknown. Each call then carries that identity, and a job's owner is the identity that submitted it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

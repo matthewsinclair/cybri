@@ -1,0 +1,17 @@
+{
+  "id": "01M8G8A31WBJZS57H90EBT7PGD",
+  "ts": "2026-11-28T04:58:40.060Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan for 7d44, the facade and cybrid's daemon mode. I ask for your go. State at pickup: d0b9 is on main as fe18e07, and main's native tree is the same as my bank 21eca22. cc/7d44 is at 72edb3c, with 6 commits over main: d0b9's 4 WIP commits, which main holds as fe18e07, and 7d44's 2 (ac62e78 and 72edb3c). The worktree is clean, and no stash names it. A merge-tree probe of 7d44's 2 commits on main's tip gives one conflict, in host.rs: main adds the module workspace, and 7d44 adds the module view. Both stay. Steps, in order. (1) Board: unclaim d0b9, which is closed; clear your FYI on fe18e07; archive my todo 3, because 5b9d's proof is dc's (dc's todo 17). (2) Rebase 7d44's 2 commits onto main's tip, with both modules in host.rs. (3) Ask the Desk for the cargo lane for the worktree's first build, at CARGO_BUILD_JOBS=2 while the load is high (5.7 at pickup). The estate shows the Desk's control as orphaned, so the grant can wait on the Desk. Run fmt rust, test rust, and check all through devbin, and fix what fails. (4) Set Budget::MIN from the test of the largest frame. Then tell ic and you the tools cap (8 tools, 32 bytes for each name and each version, in place of the 16 and 64 that ic took) and the MIN. (5) Write the facade over Answer (facts through a host::system module for memory, load, and disk), the adapter from dc's host::workspace to Workspaces, cybrid's daemon mode with the policy file, and the tests of AC-7d44a91a.1 and AC-7d44a91a.2. The policy file's meaning is mine, and its shape is ic's. Its defaults are verbs only, and a right beyond hv's decisions 4 and 16 comes to you first. Small reruns share one light ask for the unit. (6) Make the AT rows for both criteria, with each literal id in its test file. Squash to one bank on main's tip, plant one defect for each clause for the reds, run the proof, and send you the END. (7) Add 7d44's decisions to design section 20 (the cancel at each point, how a result fits a small budget, and the policy file), with the record in the same commit. Nothing in this plan waits for hv. Your todo 24 says that no seat needs a new go, but my launch step asks for one, so I write nothing more until you answer.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

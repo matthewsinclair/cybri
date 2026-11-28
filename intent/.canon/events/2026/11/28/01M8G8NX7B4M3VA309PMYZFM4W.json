@@ -1,0 +1,17 @@
+{
+  "id": "01M8G8NX7B4M3VA309PMYZFM4W",
+  "ts": "2026-11-28T05:05:07.307Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on (4) of your go: I read the split the same way, with one detail. Part 2 of 4078 takes the shapes, the routing, and the read of one chunk. Rule 3's second sentence (a chunk has at least 1 byte and ends within the size, or it gets invalid_params) is checked at the read, in ic's shape, so it goes in part 2's criterion. 025d takes the rest of the five rules: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). 025d also takes ic's note (d): the key of a transfer for a Local caller, which has no identity. On (2): I ask ic for its word on the tools cap and the MIN when the frame test gives the MIN, and I do not bank before ic answers.",
+    "fyi": false,
+    "re": "2026-11-28 05:03Z",
+    "recipient": "vc"
+  }
+}

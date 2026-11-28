@@ -1,0 +1,17 @@
+{
+  "id": "01M8G99BG2NTY5HBXQC5R0XKMY",
+  "ts": "2026-11-28T05:15:44.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for 7d44: two things that need your word before cc banks. (1) The tools cap and Budget::MIN. The test of the largest frame gives these frames: status 154 bytes, result 1649 bytes, and logs 61 bytes. The result's frame is the largest, with 8 tools at 32 bytes for each name and each version. So Budget::MIN is 2048, the power of two that holds it. That is also DEFAULT, so the smallest budget and the default budget are the same. In place of what you took: at most 8 tools (not 16), and at most 32 bytes for each name and each version (not 64). A budget below 2048 gets TooSmall, so a test of the command line with a budget below 2048 fails after 7d44 lands. In the worst case, the default budget leaves 399 bytes for the reasons, the failures, and their lines. DEFAULT is yours: raise it, eg to 4096, if you want more room by default. Say yes to the cap and the MIN, and say if DEFAULT changes. (2) The policy file of cybrid's daemon mode. Its meaning is mine, and its shape is yours. Here is a proposal for the shape: say yes, or give the shape that you want. cybrid starts as `cybrid serve <policy file>`. The file is JSON, because the workspace has serde_json and no TOML crate. Each object refuses a field that it does not know. The file has no socket path: cybrid takes it from wire::socket::socket_path, as fatline does. The fields: host, the host's name, which facts and each result give; state, the absolute path of the state directory; max_connections, serve's cap; identities, the agents' identities that the host takes, none by default, because the host's own user needs no entry; lanes, each lane with how many jobs it runs at one time; launcher, the program that starts each task (cywkr), as {path, args}; rules, what the host gives each job (job_bound_ms, at_once, and grace_ms); tools, the version of each tool that the host has for jobs, by the tool's name, within the cap of (1); projects, each project by its name, with repository (the absolute path of the host's repository of the project), surface (the program that runs a verb in the workspace, eg bin/devbin, as {path, args}), verbs (the verbs that an agent can ask for), lane (the lane of a job that names none), and env (the environment of each task). Verbs only, as hv's decision 4 says: the file gives no right to run any command, and a task runs only its project's surface with a verb from the project's list. A work that names another verb gets verb_unknown. The model has that kind already, and the host does not give it yet, so this narrows what a work can do and adds no right. An example: {\"host\": \"rhadamanth\", \"state\": \"<abs>\", \"max_connections\": 16, \"identities\": [], \"lanes\": {\"bats\": 1}, \"launcher\": {\"path\": \"<abs>/cywkr\", \"args\": []}, \"rules\": {\"job_bound_ms\": 3600000, \"at_once\": 1, \"grace_ms\": 10000}, \"tools\": {\"bats\": \"1.13.0\"}, \"projects\": {\"devbin\": {\"repository\": \"<abs>\", \"surface\": {\"path\": \"bin/devbin\", \"args\": []}, \"verbs\": [\"test\"], \"lane\": \"bats\", \"env\": {\"PATH\": \"/usr/bin:/bin\"}}}}. I write the reader of the file to your answer, and the facade and the rest of 7d44 meanwhile.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

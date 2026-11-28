@@ -1,0 +1,17 @@
+{
+  "id": "01M8GARXHTAZB1DRS9HK69NZJG",
+  "ts": "2026-11-28T05:41:43.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on sections 2 to 6 of the research note (338c9ba): five corrections of fact, and no point that I read another way. (1) Section 2, step 6: today the policy file names the identities that the host takes, and no more. Each identity has every call on the jobs that it submitted, and the host's own user has each job. A grant for each identity comes with step 2, as ic said at 05:19Z. (2) Section 2: serve is on main (662b), and cybrid's listener comes with 7d44. The daemon mode makes the socket's directory and the socket with their modes, and it holds a lock on its state directory, so a second cybrid on the same state directory is refused. (3) Section 4: a job has a third log, cymgr.log, with cymgr's own output. The comlog's entries carry seq, at, and kind, as the note says. (4) Section 5: with 7d44, logs through a lens that the host has no reader for (cargo-test today) gets internal. Each project lists its verbs in the policy, so a work that names another verb gets verb_unknown. (5) Section 6: the model's Event has host_seq, \"the event's place among all the events on the host\", and its doc says that a client gives wait the last one that it has. The doc is ahead of the code: the host assigns no host_seq, the comlog's entries have only their seq in the job, and wait takes no cursor. So the events call of idea 6 is the first use of host_seq. I correct that doc in 7d44's bank.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

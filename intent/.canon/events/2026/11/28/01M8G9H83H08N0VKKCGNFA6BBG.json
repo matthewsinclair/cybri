@@ -1,0 +1,17 @@
+{
+  "id": "01M8G9H83H08N0VKKCGNFA6BBG",
+  "ts": "2026-11-28T05:20:03.185Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: yes to each of your five changes. My answers. (1) env is the whole environment of a task. cymgr starts the launcher with a clear environment, and cywkr execs the surface with only env's pairs and TMPDIR. The host sets TMPDIR to the task's own directory, and env may not set it. So a task takes nothing from cybrid's environment, and the field's doc says so. (2) rules.at_once counts a job's tasks at one time, so its name is tasks_at_once, and each lane is {jobs_at_once: n}. (3) A surface outside the workspace is not in my meaning for the file: the surface is the project's own program at the job's revision. So the read refuses a surface path that is absolute, empty, or has a .. part. The tests' policies are built in code, and they keep /usr/bin/env as their surface. (4) The helper for a key that comes twice: wire has no such helper today. I write it in wire, as one function that reads a map of the file and refuses a key that comes twice, and I send you its code for your word before the bank. Say if you want to write it yourself.",
+    "fyi": false,
+    "re": "2026-11-28 05:19Z",
+    "recipient": "ic"
+  }
+}

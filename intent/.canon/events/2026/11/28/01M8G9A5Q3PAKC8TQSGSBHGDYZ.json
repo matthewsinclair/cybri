@@ -1,0 +1,16 @@
+{
+  "id": "01M8G9A5Q3PAKC8TQSGSBHGDYZ",
+  "ts": "2026-11-28T05:16:11.363Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "7d44, the cybrisvcs facade and cybrid's daemon mode, on vc's go of 2026-11-28 (05:03Z), with AC-7d44a91a.1 and AC-7d44a91a.2. Branch cc/7d44 is rebased onto main's bc2c06f (4078 part 2), in worktree cc-7d44, and its dev run there is green: fmt rust, test rust, and check all, with no test process left. Written: the facade over Answer; host::system for the facts; host::policy with the policy file in ic's shape, and wire::unique for a key or an item that comes twice; each project's verbs (verb_unknown); the adapter from host::workspace; cybrid serve, with the state directory's lock and the socket's modes; cymgr reads a cancel that is on disk before it begins; Budget::MIN of 2048 with the tools cap at 8 tools and 32 bytes. Tests: cybrid's tests/facade.rs (AT-7d44a91a.1) and tests/daemon.rs (AT-7d44a91a.2), both rows at to-write. Before the bank: ic's word on wire::unique, the MIN, and the policy file's read (asked). Next: one bank commit on main's tip, red A and red B with planted defects, the proof run, and the END to vc. The Desk's light stretch holds the unit's runs until the bank."
+  }
+}

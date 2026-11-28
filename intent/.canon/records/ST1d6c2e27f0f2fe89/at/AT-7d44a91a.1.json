@@ -1,0 +1,10 @@
+{
+  "id": "AT-7d44a91a.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/facade.rs",
+  "covers": [
+    "AC-7d44a91a.1"
+  ],
+  "status": "to-write",
+  "note": "The facade's tests in cybrid's suite, in process over a host with cybrid's own launcher. The file comes with 7d44's bank."
+}

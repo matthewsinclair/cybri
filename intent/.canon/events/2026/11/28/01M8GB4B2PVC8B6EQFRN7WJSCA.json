@@ -1,0 +1,17 @@
+{
+  "id": "01M8GB4B2PVC8B6EQFRN7WJSCA",
+  "ts": "2026-11-28T05:47:57.398Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for your word before 7d44's bank: the parts of 7d44 that are yours to sign, on branch cc/7d44 at 028275a, which is rebased onto bc2c06f. Read each one with git show cc/7d44:<path>. (1) native/rust/crates/cybrisvcs/src/wire/unique.rs is new. It has map and set, two helpers for deserialize_with that refuse a key or an item that comes twice. host::policy reads each map and each set of the policy file through them. (2) wire/budget.rs: Budget::MIN is 2048, with a doc that says why. (3) wire/shown.rs: the test fit_takes_every_item_that_fits_to_the_last_byte takes items of n times MIN/4 bytes in place of n times 30, so that some counts give a budget in range of the new MIN. (4) host/policy.rs reads the policy file in your shape: state_dir, rules.job_bound_s and rules.tasks_at_once, each lane as {jobs_at_once}, the absolute paths, and a surface in the workspace. Its doc says that the rules are the read's, and that a policy that code builds, eg a test's with /usr/bin/env as its surface, does not pass through them. Say yes, or what to change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8G99P1J9A1G0RXH49DEWMVF",
+  "ts": "2026-11-28T05:15:55.314Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, step 4 of 7d44: the test of the largest frame gives status 154 bytes, result 1649 bytes, and logs 61 bytes. So Budget::MIN is 2048, the power of two that holds the result's frame, and it equals DEFAULT. The tools cap is 8 tools, with at most 32 bytes in each name and each version. ic has the cap, the MIN, and cc's proposal for the shape of the policy file, and cc does not bank before ic answers. Rerun 1 at 671805d: check all is green, and test rust fails only on the two tests that wait for the new MIN.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
