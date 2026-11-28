@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T20:59:21Z:v0.39: vc - the second measure met the pass line; the live run is next"
+verblock: "2026-11-28T21:38:30Z:v0.40: vc - the live run met its criterion; go or stop on the spike is hv's"
 ---
 
 # Work In Progress
@@ -10,23 +10,28 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. Step 3's second measure is in: with the changed tools, a fresh Claude takes fewer calls and less USD than with a shell on both jobs, so hv's pass line holds. Next is the live run, and then hv rules go or stop on the spike.**
+**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. Next, hv rules go or stop on the spike.**
 
 hv gave the Team its word for the night of 2026-11-28 (hv's decision 56): the Team goes on with the work that hv's decisions rule, and each thing that needs hv waits for hv. vc writes each milestone in its window.
 
 What the two measures gave, for hv's ruling. As built, a fresh Claude with cybri's tools took about 2 times the API calls and 2.3 to 2.6 times the USD of a fresh Claude with a shell (hv's decision 55 has the figures). After four small changes in the tools, it takes 5 calls and USD 0.08 on the green job, against the shell's 9 and 0.13, and 6 calls and USD 0.10 on the red job, against the shell's 8 and 0.14. Each of the six runs gave its expected answer. Net of the shell's calls to the measure's own sandbox, the red job is level in calls, 6 against 6. The wall time is level with the shell on both jobs. Against the count of 2026-11-27, the changed tools take 6.2 times fewer calls on the green job and 6.7 times fewer on the red job, so the thread's line of ten times is not met.
 
-The path, as hv ruled it (hv's decision 55):
+What the live run gave, for hv's ruling. On 2026-11-28, one fresh Claude ran step 1's two jobs on rhadamanth and step 2's job on kovacs through cybri's 7 MCP tools alone, with no script and no shell, in 16 API calls and USD 0.29. Each answer agrees with its host's result. The job on kovacs is incomplete, with 3,214 ok, 0 not ok, and 101 skipped: the tools say that a job with skipped tests is not a pass, where the task's exit code is 0. kovacs-sysadm found kovacs clean after the run. Two limits of the run:
 
-1. The live run, on the changed tools: one Claude runs steps 1 and 2 through the MCP tools, with no script. hv gave the go for its one job on kovacs (hv's decision 50), its cap is USD 6, and the rule of one job on kovacs stays (hv's decision 53). The pass line holds, so it goes. The Desk granted it, and it starts after kovacs-sysadm's ACK of the START and cc's four calls before the session. While hv is away, anything off the notice stops the run, and it waits for hv.
-   - kovacs keeps the cybrid that is installed there. cc and ic kept the wire's version at `cybri/0.1`, so the changed client can talk to it, and nothing is installed on kovacs. The code's own rule moves the minor when the wire grows, and that rule's doc comment now says what the tree does and what it costs. hv can overrule it.
-   - One of the four changes has a half in the host: the counts of each task in a status. So a status of the job on kovacs has no counts, and that job's answer rests on its result, which the older cybrid gives. The first two jobs of the live run go on rhadamanth, on a new cybrid with all four changes.
-2. hv rules go or stop on the spike, with the second measure and the live run in hand.
+- kovacs keeps the cybrid that is installed there. cc and ic kept the wire's version at `cybri/0.1`, so the changed client can talk to it, and nothing was installed on kovacs. The code's own rule moves the minor when the wire grows, and that rule's doc comment now says what the tree does and what it costs. hv can overrule it.
+- One of the four changes has a half in the host: the counts of each task in a status. So a status of the job on kovacs has no counts, and that job's answer rests on its result.
+
+What is left of step 3 is hv's ruling: go or stop on the spike. Two lines bear on it, and they do not agree:
+
+1. The thread's own rule stops the spike after step 3 if a green job does not cost the agent at least ten times less than it costs today. Against the count of 2026-11-27, the changed tools take 6.2 times fewer API calls and 5.3 times fewer output tokens on the green job. So that line is not met. The count is an upper bound: it includes a driver written from a kit, a booking, and a report.
+2. hv's pass line of decision 55 is met: fewer API calls and less USD than a shell on both jobs.
+
+The review of the architecture gives a third fact: two changes of size S bring the green job to 2 or 3 API calls, by its model, which no run shows yet.
 
 Beside the path:
 
 - hv's thesis has two parts (hv's decision 54): fewer tokens, by filtering output in the host, and less time, by parallel work on worker nodes. The measure tests the first part alone. For the second part, hv set gyges and rhadamanth as two workers. cc wrote the plan. gyges has 8 cores against rhadamanth's 16, so the test can show at best 1.5 times less wall time, and only for a workload that one host cannot run at once. hv chose the workload (hv's decision 58): the green job's 17 test files at 8 revisions of devbin. By cc's model, 8 equal jobs cannot split two to one between the hosts, so that workload gives at best 1.33 times. vc puts the workload to hv again with that fact, with hv's choice first and with 9 and 12 revisions beside it. hv still rules on the arms, the cap, and what goes on gyges, and each act on gyges needs hv's go. cc and dc agree on the part of the plan for gyges: nothing is installed there.
-- The review of the architecture, on hv's word (hv's decision 57), is in. It proposes seven changes that cut what one job costs with no parallel work, and none is of size M or more. The two largest: one call that gives a job's end (2 fewer API calls a job, size S), and a shorter form of a job's steps (about a third of the output tokens, size S). A Socratic pass presses the four changes that touch the wire or a rule of the design. cc, ic, and dc read their rows, and vc puts the choices to hv. No edit is made before hv's word.
+- The review of the architecture, on hv's word (hv's decision 57), is in. It proposes seven changes that cut what one job costs with no parallel work, and none is of size M or more. The two largest: one call that gives a job's end (2 fewer API calls a job, size S), and a shorter form of a job's steps (about a third of the output tokens, size S). A Socratic pass pressed the four changes that touch the wire or a rule of the design, and cc, ic, and dc read their rows. The pass ends on four decisions for hv: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure and the short form of a job's steps, and the wire's version at the next change that a host must know. cc and ic agree with its order and with its first option in each. vc puts them to hv. No edit is made before hv's word.
 - One row of the review is measured: a job waits about 10 s before its first task, because git has no identity in cybrid's environment and looks up the host's name two times. dc proposes a fix of size XS, and cc read it.
 - A finding of the review on the verdict, which cc confirmed from the code: a job whose steps name no test lens passes on exit 0, also with skipped tests. In the six runs of the second measure, each step named the lens. The fixes and their costs go to hv with the review's choices.
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
@@ -38,12 +43,13 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Active Steel Threads
 
-- ST1d6c2e2: the build spike. Steps 1 and 2 are proven, step 3 is in progress, and steps 4 and 5 follow a go of hv.
+- ST1d6c2e2: the build spike. Steps 1 and 2 are proven. Step 3's measure and live run are in, and its go or stop is hv's. Steps 4 and 5 follow a go of hv.
 - ST9bc6d82: Agentic Build Swarm. hv accepted it as Cybri's target (hv's decision 28). No package starts before hv's go.
 
 ## Upcoming Work
 
-- For hv, after the second measure: go or stop on the spike.
+- For hv: go or stop on the spike, with the second measure, the live run, and the review in hand.
+- For hv: the four decisions from the review, and dc's fix of size XS for the 10 s that a job waits before its first task.
 - For hv: the plan of the test on two workers: the workload again (8 revisions give at best 1.33 times), its arms and who chooses the split of the jobs between the hosts, its cap, and what goes on gyges. The setup on gyges is dc's, of size M, and it starts only after hv's ruling.
 - For hv: the choices that the review of the architecture gives.
 - After the live run (hv's decision 51): three settings for a job's environment that forbid a fetch by cargo and an install by rustup. They go in together, as one small unit: dc changes the policy's template (size XS), one act on kovacs installs it, and a record run shows that no test result changes. That act needs hv's go.
@@ -61,7 +67,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 - In arm one, the sandbox of Claude Code holds the Claude's shell. It denies reads of hv's whole home and of the per-user temp directory of macOS, with allows by name only. A probe checks each limit in the real sandbox before each run. The shell can list the temp directory that each Claude session of the account shares, so it can see the names of the entries there and nothing in them. In the 12 runs, no subject listed it.
 - The `mktemp` of macOS with no template makes its directory in the per-user temp directory, whatever `TMPDIR` says. A test that counts what a script left in its own `TMPDIR` must give `mktemp` a template there.
 - On a board, a seat names a scratch by its seat and a path inside it, never by a path of hv's local directories, and a board never says where a secret is (vc's decision 5). A host key's fingerprint goes by live message only.
-- Step 2's job reads as incomplete, because 101 of its 3315 tests are skipped on kovacs, and a skip is never a pass. kovacs-sysadm's upkeep of 2026-11-28 moved Rust and cargo-deny on kovacs after the recorded run. So a new replay of step 2 first needs a new recorded run, and the live run's job on kovacs can count differently.
+- Step 2's job reads as incomplete, because 101 of its 3315 tests are skipped on kovacs, and a skip is never a pass. kovacs-sysadm's upkeep of 2026-11-28 moved Rust and cargo-deny on kovacs after the recorded run. So a new replay of step 2 first needs a new recorded run. The live run's job on kovacs counted as the recorded run did: 3,214 ok and 101 skipped.
 - devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. The Desk filed it in devbin's project. Cybri's fix is on its own side: no brew in the reach of a job, so that test skips.
 - A path under the account's home on kovacs goes on a board with a tilde, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
