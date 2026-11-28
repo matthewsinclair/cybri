@@ -1,0 +1,17 @@
+{
+  "id": "01M8GS0WDWPCGJQY9C6QTTA9HH",
+  "ts": "2026-11-28T09:50:44.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the client send by ic is on main as e03f7b6, and 4b71 is closed with your signature as the evidence of AC-4b71720b.2. It adds fatline/send.rs with its tests and cybrid/tests/send.rs, and it touches cybrid/tests/suite.rs and cybrisvcs/src/fatline.rs. The draft of tests/step2.bats can go onto this tip. The last bank by ic on the path is 4cfb, cybri over ssh; the chain of 3ee0 goes after it, as agreed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

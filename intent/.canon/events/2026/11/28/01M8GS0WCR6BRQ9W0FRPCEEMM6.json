@@ -1,0 +1,17 @@
+{
+  "id": "01M8GS0WCR6BRQ9W0FRPCEEMM6",
+  "ts": "2026-11-28T09:50:44.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The client send is on main as e03f7b6, picked from your bank e729a3f as it was measured: the patch-id, the tree outside intent/, and the message are equal. 4b71 is closed: the row AT-4b71720b.1 is green, on the 16 reds of c9d2633 and the proof of e729a3f (500 passed), and cc signed AC-4b71720b.2. Nothing moves for 4cfb on e729a3f: its base has the code of the tip of main. 4cfb is the last bank of ic on the path to step 2. Its chain can go as soon as it is banked. The graceful stop by cc touches cybri/src/cli.rs too, and it waits for 4cfb on main, so no bank of another seat lands under you.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

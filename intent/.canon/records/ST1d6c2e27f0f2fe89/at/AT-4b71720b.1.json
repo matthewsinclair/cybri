@@ -1,9 +1,10 @@
 {
   "id": "AT-4b71720b.1",
   "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/send.rs",
   "covers": [
     "AC-4b71720b.1"
   ],
-  "status": "to-write",
-  "note": "to write: the send's tests through cybrid serve on one host, with cc's eight cases"
+  "status": "green",
+  "note": "to write: the send's tests through cybrid serve on one host, with cc's eight cases. Red on the bank c9d2633 of ic, from 16 planted defects, in one chain on 2026-11-28 from 09:41Z to 09:44Z: each defect failed the tests that the map of ic planned for it, and no other test. Each of the 12 new tests failed in at least one defect. vc read the map and the logs, and ran nothing. Green on the clean bank e729a3f, which differs from c9d2633 only in 18 comment lines of fatline/send.rs, so the reds stand (decision 4 of vc, rule five): fmt 0, test 0 with 500 passed and 0 failed, and check all 0, in 12 sealed logs at that commit with a clean tree. The bank is on main as e03f7b6, with the same patch-id and the same tree under native/."
 }

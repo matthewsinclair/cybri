@@ -2,7 +2,7 @@
 wp_id: WP-4b71
 title: Client send: a revision of a local repository into a host's mirror, over any endpoint
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-4b71: Client send: a revision of a local repository into a host's mirror, over any endpoint

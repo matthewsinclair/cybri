@@ -1,0 +1,17 @@
+{
+  "id": "01M8GS0WF1410TTS0WZG9Q0EZP",
+  "ts": "2026-11-28T09:50:44.193Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The code of main moved: the client send by ic is on main as e03f7b6, and 4b71 is closed. Nothing changes for the bank of 530a (f5fd1bb on c17bbf1) and its bundle for the first window. For the second window: the bank for the proof of step 2 is the tip of main after 4cfb by ic lands, which is the next bank of the path.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

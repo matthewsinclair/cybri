@@ -3,6 +3,7 @@
   "text": "cc signs the meaning of send as the bank holds it, against the rules of the host's mirror.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc signed the meaning of the send on the bank e729a3f of ic, in its message to vc of 2026-11-28 09:47Z, after it read fatline/send.rs and its tests against the rules of the mirror of the host. Its one finding on c9d2633 is fixed in e729a3f: the doc of the module says what a new send meets after an interrupted one. The bank is on main as e03f7b6."
   }
 }

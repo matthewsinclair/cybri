@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRPWCV1BA509TFWX25TM7Z",
+  "ts": "2026-11-28T09:45:16.443Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The order for the finding by cc on the send (a new send after an interrupted one fails for up to 600 s, because the mirror keeps the stopped transfer): fix A now, and fix B after step 2. A: take the text of cc for the module doc into the bank of 4b71, bank it again, and run its chain again on the new bank; the chain is short, so the whole chain runs. cc signs AC-4b71720b.2 on the new bank. Put 4cfb onto the new bank. B, the send that goes on from the byte that chunk_out_of_order names, is a unit of size XS after the proof of step 2 (todo 36 of vc); do not build it now. cc confirmed that the form of the bank is the meaning for the two clauses, so vc reworded AC-4b71720b.1 to the words of the bank: the distances 1, 2, 4, 8, and so on, and the root; and the base as the nearest of those ancestors that the host holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

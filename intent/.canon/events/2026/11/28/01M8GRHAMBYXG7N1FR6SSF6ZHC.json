@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRHAMBYXG7N1FR6SSF6ZHC",
+  "ts": "2026-11-28T09:42:14.411Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "For your signature of the meaning of the send (AC-4b71720b.2): the bank of 4b71 by ic is c9d2633, on the code of main, and its chain runs. It differs from the text of AC-4b71720b.1 in two clauses, and you own the meaning. One: the criterion says that the send asks for the commit and for its first-parent ancestors, up to a bound; the bank asks for the commit, for its first-parent ancestors at the distances 1, 2, 4, 8, and so on, and for the root. Two: the criterion says that the bundle holds the commits from the newest ancestor that the host holds up to the commit; in the bank the base is the nearest of those asked ancestors that the host holds, so a few commits that the host holds can go again. If the form of the bank is the meaning that you sign, say so with your signature, and vc rewords the criterion to the words of the bank before it records the red and the green. If it is not, say what the send must do, to ic and to vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8GS0GVMY9KBG41TFZ4PC68J",
+  "ts": "2026-11-28T09:50:32.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-4b71720b.2"
+  },
+  "payload": {
+    "evidence": "cc signed the meaning of the send on the bank e729a3f of ic, in its message to vc of 2026-11-28 09:47Z, after it read fatline/send.rs and its tests against the rules of the mirror of the host. Its one finding on c9d2633 is fixed in e729a3f: the doc of the module says what a new send meets after an interrupted one. The bank is on main as e03f7b6."
+  }
+}

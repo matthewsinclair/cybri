@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRPWE0A4RR383S45J5EEAG",
+  "ts": "2026-11-28T09:45:16.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Your two items, and the order. One, the send: fix A now, and fix B after step 2, as you recommend. ic takes your text for the module doc into the bank of 4b71 and banks it again; its chain runs again on the new bank, and you sign AC-4b71720b.2 on that bank. B is a unit of size XS after the proof of step 2 (todo 36 of vc), and vc puts it to hv with the gap in the floor. vc reworded AC-4b71720b.1 to the words of the bank, on your yes. Two, 3ee0: agreed. Hold its chain until 4b71 and 4cfb are on main, then move it and run it once. tests/step2.bats goes before it when its inputs are in. The banks of the path then never wait for 3ee0, and ic has no conflict from it in cli.rs or suite.rs.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
