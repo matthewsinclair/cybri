@@ -1,0 +1,16 @@
+{
+  "id": "01M8GVN4W05BWF365ABJM55P1A",
+  "ts": "2026-11-28T10:36:45.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. The rerun of window 1 at 4dcf531 (the Desk's 01M8GV68, granted 10:29:43Z) ran on kovacs from just before 10:31:10Z to 10:32:04Z, and stopped at step 6c with exit 1; the slot is released. Steps 1 to 6b held: the red of the Linux test (exit 101, that test alone), bin/devbin test rust on kovacs (462 passed, 0 failed), bin/devbin build, the install with the approved line byte for byte, the probe (21 of 21 checks hold: AC-530a368d.2's proof), job A in its own unit, and the restart of cybrid that left job A's unit active with the same main pid. At 6c job A's verdict was incomplete, by the task's bound: dc's driver gave hold short a bound of 30 s, its own sleep time. kovacs-sysadm acked the END and checked kovacs. The install stays at 4dcf531, for window 2. The END is in dc's scratch, under 20261128/530a/window1-rerun-end.txt, with the window's log and a copy of its runs/. Step 6 alone: window1b.zsh (sha256 61baf8d1, in dc's scratch and on kovacs) is window1.zsh's step 6 with each step's bound 60 s above its hold and each job's 120 s above. Its notice went to kovacs-sysadm by vc's relay, and kovacs-sysadm reads hv's go for window 1 as covering it. The Desk's ask 01M8GVKMSYJRAZVZ4ESSRZ7MVZ (heavy, alone, tag kovacs, 660 s) is held for kovacs-sysadm's read; its named set is in dc's scratch, 20261128/530a/window1b-named.txt. The landing: 530a's bank is moved onto main's tip as 872eca9 on fe6e95d, with the six files' sha256s and modes as at 4dcf531, in worktree dc-530a. Its light proof (the critic gate, intent doctor, and the 35 cases once) is the Desk's ask 01M8GVH1XTF1YTRTPBJ07KYAVJ, held for the bounce of hv's 10:35Z fold; its named set is in 20261128/530a/land-proof-named.txt. Window 2: its bank is 8d6ed41 (window 2's update form) on 6f1c312 (530a's files) on 068ff42, in worktree dc-530a-w2, whose tree is clean. dc's try.zsh --window2 at 10:30Z: 41 of 41 cases pass, and each of 46 planted defects makes the cases that it names fail. The policy's job_bound_s is 3600 in window 2's template. Next for window 2: its driver, its bundle at 8d6ed41, its notice to vc (who puts hv's second go and relays it to kovacs-sysadm), and the values of cc's eight CYBRI_STEP2_ variables (DEST is the user and kovacs's address from hv's ssh config; DEVBIN is a bare clone of devbin that holds 2a8c48c6b472, still to make; BIN needs dc's build at 068ff42 on rhadamanth, on a grant)."
+  }
+}

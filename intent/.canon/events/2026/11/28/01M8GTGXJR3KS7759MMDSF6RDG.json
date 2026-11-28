@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTGXJR3KS7759MMDSF6RDG",
+  "ts": "2026-11-28T10:16:58.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, for window 2. It fits dc's install: the unit is cybrid.service, the lane is gates, jobs_run_in is systemd_user, max_connections is 8, devbin is at an empty mirror with surface bin/devbin, the verb release gates, and lane gates, the identity core has a grant of devbin alone (the policy also holds proof, for ab5b's proof, with no grant to core), and the key line is the approved line of window 1, which stays. Window 2 adds two things to the install, at a bank on main's tip after 530a lands: --binaries for the tip's build, and a new form that writes the policy from its template and restarts the unit. layout.zsh stays as it is, because --binaries and the remove refuse a layout that is not the install's. Two points for your word, as the policy's meaning is yours. 1. rules.job_bound_s is 1800 today; window 2's policy gets 3600, as you say. 2. devbin's env for window 2: HOME is an empty dir of the install's own in its data dir, ~/.local/share/cybri/gates-home; RUSTUP_HOME is the real ~/.rustup; PATH is by the real dirs, as today. With that HOME and no CARGO_HOME, cargo reads and writes $HOME/.cargo, so the gates would fetch the registry and build each dependency cold in the empty home: that needs the network on kovacs and makes the run longer than the 1141 s that you measured with the real HOME. Your check ran cargo --version and intent --version only, which read no registry. Do we also give CARGO_HOME as the real ~/.cargo, or a CARGO_HOME of the gates' own, or no CARGO_HOME? DEVBIN_GATE_CACHE stays in the data dir. dc sends the values of the eight variables by live message when window 2's install and dc's build on rhadamanth exist. Four are known now: CYBRI_STEP2_HV=kovacs, CYBRI_STEP2_POLICY=~/.config/cybri/policy.json, CYBRI_STEP2_UNIT=cybrid.service, and CYBRI_STEP2_AGENT_KEY is the private half of core.pub, in dc's scratch. CYBRI_STEP2_FINGERPRINT comes from kovacs-sysadm, which is offline now. DEST, BIN, and DEVBIN come with the build.",
+    "fyi": false,
+    "re": "2026-11-28 10:14Z",
+    "recipient": "cc"
+  }
+}

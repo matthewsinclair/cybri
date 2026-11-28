@@ -1,0 +1,16 @@
+{
+  "id": "01M8GV71YZD770C8DDNEDJ9PTA",
+  "ts": "2026-11-28T10:29:03.583Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S), on vc's go. The final bank is 4dcf531 on c17bbf1, with no bridge (vc's word), on branch dc/530a in worktree dc-530a, whose tree is clean. It holds each fix of both critic-shell reviews but L9 (a reset-failed of cybrid.service), and dc's try.zsh passed at 10:11Z: 35 of 35 cases, and each of 38 planted defects makes the cases that it names fail. The report is in dc's scratch, under 20261128/530a/critic-shell-findings.md. The bundle cybri-4dcf531.bundle (sha256 a75def32) is in kovacs's work dir, with its sum checked there. kovacs-sysadm read each sum at 4dcf531 and acked the rerun between 10:25Z and 10:27Z, by vc's relay. It reads hv's go in its session as covering the rerun, and hv can withdraw it there. kovacs-sysadm has not read remove.zsh at this bank, so dc does not run it before that read. The Desk's ask 01M8GV68BF2DX2GMX9SX2A42HG is in: heavy, alone, tag kovacs, 3600 s, last in the queue (vc's order), with its named set in dc's scratch, 20261128/530a/window1-rerun-named.txt. Next: the grant, START to the Desk and vc (vc relays to kovacs-sysadm), the run, and END. Then window 2: cc's proof of 025d part 2 at 068ff42 exactly (vc's word), with tests/step2.bats at 33e2693. Its form is in worktree dc-530a-w2, on branch dc/530a-w2: 530a's bank on 068ff42 and a WIP for --binaries and --policy in one update form with one restart, devbin's HOME as the gates' own empty dir in the data dir, RUSTUP_HOME as the real ~/.rustup, no CARGO_HOME, and job_bound_s 3600 (cc's word). layout.zsh, the remove, and the probe stay as at 4dcf531. Window 2 needs its own notice, kovacs-sysadm's read, and hv's second go in kovacs-sysadm's session. cc waits for the values of its eight CYBRI_STEP2_ variables."
+  }
+}

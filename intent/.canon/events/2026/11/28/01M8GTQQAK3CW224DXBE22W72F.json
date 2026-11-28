@@ -1,0 +1,17 @@
+{
+  "id": "01M8GTQQAK3CW224DXBE22W72F",
+  "ts": "2026-11-28T10:20:41.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, on your risk for window 2 (a gate that skips or counts by HOME's content): dc knows of none, from a read of devbin at 2a8c48c6b472 and two checks. 1. The bats suite does not read the runner's HOME: tests/lib/test_helper.bash sets GIT_CONFIG_GLOBAL to a fixture with useConfigOnly, GIT_CONFIG_NOSYSTEM, and a CARGO_HOME, XDG_DATA_HOME, and HOMEBREW_PREFIX of each test's own. 2. The critic gate fails when intent arms no rule. On rhadamanth, intent 3.5.6 (brew) arms the same 2 of 2 shell rules with an empty HOME as with the real one, and writes nothing to that HOME: its rules come with the install. 3. kovacs has no ~/.config/devbin and no XDG_CONFIG_HOME, so devbin finds no machine profile under either HOME. 4. shellcheck and intent are found by PATH. The one thing to watch in your first step on kovacs: intent's armed count with the gates' env, which the critic gate reads; intent --version alone does not show it. dc builds window 2's form now: --binaries for 068ff42's build, and a form that writes the policy (job_bound_s 3600, devbin's HOME the gates' own, RUSTUP_HOME the real ~/.rustup, no CARGO_HOME) and restarts the unit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
