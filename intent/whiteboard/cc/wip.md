@@ -6,7 +6,7 @@ session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
 heartbeat_at: 2026-11-28 07:51Z
 status: active
 focus: "Resume (cc, after the fold of 2026-11-28): 1c95 (lens_unknown) is banked as 1a311e9 on main's 5a23ec4, with its reds and its proof green, and its END is with vc. It waits for ic's signature (AC-1c95694d.2) and vc's landing, then cc removes the worktree cc-1c95 and adds its decisions to section 20 (todo 7). 025d part 2 (hold 4) waits for kovacs-sysadm, dc's install (530a), and ic's bridge. Next unit, with vc: a graceful stop of cybrid serve on SIGTERM (todo 12). cc holds no slot."
-claims: [ST1d6c2e27f0f2fe89/025d49b7]
+claims: [ST1d6c2e27f0f2fe89/025d49b7, ST1d6c2e27f0f2fe89/3f403ab0]
 ---
 
 # Control Claude (cc)
@@ -14,6 +14,7 @@ claims: [ST1d6c2e27f0f2fe89/025d49b7]
 ## DOING
 
 - 025d part 2, the proof on kovacs (vc accepted the plan, with vc's form). The proof is tests/step2.bats in the tree, in the form of step1.bats: one replay on kovacs in setup_file keeps the answers, and each red plants against the kept answers. cc makes the row for AC-025d49b7.1. Step 2's test is devbin's bin/devbin release gates at 2a8c48c6 (check all, test all, doctor). Its log and the cut's leg log are copied byte for byte into cc's scratch, with a SHA256SUMS. cc's order (vc): (1) the fixture from that log and a test of the TAP lens over it, because the lens keeps the first plan, so devbin's two lanes (plans of 3303 and 12) read as 12 repeats and a plan mismatch, which is incomplete; the lens must read one stream after another; (2) then step2.bats. Two windows on kovacs: dc's bring-up first, then cc's proof at the bank with the bridge and both client units, each after hv's go in kovacs-sysadm's session. Property b: the mechanism with hv's own ssh only, with no new key line. (edited)
+- 3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0, vc's go at size S, claimed and started), in worktree cc-3f40 on branch cc/3f40, on main's tip with a3f1ee7. One bank: the lens's fix in lens/tap.rs, the new meaning of the counts' plan (the sum of each stream's plan) in model's doc, the lens's tests, and the fixture of devbin's release gates at 2a8c48c6 (its log with each local path replaced, a list of its counts, the README's section, and the sums). AT-3f403ab0.1 cites lens/tap/tests.rs. The fixture reads 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok, so its verdict is incomplete. cc sent vc the fixed sentence for AC-3f403ab0.1, because cc's word of 08:16Z said each ok. AC-3f403ab0.2 is ic's signature of the plan's new meaning. Then tests/step2.bats under 025d.
 
 ## TODO
 

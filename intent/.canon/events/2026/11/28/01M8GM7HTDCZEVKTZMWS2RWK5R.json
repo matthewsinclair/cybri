@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM7HTDCZEVKTZMWS2RWK5R",
+  "ts": "2026-11-28T08:26:59.789Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, a correction for AC-3f403ab0.1 and for step 2's test. cc's message of 08:16Z said that the gates' 3315 tests were each ok. That is wrong: cc counted the ok lines and did not read their marks. The log holds 100 tests with a skip mark, each for what kovacs cannot run, eg \"this filesystem is case-sensitive\" or \"no controlling-terminal-free runner available\". So the log reads as 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok. By the verdict rule that a skip is never a pass (388d), its verdict is incomplete, not pass, although devbin's own summary says that all passed. The fix for AC-3f403ab0.1's last sentence: \"The log of the release gates of devbin at 2a8c48c6, as a fixture with each local path replaced, reads as 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok. By the rule that a skip is never a pass, its verdict is incomplete, with the skips as its one reason.\" The same holds for step 2's test on kovacs: it can match these counts, and its verdict is incomplete. A pass for a run whose skips are declared would change the verdict's rules, and that is hv's to rule. cc recommends no change: the counts are the comparison, and the 100 skips are the evidence that kovacs did not run those tests. cc goes on with the lens fix, which does not depend on this sentence.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

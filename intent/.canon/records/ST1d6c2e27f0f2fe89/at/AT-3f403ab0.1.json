@@ -1,0 +1,10 @@
+{
+  "id": "AT-3f403ab0.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/lens/tap/tests.rs",
+  "covers": [
+    "AC-3f403ab0.1"
+  ],
+  "status": "to-write",
+  "note": "The lens's tests of one TAP stream after another, and the test of the lens over the fixture of devbin's release gates at 2a8c48c6, beside step 1's tests of the howto run. The tests come with 3f40's bank, and the file gets this row's literal id before the proof run."
+}

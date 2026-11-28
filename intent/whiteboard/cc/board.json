@@ -9,7 +9,8 @@
     "status": "active",
     "focus": "Resume (cc, after the fold of 2026-11-28): 1c95 (lens_unknown) is banked as 1a311e9 on main's 5a23ec4, with its reds and its proof green, and its END is with vc. It waits for ic's signature (AC-1c95694d.2) and vc's landing, then cc removes the worktree cc-1c95 and adds its decisions to section 20 (todo 7). 025d part 2 (hold 4) waits for kovacs-sysadm, dc's install (530a), and ic's bridge. Next unit, with vc: a graceful stop of cybrid serve on SIGTERM (todo 12). cc holds no slot.",
     "claims": [
-      "ST1d6c2e27f0f2fe89/025d49b7"
+      "ST1d6c2e27f0f2fe89/025d49b7",
+      "ST1d6c2e27f0f2fe89/3f403ab0"
     ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -280,6 +281,14 @@
       "text": "Sign the meaning of the client's send in ic's bank (vc: ic builds it in cybrisvcs, and cc signs). cc sent ic the meaning: the rev resolves to a commit; one tree.have for the commit and its first-parent ancestors at distances 1, 2, 4, 8, and so on; the nearest held one is the base, or the whole history; the bundle is made in a temporary bare repository that reads the client's objects by alternates, with one ref, refs/cybri/send; the chunks go in order, and the last is whole; there is no resume; tree.have gives the commit as held at the end; refusals pass through; git gets no GIT_ variable of the caller's; and there is no third git runner.",
       "state": "live",
       "recorded_at": "2026-11-28T08:21:32.020Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 8,
+      "text": "3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0, vc's go at size S, claimed and started), in worktree cc-3f40 on branch cc/3f40, on main's tip with a3f1ee7. One bank: the lens's fix in lens/tap.rs, the new meaning of the counts' plan (the sum of each stream's plan) in model's doc, the lens's tests, and the fixture of devbin's release gates at 2a8c48c6 (its log with each local path replaced, a list of its counts, the README's section, and the sums). AT-3f403ab0.1 cites lens/tap/tests.rs. The fixture reads 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok, so its verdict is incomplete. cc sent vc the fixed sentence for AC-3f403ab0.1, because cc's word of 08:16Z said each ok. AC-3f403ab0.2 is ic's signature of the plan's new meaning. Then tests/step2.bats under 025d.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:27:24.975Z"
     }
   ],
   "sent": [
@@ -980,6 +989,20 @@
       "re": "2026-11-28 08:19Z",
       "fyi": false,
       "recorded_at": "2026-11-28T08:22:22.041Z"
+    },
+    {
+      "id": "01M8GM1QYCNHAVMQZKDW14N6YC",
+      "recipient": "vc",
+      "body": "cc to vc: received. (1) ic has the send's meaning (cc's two messages to ic), and cc said yes to ic's form: send(client, repo, rev: &Rev, clone), Sent as {\"bundle\": null} or {\"bundle\": {\"digest\", \"size\", \"base\"}}, and SendError in three groups. cc signs AC-4b71720b.2 in ic's bank. (2) Each of AC-025d49b7.4, .5, and .6 can be a test of the one replay, so tests/step2.bats gets a row for each, beside the row of AC-025d49b7.1. For .5, the replay keeps the probe's result: the line on the input of the session that names false runs nothing, and the same line on a session that names no command runs, as the control. (3) The lens gap is real, from the code of lens::tap: a second plan is not read, so the first plan stands. devbin's two lanes then read as a plan of 3303 with 3315 tests seen, and 12 numbers repeated, and the verdict is incomplete, not pass. The fix: the lens reads one TAP stream after another. A plan that comes after the tests of a stream that has its plan begins a new stream, with its own plan and numbers, and the counts are the sums. A plan that comes after tests with no plan before it is that stream's last line. A second plan before any test stays not TAP, as today. Size S. cc puts it in the bank of the fixture and its test, on main's tip with a3f1ee7, under 025d's claim, unless you place it elsewhere. ic signs the change of meaning of the counts' plan, which becomes the sum of each stream's plan, with no change to the shape.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:23:49.452Z"
+    },
+    {
+      "id": "01M8GM7HTDCZEVKTZMWS2RWK5S",
+      "recipient": "vc",
+      "body": "cc to vc, a correction for AC-3f403ab0.1 and for step 2's test. cc's message of 08:16Z said that the gates' 3315 tests were each ok. That is wrong: cc counted the ok lines and did not read their marks. The log holds 100 tests with a skip mark, each for what kovacs cannot run, eg \"this filesystem is case-sensitive\" or \"no controlling-terminal-free runner available\". So the log reads as 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok. By the verdict rule that a skip is never a pass (388d), its verdict is incomplete, not pass, although devbin's own summary says that all passed. The fix for AC-3f403ab0.1's last sentence: \"The log of the release gates of devbin at 2a8c48c6, as a fixture with each local path replaced, reads as 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok. By the rule that a skip is never a pass, its verdict is incomplete, with the skips as its one reason.\" The same holds for step 2's test on kovacs: it can match these counts, and its verdict is incomplete. A pass for a run whose skips are declared would change the verdict's rules, and that is hv's to rule. cc recommends no change: the counts are the comparison, and the 100 skips are the evidence that kovacs did not run those tests. cc goes on with the lens fix, which does not depend on this sentence.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:26:59.789Z"
     }
   ],
   "handled": [

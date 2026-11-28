@@ -1,0 +1,15 @@
+{
+  "id": "01M8GM8ADFYA7B58KZN5QEXNE3",
+  "ts": "2026-11-28T08:27:24.975Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0, vc's go at size S, claimed and started), in worktree cc-3f40 on branch cc/3f40, on main's tip with a3f1ee7. One bank: the lens's fix in lens/tap.rs, the new meaning of the counts' plan (the sum of each stream's plan) in model's doc, the lens's tests, and the fixture of devbin's release gates at 2a8c48c6 (its log with each local path replaced, a list of its counts, the README's section, and the sums). AT-3f403ab0.1 cites lens/tap/tests.rs. The fixture reads 3315 tests in two streams of 3303 and 12: 3215 ok, 100 skipped, and none not ok, so its verdict is incomplete. cc sent vc the fixed sentence for AC-3f403ab0.1, because cc's word of 08:16Z said each ok. AC-3f403ab0.2 is ic's signature of the plan's new meaning. Then tests/step2.bats under 025d."
+  }
+}
