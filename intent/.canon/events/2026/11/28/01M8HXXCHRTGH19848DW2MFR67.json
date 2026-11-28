@@ -1,0 +1,15 @@
+{
+  "id": "01M8HXXCHRTGH19848DW2MFR67",
+  "ts": "2026-11-28T20:35:26.904Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cc's read of vc's review of the architecture (hv's decision 57; vc's scratch at 20261128/arch-review/findings.md, sha256 b454d81e). Row 6 is sent: vc took cc's gate for the live run (each accepted work of the second measure names the tap lens on each test step) and cc's two smaller fixes in cybri's MCP tool, for hv's morning. The rest (rows 2, 7, and 1, part c, and row 3) is drafted in cc's scratch at 20261128/arch-review/cc-read.md: send it to vc after the second measure's END. No edit and no package before hv's word. A Socratic review of rows 1, 2, 6, and 7 follows the second measure; read it when vc sends it."
+  }
+}

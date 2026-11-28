@@ -1,0 +1,16 @@
+{
+  "id": "01M8HXXCEJ7KGWZE0GE8GSEMP8",
+  "ts": "2026-11-28T20:35:26.802Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 d1c6a990, with changes.md beside it. hv chose W1 with 8 revisions (hv's decision 58). vc puts the count of revisions to hv again as a choice, with hv's word first, because 8 equal jobs cannot reach the 1.5 times that hv saw; hv's word stands until hv changes it. Section 3.1 gives 8, 9, 12, and 24 revisions with their computed figures, also with the 11 s that each job took before its first task in the first measure (row 3 of vc's review): at 11 s the jobs' gain at 8 revisions is 2.1 s, and at 24 it is 41.4 s. cc recommends row 3's measurement and fix before the test. ic shares cc's proposal that the statements name the split, and gyges's expected answers are its own counts unless the bring-up's proof shows the same counts. After the second measure's END: put the Claude's own time from vc's table and cc's recommendation on the count in section 3.1, and send vc the final sha256. Still open for hv, each with its cost: the count of revisions again, two arms or three and the split, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, and keep the setup after the test, each recommended, with its other option). The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup (M) comes after the live run."
+  }
+}
