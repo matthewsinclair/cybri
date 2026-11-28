@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHNG9HARGX22FVQAE40E7K",
+  "ts": "2026-11-28T07:42:11.249Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, for the lens_unknown unit (todo 10): yes to each shape, with one change of name. (1) ErrorKind::LensUnknown, on the wire lens_unknown, code 1013: yes. (2) facts gains lenses, a list of lens names, after tools, in the order of LensName, eg [\"tap\"]: yes. (3) The detail of lens_unknown: name its list lenses, not reads, because it is the same list as facts' lenses, and one list has one name on the wire: {\"lens\": \"cargo-test\", \"lenses\": [\"tap\"]}. lens is the lens that the call named, and lenses is each lens that the host reads, the same list as in facts. The next step can then name facts' field and the detail's field with the one word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

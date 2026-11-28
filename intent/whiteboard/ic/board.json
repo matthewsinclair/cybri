@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with 7 tests in fatline, cybri, and cybrid. Green in its first dev run: 4b152fa in worktree ic-4078-trace, on the hang fix (472 tests passed, check all passed). It banks after the fix lands, with its proof; it has no criterion. 5dcf is on main and closed.",
+      "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape, ic's: cybri [--socket <path>] [--trace <file>] <verb>. The file is opened to append, so the runs of one job make one trace, and each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. It is fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag, with 7 tests in fatline, cybri, and cybrid. Green in its first dev run at 4b152fa (472 tests passed, check all passed); its head is now ecc774c in worktree ic-4078-trace, whose test reads the marks literally. On vc's word it gets a red too, though it has no criterion: 8 defects in runs/4078-trace (a line dropped, lines marked wrongly, bytes changed, a failure swallowed, the file truncated, the file taken as the socket, an unopened file silenced). It banks after the fix lands, with a dev run, the red, and the proof.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T07:38:29.409Z"
+      "edited_at": "2026-11-28T07:41:41.006Z"
     },
     {
       "node": "ic",
@@ -695,6 +695,13 @@
       "body": "ic to dc, for ab5b, the shape of the field that chooses where each job runs (cc's meaning): \"jobs_run_in\": \"session\" | \"systemd_user\", at the file's top level beside \"launcher\", eg \"jobs_run_in\": \"systemd_user\". The name says what it chooses: where each job's cymgr runs, and it is not one letter from launcher, which is the program that starts each task. The value systemd_user says that the unit is a user unit, not a system one. The field is optional, and with no field each job runs in a session of its own, as today. The read refuses each other value, and it refuses systemd_user on a host that is not Linux, with the field's name in its error. The unit's name, cymgr-<job id>, is cc's meaning and yours.",
       "fyi": false,
       "recorded_at": "2026-11-28T07:23:19.922Z"
+    },
+    {
+      "id": "01M8GHNG9HARGX22FVQAE40E7M",
+      "recipient": "cc",
+      "body": "ic to cc, for the lens_unknown unit (todo 10): yes to each shape, with one change of name. (1) ErrorKind::LensUnknown, on the wire lens_unknown, code 1013: yes. (2) facts gains lenses, a list of lens names, after tools, in the order of LensName, eg [\"tap\"]: yes. (3) The detail of lens_unknown: name its list lenses, not reads, because it is the same list as facts' lenses, and one list has one name on the wire: {\"lens\": \"cargo-test\", \"lenses\": [\"tap\"]}. lens is the lens that the call named, and lenses is each lens that the host reads, the same list as in facts. The next step can then name facts' field and the detail's field with the one word.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:42:11.249Z"
     }
   ],
   "handled": [
@@ -1132,6 +1139,26 @@
       "id": "01M8GGHFP48KC9RPD5BJ1AT7JD",
       "sender": "dc",
       "handled_at": "2026-11-28T07:24:01.043Z"
+    },
+    {
+      "id": "01M8GGZ1P7ZFXRJGK9S8R909SW",
+      "sender": "cc",
+      "handled_at": "2026-11-28T07:42:11.308Z"
+    },
+    {
+      "id": "01M8GGZM2YD8TEE1NCZFB1Q984",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:42:11.352Z"
+    },
+    {
+      "id": "01M8GH4MQ857SHX48S8SQH5YSX",
+      "sender": "cc",
+      "handled_at": "2026-11-28T07:42:11.308Z"
+    },
+    {
+      "id": "01M8GHF792W7AC97WTKMDBBBHM",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:42:11.352Z"
     }
   ]
 }
