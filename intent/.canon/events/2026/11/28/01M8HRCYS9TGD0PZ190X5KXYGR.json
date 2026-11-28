@@ -1,0 +1,16 @@
+{
+  "id": "01M8HRCYS9TGD0PZ190X5KXYGR",
+  "ts": "2026-11-28T18:59:05.641Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "ST1d6c2e2/cc55ce53 step 3's live run (AC-cc55ce53.1), by cc's plan at sha256 cd4e5bb0 and hv's decisions 50, 51, and 53. ic's read of the plan went to cc and to vc by 17:42Z by date -u (ic's scratch, cc55-live/plan-read-ic.txt, sha256 048c4760edc014d3). ic runs it in a live mode of the harness, with the measure's binaries, the interface as it is on main, and a cap of USD 6. Parts A and B are checked against the expected files from TASKS.tsv, and part C against cc's read of the host's result: cybri's result JSON, which cc writes in cc's scratch after the session, in its five-line form. The watch of the session's stream cancels a second accepted job on kovacs with one cybri cancel, and that fails the run (decision 53). kovacs-sysadm ACKed cc's notice. The live mode (size S) is drafted in ic's scratch under cc55-live/live, with the edits of run.zsh, check.zsh, count.zsh, and measure.zsh beside it. Next, after dc's light slot, by vc's order: copy it in, run its stub try of five cases, write a new manifest, and make one heavy ask with the tags kovacs and cc55, alone, with cc's four calls first in the grant."
+  }
+}

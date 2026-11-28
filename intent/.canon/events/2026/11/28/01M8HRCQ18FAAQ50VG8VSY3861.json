@@ -1,0 +1,16 @@
+{
+  "id": "01M8HRCQ18FAAQ50VG8VSY3861",
+  "ts": "2026-11-28T18:58:57.704Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: decisions 41, 44, 45, 47, 48, 49, and 51 set the harness, the caps, and the interface as it is on main. The harness is in ic's scratch under cc55: 20 files, by its manifest of sha256 a36e78b7dbce. The 12 runs ended at 18:52:25Z by date -u with exit 0, in the Desk's grant of ask 01M8HKPN, which ic released by 18:56:21Z. Each run gave its expected answer, and the harness matched its manifest at the END. Medians: green, arm one 9 API calls, 3709 output tokens, USD 0.129, and arm two 17 calls, 8956 tokens, USD 0.301; red, arm one 8 calls, 3560 tokens, USD 0.143, and arm two 19 calls, 9755 tokens, USD 0.367. The spend on the key was USD 2.91 in all. In arm one, no command listed the shared directory, no unnamed entry was left, and the key and its parts were in no file of a run. In arm two, 3 of the 6 runs made a stray probe job that the Claude cancelled before its task ran, and the refused submits were probes of the shape of a work. The END and ic's reads are in ic's scratch at cc55-end12. vc puts the pass line to hv (decision 11), with cc's and ic's sizes for three changes of cybri's tools (ic's answer: cc55-end12/answer-vc-sizes.txt). AC-cc55ce53.1's live run follows dc's light slot (todo 12)."
+  }
+}
