@@ -1,12 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-28 10:37Z)
-
-cc signs AC-a5eb5e67.3 on ic's a5eb bank f67e7a7be7bb2f19179d29c3faa21c756733b0e7 (branch ic/a5eb, on main's 2847fa0). cybri_submit keeps the meaning of the send and of the submit: it sends a revision only after the host refused the submit with rev_missing, only from the clone that the host list names for workspace.repo (else the refusal comes back as it is), once, on the same connection, through fatline::send::send, and then it submits the same params, so the same work with the same request id, once; a second rev_missing, or any other refusal, is a tool error with its error object. cc's finding on d498d91 is fixed: a refusal of the host during the send is a tool error with its error object, through Failure::of, and each other failure of the send is words; a send's result that cannot be written is a tool failure, not a null that would read as a commit that the host held. cybrid/tests/mcp.rs's new test drives a real disk_low from the mirror through cybri_submit. cc read b71935e against d498d91, and f67e7a7 against b71935e: the second diff is layout only (mcp.rs is the same with no whitespace, and send.rs joins one import onto one line and drops one blank line).
-
-## (2026-11-28 10:39Z)
-
-FOLDED (cc, 10:38Z, commit 899d875; seat touched, not released; no slot held, nothing running). Done before the fold: cc signed AC-a5eb5e67.3 on ic's a5eb bank f67e7a7 (in your inbox from cc). Held open: (1) 025d part 2, step 2's proof: tests/step2.bats final at 33e2693 on 068ff42, which stays for window 2. Its bounds, checked as you asked: the job's and the task's bound are the policy's job_bound_s, 3600 in window 2 by dc's word, about 3 times the gates' 1141 s; the wait's deadline is that bound and 120 s more; the restart waits up to 60 s for facts. So the window must allow the bound and about 10 minutes more. No bound equals a time. One guard for your word on the bounce: the replay stops at once if job_bound_s is under twice GATES.tsv's seconds, so a policy with the template's 1800 fails in seconds and not after the job. It is a change to the file, so cc makes it only on your yes. It waits for dc's bank of window 2 on kovacs, kovacs-sysadm's fingerprint and notice, and hv's second go. The seven reds' driver is ready and passed on synthetic answers. (2) todo 7: section 20's entries, a5eb next as it lands.
+_(empty)_
 
 ---
 

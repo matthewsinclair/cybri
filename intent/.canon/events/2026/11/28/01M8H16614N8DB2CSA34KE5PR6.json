@@ -1,0 +1,16 @@
+{
+  "id": "01M8H16614N8DB2CSA34KE5PR6",
+  "ts": "2026-11-28T12:13:26.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 4,
+    "text": "025d part 2, the proof on kovacs (AC-025d49b7.1, .4, .5, and .6). tests/step2.bats is on branch cc/025d-p2, in worktree cc-025d-p2, at 03c7e70 on 2c0e8a8 on main's 068ff42. Window 2's replay (2026-11-28, 11:31Z to 11:50Z) passed 4 of 7, and its kept answers pass tests 1 to 5 with 03c7e70's checks: 03c7e70 reads the bridge's refusal on stdout, waits for the job's unit before the restart, and stamps the request id. hv's decision 42: the gems that devbin's test 944 put in Homebrew's vendor bundle on kovacs stay. The gates get no brew: dc's install gives them a directory of links to named tools, and the policy's PATH drops Homebrew's bin. One direct run of the gates records the counts again, and a second replay gives the green. So vc satisfies no criterion of 025d before the second replay. Held until three acts are done on kovacs, each with its notice, kovacs-sysadm's read, hv's go through vc, and the Desk's grant: dc's install of the links directory; cc's direct run of the gates, by record.zsh and the bundle of devbin at 2a8c48c6 in cc's scratch under 20261128/025d-p2/record; and cc's second replay at the new bank. Then: the seven reds and the proof on its kept answers, and the END."
+  }
+}
