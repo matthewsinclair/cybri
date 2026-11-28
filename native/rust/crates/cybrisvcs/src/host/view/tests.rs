@@ -56,6 +56,16 @@ fn job_ended(verdict: Verdict) -> EventKind {
   EventKind::JobEnded { verdict }
 }
 
+/// The end of a task whose test lens gave `counts`.
+fn counted(step: u32, counts: TestCounts) -> EventKind {
+  EventKind::TaskEnded {
+    task: path(step),
+    end: TaskEnd::Exited { code: 1 },
+    took: TOOK,
+    counts: Some(counts),
+  }
+}
+
 fn about() -> About {
   About {
     host: HostName::parse("rhadamanth").unwrap(),
@@ -100,6 +110,42 @@ fn a_task_is_planned_then_runs_then_ends_and_is_lost_once_its_job_has_ended() {
       (TaskState::Ended, Some(TaskEnd::Lost), None),
     ]
   );
+}
+
+#[test]
+fn an_ended_task_shows_the_counts_of_its_end_and_a_task_with_no_end_shows_none() {
+  let dir = TestDir::new("view-task-tests");
+  let counts = TestCounts {
+    planned: Some(3),
+    ok: 2,
+    not_ok: 1,
+    ..TestCounts::default()
+  };
+  let running = record(&dir, 3, vec![started(0), counted(0, counts), started(1)]);
+  let tests: Vec<Option<TestCounts>> = tasks(&running)
+    .unwrap()
+    .into_iter()
+    .map(|task| task.tests)
+    .collect();
+  assert_eq!(tests, [Some(counts), None, None]);
+
+  let ended = record(
+    &dir,
+    3,
+    vec![
+      started(0),
+      counted(0, counts),
+      started(1),
+      exited(1, 0),
+      job_ended(Verdict::Fail),
+    ],
+  );
+  let tests: Vec<Option<TestCounts>> = tasks(&ended)
+    .unwrap()
+    .into_iter()
+    .map(|task| task.tests)
+    .collect();
+  assert_eq!(tests, [Some(counts), None, None]);
 }
 
 #[test]

@@ -8,6 +8,7 @@
 use std::cmp::Ordering;
 use std::fmt;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// Why the host refuses a name or an id.
@@ -72,7 +73,9 @@ pub fn check_name(s: &str, max: usize) -> Result<(), IdError> {
 macro_rules! name_type {
   ($(#[$doc:meta])* $ty:ident, max = $max:expr) => {
     $(#[$doc])*
-    #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+    #[derive(
+      Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+    )]
     #[serde(try_from = "String", into = "String")]
     pub struct $ty(String);
 
@@ -179,7 +182,9 @@ fn is_lower_hex(s: &str) -> bool {
 ///
 /// A short id, a branch, and a tag are refused, because each one can name a
 /// different commit later. A proof of a run records the full id.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(try_from = "String", into = "String")]
 pub struct Rev(String);
 
@@ -294,7 +299,9 @@ impl Sha256Hasher {
 /// runs it through the project's verb surface, eg `bin/devbin` in a devbin
 /// project. A verb is never a command line, and no shell reads its words. On
 /// the wire it is one string, with one space between two words.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(try_from = "String", into = "String")]
 pub struct VerbName(Vec<String>);
 

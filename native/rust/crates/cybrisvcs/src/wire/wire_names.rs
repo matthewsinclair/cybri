@@ -2,11 +2,12 @@
 
 /// Declares a closed enum whose values go on the wire as fixed names.
 ///
-/// One list gives the enum, `ALL`, `as_str`, `parse`, and the enum's serde.
-/// So `ALL` holds each value by construction, and each value has one name.
-/// The macro also gives a test that each value has its own name, and that
-/// the name reads back. Declare at most one such enum in a module, because
-/// the test goes in a module of a fixed name.
+/// One list gives the enum, `ALL`, `as_str`, `parse`, the enum's serde, and
+/// its JSON Schema, which is a string that is one of the names. So `ALL`
+/// holds each value by construction, and each value has one name. The macro
+/// also gives a test that each value has its own name, that the name reads
+/// back, and that the schema holds each name. Declare at most one such enum
+/// in a module, because the test goes in a module of a fixed name.
 macro_rules! wire_names {
   (
     $(#[$meta:meta])*
@@ -57,6 +58,16 @@ macro_rules! wire_names {
       }
     }
 
+    impl ::schemars::JsonSchema for $name {
+      fn schema_name() -> ::std::borrow::Cow<'static, str> {
+        ::std::borrow::Cow::Borrowed(stringify!($name))
+      }
+
+      fn json_schema(_: &mut ::schemars::SchemaGenerator) -> ::schemars::Schema {
+        ::schemars::json_schema!({ "type": "string", "enum": [$($wire),+] })
+      }
+    }
+
     #[cfg(test)]
     mod wire_name_tests {
       use super::$name;
@@ -75,6 +86,17 @@ macro_rules! wire_names {
         }
         assert_eq!($name::parse(""), None);
         assert!(::serde_json::from_str::<$name>("\"\"").is_err());
+      }
+
+      #[test]
+      fn the_schema_is_a_string_that_is_one_of_the_names() {
+        let schema = ::schemars::schema_for!($name).to_value();
+        let names: Vec<::serde_json::Value> = $name::ALL
+          .into_iter()
+          .map(|value| ::serde_json::Value::from(value.as_str()))
+          .collect();
+        assert_eq!(schema["type"], "string");
+        assert_eq!(schema["enum"], ::serde_json::Value::Array(names));
       }
     }
   };

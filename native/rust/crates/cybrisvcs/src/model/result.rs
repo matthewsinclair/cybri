@@ -117,11 +117,31 @@ pub struct TaskStatus {
   /// How long it ran, once it has ended. On the wire it is `took_ms`.
   #[serde(rename = "took_ms")]
   pub took: Option<Millis>,
+  /// The counts of the task's test lens, once the task has ended: the
+  /// counts that the verdict reads. A task with no test lens has none, and
+  /// so has a task that ended with none, eg at a host fault. The name is the
+  /// one that the job's sum has in a result. The field is left out when
+  /// there are none, so a task with none has the bytes that it had before
+  /// the field, and a host built before the field gives none.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub tests: Option<TestCounts>,
 }
 
 #[cfg(test)]
 mod tests {
+  //! The acceptance test AT-cceb6251.2, for AC-cceb6251.2: a task's status
+  //! holds its counts once the task has ended, with the names of a
+  //! result's counts, and a status from a host built before the counts,
+  //! with no counts, is read as it is. The tests here check a task's counts
+  //! on the wire with their name, and a real status answer from a host
+  //! before the counts, which the model reads and writes back to the same
+  //! bytes. The test that the host's view gives an ended task its counts is
+  //! in host/view/tests.rs.
+
   use super::*;
+  use crate::wire::Message;
+  use crate::wire::envelope::Response;
+  use crate::wire::line::{decode_line, encode_line};
 
   #[test]
   fn the_time_a_task_took_goes_on_the_wire_with_its_unit() {
@@ -131,10 +151,60 @@ mod tests {
       state: TaskState::Ended,
       end: Some(TaskEnd::Exited { code: 0 }),
       took: Some(took),
+      tests: None,
     };
     let wire = serde_json::to_value(&status).unwrap();
     assert_eq!(wire["took_ms"], took.0);
     assert!(wire.get("took").is_none());
     assert_eq!(serde_json::from_value::<TaskStatus>(wire).unwrap(), status);
+  }
+
+  #[test]
+  fn a_task_s_counts_go_on_the_wire_as_tests_only_when_it_has_some() {
+    let counts = TestCounts {
+      planned: Some(3),
+      ok: 2,
+      not_ok: 1,
+      ..TestCounts::default()
+    };
+    let none = TaskStatus {
+      task: TaskPath::Step { step: 0 },
+      state: TaskState::Ended,
+      end: Some(TaskEnd::Exited { code: 1 }),
+      took: Some(Millis(5)),
+      tests: None,
+    };
+    let some = TaskStatus {
+      tests: Some(counts),
+      ..none.clone()
+    };
+    let wire = serde_json::to_value(&none).unwrap();
+    assert!(wire.get("tests").is_none());
+    let wire = serde_json::to_value(&some).unwrap();
+    assert_eq!(wire["tests"], serde_json::to_value(counts).unwrap());
+    assert!(wire.get("counts").is_none());
+    assert_eq!(serde_json::from_value::<TaskStatus>(wire).unwrap(), some);
+  }
+
+  /// The fixture is the status answer of a real job, from a host built
+  /// before a task's counts were on the wire: the line that the client read
+  /// at the end of a2-green-3, one of the measure's runs of step 3 on
+  /// 2026-11-28. Its host's status shape is the one at 068ff42, the tree of
+  /// the cybrid on kovacs.
+  #[test]
+  fn a_status_from_a_host_before_a_task_s_counts_reads_and_writes_the_same_bytes() {
+    let fixture = include_bytes!("../../fixtures/status.no_tests.jsonl");
+    let Message::Response(response) = decode_line(fixture).unwrap() else {
+      panic!("status.no_tests is not a response");
+    };
+    let id = response.id().cloned().unwrap();
+    let status = response.into_result::<JobStatus>().unwrap();
+    assert!(!status.tasks.items().is_empty());
+    assert!(status.tasks.items().iter().all(|task| task.tests.is_none()));
+    let line = encode_line(&Message::Response(Response::ok(id, &status).unwrap())).unwrap();
+    assert_eq!(
+      String::from_utf8(line).unwrap(),
+      std::str::from_utf8(fixture).unwrap()
+    );
   }
 }
