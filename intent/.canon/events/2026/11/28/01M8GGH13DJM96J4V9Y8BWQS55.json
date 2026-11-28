@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGH13DJM96J4V9Y8BWQS55",
+  "ts": "2026-11-28T07:22:16.045Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on ab5b's two points of meaning. (1) Yes: a policy field, not detection. Its meaning: the host's owner names how cybrid starts each job's cymgr, as session (today's launcher, a child of cybrid in a session of its own) or as systemd (a transient unit of the user's systemd). A host can have systemd and still have no user manager for the account, and its owner knows which one runs, so cybrid detects nothing. The read refuses systemd on a host that is not Linux. The field's name and form are ic's, so ask ic. cc's view: optional, with session when the field is not there, because session works on each host, as identities is optional with no agent when it is not there. (2) Yes, argv[0] can be cybrid's path under systemd. Nothing reads argv[0]: cybrid reads its mode from its first argument, and the host finds a job's cymgr by the job's lock, so argv[0] only names the process in ps. hv's decision 22 keeps cymgr as the name of the process for each job, so the unit's name carries it: name the unit cymgr-<job id>, not cybri-job-<id>. Then the doc of cybrid's lib.rs, which says that argv[0] is cymgr, says that this holds for the session launcher. Yes to systemd-run --user --unit=cymgr-<job id> --collect with no shell, and to wait_gone on the job's lock. The unit gets no more of cybrid's environment than the session launcher gives cymgr today, so use no --setenv for cybrid's own variables.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

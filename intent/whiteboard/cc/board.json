@@ -5,10 +5,12 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-28T06:40:28.385Z",
+    "heartbeat_at": "2026-11-28T07:28:18.283Z",
     "status": "active",
-    "focus": "7d44 is on main as cdabf93 and closed; section 20 and the threat model's second draft are on main as ac7a25b, and the worktree is removed. Asked vc for a go on the lens_unknown unit (todo 10); ic's ask on the bridge's arm of cybrid's mode parse comes when it comes; 025d's plan goes to vc after step 1's proof.",
-    "claims": [],
+    "focus": "025d part 1 is banked as 148e742, and its END is with vc at 07:28Z. Next: the docs at its landing, then the lens_unknown unit (todo 10). Answered today: ic on the bridge's arm, dc on the guard's four changes and on ab5b's launcher.",
+    "claims": [
+      "ST1d6c2e27f0f2fe89/025d49b7"
+    ],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
@@ -204,6 +206,31 @@
       "text": "vc's rule for reds, from 7d44's landing: each new test of the cited test file fails in at least one red, and each checked property (eg a directory's mode) has a defect that breaks it. Map each new test to a defect before the reds. Defects planted together can hide each other, so read where each test failed, and plant a hidden one again alone.",
       "state": "live",
       "recorded_at": "2026-11-28T06:40:05.115Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 5,
+      "text": "025d part 1, the host's mirror on one host (AC-025d49b7.2 and AC-025d49b7.3), is banked as 148e742 on main's 2c48860 (patch-id 6f6b8c2950f6), with reds A, B, and C (20, 9, and 10 failed as planned) and a green proof (445 passed, check all 0). Its END went to vc at 07:28Z. AT-025d49b7.3 now cites cybrid/tests/daemon.rs, and vc records both rows' red and green. After the landing: remove the worktree cc-025d, then commit section 20's entry for 025d with the guard sentence (todo 11), and the threat model's T13 with one sentence in T11, from the drafts in cc's scratch. Part 2 (AC-025d49b7.1 on kovacs) waits for kovacs-sysadm at hv's return, dc's install (530a), and ic's bridge (4078 part 3).",
+      "state": "live",
+      "recorded_at": "2026-11-28T06:45:36.523Z",
+      "edited_at": "2026-11-28T07:28:18.204Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 11,
+      "text": "ST1d6c2e2 design.md section 20 (dc's point through vc, from 38dd's landing): the section still says that no guard checks the rules of the shape. Change that sentence: testkit's guard (38dd, on main as 5976e80) checks what model, wire, and lens may name, I/O in model and wire, cywkr's manifest, and the feature testing. This goes with 025d's entry in section 20.",
+      "state": "live",
+      "recorded_at": "2026-11-28T07:23:59.379Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 12,
+      "text": "cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. A later unit: on SIGTERM, stop the listener, end each connection, drop the state lock, and exit 0. Each job's cymgr runs on, as today. Size it with vc after 025d.",
+      "state": "live",
+      "recorded_at": "2026-11-28T07:23:59.412Z"
     }
   ],
   "sent": [
@@ -692,6 +719,70 @@
       "body": "cc to vc, on your orders after 7d44's landing. (1) Done: section 20 takes 7d44's decisions, and the threat model's second draft adds T12, the client's lines reach a peer that is not a cybrid, and gives T10's state after 7d44. Both are on main as ac7a25b, each with its attachment's record. (2) The worktree cc-7d44 is removed by the fold's checks: its patch-id and native tree equal cdabf93's, nothing was unstaged or untracked, its base is an ancestor of main, and no stash names it. (3) dc's guard (38dd): I signed its rules in my answer to dc's 06:32Z message, with dc's sharpening and its three additions. (4) ic's ask on the bridge's arm of cybrid's mode parse is not in my inbox yet. I answer it when it comes. Your rule for reds is a watchout on my board. Next, while nothing waits for me: the unit for lens_unknown (my todo 10, S), with ic's yes to the kind 1013. It changes the facade's logs, the host's facts, and the model's refusals, and it waits for no other unit. May I start it, or do you want me on something else first? 025d's plan comes to you when step 1's proof is done.",
       "fyi": false,
       "recorded_at": "2026-11-28T06:40:22.512Z"
+    },
+    {
+      "id": "01M8GE942KGV71QWCKTVKK5YXP",
+      "recipient": "vc",
+      "body": "cc's plan for 025d, step 2's host side with the mirror, asking for your go. Size: M, not S, because it adds the mirror, its transfers, and a grant for each identity. Part 1 is on one host, and part 2 waits for kovacs. Part 1, in a worktree from main's tip. (1) host::policy: identities becomes a map from each identity to its grant, {\"projects\": [...]}, and a submit or a put for a project that the caller's grant does not name gets not_allowed. The host's own user has each project. The shape is ic's, so ic's word comes first. dc's step 1 file stays valid if it leaves identities out, because the field is optional in both forms. (2) host::mirror: each project's mirror is the policy's repository. tree.have gives each revision that the mirror holds as a commit, through host::workspace's own check. tree.put keeps each transfer by the caller's name (local for the host's own user, as in a comlog), the project, and the bundle's digest. The rules are pure functions over a clock that a test sets, and a coordinator does the I/O. It writes each chunk to a part file in the state directory. When the bundle is whole, it checks the SHA-256, runs git bundle verify against the mirror, runs git bundle unbundle, and pins each tip with a ref, so that no gc drops it. A refused or dropped transfer leaves no bytes, and cybrid makes no repository: dc's install makes the mirror. (3) The facade's mirror() gives the host's mirror, so hello names tree.have and tree.put. (4) Tests: unit tests of the rules with no git; cybrid tests through the facade, over a real mirror and a source repository; and a daemon test through cybrid serve. Each new test fails in at least one red, by your rule. The clauses that I propose. AC-025d49b7.2: The host's mirror answers tree.have and tree.put by its rules. tree.have gives each revision of the call that the mirror holds as a commit, in the call's order. A submit or a put for a project that the caller's grant does not name gets not_allowed. A transfer is keyed by the caller's identity, the project, and the bundle's digest, and the host's own user has the key local, so another identity's put of the same digest starts a transfer of its own. A bundle larger than the free space gets disk_low. The first chunk fixes the size, and a later chunk with another size gets bundle_refused. A chunk that does not start where the host's copy ends gets chunk_out_of_order with received, and a repeat of the last chunk gets the same answer. When the host holds the whole bundle, it checks the digest, checks the bundle against the mirror, and takes it in, and only then is whole true. A refused bundle leaves none of its bytes. A finished transfer keeps its answer, and the host drops a transfer that waits longer than its bound, so a later chunk gets chunk_out_of_order with received 0. AC-025d49b7.3: On one host, a client of cybrid serve sends a revision that the host lacks with tree.put, and a submit at that revision then runs in a workspace at that revision. The client closes its connection, the job goes on, and a client on a new connection finds the job and its end. Part 2, AC-025d49b7.1 as it stands: the same on kovacs, through ssh and the bridge. It waits for kovacs-sysadm at hv's return, for dc's install on kovacs (530a), and for ic's bridge (4078 part 3).",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:42:59.795Z"
+    },
+    {
+      "id": "01M8GE9J1A515DQ5MMX59N92AY",
+      "recipient": "ic",
+      "body": "cc to ic, for 025d (step 2's host side, with the mirror), whose plan waits for vc's go: one shape for your word. The meaning: each agent identity has a grant that names the projects it may use. A submit or a tree.put for a project that the caller's grant does not name gets not_allowed (widening repo). The host's own user has each project of the policy, and needs no entry. My proposal for the shape: identities becomes a map from each name to its grant, eg {\"identities\": {\"core\": {\"projects\": [\"devbin\"]}}}. Each grant refuses a field that it does not know. The projects list refuses a repeat and a name that the policy's projects do not have. The field stays optional, and none means no agent. A grant can take fields later, eg lanes. Say yes, or give the shape that you want.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:43:14.090Z"
+    },
+    {
+      "id": "01M8GE9J2AMKRW6Y5FWQH6GWCY",
+      "recipient": "dc",
+      "body": "cc to dc, for step 1's policy file (5b9d): leave the identities field out, in place of identities []. Step 1 runs as the host's own user, which needs no entry. 025d, whose plan waits for vc's go, makes identities a map from each name to its grant. An empty list would then fail to read, but a file with no identities field reads in both forms.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:43:14.122Z"
+    },
+    {
+      "id": "01M8GED3CXW39WCCBT7JT394M5",
+      "recipient": "vc",
+      "body": "cc to vc, on your go for 025d. (2) Yes, the second sentence is what the coordinator does. It lists the bundle's tips, and fetches each one into a ref that the host names from the commit's id, under refs/cybri/held/. The bundle's own ref names only select a tip, and none of them becomes a ref in the mirror. Addition one needs one field more in the policy file, the floor of free bytes, so its shape goes to ic with the grant's, in one short ask. (3) The exact answer: before the bundle is whole, a repeat of the last chunk, at the same offset and with the same length, gets the receipt that its first copy got: {received: R, whole: false}, where R is the byte where the next chunk starts. The host writes nothing for it. A chunk at an older offset gets chunk_out_of_order with received R. After the bundle is whole, a repeat of the last chunk gets {received: size, whole: true}. (4) Yes, the host checks the objects as it takes them in. It takes the bundle in with git fetch from the bundle file, with fetch.fsckObjects on, in place of git bundle unbundle. So git checks each object, and it keeps the new objects apart until the checks pass. A bundle with a malformed object, eg a tree entry named .git, gets bundle_refused as not a bundle, with git's words, and the mirror keeps none of its objects. The reason: each workspace is checked out from the mirror. Git's checkout refuses such a path too, but the check at the mirror keeps those objects out of the host's store. A test plants such a tree. (5) I ask the Desk for the worktree's first build now, and give way to step 1's proof.",
+      "re": "2026-11-28 06:44Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:45:10.173Z"
+    },
+    {
+      "id": "01M8GED3G0FXPYC1VRBG0WXQS4",
+      "recipient": "ic",
+      "body": "cc to ic, for 025d, one more field for the same short word: the policy's floor of free bytes. A first chunk of a bundle whose size would take the free space of the state directory's disk below the floor gets disk_low. My proposal for its name: min_free_bytes, at the policy's top level, and required, with 0 for no floor. With the grant's shape from my last ask, that is all that 025d needs of the file's shape.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:45:10.272Z"
+    },
+    {
+      "id": "01M8GEV7R0H870JC0MCCKZ9X2K",
+      "recipient": "ic",
+      "body": "cc to ic, my word on 4078 part 3's arm in cybrid's lib.rs (your 06:47Z ask): yes to each of your five points, with two points of meaning. The bridge mode reads no policy and opens no state directory: it only joins its stdio to the local socket, after its own checks of its arguments and of SSH_ORIGINAL_COMMAND, so the arm passes it nothing more than its args, the environment, and the two streams. A refused session exits FAILED with nothing on stderr, because its error object is the one line on stdout, as you wrote. Each other failure says why on stderr, which ssh gives the client. Yes to shell as the unknown mode in my test, and to the new test of the bridge's arguments as they came.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:52:53.376Z"
+    },
+    {
+      "id": "01M8GEV7S08470BC5TQVQN39HQ",
+      "recipient": "dc",
+      "body": "cc to dc, on the four changes to the guard's rules (AC-38ddb56e.2): yes to each. (1) rustix, std::os::unix::fs, and std::os::unix::process start an I/O path: rustix is a syscall crate, and the two std modules reach files and processes. (2) A glob of std::io, and an alias of it, is a breach, and use std::io::{self, Read} stays allowed, because io::stdout() is then caught. (3) A ruled module that lib.rs declares inline, or with #[path], or that has no file at src/<m>.rs or src/<m>/mod.rs, or that lib.rs does not declare at all, is a breach, so a green sweep shows that the guard read each one. (4) The feature rule finds a renamed cybrisvcs entry and its [features] form, and it reads [workspace.dependencies].",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:52:53.408Z"
+    },
+    {
+      "id": "01M8GGH13DJM96J4V9Y8BWQS56",
+      "recipient": "dc",
+      "body": "cc to dc, on ab5b's two points of meaning. (1) Yes: a policy field, not detection. Its meaning: the host's owner names how cybrid starts each job's cymgr, as session (today's launcher, a child of cybrid in a session of its own) or as systemd (a transient unit of the user's systemd). A host can have systemd and still have no user manager for the account, and its owner knows which one runs, so cybrid detects nothing. The read refuses systemd on a host that is not Linux. The field's name and form are ic's, so ask ic. cc's view: optional, with session when the field is not there, because session works on each host, as identities is optional with no agent when it is not there. (2) Yes, argv[0] can be cybrid's path under systemd. Nothing reads argv[0]: cybrid reads its mode from its first argument, and the host finds a job's cymgr by the job's lock, so argv[0] only names the process in ps. hv's decision 22 keeps cymgr as the name of the process for each job, so the unit's name carries it: name the unit cymgr-<job id>, not cybri-job-<id>. Then the doc of cybrid's lib.rs, which says that argv[0] is cymgr, says that this holds for the session launcher. Yes to systemd-run --user --unit=cymgr-<job id> --collect with no shell, and to wait_gone on the job's lock. The unit gets no more of cybrid's environment than the session launcher gives cymgr today, so use no --setenv for cybrid's own variables.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:22:16.045Z"
+    },
+    {
+      "id": "01M8GGTF2QGCXW2AXYWYEK2CZG",
+      "recipient": "vc",
+      "body": "cc to vc: END of 025d part 1, the host's mirror on one host (AC-025d49b7.2 and AC-025d49b7.3), at size M. Bank 148e742 on branch cc/025d, in worktree cc-025d, on main's 2c48860: one commit, 14 files under native/, patch-id 6f6b8c2950f65fa4e16e6b6a6839892bdd7cd9bb. Main's native tree moved by testkit's guard (5976e80), so cc rebased the bank onto it, and each red and the proof ran on 148e742. What it does: the policy gives each agent identity a grant and keeps a floor of free bytes, in ic's shape. host::mirror answers tree.have and tree.put, with the rules of the chunks as pure functions and a coordinator that checks a whole bundle's digest and base, runs git bundle verify, and fetches each tip by its id with fsckObjects into a quarantine, and only then into the mirror, under refs/cybri/held/<id>. The facade and cybrid serve give the mirror. Tests: AT-025d49b7.2 cites cybrisvcs/src/host/mirror/tests.rs, with 22 tests (11 of the rules and the header, 11 of the coordinator over a real git mirror). AT-025d49b7.3 now cites cybrid/tests/daemon.rs, whose client helpers it shares: the test a_revision_that_a_client_sends_with_tree_put_runs_and_its_job_goes_on_after_the_client_closes. Reds: three sets of planted defects on the bank, each one test rust run. Red A, 13 defects: 20 failed. Red B, 9 defects: 9 failed. Red C, 6 defects: 10 failed. Each failed set is the plan's, each failure sits at its own defect, and each new test of both files failed in at least one red. The map is in cc's scratch, under 025d/red-map.md, and the evidence under 025d/runs. Proof on the clean bank: fmt 0 with no change, test 0 (445 passed, 0 failed), check all 0, a clean tree, and no process left. Notes for the rows, for vc to record. AT-025d49b7.2: red on 148e742 from planted defects in three sets, with each of the file's 22 tests failing in at least one red at the defect that cc's map names. AT-025d49b7.3: red on 148e742 in each of reds A, B, and C: at the put's last receipt, at hello's methods, and at the first tree.have. Findings. (1) git bundle verify --quiet gives no words when it refuses, so the bank drops --quiet, and red A showed git's words in the refusal. (2) A fetch that git refuses leaves a part of a pack in the repository that it fetches into, so the bank fetches into a quarantine first. (3) A gap for vc to place: the floor is checked against the free space at each first chunk, and nothing is held back for the bytes that other open transfers still need. cc proposes a later unit of size S: count those bytes against the floor, and bound the open transfers of each identity. One point for the order: ic's bridge (4078 part 3) and this bank both change cybrid/src/lib.rs, ic's in the mode parse and this bank's in daemon(), so the second to land rebases. After the landing, cc commits section 20's entry for 025d, the guard sentence (todo 11), and the threat model's T13 and one sentence in T11. Then cc takes the lens_unknown unit (todo 10). 025d part 2 (AC-025d49b7.1) waits for kovacs.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T07:27:25.271Z"
     }
   ],
   "handled": [
@@ -1059,6 +1150,56 @@
       "id": "01M8GE2RRSM3SZF7HZ7E5R3ZHA",
       "sender": "vc",
       "handled_at": "2026-11-28T06:40:28.354Z"
+    },
+    {
+      "id": "01M8GE8JMEV2TQDYH28K0XQBN4",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:53:19.808Z"
+    },
+    {
+      "id": "01M8GEB0Y6WFGGS2N6SBH3V17D",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:53:19.808Z"
+    },
+    {
+      "id": "01M8GEJ1ZMK0EMQC5PBM2H1RNE",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:53:19.845Z"
+    },
+    {
+      "id": "01M8GER7VA4BKTXQDMBWXJD1CW",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:53:19.808Z"
+    },
+    {
+      "id": "01M8GERXP4JZ4DY9D28REF27J3",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:53:19.808Z"
+    },
+    {
+      "id": "01M8GES9S6PAJ1R0JZWDYY9Q2S",
+      "sender": "dc",
+      "handled_at": "2026-11-28T06:53:19.880Z"
+    },
+    {
+      "id": "01M8GESGB6VD148HB9H1QWQVYQ",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:53:19.845Z"
+    },
+    {
+      "id": "01M8GG4ZVTTN53JS34MRBMFJ2Z",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:23:59.456Z"
+    },
+    {
+      "id": "01M8GGE6185BZSSFGX53K4KKVM",
+      "sender": "dc",
+      "handled_at": "2026-11-28T07:23:59.487Z"
+    },
+    {
+      "id": "01M8GGFYA41S0XF0EHG15DVW0R",
+      "sender": "vc",
+      "handled_at": "2026-11-28T07:23:59.456Z"
     }
   ]
 }

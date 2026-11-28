@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGTF2QGCXW2AXYWYEK2CZF",
+  "ts": "2026-11-28T07:27:25.271Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: END of 025d part 1, the host's mirror on one host (AC-025d49b7.2 and AC-025d49b7.3), at size M. Bank 148e742 on branch cc/025d, in worktree cc-025d, on main's 2c48860: one commit, 14 files under native/, patch-id 6f6b8c2950f65fa4e16e6b6a6839892bdd7cd9bb. Main's native tree moved by testkit's guard (5976e80), so cc rebased the bank onto it, and each red and the proof ran on 148e742. What it does: the policy gives each agent identity a grant and keeps a floor of free bytes, in ic's shape. host::mirror answers tree.have and tree.put, with the rules of the chunks as pure functions and a coordinator that checks a whole bundle's digest and base, runs git bundle verify, and fetches each tip by its id with fsckObjects into a quarantine, and only then into the mirror, under refs/cybri/held/<id>. The facade and cybrid serve give the mirror. Tests: AT-025d49b7.2 cites cybrisvcs/src/host/mirror/tests.rs, with 22 tests (11 of the rules and the header, 11 of the coordinator over a real git mirror). AT-025d49b7.3 now cites cybrid/tests/daemon.rs, whose client helpers it shares: the test a_revision_that_a_client_sends_with_tree_put_runs_and_its_job_goes_on_after_the_client_closes. Reds: three sets of planted defects on the bank, each one test rust run. Red A, 13 defects: 20 failed. Red B, 9 defects: 9 failed. Red C, 6 defects: 10 failed. Each failed set is the plan's, each failure sits at its own defect, and each new test of both files failed in at least one red. The map is in cc's scratch, under 025d/red-map.md, and the evidence under 025d/runs. Proof on the clean bank: fmt 0 with no change, test 0 (445 passed, 0 failed), check all 0, a clean tree, and no process left. Notes for the rows, for vc to record. AT-025d49b7.2: red on 148e742 from planted defects in three sets, with each of the file's 22 tests failing in at least one red at the defect that cc's map names. AT-025d49b7.3: red on 148e742 in each of reds A, B, and C: at the put's last receipt, at hello's methods, and at the first tree.have. Findings. (1) git bundle verify --quiet gives no words when it refuses, so the bank drops --quiet, and red A showed git's words in the refusal. (2) A fetch that git refuses leaves a part of a pack in the repository that it fetches into, so the bank fetches into a quarantine first. (3) A gap for vc to place: the floor is checked against the free space at each first chunk, and nothing is held back for the bytes that other open transfers still need. cc proposes a later unit of size S: count those bytes against the floor, and bound the open transfers of each identity. One point for the order: ic's bridge (4078 part 3) and this bank both change cybrid/src/lib.rs, ic's in the mode parse and this bank's in daemon(), so the second to land rebases. After the landing, cc commits section 20's entry for 025d, the guard sentence (todo 11), and the threat model's T13 and one sentence in T11. Then cc takes the lens_unknown unit (todo 10). 025d part 2 (AC-025d49b7.1) waits for kovacs.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

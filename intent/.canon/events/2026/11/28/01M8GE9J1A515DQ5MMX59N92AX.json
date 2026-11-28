@@ -1,0 +1,17 @@
+{
+  "id": "01M8GE9J1A515DQ5MMX59N92AX",
+  "ts": "2026-11-28T06:43:14.090Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for 025d (step 2's host side, with the mirror), whose plan waits for vc's go: one shape for your word. The meaning: each agent identity has a grant that names the projects it may use. A submit or a tree.put for a project that the caller's grant does not name gets not_allowed (widening repo). The host's own user has each project of the policy, and needs no entry. My proposal for the shape: identities becomes a map from each name to its grant, eg {\"identities\": {\"core\": {\"projects\": [\"devbin\"]}}}. Each grant refuses a field that it does not know. The projects list refuses a repeat and a name that the policy's projects do not have. The field stays optional, and none means no agent. A grant can take fields later, eg lanes. Say yes, or give the shape that you want.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

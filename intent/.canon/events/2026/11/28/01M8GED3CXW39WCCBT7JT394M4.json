@@ -1,0 +1,17 @@
+{
+  "id": "01M8GED3CXW39WCCBT7JT394M4",
+  "ts": "2026-11-28T06:45:10.173Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on your go for 025d. (2) Yes, the second sentence is what the coordinator does. It lists the bundle's tips, and fetches each one into a ref that the host names from the commit's id, under refs/cybri/held/. The bundle's own ref names only select a tip, and none of them becomes a ref in the mirror. Addition one needs one field more in the policy file, the floor of free bytes, so its shape goes to ic with the grant's, in one short ask. (3) The exact answer: before the bundle is whole, a repeat of the last chunk, at the same offset and with the same length, gets the receipt that its first copy got: {received: R, whole: false}, where R is the byte where the next chunk starts. The host writes nothing for it. A chunk at an older offset gets chunk_out_of_order with received R. After the bundle is whole, a repeat of the last chunk gets {received: size, whole: true}. (4) Yes, the host checks the objects as it takes them in. It takes the bundle in with git fetch from the bundle file, with fetch.fsckObjects on, in place of git bundle unbundle. So git checks each object, and it keeps the new objects apart until the checks pass. A bundle with a malformed object, eg a tree entry named .git, gets bundle_refused as not a bundle, with git's words, and the mirror keeps none of its objects. The reason: each workspace is checked out from the mirror. Git's checkout refuses such a path too, but the check at the mirror keeps those objects out of the host's store. A test plants such a tree. (5) I ask the Desk for the worktree's first build now, and give way to step 1's proof.",
+    "fyi": false,
+    "re": "2026-11-28 06:44Z",
+    "recipient": "vc"
+  }
+}

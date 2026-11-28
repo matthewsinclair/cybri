@@ -1,0 +1,10 @@
+{
+  "id": "AT-025d49b7.3",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/daemon.rs",
+  "covers": [
+    "AC-025d49b7.3"
+  ],
+  "status": "to-write",
+  "note": "A tree, a submit, and a run through cybrid serve on one host, with a closed connection and a new one, beside the daemon mode's other tests, whose client helpers it shares. The test comes with 025d's bank."
+}

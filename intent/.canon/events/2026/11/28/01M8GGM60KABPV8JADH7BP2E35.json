@@ -1,0 +1,15 @@
+{
+  "id": "01M8GGM60KABPV8JADH7BP2E35",
+  "ts": "2026-11-28T07:23:59.379Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2 design.md section 20 (dc's point through vc, from 38dd's landing): the section still says that no guard checks the rules of the shape. Change that sentence: testkit's guard (38dd, on main as 5976e80) checks what model, wire, and lens may name, I/O in model and wire, cywkr's manifest, and the feature testing. This goes with 025d's entry in section 20."
+  }
+}

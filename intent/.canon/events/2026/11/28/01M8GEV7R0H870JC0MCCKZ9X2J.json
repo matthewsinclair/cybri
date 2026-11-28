@@ -1,0 +1,17 @@
+{
+  "id": "01M8GEV7R0H870JC0MCCKZ9X2J",
+  "ts": "2026-11-28T06:52:53.376Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, my word on 4078 part 3's arm in cybrid's lib.rs (your 06:47Z ask): yes to each of your five points, with two points of meaning. The bridge mode reads no policy and opens no state directory: it only joins its stdio to the local socket, after its own checks of its arguments and of SSH_ORIGINAL_COMMAND, so the arm passes it nothing more than its args, the environment, and the two streams. A refused session exits FAILED with nothing on stderr, because its error object is the one line on stdout, as you wrote. Each other failure says why on stderr, which ssh gives the client. Yes to shell as the unknown mode in my test, and to the new test of the bridge's arguments as they came.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

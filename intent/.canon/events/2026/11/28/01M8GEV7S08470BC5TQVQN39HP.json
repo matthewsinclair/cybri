@@ -1,0 +1,17 @@
+{
+  "id": "01M8GEV7S08470BC5TQVQN39HP",
+  "ts": "2026-11-28T06:52:53.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on the four changes to the guard's rules (AC-38ddb56e.2): yes to each. (1) rustix, std::os::unix::fs, and std::os::unix::process start an I/O path: rustix is a syscall crate, and the two std modules reach files and processes. (2) A glob of std::io, and an alias of it, is a breach, and use std::io::{self, Read} stays allowed, because io::stdout() is then caught. (3) A ruled module that lib.rs declares inline, or with #[path], or that has no file at src/<m>.rs or src/<m>/mod.rs, or that lib.rs does not declare at all, is a breach, so a green sweep shows that the guard read each one. (4) The feature rule finds a renamed cybrisvcs entry and its [features] form, and it reads [workspace.dependencies].",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

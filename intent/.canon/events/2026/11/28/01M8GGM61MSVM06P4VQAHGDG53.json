@@ -1,0 +1,15 @@
+{
+  "id": "01M8GGM61MSVM06P4VQAHGDG53",
+  "ts": "2026-11-28T07:23:59.412Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. A later unit: on SIGTERM, stop the listener, end each connection, drop the state lock, and exit 0. Each job's cymgr runs on, as today. Size it with vc after 025d."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-025d49b7.2",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/mirror/tests.rs",
+  "covers": [
+    "AC-025d49b7.2"
+  ],
+  "status": "to-write",
+  "note": "The mirror's rules, in cybrisvcs's tests: the pure rules of the transfers, and the coordinator over a real git mirror. The file comes with 025d's bank."
+}

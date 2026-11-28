@@ -1,0 +1,17 @@
+{
+  "id": "01M8GED3G0FXPYC1VRBG0WXQS3",
+  "ts": "2026-11-28T06:45:10.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for 025d, one more field for the same short word: the policy's floor of free bytes. A first chunk of a bundle whose size would take the free space of the state directory's disk below the floor gets disk_low. My proposal for its name: min_free_bytes, at the policy's top level, and required, with 0 for no floor. With the grant's shape from my last ask, that is all that 025d needs of the file's shape.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GEDX4B7R417NW5HP2CFRT4",
+  "ts": "2026-11-28T06:45:36.523Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "025d part 1, the host's mirror on one host (AC-025d49b7.2 and AC-025d49b7.3), is banked as 148e742 on main's 2c48860 (patch-id 6f6b8c2950f6), with reds A, B, and C (20, 9, and 10 failed as planned) and a green proof (445 passed, check all 0). Its END went to vc at 07:28Z. AT-025d49b7.3 now cites cybrid/tests/daemon.rs, and vc records both rows' red and green. After the landing: remove the worktree cc-025d, then commit section 20's entry for 025d with the guard sentence (todo 11), and the threat model's T13 with one sentence in T11, from the drafts in cc's scratch. Part 2 (AC-025d49b7.1 on kovacs) waits for kovacs-sysadm at hv's return, dc's install (530a), and ic's bridge (4078 part 3)."
+  }
+}

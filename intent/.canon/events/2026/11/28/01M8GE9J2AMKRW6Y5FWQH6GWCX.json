@@ -1,0 +1,17 @@
+{
+  "id": "01M8GE9J2AMKRW6Y5FWQH6GWCX",
+  "ts": "2026-11-28T06:43:14.122Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for step 1's policy file (5b9d): leave the identities field out, in place of identities []. Step 1 runs as the host's own user, which needs no entry. 025d, whose plan waits for vc's go, makes identities a map from each name to its grant. An empty list would then fail to read, but a file with no identities field reads in both forms.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
