@@ -1,0 +1,15 @@
+{
+  "id": "01M8GHKE1CRNJ1RGDH164YJN1P",
+  "ts": "2026-11-28T07:41:03.404Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "1c95, lens_unknown (WP ST1d6c2e2/1c95694d, vc's go at size S): banked as 1a311e9 on main's 5a23ec4 (patch-id e1858b950ba1), on branch cc/1c95 in worktree cc-1c95, whose tree is clean. Chain 3 on that bank: reds A to D failed 5, 4, 2, and 1 tests as planned, and the proof was green (449 passed, check all 0). The END went to vc at 07:47Z. It waits for ic's signature of the shapes (AC-1c95694d.2) and for vc's landing. After the landing: remove cc-1c95 by the fold's checks, and add 1c95's decisions to section 20 (todo 7)."
+  }
+}

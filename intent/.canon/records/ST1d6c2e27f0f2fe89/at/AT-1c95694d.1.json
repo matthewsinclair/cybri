@@ -1,0 +1,10 @@
+{
+  "id": "AT-1c95694d.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/facade.rs",
+  "covers": [
+    "AC-1c95694d.1"
+  ],
+  "status": "to-write",
+  "note": "lens_unknown through the facade: logs and submit with a lens that the host does not read, facts' lenses, and one test that holds facts' list and the host's readers together, in cybrid's facade tests beside AT-7d44a91a.1. The tests come with 1c95's bank."
+}

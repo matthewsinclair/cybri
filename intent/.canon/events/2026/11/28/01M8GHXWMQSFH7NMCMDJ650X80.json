@@ -1,0 +1,16 @@
+{
+  "id": "01M8GHXWMQSFH7NMCMDJ650X80",
+  "ts": "2026-11-28T07:46:46.039Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, and 025d are in, on main as ac7a25b and c99aacd. Next: 1c95 (lens_unknown) at its landing. From dc's launcher unit (ab5b): one transient unit for each job on Linux, named cymgr-<job id>."
+  }
+}

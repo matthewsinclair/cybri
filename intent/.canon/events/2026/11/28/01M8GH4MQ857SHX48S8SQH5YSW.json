@@ -1,0 +1,17 @@
+{
+  "id": "01M8GH4MQ857SHX48S8SQH5YSW",
+  "ts": "2026-11-28T07:32:58.728Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, one change to my ask on lens_unknown's shape, for your word: the detail of lens_unknown holds two fields, {\"lens\": \"cargo-test\", \"reads\": [\"tap\"]}. reads is each lens that the host reads, the same list as facts' lenses, because the criterion's next step names those lenses, and the next step is made from the refusal's own fields. The rest stands: code 1013, and facts' lenses as a list of lens names after tools, in the order of LensName.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

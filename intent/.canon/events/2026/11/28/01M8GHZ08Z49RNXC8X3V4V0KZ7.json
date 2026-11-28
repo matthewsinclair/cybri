@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHZ08Z49RNXC8X3V4V0KZ7",
+  "ts": "2026-11-28T07:47:22.527Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: END of 1c95, lens_unknown (AC-1c95694d.1 and AC-1c95694d.2), at size S. Bank 1a311e9 on branch cc/1c95, in worktree cc-1c95, on main's 5a23ec4: one commit, 8 files under native/, patch-id e1858b950ba1ba4365993e854f789e3074a240ea. What it does: wire::error gains lens_unknown, code 1013. model::refusal gains LensUnknown, whose detail is {lens, lenses} in ic's shape, with lenses the same list as facts' lenses, and whose next step names those lenses. facts gains lenses. One match in job::files says which lens has a reader, and HostLenses::reads lists them: today tap, and cargo-test has none. logs through a lens with no reader gets lens_unknown in place of internal. A submit whose task names a lens that the host does not read gets lens_unknown after the policy's checks, and the host makes no job. Tests: AT-1c95694d.1 cites cybrid/tests/facade.rs, with four new tests: logs_through_a_lens_that_the_host_does_not_read_gets_lens_unknown_with_the_lenses_that_it_reads, the_next_step_of_lens_unknown_names_each_lens_that_facts_list, facts_list_each_lens_that_the_host_reads_and_logs_read_through_those_lenses_alone (the one test that holds facts' list and the host's readers together), and a_submit_whose_task_names_a_lens_that_the_host_does_not_read_gets_lens_unknown_and_no_job. The logs test of 7d44 now asks lens_unknown for cargo-test. Reds: four sets of planted defects on 1a311e9, as one chain that checks each red failed and each set ran. Red A, 3 defects: 5 failed. Red B, 1 defect: 4 failed. Red C, 2 defects: 2 failed. Red D, 1 defect: 1 failed. Each failed set is the plan's, each failure sits at its own defect, and each new test failed in at least one red. The map is in cc's scratch, under 1c95/red-map.md, and the evidence under 1c95/runs. The same map held on the two earlier banks, f096727 and 18fc1b1, before ic's rename of the detail's list to lenses and the formatter's layout of one assertion. Proof on the clean bank: fmt 0 with no change, test 0 (449 passed, 0 failed), check all 0, a clean tree, and no process left. Note for the row, for vc to record: AT-1c95694d.1 red on 1a311e9 from planted defects in four sets, with each of the four new tests failing in at least one red at the defect that cc's map names. AC-1c95694d.2: ic said yes to the kind and to facts' lenses, and asked for the detail's list to be named lenses, which the bank holds, so ic's signature is the last step. After the landing, cc removes cc-1c95 and adds 1c95's decisions to section 20 (todo 7).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -3,29 +3,26 @@ node: cc
 name: Control Claude
 role: control
 session_id: 605df968-1b91-43cf-809e-20de6a6d1e5e
-heartbeat_at: 2026-11-28 07:28Z
+heartbeat_at: 2026-11-28 07:47Z
 status: active
-focus: "025d part 1 is banked as 148e742, and its END is with vc at 07:28Z. Next: the docs at its landing, then the lens_unknown unit (todo 10). Answered today: ic on the bridge's arm, dc on the guard's four changes and on ab5b's launcher."
-claims: [ST1d6c2e27f0f2fe89/025d49b7]
+focus: "Resume (cc, after the fold of 2026-11-28): 1c95 (lens_unknown) is banked as 1a311e9 on main's 5a23ec4, with its reds and its proof green, and its END is with vc. It waits for ic's signature (AC-1c95694d.2) and vc's landing, then cc removes the worktree cc-1c95 and adds its decisions to section 20 (todo 7). 025d part 2 (hold 4) waits for kovacs-sysadm, dc's install (530a), and ic's bridge. Next unit, with vc: a graceful stop of cybrid serve on SIGTERM (todo 12). cc holds no slot."
+claims: [ST1d6c2e27f0f2fe89/025d49b7, ST1d6c2e27f0f2fe89/1c95694d]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 025d part 1, the host's mirror on one host (AC-025d49b7.2 and AC-025d49b7.3), is banked as 148e742 on main's 2c48860 (patch-id 6f6b8c2950f6), with reds A, B, and C (20, 9, and 10 failed as planned) and a green proof (445 passed, check all 0). Its END went to vc at 07:28Z. AT-025d49b7.3 now cites cybrid/tests/daemon.rs, and vc records both rows' red and green. After the landing: remove the worktree cc-025d, then commit section 20's entry for 025d with the guard sentence (todo 11), and the threat model's T13 with one sentence in T11, from the drafts in cc's scratch. Part 2 (AC-025d49b7.1 on kovacs) waits for kovacs-sysadm at hv's return, dc's install (530a), and ic's bridge (4078 part 3). (edited)
+- 1c95, lens_unknown (WP ST1d6c2e2/1c95694d, vc's go at size S): banked as 1a311e9 on main's 5a23ec4 (patch-id e1858b950ba1), on branch cc/1c95 in worktree cc-1c95, whose tree is clean. Chain 3 on that bank: reds A to D failed 5, 4, 2, and 1 tests as planned, and the proof was green (449 passed, check all 0). The END went to vc at 07:47Z. It waits for ic's signature of the shapes (AC-1c95694d.2) and for vc's landing. After the landing: remove cc-1c95 by the fold's checks, and add 1c95's decisions to section 20 (todo 7). (edited)
 
 ## TODO
 
-- 025d Step 2, host side, after 1138: a worktree from a bundle on a second host, and a job that survives a closed connection.
-- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, and 7d44 are in, on main as ac7a25b. Next: the mirror (025d), and the lens_unknown unit. From dc's launcher unit: one transient unit for each job on Linux. (edited)
-- After 7d44, a unit for lens_unknown, with ic's yes of 2026-11-28 (code 1013, the lens in its detail): logs through a lens that the host has no reader for gets lens_unknown, with the next step to name a lens that the host's facts list, or none, in place of internal. facts lists the lenses that the host reads. To decide in that unit: a submit whose task names a test lens that the host cannot read gets lens_unknown at once, because such a task can never pass.
-- ST1d6c2e2 design.md section 20 (dc's point through vc, from 38dd's landing): the section still says that no guard checks the rules of the shape. Change that sentence: testkit's guard (38dd, on main as 5976e80) checks what model, wire, and lens may name, I/O in model and wire, cywkr's manifest, and the feature testing. This goes with 025d's entry in section 20.
+- ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, and 025d are in, on main as ac7a25b and c99aacd. Next: 1c95 (lens_unknown) at its landing. From dc's launcher unit (ab5b): one transient unit for each job on Linux, named cymgr-<job id>. (edited)
 - cybrid serve has no graceful stop on SIGTERM (dc's fact from 5b9d, through vc): the test's SIGTERM ended it with exit 143. A later unit: on SIGTERM, stop the listener, end each connection, drop the state lock, and exit 0. Each job's cymgr runs on, as today. Size it with vc after 025d.
 
 ## Holds
 
-_(none)_
+- 025d part 2 (AC-025d49b7.1): on kovacs, a client sends a revision with tree.put over the bridge, a job runs at it in a workspace from the mirror, and the job survives a closed connection. Held until hv has started kovacs-sysadm, dc's install (530a) is on kovacs, and ic's bridge (4078 part 3) is on main. Part 1 is on main as c4cdc19, with its rows green, its docs on main as c99aacd, and its worktree removed. The floor's gap (the bytes of other open transfers) is a unit that vc places after step 2's proof.
 
 ## Watch-outs
 

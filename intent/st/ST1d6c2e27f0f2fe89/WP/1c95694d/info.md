@@ -2,7 +2,7 @@
 wp_id: WP-1c95
 title: lens_unknown: a lens that the host cannot read gets its own refusal, and facts lists the host's lenses
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-1c95: lens_unknown: a lens that the host cannot read gets its own refusal, and facts lists the host's lenses

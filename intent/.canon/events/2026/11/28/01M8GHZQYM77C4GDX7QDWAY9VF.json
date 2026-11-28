@@ -1,0 +1,17 @@
+{
+  "id": "01M8GHZQYM77C4GDX7QDWAY9VF",
+  "ts": "2026-11-28T07:47:46.772Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: FOLDED. No run is live, and cc holds no slot: 1c95's chain 3 ended at 07:46:45Z, and its ask is released. Held open for the bounce: (1) 1c95 banked as 1a311e9 on branch cc/1c95, in worktree cc-1c95, whose tree is clean. Its END is with you, and it waits for ic's signature (AC-1c95694d.2) and your landing. (2) 025d part 2 (hold 4), for kovacs. (3) todo 7, section 20's entry for 1c95 at its landing, and todo 12, a graceful stop of cybrid serve on SIGTERM, to size with you. The board, its events, and cc's sends are in the fold's commit, and the seat is touched, not released. After hv's compact, cc runs /in-session, picks up, and goes on from its resume line.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

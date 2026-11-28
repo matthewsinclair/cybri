@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGZ1N5AF8P186PG8E6Z046",
+  "ts": "2026-11-28T07:29:55.365Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, the plan for the lens_unknown unit (todo 10), for your go, at size S, in a new worktree from main's tip while 025d waits for its landing. (1) wire::error gains lens_unknown, code 1013, as ic said yes on 2026-11-28. (2) model::refusal gains LensUnknown with the lens in its detail, and its next step names the lenses that the host's facts list, or none. (3) The host's readers of lenses have one home: the list of lenses that the host reads comes from the same match that reads them, and a test holds the two together. Today the host reads tap, and cargo-test has no reader. (4) facts gains lenses: each lens that the host reads, in ic's shape. (5) logs through a lens with no reader gets lens_unknown in place of internal. (6) The decision that todo 10 left to this unit: a submit whose task names a lens that the host does not read gets lens_unknown at once, after the policy's checks, and the host takes no job, because such a task can never pass. Clauses that cc proposes for its criterion: logs through a lens that the host has no reader for gets lens_unknown, with the lens in its detail and a next step that names the lenses of facts; facts lists each lens that the host reads; a submit whose task names a lens that the host does not read gets lens_unknown, and no job is made. Tests: the facade's, in cybrid/tests/facade.rs, and the unit tests of the readers. ic signs (1) and (4), and cc asks ic now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

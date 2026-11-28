@@ -1,0 +1,15 @@
+{
+  "id": "01M8GHXWG3SJE3T4NESKYGRMDW",
+  "ts": "2026-11-28T07:46:45.891Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "025d part 2 (AC-025d49b7.1): on kovacs, a client sends a revision with tree.put over the bridge, a job runs at it in a workspace from the mirror, and the job survives a closed connection. Held until hv has started kovacs-sysadm, dc's install (530a) is on kovacs, and ic's bridge (4078 part 3) is on main. Part 1 is on main as c4cdc19, with its rows green, its docs on main as c99aacd, and its worktree removed. The floor's gap (the bytes of other open transfers) is a unit that vc places after step 2's proof."
+  }
+}

@@ -3,7 +3,7 @@
   "origin": "01M8GH0K192QRCG278XR2P32D5",
   "title": "lens_unknown: a lens that the host cannot read gets its own refusal, and facts lists the host's lenses",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "A lens that the host has no reader for gets a refusal of its own, in place of `internal`, so that the answer says what to do next. It is cc's unit, a follow-up of 7d44: the critic's review of 7d44 found the gap, and ic said yes to the kind `lens_unknown` (1013) for a later unit.\n\n`wire::error` gains `lens_unknown`, and `model::refusal` gains `LensUnknown`, with the lens in its detail and a next step that names the lenses of the host's facts. The host's readers of lenses have one home: the list of lenses that the host reads comes from the same place that reads them. `facts` lists each lens that the host reads. `logs` through a lens with no reader gets `lens_unknown`. A submit whose task names a lens that the host does not read gets `lens_unknown` at once, after the policy's checks, and the host makes no job, because such a task can never pass.\n\ncc is authoritative on the meaning, and ic signs the shape of the kind and of the lenses in `facts`.",
   "body": "",
   "preamble": ""

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GGZ1P7ZFXRJGK9S8R909SV",
+  "ts": "2026-11-28T07:29:55.399Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for the lens_unknown unit (todo 10), two shapes for your word, which cc writes if you say yes. (1) wire::error gains ErrorKind::LensUnknown, on the wire lens_unknown, code 1013, with the lens in the detail as {\"lens\": \"cargo-test\"}, as you said yes on 2026-11-28. (2) facts gains a field lenses: a list of lens names on the wire, eg [\"tap\"], each lens that the host reads, in the order of LensName, after tools. Say yes, or the shape you want.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
