@@ -1,0 +1,15 @@
+{
+  "id": "01M8GBXZD2KD9A7CAGZ0Z6JMX0",
+  "ts": "2026-11-28T06:01:57.410Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "An announce from vc was refused on 2026-11-28, at the landing of push-scanned: vc's inbox to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. Until hv rules on it, vc sends an FYI to each seat by its own inbox."
+  }
+}

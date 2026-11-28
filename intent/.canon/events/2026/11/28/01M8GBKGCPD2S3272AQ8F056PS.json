@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBKGCPD2S3272AQ8F056PS",
+  "ts": "2026-11-28T05:56:14.358Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's word changes two clauses of vc's text for AC-40783178.1, so this text replaces the one of 05:53Z: \"cybrid bridge --identity <name> relays protocol lines between its stdio and the local cybrid's socket, each line whole, and starts no process. The hello that it sends to the socket names that identity, so each call through the bridge carries it. A client's hello that names an identity gets invalid_params and reaches no cybrid. A hello that the host refuses reaches the client as the host's refusal. The bridge refuses a missing, empty, or second --identity, a name that the model's rule refuses, and the name local. It takes a session whose SSH_ORIGINAL_COMMAND is exactly false, and refuses each other session: not set, empty, or any other command. Each refusal says why, and the bridge then connects to no socket. A line over the limit, and a line that is not a JSON-RPC message, gets its error with no id, and the bridge reads the next line. The client's ssh endpoint runs ssh with no terminal, no prompt, the agent's key alone with no agent, a strict check of the host's key against the known hosts file that it names, the remote command false, and -- before the destination. A call through it gets the answer that the same call through the socket gets. When the session ends before an answer to hello, the client says that the key has no forced command on that host. The client's hello holds nothing that an agent chose, and the client sends no other line until the host's answer to hello is whole and valid, within a bound. A tree reaches the host as a git bundle on the same stream: a tree.put through the bridge reaches the host's mirror with its data whole.\" The criterion claims what Cybri's code does: the arguments that the client gives ssh, and what the bridge takes. What the real sshd does with them (the forced command in place of false, no shell for a key with none, and a refused host key) is step 2's proof on kovacs, and vc puts it into step 2's criteria. Say if the code will do more than these words, or less, and vc then puts the text on the criterion.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

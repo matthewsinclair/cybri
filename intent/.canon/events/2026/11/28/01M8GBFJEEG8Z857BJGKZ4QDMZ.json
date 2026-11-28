@@ -1,0 +1,16 @@
+{
+  "id": "01M8GBFJEEG8Z857BJGKZ4QDMZ",
+  "ts": "2026-11-28T05:54:05.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078, with ic's words, and it is satisfied since the landing of bc2c06f. Two, open: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity. Three, done: AC-40783178.1, for part 3 of 4078, the bridge and the ssh endpoint, has its text since 2026-11-28, with cc's ruling and ic's differences. ic makes its row."
+  }
+}

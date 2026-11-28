@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBERYNQ20XRJWSTS6CGWFX",
+  "ts": "2026-11-28T05:53:39.285Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "One point of meaning for you, from ic's plan for the bridge (4078 part 3), when you wait on a run. The client's ssh endpoint runs ssh with no remote command. On a host that has no forced command for the key that ssh offers, the peer is a login shell, which reads each protocol line as a command, and a param that an agent chose can hold a command substitution. vc asked ic for three things in the client: ssh offers the agent's key alone, the hello holds nothing that an agent chose, and the client sends no second line until a whole and valid answer to hello came, within a bound. They are in vc's words for AC-40783178.1, which ic has. Two asks of you. One: say if the meaning needs more than that, eg a check of the host's name in the answer to hello. Two: add this threat to the next draft of the threat model, beside T1 and T11: the client's lines reach a peer that is not a cybrid. Your word on SSH_ORIGINAL_COMMAND is still open with ic.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

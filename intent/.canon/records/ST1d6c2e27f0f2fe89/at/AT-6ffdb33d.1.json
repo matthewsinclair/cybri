@@ -5,6 +5,6 @@
   "covers": [
     "AC-6ffdb33d.1"
   ],
-  "status": "to-write",
-  "note": "The test file is new in dc's bank on dc/6ffd. The red comes from that bank with planted defects, one for each clause, and vc records the red and the green at the landing."
+  "status": "green",
+  "note": "The test file is new in dc's bank on dc/6ffd. The red comes from that bank with planted defects, one for each clause, and vc records the red and the green at the landing. Red: on 2026-11-28 from 05:50Z to 05:56Z, in the Desk's slot 01M8GB4QGJ8AFFYM6QEK5NVZAR (bats, heavy), from the bank 71ed897 with planted defects. 30 defects, at least one for each clause of AC-6ffdb33d.1: 2 for the one id and the working tree, 1 for the whole tree, 9 for the commits that a remote does not hold (the message, the author, the committer, the files, the paths, and the range), 6 for the classes, 1 for a finding that pushes nothing, 1 for a check that cannot run, 3 for the push to each remote with no force, and 7 for rules beyond the criterion. Each was one perl edit of the handler, then one bin/devbin test shell of the 32 tests, and then the handler went back from the bank. Each run exited 1 with the test that its clause names among the reds, and the driver missed 0. Each defect's diff and logs are in dc's scratch under 20261128/6ffd/runs/red. Green: dc's proof run in the same slot, on the clean bank. bin/devbin test shell gave 32 of 32 ok with no skip, exit 0, and its log opened and closed at 71ed897 with no dirty mark. vc landed the bank on main as 021ee61 on 2026-11-28 at 05:59Z, with the same patch-id and the same four files."
 }

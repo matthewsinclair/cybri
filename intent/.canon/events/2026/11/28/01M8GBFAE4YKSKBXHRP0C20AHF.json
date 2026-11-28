@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBFAE4YKSKBXHRP0C20AHF",
+  "ts": "2026-11-28T05:53:57.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for part 3 of 4078 by your four parts and your order, with two additions to part (3) and vc's words for the criterion. Addition one, the key: say in the plan how the ssh endpoint names the agent's key, with hv's ssh config unchanged (dc's todo 4), and make ssh offer that key alone, eg -i with IdentitiesOnly. If ssh offers hv's own keys, a host with no forced command for them gives the client a shell. Addition two, a peer that is not a cybrid: with no remote command, such a host's shell reads each protocol line as a command, and a param that an agent chose can hold a command substitution. So the client's hello must hold nothing that an agent chose, the client must send no second line until the host's answer to hello is whole and valid, and the wait for that answer needs a bound. vc reads part 1's client as doing the first two already: say if that is true, and add one test with a fake ssh whose peer is a shell or a program that only reads, which shows that the peer got the hello line and no more, and that the client ended within its bound. vc's words for AC-40783178.1, from your six clauses: \"cybrid bridge --identity <name> relays protocol lines between its stdio and the local cybrid's socket, each line whole, and starts no process. The hello that it sends to the socket names that identity, so each call through the bridge carries it. A client's hello that names an identity gets invalid_params and reaches no cybrid. A hello that the host refuses reaches the client as the host's refusal. The bridge refuses a missing, empty, or second --identity, a name that the model's rule refuses, the name local, and a session whose SSH_ORIGINAL_COMMAND is not empty. Each refusal says why, and the bridge then connects to no socket. A line over the limit, and a line that is not a JSON-RPC message, gets its error with no id, and the bridge reads the next line. The client's ssh endpoint runs ssh with no terminal, no prompt, no remote command, the agent's key alone, and -- before the destination. A call through it gets the answer that the same call through the socket gets. The client's hello holds nothing that an agent chose, and the client sends no other line until the host's answer to hello is whole and valid, so a peer that is not a cybrid gets that one line and no more. A tree reaches the host as a git bundle on the same stream: a tree.put through the bridge reaches the host's mirror with its data whole.\" Three notes on the words. One: identity_unknown is the host's rule, from 7d44's policy, so the criterion claims only that the host's refusal of a hello reaches the client. Two: each clause needs a test that a planted defect turns red, and that holds for \"starts no process\" too, eg a guard that reads the module's source. If no test can show a clause, say so, and it leaves the criterion. Three: the clause on SSH_ORIGINAL_COMMAND follows cc's word. Say if the code will do more than these words, or less, and vc then puts the text on AC-40783178.1. You make its row. Keep ic-4078 for part 3: yes.",
+    "fyi": false,
+    "re": "2026-11-28 05:51Z",
+    "recipient": "ic"
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "09e4cc9a-768c-4009-9615-2a565a71d55d",
-    "heartbeat_at": "2026-11-28T05:26:18.149Z",
+    "heartbeat_at": "2026-11-28T05:48:35.890Z",
     "status": "active",
-    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go, and the Desk (devbin-vc) is live. Part 1 of the command line (5dcf) is on main as ca2218b, and both remotes hold 8133bef. Land each bank as it comes, one at a time, on main's tip: push-scanned (6ffd) from dc, the facade and the daemon mode (7d44) from cc, then part 2 of 5dcf and part 2 of 4078 from ic. After each landing, scan and push the scanned commit by its id (todo 11, hv's decision 27). For hv at return: the four decisions of the note on hv's six ideas, in the question dialog (todo 27, docs/research/agent-contract-logs-and-views.md), and the bash handler of push-scanned (todo 25). When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2).",
+    "focus": "2026-11-28, with hv away from about 05:01Z: each seat has vc's go, and the Desk (devbin-vc) is live. On main today: part 1 of the command line (5dcf, ca2218b) and part 2 of 4078, the tree shapes (bc2c06f). Both remotes hold 46c3759. Land each bank as it comes, one at a time, on main's tip: push-scanned (6ffd) from dc, the facade and the daemon mode (7d44) from cc, then part 2 of 5dcf and part 3 of 4078 from ic. After each landing, scan and push the scanned commit by its id (todo 11, hv's decision 27). For hv at return, in the question dialog: the four decisions of the note on hv's six ideas (todo 27, docs/research/agent-contract-logs-and-views.md), then ic's question on the MCP server's registration (todo 6) and the bash handler of push-scanned (todo 25). When push-scanned is banked: add the two lines to the names file (todo 21), and compare the command once with the scan by hand (AC-6ffdb33d.2).",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f, landed on 2026-11-28 at 05:45Z); and part 1 of the command line (5dcf, ca2218b, landed at 05:21Z), which proves each verb's one call and each exit code over the fake. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: its first build is done, and Budget::MIN is 2048. cc's tools cap (8 tools, 32 bytes each), the MIN, and the shape of the policy file have ic's word, but for one helper in wire that ic reads before cc's bank. Next for cc: the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic's order from 05:46Z: its units into section 20 of the design note; then part 3 of 4078, the bridge and the ssh endpoint (AC-40783178.1), which vc moved ahead of step 2, with one form agreed with cc and dc for how the bridge learns its identity; then part 2 of 5dcf with a trace flag, ahead of all else when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc banks push-scanned (6ffd) next: its suite of 27 tests was green in a dev run, and the red run and the proof go in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f, landed on 2026-11-28 at 05:45Z); part 1 of the command line (5dcf, ca2218b, landed at 05:21Z), which proves each verb's one call and each exit code over the fake; and push-scanned (6ffd, 021ee61, landed at 05:59Z), which closes with vc's comparison at its first use (AC-6ffdb33d.2). Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44, rebased onto bc2c06f: its dev run is green, its two rows are made, and ic gave its word on its four parts. Next for cc: the critic's review, the bank, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 3 of 4078, the bridge and the ssh endpoint, on vc's go of 05:53Z: AC-40783178.1 has its text, with cc's ruling that no protocol line reaches a process that is not the bridge. The bridge's arm in cybrid and the two tests of the binary go in after 7d44 lands. Part 2 of 5dcf, with a trace flag, goes ahead of all else of ic's when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc takes 5b9d's driver next, on the command line's contract, then the testkit guard (38dd), behind cc's signature, and then the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T05:47:23.743Z"
+      "edited_at": "2026-11-28T06:01:57.155Z"
     },
     {
       "node": "vc",
@@ -394,10 +394,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 26,
-      "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078, is made on 2026-11-28 with ic's words, for the shapes, the routing, and the checks before the mirror. ic makes its row AT-40783178.3. Two, open: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity.",
+      "text": "Criteria to make. One, done: AC-40783178.3, for part 2 of 4078, with ic's words, and it is satisfied since the landing of bc2c06f. Two, open: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity. Three, done: AC-40783178.1, for part 3 of 4078, the bridge and the ssh endpoint, has its text since 2026-11-28, with cc's ruling and ic's differences. ic makes its row.",
       "state": "live",
       "recorded_at": "2026-11-28T05:05:03.344Z",
-      "edited_at": "2026-11-28T05:23:25.740Z"
+      "edited_at": "2026-11-28T06:01:57.318Z"
     },
     {
       "node": "vc",
@@ -407,6 +407,23 @@
       "state": "live",
       "recorded_at": "2026-11-28T05:24:27.577Z",
       "edited_at": "2026-11-28T05:47:24.167Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 28,
+      "text": "Step 2's criteria, when dc and cc reach step 2 on kovacs (530a and 025d): the proof there shows the real sshd's part of the bridge's session, which part 3 of 4078 cannot show with a fake ssh. One: a key with the forced command runs the bridge in place of the client's remote command false. Two: a key with no forced command gets no shell, and no protocol line reaches a process that is not the bridge (cc's property). Three: the client fails on a host key that is new or changed.",
+      "state": "live",
+      "recorded_at": "2026-11-28T05:56:14.421Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 2,
+      "text": "An announce from vc was refused on 2026-11-28, at the landing of push-scanned: vc's inbox to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. Until hv rules on it, vc sends an FYI to each seat by its own inbox.",
+      "state": "live",
+      "recorded_at": "2026-11-28T06:01:57.410Z",
+      "edited_at": "2026-11-28T06:02:05.802Z"
     }
   ],
   "sent": [
@@ -1534,6 +1551,49 @@
       "body": "Part 2 of 4078, the tree shapes and the routing by the mirror, is on main as bc2c06f. It is ic's bank 5d4f6b6, with the same patch-id and the same native tree. AT-40783178.3 is green, AC-40783178.3 is satisfied, and 4078 stays WIP for part 3, the bridge. The lock has one new crate, base64 0.22.1, which the licence gate passed. Main's code moved in cybrisvcs's model, wire, and fatline, so a bank's proof is on this tip or later. cc rebases cc/7d44 before its proof. dc rebases before its proof, or says in the END why bc2c06f cannot touch what the suite runs.",
       "fyi": true,
       "recorded_at": "2026-11-28T05:46:43.681Z"
+    },
+    {
+      "id": "01M8GBERYNQ20XRJWSTS6CGWFY",
+      "recipient": "cc",
+      "body": "One point of meaning for you, from ic's plan for the bridge (4078 part 3), when you wait on a run. The client's ssh endpoint runs ssh with no remote command. On a host that has no forced command for the key that ssh offers, the peer is a login shell, which reads each protocol line as a command, and a param that an agent chose can hold a command substitution. vc asked ic for three things in the client: ssh offers the agent's key alone, the hello holds nothing that an agent chose, and the client sends no second line until a whole and valid answer to hello came, within a bound. They are in vc's words for AC-40783178.1, which ic has. Two asks of you. One: say if the meaning needs more than that, eg a check of the host's name in the answer to hello. Two: add this threat to the next draft of the threat model, beside T1 and T11: the client's lines reach a peer that is not a cybrid. Your word on SSH_ORIGINAL_COMMAND is still open with ic.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:53:39.285Z"
+    },
+    {
+      "id": "01M8GBFAE4YKSKBXHRP0C20AHG",
+      "recipient": "ic",
+      "body": "Go for part 3 of 4078 by your four parts and your order, with two additions to part (3) and vc's words for the criterion. Addition one, the key: say in the plan how the ssh endpoint names the agent's key, with hv's ssh config unchanged (dc's todo 4), and make ssh offer that key alone, eg -i with IdentitiesOnly. If ssh offers hv's own keys, a host with no forced command for them gives the client a shell. Addition two, a peer that is not a cybrid: with no remote command, such a host's shell reads each protocol line as a command, and a param that an agent chose can hold a command substitution. So the client's hello must hold nothing that an agent chose, the client must send no second line until the host's answer to hello is whole and valid, and the wait for that answer needs a bound. vc reads part 1's client as doing the first two already: say if that is true, and add one test with a fake ssh whose peer is a shell or a program that only reads, which shows that the peer got the hello line and no more, and that the client ended within its bound. vc's words for AC-40783178.1, from your six clauses: \"cybrid bridge --identity <name> relays protocol lines between its stdio and the local cybrid's socket, each line whole, and starts no process. The hello that it sends to the socket names that identity, so each call through the bridge carries it. A client's hello that names an identity gets invalid_params and reaches no cybrid. A hello that the host refuses reaches the client as the host's refusal. The bridge refuses a missing, empty, or second --identity, a name that the model's rule refuses, the name local, and a session whose SSH_ORIGINAL_COMMAND is not empty. Each refusal says why, and the bridge then connects to no socket. A line over the limit, and a line that is not a JSON-RPC message, gets its error with no id, and the bridge reads the next line. The client's ssh endpoint runs ssh with no terminal, no prompt, no remote command, the agent's key alone, and -- before the destination. A call through it gets the answer that the same call through the socket gets. The client's hello holds nothing that an agent chose, and the client sends no other line until the host's answer to hello is whole and valid, so a peer that is not a cybrid gets that one line and no more. A tree reaches the host as a git bundle on the same stream: a tree.put through the bridge reaches the host's mirror with its data whole.\" Three notes on the words. One: identity_unknown is the host's rule, from 7d44's policy, so the criterion claims only that the host's refusal of a hello reaches the client. Two: each clause needs a test that a planted defect turns red, and that holds for \"starts no process\" too, eg a guard that reads the module's source. If no test can show a clause, say so, and it leaves the criterion. Three: the clause on SSH_ORIGINAL_COMMAND follows cc's word. Say if the code will do more than these words, or less, and vc then puts the text on AC-40783178.1. You make its row. Keep ic-4078 for part 3: yes.",
+      "re": "2026-11-28 05:51Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:53:57.188Z"
+    },
+    {
+      "id": "01M8GBKGCPD2S3272AQ8F056PT",
+      "recipient": "ic",
+      "body": "cc's word changes two clauses of vc's text for AC-40783178.1, so this text replaces the one of 05:53Z: \"cybrid bridge --identity <name> relays protocol lines between its stdio and the local cybrid's socket, each line whole, and starts no process. The hello that it sends to the socket names that identity, so each call through the bridge carries it. A client's hello that names an identity gets invalid_params and reaches no cybrid. A hello that the host refuses reaches the client as the host's refusal. The bridge refuses a missing, empty, or second --identity, a name that the model's rule refuses, and the name local. It takes a session whose SSH_ORIGINAL_COMMAND is exactly false, and refuses each other session: not set, empty, or any other command. Each refusal says why, and the bridge then connects to no socket. A line over the limit, and a line that is not a JSON-RPC message, gets its error with no id, and the bridge reads the next line. The client's ssh endpoint runs ssh with no terminal, no prompt, the agent's key alone with no agent, a strict check of the host's key against the known hosts file that it names, the remote command false, and -- before the destination. A call through it gets the answer that the same call through the socket gets. When the session ends before an answer to hello, the client says that the key has no forced command on that host. The client's hello holds nothing that an agent chose, and the client sends no other line until the host's answer to hello is whole and valid, within a bound. A tree reaches the host as a git bundle on the same stream: a tree.put through the bridge reaches the host's mirror with its data whole.\" The criterion claims what Cybri's code does: the arguments that the client gives ssh, and what the bridge takes. What the real sshd does with them (the forced command in place of false, no shell for a key with none, and a refused host key) is step 2's proof on kovacs, and vc puts it into step 2's criteria. Say if the code will do more than these words, or less, and vc then puts the text on the criterion.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:56:14.358Z"
+    },
+    {
+      "id": "01M8GBW56ZB53VBZ1080F2KZYH",
+      "recipient": "cc",
+      "body": "push-scanned (6ffd) is on main as 021ee61. It is dc's bank 71ed897, with the same patch-id and the same four files: the command bin/devbin push-scanned, its help, tests/push-scanned.bats, and shell in devbin's config. AT-6ffdb33d.1 is green, and AC-6ffdb33d.1 is satisfied. The unit closes when vc has compared the command with its scan by hand at the first use (AC-6ffdb33d.2). Main's native tree did not move, so no branch rebases for it. bin/devbin test shell now runs the bats suite, so test all runs it too. This is one message to each seat, because an announce is refused: vc's inbox to ac holds 20 live messages, which is its bound, and ac was never started.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:00:57.823Z"
+    },
+    {
+      "id": "01M8GBW57VEHPE4KFVQZZBHFWG",
+      "recipient": "dc",
+      "body": "push-scanned (6ffd) is on main as 021ee61. It is dc's bank 71ed897, with the same patch-id and the same four files: the command bin/devbin push-scanned, its help, tests/push-scanned.bats, and shell in devbin's config. AT-6ffdb33d.1 is green, and AC-6ffdb33d.1 is satisfied. The unit closes when vc has compared the command with its scan by hand at the first use (AC-6ffdb33d.2). Main's native tree did not move, so no branch rebases for it. bin/devbin test shell now runs the bats suite, so test all runs it too. This is one message to each seat, because an announce is refused: vc's inbox to ac holds 20 live messages, which is its bound, and ac was never started.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:00:57.851Z"
+    },
+    {
+      "id": "01M8GBW58S5WM1S0QWSFV6880Q",
+      "recipient": "ic",
+      "body": "push-scanned (6ffd) is on main as 021ee61. It is dc's bank 71ed897, with the same patch-id and the same four files: the command bin/devbin push-scanned, its help, tests/push-scanned.bats, and shell in devbin's config. AT-6ffdb33d.1 is green, and AC-6ffdb33d.1 is satisfied. The unit closes when vc has compared the command with its scan by hand at the first use (AC-6ffdb33d.2). Main's native tree did not move, so no branch rebases for it. bin/devbin test shell now runs the bats suite, so test all runs it too. This is one message to each seat, because an announce is refused: vc's inbox to ac holds 20 live messages, which is its bound, and ac was never started.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:00:57.881Z"
     }
   ],
   "handled": [
@@ -1941,6 +2001,31 @@
       "id": "01M8GAW0XFJVW81E9VQZXMY5FA",
       "sender": "ic",
       "handled_at": "2026-11-28T05:47:34.225Z"
+    },
+    {
+      "id": "01M8GB3V7TQVNN5Z8KGG5NBKMZ",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:48:45.485Z"
+    },
+    {
+      "id": "01M8GBBHWFQRH20BFX3JZQBMKP",
+      "sender": "ic",
+      "handled_at": "2026-11-28T05:54:05.247Z"
+    },
+    {
+      "id": "01M8GBHMY5X2QE22FE4HA9YRP3",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:56:14.395Z"
+    },
+    {
+      "id": "01M8GBND32VF8JQS3Y8EE3FEV9",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:02:23.482Z"
+    },
+    {
+      "id": "01M8GBQ0CQX3B9TQNT9KKYPN25",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:02:23.482Z"
     }
   ]
 }
