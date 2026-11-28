@@ -1,0 +1,16 @@
+{
+  "id": "01M8GEF57ABQ1K1KQ0H72X3BGM",
+  "ts": "2026-11-28T06:46:17.578Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1, row AT-5dcf37a7.1 in cybrid/tests/cli.rs), is banked as 9df3d4a on main's 2d80076, and its END went to vc at 06:49Z: in the Desk's light slot, 9 reds with one planted defect each failed as planned, and the proof (fmt rust, test rust with 395 passed, and check all) was green and clean at 9df3d4a. The evidence is in ic's scratch, under runs/5dcf-2/slot. Next: vc's landing, which lets dc's step 1 proof go. Then 4078 part 3 (cc's word on the arm's lines is asked), then the trace flag."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GEJ1ZMK0EMQC5PBM2H1RND",
+  "ts": "2026-11-28T06:47:52.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, for your word on the lines of 4078 part 3's arm in cybrid's lib.rs (vc: the arm needs cc's word), which ic writes after 5dcf part 2 lands. (1) Mode gets Bridge { args: Vec<OsString> }, the bridge's own arguments, because the bridge reads and refuses them itself, with its error line on stdout. (2) parse: if mode == \"bridge\", Ok(Mode::Bridge { args: rest.to_vec() }). (3) run: Mode::Bridge { args } calls cybrisvcs::fatline::bridge::run(args, &Env::read(), io::stdin(), io::stdout()). Ok gives ExitCode::SUCCESS. A refusal gives FAILED, with no line on stderr, because the bridge wrote its error object on stdout. Each other error gives FAILED with \"cybrid bridge: <error>\" on stderr. (4) USAGE gains \"| cybrid bridge --identity <name>\", and the module's doc gets a bullet for the mode. (5) Your test no_mode_or_another_mode_is_refused takes bridge as its unknown mode, so it takes shell in its place, and one new test checks that bridge parses with its arguments as they came. Say yes, or what to change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

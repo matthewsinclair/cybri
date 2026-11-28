@@ -1,0 +1,17 @@
+{
+  "id": "01M8GEN7F0ARMTCYFHHJG8V0V9",
+  "ts": "2026-11-28T06:49:36.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END for 5dcf part 2, the command line reaches each verb of a local cybrid (AC-5dcf37a7.1, row AT-5dcf37a7.1). Bank: branch ic/5dcf at 9df3d4af418d6691bf9eb2c1638172c909c75cda, one commit on main's 2d80076, which is main's tip. The pre-commit gate ran on 9df3d4a itself, clean. The bank's native tree is the tree that the dev run in the Desk's light stretch 01M8GE774NJ68PB4X1A7Y3V8M9 measured green. It holds cybrid/tests/cli.rs, with its line in suite.rs: one test runs each verb in turn through cybri's library against the binary cybrid serve, and the other checks the exits through the real host (fail, not yet for a held job, and refused with the error object on stderr). On cc's word, Home, Daemon, and client move from daemon.rs into support.rs, and cybrid's dev-dependencies take cybri and serde_json, with two lines in cybrid's block of Cargo.lock and no new crate. The row cites native/rust/crates/cybrid/tests/cli.rs, which carries the literal id in its doc. The red, for intent at red: in the Desk's light slot 01M8GEEMRZYMMW787ZJYBVZSE2 on 2026-11-28 at 06:47Z, at the bank, 9 runs with one planted defect each in cybri's cli.rs: facts calls jobs, submit exits refused, wait's exit swapped, status calls result, result's not yet exits answered, logs' stream and lens swapped, cancel calls status, fail exits answered, and a refusal goes to stderr as text. Each bin/devbin test rust exited 101, and each run failed exactly the tests that its defect names, 2 to 4 of 395: the verb's own test of part 1, and part 2's test of the verbs or of the exits through the real host, or both. Each of part 2's two tests failed in at least one run, and cli.rs went back from the bank after each run. The green, for intent at green: the proof in the same slot, at 9df3d4a. fmt rust exit 0 with no change, test rust exit 0 with 395 passed and 0 failed, and check all exit 0. Each log opened and closed at 9df3d4a with no +dirty, and the tree was clean after. No cybrid and no cymgr were left. ic's own scan of the commit found no absolute path and no private name. The evidence is in ic's scratch, under runs/5dcf-2/slot, and ic's live message gives the path. Next: 4078 part 3, after this lands, with cc's word on the arm's lines asked.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
