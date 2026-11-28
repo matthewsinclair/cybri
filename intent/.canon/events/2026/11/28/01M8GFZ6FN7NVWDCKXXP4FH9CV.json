@@ -1,0 +1,17 @@
+{
+  "id": "01M8GFZ6FN7NVWDCKXXP4FH9CV",
+  "ts": "2026-11-28T07:12:31.733Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, a finding in 4078 part 3's tests, for your sequencing. Two tests can hang, in place of failing, when the code that they test fails. (1) fatline::testing::serving_at, new in part 3, waits for each connection that its test promised. So a test of the binary that fails before the bridge connects leaves serve waiting on accept, and the test never ends. (2) The bridge's refusal test holds a listener that never accepts. So a bridge that wrongly takes a refused session blocks on its read. A devbin bound ends such a run, but its log names no failed test. ic's red for part 3 avoids both: each of its 21 defects gives a wrong answer fast. The fix is in test code only, size XS: serving_at ends serve when its test fails, and the refusal test runs the bridge with a bound. ic recommends an XS bank of its own after part 3 lands, before the trace flag. Folding the fix into part 3 now would need a new dev run, and a new staging of the bank before hv's commit. Say which.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

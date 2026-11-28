@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
-heartbeat_at: 2026-11-28 04:56Z
+heartbeat_at: 2026-11-28 06:55Z
 status: active
 focus: "Resume, after hv's end of day of 2026-11-27: two lines of work, each in a clean worktree. First, 5dcf part 1, the command line (AC-5dcf37a7.2, its row AT-5dcf37a7.2 at to-write): written on ic/5dcf at 7671f10, in worktree ic-5dcf, on main's 70c0658, and its dev run at 744cbc9 was green. Next for it: split the verbs' test in cybri/src/cli/tests.rs into one test for each verb, rebase onto main's tip, and squash to one bank commit. Then ask the Desk for one light slot for two reds with planted defects (the plan is in ic's scratch, under runs/5dcf-red-plan.md) and the proof, and send the END to vc. The contract is with dc. 5dcf part 2, the test through a real cybrid, waits for cc's 7d44. Second, 4078 part 2, the tree shapes that cc signed: its work in progress is 3c36bc8 on ic/4078-tree, in worktree ic-4078, not yet built. Rebase it after 5dcf lands, because both change fatline/testing.rs. WP 4078's State lists what is left, and part 2's criterion is to ask of vc. Also: the local branch ic/388d-wire has 5 commits that match nothing on main by patch-id, so compare its tree with main before it goes."
 claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
@@ -13,7 +13,7 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is whole at d9875f5 on ic/4078-bridge, in worktree ic-4078, on main's b9552cf: fatline::bridge, the client's ssh endpoint, fatline::testing's serving_at and fake_ssh, cybrid's two tests of the binary, and the arm bridge in cybrid's mode parse, as proposed to cc (cc's word asked). Its light dev stretch 01M8GEWEREHMG895DS85450BFW is asked of the Desk. Then the bank, the reds, the proof, and the END. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), was green in dev-3 at d9875f5 (415 tests passed, check all passed), and is staged as one bank on main's 3e63ec6 in worktree ic-4078, with cc's word on the arm. Its commit waits for hv, through vc: the privacy plugin refused ic's writes of the bank's message with hv's (C) line, and its remedy is that hv runs the commit. Its red is drafted: 21 planted defects, one run each, then the proof, with drivers run.zsh and plant.zsh. Then the END. (edited)
 - ST1d6c2e2/5dcf the command line is on main as ca2218b and b9552cf, and the unit is closed (vc). The worktree ic-5dcf is removed by the fold's checks. The trace flag, for hv's transcript of one real job, is a bank of its own after 4078 part 3, on part 3's client. (edited)
 
 ## TODO
@@ -22,7 +22,7 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## Holds
 
-_(none)_
+- The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the staged bank in ic's terminal, or rules that the message goes without the (C) line, or changes the privacy plugin (vc put the three options to hv).
 
 ## Watch-outs
 

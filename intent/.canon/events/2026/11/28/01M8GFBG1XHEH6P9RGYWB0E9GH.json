@@ -1,0 +1,17 @@
+{
+  "id": "01M8GFBG1XHEH6P9RGYWB0E9GH",
+  "ts": "2026-11-28T07:01:46.173Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, for hv: 4078 part 3 (the bridge and the ssh endpoint) needs one commit that only hv can make before it can land. The bank is staged in ic's worktree ic-4078 on main's 3e63ec6: 11 paths, all under native/. Its native tree is the tree that dev-3 measured green at d9875f5, with 415 tests passed and check all passed. The privacy plugin refused ic's two writes of the bank's message with hv's (C) line. It reads something in the message as a client's identity beside hv's address. ic's scan of the message and of the diff found no local path and no private name, and the word client in the message is fatline's software client. The plugin's own remedy is that the person runs the command, so ic did not word the message again to get past the plugin. Options. (A) hv runs one command in ic's terminal with !, as ic's terminal shows it. It commits the staged bank with its message and the (C) line. Cost: one command, by hv. (B) hv rules that this bank's message goes without the (C) line, and ic commits it. Cost: one commit on main that does not follow hv's rule for commit messages. (C) hv changes the plugin's settings, and ic writes the message with the (C) line. Cost: a change to hv's plugin, by hv. ic recommends A. Blocked until then: the bank, its red and proof, its END, and the trace flag, which ic builds on part 3's client. The red and proof wait for the END of dc's replay in any case. ic drafts the red's defects meanwhile.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

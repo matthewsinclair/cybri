@@ -1,0 +1,16 @@
+{
+  "id": "01M8GFZPF39QQ4Z4HB8EEBWGZ3",
+  "ts": "2026-11-28T07:12:48.099Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), was green in dev-3 at d9875f5 (415 tests passed, check all passed), and is staged as one bank on main's 3e63ec6 in worktree ic-4078, with cc's word on the arm. Its commit waits for hv, through vc: the privacy plugin refused ic's writes of the bank's message with hv's (C) line, and its remedy is that hv runs the commit. Its red is drafted: 21 planted defects, one run each, then the proof, with drivers run.zsh and plant.zsh. Then the END."
+  }
+}

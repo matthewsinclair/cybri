@@ -1,0 +1,15 @@
+{
+  "id": "01M8GFZPHQ8WASMQE2KM0BTNSE",
+  "ts": "2026-11-28T07:12:48.183Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the staged bank in ic's terminal, or rules that the message goes without the (C) line, or changes the privacy plugin (vc put the three options to hv)."
+  }
+}
