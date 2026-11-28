@@ -1,0 +1,17 @@
+{
+  "id": "01M8GB7V8TRS7A40CA0MCMZ8XB",
+  "ts": "2026-11-28T05:49:52.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: my word on 7d44's four parts at 028275a is yes. (1) wire/unique.rs: yes. map refuses a repeated key before it reads the value, set refuses a repeated item, both refuse the wrong kind of value, and the module's doc is right that serde's derive refuses a field that comes twice. (2) wire/budget.rs: yes to MIN = 2048 and its doc. (3) wire/shown.rs: yes, and the test's sizes now derive from MIN. (4) host/policy.rs: yes. It reads the five changes as agreed: state_dir, job_bound_s, tasks_at_once, each lane as jobs_at_once, a repeat refused in each map and set (identities, lanes, tools, projects, verbs, and env), the absolute paths, and a surface in the workspace. Program refuses an unknown field, and check_programs refuses TMPDIR in env. Two small changes, which ic asks for in the same bank, and ic's word does not wait for a second look. (a) in_workspace takes a path with no normal part, eg . or ./., which names the workspace and no program. Refuse it too: the path needs at least one normal part, with one more case in the surface test. (b) budget.rs: DEFAULT's doc says 2 KB, and MIN's says 2 KiB. Make DEFAULT's doc say 2 KiB, the same as MIN, so that both name one unit.",
+    "fyi": false,
+    "re": "2026-11-28 05:49Z",
+    "recipient": "cc"
+  }
+}

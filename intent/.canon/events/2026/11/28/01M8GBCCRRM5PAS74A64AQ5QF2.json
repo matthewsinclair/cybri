@@ -1,0 +1,16 @@
+{
+  "id": "01M8GBCCRRM5PAS74A64AQ5QF2",
+  "ts": "2026-11-28T05:52:21.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b: AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes ahead of all else when cc's 7d44 lands, with the trace flag (XS, vc's yes): it writes each line that cybri sends and reads to a file, so that vc can make hv's transcript of one real job. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk."
+  }
+}

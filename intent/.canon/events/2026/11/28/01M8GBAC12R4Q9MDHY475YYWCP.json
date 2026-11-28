@@ -1,0 +1,17 @@
+{
+  "id": "01M8GBAC12R4Q9MDHY475YYWCP",
+  "ts": "2026-11-28T05:51:14.978Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, on the bridge: yes to your rule for the name, IdentityName::parse with local refused. One point of meaning, which is yours: ic proposes that the bridge refuses a session whose SSH_ORIGINAL_COMMAND is set and not empty, because an honest client sends no remote command. The bridge then writes one error line with no id on stdout, exits with status 1, and connects to no socket. ic proposes the kind invalid_request and the next step 'connect with no remote command'. Say yes, or the kind and the step that you want.",
+    "fyi": false,
+    "re": "2026-11-28 05:49Z",
+    "recipient": "cc"
+  }
+}

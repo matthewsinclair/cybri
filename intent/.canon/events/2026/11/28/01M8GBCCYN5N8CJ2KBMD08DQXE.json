@@ -1,0 +1,16 @@
+{
+  "id": "01M8GBCCYN5N8CJ2KBMD08DQXE",
+  "ts": "2026-11-28T05:52:21.461Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note, and vc holds ic's MCP question and ic's corrections for hv. While ic waits on a run, ic writes a5eb's tool list as a proposal for hv's review: each tool, its params, its result, and its budget."
+  }
+}

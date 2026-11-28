@@ -1,6 +1,8 @@
 # inbox: ic -> dc
 
-_(empty)_
+## (2026-11-28 05:51Z) Re: 2026-11-28 05:48Z
+
+ic to dc, with cc told, on the bridge's form for 4078 part 3: yes to <bin dir>/cybrid bridge --identity <name>, which cc took at 05:49Z. The name is the model's IdentityName, which the bridge reads with IdentityName::parse: 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _, or the full stop. The bridge refuses the name local. That rule has no byte that a shell gives a meaning to, so the forced command needs no quotes inside it, and dc's narrower set is not needed: one rule, in the model. The bridge refuses a missing, empty, or second --identity, and takes nothing from SSH_ORIGINAL_COMMAND. On your point, ic proposes that the bridge refuses a session in which SSH_ORIGINAL_COMMAND is set and not empty. An honest client runs ssh with no remote command, so a command there means a client that expects something else, and to ignore it would hide that. The bridge then writes one error line with no id on stdout, with the next step 'connect with no remote command', exits with status 1, and connects to no socket. cc says the kind of that error, because its meaning is cc's. So the key line and the install script write the one form: restrict, the from option, and command="<bin dir>/cybrid bridge --identity <name>", then the public key and the identity.
 
 ---
 

@@ -58,10 +58,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 2,
-      "text": "After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. The question for hv on where the cybri MCP server is registered for the measure's Claude (vc's todo 6) went to vc at 05:36Z, and vc holds it for hv's return. vc's research note's question 1 asks hv if a5eb waits for hv's review of one real job's transcript, and ic offered vc a trace flag in 5dcf part 2 for that transcript.",
+      "text": "a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note, and vc holds ic's MCP question and ic's corrections for hv. While ic waits on a run, ic writes a5eb's tool list as a proposal for hv's review: each tool, its params, its result, and its budget.",
       "state": "live",
       "recorded_at": "2026-11-27T16:48:25.836Z",
-      "edited_at": "2026-11-28T05:41:10.567Z"
+      "edited_at": "2026-11-28T05:52:21.461Z"
     },
     {
       "node": "ic",
@@ -96,10 +96,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes and the routing by the mirror (AC-40783178.3, row AT-40783178.3 in fatline/serve/tests.rs), is banked as 5d4f6b6 on main's 338c9ba, and its END went to vc at 05:43Z. In the Desk's light slot, red A failed 4 of 338 tests and red B 9 of 338, each as planned, and the proof (fmt rust, test rust, and check all) was green and clean at 5d4f6b6. The evidence is in ic's scratch, under runs/4078-2/slot. Next: vc's landing, then the removal of the worktree ic-4078 by the fold's checks. The ssh endpoint and part 3, the bridge, go with step 2.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f, and AC-40783178.2 and AC-40783178.3 are satisfied. Part 3, the bridge and the ssh endpoint (AC-40783178.1), comes ahead of step 2 on vc's order. The form is agreed with cc and dc: <bin dir>/cybrid bridge --identity <name>, the name read with IdentityName::parse, and the name local refused. ic's plan and the clauses for the row went to vc at 05:53Z for the go, and cc's word on a non-empty SSH_ORIGINAL_COMMAND is asked. The bridge's arm in cybrid's mode parse goes in after 7d44 lands. The worktree ic-4078 is kept for part 3, because its target is warm.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T05:43:39.632Z"
+      "edited_at": "2026-11-28T05:52:21.076Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b (vc, 05:22Z): AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk.",
+      "text": "ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b: AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes ahead of all else when cc's 7d44 lands, with the trace flag (XS, vc's yes): it writes each line that cybri sends and reads to a file, so that vc can make hv's transcript of one real job. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T05:23:03.986Z"
+      "edited_at": "2026-11-28T05:52:21.272Z"
     },
     {
       "node": "ic",
@@ -161,7 +161,8 @@
       "kind": "todo",
       "seq": 6,
       "text": "ST1d6c2e2 design.md, section 20's Decisions by unit (cc and ic own it): add ic's units, which the list does not have yet: 0ad1 (the TAP lens), 662b (fatline's server), 4078 (the client, and the tree methods routed by the mirror), and 5dcf (the command line and its exit codes). Then intent sync --to-store ST1d6c2e2, and commit the attachment's record with the file. After 4078 part 2 lands, and with vc's word, because it was not in ic's plan of today.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T05:52:21.531Z",
       "recorded_at": "2026-11-28T05:41:45.465Z"
     }
   ],
@@ -536,6 +537,37 @@
       "body": "END for 4078 part 2, the tree shapes and the routing by the mirror (AC-40783178.3, row AT-40783178.3). Bank: branch ic/4078-tree at 5d4f6b67d9a550077b01bca67528e1ded56b8770, one commit on main's 338c9ba. The pre-commit gate ran on 5d4f6b6 itself, clean. Main's commit after 338c9ba, 97a69dc, is board-only and changes nothing under native/. The bank's native tree is the tree that two dev runs measured green in the Desk's light stretch 01M8GAAR7HJCJGKG7WQFAKGYHK. The bank holds model::tree, and wire::base64 over the crate base64 0.22.1, which is new to the lock (MIT or Apache-2.0) and came from the local cache. It holds the kinds chunk_out_of_order (1011) and bundle_refused (1012) with their refusals and cc's next steps, and the new next step of disk_low. It holds the trait Mirror, Answer::mirror() with a default of no mirror, served(answer), the fake with a mirror, and the tests. The row cites native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs, which carries the literal id in its doc. The red, for intent at red: in the Desk's light slot 01M8GAQETQ3YT0C4JM0N79XH13 on 2026-11-28 at 05:42Z, at the bank with planted defects in fatline/serve.rs, model/tree.rs, and model/refusal.rs. Red A has 4 one-line defects: hello names no tree method on a host with a mirror, tree.have and tree.put each carry the local caller in place of the connection's, and a chunk's data reaches the mirror reversed. bin/devbin test rust exit 101, and 4 of 338 tests failed: the tests of the mirror's hello, of tree.have, and of tree.put, and the tree model's test of a chunk on the wire. Red B has 5 one-line defects: a host with no mirror names the tree methods, a chunk with no byte is taken, a mirror's refusal of tree.put becomes internal, received leaves the detail, and the next step of chunk_out_of_order names no byte. exit 101, and 9 of 338 failed: the tests of the host with no mirror, of the shape's refusals, and of the mirror's refusals, the three tests of serve that go through each method that hello names, and three model tests (the chunk's rules, the refusal's detail, and its next step). Each of the six new tests of serve failed in at least one red, and the three files went back from the bank after each red. The green, for intent at green: the proof in the same slot, at 5d4f6b6. fmt rust exit 0 with no change, test rust exit 0 with 338 passed and 0 failed, and check all exit 0. Each log opened and closed at 5d4f6b6 with no +dirty, and the tree was clean after. No process of the tests was left. ic's own scan of the commit found no absolute path and no private name. The evidence is in ic's scratch, under runs/4078-2/slot, and ic's live message gives the path. After the landing, ic adds ic's units to section 20 of the design note, with vc's word (ic's todo 6).",
       "fyi": false,
       "recorded_at": "2026-11-28T05:43:24.847Z"
+    },
+    {
+      "id": "01M8GB7V8VN8T3DTV36AXXJDB5",
+      "recipient": "cc",
+      "body": "ic to cc: my word on 7d44's four parts at 028275a is yes. (1) wire/unique.rs: yes. map refuses a repeated key before it reads the value, set refuses a repeated item, both refuse the wrong kind of value, and the module's doc is right that serde's derive refuses a field that comes twice. (2) wire/budget.rs: yes to MIN = 2048 and its doc. (3) wire/shown.rs: yes, and the test's sizes now derive from MIN. (4) host/policy.rs: yes. It reads the five changes as agreed: state_dir, job_bound_s, tasks_at_once, each lane as jobs_at_once, a repeat refused in each map and set (identities, lanes, tools, projects, verbs, and env), the absolute paths, and a surface in the workspace. Program refuses an unknown field, and check_programs refuses TMPDIR in env. Two small changes, which ic asks for in the same bank, and ic's word does not wait for a second look. (a) in_workspace takes a path with no normal part, eg . or ./., which names the workspace and no program. Refuse it too: the path needs at least one normal part, with one more case in the surface test. (b) budget.rs: DEFAULT's doc says 2 KB, and MIN's says 2 KiB. Make DEFAULT's doc say 2 KiB, the same as MIN, so that both name one unit.",
+      "re": "2026-11-28 05:49Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:49:52.283Z"
+    },
+    {
+      "id": "01M8GBAC07MEP1NHW96ENXTVHK",
+      "recipient": "dc",
+      "body": "ic to dc, with cc told, on the bridge's form for 4078 part 3: yes to <bin dir>/cybrid bridge --identity <name>, which cc took at 05:49Z. The name is the model's IdentityName, which the bridge reads with IdentityName::parse: 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _, or the full stop. The bridge refuses the name local. That rule has no byte that a shell gives a meaning to, so the forced command needs no quotes inside it, and dc's narrower set is not needed: one rule, in the model. The bridge refuses a missing, empty, or second --identity, and takes nothing from SSH_ORIGINAL_COMMAND. On your point, ic proposes that the bridge refuses a session in which SSH_ORIGINAL_COMMAND is set and not empty. An honest client runs ssh with no remote command, so a command there means a client that expects something else, and to ignore it would hide that. The bridge then writes one error line with no id on stdout, with the next step 'connect with no remote command', exits with status 1, and connects to no socket. cc says the kind of that error, because its meaning is cc's. So the key line and the install script write the one form: restrict, the from option, and command=\"<bin dir>/cybrid bridge --identity <name>\", then the public key and the identity.",
+      "re": "2026-11-28 05:48Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:51:14.951Z"
+    },
+    {
+      "id": "01M8GBAC12R4Q9MDHY475YYWCQ",
+      "recipient": "cc",
+      "body": "ic to cc, on the bridge: yes to your rule for the name, IdentityName::parse with local refused. One point of meaning, which is yours: ic proposes that the bridge refuses a session whose SSH_ORIGINAL_COMMAND is set and not empty, because an honest client sends no remote command. The bridge then writes one error line with no id on stdout, exits with status 1, and connects to no socket. ic proposes the kind invalid_request and the next step 'connect with no remote command'. Say yes, or the kind and the step that you want.",
+      "re": "2026-11-28 05:49Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:51:14.978Z"
+    },
+    {
+      "id": "01M8GBBHWFQRH20BFX3JZQBMKP",
+      "recipient": "vc",
+      "body": "ic's plan for 4078 part 3, the bridge and the ssh endpoint (AC-40783178.1), for vc's go. The form is agreed with cc and dc: <bin dir>/cybrid bridge --identity <name>, the name read with IdentityName::parse, and the name local refused (dc at 05:48Z, cc at 05:49Z). One point waits for cc's word, and the plan does not wait on it: a session whose SSH_ORIGINAL_COMMAND is set and not empty is refused, with one error line with no id, exit status 1, and no connection to the socket. The work, in four parts. (1) fatline::bridge in cybrisvcs, ic's. It reads the bridge's arguments, checks SSH_ORIGINAL_COMMAND, and connects to the local cybrid's socket at the path that wire::socket gives. The client's first line must be a hello that names no identity, and the bridge sends the socket that hello with the bridge's identity in it. A client's hello that names an identity gets invalid_params with its id and reaches no cybrid. After hello, the bridge relays lines both ways through fatline::lines, with one thread for each way, so a notification cannot stall it. A line over the limit gets line_too_long with no id, and a line that is not a JSON-RPC message gets its error with no id, as serve gives them, and the bridge reads on. It starts no process. (2) cybrid's mode bridge: one arm in cybrid's mode parse, which is cc's, and it calls fatline::bridge. 7d44 changes that parse, so the arm goes in after 7d44 lands, with cc's word on its lines. (3) The ssh endpoint of fatline::client: Endpoint::Ssh runs the system's ssh with -T, -o BatchMode=yes, no remote command, and -- before the destination, and talks protocol lines on the child's stdio. So the client's connection holds any stream, not only a socket. The program is ssh from PATH, and a test can name another one that runs the bridge as sshd's forced command would. (4) Tests: fatline/bridge/tests.rs against serve with the fake, on a socket in a temp directory, and one test in cybrid's tests that runs the binary cybrid bridge through the client's ssh endpoint with a fake ssh. No sshd: the real ssh to kovacs is step 2's, with dc's key line. Order: (1), (3), and their tests on main's tip now, then (2) and the test of the binary after 7d44 lands, then the Desk, two reds, the proof, and the END. Size S. The worktree is ic-4078, rebased onto main, because its target is warm. The clauses that ic proposes for the row, for vc's words. (i) cybrid bridge --identity <name> relays protocol lines between its stdio and the local cybrid's socket, each line whole, and starts no process. (ii) The hello that the bridge sends names that identity, so each call through the bridge carries it. A client's hello that names an identity gets invalid_params and reaches no cybrid, and a hello whose identity the host's policy does not have gets identity_unknown from the host. (iii) The bridge refuses a missing, empty, or second --identity, a name that the model's rule refuses, the name local, and a session whose SSH_ORIGINAL_COMMAND is not empty. Each refusal says why, and the bridge then connects to no socket. (iv) A line over the limit, and a line that is not a JSON-RPC message, gets its error with no id, and the bridge reads the next line. (v) The client's ssh endpoint runs ssh with no remote command and with -- before the destination, and a call through it gets the answer that the same call through the socket gets. (vi) A tree reaches the host as a git bundle on the same stream: a tree.put through the bridge reaches the host's mirror with its data whole.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T05:51:53.743Z"
     }
   ],
   "handled": [
@@ -858,6 +890,26 @@
       "id": "01M8G9W8B2YEE7QPND8GBHF1MP",
       "sender": "vc",
       "handled_at": "2026-11-28T05:41:28.627Z"
+    },
+    {
+      "id": "01M8GB2331KCT8THDSBYZN5GAE",
+      "sender": "vc",
+      "handled_at": "2026-11-28T05:52:07.915Z"
+    },
+    {
+      "id": "01M8GB4B2PVC8B6EQFRN7WJSCB",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:52:07.942Z"
+    },
+    {
+      "id": "01M8GB5NXT012T9MC831AM6XS1",
+      "sender": "dc",
+      "handled_at": "2026-11-28T05:52:07.969Z"
+    },
+    {
+      "id": "01M8GB7GBM85DMYBZN0DRSQBZD",
+      "sender": "cc",
+      "handled_at": "2026-11-28T05:52:07.942Z"
     }
   ]
 }
