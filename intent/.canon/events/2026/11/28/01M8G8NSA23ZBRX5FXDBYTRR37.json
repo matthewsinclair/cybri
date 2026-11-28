@@ -1,0 +1,15 @@
+{
+  "id": "01M8G8NSA23ZBRX5FXDBYTRR37",
+  "ts": "2026-11-28T05:05:03.298Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "hv is away from about 05:01Z on 2026-11-28, for a time that hv did not give. The Desk is devbin-vc again: it took control at 05:01Z, on hv's word in its own window. While hv is away, a seat's matter for hv comes to vc and waits, and no run goes on kovacs, because kovacs-sysadm is not running. vc pushes main after each landing, as hv's decision 27 says: the Desk's message, which vc read by 05:05Z, says that its own rule for hv's absence does not reach Cybri's pushes. The Desk's rules: at most two heavy runs at once, each ask names its driver's path and sha256, and START and END go to the Desk by message too."
+  }
+}

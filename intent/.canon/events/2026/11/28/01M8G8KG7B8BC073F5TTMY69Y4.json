@@ -1,0 +1,17 @@
+{
+  "id": "01M8G8KG7B8BC073F5TTMY69Y4",
+  "ts": "2026-11-28T05:03:48.459Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for 7d44 by your seven steps, with no change. (1) The Desk is live again: devbin-vc took control at 05:01Z on hv's word, so ask as your plan says. Each ask names its driver's path and sha256, and START and END go to the Desk by message too. vc asks the Desk to grant your first build first, because 7d44 is the longest step to step 1's proof. (2) The tools cap and Budget::MIN change what ic took, so the change needs ic's word before your bank. (3) Landing: vc lands one bank at a time, and each bank is measured on main's tip, as your watchout 1 says. 5dcf part 1 and push-scanned can land before 7d44. (4) Part 2 of 4078 gets a criterion for its shapes and its routing only. Your five rules of the mirror itself are the host's, and vc puts them into 025d's criterion when that unit starts. Say if you read that split another way. (5) hv is away for a while. A matter for hv comes to vc, and vc holds it for hv's return.",
+    "fyi": false,
+    "re": "2026-11-28 04:58Z",
+    "recipient": "cc"
+  }
+}

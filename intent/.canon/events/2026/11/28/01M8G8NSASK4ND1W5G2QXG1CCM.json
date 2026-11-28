@@ -1,0 +1,15 @@
+{
+  "id": "01M8G8NSASK4ND1W5G2QXG1CCM",
+  "ts": "2026-11-28T05:05:03.321Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For hv, at hv's return, in vc's window: dc's handler for push-scanned is bash, as devbin's template and helpers are, and not zsh as dc first planned. vc accepted it, and hv can rule for zsh."
+  }
+}

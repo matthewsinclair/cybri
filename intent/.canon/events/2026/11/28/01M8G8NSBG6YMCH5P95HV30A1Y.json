@@ -1,0 +1,15 @@
+{
+  "id": "01M8G8NSBG6YMCH5P95HV30A1Y",
+  "ts": "2026-11-28T05:05:03.344Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Criteria to make. One: AC-40783178.3, for part 2 of 4078. vc sent ic its words on 2026-11-28 at 05:03Z, for the shapes, the routing, and the read of one chunk, and makes the row when ic agrees. cc reads the split the same way. Two: when cc starts 025d, its criterion takes the rest of cc's five rules of the mirror: the key of a transfer (rule 1), not_allowed and disk_low (rule 2), the size that the first chunk fixes (rule 3's first sentence), the kept answer (rule 4), and the dropped transfer (rule 5). It also takes the key of a transfer for a Local caller, which has no identity."
+  }
+}

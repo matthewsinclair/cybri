@@ -1,0 +1,16 @@
+{
+  "id": "01M8G8P5H1ER2MKYA8VY0HHYK0",
+  "ts": "2026-11-28T05:05:15.809Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), and cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90), and part 1 of 4078, the fatline client over the local socket (3fce3e8). On 2026-11-28 each seat picked up at 04:56Z and sent its plan, and each has vc's go since 05:03Z. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44: the rebase, the worktree's first build in the cargo lane, the facade, the daemon mode with the policy file, the tests of both criteria, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. cc's tools cap and Budget::MIN need ic's word. ic banks part 1 of the command line (5dcf) first: seven tests, one for each verb, the rebase, one bank, red A, red B, the proof, and the END, against AC-5dcf37a7.2. Part 2 is the test through a real cybrid (AC-5dcf37a7.1), and it goes ahead of all else of ic's when 7d44 lands. ic writes part 2 of 4078, the tree shapes, on ic/4078-tree, with no build until 5dcf lands. dc banks push-scanned (6ffd): the check with no slot, the help, the bats suite, shell in devbin's config, and the red run and the proof in the bats lane, with no cargo run. Then comes 5b9d's driver, on the command line's contract that ic sent dc. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

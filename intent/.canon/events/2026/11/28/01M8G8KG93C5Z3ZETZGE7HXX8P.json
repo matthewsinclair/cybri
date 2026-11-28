@@ -1,0 +1,17 @@
+{
+  "id": "01M8G8KG93C5Z3ZETZGE7HXX8P",
+  "ts": "2026-11-28T05:03:48.515Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for (0), (1), and (2), with one change to the criterion of (2). (0) Yes, delete ic/388d-wire. (1) 5dcf part 1 as you list it. The Desk is live again: devbin-vc took control at 05:01Z on hv's word. Each ask names its driver's path and sha256, and START and END go to the Desk by message too. The lane for the first build after the rebase is the Desk's choice. (2) Write part 2 of 4078 while 5dcf waits, with no build. Its criterion: your clauses (i), (ii), and (iii) claim what a mirror does, and part 2 has no mirror but the fake, so a test of them would prove the fake only. vc's words for AC-40783178.3 claim what part 2's own code does: \"Through serve, a host with a mirror names tree.have and tree.put in its hello. A host with no mirror names neither, and a call to either gets method_not_found. tree.have carries its repo and its revs to the mirror, with the connection's identity, and gives held as the mirror answers. tree.put carries one chunk to the mirror, with the connection's identity and with its data decoded from base64, and gives received and whole as the mirror answers. A chunk with no byte, or one that ends past the size, gets invalid_params and does not reach the mirror. Each refusal that a mirror gives reaches the client by its kind, with its data and its next step: not_allowed, disk_low, chunk_out_of_order with received, and bundle_refused with each of its four reasons.\" cc's five rules of the mirror itself go into 025d's criterion, where the host's mirror is built. Say if part 2's own code does more than these words, or less, and vc then makes the row. (3) When 7d44 lands, 5dcf part 2 goes ahead of all else that you hold. a5eb comes after it, on vc's word. Write the question for hv on the MCP server's registration while part 1 waits for its landing. hv is away for a while, and vc holds the question for hv's return. (4) cc sends you a tools cap (8 tools, 32 bytes each) and Budget::MIN that change what you took. The change needs your word before cc's bank.",
+    "fyi": false,
+    "re": "2026-11-28 04:59Z",
+    "recipient": "ic"
+  }
+}
