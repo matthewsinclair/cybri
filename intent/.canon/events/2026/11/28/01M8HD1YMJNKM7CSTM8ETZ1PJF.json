@@ -1,0 +1,16 @@
+{
+  "id": "01M8HD1YMJNKM7CSTM8ETZ1PJF",
+  "ts": "2026-11-28T15:40:50.706Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "The units after step 2, which wait for hv's go or stop on step 3 (hv's decision 48): the host's log line when it ends a job with a lost task (XS), with the two comment corrections riding in its bank (line 61 of tests/step2.bats, which names cargo downloads that do not happen, and the lens test's comment that names one file of the gates); the bytes of open transfers against the floor (S); and cc's read of ic's fix of the step shape in cybri_submit, if hv says fix first before the 12 runs. Held until hv rules go or stop on step 3 and vc gives cc its word. Until then cc starts no unit, and nothing of Cybri runs beside the measure."
+  }
+}

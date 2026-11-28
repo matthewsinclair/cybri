@@ -1,0 +1,15 @@
+{
+  "id": "01M8HD1YQ8B4HYB1Y8MRE8ZW59",
+  "ts": "2026-11-28T15:40:50.792Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): cc's draft plan is complete, written at 15:39Z by date -u and sent to vc, in cc's scratch at 20261128/cc55-live/plan.md (sha256 0fdf1b06). It has the one bare Claude, the host list with rhadamanth and kovacs, the task statement, the evidence and the failures, the notice for kovacs-sysadm, cc's view on the three pairs (after this run), the time and the lanes, and 5 questions for hv and 4 for ic. Left: ic's read for shape and transport after the 12 runs, and hv's rulings through vc. Before its window: the devbin clone with one new empty commit on 2a8c48c6, and the known-hosts file for kovacs."
+  }
+}
