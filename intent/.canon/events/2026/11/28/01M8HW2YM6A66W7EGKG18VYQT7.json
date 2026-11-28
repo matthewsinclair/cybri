@@ -1,0 +1,16 @@
+{
+  "id": "01M8HW2YM6A66W7EGKG18VYQT7",
+  "ts": "2026-11-28T20:03:32.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "The second measure of step 3 (unit cc55 and AC-cceb6251.4, by ic). The 12 runs of the first measure are in, and decision 55 of hv has their medians and the rulings of hv. The bank with the four changes is on main as 0a1a141 and 6c402f5. Next: ic makes one build of the tip of main to a new place, cc55/bin-fix in its scratch, writes a new manifest with a mode for the six runs of arm two, and runs them alone on rhadamanth on one heavy ask, for about 50 minutes and USD 1 to 2, with a cap of USD 2 a run. Before the runs spend, ic answers one point: what shows that claude lets one MCP tool call wait for 240 s. No MCP call of the first measure ran over 50 s. An answer is a measured call, the documentation of claude with the name of its variable, an explicit limit in the environment of the harness, or a probe call of more than 60 s before the six runs. The Desk grants the measure after the END of the build and after the line of vc that the answer is enough. If the limit proves shorter than 240 s, the value of the cap goes back to cc, ic, and hv. vc reads the counts against the pass line of decision 55: the median of arm two is under that of arm one on both jobs, in API calls and in USD. The medians of arm one are 9 calls and USD 0.129 on the green job, and 8 calls and USD 0.143 on the red job. Output tokens, input-side tokens, new content, and wall time go beside the line. vc also reads, for each run, whether the Claude set a budget on its first cybri_status call: a status of 17 or 20 tasks with counts is larger than the default budget. If the line fails, vc goes back to hv with the table. The table comes from the script table-12.zsh in the scratch of vc, at 20261128/cc55/, which reads the files of each run of ic and counts nothing again. The words of cc and of ic on the changes, and the exchange of hv on the two parts of its thesis, are beside it. When the measure ends, vc writes its medians in second-measure.md beside the brief of the review of the architecture, if the review still runs."
+  }
+}

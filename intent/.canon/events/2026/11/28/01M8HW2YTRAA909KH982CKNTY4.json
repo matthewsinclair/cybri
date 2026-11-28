@@ -1,0 +1,16 @@
+{
+  "id": "01M8HW2YTRAA909KH982CKNTY4",
+  "ts": "2026-11-28T20:03:32.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 42,
+    "text": "The test of part 2 of the thesis of hv: less time by parallel work on two workers, gyges and rhadamanth (decision 54 of hv). hv chose the workload (decision 58 of hv): W1, the 17 files of the green job at 8 revisions of devbin, one job for each revision. The plan of cc is in its scratch, at 20261128/two-workers/plan.md, with a file changes.md beside it. Its sha256 began with ad58ae53 when cc told vc on 2026-11-28, after the four points of dc, and cc adds one more line for hv (below). The facts of gyges, by its sysadmin through the Desk on 2026-11-28: 8 cores, of which 4 are efficiency cores, 16 GiB of memory, each tool of the tests, no GNU parallel, and Remote Login on. rhadamanth has 16 cores, so the hosts give at best 1.5 times less wall time. For hv, by the dialog, in this order. One, the workload again. By the model of cc, 8 equal jobs cannot split two to one, so W1 at 8 revisions gives at best 1.33 times, at a split of 6 and 2 or of 5 and 3. That is a premise of the choice of hv that changed. The first option is the choice of hv as it is. Beside it go 9 revisions (6 and 3) and 12 revisions (8 and 4), each with its bound and its cost by cc, and each bound marked as computed and not measured. Two, the arms (ic, size S), with a point of dc: the 1.33 times needs the split of 6 and 2 or of 5 and 3, and an even split, or all 8 jobs on rhadamanth, gives the time of one host. If the statement names the split, the test measures the hosts and the tools. If the Claude chooses the split from the facts of the hosts, the test also measures its choice. cc and ic propose which. Three, the cap of a run. Four, what goes on gyges: the setup is of dc, size M, with a launchd agent in place of the systemd unit of kovacs, and with no install there. The plan sets tasks_at_once 3 on both hosts, and jobs_at_once 8 on rhadamanth and 4 on gyges, after dc found that one job at once on each host made the arm of two workers slower than the arm of one. dc read changes.md against its four points, and none is open: cc and dc agree on the part of the plan for gyges. The plan follows the bank of the four changes, because the calls of the agent must not grow with the workers. No act on gyges and no run of the test has a go."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8HVSZCXTWNH5YP41FGSM75A",
+  "ts": "2026-11-28T19:58:37.982Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cceb6251.3"
+  },
+  "payload": {
+    "evidence": "cc signed the meaning of the counts on 2026-11-28, by live message to vc, on the bank 0db26d6 of ic on the bank 43a6582 of cc: the status of a task holds the counts of its lens as tests once the task has ended, the same sum that a result names tests, and it holds no tests field before that or for a task with no counts, so a host built before the unit reads as it is. ic signed the shape on the same day, in the END of its chain: the counts of a task go on the wire as tests, the object of the counts with the names of the sum of a result, left out when a task has none, at cybri/0.1. The version of the wire is cybri/0.1 on main at 6c402f5. The doc comment of the minor in native/rust/crates/cybrisvcs/src/wire/version.rs says that the minor stayed for two additions in the spike, says why, and says the cost: a client from before an addition cannot read a status of a task with counts. vc read the words of the tools on main at 6c402f5, in native/rust/crates/cybri/src/mcp.rs. WAIT_CAP_S is 240. The description of cybri_wait says: \"Wait once in each call, and wait again for a longer job.\" The description of the lens of cybri_logs says: \"Lens tap gives only the lines that explain a failure, so a task that passes gives 0 lines; its counts are in cybri_status.\" One point is open beside this criterion: no run has yet shown that claude lets one MCP tool call wait for 240 s. vc put it to ic before the second measure, and AC-cceb6251.4 reads its answer."
+  }
+}
