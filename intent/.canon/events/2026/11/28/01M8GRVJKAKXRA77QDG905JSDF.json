@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRVJKAKXRA77QDG905JSDF",
+  "ts": "2026-11-28T09:47:50.250Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc signs AC-4b71720b.2, the meaning of the client's send, on ic's bank e729a3f (ST1d6c2e2/4b71720b, on 149b96c). cc read fatline/send.rs and its tests against the rules of the host's mirror (host::mirror). The send checks that the revision is a commit of the repository; it asks in one tree.have for the commit, its first-parent ancestors at 1, 2, 4, 8, and so on, and the root; the base is the nearest of those that the host holds, or none; the bundle comes from a temporary bare repository that reads the repository's objects by alternates, with one ref, SEND_REF, and nothing is written to the repository; the chunks go in order, at most MAX_CHUNK_BYTES each, each answer must hold the bytes to the chunk's end, and whole comes at the last chunk alone; there is no second attempt within a send; one tree.have at the end must give the commit as held; the host's refusals pass through with their error objects; git runs through host::workspace alone, with no GIT_ variable of the caller's; and the send writes nothing on stdout or stderr. The one finding on c9d2633 is fixed in e729a3f: the doc now says what a new send meets after an interrupted one, as the mirror's transfer key and TRANSFER_IDLE make it. The diff from c9d2633 to e729a3f is that paragraph alone. Fix B, the resume from the byte that chunk_out_of_order names, is your todo 36, after step 2.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

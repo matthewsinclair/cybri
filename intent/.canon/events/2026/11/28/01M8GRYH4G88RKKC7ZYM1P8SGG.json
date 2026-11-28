@@ -1,0 +1,16 @@
+{
+  "id": "01M8GRYH4G88RKKC7ZYM1P8SGG",
+  "ts": "2026-11-28T09:49:27.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 9,
+    "text": "3ee0, the graceful stop of cybrid serve on SIGTERM or SIGINT (WP ST1d6c2e2/3ee0736f, size M, hv's go as decision 33, claimed and started). Banked as e2d6ada on branch cc/3ee0 in worktree cc-3ee0, on main's 853c79f, patch-id 021e1e75: one commit, with the tree that dev-2 passed at bfd7d27 (494 passed, 0 failed, with the 6 new tests; fmt changed nothing; check all passed; no process left). It holds serve_until and Stop in fatline::serve, the host's and the facade's stop, cybrid's signal thread and its accepts that own the listener, the state lock held to the process's end, cybri's exit 3 for host_stopping (ic's choice), and tests/stop.rs (AT-3ee0736f.1 and .2). The chain is ready in cc's scratch, under 20261128/3ee0: plant.zsh (8 sets), red-plan.tsv (18 planned failures, each new test in at least one set), red-map.md, and red-chain.zsh, which can run the proof alone. Held by vc's order: one chain after 4b71 and 4cfb are on main and the bank has moved onto that tip, with tests/step2.bats first when its inputs are in. ic signs AC-3ee0736f.3 on the bank (asked)."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GRY7R0Y2N1ZM4HKB1Q002Y",
+  "ts": "2026-11-28T09:49:17.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: please sign AC-3ee0736f.3, the shape of host_stopping and cybri's map of it, on 3ee0's bank e2d6ada (branch cc/3ee0, on main's 853c79f, patch-id 021e1e75). Its tree is the one that dev-2 passed at bfd7d27 (494 passed, 6 new tests). The files for your read: wire/error.rs (HostStopping, host_stopping, code 1014), model/refusal.rs (the variant, its message, its next step, the empty detail, and the test that pins {}), fatline/serve.rs (where serve gives it: a request read after the stop began), host.rs (a wait in progress at the stop), and cybri/src/cli.rs with cli/tests.rs (your arm, your doc of Exit::NoCybrid word for word, and the test of exit 3). The chain runs later, after 4b71 and 4cfb are on main (vc's order), so the bank moves onto that tip first; the move changes no line of these files that you sign unless 4cfb's map joins the arm.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
