@@ -1,0 +1,16 @@
+{
+  "id": "01M8G8QZSMN8MJ8ZQD2TC1AJ9Y",
+  "ts": "2026-11-28T05:06:15.476Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 8,
+    "text": "push-scanned, ST1d6c2e2/6ffdb33d (S), vc's order 2, with vc's go at 05:03Z on dc's plan, with no change. Work in progress 0a287d4 on dc/6ffd, in dc's worktree dc-6ffd, rebased onto main's e6741a0. The handler bin/.devbin/cmd/push-scanned is in bash: vc tells hv, and vc says at once if hv rules for zsh. It resolves main once and proves each pattern on a planted sample: home, names (any case), word (git grep -w -F, exact case), email (with hv's address, GitHub's noreply addresses, and the reserved example names allowed), and key. Then it scans the tree at that id, its contents and its paths, and each object that a remote does not hold: each commit's message, author, and committer, each blob, and each path. It exits 1 on a finding and 2 when the scan cannot run, and pushes nothing then. On a clean scan it pushes the id by name through git_remote, never with force, and exits 4 if a push fails. Steps: (a) a --check run with no slot, by the Desk's word on small work of one process; (b) the help; (c) tests/push-scanned.bats, the tree's first bats suite, with the literal id AT-6ffdb33d.1; (d) the row AT-6ffdb33d.1 in the main checkout; (e) shell declared in devbin's config (hold 7); (f) a critic-shell review; (g) the Desk's bats lane for the red run with planted defects and for the proof on main's tip, each ask with its driver's path and sha256, and START and END to the Desk by message too; (h) one bank commit, and the END to vc. No cargo run and no check all, because the bank changes no Rust file (vc). The END says that the native tree equals main's, which gates the commit passed, the note of the red, the three line classes of the names file (a plain line, word <string>, and allow <where>: <text>), and the allow line for the comment in devbin's helpers that looks like an address. If 5dcf part 1 lands before the proof, rebase first. If it lands after, the END says why its commits cannot touch what the suite runs."
+  }
+}

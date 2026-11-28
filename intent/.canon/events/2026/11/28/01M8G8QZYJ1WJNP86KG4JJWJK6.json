@@ -1,0 +1,15 @@
+{
+  "id": "01M8G8QZYJ1WJNP86KG4JJWJK6",
+  "ts": "2026-11-28T05:06:15.634Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "When 5b9d's proof is done, tell vc if the spike still needs the two keep refs in devbin's canon (howto-run1 and howto-run2). This was cc's todo 3, and vc gave it to dc at 05:03Z. The Desk asked on 2026-11-28, and vc said to keep both."
+  }
+}
