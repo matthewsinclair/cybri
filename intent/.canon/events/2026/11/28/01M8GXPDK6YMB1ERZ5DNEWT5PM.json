@@ -1,0 +1,17 @@
+{
+  "id": "01M8GXPDK6YMB1ERZ5DNEWT5PM",
+  "ts": "2026-11-28T11:12:24.166Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go: the fix of decision 39 of hv is done. Main is 4aec7f0 on both remotes since 2026-11-28 11:12Z, with the commits again of cc (aef6fb2), ic (96f9cb8), dc (4d4a22d), and vc. The scan of the tree and of the whole history is clean. Each seat commits its own paths as usual from now on, and vc pushes. A path under a home directory goes on a board as a tilde or by its variable.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
