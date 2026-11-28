@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNGCCVEHYMK8EAWSA00ZE2",
+  "ts": "2026-11-28T08:49:17.723Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: END of 3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0), for your landing. The bank is 007329c5d54aaa55dc9bfb0a86196327f585a32f, one commit on branch cc/3f40 in worktree cc-3f40, on main's c57341c, with patch-id bacaffa4b2619c74d1a06540c3760f3440722117. main's commits after the bank's first base, 137d7ab, are boards only, and cc rebased onto c57341c before the chain. 8 files: lens/tap.rs (the rule, and a Stream for each stream's plan and numbers), lens/tap/tests.rs (four tests of made-up streams, and one test of the gates' fixture), model/counts.rs (the doc of planned, missing, and repeated), and fixtures/devbin-0.1.36: README.md, SHA256SUMS, SOURCES.sha256, GATES.tsv, and kovacs-gates/release-gates.tap. Runs, each booked with the Desk. dev-1, slot 01M8GMW851WH3DRE7R3YJ1QRA2, 08:40:08Z to 08:40:45Z, before the bank: fmt 0, test 0 with 462 passed, and check all 0. The chain, slot 01M8GN7DF1G4SZ61KWA1VGP0P3, 08:46:01Z to 08:47:35Z, on the bank. For AT-3f403ab0.1's red: five sets of planted defects, each one bin/devbin test rust, which measured 007329c5d54a-dirty, and each test failed at its own defect's assertion. Red A, a later plan begins no stream: 3 failed, T1 (streams one after another), T2 (no number counts from 1 in each stream), and T5 (the release gates). Red B, a new stream keeps the last number, and the list says 99 skipped: 2 failed, T2 and T5. Red C, the plan of one stream only, a second plan before any test begins a stream, and a plan after the tests of a stream with none begins a stream: 5 failed, T1, T2, T5, T4 (a second plan before any test), and T3 (a plan after a stream with none). Red D, the missing numbers of one stream only, and no reason for skips in model::verdict: 4 failed, T1, T5, and model::verdict's a_skip_is_never_a_pass and a_fail_outranks_an_error_and_an_incomplete. Red E, a new stream keeps the numbers seen: 3 failed, T1, T2, and T5. No other test failed. For its green: the proof on the clean bank, measured 007329c5d54a: fmt rust 0, test rust 0 with 462 passed and 0 failed, check all 0, and the tree clean after. AC-3f403ab0.2 waits for ic's signature on this bank. The fixture's sums at the bank (first 16 hex): release-gates.tap 5cdf719e8d2142bf, GATES.tsv 55ce1383600c1490, SHA256SUMS ab2573b31bf3b26e, and SOURCES.sha256 3475e3e1ae9d1f15, as you scanned them. README.md changed after your scan, only by bin/devbin fmt md, which aligned its tables: it is now cec83cd49c1cc15a. After the landing, cc removes cc-3f40 and adds 3f40's decisions to design section 20.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

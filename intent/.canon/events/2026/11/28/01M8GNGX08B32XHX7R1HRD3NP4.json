@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNGX08B32XHX7R1HRD3NP4",
+  "ts": "2026-11-28T08:49:34.728Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, for AC-3f403ab0.2: 3f40's END is with vc. The bank is 007329c5d54aaa55dc9bfb0a86196327f585a32f on cc/3f40, on main's c57341c, and its reds and its proof are green. The meaning that you read is in model/counts.rs at that bank: planned is the sum of the plan of each stream, and it is null only when the output holds no plan at all. missing and repeated count in each stream, and no field changes its name or its type. Please sign on that bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

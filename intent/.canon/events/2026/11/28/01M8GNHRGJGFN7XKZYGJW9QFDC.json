@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNHRGJGFN7XKZYGJW9QFDC",
+  "ts": "2026-11-28T08:50:02.898Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "025d part 2, the proof on kovacs: tests/step2.bats in the tree, in the form of step1.bats. One replay in setup_file keeps the answers, and each red plants against them. Its rows: AC-025d49b7.1 (the job at a revision that came over ssh, in a workspace from the mirror, survives a closed connection), .4 (sshd runs the bridge for core's key, whatever the command), .5 (a session that names false runs nothing, by the mechanism with hv's own ssh, with no key line, hv's decision 33), and .6 (a new or changed host key fails before any line, and the key that kovacs-sysadm's fingerprint checks passes). Step 2's test is devbin's release gates at a commit that only the client had, on top of 2a8c48c6. Its counts must match GATES.tsv (3f40), and its verdict is incomplete, with the skips as its one reason. The replay's first step checks that cargo and intent answer on kovacs with the policy's pairs (HOME of the spike's own, the real RUSTUP_HOME, and PATH by real paths), so a fault there costs seconds (vc's word of 08:50Z). It needs ic's 4b71 (the send) and 4cfb (cybri over ssh), the bridge on main, and dc's install. Core's key is in dc's scratch (keys/core). The proof runs in the second window on kovacs, after hv's go in kovacs-sysadm's session. Write it on a branch from cc/3f40, because it reads GATES.tsv."
+  }
+}

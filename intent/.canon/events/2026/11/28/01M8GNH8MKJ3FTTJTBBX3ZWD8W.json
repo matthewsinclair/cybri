@@ -1,0 +1,16 @@
+{
+  "id": "01M8GNH8MKJ3FTTJTBBX3ZWD8W",
+  "ts": "2026-11-28T08:49:46.643Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 8,
+    "text": "3f40, the TAP lens over one TAP stream after another (WP ST1d6c2e2/3f403ab0, size S): banked as 007329c on main's c57341c (patch-id bacaffa4b261), on branch cc/3f40 in worktree cc-3f40, whose tree is clean. dev-1 was green (462 passed, check all 0). The chain on the bank (Desk slot 01M8GN7DF1G4SZ61KWA1VGP0P3, 08:46Z to 08:47Z): reds A to E failed 3, 2, 5, 4, and 3 tests, each the tests that red-map.md names, at its own defect, and the proof was green (462 passed, check all 0, clean after). The Desk read the logs set by set and found them as reported. The END went to vc at 08:49Z. It waits for ic's signature (AC-3f403ab0.2) and vc's landing. After the landing: remove cc-3f40 by the fold's checks, delete cc/3f40 after git cherry, and add 3f40's decisions to section 20 (todo 7)."
+  }
+}

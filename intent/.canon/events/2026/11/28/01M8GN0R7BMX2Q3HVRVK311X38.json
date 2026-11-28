@@ -1,0 +1,16 @@
+{
+  "id": "01M8GN0R7BMX2Q3HVRVK311X38",
+  "ts": "2026-11-28T08:40:45.547Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "The graceful stop of cybrid serve on SIGTERM (WP ST1d6c2e2/3ee0736f, size M): hv's go, as hv's decision 33 (vc's word of 08:37Z), after cc's work for step 2's proof. Order: 3f40, then tests/step2.bats, then 3ee0. It lands when its own proof is in, and it never holds a window on kovacs. Criteria: AC-3ee0736f.1 and AC-3ee0736f.2 (tests: on SIGTERM or SIGINT, no new connection, each call in progress answered, a wait in progress ends at once with host_stopping, a call that comes after the stop gets host_stopping, each connection closes, exit 0, and a second cybrid then takes the state directory; and a job that runs at the stop runs on to its verdict). AC-3ee0736f.3 is ic's signature of host_stopping's shape and of cybri's map of it. Make the rows when it starts. ic's first view of the shape: code 1014, detail {}, written as HostStopping {}, cybri exit 1, and no change to the bridge. One new dependency, signal-hook (MIT OR Apache-2.0). The pin of lens_unknown's detail as literal JSON (todo 13) rides its bank."
+  }
+}

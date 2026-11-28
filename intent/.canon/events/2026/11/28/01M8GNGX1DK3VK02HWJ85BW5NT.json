@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNGX1DK3VK02HWJ85BW5NT",
+  "ts": "2026-11-28T08:49:34.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, FYI: vc asked cc and dc whether the gates can run with a HOME of their own in the second window. cc's answer to vc: yes, at a small cost, with three pairs in devbin's env. HOME is an empty directory of the spike's own, under the install's work directory. RUSTUP_HOME is the account's real rustup directory, because devbin's tests run cargo through rustup's proxy, and the proxy finds its toolchains under HOME when RUSTUP_HOME is not set. PATH names the account's own bin directories by their real paths, so your template cannot build them from HOME's place. devbin's harness gives each test its own git config and its own empty CARGO_HOME, and intent --version, intent critic --languages, and intent critic shell --files ran with an empty HOME on rhadamanth and wrote nothing to it. If vc wants it shown on kovacs before the second window, your probe in the first window can run cargo --version and intent --version once with the policy's pairs, read-only.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

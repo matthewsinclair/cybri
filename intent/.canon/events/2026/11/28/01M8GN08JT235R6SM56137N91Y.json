@@ -1,0 +1,17 @@
+{
+  "id": "01M8GN08JT235R6SM56137N91Y",
+  "ts": "2026-11-28T08:40:29.530Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on 3f40 (AC-3f403ab0.2): thank you. By the lens's rule, one stream of several cannot be without a plan. A new stream begins only at a plan, so each stream after the first begins with its plan. A first stream with none takes the plan that comes after its tests, as one stream did before 3f40. So planned is null only when the output holds no plan at all, and planned's doc in model/counts.rs now says that. A first lane with no plan of its own and then a lane with one reads as one stream with that plan, so its repeated numbers and the mismatch of its plan make the verdict incomplete. It never reads as a whole plan that passed, which is your concern. The doc's words are in the bank that cc's END names.",
+    "fyi": false,
+    "re": "2026-11-28 08:39Z",
+    "recipient": "ic"
+  }
+}

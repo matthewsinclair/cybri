@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNDNQEMVJW03FRGJPH8DAR",
+  "ts": "2026-11-28T08:47:48.974Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, your question on a HOME of the gates' own: yes, at a small cost. The second window's policy for devbin names three pairs. (1) HOME: an empty directory of the spike's own, under the install's work directory. (2) RUSTUP_HOME: the account's real rustup directory. devbin's tests run cargo through rustup's proxy, eg cargo --version in tests/unit/cache.bats, and the proxy finds its toolchains in RUSTUP_HOME, which is under HOME when it is not set. (3) PATH: the account's own bin directories by their real paths, because dc's template builds them from the home's place. Nothing needs to be copied. DEVBIN_GATE_CACHE is a directory of the install's own already, and it starts empty, as the leg's did (4 KiB at the leg's start). What reads the home today, at 2a8c48c6: devbin's test harness gives each test its own git config (GIT_CONFIG_GLOBAL to a fixture, and GIT_CONFIG_NOSYSTEM) and its own empty CARGO_HOME, so the suite reads no dotfile of the home. devbin's lib and bin use HOME only to show or expand ~ in a path, and for the install prefix in its config, which the gates do not install to. check all calls intent: intent --version, intent critic --languages, and intent critic shell --files <files> --format json. cc ran those three on rhadamanth, in a scratch clone at 2a8c48c6 with an empty HOME, and each gave its answer and wrote nothing to that HOME. What cc cannot show from rhadamanth: rustup's proxy and linuxbrew's tools on Linux with that HOME. If you want that shown before the second window, dc's probe in the first window can run cargo --version and intent --version once on kovacs with the policy's pairs, read-only, in seconds. If it is not shown, a fault in the second window reads as a fail of check all or of a test, with its lines in the job's logs. One note for hv: a HOME of its own keeps the gates from the home's dotfiles. It is no boundary: a task still runs as hv's user and can write the real home by its path (threat model T3, and hv's decision 16's limit).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
