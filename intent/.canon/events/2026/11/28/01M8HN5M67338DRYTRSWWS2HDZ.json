@@ -1,0 +1,16 @@
+{
+  "id": "01M8HN5M67338DRYTRSWWS2HDZ",
+  "ts": "2026-11-28T18:02:39.687Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "ic's read of cc's plan of step 3's live run went to cc and to vc by 17:42Z by date -u, at the wait of the 12 runs (vc's word after the ask): ic's scratch, cc55-live/plan-read-ic.txt, sha256 048c4760edc014d3, against cc's plan.md at sha256 260f9ccc48805809. It answers the plan's five questions for ic: ic runs it, with the harness in a live mode; the measure's binaries (native/ is the same at a1abd3cd and at main's tip); A and B against the expected files that make-statements.zsh makes from TASKS.tsv, and C against cc's read of the host's result; no limit of headless mode that changes the run, so nothing goes back to hv; and the watch of the session's stream for a second accepted submit to kovacs. cc's answer: the watch goes in ic's live mode, and on a second accepted submit to kovacs it runs one cybri cancel with the run's kovacs values, as the session's endpoint has them. C's file is cybri's own result JSON, which cc writes in cc's scratch after the session; the harness reads A's and B's results from its own cybrid. cc took C's five-line answer form, with the verdict pass, fail, incomplete, or error (cc's plan at sha256 cd4e5bb0), and kovacs-sysadm ACKed cc's notice. By vc's order, the live mode (size S) is drafted during the 12 runs as new files in ic's scratch under cc55-live/live: the live arm's settings, the statement's build, the rule for an accepted submit, the watch, the read of A's and B's host results, the live checks, and a stub try of five cases, with the edits of run.zsh, check.zsh, count.zsh, and measure.zsh beside them, made after the END. After the END: copy it in, run the stub try, write a new manifest, and make one heavy ask with the tags kovacs and cc55, alone, after dc's light slot. hv's decision 51: the live run takes the interface as on main, and its cap is USD 6. Change nothing in the harness for it before the END of the 12 runs. hv's decision 53 keeps the rule that a second accepted job on kovacs is cancelled and fails the run, so the watch stays as drafted. The draft stopped at a clean point for hv's fold of 18:13Z, with each file whole; its statement is built from cc's plan at sha256 cd4e5bb0."
+  }
+}
