@@ -1,0 +1,16 @@
+{
+  "id": "01M8HTR7PET8QDWFD7CXXV2Y27",
+  "ts": "2026-11-28T19:40:12.366Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): it runs after cceb lands and is built, and after the second measure of arm two meets hv's pass line (hv's decision 55). hv's decisions 50, 51, 53, and 55 cover it; the wire stays at cybri/0.1, so kovacs needs no new install; vc gives the window. The plan for cceb's tools is in cc's scratch at 20261128/cc55-live/plan.md, sha256 c7d6c783, with the change list in changes-since-f15f27b4.md: cceb's build in ic's scratch at cc55/bin-fix (cc55/bin stays at c227b8a7), about 5 waits of up to 240 s on the kovacs job, part C's words for a lost connection (wait again, never submit again), the watch that counts kovacs jobs by their ids, and a stop at the first cybrid fault from kovacs. The notice is notice.md, sha256 6be00747, and kovacs-sysadm ACKed it at 19:37Z by vc's relay, with three conditions: anything off the notice stops the run and waits for hv, and a peer's word does not open it again; it ACKs the START only after the Desk's grant and vc's line that cceb landed and the second measure met the pass line; after the END it checks kovacs against its baseline. The notice must not change again without a new relay. Keep read 3, kovacs-sysadm's earlier condition. In the window: the four calls of section 5, a live message to ic, and after the session the read of the job, a cancel of a kovacs job that still runs, and c-result.json with its sha256 to ic; give vc the START and END times of cc's part and of the job."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8HTR7G73DMR7CVEZ8E9GS97",
+  "ts": "2026-11-28T19:40:12.167Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cceb (cceb6251), cc's part of the bank of four changes, by hv's decision 55 (changes first, then the live run): committed as 43a6582 on cc/cc55-fix, a child of main's 9a35e34, in cc's worktree cc-cc55-fix; it is the amend of 78ac869 with the fixture's row in wire/line.rs, which ic found by reading. ic's first build on it passed (543 tests, 0 failed). It holds the schemars 1.2.2 derives on the work's types, model::work::schema(lenses) with each part inline and only the lenses that it is given, the counts of a task's test lens in its status as tests (left out when there are none), the words of version.rs on why the wire stays at 0.1 and what it costs, and the lock by script. ic's branch ic/cc55-fix goes on it, and ic's one chain runs cc's nine reds first (plant.zsh and map.tsv in cc's scratch at 20261128/cc55-fix/), then ic's red, then the proof. AT-cceb6251.2 is in model/result.rs. vc read the commit and had no finding. At the chain's END, send vc cc's signature of the meaning of the counts for AC-cceb6251.3 in one line, and name model/result.rs as AT-cceb6251.2's file."
+  }
+}

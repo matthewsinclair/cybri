@@ -1,0 +1,16 @@
+{
+  "id": "01M8HTR7WA8E1MR4NDWA2SCKQ3",
+  "ts": "2026-11-28T19:40:12.554Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work) is ready for hv's morning, in cc's scratch at 20261128/two-workers/plan.md, sha256 bef25b07, and vc puts its choices to hv. Its first lines give the ceiling of 1.5 times, (16 + 8) / 16, lower with gyges's 4 efficiency cores. Its choices, each with its cost: the workload (W1, the green job's 17 files at 8 revisions, recommended, or W2, the whole unit suite), two arms or three, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent by dc's scripts by uname, tasks_at_once 8, and keep the setup after the test, each recommended, with its other option). A targeted test bats run passes no --jobs, so W1 needs no GNU parallel on gyges. Still needed from gyges's sysadmin, read only: rhadamanth's address as gyges sees it, the launchd domain and screen login, Homebrew and its GNU tools, the tools of the treescan tests, sleep, and Time Machine. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup comes after the live run."
+  }
+}
