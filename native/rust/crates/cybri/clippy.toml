@@ -1,0 +1,5 @@
+# A test fails by panic, so the three lints that this crate denies are
+# allowed in tests (IN-RS-CODE-001).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true

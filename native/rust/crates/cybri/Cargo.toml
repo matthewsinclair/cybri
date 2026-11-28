@@ -17,3 +17,23 @@ name = "cybri"
 path = "src/main.rs"
 doc = false
 test = false
+
+[dependencies]
+cybrisvcs = { path = "../cybrisvcs" }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[dev-dependencies]
+# The tests of the verbs run against the fake of the facade. A
+# dev-dependency's feature stays out of the binary.
+cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

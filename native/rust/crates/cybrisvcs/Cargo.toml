@@ -20,6 +20,12 @@ thiserror = "2"
 [dev-dependencies]
 testkit = { path = "../testkit" }
 
+[features]
+# fatline::testing, the fake of the facade, for the tests of another crate,
+# eg cybri's. Only a dev-dependency turns it on, and the workspace's resolver
+# keeps a dev-dependency's feature out of the binaries.
+testing = []
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"

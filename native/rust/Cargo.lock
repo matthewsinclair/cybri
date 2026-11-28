@@ -44,6 +44,12 @@ dependencies = [
 [[package]]
 name = "cybri"
 version = "0.1.0"
+dependencies = [
+ "cybrisvcs",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
 
 [[package]]
 name = "cybrid"

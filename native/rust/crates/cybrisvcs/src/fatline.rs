@@ -6,6 +6,9 @@
 //!   that the facade implements.
 //! - [`client`]: the client's side, which reaches a cybrid, says `hello`, and
 //!   calls one method at a time.
+//! - `testing`, for tests only: a fake of the facade, and serve on a thread
+//!   of its own. Another crate's tests have it through the feature
+//!   `testing`.
 //!
 //! Fatline does the I/O of a connection. The [`wire`](crate::wire) gives the
 //! shape of each line, and the [`model`](crate::model) gives what each call
@@ -15,5 +18,5 @@ pub mod client;
 pub mod lines;
 pub mod serve;
 
-#[cfg(test)]
-mod testing;
+#[cfg(any(test, feature = "testing"))]
+pub mod testing;

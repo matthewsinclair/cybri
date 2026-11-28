@@ -1,0 +1,693 @@
+//! The command line: one verb, its one call to a cybrid, and its answer.
+//!
+//! [`parse`] reads the arguments into a [`Command`]. Each verb is a method
+//! of the protocol, and its arguments become the method's params in their
+//! shape on the wire, so the command line takes what the protocol takes.
+//! [`run`] makes the call through fatline's client and gives a [`Report`]:
+//! the line for stdout, the line for stderr, and the [`Exit`].
+//!
+//! The result goes to stdout as one line of JSON, in the protocol's shape. A
+//! refusal by the host puts its error object on stderr as one line of JSON,
+//! and each other failure puts one line of text there. Each way that a run
+//! ends has an exit code of its own: see [`Exit`].
+
+use std::collections::BTreeMap;
+use std::env;
+use std::ffi::{OsStr, OsString};
+use std::fs;
+use std::io::{self, Read, Write};
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::model::calls::{
+  Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+};
+use cybrisvcs::model::facts::Facts;
+use cybrisvcs::model::ids::RequestId;
+use cybrisvcs::model::result::{JobResult, JobStatus};
+use cybrisvcs::model::verdict::Verdict;
+use cybrisvcs::model::work::Work;
+use cybrisvcs::wire::Method;
+use cybrisvcs::wire::hello::Peer;
+use cybrisvcs::wire::socket::{SocketPathError, socket_path};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+use serde_json::{Map, Value};
+
+/// How cybri is used.
+pub const USAGE: &str = "\
+usage: cybri [--socket <path>] <verb>
+  facts
+  submit --request <id> --work <file, or - for stdin>
+  wait <job>... --bound <seconds> [--until any|all]
+  status <job> [--budget <bytes>]
+  result <job> [--budget <bytes>]
+  logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]
+  cancel <job>";
+
+/// The flag that names the socket of the cybrid. It comes before the verb.
+const SOCKET: &str = "--socket";
+
+/// How a run of cybri ends. Its code is the exit code of the process.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Exit {
+  /// The host answered. For `result`, the verdict is pass. For `wait`, the
+  /// jobs ended as its until says.
+  Answered,
+  /// The host refused the call, and its error object is on stderr.
+  Refused,
+  /// The arguments ask for no call that cybri makes, or the work of a
+  /// submit cannot be read, or the call does not go on a line.
+  Usage,
+  /// No cybrid listens at the socket.
+  NoCybrid,
+  /// The connection failed: it closed, the two versions cannot talk, an
+  /// answer is not one that the protocol has, or stdout did not take the
+  /// result.
+  Failed,
+  /// Not yet: `result` for a job that has not ended, or `wait` when its
+  /// bound passed first.
+  NotYet,
+  /// `result`, and the verdict is fail.
+  Fail,
+  /// `result`, and the verdict is incomplete.
+  Incomplete,
+  /// `result`, and the verdict is error.
+  Error,
+}
+
+impl Exit {
+  /// The exit code.
+  pub const fn code(self) -> u8 {
+    match self {
+      Exit::Answered => 0,
+      Exit::Refused => 1,
+      Exit::Usage => 2,
+      Exit::NoCybrid => 3,
+      Exit::Failed => 4,
+      Exit::NotYet => 5,
+      Exit::Fail => 6,
+      Exit::Incomplete => 7,
+      Exit::Error => 8,
+    }
+  }
+}
+
+/// What cybri's arguments ask for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Command {
+  /// The socket of the cybrid, when the arguments name one.
+  pub socket: Option<PathBuf>,
+  /// The verb, with its params.
+  pub verb: Verb,
+}
+
+/// A verb, with the params of its method.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Verb {
+  /// `facts`.
+  Facts,
+  /// `submit`, whose work is read when the call is made.
+  Submit {
+    /// The request id.
+    request: RequestId,
+    /// Where the work comes from.
+    work: Source,
+  },
+  /// `wait`.
+  Wait(Wait),
+  /// `status`.
+  Status(JobView),
+  /// `result`.
+  Result(JobView),
+  /// `logs`.
+  Logs(LogsOf),
+  /// `cancel`.
+  Cancel(JobRef),
+}
+
+/// Where the work of a submit comes from: one JSON object in the protocol's
+/// shape of a work.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Source {
+  /// stdin, for `--work -`.
+  Stdin,
+  /// A file.
+  File(PathBuf),
+}
+
+/// Why cybri's arguments ask for no call that it makes.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum UsageError {
+  /// No verb is named.
+  #[error("no verb is named")]
+  NoVerb,
+  /// cybri has no verb of this name.
+  #[error("cybri has no verb {0:?}")]
+  UnknownVerb(String),
+  /// An argument is not UTF-8 text.
+  #[error("the argument {0:?} is not UTF-8 text")]
+  NotText(OsString),
+  /// The verb does not take this argument.
+  #[error("{verb} does not take {argument:?}")]
+  Unknown {
+    /// The verb.
+    verb: &'static str,
+    /// The argument.
+    argument: String,
+  },
+  /// A flag came with no value after it.
+  #[error("{flag} needs a value")]
+  NoValue {
+    /// The flag.
+    flag: &'static str,
+  },
+  /// A flag came twice.
+  #[error("{flag} is given twice")]
+  Twice {
+    /// The flag.
+    flag: &'static str,
+  },
+  /// The verb needs an argument that did not come.
+  #[error("{verb} needs {what}")]
+  Missing {
+    /// The verb.
+    verb: &'static str,
+    /// What it needs.
+    what: &'static str,
+  },
+  /// A flag that takes a whole number has another value.
+  #[error("{flag} takes a whole number, and {value:?} is not one")]
+  NotANumber {
+    /// The flag.
+    flag: &'static str,
+    /// The value.
+    value: String,
+  },
+  /// The arguments do not make params that the method takes.
+  #[error("the arguments of {verb} do not fit its params: {why}")]
+  Params {
+    /// The verb.
+    verb: &'static str,
+    /// Why, in the words of the params' read.
+    why: String,
+  },
+  /// The work of a submit cannot be read.
+  #[error("the work cannot be read from {from}: {why}")]
+  Work {
+    /// Where the work was to come from.
+    from: String,
+    /// Why it cannot be read.
+    why: String,
+  },
+  /// No socket is named, and cybrid's own path cannot be found.
+  #[error("no socket is named, and cybrid's path cannot be found: {0}")]
+  Socket(SocketPathError),
+}
+
+/// What a run prints, and how it ends.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Report {
+  /// How the run ends.
+  pub exit: Exit,
+  /// The line for stdout, with its newline.
+  pub out: Option<String>,
+  /// The line for stderr, with its newline.
+  pub err: Option<String>,
+}
+
+impl Report {
+  /// The report of a usage error: its words and the usage, on stderr.
+  pub fn usage(error: &UsageError) -> Report {
+    Report {
+      exit: Exit::Usage,
+      out: None,
+      err: Some(format!("cybri: {error}\n{USAGE}\n")),
+    }
+  }
+
+  /// The report of a call that failed. A refusal by the host puts its error
+  /// object on stderr as one line of JSON.
+  pub fn failure(error: &ClientError) -> Report {
+    let exit = match error {
+      ClientError::Refused(_) => Exit::Refused,
+      ClientError::Connect { .. } => Exit::NoCybrid,
+      ClientError::Encode(_) => Exit::Usage,
+      ClientError::Version(_)
+      | ClientError::NotServed(_)
+      | ClientError::Closed
+      | ClientError::OtherId { .. }
+      | ClientError::Unreadable(_)
+      | ClientError::NotResponse
+      | ClientError::Shape(_)
+      | ClientError::Stream(_) => Exit::Failed,
+    };
+    let text = format!("cybri: {error}\n");
+    let err = match error {
+      ClientError::Refused(object) => {
+        serde_json::to_string(object).map_or(text, |line| line + "\n")
+      }
+      _ => text,
+    };
+    Report {
+      exit,
+      out: None,
+      err: Some(err),
+    }
+  }
+}
+
+/// The program that cybri names in its `hello`.
+pub fn peer() -> Peer {
+  Peer {
+    name: "cybri".to_owned(),
+    version: env!("CARGO_PKG_VERSION").to_owned(),
+  }
+}
+
+/// Reads cybri's arguments, without `argv[0]`.
+pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
+  let (socket, rest) = match args.split_first() {
+    Some((first, rest)) if first == SOCKET => match rest.split_first() {
+      Some((path, rest)) => (Some(PathBuf::from(path)), rest),
+      None => return Err(UsageError::NoValue { flag: SOCKET }),
+    },
+    _ => (None, args),
+  };
+  let Some((verb, args)) = rest.split_first() else {
+    return Err(UsageError::NoVerb);
+  };
+  let name = text(verb)?;
+  if name == SOCKET {
+    return Err(UsageError::Twice { flag: SOCKET });
+  }
+  let method = Method::parse(name).ok_or_else(|| UsageError::UnknownVerb(name.to_owned()))?;
+  let verb = match method {
+    Method::Facts => {
+      Words::read(method, args, &[])?.none()?;
+      Verb::Facts
+    }
+    Method::Submit => submit(args)?,
+    Method::Wait => Verb::Wait(wait(args)?),
+    Method::Status => Verb::Status(job_view(method, args)?),
+    Method::Result => Verb::Result(job_view(method, args)?),
+    Method::Logs => Verb::Logs(logs(args)?),
+    Method::Cancel => Verb::Cancel(cancel(args)?),
+    Method::Hello
+    | Method::Config
+    | Method::Jobs
+    | Method::TreeHave
+    | Method::TreePut
+    | Method::ApprovalsList
+    | Method::ApprovalsGrant => return Err(UsageError::UnknownVerb(name.to_owned())),
+  };
+  Ok(Command { socket, verb })
+}
+
+/// The endpoint of a command: the socket that it names, or else the one
+/// that cybrid listens on, from the state directory or the home directory.
+pub fn endpoint(
+  command: &Command,
+  xdg_state_home: Option<&OsStr>,
+  home: Option<&OsStr>,
+) -> Result<Endpoint, UsageError> {
+  match &command.socket {
+    Some(path) => Ok(Endpoint::Socket(path.clone())),
+    None => socket_path(xdg_state_home, home)
+      .map(Endpoint::Socket)
+      .map_err(UsageError::Socket),
+  }
+}
+
+/// Runs a command: reads a submit's work, connects to the endpoint with
+/// `connect`, makes the verb's one call, and gives the report. `input` is
+/// stdin, for `--work -`. A work that cannot be read ends the run before it
+/// connects.
+pub fn run(
+  command: &Command,
+  endpoint: &Endpoint,
+  connect: impl FnOnce(&Endpoint) -> Result<Client, ClientError>,
+  input: &mut dyn Read,
+) -> Report {
+  let call = match Call::of(&command.verb, input) {
+    Ok(call) => call,
+    Err(error) => return Report::usage(&error),
+  };
+  connect(endpoint)
+    .and_then(|mut client| call.make(&mut client))
+    .unwrap_or_else(|error| Report::failure(&error))
+}
+
+/// Runs cybri on its arguments, without `argv[0]`, and gives its exit code.
+pub fn main(args: &[OsString]) -> ExitCode {
+  let report = match parse(args) {
+    Err(error) => Report::usage(&error),
+    Ok(command) => {
+      let state = env::var_os("XDG_STATE_HOME");
+      let home = env::var_os("HOME");
+      match endpoint(&command, state.as_deref(), home.as_deref()) {
+        Err(error) => Report::usage(&error),
+        Ok(endpoint) => run(
+          &command,
+          &endpoint,
+          |endpoint| Client::connect(endpoint, &peer()),
+          &mut io::stdin().lock(),
+        ),
+      }
+    }
+  };
+  ExitCode::from(print(&report).code())
+}
+
+/// Writes a report's lines, and gives how the run ends. A line that its
+/// stream does not take ends the run as failed.
+fn print(report: &Report) -> Exit {
+  let written = put(&mut io::stdout().lock(), report.out.as_deref())
+    .and_then(|()| put(&mut io::stderr().lock(), report.err.as_deref()));
+  match written {
+    Ok(()) => report.exit,
+    Err(_) => Exit::Failed,
+  }
+}
+
+/// Writes a line, if there is one, and flushes the stream.
+fn put(stream: &mut dyn Write, line: Option<&str>) -> io::Result<()> {
+  match line {
+    Some(line) => {
+      stream.write_all(line.as_bytes())?;
+      stream.flush()
+    }
+    None => Ok(()),
+  }
+}
+
+/// One call, with its params in hand: the work of a submit is read.
+enum Call<'c> {
+  Facts,
+  Submit(Submit),
+  Wait(&'c Wait),
+  Status(&'c JobView),
+  Result(&'c JobView),
+  Logs(&'c LogsOf),
+  Cancel(&'c JobRef),
+}
+
+impl<'c> Call<'c> {
+  /// The call of a verb. A submit reads its work here.
+  fn of(verb: &'c Verb, input: &mut dyn Read) -> Result<Call<'c>, UsageError> {
+    Ok(match verb {
+      Verb::Facts => Call::Facts,
+      Verb::Submit { request, work } => Call::Submit(Submit {
+        request: request.clone(),
+        work: read_work(work, input)?,
+      }),
+      Verb::Wait(wait) => Call::Wait(wait),
+      Verb::Status(view) => Call::Status(view),
+      Verb::Result(view) => Call::Result(view),
+      Verb::Logs(logs) => Call::Logs(logs),
+      Verb::Cancel(job) => Call::Cancel(job),
+    })
+  }
+
+  /// Makes the call, and gives the report of its answer.
+  fn make(&self, client: &mut Client) -> Result<Report, ClientError> {
+    match self {
+      Call::Facts => {
+        let facts: Facts = client.call_bare(Method::Facts)?;
+        answered(&facts, Exit::Answered)
+      }
+      Call::Submit(submit) => {
+        let submitted: Submitted = client.call(Method::Submit, submit)?;
+        answered(&submitted, Exit::Answered)
+      }
+      Call::Wait(wait) => {
+        let waited: Waited = client.call(Method::Wait, wait)?;
+        let exit = if waited.bound_passed {
+          Exit::NotYet
+        } else {
+          Exit::Answered
+        };
+        answered(&waited, exit)
+      }
+      Call::Status(view) => {
+        let status: JobStatus = client.call(Method::Status, view)?;
+        answered(&status, Exit::Answered)
+      }
+      Call::Result(view) => {
+        let result: JobResult = client.call(Method::Result, view)?;
+        answered(&result, verdict_exit(result.verdict))
+      }
+      Call::Logs(logs) => {
+        let view: LogView = client.call(Method::Logs, logs)?;
+        answered(&view, Exit::Answered)
+      }
+      Call::Cancel(job) => {
+        let cancelled: Cancelled = client.call(Method::Cancel, job)?;
+        answered(&cancelled, Exit::Answered)
+      }
+    }
+  }
+}
+
+/// How `result` ends, by the job's verdict. A job with no verdict has not
+/// ended.
+fn verdict_exit(verdict: Option<Verdict>) -> Exit {
+  match verdict {
+    None => Exit::NotYet,
+    Some(Verdict::Pass) => Exit::Answered,
+    Some(Verdict::Fail) => Exit::Fail,
+    Some(Verdict::Incomplete) => Exit::Incomplete,
+    Some(Verdict::Error) => Exit::Error,
+  }
+}
+
+/// The report of an answer: its result as one line of JSON on stdout.
+fn answered<R: Serialize>(result: &R, exit: Exit) -> Result<Report, ClientError> {
+  let line = serde_json::to_string(result).map_err(ClientError::Shape)?;
+  Ok(Report {
+    exit,
+    out: Some(line + "\n"),
+    err: None,
+  })
+}
+
+/// Reads the work of a submit from its source.
+fn read_work(source: &Source, input: &mut dyn Read) -> Result<Work, UsageError> {
+  let (from, bytes) = match source {
+    Source::Stdin => {
+      let mut bytes = Vec::new();
+      (
+        "stdin".to_owned(),
+        input.read_to_end(&mut bytes).map(|_| bytes),
+      )
+    }
+    Source::File(path) => (path.display().to_string(), fs::read(path)),
+  };
+  let unread = |why: String| UsageError::Work {
+    from: from.clone(),
+    why,
+  };
+  let bytes = bytes.map_err(|error| unread(error.to_string()))?;
+  serde_json::from_slice(&bytes).map_err(|error| unread(error.to_string()))
+}
+
+/// An argument as text.
+fn text(arg: &OsStr) -> Result<&str, UsageError> {
+  arg
+    .to_str()
+    .ok_or_else(|| UsageError::NotText(arg.to_owned()))
+}
+
+/// The arguments of one verb: its words in order, and the value of each
+/// flag that it takes.
+struct Words<'a> {
+  /// The verb.
+  verb: &'static str,
+  /// The words that are not flags, in order.
+  words: Vec<&'a str>,
+  /// The value of each flag that came.
+  flags: BTreeMap<&'static str, &'a OsStr>,
+}
+
+impl<'a> Words<'a> {
+  /// Reads the arguments of a verb that takes the flags in `takes`. Each
+  /// flag takes one value, and comes at most once.
+  fn read(
+    method: Method,
+    args: &'a [OsString],
+    takes: &[&'static str],
+  ) -> Result<Words<'a>, UsageError> {
+    let verb = method.as_str();
+    let mut words = Vec::new();
+    let mut flags = BTreeMap::new();
+    let mut args = args.iter();
+    while let Some(arg) = args.next() {
+      match arg.to_str() {
+        Some(flag) if flag.starts_with("--") => {
+          let known = takes.iter().copied().find(|known| *known == flag);
+          let Some(known) = known else {
+            return Err(UsageError::Unknown {
+              verb,
+              argument: flag.to_owned(),
+            });
+          };
+          let value = args.next().ok_or(UsageError::NoValue { flag: known })?;
+          if flags.insert(known, value.as_os_str()).is_some() {
+            return Err(UsageError::Twice { flag: known });
+          }
+        }
+        _ => words.push(text(arg)?),
+      }
+    }
+    Ok(Words { verb, words, flags })
+  }
+
+  /// Refuses any word.
+  fn none(&self) -> Result<(), UsageError> {
+    match self.words.first() {
+      None => Ok(()),
+      Some(word) => Err(self.unknown(word)),
+    }
+  }
+
+  /// The one word, which is `what`.
+  fn one(&self, what: &'static str) -> Result<&'a str, UsageError> {
+    match self.words.as_slice() {
+      [word] => Ok(word),
+      [] => Err(self.missing(what)),
+      [_, extra, ..] => Err(self.unknown(extra)),
+    }
+  }
+
+  /// The words, at least one, each of them `what`.
+  fn some(&self, what: &'static str) -> Result<&[&'a str], UsageError> {
+    if self.words.is_empty() {
+      Err(self.missing(what))
+    } else {
+      Ok(&self.words)
+    }
+  }
+
+  /// The value of a flag, as text, if it came.
+  fn text(&self, flag: &'static str) -> Result<Option<&'a str>, UsageError> {
+    self.flags.get(flag).copied().map(text).transpose()
+  }
+
+  /// The value of a flag that the verb needs, as text.
+  fn needed(&self, flag: &'static str) -> Result<&'a str, UsageError> {
+    self.text(flag)?.ok_or_else(|| self.missing(flag))
+  }
+
+  /// The value of a flag, as a whole number, if it came.
+  fn number(&self, flag: &'static str) -> Result<Option<u64>, UsageError> {
+    self
+      .text(flag)?
+      .map(|value| {
+        value.parse::<u64>().map_err(|_| UsageError::NotANumber {
+          flag,
+          value: value.to_owned(),
+        })
+      })
+      .transpose()
+  }
+
+  /// The error for an argument that the verb does not take.
+  fn unknown(&self, argument: &str) -> UsageError {
+    UsageError::Unknown {
+      verb: self.verb,
+      argument: argument.to_owned(),
+    }
+  }
+
+  /// The error for an argument that the verb needs.
+  fn missing(&self, what: &'static str) -> UsageError {
+    UsageError::Missing {
+      verb: self.verb,
+      what,
+    }
+  }
+}
+
+/// A value of the shape `T`, read from JSON as the wire reads it.
+fn wire<T: DeserializeOwned>(verb: &'static str, value: Value) -> Result<T, UsageError> {
+  serde_json::from_value(value).map_err(|error| UsageError::Params {
+    verb,
+    why: error.to_string(),
+  })
+}
+
+/// `submit --request <id> --work <file, or ->`.
+fn submit(args: &[OsString]) -> Result<Verb, UsageError> {
+  let words = Words::read(Method::Submit, args, &["--request", "--work"])?;
+  words.none()?;
+  let request = wire(words.verb, Value::from(words.needed("--request")?))?;
+  let work = match words.flags.get("--work") {
+    Some(value) if *value == "-" => Source::Stdin,
+    Some(value) => Source::File(PathBuf::from(value)),
+    None => return Err(words.missing("--work")),
+  };
+  Ok(Verb::Submit { request, work })
+}
+
+/// `wait <job>... --bound <seconds> [--until any|all]`.
+fn wait(args: &[OsString]) -> Result<Wait, UsageError> {
+  let words = Words::read(Method::Wait, args, &["--bound", "--until"])?;
+  let jobs = words.some("a job")?;
+  let bound = words
+    .number("--bound")?
+    .ok_or_else(|| words.missing("--bound"))?;
+  let mut params = Map::new();
+  params.insert("jobs".to_owned(), Value::from(jobs.to_vec()));
+  params.insert(
+    "until".to_owned(),
+    Value::from(words.text("--until")?.unwrap_or("all")),
+  );
+  params.insert("bound_s".to_owned(), Value::from(bound));
+  wire(words.verb, Value::Object(params))
+}
+
+/// `status <job> [--budget <bytes>]`, and the same for `result`.
+fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
+  let words = Words::read(method, args, &["--budget"])?;
+  let mut params = Map::new();
+  params.insert("job".to_owned(), Value::from(words.one("a job")?));
+  budget(&words, &mut params)?;
+  wire(words.verb, Value::Object(params))
+}
+
+/// `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>]
+/// [--budget <bytes>]`.
+fn logs(args: &[OsString]) -> Result<LogsOf, UsageError> {
+  let takes = ["--task", "--stream", "--lens", "--budget"];
+  let words = Words::read(Method::Logs, args, &takes)?;
+  let mut params = Map::new();
+  params.insert("job".to_owned(), Value::from(words.one("a job")?));
+  params.insert("task".to_owned(), Value::from(words.needed("--task")?));
+  for (flag, field) in [("--stream", "stream"), ("--lens", "lens")] {
+    if let Some(value) = words.text(flag)? {
+      params.insert(field.to_owned(), Value::from(value));
+    }
+  }
+  budget(&words, &mut params)?;
+  wire(words.verb, Value::Object(params))
+}
+
+/// `cancel <job>`.
+fn cancel(args: &[OsString]) -> Result<JobRef, UsageError> {
+  let words = Words::read(Method::Cancel, args, &[])?;
+  let mut params = Map::new();
+  params.insert("job".to_owned(), Value::from(words.one("a job")?));
+  wire(words.verb, Value::Object(params))
+}
+
+/// Puts the value of `--budget` in the params, if it came.
+fn budget(words: &Words<'_>, params: &mut Map<String, Value>) -> Result<(), UsageError> {
+  if let Some(bytes) = words.number("--budget")? {
+    params.insert("budget".to_owned(), Value::from(bytes));
+  }
+  Ok(())
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,5 +1,14 @@
-//! What fatline's tests share: a fake of the facade, and serve on a thread
-//! of its own, with a connector that gives it connections.
+//! What the tests of fatline and of its callers share: a fake of the facade,
+//! and serve on a thread of its own, with a connector that gives it
+//! connections.
+//!
+//! cybrisvcs's own tests have this module. Another crate's tests have it
+//! through the feature `testing`, which only a dev-dependency turns on, so
+//! no binary links it.
+
+// The fake fails as a test does, by unwrap. So this module alone allows the
+// lint that the crate denies.
+#![allow(clippy::unwrap_used)]
 
 use std::collections::BTreeMap;
 use std::io;
@@ -22,7 +31,7 @@ use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, Ve
 use crate::model::refusal::Refusal;
 use crate::model::result::{Inputs, JobResult, JobStatus, Times};
 use crate::model::state::JobState;
-use crate::model::verdict::Tally;
+use crate::model::verdict::{Tally, Verdict};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::hello::Peer;
 use crate::wire::method::Method;
@@ -31,35 +40,41 @@ use crate::wire::untrusted::Untrusted;
 
 /// The longest time that a test's client waits for a line from the host. A
 /// host that sends no line fails its test, and does not hang the suite.
-pub(crate) const REPLY_WAIT: Duration = Duration::from_secs(30);
+pub const REPLY_WAIT: Duration = Duration::from_secs(30);
 
-pub(crate) fn client_peer() -> Peer {
+/// The program that a test's client names in its `hello`.
+pub fn client_peer() -> Peer {
   Peer {
     name: "cybri".to_owned(),
     version: "0.1.0".to_owned(),
   }
 }
 
-pub(crate) fn host_peer() -> Peer {
+/// The program that a test's host names in its answer to `hello`.
+pub fn host_peer() -> Peer {
   Peer {
     name: "cybrid".to_owned(),
     version: "0.1.0".to_owned(),
   }
 }
 
-pub(crate) fn agent(name: &str) -> IdentityName {
+/// The identity of this name.
+pub fn agent(name: &str) -> IdentityName {
   IdentityName::parse(name).unwrap()
 }
 
-pub(crate) fn job() -> JobId {
+/// The one job that the fake has.
+pub fn job() -> JobId {
   JobId::parse("j1").unwrap()
 }
 
+/// The host that the fake's answers name.
 fn host_name() -> HostName {
   HostName::parse("host-1").unwrap()
 }
 
-pub(crate) fn work() -> Work {
+/// A work of one step, which runs one verb once.
+pub fn work() -> Work {
   Work {
     workspace: Workspace {
       repo: RepoName::parse("devbin").unwrap(),
@@ -82,41 +97,66 @@ pub(crate) fn work() -> Work {
 /// One call that the fake took: the method, the caller that serve gave it,
 /// the params as they came, and the result that it gave, if it gave one.
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct Call {
-  pub(crate) method: Method,
-  pub(crate) caller: Caller,
-  pub(crate) params: Value,
-  pub(crate) result: Option<Value>,
+pub struct Call {
+  /// The method.
+  pub method: Method,
+  /// The caller that serve gave the call.
+  pub caller: Caller,
+  /// The params, in JSON, as the fake read them. `hello` and `facts` have
+  /// none, which is null.
+  pub params: Value,
+  /// The result, in JSON, or none when the fake refused the call.
+  pub result: Option<Value>,
 }
 
 /// A fake of the facade. It records each call that serve makes, and gives
-/// a fixed result, or the refusal that the test sets.
+/// a fixed result, or the refusal that the test sets. A test can also set
+/// the verdict of the job's result, and whether a wait's bound passes.
 #[derive(Default)]
-pub(crate) struct Fake {
+pub struct Fake {
   calls: Mutex<Vec<Call>>,
   /// The refusal that each function but `admit` gives, while it is set.
   refusal: Mutex<Option<Refusal>>,
   /// An identity that `admit` refuses.
   stranger: Option<IdentityName>,
+  /// The verdict of the job's result. With none, the job has not ended.
+  verdict: Mutex<Option<Verdict>>,
+  /// Whether a wait's bound passes before its jobs end.
+  bound_passes: Mutex<bool>,
 }
 
 impl Fake {
-  pub(crate) fn refusing(stranger: &str) -> Fake {
+  /// A fake whose `admit` refuses the identity of this name.
+  pub fn refusing(stranger: &str) -> Fake {
     Fake {
       stranger: Some(agent(stranger)),
       ..Fake::default()
     }
   }
 
-  pub(crate) fn refuse(&self, refusal: Option<Refusal>) {
+  /// Sets the refusal that each function but `admit` gives. None ends it.
+  pub fn refuse(&self, refusal: Option<Refusal>) {
     *self.refusal.lock().unwrap() = refusal;
   }
 
-  pub(crate) fn calls(&self) -> Vec<Call> {
+  /// Sets the verdict of the job's result. With none, the job has not
+  /// ended, and its result has no verdict.
+  pub fn give_verdict(&self, verdict: Option<Verdict>) {
+    *self.verdict.lock().unwrap() = verdict;
+  }
+
+  /// Sets whether a wait's bound passes before its jobs end.
+  pub fn pass_bound(&self, passes: bool) {
+    *self.bound_passes.lock().unwrap() = passes;
+  }
+
+  /// Each call that the fake took, in order.
+  pub fn calls(&self) -> Vec<Call> {
     self.calls.lock().unwrap().clone()
   }
 
-  pub(crate) fn methods(&self) -> Vec<Method> {
+  /// The method of each call that the fake took, in order.
+  pub fn methods(&self) -> Vec<Method> {
     self.calls().into_iter().map(|call| call.method).collect()
   }
 
@@ -185,12 +225,15 @@ impl Answer for Fake {
   }
 
   fn wait(&self, caller: &Caller, wait: Wait) -> Result<Waited, Refusal> {
+    let bound_passed = *self.bound_passes.lock().unwrap();
+    let state = if bound_passed {
+      JobState::Queued
+    } else {
+      JobState::Ended
+    };
     let waited = Waited {
-      jobs: vec![JobNow {
-        job: job(),
-        state: JobState::Ended,
-      }],
-      bound_passed: false,
+      jobs: vec![JobNow { job: job(), state }],
+      bound_passed,
     };
     self.answer(Method::Wait, caller, &wait, waited)
   }
@@ -205,10 +248,16 @@ impl Answer for Fake {
   }
 
   fn result(&self, caller: &Caller, view: JobView) -> Result<JobResult, Refusal> {
+    let verdict = *self.verdict.lock().unwrap();
+    let state = if verdict.is_some() {
+      JobState::Ended
+    } else {
+      JobState::Queued
+    };
     let result = JobResult {
       job: job(),
-      state: JobState::Queued,
-      verdict: None,
+      state,
+      verdict,
       tally: Tally::default(),
       tests: None,
       reasons: Shown::default(),
@@ -246,13 +295,13 @@ impl Answer for Fake {
 }
 
 /// Gives connections to serve.
-pub(crate) struct Connector {
+pub struct Connector {
   sender: Sender<io::Result<UnixStream>>,
 }
 
 impl Connector {
   /// A new connection, which serve takes. It gives the client's end.
-  pub(crate) fn stream(&self) -> UnixStream {
+  pub fn stream(&self) -> UnixStream {
     let (ours, theirs) = UnixStream::pair().unwrap();
     self.sender.send(Ok(theirs)).unwrap();
     ours
@@ -260,21 +309,23 @@ impl Connector {
 
   /// Gives serve an error in the place of a connection, as a listener that
   /// failed would.
-  pub(crate) fn fail(&self, error: io::Error) {
+  pub fn fail(&self, error: io::Error) {
     self.sender.send(Err(error)).unwrap();
   }
 }
 
 /// What a test's serve did: what it returned, and each failure that it
 /// reported.
-pub(crate) struct Served {
-  pub(crate) ended: io::Result<()>,
-  pub(crate) reports: Vec<String>,
+pub struct Served {
+  /// What serve returned.
+  pub ended: io::Result<()>,
+  /// Each failure that serve reported, as text.
+  pub reports: Vec<String>,
 }
 
 impl Served {
   /// serve returned when its connections ended, and reported no failure.
-  pub(crate) fn assert_clean(self) {
+  pub fn assert_clean(self) {
     assert!(self.ended.is_ok(), "serve returned {:?}", self.ended);
     assert!(self.reports.is_empty(), "serve reported {:?}", self.reports);
   }
@@ -283,11 +334,7 @@ impl Served {
 /// Runs serve with `fake` and a cap of `max_connections`, and gives the test
 /// a connector. When the test returns, its clients and the connector are
 /// gone, so serve's connections end, and then serve returns.
-pub(crate) fn serving(
-  fake: &Fake,
-  max_connections: usize,
-  test: impl FnOnce(&Connector),
-) -> Served {
+pub fn serving(fake: &Fake, max_connections: usize, test: impl FnOnce(&Connector)) -> Served {
   let (sender, receiver) = mpsc::channel();
   let config = Config {
     host: host_peer(),
