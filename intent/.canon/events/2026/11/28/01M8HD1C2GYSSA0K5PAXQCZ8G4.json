@@ -1,0 +1,16 @@
+{
+  "id": "01M8HD1C2GYSSA0K5PAXQCZ8G4",
+  "ts": "2026-11-28T15:40:31.696Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 24,
+    "text": "530a's next bank (doing 12), on vc's word after the landing of a4bc2c8, written in the worktree dc-530a-w4 and not committed: in spike/kovacs/probe.zsh, the refs of each mirror are a line of the probe's report, with their count and the id of main, and not a check. The old check \"the mirror of devbin holds no ref\" held only before the first job: cc's replay in window 2 filled that mirror (hv's decision 40), so window 3's act 1 stopped at it, 41 of 42. try.zsh's case probe_checks keeps its KillMode part. The new case probe_mirrors and the plants mirror_check, mirror_cannot_read, mirror_count, and mirror_main replace the plant no_ref."
+  }
+}

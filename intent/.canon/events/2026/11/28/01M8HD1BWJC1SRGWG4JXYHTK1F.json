@@ -1,0 +1,16 @@
+{
+  "id": "01M8HD1BWJC1SRGWG4JXYHTK1F",
+  "ts": "2026-11-28T15:40:31.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1's install at 4dcf531, window 2's install at 8d6ed41, whose Rust tree is 068ff42's, and window 3's install of the policy and the gates' 16 links from 5b5fca0. 530a's first bank landed as a40883a, and AC-530a368d.2 is satisfied. Window 3's bank 5b5fca0 landed as a4bc2c8, picked from b7e9289, after its light proof on main's tip passed at 15:20Z in the Desk's slot 01M8HBKPK52NGKE44PYPKKQEQ9. AC-530a368d.1 stays open by vc's read: the tree has no record of the work directory ~/work/cybri-dc on kovacs, which the seats filled by hand. The next bank closes it. It is written and not committed, in the worktree dc-530a-w4 (branch dc/530a-w4, at a4bc2c8). spike/kovacs/README.md is new: it records the work directory and three things outside the install and that directory, which are the gems of hv's decision 42, the crates of cargo's cache, and the journal's lines. probe.zsh reports the refs of each mirror and checks none of them (todo 24). The headers of install.zsh and remove.zsh change, in comment lines only. try.zsh in dc's scratch has the new case probe_mirrors and four plants for it. The commit with its gate and the light proof go in one light slot after the END of the measure's 12 runs. The reviews, the decisions, the notices, the drivers, the logs, and the runs dirs are in dc's scratch, 20261128/530a/."
+  }
+}
