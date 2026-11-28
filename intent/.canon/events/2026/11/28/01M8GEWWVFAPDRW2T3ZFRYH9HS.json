@@ -1,0 +1,16 @@
+{
+  "id": "01M8GEWWVFAPDRW2T3ZFRYH9HS",
+  "ts": "2026-11-28T06:53:47.759Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is whole at d9875f5 on ic/4078-bridge, in worktree ic-4078, on main's b9552cf: fatline::bridge, the client's ssh endpoint, fatline::testing's serving_at and fake_ssh, cybrid's two tests of the binary, and the arm bridge in cybrid's mode parse, as proposed to cc (cc's word asked). Its light dev stretch 01M8GEWEREHMG895DS85450BFW is asked of the Desk. Then the bank, the reds, the proof, and the END."
+  }
+}

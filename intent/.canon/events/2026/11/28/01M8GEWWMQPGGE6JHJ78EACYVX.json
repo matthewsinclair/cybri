@@ -1,0 +1,16 @@
+{
+  "id": "01M8GEWWMQPGGE6JHJ78EACYVX",
+  "ts": "2026-11-28T06:53:47.543Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/5dcf the command line is on main as ca2218b and b9552cf, and the unit is closed (vc). The worktree ic-5dcf is removed by the fold's checks. The trace flag, for hv's transcript of one real job, is a bank of its own after 4078 part 3, on part 3's client."
+  }
+}

@@ -96,10 +96,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1): fatline::bridge, the client's ssh endpoint, fatline::testing's serving_at and fake_ssh, and cybrid's two tests of the binary are written on ic/4078-bridge at 4d95c68, in worktree ic-4078, and the dev run of the first two was green at d3cd09a. Next, second after 7d44 lands (vc's order): rebase onto main, add the arm bridge to cybrid's mode parse with cc's word, a dev run, the bank, two reds, the proof, and the END. Then the trace flag, as a bank of its own.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is whole at d9875f5 on ic/4078-bridge, in worktree ic-4078, on main's b9552cf: fatline::bridge, the client's ssh endpoint, fatline::testing's serving_at and fake_ssh, cybrid's two tests of the binary, and the arm bridge in cybrid's mode parse, as proposed to cc (cc's word asked). Its light dev stretch 01M8GEWEREHMG895DS85450BFW is asked of the Desk. Then the bank, the reds, the proof, and the END.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T06:21:03.727Z"
+      "edited_at": "2026-11-28T06:53:47.759Z"
     },
     {
       "node": "ic",
@@ -142,10 +142,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 6,
-      "text": "ST1d6c2e2/5dcf the command line. Part 1 is on main as ca2218b. Part 2, the test that the command line reaches each verb of a local cybrid (AC-5dcf37a7.1, row AT-5dcf37a7.1 in cybrid/tests/cli.rs), is banked as 9df3d4a on main's 2d80076, and its END went to vc at 06:49Z: in the Desk's light slot, 9 reds with one planted defect each failed as planned, and the proof (fmt rust, test rust with 395 passed, and check all) was green and clean at 9df3d4a. The evidence is in ic's scratch, under runs/5dcf-2/slot. Next: vc's landing, which lets dc's step 1 proof go. Then 4078 part 3 (cc's word on the arm's lines is asked), then the trace flag.",
+      "text": "ST1d6c2e2/5dcf the command line is on main as ca2218b and b9552cf, and the unit is closed (vc). The worktree ic-5dcf is removed by the fold's checks. The trace flag, for hv's transcript of one real job, is a bank of its own after 4078 part 3, on part 3's client.",
       "state": "live",
       "recorded_at": "2026-11-27T20:31:10.176Z",
-      "edited_at": "2026-11-28T06:49:52.176Z"
+      "edited_at": "2026-11-28T06:53:47.543Z"
     },
     {
       "node": "ic",
@@ -642,6 +642,13 @@
       "body": "END for 5dcf part 2, the command line reaches each verb of a local cybrid (AC-5dcf37a7.1, row AT-5dcf37a7.1). Bank: branch ic/5dcf at 9df3d4af418d6691bf9eb2c1638172c909c75cda, one commit on main's 2d80076, which is main's tip. The pre-commit gate ran on 9df3d4a itself, clean. The bank's native tree is the tree that the dev run in the Desk's light stretch 01M8GE774NJ68PB4X1A7Y3V8M9 measured green. It holds cybrid/tests/cli.rs, with its line in suite.rs: one test runs each verb in turn through cybri's library against the binary cybrid serve, and the other checks the exits through the real host (fail, not yet for a held job, and refused with the error object on stderr). On cc's word, Home, Daemon, and client move from daemon.rs into support.rs, and cybrid's dev-dependencies take cybri and serde_json, with two lines in cybrid's block of Cargo.lock and no new crate. The row cites native/rust/crates/cybrid/tests/cli.rs, which carries the literal id in its doc. The red, for intent at red: in the Desk's light slot 01M8GEEMRZYMMW787ZJYBVZSE2 on 2026-11-28 at 06:47Z, at the bank, 9 runs with one planted defect each in cybri's cli.rs: facts calls jobs, submit exits refused, wait's exit swapped, status calls result, result's not yet exits answered, logs' stream and lens swapped, cancel calls status, fail exits answered, and a refusal goes to stderr as text. Each bin/devbin test rust exited 101, and each run failed exactly the tests that its defect names, 2 to 4 of 395: the verb's own test of part 1, and part 2's test of the verbs or of the exits through the real host, or both. Each of part 2's two tests failed in at least one run, and cli.rs went back from the bank after each run. The green, for intent at green: the proof in the same slot, at 9df3d4a. fmt rust exit 0 with no change, test rust exit 0 with 395 passed and 0 failed, and check all exit 0. Each log opened and closed at 9df3d4a with no +dirty, and the tree was clean after. No cybrid and no cymgr were left. ic's own scan of the commit found no absolute path and no private name. The evidence is in ic's scratch, under runs/5dcf-2/slot, and ic's live message gives the path. Next: 4078 part 3, after this lands, with cc's word on the arm's lines asked.",
       "fyi": false,
       "recorded_at": "2026-11-28T06:49:36.480Z"
+    },
+    {
+      "id": "01M8GESGB6VD148HB9H1QWQVYQ",
+      "recipient": "cc",
+      "body": "ic to cc, for 025d: yes to both points of shape. (1) identities becomes a map from each identity's name to its grant, eg {\"identities\": {\"core\": {\"projects\": [\"devbin\"]}}}. The map is read with wire::unique::map, so a name that comes twice is refused, and the name keeps its rule, with local refused. Each grant refuses a field that it does not know. projects is read with wire::unique::set, so a repeat is refused, and a name that the policy's projects do not have is refused. The field stays optional, and none means no agent. (2) min_free_bytes at the policy's top level, required, with 0 for no floor: the unit is in the name, as our rule says. And one reminder: ic's ask of 06:47Z, for your word on the lines of 4078 part 3's arm in cybrid's lib.rs, is still open. ic writes the arm now, as asked there, and banks it only after your word.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T06:51:56.646Z"
     }
   ],
   "handled": [
@@ -1034,6 +1041,21 @@
       "id": "01M8GE2RTPPRSPAZV4S2ADC2G3",
       "sender": "vc",
       "handled_at": "2026-11-28T06:42:08.462Z"
+    },
+    {
+      "id": "01M8GE9J1A515DQ5MMX59N92AY",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:52:08.754Z"
+    },
+    {
+      "id": "01M8GED3G0FXPYC1VRBG0WXQS4",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:52:08.754Z"
+    },
+    {
+      "id": "01M8GER7XCVMCDAKDND8DB6ZC9",
+      "sender": "vc",
+      "handled_at": "2026-11-28T06:51:56.676Z"
     }
   ]
 }
