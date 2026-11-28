@@ -4,9 +4,11 @@
 # the binaries, the policy file, the gates' HOME and their links dir
 # (gates.zsh), cybrid's user unit, the mirrors, and authorized_keys, and it
 # asks cybrid for its facts. Each check gives one line, ok or NOT, and the
-# probe exits 0 only when each check holds. A grep that cannot read its file
-# gives NOT. A key line shows its address as <address>, so that the probe's
-# output can go in a public record.
+# probe exits 0 only when each check holds. A state that jobs change, the
+# refs of a mirror and the units of jobs, is a line of the report and not a
+# check. A grep that cannot read its file gives NOT. A key line shows its
+# address as <address>. Other lines name places in the account's home, so a
+# public record takes only the probe's count of checks.
 #
 # Usage: probe.zsh
 emulate -R zsh
@@ -60,18 +62,43 @@ kill_mode_in_force() {
   [[ $mode == control-group ]]
 }
 
+# The reads of a mirror give git its path with --git-dir, so that git reads
+# that directory alone: with -C, a directory that is not a repository, in a
+# work tree, gives the work tree's answer.
+
 # True if the mirror is a bare repository.
 bare() {
   local answer
-  answer=$(git -C $cybri_repos_dir/$1.git rev-parse --is-bare-repository)
+  answer=$(git --git-dir=$cybri_repos_dir/$1.git rev-parse --is-bare-repository)
   [[ $answer == true ]]
 }
 
-# True if the mirror holds no ref. A git that fails gives NOT.
-no_ref() {
-  local refs
-  refs=$(git -C $cybri_repos_dir/$1.git for-each-ref) || return 1
-  [[ -z $refs ]]
+# True if git reads each ref of the mirror, with no words on stderr: git
+# skips a broken ref with a warning, and exits 0. A job's send does not
+# change this, so it is a check.
+refs_read() {
+  local words
+  words=$(git --git-dir=$cybri_repos_dir/$1.git for-each-ref 2>&1 >/dev/null) || return 1
+  [[ -z $words ]]
+}
+
+# The count of the mirror's refs, and the id of its branch main or none,
+# from one read. A job's send changes them, so they are a line of the report
+# and not a check. A git that cannot read the refs gives "cannot read", and
+# the check of refs_read gives NOT. As with check, git's own words stay out
+# of the report.
+mirror_refs() {
+  local text line main=none
+  local -a refs
+  text=$(git --git-dir=$cybri_repos_dir/$1.git for-each-ref --format='%(refname) %(objectname)' 2>/dev/null) || {
+    print -r -- "cannot read"
+    return 0
+  }
+  refs=(${(f)text})
+  for line in $refs; do
+    [[ $line != 'refs/heads/main '* ]] || main=${line#* }
+  done
+  print -r -- "${#refs}, and main is $main"
 }
 
 # True if the record of the key lines holds a line, and no empty line.
@@ -177,9 +204,9 @@ say "cybrid's unit is $(systemctl --user show --property=MainPID --property=Acti
 
 for project in $cybri_projects; do
   check "the mirror of $project is a bare repository" bare $project
+  check "git reads each ref of the mirror of $project" refs_read $project
+  say "the refs of the mirror of $project: $(mirror_refs $project)"
 done
-check "the mirror of devbin holds no ref" no_ref devbin
-say "the main of the mirror of proof is $(git -C $cybri_repos_dir/proof.git rev-parse --verify --quiet main || print -r -- none)"
 
 check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys_record
 if [[ -f $cybri_keys_record ]]; then

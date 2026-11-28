@@ -1,8 +1,13 @@
 #!/usr/bin/env zsh
 # remove.zsh: takes away each file and each line that install.zsh put on
-# kovacs, and nothing else (ST1d6c2e2/530a, hv's decision 16). Run it on
-# kovacs at the spike's end, from a checkout of the Cybri tree at the
-# revision in the binaries' record, whose layout.zsh is the install's.
+# kovacs, and nothing else (ST1d6c2e2/530a, hv's decision 16). README.md,
+# beside it, records what else the spike puts on kovacs, and how each part
+# goes. Run it on kovacs at the spike's end, from a checkout of the Cybri
+# tree at the last revision on main that changes spike/kovacs/, which has
+# each fix of the remove. That checkout's layout.zsh must be the install's,
+# by the sha256 in the install's record, or the remove stops. If a later
+# revision changes layout.zsh, use a checkout at the revision in the
+# binaries' record, as the remove's stop message says.
 #
 # Usage: remove.zsh [--dry-run]
 #

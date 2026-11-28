@@ -1,9 +1,10 @@
 #!/usr/bin/env zsh
 # install.zsh: the spike's install of Cybri on kovacs, in hv's own account
 # (ST1d6c2e2/530a, hv's decisions 16, 29, and 42). With remove.zsh, it is
-# the tree's record of each file and each line that the spike puts on
-# kovacs. Nothing in it needs root or changes Molt, and no private key goes
-# through it: --key takes the file of a public key.
+# the tree's record of each file and each line that the install puts on
+# kovacs. README.md, beside it, records what else the spike puts on kovacs,
+# and how each part goes. Nothing in it needs root or changes Molt, and no
+# private key goes through it: --key takes the file of a public key.
 #
 # Run it on kovacs, in a clean checkout of the Cybri tree at the revision
 # under test, after bin/devbin build has built the release binaries there.
