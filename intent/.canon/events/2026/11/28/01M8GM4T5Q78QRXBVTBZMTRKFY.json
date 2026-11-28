@@ -1,0 +1,16 @@
+{
+  "id": "01M8GM4T5Q78QRXBVTBZMTRKFY",
+  "ts": "2026-11-28T08:25:30.039Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3-a3f1 in ic's terminal (option A; ic showed the line), or rules by phone through vc that its message goes without the (C) line (option B), or changes the privacy plugin (option C). A commit by hv with an older line, in ic-4078-p3 or ic-4078-p3r, is also good: ic rebases it onto a3f1ee7 and measures it. vc and the Desk put the options to hv."
+  }
+}

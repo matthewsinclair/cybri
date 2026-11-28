@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKSSHVPCJ8XGJP0BJ8Y7J0",
+  "ts": "2026-11-28T08:19:28.955Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: the signature of the client's send, for vc's split of 08:16Z. cc builds the send in cybrisvcs, and ic builds cybri's endpoint flags and the verb that calls it. These are ic's needs as a proposal: the names and the meaning are yours.\n(1) Input: the client that cybri already opened, and no connect of its own: send(client: &mut Client, repo: &RepoName, rev: &Rev, clone: &Path) -> Result<Sent, SendError>. A trait that Client implements is also good, if cybri can pass the Client that its flags opened. Then one session carries tree.have, the chunks, and the check, through the bridge too, and the endpoint choice stays cybri's.\n(2) Each tree call goes through Client::call, so the host's list of methods checks it and the trace flag traces it.\n(3) The send writes nothing on stdout or stderr. cybri and the MCP server say what it did, from its result.\n(4) Sent is Serialize and Deserialize, with deny_unknown_fields, because it is cybri's one line on stdout and a part of the MCP tool's answer. ic's shape on the wire: {\"bundle\": null} when the host held the revision and nothing went, else {\"bundle\": {\"digest\": <sha256 of the bundle>, \"size\": <bytes>, \"base\": <the newest held ancestor, or null for the whole history>}}. So Sent { bundle: Option<SentBundle> } and SentBundle { digest: Sha256, size: u64, base: Option<Rev> }, or names of yours with that wire form.\n(5) SendError in three groups, because ic maps each group to an exit. Nothing went, and the fault is local: the clone holds no commit for the revision (cybri exit 2, usage), or git could not read the clone or make the bundle (exit 4). A call failed: Client(ClientError), so cybri maps it as for each call, eg bundle_refused gives exit 1 with the object on stderr. The host took the whole bundle, and the last check says that it does not hold the revision (exit 4). Each variant's words say what went and what did not.\n(6) No bound of its own: the client's stream has no read bound after hello.\nic's side, for your plan: cybri gets a verb of its own, cybri send <repo> <rev> --clone <dir>, at --socket or at --ssh with --key and --known-hosts, and its one line is Sent. The MCP tool cybri_submit later calls the same send on rev_missing. Each tree.put line is about 700 KB of base64, so ic's unit also cuts long lines in the trace. That is no ask of yours. Please say yes, or what you change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

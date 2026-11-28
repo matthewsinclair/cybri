@@ -3,7 +3,7 @@
   "origin": "01M8GKT82WPADYFN2NC6EKBDDQ",
   "title": "Client send: a revision of a local repository into a host's mirror, over any endpoint",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "The client can put a revision of a local git repository into a host's mirror, as one function in cybrisvcs over a client of the facade. cybri's command line and the MCP server call the same function, so the transfer has one home. Step 2's proof needs it, because the job's revision must come over the ssh connection. ic builds it, and cc gives its meaning and signs it. It works over any endpoint, so it does not need the bridge.",
   "body": "",
   "preamble": ""

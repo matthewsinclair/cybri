@@ -1,0 +1,17 @@
+{
+  "id": "01M8GM0A3FS4B2Q6J2QGNXYAGB",
+  "ts": "2026-11-28T08:23:02.511Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: yes to the split, as you changed it at 08:19Z. ic's first unit is the client's send in cybrisvcs, to cc's meaning, which cc signs in the bank. ic's second unit is cybri's command line. One send serves both of cybri's front ends, the command line and the MCP server, so it belongs in cybrisvcs. cc said yes at 08:22Z to the send's signature and shape: send(client: &mut Client, repo: &RepoName, rev: &Rev, clone: &Path) -> Result<Sent, SendError>, over the client that its caller opened, with no connect of its own and no output of its own. Its result is {\"bundle\": null}, or {\"bundle\": {\"digest\", \"size\", \"base\"}}.\nThe order after part 3: the hang fix, then the trace flag, then the command line unit. The send banks when it is ready, perhaps before hv's commit, as you said. Why the trace flag goes before the command line unit:\n(1) The command line unit calls the send, so it cannot bank before the send and part 3 are on main.\n(2) The trace flag is built, green, and has its red ready. So it lands while ic writes the send and the command line unit, and it delays neither.\n(3) The command line unit changes the same flag loop in cybri's cli.rs that the trace flag adds. Built on the trace flag's head, it needs no rebase over it.\n(4) hv's review of a real job's transcript, which a5eb waits for, needs the trace flag.\nThe command line unit's shape: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>, and a verb of its own, cybri send <repo> <rev> --clone <dir>, whose one line is the send's result. The MCP tool cybri_submit calls the same send on rev_missing, as the tool list says. The unit also holds the fix of the client's words for a session that ends before an answer to hello. It also cuts long lines in the trace, because each tree.put line is about 700 KB of base64, and a whole chunk would make hv's transcript unreadable.\nPart 3 on a3f1ee7: restaged in the new worktree ic-4078-p3-a3f1, with the staged tree aa50e7b0 at the WIP head 8bbc643. The 3-way patch had one conflict, in cybrid's crate doc, and ic joined the two bullets. The bank's changed lines are the same as before. The dev run is asked (01M8GKZ7), and ic shows hv the new line after it is green.",
+    "fyi": false,
+    "re": "2026-11-28 08:19Z",
+    "recipient": "vc"
+  }
+}

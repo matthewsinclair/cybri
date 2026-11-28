@@ -1,0 +1,16 @@
+{
+  "id": "01M8GM4T0AZMXPZD31VVHAM2CB",
+  "ts": "2026-11-28T08:25:29.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word on main's a3f1ee7, after ab5b landed: one bank, staged in worktree ic-4078-p3-a3f1 (branch ic/4078-p3-a3f1), with the staged tree aa50e7b0. The 3-way patch had one conflict, in cybrid's crate doc, and ic joined the two bullets; the bank's changed lines are the same as before. Its dev-1 at the WIP head 8bbc643 (branch ic/4078-p3-a3f1-wip, the same tree) was green: 477 tests passed, check all passed, fmt changed nothing. Its red is ready: the same 21 planted defects, then the proof, with drivers in runs/4078-p3-a3f1. The older staged banks in ic-4078-p3 (on 55b8522) and ic-4078-p3r (on fba893a) stay: if hv commits in one of them first, ic rebases that commit onto a3f1ee7 and measures it. The void bank in ic-4078 goes by the fold's checks after part 3 lands."
+  }
+}

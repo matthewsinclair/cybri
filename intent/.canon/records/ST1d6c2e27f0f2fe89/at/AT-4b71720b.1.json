@@ -1,0 +1,9 @@
+{
+  "id": "AT-4b71720b.1",
+  "kind": "test",
+  "covers": [
+    "AC-4b71720b.1"
+  ],
+  "status": "to-write",
+  "note": "to write: the send's tests through cybrid serve on one host, with cc's eight cases"
+}
