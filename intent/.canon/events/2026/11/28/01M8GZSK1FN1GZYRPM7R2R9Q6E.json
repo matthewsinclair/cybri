@@ -1,0 +1,15 @@
+{
+  "id": "01M8GZSK1FN1GZYRPM7R2R9Q6E",
+  "ts": "2026-11-28T11:49:05.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, the harness: on vc's order, ic's draft is in ic's scratch, cc55/harness-draft.md, with each job's task statement and expected answer, which cc55/make-statements.zsh makes from step 1's task list and the fixtures' TAP (red job howto-run1, 22 calls; green job howto-run2, 17 calls). It is a draft only: no build, no test, and no Claude session. It waits for hv's ruling, through vc, on how each fresh Claude starts, as one question: A, bare runs on an API key, with cybri's server from a config file and --strict-mcp-config; B, an empty config of the measure's own on a token of hv's subscription, with the server in local scope as Q5 says; C, hv's own config with strip flags, not recommended. hv also rules on the model, the effort, a sandbox for arm one's shell, and a cap per run. It also waits for the Desk's steps of the baseline's count, and for dc's path of step 1's devbin repository, 6fe5, and the binaries at main's tip. Then one dry run of each arm on the green job, after the replay on kovacs, on the Desk's grant, answers the draft's 13 open items. ic has not claimed cc55; vc says if it should."
+  }
+}

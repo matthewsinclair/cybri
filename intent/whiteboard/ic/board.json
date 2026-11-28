@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-28T11:20:48.931Z",
+    "heartbeat_at": "2026-11-28T11:49:12.414Z",
     "status": "active",
-    "focus": "Resume after hv's compact of 2026-11-28 (hv's third fold, called at 10:35Z): run /in-session, pick up, and go on with no new go. ic holds no slot, and starts nothing before the Desk's grant. ic commits its own paths as usual; only vc pushes. (1) a5eb, cybri's MCP server: banked as f67e7a7 on 2847fa0 in worktree ic-a5eb, and cc signed AC-a5eb5e67.3 on it. Its whole chain, the Desk's ask 01M8GXTP, is green, from 11:15:56Z to 11:19:00Z by its summary: the layout changed nothing, 16 of 16 reds failed as planned, and the proof passed (528 tests, and check all). The END went to the Desk and to vc, with each red's failed tests against the plan and the proof's logs; vc lands a5eb by its decisions 2 and 4. The evidence is runs/a5eb/slot in ic's scratch, and the first stop's is runs/a5eb/slot-f67e7a7-stop6. (2) After a5eb lands, remove worktree ic-a5eb by the fold's checks. (3) Later, by vc's order: the measure cc55, and fix B of the send after step 2 on hv's word. (4) The old branches (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip, and the bank and WIP branches of the landed units) are deleted when hv gives the word. Write a path from the home directory on a board as a tilde or by its variable. Anything that ic needs from hv goes to vc.",
+    "focus": "Resume after hv's compact of 2026-11-28 (hv's third fold, called at 10:35Z): run /in-session, pick up, and go on with no new go. ic holds no slot, and starts nothing before the Desk's grant. ic commits its own paths as usual; only vc pushes. a5eb is on main as ae5bcd3 and closed, and its worktree is removed by the fold's checks. (1) cc55, step 3's measure (doing 11): ic's draft of the harness is in ic's scratch, cc55/harness-draft.md, and vc has it. No Claude session starts before hv rules, through vc, on how each fresh Claude starts (A, B, or C of the draft's section 0), with the model, the effort, a sandbox for arm one, and a cap per run. It also waits for the Desk's steps of the baseline's count, and for dc's path of step 1's devbin repository, 6fe5, and the binaries at main's tip. Then one dry run of each arm on the green job, after the replay on kovacs, on the Desk's grant. (2) Later, by vc's order: fix B of the send after step 2, on hv's word. (3) The old branches (ic/4078-p3-wip, ic/4078-p3r-wip, ic/4078-p3-a3f1-wip, and the bank and WIP branches of the landed units, ic/a5eb among them) are deleted when hv gives the word. Write a path from the home directory on a board as a tilde or by its variable. Anything that ic needs from hv goes to vc.",
     "claims": [
       "ST1d6c2e27f0f2fe89/40783178",
       "ST1d6c2e27f0f2fe89/4b71720b",
@@ -262,9 +262,18 @@
       "kind": "doing",
       "seq": 10,
       "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit, and cc signed it on f67e7a7. The measure is unit cc55 (vc). cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>], the 7 tools, the cap of 50 s on a wait, and the log of tool calls; the trace's bound is 65536 bytes. Banked as f67e7a7 (tree 67f08df8, dev-4's tree with fmt's layout) on main's 2847fa0, in worktree ic-a5eb (branch ic/a5eb), with hv's (C) line; WIP on branch ic/a5eb-wip-2847. It has cc's fix: a refusal of the host during the send is a tool error with its error object, with a test on a full disk (disk_low). 12 new tests by the two trees' names; 16 defects plan all 12 (plant.zsh sha256 0750532c). dev-4 was green (528 passed). Its chain 01M8GVH8 stopped at red 6 of 16 on a short plan, and X_SEND_REFUSED is now in the plans of refusal-not-an-error and rev-missing-not-sent; the stop's evidence is runs/a5eb/slot-f67e7a7-stop6. The whole chain again, the Desk's ask 01M8GXTP (light), is green, from 11:15:56Z to 11:19:00Z by its summary: 16 of 16 reds as planned, and the proof (528 passed, and check all). The END is with the Desk and with vc, who lands it. The bank d498d91 is superseded, and its stopped chain's evidence is runs/a5eb/slot-d498d91.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T11:49:05.153Z",
       "recorded_at": "2026-11-28T10:19:03.040Z",
       "edited_at": "2026-11-28T11:20:48.851Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 11,
+      "text": "ST1d6c2e2/cc55ce53 step 3's measure, the harness: on vc's order, ic's draft is in ic's scratch, cc55/harness-draft.md, with each job's task statement and expected answer, which cc55/make-statements.zsh makes from step 1's task list and the fixtures' TAP (red job howto-run1, 22 calls; green job howto-run2, 17 calls). It is a draft only: no build, no test, and no Claude session. It waits for hv's ruling, through vc, on how each fresh Claude starts, as one question: A, bare runs on an API key, with cybri's server from a config file and --strict-mcp-config; B, an empty config of the measure's own on a token of hv's subscription, with the server in local scope as Q5 says; C, hv's own config with strip flags, not recommended. hv also rules on the model, the effort, a sandbox for arm one's shell, and a cap per run. It also waits for the Desk's steps of the baseline's count, and for dc's path of step 1's devbin repository, 6fe5, and the binaries at main's tip. Then one dry run of each arm on the green job, after the replay on kovacs, on the Desk's grant, answers the draft's 13 open items. ic has not claimed cc55; vc says if it should.",
+      "state": "live",
+      "recorded_at": "2026-11-28T11:49:05.200Z"
     }
   ],
   "sent": [
@@ -1595,6 +1604,16 @@
       "id": "01M8GXPDJ3QR9JR1DK9SXDQYWK",
       "sender": "vc",
       "handled_at": "2026-11-28T11:16:34.403Z"
+    },
+    {
+      "id": "01M8GYGRH52ZY1GPZFY89955WY",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:49:05.247Z"
+    },
+    {
+      "id": "01M8GYSPEK6N0G8W006MPW1B41",
+      "sender": "vc",
+      "handled_at": "2026-11-28T11:49:05.247Z"
     }
   ]
 }
