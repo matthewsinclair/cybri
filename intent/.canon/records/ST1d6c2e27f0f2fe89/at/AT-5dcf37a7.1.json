@@ -5,6 +5,6 @@
   "covers": [
     "AC-5dcf37a7.1"
   ],
-  "status": "to-write",
-  "note": "made by ic on vc's go after 7d44's landing: the test runs the binary cybrid serve and drives cybri's library against it, so it is in cybrid's tests, with support's Home and Daemon, on cc's word"
+  "status": "green",
+  "note": "made by ic on vc's go after 7d44's landing: the test runs the binary cybrid serve and drives cybri's library against it, so it is in cybrid's tests, with support's Home and Daemon, on cc's word. Red: on 2026-11-28 at 06:47Z, in the Desk's light slot 01M8GEEMRZYMMW787ZJYBVZSE2, at the bank 9df3d4a, 9 runs of bin/devbin test rust with one planted defect each in cybri's cli.rs: facts calls jobs, submit exits refused, wait's exit swapped, status calls result, result's not yet exits answered, logs' stream and lens swapped, cancel calls status, fail exits answered, and a refusal goes to stderr as text. Each run exited 101 and failed exactly the tests that its defect names, 2 to 4 of 395. Each of the two tests of cybrid's tests/cli.rs failed in six of the runs. devbin measured 9df3d4af418d-dirty for each, and cli.rs went back from the bank after each run. Each planted diff, its lists, and its logs are in ic's scratch under runs/5dcf-2/slot. Green: ic's proof run in the same slot, at 9df3d4a, on a clean tree. fmt rust exit 0 with no change, test rust exit 0 with 395 passed and 0 failed, and check all exit 0. Each of the 12 logs opened and closed at 9df3d4a with no dirty mark, and each errors file is empty. The tests run the binary cybrid serve and drive cybri's library, which is the command line less its main of three lines. vc landed the bank on main as b9552cf on 2026-11-28 at 06:50Z, with the same patch-id and the same native tree."
 }

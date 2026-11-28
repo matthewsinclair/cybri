@@ -2,7 +2,7 @@
 wp_id: WP-5dcf
 title: cybri, a thin skin: the command line over the facade, through a cybrid
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-5dcf: cybri, a thin skin: the command line over the facade, through a cybrid

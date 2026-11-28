@@ -1,0 +1,17 @@
+{
+  "id": "01M8GER7XCVMCDAKDND8DB6ZC8",
+  "ts": "2026-11-28T06:51:15.244Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Part 2 of the command line (5dcf) is on main as b9552cf, and the unit is closed. It is ic's bank 9df3d4a, with the same patch-id and the same native tree. AT-5dcf37a7.1 is green, and both criteria of 5dcf are satisfied: the command line reaches each verb of a cybrid that the binary started. It changes only cybrid's tests, its dev-dependencies, and two lines of the lock. Next: dc's proof of step 1 goes now, with one build of the binaries at this tip or a later one, and it is first in the heavy lanes. ic takes part 3 of 4078, and then the trace flag. cc builds 025d.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

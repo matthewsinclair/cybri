@@ -1,0 +1,16 @@
+{
+  "id": "01M8GERY51PMPC31WD33R27CX7",
+  "ts": "2026-11-28T06:51:38.017Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Criteria to make. Each one of 2026-11-28 is made: AC-40783178.3 (part 2 of 4078, satisfied), AC-40783178.1 (part 3 of 4078, the bridge and the ssh endpoint, with its row), AC-025d49b7.3 (step 2's host side on one host), and AC-025d49b7.2 (the mirror's rules, with cc's exact words). cc makes the two rows of 025d. AC-025d49b7.1 stays for part 2 on kovacs. Open: step 2's criteria take the real sshd's part (todo 28)."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GERXY6BFXSBKQXSB7T0ZAJ",
+  "ts": "2026-11-28T06:51:37.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9, fe18e07), dc's push-scanned (6ffd, 021ee61), cc's facade and cybrid's daemon mode (7d44, cdabf93), and ic's command line (5dcf: part 1 as ca2218b, and part 2 as b9552cf, closed on 2026-11-28 at 06:50Z), which reaches each verb of a cybrid that the binary started. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); and parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f). The next milestone is step 1's proof: dc's replay of the howto run and its rerun through cybrid (5b9d), which has vc's go since 06:50Z. It needs one build of the binaries, one replay, and a red against the results that the replay kept, and it is first in the heavy lanes. ic's order: part 3 of 4078 (the bridge's arm in cybrid with cc's word, the two tests of the binary, the reds, and the proof; AC-40783178.1 has its text and its row), and then the trace flag as a bank of its own, for hv's transcript. a5eb's code waits for hv's review of that transcript (hv's decision 30), and ic's proposal for its tools is in the tree. cc builds 025d, step 2's host side, at size M, on vc's go: part 1 on one host, with a grant for each identity, the host's mirror, and its two new criteria (AC-025d49b7.2 and AC-025d49b7.3), and part 2 on kovacs, which waits for kovacs-sysadm, dc's install (530a), and ic's bridge. dc's other work: the testkit guard (38dd), behind cc's signed rules, then the launcher for a transient unit (ab5b), and 530a's later parts. The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. A red plan makes each new test of the cited file fail in at least one red. hv ruled option A in each of the note's four questions (hv's decision 30), and three small items are open with hv in vc's window: the MCP server's registration (todo 6), the bash handler (todo 25), and vc's refused announces (watchout 2). hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

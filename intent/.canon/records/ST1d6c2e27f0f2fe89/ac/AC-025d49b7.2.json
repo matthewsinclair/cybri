@@ -1,0 +1,8 @@
+{
+  "id": "AC-025d49b7.2",
+  "text": "The host's mirror answers tree.have and tree.put by its rules. tree.have gives each revision of the call that the mirror holds as a commit, in the call's order. A submit or a put for a project that the caller's grant does not name gets not_allowed, and the host's own user has each project. A transfer is keyed by the caller's identity, the project, and the bundle's digest, and the host's own user has the key local, so another identity's put of the same digest starts a transfer of its own. A first chunk whose size would take the free space below the policy's floor gets disk_low. The first chunk fixes the size, and a later chunk with another size gets bundle_refused. Before the bundle is whole, a repeat of the last chunk, at the same offset and with the same length, gets the receipt that its first copy got, and the host writes nothing for it. A chunk at an older offset, or one that does not start where the host's copy ends, gets chunk_out_of_order with received. When the host holds the whole bundle, it checks the digest, checks the bundle against the mirror, and takes it in with a check of each object, and only then is whole true. A bundle that fails a check is refused with its reason: not its digest, not a bundle, or a missing base. A refused bundle leaves none of its bytes and none of its objects. The host takes no ref name from a bundle: it pins each tip under a name that it makes from the commit's id. A finished transfer keeps its answer, so a repeat of its last chunk gets received equal to the size and whole true. The host drops a transfer that waits longer than its bound, so a later chunk gets chunk_out_of_order with received 0.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
