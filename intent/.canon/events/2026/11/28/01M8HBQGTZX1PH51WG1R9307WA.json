@@ -1,0 +1,16 @@
+{
+  "id": "01M8HBQGTZX1PH51WG1R9307WA",
+  "ts": "2026-11-28T15:17:40.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "The measure of step 3 (unit cc55, M, by ic), which has two arms by decision 35 of hv: the same Claude, the same task statement, and the same counting rule in both arms; arm one a shell and the verbs of the project with no cybrid; arm two the MCP tools of cybri alone; a green job and a red job in each arm, three times each; the count of 2026-11-27 (decision 1 of vc) as a second reference. The jobs are the two of step 1, the revisions that the mirror keeps as howto-run1 (red) and howto-run2 (green). The harness is that of decision 41 of hv: bare runs on an API key of hv, claude-opus-5-5 at medium effort in both arms. hv ruled after the dry run (decision 48 of hv): the sandbox of Claude Code stays for the shell of arm one, the two calls that hold the 4 tests that fail in it come out of the red job in both arms, and the cap is USD 2 for each run. The dry run so far: arm one on the red job, 11 calls, 4420 output tokens, USD 0.19; arm two on the green job, 15 calls, 8849 output tokens, USD 0.30, of which 6 calls went to probing the step shape of cybri_submit. The order: ic takes the two calls out, gives the run of arm one a temp directory of its own, and runs arm one on the red job once more as a dry run; if its answer equals the expected one, the 12 runs go alone on rhadamanth for about 2 hours, never beside a run of Cybri or a run on kovacs; vc reads the counts and gives hv the table, with the baseline beside it; hv rules go or stop, and the pass line is open (decision 11 of hv). A run that the cap cuts is void. The live run of AC-cc55ce53.1, one Claude through the MCP tools on rhadamanth and on kovacs, needs a plan by ic and a go of hv for one more job on kovacs."
+  }
+}
