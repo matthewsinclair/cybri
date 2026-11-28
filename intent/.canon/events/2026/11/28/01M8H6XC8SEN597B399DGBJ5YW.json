@@ -1,0 +1,16 @@
+{
+  "id": "01M8H6XC8SEN597B399DGBJ5YW",
+  "ts": "2026-11-28T13:53:29.369Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1's install at 4dcf531, and window 2's install at 8d6ed41, whose Rust tree is 068ff42's. 530a's first bank landed as a40883a; AC-530a368d.2 is satisfied, and AC-530a368d.1 stays open until the new bank lands. hv's decision 42: no brew for the gates. The new bank is 5b5fca0 on main's bc2341e, one commit in spike/kovacs/ (branch dc/530a-w3, worktree dc-530a-w3). It holds the gates' links dir, with gates.zsh and cc's list of 26 tools: a tool gets a link only if its first file in window 2's PATH order is outside the system's dirs and can run with the new PATH, and brew never does. It also holds window 2's update form, devbin's PATH of gates-bin and the system's dirs, the remove's fixes, the probe's checks of kovacs-sysadm's three points, and each fix of the third critic-shell review. Its light proof passed at 13:26Z: the critic and doctor clean, try.zsh 51 of 51 cases and 86 of 86 planted defects, and window3-try.zsh's two runs of act 1's driver. Window 3's act 1 ran alone at 13:46Z, on hv's go of 13:18:02Z (hv's decision 46), kovacs-sysadm's ACK, and the Desk's grant: install.zsh --policy of 5b5fca0 put the new policy in place with one restart of cybrid and no binary change, and made 16 links, the same as kovacs-sysadm's list. The driver then stopped at its probe, 41 of 42, on the stale check of todo 24, so its read-only step 5 did not run. kovacs-sysadm checked kovacs and agrees, and act 2 goes on from that state (vc's word). 5b5fca0 lands as it ran, with cc's bank after act 3, after dc's light proof runs again on main's tip. The review, the decisions, the notice, the drivers, and the runs dir are in dc's scratch, 20261128/530a/."
+  }
+}

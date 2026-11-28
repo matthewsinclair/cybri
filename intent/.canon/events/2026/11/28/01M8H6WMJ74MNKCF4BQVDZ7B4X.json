@@ -1,0 +1,15 @@
+{
+  "id": "01M8H6WMJ74MNKCF4BQVDZ7B4X",
+  "ts": "2026-11-28T13:53:05.095Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "A later bank for spike/kovacs/probe.zsh: the refs of devbin's mirror become a line of the probe's report, not a check that can fail. The check \"the mirror of devbin holds no ref\" holds only before the first job: cc's replay in window 2 put devbin's history in that mirror (hv's decision 40), so window 3's act 1 stopped at it, 41 of 42, before its read-only step 5. vc's word of 2026-11-28: the fix goes in a later bank, and 5b5fca0 lands as it ran. try.zsh's case probe_checks and its plant no_ref change with it."
+  }
+}
