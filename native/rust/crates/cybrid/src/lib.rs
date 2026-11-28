@@ -7,9 +7,12 @@
 //!   and launchd or systemd puts it in the background. It reads the host's
 //!   policy from the file, holds the state directory, listens on the socket
 //!   that `wire::socket::socket_path` names, opens the host, and serves the
-//!   facade on the socket until the process gets a signal. A job goes on
-//!   when its cybrid stops, and the next cybrid on the same state directory
-//!   finds it.
+//!   facade on the socket. At SIGTERM or SIGINT it stops in order, as
+//!   `cybrisvcs::fatline::serve::Stop` says: it takes no new connection,
+//!   each call in progress gets its answer, each wait in progress ends with
+//!   `host_stopping`, and then it exits with 0. A second signal while it
+//!   stops ends it at once, with exit 1. A job goes on when its cybrid
+//!   stops, and the next cybrid on the same state directory finds it.
 //! - `cybrid job <dir>` runs the job in `dir`. cybrid starts this mode for
 //!   each job, by its own path, so cymgr is the name of the process for
 //!   each job: by `argv[0]` `cymgr` with the session launcher, and by the
@@ -22,17 +25,20 @@
 //! cybrid owns its socket: its path, its modes, and its listener.
 
 use std::env;
-use std::ffi::OsString;
+use std::ffi::{OsString, c_int};
 use std::fs::{self, File, OpenOptions, Permissions};
 use std::io;
+use std::iter;
+use std::mem;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
-use std::process::ExitCode;
+use std::process::{self, ExitCode};
+use std::thread;
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
-use cybrisvcs::fatline::serve::{self, ServeError};
+use cybrisvcs::fatline::serve::{self, ServeError, Stop};
 use cybrisvcs::host::launch::{JobsRunIn, Launcher, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
 use cybrisvcs::host::policy::{self, FileError};
@@ -42,6 +48,8 @@ use cybrisvcs::job::files::JobDir;
 use cybrisvcs::job::run::{own_session, run_dir};
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
+use signal_hook::consts::{SIGINT, SIGTERM};
+use signal_hook::iterator::Signals;
 
 /// How cybrid is used.
 pub const USAGE: &str =
@@ -138,6 +146,9 @@ pub enum DaemonError {
   /// The listener failed, so serve stopped.
   #[error("the socket's listener failed: {0}")]
   Listener(#[source] io::Error),
+  /// cybrid cannot catch SIGTERM and SIGINT, so it could not stop in order.
+  #[error("cannot catch SIGTERM and SIGINT: {0}")]
+  Signals(#[source] io::Error),
 }
 
 /// Reads cybrid's arguments, without `argv[0]`.
@@ -184,8 +195,9 @@ pub fn main(args: &[OsString]) -> ExitCode {
 ///
 /// The job mode exits with 0 when the job ran to its end, whatever the
 /// verdict: the verdict is in the job's comlog. The serve mode runs until
-/// the process gets a signal, and exits with [`FAILED`] when it cannot
-/// start or its listener fails.
+/// SIGTERM or SIGINT, stops in order, and exits with 0. It exits with
+/// [`FAILED`] when it cannot start, when its listener fails, or at a second
+/// signal while it stops.
 pub fn run(mode: &Mode) -> ExitCode {
   match mode {
     Mode::Serve { policy } => match daemon(policy) {
@@ -223,15 +235,18 @@ pub fn run(mode: &Mode) -> ExitCode {
 }
 
 /// The daemon: it reads the policy, holds the state directory, listens on
-/// the socket, opens the host, and serves the facade. Each job's cymgr is
-/// this program, started by its own path.
+/// the socket, opens the host, and serves the facade until SIGTERM or
+/// SIGINT. Each job's cymgr is this program, started by its own path.
 fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
   let file = policy::read(policy_file)?;
-  let _held = hold(&file.state_dir)?;
+  let held = hold(&file.state_dir)?;
   let socket = socket_path(
     env::var_os("XDG_STATE_HOME").as_deref(),
     env::var_os("HOME").as_deref(),
   )?;
+  // cybrid catches the signals before its socket takes a connection, so
+  // each signal that comes once a client can connect stops it in order.
+  let mut signals = Signals::new([SIGTERM, SIGINT]).map_err(DaemonError::Signals)?;
   let listener = listen(&socket)?;
   let cybrid = env::current_exe().map_err(|source| DaemonError::Io {
     what: "find the path of",
@@ -267,7 +282,26 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
     max_connections: file.max_connections,
   };
   eprintln!("cybrid: serves on {}", socket.display());
-  let incoming = listener.incoming().filter(|accepted| match accepted {
+  let served = serve_until_signal(&mut signals, listener, &socket, &facade, &config);
+  // The lock goes when the process ends, and not before: until then, a
+  // thread of the host can still act on a job, so no second cybrid may
+  // take the state directory.
+  mem::forget(held);
+  served.map_err(DaemonError::Listener)
+}
+
+/// Serves the facade on the listener until the graceful stop. A thread of
+/// its own reads the signals, as [`on_signals`] says. The accepts own the
+/// listener, so it closes when serve drops them at the stop.
+fn serve_until_signal(
+  signals: &mut Signals,
+  listener: UnixListener,
+  socket: &Path,
+  facade: &Facade,
+  config: &serve::Config,
+) -> io::Result<()> {
+  let accepts = iter::repeat_with(move || listener.accept().map(|(stream, _)| stream));
+  let incoming = accepts.filter(|accepted| match accepted {
     Err(error) if passing(error) => {
       eprintln!("cybrid: a connection failed at its accept: {error}");
       false
@@ -275,7 +309,80 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
     _ => true,
   });
   let report = |error: ServeError| eprintln!("cybrid: {error}");
-  serve::serve(incoming, &facade, &config, &report).map_err(DaemonError::Listener)
+  let stop = Stop::new();
+  let signals_end = signals.handle();
+  thread::scope(|scope| {
+    scope.spawn(|| {
+      on_signals(
+        signals.forever(),
+        |signal| stopping(signal, &stop, facade, socket, &report),
+        ends_now,
+      );
+    });
+    let served = serve::serve_until(incoming, facade, config, &report, &stop);
+    // With no signal, the thread of the signals ends here.
+    signals_end.close();
+    served
+  })
+}
+
+/// What cybrid does at each signal that it catches: the first begins the
+/// graceful stop, and a second ends cybrid at once. So a stop that a client
+/// holds open, eg a client that does not read its answers, ends at a second
+/// ctrl-c, as cybrid ended at the first one before it stopped in order.
+fn on_signals(
+  signals: impl IntoIterator<Item = c_int>,
+  stop: impl FnOnce(c_int),
+  end: impl FnOnce(c_int),
+) {
+  let mut signals = signals.into_iter();
+  if let Some(first) = signals.next() {
+    stop(first);
+    if let Some(second) = signals.next() {
+      end(second);
+    }
+  }
+}
+
+/// Ends cybrid at once, at a second signal while it stops, with [`FAILED`].
+/// Each job goes on, as at each end of cybrid, and the lock goes with the
+/// process.
+fn ends_now(signal: c_int) {
+  eprintln!(
+    "cybrid: {} came while cybrid stops, so cybrid ends now",
+    signal_name(signal)
+  );
+  process::exit(i32::from(FAILED));
+}
+
+/// The graceful stop, at the first SIGTERM or SIGINT. serve takes no new
+/// call, and each wait in progress ends. A connection of cybrid's own then
+/// wakes serve's accept, so serve returns when each connection has closed.
+fn stopping(
+  signal: c_int,
+  stop: &Stop,
+  facade: &Facade,
+  socket: &Path,
+  report: &(dyn Fn(ServeError) + Sync),
+) {
+  eprintln!("cybrid: {} came, so cybrid stops", signal_name(signal));
+  stop.begin(report);
+  facade.stop();
+  if let Err(error) = UnixStream::connect(socket) {
+    eprintln!(
+      "cybrid: cannot wake the listener on {} for the stop: {error}",
+      socket.display()
+    );
+  }
+}
+
+/// The name of a signal that cybrid catches.
+fn signal_name(signal: c_int) -> &'static str {
+  match signal {
+    SIGTERM => "SIGTERM",
+    SIGINT => "SIGINT",
+    _ => "a signal",
+  }
 }
 
 /// True for an error of an accept that ends that connection only, so the
@@ -401,6 +508,23 @@ mod tests {
       parse(&args(&["bridge"])),
       Ok(Mode::Bridge { args: Vec::new() })
     );
+  }
+
+  #[test]
+  fn the_first_signal_stops_cybrid_in_order_and_a_second_one_ends_it_at_once() {
+    for (came, stopped, ended) in [
+      (vec![], vec![], vec![]),
+      (vec![SIGTERM], vec![SIGTERM], vec![]),
+      (vec![SIGINT, SIGTERM], vec![SIGINT], vec![SIGTERM]),
+    ] {
+      let (mut stops, mut ends) = (Vec::new(), Vec::new());
+      on_signals(
+        came.clone(),
+        |signal| stops.push(signal),
+        |signal| ends.push(signal),
+      );
+      assert_eq!((stops, ends), (stopped, ended), "{came:?}");
+    }
   }
 
   #[test]

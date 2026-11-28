@@ -64,6 +64,13 @@ impl Facade {
       ..self
     }
   }
+
+  /// Stops the host at a graceful stop of cybrid serve, as [`Host::stop`]
+  /// says: each wait in progress ends with `host_stopping`, and each job
+  /// goes on.
+  pub fn stop(&self) {
+    self.host.stop();
+  }
 }
 
 impl Answer for Facade {

@@ -126,6 +126,13 @@ pub enum Refusal {
     /// Each lens that the host reads: the same list as its facts.
     lenses: Vec<LensName>,
   },
+  /// The host stops, on SIGTERM or SIGINT. It ends each wait in progress,
+  /// and it takes no call that comes after the stop began. Each job goes
+  /// on, and the next cybrid on the host finds it. The detail is an empty
+  /// object, because the call that the stop ends names all that its caller
+  /// needs to call again.
+  #[error("the host stops, so it takes no more calls")]
+  HostStopping {},
   /// The host failed in a way that the call did not cause.
   #[error("the host failed: {what}")]
   Internal {
@@ -159,6 +166,7 @@ impl Refusal {
       Refusal::ChunkOutOfOrder { .. } => ErrorKind::ChunkOutOfOrder,
       Refusal::BundleRefused { .. } => ErrorKind::BundleRefused,
       Refusal::LensUnknown { .. } => ErrorKind::LensUnknown,
+      Refusal::HostStopping {} => ErrorKind::HostStopping,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -200,6 +208,10 @@ impl Refusal {
       }
       Refusal::BundleRefused { bundle, why } => bundle_next(bundle, why),
       Refusal::LensUnknown { lenses, .. } => lens_next(lenses),
+      Refusal::HostStopping {} => {
+        "each job goes on: connect again when cybrid is back on this host, and call again"
+          .to_owned()
+      }
       Refusal::Internal { .. } => {
         "call again once, and if the host fails again, tell the host's owner".to_owned()
       }
@@ -296,6 +308,7 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       lens: LensName::CargoTest,
       lenses: vec![LensName::Tap],
     },
+    Refusal::HostStopping {},
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
     },
@@ -388,6 +401,26 @@ mod tests {
     assert_eq!(
       serde_json::to_value(refused).unwrap(),
       json!({ "bundle": bundle, "why": { "size_changed": { "first": 1, "size": 2 } } })
+    );
+  }
+
+  #[test]
+  fn a_lens_that_the_host_does_not_read_is_named_in_the_detail_with_each_lens_that_it_reads() {
+    let refusal = Refusal::LensUnknown {
+      lens: LensName::CargoTest,
+      lenses: vec![LensName::Tap],
+    };
+    assert_eq!(
+      serde_json::to_value(refusal).unwrap(),
+      json!({ "lens": "cargo-test", "lenses": ["tap"] })
+    );
+  }
+
+  #[test]
+  fn a_host_that_stops_gives_an_empty_object_as_the_detail() {
+    assert_eq!(
+      serde_json::to_value(Refusal::HostStopping {}).unwrap(),
+      json!({})
     );
   }
 

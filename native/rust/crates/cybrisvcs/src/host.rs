@@ -346,11 +346,21 @@ impl Host {
         Until::Any => ended > 0,
         Until::All => ended == jobs.len(),
       };
-      let now = Instant::now();
-      if held || now >= deadline {
+      if held {
         return Ok(Waited {
           jobs,
-          bound_passed: !held,
+          bound_passed: false,
+        });
+      }
+      // The host stops: the wait ends now, and each job goes on.
+      if shared.stopped() {
+        return Err(Refusal::HostStopping {});
+      }
+      let now = Instant::now();
+      if now >= deadline {
+        return Ok(Waited {
+          jobs,
+          bound_passed: true,
         });
       }
       book = shared
@@ -359,6 +369,18 @@ impl Host {
         .unwrap_or_else(PoisonError::into_inner)
         .0;
     }
+  }
+
+  /// Stops the host, at a graceful stop of cybrid serve. Its threads stop
+  /// acting on their jobs, as when its owner drops it, and each wait in
+  /// progress ends with `host_stopping`. Each job goes on, and the next
+  /// cybrid on the state directory finds it. The flag is set under the
+  /// book's lock, so no wait can miss it between its look and its sleep.
+  pub fn stop(&self) {
+    let book = self.shared.book();
+    self.shared.stopped.store(true, Ordering::SeqCst);
+    drop(book);
+    self.shared.changed.notify_all();
   }
 
   /// Where the job stands, if the caller can see it.

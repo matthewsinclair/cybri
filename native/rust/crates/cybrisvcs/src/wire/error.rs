@@ -57,6 +57,9 @@ wire_names! {
     BundleRefused => "bundle_refused",
     /// The host has no reader for the lens that a call or a task names.
     LensUnknown => "lens_unknown",
+    /// The host stops, so it ends a wait and takes no new call. Each job
+    /// goes on.
+    HostStopping => "host_stopping",
   }
 }
 
@@ -88,6 +91,7 @@ impl ErrorKind {
       ErrorKind::ChunkOutOfOrder => 1011,
       ErrorKind::BundleRefused => 1012,
       ErrorKind::LensUnknown => 1013,
+      ErrorKind::HostStopping => 1014,
     }
   }
 

@@ -13,7 +13,8 @@
 //! with the verb surface `bin/surface` in it. The socket has the mode
 //! SOCKET_MODE, and its directory has the mode SOCKET_DIR_MODE. When the
 //! binary stops and starts again on the same state directory, a client finds
-//! each job and its end. The home, the daemon, and the client are support's.
+//! each job and its end. The home, the daemon, the client, and the calls of
+//! submit and result are support's.
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
@@ -23,23 +24,21 @@ use std::thread;
 use std::time::Instant;
 
 use cybrisvcs::fatline::client::{Client, ClientError};
-use cybrisvcs::model::calls::{
-  Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
-};
+use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogView, LogsOf, Wait, Waited};
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
-use cybrisvcs::model::ids::{JobId, RepoName, RequestId, Rev, Sha256, TaskPath};
+use cybrisvcs::model::ids::{JobId, RepoName, Rev, Sha256, TaskPath};
 use cybrisvcs::model::lens::LensName;
-use cybrisvcs::model::result::{JobResult, JobStatus};
+use cybrisvcs::model::result::JobStatus;
 use cybrisvcs::model::state::{JobState, TaskState};
 use cybrisvcs::model::tree::{Held, Receipt, TreeHave, TreePut};
 use cybrisvcs::model::verdict::Verdict;
-use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::method::Method;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE};
 
+use crate::support::calls::{result, submit};
 use crate::support::{
   Daemon, Fallible, Gate, HELD, HOST, Home, PATIENCE, POLL, REPO, client, git, wait_all,
 };
@@ -47,31 +46,12 @@ use crate::support::{
 /// The lines that the TAP lens gives of the failure of `fail`.
 const FAILURE: [&str; 2] = ["not ok 1 - it fails", "# why it fails"];
 
-/// Submits the work through the client, with the request id `request`.
-fn submit(client: &mut Client, request: &str, work: Work) -> Fallible<JobId> {
-  let submit = Submit {
-    request: RequestId::parse(request)?,
-    work,
-  };
-  let submitted: Submitted = client.call(Method::Submit, &submit)?;
-  Ok(submitted.job)
-}
-
 /// Waits through the client until each of the jobs has ended.
 fn ended(client: &mut Client, jobs: &[JobId]) -> Fallible<()> {
   let wait: Wait = wait_all(jobs);
   let waited: Waited = client.call(Method::Wait, &wait)?;
   assert!(!waited.bound_passed, "{waited:?}");
   Ok(())
-}
-
-/// The job's result through the client.
-fn result(client: &mut Client, job: &JobId) -> Result<JobResult, ClientError> {
-  let view = JobView {
-    job: job.clone(),
-    budget: Budget::DEFAULT,
-  };
-  client.call(Method::Result, &view)
 }
 
 /// The job's status through the client.

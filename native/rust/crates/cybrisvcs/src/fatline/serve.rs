@@ -23,7 +23,17 @@
 //! - a method that it does not answer (`method_not_found`), and params that
 //!   do not fit their method (`invalid_params`);
 //! - a connection over the cap (`busy`): one error line with no id, and then
-//!   the stream closes.
+//!   the stream closes;
+//! - each request that it reads after a graceful stop began
+//!   (`host_stopping`).
+//!
+//! cybrid begins a graceful stop with [`Stop::begin`], at SIGTERM or SIGINT.
+//! From then on, serve takes no new connection. The read side of each
+//! connection that waits for a line is shut, so that connection closes. A
+//! connection with a call in progress gives the call its answer, answers
+//! each line that is then on its stream with `host_stopping`, and closes.
+//! From the stop, a read waits at most [`DRAIN_WAIT`], and each answer goes
+//! out whole. serve returns when each connection has closed.
 //!
 //! The error for a line that serve could not read as a request has no id.
 //! serve does not answer a notification, because JSON-RPC forbids it, and no
@@ -34,10 +44,14 @@
 //! serve uses std only. cybrid owns the socket: its path, its modes, and its
 //! listener.
 
+use std::collections::BTreeMap;
 use std::io::{self, BufReader};
+use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
+use std::time::Duration;
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -141,6 +155,12 @@ pub enum ServeError {
   /// place, so the connection closed.
   #[error("an answer could not go on a line, so the connection closed: {0}")]
   Encode(#[source] EncodeError),
+  /// At the stop, the read side of a connection could not be shut, so the
+  /// connection closes only when its client closes it.
+  #[error(
+    "at the stop, the read side of a connection could not be shut, so it closes only when its client closes it: {0}"
+  )]
+  Shut(#[source] io::Error),
 }
 
 /// Serves each connection from `incoming` on a thread of its own, while
@@ -152,7 +172,8 @@ pub enum ServeError {
 /// serve gives `report` each failure that it cannot send to a client. It
 /// returns when `incoming` ends, or at the first error from `incoming`,
 /// after each connection that it serves has closed. So cybrid decides which
-/// errors of its listener end serve.
+/// errors of its listener end serve. It is [`serve_until`] with a stop that
+/// never begins.
 pub fn serve<I>(
   incoming: I,
   answer: &dyn Answer,
@@ -162,10 +183,33 @@ pub fn serve<I>(
 where
   I: IntoIterator<Item = io::Result<UnixStream>>,
 {
+  serve_until(incoming, answer, config, report, &Stop::new())
+}
+
+/// Serves as [`serve`] does, until the graceful stop begins. After
+/// [`Stop::begin`], serve takes no connection from `incoming`: it drops the
+/// next one that comes, then drops `incoming`, and returns when each
+/// connection that it serves has closed. So after the begin, cybrid wakes
+/// serve's accept with a connection of its own. An `incoming` that owns its
+/// listener closes the listener when serve drops it, so a client that
+/// connects after that is refused at once.
+pub fn serve_until<I>(
+  incoming: I,
+  answer: &dyn Answer,
+  config: &Config,
+  report: &(dyn Fn(ServeError) + Sync),
+  stop: &Stop,
+) -> io::Result<()>
+where
+  I: IntoIterator<Item = io::Result<UnixStream>>,
+{
   let open = AtomicUsize::new(0);
   thread::scope(|scope| {
     for stream in incoming {
       let stream = stream?;
+      if stop.begun() {
+        break;
+      }
       if open.load(Ordering::SeqCst) >= config.max_connections {
         if let Err(error) = refuse_busy(&stream, config) {
           report(error);
@@ -173,13 +217,14 @@ where
         continue;
       }
       let slot = Slot::take(&open);
+      let watched = stop.watch(stream);
       let spawned = thread::Builder::new()
         .name("fatline".to_owned())
         .spawn_scoped(scope, move || {
-          let outcome = connection(&stream, answer, config);
+          let outcome = connection(&watched, answer, config);
           // The place is free before the stream closes.
           drop(slot);
-          drop(stream);
+          drop(watched);
           if let Err(error) = outcome {
             report(error);
           }
@@ -190,6 +235,131 @@ where
     }
     Ok(())
   })
+}
+
+/// How long a read waits for a line once the stop has begun. A line that is
+/// on the stream comes at once, so the wait is short, and a connection
+/// whose client sends no line for this long closes. Only the read waits
+/// so: each answer goes out whole, by a write that blocks.
+pub const DRAIN_WAIT: Duration = Duration::from_millis(10);
+
+/// The graceful stop of serve. cybrid makes one, gives it to
+/// [`serve_until`], and begins it at SIGTERM or SIGINT.
+#[derive(Debug, Default)]
+pub struct Stop {
+  watch: Mutex<Watch>,
+}
+
+/// What the stop holds: whether it has begun, and each connection that
+/// waits for a line.
+#[derive(Debug, Default)]
+struct Watch {
+  /// Whether the stop has begun.
+  begun: bool,
+  /// The number that the next connection gets.
+  next: u64,
+  /// Each connection that waits for a line, by its number. The stop shuts
+  /// the read side of each, so its read ends.
+  waiting: BTreeMap<u64, Arc<UnixStream>>,
+}
+
+impl Stop {
+  /// A stop that has not begun.
+  pub fn new() -> Self {
+    Self::default()
+  }
+
+  /// Begins the stop. From then on, serve takes no new connection, and it
+  /// answers each request that it reads with `host_stopping`. The read side
+  /// of each connection that waits for a line is shut, so that connection
+  /// closes. A connection with a call in progress closes when it has given
+  /// the call its answer and has answered each line that is then on its
+  /// stream. The stop gives `report` each read side that it could not
+  /// shut. A second begin does nothing.
+  pub fn begin(&self, report: &(dyn Fn(ServeError) + Sync)) {
+    let failed: Vec<io::Error> = {
+      let mut watch = self.lock();
+      if watch.begun {
+        return;
+      }
+      watch.begun = true;
+      watch
+        .waiting
+        .values()
+        .filter_map(|stream| stream.shutdown(Shutdown::Read).err())
+        .collect()
+    };
+    for error in failed {
+      report(ServeError::Shut(error));
+    }
+  }
+
+  /// Whether the stop has begun.
+  pub fn begun(&self) -> bool {
+    self.lock().begun
+  }
+
+  /// Watches a connection that serve takes, until the connection ends.
+  fn watch(&self, stream: UnixStream) -> Watched<'_> {
+    let mut watch = self.lock();
+    let number = watch.next;
+    watch.next = number.wrapping_add(1);
+    Watched {
+      stop: self,
+      number,
+      stream: Arc::new(stream),
+    }
+  }
+
+  fn lock(&self) -> MutexGuard<'_, Watch> {
+    self.watch.lock().unwrap_or_else(PoisonError::into_inner)
+  }
+}
+
+/// A connection that the stop watches. When it is dropped, the stop forgets
+/// it, and its stream closes.
+struct Watched<'a> {
+  stop: &'a Stop,
+  number: u64,
+  stream: Arc<UnixStream>,
+}
+
+impl Watched<'_> {
+  /// The connection's stream.
+  fn stream(&self) -> &UnixStream {
+    &self.stream
+  }
+
+  /// The connection waits for its next line. Before the stop, the stop
+  /// holds the connection, so that the stop can shut its read side. After
+  /// the stop began, the connection drains: each read waits at most
+  /// [`DRAIN_WAIT`], so it reads only the lines that are on its stream. Its
+  /// writes still block, so each answer goes out whole. Gives whether it
+  /// drains.
+  fn waits(&self) -> io::Result<bool> {
+    let mut watch = self.stop.lock();
+    if !watch.begun {
+      watch.waiting.insert(self.number, Arc::clone(&self.stream));
+      return Ok(false);
+    }
+    drop(watch);
+    self.stream.set_read_timeout(Some(DRAIN_WAIT))?;
+    Ok(true)
+  }
+
+  /// The connection's read gave a line, or it ended, so the stop no longer
+  /// holds the connection. Gives whether the stop has begun.
+  fn reads(&self) -> bool {
+    let mut watch = self.stop.lock();
+    watch.waiting.remove(&self.number);
+    watch.begun
+  }
+}
+
+impl Drop for Watched<'_> {
+  fn drop(&mut self) {
+    self.stop.lock().waiting.remove(&self.number);
+  }
 }
 
 /// The methods that serve answers for this host, in the order of
@@ -219,25 +389,53 @@ impl Drop for Slot<'_> {
   }
 }
 
-/// Serves one connection until its stream ends.
-fn connection(stream: &UnixStream, answer: &dyn Answer, config: &Config) -> Result<(), ServeError> {
+/// Serves one connection until its stream ends. After the stop began, each
+/// request gets `host_stopping`, and the connection ends when it has
+/// answered each line on its stream.
+fn connection(
+  watched: &Watched<'_>,
+  answer: &dyn Answer,
+  config: &Config,
+) -> Result<(), ServeError> {
+  let stream = watched.stream();
   let mut reader = BufReader::new(stream);
   let mut writer = stream;
   let mut caller = None;
   loop {
-    let line = match read_message(&mut reader).map_err(ServeError::Stream)? {
-      Received::End => return Ok(()),
-      Received::Refused(error) => no_id_line(error.to_error_object())?,
-      Received::Message(Message::Request(request)) => {
-        let outcome = respond(&mut caller, answer, config, &request);
+    let drains = watched.waits().map_err(ServeError::Stream)?;
+    let read = read_message(&mut reader);
+    let stopping = watched.reads();
+    let line = match read {
+      // A connection that drains has answered each line on its stream: its
+      // read waited for DRAIN_WAIT, and no line came.
+      Err(error) if drains && drained(&error) => return Ok(()),
+      Err(error) => return Err(ServeError::Stream(error)),
+      Ok(Received::End) => return Ok(()),
+      Ok(Received::Refused(error)) => no_id_line(error.to_error_object())?,
+      Ok(Received::Message(Message::Request(request))) => {
+        let outcome = if stopping {
+          Err(refusal_object(&Refusal::HostStopping {}))
+        } else {
+          respond(&mut caller, answer, config, &request)
+        };
         answer_line(request.id(), outcome)?
       }
-      Received::Message(Message::Response(_)) => no_id_line(response_from_client())?,
+      Ok(Received::Message(Message::Response(_))) => no_id_line(response_from_client())?,
       // JSON-RPC forbids an answer to a notification.
-      Received::Message(Message::Notification(_)) => continue,
+      Ok(Received::Message(Message::Notification(_))) => continue,
     };
     write_line(&mut writer, &line).map_err(ServeError::Stream)?;
   }
+}
+
+/// True for the error of a read whose wait passed with no byte, which ends
+/// a connection that drains. Unix gives `WouldBlock` for it, and other
+/// systems can give `TimedOut`.
+fn drained(error: &io::Error) -> bool {
+  matches!(
+    error.kind(),
+    io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+  )
 }
 
 /// The outcome of one request: its result, or its error object. `caller` is

@@ -13,8 +13,9 @@
 //! with what it saw.
 //!
 //! The tests of the daemon mode share a [`Home`], the [`Daemon`] that runs
-//! in it, and a [`client`] of it: daemon.rs's tests of the protocol, and
-//! cli.rs's tests of the command line.
+//! in it, a [`client`] of it, and the [`calls`] through a client:
+//! daemon.rs's tests of the protocol, stop.rs's tests of the graceful stop,
+//! and cli.rs's tests of the command line.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
@@ -23,8 +24,9 @@ use std::fs::{self, File, OpenOptions};
 use std::io;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::UnixStream;
+use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -638,13 +640,25 @@ impl Daemon {
   /// Starts the cybrid of the home, and waits until its socket takes a
   /// connection.
   pub(crate) fn start(home: &Home, log: &str) -> Fallible<Self> {
+    Self::spawn(home, home.command(), log)
+  }
+
+  /// Starts the cybrid of the home as [`Daemon::start`] does, as the leader
+  /// of a process group of its own, as launchd and a terminal start a
+  /// program. A signal to the group, eg ctrl-c in a terminal, then reaches
+  /// cybrid and each process that stays in its group.
+  pub(crate) fn start_leader(home: &Home, log: &str) -> Fallible<Self> {
+    let mut command = home.command();
+    command.process_group(0);
+    Self::spawn(home, command, log)
+  }
+
+  /// Starts cybrid by `command`, with its stdout and stderr in the file
+  /// `log` in the home, and waits until its socket takes a connection.
+  fn spawn(home: &Home, mut command: Command, log: &str) -> Fallible<Self> {
     let log = home.dir.path().join(log);
     let out = File::create(&log)?;
-    let child = home
-      .command()
-      .stdout(out.try_clone()?)
-      .stderr(out)
-      .spawn()?;
+    let child = command.stdout(out.try_clone()?).stderr(out).spawn()?;
     let mut daemon = Self { child, log };
     let deadline = Instant::now() + PATIENCE;
     while UnixStream::connect(&home.socket).is_err() {
@@ -672,6 +686,35 @@ impl Daemon {
     self.child.wait()?;
     Ok(())
   }
+
+  /// Sends the signal, by its name for kill, eg `TERM`, to the process
+  /// group that cybrid leads, as launchd does at a stop and a terminal does
+  /// at ctrl-c. cybrid must have started by [`Daemon::start_leader`].
+  pub(crate) fn signal_group(&self, signal: &str) -> Fallible<()> {
+    let group = format!("-{}", self.child.id());
+    let sent = Command::new("/bin/kill")
+      .args(["-s", signal, "--", &group])
+      .status()?;
+    if !sent.success() {
+      return Err(format!("kill -s {signal} -- {group}: {sent}").into());
+    }
+    Ok(())
+  }
+
+  /// Waits until cybrid exits, within the tests' patience, and gives its
+  /// exit status.
+  pub(crate) fn exited(&mut self) -> Fallible<ExitStatus> {
+    let deadline = Instant::now() + PATIENCE;
+    loop {
+      if let Some(status) = self.child.try_wait()? {
+        return Ok(status);
+      }
+      if Instant::now() > deadline {
+        return Err(format!("cybrid did not exit: {}", self.said()?).into());
+      }
+      thread::sleep(POLL);
+    }
+  }
 }
 
 impl Drop for Daemon {
@@ -682,11 +725,48 @@ impl Drop for Daemon {
   }
 }
 
-/// A client of the home's cybrid.
-pub(crate) fn client(home: &Home) -> Result<Client, ClientError> {
-  let peer = Peer {
+/// The program that a test's client names in its `hello`.
+pub(crate) fn peer() -> Peer {
+  Peer {
     name: "cybrid-tests".to_owned(),
     version: "0".to_owned(),
-  };
-  Client::connect(&Endpoint::Socket(home.socket.clone()), &peer)
+  }
+}
+
+/// A client of the home's cybrid.
+pub(crate) fn client(home: &Home) -> Result<Client, ClientError> {
+  Client::connect(&Endpoint::Socket(home.socket.clone()), &peer())
+}
+
+/// The calls of a cybrid in its daemon mode through a client, which the
+/// tests of daemon.rs and of stop.rs share.
+pub(crate) mod calls {
+  use cybrisvcs::fatline::client::{Client, ClientError};
+  use cybrisvcs::model::calls::{JobView, Submit, Submitted};
+  use cybrisvcs::model::ids::{JobId, RequestId};
+  use cybrisvcs::model::result::JobResult;
+  use cybrisvcs::model::work::Work;
+  use cybrisvcs::wire::budget::Budget;
+  use cybrisvcs::wire::method::Method;
+
+  use super::Fallible;
+
+  /// Submits the work through the client, with the request id `request`.
+  pub(crate) fn submit(client: &mut Client, request: &str, work: Work) -> Fallible<JobId> {
+    let submit = Submit {
+      request: RequestId::parse(request)?,
+      work,
+    };
+    let submitted: Submitted = client.call(Method::Submit, &submit)?;
+    Ok(submitted.job)
+  }
+
+  /// The job's result through the client.
+  pub(crate) fn result(client: &mut Client, job: &JobId) -> Result<JobResult, ClientError> {
+    let view = JobView {
+      job: job.clone(),
+      budget: Budget::DEFAULT,
+    };
+    client.call(Method::Result, &view)
+  }
 }

@@ -19,5 +19,7 @@ mod job;
 mod restart;
 #[path = "send.rs"]
 mod send;
+#[path = "stop.rs"]
+mod stop;
 #[path = "support.rs"]
 mod support;

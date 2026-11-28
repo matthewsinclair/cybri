@@ -44,6 +44,7 @@ use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::Method;
+use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SocketPathError, socket_path};
 use serde::Serialize;
@@ -98,7 +99,9 @@ pub enum Exit {
   /// submit cannot be read, or the clone of a send holds no commit with the
   /// revision's id, or the call does not go on a line.
   Usage,
-  /// No cybrid listens at the socket.
+  /// No cybrid takes the call: none listens at the socket, or the cybrid
+  /// stops and refuses the call with host_stopping, whose error object is
+  /// then on stderr.
   NoCybrid,
   /// The run failed after it began: the connection closed, the two
   /// versions cannot talk, an answer is not one that the protocol has, the
@@ -318,9 +321,12 @@ impl Report {
   }
 
   /// The report of a call that failed. A refusal by the host puts its error
-  /// object on stderr as one line of JSON.
+  /// object on stderr as one line of JSON. A cybrid that stops refuses with
+  /// host_stopping, and its next step is that of no cybrid: connect again
+  /// when cybrid is back. So it exits as no cybrid does.
   pub fn failure(error: &ClientError) -> Report {
     let exit = match error {
+      ClientError::Refused(object) if object.kind() == ErrorKind::HostStopping => Exit::NoCybrid,
       ClientError::Refused(_) => Exit::Refused,
       ClientError::Connect { .. } => Exit::NoCybrid,
       ClientError::Encode(_) | ClientError::SshPath { .. } => Exit::Usage,

@@ -216,6 +216,22 @@ fn a_refusal_goes_to_stderr_as_its_error_object_and_exits_refused() {
   );
 }
 
+/// A cybrid that stops refuses with host_stopping, whose next step is that
+/// of no cybrid, so cybri exits as no cybrid does. The error object is on
+/// stderr, so a reader can still tell the two apart. This is cybri's map
+/// of host_stopping, which ic signs for AC-3ee0736f.3.
+#[test]
+fn a_cybrid_that_stops_puts_host_stopping_on_stderr_and_exits_as_no_cybrid() {
+  let fake = Fake::default();
+  let refusal = Refusal::HostStopping {};
+  fake.refuse(Some(refusal.clone()));
+  let report = against(&fake, &["wait", "j1", "--bound", "1"], b"");
+  assert_eq!(report.exit, Exit::NoCybrid);
+  assert_eq!(report.out, None);
+  let object: ErrorObject = serde_json::from_value(json_line(report.err.as_deref())).unwrap();
+  assert_eq!(object.kind(), refusal.kind());
+}
+
 #[test]
 fn arguments_that_ask_for_no_call_are_a_usage_error() {
   let refused: &[&[&str]] = &[

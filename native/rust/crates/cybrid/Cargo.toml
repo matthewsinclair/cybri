@@ -25,6 +25,10 @@ path = "tests/suite.rs"
 
 [dependencies]
 cybrisvcs = { path = "../cybrisvcs" }
+# std cannot catch a signal, and each crate forbids unsafe code, so the
+# graceful stop of cybrid serve on SIGTERM and SIGINT takes signal-hook's
+# safe interface (MIT OR Apache-2.0).
+signal-hook = "0.3.18"
 thiserror = "2"
 
 # testkit holds the test helpers that the crates' tests share. The tests of
