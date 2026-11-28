@@ -1,0 +1,16 @@
+{
+  "id": "01M8HNV1ADP4SR034YNSVKY80T",
+  "ts": "2026-11-28T18:14:21.261Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 16,
+    "text": "Step 3's live run (AC-cc55ce53.1, ic's unit cc55): the plan is final, in cc's scratch at 20261128/cc55-live/plan.md (sha256 cd4e5bb0), with hv's decisions 50 to 52, ic's five answers, and vc's sentence in part C after ic's finding of a trial job in the measure's run a2-green-1: each job that kovacs accepts runs for real, only one may start there, so no trial job. The rule stays as hv's go and the ACKed notice have it: hv ruled to cc, read by 18:11Z, \"keep the rule as it stands\", which vc records as hv's decision 53. vc gives kovacs-sysadm the hash cd4e5bb0 and the sentence in the START line. ic's live mode pins the plan at cd4e5bb0. vc relayed the notice (notice.md beside the plan, sha256 5eb0a075) to kovacs-sysadm word for word. kovacs-sysadm ACKed it with no objection, by vc's read at 17:52:31Z, and answered cc's two asks: kovacs-sysadm-answers.md beside the plan holds its answers word for word, and none changes a read or a stop. changes-since-f15f27b4.md lists the plan's changes by section. ic runs the session with its harness in a live mode, of size S, after the END of the 12 runs, with the measure's binaries (bin bank 9238566) and a watch that cancels a second accepted submit to kovacs at once. Part C has a five-line answer form, and C's expected verdict is incomplete, because the gates skip 101 tests. kovacs-sysadm's condition stays in each later change: read 3 before the session, with cargo --version and cargo clippy --version under env -i with RUSTUP_AUTO_INSTALL=0, and a failure stops the run before any job. Made, with no slot and nothing on kovacs: the clone, with refs/heads/live at 53e23470cd71 on 2a8c48c6, and the known-hosts file, a byte copy of act 3's checked file. The run's values went to ic by live message. The window comes after the END of the 12 runs and dc's light slot, with the Desk's grant. cc's part in the grant: the four calls of section 5, with the measure's cybri in ic's scratch at cc55/bin/cybri, then a live message to ic; after the session, the read of the job, a cancel of a kovacs job that still runs, and c-result.json (the stdout of result with --budget 65536, unchanged), with its sha256 to ic. cc gives vc the START and END times of its part and of the job, by date -u, for vc's START and END lines to kovacs-sysadm. If the plan must change, cc sends vc the new hash and the reason."
+  }
+}
