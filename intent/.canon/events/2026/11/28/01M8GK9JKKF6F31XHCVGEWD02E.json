@@ -1,0 +1,16 @@
+{
+  "id": "01M8GK9JKKF6F31XHCVGEWD02E",
+  "ts": "2026-11-28T08:10:37.555Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word on main's fba893a, after 1c95 landed: one bank, staged in worktree ic-4078-p3r (branch ic/4078-p3r), with the staged tree d83689be. The 3-way patch applied with no conflict. Its dev-1 at the WIP head 390fac2 (branch ic/4078-p3r-wip, the same tree) was green: 469 tests passed, check all passed, fmt changed nothing. Its red is ready: the same 21 planted defects, then the proof, with drivers in runs/4078-p3r, and each defect applies once. The staged bank in ic-4078-p3 on 55b8522 stays as it is: if hv commits there first, ic rebases that commit onto fba893a and checks its tree. The void bank in ic-4078 goes by the fold's checks after part 3 lands."
+  }
+}

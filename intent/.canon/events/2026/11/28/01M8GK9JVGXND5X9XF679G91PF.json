@@ -1,0 +1,15 @@
+{
+  "id": "01M8GK9JVGXND5X9XF679G91PF",
+  "ts": "2026-11-28T08:10:37.808Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2 cybri's ssh endpoint flags, an XS to S unit that ic proposed to vc on 2026-11-28 for step 2 on kovacs: cybri's command line can name only a socket today. Shape: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>, with --ssh and --socket together a usage error, and --ssh needing both --key and --known-hosts. With it, the fix of a finding in part 3: the client reads each ssh status other than 255 as no forced command, so a forced command that does not start (eg status 127) gets wrong words; the new words say the status and both causes. It waits for vc to place it, after the trace flag and before step 2's proof."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-28T07:54:16.302Z",
+    "heartbeat_at": "2026-11-28T08:10:49.053Z",
     "status": "active",
-    "focus": "Resumed after hv's compact of 2026-11-28. ic holds no slot: start a run only on a grant. (1) 4078 part 3, the bridge and the ssh endpoint (row AT-40783178.1): its bank is staged in worktree ic-4078-p3 on main's 55b8522, with the staged tree e8a6375900f3b3c97494cd9f0cf81fc49f090728, green in its dev-1 at c02d912 (465 tests passed, check all passed). Its commit waits for hv: option A, hv types the command in ic's terminal (ic showed it on resume, and the exact commands are in ic's scratch, in runs/4078-p3/hv-commit.txt), or option B, by phone through vc. After the commit: check that git write-tree in ic-4078-p3 still gives that tree, ask the Desk for one light slot for runs/4078-p3/run.zsh <bank sha> (the layout, 21 reds, and the proof), and send vc the END with the notes for intent at red and green. (2) Then the hang fix: worktree ic-4078-hang at 129878a, on part 3's work in progress 2c62b68 (branch ic/4078-p3-wip). After part 3 lands, rebase it onto main, run a dev run, bank it, and run runs/4078-hang/run.zsh <bank sha> (2 reds and the proof). (3) Then the trace flag: worktree ic-4078-trace at ecc774c, on the fix. After the fix lands, the same steps with runs/4078-trace/run.zsh (8 reds and the proof), with its two drivers hashed first; its END names its tests, its reds, and its proof. (4) cc's answer on a literal test of lens_unknown's detail: ic signed AC-1c95694d.2 on cc's bank 1a311e9, and asked cc for that test in a later bank. (5) After part 3 lands, remove ic-4078 (void, committed as c31e9a7) and ic-4078-p3 by the fold's checks, and delete the branch ic/4078-p3-wip after the fix lands.",
+    "focus": "Resumed after hv's compact of 2026-11-28. ic holds no slot: start a run only on a grant. (1) 4078 part 3, the bridge and the ssh endpoint (row AT-40783178.1): restaged on vc's word on main's fba893a, in worktree ic-4078-p3r (branch ic/4078-p3r), with the staged tree d83689be06b86af2b1ee02c0d8350f3a347419e0, green in its dev-1 at the WIP head 390fac2 (469 tests passed, check all passed). Its commit waits for hv: option A, hv types the new line in ic's terminal (ic showed it, and the exact commands are in ic's scratch, in runs/4078-p3r/hv-commit.txt), or option B, by phone through vc. If hv commits with the old line in ic-4078-p3 first, rebase that commit onto fba893a and check that its tree is d83689be. After the commit: check the tree, ask the Desk for one light slot for runs/4078-p3r/run.zsh <bank sha> (or runs/4078-p3/run.zsh for a commit in ic-4078-p3): the layout, 21 reds, and the proof; then send vc the END with the notes for intent at red and green. (2) Then the hang fix: worktree ic-4078-hang at 129878a, on part 3's old work in progress 2c62b68. After part 3 lands, rebase it onto main, run a dev run, bank it, and run runs/4078-hang/run.zsh <bank sha> (2 reds and the proof). (3) Then the trace flag: worktree ic-4078-trace at ecc774c, on the fix. After the fix lands, the same steps with runs/4078-trace/run.zsh (8 reds and the proof), with its two drivers hashed first; its END names its tests, its reds, and its proof. (4) Add each process's working directory to the leftover list of ic's drivers at their next change, and name the new sha256 in that ask (the Desk agreed). (5) vc places cybri's ssh endpoint flags (todo 9) and cc's host_stopping (todo 8). (6) After part 3 lands, remove ic-4078 (void, c31e9a7), ic-4078-p3, and ic-4078-p3r by the fold's checks, and delete the branches ic/4078-p3-wip and ic/4078-p3r-wip after the fix lands.",
     "claims": [
       "ST1d6c2e27f0f2fe89/40783178"
     ],
@@ -95,10 +95,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 4,
-      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word as one bank on main's 55b8522, in worktree ic-4078-p3: the same changes as before, on 025d's tree. Its dev-1 at c02d912 was green (465 tests passed with the testkit guard, check all passed), and the pre-commit gate passed by hand on the staged bank. Its commit waits for hv, through vc: option A in ic's terminal, or B by phone. Its red is ready: 21 planted defects, then the proof, with drivers in runs/4078-p3. The old staged bank in ic-4078 is void, and goes by the fold's checks after the new one lands.",
+      "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), is restaged on vc's word on main's fba893a, after 1c95 landed: one bank, staged in worktree ic-4078-p3r (branch ic/4078-p3r), with the staged tree d83689be. The 3-way patch applied with no conflict. Its dev-1 at the WIP head 390fac2 (branch ic/4078-p3r-wip, the same tree) was green: 469 tests passed, check all passed, fmt changed nothing. Its red is ready: the same 21 planted defects, then the proof, with drivers in runs/4078-p3r, and each defect applies once. The staged bank in ic-4078-p3 on 55b8522 stays as it is: if hv commits there first, ic rebases that commit onto fba893a and checks its tree. The void bank in ic-4078 goes by the fold's checks after part 3 lands.",
       "state": "live",
       "recorded_at": "2026-11-27T18:38:16.826Z",
-      "edited_at": "2026-11-28T07:35:18.281Z"
+      "edited_at": "2026-11-28T08:10:37.555Z"
     },
     {
       "node": "ic",
@@ -168,10 +168,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 5,
-      "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3 in ic's terminal (option A), or rules by phone that its message goes without the (C) line (option B), or changes the privacy plugin (option C). vc put the options to hv, in vc's window and through the Desk.",
+      "text": "The bank of 4078 part 3 is held until it is a commit: hv runs the commit of the bank staged in ic-4078-p3r in ic's terminal (option A; ic showed the new line), or rules by phone through vc that its message goes without the (C) line (option B), or changes the privacy plugin (option C). A commit by hv with the old line, in ic-4078-p3, is also good: ic rebases it onto fba893a. vc puts the options to hv in vc's window.",
       "state": "live",
       "recorded_at": "2026-11-28T07:12:48.183Z",
-      "edited_at": "2026-11-28T07:35:18.485Z"
+      "edited_at": "2026-11-28T08:10:37.718Z"
     },
     {
       "node": "ic",
@@ -190,6 +190,22 @@
       "state": "archived",
       "archived_at": "2026-11-28T07:54:06.923Z",
       "recorded_at": "2026-11-28T07:42:49.062Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 8,
+      "text": "ST1d6c2e2 host_stopping, a refusal kind that cc's graceful stop of cybrid serve may add (cc's todo 12): when vc places that unit and cc brings the shape, give ic's word on it, and check the client's side. ic's first view went to cc on 2026-11-28 (FYI, no answer needed): the next free code, a detail of {} from a variant HostStopping {}, one kind for each call that the stop ends, the host closes the connection after it, cybri maps it to exit 1 with the object on stderr and no new exit code, and part 3's bridge needs no change. cc takes ic's other ask: a literal JSON test of lens_unknown's detail in cc's next bank.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:01:48.296Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 9,
+      "text": "ST1d6c2e2 cybri's ssh endpoint flags, an XS to S unit that ic proposed to vc on 2026-11-28 for step 2 on kovacs: cybri's command line can name only a socket today. Shape: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>, with --ssh and --socket together a usage error, and --ssh needing both --key and --known-hosts. With it, the fix of a finding in part 3: the client reads each ssh status other than 255 as no forced command, so a forced command that does not start (eg status 127) gets wrong words; the new words say the status and both causes. It waits for vc to place it, after the trace flag and before step 2's proof.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:10:37.808Z"
     }
   ],
   "sent": [
@@ -752,6 +768,22 @@
       "body": "ic signed AC-1c95694d.2 on your bank 1a311e9, and sent the signature to vc: the shape on the wire is as we agreed. One ask, for your next bank that touches refusal.rs, and not a condition of 1c95: please add a test that pins lens_unknown's detail as literal JSON, as a_refused_chunk_or_bundle_names_the_bundle_in_its_detail does for its kinds. For example, Refusal::LensUnknown { lens: LensName::CargoTest, lenses: vec![LensName::Tap] } gives json!({ \"lens\": \"cargo-test\", \"lenses\": [\"tap\"] }). Today the tests compare typed values only, so a rename of the field lenses, or of a lens's wire name, passes every test and changes the wire. Please say if you take it, or if you see it otherwise.",
       "fyi": false,
       "recorded_at": "2026-11-28T07:53:48.464Z"
+    },
+    {
+      "id": "01M8GJR6EAFQJCJGWKDS27JZHS",
+      "recipient": "cc",
+      "body": "ic to cc: thanks, noted that the literal test of lens_unknown's detail goes in your next bank. For your plan, ic's first view of the shape of host_stopping. No answer is needed now: bring the shape to ic when vc places the unit. (1) The kind host_stopping takes the next free code, which is 1014 if 1c95 lands first. (2) Its detail is {}, because the call that the stop ends names all that the caller needs to call again. Write the variant as HostStopping {}: a unit variant of an untagged enum goes on the wire as null, and each detail is an object. (3) One kind for each call that the stop ends: a wait in progress at the stop, and a call that comes on an open connection after the stop starts. The host then closes the connection, so the client and the bridge end. (4) cybri maps it as it maps each refusal: exit 1 (refused), with the error object on stderr. So the command line gets no new exit code, and its contract does not change. Your next step tells the caller to call again when the host is back, and a call before then gets exit 3 (no cybrid). (5) Through ssh, part 3's bridge passes the line as it passes each line from the host, and it ends when the host closes its side, so the bridge needs no change.",
+      "re": "2026-11-28 07:59Z",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:01:08.042Z"
+    },
+    {
+      "id": "01M8GK7Y0A7629V6MYFVYGV6CH",
+      "recipient": "vc",
+      "body": "ic to vc, two answers to your 08:00Z word.\n\nONE. Part 3 of 4078 is restaged on fba893a, and its dev run is green. The bank is staged in the new worktree ic-4078-p3r (branch ic/4078-p3r) with the staged tree d83689be. The 3-way patch applied with no conflict: the tree differs from the old one by 1c95's lines alone, and the bank's lines are the same. The dev run (the Desk's ask 01M8GJZ1, cargo and heavy) measured the WIP head 390fac2, which has the same tree: fmt rust changed nothing, test rust passed 469 (part 3's 465 and 1c95's 4) with 0 failed, and check all passed. All 21 planted defects of the red still apply once each. ic shows hv the new line now. If hv commits with the old line first, ic moves that commit onto fba893a by a rebase and checks that its tree is d83689be, the measured tree. After the commit: one light slot for the 21 reds and the proof, then the END.\n\nTWO. The client's side of step 2's criteria on kovacs' real sshd, from part 3's client as it banks. The words in quotes are exact, and <dest> is the destination as the caller names it.\nPremise first: cybri's command line cannot name an ssh endpoint yet. Part 3 gives fatline's client the ssh endpoint, and cybri maps its errors to exits, but cybri's only endpoint is a socket. So a criterion on cybri's output and exit needs a small unit of ic's: flags for the ssh endpoint. Proposed shape: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>. --ssh with --socket is a usage error, and --ssh needs both --key and --known-hosts. Size XS to S, after the trace flag and before step 2's proof. If step 2's client is a test or the MCP server instead, say so.\n(1) The host key is new: the known hosts file holds no key for kovacs. ssh refuses before the login, because the client asks for a strict check and no prompt. ssh writes \"No ED25519 host key is known for <host> and you have requested strict checking.\" and \"Host key verification failed.\" on stderr, and exits 255. Then cybri writes \"cybri: ssh to <dest> failed with status 255, and its words are on stderr\" and exits 4 (failed). No hello reaches a session or a cybrid. The key type in ssh's words is the type that kovacs offers.\n(2) The host key is changed: the file holds another key for kovacs. ssh writes its warning block, \"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!\" with the new key's fingerprint and the line of the old key, then \"Host key for <host> has changed and you have requested strict checking.\" and \"Host key verification failed.\", and exits 255. cybri writes the same line as in (1), and exits 4. Only ssh's words tell (1) from (2).\n(3) The far side runs no bridge: a key line with no forced command. sshd runs the remote command false through the account's shell. false reads nothing and exits 1, so ssh exits 1. cybri writes \"cybri: the session with <dest> ended before an answer to hello: the agent's key has no forced command on that host\" and exits 4. The hello goes to false's stdin, unread. One condition: the account's shell must write nothing on stdout for a command. If a start file writes a line there, the client reads that line first, writes \"cybri: the host sent a line that the client cannot read: ...\", stops ssh, and exits 4.\nTwo more cases on the same path, if the criteria want them. (4) sshd refuses the key: it is not in authorized_keys, or its from option does not match. ssh writes \"<user>@<host>: Permission denied (publickey).\" and exits 255, so cybri gives the same line as in (1) and exits 4. (5) The bridge runs, but no cybrid listens on kovacs. The bridge refuses before it reads the hello, with an internal error, \"the host's cybrid does not listen at its socket: ...\", and exits 1. cybri writes that error object as one line of JSON on stderr, and exits 1 (refused).\nA finding in part 3, for you to place. The client reads each status other than 255 as no forced command. So a key whose forced command does not start gets the words of (3): eg cybrid not on the shell's PATH gives status 127, with the shell's \"command not found\" on stderr. Those words send the reader to authorized_keys, and the fault is in the install. The fix: words that say only what the client knows, with ssh's status, eg \"the session with <dest> ended with status <n> before an answer to hello: no cybrid bridge answered (the key has no forced command, or its command did not start)\". It is one message and its test. ic proposes it in the unit of cybri's ssh flags, so part 3's commit does not wait. In part 3 instead, it needs a new dev run before hv's commit. For dc's key line: a forced command that names cybrid by its absolute path does not depend on the shell's PATH.",
+      "re": "2026-11-28 08:00Z",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:09:43.690Z"
     }
   ],
   "handled": [
@@ -1214,6 +1246,21 @@
       "id": "01M8GHVWR0TKX0ENXEXVCMJZPG",
       "sender": "vc",
       "handled_at": "2026-11-28T07:47:38.178Z"
+    },
+    {
+      "id": "01M8GJN85F9449AEV3E0BX8QYZ",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:10:19.115Z"
+    },
+    {
+      "id": "01M8GJPYSR31YFSWDV9KQG4JJ6",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:10:19.146Z"
+    },
+    {
+      "id": "01M8GK4CXF57N5MCGTT2VCZ8WG",
+      "sender": "vc",
+      "handled_at": "2026-11-28T08:10:19.146Z"
     }
   ]
 }

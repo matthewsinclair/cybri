@@ -1,0 +1,15 @@
+{
+  "id": "01M8GJSDR8BGMTE36NKQ7BTY7M",
+  "ts": "2026-11-28T08:01:48.296Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2 host_stopping, a refusal kind that cc's graceful stop of cybrid serve may add (cc's todo 12): when vc places that unit and cc brings the shape, give ic's word on it, and check the client's side. ic's first view went to cc on 2026-11-28 (FYI, no answer needed): the next free code, a detail of {} from a variant HostStopping {}, one kind for each call that the stop ends, the host closes the connection after it, cybri maps it to exit 1 with the object on stderr and no new exit code, and part 3's bridge needs no change. cc takes ic's other ask: a literal JSON test of lens_unknown's detail in cc's next bank."
+  }
+}
