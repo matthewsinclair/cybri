@@ -8,6 +8,8 @@
 # fixtures/devbin-0.1.36/TASKS.tsv, which has one row for each call of
 # bin/devbin test bats. A run is red when one of its calls has a test that is
 # not ok, or exits with a code that is not 0, and green when none does.
+# AT-6fe57efa.1 covers AC-6fe57efa.1: the replay's policy has each field that
+# the policy's reader needs, so the replay runs on main's tip.
 #
 # The replay needs two things from outside the tree, named by two variables:
 #   CYBRI_STEP1_DEVBIN  a devbin repository that holds the revision of each
@@ -246,12 +248,16 @@ replay() {
   # The policy has no identities field: step 1 runs as the host's own user,
   # which needs no entry, and a file with no such field reads in each form
   # of the policy, its list of names today and its map of grants to come.
+  # Its min_free_bytes, which the reader needs, keeps 1 GiB free on the disk
+  # of the state directory, as kovacs's policy does. The floor stops only a
+  # send to the mirror, and step 1 sends nothing.
   jq -n --arg state "$short/state" --arg cywkr "$bin/cywkr" --arg repo "$repo" \
     --arg path "$path" --arg home "$HOME" --argjson bound "$job_bound" \
     --argjson tools "$(tools_json)" '{
       host: "step1",
       state_dir: $state,
       max_connections: 4,
+      min_free_bytes: 1073741824,
       lanes: {step1: {jobs_at_once: 1}},
       launcher: {path: $cywkr, args: []},
       rules: {job_bound_s: $bound, tasks_at_once: 1, grace_ms: 5000},
