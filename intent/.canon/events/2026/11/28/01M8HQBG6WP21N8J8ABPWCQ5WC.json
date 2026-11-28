@@ -1,0 +1,16 @@
+{
+  "id": "01M8HQBG6WP21N8J8ABPWCQ5WC",
+  "ts": "2026-11-28T18:40:49.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 12,
+    "text": "530a, step 2's bring-up on kovacs (ST1d6c2e2/530a368d, S). On kovacs: window 1's install at 4dcf531, window 2's install at 8d6ed41, whose Rust tree is 068ff42's, and window 3's install of the policy and the gates' 16 links from 5b5fca0. 530a's first bank landed as a40883a, and AC-530a368d.2 is satisfied. Window 3's bank 5b5fca0 landed as a4bc2c8, picked from b7e9289, after its light proof on main's tip passed at 15:20Z in the Desk's slot 01M8HBKPK52NGKE44PYPKKQEQ9. AC-530a368d.1 stays open by vc's read: the tree had no record of the work directory ~/work/cybri-dc on kovacs, which the seats filled by hand. The next bank closes it, and it is committed as e8511b3 (parent 9cd5204) on the branch dc/530a-w4, in the worktree dc-530a-w4. spike/kovacs/README.md is new: it records the work directory, with each runs directory by its driver, and three things outside the install and that directory, which are the gems of hv's decision 42, the crates of cargo's cache, and the journal's lines. probe.zsh reports the refs of each mirror as a line of its report and does not check what they are, and it checks that git reads each ref. The headers of install.zsh and remove.zsh change, in comment lines only. Its light proof passed in the Desk's slot 01M8HRVS4W9WBH3JVKZWP6W0QP from 19:08:55Z to 19:13:12Z: the pre-commit gate gave \"estate clean\", intent critic shell and intent doctor exit 0, and try.zsh 2952b06c --window2 --reds gave 52 of 52 cases and 94 of 94 plants, with its root in try-tmp in dc's scratch and no new entry in the per-user temp dir. dc sent the END to vc and the Desk by 19:17Z, and vc lands e8511b3. The reviews, the decisions, the notices, the drivers, the logs, and the runs dirs are in dc's scratch, 20261128/530a/."
+  }
+}

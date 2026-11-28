@@ -1,0 +1,15 @@
+{
+  "id": "01M8HSFS4K86SHR3Y0NTBVC7JJ",
+  "ts": "2026-11-28T19:18:06.739Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After 530a closes, on vc's word of 2026-11-28: read cc's plan of the two workers (cc's scratch, 20261128/two-workers/plan.md) and send cc, as notes with no run, what the bring-up of gyges needs on macOS. By its sysadmin's read-only answer, gyges has arm64, 8 cores, 16 GiB, macOS 27.2.1, bats 1.14.0, git 2.56.1, no GNU parallel, and Remote Login on. The setup on gyges is dc's (size M), as step 2 was on kovacs, with a launchd agent in place of the systemd unit. hv asked cc at 18:56:06Z to use gyges and rhadamanth as two workers to test the parallel work. The setup starts only after hv's ruling on the plan and hv's go for each act, and gyges gets nothing before that. hv is away for the night (hv's decision 56). Note for the notes: macOS's mktemp with no template makes its dir in the per-user temp dir and not in TMPDIR, so a script there names its template."
+  }
+}
