@@ -1,0 +1,9 @@
+{
+  "id": "AT-a5eb5e67.1",
+  "kind": "test",
+  "covers": [
+    "AC-a5eb5e67.1"
+  ],
+  "status": "to-write",
+  "note": "to write: cybrid/tests/mcp.rs, cybri's MCP server against a cybrid started by the binary (the submit that sends a missing revision from the listed clone, and the log of tool calls), with cybri's mcp/tests.rs for each tool through the fake of the facade; in ic's worktree ic-a5eb on 4cfb's bank"
+}

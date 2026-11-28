@@ -1,0 +1,15 @@
+{
+  "id": "01M8GTMQG0ETZ71XT1SKSVQDH1",
+  "ts": "2026-11-28T10:19:03.040Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/a5eb5e67 cybri's MCP server, size S, on hv's go (hv's decision 36, relayed by vc): AC-a5eb5e67.1 is the server's claim, row AT-a5eb5e67.1 for cybrid/tests/mcp.rs; AC-a5eb5e67.3 is cc's signature of the send inside cybri_submit (only after rev_missing, only from the listed clone, once, then the same work and request id), so cc reads the bank before its chain. The measure is a unit of its own, cc55 (vc). Shape, as ic's plan of 8 points that vc said fits: cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]; one JSON-RPC message per line on stdio; the 7 tools of the list that hv read, each one method of the facade, with host a name of the host list; a refusal is a tool error with the error object; cybri_wait takes a bound_s of at most 50; the log of tool calls has one JSON line for each call. The trace's bound goes to 65536 bytes in this bank (vc). WIP e751fec on 4cfb's bank e012ce1, in worktree ic-a5eb (branch ic/a5eb), never built yet. Its first dev run is asked of the Desk as 01M8GTM1 (cargo). cc's 3ee0 lands first and touches cybri/src/cli.rs, so a5eb moves onto it before its bank (vc)."
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-a5eb
 title: cybri MCP server, and the step 3 measure
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-a5eb: cybri MCP server, and the step 3 measure
