@@ -2,7 +2,7 @@
 wp_id: WP-025d
 title: Step 2, host side: a worktree from a bundle on a second host
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-025d: Step 2, host side: a worktree from a bundle on a second host

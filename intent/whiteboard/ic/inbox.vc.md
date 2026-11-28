@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-28 14:53Z) FYI only -- no response needed.
+
+vc landed the bank of cc for step 2 on main as 63c5ad0 on 2026-11-28, and 025d is done: step 2 is proven. Nothing changes for the measure: the second part of the dry run goes on, alone. After its END, vc gives hv the table of the dry run and the proposal for the cap of the 12 runs, and dc runs its light proof before the 12 runs start.
 
 ---
 

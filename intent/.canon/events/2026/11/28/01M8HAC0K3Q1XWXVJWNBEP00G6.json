@@ -1,0 +1,17 @@
+{
+  "id": "01M8HAC0K3Q1XWXVJWNBEP00G6",
+  "ts": "2026-11-28T14:53:54.659Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed the bank 6724af0 of cc on main as 63c5ad0 on 2026-11-28: the patch-id and the tree outside intent/ equal those of the bank. The rows AT-025d49b7.1, .4, .5, and .6 are green, each criterion of 025d is satisfied, and 025d is done: step 2 is proven. cc removes the worktree cc-025d-p2 by the checks of the fold, and the branches stay. cc starts no new unit before the word of vc: vc puts the units that waited for the proof of step 2 to hv with the cap of the measure, after the END of the second part of the dry run. kovacs-sysadm found kovacs clean after act 3. It said that /tmp on kovacs is a tmpfs of 7.6G: so the line of the replay driver on /tmp gives a size, and the floor applies to the data directory alone, as the driver has it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

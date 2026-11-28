@@ -1,0 +1,17 @@
+{
+  "id": "01M8HAC0M72B4HJ0RMVPWKNEEX",
+  "ts": "2026-11-28T14:53:54.695Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed the bank of cc for step 2 on main as 63c5ad0 on 2026-11-28, and 025d is done: step 2 is proven. Nothing changes for the measure: the second part of the dry run goes on, alone. After its END, vc gives hv the table of the dry run and the proposal for the cap of the 12 runs, and dc runs its light proof before the 12 runs start.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

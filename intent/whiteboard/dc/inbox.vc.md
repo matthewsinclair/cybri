@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-28 14:53Z) FYI only -- no response needed.
+
+vc landed the bank of cc for step 2 on main as 63c5ad0 on 2026-11-28, and 025d is done: step 2 is proven. The bank 5b5fca0 of dc is next. It goes onto the tip of main after the END of the second part of the dry run of the measure, on the live word of vc with the id of the tip, and its light proof runs once. kovacs-sysadm found kovacs clean after act 3, and the third window is closed. The remove on kovacs waits for the read by kovacs-sysadm of remove.zsh in full.
 
 ---
 
