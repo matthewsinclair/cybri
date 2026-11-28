@@ -1,0 +1,8 @@
+{
+  "id": "AC-025d49b7.6",
+  "text": "The client fails on a host key that is new or changed, before a line goes to the host. With an empty known hosts file, and with a file that holds another key for kovacs, cybri exits 4 and names the status 255 of ssh. With the file that holds the key of kovacs, checked against the fingerprint that kovacs-sysadm gave, the same call passes.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

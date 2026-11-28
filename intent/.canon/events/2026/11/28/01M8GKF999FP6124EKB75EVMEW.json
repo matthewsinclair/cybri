@@ -1,0 +1,15 @@
+{
+  "id": "01M8GKF999FP6124EKB75EVMEW",
+  "ts": "2026-11-28T08:13:44.618Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The answers of hv of 2026-11-28 to the list of vc of 06:42Z. hv typed three lines in the window of vc at 07:58Z: \"1: done, lgtm\", \"2: recs\", and \"3: done\". The numbers are those of the list that vc gave hv in that window at 06:42Z, which was the last numbered list on the screen of hv: the next list from vc reached hv after 08:05Z. One: hv read the list by ic of the seven MCP tools (docs/research/cybri-mcp-tools.md), and finds it good. That is the first half of option A of question 1 in decision 30. The second half stays: hv reviews the transcript of one real job, and the code of a5eb waits for that review. Two: hv takes the recommended option, A, in each of three small questions. Q5: the cybri MCP server for the measure of step 3 is registered in local scope, in the one directory where the Claude of the measure runs, so nothing goes in a tree. ic adds it before the measure and removes it after. Q6: the handler of push-scanned stays bash, as the template and the helpers of devbin are. Q7: the refused announces of vc stay as they are. vc sends each seat its own FYI, and vc raises an issue in the project of Intent for a later fix. Three: hv started kovacs-sysadm. hv also wrote at 07:50Z that all three sysadm Claudes run, and kovacs-sysadm is in the session list of vc from 08:09Z. Source: hv on 2026-11-28, in the window of vc. Wording: vc. The words in quotes are those of hv. The reading of which list the numbers answer is that of vc, from the times in the session record of vc."
+  }
+}

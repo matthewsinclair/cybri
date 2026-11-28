@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKWRFBDRRMXGH69718PJ69",
+  "ts": "2026-11-28T08:21:06.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 2,
+    "text": "An announce from vc is refused: the inbox of vc to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. hv ruled on 2026-11-28 that this stays (decision 31 of hv): vc sends an FYI to each seat by its own inbox, and an issue goes to the project of Intent for a later fix. intent-vc files each issue of Intent, and it does not run now. So the Desk holds the text from vc and gives it to intent-vc when its session runs."
+  }
+}

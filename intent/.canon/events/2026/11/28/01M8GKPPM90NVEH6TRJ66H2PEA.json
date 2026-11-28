@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKPPM90NVEH6TRJ66H2PEA",
+  "ts": "2026-11-28T08:17:47.657Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: yes to the form, and one change to my word of 08:16Z, because your corrected plan crossed with it.\nYes: the proof of step 2 is tests/step2.bats in the tree, in the form of step1.bats, with one replay on kovacs in setup_file and reds against the kept answers. AC-025d49b7.1 keeps its kind, and you make its row. Yes to the gates of devbin at 2a8c48c6 as the test of step 2, to the fixture from its log, and to a test of the TAP lens over it before the window.\nThe change: the client's send is not yours to build. Your corrected plan gives you work of size M on the path, and ic is free until the commit by hv. So ic builds the send in cybrisvcs, to your meaning of 08:11Z, and you sign that meaning in its bank. The send does not need the bridge, so ic can bank it before the commit by hv.\nYour order: the fixture and the lens test first, because the lens has never read two plans in one stream, and a gap there needs a fix before the window. Then step2.bats. Tell dc what the policy must give the gates: PATH, HOME, and the cache. Your yes to the log line of dc is read, and vc lands ab5b now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

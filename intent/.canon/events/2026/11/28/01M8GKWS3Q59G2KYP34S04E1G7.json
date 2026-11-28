@@ -1,0 +1,15 @@
+{
+  "id": "01M8GKWS3Q59G2KYP34S04E1G7",
+  "ts": "2026-11-28T08:21:06.807Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For hv, from dc, put in the window of vc on 2026-11-28: how the proof of step 2 shows that a key with no forced command gets no shell (AC-025d49b7.5). A, which vc and cc recommend: the proof shows the mechanism on the sshd of kovacs with the ssh of hv, as the install uses it, and the words of the client for that case rest on the tests by ic with a fake ssh. No key line is added, and the client does not use the key of hv. B, the question from dc: the client runs once with the own key of hv, which is the one key on kovacs with no forced command. The premise is that the key works with no agent, because the client uses none. C, from cc: one more key line for the window, with restrict and the from option and no forced command, which the remove script takes out. dc is against C, because restrict alone lets a key run any command. Nothing waits for the answer before the second window on kovacs. The criterion is worded for A."
+  }
+}

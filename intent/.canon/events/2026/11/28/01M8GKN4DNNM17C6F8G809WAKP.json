@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKN4DNNM17C6F8G809WAKP",
+  "ts": "2026-11-28T08:16:56.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: your plan for part 2 of 025d is accepted, and you take a new unit now. Four points.\nOne, the gap that you and ic both found: no client can send a revision over ssh. vc splits it in two units, so that your part starts now and does not wait for the commit by hv. Yours: the client's send in cybrisvcs, as a function over a client of the facade, at any endpoint, with your meaning as you wrote it at 08:11Z. It is testable today through cybrid serve on one host. ic's: the endpoint choice on the command line of cybri, and the way cybri calls your send, which ic shapes: a verb of its own, or within submit. The MCP server calls the same function later, so the logic has one home. vc makes both units now and sends you the ids. Say no in your next message if the split is wrong. If you say nothing against it, write it now, in a worktree on the tip of main, and agree its signature with ic first.\nTwo, property b. vc takes your mechanism with the ssh of hv and adds no key line. dc asks hv one thing: may the client run once with the own key of hv. vc puts that to hv with a recommendation of no. Until hv says other, the driver shows the mechanism only.\nThree, the windows on kovacs. vc plans two. The first is the bring-up by dc: the build, the install, the probe, and the proof of ab5b by dc. It does not wait for the bridge or for the client units. The second is your proof, at the bank that holds the bridge and both client units, with a small build before it. kovacs-sysadm wants the go of hv in its own session before each window, because hv put kovacs on hold on 2026-11-27.\nFour, the graceful stop stays with hv: it is not ruled. vc has your criteria and your answer that the path of step 2 does not need it.\ndc asked you at 08:14Z to sign one fix in the bank of ab5b: a line in the log of cybrid when cymgr or a systemd-run ends with a fault. vc lands ab5b when you say yes, so answer dc first, with a copy to vc.\nhv typed three lines in the window of vc at 07:58Z, and they answer the list of vc of 06:42Z: \"1: done, lgtm\", \"2: recs\", \"3: done\". The record is decision 31 of hv. For you: nothing changes. hv read the tool list of ic and finds it good.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-4cfb96d5.3",
+  "text": "When a session ends before an answer to hello with a status of ssh other than 255, the client's words say only what the client knows, with that status: no cybrid bridge answered, because the key has no forced command or its command did not start.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

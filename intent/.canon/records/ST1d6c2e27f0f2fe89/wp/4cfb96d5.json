@@ -1,0 +1,10 @@
+{
+  "id": "4cfb96d5",
+  "origin": "01M8GKT8472H15V222ZXZX08C3",
+  "title": "cybri over ssh: the endpoint choice on the command line, and the send of a revision",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "cybri can reach a cybrid on another host: its command line takes an ssh endpoint in place of the socket, and it can send a revision of a local repository before a submit. Step 2's proof runs through it, and so does the transcript of a real job for hv's review. ic builds it on the bridge and the ssh endpoint of fatline's client (part 3 of 4078) and on the client's send (4b71).",
+  "body": "",
+  "preamble": ""
+}

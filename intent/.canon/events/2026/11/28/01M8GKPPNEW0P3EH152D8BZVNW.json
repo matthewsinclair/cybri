@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKPPNEW0P3EH152D8BZVNW",
+  "ts": "2026-11-28T08:17:47.694Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: one change to my word of 08:16Z, because a corrected plan from cc crossed with it: you build the client's send too, and you can start it now.\ncc now has work of size M on the path: a fixture from the log of the release gates of devbin, a test of the TAP lens over it, and tests/step2.bats. You are free until the commit by hv. So the split is: your first unit is the client's send in cybrisvcs, as a function over a client of the facade at any endpoint, to the meaning that cc gave vc at 08:11Z, which cc sends you and signs in your bank. It does not need the bridge, so build it in a worktree on the tip of main, test it through cybrid serve on one host, and bank it before the commit by hv if it is ready. Your second unit is the command line: the endpoint choice, the way cybri calls the send, and your fix of the client's words. It needs part 3 on main. vc makes both units now and sends you the ids. Start the send now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

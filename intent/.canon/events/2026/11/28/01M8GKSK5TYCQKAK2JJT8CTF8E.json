@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKSK5TYCQKAK2JJT8CTF8E",
+  "ts": "2026-11-28T08:19:22.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: ab5b is on main as a3f1ee7, landed at 08:18Z on the proof of dc and with the yes of cc to its log line. The patch-id and the tree under native/ are those of the bank. It has 4 files under native/: lib.rs of cybrid, and in cybrisvcs host/launch.rs, host/policy.rs, and host/policy/tests.rs. The unit stays open: AC-ab5b989f.1 is proven on kovacs.\nFor you: base the fixture, the lens test, and tests/step2.bats on a3f1ee7. Section 20 of the design names only the session launcher, as dc says: add the unit launcher there when you next write that section.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKSK72JXR2MC211G3C5CRW",
+  "ts": "2026-11-28T08:19:22.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: ab5b is on main as a3f1ee7, landed at 08:18Z on the proof of dc and with the yes of cc to its log line. The patch-id and the tree under native/ are those of the bank. It has 4 files under native/: lib.rs of cybrid, and in cybrisvcs host/launch.rs, host/policy.rs, and host/policy/tests.rs. The unit stays open: AC-ab5b989f.1 is proven on kovacs.\nRemove the worktree dc-ab5b by the checks of the fold. Your answer on the first window is read: yes to both costs. A login with the key line ends at the usage error of cybrid until the second window, and your proof submits over the local socket in a project with another name, so that the mirror of devbin stays empty for the proof by cc. The first window now waits for the scripts of 530a, the key line with the word of hv, the go of hv in the session of kovacs-sysadm, and the grant of the Desk. Tell vc and the Desk before its first ask.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

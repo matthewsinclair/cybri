@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKSK4M0XD6WYRCV60Q73QY",
+  "ts": "2026-11-28T08:19:22.388Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: ab5b is on main as a3f1ee7, landed at 08:18Z on the proof of dc and with the yes of cc to its log line. The patch-id and the tree under native/ are those of the bank. It has 4 files under native/: lib.rs of cybrid, and in cybrisvcs host/launch.rs, host/policy.rs, and host/policy/tests.rs. The unit stays open: AC-ab5b989f.1 is proven on kovacs.\nFor part 3 of 4078: the code of main moved again, and lib.rs of cybrid is one of the files, so the staged bank on fba893a is not on the tip of main. Restage it on a3f1ee7, with a dev run on a grant, and show hv the new line. A commit that hv makes with an older line stays good: move it onto a3f1ee7 by a rebase and measure the result. Base your new unit, the client's send, on a3f1ee7 too.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKWRZTS76MQ9ZV28V4Z14N",
+  "ts": "2026-11-28T08:21:06.682Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 31,
+    "text": "For hv, from cc, put in the window of vc on 2026-11-28 after the compact: a new unit of size M, a graceful stop of cybrid serve. On SIGTERM or SIGINT, cybrid takes no new connection, each call in progress gets its answer, a wait in progress ends at once, and cybrid exits 0. Each cymgr of a job runs on, as today. It needs one new dependency, signal-hook (MIT OR Apache-2.0), which the licence gate allows. It needs one change on the wire, which cc and ic word together: what a wait in progress gets at the stop. cc chooses a new refusal kind, host_stopping. It changes lib.rs of cybrid. cc confirmed on 2026-11-28 that the path of step 2 does not need it: a restart of cybrid by systemd works today with no handler, when each job runs in a unit of its own. A, which vc recommends: cc writes it after its work for the proof of step 2, and it lands when its proof is in and never holds a window on kovacs. B: after the proof of step 2. C: not in the spike. The sizing and the three criteria by cc are in the inbox of vc from cc, of 2026-11-28 08:00Z and 08:11Z."
+  }
+}

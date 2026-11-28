@@ -1,0 +1,8 @@
+{
+  "id": "AC-4cfb96d5.1",
+  "text": "cybri takes an ssh endpoint on its command line in place of the socket: a destination, a key file, and a known hosts file. Each verb then goes through the ssh endpoint of fatline's client. A command line that names both a socket and an ssh endpoint, or an ssh endpoint with no key file or no known hosts file, gets the usage exit, and no ssh starts.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-4b71720b.1",
+  "text": "The client's send puts a revision of a local git repository into the host's mirror, through a client of the facade, over any endpoint. It resolves the revision to a commit. In one tree.have, it asks for the commit and for its first-parent ancestors, up to a bound. If the host holds the commit, it sends nothing. If not, its bundle holds the commits from the newest ancestor that the host holds up to the commit, or the whole history of the commit when the host holds none. It sends the bundle in chunks of at most 512 KiB, in order, and it sends a chunk again when its answer did not come. It ends well only when the last answer says that the transfer is whole and a tree.have then gives the commit as held.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

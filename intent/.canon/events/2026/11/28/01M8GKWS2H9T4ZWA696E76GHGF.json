@@ -1,0 +1,15 @@
+{
+  "id": "01M8GKWS2H9T4ZWA696E76GHGF",
+  "ts": "2026-11-28T08:21:06.769Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For hv, put in the window of vc on 2026-11-28: each window on kovacs needs the go of hv in the session of kovacs-sysadm, because hv put kovacs on hold at the close of 2026-11-27. kovacs-sysadm also takes each exact key line to hv before dc writes it, and it reads the scripts of the install by their sha256 before they run. kovacs-sysadm acked the plan of dc for the bring-up at 08:10Z. The Desk put the same to hv in its window. Blocked until then: the first window on kovacs, which is the bring-up by dc: the build, the install, the probe, and the proof of ab5b."
+  }
+}

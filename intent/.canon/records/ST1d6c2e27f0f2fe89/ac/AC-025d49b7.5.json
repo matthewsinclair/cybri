@@ -1,0 +1,8 @@
+{
+  "id": "AC-025d49b7.5",
+  "text": "A session that names the command false, on a key with no forced command, runs nothing: a protocol line on its input reaches no process. The proof shows this on the sshd of kovacs with hv's own ssh, and it adds no key line. The client's words for that case rest on the tests of the ssh endpoint with a fake ssh.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

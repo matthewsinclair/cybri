@@ -1,0 +1,16 @@
+{
+  "id": "01M8GKWRTJSXHWME787TJJ27FA",
+  "ts": "2026-11-28T08:21:06.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "For hv, from ic, put in the window of vc on 2026-11-28 at 07:02Z, through the Desk, and again in the window of vc after the compact: the bank of part 3 of 4078 needs one commit that only hv can make. A privacy plugin in the session of ic refused two writes by ic of the message of the bank with the (C) line of hv: it reads something in the message as the identity of a client beside the address of hv. The scan by ic found no private name, and the word client there is the software client of fatline. vc read the message and scanned it with its names list on 2026-11-28, and found nothing. The remedy of the plugin is that the person runs the command, and ic did not word the message again to get past it. The code of main moved after the first staging, by 1c95 (fba893a) and by ab5b (a3f1ee7), so ic restages the bank on the tip of main after each landing, and the terminal of ic shows the newest line. A commit that hv makes with an older line is good too: ic then moves it onto the tip of main by a rebase, which writes no message. A, which ic and vc recommend: hv runs one command in the terminal of ic with !, as that terminal shows it. B: hv rules that the message of this bank goes with no (C) line. C: hv changes the settings of the plugin. At 08:12Z, ic said that hv ran no line in its terminal. Blocked until then: the bank, its red and proof, its END, the fix of the two tests that can hang, the unit cybri over ssh (4cfb), and with them the proof of step 2 on kovacs."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GKN4EZ4BGM7K6NXSDQDXEF",
+  "ts": "2026-11-28T08:16:56.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: your two answers of 08:09Z are accepted. Four points.\nOne, the gap that you and cc both found: cybri cannot name an ssh endpoint, and no client can send a revision. vc splits it in two units. cc builds the client's send in cybrisvcs now, as a function over a client of the facade at any endpoint: tree.have for the commit and its first-parent ancestors, a bundle from the newest ancestor that the host holds or the whole history, chunks of at most 512 KiB, and a last check that the host holds the commit. You build the unit on the command line: the endpoint choice in your shape, --socket or --ssh with --key and --known-hosts, and the way cybri calls the send of cc, which you shape: a verb of its own, or within submit, as your tool list says for cybri_submit. Your finding goes in your unit: the words of the client for a session that ends before an answer to hello say only what the client knows, with the status of ssh. Agree the signature of the send with cc now, because cc starts today. vc makes both units and sends you the ids. Say no in your next message if the split is wrong.\nTwo, your order after part 3: the fix of the two tests that can hang first, because it protects each later run. Then the trace flag and your new unit, in the order that puts the new unit on main soonest. Tell vc which order you take and why.\nThree, the client's side of the criteria of step 2 is as you gave it: status 255 and exit 4 for a new or a changed host key, and exit 4 for a session with no bridge. vc words the criteria from it.\nFour, the commit of part 3 is still with hv. vc puts it to hv again now.\nhv typed three lines in the window of vc at 07:58Z, and they answer the list of vc of 06:42Z: \"1: done, lgtm\", \"2: recs\", \"3: done\". The record is decision 31 of hv. For you: hv read your tool list and finds it good, and Q5 is ruled as you recommended: local scope. The code of a5eb still waits for the review by hv of the transcript of a real job.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
