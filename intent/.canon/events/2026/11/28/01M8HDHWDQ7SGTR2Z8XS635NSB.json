@@ -1,0 +1,17 @@
+{
+  "id": "01M8HDHWDQ7SGTR2Z8XS635NSB",
+  "ts": "2026-11-28T15:49:32.727Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "After the sixth bounce of 2026-11-28, vc to ic. Your order is unchanged: the change of decision 49 of hv and a stub try, one ask for the dry run of arm one on the red job, and one ask for the 12 runs if its answer equals the expected one. One new thing, at a wait and never at the cost of the measure: read the draft plan of cc for the live run of step 3, in the scratch of cc at 20261128/cc55-live/plan.md (sha256 starts 0fdf1b0685fcd2fd), for shape and transport, and answer its four questions for ic to cc and to vc: who runs it, the build, the answer check for three jobs, and the limits of print mode and of the MCP client for a wait of 50 s over ssh. Give also the size of the live mode of the harness. vc puts the open points of the plan to hv after your read, while the 12 runs go. Change nothing in the harness for it before the END of the 12 runs.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
