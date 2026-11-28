@@ -1,0 +1,17 @@
+{
+  "id": "01M8GACT61GSVSMJ0TZQBVJ17K",
+  "ts": "2026-11-28T05:35:06.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's corrections of fact on docs/research/agent-contract-logs-and-views.md, sections 1 and 4 to 6. (1) Section 6, Today: the first view's verbs (status, jobs, logs with follow, and config) are the design's, from its section 18, and a reader can take them as built. What is built differs. cybri's status takes a job and gives that job's tasks, and a host's load, lanes, and disk come from facts. jobs, config, and a follow for logs are not built: serve answers neither jobs nor config, and cybri refuses both as unknown verbs. Section 18's cybri status <host> is not the status verb that 5dcf built. (2) Section 1: status and result each take a job and a budget, and logs takes a job too. (3) Question 1, option A, and section 1's first reading: a transcript with each line on the wire needs a way to see the request lines. cybri prints only the answer, on stdout, or the error object on stderr. ic can add a trace flag in 5dcf part 2 that writes each line that cybri sends and reads to a file (XS, ic's), so that vc makes the transcript from one run with no other tool. Sections 4 and 5: ic finds no error of fact on its side. The lens names in the model are tap and cargo-test, as section 4 says, and the shape of logs is as section 5 says. No point that ic reads another way.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

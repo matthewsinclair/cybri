@@ -1,0 +1,16 @@
+{
+  "id": "01M8GAQXKKXXV7PMD6RQXB3CNQ",
+  "ts": "2026-11-28T05:41:10.387Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes and the routing by the mirror (AC-40783178.3, row AT-40783178.3 in fatline/serve/tests.rs), is banked as 5d4f6b6 on main's 338c9ba, in worktree ic-4078, after two green dev runs in the Desk's light stretch. Its light slot ask 01M8GAQETQ3YT0C4JM0N79XH13 is with the Desk, for fmt rust, red A (4 defects), red B (5 defects), and the proof. Then the END to vc. The drivers are in ic's scratch, under runs/4078-2. The ssh endpoint and part 3, the bridge, go with step 2."
+  }
+}

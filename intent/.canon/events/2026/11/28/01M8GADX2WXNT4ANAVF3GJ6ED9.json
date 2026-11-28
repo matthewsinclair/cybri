@@ -1,0 +1,17 @@
+{
+  "id": "01M8GADX2WXNT4ANAVF3GJ6ED9",
+  "ts": "2026-11-28T05:35:42.172Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "The question for hv on the MCP server's registration (vc's todo 6), for vc to hold until hv returns. ic's words for hv follow. It is for a fair measure in step 3 of the build spike: the Claude that drives the howto job through cybri's MCP tools sees those tools, and no other session carries them in its context. To decide: where the cybri MCP server is registered for the Claude of the measure. The server is cybri mcp, a stdio server in the cybri binary (hv's decision 22), and a5eb builds it. Nothing waits on the answer now: the registration is a5eb's last step, before the measure. (A, recommended) Local scope, in the directory where the measure's Claude runs: claude mcp add --scope local cybri -- <bin dir>/cybri mcp. Claude Code keeps it in hv's own config, outside every tree, and only sessions in that directory see the tools. ic adds it before the measure and removes it after. Cost: one command before and one after, and nothing in any tree. (B) Project scope, as a .mcp.json file in the tree of the project where the measure runs. Every session in that project sees the tools, and the file goes into that project's history. Cost: the other sessions there carry the tools' descriptions in their context, and the file needs a commit and a removal. (C) User scope. Every session on rhadamanth, in every project, sees the tools. Cost: the widest reach. Each Claude's context carries the tools, and a session of another project can call a cybrid. The directory of the measure's Claude is ic's to choose in a5eb's plan, with vc's go, so it is not part of this question.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

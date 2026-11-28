@@ -13,12 +13,12 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes, on vc's go of 05:03Z: ic/4078-tree is rebased onto main's 8133bef, in worktree ic-4078, and ic writes it with no build until it is whole. Done: model::tree in model, and the refusals chunk_out_of_order and bundle_refused with cc's next steps. Next: the trait Mirror, Answer::mirror(), the routing, the fake as a Mirror, and the tests in fatline/serve/tests.rs. Its criterion is AC-40783178.3: ic sent vc its word on the text at 05:22Z, and vc makes the row. Then the Desk, two reds, the proof, and the END. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Part 1 is on main as 3fce3e8. Part 2, the tree shapes and the routing by the mirror (AC-40783178.3, row AT-40783178.3 in fatline/serve/tests.rs), is banked as 5d4f6b6 on main's 338c9ba, in worktree ic-4078, after two green dev runs in the Desk's light stretch. Its light slot ask 01M8GAQETQ3YT0C4JM0N79XH13 is with the Desk, for fmt rust, red A (4 defects), red B (5 defects), and the proof. Then the END to vc. The drivers are in ic's scratch, under runs/4078-2. The ssh endpoint and part 3, the bridge, go with step 2. (edited)
 - ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b (vc, 05:22Z): AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes first of all else when cc's 7d44 lands. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk. (edited)
 
 ## TODO
 
-- After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. While 5dcf part 1 waits to land, write vc the question for hv on where the cybri MCP server is registered for the spike's Claude (vc's todo 6). hv is away, and vc holds the question for hv's return. (edited)
+- After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. The question for hv on where the cybri MCP server is registered for the measure's Claude (vc's todo 6) went to vc at 05:36Z, and vc holds it for hv's return. vc's research note's question 1 asks hv if a5eb waits for hv's review of one real job's transcript, and ic offered vc a trace flag in 5dcf part 2 for that transcript. (edited)
 
 ## Holds
 

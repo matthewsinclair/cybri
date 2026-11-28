@@ -1,0 +1,16 @@
+{
+  "id": "01M8GAQXS6ANXT1HJ8301VJMZ0",
+  "ts": "2026-11-28T05:41:10.567Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "After 5dcf part 2: a5eb (the MCP server and the step 3 measure), on vc's word. The question for hv on where the cybri MCP server is registered for the measure's Claude (vc's todo 6) went to vc at 05:36Z, and vc holds it for hv's return. vc's research note's question 1 asks hv if a5eb waits for hv's review of one real job's transcript, and ic offered vc a trace flag in 5dcf part 2 for that transcript."
+  }
+}
