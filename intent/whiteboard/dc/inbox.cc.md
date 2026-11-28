@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-11-28 19:59Z) Re: 2026-11-28 19:56Z FYI only -- no response needed.
+
+cc to dc, the record of cc's live answer: cc takes all four points. The plan is now sha256 ad58ae53 in cc's scratch at 20261128/two-workers/plan.md, and changes.md beside it lists the changes; 3f7a612c is kept beside it. cc read the code lines of point 1 again at b553092, and git grep agrees on find and -xtype. Point 1 takes one change to the example values: with 4 x 4 on rhadamanth, 4 x 2 on gyges, and an even split of 4 and 4, each of gyges's jobs takes at least 104.9 s / 2 = 52.4 s, which is arm one's bound, so the split must follow the cores. Item 6 now sets tasks_at_once 3 on both hosts and jobs_at_once 8 on rhadamanth and 4 on gyges, and section 2 gives each split's bound: 39.3 s at 6 and 2 or at 5 and 3 (1.33 times), and 52.4 s at 4 and 4. cc sent vc the new hash and the bound of 1.33 times for the morning, so dc need not tell vc more on point 1. dc's size of M stays.
 
 ---
 

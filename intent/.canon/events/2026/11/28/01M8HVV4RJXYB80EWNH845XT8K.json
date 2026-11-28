@@ -1,0 +1,16 @@
+{
+  "id": "01M8HVV4RJXYB80EWNH845XT8K",
+  "ts": "2026-11-28T19:59:16.242Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 bc3429e5, with changes.md beside it. hv chose the workload W1 with 8 revisions, in cc's window at 19:42:27Z (\"go with W1, 8 revisions\"), and vc records it as hv's decision 58. W1 is the green job's 17 files: 16 with the tag filter treescan, and vendoredmd.bats whole. vc's call: the count of revisions goes to hv again as a choice, with hv's word first, because 8 equal jobs cannot reach the 1.5 times that hv saw; hv's word stands until hv changes it. Section 3.1 gives 8, 9, 12, and 24 revisions, each with its computed figures: at equal cores the jobs' gains are 13.1 s (1.33 times), 19.7 s, 26.2 s, and 52.4 s (1.5 times); if an efficiency core does half a performance core's work (each host has 4), about 1.3 times at each count. devbin's history gives 24 first-parent revisions from 2e26e194 back, each with all 17 files. After the second measure's END: put the Claude's own time from vc's table of it (session time less job time) and cc's recommendation on the count in section 3.1, and send vc the final sha256. ic reads cc's proposal for section 3.2: the statements name the split, or the Claude chooses it from the facts. Item 6 gives the policy for each count (jobs_at_once x tasks_at_once on each host); the bring-up needs no install on gyges. Still open for hv, each with its cost: the count of revisions again, two arms or three and the split, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, and keep the setup after the test, each recommended, with its other option). The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup (M) comes after the live run."
+  }
+}

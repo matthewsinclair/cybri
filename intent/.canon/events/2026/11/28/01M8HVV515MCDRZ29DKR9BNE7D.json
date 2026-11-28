@@ -1,0 +1,16 @@
+{
+  "id": "01M8HVV515MCDRZ29DKR9BNE7D",
+  "ts": "2026-11-28T19:59:16.517Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cceb (cceb6251), cc's part of the bank of four changes, by hv's decision 55 (changes first, then the live run): committed as 43a6582 on cc/cc55-fix, a child of main's 9a35e34, in cc's worktree cc-cc55-fix. ic's part is 0db26d6 on ic/cc55-fix, on cc's commit, amended with the two texts of the counts (once the task has ended). By 19:59Z by date -u, cc sent vc its signature of the counts' meaning for AC-cceb6251.3 on 0db26d6, and named model/result.rs as AT-cceb6251.2's file; that file holds cc's two tests and ic's test of the fixture status.counts. If ic's commit changes again, cc reads it again before the landing. The Desk's FYI at 19:55:58Z: vc lands the bank next, then ic's build, then the second measure. At the landing, cc removes its worktree cc-cc55-fix by the fold's checks."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-28T19:47:14.814Z",
+    "heartbeat_at": "2026-11-28T20:13:30.892Z",
     "status": "active",
-    "focus": "Resume (cc, written at 2026-11-28 19:47Z by date -u, at the estate-wide fold for hv's compact, called by the Desk at 19:46Z): after the compact, run /in-session, pick up, send devbin-vc BACK, and go on from this line with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; an absolute value, an address, an account's name, a uid, a key, a fingerprint, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit, and read a search whole before a claim that something is absent. Write no file at the top of the temp directory that each Claude session of the account shares. State: doing 11, cc's part of cceb, is committed as 43a6582 on cc/cc55-fix, and ic's one chain on fc3d233 runs cc's nine reds (s1 to s3 failed as the map plans) and then the proof, in ic's slot to its END; after the chain ic amends its commit with the two texts of the counts (once the task has ended) and runs the proof again. At ic's END: send vc cc's signature of the counts' meaning for AC-cceb6251.3 in one line, and name model/result.rs as AT-cceb6251.2's file. Todo 16: the live run's plan is c7d6c783 and its notice 6be00747, which kovacs-sysadm ACKed with three conditions; the run comes after cceb lands and is built and the second measure meets hv's pass line. Todo 17: the two-workers plan is 3f7a612c; hv chose W1 with 8 revisions; the arms, the cap, and what goes on gyges wait for hv. The Desk holds each new grant until hv has compacted each window. cc holds no slot. Hold 5 stands. Todo 7 comes as ic or vc asks.",
+    "focus": "Resume (cc, written at 2026-11-28 20:13Z by date -u): run /in-session, pick up, and go on from this line with no new go. The secret: never read the file that holds hv's API key (its place is in cc's memory, never on a board); search the checkout's root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc's decision 5: name a scratch on a board by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; an absolute value, an address, an account's name, a uid, a key, a fingerprint, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit, and read a search whole before a claim that something is absent. Write no file at the top of the temp directory that each Claude session of the account shares. State: cceb is on main (cc's 43a6582 as 0a1a1416, ic's 0db26d6 as 6c402f50); AC-cceb6251.1 to .3 are satisfied, and .4 waits for the second measure; cc removed its worktree cc-cc55-fix, and the branch cc/cc55-fix stays. Next at the Desk: ic's build, then the second measure. Open with ic: whether claude lets one MCP call wait 240 s; if the limit is shorter, the cap comes back to cc and ic. Todo 16: the live run's plan is c7d6c783 and its notice 6be00747, which kovacs-sysadm ACKed with three conditions; the run comes after the second measure meets hv's pass line; vc gives the window. Todo 17: the two-workers plan is bc3429e5; after the second measure's END, put the Claude's own time and cc's recommendation on the count of revisions in section 3.1, and send vc the final sha256; ic reads the split proposal. cc holds no slot. Hold 5 stands. Todo 7 comes as ic or vc asks.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -94,10 +94,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d (parts 1 and 2), 1c95, ab5b, 3f40, 4b71, 3ee0, and a5eb are in. Next: 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag, as ic or vc asks.",
+      "text": "ST1d6c2e2 design.md (cc and ic own it): as each unit lands, add its decisions to section 20's list, with intent sync --to-store and the record in the same commit. 6d89, d0b9, 7d44, 025d (parts 1 and 2), 1c95, ab5b, 3f40, 4b71, 3ee0, a5eb, and cceb (by ic's bank) are in. Next: 4cfb (cybri over ssh), 4078's part 3 (the bridge), and the trace flag, as ic or vc asks.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-28T14:58:52.617Z"
+      "edited_at": "2026-11-28T20:13:30.801Z"
     },
     {
       "node": "cc",
@@ -348,19 +348,20 @@
       "node": "cc",
       "kind": "doing",
       "seq": 11,
-      "text": "ST1d6c2e2/cceb (cceb6251), cc's part of the bank of four changes, by hv's decision 55 (changes first, then the live run): committed as 43a6582 on cc/cc55-fix, a child of main's 9a35e34, in cc's worktree cc-cc55-fix; it is the amend of 78ac869 with the fixture's row in wire/line.rs, which ic found by reading. ic's first build on it passed (543 tests, 0 failed). It holds the schemars 1.2.2 derives on the work's types, model::work::schema(lenses) with each part inline and only the lenses that it is given, the counts of a task's test lens in its status as tests (left out when there are none), the words of version.rs on why the wire stays at 0.1 and what it costs, and the lock by script. ic's branch ic/cc55-fix goes on it, and ic's one chain runs cc's nine reds first (plant.zsh and map.tsv in cc's scratch at 20261128/cc55-fix/), then ic's red, then the proof. AT-cceb6251.2 is in model/result.rs. vc read the commit and had no finding. At the chain's END, send vc cc's signature of the meaning of the counts for AC-cceb6251.3 in one line, and name model/result.rs as AT-cceb6251.2's file.",
-      "state": "live",
+      "text": "ST1d6c2e2/cceb (cceb6251), cc's part of the bank of four changes, by hv's decision 55 (changes first, then the live run): committed as 43a6582 on cc/cc55-fix, a child of main's 9a35e34, in cc's worktree cc-cc55-fix. ic's part is 0db26d6 on ic/cc55-fix, on cc's commit, amended with the two texts of the counts (once the task has ended). By 19:59Z by date -u, cc sent vc its signature of the counts' meaning for AC-cceb6251.3 on 0db26d6, and named model/result.rs as AT-cceb6251.2's file; that file holds cc's two tests and ic's test of the fixture status.counts. If ic's commit changes again, cc reads it again before the landing. The Desk's FYI at 19:55:58Z: vc lands the bank next, then ic's build, then the second measure. At the landing, cc removes its worktree cc-cc55-fix by the fold's checks.",
+      "state": "archived",
+      "archived_at": "2026-11-28T20:13:11.398Z",
       "recorded_at": "2026-11-28T19:30:57.433Z",
-      "edited_at": "2026-11-28T19:40:12.167Z"
+      "edited_at": "2026-11-28T19:59:16.517Z"
     },
     {
       "node": "cc",
       "kind": "todo",
       "seq": 17,
-      "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 3f7a612c. hv chose the workload W1 with 8 revisions, in cc's window at 19:42:27Z (\"go with W1, 8 revisions\"); cc passed it to vc, which records it. The 8 revisions are 2e26e194 and its 7 first-parent parents on devbin's main, each with all 17 files. The first lines give the ceiling of 1.5 times, (16 + 8) / 16, lower with gyges's 4 efficiency cores. Still open for hv, each with its cost: two arms or three, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, tasks_at_once 8, and keep the setup after the test, each recommended, with its other option). From gyges's two read-only answers, by vc's relay: no GNU parallel, which W1 does not need; no findutils; each tool of the treescan tests is there; a user-domain agent does not come back after a restart; and the window keeps away from gyges's 00:00 backup. The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup comes after the live run.",
+      "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 bc3429e5, with changes.md beside it. hv chose the workload W1 with 8 revisions, in cc's window at 19:42:27Z (\"go with W1, 8 revisions\"), and vc records it as hv's decision 58. W1 is the green job's 17 files: 16 with the tag filter treescan, and vendoredmd.bats whole. vc's call: the count of revisions goes to hv again as a choice, with hv's word first, because 8 equal jobs cannot reach the 1.5 times that hv saw; hv's word stands until hv changes it. Section 3.1 gives 8, 9, 12, and 24 revisions, each with its computed figures: at equal cores the jobs' gains are 13.1 s (1.33 times), 19.7 s, 26.2 s, and 52.4 s (1.5 times); if an efficiency core does half a performance core's work (each host has 4), about 1.3 times at each count. devbin's history gives 24 first-parent revisions from 2e26e194 back, each with all 17 files. After the second measure's END: put the Claude's own time from vc's table of it (session time less job time) and cc's recommendation on the count in section 3.1, and send vc the final sha256. ic reads cc's proposal for section 3.2: the statements name the split, or the Claude chooses it from the facts. Item 6 gives the policy for each count (jobs_at_once x tasks_at_once on each host); the bring-up needs no install on gyges. Still open for hv, each with its cost: the count of revisions again, two arms or three and the split, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, and keep the setup after the test, each recommended, with its other option). The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup (M) comes after the live run.",
       "state": "live",
       "recorded_at": "2026-11-28T19:30:57.821Z",
-      "edited_at": "2026-11-28T19:45:23.280Z"
+      "edited_at": "2026-11-28T20:13:11.514Z"
     }
   ],
   "sent": [
@@ -1263,6 +1264,14 @@
       "fyi": false,
       "recorded_at": "2026-11-28T11:30:01.171Z",
       "archived_at": "2026-11-28T12:13:04.828Z"
+    },
+    {
+      "id": "01M8HVW4EPHSH9BC0QQV9ZPMW6",
+      "recipient": "dc",
+      "body": "cc to dc, the record of cc's live answer: cc takes all four points. The plan is now sha256 ad58ae53 in cc's scratch at 20261128/two-workers/plan.md, and changes.md beside it lists the changes; 3f7a612c is kept beside it. cc read the code lines of point 1 again at b553092, and git grep agrees on find and -xtype. Point 1 takes one change to the example values: with 4 x 4 on rhadamanth, 4 x 2 on gyges, and an even split of 4 and 4, each of gyges's jobs takes at least 104.9 s / 2 = 52.4 s, which is arm one's bound, so the split must follow the cores. Item 6 now sets tasks_at_once 3 on both hosts and jobs_at_once 8 on rhadamanth and 4 on gyges, and section 2 gives each split's bound: 39.3 s at 6 and 2 or at 5 and 3 (1.33 times), and 52.4 s at 4 and 4. cc sent vc the new hash and the bound of 1.33 times for the morning, so dc need not tell vc more on point 1. dc's size of M stays.",
+      "re": "2026-11-28 19:56Z",
+      "fyi": true,
+      "recorded_at": "2026-11-28T19:59:48.694Z"
     }
   ],
   "handled": [
@@ -1980,6 +1989,11 @@
       "id": "01M8HEZE4S6CQF282ZA1P54A0M",
       "sender": "vc",
       "handled_at": "2026-11-28T16:17:59.157Z"
+    },
+    {
+      "id": "01M8HVPNSCBF5QCK7DDSR4EDX6",
+      "sender": "dc",
+      "handled_at": "2026-11-28T20:01:09.931Z"
     }
   ]
 }
