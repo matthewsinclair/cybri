@@ -17,6 +17,9 @@
 //!   connection, and [`calls`] holds the params and results that no other
 //!   type gives. A [`refusal::Refusal`] says why the host does not do what a
 //!   call asks.
+//! - Trees go to a host. [`tree`] holds the shapes of `tree.have`, which
+//!   says which revisions the host's mirror holds, and of `tree.put`, which
+//!   sends a git bundle to the mirror in chunks.
 
 pub mod calls;
 pub mod counts;
@@ -28,6 +31,7 @@ pub mod lens;
 pub mod refusal;
 pub mod result;
 pub mod state;
+pub mod tree;
 pub mod verdict;
 pub mod work;
 

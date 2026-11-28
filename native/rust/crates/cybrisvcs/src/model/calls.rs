@@ -81,11 +81,21 @@ pub struct Wait {
 
 /// Reads the jobs of a wait, and refuses a list with none.
 fn at_least_one<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<JobId>, D::Error> {
-  let jobs = Vec::<JobId>::deserialize(deserializer)?;
-  if jobs.is_empty() {
-    Err(serde::de::Error::custom("a wait names at least one job"))
+  non_empty(deserializer, "a wait names at least one job")
+}
+
+/// Reads a list, and refuses a list with no items. `rule` is the error's
+/// words: what the list holds at least one of.
+pub(crate) fn non_empty<'de, D, T>(deserializer: D, rule: &str) -> Result<Vec<T>, D::Error>
+where
+  D: Deserializer<'de>,
+  T: Deserialize<'de>,
+{
+  let items = Vec::<T>::deserialize(deserializer)?;
+  if items.is_empty() {
+    Err(serde::de::Error::custom(rule))
   } else {
-    Ok(jobs)
+    Ok(items)
   }
 }
 

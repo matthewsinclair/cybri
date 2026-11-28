@@ -4,9 +4,11 @@
 //! [`mod@line`] and [`envelope`]. The first call on a connection is `hello`,
 //! which carries each side's [`version`]. Every error names its kind and the
 //! step to take next: see [`error`]. A list that a budget cuts says what it
-//! left out: see [`Shown`]. Text from a run is [`Untrusted`]. While the major
-//! version is 0, every shape refuses fields it does not know.
+//! left out: see [`Shown`]. Text from a run is [`Untrusted`]. Bytes go as
+//! base64: see [`mod@base64`]. While the major version is 0, every shape
+//! refuses fields it does not know.
 
+pub mod base64;
 pub mod budget;
 pub(crate) mod decimal;
 pub mod envelope;

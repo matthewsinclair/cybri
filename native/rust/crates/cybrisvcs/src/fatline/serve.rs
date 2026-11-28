@@ -7,6 +7,11 @@
 //! request line, gives the call to the function of [`Answer`] for its
 //! method, and writes one response line, one call at a time.
 //!
+//! A host with a mirror answers the tree methods too: [`Answer::mirror`]
+//! gives the [`Mirror`], and the answer to `hello` names `tree.have` and
+//! `tree.put` only then. On a host with no mirror, a call to either gets
+//! `method_not_found`.
+//!
 //! serve refuses these, each with its error object:
 //!
 //! - a call before `hello` (`hello_required`), and a second `hello`
@@ -46,6 +51,7 @@ use crate::model::facts::Facts;
 use crate::model::ids::{IdError, IdentityName};
 use crate::model::refusal::Refusal;
 use crate::model::result::{JobResult, JobStatus};
+use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
 use crate::wire::envelope::{Id, Message, Request, Response};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::{self, Hello, Peer};
@@ -89,6 +95,27 @@ pub trait Answer: Sync {
   /// cancel of a queued job takes it from the queue, and each of its tasks
   /// ends as not run.
   fn cancel(&self, caller: &Caller, cancel: JobRef) -> Result<Cancelled, Refusal>;
+
+  /// The host's mirror, which answers the tree methods. A host with no
+  /// mirror answers neither, so the answer to `hello` does not name them.
+  fn mirror(&self) -> Option<&dyn Mirror> {
+    None
+  }
+}
+
+/// What the host's mirror answers: the tree methods. The mirror is the store
+/// of each project's objects that a job's workspace is cloned from. serve
+/// gives each function the caller that `hello` fixed, so a transfer belongs
+/// to the caller that began it. cc's facade implements it on a host that has
+/// a mirror.
+pub trait Mirror: Sync {
+  /// `tree.have`: each revision of the call that the mirror holds, in the
+  /// call's order.
+  fn have(&self, caller: &Caller, have: TreeHave) -> Result<Held, Refusal>;
+
+  /// `tree.put`: takes one chunk of a bundle, and gives what the host holds
+  /// of the bundle.
+  fn put(&self, caller: &Caller, put: TreePut) -> Result<Receipt, Refusal>;
 }
 
 /// How serve runs.
@@ -165,12 +192,13 @@ where
   })
 }
 
-/// The methods that serve answers, in the order of [`Method::ALL`]. The
-/// answer to `hello` names them.
-pub fn served() -> Vec<Method> {
+/// The methods that serve answers for this host, in the order of
+/// [`Method::ALL`]. The answer to `hello` names them. The tree methods are
+/// among them only when the host has a mirror.
+pub fn served(answer: &dyn Answer) -> Vec<Method> {
   Method::ALL
     .into_iter()
-    .filter(|method| route_of(*method).is_some())
+    .filter(|method| route_on(answer, *method).is_some())
     .collect()
 }
 
@@ -222,7 +250,7 @@ fn respond(
 ) -> Result<Value, ErrorObject> {
   let route = request
     .known_method()
-    .and_then(route_of)
+    .and_then(|method| route_on(answer, method))
     .ok_or_else(|| not_answered(request))?;
   match route {
     Route::Hello if caller.is_some() => Err(hello_again()),
@@ -231,27 +259,37 @@ fn respond(
       *caller = Some(fixed);
       Ok(result)
     }
-    Route::Call(handler) => match caller.as_ref() {
-      Some(caller) => handler(answer, caller, request),
-      None => Err(hello::hello_required(request.method())),
-    },
+    Route::Call(handler) => handler(answer, greeted(caller.as_ref(), request)?, request),
+    Route::Tree(mirror, handler) => handler(mirror, greeted(caller.as_ref(), request)?, request),
   }
 }
 
+/// The caller that `hello` fixed, or `hello_required` before it.
+fn greeted<'c>(caller: Option<&'c Caller>, request: &Request) -> Result<&'c Caller, ErrorObject> {
+  caller.ok_or_else(|| hello::hello_required(request.method()))
+}
+
 /// What serve does with a method that it answers.
-enum Route {
+enum Route<'a> {
   /// `hello`, which serve answers itself.
   Hello,
   /// A call, which a function of [`Answer`] answers.
   Call(Handler),
+  /// A tree method, which a function of the host's [`Mirror`] answers.
+  Tree(&'a dyn Mirror, TreeHandler),
 }
 
 /// A function that answers one method, with the caller that `hello` fixed.
 type Handler = fn(&dyn Answer, &Caller, &Request) -> Result<Value, ErrorObject>;
 
-/// The route of each method that serve answers. The match names each
+/// A function that answers one tree method, with the caller that `hello`
+/// fixed.
+type TreeHandler = fn(&dyn Mirror, &Caller, &Request) -> Result<Value, ErrorObject>;
+
+/// The route of each method that serve answers on this host. A tree method
+/// has a route only when the host has a mirror. The match names each
 /// method, so a method that the protocol adds needs a choice here.
-fn route_of(method: Method) -> Option<Route> {
+fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
   let route = match method {
     Method::Hello => Route::Hello,
     Method::Facts => Route::Call(|answer, caller, request| {
@@ -275,12 +313,13 @@ fn route_of(method: Method) -> Option<Route> {
     Method::Cancel => {
       Route::Call(|answer, caller, request| call(request, |cancel| answer.cancel(caller, cancel)))
     }
-    Method::Config
-    | Method::Jobs
-    | Method::TreeHave
-    | Method::TreePut
-    | Method::ApprovalsList
-    | Method::ApprovalsGrant => return None,
+    Method::TreeHave => Route::Tree(answer.mirror()?, |mirror, caller, request| {
+      call(request, |have| mirror.have(caller, have))
+    }),
+    Method::TreePut => Route::Tree(answer.mirror()?, |mirror, caller, request| {
+      call(request, |put| mirror.put(caller, put))
+    }),
+    Method::Config | Method::Jobs | Method::ApprovalsList | Method::ApprovalsGrant => return None,
   };
   Some(route)
 }
@@ -313,7 +352,7 @@ fn greet(
   request: &Request,
 ) -> Result<(Value, Caller), ErrorObject> {
   let greeting = request.params_as::<Hello>()?;
-  let ok = hello::answer(CURRENT, &config.host, &served(), &greeting)?;
+  let ok = hello::answer(CURRENT, &config.host, &served(answer), &greeting)?;
   let caller = match &greeting.identity {
     None => Caller::Local,
     Some(name) => Caller::Agent(IdentityName::parse(name).map_err(|error| not_a_name(&error))?),

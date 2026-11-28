@@ -4,6 +4,13 @@
 //! and a connection over the cap, each with its error object. A typed
 //! refusal from the trait reaches the wire as the error object.
 //!
+//! The tests of the tree methods are the acceptance test AT-40783178.3, for
+//! AC-40783178.3: a host with a mirror names `tree.have` and `tree.put` in
+//! its hello, and a host with none names neither and answers neither. Each
+//! tree call carries its params and the connection's identity to the
+//! mirror, and the mirror's answer or refusal reaches the client. A tree
+//! call whose params break a rule of their shape reaches no mirror.
+//!
 //! Each test serves a fake of [`Answer`] on a thread of its own, and gives
 //! it connections made with [`UnixStream::pair`]. At its end each test
 //! closes its connections, and serve then returns, so no thread of serve
@@ -21,8 +28,10 @@ use crate::fatline::testing::{
 use crate::model::LensName;
 use crate::model::calls::Until;
 use crate::model::event::Stream;
-use crate::model::ids::{RequestId, TaskPath};
+use crate::model::grant::{Widening, Widenings};
+use crate::model::ids::{RequestId, Rev, Sha256, TaskPath};
 use crate::model::refusal;
+use crate::model::tree::{MAX_CHUNK_BYTES, one_of_each_why};
 use crate::model::work::Seconds;
 use crate::wire::Budget;
 use crate::wire::envelope::ResultError;
@@ -56,17 +65,33 @@ fn params_of(method: Method) -> Option<Value> {
       budget: Budget::DEFAULT,
     }),
     Method::Cancel => serde_json::to_value(JobRef { job: job() }),
+    Method::TreeHave => serde_json::to_value(TreeHave {
+      repo: work().workspace.repo,
+      revs: vec![work().workspace.rev],
+    }),
+    Method::TreePut => serde_json::to_value(TreePut {
+      repo: work().workspace.repo,
+      bundle: Sha256::of(b"abcd"),
+      size: 4,
+      offset: 0,
+      data: b"abcd".to_vec(),
+    }),
     other => panic!("the test has no params for {}", other.as_str()),
   };
   Some(params.unwrap())
 }
 
-/// The methods that serve answers after hello.
-fn calls() -> Vec<Method> {
-  served()
+/// The methods that serve answers after hello, for this host.
+fn calls(answer: &dyn Answer) -> Vec<Method> {
+  served(answer)
     .into_iter()
     .filter(|method| *method != Method::Hello)
     .collect()
+}
+
+/// A host with no mirror, and a host with one.
+fn hosts() -> [Fake; 2] {
+  [Fake::default(), Fake::mirrored()]
 }
 
 /// The client's end of one connection.
@@ -166,7 +191,7 @@ fn a_call_before_hello_is_refused_and_hello_then_names_the_methods_served() {
     let early = refused(client.call(Method::Facts, None));
     assert_eq!(early.kind(), ErrorKind::HelloRequired);
     let greeted: HelloOk = serde_json::from_value(ok(client.hello(None))).unwrap();
-    let names: Vec<&str> = served().into_iter().map(Method::as_str).collect();
+    let names: Vec<&str> = served(&fake).into_iter().map(Method::as_str).collect();
     assert_eq!(greeted.methods, names);
     assert_eq!(greeted.peer, host_peer());
     assert_eq!(greeted.proto, CURRENT);
@@ -275,36 +300,37 @@ fn an_identity_that_is_not_a_name_gets_invalid_params_and_fixes_no_caller() {
 
 #[test]
 fn each_method_that_hello_names_reaches_its_own_function_and_its_result_reaches_the_wire() {
-  let fake = Fake::default();
-  serving(&fake, 1, |connector| {
-    let mut client = connector.connect();
-    ok(client.hello(None));
-    for method in calls() {
-      let params = params_of(method);
-      let result = ok(client.call(method, params.clone()));
-      let last = fake.calls().pop().unwrap();
-      let name = method.as_str();
-      assert_eq!(last.method, method, "{name} reached another function");
-      assert_eq!(last.caller, Caller::Local, "{name} had another caller");
-      assert_eq!(
-        last.params,
-        params.unwrap_or(Value::Null),
-        "the params of {name} changed on the way"
-      );
-      assert_eq!(
-        last.result,
-        Some(result),
-        "the result of {name} changed on the way"
-      );
-    }
-  })
-  .assert_clean();
+  for fake in hosts() {
+    serving(&fake, 1, |connector| {
+      let mut client = connector.connect();
+      ok(client.hello(None));
+      for method in calls(&fake) {
+        let params = params_of(method);
+        let result = ok(client.call(method, params.clone()));
+        let last = fake.calls().pop().unwrap();
+        let name = method.as_str();
+        assert_eq!(last.method, method, "{name} reached another function");
+        assert_eq!(last.caller, Caller::Local, "{name} had another caller");
+        assert_eq!(
+          last.params,
+          params.unwrap_or(Value::Null),
+          "the params of {name} changed on the way"
+        );
+        assert_eq!(
+          last.result,
+          Some(result),
+          "the result of {name} changed on the way"
+        );
+      }
+    })
+    .assert_clean();
+  }
 }
 
 #[test]
 fn a_method_that_hello_does_not_name_gets_method_not_found_and_reaches_no_function() {
   let fake = Fake::default();
-  let served = served();
+  let served = served(&fake);
   serving(&fake, 1, |connector| {
     let mut client = connector.connect();
     ok(client.hello(None));
@@ -332,30 +358,31 @@ fn a_method_that_hello_does_not_name_gets_method_not_found_and_reaches_no_functi
 
 #[test]
 fn params_that_do_not_fit_their_method_get_invalid_params_so_no_params_carry_an_identity() {
-  let fake = Fake::default();
-  serving(&fake, 1, |connector| {
-    let mut client = connector.connect();
-    ok(client.hello(None));
-    for method in calls() {
-      let mut params = params_of(method).unwrap_or_else(|| json!({}));
-      if let Some(object) = params.as_object_mut() {
-        object.insert("identity".to_owned(), json!("agent-1"));
+  for fake in hosts() {
+    serving(&fake, 1, |connector| {
+      let mut client = connector.connect();
+      ok(client.hello(None));
+      for method in calls(&fake) {
+        let mut params = params_of(method).unwrap_or_else(|| json!({}));
+        if let Some(object) = params.as_object_mut() {
+          object.insert("identity".to_owned(), json!("agent-1"));
+        }
+        let error = refused(client.call(method, Some(params)));
+        assert_eq!(
+          error.kind(),
+          ErrorKind::InvalidParams,
+          "{} took an identity in its params",
+          method.as_str()
+        );
       }
-      let error = refused(client.call(method, Some(params)));
-      assert_eq!(
-        error.kind(),
-        ErrorKind::InvalidParams,
-        "{} took an identity in its params",
-        method.as_str()
-      );
-    }
-  })
-  .assert_clean();
-  assert_eq!(
-    fake.methods(),
-    [Method::Hello],
-    "params that do not fit reached the trait"
-  );
+    })
+    .assert_clean();
+    assert_eq!(
+      fake.methods(),
+      [Method::Hello],
+      "params that do not fit reached the trait"
+    );
+  }
 }
 
 #[test]
@@ -399,18 +426,19 @@ fn each_typed_refusal_reaches_the_wire_as_the_error_object_of_its_kind() {
 
 #[test]
 fn a_refusal_from_each_function_of_the_trait_reaches_the_wire() {
-  let fake = Fake::default();
   let want = Refusal::JobUnknown { job: job() };
-  serving(&fake, 1, |connector| {
-    let mut client = connector.connect();
-    ok(client.hello(None));
-    fake.refuse(Some(want.clone()));
-    for method in calls() {
-      let error = refused(client.call(method, params_of(method)));
-      assert_eq!(error.kind(), want.kind(), "{}", method.as_str());
-    }
-  })
-  .assert_clean();
+  for fake in hosts() {
+    serving(&fake, 1, |connector| {
+      let mut client = connector.connect();
+      ok(client.hello(None));
+      fake.refuse(Some(want.clone()));
+      for method in calls(&fake) {
+        let error = refused(client.call(method, params_of(method)));
+        assert_eq!(error.kind(), want.kind(), "{}", method.as_str());
+      }
+    })
+    .assert_clean();
+  }
 }
 
 #[test]
@@ -541,4 +569,223 @@ fn serve_returns_the_error_of_its_listener_after_each_connection_has_closed() {
     "serve reported {:?}",
     served.reports
   );
+}
+
+/// A chunk of one bundle on the wire, as a client writes it, with its data
+/// as the client sends it.
+fn chunk_on_the_wire(size: u64, offset: u64, data: &str) -> Value {
+  json!({
+    "repo": "devbin",
+    "bundle": Sha256::of(b"bundle"),
+    "size": size,
+    "offset": offset,
+    "data": data,
+  })
+}
+
+#[test]
+fn a_host_with_a_mirror_names_the_tree_methods_in_its_hello_and_answers_them() {
+  let fake = Fake::mirrored();
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    let greeted: HelloOk = serde_json::from_value(ok(client.hello(None))).unwrap();
+    for method in [Method::TreeHave, Method::TreePut] {
+      let name = method.as_str();
+      assert!(greeted.methods.iter().any(|named| named == name), "{name}");
+      ok(client.call(method, params_of(method)));
+    }
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello, Method::TreeHave, Method::TreePut]
+  );
+}
+
+#[test]
+fn a_host_with_no_mirror_names_neither_tree_method_and_a_call_to_either_gets_method_not_found() {
+  let fake = Fake::default();
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    let greeted: HelloOk = serde_json::from_value(ok(client.hello(None))).unwrap();
+    for method in [Method::TreeHave, Method::TreePut] {
+      let name = method.as_str();
+      assert!(!greeted.methods.iter().any(|named| named == name), "{name}");
+      let error = refused(client.call(method, params_of(method)));
+      assert_eq!(error.kind(), ErrorKind::MethodNotFound, "{name}");
+    }
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello],
+    "a tree method reached a host with no mirror"
+  );
+}
+
+#[test]
+fn tree_have_carries_its_repo_and_its_revs_to_the_mirror_with_the_callers_identity() {
+  let fake = Fake::mirrored();
+  let held = work().workspace.rev;
+  let other = Rev::parse(&"b".repeat(40)).unwrap();
+  let have = TreeHave {
+    repo: work().workspace.repo,
+    revs: vec![held.clone(), other, held.clone()],
+  };
+  let params = serde_json::to_value(&have).unwrap();
+  let mut answer = None;
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(Some("agent-1")));
+    answer = Some(ok(client.call(Method::TreeHave, Some(params.clone()))));
+  })
+  .assert_clean();
+  let call = fake.calls().pop().unwrap();
+  assert_eq!(call.method, Method::TreeHave);
+  assert_eq!(call.caller, Caller::Agent(agent("agent-1")));
+  assert_eq!(call.params, params);
+  assert_eq!(answer, call.result, "held is not as the mirror answered");
+  assert_eq!(answer, Some(json!({ "held": [&held, &held] })));
+}
+
+#[test]
+fn tree_put_carries_one_chunk_with_its_data_decoded_from_base64_and_gives_the_mirrors_receipt() {
+  let fake = Fake::mirrored();
+  // Bytes that are not text, in base64 on the wire.
+  let chunks = [
+    chunk_on_the_wire(8, 0, "+/8AAQ=="),
+    chunk_on_the_wire(8, 4, "AQID/w=="),
+  ];
+  let mut receipts = Vec::new();
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(Some("agent-1")));
+    for chunk in chunks {
+      receipts.push(ok(client.call(Method::TreePut, Some(chunk))));
+    }
+  })
+  .assert_clean();
+  let decoded: Vec<(u64, Vec<u8>)> = fake
+    .chunks()
+    .into_iter()
+    .map(|put| (put.offset, put.data))
+    .collect();
+  assert_eq!(
+    decoded,
+    [
+      (0, vec![0xfb, 0xff, 0x00, 0x01]),
+      (4, vec![0x01, 0x02, 0x03, 0xff]),
+    ]
+  );
+  assert_eq!(
+    receipts,
+    [
+      json!({ "received": 4, "whole": false }),
+      json!({ "received": 8, "whole": true }),
+    ]
+  );
+  let one = Caller::Agent(agent("agent-1"));
+  let seen: Vec<(Method, Caller, Option<Value>)> = fake
+    .calls()
+    .into_iter()
+    .skip(1)
+    .map(|call| (call.method, call.caller, call.result))
+    .collect();
+  let want: Vec<(Method, Caller, Option<Value>)> = receipts
+    .into_iter()
+    .map(|receipt| (Method::TreePut, one.clone(), Some(receipt)))
+    .collect();
+  assert_eq!(
+    seen, want,
+    "a chunk had another caller, or its receipt changed"
+  );
+}
+
+#[test]
+fn a_tree_call_that_breaks_a_rule_of_its_shape_gets_invalid_params_and_reaches_no_mirror() {
+  let fake = Fake::mirrored();
+  let most = u64::try_from(MAX_CHUNK_BYTES).unwrap();
+  let too_long = serde_json::to_value(TreePut {
+    repo: work().workspace.repo,
+    bundle: Sha256::of(b"bundle"),
+    size: most * 2,
+    offset: 0,
+    data: vec![0; MAX_CHUNK_BYTES + 1],
+  })
+  .unwrap();
+  let mut have = params_of(Method::TreeHave).unwrap();
+  have["identity"] = json!("agent-1");
+  let mut put = params_of(Method::TreePut).unwrap();
+  put["identity"] = json!("agent-1");
+  let haves = [
+    ("no revision", json!({ "repo": "devbin", "revs": [] })),
+    ("an identity", have),
+  ];
+  let puts = [
+    ("no byte", chunk_on_the_wire(1, 0, "")),
+    ("more than 512 KiB", too_long),
+    ("an end past the size", chunk_on_the_wire(4, 2, "YWJj")),
+    ("no padding", chunk_on_the_wire(8, 0, "+/8")),
+    ("the URL alphabet", chunk_on_the_wire(8, 0, "-_8=")),
+    ("a line break", chunk_on_the_wire(8, 0, "+/8=\n+/8=")),
+    ("an identity", put),
+  ];
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(None));
+    for (case, params) in haves {
+      let error = refused(client.call(Method::TreeHave, Some(params)));
+      assert_eq!(error.kind(), ErrorKind::InvalidParams, "tree.have: {case}");
+    }
+    for (case, params) in puts {
+      let error = refused(client.call(Method::TreePut, Some(params)));
+      assert_eq!(error.kind(), ErrorKind::InvalidParams, "tree.put: {case}");
+    }
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello],
+    "a call that breaks a rule reached the mirror"
+  );
+  assert!(fake.chunks().is_empty(), "a chunk reached the mirror");
+}
+
+#[test]
+fn each_refusal_that_a_mirror_gives_reaches_the_client_by_its_kind_with_its_data_and_next_step() {
+  let fake = Fake::mirrored();
+  let bundle = Sha256::of(b"abcd");
+  let mut refusals = vec![
+    Refusal::NotAllowed {
+      widenings: Widenings(vec![Widening::Repo]),
+    },
+    Refusal::DiskLow {
+      free_bytes: 1 << 20,
+      need_bytes: 1 << 30,
+    },
+    Refusal::ChunkOutOfOrder {
+      bundle,
+      received: 4,
+    },
+  ];
+  refusals.extend(
+    one_of_each_why()
+      .into_iter()
+      .map(|why| Refusal::BundleRefused { bundle, why }),
+  );
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(None));
+    for want in &refusals {
+      fake.refuse(Some(want.clone()));
+      let error = refused(client.call(Method::TreePut, params_of(Method::TreePut)));
+      assert_eq!(error.kind(), want.kind(), "{want:?}");
+      assert_eq!(error.code(), want.kind().code(), "{want:?}");
+      assert_eq!(error.message(), want.to_string(), "{want:?}");
+      assert_eq!(error.next(), want.next(), "{want:?}");
+      let detail = serde_json::to_value(want).unwrap();
+      assert_eq!(error.detail(), Some(&detail), "{want:?}");
+    }
+  })
+  .assert_clean();
 }

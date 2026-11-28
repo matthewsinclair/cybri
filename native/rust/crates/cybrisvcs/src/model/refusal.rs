@@ -10,7 +10,10 @@
 use serde::Serialize;
 
 use crate::model::grant::Widenings;
-use crate::model::ids::{IdentityName, JobId, RepoName, RequestId, Rev, TaskPath, VerbName};
+use crate::model::ids::{
+  IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
+};
+use crate::model::tree::BundleError;
 use crate::model::work::WorkError;
 use crate::wire::{ErrorKind, Method};
 
@@ -93,6 +96,24 @@ pub enum Refusal {
     /// The identity.
     identity: IdentityName,
   },
+  /// A chunk of a bundle does not start where the host's copy of that
+  /// bundle ends. A transfer that the host dropped holds no bytes.
+  #[error("the host holds {received} bytes of bundle {bundle}, and the chunk starts elsewhere")]
+  ChunkOutOfOrder {
+    /// The bundle.
+    bundle: Sha256,
+    /// The bytes of the bundle that the host holds, from its start. The
+    /// next chunk starts here.
+    received: u64,
+  },
+  /// The host does not take the bundle, and keeps none of its bytes.
+  #[error("the host does not take bundle {bundle}: {why}")]
+  BundleRefused {
+    /// The bundle.
+    bundle: Sha256,
+    /// Why the host does not take it.
+    why: BundleError,
+  },
   /// The host failed in a way that the call did not cause.
   #[error("the host failed: {what}")]
   Internal {
@@ -115,6 +136,8 @@ impl Refusal {
       Refusal::TaskUnknown { .. } => ErrorKind::TaskUnknown,
       Refusal::DiskLow { .. } => ErrorKind::DiskLow,
       Refusal::IdentityUnknown { .. } => ErrorKind::IdentityUnknown,
+      Refusal::ChunkOutOfOrder { .. } => ErrorKind::ChunkOutOfOrder,
+      Refusal::BundleRefused { .. } => ErrorKind::BundleRefused,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -146,15 +169,39 @@ impl Refusal {
         Method::Status.as_str()
       ),
       Refusal::DiskLow { .. } => {
-        "submit again when the host has more free space, or submit to another host".to_owned()
+        "call again when the host has more free space, or use another host".to_owned()
       }
       Refusal::IdentityUnknown { .. } => {
         "connect with an identity that the host's policy names".to_owned()
       }
+      Refusal::ChunkOutOfOrder { bundle, received } => {
+        format!("send the chunk of bundle {bundle} that starts at byte {received}")
+      }
+      Refusal::BundleRefused { bundle, why } => bundle_next(bundle, why),
       Refusal::Internal { .. } => {
         "call again once, and if the host fails again, tell the host's owner".to_owned()
       }
     }
+  }
+}
+
+/// The step to take next for a bundle that the host does not take, by why.
+fn bundle_next(bundle: &Sha256, why: &BundleError) -> String {
+  match why {
+    BundleError::SizeChanged { .. } => {
+      format!("send bundle {bundle} again from its start, with its size in each chunk")
+    }
+    BundleError::NotItsDigest => {
+      "send the bundle again from its start, named by the SHA-256 of the bytes that you send"
+        .to_owned()
+    }
+    BundleError::NotABundle { .. } => {
+      "make the bundle again with git bundle create, and send it from its start".to_owned()
+    }
+    BundleError::MissingBase { .. } => format!(
+      "call {}, make the bundle again on a base that the host holds, and send it from its start",
+      Method::TreeHave.as_str()
+    ),
   }
 }
 
@@ -200,6 +247,14 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
     },
     Refusal::IdentityUnknown {
       identity: IdentityName::parse("agent-1").unwrap(),
+    },
+    Refusal::ChunkOutOfOrder {
+      bundle: Sha256::of(b"bundle"),
+      received: 0,
+    },
+    Refusal::BundleRefused {
+      bundle: Sha256::of(b"bundle"),
+      why: BundleError::NotItsDigest,
     },
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
@@ -249,6 +304,21 @@ mod tests {
   }
 
   #[test]
+  fn each_why_of_a_refused_bundle_has_a_next_step_of_its_own() {
+    let bundle = Sha256::of(b"bundle");
+    let steps: Vec<String> = crate::model::tree::one_of_each_why()
+      .into_iter()
+      .map(|why| Refusal::BundleRefused { bundle, why }.next())
+      .collect();
+    let distinct: BTreeSet<&String> = steps.iter().collect();
+    assert_eq!(
+      distinct.len(),
+      steps.len(),
+      "two whys share a step: {steps:?}"
+    );
+  }
+
+  #[test]
   fn the_detail_is_the_fields_with_no_tag() {
     let refusal = Refusal::TaskUnknown {
       job: JobId::parse("j1").unwrap(),
@@ -257,6 +327,41 @@ mod tests {
     assert_eq!(
       serde_json::to_value(refusal).unwrap(),
       json!({ "job": "j1", "task": "1.2" })
+    );
+  }
+
+  #[test]
+  fn a_refused_chunk_or_bundle_names_the_bundle_in_its_detail() {
+    let bundle = Sha256::of(b"bundle");
+    let out_of_order = Refusal::ChunkOutOfOrder {
+      bundle,
+      received: 4,
+    };
+    assert_eq!(
+      serde_json::to_value(out_of_order).unwrap(),
+      json!({ "bundle": bundle, "received": 4 })
+    );
+    let refused = Refusal::BundleRefused {
+      bundle,
+      why: BundleError::SizeChanged { first: 1, size: 2 },
+    };
+    assert_eq!(
+      serde_json::to_value(refused).unwrap(),
+      json!({ "bundle": bundle, "why": { "size_changed": { "first": 1, "size": 2 } } })
+    );
+  }
+
+  #[test]
+  fn the_next_step_of_a_refused_chunk_names_the_byte_where_the_next_chunk_starts() {
+    let bundle = Sha256::of(b"bundle");
+    let next = Refusal::ChunkOutOfOrder {
+      bundle,
+      received: 4,
+    }
+    .next();
+    assert!(
+      next.contains(&bundle.to_string()) && next.contains("byte 4"),
+      "{next}"
     );
   }
 }

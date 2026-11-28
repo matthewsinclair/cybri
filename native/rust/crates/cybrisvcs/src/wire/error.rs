@@ -50,6 +50,11 @@ wire_names! {
     DiskLow => "disk_low",
     /// The host's policy has no such identity.
     IdentityUnknown => "identity_unknown",
+    /// A chunk of a bundle does not start where the host's copy of that
+    /// bundle ends.
+    ChunkOutOfOrder => "chunk_out_of_order",
+    /// The host does not take the bundle.
+    BundleRefused => "bundle_refused",
   }
 }
 
@@ -78,6 +83,8 @@ impl ErrorKind {
       ErrorKind::TaskUnknown => 1008,
       ErrorKind::DiskLow => 1009,
       ErrorKind::IdentityUnknown => 1010,
+      ErrorKind::ChunkOutOfOrder => 1011,
+      ErrorKind::BundleRefused => 1012,
     }
   }
 

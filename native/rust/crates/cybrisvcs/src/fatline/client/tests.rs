@@ -83,12 +83,12 @@ fn line(response: Response) -> Vec<u8> {
   encode_line(&Message::Response(response)).unwrap()
 }
 
-/// The host's answer to hello, as serve gives it.
+/// The host's answer to hello, as serve gives it on a host with no mirror.
 fn hello_ok() -> Vec<u8> {
   let ok = HelloOk {
     proto: CURRENT,
     peer: host_peer(),
-    methods: served()
+    methods: served(&Fake::default())
       .into_iter()
       .map(|method| method.as_str().to_owned())
       .collect(),
@@ -120,7 +120,7 @@ fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve()
   let fake = Fake::default();
   serving(&fake, 1, |connector| {
     let mut client = Client::over(connected(connector), &client_peer()).unwrap();
-    let names: Vec<&str> = served().into_iter().map(Method::as_str).collect();
+    let names: Vec<&str> = served(&fake).into_iter().map(Method::as_str).collect();
     assert_eq!(client.host().methods, names);
     assert_eq!(client.host().peer, host_peer());
     let submit = Submit {
@@ -162,7 +162,7 @@ fn a_refusal_reaches_the_client_with_its_kind_and_its_detail() {
 #[test]
 fn a_method_that_the_hello_does_not_name_is_refused_and_not_sent() {
   let fake = Fake::default();
-  let served = served();
+  let served = served(&fake);
   let unserved: Vec<Method> = Method::ALL
     .into_iter()
     .filter(|method| !served.contains(method))

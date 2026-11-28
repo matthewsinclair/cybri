@@ -21,7 +21,7 @@ use std::time::Duration;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::fatline::serve::{Answer, Config, ServeError, serve};
+use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
 use crate::model::calls::{
   Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
@@ -31,6 +31,7 @@ use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, Ve
 use crate::model::refusal::Refusal;
 use crate::model::result::{Inputs, JobResult, JobStatus, Times};
 use crate::model::state::JobState;
+use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
 use crate::model::verdict::{Tally, Verdict};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::hello::Peer;
@@ -111,7 +112,9 @@ pub struct Call {
 
 /// A fake of the facade. It records each call that serve makes, and gives
 /// a fixed result, or the refusal that the test sets. A test can also set
-/// the verdict of the job's result, and whether a wait's bound passes.
+/// the verdict of the job's result, and whether a wait's bound passes. A
+/// fake made by [`Fake::mirrored`] has a mirror too, which answers the tree
+/// methods.
 #[derive(Default)]
 pub struct Fake {
   calls: Mutex<Vec<Call>>,
@@ -123,6 +126,10 @@ pub struct Fake {
   verdict: Mutex<Option<Verdict>>,
   /// Whether a wait's bound passes before its jobs end.
   bound_passes: Mutex<bool>,
+  /// Whether the fake has a mirror.
+  mirror: bool,
+  /// Each chunk that reached the mirror, as serve read it.
+  chunks: Mutex<Vec<TreePut>>,
 }
 
 impl Fake {
@@ -132,6 +139,21 @@ impl Fake {
       stranger: Some(agent(stranger)),
       ..Fake::default()
     }
+  }
+
+  /// A fake with a mirror. The mirror holds the revision of [`work`], and
+  /// takes each chunk that comes.
+  pub fn mirrored() -> Fake {
+    Fake {
+      mirror: true,
+      ..Fake::default()
+    }
+  }
+
+  /// Each chunk that reached the mirror, in order, with its data as serve
+  /// decoded it.
+  pub fn chunks(&self) -> Vec<TreePut> {
+    self.chunks.lock().unwrap().clone()
   }
 
   /// Sets the refusal that each function but `admit` gives. None ends it.
@@ -291,6 +313,29 @@ impl Answer for Fake {
       state: JobState::Ended,
     };
     self.answer(Method::Cancel, caller, &cancel, cancelled)
+  }
+
+  fn mirror(&self) -> Option<&dyn Mirror> {
+    self.mirror.then_some(self as &dyn Mirror)
+  }
+}
+
+impl Mirror for Fake {
+  fn have(&self, caller: &Caller, have: TreeHave) -> Result<Held, Refusal> {
+    let rev = work().workspace.rev;
+    let mut held = have.revs.clone();
+    held.retain(|asked| *asked == rev);
+    self.answer(Method::TreeHave, caller, &have, Held { held })
+  }
+
+  fn put(&self, caller: &Caller, put: TreePut) -> Result<Receipt, Refusal> {
+    let received = put.offset + u64::try_from(put.data.len()).unwrap();
+    let receipt = Receipt {
+      received,
+      whole: received == put.size,
+    };
+    self.chunks.lock().unwrap().push(put.clone());
+    self.answer(Method::TreePut, caller, &put, receipt)
   }
 }
 
