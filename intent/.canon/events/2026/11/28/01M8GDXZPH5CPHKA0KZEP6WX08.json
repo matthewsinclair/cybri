@@ -1,0 +1,17 @@
+{
+  "id": "01M8GDXZPH5CPHKA0KZEP6WX08",
+  "ts": "2026-11-28T06:36:54.865Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "7d44, the facade and cybrid's daemon mode, is on main as cdabf93, and the unit is closed. It is cc's bank f449f2b, with the same patch-id and the same native tree. AT-7d44a91a.1 and AT-7d44a91a.2 are green, and both criteria are satisfied. cybrid serve <policy file> is the daemon mode, and the policy file is in ic's shape. Main's code moved in cybrisvcs and in cybrid, so a bank's proof is on this tip or later. Next: ic takes part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then part 3 of 4078. dc's proof of step 1 comes after part 2 of 5dcf lands. From the next unit, a red plan makes each new test of the cited file fail in at least one red, as ic's and dc's plans do.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

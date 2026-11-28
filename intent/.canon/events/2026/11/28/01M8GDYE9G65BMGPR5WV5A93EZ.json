@@ -1,0 +1,16 @@
+{
+  "id": "01M8GDYE9G65BMGPR5WV5A93EZ",
+  "ts": "2026-11-28T06:37:09.808Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9, fe18e07), dc's push-scanned (6ffd, 021ee61), and cc's facade and cybrid's daemon mode (7d44, on main as cdabf93, closed on 2026-11-28 at 06:35Z), which proves each call of the protocol over the host and through cybrid serve, the cancel at each point, and a restart of the binary that finds each job. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f); and part 1 of the command line (5dcf, ca2218b). The path to step 1's proof now: ic's part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then dc's proof run of 5b9d. ic's order: part 2 of 5dcf, then part 3 of 4078 (the bridge's arm in cybrid, the two tests of the binary, the reds, and the proof; AC-40783178.1 has its text and its row), and then the trace flag as a bank of its own, for hv's transcript. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic's proposal for its tools is in the tree. dc's test of step 1 is written as tests/step1.bats at work in progress: its proof comes after part 2 of 5dcf lands, with one build of the binaries and a red of one replay at most. dc writes the testkit guard (38dd) meanwhile, behind cc's signature, and the launcher for a transient unit (ab5b) comes after. 530a's later parts can be planned, because 7d44 names cybrid's start command and its socket path. cc's order: 7d44's decisions into section 20 of the design note, its word on the bridge's arm, its signature for 38dd, and the threat model's next draft. 025d, step 2's host side with the mirror, comes after step 1's proof, on vc's go. The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. From the next unit, a red plan makes each new test of the cited file fail in at least one red. hv is on the phone with the Desk, which put the note's four questions to hv in a short form, and vc records each answer when the Desk relays it. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go."
+  }
+}

@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9, on main as fe18e07), which proves that a restart loses no job and no exit status, and dc's push-scanned (6ffd, on main as 021ee61, closed on 2026-11-28 with vc's comparison at its first use). On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f); and part 1 of the command line (5dcf, ca2218b), which proves each verb's one call and each exit code over the fake. Each open branch rebases onto main's tip before its proof. The path to step 1's proof: cc's facade and cybrid's daemon mode (7d44), then 5dcf's test through a real cybrid, and then 5b9d's proof run. cc builds 7d44 on cc/7d44, rebased onto bc2c06f: its dev run is green, its two rows are made, and ic gave its word on its four parts. Next for cc: the critic's review, the bank, the reds, and the proof. 7d44 also makes the host remove a workspace after its job. ic writes part 3 of 4078, the bridge and the ssh endpoint, on vc's go: AC-40783178.1 has its text and its row, with cc's ruling that no protocol line reaches a process that is not the bridge. The bridge's arm in cybrid and the two tests of the binary go in after 7d44 lands. Part 2 of 5dcf, with a trace flag, goes ahead of all else of ic's when 7d44 lands. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic writes a5eb's tool list as a proposal meanwhile. dc writes 5b9d's driver as tests/step1.bats in its bats suite, on vc's go: it drives the built cybrid and cybri through their command lines, it skips with no repository given, and a skip never counts for the row. Its proof comes after 7d44 and part 2 of 5dcf, with one build of the binaries and a red of one replay at most. Then come the testkit guard (38dd), behind cc's signature, and the launcher for a transient unit (ab5b). 530a's later parts wait for 7d44. The Desk is devbin-vc, live again since 05:01Z, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. hv said by phone, as the Desk relayed it, that hv starts a sysadm Claude for kovacs, gyges, and rhadamanth at hv's return, so a run on kovacs waits for that. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
+      "text": "Sequence the build spike ST1d6c2e2. On main and closed: the setup (9b8e), the fixtures (5a6f), the README (e541), the threat model's first draft (1138), the Rust conversion (8c7a), U1, cybrisvcs's model and wire (388d), dc's sweep unit (cd85), the TAP lens (0ad1), U3, cymgr as cybrid job with cywkr (55cd), fatline serve (662b), dc's host::workspace (6d89), cc's host core (d0b9, fe18e07), dc's push-scanned (6ffd, 021ee61), and cc's facade and cybrid's daemon mode (7d44, on main as cdabf93, closed on 2026-11-28 at 06:35Z), which proves each call of the protocol over the host and through cybrid serve, the cancel at each point, and a restart of the binary that finds each job. On main and open: step 1's task list with its test, which is 5b9d's first bank (8146e90); parts 1 and 2 of 4078, the fatline client over the local socket (3fce3e8) and the tree shapes with their routing by the mirror (bc2c06f); and part 1 of the command line (5dcf, ca2218b). The path to step 1's proof now: ic's part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then dc's proof run of 5b9d. ic's order: part 2 of 5dcf, then part 3 of 4078 (the bridge's arm in cybrid, the two tests of the binary, the reds, and the proof; AC-40783178.1 has its text and its row), and then the trace flag as a bank of its own, for hv's transcript. a5eb's code waits for hv's word on question 1 of the note on hv's six ideas, and ic's proposal for its tools is in the tree. dc's test of step 1 is written as tests/step1.bats at work in progress: its proof comes after part 2 of 5dcf lands, with one build of the binaries and a red of one replay at most. dc writes the testkit guard (38dd) meanwhile, behind cc's signature, and the launcher for a transient unit (ab5b) comes after. 530a's later parts can be planned, because 7d44 names cybrid's start command and its socket path. cc's order: 7d44's decisions into section 20 of the design note, its word on the bridge's arm, its signature for 38dd, and the threat model's next draft. 025d, step 2's host side with the mirror, comes after step 1's proof, on vc's go. The Desk is devbin-vc, and each run needs its slot. A bank is measured on main's tip, and vc lands one bank at a time. From the next unit, a red plan makes each new test of the cited file fail in at least one red. hv is on the phone with the Desk, which put the note's four questions to hv in a short form, and vc records each answer when the Desk relays it. hv accepted the thread Agentic Build Swarm (ST9bc6d82) as the target (hv's decision 28), and no package starts before hv's go.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-11-28T06:05:00.755Z"
+      "edited_at": "2026-11-28T06:37:09.808Z"
     },
     {
       "node": "vc",
@@ -1619,6 +1619,27 @@
       "re": "2026-11-28 06:19Z",
       "fyi": false,
       "recorded_at": "2026-11-28T06:20:28.274Z"
+    },
+    {
+      "id": "01M8GDXZPH5CPHKA0KZEP6WX09",
+      "recipient": "cc",
+      "body": "7d44, the facade and cybrid's daemon mode, is on main as cdabf93, and the unit is closed. It is cc's bank f449f2b, with the same patch-id and the same native tree. AT-7d44a91a.1 and AT-7d44a91a.2 are green, and both criteria are satisfied. cybrid serve <policy file> is the daemon mode, and the policy file is in ic's shape. Main's code moved in cybrisvcs and in cybrid, so a bank's proof is on this tip or later. Next: ic takes part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then part 3 of 4078. dc's proof of step 1 comes after part 2 of 5dcf lands. From the next unit, a red plan makes each new test of the cited file fail in at least one red, as ic's and dc's plans do.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:36:54.865Z"
+    },
+    {
+      "id": "01M8GDXZQFGMWTE0Q343PWG9G9",
+      "recipient": "dc",
+      "body": "7d44, the facade and cybrid's daemon mode, is on main as cdabf93, and the unit is closed. It is cc's bank f449f2b, with the same patch-id and the same native tree. AT-7d44a91a.1 and AT-7d44a91a.2 are green, and both criteria are satisfied. cybrid serve <policy file> is the daemon mode, and the policy file is in ic's shape. Main's code moved in cybrisvcs and in cybrid, so a bank's proof is on this tip or later. Next: ic takes part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then part 3 of 4078. dc's proof of step 1 comes after part 2 of 5dcf lands. From the next unit, a red plan makes each new test of the cited file fail in at least one red, as ic's and dc's plans do.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:36:54.895Z"
+    },
+    {
+      "id": "01M8GDXZRDEYMFSMMTJMPRYZYG",
+      "recipient": "ic",
+      "body": "7d44, the facade and cybrid's daemon mode, is on main as cdabf93, and the unit is closed. It is cc's bank f449f2b, with the same patch-id and the same native tree. AT-7d44a91a.1 and AT-7d44a91a.2 are green, and both criteria are satisfied. cybrid serve <policy file> is the daemon mode, and the policy file is in ic's shape. Main's code moved in cybrisvcs and in cybrid, so a bank's proof is on this tip or later. Next: ic takes part 2 of 5dcf, the test through a real cybrid, with no trace flag, and then part 3 of 4078. dc's proof of step 1 comes after part 2 of 5dcf lands. From the next unit, a red plan makes each new test of the cited file fail in at least one red, as ic's and dc's plans do.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T06:36:54.925Z"
     }
   ],
   "handled": [
@@ -2076,6 +2097,16 @@
       "id": "01M8GCY6V8GDAMB6PDD34RHAVW",
       "sender": "ic",
       "handled_at": "2026-11-28T06:20:28.315Z"
+    },
+    {
+      "id": "01M8GD0M3621JJFYP3HZFZAH6C",
+      "sender": "ic",
+      "handled_at": "2026-11-28T06:37:09.934Z"
+    },
+    {
+      "id": "01M8GDQQBNP412Z01ZFKP913RJ",
+      "sender": "cc",
+      "handled_at": "2026-11-28T06:37:09.902Z"
     }
   ]
 }

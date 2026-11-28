@@ -5,6 +5,6 @@
   "covers": [
     "AC-7d44a91a.2"
   ],
-  "status": "to-write",
-  "note": "The daemon's tests in cybrid's suite, through fatline's client over the socket of cybrid serve. The file comes with 7d44's bank."
+  "status": "green",
+  "note": "The daemon's tests in cybrid's suite, through fatline's client over the socket of cybrid serve. The file comes with 7d44's bank. Red: reds B, B2, and B3, on 2026-11-28 from 06:29Z to 06:31Z, in the Desk's light stretch 01M8G926HV5D8VT6BPWH6FMKZ6, each one bin/devbin test rust at the bank f449f2b with planted defects. B (4 defects, sha256 ed5711884a3c961b): the socket's mode was 0o666 and not SOCKET_MODE, and a policy of 0 connections gave the restart test's client busy. Both tests of the criterion in tests/daemon.rs failed. B2 (sha256 8c5e12a2f4676b42): with no cymgr, the calls test got the verdict incomplete and not fail. B3 (sha256 011f466bbb3198fc): with a host that forgets its jobs at its start, the restart test got job_unknown for the job that ended before the restart. B2 and B3 show the two defects that B's first two hid. devbin measured f449f2b163ea-dirty for each. No planted defect changed the mode of the socket's directory: the calls test holds it against SOCKET_DIR_MODE beside the socket's mode, and vc read that check. The planted diffs and the logs are in cc's scratch under 20261128/7d44/runs. Green: cc's proof run at f449f2b, from 06:32:14Z to 06:32:31Z, in the same stretch, on a clean tree. fmt rust, test rust, and check all exit 0, with 393 tests passed and 0 failed, and the three tests of tests/daemon.rs among them. Each of the 12 logs opened and closed at f449f2b with no dirty mark. vc landed the bank on main as cdabf93 on 2026-11-28 at 06:35Z, with the same patch-id and the same native tree."
 }
