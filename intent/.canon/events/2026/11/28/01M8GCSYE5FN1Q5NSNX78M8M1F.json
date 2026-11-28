@@ -1,0 +1,16 @@
+{
+  "id": "01M8GCSYE5FN1Q5NSNX78M8M1F",
+  "ts": "2026-11-28T06:17:13.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note. ic's proposal of its tools is on main as docs/research/cybri-mcp-tools.md (003ced9): one server for each host of the client's own list, seven tools with a host argument, and cybri_submit sends the tree itself on rev_missing. cc's word on the meaning of the host list and of the tree is asked, and vc names the proposal in the note for hv, with ic's three points and ic's MCP question."
+  }
+}

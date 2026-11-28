@@ -13,12 +13,12 @@ claims: [ST1d6c2e27f0f2fe89/40783178, ST1d6c2e27f0f2fe89/5dcf37a7]
 
 ## DOING
 
-- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f, and AC-40783178.2 and AC-40783178.3 are satisfied. Part 3, the bridge and the ssh endpoint (AC-40783178.1), comes ahead of step 2 on vc's order. The form is agreed with cc and dc: <bin dir>/cybrid bridge --identity <name>, the name read with IdentityName::parse, and the name local refused. ic's plan and the clauses for the row went to vc at 05:53Z for the go, and cc's word on a non-empty SSH_ORIGINAL_COMMAND is asked. The bridge's arm in cybrid's mode parse goes in after 7d44 lands. The worktree ic-4078 is kept for part 3, because its target is warm. (edited)
+- ST1d6c2e2/4078 fatline's client and the tree transfer. Parts 1 and 2 are on main as 3fce3e8 and bc2c06f. Part 3, the bridge and the ssh endpoint (AC-40783178.1, row AT-40783178.1), on vc's go: fatline::bridge and the client's ssh endpoint are written on ic/4078-bridge at d3cd09a, in worktree ic-4078, on main's c669308, and the dev run there was green (355 tests). Next, after cc's 7d44 lands: rebase onto main, add the arm bridge to cybrid's mode parse with cc's word, give cybrid's dev-dependencies the feature testing, add fatline::testing's serving_at and the two tests of the binary in cybrid's tests, then the bank, two reds, the proof, and the END. (edited)
 - ST1d6c2e2/5dcf the command line. Part 1, the verbs over the fake, is on main as ca2218b: AT-5dcf37a7.2 is green, and AC-5dcf37a7.2 is satisfied. Part 2, the test through a real cybrid (AC-5dcf37a7.1), goes ahead of all else when cc's 7d44 lands, with the trace flag (XS, vc's yes): it writes each line that cybri sends and reads to a file, so that vc can make hv's transcript of one real job. ic keeps the worktree ic-5dcf for it, because its target is warm: at 7d44's landing, rebase it onto main, which drops f11e6ba by patch-id, and ask the Desk. (edited)
 
 ## TODO
 
-- a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note, and vc holds ic's MCP question and ic's corrections for hv. While ic waits on a run, ic writes a5eb's tool list as a proposal for hv's review: each tool, its params, its result, and its budget. (edited)
+- a5eb (the MCP server and the step 3 measure). Its code waits for hv's word on question 1 of vc's research note. ic's proposal of its tools is on main as docs/research/cybri-mcp-tools.md (003ced9): one server for each host of the client's own list, seven tools with a host argument, and cybri_submit sends the tree itself on rev_missing. cc's word on the meaning of the host list and of the tree is asked, and vc names the proposal in the note for hv, with ic's three points and ic's MCP question. (edited)
 
 ## Holds
 

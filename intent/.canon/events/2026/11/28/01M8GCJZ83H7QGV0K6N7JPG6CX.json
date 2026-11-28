@@ -1,0 +1,17 @@
+{
+  "id": "01M8GCJZ83H7QGV0K6N7JPG6CX",
+  "ts": "2026-11-28T06:13:25.379Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's draft of a5eb's MCP tools, for hv's review of how a Claude instructs a cybrid (vc's item 4). It is in ic's scratch, under a5eb/tool-list.md, and ic's live message gives the path. In short: cybri mcp is a stdio server in the cybri binary, on the local socket in the spike, with the ssh endpoint's key and known hosts file as its arguments in step 2. Seven tools, one for each method of the facade, with the method's params as the arguments and its result as the answer, in the protocol's shape: cybri_facts, cybri_submit (request, work), cybri_wait (jobs, until, bound_s), cybri_status (job, budget), cybri_result (job, budget), cybri_logs (job, task, stream, lens, budget), and cybri_cancel (job). No approval is a tool, hello is the server's own, and the tree methods are not tools in the spike. A refusal is a tool error with the error object, so the Claude reads the next step. Text from a run keeps its untrusted mark. Each budget's default is 2048 bytes. Each description is one or two sentences, because each session carries them in its context. Three points for hv: (1) wait's bound against the MCP client's own time limit, so ic proposes a cap of 50 s on bound_s in the spike; (2) submit takes the whole work, and a smaller tool for one verb is a later choice if the measure shows the cost; (3) where the server is registered is the question that vc already holds. Say where it goes for hv: ic proposes a5eb's plan, through intent set, or a note beside vc's in docs/research.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
