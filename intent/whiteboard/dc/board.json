@@ -549,9 +549,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 28,
-      "text": "Row 3 of vc's architecture review (hv's decision 57): a fixed git identity in git_command (cybrisvcs/src/host/workspace.rs), size XS, in cc's crate behind dc's unit 6d89. git with no identity asks the resolver for the host's full name in each command that writes a reflog entry. On rhadamanth that took 5.0 s each time on 2026-11-28 from 17:43Z, so each job's make waited about 10 s (dc's probe in the Desk's slot of 20:48Z). The change sets GIT_COMMITTER_NAME, GIT_COMMITTER_EMAIL, GIT_AUTHOR_NAME, and GIT_AUTHOR_EMAIL to a fixed name and address of Cybri's own in the reserved .invalid domain. The env test is extended and one new git var test checks the identity, and the change keeps the rule of 6d89 (design.md:350). The proposal is in dc's scratch at 20261128/arch-row3/fix-proposal.md. It waits for cc's read and hv's word, and vc places it.",
+      "text": "Row 3 of vc's architecture review (hv's decision 57): a fixed git identity in git_command (cybrisvcs/src/host/workspace.rs), size XS, in cc's crate behind dc's unit 6d89. git with no identity asks the resolver for the host's full name in each command that writes a reflog entry. On rhadamanth that took 5.0 s each time on 2026-11-28 from 17:43Z, so each job's make waited about 10 s (dc's probe in the Desk's slot of 20:48Z). The change sets GIT_COMMITTER_NAME, GIT_COMMITTER_EMAIL, GIT_AUTHOR_NAME, and GIT_AUTHOR_EMAIL to a fixed name and address of Cybri's own in the reserved .invalid domain. The env test is extended and one new git var test checks the identity, and the change keeps the rule of 6d89 (design.md:350). The proposal is in dc's scratch at 20261128/arch-row3/fix-proposal.md, sha256 1af71689. cc read it on 2026-11-28 and agrees, and cc adds the words \"with a fixed identity of Cybri's own\" to design.md's 6d89 entry at the landing (cc's todo 7). It waits for hv's word, and vc places it.",
       "state": "live",
-      "recorded_at": "2026-11-28T20:53:03.829Z"
+      "recorded_at": "2026-11-28T20:53:03.829Z",
+      "edited_at": "2026-11-28T20:58:20.615Z"
     }
   ],
   "sent": [
