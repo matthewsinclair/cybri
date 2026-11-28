@@ -1,0 +1,16 @@
+{
+  "id": "01M8GR6AWTR2TGYHJ74WJW8DFG",
+  "ts": "2026-11-28T09:36:14.234Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 8,
+    "text": "ST1d6c2e2/3ee0736f, cc's graceful stop of cybrid serve on SIGTERM, size M, with hv's go (hv's decision 33): AC-3ee0736f.3 is ic's signature of the shape of the new refusal kind host_stopping and of cybri's map for it. cc's shape (09:34Z): kind host_stopping, code 1014, message \"the host stops, so it takes no more calls\", next \"each job goes on: connect again when cybrid is back on this host, and call again\", detail {} (pinned by a test); serve gives it to a wait in progress at the stop and to each request read after the stop began; a connection idle at the stop closes. ic's answer (09:36Z): cybri maps host_stopping to exit 3 (no cybrid), not exit 1, because its next step is exit 3's, with its error object on stderr; cc adds that line, the doc of Exit::NoCybrid, and a test in 3ee0's bank. Sign it on cc's bank."
+  }
+}

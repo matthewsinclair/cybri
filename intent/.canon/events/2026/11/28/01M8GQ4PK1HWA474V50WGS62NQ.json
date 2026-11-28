@@ -1,0 +1,16 @@
+{
+  "id": "01M8GQ4PK1HWA474V50WGS62NQ",
+  "ts": "2026-11-28T09:17:52.097Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "ST1d6c2e2/4078 the trace flag, for hv's transcript of one real job (hv's decision 30), a bank of its own after the hang fix. Shape: cybri [--socket <path>] [--trace <file>] <verb>; the file is opened to append; each line that cybri sends goes there after \"> \" and each line that it reads after \"< \", as its bytes went on the stream. fatline::trace, a tee under the client's connection, Client::connect_traced, and cybri's flag. Banked as 149b96c on the hang fix's bank 619d507 (tree c0b44fe3, the same as the WIP head d9eafbb; WIP commits on branch ic/4078-trace-wip), in worktree ic-4078-trace, with hv's (C) line. 6 new tests: the test of the untraced path is removed, because each client's test checks that path and no defect of it can be planned alone (vc accepted it, 09:17Z). The 8 defects plan 6 of 6, and all plant once in a dry run. Next: when the hang fix's chain ends green, ask the Desk for runs/4078-trace/run.zsh 149b96c (8 reds and the proof) in one slot; its END names its tests, its reds, and its proof."
+  }
+}

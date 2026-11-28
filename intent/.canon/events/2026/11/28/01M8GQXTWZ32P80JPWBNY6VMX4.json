@@ -1,0 +1,16 @@
+{
+  "id": "01M8GQXTWZ32P80JPWBNY6VMX4",
+  "ts": "2026-11-28T09:31:35.711Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 7,
+    "text": "ST1d6c2e2/4078 the hang fix, an XS bank of test code only (vc's go): fatline::testing::serving_at ends serve's wait when its test fails before it connects, and the bridge's refusal test runs the bridge within REPLY_WAIT. Banked as 619d507 on main's 74c58a5 (part 3's landing), tree a60eb29b, in worktree ic-4078-hang (branch ic/4078-hang), with hv's (C) line. It adds no test. Its chain runs now as the Desk's 01M8GQS2 (light), granted and started at 09:30Z: runs/4078-hang/run.zsh 619d507, the layout, 2 reds (defects that hung a test before the fix), and the proof; run.zsh 91d78872 (the leftover scan goes on past an exit of lsof or ps, and a TERM ends a bounded run and puts the planted files back), plant.zsh 1a032b2e. 01M8GP92 was revoked before any start. At its end: send the END to the Desk and to vc."
+  }
+}
