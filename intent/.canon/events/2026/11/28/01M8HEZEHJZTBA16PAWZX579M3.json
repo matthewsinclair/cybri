@@ -1,0 +1,16 @@
+{
+  "id": "01M8HEZEHJZTBA16PAWZX579M3",
+  "ts": "2026-11-28T16:14:25.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 41,
+    "text": "The step shape in the tool cybri_submit, to place after the measure of step 3, with todo 30, todo 36, todo 39, and todo 40. In the first valid run of the measure on 2026-11-28, the fresh Claude of arm two did not know the shape of work.steps, and it sent 6 wrong submits to read the errors of the server before a good one. ic proposes a unit for it: the step shape in the input schema of the tool, or one worked example in its description with a test that reads the example through the types of the server. The shape is that of ic and the meaning that of cc, so a change needs both. hv ruled that the measure goes on with the interface as it is on main (decision 47 of hv). ic sizes the two ways, and gives the cost of the probing in a run for the report of the measure. hv ruled again on 2026-11-28 (decision 51 of hv): the live run of step 3 does not wait for the fix, and it uses the interface as it is on main. The fix stays a unit after step 3, and hv places it then; vc makes no package before that. The sizes by ic: the worked example with a test is size XS, with no new crate and a chain of about 10 minutes; the shape in the schema is size S, with a new crate that needs the word of hv."
+  }
+}

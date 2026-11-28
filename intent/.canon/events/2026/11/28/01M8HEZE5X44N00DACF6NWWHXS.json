@@ -1,0 +1,17 @@
+{
+  "id": "01M8HEZE5X44N00DACF6NWWHXS",
+  "ts": "2026-11-28T16:14:25.469Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Decision 51 of hv, of 2026-11-28: the 12 crates on kovacs stay as part of the shared cargo cache of the account, and the three pairs go in together after the live run of step 3, as one small unit of dc with one act on kovacs that comes back to hv. So the next bank of 530a needs no second commit, and its README says that the crates are kept by the word of kovacs-sysadm and of hv. The slot of dc is after the END of the 12 runs of the measure. In its END, dc says what each check read.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

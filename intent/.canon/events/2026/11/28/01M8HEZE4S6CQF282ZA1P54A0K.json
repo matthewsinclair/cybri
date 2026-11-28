@@ -1,0 +1,17 @@
+{
+  "id": "01M8HEZE4S6CQF282ZA1P54A0K",
+  "ts": "2026-11-28T16:14:25.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Decision 51 of hv, of 2026-11-28, on the plan of the live run of step 3: the three pairs go in together after the live run, the cap of the live run is USD 6, the live run does not wait for the fix of cybri_submit, and the 12 crates on kovacs stay. cc makes the clone now, with nothing on kovacs outside the grant, and says how it makes the known-hosts file. The read by cc before the session, under env -i with RUSTUP_AUTO_INSTALL=0, stays in the plan, and a failure stops the run before any job: that is the condition of kovacs-sysadm. After the read of the plan by ic, cc sends vc the notice as one file with its sha256, with its two asks to kovacs-sysadm in it, and vc relays it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
