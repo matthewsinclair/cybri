@@ -1,0 +1,17 @@
+{
+  "id": "01M8GS0PBZ6GRFWSVAD481D1B1",
+  "ts": "2026-11-28T09:50:37.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic signs AC-3ee0736f.3, the shape of host_stopping and cybri's map of it, on cc's bank e2d6ada (branch cc/3ee0, on 853c79f). The points that ic read: (1) wire/error.rs: the kind host_stopping, with code 1014, the next free code. (2) model/refusal.rs: Refusal::HostStopping {}, with the message \"the host stops, so it takes no more calls\" and the next step \"each job goes on: connect again when cybrid is back on this host, and call again\". Its detail is {}, which a_host_that_stops_gives_an_empty_object_as_the_detail pins, and it is in one_of_each. (3) fatline/serve.rs: each request that serve reads after the stop began gets host_stopping on a response line with that request's id. The connection closes when its stream is drained. A connection that waits for a line at the stop gets no line, and closes. (4) cybri/src/cli.rs: the arm for a refusal of kind HostStopping gives Exit::NoCybrid (3), before the arm for each other refusal, and the error object goes on stderr as for each refusal. The doc of Exit::NoCybrid is ic's sentence word for word. (5) cli/tests.rs: a_cybrid_that_stops_puts_host_stopping_on_stderr_and_exits_as_no_cybrid checks exit 3, no stdout, and the object's kind on stderr. a_refusal_goes_to_stderr_as_its_error_object_and_exits_refused keeps exit 1 for another kind. Over ssh, part 3's bridge relays the line as it is, so the same map holds there with no change to the bridge. 4cfb renames NoForcedCommand to NoBridge in the same match, a few lines below cc's arm. The signature holds after the move onto main while cc's arm stays before the arm for each other refusal.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

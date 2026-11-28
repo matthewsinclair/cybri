@@ -1,0 +1,16 @@
+{
+  "id": "01M8GRCJCTVADQJA6ZYFFMMB1Z",
+  "ts": "2026-11-28T09:39:38.522Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 8,
+    "text": "ST1d6c2e2/4b71720b the client send, size S (AC-4b71720b.1, row AT-4b71720b.1; AC-4b71720b.2 is cc's signature of its meaning, asked of cc at 09:40Z): fatline::send::send(client, repo, rev, repository) and send_in with a scratch directory. Its first dev run was green (494 passed). Banked as c9d2633 (tree 2f203807) on the trace flag's bank 149b96c, which is on main as 853c79f, in worktree ic-4b71 (branch ic/4b71), with hv's (C) line; the WIP is on branch ic/4b71-wip. The 16 defects plan 12 of 12 new tests, and all plant once in a dry run on the bank. Its chain is asked of the Desk as 01M8GRBN (light): runs/4b71/run.zsh c9d2633, 16 reds and the proof. At its end: the END to the Desk and to vc."
+  }
+}

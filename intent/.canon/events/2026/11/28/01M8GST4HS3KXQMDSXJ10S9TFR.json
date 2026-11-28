@@ -1,0 +1,15 @@
+{
+  "id": "01M8GST4HS3KXQMDSXJ10S9TFR",
+  "ts": "2026-11-28T10:04:31.673Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/4cfb96d5 cybri over ssh, size S (AC-4cfb96d5.1 to .3, rows AT-4cfb96d5.1 to .3), the last of ic's banks on the path to step 2: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>; the verb cybri send <repo> <rev> --clone <dir>, whose one line is the send's result; ClientError::NoBridge with ssh's status for a session that ends before hello (AC .3); and the trace's cut of each line after KEPT_BYTES (4096), with ' [<n> more bytes]'. Banked as e012ce1 (tree 509bea67) on 4b71's bank e729a3f (main's e03f7b6 by its code), in worktree ic-4cfb (branch ic/4cfb), with hv's (C) line; WIP on branch ic/4cfb-wip. dev-2 was green (509 passed). 10 new tests, by the set of test names in both trees; 15 defects plan all 10. Its chain is asked of the Desk as 01M8GSSA (light): runs/4cfb/run.zsh e012ce1, 15 reds and the proof. At its end: the END to the Desk and to vc."
+  }
+}
