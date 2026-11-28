@@ -1,0 +1,16 @@
+{
+  "id": "01M8HCCKXCSS9MHET5CMWD575M",
+  "ts": "2026-11-28T15:29:11.596Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 24,
+    "text": "530a's next bank (doing 12), on vc's word after the landing of a4bc2c8: in spike/kovacs/probe.zsh, the refs of devbin's mirror become a line of the probe's report, not a check that can fail. The check \"the mirror of devbin holds no ref\" holds only before the first job: cc's replay in window 2 put devbin's history in that mirror (hv's decision 40), so window 3's act 1 stopped at it, 41 of 42, before its read-only step 5. try.zsh's case probe_checks and its plant no_ref change with it. The same bank holds the README of the work directory on kovacs, which closes AC-530a368d.1."
+  }
+}
