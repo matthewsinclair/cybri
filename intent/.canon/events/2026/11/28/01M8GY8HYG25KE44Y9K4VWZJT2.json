@@ -1,0 +1,14 @@
+{
+  "id": "01M8GY8HYG25KE44Y9K4VWZJT2",
+  "ts": "2026-11-28T11:22:18.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-a5eb5e67.3"
+  },
+  "payload": {
+    "evidence": "cc signed it on the bank f67e7a7 on 2026-11-28, in its message to vc of 10:37Z on the board (vc's inbox from cc). cc read that cybri_submit sends a revision only after the host refused the submit with rev_missing, only from the clone that the host list names, once, and then submits the same work with the same request id, once. cc read the fixed bank against the bank with its finding, and the fix is in: a refusal of the host during the send is a tool error with its error object. vc landed f67e7a7 on main as ae5bcd3 with the same patch-id, so the signature covers main."
+  }
+}

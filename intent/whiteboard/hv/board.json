@@ -333,6 +333,15 @@
       "state": "live",
       "recorded_at": "2026-11-28T10:43:56.012Z",
       "edited_at": "2026-11-28T11:12:24.014Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 40,
+      "text": "The second go for kovacs: window 2. hv: \"go for window 2\". hv typed it in the window of devbin-vc on 2026-11-28, and devbin-vc read it by 11:21:16Z and relayed it to vc and to kovacs-sysadm, as decision 38 of hv says. The reading of devbin-vc, and of vc: it is the go of hv for the second window on kovacs for Cybri; it covers the install of that window by dc and the one replay of tests/step2.bats by cc through the sshd of kovacs, each alone; and it does not take the place of the reads and the acks of kovacs-sysadm, or of the grants of the Desk. It stays inside the limits of decisions 16, 29, and 33 of hv. The go came before the notice of dc was ready, and kovacs-sysadm asked that four points be put to hv. devbin-vc put them to hv twice by the question dialog in its window, and hv chose \"Go stands (Recommended)\" each time. The first time, read by 11:23:05Z, the points said that the gates run with the HOME of the account and that their downloads go into its caches; that was wider than what the install does. vc gave devbin-vc the correction from the bank of dc, and devbin-vc checked it. The second time, read by 11:25:07Z, the option said: \"dc installs window 2, then cc runs its one replay, each alone and after kovacs-sysadm's reads. The gates' files go to gates-home and cybri's cache dir and are removed with the spike. ~/.rustup can get a toolchain part only if rustup needs one.\" What the go covers, as hv read it: through the key of the agent and the bridge, cybrid runs the release gates of devbin as the user of hv on kovacs, with a HOME of their own, with the directories of the account for its tools on PATH, and with the toolchain of the account; the replay restarts the unit of cybrid once while a job runs; one empty commit and the whole history of devbin stay in the mirror of cybrid until the remove of the spike; and from the install on, the one approved key line is live, because the cybrid of that window has the bridge. Source: hv on 2026-11-28, in the window of devbin-vc, three times, each relayed to vc by a message of devbin-vc. Wording: vc's. The words in quotes are hv's words and the labels and texts of the options that hv chose, as devbin-vc quoted them.",
+      "state": "live",
+      "recorded_at": "2026-11-28T11:22:44.088Z",
+      "edited_at": "2026-11-28T11:25:54.370Z"
     }
   ],
   "sent": [],

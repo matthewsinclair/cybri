@@ -1,9 +1,10 @@
 {
   "id": "AT-a5eb5e67.1",
   "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/mcp.rs",
   "covers": [
     "AC-a5eb5e67.1"
   ],
-  "status": "to-write",
-  "note": "to write: cybrid/tests/mcp.rs, cybri's MCP server against a cybrid started by the binary (the submit that sends a missing revision from the listed clone, and the log of tool calls), with cybri's mcp/tests.rs for each tool through the fake of the facade; in ic's worktree ic-a5eb on 4cfb's bank"
+  "status": "green",
+  "note": "to write: cybrid/tests/mcp.rs, cybri's MCP server against a cybrid started by the binary (the submit that sends a missing revision from the listed clone, and the log of tool calls), with cybri's mcp/tests.rs for each tool through the fake of the facade; in ic's worktree ic-a5eb on 4cfb's bank. Red on 2026-11-28 on the bank f67e7a7 (on 2847fa0), in ic's chain of 16 planted defects, the Desk's ask 01M8GXTPRG2C75BAAWBC6F2064, from 11:15Z to 11:19Z. The 3 tests of this file failed in reds 6, 12, 13, 14, 15, and 16, each at the assert that its defect breaks. In each of the 16 reds the failed tests equal the plan, and each of the bank's 12 new tests failed in at least one red, by vc's count of the test names in the two trees. The evidence is in ic's scratch, runs/a5eb/slot. Green on 2026-11-28: the proof on the clean bank passed. fmt rust changed nothing, test rust had 528 passed, 0 failed, and 0 ignored, and check all passed. Each of the proof's 12 devbin logs opened and closed at f67e7a7 with no dirty mark. vc landed the bank on main as ae5bcd3 at 11:21Z, with the same patch-id and the same tree outside intent/."
 }

@@ -1,0 +1,14 @@
+{
+  "id": "01M8GYFGWXW8J7F3GK8T57XPT3",
+  "ts": "2026-11-28T11:26:06.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-ab5b989f.1"
+  },
+  "payload": {
+    "evidence": "dc showed it on kovacs on 2026-11-28, on the install at 4dcf531, in the run of step 6 alone from 11:20Z to 11:21Z: the Desk's ask 01M8GXR97K8F17P0CDK6A3DK58, the driver window1b2.zsh, which kovacs-sysadm read by its sha256, and exit 0. Job A ran in a transient user unit of its own, cymgr-1795864845728-1.service, with main pid 705620. After a restart of cybrid's unit, that unit was active with the same main pid, and the next cybrid gave the job's end with the verdict pass. Job B ran in its own unit, cymgr-1795864875783-1.service, with three processes. After a stop of that unit, no process of the job was left, and cybrid ended the job with the verdict incomplete and its one task lost. vc read dc's log and the two results in the copy of the run's directory, in dc's scratch under 20261128/530a/runs-copy. kovacs-sysadm checked kovacs after the run: no unit of a job was loaded, and no process was left. cc signed the launcher at its landing (a3f1ee7). One fact that the criterion does not name: cybrid's log has no line for the end of a job whose unit a stop ended, and dc put that to cc."
+  }
+}

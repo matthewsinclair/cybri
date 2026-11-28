@@ -3,6 +3,7 @@
   "text": "cc signs that cybri_submit keeps the meaning of the send and of the submit as the bank holds it: it sends a revision only after the host said that it lacks it, only from the clone that the list names, once, and it then submits the same work with the same request id.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc signed it on the bank f67e7a7 on 2026-11-28, in its message to vc of 10:37Z on the board (vc's inbox from cc). cc read that cybri_submit sends a revision only after the host refused the submit with rev_missing, only from the clone that the host list names, once, and then submits the same work with the same request id, once. cc read the fixed bank against the bank with its finding, and the fix is in: a refusal of the host during the send is a tool error with its error object. vc landed f67e7a7 on main as ae5bcd3 with the same patch-id, so the signature covers main."
   }
 }

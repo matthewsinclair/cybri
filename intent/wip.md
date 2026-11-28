@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T11:10:17Z:v0.15: vc - after the bounce of the third fold"
+verblock: "2026-11-28T11:26:47Z:v0.16: vc - the MCP server landed, and window 2 has hv's go"
 ---
 
 # Work In Progress
@@ -14,15 +14,14 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 Each seat works from its resume line. After a compact, a seat runs `/in-session`, picks up, and goes on with no new go.
 
-Main holds each part of the client and of the host that step 2 needs. The first window's bring-up is in place on kovacs: the binaries, cybrid as a user unit, and the agent's key line. The path to step 2, in order:
+Main holds each part of the client and of the host that step 2 needs, and cybri's MCP server for step 3. The first window's bring-up is in place on kovacs: the binaries, cybrid as a user unit, and the agent's key line. The path to step 2 is the second window on kovacs, which has hv's go (hv's decision 40). Its bank is the one with cybri over ssh (068ff42), with no graceful stop in it (hv's decision 33). In order:
 
-1. dc: the launcher's proof (ab5b), as step 6 alone, in a short window on kovacs. Its small driver needs request ids that no earlier run used. kovacs-sysadm reads the changed driver, and then the run goes on the Desk's grant.
-2. dc: what the second window needs. The window's bank is the one with cybri over ssh (068ff42), with no graceful stop in it (hv's decision 33). dc has the install's form for that window in test, with the agent's grant for devbin alone and a HOME of their own for the gates. dc sends vc the window's notice, with each thing that it adds or changes on kovacs. cc's `tests/step2.bats` is final for it, for part 2 of step 2's host side (025d).
-3. The second window on kovacs: cc's proof of step 2. One replay runs the release gates of devbin on kovacs, for about 30 minutes. Then seven reds and the proof run on rhadamanth, on the answers that the replay kept. The window needs its own notice, kovacs-sysadm's read, and hv's second go.
+1. dc: the install. It puts the binaries with the bridge and a new policy on kovacs, and it restarts cybrid's unit once. The policy gives devbin's gates a HOME of their own and a job bound of 3600 s. From this install on, the agent's key line is live. kovacs-sysadm read the driver and the bundle. The install runs alone, on the Desk's grant.
+2. cc: one replay of `tests/step2.bats` from rhadamanth, alone, for about 30 minutes. It runs the release gates of devbin on kovacs as one job, and it restarts cybrid's unit once while the job runs. kovacs-sysadm acks this part after it reads cc's files and cc's answers to its questions.
+3. cc: seven reds and the proof on rhadamanth, on the answers that the replay kept. Then vc lands `tests/step2.bats` (part 2 of 025d) and the install's bank, and step 2 is proven.
 
 Beside that path:
 
-- ic: the MCP server (a5eb). Its bank waits for its chain at the Desk, and cc signed the send inside its submit tool.
 - dc: the bring-up's scripts (530a) go onto main's tip, run their light proof, and land.
 - dc: step 1's replay on main's tip (6fe5, size XS), after the windows on kovacs. The policy that `tests/step1.bats` writes lacks a field that main now needs, so the replay cannot start a cybrid. It lands before step 3's measure.
 - vc: lands each bank on its builder's proof, one bank at a time. The banks on the path land first. A bank that another seat's landing overtakes goes onto the new tip, and it runs only its proof again when the two share no file. After each landing, vc pushes through `bin/devbin push-scanned`.
@@ -38,14 +37,15 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- Step 3, the measure (cc55, size M): one Claude runs steps 1 and 2 through the MCP tools, with no script, and a job's cost is counted in two arms (hv's decision 35). Both arms have the same Claude, the same task statement, and the same counting rule: a shell and the project's verbs with no cybrid, against cybri's MCP tools alone. Each arm runs a green and a red job three times. The MCP server is registered in local scope (hv's decision 31). vc places the unit when the server is on main and step 2 is proven. hv rules on the pass line when the measure is in (hv's decision 11).
+- Step 3, the measure (cc55, size M): one Claude runs steps 1 and 2 through the MCP tools, with no script, and a job's cost is counted in two arms (hv's decision 35). Both arms have the same Claude, the same task statement, and the same counting rule: a shell and the project's verbs with no cybrid, against cybri's MCP tools alone. Each arm runs a green and a red job three times. The MCP server is on main, and it is registered in local scope (hv's decision 31). vc places the unit when step 2 is proven. hv rules on the pass line when the measure is in (hv's decision 11).
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
 - After step 2, for hv to place: a unit of size S that counts the bytes of open transfers against the floor of free bytes, and a unit of size XS that lets a send go on after an interrupted one.
 - After step 3, from hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
 
 ## Notes
 
-- No question is open with hv. hv's second go for kovacs comes with the second window, in vc's window or the Desk's.
+- No question is open with hv. If devbin's gates must add a part of a toolchain to hv's account on kovacs, vc says so to hv before the replay.
+- cc answers whether cybrid must write a line in its log when a stop ends a job's unit. The answer can become a unit after step 2.
 - A path under a home directory goes on a board as a tilde or by its variable, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - Step 2's job reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to those counts.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
