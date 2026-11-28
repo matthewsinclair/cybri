@@ -1,0 +1,16 @@
+{
+  "id": "01M8J1DW1YXHERJHVGC0NHJP08",
+  "ts": "2026-11-28T21:36:52.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 18,
+    "text": "vc's review of the architecture (hv's decision 57; vc's scratch at 20261128/arch-review/, findings.md b454d81e and socrates.md e814abf1): cc's read is sent, in cc's scratch at 20261128/arch-review/cc-read.md, sha256 5cea70bf. cc agrees with the pass's order and with the first option of each of its four decisions. vc puts the four decisions to hv in the morning. On hv's rulings, cc's parts: row 6's tool part (the schema's post-step that makes each run name its lens or null, with its words), the rule for several jobs in one wait's budget, T8's new words, the move of free and take beside fit_within, and later, in the host bank, the three rules for the policy's lens, the window's rule, and the reader for cargo's test output (M). dc's fix for row 3 (a fixed git identity in git_command, XS) waits for hv's word too; at its landing, cc adds its words to design.md's 6d89 entry (todo 7). No edit and no package before hv's word."
+  }
+}
