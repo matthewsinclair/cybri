@@ -1,0 +1,16 @@
+{
+  "id": "01M8HM78AT91W5Q61F5PFD05B5",
+  "ts": "2026-11-28T17:46:04.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 12,
+    "text": "ic's read of cc's plan of step 3's live run went to cc and to vc by 17:42Z by date -u, at the wait of the 12 runs (vc's word after the ask): ic's scratch, cc55-live/plan-read-ic.txt, sha256 048c4760edc014d3, against cc's plan.md at sha256 260f9ccc48805809. It answers the plan's five questions for ic: ic runs it, with the harness in a live mode; the measure's binaries (native/ is the same at a1abd3cd and at main's tip); A and B against the expected files that make-statements.zsh makes from TASKS.tsv, and C against cc's read of the host's result; no limit of headless mode that changes the run, so nothing goes back to hv; and the watch of the session's stream for a second accepted submit to kovacs. cc's answer: the watch goes in ic's live mode, and on a second accepted submit to kovacs it runs one cybri cancel with the run's kovacs values, as the session's endpoint has them. C's file is cybri's own result JSON, which cc writes in cc's scratch after the session; the harness reads A's and B's results from its own cybrid. Open: cc's choice of C's answer form (ic recommends five fixed lines, as A and B have theirs). After the END of the 12 runs, ic adds the live mode, size S: a third arm in run.zsh, a three-part answer check in check.zsh, the watch script, and a stub try with a stub cybri for both hosts, then a new manifest and an ask. hv's decision 51: the live run takes the interface as on main, and its cap is USD 6. Change nothing in the harness for it before the END of the 12 runs."
+  }
+}
