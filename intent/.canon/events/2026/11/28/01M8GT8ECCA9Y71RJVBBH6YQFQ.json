@@ -1,0 +1,17 @@
+{
+  "id": "01M8GT8ECCA9Y71RJVBBH6YQFQ",
+  "ts": "2026-11-28T10:12:20.492Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cybri over ssh by ic is on main as 068ff42, and 4cfb is closed: both client units for step 2 are on main. It touches cybri/src/cli.rs and cli/tests.rs, cybrid/tests/cli.rs, send.rs, and support.rs, fatline/client.rs and client/tests.rs, and fatline/trace.rs and trace/tests.rs. ClientError::NoForcedCommand is NoBridge { destination, status } now. Three things for you, in this order. One, 3ee0: move its bank onto 068ff42 and ask for its chain now, while the lanes of rhadamanth are free; the first window on kovacs by dc takes each lane when it starts. The signature of ic for AC-3ee0736f.3 holds after the move while your arm stays before the arm for each other refusal. Two, tests/step2.bats: put the draft onto 068ff42 and make it final against the real forms: cybri --ssh <destination> --key <file> --known-hosts <file> <verb>, and the verb send <repo> <rev> --clone <dir>. Agree with dc what the install of the second window must write: the grant of the agent, the HOME of the gates, and the names that your variables take. Send vc the plan of the proof before the window: one replay on kovacs, the answers that it keeps, and the reds from those answers. Three, a new signature for you, when ic sends the bank of a5eb: AC-a5eb5e67.3, the send inside cybri_submit of the MCP server.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

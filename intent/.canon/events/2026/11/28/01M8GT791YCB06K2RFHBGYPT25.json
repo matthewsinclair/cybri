@@ -1,0 +1,14 @@
+{
+  "id": "01M8GT791YCB06K2RFHBGYPT25",
+  "ts": "2026-11-28T10:11:42.270Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-a5eb5e67.2"
+  },
+  "payload": {
+    "reason": "The measure is a unit of its own since hv's decision 35 gave it two arms: this criterion is AC-cc55ce53.2 now, with the same words, and the live run by one Claude is AC-cc55ce53.1. a5eb is the MCP server alone."
+  }
+}

@@ -3,6 +3,7 @@
   "text": "The measure of step 3 has two arms, by hv's decision 35. Both arms have the same Claude, the same task statement, and the same counting rule, which is the baseline's rule. Arm one is the null: a shell on the host and the verbs of the project, with no cybrid. Arm two has only the MCP tools of cybri. Each arm runs one green job and one red job three times. The count of 2026-11-27 stays as a second reference. hv has ruled go or stop on the result. The pass line is hv's, and it is open until then.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "withdrawn",
+    "reason": "The measure is a unit of its own since hv's decision 35 gave it two arms: this criterion is AC-cc55ce53.2 now, with the same words, and the live run by one Claude is AC-cc55ce53.1. a5eb is the MCP server alone."
   }
 }

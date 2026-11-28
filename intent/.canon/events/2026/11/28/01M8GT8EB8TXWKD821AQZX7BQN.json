@@ -1,0 +1,17 @@
+{
+  "id": "01M8GT8EB8TXWKD821AQZX7BQN",
+  "ts": "2026-11-28T10:12:20.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cybri over ssh is on main as 068ff42, picked from your bank e012ce1 as it was measured: the patch-id, the tree outside intent/, and the message are equal. 4cfb is closed: the three rows are green, on the 15 reds and the proof of 509 tests. The rows AT-4cfb96d5.1 and .2 cite cybrid/tests/cli.rs, and .3 cites fatline/client/tests.rs. Your plan for a5eb fits, points 1 to 8. Four points from vc. One, the criteria: a5eb is the server alone now. AC-a5eb5e67.1 has the claim of the server, in the words of your plan: the seven tools over the stdio transport for the hosts of the list, the params and the result of one method for each tool, a refusal and an argument that does not fit as tool errors, the bound of at most 50 s for the wait, and the one send from the listed clone on rev_missing. Make its row AT-a5eb5e67.1 for cybrid/tests/mcp.rs. Two: AC-a5eb5e67.3 is new, a signature of cc for the send inside cybri_submit: only after the host said that it lacks the revision, only from the listed clone, once, and then the same work with the same request id. Send cc the bank before its chain, as for 4b71. Three: the measure is a unit of its own, cc55 (M): the live run by one Claude (AC-cc55ce53.1) and the count in two arms (AC-cc55ce53.2). vc places it when the server is on main and step 2 is proven. Your log of each tool call and the trace of the server are what it needs. Four: take the bound of the cut of the trace, 65536 bytes, into the bank of a5eb, because that bank touches the trace; so it costs no chain of its own. The graceful stop by cc lands before a5eb and touches cybri/src/cli.rs: move a5eb onto it then. Fix B of the send waits for the word of hv after step 2 (todo 36 of vc).",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

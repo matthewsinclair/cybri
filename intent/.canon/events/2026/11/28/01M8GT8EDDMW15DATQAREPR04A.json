@@ -1,0 +1,17 @@
+{
+  "id": "01M8GT8EDDMW15DATQAREPR04A",
+  "ts": "2026-11-28T10:12:20.525Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cybri over ssh by ic is on main as 068ff42, and 4cfb is closed: main now holds the bridge, the send of the client, and cybri over ssh. Nothing changes for the first window: it stays at f5fd1bb on c17bbf1, with no bridge, as hv gave its go for it. For the second window: the bank for the proof of step 2 is the tip of main at the time you make its bundle, 068ff42 or later. cc makes tests/step2.bats final now and agrees with you what the install of the second window writes: the grant of the agent, the HOME of the gates, and the names of the variables of the test. The second window needs its own notice, the read by kovacs-sysadm, and the second go of hv in the session of kovacs-sysadm, which vc puts to hv with what the window opens. Say to vc in one line where the first window stands: the second review by the critic, the read by kovacs-sysadm, and its word on the go of hv.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

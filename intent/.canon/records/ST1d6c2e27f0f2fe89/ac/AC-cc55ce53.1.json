@@ -1,0 +1,8 @@
+{
+  "id": "AC-cc55ce53.1",
+  "text": "One Claude runs steps 1 and 2 through the MCP tools, with no script.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

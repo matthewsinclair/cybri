@@ -2,7 +2,7 @@
 wp_id: WP-4cfb
 title: cybri over ssh: the endpoint choice on the command line, and the send of a revision
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-4cfb: cybri over ssh: the endpoint choice on the command line, and the send of a revision

@@ -1,0 +1,15 @@
+{
+  "id": "01M8GT6VBC1MYA5J8DT8FMSPWZ",
+  "ts": "2026-11-28T10:11:28.237Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/cc55ce53"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Step 3 measure: one Claude runs steps 1 and 2 through the MCP tools, and the cost of a job in two arms"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "AC-a5eb5e67.1",
-  "text": "One Claude runs steps 1 and 2 through the MCP tools, with no script.",
+  "text": "cybri mcp serves the seven tools of ic's list over MCP's stdio transport, for the hosts of a list that the human writes. Each tool takes the params of one method of the facade, with a host by its name in the list, and gives the method's result as one JSON object. A refusal of the host is a tool error with its error object. An argument that does not fit is a tool error, and no call goes. cybri_wait takes a bound of at most 50 s. When the host says that it lacks the revision of a submit, cybri_submit sends that revision once from the clone that the list names, and submits again.",
   "kind": "test",
   "state": {
     "is": "computed"
