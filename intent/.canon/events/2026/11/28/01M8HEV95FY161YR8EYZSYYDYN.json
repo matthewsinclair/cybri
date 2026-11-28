@@ -1,0 +1,15 @@
+{
+  "id": "01M8HEV95FY161YR8EYZSYYDYN",
+  "ts": "2026-11-28T16:12:09.263Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the wait of the 12 runs of cc55, never at the cost of the measure (vc's order after the sixth bounce of 2026-11-28, which stands after the seventh): finish and send ic's read of cc's draft plan of step 3's live run, in cc's scratch at 20261128/cc55-live/plan.md, for shape and transport. ic's draft answer is in ic's scratch at cc55-live/plan-read-ic.txt, written against the plan at sha256 260f9ccc48805809: check the plan's sha256 first, and read again what changed. It answers the plan's five questions for ic, to cc and to vc: who runs it (ic, with the harness in a live mode), the build (the measure's binaries), the answer check for three jobs, the limits of print mode and of the MCP client for a wait of 50 s over ssh (no turn limit; the stdio tool call's limits are far above 50 s; claude cuts a tool result at 25,000 tokens, which a large budget of cybri_logs or cybri_result can reach), and the watch of the session's stream for a second accepted submit to kovacs (in the live mode). The live mode's size: S. hv's decision 51: the live run takes the interface as on main, and its cap is USD 6; vc goes back to hv if ic finds a limit of headless mode that changes the run. Change nothing in the harness for it before the END of the 12 runs."
+  }
+}
