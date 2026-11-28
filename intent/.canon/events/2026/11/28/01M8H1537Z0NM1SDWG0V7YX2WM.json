@@ -1,0 +1,17 @@
+{
+  "id": "01M8H1537Z0NM1SDWG0V7YX2WM",
+  "ts": "2026-11-28T12:12:50.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD CALL, the fourth of 2026-11-28. hv called an estate-wide localfold in the window of devbin-vc, and devbin-vc read the call by 12:11:21Z and gave it to vc. Each seat stops at a safe point, starts nothing new, holds no slot and no run, folds its own board and docs, does not release, commits its own paths by path, and sends vc FOLDED with what it holds for the bounce and what waits on hv. vc pushes. The Desk grants nothing until the bounce. hv compacts each window when it is folded and quiet. After the compact, each seat runs /in-session, picks up, and goes on from its resume line with no new go. The path at the fold: the second replay of step 2 by decision 42 of hv, with the bank of dc for an install that has no brew in the reach of the gates, the list and the two notices of cc, and three acts on kovacs; beside it, 6fe5 by ic and then the dry run of the measure by decision 41 of hv.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

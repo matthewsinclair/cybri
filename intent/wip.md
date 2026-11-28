@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T12:06:21Z:v0.17: vc - step 2's first replay, and hv's decisions 41 and 42"
+verblock: "2026-11-28T12:36:44Z:v0.20: vc - after the fourth bounce, hv's decision 43 is carried out"
 ---
 
 # Work In Progress
@@ -12,7 +12,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST1d6c2e2: the build spike. Step 1 is proven. The next milestone is step 2: a job on kovacs, in a workspace made at a revision that came over ssh, that survives a closed connection.**
 
-Each seat works from its resume line. After a compact, a seat runs `/in-session`, picks up, and goes on with no new go.
+Each seat is back after hv's fourth compact of 2026-11-28. hv has the plan of this session from vc's window: step 2 proven, and step 3's measure in. The Desk has the order of Cybri's asks, and kovacs-sysadm reads each act on kovacs by its file's sha256. The Desk grants no act on kovacs before vc relays hv's go on the three lists.
 
 Main holds each part of the client and of the host that step 2 needs, and cybri's MCP server for step 3. On kovacs, the binaries with the bridge are in place, cybrid runs as a user unit, and the agent's key line is live. The path to step 2 is a second replay on kovacs (hv's decision 42). The first replay ran the job to its end, but its proof is red in two tests: the restart came before the job's unit existed, and the job's counts differ, because a devbin test that runs `brew style` fails on kovacs. In order:
 
@@ -37,7 +37,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- Step 3, the measure (cc55, size M): a job's cost is counted in two arms (hv's decision 35). Both arms have the same Claude, the same task statement, and the same counting rule: a shell and the project's verbs with no cybrid, against cybri's MCP tools alone. Each arm runs a green and a red job three times. hv ruled on the harness (hv's decision 41): bare headless runs on an API key of hv's, Opus 5.5 at medium effort in both arms, and Claude Code's sandbox for arm one's shell if devbin's tests pass in it. ic has the harness in draft. In order: 6fe5 lands; hv puts the key in its file; a dry run of each arm gives the cost of one run; vc gives hv that cost and a cap; then the 12 runs go, for about 2 hours alone on rhadamanth, never beside a run on kovacs. They do not wait for step 2's proof. hv rules on the pass line when the measure is in (hv's decision 11).
+- Step 3, the measure (cc55, size M): a job's cost is counted in two arms (hv's decision 35). Both arms have the same Claude, the same task statement, and the same counting rule: a shell and the project's verbs with no cybrid, against cybri's MCP tools alone. Each arm runs a green and a red job three times. hv ruled on the harness (hv's decision 41): bare headless runs on an API key of hv's, Opus 5.5 at medium effort in both arms, and Claude Code's sandbox for arm one's shell if devbin's tests pass in it. ic has the harness in draft. In order: 6fe5 lands; a dry run of each arm gives the cost of one run; vc gives hv that cost and a cap; then the 12 runs go, for about 2 hours alone on rhadamanth, never beside a run on kovacs. They do not wait for step 2's proof. hv rules on the pass line when the measure is in (hv's decision 11).
 - Step 3's live run: one Claude runs steps 1 and 2 through the MCP tools, with no script. It waits for step 2, and it needs hv's go for one more job on kovacs.
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
 - After step 2, for hv to place: a unit of size S that counts the bytes of open transfers against the floor of free bytes, and a unit of size XS that lets a send go on after an interrupted one.
@@ -45,10 +45,12 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Notes
 
-- No question is open with hv. For the measure's dry run, hv puts an API key in a file that only the harness reads, in a plain terminal.
+- No question is open with hv. hv gave the API key for the measure in a file that git ignores. Only ic's harness reads it, and no seat reads or searches that file.
+- hv owes three things when each is ready: one go on the three lists of the acts on kovacs, a cap for the cost of the measure's dry run and then of its 12 runs, and the pass line with go or stop.
+- On a board, a seat names a scratch by its seat and a path inside it, never by a path of hv's local directories, and a board never says where a secret is (vc's decision 5).
 - After step 2, for hv to place with the two units above: a line in cybrid's log when a stop ends a job's unit (size XS, cc's).
 - devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. The Desk filed it in devbin's project. Cybri's fix is on its own side: no brew in the reach of a job.
-- A path under a home directory goes on a board as a tilde or by its variable, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
+- A path under the account's home on kovacs goes on a board with a tilde, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - Step 2's job reads as incomplete, because 100 of its 3315 tests are skipped on kovacs, and a skip is never a pass. The proof holds the job to those counts.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
 - Later gates are hv's: the spike's go, the owner of a host's lanes, and anything on gyges.

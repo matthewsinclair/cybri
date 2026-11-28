@@ -1,0 +1,96 @@
+{
+  "id": "01M8H153A9TXN242NAB0TQ04WB",
+  "ts": "2026-11-28T12:12:50.889Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M8GTPDTHRFN7KMXHCZVSWQ95",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GTPDVNBRME47JJSF0T3FX4",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GVMHB5QF4N0JNKH3KMTDFG",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GVMHC89DA4BAPWP2J0MNPG",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GVMHDD14Q89MHDH5W529MA",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GVZ10ZSV67Q1FF4CR3KDV8",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GVZ122ZTN7EMKJBG8AKHV4",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GVZ1329NTTW3AWSYR74M40",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GXBSSDW9TXAPT79YZZN1XX",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GXBSTKM5JHX8YD8144FWMY",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GXBSVQNAEAB4NMA5E3M98M",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GXPDGY4WKB713C137M5220",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GXPDJ3QR9JR1DK9SXDQYWK",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GXPDK6YMB1ERZ5DNEWT5PN",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GYGRG2N3MBVT3CYS9ZY99Y",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GYGRH52ZY1GPZFY89955WY",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GYGRJ7XPJK0QK0HNYPTDCW",
+        "to": "dc"
+      },
+      {
+        "id": "01M8GYSPDE8TBJFB3XD6G6374J",
+        "to": "cc"
+      },
+      {
+        "id": "01M8GYSPEK6N0G8W006MPW1B41",
+        "to": "ic"
+      },
+      {
+        "id": "01M8GYSPFQ553CXFZJ2KRXQB2T",
+        "to": "dc"
+      }
+    ]
+  }
+}

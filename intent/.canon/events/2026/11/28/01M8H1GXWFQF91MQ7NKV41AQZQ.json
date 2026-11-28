@@ -1,0 +1,17 @@
+{
+  "id": "01M8H1GXWFQF91MQ7NKV41AQZQ",
+  "ts": "2026-11-28T12:19:18.543Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Main is not pushed since a1abd3c: the scan of vc before the fold push found a path of the local directories of hv in the board text of ic, in its fold commit. hv chose the fix (decision 43 of hv): reset and recommit, first on the bounce. Each seat picks up and commits nothing until the word of vc; vc takes a backup and a bundle and resets main to a1abd3c with --mixed, so each file stays as it is; ic corrects its text; each seat commits its own paths again and tells vc the id; vc scans, pushes, and says go. The rule for a place on a board is decision 5 of vc: a scratch by its seat and a path inside it, never a path of the local directories of hv, and a value, an address, a key, or the place of a secret by live message only.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

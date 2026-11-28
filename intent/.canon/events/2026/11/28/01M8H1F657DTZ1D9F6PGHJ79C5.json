@@ -1,0 +1,15 @@
+{
+  "id": "01M8H1F657DTZ1D9F6PGHJ79C5",
+  "ts": "2026-11-28T12:18:21.479Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A second local path on the board, and how it leaves main. At the fourth fold of 2026-11-28, the scan of vc before its push found the path of the scratch directory, written from the home directory with a tilde, in the fold commit of ic, in the text of its board. The list of the scan of vc holds the names of the local directories of hv as private, by the rule of hv of no local path on the public board (decision 3 of hv). The last sentence of decision 39 was too wide: it let a seat write any path from the home directory with a tilde, and ic kept to it. Five board commits since the pushed tip, a1abd3c, were on the machine of the team only; no remote had them, and vc pushed nothing. vc put two ways to hv by the question dialog in the window of vc, and hv chose the first: \"Reset and recommit (Recommended)\". As hv read it: the same fix as decision 39, first on the bounce and before any seat commits: a backup and a bundle, then vc takes the unpushed board commits off main with a mixed reset to the pushed tip, ic corrects its line, each seat commits its own paths again, and vc scans and pushes. Its cost is about XS of care, and it changes the local history of the shared main once more. hv did not choose to take the names of those directories out of the list of the scan. The word covers this one reset of commits that no remote holds, and no other change of the shared main. From now on, a seat names a scratch on a board by its seat and a path inside it, and never by a path of the local directories of hv, with a tilde or without; a path under the home of the account on kovacs stays allowed with a tilde. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 12:18Z after the answer. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option. Carried out on 2026-11-28, after the bounce. vc first took an intent backup and a git bundle of all refs, and checked both. vc reset main to a1abd3c at 12:29Z, which took seven board commits off it, and each file stayed as it was, by a checksum of each file. ic corrected its text, and a scan of the working files of each seat then had no finding. cc, ic, and dc committed their own paths again. vc commits this record last, and then it scans the tree and the whole history and pushes. The word is used: it covers no other reset."
+  }
+}

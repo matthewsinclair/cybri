@@ -1,0 +1,15 @@
+{
+  "id": "01M8H1FH523QBAVZK5EDAZ68VJ",
+  "ts": "2026-11-28T12:18:32.738Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "How a seat names a place on a board or in a commit message, from 2026-11-28, after two holds of the push (decisions 39 and 43 of hv). The boards and the tree are public. One: a scratch is named by its seat and a path inside it, eg in the scratch of dc, 20261128/530a/notice.txt. Two: a path of the local directories of hv on rhadamanth never goes on a board, with a tilde or without, and no path holds the name of the account. Three: a path under the home of the account on kovacs can go on a board with a tilde, eg the config directory of cybri there. Four: an absolute value, an address, a key, and the place of a secret go by live message only. Five: before a board commit, a seat searches its own board files and its new event files for the forms of rule two, and corrects its text while the event is not committed; wb edit changes an uncommitted event in place. vc scans before each push, and one finding in the commit of one seat holds the push for each seat."
+  }
+}
