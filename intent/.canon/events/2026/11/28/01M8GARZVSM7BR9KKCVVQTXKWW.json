@@ -1,0 +1,15 @@
+{
+  "id": "01M8GARZVSM7BR9KKCVVQTXKWW",
+  "ts": "2026-11-28T05:41:45.465Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2 design.md, section 20's Decisions by unit (cc and ic own it): add ic's units, which the list does not have yet: 0ad1 (the TAP lens), 662b (fatline's server), 4078 (the client, and the tree methods routed by the mirror), and 5dcf (the command line and its exit codes). Then intent sync --to-store ST1d6c2e2, and commit the attachment's record with the file. After 4078 part 2 lands, and with vc's word, because it was not in ic's plan of today."
+  }
+}

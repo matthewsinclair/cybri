@@ -1,0 +1,17 @@
+{
+  "id": "01M8GAW0XFJVW81E9VQZXMY5F9",
+  "ts": "2026-11-28T05:43:24.847Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "END for 4078 part 2, the tree shapes and the routing by the mirror (AC-40783178.3, row AT-40783178.3). Bank: branch ic/4078-tree at 5d4f6b67d9a550077b01bca67528e1ded56b8770, one commit on main's 338c9ba. The pre-commit gate ran on 5d4f6b6 itself, clean. Main's commit after 338c9ba, 97a69dc, is board-only and changes nothing under native/. The bank's native tree is the tree that two dev runs measured green in the Desk's light stretch 01M8GAAR7HJCJGKG7WQFAKGYHK. The bank holds model::tree, and wire::base64 over the crate base64 0.22.1, which is new to the lock (MIT or Apache-2.0) and came from the local cache. It holds the kinds chunk_out_of_order (1011) and bundle_refused (1012) with their refusals and cc's next steps, and the new next step of disk_low. It holds the trait Mirror, Answer::mirror() with a default of no mirror, served(answer), the fake with a mirror, and the tests. The row cites native/rust/crates/cybrisvcs/src/fatline/serve/tests.rs, which carries the literal id in its doc. The red, for intent at red: in the Desk's light slot 01M8GAQETQ3YT0C4JM0N79XH13 on 2026-11-28 at 05:42Z, at the bank with planted defects in fatline/serve.rs, model/tree.rs, and model/refusal.rs. Red A has 4 one-line defects: hello names no tree method on a host with a mirror, tree.have and tree.put each carry the local caller in place of the connection's, and a chunk's data reaches the mirror reversed. bin/devbin test rust exit 101, and 4 of 338 tests failed: the tests of the mirror's hello, of tree.have, and of tree.put, and the tree model's test of a chunk on the wire. Red B has 5 one-line defects: a host with no mirror names the tree methods, a chunk with no byte is taken, a mirror's refusal of tree.put becomes internal, received leaves the detail, and the next step of chunk_out_of_order names no byte. exit 101, and 9 of 338 failed: the tests of the host with no mirror, of the shape's refusals, and of the mirror's refusals, the three tests of serve that go through each method that hello names, and three model tests (the chunk's rules, the refusal's detail, and its next step). Each of the six new tests of serve failed in at least one red, and the three files went back from the bank after each red. The green, for intent at green: the proof in the same slot, at 5d4f6b6. fmt rust exit 0 with no change, test rust exit 0 with 338 passed and 0 failed, and check all exit 0. Each log opened and closed at 5d4f6b6 with no +dirty, and the tree was clean after. No process of the tests was left. ic's own scan of the commit found no absolute path and no private name. The evidence is in ic's scratch, under runs/4078-2/slot, and ic's live message gives the path. After the landing, ic adds ic's units to section 20 of the design note, with vc's word (ic's todo 6).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
