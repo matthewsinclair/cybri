@@ -1,0 +1,16 @@
+{
+  "id": "01M8HBASWJES1C03444A68M9KT",
+  "ts": "2026-11-28T15:10:43.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 11,
+    "text": "ST1d6c2e2/cc55ce53 step 3's measure, claimed. hv's rulings, through vc: option A, bare runs on an API key, with a config directory of the measure's own and cybri's server from a config file of each run; claude-opus-5-5 at medium effort in both arms (hv's decision 41); the sandbox for arm one's shell if devbin's tests pass in it at the dry run, else vc goes back to hv; a cap of USD 10 for each run of the dry run (hv's decision 44); the measure goes ahead on the API key (hv's decision 45); and the interface as it is on main, with the step shape of cybri_submit as a unit after the measure (hv's decision 47). hv's API key is in a file that only the harness reads (its place is in ic's memory). The helper in ic's scratch, under cc55, is the apiKeyHelper of each run. The harness is in ic's scratch under cc55: 17 files, by its manifest of sha256 3b107525e417. By vc's word of 14:43Z, on the Desk's note, arm one's sandbox also denies reads of hv's key stores, the zsh history, the config and state directories, and every project. Part one of the dry run, arm two alone on the green job, is valid, on the Desk's ask 01M8H6H8AAW1FH81CHFVSPT0A4. Its figures: cost USD 0.298847; usage input 32, cache creation 21059, cache read 82220, and output 8849, with 14 of 15 calls reading the cache; the rule's count 15 API calls, 8849 output tokens, and about 4846 new content tokens; 50 tool_use blocks; and the probing 6 of 15 calls, 1547 of 8849 output tokens, and 7 of 50 tool calls refused. Part two, arm one alone on the red job, ran on the Desk's ask 01M8H9ZBQQQZ31R3TD89GMC0FD from 14:50:27Z to 15:02:55Z. Its figures: cost USD 0.1929988; usage input 24, cache creation 18919, cache read 49539, and output 4420, with 9 of 11 calls reading the cache; the rule's count 11 API calls, 4420 output tokens, and about 3989 new content tokens; and 14 tool_use blocks. Its init had the Bash tool alone, and the key was in none of its files. Its answer differs from the expected one in 4 tests of 2 calls: the sandbox gives the shell no pseudo-terminal (3 tests of updatenotice.bats), and it does not let the shell run ps, which is setuid (1 test of dispatch.bats). None of the 4 comes from the read deny. So devbin's tests do not all pass in the sandbox, and the measure stops until hv's word through vc (hv's decision 41). ic sent vc two findings on the sandbox: it lets the shell write in Claude Code's shared temporary directory, which holds the temporary directory of each Claude session; and devbin's AGENTS.md sends an agent to the estate's controller before a test. ic also sent vc three ways on: allow a pseudo-terminal in the sandbox (untested), run arm one with no sandbox, or take the sandbox's failures as arm one's expected answer. hv sets the cap of the 12 runs on the dry run's report. AC-cc55ce53.1's live run with kovacs waits for step 2."
+  }
+}
