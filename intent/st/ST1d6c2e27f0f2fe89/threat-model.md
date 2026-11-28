@@ -66,11 +66,14 @@ The rest of this draft gives the reasons and the options.
   - Today: each job carries the identity that submitted it, and wait, status, result, logs, and cancel give `job_unknown` to another identity, so a request id that another identity learns reaches nothing (7d44). The socket still cannot tell identities apart (T1).
   - What closes it: a request id is unique for each identity, each job carries the identity that asked for it, and status, result, logs, and cancel check that identity.
 - T11. A bundle or a binary changes on its way to a host.
-  - Today: dc builds the binaries on the host from a bundle that goes over ssh.
+  - Today: dc builds the binaries on the host from a bundle that goes over ssh. `tree.put` checks that the SHA-256 of a whole bundle is its name, which the sender gives (025d).
   - What closes it: the bundle's digest is checked against the sender's. Later, Molt installs signed builds.
 - T12. The client's lines reach a peer that is not a cybrid. When a key has no forced command on a host, ssh gives a login shell, and the shell reads each protocol line as a command, so a param that an agent chose can run there.
   - Today: the client's ssh endpoint is not built (4078 part 3).
   - What closes it: the client names the remote command `false`, so a key with no forced command runs nothing, and the bridge takes only a session whose `SSH_ORIGINAL_COMMAND` is exactly `false`. ssh offers the agent's key alone, reads no ssh config of the user's, and checks the host's key strictly against the client's own list of known hosts, so a key that is new or changed fails closed. The hello holds nothing that an agent chose, and the client sends no second line before a whole and valid answer to hello, within a bound.
+- T13. A bundle that an agent sends carries objects that harm the mirror or a later workspace, eg a tree entry named `.git`, or a pack that git cannot read. Or the transfers fill the host's disk.
+  - Today: the host takes a bundle in only when the SHA-256 of its bytes is its name and the mirror holds each commit that its header needs. git fetches it with a check of each object (`fetch.fsckObjects`), into a quarantine that reads the mirror's objects, and the mirror takes the tips only from the quarantine. So a refused bundle leaves none of its bytes and none of its objects in the mirror. The host takes no ref name from a bundle (025d). A first chunk whose size would take the free space below the policy's floor gets `disk_low`, and an idle transfer goes after 10 minutes. The floor is checked against the free space at each first chunk, and it holds nothing back for the bytes that other open transfers still need, so several transfers that begin together can take the disk below the floor.
+  - What closes it: the checks above, the bytes that each open transfer still needs counted against the floor (a unit after step 2's proof), and a bound on the open transfers of each identity.
 
 ## The controls in place in the spike
 
