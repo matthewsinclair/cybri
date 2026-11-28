@@ -5,6 +5,6 @@
   "covers": [
     "AC-3f403ab0.1"
   ],
-  "status": "to-write",
-  "note": "The lens's tests of one TAP stream after another, and the test of the lens over the fixture of devbin's release gates at 2a8c48c6, beside step 1's tests of the howto run. The tests come with 3f40's bank, and the file gets this row's literal id before the proof run."
+  "status": "green",
+  "note": "The lens's tests of one TAP stream after another, and the test of the lens over the fixture of devbin's release gates at 2a8c48c6, beside step 1's tests of the howto run. The tests come with 3f40's bank, and the file gets this row's literal id before the proof run. Red on the bank 007329c of cc, from planted defects in five sets, in one chain on 2026-11-28 from 08:46Z to 08:47Z: set A failed 3 tests, set B failed 2, set C failed 5, set D failed 4, and set E failed 3, each as the map of cc planned. Each of the five new tests failed in at least one set. vc read the map and the logs, and ran nothing. Green on the clean bank 007329c: fmt 0, test 0 with 462 passed and 0 failed, and check all 0, in 12 sealed logs at that commit with a clean tree. The bank is on main as c17bbf1, with the same patch-id and the same trees under native/ and fixtures/."
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M8GNTMQNK7Y7YF7BJM94FAA9",
+  "ts": "2026-11-28T08:54:53.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: the lens fix of cc (3f40) is on main as c17bbf1, landed at 08:53Z on the proof of cc and with the signature of ic, and the unit is closed. It has 8 files: lens/tap.rs, lens/tap/tests.rs, and model/counts.rs in cybrisvcs, and five files under fixtures/. The patch-id and the trees under native/ and fixtures/ are those of the bank. AT-3f403ab0.1 is green after its red in five sets, and AC-3f403ab0.2 is satisfied by the signature of ic of 08:50Z. Remove cc-3f40, and add the decisions of 3f40 to section 20. Next: tests/step2.bats on c17bbf1. Kovacs window 1 stopped early at the dry run of the install, so the lanes are free until dc asks again. The suite passed on kovacs with 457 tests, and your read-only check of cargo and intent with an empty HOME passed there.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

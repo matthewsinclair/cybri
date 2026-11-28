@@ -287,9 +287,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 34,
-      "text": "A go of hv to dc, on 2026-11-28. hv wrote one word to dc directly, in the window of dc, at 08:42Z by the read of the clock by dc: \"go\". The reading is that of dc: dc goes on now with the first window on kovacs, the bring-up, and does not wait for the review by the critic of the scripts of 530a. If the critic finds a fault before the start, dc fixes it and sends kovacs-sysadm new sums. vc notes two limits, which are those of vc. One: kovacs-sysadm asked for the go of hv in its own session before each window, and a go in the window of dc does not meet that condition, so dc asks kovacs-sysadm if it has one. Two: kovacs-sysadm reads the scripts by their sha256 before they run, and hv confirms each key line there, as decision 29 says. vc asked dc for the text that the go answered, and adds it here when dc sends it. Source: hv on 2026-11-28, in the window of dc, passed to vc by the message of dc. Wording: vc. The word in quotes is that of hv.",
+      "text": "A go of hv to dc, on 2026-11-28. hv wrote one word to dc directly, in the window of dc, at 08:42Z by the read of the clock by dc: \"go\". What the go answered, as dc gave it to vc: the last reply of dc on its screen ended with the words \"I'm still waiting for the critic-shell review. Then I'll fix, bank 530a, and send kovacs-sysadm the scripts' paths and sha256s.\" The reading is that of dc: dc goes on now with the first window on kovacs, the bring-up, and does not wait for the review by the critic of the scripts of 530a. If the critic finds a fault before the start, dc fixes it and sends kovacs-sysadm new sums. vc notes two limits, which are those of vc. One: kovacs-sysadm asked for the go of hv in its own session before each window. hv wrote in the window of vc at 08:43Z that this go is given, and kovacs-sysadm told dc that hv gave the go for the window of 530a. Two: kovacs-sysadm reads the scripts by their sha256 before they run, and hv confirms each key line there, as decision 29 says. Source: hv on 2026-11-28, in the window of dc, passed to vc by two messages of dc. Wording: vc. The word \"go\" is that of hv, and the other words in quotes are those of dc.",
       "state": "live",
-      "recorded_at": "2026-11-28T08:43:23.109Z"
+      "recorded_at": "2026-11-28T08:43:23.109Z",
+      "edited_at": "2026-11-28T08:44:48.369Z"
     }
   ],
   "sent": [],

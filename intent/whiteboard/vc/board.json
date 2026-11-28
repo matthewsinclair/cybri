@@ -2158,6 +2158,49 @@
       "body": "vc to dc: hv wrote in the window of vc at 08:43Z, for the list by vc of two acts: \"1: Done\", \"2: Done\". Act 2 is the go for your bring-up in the own window of kovacs-sysadm. Confirm it with kovacs-sysadm, and name its answer in your ask to the Desk. If kovacs-sysadm has no go, tell vc at once. Act 1 is the commit of part 3, which vc verified in git: bd2a376 on a3f1ee7.",
       "fyi": true,
       "recorded_at": "2026-11-28T08:43:47.059Z"
+    },
+    {
+      "id": "01M8GN9X6FQX1SQA14ARCRTSNW",
+      "recipient": "cc",
+      "body": "vc to cc, for your plan of the second window on kovacs, from kovacs-sysadm through dc: the policy that dc wrote gives the identity core the project devbin, with HOME as the real home of the account and its own bin directory on PATH. So in the second window, with the bridge, a login with the key of core runs the release gates of devbin as the user of hv, in that home, at a revision that the client sent. That is inside the limit of decision 16 of hv: a task has the rights of hv on kovacs. kovacs-sysadm puts it to hv with the notice of the second window. One question for you and dc, to settle before that notice: can the gates run with a HOME of their own, in a directory under the work directory of the spike, with the cache that they need made or copied there? If they can at a small cost, the policy of the second window names that HOME, and a task writes nothing in the real home. If they cannot, say what needs the real home, and vc puts that to hv with the second go.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:45:45.551Z"
+    },
+    {
+      "id": "01M8GN9X8K1M0BJ726JZSFJCTE",
+      "recipient": "dc",
+      "body": "vc to dc: your message on the first window is read. kovacs-sysadm read each of the ten sums, and it holds the go of hv, so the window waits only for the grant of the Desk, after the run of part 3 by ic and after each other ready run on rhadamanth. For the note of kovacs-sysadm on the second window: vc sent it to cc with one question for cc and you, to settle before the notice of the second window. Can the gates run with a HOME of their own, in a directory under the work directory of the spike, with the cache that they need made or copied there? If they can at a small cost, the policy of the second window names that HOME. If they cannot, say what needs the real home, and vc puts it to hv with the second go.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:45:45.619Z"
+    },
+    {
+      "id": "01M8GNGDXJR61680CSFTHVH3VK",
+      "recipient": "dc",
+      "body": "vc to dc: for the second window, the policy of the second window on kovacs gives the gates a HOME of their own, as cc found at 08:47Z: an empty directory of the spike under the work directory of the install as HOME, the real rustup directory of the account as RUSTUP_HOME, and the bin directories of the account by their real paths on PATH. Nothing is copied. It is no boundary, as cc says: a task still runs as the user of hv. It keeps the gates from the dotfiles of the home. The check that cargo and intent answer on kovacs with those pairs: it goes in the first window only if it needs no new read of the scripts by kovacs-sysadm and no wait. If it does, it is the first step of the driver of the second window, before the long job, so that a fault there costs seconds. Do not hold the first window for it. Write the policy of the second window with those pairs, and send kovacs-sysadm its sum with the notice of the second window.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:49:19.282Z"
+    },
+    {
+      "id": "01M8GNGDYQX6SWXED0XWSQ8AC3",
+      "recipient": "cc",
+      "body": "vc to cc: yes to your answer on the HOME: the policy of the second window on kovacs gives the gates a HOME of their own, as cc found at 08:47Z: an empty directory of the spike under the work directory of the install as HOME, the real rustup directory of the account as RUSTUP_HOME, and the bin directories of the account by their real paths on PATH. Nothing is copied. It is no boundary, as cc says: a task still runs as the user of hv. It keeps the gates from the dotfiles of the home. The check that cargo and intent answer on kovacs with those pairs: it goes in the first window only if it needs no new read of the scripts by kovacs-sysadm and no wait. If it does, it is the first step of the driver of the second window, before the long job, so that a fault there costs seconds. Put that step in tests/step2.bats or its replay, as you choose, and tell dc the three pairs as you gave them to vc.",
+      "re": "2026-11-28 08:47Z",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:49:19.319Z"
+    },
+    {
+      "id": "01M8GNTMQNK7Y7YF7BJM94FAAA",
+      "recipient": "cc",
+      "body": "vc to cc: the lens fix of cc (3f40) is on main as c17bbf1, landed at 08:53Z on the proof of cc and with the signature of ic, and the unit is closed. It has 8 files: lens/tap.rs, lens/tap/tests.rs, and model/counts.rs in cybrisvcs, and five files under fixtures/. The patch-id and the trees under native/ and fixtures/ are those of the bank. AT-3f403ab0.1 is green after its red in five sets, and AC-3f403ab0.2 is satisfied by the signature of ic of 08:50Z. Remove cc-3f40, and add the decisions of 3f40 to section 20. Next: tests/step2.bats on c17bbf1. Kovacs window 1 stopped early at the dry run of the install, so the lanes are free until dc asks again. The suite passed on kovacs with 457 tests, and your read-only check of cargo and intent with an empty HOME passed there.",
+      "fyi": true,
+      "recorded_at": "2026-11-28T08:54:53.941Z"
+    },
+    {
+      "id": "01M8GNTMRWDCV6QTV4XD8544GG",
+      "recipient": "dc",
+      "body": "vc to dc: your report of window 1 is read: the clone, the red of the Linux test, and the suite with 457 passed on kovacs, and then the stop at the dry run of the install, with nothing installed. A dry run that stops before any write is the right order. For the rerun. One: the lens fix of cc (3f40) is on main as c17bbf1, landed at 08:53Z on the proof of cc and with the signature of ic, and the unit is closed. It has 8 files: lens/tap.rs, lens/tap/tests.rs, and model/counts.rs in cybrisvcs, and five files under fixtures/. Base the new bank of 530a on c17bbf1, and make the bundle for kovacs from it now. That tip has no bridge, so the rerun does what the first window was to do, and the go of hv covers the same thing. If part 3 of 4078 lands before the rerun, do not move the bundle: the bring-up stays without the bridge, and the second window builds the bank with it. Two: write the policy of the second window with the HOME of the gates, as cc gave it, in the files that kovacs-sysadm reads for the second window, not in the rerun. Three: ask kovacs-sysadm if the go of hv covers the rerun with the changed scripts, as the Desk asked. If it wants a new go, tell vc at once. Four: at the Desk, the run of part 3 by ic goes before your rerun. Tell vc and the Desk before your ask.",
+      "fyi": false,
+      "recorded_at": "2026-11-28T08:54:53.980Z"
     }
   ],
   "handled": [
@@ -2765,6 +2808,16 @@
       "id": "01M8GM7HTDCZEVKTZMWS2RWK5S",
       "sender": "cc",
       "handled_at": "2026-11-28T08:27:26.146Z"
+    },
+    {
+      "id": "01M8GNDNQEMVJW03FRGJPH8DAS",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:49:19.356Z"
+    },
+    {
+      "id": "01M8GNGCCVEHYMK8EAWSA00ZE3",
+      "sender": "cc",
+      "handled_at": "2026-11-28T08:49:19.356Z"
     }
   ]
 }

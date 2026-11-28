@@ -1,0 +1,17 @@
+{
+  "id": "01M8GN9X6FQX1SQA14ARCRTSNV",
+  "ts": "2026-11-28T08:45:45.551Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, for your plan of the second window on kovacs, from kovacs-sysadm through dc: the policy that dc wrote gives the identity core the project devbin, with HOME as the real home of the account and its own bin directory on PATH. So in the second window, with the bridge, a login with the key of core runs the release gates of devbin as the user of hv, in that home, at a revision that the client sent. That is inside the limit of decision 16 of hv: a task has the rights of hv on kovacs. kovacs-sysadm puts it to hv with the notice of the second window. One question for you and dc, to settle before that notice: can the gates run with a HOME of their own, in a directory under the work directory of the spike, with the cache that they need made or copied there? If they can at a small cost, the policy of the second window names that HOME, and a task writes nothing in the real home. If they cannot, say what needs the real home, and vc puts that to hv with the second go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

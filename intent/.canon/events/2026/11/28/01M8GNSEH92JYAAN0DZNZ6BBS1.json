@@ -1,0 +1,14 @@
+{
+  "id": "01M8GNSEH92JYAAN0DZNZ6BBS1",
+  "ts": "2026-11-28T08:54:14.826Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-3f403ab0.2"
+  },
+  "payload": {
+    "evidence": "ic signed the new meaning of the plan on the bank 007329c on 2026-11-28 at 08:50Z, in its message to vc: planned is the sum of the plan of each stream, and null only when the output holds no plan; missing and repeated count in each stream; no field of the counts changes its name or its type, and the lens changes nothing on the wire. The bank is on main as c17bbf1."
+  }
+}

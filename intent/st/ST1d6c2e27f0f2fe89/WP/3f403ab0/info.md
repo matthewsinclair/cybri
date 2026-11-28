@@ -2,7 +2,7 @@
 wp_id: WP-3f40
 title: TAP lens: a log that holds one TAP stream after another
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-3f40: TAP lens: a log that holds one TAP stream after another
