@@ -28,7 +28,11 @@ cybrisvcs = { path = "../cybrisvcs" }
 thiserror = "2"
 
 # testkit holds the test helpers that the crates' tests share.
+# The tests of the command line drive cybri's library against this binary, and
+# read its lines of JSON.
 [dev-dependencies]
+cybri = { path = "../cybri" }
+serde_json = { version = "1", features = ["preserve_order"] }
 testkit = { path = "../testkit" }
 
 [lints.rust]

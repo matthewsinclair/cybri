@@ -7,25 +7,22 @@
 //! with the verb surface `bin/surface` in it. The socket has the mode
 //! SOCKET_MODE, and its directory has the mode SOCKET_DIR_MODE. When the
 //! binary stops and starts again on the same state directory, a client finds
-//! each job and its end.
+//! each job and its end. The home, the daemon, and the client are support's.
 
-use std::env;
-use std::fs::{self, File};
+use std::fs;
 use std::os::unix::fs::PermissionsExt;
-use std::os::unix::net::UnixStream;
-use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
+use std::path::Path;
 use std::slice;
 use std::thread;
 use std::time::Instant;
 
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::fatline::client::{Client, ClientError};
 use cybrisvcs::model::calls::{
   Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
-use cybrisvcs::model::ids::{JobId, RepoName, RequestId, Rev, TaskPath};
+use cybrisvcs::model::ids::{JobId, RequestId, Rev, TaskPath};
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::state::{JobState, TaskState};
@@ -33,186 +30,13 @@ use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
-use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::method::Method;
-use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, socket_path};
-use testkit::dir::TestDir;
+use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE};
 
-use crate::support::{
-  CYBRID, Fallible, Gate, HELD, HOST, LANE, PATIENCE, POLL, REPO, git, seen_by, wait_all,
-};
-
-/// The verb surface of the test project. Each verb is one word: `pass` and
-/// `fail` print TAP, and `hold` reads a FIFO until the test opens it.
-const SURFACE: &str = "#!/bin/sh
-case \"$1\" in
-  pass) printf '1..1\\nok 1 - it passes\\n' ;;
-  fail) printf '1..1\\nnot ok 1 - it fails\\n# why it fails\\n' ;;
-  hold) exec 3<\"$2\"; echo held; exec cat <&3 ;;
-  *) echo \"no verb $1\" >&2; exit 2 ;;
-esac
-";
+use crate::support::{Daemon, Fallible, Gate, HELD, HOST, Home, PATIENCE, POLL, client, wait_all};
 
 /// The lines that the TAP lens gives of the failure of `fail`.
 const FAILURE: [&str; 2] = ["not ok 1 - it fails", "# why it fails"];
-
-/// A cybrid's home: its policy file, its state directory, its socket, and
-/// the project's repository at its one commit.
-struct Home {
-  dir: TestDir,
-  policy: PathBuf,
-  state_dir: PathBuf,
-  xdg: PathBuf,
-  socket: PathBuf,
-  rev: Rev,
-}
-
-impl Home {
-  /// A home in a test directory of its own.
-  fn new(name: &str) -> Fallible<Self> {
-    let dir = TestDir::new(name);
-    let repo = dir.path().join("repo");
-    fs::create_dir_all(repo.join("bin"))?;
-    let surface = repo.join("bin").join("surface");
-    fs::write(&surface, SURFACE)?;
-    fs::set_permissions(&surface, fs::Permissions::from_mode(0o755))?;
-    git(&repo, &["init", "-q"])?;
-    git(&repo, &["add", "bin/surface"])?;
-    git(&repo, &["commit", "-q", "-m", "the surface"])?;
-    let rev = Rev::parse(&git(&repo, &["rev-parse", "HEAD"])?)?;
-
-    let state_dir = dir.path().join("state");
-    let xdg = dir.path().join("x");
-    let socket = socket_path(Some(xdg.as_os_str()), None)?;
-    let policy = dir.path().join("policy.json");
-    let text = format!(
-      r#"{{
-  "host": "{HOST}",
-  "state_dir": "{state}",
-  "max_connections": 4,
-  "lanes": {{"{LANE}": {{"jobs_at_once": 1}}}},
-  "launcher": {{"path": "/usr/bin/env", "args": ["-i"]}},
-  "rules": {{"job_bound_s": 60, "tasks_at_once": 2, "grace_ms": 2000}},
-  "tools": {{"sh": "1"}},
-  "projects": {{
-    "{REPO}": {{
-      "repository": "{repo}",
-      "surface": {{"path": "bin/surface"}},
-      "verbs": ["fail", "hold", "pass"],
-      "lane": "{LANE}",
-      "env": {{"PATH": "/usr/bin:/bin"}}
-    }}
-  }}
-}}"#,
-      state = state_dir.display(),
-      repo = repo.display(),
-    );
-    fs::write(&policy, text)?;
-    Ok(Self {
-      dir,
-      policy,
-      state_dir,
-      xdg,
-      socket,
-      rev,
-    })
-  }
-
-  /// The work of a job of the project at its commit.
-  fn work(&self, steps: &[(&str, &[&str], Option<LensName>)]) -> Fallible<Work> {
-    Ok(Work {
-      workspace: cybrisvcs::model::work::Workspace {
-        repo: RepoName::parse(REPO)?,
-        rev: self.rev.clone(),
-      },
-      lane: None,
-      bound: None,
-      steps: steps
-        .iter()
-        .map(|(verb, args, lens)| seen_by(verb, args, *lens))
-        .collect::<Result<_, _>>()?,
-    })
-  }
-
-  /// The command that starts the cybrid of this home, with an environment
-  /// of the test's own: its home, its state home, and the test's PATH, so
-  /// that cybrid finds git.
-  fn command(&self) -> Command {
-    let mut command = Command::new(CYBRID);
-    command
-      .arg("serve")
-      .arg(&self.policy)
-      .env_clear()
-      .env("HOME", self.dir.path())
-      .env("XDG_STATE_HOME", &self.xdg)
-      .env("PATH", env::var_os("PATH").unwrap_or_default())
-      .stdin(Stdio::null());
-    command
-  }
-}
-
-/// A cybrid in its daemon mode, which the test stops when it is dropped.
-struct Daemon {
-  child: Child,
-  log: PathBuf,
-}
-
-impl Daemon {
-  /// Starts the cybrid of the home, and waits until its socket takes a
-  /// connection.
-  fn start(home: &Home, log: &str) -> Fallible<Self> {
-    let log = home.dir.path().join(log);
-    let out = File::create(&log)?;
-    let child = home
-      .command()
-      .stdout(out.try_clone()?)
-      .stderr(out)
-      .spawn()?;
-    let mut daemon = Self { child, log };
-    let deadline = Instant::now() + PATIENCE;
-    while UnixStream::connect(&home.socket).is_err() {
-      if let Some(status) = daemon.child.try_wait()? {
-        return Err(format!("cybrid exited with {status}: {}", daemon.said()?).into());
-      }
-      if Instant::now() > deadline {
-        return Err(format!("cybrid did not listen: {}", daemon.said()?).into());
-      }
-      thread::sleep(POLL);
-    }
-    Ok(daemon)
-  }
-
-  /// What cybrid wrote to its stdout and stderr.
-  fn said(&self) -> Fallible<String> {
-    Ok(fs::read_to_string(&self.log)?)
-  }
-
-  /// Stops cybrid, as a signal that it does not catch stops it.
-  fn stop(&mut self) -> Fallible<()> {
-    if self.child.try_wait()?.is_none() {
-      self.child.kill()?;
-    }
-    self.child.wait()?;
-    Ok(())
-  }
-}
-
-impl Drop for Daemon {
-  fn drop(&mut self) {
-    if let Err(error) = self.stop() {
-      eprintln!("cannot stop the test's cybrid: {error}");
-    }
-  }
-}
-
-/// A client of the home's cybrid.
-fn client(home: &Home) -> Result<Client, ClientError> {
-  let peer = Peer {
-    name: "cybrid-tests".to_owned(),
-    version: "0".to_owned(),
-  };
-  Client::connect(&Endpoint::Socket(home.socket.clone()), &peer)
-}
 
 /// Submits the work through the client, with the request id `request`.
 fn submit(client: &mut Client, request: &str, work: Work) -> Fallible<JobId> {
