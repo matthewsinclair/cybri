@@ -1,0 +1,15 @@
+{
+  "id": "01M8KJQQYFHZDJ165JYA5VGKXE",
+  "ts": "2026-11-29T11:58:36.495Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id401266f67e3d3c2"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The TAP lens reads a skipped bats test as a pass when its name holds a #"
+  }
+}

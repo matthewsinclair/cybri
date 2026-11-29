@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id401266f67e3d3c2",
+  "origin": "01M8KJQQYFHZDJ165JYA5VGKXE",
+  "realised": true,
+  "slug": "the-tap-lens-reads-a-skipped-bats-test-as-a-pass",
+  "title": "The TAP lens reads a skipped bats test as a pass when its name holds a #",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe TAP lens reads a test line's directive in `directive()`, in `native/rust/crates/cybrisvcs/src/lens/tap.rs`. It reads only the text after the first `#` that no `\\` escapes, and it takes any word that starts with `skip` or `todo`, in any case, as a directive.\n\nbats prints a test's name as it is, with no escape: `ok %d %s # skip %s` (bats-core, `libexec/bats-core/bats-format-tap`). bats's own formatter reads the skip at the end of the line: `ok ([0-9]+) (.*) # skip( (.*))?$` (bats-core, `lib/bats-core/formatter.bash`). So the TAP lens reads two forms of bats output wrongly:\n\n- A skipped bats test whose name holds a `#` reads as a pass, eg `ok 1 a # b # skip why`. This is a false pass, and a skip is never a pass.\n- A test whose name holds `#skipped` reads as a skip, eg `ok 1 a #skipped line`. This is a false Incomplete.\n\n## What it costs today\n\nNothing that a run has shown. Cybri has no bats test whose name holds a `#`. devbin has two, `tests/unit/config.bats:104` and `tests/unit/releasecut.bats:1561`, and neither of them can skip. devbin's test helpers define 143 functions, and 12 of them can skip. The two tests, with their setup and teardown, reach 28 of the 143, and none of those 28 can skip. cc read this at devbin 67394ede3d5c and Cybri 469cf8326fbf, by a call graph of the functions' names.\n\n## What fixes it\n\nRead each directive as devbin's seal line reads a bats skip (dc's plan of devbin's seal line, its SKIP rule). A directive is a `#`, optional blanks, and `skip` or `todo` in any case, with no word character after it, anywhere on the test line. Then the TAP lens and devbin's counter read bats output in the same way. A todo is never a pass (`Why::Todo` is Incomplete), so the same rule for todo can only move a result to Incomplete.\n\nSize XS, for cc. The fix rides package 4 of the host bank of step 5 (ST1d6c2e2), which changes `model::lens`, with its red test first: a line with a `#` in the name and a skip at its end, and a line with `#skipped` in the name.\n\n## Source\n\ncc's read of dc's change (e) to the plan of devbin's seal line, on 2026-11-29, and vc's word to file the gap as an issue of low impact before the bank.\n"
+}
