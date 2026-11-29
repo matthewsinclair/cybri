@@ -1,0 +1,16 @@
+{
+  "id": "01M8KZ5Q5BBFDQP1C1N0X5K8X3",
+  "ts": "2026-11-29T15:35:57.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, in dc's worktree (dc's scratch, worktrees/dc-81f8, branch dc/81f8). vc stacks cc's commits, then ic's, then dc's, and lands the stack after one proof chain. Done: dc's first commit 87806e7a on cc's shapes commit 317c8e03, with packages 10, 16, 17, and 21, the policy writers' new shape, and AT-81f8306a.70 to .77 for AC-81f8306a.30, after its dev stretch and three critic-shell reviews; its END went to vc. Now: package 12 on cc's tip f40a834d, where cc's cases mode is green (92fd1dd) and its key is identity (ad94417c), by dc's design in 20261129/hb/p12-design.md. Then the stack's one proof chain (item 7), and package 11, the one install on kovacs, which waits for the whole stack. Todos 26 and 31 hold the detail."
+  }
+}
