@@ -1,0 +1,15 @@
+{
+  "id": "01M8KKPSYPWSBPSXQ5W97BMRH6",
+  "ts": "2026-11-29T12:15:34.358Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The answers of hv to the plan of the estate by devbin-vc, as far as they touch Cybri. devbin-vc put its plan on the screen of hv after 11:56:23Z by its clock. hv typed one line in the window of devbin-vc, the Desk, which read it by 12:09Z by its clock (its first read after it was 12:09:41Z). devbin-vc relayed the answers to vc at 12:12:45Z, its decision 407, and the text on the screen of hv word for word at 12:14:10Z. The line holds answers for other projects too, which this record leaves out. The parts for Cybri. A: \"A: I'll read that next\". Item A on the screen was the host bank of Cybri, which vc brings to hv in its own window: the read by hv of the third draft of the threat model and of the plan of the host bank of cc, and the questions 1 to 3 of that plan. So hv reads both next and answers in the window of vc. B: \"B: 1\". Option 1 on the screen, marked \"(Recommended)\": the next release of devbin carries the seal line, the two open issues, the fix of the temp file, and the option of Ccusage if hv chooses (a) in C, in size L with the cut and the sweep; hv starts devbin-dc again for all of it but the seal line, and devbin-vc cuts on the go of hv. By the screen, projects get the seal line only from a released devbin, so the hosts of Cybri read the results of real projects only after that release and its sweep. Later: \"Later: ignore that stuff for now.\" The item of the section Later for Cybri on the screen was: \"The other FleetLayer ideas go to your next round with Cybri: five with the host bank, four with the swarm.\" The five with the host bank are insights 3, 5, 6, 7, and 10 (decision 69). The plan of cc puts 3 and 10 in its question 2, and 5, 6, and 7 in its question 1 as forms of the own parts of step 5. So vc asks hv in the window of vc whether that word reaches those two questions, before hv answers them; devbin-vc agrees that it is for hv to say. Source: hv on 2026-11-29, typed in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv, or of the screen of hv where the text says so."
+  }
+}

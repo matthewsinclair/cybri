@@ -1,0 +1,15 @@
+{
+  "id": "01M8KMGKADK0CTQVN22DRYPP0V",
+  "ts": "2026-11-29T12:29:39.533Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "One cycle for the next code of Cybri: the own parts of step 5 join the stack of the host bank. hv wrote in the window of devbin-vc, the Desk, which read it by 12:22Z by its clock and relayed it to vc at 12:22:42Z, its decision 408: \"What I DO NOT WANT is multiple [...] releases with the full build cycle. What I want is any code change that we need done all together and bundled into a single release cycle. AS I HAVE SAID ABOUT A BAGILLION TIMES.\" The plan that hv took at 12:19:25Z (decision 89) put the own parts of step 5 in a second bank at cybri/0.3, with a second proof chain, a second install on kovacs, and a second record run. vc put that to hv by the question dialog in the window of vc, which opened at 12:25:16Z and which hv answered at 12:28:31Z, by the record of the session of vc. hv chose 'One stack, one install (Recommended)'. Its text: cc and ic build the host bank now; the three own parts of step 5 join the same stack once cc has set their design (where the key of the approval lives, and how a secret reaches a task), which comes to hv first; then one proof chain, one install on kovacs with the go of hv, one record run, and one move of the wire to cybri/0.2; about XL in all; the install waits for the whole stack; not yet checked: that the other packages can be built before the design of step 5 is set, and if not, the whole build waits for it. The other options that hv saw: 'Not in the spike' (the parts go to the product, and AC-0.6 leaves the spike on the word of hv), and 'Two banks, as taken'. So this changes question 1 of decision 89 from option A to option B of the plan of cc: the parts, in the forms that the plan gives them (insights 5, 6, and 7), go in this bank, and no wire cybri/0.3 comes in the spike. On the side of devbin, the same word makes the next release of devbin its one cycle (decision 408 of devbin-vc), and Cybri needs only the bank of dc for the seal line from it. Source: hv on 2026-11-29, typed in the window of devbin-vc and relayed by devbin-vc, and by the question dialog in the window of vc. Wording: vc's. The words in double quotes are those of hv, with one word left out at the mark, and the labels in single quotes are the labels of vc."
+  }
+}

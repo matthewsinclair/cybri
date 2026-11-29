@@ -3,6 +3,7 @@
   "text": "hv has read the threat model before step 5.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv's decision 89 on hv's board, 2026-11-29: hv read the third draft of the threat model (11d5620) before step 5. hv's LGTM of 12:19:25Z in vc's window, and hv's answer 'Yes, I read it' by the question dialog in vc's window at 12:23:13Z"
   }
 }
