@@ -1,0 +1,15 @@
+{
+  "id": "01M8K4T1YEK1D57H442YSY2PC2",
+  "ts": "2026-11-29T07:55:12.206Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The fix of issue I7c8e874 (a test of the lock of job::run can see WouldBlock when a concurrent test forks; severity low; no fault in cybrid), on the go of vc: commit 00c1db12 on cc/i7c8, on the 6afe tip of ic 1f2dac2, in the worktree cc-6afe, which now has cc/i7c8 checked out; the bank of 6afe stays on cc/6afe at 41bb56e5. The test the_job_s_lock_is_free_when_cymgr_returns tries the lock again until the module PATIENCE passes, with POLL between tries, and a lock still held after it fails. The build check passed at 07:54:27Z by date -u, and the gate ran on the commit. dc picks it at the tip of chain 2, after the d81b of ic, and the proof of the chain runs it. No red set, by vc (its subject is a test). At the landing of chain 2, cc closes I7c8e874 with the landed sha."
+  }
+}

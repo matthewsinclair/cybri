@@ -408,6 +408,15 @@
       "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic builds the pure cut fatline::window and the tool and command line fields (from end or start, lines, budget), against the meaning of cc in cc scratch at 20261129/logs-window/meaning.md (e5142021), and with the four points of cc to ic at 07:31Z: from end as the default; when host_shown is below log_lines, a window from the end is not the log end, and the words say so; one run with no gap, and with no line shown, first_line is left out; the budget is the whole answer, by the one fit rule of wire::shown. cc reads the cut tests of ic against the meaning and signs AC-d81be5b7.3. The host view, a wire field, and the second rule of row 7 (the last lines of a failure with no lens in the result) stay for the host bank with row 7.",
       "state": "live",
       "recorded_at": "2026-11-29T07:31:01.666Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 15,
+      "text": "The fix of issue I7c8e874 (a test of the lock of job::run can see WouldBlock when a concurrent test forks; severity low; no fault in cybrid), on the go of vc: commit 00c1db12 on cc/i7c8, on the 6afe tip of ic 1f2dac2, in the worktree cc-6afe, which now has cc/i7c8 checked out; the bank of 6afe stays on cc/6afe at 41bb56e5. The test the_job_s_lock_is_free_when_cymgr_returns tries the lock again until the module PATIENCE passes, with POLL between tries, and a lock still held after it fails. The build check passed at 07:54:27Z by date -u, and the gate ran on the commit. dc picks it at the tip of chain 2, after the d81b of ic, and the proof of the chain runs it. No red set, by vc (its subject is a test). At the landing of chain 2, cc closes I7c8e874 with the landed sha.",
+      "state": "live",
+      "recorded_at": "2026-11-29T07:55:12.206Z",
+      "edited_at": "2026-11-29T07:55:26.851Z"
     }
   ],
   "sent": [
