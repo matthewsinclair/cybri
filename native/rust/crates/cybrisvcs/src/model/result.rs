@@ -40,7 +40,7 @@ pub struct JobResult {
   pub failures: Shown<Failure>,
   /// What the run rests on.
   pub inputs: Inputs,
-  /// When the job was accepted, started, and ended.
+  /// When the job was accepted, admitted, ready, started, and ended.
   pub times: Times,
 }
 
@@ -81,12 +81,18 @@ pub struct Inputs {
   pub tools: BTreeMap<String, String>,
 }
 
-/// When a job was accepted, started, and ended, by the host's clock.
+/// When a job was accepted, admitted, ready, started, and ended, by the
+/// host's clock. So a client reads from a result how long the job waited
+/// for a lane and for its workspace, with no comlog of the host.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Times {
   /// When the host accepted the job.
   pub accepted: Timestamp,
+  /// When a lane took the job, or null until then.
+  pub admitted: Option<Timestamp>,
+  /// When the job's workspace was ready, or null until then.
+  pub workspace_ready: Option<Timestamp>,
   /// When the job's first task started.
   pub started: Option<Timestamp>,
   /// When the job ended.
@@ -340,5 +346,29 @@ mod tests {
       panic!("status.counts is not a response");
     };
     assert_eq!(response.into_result::<JobStatus>().unwrap(), status);
+  }
+
+  /// A part of the acceptance test AT-81f8306a.44, for AC-81f8306a.14: a
+  /// result's admitted and workspace_ready go on the wire by those names,
+  /// each as null before its entry or as a time after it, and read back.
+  #[test]
+  fn a_result_s_admitted_and_workspace_ready_go_on_the_wire_by_name_as_null_or_a_time() {
+    let at = Timestamp {
+      unix_ms: 1_795_890_684_485,
+    };
+    let times = Times {
+      accepted: at,
+      admitted: None,
+      workspace_ready: Some(at),
+      started: None,
+      ended: None,
+    };
+    let wire = serde_json::to_value(times).unwrap();
+    assert_eq!(wire.get("admitted"), Some(&serde_json::Value::Null));
+    assert_eq!(
+      wire.get("workspace_ready"),
+      Some(&serde_json::to_value(at).unwrap())
+    );
+    assert_eq!(serde_json::from_value::<Times>(wire).unwrap(), times);
   }
 }

@@ -588,8 +588,9 @@ fn json<T: Serialize>(value: &T) -> Result<Value, ErrorObject> {
 }
 
 /// A refusal's error object: its kind, its message, its next step, and its
-/// fields as the detail.
-fn refusal_object(refusal: &Refusal) -> ErrorObject {
+/// fields as the detail. It is the one home of that form, so a test's host
+/// made by hand refuses as cybrid serve does.
+pub(crate) fn refusal_object(refusal: &Refusal) -> ErrorObject {
   match serde_json::to_value(refusal) {
     Ok(detail) => {
       ErrorObject::new(refusal.kind(), refusal.to_string(), refusal.next()).with_detail(detail)

@@ -8,8 +8,8 @@ use crate::job::testdir::{
 use crate::lens::tap::READ_LIMIT;
 use crate::lens::tap::tests::{read_all, runs, tap_files};
 use crate::model::TestCounts;
-use crate::model::event::{Millis, WorkDigest};
-use crate::model::ids::{JobId, RepoName, Rev, Sha256};
+use crate::model::event::{Millis, Timestamp, WorkDigest};
+use crate::model::ids::{JobId, LaneName, RepoName, Rev, Sha256};
 use crate::model::seal::{GateName, SealGate, SealMark, SealRead, SealRow, SealVerdict};
 use crate::model::state::TaskEnd;
 use crate::model::verdict::{Tally, Verdict};
@@ -195,6 +195,109 @@ fn a_result_before_the_job_s_end_has_no_verdict_and_folds_only_the_tasks_that_en
   assert_eq!(view.times.ended, None);
 }
 
+/// The time of the comlog entry `seq` in [`timed_job`]: each entry has a
+/// time of its own, so each time names the entry that it came from.
+fn entry_at(seq: u64) -> Timestamp {
+  Timestamp {
+    unix_ms: AT.unix_ms + i64::try_from(seq).unwrap(),
+  }
+}
+
+/// The times of an ended job whose comlog takes Admitted and WorkspaceReady
+/// entries in turn, two of each, and then its task. Each entry is at
+/// [`entry_at`] its seq: Accepted at 1, Admitted at 2 and 4, WorkspaceReady
+/// at 3 and 5, the task's start at 6, and the job's end at 8.
+fn timed_job(dir: &TestDir) -> Times {
+  let lane = LaneName::parse("bats").unwrap();
+  let rev = Rev::parse(&"a".repeat(40)).unwrap();
+  let mut job = record(
+    dir,
+    1,
+    vec![
+      EventKind::Admitted { lane: lane.clone() },
+      EventKind::WorkspaceReady { rev: rev.clone() },
+      EventKind::Admitted { lane },
+      EventKind::WorkspaceReady { rev },
+      started(0),
+      exited(0, 0),
+      job_ended(Verdict::Pass),
+    ],
+  );
+  for entry in &mut job.entries {
+    entry.at = entry_at(entry.seq);
+  }
+  let ended = result(
+    &job,
+    JobState::Ended,
+    &about(),
+    BTreeMap::new(),
+    Budget::DEFAULT,
+  )
+  .unwrap();
+  ended.times
+}
+
+/// A part of the acceptance test AT-81f8306a.44, for AC-81f8306a.14: a
+/// result's admitted is the time of the job's first Admitted entry.
+#[test]
+fn a_result_s_admitted_is_the_time_of_the_first_admitted_entry() {
+  let times = timed_job(&TestDir::new("view-times-admitted"));
+  assert_eq!(times.admitted, Some(entry_at(2)));
+}
+
+/// A result's accepted, started, and ended are each the time of the job's
+/// first comlog entry of its kind: its Accepted entry, its task's start,
+/// and the job's end. The other tests give each entry one time, so only
+/// this test tells those entries apart.
+#[test]
+fn a_result_s_other_times_are_each_the_time_of_the_first_entry_of_its_kind() {
+  let times = timed_job(&TestDir::new("view-times-other"));
+  assert_eq!(times.accepted, entry_at(1));
+  assert_eq!(times.started, Some(entry_at(6)));
+  assert_eq!(times.ended, Some(entry_at(8)));
+}
+
+/// A part of the acceptance test AT-81f8306a.44, for AC-81f8306a.14: a
+/// result's workspace_ready is the time of the job's first WorkspaceReady
+/// entry.
+#[test]
+fn a_result_s_workspace_ready_is_the_time_of_the_first_workspace_ready_entry() {
+  let times = timed_job(&TestDir::new("view-times-ready"));
+  assert_eq!(times.workspace_ready, Some(entry_at(3)));
+}
+
+/// The times of a queued job, whose comlog has its Accepted entry alone: no
+/// lane has taken it, and it has no workspace.
+fn queued_job(dir: &TestDir) -> Times {
+  let queued = record(dir, 1, Vec::new());
+  result(
+    &queued,
+    JobState::Queued,
+    &about(),
+    BTreeMap::new(),
+    Budget::DEFAULT,
+  )
+  .unwrap()
+  .times
+}
+
+/// A part of the acceptance test AT-81f8306a.44, for AC-81f8306a.14: before
+/// its comlog has an Admitted entry, a result's admitted is null.
+#[test]
+fn a_result_s_admitted_is_null_before_its_entry() {
+  let times = queued_job(&TestDir::new("view-times-admitted-null"));
+  assert_eq!(times.admitted, None);
+}
+
+/// A part of the acceptance test AT-81f8306a.44, for AC-81f8306a.14: before
+/// its comlog has a WorkspaceReady entry, a result's workspace_ready is
+/// null.
+#[test]
+fn a_result_s_workspace_ready_is_null_before_its_entry() {
+  let times = queued_job(&TestDir::new("view-times-ready-null"));
+  assert_eq!(times.workspace_ready, None);
+}
+
 #[test]
 fn a_result_after_the_job_s_end_has_its_verdict_its_failures_and_their_lines() {
   let dir = TestDir::new("view-result-end");
@@ -364,6 +467,8 @@ fn largest_frames() -> [usize; 3] {
     },
     times: Times {
       accepted: AT,
+      admitted: Some(AT),
+      workspace_ready: Some(AT),
       started: Some(AT),
       ended: Some(AT),
     },

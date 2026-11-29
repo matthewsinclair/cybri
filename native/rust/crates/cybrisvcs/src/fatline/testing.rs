@@ -401,6 +401,8 @@ impl Answer for Fake {
       },
       times: Times {
         accepted: Timestamp { unix_ms: 0 },
+        admitted: None,
+        workspace_ready: None,
         started: None,
         ended: None,
       },

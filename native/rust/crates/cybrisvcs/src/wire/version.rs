@@ -15,18 +15,14 @@ pub const PROTO_NAME: &str = "cybri";
 pub struct ProtoVersion {
   /// Changes when the wire breaks.
   pub major: u32,
-  /// Changes when the wire grows, with two exceptions in the spike. The
-  /// error kind `host_stopping`, and a task's counts in a status answer,
-  /// came in at 0.1. The spike's cybrid on kovacs is installed by hand, and
-  /// a new minor would make it refuse each hello of a new client. The cost:
-  /// a client from before an addition cannot read what it adds, a
-  /// `host_stopping` error or a status of a task with counts, because those
-  /// types take no name or field that they do not know.
+  /// Changes when the wire grows. While the major is 0, a new minor can
+  /// also break the wire, so each host and each client moves to it at the
+  /// same time.
   pub minor: u32,
 }
 
-/// The version this build speaks.
-pub const CURRENT: ProtoVersion = ProtoVersion { major: 0, minor: 1 };
+/// The version that this build speaks.
+pub const CURRENT: ProtoVersion = ProtoVersion { major: 0, minor: 2 };
 
 impl ProtoVersion {
   /// Whether two versions can talk. Their majors must match. While the

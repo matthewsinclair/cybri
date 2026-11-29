@@ -34,8 +34,10 @@
 //! git can make the same bytes again: when the host holds more than the
 //! first chunk of them, the new send's first chunk then gets
 //! `chunk_out_of_order`, with the byte where the host's copy ends, and the
-//! send ends with that refusal. A send after the host drops the transfer,
-//! or after a restart of cybrid, starts again.
+//! send goes on from that byte. It goes on once, at the first chunk alone:
+//! a `chunk_out_of_order` at a later chunk ends the send with that refusal.
+//! A send after the host drops the transfer, or after a restart of cybrid,
+//! starts again.
 //!
 //! git runs through the one home of git in cybrisvcs, `host::workspace`,
 //! with no `GIT_` variable of the caller's, so the repository's path alone
@@ -59,6 +61,7 @@ use crate::fatline::client::{Client, ClientError};
 use crate::host::workspace;
 use crate::model::ids::{RepoName, Rev, Sha256};
 use crate::model::tree::{Held, MAX_CHUNK_BYTES, Receipt, TreeHave, TreePut};
+use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::method::Method;
 
 /// The one ref of the temporary repository, at the commit that the send
@@ -254,7 +257,11 @@ fn follows(
 }
 
 /// Sends the bundle in chunks of at most [`MAX_CHUNK_BYTES`], in order from
-/// its start, and gives its size.
+/// its start, and gives its size. A host can hold the bundle's first bytes
+/// from an earlier send. Its answer to the first chunk is then
+/// `chunk_out_of_order`, and the chunks go on from the byte where its copy
+/// ends ([`goes_on_from`]). Each other refusal ends the send, and so does a
+/// refusal of a later chunk.
 fn put(
   client: &mut Client,
   repo: &RepoName,
@@ -262,21 +269,74 @@ fn put(
   bytes: &[u8],
 ) -> Result<u64, SendError> {
   let size = byte_count(bytes.len());
-  let mut offset = 0;
-  for data in bytes.chunks(MAX_CHUNK_BYTES) {
-    let end = offset + byte_count(data.len());
-    let chunk = TreePut {
-      repo: repo.clone(),
-      bundle,
-      size,
-      offset,
-      data: data.to_vec(),
-    };
-    let receipt: Receipt = client.call(Method::TreePut, &chunk)?;
-    follows(&receipt, bundle, offset, end, size)?;
-    offset = end;
+  if bytes.is_empty() {
+    return Ok(size);
+  }
+  let mut offset = match chunk_at(client, repo, bundle, bytes, 0) {
+    Ok(end) => end,
+    Err(SendError::Client(ClientError::Refused(error))) => {
+      goes_on_from(&error, bundle, size).ok_or(SendError::Client(ClientError::Refused(error)))?
+    }
+    Err(error) => return Err(error),
+  };
+  while offset < size {
+    offset = chunk_at(client, repo, bundle, bytes, offset)?;
   }
   Ok(size)
+}
+
+/// Sends the chunk of the bundle that starts at byte `offset`, of at most
+/// [`MAX_CHUNK_BYTES`], checks the host's answer, and gives the byte where
+/// the chunk ends.
+fn chunk_at(
+  client: &mut Client,
+  repo: &RepoName,
+  bundle: Sha256,
+  bytes: &[u8],
+  offset: u64,
+) -> Result<u64, SendError> {
+  let size = byte_count(bytes.len());
+  // INVARIANT: put calls this only with an offset below the bundle's size,
+  // so the offset fits a usize and the cut is never empty.
+  let from = usize::try_from(offset).unwrap_or(bytes.len());
+  let rest = bytes.get(from..).unwrap_or_default();
+  let data = rest.get(..MAX_CHUNK_BYTES).unwrap_or(rest);
+  let end = offset + byte_count(data.len());
+  let chunk = TreePut {
+    repo: repo.clone(),
+    bundle,
+    size,
+    offset,
+    data: data.to_vec(),
+  };
+  let receipt: Receipt = client.call(Method::TreePut, &chunk)?;
+  follows(&receipt, bundle, offset, end, size)?;
+  Ok(end)
+}
+
+/// The detail of `chunk_out_of_order`, as the host sends it: the bundle, and
+/// the bytes of it that the host holds from its start. It is the shape of
+/// the fields of `Refusal::ChunkOutOfOrder`. The tests of [`goes_on_from`]
+/// make their detail with serve's `refusal_object`, so they keep the two
+/// shapes the same.
+#[derive(Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct OutOfOrder {
+  bundle: Sha256,
+  received: u64,
+}
+
+/// The byte that a send goes on from after `error`, the host's refusal of
+/// its first chunk. It is the end of the host's copy when `error` is
+/// `chunk_out_of_order` for this bundle. That end must be past the bundle's
+/// start and not past its size. For each other refusal it is None, and the
+/// send ends.
+fn goes_on_from(error: &ErrorObject, bundle: Sha256, size: u64) -> Option<u64> {
+  if error.kind() != ErrorKind::ChunkOutOfOrder {
+    return None;
+  }
+  let copy = OutOfOrder::deserialize(error.detail()?).ok()?;
+  (copy.bundle == bundle && copy.received > 0 && copy.received <= size).then_some(copy.received)
 }
 
 /// A count of bytes as the wire gives it.

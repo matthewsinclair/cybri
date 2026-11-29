@@ -1,1 +1,1 @@
-{"jsonrpc":"2.0","id":1,"result":{"proto":"cybri/0.1","peer":{"name":"cybrid","version":"0.1.0"},"methods":["hello","facts","submit","wait","status","result","logs","cancel","tree.have","tree.put"]}}
+{"jsonrpc":"2.0","id":1,"result":{"proto":"cybri/0.2","peer":{"name":"cybrid","version":"0.1.0"},"methods":["hello","facts","config","submit","wait","status","result","logs","cancel","tree.have","tree.put"]}}

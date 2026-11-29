@@ -1,1 +1,1 @@
-{"jsonrpc":"2.0","id":1,"error":{"code":-32002,"message":"this host speaks cybri/0.1, and cybri speaks cybri/0.2","data":{"kind":"proto_version","next":"connect with a client that speaks cybri/0.1","detail":{"host_speaks":"cybri/0.1"}}}}
+{"jsonrpc":"2.0","id":1,"error":{"code":-32002,"message":"this host speaks cybri/0.2, and cybri speaks cybri/0.3","data":{"kind":"proto_version","next":"connect with a client that speaks cybri/0.2","detail":{"host_speaks":"cybri/0.2","caller_speaks":"cybri/0.3"}}}}

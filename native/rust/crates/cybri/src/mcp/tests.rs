@@ -75,7 +75,7 @@ use cybrisvcs::wire::envelope::{Id, Message, Response};
 use cybrisvcs::wire::hello::HelloOk;
 use cybrisvcs::wire::line::{decode_line, encode_line};
 use cybrisvcs::wire::version::CURRENT;
-use cybrisvcs::wire::{Budget, Untrusted};
+use cybrisvcs::wire::{Budget, Reach, Untrusted};
 
 use super::*;
 use crate::cli::peer;
@@ -171,6 +171,28 @@ fn tools_list_gives_the_seven_tools_with_host_as_a_name_of_the_list() {
         .contains(&json!("host"));
       assert_eq!(needs_host, names.len() > 1, "{listed}");
     }
+  }
+}
+
+/// A part of the acceptance test AT-81f8306a.45, for AC-81f8306a.18: no
+/// approval is an MCP tool. Each tool calls a method that an agent reaches,
+/// and so no tool calls approvals.list or approvals.grant, which only the
+/// human reaches.
+#[test]
+fn each_tool_calls_a_method_that_an_agent_reaches_so_no_approval_is_a_tool() {
+  // The control: each approval is the human's alone, so a tool that called
+  // one would fail the check of its reach.
+  for approval in [Method::ApprovalsList, Method::ApprovalsGrant] {
+    assert_eq!(approval.reach(), Reach::Human, "{}", approval.as_str());
+  }
+  for tool in &TOOLS {
+    assert_eq!(
+      tool.method.reach(),
+      Reach::Agent,
+      "{} calls {}",
+      tool.name,
+      tool.method.as_str()
+    );
   }
 }
 

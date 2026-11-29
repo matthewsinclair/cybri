@@ -553,8 +553,9 @@ fn failed<'w>(
     .collect()
 }
 
-/// When the job was accepted, when its first task started, and when it
-/// ended.
+/// When the job was accepted, admitted, and ready, when its first task
+/// started, and when it ended: each the time of the job's first comlog entry
+/// of its kind.
 fn times(record: &Record) -> Result<Times, ViewError> {
   let at = |wanted: fn(&EventKind) -> bool| {
     record
@@ -566,6 +567,8 @@ fn times(record: &Record) -> Result<Times, ViewError> {
   let took = record.accepted()?;
   Ok(Times {
     accepted: took.at,
+    admitted: at(|kind| matches!(kind, EventKind::Admitted { .. })),
+    workspace_ready: at(|kind| matches!(kind, EventKind::WorkspaceReady { .. })),
     started: at(|kind| matches!(kind, EventKind::TaskStarted { .. })),
     ended: at(|kind| matches!(kind, EventKind::JobEnded { .. })),
   })

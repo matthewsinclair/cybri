@@ -182,9 +182,10 @@ mod tests {
     }
   }
 
-  const SERVED: [Method; 10] = [
+  const SERVED: [Method; 11] = [
     Method::Hello,
     Method::Facts,
+    Method::Config,
     Method::Submit,
     Method::Wait,
     Method::Status,
@@ -249,7 +250,10 @@ mod tests {
     );
 
     let newer = Hello {
-      proto: ProtoVersion { major: 0, minor: 2 },
+      proto: ProtoVersion {
+        major: CURRENT.major,
+        minor: CURRENT.minor + 1,
+      },
       peer: client(),
       identity: None,
     };
