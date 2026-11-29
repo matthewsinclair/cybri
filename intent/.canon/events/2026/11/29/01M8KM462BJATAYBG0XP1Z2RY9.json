@@ -1,0 +1,15 @@
+{
+  "id": "01M8KM462BJATAYBG0XP1Z2RY9",
+  "ts": "2026-11-29T12:22:52.747Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2, the second bank of step 5 at cybri/0.3 (hv's decision 89, question 1, option A; cc's plan of the host bank, d6589d78, question 1): ic's parts of step 5's own parts. They are the verbs by effect class on the wire (XS), the parked approval tied to the work's digest of insight 6 (S), and the typed arguments of insight 5, with cc (S). The bank has its own proof chain and its own install on kovacs, which is an act with hv's go. It starts after this bank (todo 17) and hv's read of the threat model, on vc's go. No work before then."
+  }
+}
