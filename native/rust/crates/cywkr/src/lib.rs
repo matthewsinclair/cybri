@@ -3,8 +3,11 @@
 //! cymgr starts one cywkr for each task, as `cywkr K=V... program args`.
 //! cywkr has the contract of `env -i`. It clears its environment, sets each
 //! pair, and becomes the program, with the program's arguments. No shell
-//! reads them. Later, cywkr also sets the task's limits and sandbox and
-//! takes its secrets, before it becomes the program.
+//! reads them. With [`SECRETS`] as its first argument, it first reads the
+//! variables that carry the task's secrets from its stdin ([`secrets`]),
+//! because a process's arguments are open to each user of the host. It gives
+//! the program those variables too, and no stdin. Later, cywkr also sets the
+//! task's limits and sandbox, before it becomes the program.
 //!
 //! The exit codes are those of `env`: [`USAGE`] when cywkr cannot read its
 //! arguments, [`NOT_FOUND`] when there is no such program, and
@@ -14,6 +17,14 @@ use std::error::Error;
 use std::ffi::{OsStr, OsString};
 use std::fmt;
 use std::os::unix::ffi::OsStrExt;
+
+/// The first argument of a task that gets secrets: cywkr reads their
+/// variables from its stdin. cybrisvcs defines it too, because cywkr links
+/// no part of it (hv's decision 22).
+pub const SECRETS: &str = "--secrets";
+
+/// The most bytes of the secrets on stdin.
+pub const SECRETS_MAX: u64 = 1024 * 1024;
 
 /// The exit code when cywkr cannot read its arguments.
 pub const USAGE: u8 = 125;
@@ -45,6 +56,9 @@ pub enum ParseError {
     /// The pair.
     pair: OsString,
   },
+  /// The secrets on stdin are not a name, a NUL, a value, and a NUL, for
+  /// each one. The error holds no part of them.
+  Secrets,
 }
 
 impl fmt::Display for ParseError {
@@ -52,6 +66,7 @@ impl fmt::Display for ParseError {
     match self {
       ParseError::NoProgram => f.write_str("no program follows the pairs"),
       ParseError::NoName { pair } => write!(f, "the pair {pair:?} has no name"),
+      ParseError::Secrets => f.write_str("the secrets on stdin are not in their form"),
     }
   }
 }
@@ -77,6 +92,32 @@ pub fn parse(args: &[OsString]) -> Result<Exec, ParseError> {
     program: program.clone(),
     args: args.to_vec(),
   })
+}
+
+/// The variables that carry secrets, from the bytes that cymgr writes on
+/// stdin: `NAME`, a NUL, the value, and a NUL, for each.
+pub fn secrets(input: &[u8]) -> Result<Vec<(OsString, OsString)>, ParseError> {
+  if input.is_empty() {
+    return Ok(Vec::new());
+  }
+  let body = input.strip_suffix(&[0]).ok_or(ParseError::Secrets)?;
+  let parts: Vec<&[u8]> = body.split(|&byte| byte == 0).collect();
+  let (pairs, rest) = parts.as_chunks::<2>();
+  if !rest.is_empty() {
+    return Err(ParseError::Secrets);
+  }
+  pairs
+    .iter()
+    .map(|[name, value]| {
+      if name.is_empty() || name.contains(&b'=') {
+        return Err(ParseError::Secrets);
+      }
+      Ok((
+        OsStr::from_bytes(name).to_owned(),
+        OsStr::from_bytes(value).to_owned(),
+      ))
+    })
+    .collect()
 }
 
 /// Splits a pair at its first `=`.
@@ -142,6 +183,23 @@ mod tests {
   fn arguments_with_no_program_are_refused() {
     assert_eq!(parse(&[]), Err(ParseError::NoProgram));
     assert_eq!(parse(&args(&["A=b"])), Err(ParseError::NoProgram));
+  }
+
+  #[test]
+  fn the_secrets_on_stdin_are_names_and_values_ended_by_nuls() {
+    assert_eq!(
+      secrets(b"A=b"),
+      Err(ParseError::Secrets),
+      "no NUL at the end"
+    );
+    assert_eq!(secrets(b""), Ok(vec![]));
+    assert_eq!(
+      secrets(b"A\0x=y\0B\0two words\0"),
+      Ok(vec![pair("A", "x=y"), pair("B", "two words")])
+    );
+    for odd in [&b"A\0"[..], b"=\0v\0", b"\0v\0"] {
+      assert_eq!(secrets(odd), Err(ParseError::Secrets), "{odd:?}");
+    }
   }
 
   #[test]

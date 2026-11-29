@@ -1257,3 +1257,25 @@ fn a_lane_s_memory_limit_needs_jobs_that_run_in_systemd_s_user_units() {
     "a file whose jobs run in sessions refuses a limit: {read:?}"
   );
 }
+
+// AT-81f8306a.45: a run of a verb that names a secret that the caller's
+// rights do not hold gets not_allowed with that secret's widening, before
+// any run of it is placed. A caller whose rights hold it places the work
+// (C22).
+#[test]
+fn a_run_whose_secret_the_caller_does_not_hold_is_not_allowed() {
+  let read = parse(&with(&["identities", "core", "secrets"], json!([]))).unwrap();
+  let core = Caller::Agent(IdentityName::parse("core").unwrap());
+  let release = work("devbin", &["release"], None);
+
+  let refused = read.policy.decide(&core, &release, false).unwrap_err();
+
+  let token = SecretName::parse("token").unwrap();
+  match refused {
+    Refusal::NotAllowed { widenings } => {
+      assert_eq!(widenings.0, [Widening::Secret(token)]);
+    }
+    other => panic!("the core's rights hold no token: {other:?}"),
+  }
+  assert!(read.policy.decide(&Caller::Local, &release, false).is_ok());
+}

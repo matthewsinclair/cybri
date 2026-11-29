@@ -63,12 +63,12 @@ use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, accepted, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
-use crate::job::files::{CancelAsk, CancelError, JobDir, JobSpec};
+use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec};
 use crate::job::run::wall_clock;
 use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
 use crate::model::event::{EventKind, Millis, Stream, Timestamp, WorkDigest};
 use crate::model::facts::Lane;
-use crate::model::ids::{HostName, IdentityName, JobId, Sha256, TaskPath};
+use crate::model::ids::{HostName, IdentityName, JobId, SecretName, Sha256, TaskPath, VerbName};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
@@ -316,6 +316,7 @@ impl Host {
       launcher: shared.policy.launcher.clone(),
       surface: project.surface.clone(),
       env: project.env.clone(),
+      secrets: job_secrets(&shared.policy, project, &work, shared.state.secrets()),
       work,
     };
     write_spec(&dir, &spec).map_err(Refusal::internal)?;
@@ -844,6 +845,32 @@ fn lost_line(
       lost.join(", ")
     )
   })
+}
+
+/// The secrets that the tasks of the work get: for each of its verbs that
+/// names one, the secret that each variable of the policy carries, with the
+/// directory of their files. `None` when no verb of the work names one.
+fn job_secrets(
+  policy: &Policy,
+  project: &Project,
+  work: &Work,
+  dir: PathBuf,
+) -> Option<JobSecrets> {
+  let verbs: BTreeMap<VerbName, BTreeMap<String, SecretName>> = work
+    .steps
+    .iter()
+    .filter_map(|step| {
+      let verb = &step.does.run().verb;
+      let spec = project.verbs.get(verb)?;
+      let carried: BTreeMap<String, SecretName> = spec
+        .secrets
+        .iter()
+        .filter_map(|name| Some((policy.secrets.get(name)?.env.clone(), name.clone())))
+        .collect();
+      (!carried.is_empty()).then(|| (verb.clone(), carried))
+    })
+    .collect();
+  (!verbs.is_empty()).then_some(JobSecrets { dir, verbs })
 }
 
 /// Adds one entry at the end of the job's comlog.

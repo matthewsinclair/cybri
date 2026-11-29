@@ -97,6 +97,13 @@ impl StateDir {
     self.root.join("jobs")
   }
 
+  /// The directory that holds the file of each secret, by its name, which hv
+  /// writes by hand (hv's decision 91). The host reads it and writes nothing
+  /// in it.
+  pub fn secrets(&self) -> PathBuf {
+    self.root.join("secrets")
+  }
+
   /// The directory that holds the bytes of each transfer of a bundle that
   /// the host's mirror takes (`host::mirror`).
   pub fn transfers(&self) -> PathBuf {

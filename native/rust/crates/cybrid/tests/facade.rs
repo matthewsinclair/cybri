@@ -30,18 +30,18 @@ use cybrisvcs::fatline::serve::Answer;
 use cybrisvcs::host::launch::Session;
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::workspace::Repos;
-use cybrisvcs::host::{Config, Host, VERSION, devbin};
+use cybrisvcs::host::{Config, Host, Secret, VERSION, devbin};
 use cybrisvcs::job::files::Program;
 use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited, Window};
 use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
 use cybrisvcs::model::ids::{
-  IdentityName, JobId, LaneName, RepoName, RequestId, Rev, Sha256, TaskPath,
+  IdentityName, JobId, LaneName, RepoName, RequestId, Rev, SecretName, Sha256, TaskPath, VerbName,
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::seal::{ErrorsFile, GateName};
-use cybrisvcs::model::state::{JobState, NotRun, TaskEnd, TaskState};
+use cybrisvcs::model::state::{HostFault, JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Step;
 use cybrisvcs::wire::Shown;
@@ -1110,4 +1110,108 @@ fn a_failure_with_no_lens_shows_the_end_of_each_of_its_streams() {
   let want: Vec<u64> = (first..=most).collect();
   assert_eq!(numbers, want, "the last lines of stdout, in their order");
   assert_eq!(result.failures.items()[0].lines.total(), most + 1);
+}
+
+/// cywkr, beside the cybrid under test: cargo builds both for the
+/// workspace's tests.
+fn cywkr() -> PathBuf {
+  Path::new(CYBRID).with_file_name("cywkr")
+}
+
+/// The facade over a host whose `sh` gets the secret `api` in
+/// CYBRI_TEST_KEY, through cywkr, from a file of `mode` that holds `value`.
+fn secret_facade(state: &StateDir, value: &str, mode: u32) -> Fallible<Facade> {
+  let api = SecretName::parse("api")?;
+  let mut policy = policy()?;
+  let carried = Secret {
+    env: "CYBRI_TEST_KEY".to_owned(),
+  };
+  policy.secrets.insert(api.clone(), carried);
+  policy.local.secrets.insert(api.clone());
+  let sh = VerbName::parse("sh")?;
+  for project in policy.projects.values_mut() {
+    if let Some(spec) = project.verbs.get_mut(&sh) {
+      spec.secrets.insert(api.clone());
+    }
+  }
+  policy.launcher = Program {
+    path: cywkr(),
+    args: Vec::new(),
+  };
+  fs::create_dir_all(state.secrets())?;
+  let file = state.secrets().join(api.as_str());
+  fs::write(&file, format!("{value}\n"))?;
+  fs::set_permissions(&file, Permissions::from_mode(mode))?;
+  let host = Host::open(Config {
+    state: state.clone(),
+    policy,
+    launcher: Box::new(Session::new(CYBRID)),
+    workspaces: Box::new(Empty),
+  })?;
+  Ok(Facade::new(host, about()?))
+}
+
+// AT-81f8306a.47: a task of a verb that names a secret gets its value in the
+// variable that the policy names, from the secret's own file, through
+// cywkr's stdin, and no process's arguments hold it (C20).
+#[test]
+fn a_task_gets_its_secret_by_cywkr_s_stdin_and_no_argument_holds_it() {
+  let dir = TestDir::new("facade-secret");
+  let state = state_in(&dir).unwrap();
+  let value = "a-long-test-secret-value";
+  let facade = secret_facade(&state, value, 0o600).unwrap();
+  let script = "printf '%s\\n' \"${#CYBRI_TEST_KEY}\"; \
+    case \"$(ps -A -o args=)\" in *\"$CYBRI_TEST_KEY\"*) echo leaked;; *) echo clean;; esac";
+  let job = Job {
+    steps: vec![step("sh", &["-c", script]).unwrap()],
+    codes: Vec::new(),
+    verdict: Verdict::Pass,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+
+  let view = facade
+    .logs(&Caller::Local, default_logs(&id, None))
+    .unwrap();
+  assert_eq!(
+    texts(&view.lines),
+    [value.len().to_string(), "clean".to_owned()]
+  );
+}
+
+// AT-81f8306a.48: a task whose secret's file another user can read does not
+// start: it ends as a host fault whose detail names the secret and holds no
+// value (C20).
+#[test]
+fn a_secret_that_other_users_can_read_stops_its_task_as_a_host_fault() {
+  let dir = TestDir::new("facade-secret-open");
+  let state = state_in(&dir).unwrap();
+  let value = "a-long-test-secret-value";
+  let facade = secret_facade(&state, value, 0o644).unwrap();
+  let job = Job {
+    steps: vec![step("sh", &["-c", "true"]).unwrap()],
+    codes: Vec::new(),
+    verdict: Verdict::Error,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+
+  let status = facade
+    .status(&Caller::Local, view(&id, Budget::DEFAULT))
+    .unwrap();
+  let end = status.tasks.items()[0].end.clone();
+  match end {
+    Some(TaskEnd::HostFault { fault, detail }) => {
+      assert_eq!(fault, HostFault::Spawn);
+      assert!(detail.as_str().contains("api"), "{}", detail.as_str());
+      assert!(!detail.as_str().contains(value), "{}", detail.as_str());
+    }
+    other => panic!("the task did not start: {other:?}"),
+  }
 }

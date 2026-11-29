@@ -42,6 +42,7 @@ use crate::job::files::{
 };
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
 use crate::job::seal::seal_file;
+use crate::job::secrets::{self, SecretError};
 
 /// The longest that the coordinator sleeps between two looks at its tasks
 /// and at the cancel file.
@@ -421,9 +422,18 @@ enum StartError {
   /// stopped it.
   #[error("cannot write {path}: {source}")]
   Pid { path: PathBuf, source: io::Error },
+  /// A secret that the task's verb names cannot be given to it.
+  #[error(transparent)]
+  Secret(#[from] SecretError),
+  /// The process started, but it could not take its secrets, so cymgr
+  /// stopped it.
+  #[error("cannot give the task its secrets: {source}")]
+  Pipe { source: io::Error },
 }
 
-/// Starts one task's process, then puts its pid on disk.
+/// Starts one task's process, puts its pid on disk, then hands it the
+/// secrets that its verb names on its stdin, and closes it. A task with no
+/// secret has no stdin.
 fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Child, StartError> {
   let tmp = files.tmp();
   fs::create_dir_all(&tmp).map_err(|source| StartError::Make {
@@ -432,12 +442,22 @@ fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Chil
   })?;
   let stdout = create(&files.log(Stream::Stdout))?;
   let stderr = create(&files.log(Stream::Stderr))?;
+  let carried = spec
+    .secrets
+    .as_ref()
+    .zip(spec.secrets_of(task.verb))
+    .map(|(secrets, carried)| secrets::pipe(&secrets.dir, carried))
+    .transpose()?;
   let (program, args) = spec.argv(task, &tmp);
   let mut child = Command::new(program)
     .args(args)
     .env_clear()
     .current_dir(&spec.workspace)
-    .stdin(Stdio::null())
+    .stdin(if carried.is_some() {
+      Stdio::piped()
+    } else {
+      Stdio::null()
+    })
     .stdout(stdout)
     .stderr(stderr)
     .process_group(0)
@@ -451,7 +471,21 @@ fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Chil
     stop(task.path, &mut child);
     return Err(StartError::Pid { path, source });
   }
+  if let Some(bytes) = carried
+    && let Err(source) = hand(&mut child, &bytes)
+  {
+    stop(task.path, &mut child);
+    return Err(StartError::Pipe { source });
+  }
   Ok(child)
+}
+
+/// Writes the secrets on the task's stdin, and closes it.
+fn hand(child: &mut Child, bytes: &[u8]) -> io::Result<()> {
+  let Some(mut stdin) = child.stdin.take() else {
+    return Err(io::Error::other("the process has no stdin"));
+  };
+  stdin.write_all(bytes)
 }
 
 fn create(path: &Path) -> Result<File, StartError> {

@@ -593,8 +593,9 @@ impl Policy {
   /// The policy's decision on the caller's work: the one that a submit and
   /// cybrid's cases both take. `sealed` says that the work's revision takes
   /// the seal lens, which a case, with no revision, never does. The policy
-  /// places the work first ([`Policy::place`]). Then the host fills the lens
-  /// of each step: a run that names no lens takes the host's lens for its
+  /// places the work first ([`Policy::place`]). A run of a verb that names a
+  /// secret that the caller's rights do not hold gets `not_allowed`, with each
+  /// such secret. Then the host fills the lens of each step: a run that names no lens takes the host's lens for its
   /// verb, the seal lens of a sealed revision or else the verb's lens in the
   /// policy, and a run that names another lens gets `lens_mismatch`. Then each
   /// task's arguments, after the `{item}` swap, fit its verb's shape, or the
@@ -617,6 +618,17 @@ impl Policy {
         verb: verb.clone(),
       })
     };
+    // A run of a verb that names a secret needs the caller's right to it.
+    let mut missing = BTreeSet::new();
+    for step in &work.steps {
+      let spec = spec_of(&step.does.run().verb)?;
+      missing.extend(spec.secrets.difference(&rights.secrets).cloned());
+    }
+    if !missing.is_empty() {
+      return Err(Refusal::NotAllowed {
+        widenings: Widenings(missing.into_iter().map(Widening::Secret).collect()),
+      });
+    }
     let mut lenses = Vec::with_capacity(work.steps.len());
     let mut waits = false;
     for step in &work.steps {

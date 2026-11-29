@@ -24,7 +24,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::lens::{Seal, Tap};
 use crate::model::event::Stream;
-use crate::model::ids::{IdentityName, JobId, Rev, TaskPath};
+use crate::model::ids::{IdentityName, JobId, Rev, SecretName, TaskPath, VerbName};
 use crate::model::lines::{Ends, Lines};
 use crate::model::seal::SealRead;
 use crate::model::work::{PlannedTask, Work};
@@ -58,7 +58,29 @@ pub struct JobSpec {
   pub surface: Program,
   /// The environment of each task. cymgr adds [`TMPDIR`].
   pub env: BTreeMap<String, String>,
+  /// The secrets that the tasks of some of the work's verbs get. The field is
+  /// left out when none get one.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub secrets: Option<JobSecrets>,
 }
+
+/// The secrets that a job's tasks get: where their values are, and for each
+/// verb that gets one, the secret that each variable carries. The values are
+/// never here: cymgr reads each one at a task's start
+/// ([`crate::job::secrets`]).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JobSecrets {
+  /// cybrid's directory of secret files, one for each secret, by its name.
+  pub dir: PathBuf,
+  /// For each verb, the secret that each of its variables carries.
+  pub verbs: BTreeMap<VerbName, BTreeMap<String, SecretName>>,
+}
+
+/// The launcher's first argument for a task that gets secrets: cywkr then
+/// reads their variables from its stdin. cywkr defines it too, because it
+/// links no part of this library (hv's decision 22).
+pub const SECRETS: &str = "--secrets";
 
 /// A program and its first arguments.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -110,14 +132,37 @@ impl JobSpec {
   /// Checks the parts of the spec that the work does not check.
   pub fn check(&self) -> Result<(), SpecError> {
     absolute("workspace", &self.workspace)?;
+    if let Some(secrets) = &self.secrets {
+      absolute("secrets directory", &secrets.dir)?;
+      for name in secrets.verbs.values().flat_map(BTreeMap::keys) {
+        if !is_name(name) || name == TMPDIR {
+          return Err(SpecError::BadName { name: name.clone() });
+        }
+      }
+    }
     check_programs(&self.launcher, &self.surface, &self.env)
   }
 
+  /// The variables of a task of `verb` that carry secrets, each with its
+  /// secret, or `None` for a verb that gets none.
+  pub fn secrets_of(&self, verb: &VerbName) -> Option<&BTreeMap<String, SecretName>> {
+    self
+      .secrets
+      .as_ref()?
+      .verbs
+      .get(verb)
+      .filter(|carried| !carried.is_empty())
+  }
+
   /// The program of a task's process, and its arguments: the launcher's
-  /// arguments, the environment as `K=V` pairs, the verb surface and its
-  /// arguments, the verb's words, then the task's arguments.
+  /// arguments, [`SECRETS`] for a task that gets secrets, the environment as
+  /// `K=V` pairs, the verb surface and its arguments, the verb's words, then
+  /// the task's arguments. No secret's value is among them.
   pub fn argv(&self, task: &PlannedTask<'_>, tmp: &Path) -> (&Path, Vec<OsString>) {
     let mut args: Vec<OsString> = self.launcher.args.iter().map(OsString::from).collect();
+    if self.secrets_of(task.verb).is_some() {
+      args.push(OsString::from(SECRETS));
+    }
     let mut env: BTreeMap<&str, OsString> = self
       .env
       .iter()
@@ -503,6 +548,7 @@ mod tests {
         ("PATH".to_owned(), "/usr/bin:/bin".to_owned()),
         ("HOME".to_owned(), "/home/cybri".to_owned()),
       ]),
+      secrets: None,
     }
   }
 

@@ -21,6 +21,7 @@ pub mod files;
 pub mod machine;
 pub mod run;
 pub mod seal;
+pub mod secrets;
 
 #[cfg(test)]
 pub(crate) mod testdir;
