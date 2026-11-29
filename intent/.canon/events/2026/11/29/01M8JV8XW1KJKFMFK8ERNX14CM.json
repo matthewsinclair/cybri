@@ -1,0 +1,16 @@
+{
+  "id": "01M8JV8XW1KJKFMFK8ERNX14CM",
+  "ts": "2026-11-29T05:08:33.793Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 18,
+    "text": "vc's review of the architecture (hv's decisions 57, 60, and 61; vc's scratch at 20261128/arch-review/; cc's read in cc's scratch at 20261128/arch-review/cc-read.md, sha256 5cea70bf). hv chose 1A, 2A, 3A, and 4A, and the batch ST1d6c2e2/9a3c holds cc's parts of it (doing 12). Later, in the host bank with step 5: the three rules for the policy's lens, and the window's rule for logs (row 7). The page for hv on readers of other output forms is in cc's scratch at 20261129/readers/readers-for-hv.md, sha256 16a0d962, with vc's checks, dc's read and its devbin side, devbin-vc's sizes, and hv's rule of decision 63 (a host needs no devbin, but recognises a project that uses it). It recommends E with D: devbin's seal for a project that uses devbin, which the host's policy says by the project's surface and the digest of the devbin that it accepts (the pin), and TAP, today's path, for another project. A seal line never chooses the lens. ic reads its shape after the chain, and vc puts it to hv as one decision."
+  }
+}
