@@ -11,11 +11,13 @@ Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlande
 
 Concern: the shapes of the params of cybri_wait, cybri_status, cybri_result, cybri_logs, and cybri_cancel.
 
-Homes: the tool schemas in cybri/src/mcp.rs write them by hand: :214 (jobs), :215 (until: any, all), :220, :228, :236, :258, and :266 (the required lists), :227, :235, :245, and :265 (job), :246 (task), and :247 (stream: stdout, stderr). The types own them: model/calls.rs:213 (Until), :223-235 (Wait), :280 (JobRef), :289 (JobView), and :301-328 (LogsOf), model/event.rs:179 (Stream), and model/ids.rs:171 (JobId). cybri/src/cli.rs:81 and :84 write the same closed sets in USAGE.
+Homes: the tool schemas in cybri/src/mcp.rs write them by hand: :214 (jobs), :215 (until: any, all), :220, :228, :236, :258, and :266 (the required lists), :227, :235, :245, and :265 (job), :246 (task), and :247 (stream: stdout, stderr). The types own them: model/calls.rs:213 (Until), :223-235 (Wait), :280 (JobRef), :289 (JobView), and :301-328 (LogsOf), model/event.rs:179 (Stream), and model/ids.rs:171 (JobId).
 
-One home: the model's types. Until and Stream take wire::wire_names!, as Side and the lenses do, and the schemas take their lists from ALL. Later, each tool's schema comes from its params' types, as model::work::schema does for the work.
+One home: the params' types. Each tool's schema comes from its params' types, as model::work::schema does for the work.
 
-Size: XS for Until and Stream with wire_names!, in the stack before its one proof chain, with cc, whose model it is. M for the schemas from the types: that part comes to vc for hv.
+The closed sets of until and stream, which Until and Stream are to own through wire::wire_names! and their ALL, are cc's I6a20f83 (XS, in the stack before its one proof chain). This issue is the rest of the finding (vc, 2026-11-29).
+
+Size: M. It comes to vc for hv.
 
 ---
 

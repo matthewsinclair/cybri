@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ibf2b227dd8ac0e1e",
   "origin": "01M8ME5ABC40SACGAPDRCH33T0",
-  "realised": true,
   "slug": "highlander-the-next-step-of-an-internal-error",
   "title": "Highlander: the next step of an internal error",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-29",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the next step of an internal error: call again once, and if the host fails again, tell the host's owner.\n\nHomes: fatline/bridge.rs:384 (internal()) and model/refusal.rs:345 (Refusal::Internal). model/refusal.rs:5-7 says that it is the one home of the host's refusals.\n\nOne home: model/refusal.rs. The bridge builds its internal errors from Refusal::internal, as serve does.\n\nSize: XS, in the stack before its one proof chain, with cc.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the next step of an internal error: call again once, and if the host fails again, tell the host's owner.\n\nHomes: fatline/bridge.rs:384 (internal()) and model/refusal.rs:345 (Refusal::Internal). model/refusal.rs:5-7 says that it is the one home of the host's refusals.\n\nOne home: model/refusal.rs. The bridge builds its internal errors from Refusal::internal, as serve does.\n\nSize: XS, in the stack before its one proof chain, with cc.\n\nResolution: Duplicate of cc's I694c572, which holds this concern: the next step of an internal error in the bridge (vc, 2026-11-29)."
 }

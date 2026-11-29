@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I6dd9209e84e19403",
   "origin": "01M8ME5A41VVVPY3ERQ9HQ6XA4",
-  "realised": true,
   "slug": "highlander-the-read-of-a-work-that-a-caller-send",
   "title": "Highlander: the read of a work that a caller sends",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-29",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: how a client reads a work that a caller sends.\n\nHomes: cybri/src/cli.rs:903-920 (read_work, serde_json::from_slice at :919) and model/work.rs:277-281 (Work::read_sent), which cybri/src/mcp.rs:998 and model/calls.rs:167 use. Today both are serde's read, so they take the same works, but a change to read_sent would miss the command line.\n\nOne home: Work::read_sent. read_work reads the bytes as a Value and calls it.\n\nSize: XS, in the stack before its one proof chain.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: how a client reads a work that a caller sends.\n\nHomes: cybri/src/cli.rs:903-920 (read_work, serde_json::from_slice at :919) and model/work.rs:277-281 (Work::read_sent), which cybri/src/mcp.rs:998 and model/calls.rs:167 use. Today both are serde's read, so they take the same works, but a change to read_sent would miss the command line.\n\nOne home: Work::read_sent. read_work reads the bytes as a Value and calls it.\n\nSize: XS, in the stack before its one proof chain.\n\nResolution: Duplicate of cc's I342e5a1, which holds this concern: the command line reads a work apart from Work::read_sent (vc, 2026-11-29)."
 }

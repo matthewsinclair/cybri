@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Icfdc54126fc41050",
   "origin": "01M8ME5A5E0CFYR7763JMN5ZHC",
-  "realised": true,
   "slug": "highlander-the-inputs-of-the-socket-s-path",
   "title": "Highlander: the inputs of the socket's path",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-29",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: where the socket's path comes from: XDG_STATE_HOME and HOME.\n\nHomes: wire/socket.rs:37-49 (socket_path, the pure rule) and four readers of the variables: cybri/src/cli.rs:694-696, cybri/src/mcp.rs:537-540, fatline/bridge.rs:114-120, and cybrid/src/lib.rs:405-408. wire/socket.rs:40-41 says that cybrid and fatline take the path from the one function there.\n\nOne home: wire/socket.rs, with a from_env next to socket_path, so that a new rule, eg an override variable, reaches each caller.\n\nSize: S, in the stack before its one proof chain, with cc for cybrid/src/lib.rs.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: where the socket's path comes from: XDG_STATE_HOME and HOME.\n\nHomes: wire/socket.rs:37-49 (socket_path, the pure rule) and four readers of the variables: cybri/src/cli.rs:694-696, cybri/src/mcp.rs:537-540, fatline/bridge.rs:114-120, and cybrid/src/lib.rs:405-408. wire/socket.rs:40-41 says that cybrid and fatline take the path from the one function there.\n\nOne home: wire/socket.rs, with a from_env next to socket_path, so that a new rule, eg an override variable, reaches each caller.\n\nSize: S, in the stack before its one proof chain, with cc for cybrid/src/lib.rs.\n\nResolution: Duplicate of cc's I1a365c8, which holds this concern: the environment of the socket's path (vc, 2026-11-29)."
 }

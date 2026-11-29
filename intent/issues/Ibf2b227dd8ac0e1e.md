@@ -1,9 +1,10 @@
 ---
 issue: Ibf2b227
 title: Highlander: the next step of an internal error
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-29
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ Homes: fatline/bridge.rs:384 (internal()) and model/refusal.rs:345 (Refusal::Int
 One home: model/refusal.rs. The bridge builds its internal errors from Refusal::internal, as serve does.
 
 Size: XS, in the stack before its one proof chain, with cc.
+
+Resolution: Duplicate of cc's I694c572, which holds this concern: the next step of an internal error in the bridge (vc, 2026-11-29).
 
 ---
 
