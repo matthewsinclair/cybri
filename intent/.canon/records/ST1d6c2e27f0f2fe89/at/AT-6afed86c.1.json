@@ -5,5 +5,6 @@
   "covers": [
     "AC-6afed86c.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red: in chain 2 at 840931c by dc (dc's scratch, 20261129/b1/runs/chain2): ic's sets ic6:1, ic6:2, and ic6:3 failed 4, 2, and 2, each as ic's red-plan.tsv (c7fbfbf8) planned, and cc's set s1 failed 11 = 11, 7 of them ic's tool tests. Green: the proof of chain 2 (01M8K6MGQSYJXGBW3N1QXTE489) at 840931c, test all and check all exit 0 with 12 clean seals, RUST 613 passed and 0 failed over 13 binaries, SHELL 44 ok; landed on main as af30f92."
 }

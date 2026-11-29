@@ -1,0 +1,10 @@
+{
+  "id": "AT-977dbfe3.1",
+  "kind": "test",
+  "file": "spike/kovacs/try-macos.zsh",
+  "covers": [
+    "AC-977dbfe3.1"
+  ],
+  "status": "green",
+  "note": "the macOS branch: 14 cases with stubs and 18 plants, run by dc on a Mac. Red: dc's try run on B1' 97731f3 (01M8K550MEP01G1VTBFJ1FWGR8, 08:01:53Z to 08:05:46Z), where the owner's key is made at test time, made each of the 18 plants fail each of the 23 cases that it names, each with its own text, as chain 1 did at 9dd71c39 before that fix. Green: at the same commit the 14 cases pass with no plant; the proofs of chain 1 at 9dd71c39 and chain 2 at 840931c passed; landed on main as 25cdaa5, after hv's reset of decision 78."
+}

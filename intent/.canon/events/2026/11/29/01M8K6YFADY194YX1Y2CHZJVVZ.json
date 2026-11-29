@@ -1,0 +1,15 @@
+{
+  "id": "01M8K6YFADY194YX1Y2CHZJVVZ",
+  "ts": "2026-11-29T08:32:34.125Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A key line in a test, and how it leaves main. The landing of chain 1 put B1 of dc on main as 54a8657, with f40e as 0771e61 and the records of vc as 04f75a1 on it. The scan of the push found a public ssh key at spike/kovacs/try-macos.zsh, a fixture line for the test of the install, and no allow line of the scan takes out a key. dc made the line by hand: after the ed25519 prefix its body is the word \"Owner\" eight times, it has no private half, and it is in no authorized_keys of any host. No remote held those three commits, and vc pushed nothing. vc put the matter to hv through devbin-vc, with a smaller form of the first option: the reset goes back only to d75e72d, the board commit of dc, so that the board commits of cc and of dc stay. hv answered by the question dialog in the window of devbin-vc, which read it by 08:31Z by its clock and relayed it to vc, its decision 393: \"A: reset (Recommended)\". The text of the option on the screen of hv, by the Desk: a bundle first, then a reset of main back 3 commits, keeping the files, so that only history that no remote ever held changes; a commit again with the fixed file of dc, which makes the key at test time; cybri-vc scans and pushes; size S; the setup of gyges can then start. The word covers this one reset of commits that no remote holds, and no other change of the shared main. The fixed bank B1' of dc is 97731f3, and its try run was green. Source: hv on 2026-11-29, by the question dialog in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are the label of the option that hv chose."
+  }
+}

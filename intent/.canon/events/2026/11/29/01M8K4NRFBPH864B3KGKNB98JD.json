@@ -1,0 +1,15 @@
+{
+  "id": "01M8K4NRFBPH864B3KGKNB98JD",
+  "ts": "2026-11-29T07:52:51.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7c8e874f1387e897"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A test of job::run's lock can see WouldBlock when a concurrent test forks"
+  }
+}

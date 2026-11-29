@@ -1,0 +1,14 @@
+{
+  "id": "01M8K73PSHTMTKZTN8G3P3TKS3",
+  "ts": "2026-11-29T08:35:25.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-977dbfe3.2"
+  },
+  "payload": {
+    "evidence": "vc read spike/kovacs/README.md at 25cdaa5, the same blob as in B1 at 54a8657 before hv's reset of decision 78: its part On gyges records each write of the bring-up and how it goes: the binaries, the config dir with the policy, the data dir with the plist and the task's home, the socket's dir, the launchd agent, the key line, the work dir, the writes outside them, and on rhadamanth the hashed known-hosts file and the destination by env pair."
+  }
+}

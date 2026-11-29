@@ -5,5 +5,6 @@
   "covers": [
     "AC-f40ef29e.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red: in chain 1 (01M8K428F8NHAJ1555VRQ1DR9Y) at 9dd71c39, ic:1 failed 4 = 4 planned (plant e916ed36), ic:2 failed 2 = 2 planned (plant d15c9703), and ic:3 in the resumed run failed 1 = 1 planned (plant 6eecb201). The first run of ic:3 also failed job::run's lock test, a race in that test alone (issue I7c8e874). Green: the proof at 9dd71c39, test all and check all exit 0 with 12 clean seals, RUST 579 passed and 0 failed, SHELL 44 ok; again in chain 2 at 840931c, RUST 613 passed; landed on main as b28456a, after hv's reset of decision 78."
 }

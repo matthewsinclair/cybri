@@ -3,6 +3,7 @@
   "text": "The README records each write of the bring-up on gyges and how it goes at the end of the spike, as AC-530a368d.1 does for kovacs: the binaries, the policy, the data dir, the plist and the agent, the key line, the work dir, and the client's known-hosts file on rhadamanth.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "vc read spike/kovacs/README.md at 25cdaa5, the same blob as in B1 at 54a8657 before hv's reset of decision 78: its part On gyges records each write of the bring-up and how it goes: the binaries, the config dir with the policy, the data dir with the plist and the task's home, the socket's dir, the launchd agent, the key line, the work dir, the writes outside them, and on rhadamanth the hashed known-hosts file and the destination by env pair."
   }
 }
