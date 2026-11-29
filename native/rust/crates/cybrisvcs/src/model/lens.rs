@@ -2,6 +2,10 @@
 //!
 //! A lens makes a view of a log and never changes it. A test lens also counts
 //! the tests, and its counts are a part of the verdict.
+//!
+//! The list is closed, and a host has a reader for each name in it. So a
+//! name that is not in the list is invalid params, and a name in it is one
+//! that the host reads.
 
 use crate::wire::wire_names::wire_names;
 
@@ -10,8 +14,6 @@ wire_names! {
   pub enum LensName {
     /// TAP, the Test Anything Protocol, which bats writes.
     Tap => "tap",
-    /// The output of `cargo test`.
-    CargoTest => "cargo-test",
   }
 }
 
@@ -20,7 +22,7 @@ impl LensName {
   /// verdict.
   pub const fn is_test(self) -> bool {
     match self {
-      LensName::Tap | LensName::CargoTest => true,
+      LensName::Tap => true,
     }
   }
 }

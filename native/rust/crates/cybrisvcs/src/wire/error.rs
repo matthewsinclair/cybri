@@ -55,8 +55,6 @@ wire_names! {
     ChunkOutOfOrder => "chunk_out_of_order",
     /// The host does not take the bundle.
     BundleRefused => "bundle_refused",
-    /// The host has no reader for the lens that a call or a task names.
-    LensUnknown => "lens_unknown",
     /// The host stops, so it ends a wait and takes no new call. Each job
     /// goes on.
     HostStopping => "host_stopping",
@@ -66,7 +64,9 @@ wire_names! {
 impl ErrorKind {
   /// The JSON-RPC code. JSON-RPC's own kinds keep its codes. The protocol's
   /// kinds take codes from the range JSON-RPC leaves to servers (-32000 to
-  /// -32099). The host side's kinds take positive codes, from 1001.
+  /// -32099). The host side's kinds take positive codes, from 1001. A code
+  /// is never used again for another kind: 1013 was lens_unknown, which went
+  /// at cybri/0.2, when each lens name became one that the host reads.
   pub const fn code(self) -> i32 {
     match self {
       ErrorKind::ParseError => -32700,
@@ -90,7 +90,6 @@ impl ErrorKind {
       ErrorKind::IdentityUnknown => 1010,
       ErrorKind::ChunkOutOfOrder => 1011,
       ErrorKind::BundleRefused => 1012,
-      ErrorKind::LensUnknown => 1013,
       ErrorKind::HostStopping => 1014,
     }
   }

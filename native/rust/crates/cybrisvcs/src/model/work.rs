@@ -105,19 +105,13 @@ pub struct Run {
   #[serde(rename = "bound_s", default, skip_serializing_if = "Option::is_none")]
   pub bound: Option<Seconds>,
   /// The lens that counts the output while the run goes, or null for no
-  /// lens. Each run names one of the two. The counts of a test lens, eg TAP,
-  /// are a part of the verdict. With null, the verdict rests on the run's
-  /// exit code alone: exit 0 is a pass, also when tests were skipped.
+  /// lens. A run can leave it out, as a run with no lens. The counts of a
+  /// test lens, eg TAP, are a part of the verdict. With no lens, the verdict
+  /// rests on the run's exit code alone: exit 0 is a pass, also when tests
+  /// were skipped.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub lens: Option<LensName>,
 }
-
-/// The key of a run's lens on the wire. The schema asks each run for it, and
-/// [`Work::read_sent`] refuses a run that leaves it out, so that a verdict
-/// on an exit code alone is a choice that the work's writer made. A host
-/// still reads a run with no lens key as a run with no lens: serde writes no
-/// lens that is null, so a work that a host stored can hold such runs.
-const LENS: &str = "lens";
 
 /// One verb, once for each item.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -203,15 +197,6 @@ pub enum SentError {
   /// The value is not a work.
   #[error(transparent)]
   Read(#[from] serde_json::Error),
-  /// A run leaves out its lens.
-  #[error(
-    "a run leaves out its lens in steps {steps:?}: give each run its lens, or null for no lens"
-  )]
-  LensUnnamed {
-    /// The index in the work's steps of each step whose run leaves out its
-    /// lens.
-    steps: Vec<usize>,
-  },
 }
 
 impl Work {
@@ -261,17 +246,10 @@ impl Work {
     Ok(tasks)
   }
 
-  /// Reads a work as a client sends it, at the edge of a request, and
-  /// refuses it if a run leaves out its lens key, which the schema asks for.
-  /// A host does not take this check: its submit reads a work as serde does.
+  /// Reads a work as a client sends it, at the edge of a request, as a host
+  /// reads it. A run that leaves out its lens key is a run with no lens.
   pub fn read_sent(sent: &Value) -> Result<Work, SentError> {
-    let work = Work::deserialize(sent)?;
-    let steps = unnamed(&work, sent);
-    if steps.is_empty() {
-      Ok(work)
-    } else {
-      Err(SentError::LensUnnamed { steps })
-    }
+    Ok(Work::deserialize(sent)?)
   }
 
   /// How many of the work's tasks end on their exit code alone, because
@@ -282,34 +260,6 @@ impl Work {
     let exit_only = tasks.iter().filter(|task| !task.counts_tests()).count();
     Ok(u64::try_from(exit_only).unwrap_or(u64::MAX))
   }
-}
-
-/// The index of each step of `work` whose run leaves out its lens key in
-/// `sent`, the value that `work` was read from. The walk follows the typed
-/// steps, so a new kind of step must say where its run is. A run that the
-/// walk cannot find counts as a run with no lens key.
-fn unnamed(work: &Work, sent: &Value) -> Vec<usize> {
-  let sent_steps = sent.get("steps").and_then(Value::as_array);
-  work
-    .steps
-    .iter()
-    .enumerate()
-    .filter(|(index, step)| {
-      let does = sent_steps
-        .and_then(|values| values.get(*index))
-        .and_then(|value| value.get("does"));
-      let run = match &step.does {
-        Does::Run(_) => does.and_then(|does| does.get("run")),
-        Does::Each(_) => does
-          .and_then(|does| does.get("each"))
-          .and_then(|each| each.get("run")),
-      };
-      !run
-        .and_then(Value::as_object)
-        .is_some_and(|run| run.contains_key(LENS))
-    })
-    .map(|(index, _)| index)
-    .collect()
 }
 
 /// The arguments of a run for one item: each argument that is exactly
@@ -329,12 +279,8 @@ fn with_item(args: &[String], item: &str) -> Vec<String> {
 /// The schema goes inside a tool's own schema, so it has no `$schema` key
 /// and no references: each part is written out in its place, which is
 /// possible because no part of a work holds itself. `lenses` are the lenses
-/// that the host reads, and the schema offers only those as a run's lens,
-/// because the host refuses a work whose lens it does not read.
-///
-/// The schema asks each run for its lens, with null for no lens, as
-/// [`Work::read_sent`] does. A host reads a run with no lens key as a run
-/// with no lens, so on that one key the schema asks more than a host takes.
+/// that the host reads, and the schema offers only those as a run's lens. A
+/// run can leave its lens out, as a host and [`Work::read_sent`] read it.
 pub fn schema(lenses: &[LensName]) -> Value {
   let mut schema = SchemaSettings::draft2020_12()
     .with(|settings| {
@@ -346,7 +292,6 @@ pub fn schema(lenses: &[LensName]) -> Value {
     .to_value();
   let every = names(&LensName::ALL);
   offer(&mut schema, &every, &names(lenses));
-  require(&mut schema, LENS);
   schema
 }
 
@@ -382,41 +327,6 @@ fn offer(schema: &mut Value, every: &[Value], offered: &[Value]) {
     Value::Array(items) => {
       for value in items {
         offer(value, every, offered);
-      }
-    }
-    _ => {}
-  }
-}
-
-/// Puts `key` in the required list of each object in `schema` that has it
-/// as a property. schemars writes a field that serde reads with a default as
-/// one that a work may leave out, whatever the field's own attributes say,
-/// so this step asks for it.
-fn require(schema: &mut Value, key: &str) {
-  match schema {
-    Value::Object(fields) => {
-      let has = fields
-        .get("properties")
-        .and_then(Value::as_object)
-        .is_some_and(|properties| properties.contains_key(key));
-      if has {
-        let required = fields
-          .entry("required")
-          .or_insert_with(|| Value::Array(Vec::new()));
-        if let Some(names) = required
-          .as_array_mut()
-          .filter(|names| !names.iter().any(|name| name == key))
-        {
-          names.push(Value::from(key));
-        }
-      }
-      for value in fields.values_mut() {
-        require(value, key);
-      }
-    }
-    Value::Array(items) => {
-      for value in items {
-        require(value, key);
       }
     }
     _ => {}
@@ -751,9 +661,11 @@ mod tests {
     assert!(text.contains(ITEM), "{text}");
   }
 
-  // AT-9a3c7dc3.4: each run names its lens, with null for no lens, in the
-  // schema and at the edge of a request, and a work counts the tasks that
-  // end on their exit code alone. The four tests below.
+  // AT-9a3c7dc3.4: a run's lens is null or a lens of the list, in the schema
+  // and at the edge of a request, and a work counts the tasks that end on
+  // their exit code alone. At cybri/0.2 a run can leave its lens key out
+  // (hv's decision 89, the change to ruling one of decision 60). The three
+  // tests below.
 
   /// The lens of the run of `step`.
   fn lens_of(step: &mut Step) -> &mut Option<LensName> {
@@ -763,45 +675,34 @@ mod tests {
     }
   }
 
+  // AT-81f8306a.13: the schema and the edge of a request take a run that
+  // leaves out its lens key, as a run with no lens, and the schema asks no
+  // run for it (C4).
   #[test]
-  fn the_schema_asks_each_run_for_its_lens() {
+  fn the_schema_and_read_sent_take_a_run_that_leaves_out_its_lens() {
     let schema = schema(&LensName::ALL);
     let mut found = Vec::new();
     objects(&schema, "", &mut found);
     let runs: Vec<&(String, &Value)> = found
       .iter()
-      .filter(|entry| entry.1["properties"].get(LENS).is_some())
+      .filter(|entry| entry.1["properties"].get("lens").is_some())
       .collect();
     assert!(!runs.is_empty());
     for (path, run) in runs {
       let required = run["required"].as_array();
       assert!(
-        required.is_some_and(|names| names.iter().any(|name| name == LENS)),
-        "at {path}"
+        !required.is_some_and(|names| names.iter().any(|name| name == "lens")),
+        "the schema asks for a lens at {path}"
       );
     }
-  }
-
-  #[test]
-  fn the_schema_and_read_sent_refuse_each_run_that_leaves_out_its_lens() {
-    let schema = schema(&LensName::ALL);
     let full = full_work();
-    let sent = serde_json::to_value(&full).unwrap();
-    assert_eq!(refusal(&schema, &sent), None);
-    assert_eq!(Work::read_sent(&sent).unwrap(), full);
     for (index, _) in full.steps.iter().enumerate() {
       // serde writes no lens that is null, so this run leaves its key out.
       let mut unnamed = full.clone();
       *lens_of(&mut unnamed.steps[index]) = None;
       let sent = serde_json::to_value(&unnamed).unwrap();
-      assert!(
-        refusal(&schema, &sent).is_some(),
-        "the schema took step {index} with no lens key"
-      );
-      match Work::read_sent(&sent) {
-        Err(SentError::LensUnnamed { steps }) => assert_eq!(steps, [index]),
-        other => panic!("step {index} with no lens key gave {other:?}"),
-      }
+      assert_eq!(refusal(&schema, &sent), None, "step {index}");
+      assert_eq!(Work::read_sent(&sent).unwrap(), unnamed, "step {index}");
     }
   }
 

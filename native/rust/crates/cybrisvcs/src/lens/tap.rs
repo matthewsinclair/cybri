@@ -330,31 +330,43 @@ fn split_digits(text: &str) -> (&str, &str) {
   )
 }
 
-/// The directive of a test line: the text after its first `#` that no `\`
-/// escapes, when that text starts with `skip` or `todo`, in any case.
+/// The directive of a test line: at the first `#` that no `\` escapes and
+/// that `skip` or `todo` follows, in any case, after optional blanks, with
+/// no word character after it (TAP's own rule, and devbin's for a bats
+/// skip). The search goes on past a `#` that starts no directive, because
+/// bats prints a test's name as it is: a skipped test whose name holds a
+/// `#` still reads as a skip, and a name that holds `#skipped` reads as no
+/// directive (issue Id401266).
 fn directive(description: &str) -> Option<Directive> {
   let mut escaped = false;
   for (at, c) in description.char_indices() {
     match c {
       '\\' if !escaped => escaped = true,
       '#' if !escaped => {
-        let word = description
-          .get(at + 1..)
-          .unwrap_or_default()
-          .trim_start()
-          .get(..4)
-          .unwrap_or_default()
-          .to_ascii_lowercase();
-        return match word.as_str() {
-          "skip" => Some(Directive::Skip),
-          "todo" => Some(Directive::Todo),
-          _ => None,
-        };
+        if let Some(found) = directive_after(description.get(at + 1..).unwrap_or_default()) {
+          return Some(found);
+        }
       }
       _ => escaped = false,
     }
   }
   None
+}
+
+/// The directive that `after`, the text after a `#`, starts with: optional
+/// blanks, then `skip` or `todo` in any case, then the end or a character
+/// that is not a word character.
+fn directive_after(after: &str) -> Option<Directive> {
+  let word = after.trim_start();
+  let found = match word.get(..4)?.to_ascii_lowercase().as_str() {
+    "skip" => Directive::Skip,
+    "todo" => Directive::Todo,
+    _ => return None,
+  };
+  let next = word.get(4..)?.chars().next();
+  next
+    .is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'))
+    .then_some(found)
 }
 
 #[cfg(test)]

@@ -118,9 +118,8 @@ impl Answer for Facade {
         continue;
       };
       let log = self.host.log(&record.id, task, Stream::Stdout);
-      if let Some(held) = lens_lines(lens, &log, started.contains(&task), asked.budget)? {
-        lines.insert(task, held);
-      }
+      let held = lens_lines(lens, &log, started.contains(&task), asked.budget)?;
+      lines.insert(task, held);
     }
     view::result(&record, state, &self.about, lines, asked.budget).map_err(Refusal::internal)
   }
@@ -137,12 +136,7 @@ impl Answer for Facade {
     let log = self.host.log(&record.id, asked.task, asked.stream);
     let lines = match asked.lens {
       None => raw_lines(&log, began, asked.budget)?,
-      Some(lens) => {
-        lens_lines(lens, &log, began, asked.budget)?.ok_or_else(|| Refusal::LensUnknown {
-          lens,
-          lenses: HostLenses::reads(),
-        })?
-      }
+      Some(lens) => lens_lines(lens, &log, began, asked.budget)?,
     };
     view::logs(lines, asked.budget).map_err(Refusal::internal)
   }
@@ -167,18 +161,12 @@ fn raw_lines(log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> 
   }
 }
 
-/// The lines that the lens gives of a log within the budget, or `None` if
-/// this host has no reader for the lens. `began` says if the task has
-/// started.
-fn lens_lines(
-  lens: LensName,
-  log: &Path,
-  began: bool,
-  budget: Budget,
-) -> Result<Option<Lines>, Refusal> {
+/// The lines that the lens gives of a log within the budget. `began` says if
+/// the task has started.
+fn lens_lines(lens: LensName, log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> {
   match HostLenses.lines(&lens, log, budget) {
-    Ok(shown) => Ok(shown.map(Lines::of_lens)),
-    Err(error) => unread(log, began, &error).map(Some),
+    Ok(shown) => Ok(Lines::of_lens(shown)),
+    Err(error) => unread(log, began, &error),
   }
 }
 

@@ -61,7 +61,7 @@ fn each_kind_of_line_is_told_apart() {
       test_line(false, Some(4), Some(Directive::Todo)),
     ),
     (
-      "ok 5 a \\# in the name # SKIPPED",
+      "ok 5 a \\# in the name # SKIP",
       test_line(true, Some(5), Some(Directive::Skip)),
     ),
     (
@@ -80,6 +80,41 @@ fn each_kind_of_line_is_told_apart() {
   ];
   for (text, want) in cases {
     assert_eq!(Line::parse(text), want, "{text:?}");
+  }
+}
+
+// AT-81f8306a.14: the TAP lens finds a directive anywhere on a test line,
+// with no word character after skip or todo, so a skipped bats test whose
+// name holds a # is a skip, and a name that holds #skipped is a pass
+// (issue Id401266, C5).
+#[test]
+fn a_directive_is_found_anywhere_on_the_line_and_ends_at_a_word_boundary() {
+  let skip = Some(Directive::Skip);
+  let todo = Some(Directive::Todo);
+  let cases = [
+    ("ok 1 a # b # skip because", true, skip),
+    ("ok 2 a # b", true, None),
+    ("ok 3 a #skipped line", true, None),
+    ("ok 4 # SKIP: no network", true, skip),
+    ("ok 5 x # skip (why)", true, skip),
+    ("ok 6 x # skip", true, skip),
+    ("ok 7 x #\tskip", true, skip),
+    ("ok 8 x # SKIPPED", true, None),
+    ("ok 9 x # skip_this", true, None),
+    ("ok 10 a \\# skip", true, None),
+    ("not ok 11 x # TODO later", false, todo),
+    ("not ok 12 x #todolist", false, None),
+  ];
+  for (text, ok, want) in cases {
+    let number = text
+      .split(' ')
+      .find_map(|word| word.parse::<u64>().ok())
+      .unwrap();
+    assert_eq!(
+      Line::parse(text),
+      test_line(ok, Some(number), want),
+      "{text:?}"
+    );
   }
 }
 

@@ -368,50 +368,37 @@ pub trait Lens {
   fn counts(&self, lens: &LensName, stdout: &Path) -> io::Result<Option<TestCounts>>;
 }
 
-/// The lenses that this host has. A test lens that this host has no reader
-/// for gives no counts and no lines, so a task that names it could never
-/// pass: the host refuses such a task, and a call for lines through such a
-/// lens, with `lens_unknown`.
+/// The lenses that this host has: a reader for each name of [`LensName`].
 #[derive(Debug, Clone, Copy, Default)]
 pub struct HostLenses;
 
 impl Lens for HostLenses {
   fn counts(&self, lens: &LensName, stdout: &Path) -> io::Result<Option<TestCounts>> {
-    Ok(read(lens, stdout)?.map(|tap| tap.counts()))
+    Ok(Some(read(lens, stdout)?.counts()))
   }
 }
 
 impl HostLenses {
-  /// Each lens that this host reads, in the order of [`LensName`]. facts
-  /// lists them, and a lens that is not among them gets `lens_unknown`.
+  /// Each lens that this host reads, in the order of [`LensName`]: each
+  /// name of the list, because the host has a reader for each. facts lists
+  /// them.
   pub fn reads() -> Vec<LensName> {
-    LensName::ALL
-      .into_iter()
-      .filter(|lens| reader(*lens).is_some())
-      .collect()
+    LensName::ALL.to_vec()
   }
 
   /// The lines that the named lens gives of a log, as many as the budget
   /// can show, and the count of all of them: for a test lens, the lines that
-  /// explain its failures. `None` if this host has no reader for the lens.
-  pub fn lines(
-    &self,
-    lens: &LensName,
-    log: &Path,
-    budget: Budget,
-  ) -> io::Result<Option<Shown<Untrusted>>> {
-    read(lens, log)?
-      .map(|tap| tap.lines(budget).map_err(io::Error::other))
-      .transpose()
+  /// explain its failures.
+  pub fn lines(&self, lens: &LensName, log: &Path, budget: Budget) -> io::Result<Shown<Untrusted>> {
+    read(lens, log)?.lines(budget).map_err(io::Error::other)
   }
 }
 
-/// The reader of each lens that this host has: the one place that says
-/// which lenses the host reads.
-fn reader(lens: LensName) -> Option<fn(&Path) -> io::Result<Tap>> {
+/// The reader of each lens: the one place that says how the host reads a
+/// lens. Each name of [`LensName`] has one.
+fn reader(lens: LensName) -> fn(&Path) -> io::Result<Tap> {
   match lens {
-    LensName::Tap => Some(read_tap),
-    LensName::CargoTest => None,
+    LensName::Tap => read_tap,
   }
 }
 
@@ -423,9 +410,9 @@ fn read_tap(log: &Path) -> io::Result<Tap> {
   Ok(tap)
 }
 
-/// Reads the log through the named lens, if this host has its reader.
-fn read(lens: &LensName, log: &Path) -> io::Result<Option<Tap>> {
-  reader(*lens).map(|read| read(log)).transpose()
+/// Reads the log through the named lens.
+fn read(lens: &LensName, log: &Path) -> io::Result<Tap> {
+  reader(*lens)(log)
 }
 
 #[cfg(test)]

@@ -796,10 +796,11 @@ fn the_policy_gives_a_verb_the_lens_tap_or_null() {
   let test = VerbName::parse("test").unwrap();
   let devbin = RepoName::parse("devbin").unwrap();
   assert_eq!(none.policy.projects[&devbin].verbs[&test].lens, None);
-  assert!(matches!(
-    policy_error(&with(&lens, json!("cargo-test"))),
-    PolicyError::VerbLens { .. }
-  ));
+  let unknown = parse(&with(&lens, json!("cargo-test")));
+  assert!(
+    matches!(unknown, Err(FileError::Shape(_))),
+    "a lens that is not in the list: {unknown:?}"
+  );
 }
 
 // AT-81f8306a.9: a verb's arguments have a shape that an argument can fit,

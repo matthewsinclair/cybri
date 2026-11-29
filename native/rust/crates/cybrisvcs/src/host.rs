@@ -57,17 +57,16 @@ use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, accepted, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError};
-use crate::job::files::{CancelAsk, CancelError, HostLenses, JobDir, JobSpec};
+use crate::job::files::{CancelAsk, CancelError, JobDir, JobSpec};
 use crate::job::run::wall_clock;
 use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
 use crate::model::event::{EventKind, Millis, Stream, WorkDigest};
 use crate::model::facts::Lane;
 use crate::model::ids::{IdentityName, JobId, Sha256, TaskPath};
-use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
-use crate::model::work::{Work, WorkError, Workspace};
+use crate::model::work::{WorkError, Workspace};
 use crate::wire::line::canonical;
 
 /// The version of cybrid, which each result and the host's facts name.
@@ -97,25 +96,6 @@ pub trait Workspaces: Send + Sync {
   /// directory at `at` is removed too, so a make that stopped half-way does
   /// not stop the next one.
   fn remove(&self, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>>;
-}
-
-/// Refuses a work with a task whose lens is not one of `reads`, the lenses
-/// that the host reads, with `lens_unknown`. Such a task could never pass,
-/// so the host makes no job of it. A plan that breaks a rule of its form
-/// gets `work_refused`, as the policy's check says.
-fn read_lenses(work: &Work, reads: &[LensName]) -> Result<(), Refusal> {
-  let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
-  match plan
-    .iter()
-    .filter_map(|task| task.lens)
-    .find(|lens| !reads.contains(lens))
-  {
-    Some(lens) => Err(Refusal::LensUnknown {
-      lens: *lens,
-      lenses: reads.to_vec(),
-    }),
-    None => Ok(()),
-  }
 }
 
 /// cybrid's workspaces: the git workspaces of [`workspace`], made from the
@@ -273,15 +253,13 @@ impl Host {
   }
 
   /// Takes a submit from the caller, and gives the job that runs its work.
-  /// The policy places the work first ([`Policy::place`]). Then a task whose
-  /// lens the host does not read gets `lens_unknown`, so the host makes no
-  /// job of a work that could never pass.
+  /// The policy places the work first ([`Policy::place`]). Each lens name is
+  /// one that the host reads, so a work's lens can never stop its pass.
   pub fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let shared = &self.shared;
     self.admit(caller)?;
     let Submit { request, work } = submit;
     let (project, lane) = shared.policy.place(caller, &work)?;
-    read_lenses(&work, &HostLenses::reads())?;
     shared.workspaces.check(&work.workspace)?;
     let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
     let who = name_of(caller).map_err(Refusal::internal)?;

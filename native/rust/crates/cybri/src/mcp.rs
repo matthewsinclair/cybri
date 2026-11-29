@@ -28,10 +28,10 @@
 //! tools reach, with its endpoint, and the local clone of each project.
 //! Each tool's `host` is a name of the list, so a Claude can reach only the
 //! hosts that the list names. `cybri_submit` reads its work as a client
-//! sends one, so a run that leaves its lens out is a tool error, and no call
-//! goes. It sends the revision of a work that the host does not hold, from
-//! the project's clone, and submits again, once. Its answer also counts the
-//! tasks of the work that end on their exit code alone, as
+//! sends one. A run that leaves its lens out goes as it is, because the host
+//! fills each run's lens. It sends the revision of a work that the host does
+//! not hold, from the project's clone, and submits again, once. Its answer
+//! also counts the tasks of the work that end on their exit code alone, as
 //! `exit_only_tasks`. With `revisions`, a list of commits, it submits the one
 //! work at each of them on the one host, one job each, in the list's order,
 //! from the submits that [`submits_at`] gives before any send. Its answer then
@@ -964,7 +964,7 @@ fn failed(error: &ClientError) -> Failure {
 /// The params of a method, read from a tool's arguments into the method's
 /// own shape, and written again. A wait over [`WAIT_CAP_S`] is refused. A
 /// submit's work is read first as the model reads a work that a client
-/// sends, so a run that leaves its lens out is refused.
+/// sends.
 fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failure> {
   if params == Params::Wait
     && arguments

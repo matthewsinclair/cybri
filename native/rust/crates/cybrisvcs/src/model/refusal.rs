@@ -13,7 +13,6 @@ use crate::model::grant::Widenings;
 use crate::model::ids::{
   IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
 };
-use crate::model::lens::LensName;
 use crate::model::tree::BundleError;
 use crate::model::work::WorkError;
 use crate::wire::{ErrorKind, Method};
@@ -116,16 +115,6 @@ pub enum Refusal {
     /// Why the host does not take it.
     why: BundleError,
   },
-  /// The host has no reader for the lens, so it can give no lines through
-  /// it, and a task that names it can never pass: a test lens with no
-  /// reader gives no counts.
-  #[error("the host has no reader for the lens {}", .lens.as_str())]
-  LensUnknown {
-    /// The lens.
-    lens: LensName,
-    /// Each lens that the host reads: the same list as its facts.
-    lenses: Vec<LensName>,
-  },
   /// The host stops, on SIGTERM or SIGINT. It ends each wait in progress,
   /// and it takes no call that comes after the stop began. Each job goes
   /// on, and the next cybrid on the host finds it. The detail is an empty
@@ -165,7 +154,6 @@ impl Refusal {
       Refusal::IdentityUnknown { .. } => ErrorKind::IdentityUnknown,
       Refusal::ChunkOutOfOrder { .. } => ErrorKind::ChunkOutOfOrder,
       Refusal::BundleRefused { .. } => ErrorKind::BundleRefused,
-      Refusal::LensUnknown { .. } => ErrorKind::LensUnknown,
       Refusal::HostStopping {} => ErrorKind::HostStopping,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
@@ -207,7 +195,6 @@ impl Refusal {
         format!("send the chunk of bundle {bundle} that starts at byte {received}")
       }
       Refusal::BundleRefused { bundle, why } => bundle_next(bundle, why),
-      Refusal::LensUnknown { lenses, .. } => lens_next(lenses),
       Refusal::HostStopping {} => {
         "each job goes on: connect again when cybrid is back on this host, and call again"
           .to_owned()
@@ -216,20 +203,6 @@ impl Refusal {
         "call again once, and if the host fails again, tell the host's owner".to_owned()
       }
     }
-  }
-}
-
-/// The step to take next for a lens that the host does not read: name one
-/// that it reads, or none.
-fn lens_next(lenses: &[LensName]) -> String {
-  let names: Vec<&str> = lenses.iter().map(|lens| lens.as_str()).collect();
-  if names.is_empty() {
-    "name no lens, because this host reads none".to_owned()
-  } else {
-    format!(
-      "name a lens that this host reads ({}), or none",
-      names.join(", ")
-    )
   }
 }
 
@@ -303,10 +276,6 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
     Refusal::BundleRefused {
       bundle: Sha256::of(b"bundle"),
       why: BundleError::NotItsDigest,
-    },
-    Refusal::LensUnknown {
-      lens: LensName::CargoTest,
-      lenses: vec![LensName::Tap],
     },
     Refusal::HostStopping {},
     Refusal::Internal {
@@ -401,18 +370,6 @@ mod tests {
     assert_eq!(
       serde_json::to_value(refused).unwrap(),
       json!({ "bundle": bundle, "why": { "size_changed": { "first": 1, "size": 2 } } })
-    );
-  }
-
-  #[test]
-  fn a_lens_that_the_host_does_not_read_is_named_in_the_detail_with_each_lens_that_it_reads() {
-    let refusal = Refusal::LensUnknown {
-      lens: LensName::CargoTest,
-      lenses: vec![LensName::Tap],
-    };
-    assert_eq!(
-      serde_json::to_value(refusal).unwrap(),
-      json!({ "lens": "cargo-test", "lenses": ["tap"] })
     );
   }
 

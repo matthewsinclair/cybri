@@ -132,9 +132,8 @@ pub fn submits_at(
 }
 
 /// The work of `sent` with `rev` put in as its revision, as
-/// [`Work::read_sent`] reads it, so that the rule for each run's lens holds
-/// at each revision. A work that names its own revision is refused, so a
-/// submit gives its revisions in one place alone.
+/// [`Work::read_sent`] reads it. A work that names its own revision is
+/// refused, so a submit gives its revisions in one place alone.
 fn work_at(sent: &Value, rev: &Rev) -> Result<Work, RevisionsError> {
   let mut at = sent.clone();
   if let Some(workspace) = at.get_mut(WORKSPACE).and_then(Value::as_object_mut) {
@@ -327,6 +326,7 @@ mod tests {
   use serde_json::json;
 
   use super::*;
+  use crate::model::work::Does;
   use crate::wire::Message;
   use crate::wire::envelope::{Id, Response};
   use crate::wire::line::{decode_line, encode_line};
@@ -477,16 +477,16 @@ mod tests {
 
   // AT-6afed86c.4
   #[test]
-  fn submits_at_keeps_the_rule_that_each_run_names_its_lens() {
+  fn submits_at_takes_a_run_that_leaves_out_its_lens_as_a_run_with_no_lens() {
     let mut sent = sent_work();
     let run = sent["steps"][0]["does"]["run"].as_object_mut().unwrap();
     run.remove("lens");
-    let refused = submits_at(&request(), &sent, &[nth_rev(0)]);
-    assert!(
-      matches!(&refused, Err(RevisionsError::Sent(SentError::LensUnnamed { steps }))
-        if *steps == [0]),
-      "{refused:?}"
-    );
+    let submits = submits_at(&request(), &sent, &[nth_rev(0)]).unwrap();
+    assert_eq!(submits.len(), 1);
+    match &submits[0].work.steps[0].does {
+      Does::Run(run) => assert_eq!(run.lens, None),
+      Does::Each(_) => panic!("the first step of the sent work is a run"),
+    }
   }
 
   // AT-6afed86c.5

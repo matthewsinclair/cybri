@@ -21,9 +21,10 @@
 //! is the tools' part of the batch after the Socratic pass: cybri_wait gives
 //! the end of a job that has ended from the calls of one connection, through
 //! fatline's end, and a wait whose bound passed makes its one call and gives
-//! no end; its budget is the tool's, and not a param of the method; a run
-//! that leaves its lens out is a tool error, and no call goes; and
+//! no end; its budget is the tool's, and not a param of the method; and
 //! cybri_submit's answer counts the tasks that end on their exit code alone.
+//! A run that leaves its lens out now goes to the host as it is, which the
+//! acceptance test AT-81f8306a.47, for AC-81f8306a.4, checks.
 //! The tests of the end itself are the acceptance test AT-9a3c7dc3.1, in
 //! cybrisvcs's fatline/end/tests.rs, and those of the command line's wait
 //! are AT-9a3c7dc3.5, in cli/tests.rs.
@@ -709,11 +710,12 @@ fn a_submit_s_answer_counts_the_tasks_that_end_on_their_exit_code_alone() {
   }
 }
 
-/// A part of the acceptance test AT-9a3c7dc3.2: a submit whose run leaves
-/// its lens key out is a tool error, with no call, for a step that runs once
-/// and for a step that runs once for each item.
+/// A part of the acceptance test AT-81f8306a.47, for AC-81f8306a.4: a
+/// submit whose run leaves its lens key out goes to the host as it is, with
+/// no lens, for a step that runs once and for a step that runs once for each
+/// item, because the host fills each run's lens.
 #[test]
-fn a_submit_whose_run_leaves_its_lens_out_is_a_tool_error_and_no_call_goes() {
+fn a_submit_whose_run_leaves_its_lens_out_goes_to_the_host_with_no_lens() {
   let once = serde_json::to_value(work()).unwrap();
   let mut each = sent(&work());
   each["steps"][0]["does"] = json!({
@@ -728,13 +730,12 @@ fn a_submit_whose_run_leaves_its_lens_out_is_a_tool_error_and_no_call_goes() {
       "cybri_submit",
       json!({ "request": "r1", "work": work }),
     );
-    assert_eq!(result["isError"], json!(true), "{result}");
-    let text = result["content"][0]["text"].as_str().unwrap();
-    assert!(
-      text.contains("do not fit") && text.contains("lens"),
-      "{text}"
-    );
-    assert!(fake.methods().is_empty(), "the submit reached a host");
+    assert_eq!(result["isError"], json!(false), "{result}");
+    assert_eq!(fake.methods(), [Method::Hello, Method::Submit]);
+    let submitted = params_of(&fake, Method::Submit);
+    let does = &submitted[0]["work"]["steps"][0]["does"];
+    let run = does.get("run").or_else(|| does["each"].get("run")).unwrap();
+    assert!(run.get("lens").is_none_or(Value::is_null), "{does}");
   }
 }
 
