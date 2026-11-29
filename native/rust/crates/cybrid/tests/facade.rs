@@ -942,7 +942,7 @@ seal red 1 BATS tmp/third.errors
 exit 1
 "#;
 
-// AT-81f8306a.41: a failed seal task keeps a copy of each .errors file that
+// AT-81f8306a.91: a failed seal task keeps a copy of each .errors file that
 // its lines name, its row says what became of each one, and its failure
 // lines in the result are the lines of the copies of its gates that are not
 // green, in their order (C10).
@@ -1013,7 +1013,7 @@ fn default_logs(job: &JobId, lens: Option<LensName>) -> LogsOf {
   }
 }
 
-// AT-81f8306a.43: logs shows the last lines of the view by default, the first
+// AT-81f8306a.93: logs shows the last lines of the view by default, the first
 // ones for a head window, and at most the lines that it asks for. It gives
 // the place of the first line shown, and for a view with no lens the bytes of
 // the raw log before it. Through a lens the window cuts the lens's lines, and
@@ -1081,7 +1081,7 @@ fn logs_shows_the_end_of_the_view_that_it_asks_for() {
   assert_eq!(failures.bytes_before, None);
 }
 
-// AT-81f8306a.44: a failure with no lens shows the last lines of each stream
+// AT-81f8306a.94: a failure with no lens shows the last lines of each stream
 // that is not empty, stderr first, each in its share of the budget, so a long
 // stream never hides the other one (C11).
 #[test]
@@ -1157,7 +1157,7 @@ fn secret_facade(state: &StateDir, value: &str, mode: u32) -> Fallible<Facade> {
   Ok(Facade::new(host, about()?))
 }
 
-// AT-81f8306a.47: a task of a verb that names a secret gets its value in the
+// AT-81f8306a.97: a task of a verb that names a secret gets its value in the
 // variable that the policy names, from the secret's own file, through
 // cywkr's stdin, and no process's arguments hold it (C20).
 #[test]
@@ -1188,7 +1188,7 @@ fn a_task_gets_its_secret_by_cywkr_s_stdin_and_no_argument_holds_it() {
   );
 }
 
-// AT-81f8306a.48: a task whose secret's file another user can read does not
+// AT-81f8306a.98: a task whose secret's file another user can read does not
 // start: it ends as a host fault whose detail names the secret and holds no
 // value (C20).
 #[test]
@@ -1242,7 +1242,7 @@ fn in_base64(value: &str) -> Fallible<String> {
   )
 }
 
-// AT-81f8306a.50: no answer of the host holds a secret's value: the task's
+// AT-81f8306a.100: no answer of the host holds a secret's value: the task's
 // logs are scrubbed before they are sealed, so the raw log on disk, logs, and
 // result's failure lines show its mark alone, in each form (C21).
 #[test]
@@ -1286,7 +1286,7 @@ fn a_secret_that_a_task_prints_reaches_no_log_and_no_answer() {
   }
 }
 
-// AT-81f8306a.51: the logs of a task that still runs, which are not sealed
+// AT-81f8306a.101: the logs of a task that still runs, which are not sealed
 // yet, are scrubbed as they are read (C21).
 #[test]
 fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
@@ -1356,7 +1356,7 @@ fn publishing() -> Fallible<Job> {
   })
 }
 
-// AT-81f8306a.52: a job whose plan has a publish verb is parked: its submit
+// AT-81f8306a.102: a job whose plan has a publish verb is parked: its submit
 // says so, it takes no lane and starts no task, and its submitter's cancel
 // ends it with each task not run (C15, C18).
 #[test]
@@ -1411,7 +1411,7 @@ fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
   );
 }
 
-// AT-81f8306a.53: a parked job stays parked across a restart of cybrid
+// AT-81f8306a.103: a parked job stays parked across a restart of cybrid
 // (C18).
 #[test]
 fn a_parked_job_stays_parked_across_a_restart() {
@@ -1438,7 +1438,7 @@ fn a_parked_job_stays_parked_across_a_restart() {
   assert_eq!(jobs, [&job]);
 }
 
-// AT-81f8306a.54: approvals.list shows each parked job, in the order in
+// AT-81f8306a.104: approvals.list shows each parked job, in the order in
 // which it parked, with its identity, repo, revision, work digest, lane,
 // surface, and each task's verb, class, and arguments. Only the approver can
 // list them (C16).

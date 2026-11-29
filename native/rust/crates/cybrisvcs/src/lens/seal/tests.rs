@@ -268,7 +268,7 @@ fn the_tests_are_the_sum_of_the_whole_counts_of_the_taken_gates() {
   );
 }
 
-// AT-81f8306a.42: the lens keeps the .errors file that each taken line
+// AT-81f8306a.92: the lens keeps the .errors file that each taken line
 // names, in the order of the gates, and none for a line that names none. A
 // value that is not text is outside the set, so the line is unread (C10).
 #[test]

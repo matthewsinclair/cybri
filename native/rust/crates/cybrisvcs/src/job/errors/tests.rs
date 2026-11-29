@@ -8,7 +8,7 @@ use std::process::Command;
 use super::*;
 use crate::job::testdir::TestDir;
 
-// AT-81f8306a.40: the host keeps a copy of a seal line's .errors file only
+// AT-81f8306a.90: the host keeps a copy of a seal line's .errors file only
 // when it opens inside the workspace, with no link, as a regular file of at
 // most ERRORS_MAX bytes. Each other path says why it is not kept: outside,
 // link, not_file, too_large, or missing (C10).

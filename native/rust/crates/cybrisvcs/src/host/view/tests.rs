@@ -472,7 +472,7 @@ fn a_line_longer_than_the_budget_is_counted_and_neither_it_nor_a_later_line_is_k
   assert_eq!(lines.total, u64::try_from(log.lines().count()).unwrap());
 }
 
-// AT-81f8306a.43: a tail window keeps the end of the view as one run: a line
+// AT-81f8306a.93: a tail window keeps the end of the view as one run: a line
 // too long to show drops the lines before it. Each line that it holds says
 // how many bytes of the log come before it (C11).
 #[test]

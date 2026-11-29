@@ -15,7 +15,7 @@ fn write(dir: &Path, name: &str, bytes: &[u8], mode: u32) -> SecretName {
   SecretName::parse(name).unwrap()
 }
 
-// AT-81f8306a.48: the host reads a secret only from a regular file of its own
+// AT-81f8306a.98: the host reads a secret only from a regular file of its own
 // user that no other user can read, less one last newline, and refuses a
 // value that is too short to keep out of a log, too long, or holds a NUL, and
 // a file that is a link or is not there. No error holds the value (C20).

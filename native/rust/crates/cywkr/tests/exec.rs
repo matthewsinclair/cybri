@@ -65,7 +65,7 @@ fn the_exit_codes_are_those_of_env() {
   );
 }
 
-// AT-81f8306a.46: with --secrets, cywkr reads each secret's variable and
+// AT-81f8306a.96: with --secrets, cywkr reads each secret's variable and
 // value from its stdin and gives them to the program, which gets no stdin.
 // No value is among the program's arguments or cywkr's (C20).
 #[test]

@@ -40,7 +40,7 @@ fn holds_a_form(scrubber: &Scrubber, text: &str) -> bool {
     .any(|(form, _)| text.as_bytes().windows(form.len()).any(|at| at == form))
 }
 
-// AT-81f8306a.49: the scrubber takes each form of a value out of a task's
+// AT-81f8306a.99: the scrubber takes each form of a value out of a task's
 // output: its bytes, a long start of it, its JSON forms, its URL forms, and
 // its base64 in both alphabets at each offset. A match crosses chunks, and
 // each one is marked with its secret's name (C21).
