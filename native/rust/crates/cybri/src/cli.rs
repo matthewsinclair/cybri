@@ -46,6 +46,7 @@ use cybrisvcs::fatline::window::{
   LogsWindowError, Window, WindowError, default_window_budget, logs_window,
 };
 use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogsOf, Submit, Submitted, Wait};
+use cybrisvcs::model::config::Config;
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -63,6 +64,7 @@ use serde_json::{Map, Value};
 pub const USAGE: &str = "\
 usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>
   facts
+  config
   submit --request <id> --work <file, or - for stdin>
   wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]
   status <job> [--budget <bytes>]
@@ -181,6 +183,8 @@ pub struct Remote {
 pub enum Verb {
   /// `facts`.
   Facts,
+  /// `config`.
+  Config,
   /// `submit`, whose work is read when the call is made.
   Submit {
     /// The request id.
@@ -517,6 +521,10 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
       Words::read(method, args, &[])?.none()?;
       Verb::Facts
     }
+    Method::Config => {
+      Words::read(method, args, &[])?.none()?;
+      Verb::Config
+    }
     Method::Submit => submit(args)?,
     Method::Wait => wait(args)?,
     Method::Status => Verb::Status(job_view(method, args)?),
@@ -524,7 +532,6 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
     Method::Logs => logs(args)?,
     Method::Cancel => Verb::Cancel(cancel(args)?),
     Method::Hello
-    | Method::Config
     | Method::Jobs
     | Method::TreeHave
     | Method::TreePut
@@ -658,6 +665,7 @@ fn put(stream: &mut dyn Write, line: Option<&str>) -> io::Result<()> {
 /// One call, with its params in hand: the work of a submit is read.
 enum Call<'c> {
   Facts,
+  Config,
   Submit(Submit),
   Wait {
     wait: &'c Wait,
@@ -683,6 +691,7 @@ impl<'c> Call<'c> {
   fn of(verb: &'c Verb, input: &mut dyn Read) -> Result<Call<'c>, UsageError> {
     Ok(match verb {
       Verb::Facts => Call::Facts,
+      Verb::Config => Call::Config,
       Verb::Submit { request, work } => Call::Submit(Submit {
         request: request.clone(),
         work: read_work(work, input)?,
@@ -717,6 +726,10 @@ impl<'c> Call<'c> {
       Call::Facts => {
         let facts: Facts = client.call_bare(Method::Facts)?;
         answered(&facts, Exit::Answered)
+      }
+      Call::Config => {
+        let config: Config = client.call_bare(Method::Config)?;
+        answered(&config, Exit::Answered)
       }
       Call::Submit(submit) => {
         let submitted: Submitted = client.call(Method::Submit, submit)?;

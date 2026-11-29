@@ -25,6 +25,7 @@ use cybrisvcs::fatline::client::{Client, ClientError};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::workspace::{commit_staged, git_text};
 use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogView, LogsOf, Wait, Waited};
+use cybrisvcs::model::config::Config;
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{JobId, RepoName, Rev, Sha256, TaskPath};
@@ -114,6 +115,7 @@ fn a_client_over_the_socket_reaches_each_call_of_a_cybrid_in_its_daemon_mode() {
   let mut client = client(&home).unwrap();
   for method in [
     Method::Facts,
+    Method::Config,
     Method::Submit,
     Method::Wait,
     Method::Status,
@@ -134,6 +136,8 @@ fn a_client_over_the_socket_reaches_each_call_of_a_cybrid_in_its_daemon_mode() {
   }
   let facts: Facts = client.call_bare(Method::Facts).unwrap();
   assert_eq!(facts.host.to_string(), HOST);
+  let config: Config = client.call_bare(Method::Config).unwrap();
+  assert_eq!(config.host.to_string(), HOST);
 
   let steps: &[(&str, &[&str], Option<LensName>)] = &[
     ("pass", &[], Some(LensName::Tap)),

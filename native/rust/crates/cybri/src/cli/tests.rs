@@ -111,6 +111,19 @@ fn facts_makes_its_one_call_with_no_params() {
   makes_its_one_call(&["facts"], b"", expected);
 }
 
+/// A part of the acceptance test AT-81f8306a.46, for AC-81f8306a.13: the
+/// command line's config makes its one call, with no params, and prints the
+/// host's answer.
+#[test]
+fn config_makes_its_one_call_with_no_params() {
+  let expected = Expected {
+    method: Method::Config,
+    params: Value::Null,
+    exit: Exit::Answered,
+  };
+  makes_its_one_call(&["config"], b"", expected);
+}
+
 #[test]
 fn submit_makes_its_one_call_with_its_request_and_the_work_that_it_reads() {
   let input = serde_json::to_vec(&work()).unwrap();
@@ -432,6 +445,7 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
     &["tree.have"],
     &["facts", "j1"],
     &["facts", "--budget", "4096"],
+    &["config", "devbin"],
     &["submit", "--work", "-"],
     &["submit", "--request", "r1"],
     &["submit", "--request", "not a request id", "--work", "-"],

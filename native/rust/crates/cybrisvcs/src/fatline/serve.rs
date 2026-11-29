@@ -512,6 +512,9 @@ fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
     Method::Facts => Route::Call(|answer, caller, request| {
       call(request, |_: Option<NoParams>| answer.facts(caller))
     }),
+    Method::Config => Route::Call(|answer, caller, request| {
+      call(request, |_: Option<NoParams>| answer.config(caller))
+    }),
     Method::Submit => {
       Route::Call(|answer, caller, request| call(request, |submit| answer.submit(caller, submit)))
     }
@@ -536,7 +539,7 @@ fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
     Method::TreePut => Route::Tree(answer.mirror()?, |mirror, caller, request| {
       call(request, |put| mirror.put(caller, put))
     }),
-    Method::Config | Method::Jobs | Method::ApprovalsList | Method::ApprovalsGrant => return None,
+    Method::Jobs | Method::ApprovalsList | Method::ApprovalsGrant => return None,
   };
   Some(route)
 }

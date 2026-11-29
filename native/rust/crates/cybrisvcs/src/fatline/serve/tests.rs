@@ -46,7 +46,7 @@ fn params_of(method: Method) -> Option<Value> {
     budget: Budget::DEFAULT,
   };
   let params = match method {
-    Method::Facts => return None,
+    Method::Facts | Method::Config => return None,
     Method::Submit => serde_json::to_value(Submit {
       request: RequestId::parse("r1").unwrap(),
       work: work(),

@@ -1,5 +1,5 @@
-//! The tests of cybri's MCP server: its own methods, and each of its seven
-//! tools through serve with the fake of the facade. Each tool's arguments,
+//! The tests of cybri's MCP server: its own methods, and each of its tools
+//! through serve with the fake of the facade. Each tool's arguments,
 //! less `host`, are its method's params, and its answer is the method's
 //! result, but for cybri_wait, whose answer is the end of each job that has
 //! ended, cybri_logs, whose answer is a window of the log, and cybri_submit,
@@ -149,7 +149,7 @@ fn initialize_names_the_server_its_tools_and_the_version_that_both_speak() {
 }
 
 #[test]
-fn tools_list_gives_the_seven_tools_with_host_as_a_name_of_the_list() {
+fn tools_list_gives_each_tool_with_host_as_a_name_of_the_list() {
   let fake = Fake::default();
   for names in [&["h1"][..], &["h1", "h2"][..]] {
     let mut server = server_of(names);
@@ -274,11 +274,15 @@ fn a_logs_lens_is_one_of_the_lenses_that_a_host_reads() {
   assert_eq!(lens["enum"], json!(reads), "{lens}");
 }
 
+/// cybri_config's case is a part of the acceptance test AT-81f8306a.46, for
+/// AC-81f8306a.13: the tool makes one call of config, with no params, and
+/// its answer is the host's answer.
 #[test]
 fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_params() {
   let budget = serde_json::to_value(Budget::default()).unwrap();
   let cases = [
     ("cybri_facts", json!({}), Method::Facts),
+    ("cybri_config", json!({}), Method::Config),
     (
       "cybri_status",
       json!({ "job": job(), "budget": budget }),
@@ -299,7 +303,7 @@ fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_
     let result = tool(&mut server, &fake, name, with_host);
     assert_eq!(fake.methods(), [Method::Hello, method], "{name}");
     let call = fake.calls().pop().unwrap();
-    let params = if method == Method::Facts {
+    let params = if matches!(method, Method::Facts | Method::Config) {
       Value::Null
     } else {
       arguments

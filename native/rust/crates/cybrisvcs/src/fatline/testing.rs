@@ -34,13 +34,14 @@ use crate::model::calls::{
 use crate::model::config;
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::facts::Facts;
-use crate::model::grant::Ceiling;
-use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, VerbName};
+use crate::model::grant::{Ceiling, EffectClass};
+use crate::model::ids::{HostName, IdentityName, JobId, LaneName, RepoName, Rev, Sha256, VerbName};
 use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::result::{Inputs, JobResult, JobStatus, Times};
 use crate::model::state::JobState;
 use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
+use crate::model::verbs::ArgsShape;
 use crate::model::verdict::{Tally, Verdict};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::hello::Peer;
@@ -154,8 +155,8 @@ pub struct Call {
   pub method: Method,
   /// The caller that serve gave the call.
   pub caller: Caller,
-  /// The params, in JSON, as the fake read them. `hello` and `facts` have
-  /// none, which is null.
+  /// The params, in JSON, as the fake read them. `hello`, `facts`, and
+  /// `config` have none, which is null.
   pub params: Value,
   /// The result, in JSON, or none when the fake refused the call.
   pub result: Option<Value>,
@@ -326,22 +327,40 @@ impl Answer for Fake {
     self.answer(Method::Facts, caller, &Value::Null, facts)
   }
 
-  /// The fake's config: the caller's identity, with a ceiling of build, no
-  /// secret, no lane, and no project.
+  /// The fake's config: the caller's identity, a ceiling of build, no
+  /// secret, the lane bats, and the project devbin, whose one verb, test
+  /// bats, is of the class build on the tap lens.
   fn config(&self, caller: &Caller) -> Result<config::Config, Refusal> {
     let identity = match caller {
       Caller::Agent(identity) | Caller::Approver(identity) => Some(identity.clone()),
       Caller::Local => None,
     };
-    let config = config::Config {
+    let lane = LaneName::parse("bats").unwrap();
+    let verb = config::VerbConfig {
+      verb: VerbName::parse("test bats").unwrap(),
+      class: EffectClass::Build,
+      waits: false,
+      lens: Some(LensName::Tap),
+      secrets: BTreeSet::new(),
+      args: ArgsShape {
+        options: BTreeMap::new(),
+        values: None,
+      },
+    };
+    let project = config::ProjectConfig {
+      lane: lane.clone(),
+      seal_lens: false,
+      verbs: vec![verb],
+    };
+    let view = config::Config {
       host: host_name(),
       identity,
       ceiling: Ceiling::Build,
       secrets: BTreeSet::new(),
-      lanes: Vec::new(),
-      projects: BTreeMap::new(),
+      lanes: vec![lane],
+      projects: BTreeMap::from([(RepoName::parse("devbin").unwrap(), project)]),
     };
-    self.answer(Method::Config, caller, &Value::Null, config)
+    self.answer(Method::Config, caller, &Value::Null, view)
   }
 
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {

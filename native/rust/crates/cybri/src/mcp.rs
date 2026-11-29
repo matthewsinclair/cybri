@@ -167,13 +167,22 @@ struct Tool {
   required: &'static [&'static str],
 }
 
-/// Each tool, in the order of the list that hv read.
-static TOOLS: [Tool; 7] = [
+/// Each tool, in the order of the list that hv read, with cybri_config after
+/// cybri_facts, because an agent reads both before its first submit.
+static TOOLS: [Tool; 8] = [
   Tool {
     name: "cybri_facts",
     method: Method::Facts,
     params: Params::None,
     description: "The host's facts: its system, cores, memory, load, disks, lanes, and tool versions.",
+    properties: || json!({}),
+    required: &[],
+  },
+  Tool {
+    name: "cybri_config",
+    method: Method::Config,
+    params: Params::None,
+    description: "The policy in effect for you on the host: your ceiling, the names of your secrets, the host's lanes, and each project that your grant holds. For each verb of a project it gives its class, whether a run of it waits for the human's approval, its lens, the names of its secrets, and the shape of its arguments. Read it before a submit, to name a verb and its arguments as the host takes them. It names each secret, and never gives a value.",
     properties: || json!({}),
     required: &[],
   },
