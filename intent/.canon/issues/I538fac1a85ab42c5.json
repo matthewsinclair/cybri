@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I538fac1a85ab42c5",
+  "origin": "01M8ME5AW6T3PQ17ET2W19G5JK",
+  "realised": true,
+  "slug": "highlander-the-words-of-cybri-s-help",
+  "title": "Highlander: the words of cybri's help",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the words of cybri's help.\n\nHomes: the usage line of cybri mcp at cybri/src/cli.rs:89 and cybri/src/mcp.rs:80; the closed sets any|all, stdout|stderr, and end|start at cybri/src/cli.rs:81 and :84, which Until, Stream, and Side own; and the rule of the default budget of a wait, in prose at cybri/src/mcp.rs:353-357, which fatline/end.rs:276-289 (default_budget) owns.\n\nOne home: mcp::USAGE for its line, the ALL of each enum for the sets (after the issue of the shapes of the tool params), and default_budget for the rule.\n\nSize: XS, in the stack before its one proof chain.\n"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iac849fff3d9b0069",
+  "origin": "01M8ME5BQAJNGJEKX0S2D51E9N",
+  "realised": true,
+  "slug": "design-system-no-chip-for-the-job-state-preparin",
+  "title": "Design system: no chip for the job state preparing, and parked replaces waiting at cybri/0.2",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's doc sync for hv's decision 98.\n\ndesign/system/README.md:29 says that the live states are queued, running, and waiting, and the components give a chip to each (README.md:45, components.css:125). At main (bc13f2b), JobState also has preparing (cybrisvcs/src/model/state.rs), and preparing has no chip, no glyph, and no terminal colour. The host bank (ST1d6c2e2/81f8) takes waiting out of JobState and TaskState, and adds parked: a job that waits for the human's grant, with no lane and no task.\n\nFix: a chip, a glyph, and a terminal colour for preparing and for parked, in README.md, components.css, the tokens, and preview.html, and waiting taken out. cc says what each state means. Size: S, for ic. No screen uses the chips yet, so it can land after the stack.\n"
+}

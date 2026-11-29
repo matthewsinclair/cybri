@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ia853477b01f86c6b",
+  "origin": "01M8ME5BJT17CHZBQX7P6R3T7M",
+  "realised": true,
+  "slug": "highlander-the-namespace-of-a-grant-in-the-signe",
+  "title": "Highlander: the namespace of a grant in the signer's test",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: the namespace of a grant's signature.\n\nHomes: fatline/sign/tests.rs:13 (NAMESPACE, cybri-grant) and model/calls.rs:471 (GRANT_NAMESPACE). sign() takes any namespace, so the test is right today.\n\nOne home: GRANT_NAMESPACE: the test imports it.\n\nSize: XS, in the stack before its one proof chain.\n"
+}

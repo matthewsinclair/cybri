@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "If396de7747d7bfd5",
+  "origin": "01M8ME5BNT9NYB25MZ4N75EB21",
+  "realised": true,
+  "slug": "highlander-the-drawing-of-the-mark-and-the-wordm",
+  "title": "Highlander: the drawing of the mark and the wordmark in each SVG file of the brand pack",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98, at 29e501f.\n\nConcern: the shape of the mark and of the wordmark.\n\nHomes: each colourway, lockup, and icon file under design/brand/svg/ holds its own copy of the paths. design/brand/README.md:154 says that a change to their shape goes into each of those files.\n\nOne home: the master mark and the master wordmark. export.zsh makes the colourways, the lockups, and the icons from them, as it already makes the colourways of the drawn small marks.\n\nSize: M, for ic. It is brand work and not part of the stack: it comes to vc for hv, eg to go with the next change of the mark.\n"
+}

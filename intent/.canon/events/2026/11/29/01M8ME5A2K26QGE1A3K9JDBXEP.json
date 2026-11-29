@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5A2K26QGE1A3K9JDBXEP",
+  "ts": "2026-11-29T19:57:52.596Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I345d11e83addd39c"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: a file that a person writes refuses a repeated key"
+  }
+}

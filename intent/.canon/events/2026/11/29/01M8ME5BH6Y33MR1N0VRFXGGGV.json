@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5BH6Y33MR1N0VRFXGGGV",
+  "ts": "2026-11-29T19:57:54.087Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Idc9dc5276b55e5a6"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the check that hello names a method, in cybrid's daemon test"
+  }
+}

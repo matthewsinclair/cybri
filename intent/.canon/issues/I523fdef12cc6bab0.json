@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I523fdef12cc6bab0",
+  "origin": "01M8ME5B4Z9T9HS1SKSEV1ZCPG",
+  "realised": true,
+  "slug": "highlander-one-name-ssh-keygen-with-two-values",
+  "title": "Highlander: one name, SSH_KEYGEN, with two values",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: which ssh-keygen runs.\n\nHomes: fatline/sign.rs:14 (SSH_KEYGEN is ssh-keygen, which PATH finds on the human's machine) and host/approval.rs:23 (SSH_KEYGEN is /usr/bin/ssh-keygen, for the daemon). The two values can stay on purpose, but one name with two values reads as one setting.\n\nOne home: the two constants get their own names, and each says why.\n\nSize: XS, in the stack before its one proof chain, with cc.\n"
+}

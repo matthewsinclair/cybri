@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Idc9dc5276b55e5a6",
+  "origin": "01M8ME5BH6Y33MR1N0VRFXGGGV",
+  "realised": true,
+  "slug": "highlander-the-check-that-hello-names-a-method-i",
+  "title": "Highlander: the check that hello names a method, in cybrid's daemon test",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: the check that hello names a method.\n\nHomes: cybrid/tests/daemon.rs:278-289, which checks hello's methods by hand, and fatline/client.rs:630-636 (check_served).\n\nOne home: check_served: the test calls first.check_served(method).\n\nSize: XS, in the stack before its one proof chain.\n"
+}

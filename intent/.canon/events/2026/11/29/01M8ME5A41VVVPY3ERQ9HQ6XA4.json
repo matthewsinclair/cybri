@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5A41VVVPY3ERQ9HQ6XA4",
+  "ts": "2026-11-29T19:57:52.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I6dd9209e84e19403"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the read of a work that a caller sends"
+  }
+}

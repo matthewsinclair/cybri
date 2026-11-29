@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5ACW1PFJYY0B7ED8EPY9",
+  "ts": "2026-11-29T19:57:52.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I706754740a44bc4f"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the run of git and the words of its failure"
+  }
+}

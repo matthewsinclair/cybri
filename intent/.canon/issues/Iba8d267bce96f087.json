@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iba8d267bce96f087",
+  "origin": "01M8ME5AP2YMZ2NE6YE5SHW4PG",
+  "realised": true,
+  "slug": "highlander-the-tool-error-for-arguments-that-do",
+  "title": "Highlander: the tool error for arguments that do not fit in cybri mcp",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the words and the code of the tool error for arguments that do not fit, and the steps around it.\n\nHomes: cybri/src/mcp.rs: the text at :713, :746, :758, :769, :819, :995, :999, :1006, and :1015; the same closure at :712-713, :745-746, and :818-819; connect(...).map_err(...) at :691, :725, :773, and :839; and the read of a budget at :714-718 and :761-766.\n\nOne home: one fn unfit(why), one Server::connect, and one read of a budget.\n\nSize: XS, in the stack before its one proof chain.\n"
+}

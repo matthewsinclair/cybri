@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I22ba504dd3241227",
+  "origin": "01M8ME5A9XNHR6ZPNKMHAN21A5",
+  "realised": true,
+  "slug": "highlander-the-error-kinds-that-end-a-read-s-wai",
+  "title": "Highlander: the error kinds that end a read's wait",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: which error kinds of a read mean that its wait passed: WouldBlock on Unix, and TimedOut on other systems.\n\nHomes: fatline/serve.rs:473-480 (drained, which says why), fatline/client.rs:552-557 (the wait for hello), and fatline/client.rs:681-685 (the wait of a call). If one copy misses a kind, a timeout becomes a failure of the stream.\n\nOne home: fatline/lines.rs, which owns the reads of a stream: a pub(crate) fn timed_out(&io::Error).\n\nSize: XS, in the stack before its one proof chain.\n"
+}

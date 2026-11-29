@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I008b712a62093f16",
+  "origin": "01M8ME5ATP1D7VKRR1J8BDH9RJ",
+  "realised": true,
+  "slug": "highlander-the-column-names-of-a-task-row",
+  "title": "Highlander: the column names of a task row",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the names of the columns of a task row.\n\nHomes: fatline/end.rs:60-62 (TASK_COLUMNS) and :172-187 (TaskRow::of), against the serde names of TaskStatus and TestCounts (model/result.rs:126-143 and model/counts.rs:16). fatline/end/tests.rs:320-332 compares only with names written out.\n\nOne home: the model's serde names. A test compares TASK_COLUMNS with the keys of a TaskStatus and a TestCounts as serde writes them, or TASK_COLUMNS comes from them.\n\nSize: XS for the test, in the stack before its one proof chain. S to take the names from the model.\n"
+}

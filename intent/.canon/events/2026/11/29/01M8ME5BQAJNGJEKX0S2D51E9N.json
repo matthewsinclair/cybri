@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5BQAJNGJEKX0S2D51E9N",
+  "ts": "2026-11-29T19:57:54.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iac849fff3d9b0069"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Design system: no chip for the job state preparing, and parked replaces waiting at cybri/0.2"
+  }
+}

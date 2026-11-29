@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5B9HRE5QZHEYP753TG0A",
+  "ts": "2026-11-29T19:57:53.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia5246b7ad5904875"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the test directory of cybri's tests, which each run leaves behind"
+  }
+}

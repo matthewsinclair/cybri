@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I683de5177a65ad4d",
+  "origin": "01M8ME5AHGPV7PH09ATJS96XQY",
+  "realised": true,
+  "slug": "highlander-json-rpc-s-version-and-error-codes-in",
+  "title": "Highlander: JSON-RPC's version and error codes in cybri mcp",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the version string and the error codes of JSON-RPC 2.0.\n\nHomes: cybri/src/mcp.rs:128-138 (four codes) and :586 and :1051 (\"2.0\"), and wire/envelope.rs:17 (JSONRPC) with wire/error.rs:87-97 (ErrorKind and its codes). MCP is another protocol, but these values are JSON-RPC's, and the wire names them.\n\nOne home: the wire.\n\nSize: XS, in the stack before its one proof chain.\n"
+}

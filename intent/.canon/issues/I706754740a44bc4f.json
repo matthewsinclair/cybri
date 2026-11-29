@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I706754740a44bc4f",
+  "origin": "01M8ME5ACW1PFJYY0B7ED8EPY9",
+  "realised": true,
+  "slug": "highlander-the-run-of-git-and-the-words-of-its-f",
+  "title": "Highlander: the run of git and the words of its failure",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: how cybrisvcs runs git and says that git failed.\n\nHomes: fatline/send.rs:511-520 (run) and :522-532 (failed: git exited with STATUS: STDERR), and host/workspace.rs:378-387 (run) and :396-403 (git_failed: git could not WHAT (STATUS): STDERR), which host/devbin.rs uses. fatline/send.rs:42-45 says that git runs through host::workspace, the one home of git, and the two texts already differ.\n\nOne home: host::workspace. Its run becomes pub(crate), and send maps WorkspaceError into SendError::Local, as its git() and exec() do.\n\nSize: XS, in the stack before its one proof chain, with cc.\n"
+}

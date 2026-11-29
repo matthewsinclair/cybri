@@ -1,0 +1,16 @@
+{
+  "id": "01M8ME679Q002NZJ6HWRZWK0FZ",
+  "ts": "2026-11-29T19:58:22.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank (vc's todo 45; hv's decisions 89 to 91 and 94 to 96). ic/81f8 in ic's scratch (worktrees/ic-81f8) is code complete and green at e1692dd (the Desk's run 01M8MCD5, 724 passed, with its END at vc and dc). Its tip, 29e501f, adds one doc-only commit, and dc's commits are on it. Next, tomorrow, before the one proof chain (hv's decision 90): the fixes of ic's issues that vc puts in the stack, with one Desk run. Then dc's chain on the whole stack, with ic's red map (host-bank/plant.zsh and red-plan.tsv, whose sums vc and dc have), and ic reads each failed test of its sets against the plan. Docs: ic/docs-20261129 (worktrees/ic-docs). Its A is on main as 58f5336. Its B, 2f7cdc5, goes onto main after the stack and cc's B, with cc's 81f8 entry first. hv's decision 98: ic filed 38 issues from its Highlander review and its doc sync (36 Highlander, 1 doc, and 1 of the design system)."
+  }
+}

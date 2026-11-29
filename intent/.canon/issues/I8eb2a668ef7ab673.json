@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I8eb2a668ef7ab673",
+  "origin": "01M8ME5AXNNP2242KXHMW8JYAK",
+  "realised": true,
+  "slug": "highlander-the-parse-of-cybri-s-flags-and-the-ap",
+  "title": "Highlander: the parse of cybri's flags and the append to a file",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the parse of flags that take one value and come at most once, and the open of a file to append.\n\nHomes: cybri/src/cli.rs:494-526 (the flags before the verb) and :952-979 (Words::of), and cybri/src/mcp.rs:396-420 (Options::parse, with its own \"--trace\" at :402, where cybri/src/cli.rs:107 has TRACE); and cybri/src/cli.rs:616-629 (trace) and cybri/src/mcp.rs:1084-1094 (append).\n\nOne home: Words in cybri/src/cli.rs, with a mode for flags alone, and one append(path).\n\nSize: S, in the stack before its one proof chain.\n"
+}

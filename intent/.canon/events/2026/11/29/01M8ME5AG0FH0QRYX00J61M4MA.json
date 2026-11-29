@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5AG0FH0QRYX00J61M4MA",
+  "ts": "2026-11-29T19:57:53.025Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I56a7380215b84cb4"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the field names of a log's window"
+  }
+}

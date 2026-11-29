@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5AMKJEQ8WV4WJNKKJKD3",
+  "ts": "2026-11-29T19:57:53.172Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic13c542046856c5b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the field names of the params that the command line sends"
+  }
+}

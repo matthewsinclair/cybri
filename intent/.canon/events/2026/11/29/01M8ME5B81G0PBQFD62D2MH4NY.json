@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5B81G0PBQFD62D2MH4NY",
+  "ts": "2026-11-29T19:57:53.794Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I706d0235086e7f5c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the scripted host of the client's tests"
+  }
+}

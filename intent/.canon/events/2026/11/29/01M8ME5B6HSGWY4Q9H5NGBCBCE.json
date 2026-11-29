@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME5B6HSGWY4Q9H5NGBCBCE",
+  "ts": "2026-11-29T19:57:53.746Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I9caa6b4ccf306227"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the raw test client of the server's tests"
+  }
+}
