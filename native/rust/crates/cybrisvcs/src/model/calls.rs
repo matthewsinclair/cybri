@@ -6,13 +6,16 @@
 //! shape refuses a field that it does not know, so no method's params can
 //! carry an identity.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Deserializer, Serialize};
+use serde_json::Value;
 
 use crate::model::LensName;
 use crate::model::event::Stream;
-use crate::model::ids::{IdentityName, JobId, RequestId, TaskPath};
+use crate::model::ids::{IdError, IdentityName, JobId, RequestId, Rev, TaskPath};
 use crate::model::state::JobState;
-use crate::model::work::{Seconds, Work};
+use crate::model::work::{REV, Seconds, SentError, WORKSPACE, Work};
 use crate::wire::{Budget, Shown, Untrusted};
 
 /// Who calls on one connection. `hello` fixes it, and it does not change
@@ -50,6 +53,137 @@ pub struct Submit {
 pub struct Submitted {
   /// The job that runs the work.
   pub job: JobId,
+}
+
+/// The most revisions that one submit of the tool can name for one work.
+pub const MOST_REVISIONS: usize = 32;
+
+/// The hex digits of a revision that a job's request id takes as its
+/// suffix, after [`REVISION_MARK`], in a submit that names several
+/// revisions. [`submits_at`] refuses a list in which two revisions share
+/// them, because the two jobs would have one request id.
+pub const REVISION_SUFFIX_HEX: usize = 16;
+
+/// The text between the client's own request id and a revision's suffix.
+pub const REVISION_MARK: &str = ".";
+
+/// The most bytes of the client's own request id in a submit that names
+/// several revisions: the most bytes of a request id, less the mark and
+/// the suffix.
+pub const REQUEST_ROOM_WITH_REVISION: usize =
+  RequestId::MAX - REVISION_MARK.len() - REVISION_SUFFIX_HEX;
+
+/// The request id of the job of `rev`, in a submit that names several
+/// revisions for one work: `request`, then [`REVISION_MARK`], then the first
+/// [`REVISION_SUFFIX_HEX`] hex digits of `rev`. The same request and
+/// revision always give the same id, so a repeat of the same submit gets the
+/// same jobs. A request longer than [`REQUEST_ROOM_WITH_REVISION`] is
+/// refused, because its id would pass the most bytes of a request id.
+pub fn request_at(request: &RequestId, rev: &Rev) -> Result<RequestId, IdError> {
+  if request.as_str().len() > REQUEST_ROOM_WITH_REVISION {
+    return Err(IdError::TooLong {
+      max: REQUEST_ROOM_WITH_REVISION,
+    });
+  }
+  let full = rev.as_str();
+  let suffix = full.get(..REVISION_SUFFIX_HEX).unwrap_or(full);
+  RequestId::parse(&format!("{request}{REVISION_MARK}{suffix}"))
+}
+
+/// The submits of one work at several revisions, in the order of the list:
+/// one submit for each revision, with the request id that [`request_at`]
+/// gives it, and with the work as [`Work::read_sent`] reads it once the
+/// revision is in it. `sent` is the work as the client sent it, with no
+/// revision of its own. The tool makes them all before it sends any, so a
+/// list or a work that is wrong sends nothing. It then sends them in order,
+/// and each one that the host takes is one job. They are not one act: a
+/// refusal of one submit does not undo the jobs of the submits before it.
+pub fn submits_at(
+  request: &RequestId,
+  sent: &Value,
+  revisions: &[Rev],
+) -> Result<Vec<Submit>, RevisionsError> {
+  if revisions.is_empty() {
+    return Err(RevisionsError::NoRevision);
+  }
+  if revisions.len() > MOST_REVISIONS {
+    return Err(RevisionsError::TooMany {
+      most: MOST_REVISIONS,
+      got: revisions.len(),
+    });
+  }
+  let mut first_with: BTreeMap<String, usize> = BTreeMap::new();
+  let mut submits = Vec::with_capacity(revisions.len());
+  for (index, rev) in revisions.iter().enumerate() {
+    let id = request_at(request, rev)?;
+    if let Some(&first) = first_with.get(id.as_str()) {
+      return Err(RevisionsError::SameRequest {
+        first,
+        second: index,
+      });
+    }
+    first_with.insert(id.as_str().to_owned(), index);
+    submits.push(Submit {
+      request: id,
+      work: work_at(sent, rev)?,
+    });
+  }
+  Ok(submits)
+}
+
+/// The work of `sent` with `rev` put in as its revision, as
+/// [`Work::read_sent`] reads it, so that the rule for each run's lens holds
+/// at each revision. A work that names its own revision is refused, so a
+/// submit gives its revisions in one place alone.
+fn work_at(sent: &Value, rev: &Rev) -> Result<Work, RevisionsError> {
+  let mut at = sent.clone();
+  if let Some(workspace) = at.get_mut(WORKSPACE).and_then(Value::as_object_mut) {
+    if workspace.contains_key(REV) {
+      return Err(RevisionsError::RevNamed);
+    }
+    workspace.insert(REV.to_owned(), Value::from(rev.as_str()));
+  }
+  Ok(Work::read_sent(&at)?)
+}
+
+/// Why a submit that names several revisions for one work sends nothing.
+#[derive(Debug, thiserror::Error)]
+pub enum RevisionsError {
+  /// The list names no revision.
+  #[error("the list of revisions is empty: name 1 to {most} revisions", most = MOST_REVISIONS)]
+  NoRevision,
+  /// The list names more revisions than one submit can.
+  #[error("the list names {got} revisions, and one submit names at most {most}")]
+  TooMany {
+    /// The most revisions of one submit.
+    most: usize,
+    /// The revisions that the list names.
+    got: usize,
+  },
+  /// The client's own request id leaves no room for a revision's suffix.
+  #[error("the request id cannot take a revision's suffix: {0}")]
+  Request(#[from] IdError),
+  /// Two revisions of the list share their first hex digits, so their jobs
+  /// would have one request id.
+  #[error(
+    "revisions {first} and {second} of the list share their first {hex} hex digits, so their jobs would have one request id",
+    hex = REVISION_SUFFIX_HEX
+  )]
+  SameRequest {
+    /// The index in the list of the first of the two.
+    first: usize,
+    /// The index in the list of the second.
+    second: usize,
+  },
+  /// The work names its own revision, and the submit names revisions too.
+  #[error(
+    "the work names its own revision, and the submit names a list of revisions: give the revisions in one place"
+  )]
+  RevNamed,
+  /// The work, with a revision of the list in it, is not one that a client
+  /// can send.
+  #[error(transparent)]
+  Sent(#[from] SentError),
 }
 
 /// The condition that ends a `wait` before its bound passes.
@@ -262,5 +396,173 @@ mod tests {
     assert_eq!(logs.budget, Budget::DEFAULT);
     let wire = serde_json::to_value(&logs).unwrap();
     assert_eq!(wire["stream"], "stdout");
+  }
+
+  // One work at several revisions: AT-6afed86c.4 for the list and a work
+  // that names its own revision, and AT-6afed86c.5 for one submit for each
+  // revision and its request id.
+
+  /// The hex digits of a SHA-1 object id.
+  const SHA1_HEX: usize = 40;
+  /// The hex digits of a SHA-256 object id.
+  const SHA256_HEX: usize = 64;
+
+  /// A revision of `len` hex digits: `head`, and then `fill` to the end.
+  fn rev_from(head: &str, fill: char, len: usize) -> Rev {
+    Rev::parse(&format!(
+      "{head}{}",
+      fill.to_string().repeat(len - head.len())
+    ))
+    .unwrap()
+  }
+
+  /// The revision at `index` of a list in which each revision has a suffix
+  /// of its own.
+  fn nth_rev(index: usize) -> Rev {
+    let head = format!("{index:0width$x}", width = REVISION_SUFFIX_HEX);
+    rev_from(&head, '0', SHA1_HEX)
+  }
+
+  /// A work as a client sends it with a list of revisions: no revision of
+  /// its own, and each run names its lens.
+  fn sent_work() -> Value {
+    json!({
+      "workspace": { "repo": "devbin" },
+      "steps": [
+        { "does": { "run": { "verb": "test bats", "args": ["tests/unit/config.bats"], "lens": "tap" } } }
+      ]
+    })
+  }
+
+  fn request() -> RequestId {
+    RequestId::parse("w1").unwrap()
+  }
+
+  // AT-6afed86c.4
+  #[test]
+  fn submits_at_takes_the_most_revisions_and_refuses_one_more() {
+    let at_most: Vec<Rev> = (0..MOST_REVISIONS).map(nth_rev).collect();
+    let submits = submits_at(&request(), &sent_work(), &at_most).unwrap();
+    assert_eq!(submits.len(), at_most.len());
+    let one_more: Vec<Rev> = (0..=MOST_REVISIONS).map(nth_rev).collect();
+    let refused = submits_at(&request(), &sent_work(), &one_more);
+    assert!(
+      matches!(&refused, Err(RevisionsError::TooMany { most, got })
+        if *most == MOST_REVISIONS && *got == one_more.len()),
+      "{refused:?}"
+    );
+  }
+
+  // AT-6afed86c.4
+  #[test]
+  fn submits_at_refuses_a_list_with_no_revision() {
+    let refused = submits_at(&request(), &sent_work(), &[]);
+    assert!(
+      matches!(&refused, Err(RevisionsError::NoRevision)),
+      "{refused:?}"
+    );
+  }
+
+  // AT-6afed86c.4
+  #[test]
+  fn submits_at_refuses_a_work_that_names_its_own_revision() {
+    let mut sent = sent_work();
+    sent["workspace"]["rev"] = json!(nth_rev(0).as_str());
+    let refused = submits_at(&request(), &sent, &[nth_rev(1)]);
+    assert!(
+      matches!(&refused, Err(RevisionsError::RevNamed)),
+      "{refused:?}"
+    );
+  }
+
+  // AT-6afed86c.4
+  #[test]
+  fn submits_at_keeps_the_rule_that_each_run_names_its_lens() {
+    let mut sent = sent_work();
+    let run = sent["steps"][0]["does"]["run"].as_object_mut().unwrap();
+    run.remove("lens");
+    let refused = submits_at(&request(), &sent, &[nth_rev(0)]);
+    assert!(
+      matches!(&refused, Err(RevisionsError::Sent(SentError::LensUnnamed { steps }))
+        if *steps == [0]),
+      "{refused:?}"
+    );
+  }
+
+  // AT-6afed86c.5
+  #[test]
+  fn submits_at_gives_one_submit_for_each_revision_in_the_order_of_the_list() {
+    let revisions = vec![nth_rev(2), nth_rev(0), nth_rev(1)];
+    let submits = submits_at(&request(), &sent_work(), &revisions).unwrap();
+    assert_eq!(submits.len(), revisions.len());
+    for (submit, rev) in submits.iter().zip(&revisions) {
+      assert_eq!(submit.request, request_at(&request(), rev).unwrap());
+      assert_eq!(&submit.work.workspace.rev, rev);
+      let mut same = submit.work.clone();
+      same.workspace.rev = submits[0].work.workspace.rev.clone();
+      assert_eq!(
+        same, submits[0].work,
+        "two works differ in more than their revision"
+      );
+    }
+  }
+
+  // AT-6afed86c.5
+  #[test]
+  fn request_at_gives_the_request_the_first_hex_digits_of_the_revision() {
+    let head: String = "0123456789abcdef"
+      .chars()
+      .cycle()
+      .take(REVISION_SUFFIX_HEX)
+      .collect();
+    for len in [SHA1_HEX, SHA256_HEX] {
+      let id = request_at(&request(), &rev_from(&head, 'f', len)).unwrap();
+      assert_eq!(id.as_str(), format!("{}{REVISION_MARK}{head}", request()));
+    }
+  }
+
+  // AT-6afed86c.5
+  #[test]
+  fn request_at_takes_a_request_as_long_as_its_room_and_refuses_a_longer_one() {
+    let longest = RequestId::parse(&"r".repeat(REQUEST_ROOM_WITH_REVISION)).unwrap();
+    let id = request_at(&longest, &nth_rev(0)).unwrap();
+    assert_eq!(id.as_str().len(), RequestId::MAX);
+    let longer = RequestId::parse(&"r".repeat(REQUEST_ROOM_WITH_REVISION + 1)).unwrap();
+    let refused = request_at(&longer, &nth_rev(0));
+    assert!(
+      matches!(&refused, Err(IdError::TooLong { max }) if *max == REQUEST_ROOM_WITH_REVISION),
+      "{refused:?}"
+    );
+    let through = submits_at(&longer, &sent_work(), &[nth_rev(0)]);
+    assert!(
+      matches!(&through, Err(RevisionsError::Request(IdError::TooLong { max }))
+        if *max == REQUEST_ROOM_WITH_REVISION),
+      "{through:?}"
+    );
+  }
+
+  // AT-6afed86c.5
+  #[test]
+  fn submits_at_refuses_two_revisions_that_share_their_first_hex_digits() {
+    let head = "a".repeat(REVISION_SUFFIX_HEX);
+    let first = rev_from(&head, 'b', SHA1_HEX);
+    let shared = rev_from(&head, 'c', SHA256_HEX);
+    for second in [first.clone(), shared] {
+      let refused = submits_at(
+        &request(),
+        &sent_work(),
+        &[nth_rev(1), first.clone(), second],
+      );
+      assert!(
+        matches!(
+          &refused,
+          Err(RevisionsError::SameRequest {
+            first: 1,
+            second: 2
+          })
+        ),
+        "{refused:?}"
+      );
+    }
   }
 }
