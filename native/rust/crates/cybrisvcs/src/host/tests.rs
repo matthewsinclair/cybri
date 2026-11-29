@@ -36,10 +36,7 @@ fn a_job_that_the_host_ends_with_lost_tasks_gives_a_line_that_names_them() {
   let job = JobId::parse("1795890684485-1").unwrap();
   let work = work(3);
   let plan = work.plan().unwrap();
-  let exited = Outcome {
-    end: TaskEnd::Exited { code: 0 },
-    counts: None,
-  };
+  let exited = Outcome::from(TaskEnd::Exited { code: 0 });
   let mut ends = BTreeMap::from([(plan[0].path, exited.clone())]);
   let lost: Vec<String> = plan[1..].iter().map(|task| task.path.to_string()).collect();
   assert_eq!(
@@ -111,6 +108,7 @@ fn a_job_at_its_limit_of_memory_ends_each_started_task_at_the_limit() {
         end: TaskEnd::Exited { code: 0 },
         took: Millis(10),
         counts: None,
+        seal: None,
       },
     ),
     entry(4, started_at, EventKind::TaskStarted { task: second }),
@@ -124,6 +122,7 @@ fn a_job_at_its_limit_of_memory_ends_each_started_task_at_the_limit() {
       end: TaskEnd::MemoryLimit,
       took,
       counts: None,
+      seal: None,
     }]
   );
 

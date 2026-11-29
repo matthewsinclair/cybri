@@ -177,6 +177,7 @@ mod tests {
         end: TaskEnd::Exited { code: 1 },
         took: Millis(5),
         counts: None,
+        seal: None,
       },
       EventKind::JobEnded {
         verdict: Verdict::Fail,

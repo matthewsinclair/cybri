@@ -36,6 +36,7 @@ use serde::{Deserialize, Serialize};
 use crate::model::TestCounts;
 use crate::model::event::{EventKind, LogSeal, Millis, Stream};
 use crate::model::ids::{IdentityName, TaskPath};
+use crate::model::seal::SealRead;
 use crate::model::state::{HostFault, NotRun, TaskEnd};
 use crate::model::verdict::{Folded, Outcome, Reason, Verdict, classify, fold, planned_reasons};
 use crate::model::work::{Does, OnFail, PlannedTask, Work, WorkError};
@@ -112,6 +113,10 @@ pub enum Input {
     kept: Kept,
     /// The counts of the task's test lens, if it has one.
     counts: Option<TestCounts>,
+    /// What the seal lens read of its stdout, when its lens is the seal
+    /// lens. It is boxed, so that this input stays near the size of the
+    /// others.
+    seal: Option<Box<SealRead>>,
   },
   /// A client asked to cancel the job.
   Cancel {
@@ -321,7 +326,7 @@ impl<'w> Machine<'w> {
               fault: HostFault::Workspace,
               detail: detail.clone(),
             };
-            self.end(i, end, None, Millis(0), &mut out);
+            self.end(i, end.into(), Millis(0), &mut out);
           }
         }
       }
@@ -357,13 +362,14 @@ impl<'w> Machine<'w> {
           fault: HostFault::Spawn,
           detail,
         };
-        self.end(i, end, None, Millis(0), &mut out);
+        self.end(i, end.into(), Millis(0), &mut out);
       }
       Input::Exited {
         task,
         status,
         kept,
         counts,
+        seal: read,
       } => {
         let i = self.slot_of(task)?;
         let Slot::Running { since, stop } = self.slots[i] else {
@@ -372,8 +378,8 @@ impl<'w> Machine<'w> {
             input: "exited",
           });
         };
-        let (end, counts) = match kept {
-          Kept::Fault { fault, detail } => (TaskEnd::HostFault { fault, detail }, None),
+        let outcome = match kept {
+          Kept::Fault { fault, detail } => TaskEnd::HostFault { fault, detail }.into(),
           Kept::Logs { stdout, stderr } => {
             for (stream, seal) in [(Stream::Stdout, stdout), (Stream::Stderr, stderr)] {
               out.push(Action::Record(EventKind::LogSealed { task, stream, seal }));
@@ -386,10 +392,14 @@ impl<'w> Machine<'w> {
                 ExitStatus::Signal(signal) => TaskEnd::Signalled { signal },
               },
             };
-            (end, counts)
+            Outcome {
+              end,
+              counts,
+              seal: read.map(|read| *read),
+            }
           }
         };
-        self.end(i, end, counts, elapsed(since, now), &mut out);
+        self.end(i, outcome, elapsed(since, now), &mut out);
       }
       Input::Cancel { by } => {
         out.push(Action::Record(EventKind::CancelAsked { by }));
@@ -440,23 +450,17 @@ impl<'w> Machine<'w> {
   }
 
   /// Ends one task, and records its end.
-  fn end(
-    &mut self,
-    i: usize,
-    end: TaskEnd,
-    counts: Option<TestCounts>,
-    took: Millis,
-    out: &mut Vec<Action>,
-  ) {
+  fn end(&mut self, i: usize, outcome: Outcome, took: Millis, out: &mut Vec<Action>) {
     let task = self.plan[i].path;
     self.slots[i] = Slot::Ended;
     out.push(Action::Record(EventKind::TaskEnded {
       task,
-      end: end.clone(),
+      end: outcome.end.clone(),
       took,
-      counts,
+      counts: outcome.counts,
+      seal: outcome.seal.clone(),
     }));
-    self.ends.insert(task, Outcome { end, counts });
+    self.ends.insert(task, outcome);
   }
 
   /// Stops the job: SIGTERM to each running task, and an end as not run for
@@ -479,7 +483,7 @@ impl<'w> Machine<'w> {
             task: self.plan[i].path,
           });
         }
-        Slot::Planned => self.end(i, TaskEnd::NotRun { why: not_run }, None, Millis(0), out),
+        Slot::Planned => self.end(i, TaskEnd::NotRun { why: not_run }.into(), Millis(0), out),
         Slot::Spawning | Slot::Running { stop: Some(_), .. } | Slot::Ended => {}
       }
     }
@@ -581,7 +585,7 @@ impl<'w> Machine<'w> {
       .collect();
     for i in later {
       if self.slots[i] == Slot::Planned {
-        self.end(i, TaskEnd::NotRun { why }, None, Millis(0), out);
+        self.end(i, TaskEnd::NotRun { why }.into(), Millis(0), out);
       }
     }
   }
@@ -794,6 +798,7 @@ mod tests {
             status: ExitStatus::Code(code),
             kept: sealed(),
             counts,
+            seal: None,
           },
           Millis(now),
         )
@@ -822,6 +827,7 @@ mod tests {
           status: ExitStatus::Code(0),
           kept: sealed(),
           counts: None,
+          seal: None,
         },
         Millis(5),
       )
@@ -876,6 +882,7 @@ mod tests {
       status: ExitStatus::Code(0),
       kept: sealed(),
       counts: green(1),
+      seal: None,
     };
 
     let out = m.on(Input::Begin, Millis(0)).unwrap();
@@ -958,6 +965,7 @@ mod tests {
           status: ExitStatus::Signal(9),
           kept: sealed(),
           counts: None,
+          seal: None,
         },
         plus(kill_at, Millis(1)),
       )
@@ -986,6 +994,7 @@ mod tests {
           status: ExitStatus::Code(0),
           kept: sealed(),
           counts: None,
+          seal: None,
         },
         plus(millis(bound), Millis(1)),
       )
@@ -1025,6 +1034,7 @@ mod tests {
             status: ExitStatus::Signal(15),
             kept: sealed(),
             counts: None,
+            seal: None,
           },
           plus(RULES.job_bound, Millis(1)),
         )
@@ -1068,6 +1078,7 @@ mod tests {
           status: ExitStatus::Signal(15),
           kept: sealed(),
           counts: None,
+          seal: None,
         },
         Millis(4),
       )
@@ -1208,6 +1219,7 @@ mod tests {
           status: ExitStatus::Code(0),
           kept: sealed(),
           counts: None,
+          seal: None,
         },
         Millis(0)
       ),
@@ -1239,6 +1251,7 @@ mod tests {
         status: ExitStatus::Code(0),
         kept: sealed(),
         counts: None,
+        seal: None,
       },
       Millis(1),
     )
@@ -1303,6 +1316,7 @@ mod tests {
           status: ExitStatus::Code(0),
           kept: Kept::Logs { stdout, stderr },
           counts: None,
+          seal: None,
         },
         exit_at,
       )
@@ -1323,6 +1337,7 @@ mod tests {
         end: TaskEnd::Exited { code: 0 },
         took: elapsed(start, exit_at),
         counts: None,
+        seal: None,
       },
     ];
     assert_eq!(records(&out)[..want.len()], want);
@@ -1348,6 +1363,7 @@ mod tests {
             detail: detail.clone(),
           },
           counts: green(3),
+          seal: None,
         },
         Millis(1),
       )

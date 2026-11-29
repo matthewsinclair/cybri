@@ -34,6 +34,7 @@ use crate::model::calls::{
 use crate::model::config::Config;
 use crate::model::event::Stream;
 use crate::model::facts::Facts;
+use crate::model::ids::Rev;
 use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::result::{JobResult, JobStatus};
@@ -123,7 +124,8 @@ impl Answer for Facade {
         continue;
       };
       let log = self.host.log(&record.id, task, Stream::Stdout);
-      let held = lens_lines(lens, &log, started.contains(&task), asked.budget)?;
+      let rev = &record.spec.work.workspace.rev;
+      let held = lens_lines(lens, rev, &log, started.contains(&task), asked.budget)?;
       lines.insert(task, held);
     }
     view::result(&record, state, &self.about, lines, asked.budget).map_err(Refusal::internal)
@@ -141,7 +143,13 @@ impl Answer for Facade {
     let log = self.host.log(&record.id, asked.task, asked.stream);
     let lines = match asked.lens {
       None => raw_lines(&log, began, asked.budget)?,
-      Some(lens) => lens_lines(lens, &log, began, asked.budget)?,
+      Some(lens) => lens_lines(
+        lens,
+        &record.spec.work.workspace.rev,
+        &log,
+        began,
+        asked.budget,
+      )?,
     };
     view::logs(lines, asked.budget).map_err(Refusal::internal)
   }
@@ -166,10 +174,16 @@ fn raw_lines(log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> 
   }
 }
 
-/// The lines that the lens gives of a log within the budget. `began` says if
-/// the task has started.
-fn lens_lines(lens: LensName, log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> {
-  match HostLenses.lines(&lens, log, budget) {
+/// The lines that the lens gives of a log of a job at `rev`, within the
+/// budget. `began` says if the task has started.
+fn lens_lines(
+  lens: LensName,
+  rev: &Rev,
+  log: &Path,
+  began: bool,
+  budget: Budget,
+) -> Result<Lines, Refusal> {
+  match HostLenses.lines(&lens, rev, log, budget) {
     Ok(shown) => Ok(Lines::of_lens(shown)),
     Err(error) => unread(log, began, &error),
   }

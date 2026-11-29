@@ -6,6 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::model::TestCounts;
 use crate::model::ids::{IdentityName, JobId, LaneName, RequestId, Rev, Sha256, TaskPath};
+use crate::model::seal::SealRead;
 use crate::model::state::TaskEnd;
 use crate::model::verdict::Verdict;
 use crate::wire::rfc3339;
@@ -123,6 +124,11 @@ pub enum EventKind {
     took: Millis,
     /// The counts of its test lens, if it has one.
     counts: Option<TestCounts>,
+    /// What the seal lens read of its stdout, when its lens is the seal
+    /// lens. The field is left out when there is none, so a comlog from a
+    /// cymgr before the field reads as it did.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    seal: Option<SealRead>,
   },
   /// A stream of a task's raw output is whole and sealed.
   LogSealed {
@@ -192,6 +198,7 @@ mod tests {
           ok: 3,
           ..TestCounts::default()
         }),
+        seal: None,
       },
     };
     let json = serde_json::to_string(&event).unwrap();
@@ -214,6 +221,7 @@ mod tests {
         end: TaskEnd::Exited { code: 0 },
         took,
         counts: None,
+        seal: None,
       },
     };
     let wire = serde_json::to_value(&event).unwrap();

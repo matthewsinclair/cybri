@@ -14,6 +14,9 @@ wire_names! {
   pub enum LensName {
     /// TAP, the Test Anything Protocol, which bats writes.
     Tap => "tap",
+    /// devbin's seal lines, `devbin| seal: devbin-seal/1 {...}`: the verdict
+    /// and the counts of each gate that devbin ran (`crate::model::seal`).
+    DevbinSeal => "devbin-seal",
   }
 }
 
@@ -22,7 +25,7 @@ impl LensName {
   /// verdict.
   pub const fn is_test(self) -> bool {
     match self {
-      LensName::Tap => true,
+      LensName::Tap | LensName::DevbinSeal => true,
     }
   }
 }

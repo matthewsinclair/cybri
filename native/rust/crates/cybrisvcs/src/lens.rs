@@ -5,6 +5,8 @@
 //! only the protocol's types, from [`model`](crate::model) and
 //! [`wire`](crate::wire).
 
+pub mod seal;
 pub mod tap;
 
+pub use seal::Seal;
 pub use tap::Tap;

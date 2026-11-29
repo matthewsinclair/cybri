@@ -728,9 +728,10 @@ impl Shared {
             end: end.clone(),
             took: Millis(0),
             counts: None,
+            seal: None,
           },
         )?;
-        ends.insert(task.path, Outcome { end, counts: None });
+        ends.insert(task.path, end.into());
       }
     }
     if let Some(line) = lost_line(&record.id, &plan, &ends) {
@@ -771,6 +772,7 @@ fn limit_ends(entries: &[Entry], now: Timestamp) -> Vec<EventKind> {
         end: TaskEnd::MemoryLimit,
         took: Millis(u64::try_from(now.unix_ms.saturating_sub(entry.at.unix_ms)).unwrap_or(0)),
         counts: None,
+        seal: None,
       }),
       _ => None,
     })

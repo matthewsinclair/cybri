@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::model::TestCounts;
 use crate::model::ids::TaskPath;
+use crate::model::seal::{GateName, SealField, SealRead, SealVerdict, UnreadCause};
 use crate::model::state::{HostFault, NotRun, TaskEnd};
 use crate::model::work::PlannedTask;
 
@@ -125,6 +126,40 @@ pub enum Why {
   /// The host stopped the task at its lane's limit of memory. Incomplete,
   /// as at a bound: the run did not finish, and it did not fail by itself.
   MemoryLimit,
+  /// A gate's seal line says that the gate is not green: red, or refused. A
+  /// fail.
+  SealRed {
+    /// The gate, or null when its line names none.
+    gate: Option<GateName>,
+    /// Its verdict.
+    verdict: SealVerdict,
+    /// Its tool's exit code, or null when a signal ended the run.
+    exit: Option<i64>,
+  },
+  /// A green gate's counts have a field that devbin could not read.
+  /// Incomplete.
+  SealCountUnread {
+    /// The gate, or null when its line names none.
+    gate: Option<GateName>,
+    /// The null fields, in the order passed, failed, skipped.
+    fields: BTreeSet<SealField>,
+  },
+  /// The host could not read a line with the prefix of a seal line.
+  /// Incomplete, whatever the other lines say.
+  SealLineUnread {
+    /// How many lines.
+    lines: u64,
+    /// The version tokens of those lines, first seen, at most 4.
+    versions: Vec<String>,
+    /// Why, in the order bound, json, set, version, close.
+    causes: BTreeSet<UnreadCause>,
+  },
+  /// The task's stdout has no seal line that the host takes, and none that
+  /// it could not read. Incomplete.
+  NoSealLine {
+    /// The lines that the host read and ignored, eg a child gate's.
+    ignored: u64,
+  },
   /// The host stopped the task for a cancel. Incomplete.
   Cancelled,
   /// The task is gone with no exit status, or a planned task has no end.
@@ -141,7 +176,11 @@ impl Why {
   /// The verdict that this fact gives when it is the only one.
   pub fn verdict(&self) -> Verdict {
     match self {
-      Self::Exit { .. } | Self::Signal { .. } | Self::NotOk { .. } | Self::BailOut => Verdict::Fail,
+      Self::Exit { .. }
+      | Self::Signal { .. }
+      | Self::NotOk { .. }
+      | Self::BailOut
+      | Self::SealRed { .. } => Verdict::Fail,
       Self::HostFault { .. } | Self::Unplanned => Verdict::Error,
       Self::Skipped { .. }
       | Self::Todo { .. }
@@ -152,6 +191,9 @@ impl Why {
       | Self::Numbering { .. }
       | Self::Bound
       | Self::MemoryLimit
+      | Self::SealCountUnread { .. }
+      | Self::SealLineUnread { .. }
+      | Self::NoSealLine { .. }
       | Self::Cancelled
       | Self::Lost
       | Self::NotRun { .. } => Verdict::Incomplete,
@@ -177,6 +219,22 @@ pub struct Outcome {
   pub end: TaskEnd,
   /// The counts of the task's test lens, if it has one.
   pub counts: Option<TestCounts>,
+  /// What the seal lens read of the task's stdout, when its lens is the
+  /// seal lens. The field is left out when there is none, so an end from a
+  /// cymgr before the field reads as it did.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub seal: Option<SealRead>,
+}
+
+impl From<TaskEnd> for Outcome {
+  /// An end that no lens read, eg of a task that did not run.
+  fn from(end: TaskEnd) -> Outcome {
+    Outcome {
+      end,
+      counts: None,
+      seal: None,
+    }
+  }
 }
 
 /// The facts about one planned task that stop a pass, from the ends of the
@@ -238,12 +296,57 @@ fn task_reasons(task: TaskPath, outcome: &Outcome, test_lens: bool) -> Vec<Reaso
     }
   };
   if ran && test_lens {
-    match &outcome.counts {
-      Some(counts) => found.extend(count_reasons(counts)),
-      None => found.push(Why::NoCounts),
+    match (&outcome.seal, &outcome.counts) {
+      (Some(seal), _) => found.extend(seal_reasons(seal)),
+      (None, Some(counts)) => found.extend(count_reasons(counts)),
+      (None, None) => found.push(Why::NoCounts),
     }
   }
   found.into_iter().map(|why| Reason { task, why }).collect()
+}
+
+/// The facts of a task's seal lines that stop a pass. A gate that is not
+/// green is a fail. A green gate with each of its counts set is read by the
+/// one rule of counts, so it passes only when failed is 0, skipped is 0, and
+/// passed is above 0. A green gate with null counts rests on its verdict and
+/// on the task's exit code, and one with a null field cannot be read. A line
+/// that the host could not read keeps the task from a pass, whatever the
+/// other lines say, and so does a stdout with no line at all.
+fn seal_reasons(seal: &SealRead) -> Vec<Why> {
+  let mut found = Vec::new();
+  for gate in &seal.row.gates {
+    if gate.verdict != SealVerdict::Green {
+      found.push(Why::SealRed {
+        gate: gate.gate.clone(),
+        verdict: gate.verdict,
+        exit: gate.exit,
+      });
+      continue;
+    }
+    let Some(counts) = &gate.counts else {
+      continue;
+    };
+    match gate.test_counts() {
+      Some(whole) => found.extend(count_reasons(&whole)),
+      None => found.push(Why::SealCountUnread {
+        gate: gate.gate.clone(),
+        fields: counts.null_fields(),
+      }),
+    }
+  }
+  if let Some(unread) = &seal.unread {
+    found.push(Why::SealLineUnread {
+      lines: unread.lines,
+      versions: unread.versions.clone(),
+      causes: unread.causes.clone(),
+    });
+  }
+  if seal.row.gates.is_empty() && seal.unread.is_none() {
+    found.push(Why::NoSealLine {
+      ignored: seal.row.ignored,
+    });
+  }
+  found
 }
 
 /// The facts in a test lens's counts that stop a pass.
@@ -368,6 +471,7 @@ mod tests {
   use super::*;
   use crate::model::LensName;
   use crate::model::ids::{RepoName, Rev, VerbName};
+  use crate::model::seal::{SealCounts, SealGate, SealRow, Unread};
   use crate::model::work::{Does, Each, ITEM, OnFail, Run, Step, Work, Workspace};
   use crate::wire::{Shown, Untrusted};
 
@@ -414,6 +518,7 @@ mod tests {
     Outcome {
       end: TaskEnd::Exited { code },
       counts: Some(counts),
+      seal: None,
     }
   }
 
@@ -458,6 +563,7 @@ mod tests {
         let outcome = Outcome {
           end: TaskEnd::Exited { code: 0 },
           counts: None,
+          seal: None,
         };
         (t.path, outcome)
       })
@@ -517,6 +623,7 @@ mod tests {
     let outcome = Outcome {
       end: TaskEnd::Signalled { signal },
       counts: Some(counts(3, 0, 0, 0)),
+      seal: None,
     };
     let folded = one(outcome);
     assert_eq!(folded.verdict, Verdict::Fail);
@@ -564,6 +671,7 @@ mod tests {
     let outcome = Outcome {
       end: TaskEnd::Exited { code: 0 },
       counts: None,
+      seal: None,
     };
     let folded = one(outcome);
     assert_eq!(folded.verdict, Verdict::Incomplete);
@@ -577,6 +685,7 @@ mod tests {
     let outcome = Outcome {
       end: TaskEnd::Lost,
       counts: None,
+      seal: None,
     };
     let folded = one(outcome);
     assert_eq!(folded.verdict, Verdict::Incomplete);
@@ -614,6 +723,7 @@ mod tests {
         detail: Untrusted::from_text("free space is below the policy's floor"),
       },
       counts: None,
+      seal: None,
     };
     let folded = one(outcome);
     assert_eq!(folded.verdict, Verdict::Error);
@@ -664,6 +774,7 @@ mod tests {
             detail: Untrusted::from_text(""),
           },
           counts: None,
+          seal: None,
         },
       ),
       (Verdict::Incomplete, exited(0, counts(3, 0, 1, 0))),
@@ -732,5 +843,155 @@ mod tests {
     );
     assert_eq!(tests.ok, each[0].ok + each[1].ok);
     assert_eq!(tests.not_ok, each[0].not_ok + each[1].not_ok);
+  }
+
+  /// A gate whose line the seal lens took.
+  fn gate(name: &str, verdict: SealVerdict, exit: i64, counts: Option<SealCounts>) -> SealGate {
+    SealGate {
+      gate: GateName::parse(name),
+      verdict,
+      exit: Some(exit),
+      counts,
+    }
+  }
+
+  /// A gate's counts with each field set.
+  fn split(passed: u64, failed: u64, skipped: u64) -> SealCounts {
+    SealCounts {
+      passed: Some(passed),
+      failed: Some(failed),
+      skipped: Some(skipped),
+    }
+  }
+
+  /// The end of a task of the seal lens that exited with `code`, as cymgr
+  /// records it: what the lens read, and the sum of its whole counts.
+  fn sealed(code: i32, gates: Vec<SealGate>, ignored: u64, unread: Option<Unread>) -> Outcome {
+    let counts = gates
+      .iter()
+      .filter_map(SealGate::test_counts)
+      .reduce(|sum, counts| sum + counts);
+    let row = SealRow {
+      gates,
+      ignored,
+      marks: BTreeSet::new(),
+    };
+    Outcome {
+      end: TaskEnd::Exited { code },
+      counts,
+      seal: Some(SealRead { row, unread }),
+    }
+  }
+
+  // AT-81f8306a.35: on the seal lens, a task passes only when its exit code
+  // is 0, each line that the lens took is green, each counted gate has
+  // failed 0, skipped 0, and passed above 0, and no line is unread. A green
+  // gate with null counts rests on its verdict and on the exit code (C6).
+  #[test]
+  fn a_seal_task_passes_only_on_green_gates_with_clean_counts_and_exit_0() {
+    let tested = gate("RUST", SealVerdict::Green, 0, Some(split(41, 0, 0)));
+    let uncounted = gate("FMT", SealVerdict::Green, 0, None);
+    let folded = one(sealed(0, vec![tested.clone(), uncounted.clone()], 2, None));
+    assert_eq!(folded.verdict, Verdict::Pass);
+    assert_eq!(folded.reasons, []);
+    assert_eq!(folded.tests, tested.test_counts());
+
+    let code = 1;
+    let folded = one(sealed(code, vec![tested, uncounted], 0, None));
+    assert_eq!(whys(&folded), [Why::Exit { code }]);
+  }
+
+  // AT-81f8306a.35: each other outcome gives its reason by name: seal_red
+  // for a gate that is red or refused, the counts' reasons (NotOk, Skipped,
+  // and NothingPlanned) for a counted gate, seal_count_unread with the null
+  // fields, seal_line_unread beside the reasons of the taken gates, and
+  // no_seal_line when the lens took no line and none is unread (C7).
+  #[test]
+  fn each_other_seal_outcome_gives_its_reason_by_name() {
+    for verdict in [SealVerdict::Red, SealVerdict::Refused] {
+      let red = gate("SHELL", verdict, 1, None);
+      let folded = one(sealed(0, vec![red.clone()], 0, None));
+      assert_eq!(folded.verdict, Verdict::Fail);
+      assert_eq!(
+        whys(&folded),
+        [Why::SealRed {
+          gate: red.gate,
+          verdict,
+          exit: red.exit
+        }]
+      );
+    }
+
+    let failed = split(3, 1, 0);
+    let skipped = split(3, 0, 2);
+    let empty = split(0, 0, 0);
+    for (counts, why) in [
+      (
+        failed,
+        Why::NotOk {
+          count: failed.failed.unwrap(),
+        },
+      ),
+      (
+        skipped,
+        Why::Skipped {
+          count: skipped.skipped.unwrap(),
+        },
+      ),
+      (empty, Why::NothingPlanned),
+    ] {
+      let counted = gate("RUST", SealVerdict::Green, 0, Some(counts));
+      let folded = one(sealed(0, vec![counted], 0, None));
+      assert_eq!(whys(&folded), [why], "{counts:?}");
+    }
+
+    let part = SealCounts {
+      failed: None,
+      skipped: None,
+      ..split(3, 0, 0)
+    };
+    let partly = gate("XCODE", SealVerdict::Green, 0, Some(part));
+    let folded = one(sealed(0, vec![partly.clone()], 0, None));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+    assert_eq!(
+      whys(&folded),
+      [Why::SealCountUnread {
+        gate: partly.gate,
+        fields: BTreeSet::from([SealField::Failed, SealField::Skipped])
+      }]
+    );
+
+    let unread = Unread {
+      lines: 2,
+      versions: vec!["devbin-seal/2".to_owned()],
+      causes: BTreeSet::from([UnreadCause::Version, UnreadCause::Close]),
+    };
+    let line_unread = Why::SealLineUnread {
+      lines: unread.lines,
+      versions: unread.versions.clone(),
+      causes: unread.causes.clone(),
+    };
+    let red = gate("SHELL", SealVerdict::Red, 1, None);
+    let folded = one(sealed(0, vec![red.clone()], 0, Some(unread.clone())));
+    assert_eq!(folded.verdict, Verdict::Fail, "a red gate still fails");
+    assert_eq!(
+      whys(&folded),
+      [
+        Why::SealRed {
+          gate: red.gate,
+          verdict: red.verdict,
+          exit: red.exit
+        },
+        line_unread.clone()
+      ]
+    );
+    let folded = one(sealed(0, Vec::new(), 0, Some(unread)));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+    assert_eq!(whys(&folded), [line_unread]);
+
+    let ignored = 3;
+    let folded = one(sealed(0, Vec::new(), ignored, None));
+    assert_eq!(folded.verdict, Verdict::Incomplete);
+    assert_eq!(whys(&folded), [Why::NoSealLine { ignored }]);
   }
 }

@@ -9,7 +9,7 @@
 //! - `tasks/<task>/`, one for each task that started: `stdout`, `stderr`,
 //!   `pid`, `status`, and `tmp/`, the task's own temporary directory.
 //!
-//! A task's test lens reads its sealed stdout through [`HostLenses`].
+//! A task's lens reads its sealed stdout through [`HostLenses`].
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
@@ -20,9 +20,10 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::{Deserialize, Serialize};
 
-use crate::lens::tap::Tap;
+use crate::lens::{Seal, Tap};
 use crate::model::event::Stream;
-use crate::model::ids::{IdentityName, JobId, TaskPath};
+use crate::model::ids::{IdentityName, JobId, Rev, TaskPath};
+use crate::model::seal::SealRead;
 use crate::model::work::{PlannedTask, Work};
 use crate::model::{LensName, TestCounts};
 use crate::wire::budget::Budget;
@@ -361,11 +362,20 @@ impl JobDir {
   }
 }
 
-/// Counts the tests in a task's output.
+/// What a task's lens read of its sealed stdout.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct LensRead {
+  /// The counts of a test lens, or `None` when it found nothing to count.
+  pub counts: Option<TestCounts>,
+  /// What the seal lens read, for a task whose lens is the seal lens.
+  pub seal: Option<SealRead>,
+}
+
+/// Reads a task's output through a lens.
 pub trait Lens {
-  /// The counts of the named lens over the task's sealed stdout, or `None`
-  /// if the lens found nothing to count.
-  fn counts(&self, lens: &LensName, stdout: &Path) -> io::Result<Option<TestCounts>>;
+  /// What the named lens reads of the task's sealed stdout, for a job at
+  /// `rev`.
+  fn read(&self, lens: &LensName, rev: &Rev, stdout: &Path) -> io::Result<LensRead>;
 }
 
 /// The lenses that this host has: a reader for each name of [`LensName`].
@@ -373,8 +383,17 @@ pub trait Lens {
 pub struct HostLenses;
 
 impl Lens for HostLenses {
-  fn counts(&self, lens: &LensName, stdout: &Path) -> io::Result<Option<TestCounts>> {
-    Ok(Some(read(lens, stdout)?.counts()))
+  fn read(&self, lens: &LensName, rev: &Rev, stdout: &Path) -> io::Result<LensRead> {
+    Ok(match read(*lens, rev, stdout)? {
+      Reading::Tap(tap) => LensRead {
+        counts: Some(tap.counts()),
+        seal: None,
+      },
+      Reading::Seal(seal) => LensRead {
+        counts: seal.counts(),
+        seal: Some(seal.read()),
+      },
+    })
   }
 }
 
@@ -386,33 +405,49 @@ impl HostLenses {
     LensName::ALL.to_vec()
   }
 
-  /// The lines that the named lens gives of a log, as many as the budget
-  /// can show, and the count of all of them: for a test lens, the lines that
-  /// explain its failures.
-  pub fn lines(&self, lens: &LensName, log: &Path, budget: Budget) -> io::Result<Shown<Untrusted>> {
-    read(lens, log)?.lines(budget).map_err(io::Error::other)
+  /// The lines that the named lens gives of a log of a job at `rev`, as many
+  /// as the budget can show, and the count of all of them: for the TAP lens,
+  /// the lines that explain its failures, and for the seal lens, its seal
+  /// lines.
+  pub fn lines(
+    &self,
+    lens: &LensName,
+    rev: &Rev,
+    log: &Path,
+    budget: Budget,
+  ) -> io::Result<Shown<Untrusted>> {
+    match read(*lens, rev, log)? {
+      Reading::Tap(tap) => tap.lines(budget),
+      Reading::Seal(seal) => seal.lines(budget),
+    }
+    .map_err(io::Error::other)
   }
 }
 
-/// The reader of each lens: the one place that says how the host reads a
-/// lens. Each name of [`LensName`] has one.
-fn reader(lens: LensName) -> fn(&Path) -> io::Result<Tap> {
+/// A lens that has read a whole log.
+enum Reading {
+  Tap(Tap),
+  Seal(Seal),
+}
+
+/// Reads a log of a job at `rev` through the named lens, a chunk at a time:
+/// the one place that says how the host reads a lens. Each name of
+/// [`LensName`] has a reader here.
+fn read(lens: LensName, rev: &Rev, log: &Path) -> io::Result<Reading> {
   match lens {
-    LensName::Tap => read_tap,
+    LensName::Tap => {
+      let mut tap = Tap::new();
+      for_each_chunk(log, |chunk| tap.feed(chunk))?;
+      tap.finish();
+      Ok(Reading::Tap(tap))
+    }
+    LensName::DevbinSeal => {
+      let mut seal = Seal::new(rev);
+      for_each_chunk(log, |chunk| seal.feed(chunk))?;
+      seal.finish();
+      Ok(Reading::Seal(seal))
+    }
   }
-}
-
-/// Reads a log as TAP, a chunk at a time.
-fn read_tap(log: &Path) -> io::Result<Tap> {
-  let mut tap = Tap::new();
-  for_each_chunk(log, |chunk| tap.feed(chunk))?;
-  tap.finish();
-  Ok(tap)
-}
-
-/// Reads the log through the named lens.
-fn read(lens: &LensName, log: &Path) -> io::Result<Tap> {
-  reader(*lens)(log)
 }
 
 #[cfg(test)]

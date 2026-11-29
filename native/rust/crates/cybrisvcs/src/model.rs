@@ -34,6 +34,7 @@ pub mod ids;
 pub mod lens;
 pub mod refusal;
 pub mod result;
+pub mod seal;
 pub mod state;
 pub mod tree;
 pub mod verbs;

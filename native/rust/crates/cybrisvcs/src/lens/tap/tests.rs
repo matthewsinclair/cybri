@@ -724,6 +724,7 @@ fn the_release_gates_read_as_their_list_says_and_their_skips_make_them_incomplet
       Outcome {
         end: TaskEnd::Exited { code: exit },
         counts: Some(counts),
+        seal: None,
       },
     )]);
     let reasons = planned_reasons(&task, &ends);

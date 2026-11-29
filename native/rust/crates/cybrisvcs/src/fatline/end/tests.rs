@@ -113,6 +113,7 @@ impl Job {
         } else {
           counts(3, 0, 0)
         }),
+        seal: None,
       })
       .collect();
     let reasons: Vec<Reason> = (0..self.tasks)
@@ -308,6 +309,7 @@ fn a_row_is_its_task_s_values_in_the_order_of_the_columns_with_null_for_counts_t
       todo: 3,
       ..TestCounts::default()
     }),
+    seal: None,
   };
   let wire = serde_json::to_value(TaskRow::of(&full)).unwrap();
   let values = wire.as_array().unwrap();

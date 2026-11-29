@@ -5,6 +5,7 @@ use crate::job::testdir::{TestDir, spec, step};
 use crate::model::TestCounts;
 use crate::model::event::{Millis, Timestamp, WorkDigest};
 use crate::model::ids::{IdentityName, RepoName, RequestId, Rev, Sha256};
+use crate::model::seal::{GateName, SealGate, SealMark, SealRead, SealRow, SealVerdict};
 use crate::model::verdict::{Tally, Verdict};
 use crate::wire::shown::size;
 
@@ -50,6 +51,7 @@ fn exited(step: u32, code: i32) -> EventKind {
     end: TaskEnd::Exited { code },
     took: TOOK,
     counts: None,
+    seal: None,
   }
 }
 
@@ -64,6 +66,7 @@ fn counted(step: u32, counts: TestCounts) -> EventKind {
     end: TaskEnd::Exited { code: 1 },
     took: TOOK,
     counts: Some(counts),
+    seal: None,
   }
 }
 
@@ -147,6 +150,41 @@ fn an_ended_task_shows_the_counts_of_its_end_and_a_task_with_no_end_shows_none()
     .map(|task| task.tests)
     .collect();
   assert_eq!(tests, [Some(counts), None, None]);
+}
+
+// AT-81f8306a.36: an ended seal task's row shows what the seal lens read:
+// its gates, the lines that it ignored, and its marks. A task whose lens is
+// not the seal lens shows none (C7).
+#[test]
+fn an_ended_seal_task_shows_the_row_of_what_its_lens_read() {
+  let dir = TestDir::new("view-task-seal");
+  let row = SealRow {
+    gates: vec![SealGate {
+      gate: GateName::parse("RUST"),
+      verdict: SealVerdict::Green,
+      exit: Some(0),
+      counts: None,
+    }],
+    ignored: 2,
+    marks: BTreeSet::from([SealMark::Dirty]),
+  };
+  let sealed = EventKind::TaskEnded {
+    task: path(0),
+    end: TaskEnd::Exited { code: 0 },
+    took: TOOK,
+    counts: None,
+    seal: Some(SealRead {
+      row: row.clone(),
+      unread: None,
+    }),
+  };
+  let record = record(&dir, 2, vec![started(0), sealed, started(1), exited(1, 0)]);
+  let rows: Vec<Option<SealRow>> = tasks(&record)
+    .unwrap()
+    .into_iter()
+    .map(|task| task.seal)
+    .collect();
+  assert_eq!(rows, [Some(row), None]);
 }
 
 #[test]

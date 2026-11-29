@@ -220,12 +220,14 @@ pub fn task_ends(entries: &[Entry]) -> BTreeMap<TaskPath, (Outcome, Millis)> {
         end,
         took,
         counts,
+        seal,
       } => Some((
         *task,
         (
           Outcome {
             end: end.clone(),
             counts: *counts,
+            seal: seal.clone(),
           },
           *took,
         ),
@@ -321,6 +323,7 @@ mod tests {
       },
       took: Millis(0),
       counts: None,
+      seal: None,
     }]);
     assert!(began(&ended_task));
 

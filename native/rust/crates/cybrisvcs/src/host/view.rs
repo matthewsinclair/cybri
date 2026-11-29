@@ -241,8 +241,8 @@ pub enum ViewError {
 /// Where each planned task of the job stands, in the order of the work. A
 /// task with no end runs once it has started. Once the job has ended, a
 /// task with no end is lost, so a view never shows it as running. An ended
-/// task shows the counts of its test lens from its end, and a task with no
-/// end shows none.
+/// task shows the counts of its test lens from its end, and the row of what
+/// the seal lens read, and a task with no end shows neither.
 pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
   let plan = plan(record)?;
   let started = started(record);
@@ -250,16 +250,17 @@ pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
   let job_ended = comlog::verdict(&record.entries).is_some();
   let status = |task: &PlannedTask<'_>| {
     let path = task.path;
-    let (state, end, took, tests) = match ends.get(&path) {
+    let (state, end, took, tests, seal) = match ends.get(&path) {
       Some((outcome, took)) => (
         TaskState::Ended,
         Some(outcome.end.clone()),
         Some(*took),
         outcome.counts,
+        outcome.seal.as_ref().map(|read| read.row.clone()),
       ),
-      None if job_ended => (TaskState::Ended, Some(TaskEnd::Lost), None, None),
-      None if started.contains(&path) => (TaskState::Running, None, None, None),
-      None => (TaskState::Planned, None, None, None),
+      None if job_ended => (TaskState::Ended, Some(TaskEnd::Lost), None, None, None),
+      None if started.contains(&path) => (TaskState::Running, None, None, None, None),
+      None => (TaskState::Planned, None, None, None, None),
     };
     TaskStatus {
       task: path,
@@ -267,6 +268,7 @@ pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
       end,
       took,
       tests,
+      seal,
     }
   };
   Ok(plan.iter().map(status).collect())

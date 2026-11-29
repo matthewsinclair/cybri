@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::model::event::{Millis, Timestamp, WorkDigest};
 use crate::model::ids::{HostName, JobId, RepoName, Rev, TaskPath, VerbName};
+use crate::model::seal::SealRow;
 use crate::model::state::{JobState, TaskEnd, TaskState};
 use crate::model::verdict::{Reason, Tally, Verdict};
 use crate::model::{LensName, TestCounts};
@@ -134,6 +135,12 @@ pub struct TaskStatus {
   /// the field, and a host built before the field gives none.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub tests: Option<TestCounts>,
+  /// The seal lines that the seal lens read of the task's stdout, once the
+  /// task has ended: each gate that it took, how many lines it ignored, and
+  /// their marks. A task whose lens is not the seal lens has none, and the
+  /// field is left out when there is none, as `tests` is.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub seal: Option<SealRow>,
 }
 
 #[cfg(test)]
@@ -149,7 +156,10 @@ mod tests {
   //! host of this unit gives it, with a task's counts, and its test here
   //! makes the fixture and reads it back.
 
+  use std::collections::BTreeSet;
+
   use super::*;
+  use crate::model::seal::{GateName, SealCounts, SealGate, SealMark, SealVerdict};
   use crate::wire::Message;
   use crate::wire::envelope::{Id, Response};
   use crate::wire::line::{decode_line, encode_line};
@@ -163,6 +173,7 @@ mod tests {
       end: Some(TaskEnd::Exited { code: 0 }),
       took: Some(took),
       tests: None,
+      seal: None,
     };
     let wire = serde_json::to_value(&status).unwrap();
     assert_eq!(wire["took_ms"], took.0);
@@ -184,9 +195,11 @@ mod tests {
       end: Some(TaskEnd::Exited { code: 1 }),
       took: Some(Millis(5)),
       tests: None,
+      seal: None,
     };
     let some = TaskStatus {
       tests: Some(counts),
+      seal: None,
       ..none.clone()
     };
     let wire = serde_json::to_value(&none).unwrap();
@@ -194,6 +207,58 @@ mod tests {
     let wire = serde_json::to_value(&some).unwrap();
     assert_eq!(wire["tests"], serde_json::to_value(counts).unwrap());
     assert!(wire.get("counts").is_none());
+    assert_eq!(serde_json::from_value::<TaskStatus>(wire).unwrap(), some);
+  }
+
+  // AT-81f8306a.36: a seal task's row goes on the wire as seal, with its
+  // gates, the lines that it ignored, and its marks as a sorted list, and
+  // the field is left out when there is none (C7).
+  #[test]
+  fn a_task_s_seal_goes_on_the_wire_as_its_gates_ignored_lines_and_marks() {
+    let row = SealRow {
+      gates: vec![SealGate {
+        gate: GateName::parse("RUST"),
+        verdict: SealVerdict::Green,
+        exit: Some(0),
+        counts: Some(SealCounts {
+          passed: Some(41),
+          failed: Some(0),
+          skipped: None,
+        }),
+      }],
+      ignored: 2,
+      marks: BTreeSet::from([SealMark::Unreadable, SealMark::Dirty]),
+    };
+    let none = TaskStatus {
+      task: TaskPath::Step { step: 0 },
+      state: TaskState::Ended,
+      end: Some(TaskEnd::Exited { code: 0 }),
+      took: Some(Millis(5)),
+      tests: None,
+      seal: None,
+    };
+    let some = TaskStatus {
+      seal: Some(row.clone()),
+      ..none.clone()
+    };
+    let wire = serde_json::to_value(&none).unwrap();
+    assert!(wire.get("seal").is_none());
+    let wire = serde_json::to_value(&some).unwrap();
+    let gate = &row.gates[0];
+    let counts = gate.counts.unwrap();
+    assert_eq!(
+      wire["seal"],
+      serde_json::json!({
+        "gates": [{
+          "gate": gate.gate,
+          "verdict": "green",
+          "exit": gate.exit,
+          "counts": {"passed": counts.passed, "failed": counts.failed, "skipped": null},
+        }],
+        "ignored": row.ignored,
+        "marks": ["dirty", "unreadable"],
+      })
+    );
     assert_eq!(serde_json::from_value::<TaskStatus>(wire).unwrap(), some);
   }
 
@@ -234,6 +299,7 @@ mod tests {
       end: None,
       took: None,
       tests: None,
+      seal: None,
     };
     let tasks = vec![
       TaskStatus {
@@ -247,6 +313,7 @@ mod tests {
           not_ok: 1,
           ..TestCounts::default()
         }),
+        seal: None,
       },
       running.clone(),
       TaskStatus {

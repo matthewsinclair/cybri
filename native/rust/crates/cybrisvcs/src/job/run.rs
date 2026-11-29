@@ -28,16 +28,17 @@ use rustix::process::{
   waitid,
 };
 
-use crate::model::TestCounts;
 use crate::model::event::{Millis, Stream, Timestamp};
-use crate::model::ids::TaskPath;
+use crate::model::ids::{Rev, TaskPath};
 use crate::model::state::HostFault;
 use crate::model::verdict::Folded;
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 
 use crate::job::comlog::{self, Comlog, ComlogError};
-use crate::job::files::{CancelError, HostLenses, JobDir, JobSpec, Lens, SpecError, TaskDir};
+use crate::job::files::{
+  CancelError, HostLenses, JobDir, JobSpec, Lens, LensRead, SpecError, TaskDir,
+};
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
 use crate::job::seal::seal_file;
 
@@ -248,7 +249,7 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
     let now = clock.now();
     for (task, status) in tasks.exited()? {
       let planned = plan.get(&task).ok_or(RunError::Unplanned { task })?;
-      let input = tasks.reap(dir, planned, status, lens)?;
+      let input = tasks.reap(dir, planned, status, lens, &spec.work.workspace.rev)?;
       inbox.push_back((input, now));
     }
     if !cancel_seen && let Some(ask) = dir.read_cancel()? {
@@ -366,6 +367,7 @@ impl Tasks {
     task: &PlannedTask<'_>,
     status: ExitStatus,
     lens: &dyn Lens,
+    rev: &Rev,
   ) -> Result<Input, RunError> {
     let path = task.path;
     let files = dir.task(path);
@@ -382,12 +384,14 @@ impl Tasks {
       .wait()
       .map_err(|source| RunError::Wait { task: path, source })?;
     self.running.remove(&path);
-    let (kept, counts) = keep(&files, task, lens, written).unwrap_or_else(|fault| (fault, None));
+    let (kept, read) =
+      keep(&files, task, lens, rev, written).unwrap_or_else(|fault| (fault, LensRead::default()));
     Ok(Input::Exited {
       task: path,
       status,
       kept,
-      counts,
+      counts: read.counts,
+      seal: read.seal.map(Box::new),
     })
   }
 }
@@ -541,14 +545,15 @@ fn exit_status(task: TaskPath, found: &WaitIdStatus) -> Result<ExitStatus, RunEr
 }
 
 /// What the coordinator keeps of a task whose process group is gone: the
-/// seals of its logs, then the counts of its lens. A failure gives a fault,
-/// which ends the task as a host fault.
+/// seals of its logs, then what its lens reads of its stdout, for a job at
+/// `rev`. A failure gives a fault, which ends the task as a host fault.
 fn keep(
   files: &TaskDir,
   task: &PlannedTask<'_>,
   lens: &dyn Lens,
+  rev: &Rev,
   status: io::Result<()>,
-) -> Result<(Kept, Option<TestCounts>), Kept> {
+) -> Result<(Kept, LensRead), Kept> {
   status.map_err(|error| fault(HostFault::Disk, "write", &files.status(), &error))?;
   let stdout_path = files.log(Stream::Stdout);
   let stderr_path = files.log(Stream::Stderr);
@@ -556,13 +561,18 @@ fn keep(
     seal_file(&stdout_path).map_err(|error| fault(HostFault::Log, "seal", &stdout_path, &error))?;
   let stderr =
     seal_file(&stderr_path).map_err(|error| fault(HostFault::Log, "seal", &stderr_path, &error))?;
-  let counts = match task.lens {
-    Some(name) => lens
-      .counts(name, &stdout_path)
-      .map_err(|error| fault(HostFault::Log, "count the tests in", &stdout_path, &error))?,
-    None => None,
+  let read = match task.lens {
+    Some(name) => lens.read(name, rev, &stdout_path).map_err(|error| {
+      fault(
+        HostFault::Log,
+        "read through its lens",
+        &stdout_path,
+        &error,
+      )
+    })?,
+    None => LensRead::default(),
   };
-  Ok((Kept::Logs { stdout, stderr }, counts))
+  Ok((Kept::Logs { stdout, stderr }, read))
 }
 
 fn fault(kind: HostFault, what: &str, path: &Path, error: &io::Error) -> Kept {
@@ -586,11 +596,16 @@ mod tests {
   use crate::model::verdict::{Outcome, Verdict, fold};
   use crate::model::work::{Does, OnFail, Run, Step};
 
+  use std::collections::BTreeSet;
+
   use super::*;
   use crate::job::comlog;
   use crate::job::files::{CancelAsk, Program, TMPDIR};
   use crate::job::testdir::{TestDir, spec, step};
-  use crate::model::LensName;
+  use crate::lens::seal;
+  use crate::model::seal::{GateName, SealMark};
+  use crate::model::{LensName, TestCounts};
+  use crate::wire::budget::Budget;
 
   /// The task of a work of one step.
   const FIRST: TaskPath = TaskPath::Step { step: 0 };
@@ -598,17 +613,22 @@ mod tests {
   /// How long a test waits for a process that should be gone.
   const PATIENCE: Duration = Duration::from_secs(10);
 
-  /// A step that prints `text`, which the TAP lens reads.
-  fn tap_step(text: &str) -> Step {
+  /// A step that prints `text`, which `lens` reads.
+  fn printed_step(text: &str, lens: LensName) -> Step {
     Step {
       does: Does::Run(Run {
         verb: VerbName::parse("printf").unwrap(),
         args: vec!["%s".to_owned(), text.to_owned()],
         bound: None,
-        lens: Some(LensName::Tap),
+        lens: Some(lens),
       }),
       on_fail: OnFail::Stop,
     }
+  }
+
+  /// A step that prints `text`, which the TAP lens reads.
+  fn tap_step(text: &str) -> Step {
+    printed_step(text, LensName::Tap)
   }
 
   fn job_dir(dir: &TestDir) -> JobDir {
@@ -846,6 +866,7 @@ mod tests {
         end: TaskEnd::Exited { code },
         took: took.unwrap(),
         counts: None,
+        seal: None,
       },
       EventKind::JobEnded {
         verdict: Verdict::Fail,
@@ -870,8 +891,12 @@ mod tests {
       .into_iter()
       .filter_map(|kind| match kind {
         EventKind::TaskEnded {
-          task, end, counts, ..
-        } => Some((task, Outcome { end, counts })),
+          task,
+          end,
+          counts,
+          seal,
+          ..
+        } => Some((task, Outcome { end, counts, seal })),
         _ => None,
       })
       .collect();
@@ -1187,5 +1212,72 @@ mod tests {
     };
     assert_eq!(folded.tests, Some(want), "{:?}", task_ends(&job));
     assert_eq!(folded.verdict, Verdict::Pass);
+  }
+
+  // AT-81f8306a.36: cymgr reads a seal task's stdout through the seal lens
+  // for the job's revision, the comlog keeps what the lens read with the
+  // task's end, and the fold passes the task on its green gate, with the
+  // gate's counts as its tests. The lines through the lens are the seal
+  // lines (C7).
+  #[test]
+  fn a_task_s_seal_lines_reach_its_comlog_and_the_fold_through_the_host_s_lens() {
+    let dir = TestDir::new("run-seal");
+    let mut spec = spec(&dir, Vec::new());
+    let rev = spec.work.workspace.rev.clone();
+    let passed: u64 = 3;
+    let line = |commit: &str| {
+      let fields = serde_json::json!({
+        "verdict": "green",
+        "exit": 0,
+        "gate": "SHELL",
+        "counts": {"passed": passed, "failed": 0, "skipped": 0},
+        "commit": commit,
+        "commit_at_close": commit,
+      });
+      format!("{}{} {fields}", seal::PREFIX, seal::VERSION)
+    };
+    let children = [line(&"b".repeat(40))];
+    let taken = line(&format!("{} +dirty", rev.as_str()));
+    let printed = [children[0].as_str(), taken.as_str()];
+    spec.work.steps = vec![printed_step(
+      &format!("{}\n", printed.join("\n")),
+      LensName::DevbinSeal,
+    )];
+    let job = job_dir(&dir);
+    fs::write(job.spec(), serde_json::to_vec(&spec).unwrap()).unwrap();
+
+    let folded = run_dir(&job).unwrap();
+
+    let want = TestCounts {
+      planned: Some(passed),
+      ok: passed,
+      ..TestCounts::default()
+    };
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    assert_eq!(folded.tests, Some(want));
+    let read = kinds(&job)
+      .into_iter()
+      .find_map(|kind| match kind {
+        EventKind::TaskEnded { seal, .. } => seal,
+        _ => None,
+      })
+      .unwrap();
+    assert_eq!(read.unread, None);
+    assert_eq!(read.row.ignored, u64::try_from(children.len()).unwrap());
+    assert_eq!(read.row.marks, BTreeSet::from([SealMark::Dirty]));
+    assert_eq!(
+      read
+        .row
+        .gates
+        .iter()
+        .map(|gate| gate.gate.clone())
+        .collect::<Vec<_>>(),
+      [GateName::parse("SHELL")]
+    );
+    let log = job.task(FIRST).log(Stream::Stdout);
+    let lines = HostLenses
+      .lines(&LensName::DevbinSeal, &rev, &log, Budget::DEFAULT)
+      .unwrap();
+    assert_eq!(lines.items(), printed.map(Untrusted::from_text));
   }
 }
