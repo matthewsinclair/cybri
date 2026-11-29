@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T19:37:25Z:v0.52: vc - day-end lean; host bank green, one proof chain next"
+verblock: "2026-11-29T20:31:35Z:v0.53: vc - day-end wrap; the push waits for hv's word"
 ---
 
 # Work In Progress
@@ -16,6 +16,8 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 - The stack: cc's code on cc/81f8 (460d405, 681 tests passed); ic's 20 commits on it, tip 29e501f on ic/81f8 (724 passed at e1692dd, then one doc-only commit); dc's three commits on dc/81f8, to move onto ic's tip. The stack's base is adf644a, and it shares no path with main since then.
 - On 2026-11-29 hv set three tasks for the day's end (decision 98): docs in sync with the code, a Highlander review of the code, and a lean of the docs and boards. Each seat records one issue for each Highlander finding, and the fixes go into the stack before its one proof chain (decision 90).
 - Next day: the Highlander fixes, the stack moved onto main's tip (devbin 0.1.37 at bc13f2b), dc's one proof chain with each seat's planted defects, and the landing. cc's doc commit B for the stack's design.md and threat-model.md lands after the stack.
+- The day's issues: 99 open (cc 45, ic 34, dc 20), with 2 high. hv chooses at the next session start which of them go into the stack before its one proof chain (vc's todo 48 holds the recommendation).
+- The push of main at the day's end waits for hv's word. The push scan matched its email pattern on two OpenSSH key type names in dc's issue I5179890, which are not addresses, and this session's permission check refused a push after vc changed the scan's file. hv chooses: two exact allow lines and the push, a reword and a reset of main, or the push tomorrow.
 - hv sees only the windows on rhadamanth. While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83).
 
 No run of Cybri goes on kovacs without a new notice to kovacs-sysadm and a go of hv. What the sysadmins of kovacs and of gyges need from hv goes through the Desk (hv's decisions 52 and 84).
