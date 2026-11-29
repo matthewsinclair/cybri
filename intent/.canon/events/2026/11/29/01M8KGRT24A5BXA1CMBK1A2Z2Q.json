@@ -1,0 +1,16 @@
+{
+  "id": "01M8KGRT24A5BXA1CMBK1A2Z2Q",
+  "ts": "2026-11-29T11:24:14.276Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end. hv gave its go on the spike on 2026-11-29 (decision 80), and AC-0.1 is satisfied by that word. Part 2 of the thesis of hv shows a gain on W1, by the table of ic (9be0230c): the jobs' time is 152.2 s against 80.3 s (1.90 times), the session 161 s against 96 s (1.68 times), and the machine time against the best form of arm one 1.52 times, at medians of 3 runs, for USD 0.690 of 5. hv then chose to remove the setup on gyges now, and G7 ran (decision 85). One read of /tmp on gyges is open (todo 13). hv also ruled that cybrid owns a host's lanes, with a booking of each window at the Desk by a seat on the hosts of hv, and no Desk at scale (decision 85). The rule is in section 9 of the design (698dff3). hv ruled that a Rust test marked #[ignore] did not run, in no field (decision 84, part six). The third draft of the threat model is on main (11d5620). While hv is away, devbin-vc wears the pen and the Desk (decisions 65 and 83): vc puts each matter of Cybri to devbin-vc, and hv answers in the windows on rhadamanth. What vc does next, in order: (1) the read of /tmp on gyges by gyges-sysadm, through the Desk, closes todo 13; (2) dc's chain for the part of devbin of the reader (plan f9183157), after the review of critic-shell, and its END, and then devbin-vc lands the bank in devbin, and a release of devbin needs the word of hv; (3) hv reads the third draft of the threat model and the plan of the host bank of cc (d6589d78), which closes AC-0.4, and then vc puts questions 1 to 3 of the plan to hv in one round; (4) the host bank on the answers of hv, with its one act on kovacs on the go of hv; (5) the remove on kovacs at the end of the spike (AC-0.7). Rules that hold: decisions 2, 4, and 5 of vc; a reset of main needs the word of hv each time; push only through push-scanned, after push-scanned --check on main."
+  }
+}

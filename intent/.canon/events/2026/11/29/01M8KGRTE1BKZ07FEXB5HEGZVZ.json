@@ -1,0 +1,16 @@
+{
+  "id": "01M8KGRTE1BKZ07FEXB5HEGZVZ",
+  "ts": "2026-11-29T11:24:14.657Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, after the go of hv on the spike (decision 80). The plan of cc is in its scratch, 20261129/host-bank/plan.md (d6589d78): about L for cc and ic, M for the part of devbin (dc's bank, which devbin-vc lands), and one act on kovacs that holds the three pairs of todo 40. Its findings: the bank holds none of the parts of step 5 itself; E reaches none of the measured jobs, so its live proof needs a release of devbin; and the threat model needed a third draft, which is on main (11d5620). The plan shows hv two changes to earlier rulings, which hv can refuse: rule 3 against the readers page (decision 72), and the fill of each run's lens against ruling one of decision 60. Question 4 is answered (decision 84, part six). Questions 1 to 3 go to hv in one round after hv has read the third draft and the plan (decision 7, AC-0.4): the parts of step 5 itself, insights 10 and 3, and what the act on kovacs holds. vc can give hv both on one private page. Each act on kovacs stays with hv."
+  }
+}

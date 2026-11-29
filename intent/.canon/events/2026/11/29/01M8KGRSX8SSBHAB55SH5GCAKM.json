@@ -1,0 +1,15 @@
+{
+  "id": "01M8KGRSX8SSBHAB55SH5GCAKM",
+  "ts": "2026-11-29T11:24:14.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The fourteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 11:21:36Z by its clock and gave vc the order FOLD 14, with the Desk held (hold 01M8KGKZG0S2AKHFP1XH18DWQJ): \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decision 81. The call is new, because no compact came between the restart of herdr-core (decision 82) and this call. No run of Cybri went at the call: the arms of the test on two workers ended at 10:57:01Z, and G7 ended at 11:19:51Z by the check of gyges-sysadm. Each seat of Cybri banks its work in hand, folds with no release, commits its own paths, and holds until the bounce of the Desk. One read stays open: gyges-sysadm lists /tmp on gyges for names of the work of Cybri, as its first act after the bounce, and that read closes the record of G7. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
