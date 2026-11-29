@@ -1,0 +1,16 @@
+{
+  "id": "01M8KJ4KPZP19D099QDA19TCAT",
+  "ts": "2026-11-29T11:48:09.567Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "ST1d6c2e2, the host bank of step 5 (vc's todo 45; cc's plan of the host bank in cc's scratch, 20261129/host-bank/plan.md, sixth form d6589d78, first form 0e42d816): ic's parts of packages 2 to 9, as cc and ic agreed by 10:33Z by cc's clock. The host fills each run's lens at submit (the seal lens when the revision's manifest has a digest that the policy accepts, else the policy's lens), refuses another lens with lens_mismatch, and names each run's lens in the answer; the lens key is optional at cybri/0.2. Shapes: lens_mismatch {verb, lens, named}; facts.projects.<name>.verbs; cargo-test out and devbin-seal in the lens list; the task's seal row {gates, ignored, marks} with the reasons seal_red, seal_count_unread, no_seal_line, and seal_version_unknown; manifest_mismatch {file, files}; logs window head or tail; hello at cybri/0.2. Times also carries admitted and workspace_ready at cybri/0.2, with the hello, so that a client reads each host's waits from the wire: ic's option after the arms, which vc took after the bounce of fold 14. It goes into the next form of cc's plan after hv's answers, with the meaning from cc and the shape from ic, and vc tells hv the change in one line. The fill changes ruling one of hv's decision 60, and vc decides if it goes to hv. devbin's seal line has the shape that dc took into plan-29.md (f9183157); if dc's changes touch the shape of the line, vc sends them to ic for its word. No build before hv's answers to cc's three questions, hv's read of the threat model's third draft (11d5620) and of the plan (d6589d78), and vc's go."
+  }
+}
