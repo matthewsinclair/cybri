@@ -14,6 +14,7 @@ use std::path::Path;
 
 use rustix::fs::{CWD, Mode, OFlags, openat};
 
+use crate::job::scrub::Scrubber;
 use crate::model::ids::SecretName;
 
 /// The fewest bytes of a value. A shorter one cannot be kept out of a log,
@@ -101,17 +102,54 @@ pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
   }
 }
 
-/// The variables of a task that carry secrets, each with its value, as cywkr
-/// reads them from its stdin: `NAME`, a NUL, the value, and a NUL, for each.
-pub fn pipe(dir: &Path, carried: &BTreeMap<String, SecretName>) -> Result<Vec<u8>, SecretError> {
+/// A variable of a task that carries a secret, with the secret's value. It
+/// has no `Debug`, so nothing prints it.
+pub struct Carried {
+  /// The variable that the policy names.
+  pub variable: String,
+  /// The secret.
+  pub name: SecretName,
+  value: Vec<u8>,
+}
+
+/// Each variable of a task that carries a secret, with its value read from
+/// the secret's file in `dir`.
+pub fn values(
+  dir: &Path,
+  carried: &BTreeMap<String, SecretName>,
+) -> Result<Vec<Carried>, SecretError> {
+  carried
+    .iter()
+    .map(|(variable, name)| {
+      Ok(Carried {
+        variable: variable.clone(),
+        name: name.clone(),
+        value: read(dir, name)?,
+      })
+    })
+    .collect()
+}
+
+/// The variables as cywkr reads them from its stdin: `NAME`, a NUL, the
+/// value, and a NUL, for each.
+pub fn pipe(values: &[Carried]) -> Vec<u8> {
   let mut bytes = Vec::new();
-  for (variable, name) in carried {
-    bytes.extend_from_slice(variable.as_bytes());
+  for carried in values {
+    bytes.extend_from_slice(carried.variable.as_bytes());
     bytes.push(0);
-    bytes.extend(read(dir, name)?);
+    bytes.extend_from_slice(&carried.value);
     bytes.push(0);
   }
-  Ok(bytes)
+  bytes
+}
+
+/// The scrubber of the values that a task's variables carry.
+pub fn scrubber(values: &[Carried]) -> Scrubber {
+  Scrubber::new(
+    values
+      .iter()
+      .map(|carried| (&carried.name, carried.value.as_slice())),
+  )
 }
 
 #[cfg(test)]

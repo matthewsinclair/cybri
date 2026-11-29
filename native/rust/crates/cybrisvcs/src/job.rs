@@ -20,6 +20,7 @@ pub mod errors;
 pub mod files;
 pub mod machine;
 pub mod run;
+pub mod scrub;
 pub mod seal;
 pub mod secrets;
 

@@ -16,13 +16,19 @@ use rustix::fs::{AtFlags, CWD, FileType, Mode, OFlags, openat, statat};
 use rustix::io::Errno;
 
 use crate::job::run::write_durably;
+use crate::job::scrub::Scrubber;
 use crate::model::seal::{ERRORS_MAX, ErrorsFile};
 
 /// Copies the file that a seal line names, at `path` in the workspace at
-/// `workspace`, to `to`, and says what became of it. A copy that the host
-/// cannot write goes on stderr, which is cymgr's log.
-pub fn keep(workspace: &Path, path: &str, to: &Path) -> ErrorsFile {
-  match read(workspace, path) {
+/// `workspace`, to `to`, with the task's secrets taken out by `scrubber`, and
+/// says what became of it. A copy that the host cannot write goes on stderr,
+/// which is cymgr's log.
+pub fn keep(workspace: &Path, path: &str, to: &Path, scrubber: Option<&Scrubber>) -> ErrorsFile {
+  let kept = read(workspace, path).map(|bytes| match scrubber {
+    Some(scrubber) => scrubber.scrub(&bytes),
+    None => bytes,
+  });
+  match kept {
     Ok(bytes) => match write_durably(to, &bytes) {
       Ok(()) => ErrorsFile::Kept,
       Err(error) => {

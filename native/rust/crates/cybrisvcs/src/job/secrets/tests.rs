@@ -43,7 +43,8 @@ fn a_secret_is_read_only_from_a_private_file_of_its_own_user() {
     assert!(matches!(refused, SecretError::Open { .. }), "{refused}");
   }
   let carried = BTreeMap::from([("KEY".to_owned(), held)]);
-  assert_eq!(pipe(root, &carried).unwrap(), b"KEY\0a-value-of-test\0");
+  let read_values = values(root, &carried).unwrap();
+  assert_eq!(pipe(&read_values), b"KEY\0a-value-of-test\0");
   let refused = read(root, &shared).unwrap_err().to_string();
   assert!(!refused.contains("a-value-of-test"), "{refused}");
 }

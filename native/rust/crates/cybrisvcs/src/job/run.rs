@@ -41,6 +41,7 @@ use crate::job::files::{
   CancelError, HostLenses, JobDir, JobSpec, Lens, LensRead, SpecError, TaskDir,
 };
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
+use crate::job::scrub::Scrubber;
 use crate::job::seal::seal_file;
 use crate::job::secrets::{self, SecretError};
 
@@ -313,6 +314,8 @@ pub(crate) fn wall_clock() -> Timestamp {
 #[derive(Default)]
 struct Tasks {
   running: BTreeMap<TaskPath, Child>,
+  /// The scrubber of each running task that got a secret.
+  scrubbers: BTreeMap<TaskPath, Scrubber>,
 }
 
 impl Tasks {
@@ -320,8 +323,11 @@ impl Tasks {
   /// `SpawnFailed` with what went wrong.
   fn spawn(&mut self, dir: &JobDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Input {
     match start(&dir.task(task.path), spec, task) {
-      Ok(child) => {
+      Ok((child, scrubber)) => {
         self.running.insert(task.path, child);
+        if let Some(scrubber) = scrubber {
+          self.scrubbers.insert(task.path, scrubber);
+        }
         Input::Started { task: task.path }
       }
       Err(error) => Input::SpawnFailed {
@@ -386,8 +392,9 @@ impl Tasks {
       .wait()
       .map_err(|source| RunError::Wait { task: path, source })?;
     self.running.remove(&path);
-    let (kept, read) =
-      keep(&files, task, lens, spec, written).unwrap_or_else(|fault| (fault, LensRead::default()));
+    let scrubber = self.scrubbers.remove(&path);
+    let (kept, read) = keep(&files, task, lens, spec, scrubber.as_ref(), written)
+      .unwrap_or_else(|fault| (fault, LensRead::default()));
     Ok(Input::Exited {
       task: path,
       status,
@@ -434,7 +441,11 @@ enum StartError {
 /// Starts one task's process, puts its pid on disk, then hands it the
 /// secrets that its verb names on its stdin, and closes it. A task with no
 /// secret has no stdin.
-fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Child, StartError> {
+fn start(
+  files: &TaskDir,
+  spec: &JobSpec,
+  task: &PlannedTask<'_>,
+) -> Result<(Child, Option<Scrubber>), StartError> {
   let tmp = files.tmp();
   fs::create_dir_all(&tmp).map_err(|source| StartError::Make {
     path: tmp.clone(),
@@ -446,7 +457,7 @@ fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Chil
     .secrets
     .as_ref()
     .zip(spec.secrets_of(task.verb))
-    .map(|(secrets, carried)| secrets::pipe(&secrets.dir, carried))
+    .map(|(secrets, carried)| secrets::values(&secrets.dir, carried))
     .transpose()?;
   let (program, args) = spec.argv(task, &tmp);
   let mut child = Command::new(program)
@@ -471,13 +482,13 @@ fn start(files: &TaskDir, spec: &JobSpec, task: &PlannedTask<'_>) -> Result<Chil
     stop(task.path, &mut child);
     return Err(StartError::Pid { path, source });
   }
-  if let Some(bytes) = carried
-    && let Err(source) = hand(&mut child, &bytes)
+  if let Some(values) = &carried
+    && let Err(source) = hand(&mut child, &secrets::pipe(values))
   {
     stop(task.path, &mut child);
     return Err(StartError::Pipe { source });
   }
-  Ok(child)
+  Ok((child, carried.as_deref().map(secrets::scrubber)))
 }
 
 /// Writes the secrets on the task's stdin, and closes it.
@@ -579,9 +590,11 @@ fn exit_status(task: TaskPath, found: &WaitIdStatus) -> Result<ExitStatus, RunEr
   }
 }
 
-/// What the coordinator keeps of a task whose process group is gone: the
-/// seals of its logs, then what its lens reads of its stdout, and a copy of
-/// each `.errors` file that its seal lines name. A failure gives a fault,
+/// What the coordinator keeps of a task whose process group is gone. A task
+/// that got a secret first has each form of it taken out of its logs, so the
+/// seals, the lens, and each later read see no value. Then come the seals of
+/// its logs, what its lens reads of its stdout, and a scrubbed copy of each
+/// `.errors` file that its seal lines name. A failure gives a fault,
 /// which ends the task as a host fault. A `.errors` file that the host cannot
 /// keep is none: its gate's row says why.
 fn keep(
@@ -589,11 +602,19 @@ fn keep(
   task: &PlannedTask<'_>,
   lens: &dyn Lens,
   spec: &JobSpec,
+  scrubber: Option<&Scrubber>,
   status: io::Result<()>,
 ) -> Result<(Kept, LensRead), Kept> {
   status.map_err(|error| fault(HostFault::Disk, "write", &files.status(), &error))?;
   let stdout_path = files.log(Stream::Stdout);
   let stderr_path = files.log(Stream::Stderr);
+  if let Some(scrubber) = scrubber {
+    for path in [&stdout_path, &stderr_path] {
+      scrubber
+        .rewrite(path)
+        .map_err(|error| fault(HostFault::Log, "take the secrets out of", path, &error))?;
+    }
+  }
   let stdout =
     seal_file(&stdout_path).map_err(|error| fault(HostFault::Log, "seal", &stdout_path, &error))?;
   let stderr =
@@ -615,7 +636,7 @@ fn keep(
     for (at, (gate, path)) in seal.row.gates.iter_mut().zip(&read.errors).enumerate() {
       gate.errors_file = path
         .as_deref()
-        .map(|path| errors::keep(&spec.workspace, path, &files.errors_file(at)));
+        .map(|path| errors::keep(&spec.workspace, path, &files.errors_file(at), scrubber));
     }
   }
   Ok((Kept::Logs { stdout, stderr }, read))
@@ -1330,6 +1351,7 @@ mod tests {
         &rev,
         &log,
         Ends::new(Window::Head, None, room),
+        None,
       )
       .unwrap();
     assert_eq!(lines.held, printed.map(Untrusted::from_text));

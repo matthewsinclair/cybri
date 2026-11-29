@@ -18,12 +18,16 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs::{self, Permissions};
+use std::io::{self, Write};
 use std::num::NonZeroU64;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 use std::slice;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
@@ -51,8 +55,9 @@ use cybrisvcs::wire::line::canonical;
 use testkit::dir::TestDir;
 
 use crate::support::{
-  AGENT, CYBRID, Counted, Empty, Fallible, Gate, HeldMake, HeldSession, Hold, Job, LANE, REPO,
-  TAP_VERB, about, facade, git, holding, kinds, policy, seen_by, step, submit_of, wait_all, work,
+  AGENT, CYBRID, Counted, Empty, Fallible, Gate, HeldMake, HeldSession, Hold, Job, LANE, PATIENCE,
+  REPO, TAP_VERB, about, facade, git, holding, kinds, policy, seen_by, step, submit_of, wait_all,
+  work,
 };
 
 /// TAP with one test that passes and one that fails, with a diagnostic.
@@ -1214,4 +1219,105 @@ fn a_secret_that_other_users_can_read_stops_its_task_as_a_host_fault() {
     }
     other => panic!("the task did not start: {other:?}"),
   }
+}
+
+/// `value` in the standard base64, as the host's `base64` writes it.
+fn in_base64(value: &str) -> Fallible<String> {
+  let mut child = Command::new("base64")
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .spawn()?;
+  child
+    .stdin
+    .take()
+    .ok_or_else(|| io::Error::other("base64 has no stdin"))?
+    .write_all(value.as_bytes())?;
+  let out = child.wait_with_output()?;
+  Ok(
+    String::from_utf8(out.stdout)?
+      .trim()
+      .trim_end_matches('=')
+      .to_owned(),
+  )
+}
+
+// AT-81f8306a.50: no answer of the host holds a secret's value: the task's
+// logs are scrubbed before they are sealed, so the raw log on disk, logs, and
+// result's failure lines show its mark alone, in each form (C21).
+#[test]
+fn a_secret_that_a_task_prints_reaches_no_log_and_no_answer() {
+  let dir = TestDir::new("facade-scrub");
+  let state = state_in(&dir).unwrap();
+  let value = "a-long-test-secret-value";
+  let facade = secret_facade(&state, value, 0o600).unwrap();
+  let script = "printf '%s\\n' \"$CYBRI_TEST_KEY\"; \
+    printf %s \"$CYBRI_TEST_KEY\" | base64; \
+    printf 'failed with %s\\n' \"$CYBRI_TEST_KEY\" >&2; exit 1";
+  let job = Job {
+    steps: vec![step("sh", &["-c", script]).unwrap()],
+    codes: vec![1],
+    verdict: Verdict::Fail,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+  let encoded = in_base64(value).unwrap();
+  let held = |text: &str| text.contains(value) || text.contains(&encoded);
+
+  let stdout = facade
+    .logs(&Caller::Local, default_logs(&id, None))
+    .unwrap();
+  let shown = texts(&stdout.lines).join("\n");
+  assert!(!held(&shown), "{shown}");
+  assert_eq!(texts(&stdout.lines)[0], "[secret api]");
+  let result = facade
+    .result(&Caller::Local, view(&id, Budget::DEFAULT))
+    .unwrap();
+  let failure = texts(&result.failures.items()[0].lines).join("\n");
+  assert!(failure.contains("failed with [secret api]"), "{failure}");
+  assert!(!held(&failure), "{failure}");
+  let files = state.job(&id).task(task(0));
+  for stream in [Stream::Stdout, Stream::Stderr] {
+    let raw = fs::read_to_string(files.log(stream)).unwrap();
+    assert!(!held(&raw), "{stream:?}: {raw}");
+  }
+}
+
+// AT-81f8306a.51: the logs of a task that still runs, which are not sealed
+// yet, are scrubbed as they are read (C21).
+#[test]
+fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
+  let dir = TestDir::new("facade-scrub-live");
+  let state = state_in(&dir).unwrap();
+  let value = "a-long-test-secret-value";
+  let facade = secret_facade(&state, value, 0o600).unwrap();
+  let gate = Gate::new(dir.path()).unwrap();
+  // The task holds the gate before it prints, so the test can let it go as
+  // soon as the value shows.
+  let script = "exec 3< \"$1\"; printf '%s\\n' \"$CYBRI_TEST_KEY\"; cat <&3";
+  let job = Job {
+    steps: vec![step("sh", &["-c", script, "sh", gate.path()]).unwrap()],
+    codes: Vec::new(),
+    verdict: Verdict::Pass,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  let deadline = Instant::now() + PATIENCE;
+  let shown = loop {
+    let view = facade
+      .logs(&Caller::Local, default_logs(&id, None))
+      .unwrap();
+    if view.lines.total() > 0 {
+      break texts(&view.lines);
+    }
+    assert!(Instant::now() < deadline, "the task printed nothing");
+    thread::sleep(Duration::from_millis(10));
+  };
+  assert_eq!(shown, ["[secret api]"]);
+  gate.open();
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
 }

@@ -17,7 +17,7 @@ use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
 use crate::model::calls::{LogView, Window};
 use crate::model::event::EventKind;
-use crate::model::ids::{HostName, JobId, TaskPath};
+use crate::model::ids::{HostName, JobId, TaskPath, VerbName};
 use crate::model::lens::LensName;
 use crate::model::lines::Ends;
 pub use crate::model::lines::Lines;
@@ -309,6 +309,24 @@ pub fn kept_errors(record: &Record, task: TaskPath) -> Vec<usize> {
     })
     .map(|(at, _)| at)
     .collect()
+}
+
+/// True if the job's comlog holds the seal of a log of the task, so cymgr
+/// kept its logs, with each secret taken out of them.
+pub fn sealed(record: &Record, task: TaskPath) -> bool {
+  record.entries.iter().any(
+    |entry| matches!(&entry.kind, EventKind::LogSealed { task: sealed, .. } if *sealed == task),
+  )
+}
+
+/// The verb of the task at `task`, if the job's work plans one there.
+pub fn verb_of(record: &Record, task: TaskPath) -> Result<Option<VerbName>, ViewError> {
+  Ok(
+    plan(record)?
+      .iter()
+      .find(|planned| planned.path == task)
+      .map(|planned| planned.verb.clone()),
+  )
 }
 
 /// True if the job's work plans a task at `task`.

@@ -24,18 +24,21 @@ use std::path::{Path, PathBuf};
 
 use crate::fatline::serve::{Answer, Mirror};
 use crate::host::mirror::HostMirror;
+use crate::host::registry::Record;
 use crate::host::view::{self, About, LineCount, Lines};
 use crate::host::{Host, system};
 use crate::job::files::HostLenses;
 use crate::job::run::wall_clock;
+use crate::job::scrub::{Scrubber, chunks};
 use crate::job::seal::for_each_chunk;
+use crate::job::secrets;
 use crate::model::calls::{
   Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited, Window,
 };
 use crate::model::config::Config;
 use crate::model::event::Stream;
 use crate::model::facts::Facts;
-use crate::model::ids::Rev;
+use crate::model::ids::{Rev, TaskPath};
 use crate::model::lens::LensName;
 use crate::model::lines::Ends;
 use crate::model::refusal::Refusal;
@@ -123,11 +126,12 @@ impl Answer for Facade {
     let mut lines = BTreeMap::new();
     for (task, lens) in view::failures(&record).map_err(Refusal::internal)? {
       let began = started.contains(&task);
+      let scrubber = live_scrubber(&record, task, began)?;
       // A failure with no lens shows the last lines of each stream.
       let Some(lens) = lens else {
         let logs =
           [Stream::Stderr, Stream::Stdout].map(|stream| self.host.log(&record.id, task, stream));
-        lines.insert(task, tails(&logs, began, asked.budget)?);
+        lines.insert(task, tails(&logs, began, asked.budget, scrubber.as_ref())?);
         continue;
       };
       // A seal task that failed shows the .errors copies of its gates that
@@ -137,7 +141,7 @@ impl Answer for Facade {
         let log = self.host.log(&record.id, task, Stream::Stdout);
         let rev = &record.spec.work.workspace.rev;
         let ends = Ends::new(Window::Head, None, room(asked.budget));
-        lens_lines(lens, rev, &log, began, ends)?
+        lens_lines(lens, rev, &log, began, ends, scrubber.as_ref())?
       } else {
         let copies: Vec<PathBuf> = kept
           .into_iter()
@@ -160,11 +164,21 @@ impl Answer for Facade {
     }
     let began = view::started(&record).contains(&asked.task);
     let log = self.host.log(&record.id, asked.task, asked.stream);
+    let scrubber = live_scrubber(&record, asked.task, began)?;
+    let scrubber = scrubber.as_ref();
     let lines = match asked.lens {
-      None => raw_lines(&log, began, asked.window, asked.lines, asked.budget)?,
+      None => raw_lines(
+        &log,
+        began,
+        asked.window,
+        asked.lines,
+        asked.budget,
+        scrubber,
+      )?,
       Some(lens) => {
         let ends = Ends::new(asked.window, asked.lines, room(asked.budget));
-        lens_lines(lens, &record.spec.work.workspace.rev, &log, began, ends)?
+        let rev = &record.spec.work.workspace.rev;
+        lens_lines(lens, rev, &log, began, ends, scrubber)?
       }
     };
     view::logs(lines, asked.lens.is_none(), asked.budget).map_err(Refusal::internal)
@@ -189,9 +203,10 @@ fn raw_lines(
   window: Window,
   most: Option<NonZeroU64>,
   budget: Budget,
+  scrubber: Option<&Scrubber>,
 ) -> Result<Lines, Refusal> {
   let mut count = LineCount::windowed(window, most, budget);
-  match for_each_chunk(log, |chunk| count.feed(chunk)) {
+  match chunks(scrubber, log, |chunk| count.feed(chunk)) {
     Ok(()) => Ok(count.finish()),
     Err(error) => unread(log, began, &error),
   }
@@ -199,10 +214,15 @@ fn raw_lines(
 
 /// The last lines of each of a task's logs that is not empty, in their order,
 /// stderr first: what a failure with no lens shows.
-fn tails(logs: &[PathBuf], began: bool, budget: Budget) -> Result<Vec<Lines>, Refusal> {
+fn tails(
+  logs: &[PathBuf],
+  began: bool,
+  budget: Budget,
+  scrubber: Option<&Scrubber>,
+) -> Result<Vec<Lines>, Refusal> {
   let mut parts = Vec::with_capacity(logs.len());
   for log in logs {
-    let held = raw_lines(log, began, Window::Tail, None, budget)?;
+    let held = raw_lines(log, began, Window::Tail, None, budget, scrubber)?;
     if held.total > 0 {
       parts.push(held);
     }
@@ -247,11 +267,36 @@ fn lens_lines(
   log: &Path,
   began: bool,
   ends: Ends,
+  scrubber: Option<&Scrubber>,
 ) -> Result<Lines, Refusal> {
-  match HostLenses.lines(&lens, rev, log, ends) {
+  match HostLenses.lines(&lens, rev, log, ends, scrubber) {
     Ok(lines) => Ok(lines),
     Err(error) => unread(log, began, &error),
   }
+}
+
+/// The scrubber of the secrets of a task whose logs are not sealed, which
+/// may still hold their values: a task that runs, or one that cymgr did not
+/// keep. It takes each value as its file holds it now. cymgr scrubbed a
+/// sealed log at the task's end. A value that the host cannot read refuses the
+/// view, so no view shows it.
+fn live_scrubber(
+  record: &Record,
+  task: TaskPath,
+  began: bool,
+) -> Result<Option<Scrubber>, Refusal> {
+  let Some(secrets) = &record.spec.secrets else {
+    return Ok(None);
+  };
+  if !began || view::sealed(record, task) {
+    return Ok(None);
+  }
+  let verb = view::verb_of(record, task).map_err(Refusal::internal)?;
+  let Some(carried) = verb.and_then(|verb| record.spec.secrets_of(&verb)) else {
+    return Ok(None);
+  };
+  let values = secrets::values(&secrets.dir, carried).map_err(Refusal::internal)?;
+  Ok(Some(secrets::scrubber(&values)))
 }
 
 /// A log that the host could not read. A task that has not started has no

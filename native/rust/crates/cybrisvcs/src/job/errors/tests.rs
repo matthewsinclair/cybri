@@ -35,10 +35,13 @@ fn an_errors_file_is_kept_only_as_a_regular_file_inside_the_workspace() {
   fs::write(run.join("over.errors"), vec![b'x'; most + 1]).unwrap();
 
   let to = dir.path().join("copy");
-  assert_eq!(keep(&workspace, "tmp/test/a.errors", &to), ErrorsFile::Kept);
+  assert_eq!(
+    keep(&workspace, "tmp/test/a.errors", &to, None),
+    ErrorsFile::Kept
+  );
   assert_eq!(fs::read(&to).unwrap(), text);
   assert_eq!(
-    keep(&workspace, "tmp/test/full.errors", &to),
+    keep(&workspace, "tmp/test/full.errors", &to, None),
     ErrorsFile::Kept
   );
 
@@ -59,7 +62,7 @@ fn an_errors_file_is_kept_only_as_a_regular_file_inside_the_workspace() {
     ("tmp/test/a.errors/x", ErrorsFile::Missing),
   ] {
     let refused = dir.path().join("refused");
-    assert_eq!(keep(&workspace, path, &refused), why, "{path:?}");
+    assert_eq!(keep(&workspace, path, &refused, None), why, "{path:?}");
     assert!(!refused.exists(), "{path:?}: no copy");
   }
 }
