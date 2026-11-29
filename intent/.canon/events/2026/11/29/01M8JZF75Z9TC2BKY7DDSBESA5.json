@@ -1,0 +1,15 @@
+{
+  "id": "01M8JZF75Z9TC2BKY7DDSBESA5",
+  "ts": "2026-11-29T06:21:54.239Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "W1 expected-answer run, for the test on two workers (hv decision 58; the pen rulings of devbin-vc decision 385): cc driver in cc scratch at 20261129/w1-answers/w1-answers.zsh, sha256 d744bbf9, whose dry mode passed at 06:20Z by date -u. 8 revisions, one job and one task at a time, through a cybrid of its own on the binaries of B2, the build of main at 6ce50d4 by dc (cybri b81b3d5d, cybrid 52c3c4df, cywkr 3fcefcf9), in the bats lane, bound 1800 s, about 15 minutes. It writes answers/<rev>.txt in the form of the measure, times.tsv, tasks.tsv, and manifest.sha256, and it checks the answer of the first revision against the expected answer of the measure. It waits for the ask of vc and the grant of the Desk. The measure batch goes first if both asks are ready, and nothing runs beside it."
+  }
+}

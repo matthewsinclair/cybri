@@ -1,0 +1,16 @@
+{
+  "id": "01M8JZKYC07APV6VWCYJP083YN",
+  "ts": "2026-11-29T06:24:29.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The test on two workers (hv decisions 54 and 58: W1 with 8 revisions, on gyges and rhadamanth). The plan is in cc scratch at 20261128/two-workers/plan.md (e197a4cc), with changes.md beside it, and the open choices are in 20261129/two-workers/choices.md (574aba52). The pen ruled on them at 06:13Z by date -u (devbin-vc decision 385; hv may reverse each one): two arms, 3 runs of each; the statements name the split by revision id; USD 2 a run, and a stop at USD 5 in all; the policy 8 x 3 on rhadamanth and 4 x 4 on gyges (jobs_at_once x tasks_at_once). One submit for several revisions stays for hv. The split rule, as cc gave it to vc at 06:24Z: from the measured task times of both hosts (the tasks.tsv of the W1 answer run, doing 13, and the proof job on gyges), the split that makes the larger of the two modelled host times smallest, so a slower or a faster gyges gives its own split. dc facts hold for cc (dc scratch, 20261129/gyges/acts.md, 12e871ff): a task HOME needs no git config for W1; the plist needs ProcessType Interactive; a stop ends each job through the client first. Open for the pen, with the count of waits by dc and the view of cc (yes, in both arms, with a second answer run): the env pair EMAIL=cybrid@invalid, which by the read of git source by dc takes away the wait of about 5 s for each git command in a test that writes a reflog entry. Order: the W1 answer run; hv own go for gyges, which the Desk put to hv by 06:02:49Z, then the acts of dc (M); the proof job on gyges at 2e26e194; the split from the measured times, and if they give no gain at 8 revisions, vc puts the count to hv again; ic builds the arms (S), and cc gives the policy values, the reads, and the stops (XS); one booked run of the 6 runs; vc gives hv the table."
+  }
+}
