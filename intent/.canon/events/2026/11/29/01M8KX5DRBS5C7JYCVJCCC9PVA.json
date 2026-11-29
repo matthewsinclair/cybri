@@ -1,0 +1,16 @@
+{
+  "id": "01M8KX5DRBS5C7JYCVJCCC9PVA",
+  "ts": "2026-11-29T15:00:50.571Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: one stack and one install, by hv's decisions 89, 90, and 91. Its plan is in cc's scratch at 20261129/host-bank/plan.md, the ninth form (42d326cd), with the build's notes beside it in build.md. hv answered questions 5 and 6 (decision 91), and the read for insight 3 came at 12:41:21Z by date -u (package 21). cc's commits come first in the stack, then ic's, then dc's, with one proof chain at the end and reds by planted defects. Green and shared on branch cc/81f8: the shapes commit (317c8e0), package 4 (208ecf5), package 12 with package 2's host part (92fd1dd), and package 17's types (b286a4a). Next: package 3's host part (config), then 13, 14, 15, 18, 20, 21, 5, 6, 7, 8's host part, 16, and the rest of 17; check all before the chain; and the red map for the chain."
+  }
+}
