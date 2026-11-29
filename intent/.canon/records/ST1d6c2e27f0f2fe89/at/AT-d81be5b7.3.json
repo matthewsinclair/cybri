@@ -1,0 +1,10 @@
+{
+  "id": "AT-d81be5b7.3",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/window/tests.rs",
+  "covers": [
+    "AC-d81be5b7.1",
+    "AC-d81be5b7.2"
+  ],
+  "status": "to-write"
+}
