@@ -1,0 +1,8 @@
+{
+  "id": "AC-f40ef29e.1",
+  "text": "The client's ssh link stays live. The client's ssh arguments name ServerAliveInterval and ServerAliveCountMax. After hello, the client reads each answer within the call's bound and a margin that the code names, so a test with a bridge that goes silent after hello sees the client end with a connection error within that time, and the job is not cancelled by it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

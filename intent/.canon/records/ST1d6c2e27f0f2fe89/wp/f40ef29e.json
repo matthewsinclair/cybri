@@ -1,0 +1,10 @@
+{
+  "id": "f40ef29e",
+  "origin": "01M8K0E8V5480FH7SQMZJ0XTNW",
+  "title": "The client's ssh link stays live: keepalive, and a read bound after hello",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "The research note on FleetLayer (insight 8) found a gap in the client, and vc checked it in the code: the client gives ssh no keepalive option, and after hello it reads each answer with no time limit. So a call on a link that broke with no close message has no end. The test on two workers sends each call to gyges over ssh, with waits of up to 240 s. The client gives ssh `ServerAliveInterval` and `ServerAliveCountMax`, and it reads each answer within the call's bound and a margin that the code names. A broken link then ends in a connection error, and the job goes on on its host. No change of the wire. devbin-vc ruled it under the pen while hv is away (hv's decision 65). It stacks with B1 of ST1d6c2e2/977d in one proof chain after the measure batch.",
+  "body": "",
+  "preamble": ""
+}

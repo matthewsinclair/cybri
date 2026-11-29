@@ -1,0 +1,15 @@
+{
+  "id": "01M8K0E8V5480FH7SQMZJ0XTNW",
+  "ts": "2026-11-29T06:38:51.750Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/f40ef29e"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "The client's ssh link stays live: keepalive, and a read bound after hello"
+  }
+}

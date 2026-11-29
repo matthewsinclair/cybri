@@ -1,0 +1,15 @@
+{
+  "id": "01M8K0F3C9SSWHNM0W57SMFWJD",
+  "ts": "2026-11-29T06:39:18.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The research note on FleetLayer, docs/research/fleetlayer-deepdive.md, on main as 6e10551: the rulings of devbin-vc under the pen on its insights, its decision 386, which it sent vc at 06:38Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. The word of hv before a time away (decision 65) gives a go to plan, build, and test the useful insights, and vc sent devbin-vc two insights to build now. The rulings. Build insight 1 now, the waits from the comlog: after the END of the batch of runs, the report of ic over the comlogs of its runs gives each job's wait for its lane, its time to make the workspace, and its task time, summed for each host, with no run and no spend. Build insight 8 now, a live ssh link: a new package of size XS on ST1d6c2e2, with its red test first, stacked with B1 of dc in one proof chain after the batch. vc made it as ST1d6c2e2/f40e (f40ef29e), with one criterion. The other nine insights go to the next round of hv, as the note places them: 3, 5, 6, 7, and 10 in the host bank of step 5, and 2, 4, 9, and 11 in the swarm. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's."
+  }
+}
