@@ -1,0 +1,14 @@
+{
+  "id": "01M8K8NW8H25TCHJRXSVMRQEFN",
+  "ts": "2026-11-29T09:02:49.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cc55ce53.3"
+  },
+  "payload": {
+    "evidence": "The batch ran on 2026-11-29 on hv's go before a time away (decision 65), with the list and its cost ruled by devbin-vc under the pen (decisions 66 and 73), and ic's table is in its scratch under cc55 (fields.zsh, runline.zsh). Check runs on B2, MCP arm: green 4 API calls, USD 0.089, 124 s, against the second measure's 4 to 5 calls; red 4 calls, USD 0.082, 496 s, against 5 to 6; no status or result after the end of a wait; 17 and 20 run steps, no each step. Harder job, medians of 3 runs: shell 12 of 13 checks (13 of 13 by cc's rule, decision 77), 13 calls, 4,671 output tokens, 268 s, USD 0.172; MCP arm on B3's client with the log tail 13 of 13, 6 calls, 3,138 output tokens, 257 s, USD 0.147. So the MCP arm is under the shell in calls and in USD on all three jobs, the pass line of decision 55. Runs that differed and that vc told hv of: the MCP arm's run on B2 before the log tail, 7 of 13; the shell's helpers.bats row; run 4, void on the API credit. The guard cut one wait, in that run on B2. Spent USD 1.592 of 5."
+  }
+}

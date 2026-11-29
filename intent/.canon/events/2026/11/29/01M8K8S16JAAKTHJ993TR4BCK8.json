@@ -1,0 +1,15 @@
+{
+  "id": "01M8K8S16JAAKTHJ993TR4BCK8",
+  "ts": "2026-11-29T09:04:32.978Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The install on gyges, after its launchd step failed: the ruling of devbin-vc under the pen, its decision 394, which it sent vc and dc at 09:03Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. G4, the install on gyges, failed at its last step: launchctl bootstrap into the user domain answered \"Bootstrap failed: 5: Input/output error\". The binaries, the config dir, and the data dir are on gyges, with no key line, no agent, no socket, and no process, and the remove covers them by the install's records. The cause, by the read of dc with no act: the plist named no LimitLoadToSessionType, so it is an Aqua agent, and the user domain that sshd makes is a Background session, which refuses it. That was the premise that the list of dc marked as not tested. dc gave two options, and vc recommended the first. The ruling: option 1. The plist of layout-macos.zsh gets LimitLoadToSessionType Background, try-macos.zsh gets a plant for it, and the wrapper of dc gets its fix. The chain is try-macos.zsh --reds with the new plant, and test all and check all on the tip. The Linux regression is dropped, because the change is only in the macOS branch, which returns at once on Linux, and that run passed today on these scripts: the pen stops a check that repeats one. Then vc lands it with a push scan, and dc does the remove, G3b, G4, and G5 on the ACK of gyges-sysadm and the grant of the Desk. G5's new login checks, before any arm runs, the premise that a Background agent outlives the ssh login. Option 2, cybrid started by hand, left the list of dc and was not taken. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's."
+  }
+}
