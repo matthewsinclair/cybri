@@ -1,0 +1,14 @@
+{
+  "id": "01M8KG6GWFVATXAC08Z7GZB45Z",
+  "ts": "2026-11-29T11:14:15.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0.1"
+  },
+  "payload": {
+    "evidence": "hv's decision 80 on hv's board, 2026-11-29: go on the spike, typed in vc's window at 09:25:13Z after the measure of step 3, where design.md places the go or the stop"
+  }
+}

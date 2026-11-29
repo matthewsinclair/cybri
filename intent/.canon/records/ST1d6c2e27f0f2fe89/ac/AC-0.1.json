@@ -3,6 +3,7 @@
   "text": "hv has ruled on the spike: go or stop.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv's decision 80 on hv's board, 2026-11-29: go on the spike, typed in vc's window at 09:25:13Z after the measure of step 3, where design.md places the go or the stop"
   }
 }
