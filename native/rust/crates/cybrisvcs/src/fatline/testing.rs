@@ -177,6 +177,9 @@ pub struct Fake {
   mirror: bool,
   /// Each chunk that reached the mirror, as serve read it.
   chunks: Mutex<Vec<TreePut>>,
+  /// A revision whose submit the fake refuses with this refusal, while the
+  /// submits of the other revisions go on.
+  refused_rev: Mutex<Option<(Rev, Refusal)>>,
 }
 
 impl Fake {
@@ -206,6 +209,12 @@ impl Fake {
   /// Sets the refusal that each function but `admit` gives. None ends it.
   pub fn refuse(&self, refusal: Option<Refusal>) {
     *self.refusal.lock().unwrap() = refusal;
+  }
+
+  /// Sets the refusal of each submit whose work is at `rev`, while the
+  /// submits at other revisions get their job.
+  pub fn refuse_rev(&self, rev: Rev, refusal: Refusal) {
+    *self.refused_rev.lock().unwrap() = Some((rev, refusal));
   }
 
   /// Sets the verdict of the job's result. With none, the job has not
@@ -291,6 +300,16 @@ impl Answer for Fake {
   }
 
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
+    let refused = self.refused_rev.lock().unwrap().clone();
+    if let Some((_, refusal)) = refused.filter(|(rev, _)| *rev == submit.work.workspace.rev) {
+      self.calls.lock().unwrap().push(Call {
+        method: Method::Submit,
+        caller: caller.clone(),
+        params: serde_json::to_value(&submit).unwrap(),
+        result: None,
+      });
+      return Err(refusal);
+    }
     self.answer(Method::Submit, caller, &submit, Submitted { job: job() })
   }
 

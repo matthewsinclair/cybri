@@ -26,18 +26,42 @@
 //! The tests of the end itself are the acceptance test AT-9a3c7dc3.1, in
 //! cybrisvcs's fatline/end/tests.rs, and those of the command line's wait
 //! are AT-9a3c7dc3.5, in cli/tests.rs.
+//!
+//! The acceptance tests AT-6afed86c.1, .2, and .3, for AC-6afed86c.1, .2,
+//! and .3, are the tool's shape of one submit for several revisions.
+//! AT-6afed86c.1: cybri_submit's revisions take 1 to MOST_REVISIONS distinct
+//! commits in the shape of a work's revision, the work then leaves its
+//! revision out, and a call that names both or neither, or a list out of its
+//! bounds, is a tool error with no call. AT-6afed86c.2: the tool sends one
+//! submit for each revision, in order, on one connection, each with the
+//! request id that request_at gives, and a request over the room or two
+//! revisions that share their first hex digits is a tool error with no call.
+//! AT-6afed86c.3: the answer has one row for each revision in order, with its
+//! job or its refusal, and exit_only_tasks once; a refusal goes on to the
+//! next revision, and a failure of the link stops the list, with a failed
+//! row and a not_sent row for each revision after it. The tests of the
+//! model's part are AT-6afed86c.4 and .5, in cybrisvcs's model/calls.rs.
 
 use std::cell::RefCell;
 use std::collections::VecDeque;
+use std::io::BufReader;
+use std::os::unix::net::UnixStream;
+use std::thread;
 
 use cybrisvcs::fatline::end::{Read, default_budget, end};
-use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, job, sent, serving, work};
-use cybrisvcs::model::calls::Waited;
+use cybrisvcs::fatline::lines::{LineRead, read_line};
+use cybrisvcs::fatline::serve::served;
+use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, host_peer, job, sent, serving, work};
+use cybrisvcs::model::calls::{Submitted, Waited, request_at};
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::wire::Budget;
+use cybrisvcs::wire::envelope::{Id, Message, Response};
+use cybrisvcs::wire::hello::HelloOk;
+use cybrisvcs::wire::line::{decode_line, encode_line};
+use cybrisvcs::wire::version::CURRENT;
 
 use super::*;
 use crate::cli::peer;
@@ -184,7 +208,13 @@ fn each_view_takes_a_budget_from_the_smallest_to_the_largest_with_the_default() 
 #[test]
 fn a_submits_work_is_the_works_schema_with_the_lenses_that_a_host_reads() {
   let work = &input_schema("cybri_submit")["properties"]["work"];
-  let model = cybrisvcs::model::work::schema(&HostLenses::reads());
+  let mut model = cybrisvcs::model::work::schema(&HostLenses::reads());
+  // AT-6afed86c.1: the tool's work leaves its revision out with revisions,
+  // so the tool's schema does not require it, and else is the model's.
+  model["properties"]["workspace"]["required"]
+    .as_array_mut()
+    .unwrap()
+    .retain(|key| key != "rev");
   assert_eq!(work, &model, "{work}");
 }
 
@@ -669,4 +699,335 @@ fn json_rpc_errors_for_a_bad_line_an_unknown_method_or_tool_and_no_answer_to_a_n
     .unwrap();
   assert_eq!(ping["result"], json!({}));
   assert!(fake.methods().is_empty());
+}
+
+/// The hex digits of a full revision of the fixture's work.
+fn full_hex() -> usize {
+  work().workspace.rev.as_str().len()
+}
+
+/// A full revision whose first REVISION_SUFFIX_HEX digits are `digit` and
+/// whose others are 0. Two of them made of different digits differ in their
+/// first digits alone, so a request id from any other part of them is one
+/// id for both.
+fn rev_of(digit: char) -> Rev {
+  let head = digit.to_string().repeat(REVISION_SUFFIX_HEX);
+  Rev::parse(&format!(
+    "{head}{}",
+    "0".repeat(full_hex() - REVISION_SUFFIX_HEX)
+  ))
+  .unwrap()
+}
+
+/// The fixture's work as a client sends it, with no revision of its own.
+fn sent_with_no_rev() -> Value {
+  let mut sent = sent(&work());
+  sent["workspace"].as_object_mut().unwrap().remove("rev");
+  sent
+}
+
+/// cybri_submit's arguments for the fixture's work at each of `revisions`.
+fn submit_with(revisions: &[Rev]) -> Value {
+  json!({ "request": "r1", "work": sent_with_no_rev(), "revisions": revisions })
+}
+
+/// The result of cybri_submit with `arguments` against a fresh fake, and
+/// that fake.
+fn submitted(arguments: Value) -> (Value, Fake) {
+  let fake = Fake::default();
+  let mut server = server_of(&["h1"]);
+  let result = tool(&mut server, &fake, "cybri_submit", arguments);
+  (result, fake)
+}
+
+/// A part of AT-6afed86c.1: revisions take 1 to MOST_REVISIONS distinct
+/// commits, each in the shape of the work's own revision, and the request's
+/// words give its room. The tool's words say when to name revisions and what
+/// the answer holds (AC-6afed86c.4).
+#[test]
+fn a_submit_s_revisions_take_up_to_the_most_distinct_commits_in_the_shape_of_a_work_s_revision() {
+  let schema = input_schema("cybri_submit");
+  let revisions = &schema["properties"]["revisions"];
+  assert_eq!(revisions["type"], json!("array"));
+  assert_eq!(revisions["minItems"], json!(1));
+  assert_eq!(revisions["maxItems"], json!(MOST_REVISIONS));
+  assert_eq!(revisions["uniqueItems"], json!(true));
+  let model = cybrisvcs::model::work::schema(&HostLenses::reads());
+  assert_eq!(
+    revisions["items"],
+    model["properties"]["workspace"]["properties"]["rev"]
+  );
+  assert!(
+    !schema["required"]
+      .as_array()
+      .unwrap()
+      .contains(&json!(REVISIONS))
+  );
+  let request = &schema["properties"]["request"];
+  assert_eq!(request["maxLength"], json!(RequestId::MAX));
+  let words = request["description"].as_str().unwrap();
+  for part in [
+    REQUEST_ROOM_WITH_REVISION.to_string(),
+    REVISION_SUFFIX_HEX.to_string(),
+    REVISION_MARK.to_owned(),
+  ] {
+    assert!(words.contains(&part), "{words}");
+  }
+  let listed = server_of(&["h1"]).tools();
+  let submit = listed
+    .iter()
+    .find(|tool| tool["name"] == json!("cybri_submit"))
+    .unwrap();
+  let said = submit["description"].as_str().unwrap();
+  for part in [
+    REVISIONS,
+    "workspace.rev",
+    "refusal",
+    "failed",
+    "not_sent",
+    "same arguments",
+  ] {
+    assert!(said.contains(part), "{said}");
+  }
+}
+
+/// A part of AT-6afed86c.1: a submit that names its work's revision and
+/// revisions too, or neither, is a tool error, and no call goes.
+#[test]
+fn a_submit_that_names_both_a_revision_and_revisions_or_neither_is_a_tool_error_and_no_call_goes() {
+  let both = json!({ "request": "r1", "work": sent(&work()), "revisions": [rev_of('1')] });
+  let neither = json!({ "request": "r1", "work": sent_with_no_rev() });
+  for arguments in [both, neither] {
+    let (result, fake) = submitted(arguments);
+    assert_eq!(result["isError"], json!(true), "{result}");
+    let text = result["content"][0]["text"].as_str().unwrap();
+    assert!(text.contains("revision"), "{text}");
+    assert!(fake.methods().is_empty(), "the submit reached a host");
+  }
+}
+
+/// A part of AT-6afed86c.1: a list with no revision, with more than the
+/// most, or with one that is not a full commit id, is a tool error, and no
+/// call goes.
+#[test]
+fn a_list_of_revisions_out_of_its_bounds_is_a_tool_error_and_no_call_goes() {
+  // One more than the most, each with first digits of its own, so that the
+  // list is refused for its count alone.
+  let tail = "0".repeat(full_hex() - REVISION_SUFFIX_HEX);
+  let many: Vec<Value> = (0..=MOST_REVISIONS)
+    .map(|n| json!(format!("{n:0width$x}{tail}", width = REVISION_SUFFIX_HEX)))
+    .collect();
+  for list in [json!([]), Value::Array(many), json!(["abc"])] {
+    let (result, fake) =
+      submitted(json!({ "request": "r1", "work": sent_with_no_rev(), "revisions": list }));
+    assert_eq!(result["isError"], json!(true), "{result}");
+    assert!(fake.methods().is_empty(), "the submit reached a host");
+  }
+}
+
+/// A part of AT-6afed86c.2: the tool sends one submit for each revision, in
+/// the list's order, on one connection, each with the request id of the
+/// criterion's form, which request_at gives: the request id, the mark, and
+/// the revision's first hex digits. Each work is at its revision.
+#[test]
+fn a_submit_with_revisions_sends_one_submit_for_each_in_order_with_its_request_id() {
+  let revisions = [rev_of('1'), rev_of('2'), rev_of('3')];
+  let (result, fake) = submitted(submit_with(&revisions));
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let mut want = vec![Method::Hello];
+  want.extend(revisions.iter().map(|_| Method::Submit));
+  assert_eq!(fake.methods(), want);
+  let request = RequestId::parse("r1").unwrap();
+  let given = params_of(&fake, Method::Submit);
+  assert_eq!(given.len(), revisions.len());
+  for (rev, params) in revisions.iter().zip(&given) {
+    let submit: Submit = serde_json::from_value(params.clone()).unwrap();
+    let form = format!(
+      "{request}{REVISION_MARK}{}",
+      &rev.as_str()[..REVISION_SUFFIX_HEX]
+    );
+    assert_eq!(submit.request.as_str(), form);
+    assert_eq!(submit.request, request_at(&request, rev).unwrap());
+    let mut at = work();
+    at.workspace.rev = rev.clone();
+    assert_eq!(submit.work, at);
+  }
+}
+
+/// A part of AT-6afed86c.2: with revisions, a request id longer than the
+/// room is a tool error that names the room, and no call goes, and one as
+/// long as the room goes.
+#[test]
+fn a_request_over_the_room_with_revisions_is_a_tool_error_and_no_call_goes() {
+  for (bytes, refused) in [
+    (REQUEST_ROOM_WITH_REVISION + 1, true),
+    (REQUEST_ROOM_WITH_REVISION, false),
+  ] {
+    let mut arguments = submit_with(&[rev_of('1')]);
+    arguments["request"] = json!("r".repeat(bytes));
+    let (result, fake) = submitted(arguments);
+    assert_eq!(result["isError"], json!(refused), "{result}");
+    assert_eq!(fake.methods().is_empty(), refused, "{result}");
+    if refused {
+      let text = result["content"][0]["text"].as_str().unwrap();
+      assert!(
+        text.contains(&REQUEST_ROOM_WITH_REVISION.to_string()),
+        "{text}"
+      );
+    }
+  }
+}
+
+/// A part of AT-6afed86c.2: two revisions that share their first hex
+/// digits would give one request id, so the list is a tool error, and no
+/// call goes.
+#[test]
+fn a_list_whose_revisions_share_their_first_hex_digits_is_a_tool_error_and_no_call_goes() {
+  let full = work().workspace.rev.as_str().len();
+  let head = "a".repeat(REVISION_SUFFIX_HEX);
+  let one = Rev::parse(&format!("{head}{}", "b".repeat(full - REVISION_SUFFIX_HEX))).unwrap();
+  let two = Rev::parse(&format!("{head}{}", "c".repeat(full - REVISION_SUFFIX_HEX))).unwrap();
+  let (result, fake) = submitted(submit_with(&[one, two]));
+  assert_eq!(result["isError"], json!(true), "{result}");
+  let text = result["content"][0]["text"].as_str().unwrap();
+  assert!(text.contains("share"), "{text}");
+  assert!(fake.methods().is_empty(), "the submit reached a host");
+}
+
+/// A part of AT-6afed86c.3: the answer has one row for each revision, in
+/// the list's order, with the revision and its job, and exit_only_tasks
+/// once, from the work.
+#[test]
+fn the_answer_gives_each_revision_its_job_in_order_and_exit_only_tasks_once() {
+  let revisions = [rev_of('1'), rev_of('2')];
+  let (result, _fake) = submitted(submit_with(&revisions));
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let answer = &result["structuredContent"];
+  let rows = answer["jobs"].as_array().unwrap();
+  assert_eq!(rows.len(), revisions.len());
+  for (row, rev) in rows.iter().zip(&revisions) {
+    assert_eq!(row["rev"], json!(rev.as_str()), "{row}");
+    assert_eq!(row["job"], json!(job()), "{row}");
+    assert!(row.get("exit_only_tasks").is_none(), "{row}");
+  }
+  assert_eq!(
+    answer["exit_only_tasks"],
+    json!(work().exit_only_tasks().unwrap())
+  );
+}
+
+/// A part of AT-6afed86c.3: a refusal of one revision is its row, with the
+/// host's error object, and the revisions after it still go.
+#[test]
+fn a_refusal_of_one_revision_is_its_row_and_the_revisions_after_it_still_go() {
+  let revisions = [rev_of('1'), rev_of('2'), rev_of('3')];
+  let fake = Fake::default();
+  let refusal = Refusal::JobUnknown { job: job() };
+  fake.refuse_rev(revisions[1].clone(), refusal.clone());
+  let mut server = server_of(&["h1"]);
+  let result = tool(&mut server, &fake, "cybri_submit", submit_with(&revisions));
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let rows = result["structuredContent"]["jobs"]
+    .as_array()
+    .unwrap()
+    .clone();
+  assert_eq!(rows.len(), revisions.len());
+  assert_eq!(rows[0]["job"], json!(job()), "{result}");
+  let object: ErrorObject = serde_json::from_value(rows[1]["refused"].clone()).unwrap();
+  assert_eq!(object.kind(), refusal.kind());
+  assert_eq!(rows[2]["job"], json!(job()), "{result}");
+  assert_eq!(
+    params_of(&fake, Method::Submit).len(),
+    revisions.len(),
+    "a submit was not sent"
+  );
+}
+
+/// One response line with `result` for the request of `id`.
+fn answer_line<T: Serialize>(id: u64, result: &T) -> Vec<u8> {
+  encode_line(&Message::Response(
+    Response::ok(Id::Num(id), result).unwrap(),
+  ))
+  .unwrap()
+}
+
+/// A part of AT-6afed86c.3: a failure of the link stops the list. The
+/// revision whose submit got no answer has a row that says failed, with the
+/// client's words, and each revision after it has a row that says not_sent,
+/// as no submit of it went.
+#[test]
+fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_after_it() {
+  let revisions = [rev_of('1'), rev_of('2'), rev_of('3')];
+  // A host that answers hello and the first submit, then reads the second
+  // submit and closes the stream with no answer.
+  let (ours, theirs) = UnixStream::pair().unwrap();
+  ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  theirs.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  let host = thread::spawn(move || {
+    let mut reader = BufReader::new(theirs.try_clone().unwrap());
+    let mut writer = theirs;
+    let hello = HelloOk {
+      proto: CURRENT,
+      peer: host_peer(),
+      methods: served(&Fake::default())
+        .into_iter()
+        .map(|method| method.as_str().to_owned())
+        .collect(),
+    };
+    // The method of each line that the host reads, in order.
+    let method_of = |line: &[u8]| match decode_line(line).unwrap() {
+      Message::Request(request) => request.method().to_owned(),
+      other => panic!("the host read {other:?}, and a request was due"),
+    };
+    let mut read = Vec::new();
+    for answer in [
+      answer_line(1, &hello),
+      answer_line(2, &Submitted { job: job() }),
+    ] {
+      let LineRead::Line(line) = read_line(&mut reader).unwrap() else {
+        panic!("the host read no line, and a line was due");
+      };
+      read.push(method_of(&line));
+      writer.write_all(&answer).unwrap();
+    }
+    if let Ok(LineRead::Line(line)) = read_line(&mut reader) {
+      read.push(method_of(&line));
+    }
+    read
+  });
+  let stream = RefCell::new(Some(ours));
+  let connect = |_: &Endpoint, _: Option<Trace>| {
+    let stream = stream.borrow_mut().take().ok_or(ClientError::Closed)?;
+    Client::over(stream, &peer())
+  };
+  let call = request(
+    "tools/call",
+    json!({ "name": "cybri_submit", "arguments": submit_with(&revisions) }),
+  );
+  let mut server = server_of(&["h1"]);
+  let answer = server.answer(&call.to_string(), &connect).unwrap();
+  let result = &answer["result"];
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let rows = result["structuredContent"]["jobs"].as_array().unwrap();
+  assert_eq!(rows.len(), revisions.len());
+  assert_eq!(rows[0]["job"], json!(job()), "{result}");
+  assert!(
+    rows[1]["failed"]
+      .as_str()
+      .is_some_and(|words| !words.is_empty()),
+    "{result}"
+  );
+  assert_eq!(rows[2]["not_sent"], json!(true), "{result}");
+  for (row, rev) in rows.iter().zip(&revisions) {
+    assert_eq!(row["rev"], json!(rev.as_str()), "{row}");
+  }
+  // hello, then a submit of each revision up to the one that failed: no
+  // submit of a revision after it went.
+  let failed_at = rows
+    .iter()
+    .position(|row| row.get("failed").is_some())
+    .unwrap();
+  let mut want = vec![Method::Hello.as_str().to_owned()];
+  want.extend((0..=failed_at).map(|_| Method::Submit.as_str().to_owned()));
+  assert_eq!(host.join().unwrap(), want);
 }

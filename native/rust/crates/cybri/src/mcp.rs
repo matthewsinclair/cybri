@@ -27,8 +27,12 @@
 //! goes. It sends the revision of a work that the host does not hold, from
 //! the project's clone, and submits again, once. Its answer also counts the
 //! tasks of the work that end on their exit code alone, as
-//! `exit_only_tasks`. Each tool call is one session with the host: connect,
-//! `hello`, the calls, and the end.
+//! `exit_only_tasks`. With `revisions`, a list of commits, it submits the one
+//! work at each of them on the one host, one job each, in the list's order,
+//! from the submits that [`submits_at`] gives before any send. Its answer then
+//! has one row for each revision, its job, its refusal, or a failure of the
+//! link that stops the list. Each tool call is one session with the host:
+//! connect, `hello`, the calls, and the end.
 //!
 //! The tool calls that start at most [`BATCH_GAP`] after the server's last
 //! answer are one batch, the tool calls of one API call, and a wait in a
@@ -49,8 +53,11 @@ use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::job::files::HostLenses;
-use cybrisvcs::model::calls::{JobRef, JobView, LogsOf, Submit, Wait};
-use cybrisvcs::model::ids::RepoName;
+use cybrisvcs::model::calls::{
+  JobRef, JobView, LogsOf, MOST_REVISIONS, REQUEST_ROOM_WITH_REVISION, REVISION_MARK,
+  REVISION_SUFFIX_HEX, Submit, Wait, submits_at,
+};
+use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::work::{Seconds, Work};
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
@@ -85,6 +92,10 @@ pub const WAIT_CAP_S: u64 = 240;
 /// one API call. A wait in a batch waits at most the cap less the time
 /// since the batch's first call started.
 pub const BATCH_GAP: Duration = Duration::from_millis(500);
+
+/// cybri_submit's argument that names several revisions for one work. The
+/// tool takes it out of the arguments, so it is not a param of the method.
+const REVISIONS: &str = "revisions";
 
 /// The name of the one host when no list is given: the cybrid on this
 /// host, at its own socket.
@@ -149,11 +160,18 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_submit",
     method: Method::Submit,
     params: Params::Submit,
-    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The answer's exit_only_tasks is how many tasks of the work end on their exit code alone, because their run names no test lens. For each of them, exit 0 is a pass, also when tests were skipped.",
+    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The answer's exit_only_tasks is how many tasks of the work end on their exit code alone, because their run names no test lens. For each of them, exit 0 is a pass, also when tests were skipped. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
     properties: || {
       json!({
-        "request": { "type": "string", "description": "An id that you choose for this submit." },
-        "work": work_schema()
+        "request": {
+          "type": "string",
+          "maxLength": RequestId::MAX,
+          "description": format!(
+            "An id that you choose for this submit. With revisions, it has at most {REQUEST_ROOM_WITH_REVISION} bytes, because each job's request id adds \"{REVISION_MARK}\" and the first {REVISION_SUFFIX_HEX} hex digits of its revision."
+          )
+        },
+        "work": submit_work_schema(),
+        "revisions": revisions_schema()
       })
     },
     required: &["request", "work"],
@@ -220,6 +238,37 @@ static TOOLS: [Tool; 7] = [
 /// work before its first submit.
 fn work_schema() -> Value {
   cybrisvcs::model::work::schema(&HostLenses::reads())
+}
+
+/// The schema of cybri_submit's work: the work's schema, but its
+/// workspace's revision is not required, because a submit with `revisions`
+/// leaves it out. The tool refuses a work that names both or neither.
+fn submit_work_schema() -> Value {
+  let mut schema = work_schema();
+  if let Some(required) = schema
+    .pointer_mut("/properties/workspace/required")
+    .and_then(Value::as_array_mut)
+  {
+    required.retain(|key| key != "rev");
+  }
+  schema
+}
+
+/// The schema of cybri_submit's `revisions`: 1 to [`MOST_REVISIONS`]
+/// distinct commits, each in the shape of the work's own revision.
+fn revisions_schema() -> Value {
+  let rev = work_schema()
+    .pointer("/properties/workspace/properties/rev")
+    .cloned()
+    .unwrap_or_else(|| json!({ "type": "string" }));
+  json!({
+    "type": "array",
+    "items": rev,
+    "minItems": 1,
+    "maxItems": MOST_REVISIONS,
+    "uniqueItems": true,
+    "description": "Commits at which to run the one work on this host, one job for each, in this order. With them, leave workspace.rev out of the work."
+  })
 }
 
 /// The schema of a view's budget: the bytes that its answer may take, from
@@ -576,6 +625,9 @@ impl Server {
     };
     let done = match tool.params {
       Params::Wait => self.wait(endpoint, arguments, connect, left),
+      Params::Submit if arguments.contains_key(REVISIONS) => {
+        self.submit_each(endpoint, arguments, connect)
+      }
       _ => checked(tool.params, arguments).and_then(|params| {
         let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
         match tool.params {
@@ -639,6 +691,77 @@ impl Server {
         self.hosts.keys().collect::<Vec<_>>()
       ))),
     }
+  }
+
+  /// Submits one work at each revision of a list, on the one host, from the
+  /// submits that [`submits_at`] gives before any send, so a list or a work
+  /// that is wrong is a tool error and no call goes. They go in the list's
+  /// order on one connection, each as one submit goes, with its send of a
+  /// revision that the host does not hold. The answer's `jobs` has one row
+  /// for each revision: its job, or its refusal with the host's error
+  /// object, and a refusal goes on to the next revision. Any other failure
+  /// stops the list, because the host may or may not hold that revision's
+  /// job: its row says `failed`, with the words, and each later revision's
+  /// row says `not_sent`. `exit_only_tasks` comes once, as each job has the
+  /// same work.
+  fn submit_each(
+    &self,
+    endpoint: &Endpoint,
+    mut arguments: Map<String, Value>,
+    connect: &Connect<'_>,
+  ) -> Result<Value, Failure> {
+    let unfit =
+      |error: &dyn std::fmt::Display| Failure::Failed(format!("the arguments do not fit: {error}"));
+    let revisions: Vec<Rev> =
+      serde_json::from_value(arguments.remove(REVISIONS).unwrap_or(Value::Null))
+        .map_err(|error| unfit(&format!("revisions: {error}")))?;
+    let request: RequestId =
+      serde_json::from_value(arguments.remove("request").unwrap_or(Value::Null))
+        .map_err(|error| unfit(&format!("request: {error}")))?;
+    let sent = arguments.remove("work").unwrap_or(Value::Null);
+    if let Some(key) = arguments.keys().next() {
+      return Err(unfit(&format!("unknown field `{key}`")));
+    }
+    let submits = submits_at(&request, &sent, &revisions).map_err(|error| unfit(&error))?;
+    let exit_only = match submits.first() {
+      Some(submit) => submit
+        .work
+        .exit_only_tasks()
+        .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?,
+      None => 0,
+    };
+    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let mut rows = Vec::with_capacity(submits.len());
+    let mut stopped = false;
+    for submit in &submits {
+      let rev = Value::from(submit.work.workspace.rev.as_str());
+      if stopped {
+        rows.push(json!({ "rev": rev, "not_sent": true }));
+        continue;
+      }
+      let params = serde_json::to_value(submit)
+        .map_err(|error| Failure::Failed(format!("cybri: a submit cannot be written: {error}")))?;
+      match self.submit(&mut client, &params) {
+        Ok(answer) => {
+          let mut row = Map::new();
+          row.insert("rev".to_owned(), rev);
+          if let Value::Object(fields) = answer {
+            row.extend(
+              fields
+                .into_iter()
+                .filter(|(key, _)| key != "exit_only_tasks"),
+            );
+          }
+          rows.push(Value::Object(row));
+        }
+        Err(Failure::Refused(object)) => rows.push(json!({ "rev": rev, "refused": object })),
+        Err(Failure::Failed(words)) => {
+          rows.push(json!({ "rev": rev, "failed": words }));
+          stopped = true;
+        }
+      }
+    }
+    Ok(json!({ "jobs": rows, "exit_only_tasks": exit_only }))
   }
 
   /// Submits a work. A host that does not hold the work's revision refuses
@@ -764,6 +887,17 @@ fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failu
   }
   if params == Params::Submit {
     let work = arguments.get("work").cloned().unwrap_or(Value::Null);
+    // A submit with no revisions must name its work's revision. The schema
+    // does not require it, because a submit with revisions leaves it out.
+    if work
+      .pointer("/workspace")
+      .and_then(Value::as_object)
+      .is_some_and(|workspace| !workspace.contains_key("rev"))
+    {
+      return Err(Failure::Failed(format!(
+        "the arguments do not fit: name the work's revision in workspace.rev, or several revisions in {REVISIONS}"
+      )));
+    }
     Work::read_sent(&work)
       .map_err(|error| Failure::Failed(format!("the arguments do not fit: {error}")))?;
   }
