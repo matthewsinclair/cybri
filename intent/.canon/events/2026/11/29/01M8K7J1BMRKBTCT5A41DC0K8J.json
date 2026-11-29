@@ -1,0 +1,16 @@
+{
+  "id": "01M8K7J1BMRKBTCT5A41DC0K8J",
+  "ts": "2026-11-29T08:43:15.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "The acts G4 to G7 on gyges, from the notice of G3 to G7 (dc's scratch, 20261129/gyges/notice-g3-g7.md, sha256 bfb2fdc5528d3d80), with the client's known-hosts file on rhadamanth (ST1d6c2e2/977d, AC-977dbfe3.3). hv gave its own go (Cybri hv decision 72), and gyges-sysadm ACKed G3 to G7's commands at 08:40:35Z by its date -u. G1 to G3 are done. Released for G4 when gyges-sysadm has checked the seven scripts' sums in the clone and the Desk grants G4; for G5 and G7 by the Desk's grant; for the known-hosts file when gyges-sysadm sends gyges's host key fingerprint through the Desk; for G6 when gyges-sysadm ACKs G6's own short notice with B3's client, and the Desk grants it. What gyges's sysadmin needs from hv goes through the Desk (hv's decision 52)."
+  }
+}

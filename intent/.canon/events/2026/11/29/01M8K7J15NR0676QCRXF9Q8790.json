@@ -1,0 +1,16 @@
+{
+  "id": "01M8K7J15NR0676QCRXF9Q8790",
+  "ts": "2026-11-29T08:43:14.997Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 15,
+    "text": "ST1d6c2e2/977d (M), gyges as a second worker, by the pen's rulings and hv's go for the acts on gyges (Cybri hv decision 72). The stack is landed on main (vc, after hv's reset, Cybri decision 78): B1' as 25cdaa5, after B1's fake owner key line in try-macos.zsh blocked a push, so the test now makes its keys with ssh-keygen. Chain 1 (B1 and f40e) and chain 2 (with 6afe, d81b, and the lock test's fix) were green on their tips, and try-macos --reds on B1' too (dc's scratch, 20261129/b1/runs/). B2's cybrid and cywkr stay on both hosts (kept in dc's scratch at 20261129/b2/bin). B3, the client build at main's tip 652d88c, is green (cybri 3e0cef12, kept in dc's scratch at 20261129/b3/bin). On gyges, as of 2026-11-29 08:42Z by date -u: G1 and G2 are done, and G3 is done (the work dir, and the clone at 25cdaa5 with B2's build). G4 waits for gyges-sysadm's check of the seven scripts' sums in the clone and the Desk's grant; then G5, the client's known-hosts file with gyges's host key fingerprint from gyges-sysadm, and G6's own short notice with B3's client (AC-977dbfe3.3). G7 is the remove at the spike's end. The drivers are in dc's scratch at 20261129/gyges/."
+  }
+}
