@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.15",
+  "text": "The policy gives each verb a class, and each identity and the local caller a ceiling. A job whose plan has a publish verb, or a verb above the caller's ceiling, is parked: it takes no lane and starts no task until a grant.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

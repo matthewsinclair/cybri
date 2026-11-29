@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.13",
+  "text": "config gives the caller its ceiling, the names of its secrets, the policy's lanes, and only the projects of its grant, each with its verbs' class, waits, lens, secrets, and args. It holds no secret's value, digest, path, or address.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

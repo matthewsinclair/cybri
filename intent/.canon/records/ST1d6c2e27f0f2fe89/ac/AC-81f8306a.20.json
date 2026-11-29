@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.20",
+  "text": "A task of a verb that names a secret gets the value in the variable that the policy names, from the secret's own file in cybrid's state dir, by a pipe from cymgr to cywkr. No process's arguments hold the value.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

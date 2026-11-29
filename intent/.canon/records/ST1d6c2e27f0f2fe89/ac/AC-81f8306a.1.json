@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.1",
+  "text": "The policy's read requires each new field, refuses an unknown field, and checks each cross-reference: approver, local, secrets and their envs, ceilings, each lane's memory limit, and devbin.manifests.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.21",
+  "text": "The host removes each secret's value, in each encoded form that the scrubber knows, from a task's logs before any read, and no answer of the host holds a value.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

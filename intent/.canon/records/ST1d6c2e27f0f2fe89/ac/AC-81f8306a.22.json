@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.22",
+  "text": "A run whose verb names a secret that the caller's grant does not hold is refused at submit, with not_allowed and the secret's widening.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

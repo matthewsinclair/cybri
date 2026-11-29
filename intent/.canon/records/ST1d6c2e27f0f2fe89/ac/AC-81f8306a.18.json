@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.18",
+  "text": "A parked job stays parked across a restart of cybrid, its submitter's cancel ends it, and no approval is an MCP tool.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

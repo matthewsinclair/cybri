@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.11",
+  "text": "A logs call takes window head or tail, with tail by default, and says how many bytes come before the window. A failure with no lens shows the last lines of each stream that is not empty, stderr first.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

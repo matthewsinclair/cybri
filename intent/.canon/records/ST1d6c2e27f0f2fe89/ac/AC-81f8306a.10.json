@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.10",
+  "text": "The host opens a .errors file that a seal line names only inside the workspace, with no link, as a regular file, and up to a bound, and it keeps a copy in the job's directory. A file that does not open changes no verdict, and the row names the reason.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

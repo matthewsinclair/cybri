@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.7",
+  "text": "Each other outcome gives its reason by name: seal_red, NotOk, Skipped, NothingPlanned, seal_count_unread {gate, fields}, seal_line_unread {lines, versions, causes}, or no_seal_line {ignored}. The task's row gets seal {gates, ignored, marks}.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.3",
+  "text": "A run that names another lens gets lens_mismatch {verb, lens, named}.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

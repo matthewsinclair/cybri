@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.19",
+  "text": "The host checks each run's arguments against its verb's shape at submit, after each {item} swap. It refuses one that does not fit with args_refused {verb, at, why}, and no value starts with \"-\".",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.28",
+  "text": "After the one install, a facts call on kovacs gives cybri/0.2 and each lane's memory limit, and a task's environment holds the three env pairs.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

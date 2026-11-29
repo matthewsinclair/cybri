@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.16",
+  "text": "approvals.list shows each parked job with its identity, repo, rev, work digest, surface, and each task's verb, class, and args.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

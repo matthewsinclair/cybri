@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.9",
+  "text": "The seal lens applies only to a project whose surface is bin/devbin and whose revision's bin/.devbin/manifest.sha256 has a sum in devbin.manifests. A listed file that differs from its sum gives manifest_mismatch {file, files}.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.6",
+  "text": "On the seal lens, a task passes only when its exit code is 0, each line that the host takes is green, each counted line has failed 0, skipped 0, and passed above 0, and no line is unread.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.26",
+  "text": "A job's unit on a Linux host whose jobs run in systemd's user units gets MemoryMax at its lane's limit, and a task that the limit ends gets a reason by name, not a bare signal.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

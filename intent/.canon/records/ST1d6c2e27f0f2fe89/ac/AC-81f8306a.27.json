@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.27",
+  "text": "cybrid answers a file of expected policy decisions on a policy file, with no serve. install.zsh runs the cases before the restart and stops on a miss. A bats test that does not skip runs them on each policy writer's output.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

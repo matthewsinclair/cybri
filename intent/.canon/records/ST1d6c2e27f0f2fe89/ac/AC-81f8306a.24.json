@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.24",
+  "text": "After an interrupted send, a new send of the same bundle goes on from the byte that chunk_out_of_order names.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

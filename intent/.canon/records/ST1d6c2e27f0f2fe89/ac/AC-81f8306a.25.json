@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.25",
+  "text": "cybrid's log has a line when a stop ends a job's unit with a lost task. Line 61 of tests/step2.bats and the lens test's comment name what their tests do.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
