@@ -1,0 +1,15 @@
+{
+  "id": "01M8K3C8X75MGM617M8JWSR3FT",
+  "ts": "2026-11-29T07:30:12.007Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The order of the stack and of the runs after hv's decision 74: the ruling of devbin-vc under the pen, its decision 391, which it sent vc at 07:29Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. It confirms the order that vc set. Chain 1, now: B1 of dc (ST1d6c2e2/977d) and the live ssh link of ic (ST1d6c2e2/f40e), run by dc. Chain 2, when its banks are banked: the two parts of one submit for several revisions (ST1d6c2e2/6afe, the model part of cc and the shape of ic) and the log tool's tail (ST1d6c2e2/d81b), in the client alone. B3 is one `bin/devbin build` at the tip of main after chain 2. Its client serves the proof of the bring-up on gyges (G6), the three new runs of the MCP arm on the harder job, and the arms of the test on two workers. Both hosts keep the cybrid and the cywkr of B2. This replaces the build after chain 1 of decision 70. After the credit of hv, the runs go each alone on rhadamanth: the three runs of the shell on the harder job, which need no build and can go first in any gap with no chain running, then the three runs of the MCP arm, then the arms of the test on two workers. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's."
+  }
+}

@@ -620,6 +620,14 @@
       "text": "Two answers of hv by the question dialog after the credit of the API key ran low: credit now, and the fix of the log tool now. The batch of runs ended at 07:20:09Z on a low credit balance of the API key of hv: runs 0 to 3 stand, run 4 is void, and runs 5 to 8 did not run, for about USD 0.55. hv answered by the question dialog in the window of devbin-vc, which read the answers by 07:27Z by its clock and relayed them to vc, its decision 390. hv chose the recommended option of each. One: \"I'll add credit now\". hv tops up the account of the API key and says so in the window of devbin-vc. Then devbin-vc gives the word, and the runs with a Claude session go on within the caps already set: the runs of the shell on the harder job, the new runs of the MCP arm, and the arms of the test on two workers. Two: \"A: fix it now\". The log tool reads from the end of a log by default and keeps the last lines in a budget of 16 KB, in the client alone, with no change of the wire or the host. It goes in the stack with B1, f40e, and the change for several revisions, and then the MCP arm runs the harder job 3 times again, for about USD 1. Source: hv on 2026-11-29, by the question dialog in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are the labels of the options that hv chose.",
       "state": "live",
       "recorded_at": "2026-11-29T07:28:04.000Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 75,
+      "text": "The order of the stack and of the runs after hv's decision 74: the ruling of devbin-vc under the pen, its decision 391, which it sent vc at 07:29Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. It confirms the order that vc set. Chain 1, now: B1 of dc (ST1d6c2e2/977d) and the live ssh link of ic (ST1d6c2e2/f40e), run by dc. Chain 2, when its banks are banked: the two parts of one submit for several revisions (ST1d6c2e2/6afe, the model part of cc and the shape of ic) and the log tool's tail (ST1d6c2e2/d81b), in the client alone. B3 is one `bin/devbin build` at the tip of main after chain 2. Its client serves the proof of the bring-up on gyges (G6), the three new runs of the MCP arm on the harder job, and the arms of the test on two workers. Both hosts keep the cybrid and the cywkr of B2. This replaces the build after chain 1 of decision 70. After the credit of hv, the runs go each alone on rhadamanth: the three runs of the shell on the harder job, which need no build and can go first in any gap with no chain running, then the three runs of the MCP arm, then the arms of the test on two workers. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-11-29T07:30:12.007Z"
     }
   ],
   "sent": [],
