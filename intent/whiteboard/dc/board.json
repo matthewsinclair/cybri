@@ -640,6 +640,14 @@
       "state": "live",
       "recorded_at": "2026-11-29T13:22:44.992Z",
       "edited_at": "2026-11-29T20:07:40.692Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 33,
+      "text": "When the Highlander fixes of the host bank go in: record vc's ruling of 2026-11-29 in the four issues Iceea221, I204218a, Ic0fe1ff, and I5332267, with intent issues edit in the main checkout. The ruling (dc's proposal, vc's yes): remove.zsh may source helpers from the checkout (the cleanup traps, the newline test, and the job query), and the install's record names its temp files, so that a newer remove finds an older install's files. vc also asks cc to close I6a5b4a4 and I29dc607 as duplicates of I204218a and of I3a97144 with If70c182.",
+      "state": "live",
+      "recorded_at": "2026-11-29T20:12:35.461Z"
     }
   ],
   "sent": [
