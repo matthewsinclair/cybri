@@ -56,6 +56,10 @@ pub enum TaskEnd {
   },
   /// The host stopped the task at its bound, or at its job's bound.
   Bound,
+  /// The job reached its lane's limit of memory, and the host's systemd
+  /// stopped the job's unit with the result oom-kill. The host writes it for
+  /// each task of the job that had started and had no end.
+  MemoryLimit,
   /// The host stopped the task because a client cancelled the job.
   Cancelled,
   /// The process is gone, and no exit status was recorded: eg its cymgr
@@ -118,6 +122,7 @@ mod tests {
       TaskEnd::Exited { code: 1 },
       TaskEnd::Signalled { signal: 9 },
       TaskEnd::Bound,
+      TaskEnd::MemoryLimit,
       TaskEnd::Cancelled,
       TaskEnd::Lost,
       TaskEnd::NotRun {

@@ -58,22 +58,38 @@ pub enum JobsRunIn {
 /// Starts each job's cymgr. cybrid gives its host one launcher.
 pub trait Launcher: Send + Sync {
   /// Starts cymgr for the job in `dir`, as `cybrid job <dir>`, and gives
-  /// back what the host waits on. The doc of each launcher says how cymgr
-  /// gets its name, and how far the start has gone when it returns.
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError>;
+  /// back what the host waits on. `memory_max` is the most bytes of memory
+  /// that the job can use, its lane's limit, or `None` for no limit. The
+  /// doc of each launcher says how cymgr gets its name, how far the start
+  /// has gone when it returns, and how it applies the limit.
+  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError>;
 }
 
 /// A cymgr that a launcher started.
 pub trait Started: Send {
-  /// Waits until the job's cymgr has gone.
-  fn wait(self: Box<Self>) -> io::Result<()>;
+  /// Waits until the job's cymgr has gone, and says how the job's process
+  /// tree ended, as the launcher saw it.
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd>;
+}
+
+/// How a job's process tree ended, as its launcher saw it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnitEnd {
+  /// It ended with no fact of the launcher's own: cymgr's comlog says how
+  /// each task ended.
+  Ended,
+  /// The job reached its limit of memory, and systemd stopped its unit with
+  /// the result oom-kill. So each task that ran then ends at the limit.
+  MemoryLimit,
 }
 
 /// The launcher when the policy's `jobs_run_in` is session, or is not
 /// there. cymgr is a child of cybrid, with `argv[0]` `cymgr`, and it puts
 /// itself in a session of its own (`job::run::own_session`). So a signal to
 /// cybrid's session does not reach the job, and the job goes on when cybrid
-/// stops. The start returns when cymgr's process has started.
+/// stops. The start returns when cymgr's process has started. A session
+/// applies no limit of memory: the policy's read refuses a lane with a
+/// limit when jobs do not run in systemd's user units.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Session {
   cybrid: PathBuf,
@@ -90,7 +106,7 @@ impl Session {
 }
 
 impl Launcher for Session {
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(&self, dir: &JobDir, _: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     let mut command = Command::new(&self.cybrid);
     command.arg0("cymgr").arg("job").arg(dir.root());
     let cymgr = spawn_logged(dir, &mut command, "start cymgr")?;
@@ -147,14 +163,14 @@ struct SessionChild {
 }
 
 impl Started for SessionChild {
-  fn wait(self: Box<Self>) -> io::Result<()> {
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
     let SessionChild { mut cymgr, dir } = *self;
     let status = cymgr.wait()?;
     log_fault(
       &format!("cymgr of the job in {}", dir.root().display()),
       status,
     );
-    Ok(())
+    Ok(UnitEnd::Ended)
   }
 }
 
@@ -202,33 +218,88 @@ fn unit_name(dir: &JobDir) -> Option<String> {
 }
 
 /// The arguments of systemd-run for the job in `dir`, in the unit `unit`:
-/// the user's manager, the unit's name, its collection when it ends, a wait
-/// until it ends, systemd-run's own streams as the unit's, the working
-/// directory of cybrid, and the command. So the unit's output and its errors
-/// go to cymgr's log, with systemd-run's own errors.
-fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str) -> Vec<OsString> {
-  vec![
+/// the user's manager, the unit's name, a wait until it ends, systemd-run's
+/// own streams as the unit's, the working directory of cybrid, `MemoryMax`
+/// at the job's limit of memory, if it has one, and the command. So the
+/// unit's output and its errors go to cymgr's log, with systemd-run's own
+/// errors. The unit is not collected when it fails: it stays until the
+/// launcher has read its result ([`failed_unit`]).
+fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>) -> Vec<OsString> {
+  let mut args = vec![
     OsString::from("--user"),
     OsString::from(format!("--unit={unit}")),
-    OsString::from("--collect"),
     OsString::from("--quiet"),
     OsString::from("--wait"),
     OsString::from("--pipe"),
     OsString::from("--same-dir"),
+  ];
+  if let Some(bytes) = memory_max {
+    args.push(OsString::from(format!("--property=MemoryMax={bytes}")));
+  }
+  args.extend([
     OsString::from("--"),
     cybrid.as_os_str().to_owned(),
     OsString::from("job"),
     dir.root().as_os_str().to_owned(),
-  ]
+  ]);
+  args
+}
+
+/// How a unit ended, by systemd's `Result` of it: `oom-kill` is the end at
+/// the job's limit of memory, and each other result is no fact of the
+/// launcher's own.
+fn unit_end(result: &str) -> UnitEnd {
+  if result.trim() == "oom-kill" {
+    UnitEnd::MemoryLimit
+  } else {
+    UnitEnd::Ended
+  }
+}
+
+/// How the unit `unit`, which failed, ended: its result, as systemd keeps
+/// it for a failed unit. A result that the launcher cannot read puts a line
+/// in cybrid's log, and the job's tasks with no end are then lost. Then the
+/// launcher resets the failed unit, so that systemd unloads it.
+fn failed_unit(unit: &str) -> UnitEnd {
+  let mut show = Command::new("systemctl");
+  show
+    .args(["--user", "show", "--property=Result", "--value", unit])
+    .stdin(Stdio::null());
+  let end = match show.output() {
+    Ok(output) if output.status.success() => unit_end(&String::from_utf8_lossy(&output.stdout)),
+    Ok(output) => {
+      eprintln!(
+        "cybrid: cannot read the result of the unit {unit}: systemctl ended with {}",
+        output.status
+      );
+      UnitEnd::Ended
+    }
+    Err(error) => {
+      eprintln!("cybrid: cannot read the result of the unit {unit}: {error}");
+      UnitEnd::Ended
+    }
+  };
+  let mut reset = Command::new("systemctl");
+  reset
+    .args(["--user", "reset-failed", unit])
+    .stdin(Stdio::null());
+  match reset.status() {
+    Ok(status) if status.success() => {}
+    Ok(status) => {
+      eprintln!("cybrid: cannot reset the failed unit {unit}: systemctl ended with {status}")
+    }
+    Err(error) => eprintln!("cybrid: cannot reset the failed unit {unit}: {error}"),
+  }
+  end
 }
 
 impl Launcher for UserUnit {
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     let unit = unit_name(dir).ok_or_else(|| LaunchError::NoUnit {
       dir: dir.root().to_owned(),
     })?;
     let mut command = Command::new("systemd-run");
-    command.args(unit_command(&self.cybrid, dir, &unit));
+    command.args(unit_command(&self.cybrid, dir, &unit, memory_max));
     let systemd_run = spawn_logged(dir, &mut command, "start systemd-run")?;
     Ok(Box::new(UnitJob {
       systemd_run,
@@ -252,10 +323,12 @@ impl Started for UnitJob {
   /// its cymgr takes the lock, and a look at the lock in that time can stop
   /// the cymgr ([`runs`]). A status of systemd-run that is not success puts
   /// a line in cybrid's log, eg when systemd refused the unit, when the
-  /// unit's program did not start, or when cymgr failed. One limit: if
-  /// systemd-run loses its link to systemd in the unit's first moments,
-  /// before cymgr takes the lock, the wait ends while cymgr starts.
-  fn wait(self: Box<Self>) -> io::Result<()> {
+  /// unit's program did not start, or when cymgr failed. Then the launcher
+  /// reads the unit's result ([`failed_unit`]), which says if the job ended
+  /// at its limit of memory. One limit: if systemd-run loses its link to
+  /// systemd in the unit's first moments, before cymgr takes the lock, the
+  /// wait ends while cymgr starts.
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
     let UnitJob {
       mut systemd_run,
       unit,
@@ -263,7 +336,13 @@ impl Started for UnitJob {
     } = *self;
     let status = systemd_run.wait()?;
     log_fault(&format!("systemd-run for the unit {unit}"), status);
-    wait_gone(&dir)
+    let end = if status.success() {
+      UnitEnd::Ended
+    } else {
+      failed_unit(&unit)
+    };
+    wait_gone(&dir)?;
+    Ok(end)
   }
 }
 
@@ -367,7 +446,6 @@ mod tests {
     let mut want: Vec<OsString> = [
       "--user",
       "--unit=cymgr-1764300000000-1",
-      "--collect",
       "--quiet",
       "--wait",
       "--pipe",
@@ -380,9 +458,45 @@ mod tests {
     .into();
     want.push(OsString::from(job.root()));
     assert_eq!(
-      unit_command(Path::new("/opt/cybri/bin/cybrid"), &job, &unit),
+      unit_command(Path::new("/opt/cybri/bin/cybrid"), &job, &unit, None),
       want
     );
+  }
+
+  // AT-81f8306a.32: a job's unit gets MemoryMax at its lane's limit, before
+  // the command, and a job with no limit gets none. The unit's result
+  // oom-kill is the end at the limit, and each other result is no fact of
+  // the launcher's own (C26).
+  #[test]
+  fn a_job_s_unit_gets_memory_max_at_its_limit_and_oom_kill_reads_as_the_limit() {
+    let job = StateDir::new("/var/cybri/state").job(&JobId::parse("1764300000000-1").unwrap());
+    let unit = unit_name(&job).unwrap();
+    let cybrid = Path::new("/opt/cybri/bin/cybrid");
+    let limit = 8 * (1_u64 << 30);
+    let limited = unit_command(cybrid, &job, &unit, Some(limit));
+    let plain = unit_command(cybrid, &job, &unit, None);
+    let property = OsString::from(format!("--property=MemoryMax={limit}"));
+    let at = limited.iter().position(|arg| *arg == property).unwrap();
+    let command = limited.iter().position(|arg| arg == "--").unwrap();
+    assert!(at < command, "the property comes before the command");
+    let mut without = limited.clone();
+    without.remove(at);
+    assert_eq!(without, plain, "the limit adds one property alone");
+    assert!(
+      !plain
+        .iter()
+        .any(|arg| arg.to_string_lossy().contains("MemoryMax")),
+      "no limit, no property"
+    );
+    assert!(
+      !limited.iter().any(|arg| arg == "--collect"),
+      "a failed unit stays until its result is read"
+    );
+
+    assert_eq!(unit_end("oom-kill\n"), UnitEnd::MemoryLimit);
+    for other in ["exit-code", "signal", "timeout", "success", ""] {
+      assert_eq!(unit_end(other), UnitEnd::Ended, "{other:?}");
+    }
   }
 
   #[test]

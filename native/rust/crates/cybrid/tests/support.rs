@@ -502,7 +502,7 @@ impl Workspaces for HeldMake {
 pub(crate) struct HeldStart(pub(crate) Hold);
 
 impl Launcher for HeldStart {
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(&self, dir: &JobDir, _: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     self.0.wait();
     Err(LaunchError::Io {
       what: "start cymgr",
@@ -516,9 +516,9 @@ impl Launcher for HeldStart {
 pub(crate) struct Counted(pub(crate) Arc<AtomicUsize>);
 
 impl Launcher for Counted {
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     self.0.fetch_add(1, Ordering::SeqCst);
-    Session::new(CYBRID).start(dir)
+    Session::new(CYBRID).start(dir, memory_max)
   }
 }
 
@@ -527,9 +527,9 @@ impl Launcher for Counted {
 pub(crate) struct HeldSession(pub(crate) Hold);
 
 impl Launcher for HeldSession {
-  fn start(&self, dir: &JobDir) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     self.0.wait();
-    Session::new(CYBRID).start(dir)
+    Session::new(CYBRID).start(dir, memory_max)
   }
 }
 

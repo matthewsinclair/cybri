@@ -56,15 +56,15 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use crate::host::admission::{Asked, Book, Launch, Seen, caller_of, name_of};
-use crate::host::launch::{LaunchError, Launcher, runs, wait_gone};
+use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
 use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, accepted, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
-use crate::job::comlog::{self, Comlog, ComlogError};
+use crate::job::comlog::{self, Comlog, ComlogError, Entry};
 use crate::job::files::{CancelAsk, CancelError, JobDir, JobSpec};
 use crate::job::run::wall_clock;
 use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
-use crate::model::event::{EventKind, Millis, Stream, WorkDigest};
+use crate::model::event::{EventKind, Millis, Stream, Timestamp, WorkDigest};
 use crate::model::facts::Lane;
 use crate::model::ids::{HostName, IdentityName, JobId, Sha256, TaskPath};
 use crate::model::refusal::Refusal;
@@ -629,18 +629,27 @@ impl Shared {
       });
     }
     let launch = self.book().launch(job);
+    let record = self.read(job)?;
     if let Launch::Cancelled(by) = launch {
-      let record = self.read(job)?;
       return self.end_here(&dir, &record, Some(by));
     }
-    self
+    let memory_max = memory_max(&self.policy, &record.entries);
+    let ended = self
       .launcher
-      .start(&dir)?
+      .start(&dir, memory_max)?
       .wait()
       .map_err(|source| HostError::Cymgr {
         dir: dir.root().to_owned(),
         source,
-      })
+      })?;
+    if ended == UnitEnd::MemoryLimit {
+      let record = self.read(job)?;
+      let (mut log, _) = Comlog::open(&dir.comlog())?;
+      for kind in limit_ends(&record.entries, wall_clock()) {
+        log.append(wall_clock(), kind)?;
+      }
+    }
+    Ok(())
   }
 
   /// Ends the job if its comlog has no end and no cymgr runs it.
@@ -731,6 +740,41 @@ impl Shared {
     log.append(wall_clock(), EventKind::JobEnded { verdict })?;
     Ok(())
   }
+}
+
+/// The limit of memory of the job's lane, by the lane that the job's comlog
+/// `entries` say it was admitted to, or `None` for no limit.
+fn memory_max(policy: &Policy, entries: &[Entry]) -> Option<u64> {
+  entries
+    .iter()
+    .rev()
+    .find_map(|entry| match &entry.kind {
+      EventKind::Admitted { lane } => Some(lane),
+      _ => None,
+    })
+    .and_then(|lane| policy.lanes.get(lane))
+    .and_then(|limits| limits.memory_max_bytes)
+}
+
+/// The ends that the host writes when the job's unit ended at its limit of
+/// memory, at `now`, from the job's comlog `entries`: each task that
+/// started and has no end ends at the limit, with the time since its start.
+/// The job's other tasks with no end stay with none, so the fold reads them
+/// as lost.
+fn limit_ends(entries: &[Entry], now: Timestamp) -> Vec<EventKind> {
+  let ends = comlog::ends(entries);
+  entries
+    .iter()
+    .filter_map(|entry| match &entry.kind {
+      EventKind::TaskStarted { task } if !ends.contains_key(task) => Some(EventKind::TaskEnded {
+        task: *task,
+        end: TaskEnd::MemoryLimit,
+        took: Millis(u64::try_from(now.unix_ms.saturating_sub(entry.at.unix_ms)).unwrap_or(0)),
+        counts: None,
+      }),
+      _ => None,
+    })
+    .collect()
 }
 
 /// The line for cybrid's log when the host ends a job that no cymgr runs,

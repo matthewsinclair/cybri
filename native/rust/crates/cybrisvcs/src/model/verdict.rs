@@ -122,6 +122,9 @@ pub enum Why {
   },
   /// The host stopped the task at a bound. Incomplete.
   Bound,
+  /// The host stopped the task at its lane's limit of memory. Incomplete,
+  /// as at a bound: the run did not finish, and it did not fail by itself.
+  MemoryLimit,
   /// The host stopped the task for a cancel. Incomplete.
   Cancelled,
   /// The task is gone with no exit status, or a planned task has no end.
@@ -148,6 +151,7 @@ impl Why {
       | Self::PlanMismatch { .. }
       | Self::Numbering { .. }
       | Self::Bound
+      | Self::MemoryLimit
       | Self::Cancelled
       | Self::Lost
       | Self::NotRun { .. } => Verdict::Incomplete,
@@ -210,6 +214,10 @@ fn task_reasons(task: TaskPath, outcome: &Outcome, test_lens: bool) -> Vec<Reaso
     }
     TaskEnd::Bound => {
       found.push(Why::Bound);
+      false
+    }
+    TaskEnd::MemoryLimit => {
+      found.push(Why::MemoryLimit);
       false
     }
     TaskEnd::Cancelled => {
