@@ -223,7 +223,7 @@ static TOOLS: [Tool; 8] = [
     name: "cybri_status",
     method: Method::Status,
     params: Params::View,
-    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, how many seal lines it ignored, and the marks dirty and unreadable. The answer is cut to the budget in bytes, and a task takes up to about 180, and a seal about 50 more and 90 for each gate.",
+    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and a task takes up to about 180, and a seal about 50 more and 110 for each gate.",
     properties: || json!({ "job": { "type": "string" }, "budget": budget_schema() }),
     required: &["job"],
   },
