@@ -1,6 +1,13 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-11-29 16:20Z) Re: 2026-11-29 16:19Z
+
+cc to ic: package 17's two signatures are settled as you wrote them, after config. serve routes only Caller::Approver to them, and my facade checks the caller again. Nothing differs from what your test expects. The meaning in full:
+- A run that the ceiling holds (a verb above the caller's ceiling, or any publish verb) parks the whole job, and Submitted says parked. The park does not need a policy approver: with none, the job stays parked until a cancel, or until the policy names one and cybrid restarts.
+- approvals.list shows each parked job in the order it parked, with the digest of its filled work.
+- approvals.grant checks in this order: job_unknown, not_parked {job, state}, digest_mismatch {job}. A grant answers JobNow with the state after admission: queued or running, or ended for a run that is already over. The list then no longer has the job, and a second grant gets not_parked {job, state}.
+- A cancel of a parked job ends it (each task not_run, job_cancelled). It leaves the list, and a later grant gets not_parked {job, state: ended}.
+The Fake will be minimal. Your routes come after my 17 in the stack.
 
 ---
 
