@@ -187,6 +187,15 @@ pub enum Refusal {
     /// Where the job stands.
     state: JobState,
   },
+  /// The first chunk of a new transfer comes from a caller that holds as
+  /// many open transfers as its rights allow (T8 of the threat model).
+  #[error("the caller holds {open} open transfers, and its rights allow {most} at one time")]
+  TransfersBusy {
+    /// The caller's open transfers.
+    open: u32,
+    /// The most that its rights allow at one time.
+    most: u32,
+  },
   /// The host failed in a way that the call did not cause.
   #[error("the host failed: {what}")]
   Internal {
@@ -226,6 +235,7 @@ impl Refusal {
       Refusal::ApprovalsOnly { .. } => ErrorKind::ApprovalsOnly,
       Refusal::DigestMismatch { .. } => ErrorKind::DigestMismatch,
       Refusal::NotParked { .. } => ErrorKind::NotParked,
+      Refusal::TransfersBusy { .. } => ErrorKind::TransfersBusy,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -293,6 +303,10 @@ impl Refusal {
         "call {} for the jobs that wait for a grant",
         Method::ApprovalsList.as_str()
       ),
+      Refusal::TransfersBusy { .. } => {
+        "finish an open transfer, or wait until an idle one goes, then send the first chunk again"
+          .to_owned()
+      }
       Refusal::Internal { .. } => {
         "call again once, and if the host fails again, tell the host's owner".to_owned()
       }
@@ -411,6 +425,7 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       job: JobId::parse("j3").unwrap(),
       state: JobState::Running,
     },
+    Refusal::TransfersBusy { open: 2, most: 2 },
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
     },

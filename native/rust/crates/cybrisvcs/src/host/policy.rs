@@ -642,7 +642,7 @@ impl Policy {
   /// The rights of the caller: the policy's `local` for the host's own
   /// user, and its grant's for an agent. The approver has none, and neither
   /// has an identity that the policy does not have.
-  fn rights(&self, caller: &Caller) -> Option<&Rights> {
+  pub fn rights(&self, caller: &Caller) -> Option<&Rights> {
     match caller {
       Caller::Local => Some(&self.local),
       Caller::Agent(identity) => self.identities.get(identity).map(|grant| &grant.rights),

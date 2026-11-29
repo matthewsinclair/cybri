@@ -19,6 +19,9 @@ const SIZE: u64 = 3 * PART;
 /// Free space that the test's transfers always have.
 const ROOMY: u64 = u64::MAX;
 
+/// A bound on a caller's open transfers that the test's transfers never meet.
+const UNBOUND: u32 = u32::MAX;
+
 fn key(who: &str) -> Key {
   Key {
     who: IdentityName::parse(who).unwrap(),
@@ -58,7 +61,7 @@ fn a_transfer_takes_its_chunks_in_order_and_the_last_one_makes_it_whole() {
   let mut offset = 0;
   while offset + PART < SIZE {
     assert_eq!(
-      transfers.take(&core, at(offset), ROOMY, 0, now),
+      transfers.take(&core, at(offset), ROOMY, 0, UNBOUND, now),
       Step::Write {
         receipt: receipt(offset + PART, false),
         whole: false,
@@ -67,7 +70,7 @@ fn a_transfer_takes_its_chunks_in_order_and_the_last_one_makes_it_whole() {
     offset += PART;
   }
   assert_eq!(
-    transfers.take(&core, at(offset), ROOMY, 0, now),
+    transfers.take(&core, at(offset), ROOMY, 0, UNBOUND, now),
     Step::Write {
       receipt: receipt(SIZE, false),
       whole: true,
@@ -79,7 +82,7 @@ fn a_transfer_takes_its_chunks_in_order_and_the_last_one_makes_it_whole() {
 fn a_first_chunk_that_does_not_start_at_0_is_out_of_order_with_nothing_held() {
   let mut transfers = Transfers::new(TRANSFER_IDLE);
   assert_eq!(
-    transfers.take(&key("core"), at(PART), ROOMY, 0, Instant::now()),
+    transfers.take(&key("core"), at(PART), ROOMY, 0, UNBOUND, Instant::now()),
     out_of_order(0)
   );
 }
@@ -91,7 +94,7 @@ fn a_first_chunk_that_would_take_the_free_space_below_the_floor_gets_disk_low() 
   let mut transfers = Transfers::new(TRANSFER_IDLE);
   let now = Instant::now();
   assert_eq!(
-    transfers.take(&key("core"), at(0), need_bytes - 1, floor, now),
+    transfers.take(&key("core"), at(0), need_bytes - 1, floor, UNBOUND, now),
     Step::Refuse {
       refusal: Refusal::DiskLow {
         free_bytes: need_bytes - 1,
@@ -101,9 +104,127 @@ fn a_first_chunk_that_would_take_the_free_space_below_the_floor_gets_disk_low() 
     }
   );
   assert!(matches!(
-    transfers.take(&key("core"), at(0), need_bytes, floor, now),
+    transfers.take(&key("core"), at(0), need_bytes, floor, UNBOUND, now),
     Step::Write { .. }
   ));
+}
+
+/// The transfer of `who` of the bundle named by `bytes`.
+fn of(who: &str, bytes: &[u8]) -> Key {
+  Key {
+    bundle: Sha256::of(bytes),
+    ..key(who)
+  }
+}
+
+/// True when the host writes the chunk.
+fn writes(step: &Step) -> bool {
+  matches!(step, Step::Write { .. })
+}
+
+// AT-81f8306a.29: the floor of free space counts the bytes that each open
+// transfer still needs. So a first chunk whose bundle fits the free space
+// alone gets disk_low while another transfer is open. A whole transfer
+// needs no more bytes, and it counts for nothing (C23).
+#[test]
+fn the_floor_counts_the_bytes_that_each_open_transfer_still_needs() {
+  let mut transfers = Transfers::new(TRANSFER_IDLE);
+  let now = Instant::now();
+  let floor = 1000;
+  let free = SIZE + floor;
+  let (first, second) = (of("core", b"first"), of("local", b"second"));
+  assert!(writes(&transfers.take(
+    &first,
+    at(0),
+    free,
+    floor,
+    UNBOUND,
+    now
+  )));
+
+  let still = SIZE - PART;
+  assert_eq!(
+    transfers.take(&second, at(0), free, floor, UNBOUND, now),
+    Step::Refuse {
+      refusal: Refusal::DiskLow {
+        free_bytes: free,
+        need_bytes: SIZE + floor + still,
+      },
+      drop: false,
+    },
+    "the first transfer still needs its last two chunks"
+  );
+
+  let mut offset = PART;
+  while offset < SIZE {
+    assert!(writes(&transfers.take(
+      &first,
+      at(offset),
+      free,
+      floor,
+      UNBOUND,
+      now
+    )));
+    offset += PART;
+  }
+  transfers.finished(&first);
+  assert!(
+    writes(&transfers.take(&second, at(0), free, floor, UNBOUND, now)),
+    "a whole transfer needs no more bytes"
+  );
+}
+
+// AT-81f8306a.30: a caller that holds as many open transfers as its rights
+// allow gets transfers_busy {open, most} for the first chunk of another,
+// and its open transfers go on. Another caller's transfers do not count,
+// and a transfer that is whole, or that went, no longer counts (C23).
+#[test]
+fn a_caller_that_holds_its_most_open_transfers_gets_transfers_busy() {
+  let mut transfers = Transfers::new(TRANSFER_IDLE);
+  let now = Instant::now();
+  let most = 2;
+  let open: Vec<Key> = [b"one".as_slice(), b"two".as_slice()]
+    .into_iter()
+    .map(|bytes| of("core", bytes))
+    .collect();
+  for key in &open {
+    assert!(writes(&transfers.take(key, at(0), ROOMY, 0, most, now)));
+  }
+  let third = of("core", b"three");
+  assert_eq!(
+    transfers.take(&third, at(0), ROOMY, 0, most, now),
+    Step::Refuse {
+      refusal: Refusal::TransfersBusy { open: most, most },
+      drop: false,
+    }
+  );
+  assert!(
+    writes(&transfers.take(&open[0], at(PART), ROOMY, 0, most, now)),
+    "an open transfer goes on"
+  );
+  assert!(
+    writes(&transfers.take(&of("local", b"three"), at(0), ROOMY, 0, most, now)),
+    "another caller's transfers do not count"
+  );
+
+  assert!(writes(&transfers.take(
+    &open[0],
+    at(2 * PART),
+    ROOMY,
+    0,
+    most,
+    now
+  )));
+  transfers.finished(&open[0]);
+  assert!(
+    writes(&transfers.take(&third, at(0), ROOMY, 0, most, now)),
+    "a whole transfer no longer counts"
+  );
+  transfers.forget(&open[1]);
+  assert!(
+    writes(&transfers.take(&of("core", b"four"), at(0), ROOMY, 0, most, now)),
+    "a transfer that went no longer counts"
+  );
 }
 
 #[test]
@@ -111,13 +232,13 @@ fn a_chunk_with_another_size_refuses_the_bundle_and_the_transfer_goes() {
   let mut transfers = Transfers::new(TRANSFER_IDLE);
   let now = Instant::now();
   let core = key("core");
-  transfers.take(&core, at(0), ROOMY, 0, now);
+  transfers.take(&core, at(0), ROOMY, 0, UNBOUND, now);
   let other = Chunk {
     size: SIZE + PART,
     ..at(PART)
   };
   assert_eq!(
-    transfers.take(&core, other, ROOMY, 0, now),
+    transfers.take(&core, other, ROOMY, 0, UNBOUND, now),
     Step::Refuse {
       refusal: Refusal::BundleRefused {
         bundle: core.bundle,
@@ -130,7 +251,7 @@ fn a_chunk_with_another_size_refuses_the_bundle_and_the_transfer_goes() {
     }
   );
   assert_eq!(
-    transfers.take(&core, at(PART), ROOMY, 0, now),
+    transfers.take(&core, at(PART), ROOMY, 0, UNBOUND, now),
     out_of_order(0)
   );
 }
@@ -140,19 +261,19 @@ fn a_repeat_of_the_last_chunk_gets_its_first_answer_and_an_older_chunk_is_out_of
   let mut transfers = Transfers::new(TRANSFER_IDLE);
   let now = Instant::now();
   let core = key("core");
-  transfers.take(&core, at(0), ROOMY, 0, now);
-  transfers.take(&core, at(PART), ROOMY, 0, now);
+  transfers.take(&core, at(0), ROOMY, 0, UNBOUND, now);
+  transfers.take(&core, at(PART), ROOMY, 0, UNBOUND, now);
   let held = 2 * PART;
   assert_eq!(
-    transfers.take(&core, at(PART), ROOMY, 0, now),
+    transfers.take(&core, at(PART), ROOMY, 0, UNBOUND, now),
     Step::Again(receipt(held, false))
   );
   assert_eq!(
-    transfers.take(&core, at(0), ROOMY, 0, now),
+    transfers.take(&core, at(0), ROOMY, 0, UNBOUND, now),
     out_of_order(held)
   );
   assert_eq!(
-    transfers.take(&core, at(held + PART), ROOMY, 0, now),
+    transfers.take(&core, at(held + PART), ROOMY, 0, UNBOUND, now),
     out_of_order(held)
   );
 }
@@ -168,17 +289,17 @@ fn a_finished_transfer_keeps_its_answer() {
     len: PART,
   };
   assert!(matches!(
-    transfers.take(&core, whole, ROOMY, 0, now),
+    transfers.take(&core, whole, ROOMY, 0, UNBOUND, now),
     Step::Write { whole: true, .. }
   ));
   transfers.finished(&core);
   assert_eq!(
-    transfers.take(&core, whole, ROOMY, 0, now),
+    transfers.take(&core, whole, ROOMY, 0, UNBOUND, now),
     Step::Again(receipt(PART, true))
   );
   let other = Chunk { len: 1, ..whole };
   assert_eq!(
-    transfers.take(&core, other, ROOMY, 0, now),
+    transfers.take(&core, other, ROOMY, 0, UNBOUND, now),
     out_of_order(PART)
   );
 }
@@ -187,9 +308,9 @@ fn a_finished_transfer_keeps_its_answer() {
 fn each_identity_s_put_of_one_bundle_is_a_transfer_of_its_own() {
   let mut transfers = Transfers::new(TRANSFER_IDLE);
   let now = Instant::now();
-  transfers.take(&key("core"), at(0), ROOMY, 0, now);
+  transfers.take(&key("core"), at(0), ROOMY, 0, UNBOUND, now);
   assert_eq!(
-    transfers.take(&key("local"), at(0), ROOMY, 0, now),
+    transfers.take(&key("local"), at(0), ROOMY, 0, UNBOUND, now),
     Step::Write {
       receipt: receipt(PART, false),
       whole: false,
@@ -197,7 +318,7 @@ fn each_identity_s_put_of_one_bundle_is_a_transfer_of_its_own() {
     "the host's own user starts its own transfer"
   );
   assert_eq!(
-    transfers.take(&key("other"), at(PART), ROOMY, 0, now),
+    transfers.take(&key("other"), at(PART), ROOMY, 0, UNBOUND, now),
     out_of_order(0),
     "another identity holds nothing of the bundle"
   );
@@ -210,13 +331,13 @@ fn a_transfer_that_takes_no_chunk_for_the_idle_time_goes_and_so_does_a_kept_answ
   let start = Instant::now();
   let core = key("core");
   let done = key("local");
-  transfers.take(&core, at(0), ROOMY, 0, start);
+  transfers.take(&core, at(0), ROOMY, 0, UNBOUND, start);
   let whole = Chunk {
     size: PART,
     offset: 0,
     len: PART,
   };
-  transfers.take(&done, whole, ROOMY, 0, start);
+  transfers.take(&done, whole, ROOMY, 0, UNBOUND, start);
   transfers.finished(&done);
 
   assert!(
@@ -230,7 +351,7 @@ fn a_transfer_that_takes_no_chunk_for_the_idle_time_goes_and_so_does_a_kept_answ
   want.sort();
   assert_eq!(gone, want);
   assert_eq!(
-    transfers.take(&core, at(PART), ROOMY, 0, start + idle),
+    transfers.take(&core, at(PART), ROOMY, 0, UNBOUND, start + idle),
     out_of_order(0)
   );
 }
@@ -241,9 +362,9 @@ fn a_chunk_keeps_its_transfer_from_going() {
   let mut transfers = Transfers::new(idle);
   let start = Instant::now();
   let core = key("core");
-  transfers.take(&core, at(0), ROOMY, 0, start);
+  transfers.take(&core, at(0), ROOMY, 0, UNBOUND, start);
   let later = start + idle / 2;
-  transfers.take(&core, at(PART), ROOMY, 0, later);
+  transfers.take(&core, at(PART), ROOMY, 0, UNBOUND, later);
   assert!(transfers.expire(start + idle).is_empty());
   assert_eq!(transfers.expire(later + idle), [core]);
 }

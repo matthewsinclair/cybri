@@ -73,6 +73,8 @@ wire_names! {
     DigestMismatch => "digest_mismatch",
     /// A grant names a job that is not parked.
     NotParked => "not_parked",
+    /// The caller holds as many open transfers as its rights allow.
+    TransfersBusy => "transfers_busy",
   }
 }
 
@@ -112,6 +114,7 @@ impl ErrorKind {
       ErrorKind::ApprovalsOnly => 1019,
       ErrorKind::DigestMismatch => 1020,
       ErrorKind::NotParked => 1021,
+      ErrorKind::TransfersBusy => 1022,
     }
   }
 

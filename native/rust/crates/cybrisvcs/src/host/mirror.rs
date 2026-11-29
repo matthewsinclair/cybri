@@ -9,8 +9,13 @@
 //! - A transfer is keyed by the caller's name, the project, and the bundle.
 //!   The host's own user has the name `local`, as in a comlog, so another
 //!   identity's put of the same bundle starts a transfer of its own.
-//! - A first chunk whose size would take the free space below the policy's
-//!   floor gets `disk_low`.
+//! - A first chunk from a caller that holds as many open transfers as its
+//!   rights' `transfers_at_once` gets `transfers_busy`. A transfer is open
+//!   until it is whole or it goes.
+//! - A first chunk whose size, with the bytes that each open transfer still
+//!   needs, would take the free space below the policy's floor gets
+//!   `disk_low`. So transfers that are open at one time cannot each count
+//!   on the same free space.
 //! - The first chunk fixes the size, and a later chunk with another size
 //!   gets `bundle_refused`, and the transfer goes.
 //! - A chunk that does not start where the host's copy ends gets
@@ -64,6 +69,7 @@ use crate::host::system;
 use crate::host::workspace::{self, Repos, WorkspaceError};
 use crate::job::seal::for_each_chunk;
 use crate::model::calls::Caller;
+use crate::model::grant::{Widening, Widenings};
 use crate::model::ids::{IdentityName, RepoName, Rev, Sha256, Sha256Hasher};
 use crate::model::refusal::Refusal;
 use crate::model::tree::{BundleError, Held, Receipt, TreeHave, TreePut};
@@ -173,13 +179,15 @@ impl Transfers {
 
   /// What the host does with a chunk of the transfer `key`, at `now`.
   /// `free_bytes` is the free space of the disk that holds the transfers,
-  /// and `floor` the free space that the policy keeps.
+  /// `floor` the free space that the policy keeps, and `most` the most
+  /// transfers that the caller can hold open at one time.
   pub fn take(
     &mut self,
     key: &Key,
     chunk: Chunk,
     free_bytes: u64,
     floor: u64,
+    most: u32,
     now: Instant,
   ) -> Step {
     let bundle = key.bundle;
@@ -190,7 +198,14 @@ impl Transfers {
           received: 0,
         });
       }
-      let need_bytes = chunk.size.saturating_add(floor);
+      let open = self.open_of(&key.who);
+      if open >= most {
+        return refuse(Refusal::TransfersBusy { open, most });
+      }
+      let need_bytes = chunk
+        .size
+        .saturating_add(floor)
+        .saturating_add(self.still_needed());
       if free_bytes < need_bytes {
         return refuse(Refusal::DiskLow {
           free_bytes,
@@ -277,6 +292,26 @@ impl Transfers {
   /// The transfer goes.
   pub fn forget(&mut self, key: &Key) {
     self.held.remove(key);
+  }
+
+  /// How many transfers of the caller `who` are open: not yet whole.
+  fn open_of(&self, who: &IdentityName) -> u32 {
+    let open = self
+      .held
+      .iter()
+      .filter(|(key, transfer)| key.who == *who && !transfer.whole)
+      .count();
+    u32::try_from(open).unwrap_or(u32::MAX)
+  }
+
+  /// The bytes that the open transfers still need, each up to its size.
+  fn still_needed(&self) -> u64 {
+    self
+      .held
+      .values()
+      .filter(|transfer| !transfer.whole)
+      .map(|transfer| transfer.size.saturating_sub(transfer.received))
+      .fold(0, u64::saturating_add)
   }
 }
 
@@ -598,7 +633,14 @@ impl Mirror for HostMirror {
     let free = system::disk(&self.staging)
       .map_err(Refusal::internal)?
       .free_bytes;
-    match transfers.take(&key, chunk, free, self.policy.min_free_bytes, now) {
+    let most = self
+      .policy
+      .rights(caller)
+      .ok_or_else(|| Refusal::NotAllowed {
+        widenings: Widenings(vec![Widening::Repo]),
+      })?
+      .transfers_at_once;
+    match transfers.take(&key, chunk, free, self.policy.min_free_bytes, most, now) {
       Step::Again(receipt) => Ok(receipt),
       Step::Refuse { refusal, drop } => {
         if drop {
