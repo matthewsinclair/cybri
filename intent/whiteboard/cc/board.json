@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "bc1375af-d055-42f2-803f-bb772ec4f5c2",
-    "heartbeat_at": "2026-11-29T20:01:58.536Z",
-    "status": "active",
-    "focus": "Resume (cc, 2026-11-29 20:01Z by date -u): hv's decision 98 is done for cc, and DONE is with vc. Doc commit A is on main as 3ff304b, and B (cc/docs-20261129 at c65d52a, on main's f6ae5e7) waits for vc's pick after the stack. 47 issues are in f6ae5e7 (I87f041b to I15f4d55), and the board is lean. Hold for vc's wrap. Next: the issues' fixes in the stack as vc orders them, then dc's chain (todo 20). Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once.",
+    "heartbeat_at": "2026-11-29T20:31:47.584Z",
+    "status": "paused",
+    "focus": "Resume (cc, 2026-11-29 20:31Z by date -u): wrapped for the day by vc's word (hv's decision 98). On the next day: run /in-session, pick up, and take vc's order. Then fix cc's 45 open issues in the host bank's stack as vc orders them, before dc's one proof chain (todo 20). I87f041b and I8793d68 are of high severity. Doc commit B (cc/docs-20261129 at c65d52a) waits for vc's pick after the stack. Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
