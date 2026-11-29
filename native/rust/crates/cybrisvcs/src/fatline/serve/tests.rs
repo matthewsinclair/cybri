@@ -16,6 +16,8 @@
 //! socket or from an agent gets not_approver, and their hello names no
 //! approval. The policy's approver gets approvals_only for each method but
 //! hello and the approvals, and its hello names no other method.
+//! AT-81f8306a.52 and .53: the approver's hello names hello and each
+//! approval, and its approvals reach the trait with their params.
 //!
 //! Each test serves a fake of [`Answer`] on a thread of its own, and gives
 //! it connections made with [`UnixStream::pair`]. At its end each test
@@ -29,7 +31,7 @@ use serde_json::json;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Connector, Fake, REPLY_WAIT, agent, client_peer, host_peer, job, serving, work,
+  Call, Connector, Fake, REPLY_WAIT, agent, client_peer, host_peer, job, serving, work,
 };
 use crate::model::LensName;
 use crate::model::calls::{ApprovalGrant, Until};
@@ -929,4 +931,57 @@ fn the_approver_s_hello_names_no_method_but_hello_and_the_approvals() {
     }
   })
   .assert_clean();
+}
+
+/// The acceptance test AT-81f8306a.52, for AC-81f8306a.17: the approver's
+/// hello names hello and each approval.
+#[test]
+fn the_approver_s_hello_names_hello_and_each_approval() {
+  let fake = Fake::approving(APPROVER);
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    let greeted: HelloOk = serde_json::from_value(ok(client.hello(Some(APPROVER)))).unwrap();
+    for method in [Method::Hello].into_iter().chain(approvals()) {
+      assert!(
+        greeted.methods.iter().any(|name| name == method.as_str()),
+        "the approver's hello does not name {}: {:?}",
+        method.as_str(),
+        greeted.methods
+      );
+    }
+  })
+  .assert_clean();
+}
+
+/// The acceptance test AT-81f8306a.53, for AC-81f8306a.17: the approver's
+/// approvals reach the trait, from the approver and with their params, and
+/// their results reach the approver.
+#[test]
+fn the_approver_s_approvals_reach_the_trait_with_their_params() {
+  let fake = Fake::approving(APPROVER);
+  let mut results = Vec::new();
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(Some(APPROVER)));
+    for method in approvals() {
+      results.push(ok(client.call(method, approval_params(method))));
+    }
+  })
+  .assert_clean();
+  let want: Vec<Call> = approvals()
+    .into_iter()
+    .zip(results)
+    .map(|(method, result)| Call {
+      method,
+      caller: Caller::Approver(agent(APPROVER)),
+      params: approval_params(method).unwrap_or(Value::Null),
+      result: Some(result),
+    })
+    .collect();
+  let calls: Vec<Call> = fake
+    .calls()
+    .into_iter()
+    .filter(|call| call.method != Method::Hello)
+    .collect();
+  assert_eq!(calls, want);
 }

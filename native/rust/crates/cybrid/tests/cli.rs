@@ -24,6 +24,12 @@
 //! and its line and its exit say that the host holds it. A revision that
 //! the clone does not hold is a usage error, and nothing goes. A refusal of
 //! the host is the refusal's exit, with its error object on stderr.
+//!
+//! The acceptance tests AT-81f8306a.54 to .56, for AC-81f8306a.16 and .17:
+//! the approver's key, through the bridge, shows each parked job with
+//! `cybri approvals.list`, and `cybri approvals.grant` lets it go only with
+//! the digest of its work. The agent of their home can only read, so each of
+//! its runs parks.
 
 use std::ffi::OsString;
 use std::fs;
@@ -36,8 +42,10 @@ use cybrisvcs::fatline::send::Sent;
 use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::fatline::window::Windowed;
-use cybrisvcs::model::calls::{Cancelled, Submitted};
+use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, Submitted};
 use cybrisvcs::model::facts::Facts;
+use cybrisvcs::model::grant::EffectClass;
+use cybrisvcs::model::ids::IdentityName;
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::state::JobState;
@@ -263,33 +271,39 @@ fn each_run_with_a_trace_adds_each_line_that_cybri_sent_and_read_to_the_end_of_t
 }
 
 /// A fake ssh that marks that it ran, at `ran`, and then runs the binary
-/// `cybrid bridge --identity <agent>` as sshd runs a key's forced command:
-/// with the remote command that the client named, its last argument, in
-/// `SSH_ORIGINAL_COMMAND`, and with the home's state directory.
-fn bridge_by_ssh(home: &Home, ran: &Path) -> Ssh {
+/// `cybrid bridge --identity <identity>` as sshd runs a key's forced
+/// command: with the remote command that the client named, its last
+/// argument, in `SSH_ORIGINAL_COMMAND`, and with the home's state
+/// directory. Each identity's fake has a directory of its own, so a home can
+/// have more than one.
+fn bridge_by_ssh(home: &Home, ran: &Path, identity: &str) -> Fallible<Ssh> {
+  let dir = home.dir.path().join(format!("ssh-{identity}"));
+  fs::create_dir(&dir)?;
   let body = format!(
-    "touch '{}'\nfor arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport XDG_STATE_HOME='{}'\nexec '{CYBRID}' bridge --identity {AGENT}",
+    "touch '{}'\nfor arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport XDG_STATE_HOME='{}'\nexec '{CYBRID}' bridge --identity {identity}",
     ran.display(),
     home.xdg.display(),
   );
-  fake_ssh(home.dir.path(), &body)
+  Ok(fake_ssh(&dir, &body))
 }
 
-/// Names the agent in the home's policy, with a grant of its project, so
-/// that the host takes a call through the bridge, which names the agent.
-/// The home's policy names no identity, because each other test calls as
-/// the local caller. It runs before the home's cybrid starts.
-fn name_the_agent(home: &Home) -> Fallible<()> {
+/// Names the agent in the home's policy, with a grant of its project up to
+/// `ceiling`, and `approver` as the policy's approver, so that the host takes
+/// a call through the bridge, which names the identity. The home's policy
+/// names no identity, because each other test calls as the local caller. It
+/// runs before the home's cybrid starts.
+fn name_the_agent(home: &Home, ceiling: &str, approver: Option<&str>) -> Fallible<()> {
   let mut policy: Value = serde_json::from_slice(&fs::read(&home.policy)?)?;
   let mut identities = Map::new();
   identities.insert(
     AGENT.to_owned(),
-    json!({ "projects": [REPO], "ceiling": "change", "secrets": [], "transfers_at_once": 4 }),
+    json!({ "projects": [REPO], "ceiling": ceiling, "secrets": [], "transfers_at_once": 4 }),
   );
-  policy
+  let object = policy
     .as_object_mut()
-    .ok_or("the home's policy is not an object")?
-    .insert("identities".to_owned(), Value::Object(identities));
+    .ok_or("the home's policy is not an object")?;
+  object.insert("identities".to_owned(), Value::Object(identities));
+  object.insert("approver".to_owned(), json!(approver));
   fs::write(&home.policy, serde_json::to_vec_pretty(&policy)?)?;
   Ok(())
 }
@@ -297,10 +311,10 @@ fn name_the_agent(home: &Home) -> Fallible<()> {
 #[test]
 fn a_verb_with_an_ssh_endpoint_goes_through_the_ssh_endpoint_of_fatlines_client() {
   let home = Home::new("cli-ssh").unwrap();
-  name_the_agent(&home).unwrap();
+  name_the_agent(&home, "change", None).unwrap();
   let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
   let ran = home.dir.path().join("ran");
-  let fake = bridge_by_ssh(&home, &ran);
+  let fake = bridge_by_ssh(&home, &ran, AGENT).unwrap();
   let words = [
     "--ssh",
     fake.destination.as_str(),
@@ -415,4 +429,154 @@ fn send_that_the_host_refuses_exits_refused_with_its_error_object_on_stderr() {
   assert_eq!(report.out, None);
   let object: ErrorObject = serde_json::from_str(one_line(report.err.as_deref()).unwrap()).unwrap();
   assert_eq!(object.kind(), ErrorKind::RepoUnknown);
+}
+
+/// The approver's identity in the policy of a home whose agent can only
+/// read.
+const APPROVER: &str = "hv";
+
+/// Runs cybri with these words over `fake`, as cybri's main runs a command
+/// with `--ssh`, with the fake in the place of the system's ssh, and gives
+/// the report.
+fn over_ssh(fake: &Ssh, words: &[&str], input: &[u8]) -> Fallible<Report> {
+  let key = fake.key.to_str().ok_or("the key's path is not UTF-8")?;
+  let known_hosts = fake
+    .known_hosts
+    .to_str()
+    .ok_or("the known hosts' path is not UTF-8")?;
+  let named = [
+    "--ssh",
+    fake.destination.as_str(),
+    "--key",
+    key,
+    "--known-hosts",
+    known_hosts,
+  ];
+  let args: Vec<OsString> = named.iter().chain(words).map(OsString::from).collect();
+  let command = parse(&args)?;
+  Ok(run(
+    &command,
+    &Endpoint::Ssh(fake.clone()),
+    |endpoint| connect(endpoint, None),
+    &mut &input[..],
+  ))
+}
+
+/// A home whose agent can only read, with its cybrid, the one job that the
+/// agent's run parked, and the ssh of the approver's key. The daemon stops
+/// before the home goes.
+struct Parked {
+  _daemon: Daemon,
+  job: String,
+  approver: Ssh,
+  home: Home,
+}
+
+fn parked(name: &str) -> Fallible<Parked> {
+  let home = Home::new(name)?;
+  name_the_agent(&home, "read", Some(APPROVER))?;
+  let daemon = Daemon::start(&home, "cybrid.log")?;
+  let ran = home.dir.path().join("ran");
+  let agent = bridge_by_ssh(&home, &ran, AGENT)?;
+  let work = serde_json::to_vec(&home.work(&[("pass", &[], None)])?)?;
+  let report = over_ssh(&agent, &["submit", "--request", "p1", "--work", "-"], &work)?;
+  let submitted: Submitted = serde_json::from_str(answer(&report)?)?;
+  if !submitted.parked {
+    return Err(format!("the agent's run did not park: {submitted:?}").into());
+  }
+  let approver = bridge_by_ssh(&home, &ran, APPROVER)?;
+  Ok(Parked {
+    _daemon: daemon,
+    job: submitted.job.to_string(),
+    approver,
+    home,
+  })
+}
+
+/// The parked jobs, as the approver's `cybri approvals.list` gives them.
+fn listed(approver: &Ssh) -> Fallible<Approvals> {
+  let report = over_ssh(approver, &["approvals.list"], b"")?;
+  if report.exit != Exit::Answered {
+    return Err(format!("approvals.list exits {:?}: {report:?}", report.exit).into());
+  }
+  Ok(serde_json::from_str(answer(&report)?)?)
+}
+
+/// The acceptance test AT-81f8306a.54, for AC-81f8306a.16: the approver's
+/// `cybri approvals.list` shows the parked job with its identity, repo, rev,
+/// surface, and each task's verb, class, and args.
+#[test]
+fn approvals_list_over_the_approver_s_key_shows_the_parked_job() {
+  let parked = parked("cli-approve-list").unwrap();
+  let approvals = listed(&parked.approver).unwrap();
+  let [job] = approvals.jobs.items() else {
+    panic!("one job is parked: {approvals:?}");
+  };
+  assert_eq!(job.job.to_string(), parked.job);
+  assert_eq!(job.identity.as_ref().map(IdentityName::as_str), Some(AGENT));
+  assert_eq!(job.repo.as_str(), REPO);
+  assert_eq!(job.rev, parked.home.rev);
+  assert_eq!(job.surface.path, Path::new("bin/surface"));
+  assert_eq!(job.surface.args, Vec::<String>::new());
+  let [task] = job.tasks.as_slice() else {
+    panic!("the job has one task: {job:?}");
+  };
+  assert_eq!(task.verb.to_string(), "pass");
+  assert_eq!(task.class, EffectClass::Build);
+  assert_eq!(task.args, Vec::<String>::new());
+}
+
+/// The acceptance test AT-81f8306a.55, for AC-81f8306a.17: `cybri
+/// approvals.grant` with another digest gets digest_mismatch, and the job
+/// stays parked.
+#[test]
+fn a_grant_with_another_digest_is_refused_and_the_job_stays_parked() {
+  let parked = parked("cli-approve-digest").unwrap();
+  let other = "0".repeat(64);
+  let report = over_ssh(
+    &parked.approver,
+    &["approvals.grant", &parked.job, "--digest", &other],
+    b"",
+  )
+  .unwrap();
+  assert_eq!(report.exit, Exit::Refused, "{report:?}");
+  let object: ErrorObject = serde_json::from_str(one_line(report.err.as_deref()).unwrap()).unwrap();
+  assert_eq!(object.kind(), ErrorKind::DigestMismatch);
+  let approvals = listed(&parked.approver).unwrap();
+  assert_eq!(approvals.jobs.items().len(), 1, "{approvals:?}");
+}
+
+/// The acceptance test AT-81f8306a.56, for AC-81f8306a.17: `cybri
+/// approvals.grant` with the digest that `approvals.list` showed lets the
+/// parked job go, and the job runs the work of that digest.
+#[test]
+fn a_grant_with_the_listed_digest_lets_the_parked_job_run() {
+  let parked = parked("cli-approve-grant").unwrap();
+  let approvals = listed(&parked.approver).unwrap();
+  let [job] = approvals.jobs.items() else {
+    panic!("one job is parked: {approvals:?}");
+  };
+  let digest = serde_json::to_value(job.digest).unwrap();
+  let report = over_ssh(
+    &parked.approver,
+    &[
+      "approvals.grant",
+      &parked.job,
+      "--digest",
+      digest.as_str().unwrap(),
+    ],
+    b"",
+  )
+  .unwrap();
+  assert_eq!(report.exit, Exit::Answered, "{report:?}");
+  let granted: JobNow = serde_json::from_str(answer(&report).unwrap()).unwrap();
+  assert_eq!(granted.job.to_string(), parked.job);
+  assert_ne!(granted.state, JobState::Parked);
+  let left = listed(&parked.approver).unwrap();
+  assert!(left.jobs.items().is_empty(), "{left:?}");
+  ended(&parked.home, &parked.job).unwrap();
+  let result = cybri(&parked.home, &["result", &parked.job], b"").unwrap();
+  assert_eq!(result.exit, Exit::Answered, "{result:?}");
+  let result: JobResult = serde_json::from_str(answer(&result).unwrap()).unwrap();
+  assert_eq!(result.inputs.work, job.digest);
 }

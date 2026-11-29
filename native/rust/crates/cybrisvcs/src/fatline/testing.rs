@@ -396,6 +396,21 @@ impl Answer for Fake {
     self.answer(Method::Config, caller, &Value::Null, view)
   }
 
+  fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {
+    let approvals = Approvals {
+      jobs: Shown::all(Vec::new()),
+    };
+    self.answer(Method::ApprovalsList, caller, &Value::Null, approvals)
+  }
+
+  fn approvals_grant(&self, caller: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal> {
+    let now = JobNow {
+      job: grant.job.clone(),
+      state: JobState::Queued,
+    };
+    self.answer(Method::ApprovalsGrant, caller, &grant, now)
+  }
+
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let refused = self.refused_rev.lock().unwrap().clone();
     if let Some((_, refusal)) = refused.filter(|(rev, _)| *rev == submit.work.workspace.rev) {
@@ -508,19 +523,6 @@ impl Answer for Fake {
       state: JobState::Ended,
     };
     self.answer(Method::Cancel, caller, &cancel, cancelled)
-  }
-
-  fn approvals_list(&self, _: &Caller) -> Result<Approvals, Refusal> {
-    Ok(Approvals {
-      jobs: Shown::all(Vec::new()),
-    })
-  }
-
-  fn approvals_grant(&self, _: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal> {
-    Ok(JobNow {
-      job: grant.job,
-      state: JobState::Queued,
-    })
   }
 
   fn mirror(&self) -> Option<&dyn Mirror> {

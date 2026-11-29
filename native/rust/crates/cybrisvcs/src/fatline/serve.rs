@@ -565,7 +565,13 @@ fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
     Method::TreePut => Route::Tree(answer.mirror()?, |mirror, caller, request| {
       call(request, |put| mirror.put(caller, put))
     }),
-    Method::Jobs | Method::ApprovalsList | Method::ApprovalsGrant => return None,
+    Method::ApprovalsList => Route::Call(|answer, caller, request| {
+      call(request, |_: Option<NoParams>| answer.approvals_list(caller))
+    }),
+    Method::ApprovalsGrant => Route::Call(|answer, caller, request| {
+      call(request, |grant| answer.approvals_grant(caller, grant))
+    }),
+    Method::Jobs => return None,
   };
   Some(route)
 }
