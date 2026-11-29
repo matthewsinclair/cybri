@@ -29,7 +29,7 @@ use crate::support::{CYBRID, Fallible, Home, LANE, REPO};
 fn case(home: &Home, name: &str, verb: &str, expect: Value) -> Value {
   json!({
     "name": name,
-    "caller": null,
+    "identity": null,
     "work": {
       "workspace": {"repo": REPO, "rev": home.rev.as_str()},
       "steps": [{"does": {"run": {"verb": verb}}}],

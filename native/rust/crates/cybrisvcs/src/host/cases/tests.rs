@@ -27,9 +27,9 @@ fn sent(runs: &[(&str, Option<&str>)], lane: Option<&str>) -> Value {
   work
 }
 
-/// A case, as a file of cases holds it.
-fn case(name: &str, caller: Option<&str>, work: Value, expect: Value) -> Value {
-  json!({"name": name, "caller": caller, "work": work, "expect": expect})
+/// A case, as a file of cases holds it, from the caller of `identity`.
+fn case(name: &str, identity: Option<&str>, work: Value, expect: Value) -> Value {
+  json!({"name": name, "identity": identity, "work": work, "expect": expect})
 }
 
 /// The text of a file of cases.
@@ -166,14 +166,17 @@ fn a_file_of_cases_with_an_unknown_key_a_name_twice_or_no_case_is_refused() {
   in_placed["expect"]["placed"]["waits"] = json!(false);
   let mut two = good();
   two["expect"]["refused"] = json!("not_allowed");
-  let mut no_caller = good();
-  no_caller.as_object_mut().unwrap().remove("caller");
+  let mut no_identity = good();
+  let identity = no_identity.as_object_mut().unwrap().remove("identity");
+  let mut caller = no_identity.clone();
+  caller["caller"] = identity.unwrap();
   for refused in [
     top.to_string(),
     text(&[in_case]),
     text(&[in_placed]),
     text(&[two]),
-    text(&[no_caller]),
+    text(&[no_identity]),
+    text(&[caller]),
     text(&[case(
       "x",
       None,

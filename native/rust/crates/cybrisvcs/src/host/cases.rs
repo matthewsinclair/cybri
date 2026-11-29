@@ -17,7 +17,8 @@
 //!
 //! - `name`: one line of printable text, of 1 to [`NAME_MAX`] bytes, which
 //!   no other case of the file has;
-//! - `caller`: an identity of the policy, or null for the host's own user;
+//! - `identity`: the caller, an identity of the policy, or null for the
+//!   host's own user, as the answer of `config` names it;
 //! - `work`: the work, as a client sends it;
 //! - `expect`: `{"placed": {"lane": <lane>, "lenses": [<lens or null>, ...]}}`,
 //!   with one lens for each step, or `{"refused": <kind>}`, eg
@@ -142,15 +143,15 @@ struct FileShape {
   cases: Vec<CaseShape>,
 }
 
-/// A case's shape on disk. Each key is required: the caller is null for the
-/// host's own user, never a key that is not there. The work is read as the
-/// edge of a request reads it ([`Work::read_sent`]).
+/// A case's shape on disk. Each key is required: the identity is null for
+/// the host's own user, never a key that is not there. The work is read as
+/// the edge of a request reads it ([`Work::read_sent`]).
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CaseShape {
   name: String,
   #[serde(deserialize_with = "unique::nullable")]
-  caller: Option<IdentityName>,
+  identity: Option<IdentityName>,
   work: Value,
   expect: Decision,
 }
@@ -174,7 +175,7 @@ impl Cases {
       })?;
       cases.push(Case {
         name: shape.name,
-        caller: shape.caller.map_or(Caller::Local, Caller::Agent),
+        caller: shape.identity.map_or(Caller::Local, Caller::Agent),
         work,
         expect: shape.expect,
       });
