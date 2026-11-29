@@ -38,10 +38,11 @@ fn case(home: &Home, name: &str, verb: &str, expect: Value) -> Value {
   })
 }
 
-/// The decision that a run of the home's verb `pass` gets: its lane, and
-/// the TAP lens of its entry in the policy.
+/// The decision that a run of the home's verb `pass` gets: its lane, the
+/// TAP lens of its entry in the policy, and no wait, because it builds and
+/// the host's own user has the ceiling change.
 fn placed() -> Value {
-  json!({"placed": {"lane": LANE, "lenses": ["tap"]}})
+  json!({"placed": {"lane": LANE, "lenses": ["tap"], "waits": false}})
 }
 
 /// Writes a cases file of `cases` in the home, and gives its path.
@@ -158,7 +159,7 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
         &home,
         "pass in bats",
         "pass",
-        json!({"placed": {"lane": "bats", "lenses": ["tap"]}}),
+        json!({"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}),
       ),
     ],
   )?;
@@ -166,8 +167,8 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
   assert_eq!(code(&output)?, i32::from(CASES_MISS), "{output:?}");
   let (out, err) = streams(&output)?;
   assert_eq!(err, "");
-  let want = r#"{"placed":{"lane":"bats","lenses":["tap"]}}"#;
-  let got = format!(r#"{{"placed":{{"lane":"{LANE}","lenses":["tap"]}}}}"#);
+  let want = r#"{"placed":{"lane":"bats","lenses":["tap"],"waits":false}}"#;
+  let got = format!(r#"{{"placed":{{"lane":"{LANE}","lenses":["tap"],"waits":false}}}}"#);
   assert_eq!(
     out,
     format!(

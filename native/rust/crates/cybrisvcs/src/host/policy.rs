@@ -586,33 +586,60 @@ impl Policy {
   /// cybrid's cases both take. The policy places the work first
   /// ([`Policy::place`]). Then the host fills the lens of each step: a run
   /// that names no lens takes its verb's lens in the policy, and a run that
-  /// names another lens than its verb's gets `lens_mismatch`.
+  /// names another lens than its verb's gets `lens_mismatch`. The work
+  /// waits for the human's grant when a step's verb publishes, or when its
+  /// class is above the caller's ceiling, the rule that config shows for
+  /// each verb.
   pub fn decide(&self, caller: &Caller, work: &Work) -> Result<Placement<'_>, Refusal> {
     let (project, lane) = self.place(caller, work)?;
+    let rights = self.rights(caller).ok_or_else(|| Refusal::NotAllowed {
+      widenings: Widenings(vec![Widening::Repo]),
+    })?;
     let mut lenses = Vec::with_capacity(work.steps.len());
+    let mut waits = false;
     for step in &work.steps {
       let run = step.does.run();
-      let lens = project.verbs.get(&run.verb).and_then(|spec| spec.lens);
+      let spec = project
+        .verbs
+        .get(&run.verb)
+        .ok_or_else(|| Refusal::VerbUnknown {
+          repo: work.workspace.repo.clone(),
+          verb: run.verb.clone(),
+        })?;
       match run.lens {
-        Some(named) if Some(named) != lens => {
+        Some(named) if Some(named) != spec.lens => {
           return Err(Refusal::LensMismatch {
             verb: run.verb.clone(),
-            lens,
+            lens: spec.lens,
             named,
           });
         }
-        _ => lenses.push(lens),
+        _ => lenses.push(spec.lens),
       }
+      waits |= !rights.ceiling.admits(spec.class);
     }
     Ok(Placement {
       project,
       lane,
       lenses,
+      waits,
     })
+  }
+
+  /// The rights of the caller: the policy's `local` for the host's own
+  /// user, and its grant's for an agent. The approver has none, and neither
+  /// has an identity that the policy does not have.
+  fn rights(&self, caller: &Caller) -> Option<&Rights> {
+    match caller {
+      Caller::Local => Some(&self.local),
+      Caller::Agent(identity) => self.identities.get(identity).map(|grant| &grant.rights),
+      Caller::Approver(_) => None,
+    }
   }
 }
 
-/// Where the policy puts a work, and the lens of each of its steps.
+/// Where the policy puts a work, the lens of each of its steps, and if it
+/// waits for the human's grant.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Placement<'p> {
   /// The work's project.
@@ -622,6 +649,9 @@ pub struct Placement<'p> {
   /// The lens of each step's run, in the order of the steps, as the host
   /// fills it.
   pub lenses: Vec<Option<LensName>>,
+  /// True when a step's verb publishes, or is above the caller's ceiling,
+  /// so the job parks until the human's grant (the host bank's package 17).
+  pub waits: bool,
 }
 
 impl Placement<'_> {

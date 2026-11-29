@@ -672,6 +672,45 @@ fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_le
   );
 }
 
+// AT-81f8306a.26: the policy's decision says that a work waits for the
+// human's grant when one of its steps' verbs publishes, whatever the
+// caller's ceiling, or has a class above the caller's ceiling. A work whose
+// verbs are all within the ceiling does not wait (C15).
+#[test]
+fn a_work_waits_for_a_grant_when_a_verb_publishes_or_is_above_the_ceiling() {
+  let read = parse(&file().to_string()).unwrap();
+  let reader = parse(&with(
+    &["identities", "idle", "projects"],
+    json!(["devbin"]),
+  ))
+  .unwrap();
+  let agent = |name: &str| Caller::Agent(IdentityName::parse(name).unwrap());
+  let waits = |policy: &Policy, caller: &Caller, verbs: &[&str]| {
+    policy
+      .decide(caller, &work("devbin", verbs, None))
+      .unwrap()
+      .waits
+  };
+
+  assert!(
+    !waits(&read.policy, &agent("core"), &["test"]),
+    "a build verb under the ceiling of build"
+  );
+  assert!(!waits(&read.policy, &Caller::Local, &["test"]));
+  assert!(
+    waits(&read.policy, &Caller::Local, &["release"]),
+    "a publish verb under the highest ceiling"
+  );
+  assert!(
+    waits(&read.policy, &agent("core"), &["test", "release"]),
+    "one step that waits is enough"
+  );
+  assert!(
+    waits(&reader.policy, &agent("idle"), &["test"]),
+    "a build verb above the ceiling of read"
+  );
+}
+
 // AT-81f8306a.21: the policy admits its approver's identity as the
 // approver, each of its identities as an agent, and the host's own user as
 // itself, and it refuses each other identity with identity_unknown. The

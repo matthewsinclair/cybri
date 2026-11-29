@@ -64,13 +64,13 @@ fn each_case_gets_the_policy_s_decision_and_a_line_that_says_if_it_holds() {
       "core runs test",
       Some("core"),
       sent(&[("test", None)], None),
-      json!({"placed": {"lane": "bats", "lenses": ["tap"]}}),
+      json!({"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}),
     ),
     case(
       "local runs release in cargo",
       None,
       sent(&[("release", None)], Some("cargo")),
-      json!({"placed": {"lane": "cargo", "lenses": [null]}}),
+      json!({"placed": {"lane": "cargo", "lenses": [null], "waits": true}}),
     ),
     case(
       "idle may not use devbin",
@@ -88,7 +88,7 @@ fn each_case_gets_the_policy_s_decision_and_a_line_that_says_if_it_holds() {
       "a lane that the policy has not",
       None,
       sent(&[("test", None)], Some("heavy")),
-      json!({"placed": {"lane": "heavy", "lenses": ["tap"]}}),
+      json!({"placed": {"lane": "heavy", "lenses": ["tap"], "waits": false}}),
     ),
   ]))
   .unwrap();
@@ -106,7 +106,7 @@ fn each_case_gets_the_policy_s_decision_and_a_line_that_says_if_it_holds() {
       "ok: release names tap",
       concat!(
         "miss: a lane that the policy has not: ",
-        r#"want {"placed":{"lane":"heavy","lenses":["tap"]}}, "#,
+        r#"want {"placed":{"lane":"heavy","lenses":["tap"],"waits":false}}, "#,
         r#"got {"refused":"not_allowed"}"#
       ),
       "4 of 5 cases hold, read for linux",
@@ -132,6 +132,7 @@ fn a_decision_is_the_one_that_a_submit_takes_from_the_policy() {
     Decision::Placed(Placed {
       lane: placed.lane,
       lenses: placed.lenses,
+      waits: placed.waits,
     })
   );
   let stranger = Caller::Agent(IdentityName::parse("stranger").unwrap());
@@ -153,7 +154,7 @@ fn a_file_of_cases_with_an_unknown_key_a_name_twice_or_no_case_is_refused() {
       "core runs test",
       Some("core"),
       sent(&[("test", None)], None),
-      json!({"placed": {"lane": "bats", "lenses": ["tap"]}}),
+      json!({"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}),
     )
   };
   assert!(Cases::parse(&text(&[good()])).is_ok());
@@ -163,7 +164,12 @@ fn a_file_of_cases_with_an_unknown_key_a_name_twice_or_no_case_is_refused() {
   let mut in_case = good();
   in_case["note"] = json!("x");
   let mut in_placed = good();
-  in_placed["expect"]["placed"]["waits"] = json!(false);
+  in_placed["expect"]["placed"]["parked"] = json!(false);
+  let mut no_waits = good();
+  no_waits["expect"]["placed"]
+    .as_object_mut()
+    .unwrap()
+    .remove("waits");
   let mut two = good();
   two["expect"]["refused"] = json!("not_allowed");
   let mut no_identity = good();
@@ -174,6 +180,7 @@ fn a_file_of_cases_with_an_unknown_key_a_name_twice_or_no_case_is_refused() {
     top.to_string(),
     text(&[in_case]),
     text(&[in_placed]),
+    text(&[no_waits]),
     text(&[two]),
     text(&[no_identity]),
     text(&[caller]),

@@ -4,8 +4,9 @@
 //!
 //! A case is a work as a client sends it, the caller that sends it, and the
 //! decision that the case expects of the policy before any revision is
-//! read: placed, with the lane and the lens of each step, or refused, with
-//! the kind of the refusal as the wire names it. The policy decides each
+//! read: placed, with the lane, the lens of each step, and if the job waits
+//! for the human's grant, or refused, with the kind of the refusal as the
+//! wire names it. The policy decides each
 //! case with [`Policy::decide`], the decision that a submit takes. So a case
 //! that holds says what a submit of its work gets from the policy, up to
 //! the revision. The cases read no revision, so a case's rev is any commit
@@ -20,9 +21,9 @@
 //! - `identity`: the caller, an identity of the policy, or null for the
 //!   host's own user, as the answer of `config` names it;
 //! - `work`: the work, as a client sends it;
-//! - `expect`: `{"placed": {"lane": <lane>, "lenses": [<lens or null>, ...]}}`,
-//!   with one lens for each step, or `{"refused": <kind>}`, eg
-//!   `verb_unknown` or `not_allowed`.
+//! - `expect`: `{"placed": {"lane": <lane>, "lenses": [<lens or null>, ...],
+//!   "waits": <true or false>}}`, with one lens for each step, or
+//!   `{"refused": <kind>}`, eg `verb_unknown` or `not_allowed`.
 //!
 //! The read refuses a key that it does not know, a name that comes twice,
 //! and a file with no case, so an empty file never passes. cybrid cases
@@ -56,7 +57,8 @@ pub enum Decision {
   Refused(ErrorKind),
 }
 
-/// Where the policy places a work: its lane, and the lens of each step.
+/// Where the policy places a work: its lane, the lens of each step, and if
+/// the job waits for the human's grant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Placed {
@@ -65,6 +67,9 @@ pub struct Placed {
   /// The lens of each step's run, in the order of the steps, as the host
   /// fills it, or null for no lens.
   pub lenses: Vec<Option<LensName>>,
+  /// True when a step's verb publishes, or is above the caller's ceiling,
+  /// so the job parks until the human's grant.
+  pub waits: bool,
 }
 
 /// One case of a file of cases.
@@ -241,6 +246,7 @@ pub fn decision(policy: &Policy, caller: &Caller, work: &Work) -> Decision {
     Ok(placed) => Decision::Placed(Placed {
       lane: placed.lane,
       lenses: placed.lenses,
+      waits: placed.waits,
     }),
     Err(refusal) => Decision::Refused(refusal.kind()),
   }
