@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA4CQQFNYP58WA33YDEZ0J",
+  "ts": "2026-11-29T09:28:13.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, and 80): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr (the pen's decision 387, vc decision 391). The work is split between the hosts by cc's split by id. dc's G6 is GREEN. The stage is in ic's scratch under tw/. Its merge into cc55 is planned in tw/open.md, and no file has changed yet. Open: the merge and a new manifest; hosts/w1.json and .lanes from dc's setup, by live message only; cc's four reads before each run; the premise check of arm one's form; one ask to the Desk after its bounce."
+  }
+}

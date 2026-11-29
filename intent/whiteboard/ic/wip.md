@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
-heartbeat_at: 2026-11-29 09:26Z
+heartbeat_at: 2026-11-29 09:28Z
 status: active
-focus: "Resume (ic, written at 09:27Z by date -u on 2026-11-29): run /in-session, pick up, and go on from this line. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) hv's word (decision 80): go on the spike. (2) Now: the arms of the test on two workers, on B3's client, after dc's G6, with cc's split; the stage is in ic's scratch under tw/, to merge into cc55. (3) Then the shape of the host bank, which cc plans. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
+focus: "Resume (ic, written at 09:28Z by date -u on 2026-11-29, at the estate's fold, the Desk's decision 395): run /in-session, pick up, and go on from this line once the Desk bounces. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) hv's word (decision 80): go on the spike. cc55 is closed. (2) Next, after the bounce: the arms of the test on two workers on B3's client, with cc's split; dc's G6 is GREEN. First merge the stage (ic's scratch, tw/stage/) into cc55 by the plan in tw/open.md, its section on the merge, and re-pin the manifest; then hosts/w1.json and .lanes from dc by live message, and one ask to the Desk. (3) Then the shape of the host bank, which cc plans. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, and 80): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr (the pen's decision 387, vc decision 391). The work is split between the hosts by cc's split by id. The stage is in ic's scratch under tw/, and it goes into cc55 now that cc55's batch is closed. Open: hosts/w1.json and .lanes from dc's setup, by live message only; cc's four reads before each run; the premise check of arm one's form. The runs wait for dc's G6 and the Desk's GO.
+- ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, and 80): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr (the pen's decision 387, vc decision 391). The work is split between the hosts by cc's split by id. dc's G6 is GREEN. The stage is in ic's scratch under tw/. Its merge into cc55 is planned in tw/open.md, and no file has changed yet. Open: the merge and a new manifest; hosts/w1.json and .lanes from dc's setup, by live message only; cc's four reads before each run; the premise check of arm one's form; one ask to the Desk after its bounce. (edited)
 
 ## TODO
 
