@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T09:30:20Z:v0.46: vc - fold 12; go on the spike; the test on two workers is next"
+verblock: "2026-11-29T09:46:52Z:v0.47: vc - fold 13; hv restarts herdr-core; the arms wait for the bounce"
 ---
 
 # Work In Progress
@@ -10,9 +10,10 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. hv gave its go on the spike (hv's decision 80), after the batch of runs met hv's pass line of decision 55 on all three jobs. Next, the test on two workers, gyges and rhadamanth, and then the host bank of step 5.**
+**ST1d6c2e2: the build spike. hv gave its go on the spike (hv's decision 80). The test on two workers, gyges and rhadamanth, waits until after hv's restart of herdr-core (hv's decision 82), and the host bank of step 5 is next after it.**
 
-- The test of part 2 of hv's thesis: less time by parallel work on two workers (hv's decisions 54 and 58). gyges runs cybrid as the second worker, and its proof job passed. The workload is W1, the green job's 17 test files at 8 revisions of devbin. cc's split from the measured times is 6 revisions on rhadamanth and 2 on gyges, for the pen. ic runs the two arms, 3 runs of each, on one client build, alone on both hosts. By cc's model, which no run has measured, the jobs' time can gain 1.16 to 1.31 times, and only if each job's files run in one `each` step.
+- The test of part 2 of hv's thesis: less time by parallel work on two workers (hv's decisions 54 and 58). gyges runs cybrid as the second worker, and its proof job took 1.16 times rhadamanth's time on the same job. The workload is W1, the green job's 17 test files at 8 revisions of devbin. The split is 6 revisions on rhadamanth and 2 on gyges, by cc's rule, and the pen confirmed it. After the restart, ic builds the two arms, 3 runs of each, on one client build, alone on both hosts, and makes one ask to the Desk. By cc's model, which no run has measured, the jobs' time can gain 1.16 to 1.31 times, and only if each job's files run in one `each` step. rhadamanth carries the kovacs VM at 12 to 16% CPU all the time, as in every earlier measure.
+- The arms name gyges by its bare host name, so that no run input holds its address or its account's name.
 - The host bank of step 5: cc plans it, with ic for the shape and dc for devbin's part. It holds the policy's lens for each verb, the reader of test output by devbin's seal with the pin that hv chose (hv's decision 72), the window for logs at the host, each project's verbs in a host's facts, and the wire at `cybri/0.2`, with one install on kovacs on hv's go.
 - While hv is away, devbin-vc wears the pen and the Desk (hv's decision 65). vc puts each matter of Cybri to devbin-vc and records each ruling of the pen on hv's board as devbin-vc's. hv can reverse each one.
 
@@ -27,7 +28,7 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- Now: cc's split to the pen, then ic's two arms of the test on two workers, then the table to hv, each result as measured, with a gain or with none.
+- Now, after the restart and the Desk's bounce: ic's two arms of the test on two workers, then the table to hv, each result as measured, with a gain or with none.
 - For hv: the plan of the host bank of step 5, by cc, with one install on kovacs. The three settings for a job's environment on kovacs (hv's decision 51) go in the same install, with a record run that shows that no test result changes.
 - For hv: who owns a host's lanes, cybrid or the Desk.
 - For hv to place: the units that waited for step 2's proof. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.

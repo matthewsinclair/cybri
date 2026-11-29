@@ -677,6 +677,14 @@
       "text": "The twelfth localfold of the estate, after the run G6. hv wrote in the window of devbin-vc, the Desk, which read it by 09:26Z by its clock and gave vc its fold order at 09:27:03Z, its decision 395: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The run was G6, the proof of the bring-up on gyges, which ended GREEN at 09:26:36Z, so AC-977dbfe3.3 is satisfied and the package ST1d6c2e2/977d is done. The Desk is held from 09:27:03Z. Each seat of Cybri banks its work in hand, folds with no release, and holds until the bounce message of the Desk. The word of hv in the window of vc at 09:25:13Z, \"go on the spike\" (decision 80), came about one minute before this word, and both stand. After the bounce, the order stands: the split of cc from the measured times, the arms of the test on two workers, and then the host bank of step 5. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
       "state": "live",
       "recorded_at": "2026-11-29T09:28:44.872Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 82,
+      "text": "The thirteenth localfold of the estate, for a restart of herdr-core. hv typed in the window of rhadamanth-sysadm at 09:40:58Z by its clock, and devbin-vc relayed it to vc with its fold order, FOLD 13, with the Desk held by 09:42:32Z by its clock: \"tell devbin-vc I'm restarting herdr-core. In order to do this, I need to quiesce _every_ open Claude session back to closed state, which is a localfold for each Claude and a globalfold for the VCs. Please trigger that now and I'll do it.\" A restart of herdr-core ends every terminal of Herdr, so this time each session ends. Each seat of Cybri folds its own board and releases it, and vc also folds the shared docs of Cybri, which are intent/wip.md. The arms of the test on two workers wait until after the restart, with no run and no ask. After the restart, each seat runs /in-session, picks up, says BACK, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of rhadamanth-sysadm, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
+      "state": "live",
+      "recorded_at": "2026-11-29T09:44:16.602Z"
     }
   ],
   "sent": [],

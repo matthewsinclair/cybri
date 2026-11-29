@@ -1,0 +1,16 @@
+{
+  "id": "01M8KATGFJ2GZG3WZX69EN22CD",
+  "ts": "2026-11-29T09:40:18.546Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 42,
+    "text": "The test of part 2 of the thesis of hv: less time by parallel work on gyges and rhadamanth (decision 54), with the workload W1 at 8 revisions (decision 58) and the rulings of the pen in decision 68. Measured so far: the answer run of W1 on rhadamanth (8 jobs, one task at a time, 94.3 to 107.0 s each, one answer for all 8 revisions), and G6 on gyges, at 1.16 times the time of rhadamanth for the same job. That is below the 1.5 times of decision 68, so the split stays 6 and 2, and the pen confirmed it after the bounce of the Desk (by 09:37:08Z by its clock), with no new ruling: gyges takes 2e26e1949b97234abee1f6c94bc0aac026a9e182 and b94b67ff0175f36b3adfae13edb32a901011c825 (cc's scratch, 20261129/two-workers/split-g6.txt, 7910877e). Modelled, not measured: arm two 47.7 to 61.1 s against arm one 55.2 to 80.0 s, a gain of 1.16 to 1.31 times in the time of the jobs. Its premise, for the statement of ic: each job's 16 filtered files as one each step with at_once of at least the host's value, then vendoredmd.bats as a step after it; with 17 run steps a job takes about 107 to 124 s, and arm two loses. After the restart of herdr-core (decision 82) and the bounce of the Desk: ic merges its stage into cc55 and builds the arms on the client of B3 (two arms, 3 runs of each, USD 2 a run, a stop at USD 5), with the reads and the stops of cc (its scratch, 20261129/two-workers/policy-values.md, 81ad7d10), and makes one ask to the Desk that names the driver and its sha256. The Desk reads the driver and sends gyges-sysadm a start notice before its grant. Then the table goes to hv through devbin-vc: the time of the jobs and the time of the session, each as measured, with a gain or with none. The table states one condition of both arms, from the Desk: rhadamanth carries the VM kovacs at 12 to 16% CPU all the time, by the read of rhadamanth-sysadm, as every earlier measure did, and gyges does not carry it. If the time of the jobs shows no gain at 8 revisions, vc puts the count to hv again (decision 68). One submit for several revisions (6afe) is on main, so arm two can name the revisions of a host in one call."
+  }
+}

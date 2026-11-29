@@ -1,0 +1,15 @@
+{
+  "id": "01M8KB1RYTQMWFFER288S0R9PQ",
+  "ts": "2026-11-29T09:44:16.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The thirteenth localfold of the estate, for a restart of herdr-core. hv typed in the window of rhadamanth-sysadm at 09:40:58Z by its clock, and devbin-vc relayed it to vc with its fold order, FOLD 13, with the Desk held by 09:42:32Z by its clock: \"tell devbin-vc I'm restarting herdr-core. In order to do this, I need to quiesce _every_ open Claude session back to closed state, which is a localfold for each Claude and a globalfold for the VCs. Please trigger that now and I'll do it.\" A restart of herdr-core ends every terminal of Herdr, so this time each session ends. Each seat of Cybri folds its own board and releases it, and vc also folds the shared docs of Cybri, which are intent/wip.md. The arms of the test on two workers wait until after the restart, with no run and no ask. After the restart, each seat runs /in-session, picks up, says BACK, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of rhadamanth-sysadm, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
