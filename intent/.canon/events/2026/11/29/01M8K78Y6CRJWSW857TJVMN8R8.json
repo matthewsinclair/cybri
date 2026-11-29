@@ -1,0 +1,16 @@
+{
+  "id": "01M8K78Y6CRJWSW857TJVMN8R8",
+  "ts": "2026-11-29T08:38:17.036Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "ST1d6c2e2/f40e, AC-f40ef29e.1 (XS): the client's ssh link stays live, insight 8 of the note on FleetLayer (hv's decision 69, the pen's ruling). Green in dc's chain 1 (ic's sets 4 = 4, 2 = 2, 1 = 1), and on main as b28456a after hv's reset (Cybri decision 78), with an equal patch-id. ic's worktree is removed. AC-f40ef29e.1 is vc's to record."
+  }
+}

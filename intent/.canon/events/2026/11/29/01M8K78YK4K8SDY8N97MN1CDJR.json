@@ -1,0 +1,16 @@
+{
+  "id": "01M8K78YK4K8SDY8N97MN1CDJR",
+  "ts": "2026-11-29T08:38:17.444Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 18,
+    "text": "ST1d6c2e2/d81b (S): the window of cybri_logs, at the client (hv's choice A, Cybri decision 74). Green in dc's chain 2 (ic's sets 13 = 13, 13 = 13, 8 = 8, RUST at 613), and on main as 0fb6aa1, with an equal patch-id. vc recorded AT-d81be5b7.1 to .3 red and green. cc signed the meaning of AC-d81be5b7.3, and ic its shape at main's tip. ic's worktree is removed. Next: arm two's three harder runs on dc's B3 (mode tools4 in cc55)."
+  }
+}

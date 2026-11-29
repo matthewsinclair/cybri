@@ -1,0 +1,16 @@
+{
+  "id": "01M8K8J218E9K6PDMT3Z5ZVE8M",
+  "ts": "2026-11-29T09:00:44.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 15,
+    "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, in the measure batch (Cybri hv decision 66, the pen's rulings, through vc). The harness is in ic's scratch under cc55/. Run 0 gave the job at 4 at once in 236 s and 239 s, against 488 s serial. Arm one (Bash in the sandbox), three runs (01M8K3SG): 12 of 13 checks each under the pinned words and 13 of 13 under cc's rule's words, in 11 to 15 API calls, 255 to 273 s, USD 0.18 to 0.22. Arm two on B2, before d81b: 7 of 13. Arm two on B3's client, three runs (01M8K7GG, END 08:59:56Z): 13 of 13 each under both sets of words, in 6, 6, and 5 API calls, 256 to 297 s, USD 0.13 to 0.18. The batch has spent USD 1.592 of 5. Each run's key scan found the key in no file, and no process was left. AC-cc55ce53.3 is vc's to record."
+  }
+}

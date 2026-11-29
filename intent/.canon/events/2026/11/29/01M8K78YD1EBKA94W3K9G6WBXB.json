@@ -1,0 +1,16 @@
+{
+  "id": "01M8K78YD1EBKA94W3K9G6WBXB",
+  "ts": "2026-11-29T08:38:17.249Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "ST1d6c2e2/6afe: one submit for several revisions, ic's shape of cybri_submit on cc's model (hv's choice A, vc decision 388). Green in dc's chain 2 (ic's sets 4 = 4, 2 = 2, 2 = 2), and on main as af30f92, with an equal patch-id. vc recorded AT-6afed86c.1 to .3 red and green. ic signed the shape of AC-6afed86c.4 at main's tip. ic's worktree is removed."
+  }
+}
