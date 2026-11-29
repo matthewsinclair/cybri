@@ -860,10 +860,12 @@ impl Server {
   /// that the list names for the work's project, and submits again, once.
   /// The answer then also has the bundle that went, as `sent`. A refusal of
   /// the host during the send is a tool error with its error object, as each
-  /// refusal is, eg `chunk_out_of_order` with its byte, or `disk_low`. Each
-  /// other failure of the send is a tool error in its words. The answer of a
-  /// job is the host's, as it came: the job, each step's lens as the host
-  /// filled it, `exit_only_tasks`, and whether the job parked.
+  /// refusal is, eg `chunk_out_of_order` with its byte, `disk_low`, or
+  /// `transfers_busy` when the caller holds its most open transfers. Each
+  /// error object has the host's next step. Each other failure of the send
+  /// is a tool error in its words. The answer of a job is the host's, as it
+  /// came: the job, each step's lens as the host filled it,
+  /// `exit_only_tasks`, and whether the job parked.
   fn submit(&self, client: &mut Client, params: &Value) -> Result<Value, Failure> {
     let submit: Submit =
       serde_json::from_value(params.clone()).map_err(|error| Failure::Failed(error.to_string()))?;
