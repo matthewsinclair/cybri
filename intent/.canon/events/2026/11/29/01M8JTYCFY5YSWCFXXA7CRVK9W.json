@@ -1,0 +1,16 @@
+{
+  "id": "01M8JTYCFY5YSWCFXXA7CRVK9W",
+  "ts": "2026-11-29T05:02:48.318Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 18,
+    "text": "vc's review of the architecture (hv's decisions 57, 60, and 61; vc's scratch at 20261128/arch-review/; cc's read in cc's scratch at 20261128/arch-review/cc-read.md, sha256 5cea70bf). hv chose 1A, 2A, 3A, and 4A, and the batch ST1d6c2e2/9a3c holds cc's parts of it (doing 12). Later, in the host bank with step 5: the three rules for the policy's lens, the window's rule for logs (row 7), and the reader for cargo's test output (M). vc's ask of 05:01Z: one page for hv on the readers of other output forms (a reader by hand for each form, the declared pipeline of hv's decision 30 first, or one common machine form), read only, in cc's scratch at 20261129/readers/."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-9a3c7dc3.4",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/model/work.rs",
+  "covers": [
+    "AC-9a3c7dc3.2"
+  ],
+  "status": "to-write",
+  "note": "to-write: cc's four tests in model/work.rs (each run names its lens or null in the schema and at the edge of a request, and a work counts the tasks that end on their exit code alone). The red comes from cc's planted defects in ic's one chain on the stack of ST1d6c2e2/9a3c."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8JTYNE9HXWWW5H9GAZQF3W6",
+  "ts": "2026-11-29T05:02:57.481Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The two-workers plan (hv's decision 54: gyges and rhadamanth as the two workers of the test of parallel work), in cc's scratch at 20261128/two-workers/plan.md, sha256 e197a4cc, with changes.md beside it; vc has it. hv chose W1 with 8 revisions (hv's decision 58); vc puts the count of revisions to hv again as a choice, with hv's word first, because 8 equal jobs cannot reach the 1.5 times that hv saw. Section 3.1 gives 8, 9, 12, and 24 revisions with their computed figures, the 11 s before each job's first task (row 3 of vc's review), and arm two's own time from the second measure (about 22 s for one job and 11.6 s for each further job, an estimate). So the gain shows in the jobs' time and not in the session's wall time at any count. dc's fix for row 3 is in the batch ST1d6c2e2/9a3c (hv's decision 61), which takes the 11 s to about 1.4 s; then 8 revisions, hv's word. ic's fact of 2026-11-29: two waits in one API call run one after the other (read from claude's code, no run); it changes no option, because each host's jobs end well inside one wait's 240 s by the model, and it goes in changes.md. ic shares cc's proposal that the statements name the split; gyges's expected answers are its own counts unless the bring-up's proof shows the same counts; the policy's HOME holds a git identity (dc's point). Still open for hv, each with its cost: the count of revisions again, two arms or three and the split, the cap (USD 2 a run, recommended, or 3), and what goes on gyges (a copy of rhadamanth's binaries, a launchd agent in the account's user domain by dc's scripts by uname, and keep the setup after the test, each recommended, with its other option). The setup's first act is one ssh login from rhadamanth that reads the source address, which goes by live message only. Each act on gyges waits for hv's ruling, hv's go through the Desk, the sysadmin's ACK, and the Desk's grant; dc's setup (M) comes after hv's rulings and the batch's landing."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8JTXJXJCKN9M6TVQQSVZAB4",
+  "ts": "2026-11-29T05:02:22.130Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/9a3c, the batch of hv's decisions 60 and 61, cc's part, banked: 5dfbb65 on branch cc/9a3c, the stack's second commit, on dc's 4df0b9f, on main 6d8738c. It holds the schema's required lens, Work::read_sent (the one check of the lens key at the tool's edge; the host's submit does not call it), Work::exit_only_tasks with PlannedTask::counts_tests, the move of size, free, and take into wire::shown, and T8 with its store record. Row AT-9a3c7dc3.4 covers AC-9a3c7dc3.2. Reds: 4 new tests in 5 sets, in cc's scratch at 20261129/9a3c/ (plant.zsh, map.tsv, red-plan.tsv, and reds/), with ic for the one chain. ic has the API, the rule for e (agreed with ic: a job that has not ended shows its id and its state only), and cc's words for design.md (section 20's line for 9a3c, and 6d89's sentence on the fixed identity). Next: add ic's tests that go through cc's code to the plans of cc's sets; read ic's bank against the meaning of the end's order and of the rule, and sign it (AC-9a3c7dc3.4); the chain's END and vc's landing; then cc's proposal on the readers of other output forms, when vc asks. cc's worktree cc-9a3c, in cc's scratch, stays until the landing."
+  }
+}
