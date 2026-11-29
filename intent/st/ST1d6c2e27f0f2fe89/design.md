@@ -168,7 +168,8 @@ This comes after the spike. It is the part most worth having.
 
 - The daemon must not depend on devbin or on Intent. They become its clients.
 - devbin's verbs need one new fact each: the effect class. Policy on a host can then be one line for a project.
-- Two things would own admission on a host: the Desk's lanes in Intent's daemon, and this daemon. One must own it. I recommend this daemon for a host's lanes, with the Desk as the policy over hosts.
+- cybrid owns a host's lanes, and it admits each job on each host by the host's policy (hv's decision 85; for a worker of the swarm, hv's decision 28). On hv's hosts, a seat books the host or a share of it at the Desk for each cybrid window, as ic did for the arms of the test on two workers. At scale, on a cloud host with a pool of dynamic workers, no Desk takes part, because the Desk is a concept of the agents alone, and cybrid admits the jobs by itself. hv's words (decision 85, part three): "1: agree. at scale, with a cloud host hosting a pool of dyamic workers, The Desk doesn't really make sense as its purelyh an llm/agent concept. At scale, cybrid is doing a very different thing."
+- The limit on hv's hosts: while cybrid holds a host, the Desk's other work there waits, because the Desk does not see cybrid's jobs. A lane's size is the policy's, which hv writes. In the arms, rhadamanth's policy let 8 jobs run at once with 3 tasks each. On its 16 cores it ran about 14.5 tasks at once, and its 1-minute load was 125.4 at the start of one run. So that size is too much for rhadamanth at a job's start. FleetLayer's insight 4, admission only while the host has room (docs/research/fleetlayer-deepdive.md, section 3), is the later control.
 
 ## 10. Prior art
 
