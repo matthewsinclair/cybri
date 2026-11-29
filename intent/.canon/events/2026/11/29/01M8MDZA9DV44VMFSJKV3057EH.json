@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZA9DV44VMFSJKV3057EH",
+  "ts": "2026-11-29T19:54:36.206Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I63c3dcab558157c2"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the probe's copy of the policy template"
+  }
+}

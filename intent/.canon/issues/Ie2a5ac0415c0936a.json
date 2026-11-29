@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie2a5ac0415c0936a",
+  "origin": "01M8MDZAHATAGTH73Y6P8VRKPQ",
+  "realised": true,
+  "slug": "highlander-a-job-s-work-as-json",
+  "title": "Highlander: a job's work, as JSON",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Concern: the JSON form of a job's work, which the replay tests write.\n\nPlaces: tests/step1.bats:160-187 (work_of) and tests/step2.bats:305-312. Both write the shape of Rust's type of a work.\n\nState: they agree now. A drift fails loudly at cybri submit.\n\nOne home: one jq writer in the helper file of the issue \"Highlander: the replay tests' read of cybri's answers\", which both tests call.\n\nSize: S.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+}

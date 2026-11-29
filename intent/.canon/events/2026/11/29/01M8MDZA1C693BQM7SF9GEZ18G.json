@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZA1C693BQM7SF9GEZ18G",
+  "ts": "2026-11-29T19:54:35.949Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia2ade112c6be21c8"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the sha256 in the newline record"
+  }
+}

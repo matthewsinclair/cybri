@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZAP2KMVHKZ5KBX1XAZMY",
+  "ts": "2026-11-29T19:54:36.611Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I51798903dd26b6a0"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the types of the approver's key"
+  }
+}

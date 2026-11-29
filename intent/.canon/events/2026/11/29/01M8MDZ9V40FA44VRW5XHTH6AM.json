@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZ9V40FA44VRW5XHTH6AM",
+  "ts": "2026-11-29T19:54:35.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2a15b32bd1f47135"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the path of cybrid's socket"
+  }
+}

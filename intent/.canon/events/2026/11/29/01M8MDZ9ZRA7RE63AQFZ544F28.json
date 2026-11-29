@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZ9ZRA7RE63AQFZ544F28",
+  "ts": "2026-11-29T19:54:35.897Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie3ad352b70526241"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the parse of a key line"
+  }
+}

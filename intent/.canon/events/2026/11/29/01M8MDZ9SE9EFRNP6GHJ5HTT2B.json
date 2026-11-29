@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZ9SE9EFRNP6GHJ5HTT2B",
+  "ts": "2026-11-29T19:54:35.694Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iceea221bcede3f77"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the names of the install's temp files"
+  }
+}

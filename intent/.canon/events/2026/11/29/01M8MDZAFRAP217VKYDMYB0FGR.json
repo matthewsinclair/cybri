@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZAFRAP217VKYDMYB0FGR",
+  "ts": "2026-11-29T19:54:36.409Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib58d7afcf796e587"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the replay tests' read of cybri's answers"
+  }
+}

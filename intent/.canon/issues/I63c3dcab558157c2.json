@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I63c3dcab558157c2",
+  "origin": "01M8MDZA9DV44VMFSJKV3057EH",
+  "realised": true,
+  "slug": "highlander-the-probe-s-copy-of-the-policy-templa",
+  "title": "Highlander: the probe's copy of the policy template",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Concern: the text of the policy template, which the probe reads again.\n\nPlaces:\n- The template's text form (\"key\": value, with one space) in the probe's greps at spike/kovacs/probe.zsh:197, 233, 271-274, 277-282, and 385.\n- The indent of 8 of the env block, which template_pairs takes at probe.zsh:253.\n- The template's path, at layout-added.zsh:123 and probe.zsh:253.\n\nState: they agree now. A drift gives NOT for a correct policy. Eg if a formatter writes policy.json.in again, the greps miss, and template_pairs finds no pair.\n\nOne home: the fill, cybri_fill_policy. The probe compares the whole policy file with the fill for the record's names and the approver's key, from the reader of the issue \"Highlander: the rules of a valid record of the key lines\", as plist_layout does for the plist at probe.zsh:180-183. Then template_pairs and the copy of the path go. If named checks stay, they read values by their JSON path, not by text.\n\nSize: S. The plants 27, 37, and 68 of try-macos.zsh plant into these greps.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+}

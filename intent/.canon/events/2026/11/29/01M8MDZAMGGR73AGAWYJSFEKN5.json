@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZAMGGR73AGAWYJSFEKN5",
+  "ts": "2026-11-29T19:54:36.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I615d0ec4961a4d1e"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the check of a recorded file's sha256"
+  }
+}

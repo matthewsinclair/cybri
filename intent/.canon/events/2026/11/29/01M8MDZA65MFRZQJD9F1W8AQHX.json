@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZA65MFRZQJD9F1W8AQHX",
+  "ts": "2026-11-29T19:54:36.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I5332267fff2264a8"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the cleanup traps"
+  }
+}

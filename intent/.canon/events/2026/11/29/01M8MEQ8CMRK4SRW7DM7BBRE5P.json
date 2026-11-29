@@ -1,0 +1,16 @@
+{
+  "id": "01M8MEQ8CMRK4SRW7DM7BBRE5P",
+  "ts": "2026-11-29T20:07:40.692Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8. dc/81f8 is on ic's tip 29e501f (ic's END for hv's decision 96 is green): b7981d3 (first), f4e7d51 (package 12), 09381b4 (hv's decision 94), and dc6d951, dc's doc sync for hv's decision 98, with no run, because no test reads the two READMEs. git range-diff gave = for each moved patch. At dc's tip on e1692dd, each red set dried: cc's 4, ic's 3 (with ic's new sums addee316 and 11b7d62f), dc's 72 macOS plants, 129 Linux plants, and 15 cases reds. The chain waits for tomorrow (vc, decision 98): the whole stack moves onto main's tip, which has devbin 0.1.37, and vc says who moves cc's and ic's commits when the Highlander issues show which fixes go into the stack. Before the ask, dc applies the fixes of the critic-shell read of the chain driver (dc's scratch, 20261129/chain-81f8/critic-chain.md: 4 high, 6 medium, 8 low, 4 style; a tested proposal in critic/chain.fixed.zsh), with each peer's final sums. The chain's test all and check all must show devbin's seal line, green on the tip, for each gate (todo 32). Then package 11 (todo 26)."
+  }
+}

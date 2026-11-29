@@ -1,0 +1,16 @@
+{
+  "id": "01M8MD76RDF2J9T7EJ7QDN3PAX",
+  "ts": "2026-11-29T19:41:26.157Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 32,
+    "text": "Closes with the END of the stack's proof chain (vc, 2026-11-29): devbin-vc's sweep bc13f2b put devbin 0.1.37, the release that carries the seal line (devbin issue Ia5810c1, landed on devbin's main as 5dda4aa3), on Cybri's main as the last step of the release that ran on hv's go. The chain's test all, on the stack moved onto main's tip, shows the seal line on Cybri's own gates, and dc names it in the END."
+  }
+}

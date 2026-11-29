@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ibd2a6e19178c2595",
+  "origin": "01M8MDZA2YZ4VQPAKAJFTA89Z2",
+  "realised": true,
+  "slug": "highlander-the-text-of-the-binaries-record",
+  "title": "Highlander: the text of the binaries' record",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Concern: the text of the record of the installed binaries.\n\nPlaces: spike/kovacs/install.zsh:378-383 (put_binaries) and 675-679 (check_binaries). Both make \"revision <rev>\" and one cybri_record_line for each binary.\n\nState: they agree now. A drift makes the first form and --binaries write records of two forms.\n\nOne home: one function in install.zsh, eg binaries_record <rev>. put_binaries writes its output, and check_binaries sets new from it.\n\nSize: XS.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8MD76K0J7XHVVY9HR1Z2P79",
+  "ts": "2026-11-29T19:41:25.984Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Package 11: the one install of the whole stack of the host bank on kovacs (hv's decisions 89 to 91 and 94 to 96, and 90's one install): install.zsh --binaries --policy at cybri/0.2, one restart of cybrid's unit, and one record run that shows that no test result changes. The new policy gives devbin's tasks the env pairs of package 10 (RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu, RUSTUP_AUTO_INSTALL=0, CARGO_NET_OFFLINE=true; hv's decision 51), each lane's memory limit, and the approver with its public key; the install makes the empty secrets' directory, and runs the policy's cases before its first change. The work dir's list in spike/kovacs/README.md gets the act's files (AC-530a368d.1). It is an act: its own notice (notes in dc's scratch, 20261129/hb/p12-design.md), kovacs-sysadm's read and ACK, the Desk's grant, and hv's go at its time. It waits for the stack's landing."
+  }
+}

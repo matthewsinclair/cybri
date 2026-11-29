@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZ9WQTSF2CENYBQ6PRS2G",
+  "ts": "2026-11-29T19:54:35.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I204218a36d0b69c0"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: how the scripts find a running job"
+  }
+}

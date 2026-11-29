@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5332267fff2264a8",
+  "origin": "01M8MDZA65MFRZQJD9F1W8AQHX",
+  "realised": true,
+  "slug": "highlander-the-cleanup-traps",
+  "title": "Highlander: the cleanup traps",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "Concern: the traps that clean up after a script stops.\n\nPlaces: spike/kovacs/remove.zsh:92-108 and try-macos.zsh:63-88. Both have the sysparams[pid] guard, trap ... EXIT ZERR, and HUP, INT, and TERM with the exits 129, 130, and 143.\n\nState: they agree now. A fix in one copy, eg for a signal that comes while zsh waits for a child, does not reach the other.\n\nOne home: one sourced fragment, eg spike/kovacs/traps.zsh, that takes the name of the cleanup function in a variable. It must be a sourced fragment and not a function: zsh runs an EXIT trap that a function sets when that function returns. try-macos.zsh can source it now. remove.zsh needs the decision in the issue \"Highlander: the names of the install's temp files\".\n\nSize: S.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+}

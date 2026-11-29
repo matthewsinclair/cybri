@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDZAE6H4YDVP7TFSWH8WCC",
+  "ts": "2026-11-29T19:54:36.359Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3a971445ea227097"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the place of the secrets' directory"
+  }
+}
