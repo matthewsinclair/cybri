@@ -47,8 +47,8 @@
 //! row for each revision after it. The tests of the model's part are
 //! AT-6afed86c.4 and .5, in cybrisvcs's model/calls.rs.
 //!
-//! The window of a log is the host's (the host bank's package 8): cybri_logs
-//! makes its one call for the window that its arguments name, from the end
+//! The window of a log is the host's (the host bank's package 8), and
+//! AT-d81be5b7.1 changed with it: cybri_logs makes its one call for the window that its arguments name, from the end
 //! by default, and its answer is the host's as it came; from, lines, and a
 //! budget up to the tool's most are the window, the count, and the budget of
 //! that call; and a side, a count, or a budget out of range is a tool error
@@ -319,9 +319,10 @@ fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_
   }
 }
 
-/// cybri_logs makes its one call for the log's tail within the window's
-/// default budget, with the params of logs that its arguments name, and its
-/// answer is the host's as it came.
+/// The acceptance test AT-81f8306a.60, for AC-81f8306a.11, and a part of
+/// AT-d81be5b7.1, changed at cybri/0.2: cybri_logs makes its one call for the
+/// log's tail within the window's default budget, with the params of logs
+/// that its arguments name, and its answer is the host's as it came.
 #[test]
 fn cybri_logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
@@ -342,8 +343,9 @@ fn cybri_logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   assert_eq!(serde_json::from_str::<Value>(text).unwrap(), host);
 }
 
-/// from, lines, and a budget up to the tool's most are the window, the
-/// count, and the budget of cybri_logs's one call.
+/// A part of AT-d81be5b7.1, changed at cybri/0.2: from, lines, and a budget
+/// up to the tool's most are the window, the count, and the budget of
+/// cybri_logs's one call.
 #[test]
 fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
   let cases = [
@@ -388,8 +390,8 @@ fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
   }
 }
 
-/// cybri_logs takes no window, which from names: one given is a tool error,
-/// and no call goes.
+/// The acceptance test AT-81f8306a.61, for AC-81f8306a.11: cybri_logs takes
+/// no window, which from names: one given is a tool error, and no call goes.
 #[test]
 fn cybri_logs_takes_no_window_because_from_names_the_side() {
   let fake = Fake::default();

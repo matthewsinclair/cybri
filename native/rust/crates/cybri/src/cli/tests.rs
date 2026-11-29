@@ -259,9 +259,10 @@ fn result_makes_its_one_call_with_the_default_budget_and_is_not_yet_before_the_j
   makes_its_one_call(&["result", "j1"], b"", expected);
 }
 
-/// logs makes its one call for the log's tail within the window's default
-/// budget, with its job, its task, its stream, and its lens, and its result
-/// is the host's answer as it came.
+/// The acceptance test AT-81f8306a.62, for AC-81f8306a.11, and a part of
+/// AT-d81be5b7.2, changed at cybri/0.2: logs makes its one call for the log's
+/// tail within the window's default budget, with its job, its task, its
+/// stream, and its lens, and its result is the host's answer as it came.
 #[test]
 fn logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
@@ -284,8 +285,9 @@ fn logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   assert_eq!(report.exit, Exit::Answered);
 }
 
-/// --from, --lines, and --budget are the window, the count, and the budget of
-/// logs' one call.
+/// The acceptance test AT-81f8306a.63, for AC-81f8306a.11, and a part of
+/// AT-d81be5b7.2, changed at cybri/0.2: --from, --lines, and --budget are the
+/// window, the count, and the budget of logs' one call.
 #[test]
 fn logs_takes_from_lines_and_budget_for_the_host_s_window() {
   let bytes = Budget::MIN.bytes() * 2;

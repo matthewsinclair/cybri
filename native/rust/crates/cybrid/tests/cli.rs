@@ -209,8 +209,9 @@ fn the_command_line_reaches_each_verb_of_a_local_cybrid() {
   assert_eq!(cancelled.state, JobState::Ended);
 }
 
-/// logs gives the host's window of a log: with a count and no side, its last
-/// lines, the number of the first, and the bytes of the log before it.
+/// The acceptance test AT-81f8306a.64, for AC-81f8306a.11: logs gives the
+/// host's window of a log: with a count and no side, its last lines, the
+/// number of the first, and the bytes of the log before it.
 #[test]
 fn logs_with_a_count_gives_the_host_s_last_lines_and_the_bytes_before_them() {
   let home = Home::new("cli-window").unwrap();
