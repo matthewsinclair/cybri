@@ -1,0 +1,16 @@
+{
+  "id": "01M8KSPGNNSW6A5QCX8J4W4NCF",
+  "ts": "2026-11-29T14:00:16.309Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 36,
+    "text": "A limit of the send that cc found on 2026-11-28, to place after the proof of step 2, with the gap in the floor (todo 30). The mirror keys a transfer by the caller, the project, and the digest of the bundle, and it keeps a stopped transfer for 600 s. git can make the same bundle bytes again. So after an interrupted send of more than one chunk, the first chunk of a new send gets chunk_out_of_order, and the send fails, for up to 600 s or until a restart of cybrid. The bank of 4b71 says this limit in its doc (fix A, by the order of vc). The fix B is a unit of size XS for ic: the send goes on from the byte that chunk_out_of_order names, at its first chunk only, with a test and a red. The proof of step 2 makes no interrupted send, so B waits. vc puts it to hv with todo 30. Placed on 2026-11-29: package 19 of the host bank, ST1d6c2e2/81f8 (hv's decision 90), with its criterion AC-81f8306a.24. The commit of ic on ic/81f8 holds it. So this item is archived at fold 15, and 81f8 tracks the work."
+  }
+}

@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T11:24:49Z:v0.48: vc - fold 14; the two-worker test gained; gyges removed"
+verblock: "2026-11-29T14:01:29Z:v0.49: vc - fold 15; the host bank builds as one stack"
 ---
 
 # Work In Progress
@@ -10,32 +10,33 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. hv gave its go on the spike (hv's decision 80). The test on two workers showed a gain, and gyges's setup is removed (hv's decision 85). Next: dc's chain for devbin's part of the reader of test output, then hv's read of the threat model's third draft and of the host bank's plan.**
+**ST1d6c2e2: the build spike. The host bank of step 5 is in its build as one stack, the package ST1d6c2e2/81f8 (hv's decisions 89, 90, and 91). Next: the rest of the stack, one proof chain, then one install on kovacs on hv's go.**
 
-- Part 2 of hv's thesis shows a gain on W1, the green job's 17 test files at 8 revisions of devbin. At medians of 3 runs, the jobs' time is 152.2 s for a shell on rhadamanth alone against 80.3 s for cybri's tools on rhadamanth and gyges (1.90 times), and the session is 161 s against 96 s (1.68 times). Against the shell's best form with no Claude, the machine time falls 1.52 times. The tools took 4 API calls against 9, and USD 0.104 against USD 0.110 a run. The test spent USD 0.690 of its cap of USD 5. ic's table states its conditions: the kovacs VM on rhadamanth, Spotlight's load on gyges, and a 1-minute load on rhadamanth of up to 125.4 at a run's start.
-- gyges's setup is off: G7 ran under the Desk's grants, and gyges-sysadm checked it. One read of `/tmp` on gyges is open, as gyges-sysadm's first act after the bounce.
-- cybrid owns a host's lanes (hv's decision 85, design section 9). On hv's hosts, a seat books each cybrid window at the Desk. At scale, on a cloud host with a pool of dynamic workers, cybrid admits the jobs by itself.
-- When a host reads devbin's seal, a Rust test marked `#[ignore]` did not run: it is in no count, and a skipped bats test stays Incomplete (hv's decision 84, part six).
-- The host bank of step 5: cc's plan, about L for cc and ic, M for devbin's part, and one install on kovacs that holds the three settings of a job's environment (hv's decision 51). hv reads the threat model's third draft and the plan, and then answers three questions in one round: where step 5's own parts go, two insights of the note on FleetLayer, and what the act on kovacs holds.
-- devbin's part of the reader: dc's bank in a clone of devbin, with one proof chain at the Desk after the review of critic-shell. devbin-vc lands it, and a release of devbin needs hv's word.
+- hv read the threat model's third draft (AC-0.4), and its fourth draft is on main (adf644a). The fourth draft records hv's design of step 5 (decision 91) and devbin-cc's finding that a seal line is the project's own report.
+- hv took each recommendation of cc's plan of the host bank (decision 89). Under hv's rule of one release cycle for all the code that is needed (decision 90), step 5's own parts are in the same stack. So the bank has one proof chain, one install on kovacs, one record run, and one move of the wire to cybri/0.2, about XL.
+- Step 5's design (decision 91): one approver identity, whose key lives only on rhadamanth, grants a parked job by the digest of its work, and never through an MCP tool. Each secret lives in a file of its own in cybrid's state directory on each host, reaches a task by a pipe, and is removed from the task's logs in each encoded form.
+- The package has 29 criteria (AC-81f8306a.1 to .29): 27 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
+- The stack so far: cc's shapes commit (317c8e03), ic's first part (d8a4b8b), and the written parts of cc, ic, and dc. Insight 3, a memory limit for each lane, joins it, because kovacs-sysadm read that systemd on kovacs applies MemoryMax to a user unit.
+- devbin's seal line is on devbin's main (5dda4aa), local, for devbin's next release, which needs hv's word. It is the one change that Cybri needs from devbin's release cycle.
+- The study of FleetLayer went to ccusage-vc for review by Ccusage's Team (decision 87).
 - While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83). hv sees only the windows on rhadamanth.
 
 No run of Cybri goes on kovacs without a new notice to kovacs-sysadm and a go of hv. What the sysadmins of kovacs and of gyges need from hv goes through the Desk (hv's decisions 52 and 84).
 
-Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each lane of rhadamanth.
+Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch when no next run is ready. A run on kovacs holds each lane of rhadamanth.
 
 ## Active Steel Threads
 
-- ST1d6c2e2: the build spike. Steps 1 to 3 are proven, hv gave its go, and part 2 of hv's thesis shows a gain. The host bank of step 5 is planned next, and steps 4 and 5 are open.
+- ST1d6c2e2: the build spike. Steps 1 to 3 are proven, hv gave its go, and part 2 of hv's thesis shows a gain. The host bank of step 5 (81f8) is in its build, and steps 4 and 5 are open.
 - ST9bc6d82: Agentic Build Swarm. hv accepted it as Cybri's target (hv's decision 28). No package starts before hv's go.
 
 ## Upcoming Work
 
-- Now, after the Desk's bounce: gyges-sysadm's read of `/tmp` on gyges, then dc's one chain for devbin's part of the reader.
-- For hv: read the threat model's third draft and cc's plan of the host bank, then answer the plan's questions 1 to 3. vc can give hv both on one private page.
-- Then the host bank, with its one install on kovacs on hv's go, and a record run that shows that no test result changes.
-- For hv to place: the units that waited for step 2's proof. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.
-- For hv's next round: nine insights of the note on FleetLayer (`docs/research/fleetlayer-deepdive.md`), five with the host bank and four with the swarm. Insight 4, admission only while a host has room, is the later control for a lane's size (design section 9).
+- Now, after the Desk's bounce: the seats build the stack in the order of cc's plan (its ninth form, 42d326cd). Then one proof chain on the whole stack, which vc reads and lands.
+- For hv, with the install's notice: the go for the one install on kovacs, and the memory limit of each lane. cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof, 12 GiB of 15.07 GiB.
+- Then one record run on kovacs. It shows that no test result changes, and it reads each job unit's MemoryPeak.
+- For hv: devbin's next release, which carries the seal line, and its sweep. Then the live proof of the seal lens on a real project.
+- For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm.
 - From hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
 - At the end of the spike: the remove on kovacs, read by kovacs-sysadm first.
 
@@ -51,7 +52,8 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 - The `mktemp` of macOS with no template makes its directory in the per-user temp directory, whatever `TMPDIR` says. A test that counts what a script left in its own `TMPDIR` must give `mktemp` a template there.
 - On a board, a seat names a scratch by its seat and a path inside it, never by a path of hv's local directories, and a board never says where a secret is (vc's decision 5). A host key's fingerprint goes by live message only.
 - Step 2's job reads as incomplete, because 101 of its 3315 tests are skipped on kovacs, and a skip is never a pass. kovacs-sysadm's upkeep of 2026-11-28 moved Rust and cargo-deny on kovacs after the recorded run. So a new replay of step 2 first needs a new recorded run. The live run's job on kovacs counted as the recorded run did: 3,214 ok and 101 skipped.
-- devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. The Desk filed it in devbin's project. Cybri's fix is on its own side: no brew in the reach of a job, so that test skips.
+- devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. It is devbin's issue Id4e6fa4, in devbin's next release, and vc gave devbin-dc the test's 71 lines of failure from the replay of step 2. Cybri's fix is on its own side: no brew in the reach of a job, so that test skips.
+- Cybri's TAP lens reads only the first `#` of a line, so a skipped bats test whose name holds a `#` reads as a pass. No test of Cybri or devbin hits it today. It is issue Id401266, and its fix is in package 4 of the host bank.
 - A path under the account's home on kovacs goes on a board with a tilde, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
 - Later gates are hv's: each act on kovacs, and a release of devbin.

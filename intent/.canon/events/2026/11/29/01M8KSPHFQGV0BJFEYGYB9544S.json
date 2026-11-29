@@ -1,0 +1,16 @@
+{
+  "id": "01M8KSPHFQGV0BJFEYGYB9544S",
+  "ts": "2026-11-29T14:00:17.143Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end. hv gave its go on the spike on 2026-11-29 (decision 80), and AC-0.1 is satisfied by that word. Part 2 of the thesis of hv shows a gain on W1, by the table of ic (9be0230c): the jobs' time is 152.2 s against 80.3 s (1.90 times), the session 161 s against 96 s (1.68 times), and the machine time against the best form of arm one 1.52 times, at medians of 3 runs, for USD 0.690 of 5. G7 removed the setup on gyges (decision 85), and its record is closed. cybrid owns a host's lanes, with a booking of each window at the Desk by a seat on the hosts of hv, and no Desk at scale (decision 85, design section 9 at 698dff3). A Rust test marked #[ignore] did not run, in no field (decision 84, part six). hv read the third draft of the threat model (AC-0.4), and the fourth draft is on main (adf644a). hv took each recommendation of the plan of the host bank (decision 89), made it one stack with one install (decision 90), and chose the design of step 5 (decision 91). The seal line of devbin is on the main of devbin at 5dda4aa, local, for the next release of devbin. While hv is away, devbin-vc wears the pen and the Desk (decisions 65 and 83): vc puts each matter of Cybri to devbin-vc, and hv answers in the windows on rhadamanth. What vc does next, in order: (1) the host bank, ST1d6c2e2/81f8, as one stack: cc, ic, and dc build their parts on the shapes commit of cc (317c8e03), then one proof chain on the whole stack; vc reads its END, lands the stack, and makes the test rows from its ledger in the scratch of vc, 20261129/land-81f8/ledger.md; (2) the one install on kovacs with the go of hv, with the memory limit of each lane in its notice for hv, and one record run; (3) the next release of devbin, on the word of hv; (4) the remove on kovacs at the end of the spike (AC-0.7). Rules that hold: decisions 2, 4, and 5 of vc; a reset of main needs the word of hv each time; push only through push-scanned, after push-scanned --check on main; count the proof chains, installs, record runs, and releases of a plan before it goes to hv (decision 90)."
+  }
+}

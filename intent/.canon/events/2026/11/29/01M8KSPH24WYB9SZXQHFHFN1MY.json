@@ -1,0 +1,16 @@
+{
+  "id": "01M8KSPH24WYB9SZXQHFHFN1MY",
+  "ts": "2026-11-29T14:00:16.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 40,
+    "text": "Three pairs for the environment of a job. The read of cargo by cc in the gates of devbin proposes them for the env of devbin in the policy: RUSTUP_TOOLCHAIN with the name of the stable toolchain of the host, RUSTUP_AUTO_INSTALL=0, and CARGO_NET_OFFLINE=true. With them, a fetch by cargo and an install by rustup are impossible, and not only absent. hv ruled on 2026-11-28 (decision 51 of hv): all three go in together after the live run of step 3, as one small unit. dc changes the template of the policy (size XS), one act on kovacs installs it and restarts cybrid once, and a record run shows that no test result changes. That act needs its own notice, the read of kovacs-sysadm, the grant of the Desk, and the go of hv, and the values of the pairs go to hv with it. What concerns the pairs between kovacs-sysadm and Cybri goes through the Desk, on the word of hv. kovacs-sysadm holds RUSTUP_AUTO_INSTALL=0 for the most important of the three, because the rustup of a job writes to the rustup home of the account. It does not ask for it before the live run, on one condition: the read by cc before the session, with that pair set, stays in the plan of the live run, and a failure stops the run before any job. The facts of 2026-11-28: the rustup on kovacs reads the variable, by the read of kovacs-sysadm; one toolchain is installed there, the stable one, as the default; and the tree of devbin at the revision of step 2 names no toolchain, by the read of cc. No run has shown yet that the pairs change no result of a test. The base is the list by cc of what the gates can write outside the job or fetch: gates-list.md in the scratch of cc, under 20261128/025d-p2/notices. vc makes the package after the live run. Placed on 2026-11-29: the pairs go to kovacs in the one install of the host bank, ST1d6c2e2/81f8 (hv's decision 89, question 3, option A), and AC-81f8306a.28 checks them on kovacs after it. So this item is archived at fold 15, and 81f8 tracks the work."
+  }
+}

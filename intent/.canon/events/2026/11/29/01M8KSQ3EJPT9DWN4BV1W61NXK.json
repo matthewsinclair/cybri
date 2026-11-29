@@ -1,0 +1,15 @@
+{
+  "id": "01M8KSQ3EJPT9DWN4BV1W61NXK",
+  "ts": "2026-11-29T14:00:35.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The fifteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which held the Desk at 13:57:41Z by its clock (hold 01M8KSHSWV9DB3PCCFH238CVT6) and gave vc the order of fold 15 at 13:58:02Z, its decision 413: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81 and 86. The call is new, because the compact of fold 14 came between them. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the light stretch of cc ended at its run, and the dev stretch of dc waits for the bounce. The Desk granted nothing from 13:16:34Z, because a question dialog to hv held the turn of devbin-vc. Each seat of Cybri folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
