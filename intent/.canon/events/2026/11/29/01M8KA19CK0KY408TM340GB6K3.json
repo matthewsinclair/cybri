@@ -1,0 +1,15 @@
+{
+  "id": "01M8KA19CK0KY408TM340GB6K3",
+  "ts": "2026-11-29T09:26:32.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, and 80): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr (the pen's decision 387, vc decision 391). The work is split between the hosts by cc's split by id. The stage is in ic's scratch under tw/, and it goes into cc55 now that cc55's batch is closed. Open: hosts/w1.json and .lanes from dc's setup, by live message only; cc's four reads before each run; the premise check of arm one's form. The runs wait for dc's G6 and the Desk's GO."
+  }
+}
