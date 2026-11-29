@@ -13,6 +13,8 @@ use crate::model::verdict::Verdict;
 /// What a restart does with one job.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Resume {
+  /// The job waits for the human's grant.
+  Park,
   /// The job waits for its lane.
   Queue,
   /// The job has its lane, and its workspace is not ready: make it again.
@@ -47,6 +49,8 @@ pub fn resume(entries: &[Entry], cymgr_runs: bool, cancel_file: bool) -> Resume 
     Resume::Lost
   } else if cancel_file || asked_by(entries).is_some() {
     Resume::Cancel
+  } else if parked(entries) {
+    Resume::Park
   } else if lane(entries).is_none() {
     Resume::Queue
   } else if entries
@@ -67,6 +71,14 @@ pub fn asked_by(entries: &[Entry]) -> Option<IdentityName> {
   })
 }
 
+/// True when the job waits for the human's grant, by its `Accepted` entry.
+pub fn parked(entries: &[Entry]) -> bool {
+  matches!(
+    entries.first().map(|entry| &entry.kind),
+    Some(EventKind::Accepted { parked: true, .. })
+  )
+}
+
 /// The lane that admitted the job, if one did.
 pub fn lane(entries: &[Entry]) -> Option<LaneName> {
   entries.iter().find_map(|entry| match &entry.kind {
@@ -83,6 +95,7 @@ pub fn accepted(entries: &[Entry]) -> Option<(RequestId, IdentityName, WorkDiges
       request,
       identity,
       work,
+      ..
     } => Some((request.clone(), identity.clone(), *work)),
     _ => None,
   }
@@ -113,6 +126,7 @@ mod tests {
       request: RequestId::parse("r1").unwrap(),
       identity: IdentityName::parse("core").unwrap(),
       work: WorkDigest(Sha256::of(b"work")),
+      parked: false,
     }
   }
 

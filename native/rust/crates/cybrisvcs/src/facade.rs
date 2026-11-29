@@ -33,7 +33,8 @@ use crate::job::scrub::{Scrubber, chunks};
 use crate::job::seal::for_each_chunk;
 use crate::job::secrets;
 use crate::model::calls::{
-  Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited, Window,
+  Approvals, Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+  Window,
 };
 use crate::model::config::Config;
 use crate::model::event::Stream;
@@ -187,6 +188,15 @@ impl Answer for Facade {
   fn cancel(&self, caller: &Caller, asked: JobRef) -> Result<Cancelled, Refusal> {
     let state = self.host.cancel(caller, &asked.job)?;
     Ok(Cancelled { state })
+  }
+
+  fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {
+    // serve routes approvals to the approver alone; this is its second line.
+    if !matches!(caller, Caller::Approver(_)) {
+      return Err(Refusal::NotApprover {});
+    }
+    let jobs = self.host.parked_jobs().map_err(Refusal::internal)?;
+    view::approvals(jobs).map_err(Refusal::internal)
   }
 
   fn mirror(&self) -> Option<&dyn Mirror> {

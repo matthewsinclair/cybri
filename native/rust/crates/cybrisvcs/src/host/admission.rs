@@ -197,9 +197,27 @@ impl Book {
     (*caller == Caller::Local || held.owner == *caller).then_some(held.state)
   }
 
+  /// The job waits for the human's grant: it is in no lane, and no thread
+  /// takes it.
+  pub fn park(&mut self, job: &JobId) {
+    self.set(job, JobState::Parked);
+  }
+
+  /// Each parked job, in the order of their ids, which is the order in which
+  /// the host took them.
+  pub fn parked(&self) -> Vec<JobId> {
+    self
+      .jobs
+      .iter()
+      .filter(|(_, held)| held.state == JobState::Parked && held.cancel.is_none())
+      .map(|(job, _)| job.clone())
+      .collect()
+  }
+
   /// Takes the cancel that `by` asks for, if the caller can see the job, and
-  /// says what the host does next. A queued job leaves its queue, and no
-  /// thread takes it after this. Only the first cancel of a queued job gets
+  /// says what the host does next. A parked job has no thread, so its first
+  /// cancel ends it. A queued job leaves its queue, and no thread takes it
+  /// after this. Only the first cancel of a queued job gets
   /// `Dequeued`, so one caller alone ends it: a queued job whose cancel was
   /// taken is that caller's to end, and a later cancel gets `Held`.
   pub fn cancel(&mut self, caller: &Caller, job: &JobId, by: IdentityName) -> Option<Asked> {
@@ -208,7 +226,7 @@ impl Book {
     if state == JobState::Ended {
       return Some(Asked::Ended);
     }
-    if state != JobState::Queued || held.cancel.is_some() {
+    if !matches!(state, JobState::Queued | JobState::Parked) || held.cancel.is_some() {
       held.cancel.get_or_insert(by);
       return Some(Asked::Held(state));
     }

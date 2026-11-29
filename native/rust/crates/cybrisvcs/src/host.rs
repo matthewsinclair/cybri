@@ -65,7 +65,9 @@ use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
 use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec};
 use crate::job::run::wall_clock;
-use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
+use crate::model::calls::{
+  Caller, JobNow, ParkedJob, ParkedTask, Submit, Submitted, Surface, Until, Wait, Waited,
+};
 use crate::model::event::{EventKind, Millis, Stream, Timestamp, WorkDigest};
 use crate::model::facts::Lane;
 use crate::model::ids::{HostName, IdentityName, JobId, SecretName, Sha256, TaskPath, VerbName};
@@ -288,12 +290,12 @@ impl Host {
     let exit_only_tasks = work
       .exit_only_tasks()
       .map_err(|why| Refusal::WorkRefused { why })?;
-    // A submit parks no job until the park of the host bank's package 17.
+    // A work that waits for the human's grant parks: no lane and no task.
     let answer = |job| Submitted {
       job,
       lenses: placed.lenses.clone(),
       exit_only_tasks,
-      parked: false,
+      parked: placed.waits,
     };
     let project = placed.project;
     let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
@@ -326,11 +328,16 @@ impl Host {
         request: request.clone(),
         identity: who,
         work: digest,
+        parked: placed.waits,
       },
     )
     .map_err(Refusal::internal)?;
     book.accept(caller.clone(), request, digest, job.clone());
-    book.queue(&job, placed.lane.clone());
+    if placed.waits {
+      book.park(&job);
+    } else {
+      book.queue(&job, placed.lane.clone());
+    }
     drop(book);
     Shared::admit(shared).map_err(Refusal::internal)?;
     Ok(answer(job))
@@ -356,6 +363,23 @@ impl Host {
       Pin::Policy => Ok(false),
       Pin::Mismatch { file, files } => Err(Refusal::ManifestMismatch { file, files }),
     }
+  }
+
+  /// Each parked job, as the approver's `approvals.list` shows it, in the
+  /// order in which it parked. A job whose verb the policy no longer has
+  /// cannot run, so it is not listed, and cybrid's log names it.
+  pub(crate) fn parked_jobs(&self) -> Result<Vec<ParkedJob>, HostError> {
+    let shared = &self.shared;
+    let ids = shared.book().parked();
+    let mut jobs = Vec::with_capacity(ids.len());
+    for id in ids {
+      let record = shared.read(&id)?;
+      match parked_row(&shared.policy, &record)? {
+        Some(job) => jobs.push(job),
+        None => eprintln!("cybrid: job {id} waits for a grant, but the policy no longer has it"),
+      }
+    }
+    Ok(jobs)
   }
 
   /// Waits until the jobs end as `wait` says, or until its bound passes.
@@ -577,6 +601,7 @@ impl Shared {
         self.tidy(record);
         book.end(id);
       }
+      Resume::Park => book.park(id),
       Resume::Queue => match self.policy.lane_of(&record.spec.work) {
         Some(lane) => book.queue(id, lane),
         None => eprintln!("cybrid: job {id} waits, because the policy has no lane for it"),
@@ -845,6 +870,56 @@ fn lost_line(
       lost.join(", ")
     )
   })
+}
+
+/// A parked job's row: who asked, the exact revision, the digest of its work,
+/// the lane that it takes, and each command that a grant lets run. `None`
+/// when the policy no longer has its project, its lane, or a verb of it.
+fn parked_row(policy: &Policy, record: &Record) -> Result<Option<ParkedJob>, HostError> {
+  let job = record.id.clone();
+  let not_accepted = || HostError::NotAccepted { job: job.clone() };
+  let (_, who, digest) = accepted(&record.entries).ok_or_else(not_accepted)?;
+  let parked_at = record.entries.first().ok_or_else(not_accepted)?.at;
+  let work = &record.spec.work;
+  let plan = work.plan().map_err(|source| HostError::Plan {
+    job: job.clone(),
+    source,
+  })?;
+  let identity = match caller_of(who) {
+    Caller::Local => None,
+    Caller::Agent(identity) | Caller::Approver(identity) => Some(identity),
+  };
+  let (Some(project), Some(lane)) = (
+    policy.projects.get(&work.workspace.repo),
+    policy.lane_of(work),
+  ) else {
+    return Ok(None);
+  };
+  let tasks = plan
+    .iter()
+    .map(|task| {
+      Some(ParkedTask {
+        path: task.path,
+        verb: task.verb.clone(),
+        class: project.verbs.get(task.verb)?.class,
+        args: task.args.clone(),
+      })
+    })
+    .collect::<Option<Vec<_>>>();
+  Ok(tasks.map(|tasks| ParkedJob {
+    job,
+    identity,
+    repo: work.workspace.repo.clone(),
+    rev: work.workspace.rev.clone(),
+    digest,
+    lane,
+    parked_at,
+    surface: Surface {
+      path: record.spec.surface.path.clone(),
+      args: record.spec.surface.args.clone(),
+    },
+    tasks,
+  }))
 }
 
 /// The secrets that the tasks of the work get: for each of its verbs that

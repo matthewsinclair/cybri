@@ -39,6 +39,7 @@ use cybrisvcs::job::files::Program;
 use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited, Window};
 use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
+use cybrisvcs::model::grant::EffectClass;
 use cybrisvcs::model::ids::{
   IdentityName, JobId, LaneName, RepoName, RequestId, Rev, SecretName, Sha256, TaskPath, VerbName,
 };
@@ -1320,4 +1321,169 @@ fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
   assert_eq!(shown, ["[secret api]"]);
   gate.open();
   ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+}
+
+/// The facade over a host whose `true` verb publishes, so that a run of it
+/// waits for the human's grant.
+fn publishing_facade(state: &StateDir) -> Fallible<Facade> {
+  let mut policy = policy()?;
+  let verb = VerbName::parse("true")?;
+  for project in policy.projects.values_mut() {
+    if let Some(spec) = project.verbs.get_mut(&verb) {
+      spec.class = EffectClass::Publish;
+    }
+  }
+  let host = Host::open(Config {
+    state: state.clone(),
+    policy,
+    launcher: Box::new(Session::new(CYBRID)),
+    workspaces: Box::new(Empty),
+  })?;
+  Ok(Facade::new(host, about()?))
+}
+
+/// The approver, as admission names it.
+fn approver() -> Fallible<Caller> {
+  Ok(Caller::Approver(IdentityName::parse("hv")?))
+}
+
+/// A job of one run of the publishing verb.
+fn publishing() -> Fallible<Job> {
+  Ok(Job {
+    steps: vec![step("true", &[])?],
+    codes: Vec::new(),
+    verdict: Verdict::Incomplete,
+  })
+}
+
+// AT-81f8306a.52: a job whose plan has a publish verb is parked: its submit
+// says so, it takes no lane and starts no task, and its submitter's cancel
+// ends it with each task not run (C15, C18).
+#[test]
+fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
+  let dir = TestDir::new("facade-park");
+  let state = state_in(&dir).unwrap();
+  let facade = publishing_facade(&state).unwrap();
+
+  let submitted = facade
+    .submit(
+      &Caller::Local,
+      submit_of("r1", &publishing().unwrap()).unwrap(),
+    )
+    .unwrap();
+  assert!(submitted.parked);
+  let job = submitted.job;
+  let status = facade
+    .status(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(status.state, JobState::Parked);
+  assert!(
+    kinds(&state, &job)
+      .unwrap()
+      .iter()
+      .all(|kind| matches!(kind, EventKind::Accepted { parked: true, .. })),
+    "no lane and no task"
+  );
+
+  let cancelled = facade
+    .cancel(&Caller::Local, JobRef { job: job.clone() })
+    .unwrap();
+  assert_eq!(cancelled.state, JobState::Ended);
+  let status = facade
+    .status(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  let ends: Vec<Option<TaskEnd>> = status
+    .tasks
+    .items()
+    .iter()
+    .map(|task| task.end.clone())
+    .collect();
+  let not_run = Some(TaskEnd::NotRun {
+    why: NotRun::JobCancelled,
+  });
+  assert_eq!(ends, [not_run]);
+  assert!(
+    facade
+      .approvals_list(&approver().unwrap())
+      .unwrap()
+      .jobs
+      .is_empty()
+  );
+}
+
+// AT-81f8306a.53: a parked job stays parked across a restart of cybrid
+// (C18).
+#[test]
+fn a_parked_job_stays_parked_across_a_restart() {
+  let dir = TestDir::new("facade-park-restart");
+  let state = state_in(&dir).unwrap();
+  let before = publishing_facade(&state).unwrap();
+  let job = before
+    .submit(
+      &Caller::Local,
+      submit_of("r1", &publishing().unwrap()).unwrap(),
+    )
+    .unwrap()
+    .job;
+  drop(before);
+
+  let after = publishing_facade(&state).unwrap();
+
+  let status = after
+    .status(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(status.state, JobState::Parked);
+  let listed = after.approvals_list(&approver().unwrap()).unwrap();
+  let jobs: Vec<&JobId> = listed.jobs.items().iter().map(|row| &row.job).collect();
+  assert_eq!(jobs, [&job]);
+}
+
+// AT-81f8306a.54: approvals.list shows each parked job, in the order in
+// which it parked, with its identity, repo, revision, work digest, lane,
+// surface, and each task's verb, class, and arguments. Only the approver can
+// list them (C16).
+#[test]
+fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
+  let dir = TestDir::new("facade-approvals");
+  let state = state_in(&dir).unwrap();
+  let facade = publishing_facade(&state).unwrap();
+  let work = publishing().unwrap();
+  let local = facade
+    .submit(&Caller::Local, submit_of("r1", &work).unwrap())
+    .unwrap()
+    .job;
+  let agent = agent().unwrap();
+  let agents = facade
+    .submit(&agent, submit_of("r1", &work).unwrap())
+    .unwrap()
+    .job;
+
+  let listed = facade.approvals_list(&approver().unwrap()).unwrap();
+
+  let rows = listed.jobs.items();
+  let jobs: Vec<&JobId> = rows.iter().map(|row| &row.job).collect();
+  assert_eq!(jobs, [&local, &agents]);
+  let identities: Vec<Option<IdentityName>> = rows.iter().map(|row| row.identity.clone()).collect();
+  assert_eq!(identities, [None, IdentityName::parse(AGENT).ok()]);
+  let record = state.read(&local).unwrap().unwrap();
+  let row = &rows[0];
+  let digest = WorkDigest(Sha256::of(&canonical(&record.spec.work).unwrap()));
+  assert_eq!(row.digest, digest);
+  assert_eq!(row.repo, record.spec.work.workspace.repo);
+  assert_eq!(row.rev, record.spec.work.workspace.rev);
+  assert_eq!(row.lane, LaneName::parse(LANE).unwrap());
+  assert_eq!(row.surface.path, record.spec.surface.path);
+  let tasks: Vec<(VerbName, EffectClass, Vec<String>)> = row
+    .tasks
+    .iter()
+    .map(|task| (task.verb.clone(), task.class, task.args.clone()))
+    .collect();
+  let publish = VerbName::parse("true").unwrap();
+  assert_eq!(tasks, [(publish, EffectClass::Publish, Vec::new())]);
+  for caller in [Caller::Local, agent] {
+    assert_eq!(
+      kind(facade.approvals_list(&caller)),
+      Some(ErrorKind::NotApprover)
+    );
+  }
 }

@@ -59,7 +59,7 @@ use serde_json::Value;
 
 use crate::fatline::lines::{Received, read_message, write_line};
 use crate::model::calls::{
-  Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+  Approvals, Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
 use crate::model::facts::Facts;
 use crate::model::ids::{IdError, IdentityName};
@@ -117,6 +117,10 @@ pub trait Answer: Sync {
   /// cancel of a queued job takes it from the queue, and each of its tasks
   /// ends as not run.
   fn cancel(&self, caller: &Caller, cancel: JobRef) -> Result<Cancelled, Refusal>;
+
+  /// `approvals.list`: each job that waits for the human's grant, for the
+  /// approver alone.
+  fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal>;
 
   /// The host's mirror, which answers the tree methods. A host with no
   /// mirror answers neither, so the answer to `hello` does not name them.

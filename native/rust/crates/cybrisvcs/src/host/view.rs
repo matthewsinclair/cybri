@@ -15,7 +15,7 @@ use crate::host::registry::Record;
 use crate::host::restart::accepted;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
-use crate::model::calls::{LogView, Window};
+use crate::model::calls::{Approvals, LogView, ParkedJob, Window};
 use crate::model::event::EventKind;
 use crate::model::ids::{HostName, JobId, TaskPath, VerbName};
 use crate::model::lens::LensName;
@@ -327,6 +327,18 @@ pub fn verb_of(record: &Record, task: TaskPath) -> Result<Option<VerbName>, View
       .find(|planned| planned.path == task)
       .map(|planned| planned.verb.clone()),
   )
+}
+
+/// The answer of `approvals.list`: the parked jobs, cut to the largest
+/// budget that an answer takes.
+pub fn approvals(jobs: Vec<ParkedJob>) -> Result<Approvals, ViewError> {
+  let total = count(&jobs);
+  let mut view = Approvals {
+    jobs: Shown::cut(Vec::new(), total)?,
+  };
+  let mut free = free(&view, Budget::MAX)?;
+  view.jobs = take(jobs, total, &mut free)?;
+  Ok(view)
 }
 
 /// True if the job's work plans a task at `task`.

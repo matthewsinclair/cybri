@@ -28,7 +28,8 @@ use serde_json::Value;
 use crate::fatline::client::Ssh;
 use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
 use crate::model::calls::{
-  Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+  Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait,
+  Waited,
 };
 use crate::model::config;
 use crate::model::event::{Timestamp, WorkDigest};
@@ -427,6 +428,12 @@ impl Answer for Fake {
       state: JobState::Ended,
     };
     self.answer(Method::Cancel, caller, &cancel, cancelled)
+  }
+
+  fn approvals_list(&self, _: &Caller) -> Result<Approvals, Refusal> {
+    Ok(Approvals {
+      jobs: Shown::all(Vec::new()),
+    })
   }
 
   fn mirror(&self) -> Option<&dyn Mirror> {

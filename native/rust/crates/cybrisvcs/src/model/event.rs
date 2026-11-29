@@ -1,6 +1,6 @@
 //! The comlog: the events of each job, in order.
 //!
-//! The approval events come with step 5 of the spike.
+//! A parked job's grant comes with the rest of step 5 of the spike.
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -97,6 +97,12 @@ pub enum EventKind {
     identity: IdentityName,
     /// The digest of the work.
     work: WorkDigest,
+    /// True when the job waits for the human's grant: it takes no lane and
+    /// starts no task until then. It is a part of this event, so no crash
+    /// leaves a job that needs a grant without it. The field is left out when
+    /// false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    parked: bool,
   },
   /// The job got its lane.
   Admitted {

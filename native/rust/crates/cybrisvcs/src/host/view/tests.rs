@@ -28,6 +28,7 @@ fn record(dir: &TestDir, steps: u32, kinds: Vec<EventKind>) -> Record {
     request: RequestId::parse("r1").unwrap(),
     identity: IdentityName::parse("core").unwrap(),
     work: WorkDigest(Sha256::of(b"work")),
+    parked: false,
   };
   let entries = (1..)
     .zip(std::iter::once(accepted).chain(kinds))
