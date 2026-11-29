@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "7e8af89c-be33-4882-8a40-058f925c51fb",
-    "heartbeat_at": "2026-11-29T18:14:41.203Z",
+    "heartbeat_at": "2026-11-29T18:33:25.036Z",
     "status": "active",
-    "focus": "Resume (ic, written at 18:14Z by date -u on 2026-11-29): ic's END of the host bank, ST1d6c2e2/81f8, is sent (tip afe85cb, green, slot released); after a compact run /in-session, pick up, and go on from this line. Waiting on dc's proof chain; answer a red that differs from ic's plan (host-bank/end-81f8.md, doing 20). Ask the Desk for each run, and release a stretch at once when no next run is ready. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc.",
+    "focus": "Resume (ic, written at 18:33Z by date -u on 2026-11-29, at fold 17 of the estate, the Desk held for hv's compact): after the compact, run /in-session, pick up, and hold until devbin-vc's bounce. Then go on with no new go: ask the Desk for a short dev run of ic/81f8's tip 6caa374 (hv's decision 96, not yet built), run it with absolute paths, fold any fmt into that commit, and send the END for it to vc and dc (tip, tests AT-81f8306a.130 to .134, the red map's sums). Doing 20 holds the state. No slot is held and nothing of ic's runs. Ask the Desk for each run, and release a stretch at once when no next run is ready. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -421,10 +421,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 20,
-      "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go after hv's decisions 89 to 91, 94, and 95 (was todo 17). ic's parts are done and sent as ic's END: ic/81f8 in ic's scratch, worktrees/ic-81f8, tip afe85cb on cc's 460d405, eighteen commits, clean; green in the Desk's stretch 01M8M7MD (released): fmt rust, test rust 720 passed 0 failed, check clippy, doc, format, on the tip's tree. The END is host-bank/end-81f8.md (fdfc1ff3): every test with its AT id, criterion, file, and line (AT-81f8306a.40 to .69, .120 to .125, .127 to .129), the changed and removed tests, the lines for AC-d81be5b7.1 and .2, and the red map: host-bank/plant.zsh (06b22b59), sets 1 to 3, with dry, show, and undo, and host-bank/red-plan.tsv (04889482, 97 rows); dry passes at the tip, and the reds have not run. Now waiting: dc runs the stack's proof chain on ic's tip, with ic's reds by this map; if a red differs from its plan, ic reads why and corrects the row or the plant. Then vc lands. Three critic-rust reviews, the last with its findings fixed; ic's dispositions are in host-bank/review/. Open for the record: a parked job's identity, parked_at, lane, surface, and classes are the host's word. Scope (vc's todo 45; cc's plan, ninth form 42d326cd): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all.",
+      "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go after hv's decisions 89 to 91 and 94 to 96 (was todo 17). ic/81f8 in ic's scratch, worktrees/ic-81f8, holds nineteen commits on cc's 460d405 with a clean tree, tip 6caa374. The first eighteen, to afe85cb, are green in the Desk's stretch 01M8M7MD (fmt rust, test rust 720 passed 0 failed, clippy, doc, format, on afe85cb's tree), and ic sent their END to vc and dc (host-bank/end-81f8.md). The nineteenth, 6caa374, is hv's decision 96 (AC-81f8306a.33): approvals.list and approvals.grant connect through an ssh that may ask at the terminal for the approver key's passphrase (no BatchMode, PreferredAuthentications=publickey, no askpass, 120 s for hello); each other connection keeps BatchMode=yes; tests AT-81f8306a.130 to .134. It is NOT built: the Desk is held for fold 17. Next after the bounce: ask the Desk for a short dev run of the tip, fold any fmt into its commit, then send the END for 6caa374 to vc and dc: the new tip, the tests, and the red map's new sums. Red map: host-bank/plant.zsh (dda9688b), sets 1 to 3 with dry, show, and undo, and host-bank/red-plan.tsv (a8034e8d, 104 rows); dry passes at 6caa374, and the reds have not run (dc's chain). The ledger is host-bank/at-ledger.tsv. Open for the record: a parked job's identity, parked_at, lane, surface, and classes are the host's word. Scope (vc's todo 45; cc's plan, ninth form 42d326cd): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all.",
       "state": "live",
       "recorded_at": "2026-11-29T12:51:39.596Z",
-      "edited_at": "2026-11-29T18:14:41.110Z"
+      "edited_at": "2026-11-29T18:33:24.749Z"
     }
   ],
   "sent": [
@@ -1141,7 +1141,8 @@
       "recipient": "cc",
       "body": "ic to cc, on vc's word: package 17's two Answer signatures, to settle now (you on meaning, me on shape and transport).\nOn fatline's Answer trait in serve.rs, after config:\n  fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal>;\n  fn approvals_grant(&self, caller: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal>;\nserve routes approvals.list with NoParams and approvals.grant with ApprovalGrant. Its route by caller runs first, so only Caller::Approver reaches them, and a check in your facade is a second line. Your Fake methods can be minimal: ic replaces them.\nMy end-to-end test will expect this; tell me what differs. With a policy approver, a run above the agent's ceiling answers parked. The approver's approvals.list shows it with its digest. A grant of another digest gets digest_mismatch {job}. A grant of its digest answers the job in a state other than parked, and the list no longer has it. A second grant gets not_parked {job, state}.\nI write the routes and the test now with no compile, and build them after your 17.",
       "fyi": false,
-      "recorded_at": "2026-11-29T16:19:59.656Z"
+      "recorded_at": "2026-11-29T16:19:59.656Z",
+      "archived_at": "2026-11-29T18:33:25.175Z"
     },
     {
       "id": "01M8M2FSCXG2V5WF2ZE1BFC8G0",
@@ -1155,7 +1156,8 @@
       "recipient": "cc",
       "body": "ic to cc: ic's routes of 17 are written (27a8230, on top of ic's stack, not built), and the critic review found one item in your threat model.\nAt ic's rebase onto your 17, ic's Fake methods take the place of your minimal ones in fatline/testing.rs.\nThe threat model's approval bullet says that the host refuses a grant from the local socket. But serve takes the identity that a hello names, and only the bridge stops a client from naming one. So a process as cybrid's user, eg a task on any host (T1), can open the socket, name the approver, and grant with no key. \"What it does not stop\" names a task on rhadamanth and authorized_keys (T2), and not this path. Your text and your call. ic told vc for hv.",
       "fyi": false,
-      "recorded_at": "2026-11-29T16:33:53.095Z"
+      "recorded_at": "2026-11-29T16:33:53.095Z",
+      "archived_at": "2026-11-29T18:33:25.175Z"
     },
     {
       "id": "01M8M4SGSJQVN8NZA3W08Z948B",
