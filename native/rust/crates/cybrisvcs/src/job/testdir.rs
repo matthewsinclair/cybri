@@ -65,16 +65,10 @@ pub fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
 }
 
 /// Runs git in `dir` as the host runs it, and gives its stdout without its
-/// last newline. A commit needs a name and an email, and no config file
-/// gives them here.
+/// last newline. A commit takes the fixed identity that the host gives each
+/// git command.
 pub fn git_ok(dir: &Path, args: &[&str]) -> String {
-  let output = git(dir)
-    .unwrap()
-    .args(["-c", "user.name=cybri"])
-    .args(["-c", "user.email=cybri@example.com"])
-    .args(args)
-    .output()
-    .unwrap();
+  let output = git(dir).unwrap().args(args).output().unwrap();
   assert!(
     output.status.success(),
     "git {args:?} in {}: {}",

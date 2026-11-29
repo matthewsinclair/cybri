@@ -22,6 +22,12 @@
 //! or global config file, no user attributes file, no template directory,
 //! and no `GIT_` variable from cybrid's environment. No command looks for a
 //! repository above the path that it is given.
+//!
+//! Each git command has a fixed identity of Cybri's own, for its author and
+//! for its committer, so git asks the system for no user's name or address.
+//! With no identity, git asks the resolver for the host's full name in each
+//! command that writes a reflog entry, eg the clone and the checkout of a
+//! make, and that lookup can take seconds.
 
 use std::collections::BTreeMap;
 use std::env;
@@ -247,6 +253,23 @@ const MARK: &str = "cybri.workspace";
 /// The value of the mark.
 const MARKED: &str = "true";
 
+/// The name of the fixed identity of each git command: Cybri's own.
+const IDENTITY_NAME: &str = "cybrid";
+
+/// The address of the fixed identity. Its domain, `invalid`, is reserved
+/// (RFC 2606), so the address is no one's.
+const IDENTITY_EMAIL: &str = "cybrid@invalid";
+
+/// The fixed identity of each git command, by git's variables, for its
+/// author and for its committer. git takes it for each reflog entry, each
+/// commit, and each tag.
+const IDENTITY: [(&str, &str); 4] = [
+  ("GIT_AUTHOR_NAME", IDENTITY_NAME),
+  ("GIT_AUTHOR_EMAIL", IDENTITY_EMAIL),
+  ("GIT_COMMITTER_NAME", IDENTITY_NAME),
+  ("GIT_COMMITTER_EMAIL", IDENTITY_EMAIL),
+];
+
 /// The error of a make that failed with `failure`, after it tried to remove
 /// what it made: the failure itself when the removal worked, or else
 /// [`WorkspaceError::Unclean`].
@@ -311,8 +334,10 @@ fn file_type(path: &Path) -> Result<Option<fs::FileType>, WorkspaceError> {
 /// A git command on the repository at `repo`, with only the repository's
 /// own config: no system or global config file, no user attributes file,
 /// and no `GIT_` variable from `inherited`, the environment that cybrid
-/// passes on. It never looks for a repository above `repo`. git ignores a
-/// ceiling that is not absolute, so the path is made absolute first.
+/// passes on. It has the fixed identity of Cybri's own, which takes the
+/// place of an identity in `inherited`. It never looks for a repository
+/// above `repo`. git ignores a ceiling that is not absolute, so the path is
+/// made absolute first.
 fn git_command<I>(inherited: I, repo: &Path) -> Result<Command, WorkspaceError>
 where
   I: IntoIterator<Item = (OsString, OsString)>,
@@ -328,6 +353,7 @@ where
     }
   }
   command
+    .envs(IDENTITY)
     .env("GIT_CONFIG_NOSYSTEM", "1")
     .env("GIT_CONFIG_GLOBAL", "/dev/null")
     .args(["-c", "core.attributesFile=/dev/null"]);

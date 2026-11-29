@@ -3,6 +3,10 @@
 //! repository there has two commits after git init: the first adds `a`,
 //! and the second adds `b`. Each expected id, file, and ref comes from
 //! git's own answer about that repository.
+//!
+//! The tests that are parts of the acceptance test AT-9a3c7dc3.3, for
+//! AC-9a3c7dc3.3, say so: each git command has a fixed identity of Cybri's
+//! own, and an identity that cybrid inherits is not read.
 
 use std::assert_matches;
 use std::os::unix::fs::{PermissionsExt, symlink};
@@ -322,6 +326,8 @@ fn a_make_that_cannot_remove_what_it_made_keeps_both_errors() {
   );
 }
 
+/// A part of the acceptance test AT-9a3c7dc3.3: each git command has the
+/// fixed identity, for its author and for its committer.
 #[test]
 fn git_runs_with_the_repositorys_own_config_and_no_git_variable_of_cybrid() {
   let inherited = [
@@ -336,7 +342,11 @@ fn git_runs_with_the_repositorys_own_config_and_no_git_variable_of_cybrid() {
   let command = git_command(inherited, Path::new("/hosts/devbin")).unwrap();
   let envs: BTreeMap<&OsStr, Option<&OsStr>> = command.get_envs().collect();
   let want: BTreeMap<&OsStr, Option<&OsStr>> = [
+    ("GIT_AUTHOR_EMAIL", Some("cybrid@invalid")),
+    ("GIT_AUTHOR_NAME", Some("cybrid")),
     ("GIT_CEILING_DIRECTORIES", Some("/hosts")),
+    ("GIT_COMMITTER_EMAIL", Some("cybrid@invalid")),
+    ("GIT_COMMITTER_NAME", Some("cybrid")),
     ("GIT_CONFIG_GLOBAL", Some("/dev/null")),
     ("GIT_CONFIG_NOSYSTEM", Some("1")),
     ("GIT_DIR", None),
@@ -348,6 +358,18 @@ fn git_runs_with_the_repositorys_own_config_and_no_git_variable_of_cybrid() {
   assert_eq!(envs, want);
   let args: Vec<&OsStr> = command.get_args().collect();
   assert_eq!(args, ["-c", "core.attributesFile=/dev/null"]);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.3: an identity that cybrid
+/// inherits is not read, because the fixed one takes its place.
+#[test]
+fn an_inherited_identity_gives_way_to_the_fixed_one() {
+  let inherited = [("GIT_COMMITTER_EMAIL", "u@elsewhere")]
+    .map(|(name, value)| (OsString::from(name), OsString::from(value)));
+  let command = git_command(inherited, Path::new("/hosts/devbin")).unwrap();
+  let envs: BTreeMap<&OsStr, Option<&OsStr>> = command.get_envs().collect();
+  let email = envs.get(OsStr::new("GIT_COMMITTER_EMAIL"));
+  assert_eq!(email, Some(&Some(OsStr::new("cybrid@invalid"))));
 }
 
 #[test]
@@ -396,6 +418,35 @@ fn git_reads_no_global_config_file_and_no_user_attributes_file() {
   assert_eq!(control(&attribute), read);
   assert_eq!(module(&config), (Some(1), String::new()));
   assert_eq!(module(&attribute), unspecified);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.3: git takes its identity from
+/// the command, so it asks the system for no name and no address, whatever
+/// the name of the host.
+#[test]
+fn git_takes_its_identity_from_the_command_whatever_the_host() {
+  let dir = TestDir::new("workspace-identity");
+  git_ok(dir.path(), &["init", "--quiet", "-b", "main", "repo"]);
+  let mut command = git(&dir.path().join("repo")).unwrap();
+  let (code, ident) = answer(command.args(["var", "GIT_COMMITTER_IDENT"]));
+  assert_eq!(code, Some(0));
+  assert!(ident.starts_with("cybrid <cybrid@invalid> "), "{ident}");
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.3: each reflog entry that a
+/// make writes names the fixed identity, so git looked up no identity of
+/// the system's for the make.
+#[test]
+fn make_writes_each_reflog_entry_with_the_fixed_identity() {
+  let host = Host::new("workspace-reflog");
+  let at = host.at();
+  make(&host.repos(), &at_rev(&host.first), &at).unwrap();
+  let walk = ["log", "--walk-reflogs", "--format=%gn <%ge>", "HEAD"];
+  let actors = git_ok(&at, &walk);
+  assert!(!actors.is_empty(), "the make wrote no reflog entry");
+  for actor in actors.lines() {
+    assert_eq!(actor, "cybrid <cybrid@invalid>");
+  }
 }
 
 #[test]
