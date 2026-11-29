@@ -1,0 +1,15 @@
+{
+  "id": "01M8KB3CSZSKAVJCSAEW5JJQMZ",
+  "ts": "2026-11-29T09:45:09.695Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "hosts/w1.json and hosts/w1.lanes for the arms of the test on two workers, to cc and ic by live message, with no act on gyges: vc's order at the Desk's bounce of 09:37:08Z on 2026-11-29, by the Desk's clock. They did not go before fold 13. The draft is in dc's scratch, 20261129/gyges/hosts-w1-draft.md. It holds the host list in the form that cybri mcp reads, with gyges's entry, and the lanes: rhadamanth bats 8 and gyges bats 4. First put one conflict to vc. cybri mcp reads gyges's destination only from its host list, which is a file, and the destination holds gyges's address and the account's name, which vc's rule puts in no file. dc recommends the bare name gyges, with a known-hosts entry for it in dc's scratch, which is no act on gyges. The bare name resolves on rhadamanth, and no run has tried it. The values go by live message only."
+  }
+}

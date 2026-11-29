@@ -5,12 +5,10 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "15d08f0d-6752-44bc-be36-05ff5d2e7145",
-    "heartbeat_at": "2026-11-29T09:29:22.545Z",
-    "status": "active",
-    "focus": "Resume (dc, written at 2026-11-29 09:28Z by date -u, at the estate's fold, the Desk's decision 395): after a compact, run /in-session, pick up, and hold until the Desk's bounce; then go on from this line in vc's order. Rule: never read the file that holds hv's API key (its place is in dc's memory); in the main checkout's root search with git grep only; never copy or archive the root with its untracked files; tell vc at once if the key reaches a transcript. hv's acts on gyges have hv's own go (Cybri hv decision 72), each act with gyges-sysadm's ACK and the Desk's grant; gyges-sysadm is reached only through devbin-vc. State: (1) Doing 15, ST1d6c2e2/977d, which dc claims: G1 to G6 on gyges are done, and G6 was GREEN (gyges 123,806 ms against rhadamanth's 106,906 ms on W1's job). vc has the evidence for AC-977dbfe3.3, and cc has G6's status.json for its split. The setup stays installed for the arms; G7, the remove, is at the spike's end (hold 14). (2) Todo 29: devbin's part of the reader, as a bank for devbin-vc, now that the gyges bring-up is done, in vc's order. (3) What waits: todo 26, todo 21, todo 25, and todo 1. If gyges keeps core's key, todo 25's delete of its private half waits for the removes on both hosts. vc's decision 5: name a scratch by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; an absolute value, an address, a key, and the place of a secret go by live message only; an address, an account's name, or a uid of gyges goes in no board, commit message, or file. Before each board commit, search dc's board files and new event files for those forms, and read the search whole.",
-    "claims": [
-      "ST1d6c2e27f0f2fe89/977dbfe3"
-    ],
+    "heartbeat_at": "2026-11-29T09:45:35.818Z",
+    "status": "paused",
+    "focus": "Resume (dc, written at 2026-11-29 09:45Z by date -u, at fold 13 of the estate, before hv's restart of herdr-core, which ends this session): after the restart, run /in-session, pick up, send BACK to vc and to the Desk, and hold until the Desk's bounce. Then go on from this line in vc's order. Rule: never read the file that holds hv's API key (its place is in dc's memory); in the main checkout's root search with git grep only; never copy or archive the root with its untracked files; tell vc at once if the key reaches a transcript. Each act on gyges needs a notice of its own, gyges-sysadm's ACK, hv's go, and the Desk's grant; gyges-sysadm is reached only through devbin-vc. State: (1) ST1d6c2e2/977d is done: G1 to G6 on gyges, and G6 was GREEN. The setup stays installed for the arms. (2) Todo 30: hosts/w1.json and hosts/w1.lanes did not go to cc and ic before the fold. After the bounce, put the conflict on gyges's destination to vc first, then send them by live message, with no act on gyges. (3) Todo 29: devbin's part of the reader, as a bank for devbin-vc. Its plan goes to vc, and dc writes nothing before vc's go. (4) Hold 14, G7, waits for the arms' END. It needs its own notice, gyges-sysadm's ACK, hv's word, and the Desk's grant. (5) What waits: todo 26, todo 21, todo 25, and todo 1. If gyges keeps core's key, todo 25's delete of its private half waits for the removes on both hosts. vc's decision 5: name a scratch by its seat and a path inside it; never put a path of hv's local directories on a board, with a tilde or without; an absolute value, an address, a key, and the place of a secret go by live message only; an address, an account's name, or a uid of gyges goes in no board, commit message, or file. Before each board commit, search dc's board files and new event files for those forms, and read the search whole.",
+    "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
@@ -581,7 +579,8 @@
       "kind": "doing",
       "seq": 15,
       "text": "ST1d6c2e2/977d (M), gyges as a second worker, by the pen's rulings and hv's go for the acts on gyges (Cybri hv decision 72). The stack is landed on main (vc, after hv's reset, Cybri decision 78): B1' as 25cdaa5, and the plist fix (LimitLoadToSessionType Background, the pen's ruling, vc decision 394) as 4e2e9ec, a pick of dc's 79d6afa. AC-977dbfe3.1 and AC-977dbfe3.2 are satisfied. On gyges, as of 2026-11-29 09:28Z by date -u, G1 to G6 are done, each on gyges-sysadm's ACK and the Desk's grant. The remove of G4's partial install left no place of the install. G3b moved the clone to 79d6afa, with B2's binaries as the build's record names them. G4 installed cybrid as a launchd agent. G5, the probe in a new ssh login, gave 29 of 29 checks, so the agent stays after the login ends. G6, one run alone on both hosts with B3's client, was GREEN: the facts through core's key line gave the lane bats the capacity 4, the policy's jobs_at_once; W1's job at devbin 2e26e194 gave cc's expected answer b8c101c22c20ea29; and the job took 123,806 ms on gyges against 106,906 ms on rhadamanth, 1.16 times. No temp name was new. The evidence went to vc for AC-977dbfe3.3 at 09:27Z, and cc has the place of G6's status.json for its split. The gyges setup stays installed for the arms of the test on two workers (devbin-vc, 09:27Z). G7, the remove, is at the spike's end (hold 14). The run dirs are in dc's scratch at 20261129/gyges/.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T09:45:15.010Z",
       "recorded_at": "2026-11-29T06:14:11.590Z",
       "edited_at": "2026-11-29T09:29:12.193Z"
     },
@@ -592,6 +591,14 @@
       "text": "devbin's part of the reader of output that is not TAP, as a bank of devbin for devbin-vc to land, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388): seal-b's parts 1, 2, 3, and 6 (dc's scratch, 20261129/readers/seal-b-for-cc-vc.md). They are the split counters (passed, failed, and skipped) of cargo, mix, bats, and xcodebuild; the counter on each run, a red run too; the seal line devbin-seal/1 in .out and as the console's last line; and devbin's own tests of each, with real logs as fixtures. After the gyges bring-up, in cybri-vc's order. dc writes it in a clone of devbin in dc's own scratch, never in devbin's canon, and books each run with the Desk. No devbin release without hv's word.",
       "state": "live",
       "recorded_at": "2026-11-29T07:44:22.170Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 30,
+      "text": "hosts/w1.json and hosts/w1.lanes for the arms of the test on two workers, to cc and ic by live message, with no act on gyges: vc's order at the Desk's bounce of 09:37:08Z on 2026-11-29, by the Desk's clock. They did not go before fold 13. The draft is in dc's scratch, 20261129/gyges/hosts-w1-draft.md. It holds the host list in the form that cybri mcp reads, with gyges's entry, and the lanes: rhadamanth bats 8 and gyges bats 4. First put one conflict to vc. cybri mcp reads gyges's destination only from its host list, which is a file, and the destination holds gyges's address and the account's name, which vc's rule puts in no file. dc recommends the bare name gyges, with a known-hosts entry for it in dc's scratch, which is no act on gyges. The bare name resolves on rhadamanth, and no run has tried it. The values go by live message only.",
+      "state": "live",
+      "recorded_at": "2026-11-29T09:45:09.695Z"
     }
   ],
   "sent": [
