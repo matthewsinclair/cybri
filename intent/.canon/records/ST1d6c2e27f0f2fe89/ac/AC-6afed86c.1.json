@@ -1,0 +1,8 @@
+{
+  "id": "AC-6afed86c.1",
+  "text": "cybri_submit takes revisions, a top-level list of 1 to 32 distinct full revision ids, with its bounds in the tool's schema. With it, the work leaves out workspace.rev, and the tool refuses a call that names both or neither, before any send.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

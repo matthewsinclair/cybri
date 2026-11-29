@@ -1,0 +1,15 @@
+{
+  "id": "01M8K2D5VDT9WJWYAC6G9MGSCR",
+  "ts": "2026-11-29T07:13:13.070Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/6afed86c"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "One submit for several revisions: cybri_submit takes a list of revisions for one work"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-6afed86c.3",
+  "text": "The answer gives one row for each revision, in the list's order: the revision and its job, or the revision and its refusal with the host's error object, and exit_only_tasks once. A refusal of one revision does not undo the jobs before it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

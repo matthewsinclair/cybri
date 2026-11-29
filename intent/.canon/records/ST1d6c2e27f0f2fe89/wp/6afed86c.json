@@ -1,0 +1,10 @@
+{
+  "id": "6afed86c",
+  "origin": "01M8K2D5VDT9WJWYAC6G9MGSCR",
+  "title": "One submit for several revisions: cybri_submit takes a list of revisions for one work",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "The test on two workers can show its gain in the jobs' time, but not in a session's whole time, because today each job costs the agent one submit of about 11.6 s to write. hv chose to build one submit for several revisions before the arms run (hv's decision 72, option A of cc's page in cc's scratch at 20261129/two-workers/several-revisions-for-hv.md). cybri_submit takes `revisions`, a list of 1 to 32 distinct full revision ids, in the place of the work's own revision. The tool checks the work once, then sends one submit to the host for each revision, in order, and each is one job with its own id and verdict. Each request id takes the revision's full id as its suffix, so a repeat of the call gets the same jobs. The answer gives one row for each revision, in order: its job, or its refusal with the host's error object. It is not one act: a refusal of one revision does not undo the jobs before it. One call still names one host. The wire, the host, and kovacs do not change. By cc's model at 8 revisions, arm two's own time falls from about 103 s to about 35 s. That figure is an estimate, and no run has tested that the agent takes the new form. It stacks with B1 of ST1d6c2e2/977d and ST1d6c2e2/f40e, with one proof chain.",
+  "body": "",
+  "preamble": ""
+}

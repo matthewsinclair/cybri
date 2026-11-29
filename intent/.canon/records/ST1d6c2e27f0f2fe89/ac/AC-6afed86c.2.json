@@ -1,0 +1,8 @@
+{
+  "id": "AC-6afed86c.2",
+  "text": "With revisions, the tool checks the work once, then sends one submit for each revision of the list, in its order, each one job with its own id. Each submit's request id is the agent's request id, a dot, and the first 16 hex digits of its revision, by request_at in the model, so a repeat of the call gets the same jobs. With a list, the agent's request id has at most 47 bytes (the request id's 64 less 17), and the tool's words name that bound. The tool refuses, before any send, a list in which two revisions share their first 16 hex digits. A revision that the host does not hold is sent and submitted again, as one submit is today.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8K1HH98G10WY05Y4A5DP6F1",
+  "ts": "2026-11-29T06:58:07.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A build of the client for the arms of the test on two workers: the ruling of devbin-vc under the pen, its decision 387, which it sent vc at 06:57:48Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. The package ST1d6c2e2/f40e of ic, the live ssh link, changes code of the client in native/rust, and no file of the wire, so after the stack of B1 and f40e lands, the Rust tree of main is no longer that of the build B2. dc raised it, and vc recommended the build. The ruling: after the stack lands, one more `bin/devbin build` at the tip of the stack gives the client of arm two on rhadamanth the keepalive. Both hosts keep the cybrid and the cywkr of B2, and the copy on gyges stays that of B2, by the clone of G3 at the commit where B1 lands. vc picks B1 before f40e for that reason. This amends ruling 5 of decision 385 (decision 68), which stops only a second build of the same tree. The proof of the bring-up, G6, runs with the new client, so it tests the premise that no run has tested: that the new client works with the cybrid of B2. The build is a short ask of its own after the stack lands, and it goes beside no run of time. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's."
+  }
+}

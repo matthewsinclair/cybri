@@ -1,0 +1,15 @@
+{
+  "id": "01M8K1YF4T9XWQZAT4QPC3MDR7",
+  "ts": "2026-11-29T07:05:11.066Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A word of hv while away: go on with the plan as it stands. hv wrote in the window of devbin-vc, the Desk, which read it by 07:04:45Z by its clock and relayed it to vc word for word: \"Ok. Go on.\" On the screen of hv was the line of run 1 of the batch of runs: the check run of the MCP arm on the green job, with 4 API calls, USD 0.089, and 124 s, and with no call of status or result after the end of its wait. The reading of the Desk, and of vc: the word is to go on with the plan as it stands, under decisions 65 to 70. It answers none of the three open matters, so each stays open with hv: the own go of hv for the writes on gyges, one submit for several revisions, and the reader of test output that is not TAP. The Desk put them to hv again in short form. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
