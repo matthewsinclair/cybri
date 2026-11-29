@@ -1,6 +1,6 @@
 {
   "id": "AC-81f8306a.17",
-  "text": "approvals.grant {job, digest} lets a parked job go only from the policy's approver identity and only with the job's digest. The host refuses a grant from a caller that names no identity, from each other identity, with another digest, and for a job that is not parked.",
+  "text": "approvals.grant {job, digest, signature} lets a parked job go only from the policy's approver identity and only with the job's digest. The host refuses a grant from a caller that names no identity, from each other identity, with another digest, and for a job that is not parked.",
   "kind": "test",
   "state": {
     "is": "computed"
