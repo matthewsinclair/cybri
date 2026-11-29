@@ -1,0 +1,15 @@
+{
+  "id": "01M8KMKDYDDQEHCNWEBD739348",
+  "ts": "2026-11-29T12:31:12.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Package 12 of cc's plan of the host bank (cc's scratch, 20261129/host-bank/plan.md, seventh form 2a2cf846), dc's part, size XS: insight 10, a file of expected policy decisions, which the install checks (hv's decision 89, question 2, option A). cc writes cybrid's mode that reads a policy file and answers each case with no serve, and the cases: each a run (an identity, a project, and a verb) and the decision the policy gives it. dc writes install.zsh's step, which runs the cases with the new binary on the filled policy before the restart and stops on a miss, and one bats test that does not skip, which runs them in the chain on the output of each policy writer: tests/step1.bats, spike/kovacs/policy.json.in, and spike/kovacs/policy-gyges.json.in. Then the plan's item 5: one stack and one proof chain, run by dc, with each seat's new tests mapped to planted defects before the reds (vc's rule). It waits for cc's mode and cases, and the whole stack waits for cc's design of the own parts of step 5, which goes to hv first (hv's decision 90)."
+  }
+}
