@@ -2,7 +2,7 @@
 wp_id: WP-977d
 title: gyges as a second worker: cybrid's macOS bring-up, its proof, and its remove
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-977d: gyges as a second worker: cybrid's macOS bring-up, its proof, and its remove

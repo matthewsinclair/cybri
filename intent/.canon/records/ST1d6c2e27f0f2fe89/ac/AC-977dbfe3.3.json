@@ -3,6 +3,7 @@
   "text": "The bring-up's proof, booked as one run alone on both hosts: from rhadamanth through cybri, a facts call through gyges's key line gives the lane's capacity as the policy's jobs_at_once, and one W1 job at one revision ends on gyges with its counts and its time beside rhadamanth's.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "dc's G6, one booked run alone on both hosts (01M8K9VEN94B1NGY3M06YNQSVS, granted 09:23:38Z), g6.zsh 4dbd47de with B3's client cybri 3e0cef12 from rhadamanth, 09:23:53Z to 09:26:36Z, exit 0. The facts through gyges's key line, the forced command cybrid bridge for the identity core, give host gyges and the lane bats with capacity 4, the jobs_at_once of policy-gyges.json.in. The W1 job at devbin's 2e26e194 passed, and its answer (sha256 b8c101c22c20ea29) equals rhadamanth's for the same revision in cc's answer run. Time: on gyges 751 ms before the first task and 123.8 s for the job; on rhadamanth 910 ms and 106.9 s, so gyges takes 1.16 times rhadamanth's time. G5's new login after G4's had ended read the agent in a Background session, its process running, and cybrid answering facts, 29 of 29 checks. Files in dc's scratch at 20261129/gyges/."
   }
 }

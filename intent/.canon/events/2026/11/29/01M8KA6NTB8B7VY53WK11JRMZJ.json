@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA6NTB8B7VY53WK11JRMZJ",
+  "ts": "2026-11-29T09:29:28.651Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 13,
+    "text": "gyges, the second worker. hv gave its own go for the acts on gyges (decision 72), and the pen chose the list of dc (decision 67) and the fix of the plist (decision 79). The bring-up is done (package 977d): cybrid runs on gyges as a launchd agent in a Background session, on the binaries of B2, and its proof G6 passed. The setup stays for the arms of the test on two workers. At the end of the spike, G7 removes it, on the ACK of gyges-sysadm, and the remove first ends each job through the client. The host key and the addresses of gyges go by live message only."
+  }
+}

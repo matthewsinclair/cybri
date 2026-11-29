@@ -3,7 +3,7 @@
   "origin": "01M8JYRS4D41VB2YP2YEDW189F",
   "title": "gyges as a second worker: cybrid's macOS bring-up, its proof, and its remove",
   "scope": "M",
-  "status": "wip",
+  "status": "done",
   "objective": "The test of part 2 of hv's thesis needs a second worker with its own hardware (hv's decisions 54 and 58). This package brings up cybrid on gyges, a Mac, by hand, as package 530a did on kovacs. The kovacs scripts get a macOS branch, chosen by uname, and no copy: a launchd agent in the account's user domain, kept in cybri's data dir and set to ProcessType Interactive; a policy template for gyges; and a record in the README of each write on gyges and how it goes. The binaries are a copy of one `bin/devbin build` on rhadamanth, after an otool read. The bring-up's proof is one W1 job alone on each host, with its counts and its time beside rhadamanth's. The remove ends each job through the client first, because on macOS a job goes on when cybrid stops. Each act on gyges needs hv's own go, the pen's ruling while hv is away (hv's decision 65), the ACK of gyges-sysadm, and the Desk's grant. dc's list of the acts is in dc's scratch at 20261129/gyges/acts.md.",
   "body": "",
   "preamble": ""

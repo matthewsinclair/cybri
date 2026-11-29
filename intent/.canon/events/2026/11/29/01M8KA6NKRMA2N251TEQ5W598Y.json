@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA6NKRMA2N251TEQ5W598Y",
+  "ts": "2026-11-29T09:29:28.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end. hv gave its go on the spike on 2026-11-29 (decision 80), after the batch of runs met the pass line of decision 55 on all three jobs: the MCP tools take fewer API calls and less USD than the shell, and the table is the evidence of AC-cc55ce53.3. While hv is away, devbin-vc wears the pen and the Desk (decision 65): vc puts each matter of Cybri to devbin-vc, and records each ruling of the pen on the board of hv as devbin-vc's. Landed on 2026-11-29, after the reset of decision 78 of hv: B1' of 977d, the macOS branch of the bring-up scripts (25cdaa5), with the session type of its plist (4e2e9ec); f40e, the live ssh link (b28456a); 6afe, one submit for several revisions (0114a2a and af30f92); d81b, the window of a log at the client (0fb6aa1); and the fix of the lock test of issue I7c8e874 (8276afe). The packages cc55, 977d, f40e, 6afe, and d81b are done. Open: the test on two workers (todo 42) and the host bank of step 5 (todo 45). What vc does next, in order: the split of cc from the measured times to the pen; the arms of the test on two workers by ic, alone on both hosts; the table of that test to hv, each as measured, with a gain or with none; the plan of the host bank by cc to hv, with its one install on kovacs and the three pairs of todo 40, on the word of hv; the remove on kovacs and on gyges at the end of the spike. Rules that hold: decisions 2, 4, and 5 of vc; a reset of main needs the word of hv each time (decisions 39, 43, and 78); push only through push-scanned, whose class of keys has no allow line; and run push-scanned --check on main before the push of a landing, because the scan of vc by hand missed a key line."
+  }
+}

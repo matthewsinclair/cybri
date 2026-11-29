@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA6PDNT37P8ZJ47P7EF8D8",
+  "ts": "2026-11-29T09:29:29.270Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 46,
+    "text": "The research note on FleetLayer is on main, docs/research/fleetlayer-deepdive.md (6e10551). Of its eleven insights, the pen ruled two to build now (decision 69): insight 1, the waits from the comlog, is in the report of the batch of runs, and insight 8, a live ssh link, landed as ST1d6c2e2/f40e. The other nine wait for the next round of hv, as the note places them: 3, 5, 6, 7, and 10 with the host bank of step 5, and 2, 4, 9, and 11 with the swarm. The part of the note for Ccusage holds seven ideas for that project, which no session of Cybri builds."
+  }
+}

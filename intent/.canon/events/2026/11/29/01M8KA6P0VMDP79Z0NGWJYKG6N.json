@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA6P0VMDP79Z0NGWJYKG6N",
+  "ts": "2026-11-29T09:29:28.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 42,
+    "text": "The test of part 2 of the thesis of hv: less time by parallel work on gyges and rhadamanth (decision 54), with the workload W1 at 8 revisions (decision 58) and the rulings of the pen in decision 68. Measured so far: the answer run of W1 on rhadamanth (8 jobs, one task at a time, 94.3 to 107.0 s each, one answer for all 8 revisions), and G6 on gyges, at 1.16 times the time of rhadamanth for the same job. Next after the bounce: the split of cc from those times by its rule (the split that makes the larger modelled time of the two hosts smallest), to the pen; then the arms of ic on the client of B3 (two arms, 3 runs of each, USD 2 a run, a stop at USD 5), alone on both hosts; then the table to hv, the time of the jobs and the time of the session, each as measured, with a gain or with none. One submit for several revisions (6afe) is on main, so arm two can name the revisions of a host in one call. The split of cc from those times (its scratch, 20261129/two-workers/split-g6.txt, 7910877e), for the pen after the bounce: 6 revisions on rhadamanth and 2 on gyges, which takes 2e26e1949b97234abee1f6c94bc0aac026a9e182 and b94b67ff0175f36b3adfae13edb32a901011c825. Modelled, not measured: arm two 47.7 to 61.1 s against arm one 55.2 to 80.0 s, a gain of 1.16 to 1.31 times in the time of the jobs. Its premise, for the statement of ic: each job's 16 filtered files as one each step with at_once of at least the host's value, then vendoredmd.bats as a step after it; with 17 run steps a job takes about 107 to 124 s, and arm two loses."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8KA5B282RJ2GDG9Y0DSNFRT",
+  "ts": "2026-11-29T09:28:44.872Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The twelfth localfold of the estate, after the run G6. hv wrote in the window of devbin-vc, the Desk, which read it by 09:26Z by its clock and gave vc its fold order at 09:27:03Z, its decision 395: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The run was G6, the proof of the bring-up on gyges, which ended GREEN at 09:26:36Z, so AC-977dbfe3.3 is satisfied and the package ST1d6c2e2/977d is done. The Desk is held from 09:27:03Z. Each seat of Cybri banks its work in hand, folds with no release, and holds until the bounce message of the Desk. The word of hv in the window of vc at 09:25:13Z, \"go on the spike\" (decision 80), came about one minute before this word, and both stand. After the bounce, the order stands: the split of cc from the measured times, the arms of the test on two workers, and then the host bank of step 5. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
