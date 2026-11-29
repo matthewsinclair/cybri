@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T05:31:09Z:v0.44: vc - hv's go on the plan (decision 63); cc recommends devbin's seal"
+verblock: "2026-11-29T05:45:13Z:v0.45: vc - fold 11; the batch 9a3c landed; its runs go to hv next"
 ---
 
 # Work In Progress
@@ -10,9 +10,9 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. hv reviewed the architecture review and ruled on its four decisions. The seats now build one batch of changes, one batch of runs follows it, and then hv rules go or stop on the spike.**
+**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. hv reviewed the architecture review and ruled on its four decisions. The batch of changes that followed landed on 2026-11-29. Next, vc gives hv the list and the cost of one batch of runs on it, and then hv rules go or stop on the spike.**
 
-On 2026-11-29, hv reviewed the result of the Socratic pass on Cybri's architecture and chose the first option in each of its four decisions (hv's decision 60). hv then gave the word for the edits, with one rule: the seats make each change that is recommended, reviewed, and agreed, and the expensive runs go as one batch after them (hv's decision 61). The batch is the work package 9a3c, by cc, ic, and dc. It changes no wire, and it needs no act on kovacs. No run of the measure and no spend goes before vc gives hv the batch's list of runs and its cost. hv gave its go on the estate's plan of the day, and its part for Cybri is this order (hv's decision 63).
+On 2026-11-29, hv reviewed the result of the Socratic pass on Cybri's architecture and chose the first option in each of its four decisions (hv's decision 60). hv then gave the word for the edits, with one rule: the seats make each change that is recommended, reviewed, and agreed, and the expensive runs go as one batch after them (hv's decision 61). The batch is the work package 9a3c, by cc, ic, and dc. It changed no wire, and it needed no act on kovacs. It landed on main on 2026-11-29 as one stack on one proof run, and the package is done. At hv's word, the estate then folded for a compact (hv's decision 64). No run of the measure and no spend goes before vc gives hv the batch's list of runs and its cost. hv gave its go on the estate's plan of the day, and its part for Cybri is this order (hv's decision 63).
 
 What the two measures gave, for hv's ruling. As built, a fresh Claude with cybri's tools took about 2 times the API calls and 2.3 to 2.6 times the USD of a fresh Claude with a shell (hv's decision 55 has the figures). After four small changes in the tools, it takes 5 calls and USD 0.08 on the green job, against the shell's 9 and 0.13, and 6 calls and USD 0.10 on the red job, against the shell's 8 and 0.14. Each of the six runs gave its expected answer. Net of the shell's calls to the measure's own sandbox, the red job is level in calls, 6 against 6. The wall time is level with the shell on both jobs. Against the count of 2026-11-27, the changed tools take 6.2 times fewer calls on the green job and 6.7 times fewer on the red job, so the thread's line of ten times is not met.
 
@@ -50,8 +50,9 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- Now: the batch 9a3c, as one stack with one proof run. Then its one batch of runs.
+- Now: the preparation of the harder job (its statement, its expected answers, and dc's failing revision of devbin), and then the batch of runs.
 - For hv, before the runs: the list of the runs of the batch and its cost, in one message.
+- A research note on FleetLayer, on hv's word of 2026-11-29: what it does against what Cybri tries to do, and what Cybri can take from it, in `docs/research/fleetlayer-deepdive.md`. Its recommendations go to the next round, unless one bears on the next steps now.
 - For hv, with the runs of the batch: go or stop on the spike.
 - For hv, after ic's read: the form of a reader for test output that is not TAP. Five options, with devbin's seal among them.
 - For hv: the plan of the test on two workers: the workload again (8 revisions give at best 1.33 times), its arms and who chooses the split of the jobs between the hosts, its cap, and what goes on gyges. The setup on gyges is dc's, of size M, and it starts only after hv's ruling.

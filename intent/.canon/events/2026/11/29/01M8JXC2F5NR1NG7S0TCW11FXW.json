@@ -1,0 +1,16 @@
+{
+  "id": "01M8JXC2F5NR1NG7S0TCW11FXW",
+  "ts": "2026-11-29T05:45:13.957Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 44,
+    "text": "The batch after the review of hv (decisions 60 to 62 of hv): the work package ST1d6c2e2/9a3c and its one batch of runs. The stack landed on main on 2026-11-29 as ad52764, bb472fa, and b4b13b2, on the one chain of ic, and the package is done. What vc does next, in order. One: read the statement of the harder job and its expected answers, which ic drafts in its scratch under 9a3c/harder/. The fixture of dc is the commit 4c74669c of devbin, in the scratch of dc at 20261129/harder/: cargo with 903 passed, 3 failed for three causes, and 1 ignored, and bats with failures in three files and one skip, in 488 s for its 21 steps. The statement names the verbs from the policy of the host, never by hand, and it gives a goal, not a list of calls (cc and ic agree). Two: give hv the list of the runs of the batch and its cost in one message before the batch runs: two check runs of the MCP arm on the measured jobs, one green and one red, and the harder job in both arms. Nothing of it runs before the go of hv. Three: one ask to the Desk for the batch. Four: give hv the table (AC-cc55ce53.3): the API calls against the second measure, whether a Claude called status or result after the end of a wait, whether it wrote an each step, and whether the guard cut a wait (the optional point of cc on the answer of a cut wait waits for that). Five: put go or stop on the spike to hv (AC-cc55ce53.2). Not in the batch: row 5, a bound for each item of an each step, a wait bound on a submit, and the host bank, which stays with step 5. The messages of the seats after the review are in the scratch of vc at 20261128/arch-review/seats-after-review.md, and the record of the landing is in the scratch of vc at 20261129/batch-9a3c/."
+  }
+}

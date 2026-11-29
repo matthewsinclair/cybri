@@ -2,7 +2,7 @@
 wp_id: WP-9a3c
 title: The agent's side after the review: a job's end in cybri_wait, a lens named in each run, a sentence for each, and an identity for cybrid's git
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-9a3c: The agent's side after the review: a job's end in cybri_wait, a lens named in each run, a sentence for each, and an identity for cybrid's git

@@ -5,5 +5,6 @@
   "covers": [
     "AC-9a3c7dc3.6"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "red: the planted defects of ic:1, ic:2, ic:3, and cc:s5 turned this row's tests red, in ic's chain on the tip 0669fe2d of the stack of 9a3c, on 2026-11-29: the first run (driver 99bb663e) ran dc:1, dc:2, and cc:s1 to cc:s4, and the second run (driver 1e2fe82e, red-plan 9c680beb) ran cc:s5 and ic:1 to ic:3, each set's failed list equal to its plan, name by name. green: the proof on the clean tip 0669fe2d, landed as b4b13b2: test all exit 0 (RUST 576 passed, 0 failed; SHELL 44 ok, 0 not ok, 12 skipped, the replays of steps 1 and 2 with no CYBRI_STEP variable) and check all exit 0, each seal at 0669fe2d95f2 with no dirty mark."
 }

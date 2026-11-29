@@ -1,0 +1,14 @@
+{
+  "id": "01M8JXA5TMZZA1WFW1A6M78ZM8",
+  "ts": "2026-11-29T05:44:11.860Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-9a3c7dc3.5"
+  },
+  "payload": {
+    "evidence": "The stack of 9a3c landed on main on 2026-11-29 as three commits, each with the patch-id of its bank: the bank 4df0b9f of dc as ad52764, the bank 5dfbb65 of cc as bb472fa, and the bank 0669fe2 of ic as b4b13b2. One chain of ic proved it on the tip 0669fe2d, under the grants of the Desk. Its first run (driver 99bb663e) ran dc:1, dc:2, and cc:s1 to cc:s4, each as planned, and stopped at cc:s5 with exit 4 at 05:32:40Z by the clock of ic. s5 also turned red one test of row 4 whose row the plan missed. No code changed: ic added the one row, cc confirmed it by a static read, and the Desk ruled that the six sets that matched their plan stand. The second run (driver 1e2fe82e, red-plan 9c680beb) ran cc:s5 (6 failed of 6 planned), ic:1 (25 of 25), ic:2 (10 of 10), ic:3 (3 of 3), and the proof, and it ended with exit 0 at 05:38:48Z. vc read the failed list of each set against its plan, and the seal lines of each set, each at the tip with the mark of a dirty tree. The 35 new tests of the stack, by the set difference of the names of the tests at 6d8738c and at 0669fe2 (3 of dc, 4 of cc, and 28 of ic), are each in the union of the failed lists. The proof on the clean tip: test all exit 0, with RUST 576 passed and 0 failed, and SHELL 44 ok, 0 not ok, and 12 skipped, as in the two proofs of the suite before it; check all exit 0; each seal at 0669fe2d95f2 with no mark of a dirty tree. No other full run of the suite went for a part of the batch: cc ran fmt alone, ic ran two passes of fmt, clippy, doc, and format with no test, and the timing run of dc was of the suite of devbin, for the fixture of the harder job. The runs are in the scratch of ic, under 9a3c/runs and 9a3c/runs-chain-1."
+  }
+}
