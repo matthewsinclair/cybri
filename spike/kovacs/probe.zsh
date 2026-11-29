@@ -2,8 +2,9 @@
 # probe.zsh: shows each place that install.zsh put on kovacs, and changes
 # nothing (ST1d6c2e2/530a, AC-530a368d.2). It reads the install's record,
 # the binaries, the policy file, the gates' HOME and their links dir
-# (gates.zsh), cybrid's user unit, the mirrors, and authorized_keys, and it
-# asks cybrid for its facts. Each check gives one line, ok or NOT, and the
+# (gates.zsh), the secrets' directory (layout-added.zsh), cybrid's user
+# unit, the mirrors, and authorized_keys, with the approver's key line, and
+# it asks cybrid for its facts. Each check gives one line, ok or NOT, and the
 # probe exits 0 only when each check holds. A state that jobs change, the
 # refs of a mirror and the units of jobs, is a line of the report and not a
 # check. A grep that cannot read its file gives NOT. A key line shows its
@@ -25,6 +26,7 @@ here=${0:A:h}
 source $here/layout.zsh
 source $here/gates.zsh
 source $here/layout-macos.zsh
+source $here/layout-added.zsh
 
 (( $# == 0 )) || {
   print -r -- "usage: probe.zsh" >&2
@@ -204,13 +206,43 @@ one_line() {
 }
 
 # True if the key line has a from option with one IPv4 address, an ed25519
-# key, and an identity's name, and if it is the line that layout.zsh makes
-# of them: restrict, from, and the forced command of the bridge for that
-# identity, by the bin dir's absolute path.
+# key, and a name after the comment's mark $2, each in its form of
+# layout-added.zsh, and if it is the line that layout.zsh makes of them:
+# restrict, from, and the forced command of the bridge for that name, by the
+# bin dir's absolute path. The mark is cybri for an identity's line, and the
+# approver's mark for the approver's line, which layout-added.zsh makes.
 right_form() {
-  local line=$1
-  [[ $line =~ '^restrict,from="([0-9]{1,3}(\.[0-9]{1,3}){3})",command="[^"]*" (ssh-ed25519) ([A-Za-z0-9+/]+={0,2}) cybri:([A-Za-z0-9][A-Za-z0-9._-]{0,63})$' ]] || return 1
-  [[ $line == "$(cybri_key_line $match[1] $match[5] $match[3] $match[4])" ]]
+  local line=$1 mark=$2
+  [[ $line =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) ${mark}:(${cybri_name_form})\$" ]] || return 1
+  if [[ $mark == $cybri_approver_mark ]]; then
+    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]
+  else
+    [[ $line == "$(cybri_key_line $match[1] $match[5] $match[3] $match[4])" ]]
+  fi
+}
+
+# True if the secrets' directory is there, as cybrid's read of a value needs
+# (layout-added.zsh). A read of its fault that fails gives NOT.
+secrets_dir_right() {
+  local fault
+  [[ -e $cybri_secrets_dir ]] || return 1
+  fault=$(cybri_secrets_dir_fault) || return 1
+  [[ -z $fault ]]
+}
+
+# The pairs of devbin's env in this checkout's policy.json.in that hold no
+# place for the install to fill, one on each line, eg "CARGO_NET_OFFLINE":
+# "true": each line of that env at an indent of 8 whose value has no @, with
+# no indent and no comma. The probe checks that the policy holds each one,
+# so it holds no name or value of its own for them. It fails if grep finds
+# no such line, or cannot read the file.
+template_pairs() {
+  local text line
+  text=$(cybri_grep -E -- '^        "[A-Z_][A-Z0-9_]*": "[^"@]*",?$' $here/policy.json.in) || return 1
+  for line in "${(@f)text}"; do
+    line=${line#        }
+    print -r -- ${line%,}
+  done
 }
 
 check "the record of the binaries is at $cybri_binaries_record" test -f $cybri_binaries_record
@@ -236,6 +268,16 @@ else
     cybri_grep -qF -- "\"HOME\": \"$gates_home\"" $cybri_policy
   check "the policy gives devbin the PATH of the gates' links dir and the system's dirs, $gates_path" \
     cybri_grep -qF -- "\"PATH\": \"$gates_path\"" $cybri_policy
+  # The env pairs of a job's task with no place to fill (hv's decision 51,
+  # ruling one), from this checkout's policy.json.in. A grep that finds no
+  # pair, or cannot read the file, gives no pair, so the check of the count
+  # gives NOT.
+  pairs=(${(f)"$(template_pairs 2>/dev/null)"}) || pairs=()
+  check "policy.json.in gives devbin's tasks a pair with no place to fill" test ${#pairs} -gt 0
+  for pair in $pairs; do
+    name=${${pair#\"}%%\"*}
+    check "the policy gives devbin's tasks $name as policy.json.in has it" cybri_grep -qF -- "$pair" $cybri_policy
+  done
 
   # The gates' HOME and their links dir (hv's decision 42).
   check "the gates' HOME is a directory" test -d $gates_home
@@ -294,18 +336,40 @@ for project in $cybri_projects; do
   say "the refs of the mirror of $project: $(mirror_refs $project)"
 done
 
+# The secrets' directory (package 16). The count of its files is a line of
+# the report and not a check, because hv writes them by hand.
+check "the secrets' directory $cybri_secrets_dir is a plain directory of this user's own, with no group or other bits" \
+  secrets_dir_right
+if [[ -d $cybri_secrets_dir ]]; then
+  secret_files=($cybri_secrets_dir/*(DN))
+  say "the secrets' directory holds ${#secret_files} files"
+fi
+
 check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys_record
 if [[ -f $cybri_keys_record ]]; then
   check "the record of the key lines holds a line, and no empty line" key_lines_recorded
+  approvers=0
   for line in "${(@f)$(<$cybri_keys_record)}"; do
     [[ -n $line ]] || continue
-    name=${line##* cybri:}
+    kind=$(cybri_line_kind "$line")
+    name=${kind#* }
+    if [[ $kind == approver\ * ]]; then
+      approvers=$(( approvers + 1 ))
+      say "key line of the approver $name: $(cybri_masked $line)"
+      check "the key line of the approver $name is in authorized_keys, and no other line holds its key" one_line "$line"
+      check "the key line of the approver $name has restrict, from, and the bridge's forced command" \
+        right_form "$line" $cybri_approver_mark
+      check "the policy names the approver $name" cybri_grep -qF -- "\"approver\": \"$name\"" $cybri_policy
+      continue
+    fi
     say "key line of $name: $(cybri_masked $line)"
     check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
-    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line"
-    check "the policy names the identity $name" \
-      cybri_grep -qF -- "\"$name\": {\"projects\": [\"devbin\"]}" $cybri_policy
+    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line" cybri
+    check "the policy gives the identity $name the install's grant (cybri_identity_grant)" \
+      cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy
   done
+  check "the record holds the key line of one approver at most" test $approvers -le 1
+  (( approvers )) || check "the policy names no approver" cybri_grep -qF -- '"approver": null' $cybri_policy
 fi
 
 if [[ -n $cybri_macos ]]; then

@@ -1,7 +1,9 @@
 #!/usr/bin/env zsh
 # try-macos.zsh: the test of the macOS branch of the bring-up scripts, for a
 # run on a Mac, eg rhadamanth (ST1d6c2e2/977d, AT-977dbfe3.1, which covers
-# AC-977dbfe3.1).
+# AC-977dbfe3.1). Some of its cases also back rows of the host bank
+# (ST1d6c2e2/81f8) that cover AC-81f8306a.30, and each such case names its
+# row, AT-81f8306a.<n>, in a comment.
 #
 # Each case runs this checkout's scripts in a fake checkout of its own, as
 # an account with a home of its own, under a temp root in this checkout's
@@ -84,9 +86,12 @@ trap 'clean_root; exit 143' TERM
 print -r -- "try-macos: the temp root is $root"
 
 # The keys of the test, made here in the temp root, so that no key's text is
-# in any file of the tree: core's, for the install's key line, and the
-# owner's, for the line that each fake home's authorized_keys holds first.
+# in any file of the tree: core's, for the install's key line, hv's and
+# hv2's, for the approver's line, and the owner's, for the line that each
+# fake home's authorized_keys holds first.
 ssh-keygen -q -t ed25519 -N '' -C cybri:core -f $root/core
+ssh-keygen -q -t ed25519 -N '' -C cybri-approver:hv -f $root/hv
+ssh-keygen -q -t ed25519 -N '' -C cybri-approver:hv2 -f $root/hv2
 ssh-keygen -q -t ed25519 -N '' -C owner@host -f $root/owner
 owner_line=$(<$root/owner.pub)
 
@@ -282,6 +287,17 @@ script() {
 install_core() {
   script install --from 10.0.0.1 --key core=$root/core.pub
 }
+install_hv() {
+  script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/hv.pub
+}
+
+# key_line <name> <public key file> <mark>: the exact key line that the
+# case's install gives the name, with the address of install_core, the
+# case's home, and the comment <mark>:<name>, which is cybri for an identity
+# and cybri-approver for the approver.
+key_line() {
+  print -r -- "restrict,from=\"10.0.0.1\",command=\"$home/.local/bin/cybrid bridge --identity $1\" $(cut -d ' ' -f 1,2 $2) $3:$1"
+}
 
 # must <what> <command>...: the command must pass. refused <what>
 # <command>...: the command must fail. Else the case stops, with the last
@@ -326,6 +342,16 @@ same_listing() {
 same_keys() {
   cmp -- $dir/$1.keys $home/.ssh/authorized_keys
 }
+# snapshot_all <name>: a snapshot, and a copy of the policy. unchanged
+# <name>: the home's places, authorized_keys, and the policy are as they
+# were at that snapshot.
+snapshot_all() {
+  snapshot $1
+  cp $home/.config/cybri/policy.json $dir/$1.policy
+}
+unchanged() {
+  same_listing $1 && same_keys $1 && cmp -s -- $dir/$1.policy $home/.config/cybri/policy.json
+}
 has_entries() {
   local -a entries
   entries=($1/*(DN))
@@ -341,6 +367,26 @@ plist_lacks() {
 }
 policy_is() {
   [[ "$(jq -r $1 $home/.config/cybri/policy.json)" == "$2" ]]
+}
+# empty_dir <dir>: true if <dir> is a plain directory that holds no file.
+empty_dir() {
+  local -a files
+  [[ -d $1 && ! -L $1 ]] || return 1
+  files=($1/*(DN))
+  (( ${#files} == 0 ))
+}
+# mode_is <mode> <path>: the permission bits of <path>, which is no link,
+# are <mode>, in octal.
+mode_is() {
+  local -a mode
+  zstat -A mode -L -o +mode -- $2 || return 1
+  [[ ${mode[1]: -${#1}} == $1 ]]
+}
+# secrets_made: the secrets' directory is a plain directory, empty, at mode
+# 0700.
+secrets_made() {
+  local secrets=$home/.local/share/cybri/state/secrets
+  empty_dir $secrets && mode_is 700 $secrets
 }
 log_has() {
   [[ -f $stub/log ]] && grep -qF -- "$1" $stub/log
@@ -405,6 +451,8 @@ start_serve() {
 
 # The cases. Each one runs in a subshell of its own.
 
+# AT-977dbfe3.1, and AT-81f8306a.75 for its checks of the host bank's parts
+# (AC-81f8306a.30).
 case_install() {
   new_home install
   must "the install passes on macOS" install_core
@@ -434,19 +482,25 @@ case_install() {
   must "the policy names no jobs_run_in" policy_is '.jobs_run_in // "none"' none
   must "the policy gives a task the task's HOME" policy_is .projects.devbin.env.HOME $home/.local/share/cybri/task-home
   must "the policy gives a task Homebrew's bin dir first" policy_is .projects.devbin.env.PATH /opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
-  must "the policy's verb is test bats" policy_is '.projects.devbin.verbs | join(",")' "test bats"
+  must "the policy's verb is test bats" policy_is '.projects.devbin.verbs | keys | join(",")' "test bats"
   must "the policy's lane bats takes 4 jobs at once" policy_is .lanes.bats.jobs_at_once 4
+  must "the policy's lane bats has no memory limit, because macOS has no cgroups" policy_is .lanes.bats.memory_max_bytes null
   must "the policy puts devbin's jobs in the lane bats" policy_is .projects.devbin.lane bats
   must "the policy gives each job 4 tasks at once" policy_is .rules.tasks_at_once 4
+  must "the policy names no approver, with no --approver" policy_is .approver null
+  must "the policy gives core the ceiling build" policy_is .identities.core.ceiling build
   must "the task's HOME is a dir" test -d $home/.local/share/cybri/task-home
+  must "the install makes the secrets' directory, empty, at mode 0700" secrets_made
   must "devbin's mirror is a bare repository" test -f $home/.local/share/cybri/repos/devbin.git/HEAD
   refused "the install makes a mirror of proof" test -e $home/.local/share/cybri/repos/proof.git
   must "authorized_keys holds the key line of core" \
-    grep -qxF -- "restrict,from=\"10.0.0.1\",command=\"$home/.local/bin/cybrid bridge --identity core\" $(cut -d ' ' -f 1,2 $root/core.pub) cybri:core" $home/.ssh/authorized_keys
+    grep -qxF -- "$(key_line core $root/core.pub cybri)" $home/.ssh/authorized_keys
   must "the record of layout-macos.zsh holds its sha256" digest_is $home/.config/cybri/layout-macos.sha256 $fake/spike/kovacs/layout-macos.zsh
   must "the record of layout.zsh holds its sha256" digest_is $home/.config/cybri/layout.sha256 $fake/spike/kovacs/layout.zsh
 }
 
+# AT-977dbfe3.1, and AT-81f8306a.76 for its checks of the host bank's parts
+# (AC-81f8306a.30).
 case_probe() {
   new_home probe
   must "the install passes on macOS" install_core
@@ -457,6 +511,14 @@ case_probe() {
   must "the probe checks the agent's service" out_has "ok   launchd says that the agent's process runs"
   must "the probe names the jobs that run" out_has "jobs that run: 0"
   refused "the probe calls systemctl" log_has "systemctl"
+  must "the probe checks the secrets' directory" out_has "ok   the secrets' directory"
+  must "the probe checks core's whole grant" out_has "ok   the policy gives the identity core the install's grant"
+  must "the probe checks that the policy names no approver" out_has "ok   the policy names no approver"
+  OLD='"core": {"projects": ["devbin"], "ceiling": "build"' NEW='"core": {"projects": ["devbin"], "ceiling": "change"' \
+    perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/' $home/.config/cybri/policy.json
+  must "a hand edit gives core the ceiling change" policy_is .identities.core.ceiling change
+  refused "the probe passes when core's grant is not the install's" script probe
+  must "it says NOT for core's grant" out_has "NOT  the policy gives the identity core the install's grant"
 }
 
 case_remove() {
@@ -615,10 +677,200 @@ case_real_policy() {
     test "$(jq -r '.lanes[] | select(.lane == "bats") | .capacity' $dir/facts.json)" = 4
 }
 
+# The approver (ST1d6c2e2/81f8, package 17), from the first form.
+# AT-81f8306a.70 (AC-81f8306a.30).
+case_approver_first() {
+  new_home approver_first
+  snapshot before
+  refused "the first form passes with an approver of an identity's name" \
+    script install --from 10.0.0.1 --key hv=$root/hv.pub --approver hv=$root/hv2.pub
+  must "it says why" out_has "the approver hv is an identity's name too"
+  refused "the first form passes with an approver of an identity's key" \
+    script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/core.pub
+  must "it says why" out_has "is an identity's key too"
+  must "each refusal changes nothing" same_listing before
+  must "the install passes on macOS with --approver" install_hv
+  must "authorized_keys holds the approver's exact line" \
+    grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.ssh/authorized_keys
+  must "the record of the key lines holds the approver's line" \
+    grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.config/cybri/key-lines
+  must "the policy names the approver hv" policy_is .approver hv
+  must "the policy names the identity core alone" policy_is '.identities | keys | join(",")' core
+  must "the probe passes" script probe
+  must "the probe checks the approver's line" \
+    out_has "ok   the key line of the approver hv has restrict, from, and the bridge's forced command"
+  must "the probe checks that the policy names the approver" out_has "ok   the policy names the approver hv"
+  must "the remove passes" script remove
+  must "authorized_keys is as it was, byte for byte" same_keys before
+  must "no place of the install is left" same_listing before
+}
+
+# The approver from the second form, which takes the address of the
+# record's lines, keeps the approver at each later --policy, and refuses a
+# second one. The second form also makes the secrets' directory when it is
+# not there, as after an install that came before the host bank.
+# AT-81f8306a.71 (AC-81f8306a.30).
+case_approver_second() {
+  new_home approver_second
+  snapshot before
+  must "the install passes on macOS" install_core
+  must "the case takes the secrets' directory away, as before the host bank" \
+    rmdir $home/.local/share/cybri/state/secrets
+  must "the second form's --policy --approver passes" script install --policy --approver hv=$root/hv.pub
+  must "the second form makes the secrets' directory, empty, at mode 0700" secrets_made
+  must "it appends the approver's line, with the address of the record's lines" \
+    grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.ssh/authorized_keys
+  must "the record of the key lines holds the approver's line" \
+    grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.config/cybri/key-lines
+  must "the policy names the approver hv" policy_is .approver hv
+  must "the second form restarts the agent with kickstart" \
+    log_has "launchctl kickstart -k user/$uid/cybri.cybrid"
+  must "the probe passes" script probe
+  must "--policy alone passes" script install --policy
+  must "the policy still names the approver hv, after --policy alone" policy_is .approver hv
+  snapshot_all with_approver
+  refused "the second form passes with a second approver" \
+    script install --policy --approver hv2=$root/hv2.pub
+  must "it says why" out_has "holds the approver hv already"
+  must "it changes nothing" unchanged with_approver
+  must "the remove passes" script remove
+  must "authorized_keys is as it was, byte for byte" same_keys before
+  must "no place of the install is left" same_listing before
+}
+
+# The name local stands for the host's own user, and the host's policy
+# refuses it for an identity and for the approver, so each form refuses it
+# before any change: from --key, from --approver, and from a line of the
+# record of the key lines. AT-81f8306a.72 (AC-81f8306a.30).
+case_reserved_refused() {
+  local record
+  new_home reserved
+  snapshot before
+  refused "the first form passes with the identity local" \
+    script install --from 10.0.0.1 --key local=$root/core.pub
+  must "it says why" out_has "the identity is local, the name of the host's own user"
+  refused "the first form passes with the approver local" \
+    script install --from 10.0.0.1 --key core=$root/core.pub --approver local=$root/hv.pub
+  must "it says why" out_has "the approver is local, the name of the host's own user"
+  must "each refusal changes nothing" same_listing before
+  must "the install passes on macOS" install_core
+  snapshot_all installed
+  refused "the second form passes with the approver local" \
+    script install --policy --approver local=$root/hv.pub
+  must "it says why" out_has "the approver is local, the name of the host's own user"
+  must "it changes nothing" unchanged installed
+  record=$home/.config/cybri/key-lines
+  cp $record $dir/key-lines.before
+  print -r -- "$(key_line local $root/hv.pub cybri)" >>$record
+  refused "the second form passes with a record that names the identity local" script install --policy
+  must "it says why" out_has "an identity in $record is local"
+  must "it changes nothing" unchanged installed
+  cp $dir/key-lines.before $record
+  print -r -- "$(key_line local $root/hv.pub cybri-approver)" >>$record
+  refused "the second form passes with a record that names the approver local" script install --policy
+  must "it says why" out_has "the approver in $record is local"
+  must "it changes nothing" unchanged installed
+}
+
+# The second form refuses to append the approver's line when the first form
+# ended the last line of authorized_keys and that line has no newline again,
+# because its record of the newline would take the place of the first.
+# AT-81f8306a.73 (AC-81f8306a.30).
+case_newline_refused() {
+  new_home newline
+  print -rn -- $owner_line >$home/.ssh/authorized_keys
+  must "the install passes on macOS with a last line that has no newline" install_core
+  must "the install records the newline that it adds" test -s $home/.config/cybri/added-newline
+  perl -pi -e 's/\n\z// if eof' $home/.ssh/authorized_keys
+  snapshot_all edited
+  cp $home/.config/cybri/added-newline $dir/added-newline.before
+  refused "the second form passes with a last line that has no newline" \
+    script install --policy --approver hv=$root/hv.pub
+  must "it says why" out_has "has no newline, and"
+  must "it changes nothing" unchanged edited
+  must "it keeps the record of the newline" cmp -s $dir/added-newline.before $home/.config/cybri/added-newline
+}
+
+# zparseopts keeps the value of --key=<name>=<file> as =<name>=<file>, so
+# the install stops with the usage, and changes nothing. An empty --key
+# value gets the usage too. AT-81f8306a.74 (AC-81f8306a.30).
+case_option_equals() {
+  local rc
+  new_home equals
+  snapshot before
+  rc=0
+  script install --from 10.0.0.1 --key=core=$root/core.pub || rc=$?
+  must "--key=<name>=<file> gets the usage" test $rc -eq 2
+  rc=0
+  script install --from 10.0.0.1 --key core=$root/core.pub --approver=hv=$root/hv.pub || rc=$?
+  must "--approver=<name>=<file> gets the usage" test $rc -eq 2
+  rc=0
+  script install --from 10.0.0.1 --key '' || rc=$?
+  must "an empty --key gets the usage" test $rc -eq 2
+  must "each changes nothing" same_listing before
+}
+
+# The second form refuses, before any change, a record of the key lines or a
+# host state that the host's policy cannot take: an approver of an
+# identity's name, a record line with no from option, record lines of two
+# addresses, a record of two approvers' lines, a record whose approver is an
+# identity too, and a secrets' directory with group or other bits. Each
+# refusal changes nothing. The probe says NOT for a record of two approvers'
+# lines. Each line of the record that a step adds goes after core's line:
+# zsh keeps $match after a failed =~, so with plant 46 the read of the
+# record's address finds core's address there, and the form passes.
+# AT-81f8306a.77 (AC-81f8306a.30).
+case_record_refused() {
+  local record secrets
+  new_home record_refused
+  must "the install passes on macOS" install_core
+  record=$home/.config/cybri/key-lines
+  secrets=$home/.local/share/cybri/state/secrets
+  cp $record $dir/key-lines.before
+  snapshot_all installed
+  refused "the second form passes with an approver of an identity's name" \
+    script install --policy --approver core=$root/hv.pub
+  must "it says why" out_has "the approver core is an identity's name too"
+  must "it changes nothing" unchanged installed
+  print -r -- "restrict,command=\"$home/.local/bin/cybrid bridge --identity other\" $(cut -d ' ' -f 1,2 $root/hv2.pub) cybri:other" >>$record
+  refused "the second form passes with a record line that has no from option" \
+    script install --policy --approver hv=$root/hv.pub
+  must "it says why" out_has "has no from option with one address"
+  must "it changes nothing" unchanged installed
+  cp $dir/key-lines.before $record
+  print -r -- "${$(key_line other $root/hv2.pub cybri)/10.0.0.1/10.0.0.2}" >>$record
+  refused "the second form passes with record lines of two addresses" \
+    script install --policy --approver hv=$root/hv.pub
+  must "it says why" out_has "name more than one address"
+  must "it changes nothing" unchanged installed
+  cp $dir/key-lines.before $record
+  print -rl -- "$(key_line hv $root/hv.pub cybri-approver)" "$(key_line hv2 $root/hv2.pub cybri-approver)" >>$record
+  refused "the second form passes with a record of two approvers' lines" script install --policy
+  must "it says why" out_has "holds the line of a second approver, hv2"
+  must "it changes nothing" unchanged installed
+  refused "the probe passes with a record of two approvers' lines" script probe
+  must "it says NOT for the count of approvers" \
+    out_has "NOT  the record holds the key line of one approver at most"
+  cp $dir/key-lines.before $record
+  print -r -- "$(key_line core $root/hv.pub cybri-approver)" >>$record
+  refused "the second form passes with a record whose approver is an identity too" script install --policy
+  must "it says why" out_has "the approver core in $record is an identity's name too"
+  must "it changes nothing" unchanged installed
+  cp $dir/key-lines.before $record
+  must "the case gives the secrets' directory group bits" chmod 0750 $secrets
+  refused "the second form passes with a secrets' directory at 0750" script install --policy
+  must "it says why" out_has "has group or other bits"
+  must "it changes nothing" unchanged installed
+  must "the case takes the group bits away again" chmod 0700 $secrets
+  must "the second form passes with the install's record and directory" script install --policy
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
+  approver_first approver_second reserved_refused newline_refused
+  option_equals record_refused
 )
 
 # run_case <scripts dir> <case>: runs the case on the scripts, in a
@@ -689,7 +941,7 @@ add_red 11 remove "NOT  the fake cybrid has gone when the remove ends"
 add_red 11 serve_stays "NOT  the remove passes while cybrid still runs"
 add_plant install.zsh '  if [[ -n $cybri_macos ]] && cybri_agent_loaded; then' '  if false; then'
 add_red 12 loaded_refused "NOT  the install says that the user domain holds the agent"
-add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4}},' '  "lanes": {"bats": {"jobs_at_once": 3}},'
+add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4, "memory_max_bytes": null}},' '  "lanes": {"bats": {"jobs_at_once": 3, "memory_max_bytes": null}},'
 add_red 13 real_policy "NOT  the facts give the lane bats a capacity of 4"
 add_red 13 install "NOT  the policy's lane bats takes 4 jobs at once"
 add_plant install.zsh '  [[ $tree == $trees[1] ]] ||' '  true ||'
@@ -706,6 +958,83 @@ add_plant layout-macos.zsh '  <string>Background</string>' '  <string>Aqua</stri
 add_red 19 install "Bootstrap failed: 5: Input/output error"
 add_plant probe.zsh 'plist_is LimitLoadToSessionType Background' 'plist_is LimitLoadToSessionType Aqua'
 add_red 20 probe "NOT  the agent's session type is Background"
+# The host bank's policy shape (ST1d6c2e2/81f8) on the macOS branch.
+add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4, "memory_max_bytes": null}},' '  "lanes": {"bats": {"jobs_at_once": 4, "memory_max_bytes": 1073741824}},'
+add_red 21 install "NOT  the policy's lane bats has no memory limit, because macOS has no cgroups"
+add_plant policy-gyges.json.in '  "approver": @APPROVER@,' '  "approver": "hv",'
+add_red 22 install "NOT  the policy names no approver, with no --approver"
+add_red 22 probe "probe: NOT  the policy names no approver"
+add_plant layout-added.zsh '\"ceiling\": \"build\"' '\"ceiling\": \"change\"'
+add_red 23 install "NOT  the policy gives core the ceiling build"
+add_plant install.zsh '  run mkdir -m 0700 -- $dir' '  true'
+add_red 24 install "NOT  the install makes the secrets' directory, empty, at mode 0700"
+# The fixes of the critic-shell review of the host bank's first commit.
+add_plant install.zsh '  run mkdir -m 0700 -- $dir' '  run mkdir -m 0750 -- $dir'
+add_red 25 install "NOT  the install makes the secrets' directory, empty, at mode 0700"
+add_red 25 probe "probe: NOT  the secrets' directory"
+add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_secrets_dir=$HOME/.cybri-secrets'
+add_red 26 install "is not in the data dir"
+add_plant probe.zsh 'cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy' 'true'
+add_red 27 probe "NOT  the probe passes when core's grant is not the install's"
+add_plant install.zsh '    not_reserved "the identity" "$name"' '    true'
+add_red 28 reserved_refused "NOT  the first form passes with the identity local"
+add_plant install.zsh '  not_reserved "the approver" "$approver_name"' '  true'
+add_red 29 reserved_refused "NOT  the first form passes with the approver local"
+add_plant install.zsh '      not_reserved "the approver in $cybri_keys_record" "$name"' '      true'
+add_red 30 reserved_refused "NOT  the second form passes with a record that names the approver local"
+add_plant install.zsh '    not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
+add_red 31 reserved_refused "NOT  the second form passes with a record that names the identity local"
+add_plant install.zsh '  [[ -z $last_byte ]] ||' '  true ||'
+add_red 32 newline_refused "NOT  the second form passes with a last line that has no newline"
+add_plant install.zsh "  [[ \$1 =~ '^[^=]+=.' ]]" "  [[ \$1 =~ '^[^=]*=.' ]]"
+add_red 33 option_equals "NOT  --key=<name>=<file> gets the usage"
+add_plant layout-added.zsh 'cybri_approver_mark=cybri-approver' 'cybri_approver_mark=cybri'
+add_red 34 approver_first "NOT  authorized_keys holds the approver's exact line"
+add_plant install.zsh '    text=${text//@APPROVER@/\"$approver_name\"}' '    text=${text//@APPROVER@/null}'
+add_red 35 approver_first "NOT  the policy names the approver hv"
+add_red 35 approver_second "NOT  the policy names the approver hv"
+add_plant probe.zsh '    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]' '    false'
+add_red 36 approver_first "probe: NOT  the key line of the approver hv has restrict, from, and the bridge's forced command"
+add_plant probe.zsh 'cybri_grep -qF -- "\"approver\": \"$name\"" $cybri_policy' 'false'
+add_red 37 approver_first "probe: NOT  the policy names the approver hv"
+add_plant install.zsh '    address=$(record_address) || exit 1' '    address=10.0.0.2'
+add_red 38 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
+add_plant install.zsh '    [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"' '    true'
+add_red 39 approver_second "NOT  the second form passes with a second approver"
+add_plant install.zsh '      approver_name=$name' '      approver_name='
+add_red 40 approver_second "NOT  the policy still names the approver hv, after --policy alone"
+add_plant install.zsh '  (( ${#lines} )) || return 0' '  return 0'
+add_red 41 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
+add_plant install.zsh '      print -r -- $line >>$cybri_keys_record' '      :'
+add_red 42 approver_first "NOT  the record of the key lines holds the approver's line"
+add_plant install.zsh '  put_secrets_dir' '  true'
+add_red 43 approver_second "NOT  the second form makes the secrets' directory, empty, at mode 0700"
+# The fixes of the second critic-shell review.
+add_plant install.zsh '  (( ! ${names[(Ie)$approver_name]} )) || die "the approver $approver_name is an identity'"'"'s name too"' '  true'
+add_red 44 approver_first "NOT  the first form passes with an approver of an identity's name"
+add_red 44 record_refused "NOT  the second form passes with an approver of an identity's name"
+add_plant install.zsh '  (( ! ${seen[(Ie)$key]} )) || die "the key of $file is an identity'"'"'s key too"' '  true'
+add_red 45 approver_first "NOT  the first form passes with an approver of an identity's key"
+add_plant install.zsh '      die "a line of $cybri_keys_record has no from option with one address: $(cybri_masked $line)"' '      true'
+add_red 46 record_refused "NOT  the second form passes with a record line that has no from option"
+add_plant install.zsh '    [[ -z $address || $address == $match[1] ]] || die "the lines of $cybri_keys_record name more than one address"' '    true'
+add_red 47 record_refused "NOT  the second form passes with record lines of two addresses"
+add_plant install.zsh '      [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"' '      true'
+add_red 48 record_refused "NOT  the second form passes with a record of two approvers' lines"
+add_plant probe.zsh 'check "the record holds the key line of one approver at most" test $approvers -le 1' 'check "the record holds the key line of one approver at most" true'
+add_red 49 record_refused "NOT  it says NOT for the count of approvers"
+add_plant install.zsh '  [[ -z $approver_name ]] || (( ! ${names[(Ie)$approver_name]} )) ||' '  true ||'
+add_red 50 record_refused "NOT  the second form passes with a record whose approver is an identity too"
+add_plant install.zsh '  [[ -z $fault ]] || die $fault' '  true'
+add_red 51 record_refused "NOT  the second form passes with a secrets' directory at 0750"
+add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_secrets_dir=$cybri_data_dir/../secrets'
+add_red 52 install "is not in the data dir"
+add_plant install.zsh '    name_and_file "$spec" || usage' '    name_and_file $spec || usage'
+add_red 53 option_equals "NOT  an empty --key gets the usage"
+# The fix of the third critic-shell read: a refusal that comes after a
+# write of the policy.
+add_plant install.zsh '  check_secrets_dir' '  write_policy "$(fill_policy)"; check_secrets_dir'
+add_red 54 record_refused "NOT  it changes nothing"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

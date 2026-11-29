@@ -11,7 +11,8 @@
 #
 # Usage:
 #   install.zsh [--dry-run] --from <address> --key <name>=<public key file>...
-#   install.zsh [--dry-run] [--binaries] [--policy]
+#               [--approver <name>=<public key file>]
+#   install.zsh [--dry-run] [--binaries] [--policy [--approver <name>=<public key file>]]
 #
 # The first form refuses to start if one of the install's places is there
 # already (layout.zsh), so that each place that remove.zsh takes away is the
@@ -29,28 +30,38 @@
 #      bin dir, with the revision and the sha256 of each in the record;
 #   3. the policy file, from policy.json.in, with this account's places, the
 #      gates' HOME, and a PATH for devbin of the links dir and the system's
-#      dirs alone, and one identity for each key, which can use the project
-#      devbin;
+#      dirs alone, one identity for each key, whose grant can use the
+#      project devbin up to the ceiling build, and the approver's name, or
+#      null with no --approver;
 #   4. a bare mirror for each project: devbin's is empty, and proof's holds
 #      one commit of proof/, whose id is the same on each install;
-#   5. cybrid's user unit, which runs cybrid serve <policy file> with the
+#   5. the secrets' directory, in the state dir, at mode 0700 and empty
+#      (layout-added.zsh): hv writes each secret's value there by hand;
+#   6. cybrid's user unit, which runs cybrid serve <policy file> with the
 #      default KillMode, then systemctl --user daemon-reload and
 #      enable --now, and a check that cybrid answers facts;
-#   6. one line for each key, appended to authorized_keys after it is in the
+#   7. one line for each key, appended to authorized_keys after it is in the
 #      record, in the form of hv's decision 29: restrict, from="<address>",
 #      and command="<bin dir>/cybrid bridge --identity <name>", then the
-#      public key and the comment cybri:<name>. If the file's last line has
-#      no newline, the install first records the file's sha256, and then
-#      ends that line.
+#      public key and the comment cybri:<name>. The approver's line has the
+#      same form, with the comment cybri-approver:<name>. If the file's last
+#      line has no newline, the install first records the file's sha256, and
+#      then ends that line.
 # The address is an argument, so the tree does not hold it.
 #
 # The second form changes an install, from a checkout whose layout.zsh is
 # the install's. It makes each check of each part before the first change.
 # --binaries puts this checkout's binaries in place of the ones in the
 # record, each by a rename, so that the running cybrid's file is not
-# written. --policy makes the gates' HOME and their links dir again, and
-# writes the policy from this checkout's template, for the identities in the
-# record of the key lines, by a rename. Then the form restarts cybrid's unit
+# written. --policy makes the gates' HOME and their links dir again, makes
+# the secrets' directory if it is not there, and writes the policy from this
+# checkout's template, for the identities and the approver in the record of
+# the key lines, by a rename. --approver, with --policy, also names a new
+# approver in the policy, and appends its key line, after it is in the
+# record, with the address of the record's lines. The form refuses an
+# approver when the record holds one, and when the first form ended the last
+# line of authorized_keys and that line has no newline again
+# (check_newline). Then the form restarts cybrid's unit
 # once. Each job runs on in its own unit. --policy alone writes this
 # checkout's template for the binaries that are in place, so those binaries
 # must read it; else give --binaries too.
@@ -70,7 +81,7 @@
 #   3. the policy comes from policy-gyges.json.in, with the task's HOME and
 #      PATH;
 #   4. the install makes the mirror of devbin alone;
-#   5. the install writes the agent's plist in its data dir, and bootstraps
+#   6. the install writes the agent's plist in its data dir, and bootstraps
 #      it into the account's user domain of launchd. It refuses a user
 #      domain that holds the agent already.
 # The second form refuses an agent that is not in the user domain, eg after
@@ -87,19 +98,20 @@ here=${0:A:h}
 source $here/layout.zsh
 source $here/gates.zsh
 source $here/layout-macos.zsh
+source $here/layout-added.zsh
 checkout=${here:h:h}
 build=$checkout/native/rust/target/release
 copied_build=$build/copied-build.sha256
 
 usage() {
-  print -r -- "usage: install.zsh [--dry-run] --from <address> --key <name>=<public key file>..." >&2
-  print -r -- "       install.zsh [--dry-run] [--binaries] [--policy]" >&2
+  print -r -- "usage: install.zsh [--dry-run] --from <address> --key <name>=<public key file>... [--approver <name>=<public key file>]" >&2
+  print -r -- "       install.zsh [--dry-run] [--binaries] [--policy [--approver <name>=<public key file>]]" >&2
   exit 2
 }
 
-dry=() from=() keys=() binaries=() policy=()
-zparseopts -D -F -- -dry-run=dry -from:=from -key+:=keys -binaries=binaries -policy=policy || usage
-(( $# == 0 )) || usage
+dry=() from=() keys=() approver=() binaries=() policy=()
+zparseopts -D -F -- -dry-run=dry -from:=from -key+:=keys -approver+:=approver -binaries=binaries -policy=policy || usage
+(( $# == 0 && ${#approver} <= 2 )) || usage
 
 # Refuses a checkout that is not clean, so that each file that the install
 # takes from it is the revision's.
@@ -216,63 +228,142 @@ check_gates_tools() {
   done
 }
 
-# True if the name keeps the rule of the model's IdentityName (model::ids):
-# 1 to 64 bytes, an ASCII letter or digit first, then ASCII letters, digits,
-# -, _, or '.'.
+# True if the name keeps the rule of the model's IdentityName (model::ids),
+# by its form in layout-added.zsh.
 identity_name() {
-  [[ $1 =~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' ]]
+  [[ $1 =~ "^${cybri_name_form}\$" ]]
+}
+
+# The name that stands for the host's own user in a comlog
+# (host::admission::LOCAL). The host's policy refuses an identity and an
+# approver of that name, so the install refuses it before any change.
+# not_reserved <what> <name> stops the install if the name is that name.
+reserved_name=local
+not_reserved() {
+  [[ $2 != $reserved_name ]] || die "$1 is $2, the name of the host's own user, which the policy refuses"
+}
+
+# True if the value of --key or --approver has the form <name>=<file>, with
+# a name and a file. zparseopts keeps the value of --key=<name>=<file> as
+# =<name>=<file>, which has no name, so the usage stops it.
+name_and_file() {
+  [[ $1 =~ '^[^=]+=.' ]]
+}
+
+# The type and the key of the one ed25519 public key in the file $1, as one
+# line, "<type> <key>". It refuses a file that is not there, a file that
+# holds a private key, no key line, a key of another type or not in base64,
+# and a key that authorized_keys holds. A caller reads it by an assignment
+# with || exit 1, because its die ends only the subshell of $(...).
+read_key_file() {
+  local file=$1 type= key= rest=
+  [[ -f $file ]] || die "no public key file $file"
+  if cybri_holds -F -- 'PRIVATE KEY' $file; then
+    die "$file holds a private key: give the file of the public key"
+  fi
+  read -r type key rest <$file || [[ -n $type ]] || die "no key line in $file"
+  [[ $type == $cybri_key_type ]] || die "$file holds no ed25519 public key"
+  [[ $key =~ "^${cybri_key_form}\$" ]] || die "$file holds no key in base64"
+  if cybri_holds -F -- "$key" $cybri_authorized_keys; then
+    die "the key of $file is in $cybri_authorized_keys already"
+  fi
+  print -r -- "$type $key"
 }
 
 # Each identity's name and its key line, from each --key <name>=<file>, as
 # zparseopts keeps them: an option, then its value. A name keeps the rule of
-# identity_name. The file holds one ed25519 public key that authorized_keys
-# does not hold, and that no other --key of this install names.
+# identity_name, and is not the host's reserved name (not_reserved). The
+# file holds one ed25519 public key that authorized_keys does not hold, and
+# that no other --key of this install names.
 names=() seen=() lines=()
 read_keys() {
-  local opt spec name file type key rest
+  local opt spec name file pair key
   (( ${#keys} )) || usage
   for opt spec in "${keys[@]}"; do
-    [[ $spec == ?*=?* ]] || usage
+    name_and_file "$spec" || usage
     name=${spec%%=*} file=${spec#*=}
-    identity_name $name || die "the identity $name breaks the rule of an IdentityName"
+    identity_name "$name" || die "the identity $name breaks the rule of an IdentityName"
+    not_reserved "the identity" "$name"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice"
-    [[ -f $file ]] || die "no public key file $file"
-    if cybri_holds -F -- 'PRIVATE KEY' $file; then
-      die "$file holds a private key: give the file of the public key"
-    fi
-    type= key= rest=
-    read -r type key rest <$file || [[ -n $type ]] || die "no key line in $file"
-    [[ $type == ssh-ed25519 ]] || die "$file holds no ed25519 public key"
-    [[ $key =~ '^[A-Za-z0-9+/]+={0,2}$' ]] || die "$file holds no key in base64"
+    pair=$(read_key_file $file) || exit 1
+    key=${pair#* }
     (( ! ${seen[(Ie)$key]} )) || die "the key of $file comes twice in this install"
-    if cybri_holds -F -- "$key" $cybri_authorized_keys; then
-      die "the key of $file is in $cybri_authorized_keys already"
-    fi
     names+=($name)
     seen+=($key)
-    lines+=("$(cybri_key_line $address $name $type $key)")
+    lines+=("$(cybri_key_line $address $name ${pair%% *} $key)")
   done
 }
 
+# The approver (package 17, hv's decision 91), from --approver <name>=<file>:
+# its name, which keeps the rule of identity_name, is not the host's
+# reserved name, and is no identity's, and its key line for the address $1
+# (cybri_approver_line), which joins lines. The file holds one ed25519
+# public key that authorized_keys does not hold, and that no --key of this
+# install names.
+approver_name=
+read_approver() {
+  local spec=$approver[2] file pair key
+  name_and_file "$spec" || usage
+  approver_name=${spec%%=*} file=${spec#*=}
+  identity_name "$approver_name" || die "the approver $approver_name breaks the rule of an IdentityName"
+  not_reserved "the approver" "$approver_name"
+  (( ! ${names[(Ie)$approver_name]} )) || die "the approver $approver_name is an identity's name too"
+  pair=$(read_key_file $file) || exit 1
+  key=${pair#* }
+  (( ! ${seen[(Ie)$key]} )) || die "the key of $file is an identity's key too"
+  seen+=($key)
+  lines+=("$(cybri_approver_line $1 $approver_name ${pair%% *} $key)")
+}
+
 # The identities' names, from the record of the key lines: the comment
-# cybri:<name> at the end of each line. It refuses a record that it cannot
-# read, an empty line, a name that breaks the rule, a name that comes twice,
-# and a record with no name. grep finds an empty line, as in the remove's
-# check of the record, because a read by $(<file) drops the empty lines at
-# the file's end.
+# cybri:<name> at the end of each line. A line that ends in the approver's
+# comment, cybri-approver:<name>, gives the approver's name instead
+# (cybri_line_kind, layout-added.zsh), and the record holds one such line at
+# most. It refuses a record that it cannot read, an empty line, a name that
+# breaks the rule, the host's reserved name, a name that comes twice, an
+# approver that is an identity too, and a record with no identity. grep
+# finds an empty line, as in the remove's check of the record, because a
+# read by $(<file) drops the empty lines at the file's end.
 read_names() {
-  local text line name
+  local text line kind name
   [[ -s $cybri_keys_record ]] || die "no line in $cybri_keys_record: run the first form first"
   ! cybri_holds -x '' -- $cybri_keys_record || die "$cybri_keys_record has an empty line"
   text=$(<$cybri_keys_record)
   for line in "${(@f)text}"; do
-    name=${line##* cybri:}
-    identity_name $name ||
+    kind=$(cybri_line_kind "$line")
+    name=${kind#* }
+    if [[ $kind == approver\ * ]]; then
+      identity_name "$name" ||
+        die "a line of $cybri_keys_record ends in no approver's name: $(cybri_masked $line)"
+      not_reserved "the approver in $cybri_keys_record" "$name"
+      [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"
+      approver_name=$name
+      continue
+    fi
+    identity_name "$name" ||
       die "a line of $cybri_keys_record ends in no identity's name: $(cybri_masked $line)"
+    not_reserved "an identity in $cybri_keys_record" "$name"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice in $cybri_keys_record"
     names+=($name)
   done
   (( ${#names} )) || die "no identity's name in $cybri_keys_record"
+  [[ -z $approver_name ]] || (( ! ${names[(Ie)$approver_name]} )) ||
+    die "the approver $approver_name in $cybri_keys_record is an identity's name too"
+}
+
+# The address of the record's key lines, from the from option of each line:
+# one IPv4 address, the same in each line. The second form gives it to a new
+# approver's line, so that the form needs no --from.
+record_address() {
+  local text line address=
+  text=$(<$cybri_keys_record)
+  for line in "${(@f)text}"; do
+    [[ $line =~ "^restrict,from=\"(${cybri_address_form})\"," ]] ||
+      die "a line of $cybri_keys_record has no from option with one address: $(cybri_masked $line)"
+    [[ -z $address || $address == $match[1] ]] || die "the lines of $cybri_keys_record name more than one address"
+    address=$match[1]
+  done
+  print -r -- $address
 }
 
 # Puts one binary in place by a rename in the bin dir, so that no running
@@ -302,10 +393,12 @@ put_binaries() {
 }
 
 # Prints the policy from its template, with this account's places, the
-# gates' HOME and PATH, and one identity for each name, with a grant for the
-# project devbin. On macOS the template is gyges's, and the install fills
-# the task's HOME and PATH of layout-macos.zsh. It changes nothing, and it
-# refuses a template with a place that it does not fill.
+# gates' HOME and PATH, one identity for each name, with its grant
+# (cybri_identity_grant, layout-added.zsh), and the approver's name, or null
+# if there is none. On macOS the
+# template is gyges's, and the install fills the task's HOME and PATH of
+# layout-macos.zsh. It changes nothing, and it refuses a template with a
+# place that it does not fill.
 fill_policy() {
   local template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
   text=$(<$template)
@@ -314,10 +407,15 @@ fill_policy() {
     text=${text//@TASK_PATH@/$cybri_macos_path}
   fi
   for name in $names; do
-    identities+="${identities:+, }\"$name\": {\"projects\": [\"devbin\"]}"
+    identities+="${identities:+, }$(cybri_identity_grant $name)"
   done
   map="{$identities}"
   text=${text//@IDENTITIES@/$map}
+  if [[ -n $approver_name ]]; then
+    text=${text//@APPROVER@/\"$approver_name\"}
+  else
+    text=${text//@APPROVER@/null}
+  fi
   text=${text//@GATES_HOME@/$gates_home}
   text=${text//@GATES_PATH@/$gates_path}
   text=${text//@HOME@/$HOME}
@@ -386,6 +484,29 @@ put_task_dirs() {
   else
     put_gates_dirs
   fi
+}
+
+# Refuses a secrets' directory (layout-added.zsh) that is there and is not a
+# plain directory of this user's own with no group or other bits, as
+# cybrid's read of a value needs. Its files are hv's values, which the
+# install neither reads nor changes. It changes nothing.
+check_secrets_dir() {
+  local fault
+  [[ -e $cybri_secrets_dir || -L $cybri_secrets_dir ]] || return 0
+  fault=$(cybri_secrets_dir_fault)
+  [[ -z $fault ]] || die $fault
+}
+
+# Makes the secrets' directory, empty, at mode 0700, if it is not there. The
+# first form makes it in its new state dir, so it is empty.
+put_secrets_dir() {
+  local dir=$cybri_secrets_dir
+  if [[ -e $dir || -L $dir ]]; then
+    say "the secrets' directory $dir is there, and the install leaves it as it is"
+    return 0
+  fi
+  run mkdir -m 0700 -- $dir
+  say "the secrets' directory $dir is empty: hv writes each secret's value there by hand, at mode 0600"
 }
 
 # Refuses a list of the gates' tools that names a tool that the gates must
@@ -539,6 +660,20 @@ put_key_lines() {
   done
 }
 
+# Refuses, before any change, the second form's append of a key line when
+# the last line of authorized_keys has no newline and the record of the
+# newline that the first form added is there: a second record would take
+# the place of the first, and the remove would then keep a newline that the
+# file did not have before the install. The last byte comes by an
+# assignment, so that a tail that fails stops the install.
+check_newline() {
+  local last_byte=
+  [[ -e $cybri_newline_record ]] || return 0
+  [[ ! -s $cybri_authorized_keys ]] || last_byte=$(tail -c 1 -- $cybri_authorized_keys)
+  [[ -z $last_byte ]] ||
+    die "the last line of $cybri_authorized_keys has no newline, and $cybri_newline_record holds the newline that the install added: end that line by hand, as the install left it"
+}
+
 # The second form's checks, which change nothing: check_binaries sets rev
 # and the new record, and check_policy sets names and the filled policy.
 check_binaries() {
@@ -556,9 +691,18 @@ check_binaries() {
   done
 }
 check_policy() {
+  local address
   clean_checkout
   read_names
   check_task_tools
+  check_secrets_dir
+  if (( ${#approver} )); then
+    [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"
+    cybri_check_keys_file
+    check_newline
+    address=$(record_address) || exit 1
+    read_approver $address
+  fi
   policy_text=$(fill_policy)
 }
 
@@ -578,12 +722,17 @@ change_binaries() {
 }
 change_policy() {
   put_task_dirs
+  put_secrets_dir
   write_policy $policy_text
-  done_words+=("the policy of $(git -C $checkout rev-parse HEAD), for the identities ${(j:, :)names}")
+  done_words+=("the policy of $(git -C $checkout rev-parse HEAD), for the identities ${(j:, :)names}${approver_name:+ and the approver $approver_name}")
+  (( ${#lines} )) || return 0
+  put_key_lines
+  done_words+=("the key line of the approver $approver_name")
 }
 
 if (( ${#binaries} || ${#policy} )); then
   (( ${#from} == 0 && ${#keys} == 0 )) || usage
+  (( ! ${#approver} || ${#policy} )) || usage
   [[ -f $cybri_binaries_record ]] || die "no record at $cybri_binaries_record: run the first form first"
   cybri_layout_recorded || die "no record of the install's layout at $cybri_layout_record"
   [[ -z $cybri_macos ]] || cybri_macos_recorded ||
@@ -610,19 +759,20 @@ fi
 
 (( ${#from} )) || usage
 address=${from[-1]}
-[[ $address =~ '^[0-9]{1,3}(\.[0-9]{1,3}){3}$' ]] || die "--from takes one IPv4 address"
+[[ $address =~ "^${cybri_address_form}\$" ]] || die "--from takes one IPv4 address"
 check_free
 check_state_home
 check_build
 check_task_tools
 rev=$(revision)
 read_keys
+(( ! ${#approver} )) || read_approver $address
 policy_text=$(fill_policy)
 absent=()
 for place in $cybri_parent_dirs; do
   [[ -e $place ]] || absent+=($place)
 done
-say "revision $rev, for the identities ${(j:, :)names}"
+say "revision $rev, for the identities ${(j:, :)names}${approver_name:+, and the approver $approver_name}"
 # The config dir first, and then the records of the directories that the
 # install makes and of the layout, before any other place.
 run mkdir -p -m 0700 $cybri_config_dir
@@ -643,6 +793,7 @@ put_task_dirs
 put_binaries $rev
 write_policy $policy_text
 put_mirrors
+put_secrets_dir
 put_unit
 put_key_lines
 say "done: probe.zsh shows each place"

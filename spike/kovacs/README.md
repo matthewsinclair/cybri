@@ -6,9 +6,13 @@ The same scripts put Cybri on gyges, a Mac, in hv's own account, as the second w
 
 ## The install
 
-`install.zsh` puts the install's files and lines in place, and `remove.zsh` takes each one away, and nothing else. `layout.zsh` names each place, and `gates.zsh` names the gates' tools. The install records each place that it makes, and the remove reads those records. `probe.zsh` shows each place and changes nothing. The header of each script says more.
+`install.zsh` puts the install's files and lines in place, and `remove.zsh` takes each one away, and nothing else. `layout.zsh` names each place, and `gates.zsh` names the gates' tools. `layout-added.zsh` names the places, the lines, and the helpers that came after the first install, because the sha256 of `layout.zsh` is in each install's record and cannot change. `remove.zsh` does not read it, so each place that it names is in the data dir or is a line of the record of the key lines, and its guard stops each script that reads it if a place is not in the data dir. The install records each place that it makes, and the remove reads those records. `probe.zsh` shows each place and changes nothing. The header of each script says more.
 
 A job's files are in the install's data dir: its workspace, its HOME, its cache, and its temp dir. The remove takes them with that dir.
+
+The secrets' directory, `secrets` in cybrid's state dir, is in the data dir too, at mode 0700 (ST1d6c2e2/81f8, hv's decision 91). The install makes it empty and writes no value in it. hv writes each secret's value there by hand, in a file of its own at mode 0600, and the remove takes those files with the data dir.
+
+The approver's key line, from `--approver`, is in the record of the key lines with the identities' lines, so the remove takes it out as it takes out theirs. It has the form of an identity's line, with the comment `cybri-approver:<name>`.
 
 ## The work directory
 
@@ -40,10 +44,10 @@ On gyges, `install.zsh` runs from a clone in the work directory, with GNU coreut
 
 - The binaries `cybri`, `cybrid`, and `cywkr`, in `$HOME/.local/bin`. They are a copy of one release build on rhadamanth, so the clone holds them in `native/rust/target/release/` with the record `copied-build.sha256`: the id of the `native/rust` tree that the build read, and each binary's sha256. The install refuses a binary that is not in that record, and a clone whose `native/rust` is another tree. The remove takes away each binary that is the one in the install's record.
 - The config dir, `$HOME/.config/cybri`: the policy, from `policy-gyges.json.in`, and the install's records, which name the sha256 of `layout.zsh` and of `layout-macos.zsh`. The remove takes this dir away last.
-- The data dir, `$HOME/.local/share/cybri`: cybrid's state, with each job's dir, the bare mirror `repos/devbin.git`, the cache, the task's HOME `task-home`, the agent's plist `cybrid.plist`, and cybrid's two log files `cybrid.out` and `cybrid.err`. A job's workspace, cache, and temp dir are in cybrid's state. The remove takes the data dir away whole.
+- The data dir, `$HOME/.local/share/cybri`: cybrid's state, with each job's dir, the bare mirror `repos/devbin.git`, the cache, the task's HOME `task-home`, the agent's plist `cybrid.plist`, and cybrid's two log files `cybrid.out` and `cybrid.err`. A job's workspace, cache, and temp dir are in cybrid's state. An install by scripts that have `layout-added.zsh` also makes the secrets' directory, `state/secrets`, empty and at mode 0700, as on kovacs. The remove takes the data dir away whole.
 - The dir of cybrid's socket, `$HOME/.local/state/cybri`, which cybrid makes when it starts. The remove takes it away.
 - cybrid's launchd agent, `cybri.cybrid`, in the account's user domain of launchd, from the plist in the data dir. It is launchd's state, and not a file. The plist is not in the LaunchAgents dir of the account's Library, so it does not load at a login at the screen. It sets ProcessType Interactive, because launchd throttles the CPU and the I/O of an agent with no ProcessType. It sets LimitLoadToSessionType Background, because the user domain of an ssh login is a Background session, and launchd loads an agent with no session type only into Aqua, the session of a login at the screen. It does not come back after a restart of gyges. The remove first ends each job that runs through the client, because a job's cymgr runs in a session of its own and goes on when cybrid stops. Then it boots the agent out, and waits until no cybrid of the bin dir serves.
-- One line at the end of `$HOME/.ssh/authorized_keys`, for the identity core, in the form of hv's decision 29: restrict, from with rhadamanth's one address as gyges sees it, and the forced command of `cybrid bridge`. The remove takes out each line of the install's record, and keeps each other line.
+- One line at the end of `$HOME/.ssh/authorized_keys`, for the identity core, in the form of hv's decision 29: restrict, from with rhadamanth's one address as gyges sees it, and the forced command of `cybrid bridge`. An install with `--approver` appends a second line, for the approver, in the same form with the comment `cybri-approver:<name>`. The remove takes out each line of the install's record, and keeps each other line.
 
 ### The work directory on gyges
 
