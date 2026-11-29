@@ -4,7 +4,7 @@ Cybri lets one coding agent direct many runs on remote hosts. A daemon, cybrid, 
 
 ## A build spike
 
-Cybri is a build spike. It is not ready for use, and the spike can end in a decision to stop. Do not run cybrid on a host that matters. It runs work for a remote agent, and its policy and its sandbox are not built yet. Its plan and the state of each step are in steel thread ST1d6c2e2, under `intent/`.
+Cybri is a build spike. It is not ready for use, and the spike can end in a decision to stop. Do not run cybrid on a host that matters. It runs work for a remote agent, and its sandbox is not built yet. Its plan and the state of each step are in steel thread ST1d6c2e2, under `intent/`.
 
 ## Build and test
 
