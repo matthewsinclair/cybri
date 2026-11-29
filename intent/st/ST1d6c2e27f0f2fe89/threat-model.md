@@ -78,9 +78,9 @@ The rest of this draft gives the reasons and the options.
 ## The controls in place in the spike
 
 - Verbs only. An agent sends a verb and its arguments, never a command line, and no shell reads the arguments (a test of cymgr shows this). A task runs only the project's surface, eg `bin/devbin`, with a verb that the host's policy lists for that project. Any other verb gets `verb_unknown`, so the host has no way to run a command that is not a verb.
-- A grant only narrows down the tree. The host refuses a project or a lane outside an identity's grant with `not_allowed`, which names what the request widens.
+- A grant only narrows down the tree. The host refuses a project outside an identity's grant, and a lane that the policy does not have, with `not_allowed`, which names what the request widens.
 - The model holds rules that the host does not apply yet. In `model::grant`, each verb has an effect class and each grant has a ceiling, and a verb above the ceiling waits for the human's approval, with the exact command shown. A publish verb always waits. The host's policy gives no verb a class, and no verb waits for an approval. Step 5 adds them in the host bank (hv's decision 90), with the design below.
-- Each task runs in a process group of its own, under a bound, with an environment that holds only its own pairs and TMPDIR. When the task ends, the rest of its group gets SIGKILL, and its logs are sealed.
+- Each task runs in a process group of its own, under a bound, with an environment that holds only its project's pairs in the policy and TMPDIR. When the task ends, the rest of its group gets SIGKILL, and its logs are sealed.
 - Each event of a job goes to the job's comlog, and it is on disk before the next act.
 
 ## Step 5's design (hv's decision 91)

@@ -1,6 +1,6 @@
 # Spike note: an agent-controlled remote host runner
 
-Carried into Cybri on 2026-11-27 from the thinking spike that devbin's mediator wrote on hv's brief. hv named the project Cybri: the daemon is cybrid, and its parts are cymgr and cywkr. Sections 12 and 14 are history: hv has since decided the name, the home, the hosts, and verbs only, and those decisions are on hv's board. Sections 15 to 19 come from the same mediator's handover. The builders own this file from here. Section 17's crate list is history too: hv's decision 22 replaced it, and section 20 gives the shape that hv ruled.
+Carried into Cybri on 2026-11-27 from the thinking spike that devbin's mediator wrote on hv's brief. hv named the project Cybri: the daemon is cybrid, and its parts are cymgr and cywkr. Sections 12 and 14 are history: hv has since decided the name, the home, the hosts, and verbs only, and those decisions are on hv's board. Sections 15 to 19 come from the same mediator's handover. The builders own this file from here. Section 17's crate list is history too: hv's decision 22 replaced it, and section 20 gives the shape that hv ruled. The other sections are the plan as it stood before the build: where the build differs, section 20 and the docs of the modules say what is built.
 
 ## 1. Answer first
 
@@ -319,15 +319,15 @@ hv's decision 22 replaced the crate list of section 17. Cybri takes the shape th
 
 The modules of cybrisvcs, and the unit that brings each one:
 
-| Module  | What it holds                                                                                                                                                                                                           | Unit                   |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| model   | What the protocol means: ids, work, grants, states, events, verdicts, results, facts, test counts, and lens names                                                                                                       | 388d                   |
-| wire    | The protocol's shape and transport: lines, envelopes, methods, errors, hello, versions, budgets, shown lists, untrusted text, the socket, times, whole numbers in text, base64, and maps and lists that refuse a repeat | 388d                   |
-| lens    | The log filters                                                                                                                                                                                                         | 0ad1                   |
-| job     | cymgr's code: the job machine, the coordinator, the job's files, the comlog, and the seals                                                                                                                              | 55cd                   |
-| host    | cybrid's code: the registry, admission, the launcher, the restart, workspaces, the mirror, the policy and its file, the host's figures, the views of a job, and the log store                                           | 6d89, d0b9, 7d44, 025d |
-| facade  | The one surface that each binary calls: facts, submit, wait, status, result, logs, and cancel                                                                                                                           | 7d44, 5dcf             |
-| fatline | The client's endpoint and its ask over the socket or over ssh, the server's side of the socket, and the client's end of a wait                                                                                          | 4078, 662b, 9a3c       |
+| Module  | What it holds                                                                                                                                                                                                                            | Unit                         |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| model   | What the protocol means: ids, work, grants, states, events, verdicts, results, facts, test counts, and lens names                                                                                                                        | 388d                         |
+| wire    | The protocol's shape and transport: lines, envelopes, methods, errors, hello, versions, budgets, shown lists, untrusted text, the socket, times, whole numbers in text, base64, and maps and lists that refuse a repeat                  | 388d                         |
+| lens    | The log filters                                                                                                                                                                                                                          | 0ad1                         |
+| job     | cymgr's code: the job machine, the coordinator, the job's files, the comlog, and the seals                                                                                                                                               | 55cd                         |
+| host    | cybrid's code: the registry, admission, the launcher, the restart, workspaces, the mirror, the policy and its file, the host's figures, the views of a job, and the log store                                                            | 6d89, d0b9, 7d44, 025d       |
+| facade  | The one surface that each binary calls: facts, submit, wait, status, result, logs, cancel, and the tree methods through the host's mirror                                                                                                | 7d44, 025d                   |
+| fatline | The transport: lines, the server's side of the socket, the client over the socket or ssh, the bridge that is an agent key's forced command, a trace of a client's session, the client's send, the end of a wait, and the window of a log | 662b, 4078, 4b71, 9a3c, d81b |
 
 The rules of the shape:
 
