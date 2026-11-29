@@ -12,6 +12,9 @@
 //!   the lines passed, for a reader of the session.
 //! - [`send`]: the client's send, which puts a revision of a local git
 //!   repository into a host's mirror, through a client at any endpoint.
+//! - [`end`]: the client's end of a wait, which gives where each job of a
+//!   wait stands and the end of each one that has ended, in one answer
+//!   within one budget, through a client at any endpoint.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -22,6 +25,7 @@
 
 pub mod bridge;
 pub mod client;
+pub mod end;
 pub mod lines;
 pub mod send;
 pub mod serve;

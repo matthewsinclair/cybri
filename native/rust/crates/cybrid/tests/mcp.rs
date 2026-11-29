@@ -16,7 +16,7 @@ use std::path::Path;
 use cybri::cli::connect;
 use cybri::mcp::Server;
 use cybrisvcs::fatline::client::Endpoint;
-use cybrisvcs::fatline::testing::Kept;
+use cybrisvcs::fatline::testing::{Kept, sent};
 use cybrisvcs::model::ids::{RepoName, Rev};
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use serde_json::{Value, json};
@@ -46,11 +46,12 @@ fn call(server: &mut Server, name: &str, arguments: Value) -> Fallible<Value> {
   Ok(answer["result"].clone())
 }
 
-/// The work of the home's project at `rev`: one step of the verb pass.
+/// The work of the home's project at `rev`, as a client sends it: one step
+/// of the verb pass, whose run names no lens.
 fn work_at(home: &Home, rev: &Rev) -> Fallible<Value> {
   let mut work = home.work(&[("pass", &[], None)])?;
   work.workspace.rev = rev.clone();
-  Ok(serde_json::to_value(work)?)
+  Ok(sent(&work))
 }
 
 #[test]

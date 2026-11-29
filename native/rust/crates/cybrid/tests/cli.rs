@@ -31,10 +31,11 @@ use std::path::{Path, PathBuf};
 
 use cybri::cli::{Exit, Report, connect, endpoint, parse, run, trace};
 use cybrisvcs::fatline::client::{Endpoint, Ssh};
+use cybrisvcs::fatline::end::WaitEnd;
 use cybrisvcs::fatline::send::Sent;
 use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
-use cybrisvcs::model::calls::{Cancelled, LogView, Submitted, Waited};
+use cybrisvcs::model::calls::{Cancelled, LogView, Submitted};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -147,7 +148,7 @@ fn submit(
 fn ended(home: &Home, job: &str) -> Fallible<()> {
   let bound = PATIENCE.as_secs().to_string();
   let report = cybri(home, &["wait", job, "--bound", &bound], b"")?;
-  let waited: Waited = serde_json::from_str(answer(&report)?)?;
+  let waited: WaitEnd = serde_json::from_str(answer(&report)?)?;
   if report.exit != Exit::Answered || waited.bound_passed {
     return Err(format!("the job did not end within its bound: {waited:?}").into());
   }

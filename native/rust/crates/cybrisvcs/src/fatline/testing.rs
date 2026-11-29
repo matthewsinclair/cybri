@@ -123,6 +123,25 @@ pub fn work() -> Work {
   }
 }
 
+/// A work as a client sends it: its JSON, with the lens key of each run,
+/// and null for a run with no lens, as the model reads a work that a client
+/// sends. serde writes no lens key for a run with no lens.
+pub fn sent(work: &Work) -> Value {
+  let mut value = serde_json::to_value(work).unwrap();
+  for step in value["steps"].as_array_mut().unwrap() {
+    let does = &mut step["does"];
+    let run = if does.get("run").is_some() {
+      &mut does["run"]
+    } else {
+      &mut does["each"]["run"]
+    };
+    if run.get("lens").is_none() {
+      run["lens"] = Value::Null;
+    }
+  }
+  value
+}
+
 /// One call that the fake took: the method, the caller that serve gave it,
 /// the params as they came, and the result that it gave, if it gave one.
 #[derive(Debug, Clone, PartialEq)]

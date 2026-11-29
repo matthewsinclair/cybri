@@ -7,20 +7,33 @@
 //! notification `notifications/initialized`. It writes its own words on
 //! stderr.
 //!
-//! Each tool is one method of the facade. A tool reads its arguments, less
-//! `host`, into the method's own params, so an argument that does not fit
-//! is a tool error, and no call goes. Its answer is the method's result, as
-//! one JSON object in the tool result's text and in its structured content.
-//! A refusal of the host is a tool error with the host's error object. A
-//! failure of the connection is a tool error with the client's words.
+//! Each tool but `cybri_wait` is one method of the facade. A tool reads its
+//! arguments, less `host`, into the method's own params, so an argument that
+//! does not fit is a tool error, and no call goes. Its answer is the method's
+//! result, as one JSON object in the tool result's text and in its
+//! structured content. `cybri_wait` takes the params of `wait` and a
+//! `budget`. It waits, and then reads the end of each job that has ended, on
+//! the same connection, through fatline's
+//! [`end`](cybrisvcs::fatline::end), which the command line's wait calls
+//! too. Its answer is that end, within the budget. A refusal of the host is
+//! a tool error with the host's error object. A failure of the connection is
+//! a tool error with the client's words.
 //!
 //! The host list, a file that the human writes, names each host that the
 //! tools reach, with its endpoint, and the local clone of each project.
 //! Each tool's `host` is a name of the list, so a Claude can reach only the
-//! hosts that the list names. `cybri_submit` sends the revision of a work
-//! that the host does not hold, from the project's clone, and submits
-//! again, once. Each tool call is one session with the host: connect,
-//! `hello`, the call, and the end.
+//! hosts that the list names. `cybri_submit` reads its work as a client
+//! sends one, so a run that leaves its lens out is a tool error, and no call
+//! goes. It sends the revision of a work that the host does not hold, from
+//! the project's clone, and submits again, once. Its answer also counts the
+//! tasks of the work that end on their exit code alone, as
+//! `exit_only_tasks`. Each tool call is one session with the host: connect,
+//! `hello`, the calls, and the end.
+//!
+//! The tool calls that start at most [`BATCH_GAP`] after the server's last
+//! answer are one batch, the tool calls of one API call, and a wait in a
+//! batch waits at most [`WAIT_CAP_S`] less the time since the batch's first
+//! call started. So the API call after them keeps the prompt cache.
 
 use std::collections::BTreeMap;
 use std::env;
@@ -29,14 +42,16 @@ use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::model::calls::{JobRef, JobView, LogsOf, Submit, Wait};
 use cybrisvcs::model::ids::RepoName;
+use cybrisvcs::model::work::{Seconds, Work};
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
 use cybrisvcs::wire::{Budget, Method};
@@ -56,8 +71,20 @@ pub const VERSIONS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
 /// call after a wait within the 5 minutes of claude's prompt cache: in step
 /// 3's measure, a gap of 252 s between two calls still read the cache, and
 /// gaps of 347 s and more did not. claude's own limit for one tool call is
-/// far longer. A Claude waits again for a longer job.
+/// far longer. A Claude waits again for a longer job. The waits of one batch
+/// of tool calls share the cap: see [`BATCH_GAP`].
 pub const WAIT_CAP_S: u64 = 240;
+
+/// The longest gap between the server's last answer and the next tool call
+/// that the server takes as one batch: the tool calls of one API call. By
+/// claude 2.1.332's code, claude makes the calls of one API call one after
+/// another when their tools have no read-only hint, as cybri's tools have
+/// none, and the server answers one line at a time, so two waits of the cap
+/// in one API call would wait twice the cap. In step 3's runs, a new API
+/// call came at least 1.5 s after an answer. No run has shown two waits in
+/// one API call. A wait in a batch waits at most the cap less the time
+/// since the batch's first call started.
+pub const BATCH_GAP: Duration = Duration::from_millis(500);
 
 /// The name of the one host when no list is given: the cybrid on this
 /// host, at its own socket.
@@ -122,7 +149,7 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_submit",
     method: Method::Submit,
     params: Params::Submit,
-    description: "Submits a work: a project at a commit, and its steps. The same request id gives the same job, so a retry is safe.",
+    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The answer's exit_only_tasks is how many tasks of the work end on their exit code alone, because their run names no test lens. For each of them, exit 0 is a pass, also when tests were skipped.",
     properties: || {
       json!({
         "request": { "type": "string", "description": "An id that you choose for this submit." },
@@ -135,12 +162,13 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
-    description: "Waits until any or all of the jobs end, or until the bound passes. Wait once in each call, and wait again for a longer job.",
+    description: "Waits until any or all of the jobs end, or until the bound passes. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
     properties: || {
       json!({
         "jobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "until": { "type": "string", "enum": ["any", "all"] },
-        "bound_s": { "type": "integer", "minimum": 0, "maximum": WAIT_CAP_S }
+        "bound_s": { "type": "integer", "minimum": 0, "maximum": WAIT_CAP_S },
+        "budget": wait_budget_schema()
       })
     },
     required: &["jobs", "until", "bound_s"],
@@ -205,6 +233,24 @@ fn budget_schema() -> Value {
     "default": Budget::DEFAULT.bytes(),
     "description": "The most bytes that the answer takes."
   })
+}
+
+/// The schema of a wait's budget: the range of a view's budget, and the
+/// budget of a wait that gives none, which grows with its jobs.
+fn wait_budget_schema() -> Value {
+  let mut schema = budget_schema();
+  if let Some(map) = schema.as_object_mut() {
+    map.remove("default");
+    map.insert(
+      "description".to_owned(),
+      json!(format!(
+        "The most bytes that the answer takes. With none, it is {} for each job of the wait, and at most {}.",
+        Budget::DEFAULT.bytes(),
+        Budget::MAX.bytes()
+      )),
+    );
+  }
+  schema
 }
 
 /// The names of the lenses that a host of this build reads, as its facts
@@ -313,23 +359,66 @@ pub enum StartError {
 }
 
 /// The server: the hosts that its tools reach, the clone of each project,
-/// and the trace and the log of tool calls, when there are ones.
+/// the trace and the log of tool calls, when there are ones, and the clock
+/// and the batch of its guard for waits in a row.
 pub struct Server {
   hosts: BTreeMap<String, Endpoint>,
   clones: BTreeMap<RepoName, PathBuf>,
   trace: Option<Trace>,
   calls: Option<Box<dyn Write>>,
+  /// The clock, which the server reads at the start and at the end of each
+  /// tool call.
+  clock: Box<dyn Fn() -> Instant>,
+  /// The batch of tool calls that the last call was a part of.
+  batch: Option<Batch>,
+}
+
+/// A batch of tool calls: when its first call started, and when its last
+/// answer went.
+#[derive(Debug, Clone, Copy)]
+struct Batch {
+  start: Instant,
+  answered: Instant,
 }
 
 impl Server {
-  /// A server for these hosts and clones, with no trace and no log.
+  /// A server for these hosts and clones, with no trace and no log, and the
+  /// system's clock.
   pub fn new(hosts: BTreeMap<String, Endpoint>, clones: BTreeMap<RepoName, PathBuf>) -> Server {
     Server {
       hosts,
       clones,
       trace: None,
       calls: None,
+      clock: Box::new(Instant::now),
+      batch: None,
     }
+  }
+
+  /// The same server, with `clock` in the place of the system's clock, for
+  /// a test of the guard for waits in a row.
+  pub fn with_clock(mut self, clock: impl Fn() -> Instant + 'static) -> Server {
+    self.clock = Box::new(clock);
+    self
+  }
+
+  /// The seconds of [`WAIT_CAP_S`] that a tool call which starts at `now`
+  /// may still wait in its batch. A call that starts at most [`BATCH_GAP`]
+  /// after the last answer is a part of that answer's batch, and each other
+  /// call starts a new batch. The time since the batch's start is rounded up
+  /// to whole seconds, so the waits of one batch never pass the cap in all.
+  fn left_in_batch(&mut self, now: Instant) -> u64 {
+    let start = match self.batch {
+      Some(batch) if now.saturating_duration_since(batch.answered) <= BATCH_GAP => batch.start,
+      _ => now,
+    };
+    self.batch = Some(Batch {
+      start,
+      answered: now,
+    });
+    let spent = now.saturating_duration_since(start);
+    let spent_s = spent.as_secs() + u64::from(spent.subsec_nanos() > 0);
+    WAIT_CAP_S.saturating_sub(spent_s)
   }
 
   /// The server that the options name. With no list, its one host is
@@ -432,8 +521,9 @@ impl Server {
       return Err((INVALID_PARAMS, format!("the server has no tool {name:?}")));
     };
     let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
-    let start = Instant::now();
-    let (host, done) = self.run(tool, arguments.clone(), connect);
+    let start = (self.clock)();
+    let left = self.left_in_batch(start);
+    let (host, done) = self.run(tool, arguments.clone(), connect, left);
     let result = match &done {
       Ok(answer) => tool_answer(answer, false),
       Err(Failure::Refused(object)) => {
@@ -444,12 +534,14 @@ impl Server {
         "isError": true
       }),
     };
+    let answered = (self.clock)();
+    self.batch = self.batch.map(|batch| Batch { answered, ..batch });
     self.log(&Logged {
       tool: tool.name,
       host,
       args_bytes: arguments.to_string().len(),
       result_bytes: result.to_string().len(),
-      ms: start.elapsed().as_millis(),
+      ms: answered.saturating_duration_since(start).as_millis(),
       outcome: match &done {
         Ok(_) => "ok".to_owned(),
         Err(Failure::Refused(object)) => object.kind().as_str().to_owned(),
@@ -459,13 +551,16 @@ impl Server {
     Ok(result)
   }
 
-  /// Runs a tool: picks its host, reads its params, and makes its call.
-  /// Gives the host's name, when the arguments named one that the list has.
+  /// Runs a tool: picks its host, reads its params, and makes its call. A
+  /// wait waits at most `left` seconds, the part of the cap that its batch
+  /// has left. Gives the host's name, when the arguments named one that the
+  /// list has.
   fn run(
     &self,
     tool: &Tool,
     arguments: Value,
     connect: &Connect<'_>,
+    left: u64,
   ) -> (Option<String>, Result<Value, Failure>) {
     let Value::Object(mut arguments) = arguments else {
       return (
@@ -479,15 +574,50 @@ impl Server {
       Ok(host) => host,
       Err(failure) => return (None, Err(failure)),
     };
-    let done = checked(tool.params, arguments).and_then(|params| {
-      let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
-      match tool.params {
-        Params::None => client.call_bare(tool.method).map_err(Failure::of),
-        Params::Submit => self.submit(&mut client, &params),
-        _ => client.call(tool.method, &params).map_err(Failure::of),
-      }
-    });
+    let done = match tool.params {
+      Params::Wait => self.wait(endpoint, arguments, connect, left),
+      _ => checked(tool.params, arguments).and_then(|params| {
+        let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+        match tool.params {
+          Params::None => client.call_bare(tool.method).map_err(Failure::of),
+          Params::Submit => self.submit(&mut client, &params),
+          _ => client.call(tool.method, &params).map_err(Failure::of),
+        }
+      }),
+    };
     (Some(name), done)
+  }
+
+  /// Waits at most `left` seconds, and gives the end of each job that has
+  /// ended, through fatline's end, within the budget that the arguments
+  /// name. With none, the budget is the default for the wait's jobs.
+  fn wait(
+    &self,
+    endpoint: &Endpoint,
+    mut arguments: Map<String, Value>,
+    connect: &Connect<'_>,
+    left: u64,
+  ) -> Result<Value, Failure> {
+    let unfit =
+      |error: serde_json::Error| Failure::Failed(format!("the arguments do not fit: {error}"));
+    let budget = arguments
+      .remove("budget")
+      .map(serde_json::from_value::<Budget>)
+      .transpose()
+      .map_err(unfit)?;
+    let wait: Wait = serde_json::from_value(checked(Params::Wait, arguments)?).map_err(unfit)?;
+    let wait = Wait {
+      bound: Seconds(wait.bound.0.min(left)),
+      ..wait
+    };
+    let budget = budget.unwrap_or_else(|| default_budget(wait.jobs.len()));
+    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let end = wait_end(&mut client, &wait, budget).map_err(|error| match error {
+      WaitEndError::Client(error) => Failure::of(error),
+      WaitEndError::End(error) => Failure::Failed(format!("cybri: {error}")),
+    })?;
+    serde_json::to_value(&end)
+      .map_err(|error| Failure::Failed(format!("cybri: the end cannot be written: {error}")))
   }
 
   /// The host that a tool names, or the one host of the list.
@@ -517,34 +647,56 @@ impl Server {
   /// The answer then also has the bundle that went, as `sent`. A refusal of
   /// the host during the send is a tool error with its error object, as each
   /// refusal is, eg `chunk_out_of_order` with its byte, or `disk_low`. Each
-  /// other failure of the send is a tool error in its words.
+  /// other failure of the send is a tool error in its words. Each answer of
+  /// a job also has `exit_only_tasks`: the count of the work's tasks that end
+  /// on their exit code alone, from the work at the client.
   fn submit(&self, client: &mut Client, params: &Value) -> Result<Value, Failure> {
-    match client.call::<Value, Value>(Method::Submit, params) {
+    let submit: Submit =
+      serde_json::from_value(params.clone()).map_err(|error| Failure::Failed(error.to_string()))?;
+    let exit_only = submit.work.exit_only_tasks();
+    let mut answer = match client.call::<Value, Value>(Method::Submit, params) {
       Err(ClientError::Refused(object)) if object.kind() == ErrorKind::RevMissing => {
-        let submit: Submit = serde_json::from_value(params.clone())
-          .map_err(|error| Failure::Failed(error.to_string()))?;
-        let workspace = &submit.work.workspace;
-        let Some(clone) = self.clones.get(&workspace.repo) else {
-          return Err(Failure::Refused(object));
-        };
-        let sent =
-          send(client, &workspace.repo, &workspace.rev, clone).map_err(|error| match error {
-            SendError::Client(error) => Failure::of(error),
-            other => Failure::Failed(format!("cybri: {other}")),
-          })?;
-        let sent = serde_json::to_value(&sent).map_err(|error| {
-          Failure::Failed(format!(
-            "cybri: the send's result cannot be written: {error}"
-          ))
-        })?;
-        let mut answer: Value = client.call(Method::Submit, params).map_err(Failure::of)?;
-        if let Some(map) = answer.as_object_mut() {
-          map.insert("sent".to_owned(), sent);
-        }
-        Ok(answer)
+        self.send_and_submit(client, &submit, params, object)?
       }
-      other => other.map_err(Failure::of),
+      other => other.map_err(Failure::of)?,
+    };
+    let exit_only = exit_only
+      .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?;
+    if let Some(map) = answer.as_object_mut() {
+      map.insert("exit_only_tasks".to_owned(), json!(exit_only));
     }
+    Ok(answer)
+  }
+
+  /// Sends the revision of a submit that the host refused with
+  /// `rev_missing`, from the clone that the list names for its project, and
+  /// submits again. With no clone listed, the answer is that refusal.
+  fn send_and_submit(
+    &self,
+    client: &mut Client,
+    submit: &Submit,
+    params: &Value,
+    refusal: ErrorObject,
+  ) -> Result<Value, Failure> {
+    let workspace = &submit.work.workspace;
+    let Some(clone) = self.clones.get(&workspace.repo) else {
+      return Err(Failure::Refused(refusal));
+    };
+    let sent =
+      send(client, &workspace.repo, &workspace.rev, clone).map_err(|error| match error {
+        SendError::Client(error) => Failure::of(error),
+        other => Failure::Failed(format!("cybri: {other}")),
+      })?;
+    let sent = serde_json::to_value(&sent).map_err(|error| {
+      Failure::Failed(format!(
+        "cybri: the send's result cannot be written: {error}"
+      ))
+    })?;
+    let mut answer: Value = client.call(Method::Submit, params).map_err(Failure::of)?;
+    if let Some(map) = answer.as_object_mut() {
+      map.insert("sent".to_owned(), sent);
+    }
+    Ok(answer)
   }
 
   /// Writes one line of the log of tool calls, when there is one. A line
@@ -596,7 +748,9 @@ fn failed(error: &ClientError) -> Failure {
 }
 
 /// The params of a method, read from a tool's arguments into the method's
-/// own shape, and written again. A wait over [`WAIT_CAP_S`] is refused.
+/// own shape, and written again. A wait over [`WAIT_CAP_S`] is refused. A
+/// submit's work is read first as the model reads a work that a client
+/// sends, so a run that leaves its lens out is refused.
 fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failure> {
   if params == Params::Wait
     && arguments
@@ -607,6 +761,11 @@ fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failu
     return Err(Failure::Failed(format!(
       "cybri_wait takes a bound_s of at most {WAIT_CAP_S} s: wait again for a longer job"
     )));
+  }
+  if params == Params::Submit {
+    let work = arguments.get("work").cloned().unwrap_or(Value::Null);
+    Work::read_sent(&work)
+      .map_err(|error| Failure::Failed(format!("the arguments do not fit: {error}")))?;
   }
   let arguments = Value::Object(arguments);
   let fitted = match params {

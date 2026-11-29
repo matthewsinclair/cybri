@@ -1,10 +1,13 @@
 //! The acceptance test AT-5dcf37a7.2, for AC-5dcf37a7.2: each verb of the
 //! command line makes its one call through fatline's client: facts, submit,
-//! wait, status, result, logs, and cancel. The tests run each verb against
-//! serve with the fake of the facade, and check the method, the params, the
-//! output, and the exit code. The result goes to stdout as one JSON line in
-//! the protocol's shape, and a refusal's error object goes to stderr as one
-//! JSON line. Each way that a run ends has an exit code of its own.
+//! status, result, logs, and cancel. wait makes its call, and then reads the
+//! end of each job that has ended through fatline's end, as the
+//! acceptance test AT-9a3c7dc3.5, for AC-9a3c7dc3.1. The tests run each verb
+//! against serve with the fake of the facade, and check the method, the
+//! params, the output, and the exit code. The result goes to stdout as one
+//! JSON line in the protocol's shape, and a refusal's error object goes to
+//! stderr as one JSON line. Each way that a run ends has an exit code of its
+//! own.
 //!
 //! Two tests here are of the trace flag, which no criterion names: its file
 //! comes before the verb, and a file that cannot be opened is a usage
@@ -18,7 +21,9 @@
 
 use std::os::unix::net::UnixStream;
 
+use cybrisvcs::fatline::end::{Read, default_budget, end};
 use cybrisvcs::fatline::testing::{Connector, Fake, REPLY_WAIT, job, serving, work};
+use cybrisvcs::model::calls::Waited;
 use cybrisvcs::model::ids::Sha256;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::wire::Budget;
@@ -113,14 +118,106 @@ fn submit_makes_its_one_call_with_its_request_and_the_work_that_it_reads() {
   makes_its_one_call(&words, &input, expected);
 }
 
+/// The result of the fake's call at `at`, as the type `T`.
+fn result_at<T: DeserializeOwned>(fake: &Fake, at: usize) -> T {
+  serde_json::from_value(fake.calls()[at].result.clone().unwrap()).unwrap()
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.5: the command line's wait
+/// sends its jobs, its bound, and until all by default, and its result is
+/// the end of the job that has ended, through fatline's end, from a wait, a
+/// status, and a result on one connection, within the default budget of
+/// one job.
 #[test]
-fn wait_makes_its_one_call_with_its_jobs_its_bound_and_until_all_by_default() {
-  let expected = Expected {
-    method: Method::Wait,
-    params: json!({ "jobs": ["j1"], "until": "all", "bound_s": 60 }),
-    exit: Exit::Answered,
+fn wait_gives_the_end_of_a_job_that_has_ended_through_fatline_s_end() {
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Pass));
+  let report = against(&fake, &["wait", "j1", "--bound", "60"], b"");
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello, Method::Wait, Method::Status, Method::Result]
+  );
+  assert_eq!(
+    fake.calls()[1].params,
+    json!({ "jobs": ["j1"], "until": "all", "bound_s": 60 })
+  );
+  let waited: Waited = result_at(&fake, 1);
+  let read = Read {
+    status: result_at(&fake, 2),
+    result: result_at(&fake, 3),
   };
-  makes_its_one_call(&["wait", "j1", "--bound", "60"], b"", expected);
+  let want = end(waited, &[read], default_budget(1)).unwrap();
+  assert_eq!(
+    json_line(report.out.as_deref()),
+    serde_json::to_value(&want).unwrap()
+  );
+  assert_eq!(report.err, None);
+  assert_eq!(report.exit, Exit::Answered);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.5: the command line's wait
+/// takes a budget for its end, which is not a param of the method, and a
+/// wait whose bound passed makes its one call and is not yet.
+#[test]
+fn wait_takes_a_budget_for_its_end_and_is_not_yet_when_its_bound_passes() {
+  let fake = Fake::default();
+  fake.pass_bound(true);
+  let bytes = (Budget::DEFAULT.bytes() * 2).to_string();
+  let words = [
+    "wait",
+    "j1",
+    "j2",
+    "--bound",
+    "5",
+    "--until",
+    "any",
+    "--budget",
+    bytes.as_str(),
+  ];
+  let command = parse(&args(&words)).unwrap();
+  let Verb::Wait { budget, .. } = &command.verb else {
+    panic!("wait parsed as {:?}", command.verb);
+  };
+  assert_eq!(
+    budget.map(|budget| budget.bytes().to_string()),
+    Some(bytes.clone())
+  );
+  let report = against(&fake, &words, b"");
+  assert_eq!(fake.methods(), [Method::Hello, Method::Wait]);
+  assert_eq!(
+    fake.calls()[1].params,
+    json!({ "jobs": ["j1", "j2"], "until": "any", "bound_s": 5 })
+  );
+  assert_eq!(report.exit, Exit::NotYet);
+  let small = (Budget::MIN.bytes() - 1).to_string();
+  let refused = parse(&args(&[
+    "wait",
+    "j1",
+    "--bound",
+    "5",
+    "--budget",
+    small.as_str(),
+  ]));
+  assert!(
+    matches!(refused, Err(UsageError::Params { .. })),
+    "{refused:?}"
+  );
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.5: a wait whose end cannot be
+/// made from what the host gave, here a job that ended with no verdict in
+/// its result, exits as failed, with the end's words on stderr.
+#[test]
+fn a_wait_whose_end_cannot_be_made_exits_as_failed_with_its_words() {
+  let fake = Fake::default();
+  let report = against(&fake, &["wait", "j1", "--bound", "60"], b"");
+  assert_eq!(report.exit, Exit::Failed);
+  assert_eq!(report.out, None);
+  let err = report.err.unwrap();
+  assert!(
+    err.starts_with("cybri: ") && err.contains("no verdict"),
+    "{err}"
+  );
 }
 
 #[test]
@@ -193,6 +290,7 @@ fn result_exits_by_the_verdict_and_wait_by_its_bound() {
   }
   for (passes, exit) in [(false, Exit::Answered), (true, Exit::NotYet)] {
     let fake = Fake::default();
+    fake.give_verdict(Some(Verdict::Pass));
     fake.pass_bound(passes);
     let report = against(&fake, &["wait", "j1", "--bound", "1"], b"");
     assert_eq!(report.exit, exit, "the bound passes: {passes}");

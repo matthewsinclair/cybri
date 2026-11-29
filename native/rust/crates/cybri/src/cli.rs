@@ -6,9 +6,11 @@
 //! their shape on the wire, so the command line takes what the protocol
 //! takes. `send` puts a revision of a local repository into the host's
 //! mirror, through fatline's [`send`](cybrisvcs::fatline::send), and its
-//! result is the send's result. [`run`] makes the calls through fatline's
-//! client and gives a [`Report`]: the line for stdout, the line for stderr,
-//! and the [`Exit`].
+//! result is the send's result. `wait` also takes `--budget`, and reads the
+//! end of each job that has ended on the same connection, through fatline's
+//! [`end`](cybrisvcs::fatline::end), as cybri's MCP server does: its result
+//! is that end. [`run`] makes the calls through fatline's client and gives a
+//! [`Report`]: the line for stdout, the line for stderr, and the [`Exit`].
 //!
 //! cybri reaches the cybrid at a socket, or with `--ssh` on another host,
 //! through fatline's ssh endpoint, with the agent's key and the known hosts
@@ -33,20 +35,21 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::model::calls::{
-  Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+  Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait,
 };
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
-use cybrisvcs::wire::Method;
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SocketPathError, socket_path};
+use cybrisvcs::wire::{Budget, Method};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Map, Value};
@@ -56,7 +59,7 @@ pub const USAGE: &str = "\
 usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>
   facts
   submit --request <id> --work <file, or - for stdin>
-  wait <job>... --bound <seconds> [--until any|all]
+  wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]
   status <job> [--budget <bytes>]
   result <job> [--budget <bytes>]
   logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]
@@ -111,7 +114,8 @@ pub enum Exit {
   /// versions cannot talk, an answer is not one that the protocol has, the
   /// host gave no answer to hello in time, ssh failed or no cybrid bridge
   /// answered, git could not read the clone of a send or make its bundle,
-  /// or stdout did not take the result.
+  /// the end of a wait does not fit its budget, or stdout did not take the
+  /// result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.
@@ -178,8 +182,14 @@ pub enum Verb {
     /// Where the work comes from.
     work: Source,
   },
-  /// `wait`.
-  Wait(Wait),
+  /// `wait`, which reads the end of each job that has ended.
+  Wait {
+    /// The method's params.
+    wait: Wait,
+    /// The budget of the end. With none, it is the default for the wait's
+    /// jobs.
+    budget: Option<Budget>,
+  },
   /// `status`.
   Status(JobView),
   /// `result`.
@@ -380,6 +390,17 @@ impl Report {
       err: Some(format!("cybri: {error}\n")),
     }
   }
+
+  /// The report of a wait whose end cannot be made from what the host gave,
+  /// eg an end that does not fit its budget. The wait went, so the run ends
+  /// as failed, and the words on stderr say why.
+  pub fn end_failure(error: &EndError) -> Report {
+    Report {
+      exit: Exit::Failed,
+      out: None,
+      err: Some(format!("cybri: {error}\n")),
+    }
+  }
 }
 
 /// The program that cybri names in its `hello`.
@@ -470,7 +491,7 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
       Verb::Facts
     }
     Method::Submit => submit(args)?,
-    Method::Wait => Verb::Wait(wait(args)?),
+    Method::Wait => wait(args)?,
     Method::Status => Verb::Status(job_view(method, args)?),
     Method::Result => Verb::Result(job_view(method, args)?),
     Method::Logs => Verb::Logs(logs(args)?),
@@ -611,7 +632,10 @@ fn put(stream: &mut dyn Write, line: Option<&str>) -> io::Result<()> {
 enum Call<'c> {
   Facts,
   Submit(Submit),
-  Wait(&'c Wait),
+  Wait {
+    wait: &'c Wait,
+    budget: Option<Budget>,
+  },
   Status(&'c JobView),
   Result(&'c JobView),
   Logs(&'c LogsOf),
@@ -632,7 +656,10 @@ impl<'c> Call<'c> {
         request: request.clone(),
         work: read_work(work, input)?,
       }),
-      Verb::Wait(wait) => Call::Wait(wait),
+      Verb::Wait { wait, budget } => Call::Wait {
+        wait,
+        budget: *budget,
+      },
       Verb::Status(view) => Call::Status(view),
       Verb::Result(view) => Call::Result(view),
       Verb::Logs(logs) => Call::Logs(logs),
@@ -656,14 +683,20 @@ impl<'c> Call<'c> {
         let submitted: Submitted = client.call(Method::Submit, submit)?;
         answered(&submitted, Exit::Answered)
       }
-      Call::Wait(wait) => {
-        let waited: Waited = client.call(Method::Wait, wait)?;
-        let exit = if waited.bound_passed {
-          Exit::NotYet
-        } else {
-          Exit::Answered
-        };
-        answered(&waited, exit)
+      Call::Wait { wait, budget } => {
+        let budget = budget.unwrap_or_else(|| default_budget(wait.jobs.len()));
+        match wait_end(client, wait, budget) {
+          Ok(end) => {
+            let exit = if end.bound_passed {
+              Exit::NotYet
+            } else {
+              Exit::Answered
+            };
+            answered(&end, exit)
+          }
+          Err(WaitEndError::Client(error)) => Err(error),
+          Err(WaitEndError::End(error)) => Ok(Report::end_failure(&error)),
+        }
       }
       Call::Status(view) => {
         let status: JobStatus = client.call(Method::Status, view)?;
@@ -891,9 +924,11 @@ fn submit(args: &[OsString]) -> Result<Verb, UsageError> {
   Ok(Verb::Submit { request, work })
 }
 
-/// `wait <job>... --bound <seconds> [--until any|all]`.
-fn wait(args: &[OsString]) -> Result<Wait, UsageError> {
-  let words = Words::read(Method::Wait, args, &["--bound", "--until"])?;
+/// `wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]`.
+/// The budget is that of the end, which the client makes, so it is not a
+/// param of the method.
+fn wait(args: &[OsString]) -> Result<Verb, UsageError> {
+  let words = Words::read(Method::Wait, args, &["--bound", "--until", "--budget"])?;
   let jobs = words.some("a job")?;
   let bound = words
     .number("--bound")?
@@ -905,7 +940,12 @@ fn wait(args: &[OsString]) -> Result<Wait, UsageError> {
     Value::from(words.text("--until")?.unwrap_or("all")),
   );
   params.insert("bound_s".to_owned(), Value::from(bound));
-  wire(words.verb, Value::Object(params))
+  let wait = wire(words.verb, Value::Object(params))?;
+  let budget = words
+    .number("--budget")?
+    .map(|bytes| wire(words.verb, Value::from(bytes)))
+    .transpose()?;
+  Ok(Verb::Wait { wait, budget })
 }
 
 /// `status <job> [--budget <bytes>]`, and the same for `result`.

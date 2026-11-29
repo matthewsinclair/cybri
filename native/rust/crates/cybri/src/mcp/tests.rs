@@ -1,9 +1,11 @@
 //! The tests of cybri's MCP server: its own methods, and each of its seven
 //! tools through serve with the fake of the facade. Each tool's arguments,
 //! less `host`, are its method's params, and its answer is the method's
-//! result. A refusal is a tool error with the host's error object, and an
-//! argument that does not fit is a tool error, with no call. The tests of a
-//! submit that sends a revision through a real cybrid, and of the log of
+//! result, but for cybri_wait, whose answer is the end of each job that has
+//! ended, and cybri_submit, whose answer also counts the tasks on an exit
+//! code alone. A refusal is a tool error with the host's error object, and
+//! an argument that does not fit is a tool error, with no call. The tests of
+//! a submit that sends a revision through a real cybrid, and of the log of
 //! tool calls, are in cybrid's tests/mcp.rs.
 //!
 //! The acceptance test AT-cceb6251.1, for AC-cceb6251.1, is the tools' side
@@ -11,12 +13,30 @@
 //! work, with the lenses that a host reads; each view's budget runs from the
 //! smallest budget to the largest, with the default; a logs lens is one that
 //! a host reads; and cybri_wait takes a bound up to its cap and refuses a
-//! larger one (the tests of the call with each tool's arguments, and of a
-//! wait over the cap).
+//! larger one (the tests of the call with each tool's arguments, of a wait
+//! whose job has ended, and of a wait over the cap).
+//!
+//! The acceptance test AT-9a3c7dc3.2, for AC-9a3c7dc3.1 and AC-9a3c7dc3.2,
+//! is the tools' part of the batch after the Socratic pass: cybri_wait gives
+//! the end of a job that has ended from the calls of one connection, through
+//! fatline's end, and a wait whose bound passed makes its one call and gives
+//! no end; its budget is the tool's, and not a param of the method; a run
+//! that leaves its lens out is a tool error, and no call goes; and
+//! cybri_submit's answer counts the tasks that end on their exit code alone.
+//! The tests of the end itself are the acceptance test AT-9a3c7dc3.1, in
+//! cybrisvcs's fatline/end/tests.rs, and those of the command line's wait
+//! are AT-9a3c7dc3.5, in cli/tests.rs.
 
-use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, job, serving, work};
+use std::cell::RefCell;
+use std::collections::VecDeque;
+
+use cybrisvcs::fatline::end::{Read, default_budget, end};
+use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, job, sent, serving, work};
+use cybrisvcs::model::calls::Waited;
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
+use cybrisvcs::model::result::{JobResult, JobStatus};
+use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::wire::Budget;
 
 use super::*;
@@ -184,20 +204,10 @@ fn a_logs_lens_is_one_of_the_lenses_that_a_host_reads() {
 }
 
 #[test]
-fn each_tool_makes_its_one_call_with_its_arguments_as_the_methods_params() {
+fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_params() {
   let budget = serde_json::to_value(Budget::default()).unwrap();
   let cases = [
     ("cybri_facts", json!({}), Method::Facts),
-    (
-      "cybri_submit",
-      json!({ "request": "r1", "work": work() }),
-      Method::Submit,
-    ),
-    (
-      "cybri_wait",
-      json!({ "jobs": [job()], "until": "any", "bound_s": WAIT_CAP_S }),
-      Method::Wait,
-    ),
     (
       "cybri_status",
       json!({ "job": job(), "budget": budget }),
@@ -243,6 +253,283 @@ fn each_tool_makes_its_one_call_with_its_arguments_as_the_methods_params() {
   }
 }
 
+/// The params of the fake's calls of `method`, in order.
+fn params_of(fake: &Fake, method: Method) -> Vec<Value> {
+  fake
+    .calls()
+    .into_iter()
+    .filter(|call| call.method == method)
+    .map(|call| call.params)
+    .collect()
+}
+
+/// The result of the fake's last call of `method`, as the type `T`.
+fn result_of<T: DeserializeOwned>(fake: &Fake, method: Method) -> T {
+  let call = fake
+    .calls()
+    .into_iter()
+    .rev()
+    .find(|call| call.method == method)
+    .unwrap_or_else(|| panic!("the fake took no {method:?}"));
+  serde_json::from_value(call.result.unwrap()).unwrap()
+}
+
+/// A part of the acceptance tests AT-9a3c7dc3.2 and AT-cceb6251.1: a wait
+/// at the cap whose job has ended gives the end of that job, from a wait, a
+/// status, and a result on one connection. The end is fatline's, from what
+/// the fake gave, within the default budget of one job, and the status and
+/// the result are read with the largest budget.
+#[test]
+fn a_wait_whose_job_has_ended_gives_its_end_from_a_wait_a_status_and_a_result_on_one_connection() {
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Pass));
+  let mut server = server_of(&["h1"]);
+  let arguments = json!({ "jobs": [job()], "until": "all", "bound_s": WAIT_CAP_S });
+  let result = tool(&mut server, &fake, "cybri_wait", arguments.clone());
+  assert_eq!(result["isError"], json!(false), "{result}");
+  assert_eq!(
+    fake.methods(),
+    [Method::Hello, Method::Wait, Method::Status, Method::Result]
+  );
+  assert_eq!(params_of(&fake, Method::Wait), [arguments]);
+  let view = json!({ "job": job(), "budget": Budget::MAX.bytes() });
+  assert_eq!(
+    params_of(&fake, Method::Status),
+    std::slice::from_ref(&view)
+  );
+  assert_eq!(params_of(&fake, Method::Result), [view]);
+  let waited: Waited = result_of(&fake, Method::Wait);
+  let read = Read {
+    status: result_of::<JobStatus>(&fake, Method::Status),
+    result: result_of::<JobResult>(&fake, Method::Result),
+  };
+  let want = end(waited, &[read], default_budget(1)).unwrap();
+  assert_eq!(
+    result["structuredContent"],
+    serde_json::to_value(&want).unwrap()
+  );
+  assert_eq!(
+    result["structuredContent"]["jobs"][0]["end"]["verdict"],
+    json!("pass"),
+    "{result}"
+  );
+  let text = result["content"][0]["text"].as_str().unwrap();
+  assert_eq!(
+    serde_json::from_str::<Value>(text).unwrap(),
+    result["structuredContent"]
+  );
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.2: a wait whose bound passed
+/// before its job ended makes its one call, and its answer has no end.
+#[test]
+fn a_wait_whose_bound_passed_makes_its_one_call_and_gives_no_end() {
+  let fake = Fake::default();
+  fake.pass_bound(true);
+  let mut server = server_of(&["h1"]);
+  let arguments = json!({ "jobs": [job()], "until": "any", "bound_s": 1 });
+  let result = tool(&mut server, &fake, "cybri_wait", arguments);
+  assert_eq!(result["isError"], json!(false), "{result}");
+  assert_eq!(fake.methods(), [Method::Hello, Method::Wait]);
+  assert_eq!(
+    result["structuredContent"],
+    json!({ "jobs": [{ "job": job(), "state": "queued" }], "bound_passed": true })
+  );
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.2: a wait's budget is the
+/// tool's, so it is not in the method's params, and a budget out of range
+/// is a tool error, with no call.
+#[test]
+fn a_wait_s_budget_is_not_a_param_of_the_method_and_one_out_of_range_is_a_tool_error() {
+  let fake = Fake::default();
+  fake.pass_bound(true);
+  let mut server = server_of(&["h1"]);
+  let wait = json!({ "jobs": [job()], "until": "any", "bound_s": 1 });
+  let mut arguments = wait.clone();
+  arguments["budget"] = json!(Budget::MAX.bytes());
+  let result = tool(&mut server, &fake, "cybri_wait", arguments);
+  assert_eq!(result["isError"], json!(false), "{result}");
+  assert_eq!(params_of(&fake, Method::Wait), std::slice::from_ref(&wait));
+  for budget in [Budget::MIN.bytes() - 1, Budget::MAX.bytes() + 1] {
+    let fake = Fake::default();
+    let mut arguments = wait.clone();
+    arguments["budget"] = json!(budget);
+    let result = tool(&mut server, &fake, "cybri_wait", arguments);
+    assert_eq!(result["isError"], json!(true), "{budget}: {result}");
+    let text = result["content"][0]["text"].as_str().unwrap();
+    assert!(text.contains("do not fit"), "{text}");
+    assert!(
+      fake.methods().is_empty(),
+      "a wait with a budget of {budget} reached a host"
+    );
+  }
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.2: a wait's budget runs from
+/// the smallest budget to the largest, from the budget's own constants, and
+/// its words give the default for each job, which grows with the jobs.
+#[test]
+fn a_wait_s_budget_runs_from_the_smallest_to_the_largest_and_its_default_is_for_each_job() {
+  let budget = &input_schema("cybri_wait")["properties"]["budget"];
+  assert_eq!(budget["type"], json!("integer"), "{budget}");
+  assert_eq!(budget["minimum"], json!(Budget::MIN.bytes()), "{budget}");
+  assert_eq!(budget["maximum"], json!(Budget::MAX.bytes()), "{budget}");
+  assert!(budget.get("default").is_none(), "{budget}");
+  let words = budget["description"].as_str().unwrap();
+  let each = format!("{} for each job", Budget::DEFAULT.bytes());
+  assert!(words.contains(&each), "{words}");
+  let required = &input_schema("cybri_wait")["required"];
+  assert!(
+    !required.as_array().unwrap().contains(&json!("budget")),
+    "{required}"
+  );
+}
+
+/// A clock that gives these times in order, one at each read, for a server
+/// that reads its clock at the start and at the end of each tool call.
+fn clock_of(times: Vec<Instant>) -> impl Fn() -> Instant {
+  let times = RefCell::new(VecDeque::from(times));
+  move || {
+    times
+      .borrow_mut()
+      .pop_front()
+      .expect("the server read its clock more often than the test planned")
+  }
+}
+
+/// The bound of each wait that reached the fake, in order.
+fn wait_bounds(fake: &Fake) -> Vec<Value> {
+  params_of(fake, Method::Wait)
+    .into_iter()
+    .map(|params| params["bound_s"].clone())
+    .collect()
+}
+
+/// A wait at the cap for the fake's job, whose end the fake gives.
+fn wait_at_the_cap() -> Value {
+  json!({ "jobs": [job()], "until": "all", "bound_s": WAIT_CAP_S })
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.6, for AC-9a3c7dc3.6: of two
+/// waits of the cap in one batch of tool calls, the second goes to the host
+/// with a bound of 0, because the first took the whole cap.
+#[test]
+fn two_waits_of_the_cap_in_one_batch_of_calls_give_the_second_a_bound_of_0() {
+  let cap = Duration::from_secs(WAIT_CAP_S);
+  let next = BATCH_GAP / 2;
+  let t0 = Instant::now();
+  let times = vec![t0, t0 + cap, t0 + cap + next, t0 + cap + next];
+  let mut server = server_of(&["h1"]).with_clock(clock_of(times));
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Pass));
+  for _ in 0..2 {
+    let result = tool(&mut server, &fake, "cybri_wait", wait_at_the_cap());
+    assert_eq!(result["isError"], json!(false), "{result}");
+  }
+  assert_eq!(wait_bounds(&fake), [json!(WAIT_CAP_S), json!(0)]);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.6: a wait that comes in the
+/// batch of a submit goes with the cap less the time since the submit
+/// started, which is rounded up to whole seconds, so the bound is rounded
+/// down and the batch never waits more than the cap.
+#[test]
+fn a_wait_in_the_batch_of_a_submit_gets_the_cap_less_the_time_since_the_submit_started() {
+  let took = Duration::from_millis(2100);
+  let t0 = Instant::now();
+  let times = vec![t0, t0 + took, t0 + took, t0 + took];
+  let mut server = server_of(&["h1"]).with_clock(clock_of(times));
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Pass));
+  let submit = tool(
+    &mut server,
+    &fake,
+    "cybri_submit",
+    json!({ "request": "r1", "work": sent(&work()) }),
+  );
+  assert_eq!(submit["isError"], json!(false), "{submit}");
+  let result = tool(&mut server, &fake, "cybri_wait", wait_at_the_cap());
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let spent = took.as_secs() + u64::from(took.subsec_nanos() > 0);
+  assert_eq!(wait_bounds(&fake), [json!(WAIT_CAP_S - spent)]);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.6: a call that starts more than
+/// the batch's gap after the last answer starts a new batch, so a wait
+/// there gets the whole cap again.
+#[test]
+fn a_wait_after_a_gap_longer_than_the_batch_s_gets_the_whole_cap() {
+  let cap = Duration::from_secs(WAIT_CAP_S);
+  let later = BATCH_GAP * 2;
+  let t0 = Instant::now();
+  let times = vec![t0, t0 + cap, t0 + cap + later, t0 + cap + later];
+  let mut server = server_of(&["h1"]).with_clock(clock_of(times));
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Pass));
+  for _ in 0..2 {
+    let result = tool(&mut server, &fake, "cybri_wait", wait_at_the_cap());
+    assert_eq!(result["isError"], json!(false), "{result}");
+  }
+  assert_eq!(wait_bounds(&fake), [json!(WAIT_CAP_S), json!(WAIT_CAP_S)]);
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.2: cybri_submit's answer is
+/// the host's, with the count of the tasks of the work that end on their
+/// exit code alone: 1 for the fake's work, whose one run names no lens, and
+/// 0 when that run names the test lens tap. The work reaches the host as
+/// the model writes it.
+#[test]
+fn a_submit_s_answer_counts_the_tasks_that_end_on_their_exit_code_alone() {
+  let mut tapped = sent(&work());
+  tapped["steps"][0]["does"]["run"]["lens"] = json!("tap");
+  for (work, alone) in [(sent(&work()), 1), (tapped, 0)] {
+    let fake = Fake::default();
+    let mut server = server_of(&["h1"]);
+    let arguments = json!({ "request": "r1", "work": work });
+    let result = tool(&mut server, &fake, "cybri_submit", arguments.clone());
+    assert_eq!(result["isError"], json!(false), "{result}");
+    assert_eq!(fake.methods(), [Method::Hello, Method::Submit]);
+    let submit: Submit = serde_json::from_value(arguments).unwrap();
+    assert_eq!(
+      params_of(&fake, Method::Submit),
+      [serde_json::to_value(&submit).unwrap()]
+    );
+    let mut want = fake.calls().pop().unwrap().result.unwrap();
+    want["exit_only_tasks"] = json!(alone);
+    assert_eq!(result["structuredContent"], want, "{result}");
+  }
+}
+
+/// A part of the acceptance test AT-9a3c7dc3.2: a submit whose run leaves
+/// its lens key out is a tool error, with no call, for a step that runs once
+/// and for a step that runs once for each item.
+#[test]
+fn a_submit_whose_run_leaves_its_lens_out_is_a_tool_error_and_no_call_goes() {
+  let once = serde_json::to_value(work()).unwrap();
+  let mut each = sent(&work());
+  each["steps"][0]["does"] = json!({
+    "each": { "items": ["a", "b"], "at_once": 1, "run": { "verb": "lint", "args": ["{item}"] } }
+  });
+  for work in [once, each] {
+    let fake = Fake::default();
+    let mut server = server_of(&["h1"]);
+    let result = tool(
+      &mut server,
+      &fake,
+      "cybri_submit",
+      json!({ "request": "r1", "work": work }),
+    );
+    assert_eq!(result["isError"], json!(true), "{result}");
+    let text = result["content"][0]["text"].as_str().unwrap();
+    assert!(
+      text.contains("do not fit") && text.contains("lens"),
+      "{text}"
+    );
+    assert!(fake.methods().is_empty(), "the submit reached a host");
+  }
+}
+
 #[test]
 fn a_refusal_is_a_tool_error_with_the_hosts_error_object() {
   let fake = Fake::default();
@@ -269,7 +556,7 @@ fn a_submit_that_the_host_refuses_with_rev_missing_and_no_listed_clone_is_that_r
     &mut server,
     &fake,
     "cybri_submit",
-    json!({ "request": "r1", "work": work }),
+    json!({ "request": "r1", "work": sent(&work) }),
   );
   assert_eq!(result["isError"], json!(true), "{result}");
   let object: ErrorObject = serde_json::from_value(result["structuredContent"].clone()).unwrap();
