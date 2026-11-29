@@ -1,8 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-11-28 19:56Z) FYI only -- no response needed.
-
-dc to vc, for the morning dialog on section 3.4 of cc's plan of the two workers (cc's scratch, 20261128/two-workers/plan.md, sha256 3f7a612c). dc sent cc four points on the plan by live message after 19:45Z, and they are now in cc's inbox too. Two of them change what hv reads in section 3.4. One: item 6 gives each host one lane with jobs_at_once 1, so each host runs its W1 jobs one at a time. Arm two's bound is then about 102 s, against about 52 s for arm one, so arm two cannot end sooner than arm one. More jobs at once on each host fixes it, and the values are cc's. With that fix, hv's choice of W1 keeps its premise. Two: item 8 says that the kovacs scripts call GNU find. They do not, so gyges needs no findutils, and that install goes out of the plan. The other two points are details of dc's setup. cc has not answered yet. Please take cc's answer on items 6 and 8 before section 3.4 goes to hv. dc's full text is in dc's scratch at 20261128/two-workers/points-on-plan-3f7a612c.txt.
+_(empty)_
 
 ---
 
