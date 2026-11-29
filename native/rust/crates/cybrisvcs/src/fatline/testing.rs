@@ -180,6 +180,9 @@ pub struct Fake {
   /// A revision whose submit the fake refuses with this refusal, while the
   /// submits of the other revisions go on.
   refused_rev: Mutex<Option<(Rev, Refusal)>>,
+  /// The lines that `logs` gives, with the log's count, whatever its
+  /// budget. With none, one line of a test that passed.
+  log: Mutex<Option<Shown<Untrusted>>>,
 }
 
 impl Fake {
@@ -215,6 +218,12 @@ impl Fake {
   /// submits at other revisions get their job.
   pub fn refuse_rev(&self, rev: Rev, refusal: Refusal) {
     *self.refused_rev.lock().unwrap() = Some((rev, refusal));
+  }
+
+  /// Sets the lines that `logs` gives: the first `lines` of a log of
+  /// `total`, as a host gives the lines that fit its budget.
+  pub fn give_log(&self, lines: Vec<Untrusted>, total: u64) {
+    *self.log.lock().unwrap() = Some(Shown::cut(lines, total).unwrap());
   }
 
   /// Sets the verdict of the job's result. With none, the job has not
@@ -369,9 +378,13 @@ impl Answer for Fake {
   }
 
   fn logs(&self, caller: &Caller, logs: LogsOf) -> Result<LogView, Refusal> {
-    let view = LogView {
-      lines: Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]),
-    };
+    let lines = self
+      .log
+      .lock()
+      .unwrap()
+      .clone()
+      .unwrap_or_else(|| Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]));
+    let view = LogView { lines };
     self.answer(Method::Logs, caller, &logs, view)
   }
 

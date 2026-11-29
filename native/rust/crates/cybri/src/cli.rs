@@ -9,7 +9,11 @@
 //! result is the send's result. `wait` also takes `--budget`, and reads the
 //! end of each job that has ended on the same connection, through fatline's
 //! [`end`](cybrisvcs::fatline::end), as cybri's MCP server does: its result
-//! is that end. [`run`] makes the calls through fatline's client and gives a
+//! is that end. `logs` also takes `--from` and `--lines`, and asks the host
+//! for the log at the largest budget, through fatline's
+//! [`window`](cybrisvcs::fatline::window), as cybri's MCP server does: its
+//! result is the window of that log within `--budget`, its last lines by
+//! default. [`run`] makes the calls through fatline's client and gives a
 //! [`Report`]: the line for stdout, the line for stderr, and the [`Exit`].
 //!
 //! cybri reaches the cybrid at a socket, or with `--ssh` on another host,
@@ -38,9 +42,10 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
-use cybrisvcs::model::calls::{
-  Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait,
+use cybrisvcs::fatline::window::{
+  LogsWindowError, Window, WindowError, default_window_budget, logs_window,
 };
+use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogsOf, Submit, Submitted, Wait};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -62,7 +67,7 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]
   status <job> [--budget <bytes>]
   result <job> [--budget <bytes>]
-  logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--budget <bytes>]
+  logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
   cancel <job>
   send <repo> <rev> --clone <dir>
        cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
@@ -115,7 +120,8 @@ pub enum Exit {
   /// host gave no answer to hello in time, or to a call within its bound and
   /// the client's margin, ssh failed or no cybrid bridge answered, git could
   /// not read the clone of a send or make its bundle, the end of a wait does
-  /// not fit its budget, or stdout did not take the result.
+  /// not fit its budget, a log's window cannot be cut from the host's
+  /// answer, or stdout did not take the result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.
@@ -194,8 +200,15 @@ pub enum Verb {
   Status(JobView),
   /// `result`.
   Result(JobView),
-  /// `logs`.
-  Logs(LogsOf),
+  /// `logs`, which gives a window of the log.
+  Logs {
+    /// The method's params. The client asks at the largest budget.
+    logs: LogsOf,
+    /// The window.
+    window: Window,
+    /// The budget of the window. With none, it is the window's default.
+    budget: Option<Budget>,
+  },
   /// `cancel`.
   Cancel(JobRef),
   /// `send`: the client's send of a revision of a local repository, which
@@ -396,6 +409,19 @@ impl Report {
   /// eg an end that does not fit its budget. The wait went, so the run ends
   /// as failed, and the words on stderr say why.
   pub fn end_failure(error: &EndError) -> Report {
+    Report::failed_after_call(error)
+  }
+
+  /// The report of a logs call whose window cannot be cut from what the
+  /// host gave. The call went, so the run ends as failed, and the words on
+  /// stderr say why.
+  pub fn window_failure(error: &WindowError) -> Report {
+    Report::failed_after_call(error)
+  }
+
+  /// The report of a call that went, whose answer cannot be made from what
+  /// the host gave: the run ends as failed, with the words on stderr.
+  fn failed_after_call(error: &dyn std::fmt::Display) -> Report {
     Report {
       exit: Exit::Failed,
       out: None,
@@ -495,7 +521,7 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
     Method::Wait => wait(args)?,
     Method::Status => Verb::Status(job_view(method, args)?),
     Method::Result => Verb::Result(job_view(method, args)?),
-    Method::Logs => Verb::Logs(logs(args)?),
+    Method::Logs => logs(args)?,
     Method::Cancel => Verb::Cancel(cancel(args)?),
     Method::Hello
     | Method::Config
@@ -639,7 +665,11 @@ enum Call<'c> {
   },
   Status(&'c JobView),
   Result(&'c JobView),
-  Logs(&'c LogsOf),
+  Logs {
+    logs: &'c LogsOf,
+    window: Window,
+    budget: Option<Budget>,
+  },
   Cancel(&'c JobRef),
   Send {
     repo: &'c RepoName,
@@ -663,7 +693,15 @@ impl<'c> Call<'c> {
       },
       Verb::Status(view) => Call::Status(view),
       Verb::Result(view) => Call::Result(view),
-      Verb::Logs(logs) => Call::Logs(logs),
+      Verb::Logs {
+        logs,
+        window,
+        budget,
+      } => Call::Logs {
+        logs,
+        window: *window,
+        budget: *budget,
+      },
       Verb::Cancel(job) => Call::Cancel(job),
       Verb::Send { repo, rev, clone } => Call::Send {
         repo,
@@ -707,9 +745,17 @@ impl<'c> Call<'c> {
         let result: JobResult = client.call(Method::Result, view)?;
         answered(&result, verdict_exit(result.verdict))
       }
-      Call::Logs(logs) => {
-        let view: LogView = client.call(Method::Logs, logs)?;
-        answered(&view, Exit::Answered)
+      Call::Logs {
+        logs,
+        window,
+        budget,
+      } => {
+        let budget = budget.unwrap_or_else(default_window_budget);
+        match logs_window(client, logs, *window, budget) {
+          Ok(windowed) => answered(&windowed, Exit::Answered),
+          Err(LogsWindowError::Client(error)) => Err(error),
+          Err(LogsWindowError::Window(error)) => Ok(Report::window_failure(&error)),
+        }
       }
       Call::Cancel(job) => {
         let cancelled: Cancelled = client.call(Method::Cancel, job)?;
@@ -959,9 +1005,13 @@ fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
 }
 
 /// `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>]
-/// [--budget <bytes>]`.
-fn logs(args: &[OsString]) -> Result<LogsOf, UsageError> {
-  let takes = ["--task", "--stream", "--lens", "--budget"];
+/// [--from end|start] [--lines <count>] [--budget <bytes>]`. The window and
+/// its budget are the client's, which asks the host at the largest budget,
+/// so they are not params of the method.
+fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
+  let takes = [
+    "--task", "--stream", "--lens", "--from", "--lines", "--budget",
+  ];
   let words = Words::read(Method::Logs, args, &takes)?;
   let mut params = Map::new();
   params.insert("job".to_owned(), Value::from(words.one("a job")?));
@@ -971,8 +1021,24 @@ fn logs(args: &[OsString]) -> Result<LogsOf, UsageError> {
       params.insert(field.to_owned(), Value::from(value));
     }
   }
-  budget(&words, &mut params)?;
-  wire(words.verb, Value::Object(params))
+  let logs = wire(words.verb, Value::Object(params))?;
+  let mut asked = Map::new();
+  if let Some(side) = words.text("--from")? {
+    asked.insert("from".to_owned(), Value::from(side));
+  }
+  if let Some(count) = words.number("--lines")? {
+    asked.insert("lines".to_owned(), Value::from(count));
+  }
+  let window = wire(words.verb, Value::Object(asked))?;
+  let budget = words
+    .number("--budget")?
+    .map(|bytes| wire(words.verb, Value::from(bytes)))
+    .transpose()?;
+  Ok(Verb::Logs {
+    logs,
+    window,
+    budget,
+  })
 }
 
 /// `cancel <job>`.

@@ -15,6 +15,8 @@
 //! - [`end`]: the client's end of a wait, which gives where each job of a
 //!   wait stands and the end of each one that has ended, in one answer
 //!   within one budget, through a client at any endpoint.
+//! - [`window`]: the window of a task's log, its first or its last lines
+//!   that fit an answer's budget, cut at the client from the host's answer.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -30,6 +32,7 @@ pub mod lines;
 pub mod send;
 pub mod serve;
 pub mod trace;
+pub mod window;
 
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;

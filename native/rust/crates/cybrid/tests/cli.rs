@@ -35,7 +35,8 @@ use cybrisvcs::fatline::end::WaitEnd;
 use cybrisvcs::fatline::send::Sent;
 use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
-use cybrisvcs::model::calls::{Cancelled, LogView, Submitted};
+use cybrisvcs::fatline::window::Windowed;
+use cybrisvcs::model::calls::{Cancelled, Submitted};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -186,7 +187,7 @@ fn the_command_line_reaches_each_verb_of_a_local_cybrid() {
   )
   .unwrap();
   assert_eq!(logs.exit, Exit::Answered);
-  let logs: LogView = serde_json::from_str(answer(&logs).unwrap()).unwrap();
+  let logs: Windowed = serde_json::from_str(answer(&logs).unwrap()).unwrap();
   let lines: Vec<&str> = logs
     .lines
     .items()

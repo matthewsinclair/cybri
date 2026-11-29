@@ -7,17 +7,22 @@
 //! notification `notifications/initialized`. It writes its own words on
 //! stderr.
 //!
-//! Each tool but `cybri_wait` is one method of the facade. A tool reads its
-//! arguments, less `host`, into the method's own params, so an argument that
-//! does not fit is a tool error, and no call goes. Its answer is the method's
-//! result, as one JSON object in the tool result's text and in its
-//! structured content. `cybri_wait` takes the params of `wait` and a
-//! `budget`. It waits, and then reads the end of each job that has ended, on
-//! the same connection, through fatline's
+//! Each tool but `cybri_wait` and `cybri_logs` is one method of the facade.
+//! A tool reads its arguments, less `host`, into the method's own params, so
+//! an argument that does not fit is a tool error, and no call goes. Its
+//! answer is the method's result, as one JSON object in the tool result's
+//! text and in its structured content. `cybri_wait` takes the params of
+//! `wait` and a `budget`. It waits, and then reads the end of each job that
+//! has ended, on the same connection, through fatline's
 //! [`end`](cybrisvcs::fatline::end), which the command line's wait calls
-//! too. Its answer is that end, within the budget. A refusal of the host is
-//! a tool error with the host's error object. A failure of the connection is
-//! a tool error with the client's words.
+//! too. Its answer is that end, within the budget. `cybri_logs` takes the
+//! params of `logs`, a window, and a budget of at most [`LOGS_MOST_BYTES`].
+//! It asks the host for the log at the largest budget, and its answer is the
+//! window of that log, its last lines by default, through fatline's
+//! [`window`](cybrisvcs::fatline::window), which the command line's logs
+//! calls too. A refusal of the host is a tool error with the host's error
+//! object. A failure of the connection is a tool error with the client's
+//! words.
 //!
 //! The host list, a file that the human writes, names each host that the
 //! tools reach, with its endpoint, and the local clone of each project.
@@ -44,6 +49,7 @@ use std::env;
 use std::ffi::OsString;
 use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, Write};
+use std::num::NonZeroU64;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
@@ -52,6 +58,9 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
+use cybrisvcs::fatline::window::{
+  LogsWindowError, Side, Window, default_window_budget, logs_window,
+};
 use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::model::calls::{
   JobRef, JobView, LogsOf, MOST_REVISIONS, REQUEST_ROOM_WITH_REVISION, REVISION_MARK,
@@ -96,6 +105,17 @@ pub const BATCH_GAP: Duration = Duration::from_millis(500);
 /// cybri_submit's argument that names several revisions for one work. The
 /// tool takes it out of the arguments, so it is not a param of the method.
 const REVISIONS: &str = "revisions";
+
+/// The most bytes of an answer of `cybri_logs`, so that one answer stays
+/// under claude's cap on one MCP answer, 25,000 tokens by default: claude
+/// refused answers of 64,959 and 85,900 characters in the measure batch's
+/// run 3.
+pub const LOGS_MOST_BYTES: u32 = 40_960;
+
+/// cybri_logs's arguments that make its window, as fatline's [`Window`]
+/// reads them. The tool takes them out of the arguments, so they are not
+/// params of the method.
+const WINDOW_ARGUMENTS: [&str; 2] = ["from", "lines"];
 
 /// The name of the one host when no list is given: the cybrid on this
 /// host, at its own socket.
@@ -211,14 +231,20 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_logs",
     method: Method::Logs,
     params: Params::Logs,
-    description: "Lines of one stream of a task, through a lens, cut to the budget in bytes.",
+    description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side, before the budget. The answer's first_line is the number of its first line, from 1, and log_lines is the log's count of lines, so call again with from or lines for other lines. When the answer has host_shown, the host's largest answer held only the log's first host_shown lines: a window from the end then ends at that line, and the log goes on past it.",
     properties: || {
       json!({
         "job": { "type": "string" },
         "task": { "type": "string" },
         "stream": { "type": "string", "enum": ["stdout", "stderr"] },
         "lens": lens_schema(),
-        "budget": budget_schema()
+        "from": side_schema(),
+        "lines": {
+          "type": "integer",
+          "minimum": NonZeroU64::MIN.get(),
+          "description": "The most lines from that side, before the budget."
+        },
+        "budget": logs_budget_schema()
       })
     },
     required: &["job", "task"],
@@ -281,6 +307,30 @@ fn budget_schema() -> Value {
     "maximum": Budget::MAX.bytes(),
     "default": Budget::DEFAULT.bytes(),
     "description": "The most bytes that the answer takes."
+  })
+}
+
+/// The schema of cybri_logs's budget: from the smallest budget that a host
+/// takes to [`LOGS_MOST_BYTES`], and the budget of a window that gives none.
+fn logs_budget_schema() -> Value {
+  json!({
+    "type": "integer",
+    "minimum": Budget::MIN.bytes(),
+    "maximum": LOGS_MOST_BYTES,
+    "default": default_window_budget().bytes(),
+    "description": "The most bytes that the answer takes."
+  })
+}
+
+/// The schema of a window's side: one of the sides that fatline's window
+/// names, by their names on the wire, and the side of a window that gives
+/// none.
+fn side_schema() -> Value {
+  json!({
+    "type": "string",
+    "enum": Side::ALL.map(Side::as_str),
+    "default": Side::default().as_str(),
+    "description": "The side of the log that the lines start from: end gives its last lines, and start its first."
   })
 }
 
@@ -625,6 +675,7 @@ impl Server {
     };
     let done = match tool.params {
       Params::Wait => self.wait(endpoint, arguments, connect, left),
+      Params::Logs => self.logs(endpoint, arguments, connect),
       Params::Submit if arguments.contains_key(REVISIONS) => {
         self.submit_each(endpoint, arguments, connect)
       }
@@ -670,6 +721,46 @@ impl Server {
     })?;
     serde_json::to_value(&end)
       .map_err(|error| Failure::Failed(format!("cybri: the end cannot be written: {error}")))
+  }
+
+  /// Gives a window of a task's log through fatline's window: the host's
+  /// log at the largest budget, cut to the window that the arguments name,
+  /// its last lines by default, within their budget. With none, the budget
+  /// is the window's default. A budget over [`LOGS_MOST_BYTES`] is refused.
+  fn logs(
+    &self,
+    endpoint: &Endpoint,
+    mut arguments: Map<String, Value>,
+    connect: &Connect<'_>,
+  ) -> Result<Value, Failure> {
+    let unfit =
+      |error: serde_json::Error| Failure::Failed(format!("the arguments do not fit: {error}"));
+    let mut asked = Map::new();
+    for key in WINDOW_ARGUMENTS {
+      if let Some(value) = arguments.remove(key) {
+        asked.insert(key.to_owned(), value);
+      }
+    }
+    let asked: Window = serde_json::from_value(Value::Object(asked)).map_err(unfit)?;
+    let budget = arguments
+      .remove("budget")
+      .map(serde_json::from_value::<Budget>)
+      .transpose()
+      .map_err(unfit)?
+      .unwrap_or_else(default_window_budget);
+    if budget.bytes() > LOGS_MOST_BYTES {
+      return Err(Failure::Failed(format!(
+        "the arguments do not fit: cybri_logs takes a budget of at most {LOGS_MOST_BYTES} bytes"
+      )));
+    }
+    let logs = serde_json::from_value(checked(Params::Logs, arguments)?).map_err(unfit)?;
+    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let windowed = logs_window(&mut client, &logs, asked, budget).map_err(|error| match error {
+      LogsWindowError::Client(error) => Failure::of(error),
+      LogsWindowError::Window(error) => Failure::Failed(format!("cybri: {error}")),
+    })?;
+    serde_json::to_value(&windowed)
+      .map_err(|error| Failure::Failed(format!("cybri: the window cannot be written: {error}")))
   }
 
   /// The host that a tool names, or the one host of the list.
