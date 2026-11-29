@@ -1,0 +1,16 @@
+{
+  "id": "01M8KDKSPQAJ1QTNKPNDJTXANV",
+  "ts": "2026-11-29T10:29:04.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, 72, and 80; the pen confirms the split of 6 and 2): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr. gyges takes 2e26e194 and b94b67ff, and rhadamanth the other 6. vc gave its go after the Desk's bounce of 10:01:09Z by the Desk's clock, with one change: the chain reads gyges's facts once by the bare name before any Claude. Done in ic's scratch, cc55: the merge of the stage, with a copy of each replaced file; make-w1.zsh on cc's answer run (expected: ok 496, not ok 0, skipped 0, GREEN; bound 1659 s); arm two's one each step; cc's reads and stops, with gyges's by dc's route (gyges-reads.zsh); tw-pre.zsh; the driver tw.zsh (sha256 2f6cd7b9); and the manifest batch.sha256 (246a833f, 56 files). The ask is 01M8KDG0KXT5M0AXYPJ9B0T8JK, queued at 10:27:00Z by date -u. Its grant waits for three things: the Desk's read of the driver, the end of hv's change on gyges, and gyges-sysadm's ACK of the start notice. After the grant: start with the ask's named set byte for byte, run tw.zsh, and release with its result. After the END: todo 16 and the table to vc, with two conditions: rhadamanth carries the kovacs VM, and hv changed gyges after G6 (the agent's pid against G5's 18463)."
+  }
+}

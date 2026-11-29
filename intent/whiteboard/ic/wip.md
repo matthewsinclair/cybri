@@ -2,9 +2,9 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: db4f0993-bc56-42e1-88ee-7a39f6d25790
-heartbeat_at: 2026-11-29 09:47Z
-status: paused
+session_id: 7e8af89c-be33-4882-8a40-058f925c51fb
+heartbeat_at: 2026-11-29 09:56Z
+status: active
 focus: "Resume (ic, written at 09:46Z by date -u on 2026-11-29, at fold 13, when hv restarts herdr-core): after the restart, run /in-session, pick up, send BACK to vc and to devbin-vc, and hold until the Desk's bounce. Then go on from this line with no new go. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) hv's word (decision 80): go on the spike. (2) After the bounce: the arms of the test on two workers on B3's client, with cc's split (gyges takes 2e26e194 and b94b67ff, and rhadamanth the other 6). The merge of the stage into cc55 stopped before any file changed: do it by ic's scratch, tw/open.md, its section on fold 13. Then make-w1.zsh, arm two's each step, cc's reads and stops, and the files from dc. Then one ask to the Desk that names the driver and its sha256, with its id to devbin-vc by live message. (3) After the END: todo 16 and the table to vc. (4) Then the shape of the host bank, which cc plans. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
 claims: []
 ---
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, and 80; the pen confirms the split of 6 and 2): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr (the pen's decision 387, vc decision 391). gyges takes 2e26e194 and b94b67ff, and rhadamanth takes the other 6. The Desk and vc gave the go after the bounce at 09:37Z, and fold 13 stopped the merge of the stage into cc55 before any cc55 file changed. Each file of the merge is read and checked, and its steps are in ic's scratch, tw/open.md, in the section on fold 13. Open: the merge and a new manifest; make-w1.zsh on cc's answer run; arm two's statement, with one each step for each job's 16 filtered files at at_once 4; cc's four reads and stops, with gyges's reads 2 and 3 and its leftover check by dc's route; hosts/w1.json and .lanes from dc by live message; the premise check of arm one's form; then one ask to the Desk that names the driver and its sha256, for 2 arms of 3 runs, USD 2 a run, and USD 5 in all. The table states rhadamanth's load from the kovacs VM, 12 to 16% CPU, as a condition of both arms. (edited)
+- ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, 72, and 80; the pen confirms the split of 6 and 2): the arms of the test on two workers, rhadamanth and gyges. The client is B3's cybri (3e0cef12), and both hosts keep B2's cybrid and cywkr. gyges takes 2e26e194 and b94b67ff, and rhadamanth the other 6. vc gave its go after the Desk's bounce of 10:01:09Z by the Desk's clock, with one change: the chain reads gyges's facts once by the bare name before any Claude. Done in ic's scratch, cc55: the merge of the stage, with a copy of each replaced file; make-w1.zsh on cc's answer run (expected: ok 496, not ok 0, skipped 0, GREEN; bound 1659 s); arm two's one each step; cc's reads and stops, with gyges's by dc's route (gyges-reads.zsh); tw-pre.zsh; the driver tw.zsh (sha256 2f6cd7b9); and the manifest batch.sha256 (246a833f, 56 files). The ask is 01M8KDG0KXT5M0AXYPJ9B0T8JK, queued at 10:27:00Z by date -u. Its grant waits for three things: the Desk's read of the driver, the end of hv's change on gyges, and gyges-sysadm's ACK of the start notice. After the grant: start with the ask's named set byte for byte, run tw.zsh, and release with its result. After the END: todo 16 and the table to vc, with two conditions: rhadamanth carries the kovacs VM, and hv changed gyges after G6 (the agent's pid against G5's 18463). (edited)
 
 ## TODO
 
