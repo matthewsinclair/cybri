@@ -36,6 +36,7 @@ use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::facts::Facts;
 use crate::model::grant::Ceiling;
 use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, VerbName};
+use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::result::{Inputs, JobResult, JobStatus, Times};
 use crate::model::state::JobState;
@@ -164,7 +165,8 @@ pub struct Call {
 /// a fixed result, or the refusal that the test sets. A test can also set
 /// the verdict of the job's result, and whether a wait's bound passes. A
 /// fake made by [`Fake::mirrored`] has a mirror too, which answers the tree
-/// methods.
+/// methods. A fake made by [`Fake::filling`] fills a lens in each run that
+/// names none, as a host does.
 #[derive(Default)]
 pub struct Fake {
   calls: Mutex<Vec<Call>>,
@@ -186,6 +188,9 @@ pub struct Fake {
   /// The lines that `logs` gives, with the log's count, whatever its
   /// budget. With none, one line of a test that passed.
   log: Mutex<Option<Shown<Untrusted>>>,
+  /// The lens that `submit` fills in each run that names none, as a host
+  /// fills the lens of the run's verb. With none, each run keeps its own.
+  fills: Option<LensName>,
 }
 
 impl Fake {
@@ -193,6 +198,16 @@ impl Fake {
   pub fn refusing(stranger: &str) -> Fake {
     Fake {
       stranger: Some(agent(stranger)),
+      ..Fake::default()
+    }
+  }
+
+  /// A fake whose `submit` fills `lens` in each run that names no lens, so
+  /// its answer's lenses and its count of the tasks on an exit code alone
+  /// differ from those of the work as sent.
+  pub fn filling(lens: LensName) -> Fake {
+    Fake {
+      fills: Some(lens),
       ..Fake::default()
     }
   }
@@ -340,11 +355,15 @@ impl Answer for Fake {
       });
       return Err(refusal);
     }
+    let mut filled = submit.work.clone();
+    for step in &mut filled.steps {
+      let run = step.does.run_mut();
+      run.lens = run.lens.or(self.fills);
+    }
     let submitted = Submitted {
       job: job(),
-      lenses: submit.work.lenses(),
-      exit_only_tasks: submit
-        .work
+      lenses: filled.lenses(),
+      exit_only_tasks: filled
         .exit_only_tasks()
         .map_err(|why| Refusal::WorkRefused { why })?,
       parked: false,

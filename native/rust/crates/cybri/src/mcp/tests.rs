@@ -22,7 +22,9 @@
 //! the end of a job that has ended from the calls of one connection, through
 //! fatline's end, and a wait whose bound passed makes its one call and gives
 //! no end; its budget is the tool's, and not a param of the method; and
-//! cybri_submit's answer counts the tasks that end on their exit code alone.
+//! cybri_submit's answer counts the tasks that end on their exit code alone,
+//! as the host counts them at cybri/0.2. Its lenses, as the host filled
+//! them, are the acceptance test AT-81f8306a.48, for AC-81f8306a.2.
 //! A run that leaves its lens out now goes to the host as it is, which the
 //! acceptance test AT-81f8306a.47, for AC-81f8306a.4, checks.
 //! The tests of the end itself are the acceptance test AT-9a3c7dc3.1, in
@@ -39,10 +41,11 @@
 //! request id that request_at gives, and a request over the room or two
 //! revisions that share their first hex digits is a tool error with no call.
 //! AT-6afed86c.3: the answer has one row for each revision in order, with its
-//! job or its refusal, and exit_only_tasks once; a refusal goes on to the
-//! next revision, and a failure of the link stops the list, with a failed
-//! row and a not_sent row for each revision after it. The tests of the
-//! model's part are AT-6afed86c.4 and .5, in cybrisvcs's model/calls.rs.
+//! host's answer, with the lenses and the exit_only_tasks of that revision,
+//! or with its refusal; a refusal goes on to the next revision, and a
+//! failure of the link stops the list, with a failed row and a not_sent
+//! row for each revision after it. The tests of the model's part are
+//! AT-6afed86c.4 and .5, in cybrisvcs's model/calls.rs.
 //!
 //! The acceptance test AT-d81be5b7.1, for AC-d81be5b7.1, is the tool's side
 //! of the window of a log: cybri_logs makes its one call at the largest
@@ -66,6 +69,7 @@ use cybrisvcs::fatline::lines::{LineRead, read_line};
 use cybrisvcs::fatline::serve::served;
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, host_peer, job, sent, serving, work};
 use cybrisvcs::fatline::window::{DEFAULT_WINDOW_BYTES, window};
+use cybrisvcs::model::LensName;
 use cybrisvcs::model::calls::{LogView, Submitted, Waited, request_at};
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
@@ -705,31 +709,56 @@ fn a_wait_after_a_gap_longer_than_the_batch_s_gets_the_whole_cap() {
   assert_eq!(wait_bounds(&fake), [json!(WAIT_CAP_S), json!(WAIT_CAP_S)]);
 }
 
-/// A part of the acceptance test AT-9a3c7dc3.2: cybri_submit's answer is
-/// the host's, with the count of the tasks of the work that end on their
-/// exit code alone: 1 for the fake's work, whose one run names no lens, and
-/// 0 when that run names the test lens tap. The work reaches the host as
-/// the model writes it.
+/// A part of the acceptance test AT-9a3c7dc3.2, changed at cybri/0.2:
+/// cybri_submit's answer counts the tasks that end on their exit code alone
+/// as its host counts them, from the lenses that the host filled. The host
+/// here fills tap in the one run of the fake's work, which names no lens, so
+/// its count is not the count of the work as sent. The work reaches the
+/// host as the model writes it.
 #[test]
 fn a_submit_s_answer_counts_the_tasks_that_end_on_their_exit_code_alone() {
-  let mut tapped = sent(&work());
-  tapped["steps"][0]["does"]["run"]["lens"] = json!("tap");
-  for (work, alone) in [(sent(&work()), 1), (tapped, 0)] {
-    let fake = Fake::default();
-    let mut server = server_of(&["h1"]);
-    let arguments = json!({ "request": "r1", "work": work });
-    let result = tool(&mut server, &fake, "cybri_submit", arguments.clone());
-    assert_eq!(result["isError"], json!(false), "{result}");
-    assert_eq!(fake.methods(), [Method::Hello, Method::Submit]);
-    let submit: Submit = serde_json::from_value(arguments).unwrap();
-    assert_eq!(
-      params_of(&fake, Method::Submit),
-      [serde_json::to_value(&submit).unwrap()]
-    );
-    let mut want = fake.calls().pop().unwrap().result.unwrap();
-    want["exit_only_tasks"] = json!(alone);
-    assert_eq!(result["structuredContent"], want, "{result}");
-  }
+  let fake = Fake::filling(LensName::Tap);
+  let mut server = server_of(&["h1"]);
+  let arguments = json!({ "request": "r1", "work": sent(&work()) });
+  let result = tool(&mut server, &fake, "cybri_submit", arguments.clone());
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let submit: Submit = serde_json::from_value(arguments).unwrap();
+  assert_eq!(
+    params_of(&fake, Method::Submit),
+    [serde_json::to_value(&submit).unwrap()]
+  );
+  let host = fake.calls().pop().unwrap().result.unwrap();
+  assert_ne!(
+    host["exit_only_tasks"],
+    json!(work().exit_only_tasks().unwrap()),
+    "the control: the host's count is not the count of the work as sent"
+  );
+  assert_eq!(
+    result["structuredContent"]["exit_only_tasks"], host["exit_only_tasks"],
+    "{result}"
+  );
+}
+
+/// The acceptance test AT-81f8306a.48, for AC-81f8306a.2: cybri_submit's
+/// answer names each step's lens as the host filled it. The host here fills
+/// tap in the one run of the fake's work, which names no lens.
+#[test]
+fn a_submit_s_answer_names_each_step_s_lens_as_the_host_filled_it() {
+  let fake = Fake::filling(LensName::Tap);
+  let mut server = server_of(&["h1"]);
+  let arguments = json!({ "request": "r1", "work": sent(&work()) });
+  let result = tool(&mut server, &fake, "cybri_submit", arguments);
+  assert_eq!(result["isError"], json!(false), "{result}");
+  let host = fake.calls().pop().unwrap().result.unwrap();
+  assert_ne!(
+    host["lenses"],
+    json!(work().lenses()),
+    "the control: the host filled a lens"
+  );
+  assert_eq!(
+    result["structuredContent"]["lenses"], host["lenses"],
+    "{result}"
+  );
 }
 
 /// A part of the acceptance test AT-81f8306a.47, for AC-81f8306a.4: a
@@ -1107,26 +1136,31 @@ fn a_list_whose_revisions_share_their_first_hex_digits_is_a_tool_error_and_no_ca
   assert!(fake.methods().is_empty(), "the submit reached a host");
 }
 
-/// A part of AT-6afed86c.3: the answer has one row for each revision, in
-/// the list's order, with the revision and its job, and exit_only_tasks
-/// once, from the work.
+/// A part of AT-6afed86c.3, changed at cybri/0.2: the answer has one row
+/// for each revision, in the list's order: the revision, and its host's
+/// answer as it came, with the lenses and the exit_only_tasks of that
+/// revision. The tool adds no count of its own. The host here fills tap in
+/// the run that names no lens, so its count is not the work's.
 #[test]
-fn the_answer_gives_each_revision_its_job_in_order_and_exit_only_tasks_once() {
+fn the_answer_gives_each_revision_its_job_in_order_with_its_hosts_lenses_and_count() {
   let revisions = [rev_of('1'), rev_of('2')];
-  let (result, _fake) = submitted(submit_with(&revisions));
+  let fake = Fake::filling(LensName::Tap);
+  let mut server = server_of(&["h1"]);
+  let result = tool(&mut server, &fake, "cybri_submit", submit_with(&revisions));
   assert_eq!(result["isError"], json!(false), "{result}");
-  let answer = &result["structuredContent"];
-  let rows = answer["jobs"].as_array().unwrap();
+  let rows: Vec<Value> = fake
+    .calls()
+    .into_iter()
+    .filter(|call| call.method == Method::Submit)
+    .zip(&revisions)
+    .map(|(call, rev)| {
+      let mut row = call.result.unwrap();
+      row["rev"] = json!(rev.as_str());
+      row
+    })
+    .collect();
   assert_eq!(rows.len(), revisions.len());
-  for (row, rev) in rows.iter().zip(&revisions) {
-    assert_eq!(row["rev"], json!(rev.as_str()), "{row}");
-    assert_eq!(row["job"], json!(job()), "{row}");
-    assert!(row.get("exit_only_tasks").is_none(), "{row}");
-  }
-  assert_eq!(
-    answer["exit_only_tasks"],
-    json!(work().exit_only_tasks().unwrap())
-  );
+  assert_eq!(result["structuredContent"], json!({ "jobs": rows }));
 }
 
 /// A part of AT-6afed86c.3: a refusal of one revision is its row, with the

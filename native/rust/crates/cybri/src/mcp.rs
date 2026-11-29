@@ -31,8 +31,9 @@
 //! sends one. A run that leaves its lens out goes as it is, because the host
 //! fills each run's lens. It sends the revision of a work that the host does
 //! not hold, from the project's clone, and submits again, once. Its answer
-//! also counts the tasks of the work that end on their exit code alone, as
-//! `exit_only_tasks`. With `revisions`, a list of commits, it submits the one
+//! is the host's: the job, each step's lens as the host filled it, the count
+//! of the tasks that end on their exit code alone as `exit_only_tasks`, and
+//! whether the job parked. With `revisions`, a list of commits, it submits the one
 //! work at each of them on the one host, one job each, in the list's order,
 //! from the submits that [`submits_at`] gives before any send. Its answer then
 //! has one row for each revision, its job, its refusal, or a failure of the
@@ -180,7 +181,7 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_submit",
     method: Method::Submit,
     params: Params::Submit,
-    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The answer's exit_only_tasks is how many tasks of the work end on their exit code alone, because their run names no test lens. For each of them, exit 0 is a pass, also when tests were skipped. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
+    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The host fills the lens of each run that leaves it out, and the answer's lenses give each step's lens. Its exit_only_tasks is how many tasks end on their exit code alone, because their run has no test lens. For each of them, exit 0 is a pass, also when tests were skipped. A job whose verb waits for the human's approval parks: the answer says parked, and the job takes no lane and starts no task until the human grants it. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job with its lenses and exit_only_tasks, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
     properties: || {
       json!({
         "request": {
@@ -200,7 +201,7 @@ static TOOLS: [Tool; 7] = [
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
-    description: "Waits until any or all of the jobs end, or until the bound passes. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
+    description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended: it waits for the human's grant, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
     properties: || {
       json!({
         "jobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
@@ -793,8 +794,9 @@ impl Server {
   /// object, and a refusal goes on to the next revision. Any other failure
   /// stops the list, because the host may or may not hold that revision's
   /// job: its row says `failed`, with the words, and each later revision's
-  /// row says `not_sent`. `exit_only_tasks` comes once, as each job has the
-  /// same work.
+  /// row says `not_sent`. Each job's row is its host's answer, with the
+  /// lenses and the `exit_only_tasks` of its revision, because the host
+  /// fills each run's lens at the job's revision.
   fn submit_each(
     &self,
     endpoint: &Endpoint,
@@ -814,13 +816,6 @@ impl Server {
       return Err(unfit(&format!("unknown field `{key}`")));
     }
     let submits = submits_at(&request, &sent, &revisions).map_err(|error| unfit(&error))?;
-    let exit_only = match submits.first() {
-      Some(submit) => submit
-        .work
-        .exit_only_tasks()
-        .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?,
-      None => 0,
-    };
     let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
     let mut rows = Vec::with_capacity(submits.len());
     let mut stopped = false;
@@ -837,11 +832,7 @@ impl Server {
           let mut row = Map::new();
           row.insert("rev".to_owned(), rev);
           if let Value::Object(fields) = answer {
-            row.extend(
-              fields
-                .into_iter()
-                .filter(|(key, _)| key != "exit_only_tasks"),
-            );
+            row.extend(fields);
           }
           rows.push(Value::Object(row));
         }
@@ -852,7 +843,7 @@ impl Server {
         }
       }
     }
-    Ok(json!({ "jobs": rows, "exit_only_tasks": exit_only }))
+    Ok(json!({ "jobs": rows }))
   }
 
   /// Submits a work. A host that does not hold the work's revision refuses
@@ -861,25 +852,18 @@ impl Server {
   /// The answer then also has the bundle that went, as `sent`. A refusal of
   /// the host during the send is a tool error with its error object, as each
   /// refusal is, eg `chunk_out_of_order` with its byte, or `disk_low`. Each
-  /// other failure of the send is a tool error in its words. Each answer of
-  /// a job also has `exit_only_tasks`: the count of the work's tasks that end
-  /// on their exit code alone, from the work at the client.
+  /// other failure of the send is a tool error in its words. The answer of a
+  /// job is the host's, as it came: the job, each step's lens as the host
+  /// filled it, `exit_only_tasks`, and whether the job parked.
   fn submit(&self, client: &mut Client, params: &Value) -> Result<Value, Failure> {
     let submit: Submit =
       serde_json::from_value(params.clone()).map_err(|error| Failure::Failed(error.to_string()))?;
-    let exit_only = submit.work.exit_only_tasks();
-    let mut answer = match client.call::<Value, Value>(Method::Submit, params) {
+    match client.call::<Value, Value>(Method::Submit, params) {
       Err(ClientError::Refused(object)) if object.kind() == ErrorKind::RevMissing => {
-        self.send_and_submit(client, &submit, params, object)?
+        self.send_and_submit(client, &submit, params, object)
       }
-      other => other.map_err(Failure::of)?,
-    };
-    let exit_only = exit_only
-      .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?;
-    if let Some(map) = answer.as_object_mut() {
-      map.insert("exit_only_tasks".to_owned(), json!(exit_only));
+      other => other.map_err(Failure::of),
     }
-    Ok(answer)
   }
 
   /// Sends the revision of a submit that the host refused with
