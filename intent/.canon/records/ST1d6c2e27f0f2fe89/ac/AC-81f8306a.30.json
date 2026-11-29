@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.30",
+  "text": "install.zsh, in both of its forms, writes each host's parts of the host bank: the policy in its new shape, the whole grant of each identity, the approver's key line (cybri-approver:<name>) when --approver names one, and the secrets' directory at 0700 inside cybri's data dir. It gives its usage for --key=<name>=<file> and --approver=<name>=<file>, and changes nothing. It refuses the reserved name local for an approver or an identity, before any change. Its second form refuses the approver's key line when the last line of authorized_keys has lost the newline that the first form added. probe.zsh checks the whole grant of each identity, the approver's key line and the policy's approver, and the secrets' directory, and it checks that the policy names no approver when the install gave none. A case of try-macos.zsh proves each part, and a plant makes each case fail.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
