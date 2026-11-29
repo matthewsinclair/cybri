@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "db4f0993-bc56-42e1-88ee-7a39f6d25790",
-    "heartbeat_at": "2026-11-29T03:51:12.813Z",
+    "heartbeat_at": "2026-11-29T05:30:44.331Z",
     "status": "active",
-    "focus": "Resume (ic, written at 03:50Z by date -u on 2026-11-29): run /in-session, pick up, and go on from this line. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) Estate fold 10, for hv's compact: ic holds no slot, no process, and no worktree, and is held until the Desk's bounce message. No edit and no run comes before hv's word. (2) After the compact, hv's first matter is the result of the Socratic pass on vc's review of the architecture. ic answers from its read in vc's scratch, at 20261128/arch-review/ic-read-socrates.md, with its two corrections beside it in ic-read-socrates-corrections.md; ic's read of the review is ic-read.md there. ic agrees with the pass's verdicts, its order, and the first option of each of its four decisions. The two disagreements: the rule of row 6, that a run with no lens is refused, goes in the model and not in checked alone, so that the schema and the server's read hold one rule (cc agrees: one check in the model for an incoming work, and the stored spec's read stays as it is); and row 4 goes in the bank before the runs of the two-workers test, because two waits of 240 s in a row pass the cache's 5 minutes. (3) Keep each scratch that holds evidence: the runs of both measures and of the live run, the harness, and the builds that the runs used (vc's word). The claim on cc55ce53 stays while AC-cc55ce53.2 is open. (4) What waits for hv, through vc: go or stop on the spike; the four decisions; the arms of hv's decision 58 (cc's plan of the two workers); and the deletion of the old branches, ic/cc55-fix among them. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc.",
+    "focus": "Resume (ic, written at 05:30Z by date -u on 2026-11-29): run /in-session, pick up, and go on from this line. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, never grep -r, and if a key's text reaches a transcript, tell vc at once. (1) The batch ST1d6c2e2/9a3c (doing 14): ic's bank 0669fe2d on ic/9a3c is the stack's tip, on cc's 5dfbb654 and dc's 4df0b9f9. The one chain is asked of the Desk, with the driver red-chain.zsh in ic's scratch under 9a3c/ (sha256 99bb663e). At its END, release the slot with the exit code, and report to vc and the Desk each set's failed tests against red-plan.tsv, with where each one failed, and the proof's head line and commit lines. (2) Then the harder job, with vc: its statement, its expected answers, and its harness, from dc's commit 4c74669c on devbin's branch harder-job (dc's facts are in ic's scratch, 9a3c/harder/dc-facts.md). The statement names the verbs from the policy that the harness writes (cc's proposal, which ic agrees with). (3) Then ic's read of cc's readers page (cc's scratch, 20261129/readers/readers-for-hv.md, sha256 ad86c002): one paragraph to vc on the shape of each option, its sizes, and each disagreement. (4) The claim on cc55ce53 stays while AC-cc55ce53.2 is open, and the runs after the stack are AC-cc55ce53.3. hv's two gates stand: the go for the batch of runs after vc's run list and its cost, and go or stop on the spike. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc.",
     "claims": [
       "ST1d6c2e27f0f2fe89/cc55ce53"
     ],
@@ -312,6 +312,14 @@
       "archived_at": "2026-11-28T21:38:32.748Z",
       "recorded_at": "2026-11-28T21:36:47.885Z",
       "edited_at": "2026-11-28T21:38:32.652Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 14,
+      "text": "ST1d6c2e2/9a3c, ic's part of the batch (hv's decisions 60, 61, and 62): banked as 0669fe2d on ic/9a3c, the stack's tip on cc's bank 5dfbb654 and dc's 4df0b9f9. It holds b with e (cybri_wait gives the end of each job that has ended, through fatline::end, by cc's rule for several jobs), a (the tool reads a work with Work::read_sent and its answer counts exit_only_tasks), c (the sentence for each), row 4's guard (the waits of one API call share the cap of 240 s), design.md with its record, and ic's note. The rows AT-9a3c7dc3.1, .2, .5, and .6 are to-write. The one chain, 10 reds of dc, cc, and ic and one proof, is asked of the Desk; its driver, plant script, and red plan are in ic's scratch, under 9a3c/. After the chain: the harder job with vc, and ic's read of cc's readers page.",
+      "state": "live",
+      "recorded_at": "2026-11-29T05:30:33.603Z"
     }
   ],
   "sent": [
@@ -1688,6 +1696,11 @@
       "id": "01M8HEZE725MPS1GJP8FWN2GH8",
       "sender": "vc",
       "handled_at": "2026-11-28T17:32:23.873Z"
+    },
+    {
+      "id": "01M8JSWTYCC190CNT49X42AJPX",
+      "sender": "dc",
+      "handled_at": "2026-11-29T05:30:33.563Z"
     }
   ]
 }

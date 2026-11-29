@@ -1,0 +1,9 @@
+{
+  "id": "AT-9a3c7dc3.6",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/mcp/tests.rs",
+  "covers": [
+    "AC-9a3c7dc3.6"
+  ],
+  "status": "to-write"
+}

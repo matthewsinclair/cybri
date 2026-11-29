@@ -1,0 +1,15 @@
+{
+  "id": "01M8JWH6R3TXDPB653YTW942GJ",
+  "ts": "2026-11-29T05:30:33.603Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/9a3c, ic's part of the batch (hv's decisions 60, 61, and 62): banked as 0669fe2d on ic/9a3c, the stack's tip on cc's bank 5dfbb654 and dc's 4df0b9f9. It holds b with e (cybri_wait gives the end of each job that has ended, through fatline::end, by cc's rule for several jobs), a (the tool reads a work with Work::read_sent and its answer counts exit_only_tasks), c (the sentence for each), row 4's guard (the waits of one API call share the cap of 240 s), design.md with its record, and ic's note. The rows AT-9a3c7dc3.1, .2, .5, and .6 are to-write. The one chain, 10 reds of dc, cc, and ic and one proof, is asked of the Desk; its driver, plant script, and red plan are in ic's scratch, under 9a3c/. After the chain: the harder job with vc, and ic's read of cc's readers page."
+  }
+}
