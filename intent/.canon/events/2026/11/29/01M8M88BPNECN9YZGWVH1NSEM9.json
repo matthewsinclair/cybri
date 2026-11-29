@@ -1,0 +1,16 @@
+{
+  "id": "01M8M88BPNECN9YZGWVH1NSEM9",
+  "ts": "2026-11-29T18:14:41.110Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go after hv's decisions 89 to 91, 94, and 95 (was todo 17). ic's parts are done and sent as ic's END: ic/81f8 in ic's scratch, worktrees/ic-81f8, tip afe85cb on cc's 460d405, eighteen commits, clean; green in the Desk's stretch 01M8M7MD (released): fmt rust, test rust 720 passed 0 failed, check clippy, doc, format, on the tip's tree. The END is host-bank/end-81f8.md (fdfc1ff3): every test with its AT id, criterion, file, and line (AT-81f8306a.40 to .69, .120 to .125, .127 to .129), the changed and removed tests, the lines for AC-d81be5b7.1 and .2, and the red map: host-bank/plant.zsh (06b22b59), sets 1 to 3, with dry, show, and undo, and host-bank/red-plan.tsv (04889482, 97 rows); dry passes at the tip, and the reds have not run. Now waiting: dc runs the stack's proof chain on ic's tip, with ic's reds by this map; if a red differs from its plan, ic reads why and corrects the row or the plant. Then vc lands. Three critic-rust reviews, the last with its findings fixed; ic's dispositions are in host-bank/review/. Open for the record: a parked job's identity, parked_at, lane, surface, and classes are the host's word. Scope (vc's todo 45; cc's plan, ninth form 42d326cd): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all."
+  }
+}
