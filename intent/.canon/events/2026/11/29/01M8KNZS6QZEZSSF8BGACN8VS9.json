@@ -1,0 +1,16 @@
+{
+  "id": "01M8KNZS6QZEZSSF8BGACN8VS9",
+  "ts": "2026-11-29T12:55:25.655Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 31,
+    "text": "dc's parts of the stack of the host bank, by cc's plan in its ninth form (cc's scratch, 20261129/host-bank/plan.md, 42d326cd), after the seal-line bank lands, with no act on a host. Package 12, insight 10 (hv's decision 89, question 2), XS: install.zsh's step that runs cc's cases with the new binary on the filled policy before the restart and stops on a miss; step1.bats's policy writer made callable; and one bats test that does not skip, which runs the cases on the output of each policy writer (tests/step1.bats, spike/kovacs/policy.json.in, and spike/kovacs/policy-gyges.json.in). Package 16, one secret by name (hv's decision 91, question 6), XS: the install's step for the store, which makes the secrets' directory in cybrid's state dir, and the notice says that it holds no value. Package 17, one parked approval (hv's decision 91, question 5), XS: one approver key line on kovacs, whose forced command takes only approvals.list and approvals.grant. Package 21, insight 3, with cc, S: each lane's memory limit in the policy file and in the install's notice, with cc's proposal as its basis (kovacs-sysadm's read at 12:41:21Z: MemoryMax applies to a user unit). Then the plan's item 7: one stack and one proof chain at its tip, run by dc, with each seat's new tests mapped to planted defects before the reds (vc's rule). The install itself is package 11, in todo 26. Criteria (vc, read by 12:55Z by dc's clock): package 81f8 has 29 on main at 7f73ab5, AC-81f8306a.1 to .29, and dc's are mainly 26 and 27, with the install parts of 28 and 29. dc's test row ids are AT-81f8306a.70 to .89: each id goes in a comment in the test that backs it, and the END lists each new test with its AT id, the criteria it covers, and its file and line."
+  }
+}

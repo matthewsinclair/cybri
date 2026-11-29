@@ -1,0 +1,15 @@
+{
+  "id": "01M8KQ6DSBDZ8KZFJ9T545GEM9",
+  "ts": "2026-11-29T13:16:31.915Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding dc's parts of the host bank, todos 26 and 31 (ST1d6c2e2/81f8, its criteria AC-81f8306a.26 and .27, and the install parts of .28 and .29), until cc's shapes commit of the package is on main: the policy's and the facts' shapes that cc sets with ic first (item 3 of cc's plan, ninth form 42d326cd). Each part changes the policy file or the install against those shapes. Checked at each pickup by git log on main."
+  }
+}

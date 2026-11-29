@@ -1,0 +1,15 @@
+{
+  "id": "01M8KQ89Y7WQ7A1Z8H4ARAB6MW",
+  "ts": "2026-11-29T13:17:33.511Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Cybri's update to the devbin release that carries the seal line, devbin issue Ia5810c1, which devbin-vc landed on devbin's main at 13:16:55Z as 5dda4aa3 (from dc's a0f13bd4). Cybri gets the line in its own tree only by that release and this update, each on hv's word (plan-29, point 4), and the host bank's lens reads it from them. Until then the revisions of Cybri keep devbin 0.1.36 and TAP. One unit: bin/devbin update in a worktree, booked with the Desk, with a chain that shows the seal line on Cybri's own gates. Waits for hv's word on the release."
+  }
+}

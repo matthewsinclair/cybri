@@ -1,0 +1,16 @@
+{
+  "id": "01M8KQ6DPAGYE7MNWPQYJ7DX8A",
+  "ts": "2026-11-29T13:16:31.818Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "devbin's part of the reader of output that is not TAP, the seal line devbin-seal/1, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388), for devbin's next release by hv's decision 88. Done and handed over at 13:16Z by date -u, as devbin issue Ia5810c1 (devbin-vc filed it): the commit a0f13bd4 on 5a807d92, whose tree d72160da is the tested bank's (32d4b8b4 on dc/seal-line in dc's clone, 20261129/seal/devbin), in a bundle on refs/heads/dc/Ia5810c1, with its message, the two chains' summaries, the critic-shell report, and SHA256SUMS (dc's scratch, 20261129/seal/handover-Ia5810c1/). The proof: the second chain (01M8KNEJT3STB3WSBV07HN52T3) was green at 32d4b8b4: 38 of 38 planted defects red, test all with 3342 ok, and check all, each seal line green and clean; vc read it with no finding. The first chain was not green at devbin's tree scans 0066 and 0079 alone, and 32d4b8b4 is their fix. The plan is 2fa51607 (20261129/readers/plan-29.md). The 76 mutant worktrees are removed by the fold's checks. Waits for devbin-vc's landing in devbin's main, then this item is archived. A push, a devbin release, and Cybri's update each need hv's word."
+  }
+}
