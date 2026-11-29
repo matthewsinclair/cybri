@@ -1,0 +1,16 @@
+{
+  "id": "01M8K1KEGS5BG1Y3F15Q6WXH6K",
+  "ts": "2026-11-29T06:59:09.977Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 15,
+    "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, in the measure batch (Cybri hv decision 66, the pen's rulings, through vc). The harness is built in ic's scratch under cc55/. make-harder.zsh makes two forms: harder4, where the host gives tasks_at_once 4 and the statement says that up to 4 tests may run at once, and harder1, at 1 with no such sentence. Both come from the kept policy plus the verb test rust, the red job's 20 steps, dc's timing at dc's commit 4c74669c, and the expected answer (8 failed, 1 skipped, 1 ignored, FAIL), which answer-tsv.zsh checks. Each arm's cargo has a CARGO_HOME of its run's own, and arm one's probe builds and tests a small crate in the real sandbox. The batch is batch.zsh: run 0, premise.zsh, runs the harder job at 4 at once with no Claude, and its counts pick the form; then arm two's green and red check runs at 1; then the harder job's 3 runs in each arm. Each run is capped at USD 2, and the batch at USD 5. The binaries are dc's B2 at 6ce50d46bbaf. The first run stopped in run 0 at 06:42:56Z on a fault of ic's harness: a loop variable named path, which zsh ties to PATH. Its job had given dc's 21 answers at 4 at once in 239 s against 488 s serial, by a read of its kept status. The second run (ask 01M8K0S7, batch.zsh ae62004e, manifest 6b922dd8) started at 06:56:31Z on the Desk's GO. Next: send vc and the Desk each run's line and the END, and release the slot."
+  }
+}

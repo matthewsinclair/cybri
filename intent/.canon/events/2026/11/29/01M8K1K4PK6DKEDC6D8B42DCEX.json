@@ -1,0 +1,15 @@
+{
+  "id": "01M8K1K4PK6DKEDC6D8B42DCEX",
+  "ts": "2026-11-29T06:58:59.923Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Insight 1 of the note on FleetLayer (hv's decision 69): after the measure batch's END, ic's report over its comlogs gives each job's lane wait, workspace time, launch time, task span, task sum, and end time, and each host's sums, by cc's meaning (cc's scratch, 20261129/two-workers/job-times.md). The tool is jobtimes.zsh in ic's scratch under tw/. No run and no spend."
+  }
+}

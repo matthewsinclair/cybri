@@ -326,10 +326,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 15,
-      "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, in the measure batch (Cybri hv decision 66, the pen's rulings, through vc). The harness is built in ic's scratch under cc55/. make-harder.zsh makes two forms: harder4, where the host gives tasks_at_once 4 and the statement says that up to 4 tests may run at once, and harder1, at 1 with no such sentence. Both come from the kept policy plus the verb test rust, the red job's 20 steps, dc's timing at dc's commit 4c74669c, and the expected answer (8 failed, 1 skipped, 1 ignored, FAIL), which answer-tsv.zsh checks. Each arm's cargo has a CARGO_HOME of its run's own, and arm one's probe builds and tests a small crate in the real sandbox. The batch is batch.zsh (sha256 2f07a337, manifest 923be3f7): run 0, premise.zsh, runs the harder job at 4 at once with no Claude, and its counts pick the form; then arm two's green and red check runs at 1; then the harder job's 3 runs in each arm. Each run is capped at USD 2, and the batch at USD 5. The binaries are dc's B2 at 6ce50d46bbaf. The Desk holds the ask 01M8JZQV until cc's W1 answer run ends. Next: start on the Desk's GO, and send vc and the Desk each run's line and the END.",
+      "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, in the measure batch (Cybri hv decision 66, the pen's rulings, through vc). The harness is built in ic's scratch under cc55/. make-harder.zsh makes two forms: harder4, where the host gives tasks_at_once 4 and the statement says that up to 4 tests may run at once, and harder1, at 1 with no such sentence. Both come from the kept policy plus the verb test rust, the red job's 20 steps, dc's timing at dc's commit 4c74669c, and the expected answer (8 failed, 1 skipped, 1 ignored, FAIL), which answer-tsv.zsh checks. Each arm's cargo has a CARGO_HOME of its run's own, and arm one's probe builds and tests a small crate in the real sandbox. The batch is batch.zsh: run 0, premise.zsh, runs the harder job at 4 at once with no Claude, and its counts pick the form; then arm two's green and red check runs at 1; then the harder job's 3 runs in each arm. Each run is capped at USD 2, and the batch at USD 5. The binaries are dc's B2 at 6ce50d46bbaf. The first run stopped in run 0 at 06:42:56Z on a fault of ic's harness: a loop variable named path, which zsh ties to PATH. Its job had given dc's 21 answers at 4 at once in 239 s against 488 s serial, by a read of its kept status. The second run (ask 01M8K0S7, batch.zsh ae62004e, manifest 6b922dd8) started at 06:56:31Z on the Desk's GO. Next: send vc and the Desk each run's line and the END, and release the slot.",
       "state": "live",
       "recorded_at": "2026-11-29T05:43:22.115Z",
-      "edited_at": "2026-11-29T06:28:48.632Z"
+      "edited_at": "2026-11-29T06:59:09.977Z"
     },
     {
       "node": "ic",
@@ -339,6 +339,30 @@
       "state": "archived",
       "archived_at": "2026-11-29T06:28:56.113Z",
       "recorded_at": "2026-11-29T05:43:22.160Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 16,
+      "text": "ST1d6c2e2/f40e, AC-f40ef29e.1 (XS): the client's ssh link stays live, insight 8 of the note on FleetLayer (hv's decision 69, the pen's ruling). Banked as 8f6369e on ic/f40e, off main ab7ff30: ssh gets ServerAliveInterval 15 and ServerAliveCountMax 3, and after hello the client reads each answer within the call's bound and ANSWER_MARGIN (120 s), so a silent bridge ends the call with NoAnswerWithin and the job goes on. The row AT-f40ef29e.1 cites fatline/client/tests.rs. The red plan (three sets) is in ic's scratch under f40e/, and dc has it. Next: one compile and lint pass after the measure batch's END, then dc's one proof chain over dc's B1 and this bank.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:58:59.836Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 15,
+      "text": "The arms of the test on two workers (S, vc's order; hv's decisions 54, 58, and 68), with cc's policy values and the pen's decision 387 (the client's cybri apart from the hosts' cybrid and cywkr). Staged in ic's scratch under tw/: make-w1.zsh, the two statements' templates, tw.conf, results-two.zsh, times-a1.zsh, jobtimes.zsh, and the stage's copies of the harness, which go into cc55 after the measure batch's END. What is open is in tw/open.md. gyges waits for hv's own go.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:58:59.879Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 16,
+      "text": "Insight 1 of the note on FleetLayer (hv's decision 69): after the measure batch's END, ic's report over its comlogs gives each job's lane wait, workspace time, launch time, task span, task sum, and end time, and each host's sums, by cc's meaning (cc's scratch, 20261129/two-workers/job-times.md). The tool is jobtimes.zsh in ic's scratch under tw/. No run and no spend.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:58:59.923Z"
     }
   ],
   "sent": [

@@ -1,0 +1,15 @@
+{
+  "id": "01M8K1K4KWC5YME6ETDAC2DB6V",
+  "ts": "2026-11-29T06:58:59.836Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/f40e, AC-f40ef29e.1 (XS): the client's ssh link stays live, insight 8 of the note on FleetLayer (hv's decision 69, the pen's ruling). Banked as 8f6369e on ic/f40e, off main ab7ff30: ssh gets ServerAliveInterval 15 and ServerAliveCountMax 3, and after hello the client reads each answer within the call's bound and ANSWER_MARGIN (120 s), so a silent bridge ends the call with NoAnswerWithin and the job goes on. The row AT-f40ef29e.1 cites fatline/client/tests.rs. The red plan (three sets) is in ic's scratch under f40e/, and dc has it. Next: one compile and lint pass after the measure batch's END, then dc's one proof chain over dc's B1 and this bank."
+  }
+}
