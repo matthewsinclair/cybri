@@ -1,0 +1,10 @@
+{
+  "id": "AT-9a3c7dc3.3",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/workspace/tests.rs",
+  "covers": [
+    "AC-9a3c7dc3.3"
+  ],
+  "status": "to-write",
+  "note": "to-write: the tests are in dc's bank 4df0b9f9 on dc/9a3c (ST1d6c2e2/9a3c, dc's part, row 3); the chain of the batch runs dc's two red sets and the proof"
+}

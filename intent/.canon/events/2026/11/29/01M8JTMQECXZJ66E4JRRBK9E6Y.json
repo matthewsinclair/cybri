@@ -1,0 +1,15 @@
+{
+  "id": "01M8JTMQECXZJ66E4JRRBK9E6Y",
+  "ts": "2026-11-29T04:57:31.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/9a3c, dc's part d: row 3 of vc's review of the architecture (AC-9a3c7dc3.3, by hv's decisions 60 and 61), a fixed identity of Cybri's own in git_command. Banked as 4df0b9f9 on dc/9a3c, on main at 6d8738c, as the first commit of the batch's stack, and not built. The row AT-9a3c7dc3.3 cites host/workspace/tests.rs: the changed env test and three new tests. dc's red sets dc:1 (2 tests) and dc:2 (4 tests), with their plant script, map, and plan, are in dc's scratch at 20261129/batch/. ic's one chain runs them with the proof on the stack's tip, and vc lands the stack on the chain's END. dc runs no suite of its own."
+  }
+}

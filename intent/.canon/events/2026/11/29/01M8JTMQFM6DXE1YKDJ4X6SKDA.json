@@ -1,0 +1,15 @@
+{
+  "id": "01M8JTMQFM6DXE1YKDJ4X6SKDA",
+  "ts": "2026-11-29T04:57:31.892Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/9a3c's next measure (AC-cc55ce53.3), the harder job: a verb and a revision of devbin that fail with no TAP (S), by ic's answer of 2026-11-29. One commit on a branch of its own off b75db8b4, made in a clone in dc's scratch and never in devbin's own repository. It needs a cargo test run with at least two failed tests whose causes differ and over 50 KB of stdout, and bats failures in at least three files, with one skipped test in a file that passes otherwise. dc gives ic the commit's full id and the clone's place by live message, with each failing test, its file, and its cause, the skipped test, and the time of the job's verbs from a cold worktree. Each run for it is booked with the Desk first."
+  }
+}
