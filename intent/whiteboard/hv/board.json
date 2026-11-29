@@ -491,6 +491,14 @@
       "text": "The workload of the test on two workers: W1, with 8 revisions. hv wrote in the window of cc on 2026-11-28, at 19:42:27Z by the record of the session of cc: \"go with W1, 8 revisions\". On the screen of hv were two reports of cc. The first said that the plan of cc for the test on two workers was ready for the morning of hv, with its ceiling of 1.5 times in its first lines and each choice with its cost. The second, earlier, gave the recommendation of the plan, and its words are between the marks. BEGIN: the green job's 17 test files at 8 revisions of devbin. That's 136 tasks and about 13 minutes of task time :END. The reading of cc, and of vc: hv chose the workload W1 of section 3.1 of the plan, the 17 files of the green job of step 1 at 8 revisions of devbin, one job for each revision. It rules on nothing else: the arms, the cap of a run, and what goes on gyges stay for hv. It is no go for an act on gyges, and it is no go for a run: the expected answers of the 8 revisions still need one booked run on rhadamanth, in its order. cc proposes the 8 revisions from a read of the history of devbin. The plan is in the scratch of cc, at 20261128/two-workers/plan.md. Source: hv on 2026-11-28, in the window of cc, relayed by cc. Wording: vc's, from the relay. The words in quotes are those of hv, and the text between the marks is that of cc.",
       "state": "live",
       "recorded_at": "2026-11-28T19:44:02.827Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 59,
+      "text": "The tenth localfold of the estate, and the first matter of hv after the compact. hv wrote in the window of vc on 2026-11-29 at 03:46:12Z, by the record of the session of vc, and in the window of devbin-vc, the Desk, which read it by 03:46Z by its clock: \"ok, lets do an estate wide localfold and compact. lmk when everyone is banked, folded, and held, then i will compact. when we're back i want to review the result of the socrates reciew of rhe Cybri architecture.\" The reading of vc. One: each seat banks, folds its own board, and holds. The Desk corrals the estate and holds its grants, vc folds Cybri and pushes main, and each one tells hv when its part is held. hv then compacts each window. Two: after the compact, the first matter of hv is the result of the Socratic pass on the review of the architecture (decision 57 of hv). vc gives hv that result in the window of vc, with the reads of cc, of ic, and of dc, and puts its four decisions to hv by the dialog. Go or stop on the spike follows it, and then each other thing that waits for hv. Three: the word rules on none of the things that wait for hv. Source: hv on 2026-11-29, in the windows of vc and of devbin-vc; the Desk gave vc the words from its window by message, and they equal the words in the window of vc. Wording: vc's. The words in quotes are those of hv.",
+      "state": "live",
+      "recorded_at": "2026-11-29T03:56:21.564Z"
     }
   ],
   "sent": [],

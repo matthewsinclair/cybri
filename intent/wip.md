@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-28T21:38:30Z:v0.40: vc - the live run met its criterion; go or stop on the spike is hv's"
+verblock: "2026-11-29T03:56:28Z:v0.41: vc - fold 10; hv reviews the Socratic pass first, then go or stop"
 ---
 
 # Work In Progress
@@ -10,9 +10,9 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. Next, hv rules go or stop on the spike.**
+**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. Next, hv reviews the result of the Socratic pass on the architecture, and then rules go or stop on the spike.**
 
-hv gave the Team its word for the night of 2026-11-28 (hv's decision 56): the Team goes on with the work that hv's decisions rule, and each thing that needs hv waits for hv. vc writes each milestone in its window.
+The path of the night of 2026-11-28 is done (hv's decision 56), and each thing that is left waits for hv. On 2026-11-29, hv called a localfold of the estate and set its first matter after the compact: the review of the result of the Socratic pass on Cybri's architecture (hv's decision 59). Each seat is folded and holds. No edit and no run goes before hv's word.
 
 What the two measures gave, for hv's ruling. As built, a fresh Claude with cybri's tools took about 2 times the API calls and 2.3 to 2.6 times the USD of a fresh Claude with a shell (hv's decision 55 has the figures). After four small changes in the tools, it takes 5 calls and USD 0.08 on the green job, against the shell's 9 and 0.13, and 6 calls and USD 0.10 on the red job, against the shell's 8 and 0.14. Each of the six runs gave its expected answer. Net of the shell's calls to the measure's own sandbox, the red job is level in calls, 6 against 6. The wall time is level with the shell on both jobs. Against the count of 2026-11-27, the changed tools take 6.2 times fewer calls on the green job and 6.7 times fewer on the red job, so the thread's line of ten times is not met.
 
@@ -31,7 +31,7 @@ The review of the architecture gives a third fact: two changes of size S bring t
 Beside the path:
 
 - hv's thesis has two parts (hv's decision 54): fewer tokens, by filtering output in the host, and less time, by parallel work on worker nodes. The measure tests the first part alone. For the second part, hv set gyges and rhadamanth as two workers. cc wrote the plan. gyges has 8 cores against rhadamanth's 16, so the test can show at best 1.5 times less wall time, and only for a workload that one host cannot run at once. hv chose the workload (hv's decision 58): the green job's 17 test files at 8 revisions of devbin. By cc's model, 8 equal jobs cannot split two to one between the hosts, so that workload gives at best 1.33 times. vc puts the workload to hv again with that fact, with hv's choice first and with 9 and 12 revisions beside it. hv still rules on the arms, the cap, and what goes on gyges, and each act on gyges needs hv's go. cc and dc agree on the part of the plan for gyges: nothing is installed there.
-- The review of the architecture, on hv's word (hv's decision 57), is in. It proposes seven changes that cut what one job costs with no parallel work, and none is of size M or more. The two largest: one call that gives a job's end (2 fewer API calls a job, size S), and a shorter form of a job's steps (about a third of the output tokens, size S). A Socratic pass pressed the four changes that touch the wire or a rule of the design, and cc, ic, and dc read their rows. The pass ends on four decisions for hv: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure and the short form of a job's steps, and the wire's version at the next change that a host must know. cc and ic agree with its order and with its first option in each. vc puts them to hv. No edit is made before hv's word.
+- The review of the architecture, on hv's word (hv's decision 57), is in. It proposes seven changes that cut what one job costs with no parallel work, and none is of size M or more. The two largest: one call that gives a job's end (2 fewer API calls a job, size S), and a shorter form of a job's steps (about a third of the output tokens, size S). A Socratic pass pressed the four changes that touch the wire or a rule of the design, and cc, ic, and dc read their rows. The pass ends on four decisions for hv: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure and the short form of a job's steps, and the wire's version at the next change that a host must know. cc and ic agree with its order and with its first option in each. The pass also names three more pieces of work, and one of them is of size M: a reader for the output of cargo's tests. hv reviews this result first after the compact of 2026-11-29 (hv's decision 59), and vc then puts the four decisions to hv. No edit is made before hv's word.
 - One row of the review is measured: a job waits about 10 s before its first task, because git has no identity in cybrid's environment and looks up the host's name two times. dc proposes a fix of size XS, and cc read it.
 - A finding of the review on the verdict, which cc confirmed from the code: a job whose steps name no test lens passes on exit 0, also with skipped tests. In the six runs of the second measure, each step named the lens. The fixes and their costs go to hv with the review's choices.
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
@@ -48,10 +48,9 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Upcoming Work
 
-- For hv: go or stop on the spike, with the second measure, the live run, and the review in hand.
-- For hv: the four decisions from the review, and dc's fix of size XS for the 10 s that a job waits before its first task.
+- For hv, first (hv's decision 59): the review of the result of the Socratic pass, and its four decisions. They are: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure with the short form of a job's steps, and the wire's version at the next change that a host must know. With them comes dc's fix of size XS for the 10 s that a job waits before its first task.
+- For hv, next: go or stop on the spike, with the second measure, the live run, and the review in hand.
 - For hv: the plan of the test on two workers: the workload again (8 revisions give at best 1.33 times), its arms and who chooses the split of the jobs between the hosts, its cap, and what goes on gyges. The setup on gyges is dc's, of size M, and it starts only after hv's ruling.
-- For hv: the choices that the review of the architecture gives.
 - After the live run (hv's decision 51): three settings for a job's environment that forbid a fetch by cargo and an install by rustup. They go in together, as one small unit: dc changes the policy's template (size XS), one act on kovacs installs it, and a record run shows that no test result changes. That act needs hv's go.
 - For hv to place, after go or stop: the units that waited for step 2's proof. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.
 - Steps 4 and 5. hv reads the threat model before step 5. Its second draft is in the thread.
