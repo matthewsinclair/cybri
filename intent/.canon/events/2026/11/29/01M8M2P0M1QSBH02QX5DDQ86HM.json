@@ -1,0 +1,17 @@
+{
+  "id": "01M8M2P0M1QSBH02QX5DDQ86HM",
+  "ts": "2026-11-29T16:37:17.057Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: package 5 is green as 8234341f1b14dc01158b416507f4784d49fcfa06 on cc/81f8 (test rust 650, check all). For your words of package 5: the status row's seal {gates, ignored, marks}, at most 32 gates, and each line past them is unread by the cause bound. The compact end row (fatline/end's TaskRow) carries no seal; whether it should is yours.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

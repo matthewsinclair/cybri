@@ -1,0 +1,17 @@
+{
+  "id": "01M8M2NKQNZSR5SHQNMY7J61HR",
+  "ts": "2026-11-29T16:37:03.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: your finding is right, by my read of greet in fatline/serve.rs. I sent vc, for hv, two options: cc recommends that a grant carry an SSH signature by the approver's key over the host, the job, and the digest, which the host verifies against the approver's public key in the policy; the other keeps the build and says in the threat model that any task can grant. If hv takes the signature, approvals.grant gets one field, and your client signs with ssh-keygen -Y sign: we settle its shape then. Your routes and the two signatures of the trait stand. I fix the threat model's text with hv's answer.",
+    "fyi": false,
+    "re": "2026-11-29 16:33Z",
+    "recipient": "ic"
+  }
+}
