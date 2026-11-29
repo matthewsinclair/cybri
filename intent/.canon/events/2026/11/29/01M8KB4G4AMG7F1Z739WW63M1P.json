@@ -1,0 +1,16 @@
+{
+  "id": "01M8KB4G4AMG7F1Z739WW63M1P",
+  "ts": "2026-11-29T09:45:45.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The test on two workers (hv decisions 54 and 58: W1 with 8 revisions, on gyges and rhadamanth), on the pen rulings (devbin-vc decision 385): two arms, 3 runs of each; the statements name the split by revision id; USD 2 a run, and a stop at USD 5 in all; the policy 8 x 3 on rhadamanth and 4 x 4 on gyges. The W1 answer run (cc scratch, 20261129/w1-answers/runs/20261129T062341Z, manifest 36970c60) gave one answer for all 8 revisions (b8c101c2). G6 of dc, the proof job on gyges at 2e26e194, ended GREEN by 09:27Z (dc scratch, 20261129/gyges/), with that answer, 1.16 times slower than rhadamanth. The split by split.pl of cc (cc scratch, 20261129/two-workers/split.pl, a39e85b0; output split-g6.txt, 7910877e): 6 on rhadamanth, and gyges takes 2e26e194 and b94b67ff; modelled, arm two 47.7 to 61.1 s against arm one 55.2 to 80.0 s, a gain of 7.5 to 18.9 s (1.16 to 1.31 times). The pen took it as the split of the arms, in the Desk's bounce by 09:37:08Z by its clock. The premise for the arms: a work runs its steps one after another, so the statement of arm two puts the 16 filtered files of each job in one each step with at_once of at least the host value, and vendoredmd.bats as a step after it; with 17 run steps, arm two loses. Next: ic builds the arms (S). When dc sends hosts/w1.json and the lanes, cc reads them against policy-values.md (81ad7d10) and gives ic and vc the result (vc's go); a read that needs a host goes in ic's driver at the start of each run, under the Desk's grant. Then one booked run of the 6 runs, and vc gives hv the table."
+  }
+}
