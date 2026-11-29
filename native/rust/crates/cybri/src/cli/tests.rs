@@ -495,8 +495,7 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
 /// The acceptance test AT-81f8306a.51, for AC-81f8306a.17: an approval on a
 /// connection whose hello does not name it, eg the local socket's, sends
 /// nothing and exits as failed. Its words say that only the approver's key
-/// reaches it, over --ssh. Another method that hello does not name says
-/// nothing of the approver.
+/// reaches it, over --ssh.
 #[test]
 fn an_approval_that_the_hello_does_not_name_says_that_only_the_approver_s_key_reaches_it() {
   let digest = "a".repeat(64);
@@ -516,9 +515,15 @@ fn an_approval_that_the_hello_does_not_name_says_that_only_the_approver_s_key_re
       "{err}"
     );
   }
-  // tree.have, which a host with no mirror does not name.
-  let other = Report::failure(&ClientError::NotServed(Method::TreeHave));
-  let err = other.err.unwrap();
+}
+
+/// The acceptance test AT-81f8306a.58, for AC-81f8306a.17: a method that
+/// hello does not name, and that is no approval, eg tree.have on a host with
+/// no mirror, says nothing of the approver.
+#[test]
+fn a_method_that_hello_does_not_name_says_nothing_of_the_approver_unless_it_is_an_approval() {
+  let report = Report::failure(&ClientError::NotServed(Method::TreeHave));
+  let err = report.err.unwrap();
   assert!(!err.contains("approver"), "{err}");
 }
 
