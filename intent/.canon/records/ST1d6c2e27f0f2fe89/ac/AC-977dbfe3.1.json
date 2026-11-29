@@ -1,0 +1,8 @@
+{
+  "id": "AC-977dbfe3.1",
+  "text": "The bring-up scripts take a macOS branch, chosen by uname, with no copy of spike/kovacs. It installs, probes, and removes a launchd agent in the account's user domain, kept in cybri's data dir and set to ProcessType Interactive, and its remove ends each job through the client before it boots the agent out. try.zsh tests the branch on rhadamanth with a fake HOME, a stub launchctl, and plants, and each plant fails a test.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

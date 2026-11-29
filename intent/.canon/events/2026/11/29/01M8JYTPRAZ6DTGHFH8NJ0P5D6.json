@@ -1,0 +1,15 @@
+{
+  "id": "01M8JYTPRAZ6DTGHFH8NJ0P5D6",
+  "ts": "2026-11-29T06:10:42.058Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The part on gyges of the test on two workers: the rulings of devbin-vc under the pen on the list of acts of dc, its decision 384, which it sent vc at 06:09Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. The list is in the scratch of dc at 20261129/gyges/acts.md (sha256 12e871ff9e10105a). It holds two acts on rhadamanth, B1, a bank of dc (S), the macOS branch of the bring-up scripts, and B2, one booked build at the tip of main (XS), and seven acts on gyges, G1 to G7, each XS: two logins that only read, the work dir, the install, the probe, the proof of the bring-up, and the remove. The rulings: \"B1 and B2 go now on rhadamanth. B2's build goes first, and the measure batch takes its binaries, so the batch's ask waits for B2's END.\" The list of dc is the choice of the pen for the notice to gyges-sysadm, and dc sends the notice to devbin-vc. \"Each act on gyges waits for gyges-sysadm's ACK, hv's own go, and the Desk's grant.\" vc made the work package for B1 and the bring-up, ST1d6c2e2/977d (977dbfe3, size M), with three criteria: the macOS branch tested with plants, the record in the README of each write on gyges, and the proof of the bring-up. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc."
+  }
+}

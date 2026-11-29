@@ -1,0 +1,8 @@
+{
+  "id": "AC-977dbfe3.2",
+  "text": "The README records each write of the bring-up on gyges and how it goes at the end of the spike, as AC-530a368d.1 does for kovacs: the binaries, the policy, the data dir, the plist and the agent, the key line, the work dir, and the client's known-hosts file on rhadamanth.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

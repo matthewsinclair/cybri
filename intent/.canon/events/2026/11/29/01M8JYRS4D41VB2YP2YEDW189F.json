@@ -1,0 +1,15 @@
+{
+  "id": "01M8JYRS4D41VB2YP2YEDW189F",
+  "ts": "2026-11-29T06:09:38.958Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/977dbfe3"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "gyges as a second worker: cybrid's macOS bring-up, its proof, and its remove"
+  }
+}

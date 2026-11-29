@@ -1,0 +1,15 @@
+{
+  "id": "01M8JYEZ6G4PZM0F8GWTNDM9PB",
+  "ts": "2026-11-29T06:04:17.488Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The batch of runs of the measure (todo 44 of vc): three rulings of devbin-vc under the pen that hv gave it in decision 65, its decision 383, which it sent vc at 06:03Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. vc first sent devbin-vc the list of the runs and its cost. Run 0 checks, with no Claude and no spend, that the 21 steps of the harder job give the counts of the timing run of dc when 4 run at once. Two check runs of the MCP arm, one green and one red, keep the policy of the measure, tasks_at_once 1, to compare with the second measure: about USD 0.18 for both. Then the harder job in both arms. The estimate, from the measured cost of each run and not from a price list: about USD 1.0 to 1.6 in all, and about 1 hour of host time. One, the cap: \"USD 2 a run, and the batch stops at USD 5 in all.\" Two: \"3 runs of the harder job in each arm\". Three: \"Option A, after run 0 shows dc's counts. Runs 1 and 2 stay at 1. If run 0's counts differ, or cc's view names a fault that run 0 cannot show, the arm runs at 1.\" Option A: the MCP arm of the harder job runs on a host with tasks_at_once 4, the value of kovacs, and both statements say that up to 4 tests may run at the same time. ic and cc agree with it. The terms of cc: no rule of the verdict changes; both statements give the same bound; the host of arm two is rhadamanth, the host of the shell; and each step sets its own at_once, which the host caps at 4, so the time also shows whether the Claude asks for 4. Its premise is not tested before run 0. The one ask for the batch follows when ic reports its harness built, and the batch runs alone on rhadamanth, because it is a run of time. devbin-vc also told vc that gyges-sysadm needs the own go of hv before any write on gyges, and devbin-vc put that question to hv by 06:02:49Z by its clock. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc."
+  }
+}
