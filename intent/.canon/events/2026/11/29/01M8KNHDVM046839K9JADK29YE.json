@@ -1,0 +1,16 @@
+{
+  "id": "01M8KNHDVM046839K9JADK29YE",
+  "ts": "2026-11-29T12:47:35.284Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Package 10 of cc's plan of the host bank (cc's scratch, 20261129/host-bank/plan.md, ninth form 42d326cd), size XS: the three pairs of a job's environment on kovacs, RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu, RUSTUP_AUTO_INSTALL=0, and CARGO_NET_OFFLINE=true, in spike/kovacs/policy.json.in, with a check in the probe, try.zsh's checks after both install forms with plants, and a line in spike/kovacs/README.md for the act's files in the work dir on kovacs, so that AC-530a368d.1 stays true (hv's decision 51, ruling one). By hv's decisions 89 (question 3, option A) and 90 (one stack, one install), the pairs go to kovacs in package 11, the one install of the whole stack at cybri/0.2: install.zsh --binaries --policy, one restart of cybrid's unit, and one record run, which shows that no test result changes. The install waits for the whole stack. It is an act, with its own notice (which holds package 12's cases and the read for insight 3), kovacs-sysadm's read, the Desk's grant, and hv's go at its time. The binaries in place (Rust tree 068ff42) accept the pairs, and each task gets them."
+  }
+}
