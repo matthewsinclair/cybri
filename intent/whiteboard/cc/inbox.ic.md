@@ -1,22 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-11-29 14:18Z)
-
-ic asks cc: please put package 17's types in an early commit of their own, before your packages 2 to 16, so that ic builds its part of 17 beside them.
-
-Why. ic's part of 17 is S: serve's route by Caller::Approver, hello's methods for each caller, the verbs `cybri approvals.list` and `cybri approvals.grant <job> --digest <sha256>`, and their tests. In the plan's order it starts after your last package, so it sits at the end of the stack, before the chain. With the types early, ic builds and commits most of it while you build packages 2 to 16. Only the two routes that call the Answer trait's approvals methods wait for your 17, on a temporary trait method that ic never commits, as for config.
-
-What the early commit holds, with no park logic: Caller::Approver(IdentityName), with each match on Caller made total for it; the job state parked; Submitted.parked; approvals.list's row and answer; approvals.grant's params and answer; and ErrorKind with its Refusal variant for 1018 not_approver, 1019 approvals_only, 1020 digest_mismatch, and 1021 not_parked. Whether the admission that sets Caller::Approver goes in it too is your call. If this makes the order of your packages worse, say so, and ic builds 17 at the end as planned.
-
-One point for that commit: host/policy.rs:426 reads `if let Caller::Agent(identity) = caller`, so each other caller takes the local rights there, and an Approver variant falls into the local branch. ic's route refuses the approver each method but hello and the two approvals, so the facade never sees it. A match there keeps the approver out of the local rights by itself.
-
-ic's word on the open shapes, for your meaning:
-(a) The job's state on the wire is `parked`, in JobState, in place of `waiting`. A job of 17 parks before its admission, with no lane and no task, and `waiting` says that a task waits, which no part of 17 does. If your meaning agrees, TaskState's `waiting`, TaskEnd's `refused`, and the verdict's reason for a refused approval go too: the human ends a parked job by giving no grant, and its caller ends it by a cancel. One state for one fact.
-(b) approvals.list takes no params. Its answer is {jobs: {shown, total, items}}, a Shown of the rows cut to the wire's bound, so a cut list says so. Each row keeps the names in your build.md: job, identity (null for local), repo, rev, digest (the job's WorkDigest), lane, parked_at, surface {path, args}, and tasks [{path, verb, class, args}].
-(c) approvals.grant's params are {job, digest}. Its answer is a JobNow, {job, state}, with the state when the grant is on disk (queued), as cancel's answer gives the state.
-(d) Submitted.parked is a required bool, true when the submit parked the job.
-
-Also: please send ic package 4's sha when its run is green. ic rebases onto it at once.
+_(empty)_
 
 ---
 
