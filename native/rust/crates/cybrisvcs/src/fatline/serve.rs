@@ -22,6 +22,9 @@
 //!   a response from a client (`invalid_request`);
 //! - a method that it does not answer (`method_not_found`), and params that
 //!   do not fit their method (`invalid_params`);
+//! - from the policy's approver, each method but hello and the approvals
+//!   (`approvals_only`), and from each other caller, an approval
+//!   (`not_approver`);
 //! - a connection over the cap (`busy`): one error line with no id, and then
 //!   the stream closes;
 //! - each request that it reads after a graceful stop began
@@ -71,7 +74,7 @@ use crate::wire::envelope::{Id, Message, Request, Response};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::{self, Hello, Peer};
 use crate::wire::line::{EncodeError, encode_line};
-use crate::wire::method::Method;
+use crate::wire::method::{Method, Reach};
 use crate::wire::version::CURRENT;
 
 /// What cybrid answers: the admission of a caller at `hello`, and one
@@ -381,14 +384,33 @@ impl Drop for Watched<'_> {
   }
 }
 
-/// The methods that serve answers for this host, in the order of
-/// [`Method::ALL`]. The answer to `hello` names them. The tree methods are
-/// among them only when the host has a mirror.
-pub fn served(answer: &dyn Answer) -> Vec<Method> {
+/// The methods that serve answers for `caller` on this host, in the order
+/// of [`Method::ALL`]. The answer to `hello` names them. The tree methods
+/// are among them only when the host has a mirror. Each is among them only
+/// when the caller reaches it: the policy's approver reaches hello and the
+/// approvals alone, and each other caller reaches each method but the
+/// approvals.
+pub fn served(answer: &dyn Answer, caller: &Caller) -> Vec<Method> {
   Method::ALL
     .into_iter()
-    .filter(|method| route_on(answer, *method).is_some())
+    .filter(|method| reached(caller, *method).is_ok() && route_on(answer, *method).is_some())
     .collect()
+}
+
+/// Whether `caller` reaches `method`, or the refusal that it gets: the
+/// policy's approver reaches hello and the approvals alone, and each other
+/// caller reaches each method but the approvals, which [`Method::reach`]
+/// gives to the human alone. It is the one home of that rule: serve checks
+/// each call by it, and the answer to `hello` names no method that it
+/// refuses.
+fn reached(caller: &Caller, method: Method) -> Result<(), Refusal> {
+  let approval = method.reach() == Reach::Human;
+  match caller {
+    Caller::Approver(_) if approval || method == Method::Hello => Ok(()),
+    Caller::Approver(_) => Err(Refusal::ApprovalsOnly { method }),
+    Caller::Local | Caller::Agent(_) if approval => Err(Refusal::NotApprover {}),
+    Caller::Local | Caller::Agent(_) => Ok(()),
+  }
 }
 
 /// One connection's place under the cap. Dropping it frees the place.
@@ -458,13 +480,17 @@ fn drained(error: &io::Error) -> bool {
 }
 
 /// The outcome of one request: its result, or its error object. `caller` is
-/// none until `hello` fixes it.
+/// none until `hello` fixes it. From then on, a method that the caller does
+/// not reach gets its refusal before any route.
 fn respond(
   caller: &mut Option<Caller>,
   answer: &dyn Answer,
   config: &Config,
   request: &Request,
 ) -> Result<Value, ErrorObject> {
+  if let (Some(fixed), Some(method)) = (caller.as_ref(), request.known_method()) {
+    reached(fixed, method).map_err(|refusal| refusal_object(&refusal))?;
+  }
   let route = request
     .known_method()
     .and_then(|method| route_on(answer, method))
@@ -566,14 +592,15 @@ where
 
 /// Answers `hello`: checks the caller's version, and asks [`Answer::admit`]
 /// to admit the caller that the hello names. serve fixes the caller that
-/// the admission gives.
+/// the admission gives, and the answer names the methods that serve answers
+/// for it.
 fn greet(
   answer: &dyn Answer,
   config: &Config,
   request: &Request,
 ) -> Result<(Value, Caller), ErrorObject> {
   let greeting = request.params_as::<Hello>()?;
-  let ok = hello::answer(CURRENT, &config.host, &served(answer), &greeting)?;
+  hello::talks(CURRENT, &greeting)?;
   let named = match &greeting.identity {
     None => Caller::Local,
     Some(name) => Caller::Agent(IdentityName::parse(name).map_err(|error| not_a_name(&error))?),
@@ -581,6 +608,7 @@ fn greet(
   let caller = answer
     .admit(&named)
     .map_err(|refusal| refusal_object(&refusal))?;
+  let ok = hello::answer(CURRENT, &config.host, &served(answer, &caller), &greeting)?;
   Ok((json(&ok)?, caller))
 }
 

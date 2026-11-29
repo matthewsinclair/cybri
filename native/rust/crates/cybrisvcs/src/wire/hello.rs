@@ -47,15 +47,29 @@ pub struct HelloOk {
   pub methods: Vec<String>,
 }
 
-/// The host's answer to a hello: its `HelloOk` when the versions can talk,
-/// or else the `proto_version` error. The error names both versions: the
-/// host's as `host_speaks`, and the caller's as `caller_speaks`.
+/// The host's answer to a hello: its `HelloOk`, which names `served`, when
+/// the versions can talk ([`talks`]), or else the `proto_version` error.
 pub fn answer(
   ours: ProtoVersion,
   host: &Peer,
   served: &[Method],
   hello: &Hello,
 ) -> Result<HelloOk, ErrorObject> {
+  talks(ours, hello)?;
+  Ok(HelloOk {
+    proto: ours,
+    peer: host.clone(),
+    methods: served
+      .iter()
+      .map(|method| method.as_str().to_owned())
+      .collect(),
+  })
+}
+
+/// Checks that the peer of `hello` can talk to a host that speaks `ours`,
+/// or gives the `proto_version` error. The error names both versions: the
+/// host's as `host_speaks`, and the caller's as `caller_speaks`.
+pub fn talks(ours: ProtoVersion, hello: &Hello) -> Result<(), ErrorObject> {
   if !ours.compatible_with(hello.proto) {
     let mut detail = Map::new();
     detail.insert("host_speaks".to_owned(), Value::String(ours.to_string()));
@@ -75,14 +89,7 @@ pub fn answer(
       .with_detail(Value::Object(detail)),
     );
   }
-  Ok(HelloOk {
-    proto: ours,
-    peer: host.clone(),
-    methods: served
-      .iter()
-      .map(|method| method.as_str().to_owned())
-      .collect(),
-  })
+  Ok(())
 }
 
 /// The error for a call that came before `hello`.

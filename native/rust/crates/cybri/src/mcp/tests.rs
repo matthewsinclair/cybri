@@ -70,7 +70,7 @@ use cybrisvcs::fatline::serve::served;
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, host_peer, job, sent, serving, work};
 use cybrisvcs::fatline::window::{DEFAULT_WINDOW_BYTES, window};
 use cybrisvcs::model::LensName;
-use cybrisvcs::model::calls::{LogView, Submitted, Waited, request_at};
+use cybrisvcs::model::calls::{Caller, LogView, Submitted, Waited, request_at};
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -1220,7 +1220,7 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
     let hello = HelloOk {
       proto: CURRENT,
       peer: host_peer(),
-      methods: served(&Fake::default())
+      methods: served(&Fake::default(), &Caller::Local)
         .into_iter()
         .map(|method| method.as_str().to_owned())
         .collect(),

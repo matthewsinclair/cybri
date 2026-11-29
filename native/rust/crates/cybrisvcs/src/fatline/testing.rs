@@ -167,7 +167,8 @@ pub struct Call {
 /// the verdict of the job's result, and whether a wait's bound passes. A
 /// fake made by [`Fake::mirrored`] has a mirror too, which answers the tree
 /// methods. A fake made by [`Fake::filling`] fills a lens in each run that
-/// names none, as a host does.
+/// names none, as a host does. A fake made by [`Fake::approving`] admits an
+/// identity as the policy's approver.
 #[derive(Default)]
 pub struct Fake {
   calls: Mutex<Vec<Call>>,
@@ -192,6 +193,8 @@ pub struct Fake {
   /// The lens that `submit` fills in each run that names none, as a host
   /// fills the lens of the run's verb. With none, each run keeps its own.
   fills: Option<LensName>,
+  /// The identity that `admit` admits as the policy's approver.
+  approver: Option<IdentityName>,
 }
 
 impl Fake {
@@ -199,6 +202,15 @@ impl Fake {
   pub fn refusing(stranger: &str) -> Fake {
     Fake {
       stranger: Some(agent(stranger)),
+      ..Fake::default()
+    }
+  }
+
+  /// A fake whose `admit` admits the identity of this name as the policy's
+  /// approver, as a host does.
+  pub fn approving(approver: &str) -> Fake {
+    Fake {
+      approver: Some(agent(approver)),
       ..Fake::default()
     }
   }
@@ -304,6 +316,9 @@ impl Answer for Fake {
         Err(Refusal::IdentityUnknown {
           identity: identity.clone(),
         })
+      }
+      Caller::Agent(identity) if Some(identity) == self.approver.as_ref() => {
+        Ok(Caller::Approver(identity.clone()))
       }
       _ => Ok(caller.clone()),
     }

@@ -11,6 +11,12 @@
 //! mirror, and the mirror's answer or refusal reaches the client. A tree
 //! call whose params break a rule of their shape reaches no mirror.
 //!
+//! The tests of who reaches what are parts of the acceptance tests
+//! AT-81f8306a.49 and .50, for AC-81f8306a.17. An approval from the local
+//! socket or from an agent gets not_approver, and their hello names no
+//! approval. The policy's approver gets approvals_only for each method but
+//! hello and the approvals, and its hello names no other method.
+//!
 //! Each test serves a fake of [`Answer`] on a thread of its own, and gives
 //! it connections made with [`UnixStream::pair`]. At its end each test
 //! closes its connections, and serve then returns, so no thread of serve
@@ -26,8 +32,8 @@ use crate::fatline::testing::{
   Connector, Fake, REPLY_WAIT, agent, client_peer, host_peer, job, serving, work,
 };
 use crate::model::LensName;
-use crate::model::calls::Until;
-use crate::model::event::Stream;
+use crate::model::calls::{ApprovalGrant, Until};
+use crate::model::event::{Stream, WorkDigest};
 use crate::model::grant::{Widening, Widenings};
 use crate::model::ids::{RequestId, Rev, Sha256, TaskPath};
 use crate::model::refusal;
@@ -83,9 +89,10 @@ fn params_of(method: Method) -> Option<Value> {
   Some(params.unwrap())
 }
 
-/// The methods that serve answers after hello, for this host.
+/// The methods that serve answers after hello, for the local caller on
+/// this host.
 fn calls(answer: &dyn Answer) -> Vec<Method> {
-  served(answer)
+  served(answer, &Caller::Local)
     .into_iter()
     .filter(|method| *method != Method::Hello)
     .collect()
@@ -193,7 +200,10 @@ fn a_call_before_hello_is_refused_and_hello_then_names_the_methods_served() {
     let early = refused(client.call(Method::Facts, None));
     assert_eq!(early.kind(), ErrorKind::HelloRequired);
     let greeted: HelloOk = serde_json::from_value(ok(client.hello(None))).unwrap();
-    let names: Vec<&str> = served(&fake).into_iter().map(Method::as_str).collect();
+    let names: Vec<&str> = served(&fake, &Caller::Local)
+      .into_iter()
+      .map(Method::as_str)
+      .collect();
     assert_eq!(greeted.methods, names);
     assert_eq!(greeted.peer, host_peer());
     assert_eq!(greeted.proto, CURRENT);
@@ -329,14 +339,20 @@ fn each_method_that_hello_names_reaches_its_own_function_and_its_result_reaches_
   }
 }
 
+/// Each method that hello does not name, of those that the caller reaches,
+/// gets method_not_found. The approvals, which the local caller does not
+/// reach, get not_approver, as the test of AT-81f8306a.49 checks.
 #[test]
 fn a_method_that_hello_does_not_name_gets_method_not_found_and_reaches_no_function() {
   let fake = Fake::default();
-  let served = served(&fake);
+  let served = served(&fake, &Caller::Local);
   serving(&fake, 1, |connector| {
     let mut client = connector.connect();
     ok(client.hello(None));
-    for method in Method::ALL.into_iter().filter(|m| !served.contains(m)) {
+    let unserved = Method::ALL
+      .into_iter()
+      .filter(|m| !served.contains(m) && reached(&Caller::Local, *m).is_ok());
+    for method in unserved {
       let error = refused(client.call(method, Some(json!({}))));
       assert_eq!(
         error.kind(),
@@ -787,6 +803,127 @@ fn each_refusal_that_a_mirror_gives_reaches_the_client_by_its_kind_with_its_data
       assert_eq!(error.next(), want.next(), "{want:?}");
       let detail = serde_json::to_value(want).unwrap();
       assert_eq!(error.detail(), Some(&detail), "{want:?}");
+    }
+  })
+  .assert_clean();
+}
+
+/// The params of an approval: none for approvals.list, and a job and a
+/// digest for approvals.grant.
+fn approval_params(method: Method) -> Option<Value> {
+  (method == Method::ApprovalsGrant).then(|| {
+    serde_json::to_value(ApprovalGrant {
+      job: job(),
+      digest: WorkDigest(Sha256::of(b"work")),
+    })
+    .unwrap()
+  })
+}
+
+/// The approvals, which only the human reaches.
+fn approvals() -> Vec<Method> {
+  Method::ALL
+    .into_iter()
+    .filter(|method| method.reach() == Reach::Human)
+    .collect()
+}
+
+/// The identities of the two callers that are not the approver: none for
+/// the local socket, and an agent's.
+const NOT_THE_APPROVER: [Option<&str>; 2] = [None, Some("agent-1")];
+
+/// A part of the acceptance test AT-81f8306a.49, for AC-81f8306a.17: an
+/// approval from the local socket or from an agent gets not_approver.
+#[test]
+fn an_approval_from_the_local_socket_or_an_agent_gets_not_approver() {
+  let fake = Fake::default();
+  serving(&fake, NOT_THE_APPROVER.len(), |connector| {
+    for identity in NOT_THE_APPROVER {
+      let mut client = connector.connect();
+      ok(client.hello(identity));
+      for method in approvals() {
+        let error = refused(client.call(method, approval_params(method)));
+        assert_eq!(
+          error.kind(),
+          ErrorKind::NotApprover,
+          "{} from {identity:?}",
+          method.as_str()
+        );
+      }
+    }
+  })
+  .assert_clean();
+}
+
+/// A part of the acceptance test AT-81f8306a.49, for AC-81f8306a.17: the
+/// hello of the local socket and of an agent names no approval.
+#[test]
+fn the_hello_of_the_local_socket_and_of_an_agent_names_no_approval() {
+  let fake = Fake::default();
+  serving(&fake, NOT_THE_APPROVER.len(), |connector| {
+    for identity in NOT_THE_APPROVER {
+      let mut client = connector.connect();
+      let greeted: HelloOk = serde_json::from_value(ok(client.hello(identity))).unwrap();
+      for approval in approvals() {
+        assert!(
+          !greeted.methods.iter().any(|name| name == approval.as_str()),
+          "the hello of {identity:?} names {}",
+          approval.as_str()
+        );
+      }
+    }
+  })
+  .assert_clean();
+}
+
+/// The approver's identity in the tests of the approver.
+const APPROVER: &str = "hv";
+
+/// A part of the acceptance test AT-81f8306a.50, for AC-81f8306a.17: the
+/// policy's approver gets approvals_only for each method but hello and the
+/// approvals, and the refusal names the method.
+#[test]
+fn the_approver_gets_approvals_only_for_each_method_but_hello_and_the_approvals() {
+  let fake = Fake::approving(APPROVER);
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    ok(client.hello(Some(APPROVER)));
+    let others = Method::ALL
+      .into_iter()
+      .filter(|method| *method != Method::Hello && method.reach() != Reach::Human);
+    for method in others {
+      let error = refused(client.call(method, None));
+      assert_eq!(
+        error.kind(),
+        ErrorKind::ApprovalsOnly,
+        "{}",
+        method.as_str()
+      );
+      assert_eq!(
+        error.detail().and_then(|detail| detail.get("method")),
+        Some(&json!(method.as_str())),
+        "{}",
+        method.as_str()
+      );
+    }
+  })
+  .assert_clean();
+}
+
+/// A part of the acceptance test AT-81f8306a.50, for AC-81f8306a.17: the
+/// approver's hello names no method but hello and the approvals.
+#[test]
+fn the_approver_s_hello_names_no_method_but_hello_and_the_approvals() {
+  let fake = Fake::approving(APPROVER);
+  serving(&fake, 1, |connector| {
+    let mut client = connector.connect();
+    let greeted: HelloOk = serde_json::from_value(ok(client.hello(Some(APPROVER)))).unwrap();
+    for name in &greeted.methods {
+      let method = Method::parse(name).unwrap();
+      assert!(
+        method == Method::Hello || method.reach() == Reach::Human,
+        "the approver's hello names {name}"
+      );
     }
   })
   .assert_clean();

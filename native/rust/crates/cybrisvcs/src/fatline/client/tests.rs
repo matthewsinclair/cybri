@@ -43,7 +43,7 @@ use crate::fatline::serve::served;
 use crate::fatline::testing::{
   Connector, Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
 };
-use crate::model::calls::{JobRef, Submit, Submitted, Until, Wait};
+use crate::model::calls::{Caller, JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
 use crate::model::ids::RequestId;
 use crate::model::refusal::Refusal;
@@ -138,7 +138,7 @@ fn hello_ok() -> Vec<u8> {
   let ok = HelloOk {
     proto: CURRENT,
     peer: host_peer(),
-    methods: served(&Fake::default())
+    methods: served(&Fake::default(), &Caller::Local)
       .into_iter()
       .map(|method| method.as_str().to_owned())
       .collect(),
@@ -170,7 +170,10 @@ fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve()
   let fake = Fake::default();
   serving(&fake, 1, |connector| {
     let mut client = Client::over(connected(connector), &client_peer()).unwrap();
-    let names: Vec<&str> = served(&fake).into_iter().map(Method::as_str).collect();
+    let names: Vec<&str> = served(&fake, &Caller::Local)
+      .into_iter()
+      .map(Method::as_str)
+      .collect();
     assert_eq!(client.host().methods, names);
     assert_eq!(client.host().peer, host_peer());
     let submit = Submit {
@@ -238,7 +241,7 @@ fn a_refusal_reaches_the_client_with_its_kind_and_its_detail() {
 #[test]
 fn a_method_that_the_hello_does_not_name_is_refused_and_not_sent() {
   let fake = Fake::default();
-  let served = served(&fake);
+  let served = served(&fake, &Caller::Local);
   let unserved: Vec<Method> = Method::ALL
     .into_iter()
     .filter(|method| !served.contains(method))
