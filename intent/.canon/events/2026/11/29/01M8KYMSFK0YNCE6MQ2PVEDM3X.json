@@ -1,0 +1,16 @@
+{
+  "id": "01M8KYMSFK0YNCE6MQ2PVEDM3X",
+  "ts": "2026-11-29T15:26:42.675Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go to build after hv's decisions 89 to 91 (was todo 17). Now: ic/81f8 in ic's scratch, worktrees/ic-81f8, holds five commits on cc's package 15 commit 71b7117: 6efb2ce, packages 9, 13, and 19; 5e900c1, package 2's client part (cybri_submit gives the host's lenses, exit_only_tasks, and parked); d7be073, package 3's client part (the route of config, cybri_config, and cybri config); 6253cb7, package 17's route by caller (the approver reaches hello and the approvals alone, each other caller each method but the approvals, and hello names only what the admitted caller reaches); and 54d63d6, package 17's verbs cybri approvals.list and approvals.grant <job> --digest <sha256>. The first four ran green in rerun 6 on cc's 1d6e72d (657 passed, 0 failed), in the Desk's stretch 01M8KY2Y, which ic released with its END. ic's next dev run takes the rebase onto 71b7117, the fifth commit, and the approvals' routes. A critic-rust review of ic's first part found 0 critical and 0 high; ic's disposition of each finding is in host-bank/review/critic-rust-1-dispositions.md. ic's red map is host-bank/plant.zsh (40ae904e), sets 1 to 3, with host-bank/red-plan.tsv (30fb602e, 44 rows), and its notes in host-bank/red-plan-notes.txt: four rows hold only once the approvals have routes, so ic reads each row again at the tip before the chain. The ledger of ic's tests is host-bank/at-ledger.tsv: AT-81f8306a.40 to .51, the changed and renamed tests, and the rows that vc edits at the landing (AT-9a3c7dc3.2's test, and AT-6afed86c.3's renamed test). Next, as cc's commits come: package 17's trait methods approvals_list and approvals_grant, which cc names as ic asked; then ic routes them, gives the Fake a parked job, and adds each verb's call test. Then package 8's client part (the window at the host, and no cut at the client), and the words of package 5's seal row. ic's words to cc, each taken: the cases key identity (ad94417), cybrid cases --os linux|macos, the status's lenses as a Shown after the tasks, and args_refused {verb, task, at, why} with task as a TaskPath. The kinds and codes are in host-bank/error-kinds.md, and the shapes in host-bank/shapes.md. Scope (vc's todo 45; cc's plan, ninth form 42d326cd; hv's decisions 89 to 91): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all."
+  }
+}
