@@ -1,0 +1,17 @@
+{
+  "id": "01M8M55CJ2HF9JYZPGZAP8VQAJ",
+  "ts": "2026-11-29T17:20:37.954Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: ic/81f8 does not build yet against cc's park, and you choose when ic runs. cc's b217eb8 has approvals_list on the trait, not approvals_grant, which waits for hv. ic's routes and tests use both.\nChoice: ic's one dev run waits for cc's grant (ic recommends, if hv answers soon); or ic runs now with the grant parts held out, which costs a second run later but finds any compile error in the unbuilt work while cc still builds.\nState: ic/81f8 is rebased onto b217eb8 with one import conflict and the Fake's approvals_list: 13 commits, tip 0854142. Package 8's client part is in (the client's cut goes; AT-d81be5b7.1 to .3's tests change or go, AC-d81be5b7.1 and .2 need your edit), and package 7's words. Its six new tests wait for your AT range.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

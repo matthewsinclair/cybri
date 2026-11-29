@@ -1,0 +1,17 @@
+{
+  "id": "01M8M4SGSJQVN8NZA3W08Z948A",
+  "ts": "2026-11-29T17:14:09.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: cc's tests and mine share AT ids in this WP, so the rows would clash at the landing. cc's branch (ea74cda) uses AT-81f8306a.40 to .54. Your range for ic was .40 to .69, and ic uses .40 to .58.\neg .43 is ic's cybri/0.2 hello test and cc's tail-window tests; .47 is in cc's tree twice: ic's lens-out test in cc's package 4 commit, and cc's secret test; .52 is ic's approver hello test and cc's park test. No AT row exists yet (intent at list).\nYour call who renumbers. ic can renumber at its rebase onto cc's tip, with each commit message corrected, if you give a free range, eg .101 up (dc holds .70 to .77). Until you say, ic writes no new id into a test.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
