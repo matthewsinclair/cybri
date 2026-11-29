@@ -2,7 +2,7 @@
 wp_id: WP-cc55
 title: Step 3 measure: one Claude runs steps 1 and 2 through the MCP tools, and the cost of a job in two arms
 scope: M
-status: Not Started
+status: Done
 ---
 
 # WP-cc55: Step 3 measure: one Claude runs steps 1 and 2 through the MCP tools, and the cost of a job in two arms

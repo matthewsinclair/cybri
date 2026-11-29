@@ -3,7 +3,7 @@
   "origin": "01M8GT6VBC1MYA5J8DT8FMSPWZ",
   "title": "Step 3 measure: one Claude runs steps 1 and 2 through the MCP tools, and the cost of a job in two arms",
   "scope": "M",
-  "status": "not-started",
+  "status": "done",
   "objective": "Step 3 of the build spike gives hv the numbers for the go or the stop: what one job costs a Claude through cybri's MCP tools, against what the same job costs a Claude with no cybrid. The measure has two arms, by hv's decision 35, with the same Claude, the same task statement, and the same counting rule in each. Arm one is the null: a shell on the host and the project's verbs. Arm two has only the MCP tools. Each arm runs one green job and one red job three times. The jobs are those of step 1, so the count of 2026-11-27 stays as a second reference. One Claude also runs step 2's job through the tools, with no script. The unit starts when the MCP server (a5eb) is on main and step 2 is proven. The pass line is hv's, and it is open until the numbers are in (hv's decision 11).",
   "body": "",
   "preamble": ""

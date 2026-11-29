@@ -1,0 +1,14 @@
+{
+  "id": "01M8K9ZS9QBGXXWAS4SF2HN2K1",
+  "ts": "2026-11-29T09:25:42.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-cc55ce53.2"
+  },
+  "payload": {
+    "evidence": "hv's decision 80: hv typed \"go on the spike\" in the window of vc at 09:25:13Z on 2026-11-29, after vc's report of the batch, whose table is AC-cc55ce53.3's evidence: the MCP arm is under the shell in API calls and in USD on all three jobs, the pass line of hv's decision 55."
+  }
+}
