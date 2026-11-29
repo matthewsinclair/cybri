@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Icc4518923e10aa60",
+  "origin": "01M8ME2HPV8VF65BRNNV0RDVXX",
+  "realised": true,
+  "slug": "highlander-a-whole-number-in-its-one-decimal-for",
+  "title": "Highlander: a whole number in its one decimal form",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nTwo parsers read decimal digits with no sign and no leading zero: `wire::decimal::parse_u32` (`cybrisvcs/src/wire/decimal.rs:15-23`), which a task path and a version use, and `count_of` for a verb's count argument (`model/verbs.rs:354-362`).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`wire::decimal`, with a u64 form that `count_of` calls.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8ME3FCWX198P0ER0VXHP4BV",
+  "ts": "2026-11-29T19:56:52.509Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 3,
+    "text": "vc's rules: (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its record after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row, with its literal id (eg AT-55cd5c82.1) as a comment in the cited test file before the proof run; vc records its red and its green at the landing. (3) The Oxford comma holds in doc comments and in commit messages."
+  }
+}

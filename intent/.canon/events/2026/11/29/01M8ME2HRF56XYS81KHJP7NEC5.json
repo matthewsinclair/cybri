@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2HRF56XYS81KHJP7NEC5",
+  "ts": "2026-11-29T19:56:22.160Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ida6469ba57c73fb3"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the approver client's flags in a refusal"
+  }
+}

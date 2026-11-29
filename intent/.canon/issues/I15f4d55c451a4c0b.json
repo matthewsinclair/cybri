@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I15f4d55c451a4c0b",
+  "origin": "01M8ME2JFW3AYTN7ER8V1K84GJ",
+  "realised": true,
+  "slug": "doc-comments-cc-s-tests",
+  "title": "Doc comments: cc's tests",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- `cybrid/tests/support.rs:15-18`: cli.rs uses neither `client` nor `calls`, and the list leaves out mcp.rs, send.rs, and cases.rs.\n- `cybrid/tests/support.rs:10-11`: the helpers give back their errors, but `Gate::new` asserts on mkfifo's exit (`:395`).\n- `cybrid/tests/job.rs:1-2` describes only the job mode; the test at `:13` runs cybrid with no mode.\n- `cybrid/tests/facade.rs:1230`: \"as the host's base64 writes it\"; the function removes the `=` padding (`:1245`).\n- `cybrisvcs/src/host/cases/tests.rs:7-8`: \"as a client sends it\"; a client sends a lens key, and the helper leaves it out.\n- `cybrisvcs/src/host/cases/tests.rs:45-46`: \"the lines that cybrid cases prints\"; its summary is always for Linux.\n- `cybrisvcs/src/host/mirror/tests.rs:15`: the doc of the bundle's size is on `PART`, the size of one chunk, and `SIZE` has none.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nEach doc, corrected to the code.\n\n## Size and owner\n\nSize XS, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

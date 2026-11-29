@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I921736b92f4b1ae4",
+  "origin": "01M8ME2GEVFDJ4Q809D9ZH2PW2",
+  "realised": true,
+  "slug": "highlander-a-planned-task-with-no-end-is-lost",
+  "title": "Highlander: a planned task with no end is lost",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe rule that a planned task with no end is lost is written in four places.\n\n- The fold: `planned_reasons` gives `Why::Lost` (`cybrisvcs/src/model/verdict.rs:246-254`), which its doc calls the one rule for a planned task.\n- `lost_line` builds the lost set again (`cybrisvcs/src/host.rs:954-958`), just before `host.rs:901` folds the same plan and ends.\n- The views give `TaskEnd::Lost` themselves (`host/view.rs:237`, `:405-407`).\n\nIf the fold's rule changes, the log line, status, and result keep the old one.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`model::verdict`: one function that gives a planned task's end once its job has ended, which the fold, the log line, and the views call.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

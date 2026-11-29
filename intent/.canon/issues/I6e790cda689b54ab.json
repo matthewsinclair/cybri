@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I6e790cda689b54ab",
+  "origin": "01M8ME2GVEMZSPMH5DM6W7KYQX",
+  "realised": true,
+  "slug": "highlander-two-kinds-of-grant-and-model-grant-is",
+  "title": "Highlander: two kinds of grant, and model::grant is unused",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`model::grant` holds a `Grant` with a ceiling, limits, a right to any command, and `within` (`cybrisvcs/src/model/grant.rs`). No code outside its own tests makes or reads one. The policy's grant is `host::policy::Grant` (`host/policy.rs:88-97`), and a job's `at_once` and bound come from the policy's host-wide rules (`host/policy.rs:1149-1150`).\n\nThe docs still say that the model's grant does the work: `model/grant.rs:13-15`, `:68-72`, `:82-84`; `model.rs:11-12`; `job/machine.rs:15-17`, `:54` (\"the grant's `at_once`\"). The threat model names `Grant::within` (B2).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`host::policy`'s grant and `Ceiling::admits`. `model::grant` goes, or it becomes the one type that the policy reads, and the docs say which.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

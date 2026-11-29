@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7bed18249fcfee8c",
+  "origin": "01M8ME2J7JBGHY7W2BM4GHV9PY",
+  "realised": true,
+  "slug": "highlander-cc-s-tests-restate-production-rules",
+  "title": "Highlander: cc's tests restate production rules",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\ncc's tests build by hand what a production function gives, so they can stay green while the rule changes.\n\n- The refold test builds the ends by hand, not by `comlog::ends` (`cybrisvcs/src/job/run.rs:959-971`; `job/comlog.rs:242-247`).\n- `lens/tap/tests.rs:539` counts `missing` as a failure; the verdict gives `Numbering`, which is Incomplete (`model/verdict.rs:380-385`).\n- A work's digest by `Sha256::of(&canonical(..))` (`cybrid/tests/facade.rs:791`, `:1482`), where `WorkDigest::of` is the home and `:1561` calls it.\n- The lines that `cybrid cases` prints, with the Linux summary fixed in (`cybrisvcs/src/host/cases/tests.rs:47-52`), against `cybrid/src/lib.rs:375-379`.\n- A secret's file path (`cybrid/tests/facade.rs:1153`), against `job/secrets.rs:80`.\n- A work as a client sends it, written as JSON by hand with no lens key (`host/cases/tests.rs:9-28`, `cybrid/tests/cases.rs:29-39`), against `fatline::testing::sent`.\n- devbin's manifest and seal line (`host/devbin/tests.rs:21-27`, `cybrid/tests/facade.rs:818`, `:858-871`, `:942`, `:957-965`), against `lens::seal::PREFIX` and `VERSION`.\n- The test policy file in three copies (`host/policy/tests.rs:23-70`, `host/mirror/tests.rs:500-531`, `cybrid/tests/support.rs:660-687`).\n- `--os` (`cybrid/tests/cases.rs:235`, `:248`, `:257`, `:277`) against `cybrid::OS_OPTION`; `\"local\"` (`cybrid/tests/facade.rs:521`, `host/mirror/tests.rs:313`) against `host::admission::LOCAL`; `\"0.1.0\"` (`host/view/tests.rs:77`) against `host::VERSION`.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nThe production functions and constants, reached through `cfg(test)` or the `testing` feature.\n\n## Size and owner\n\nSize M, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

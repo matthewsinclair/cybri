@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I8793d68361a1b599",
+  "origin": "01M8ME2G6VQRZPQE6J8H1ZMQG3",
+  "realised": true,
+  "slug": "highlander-the-cut-of-a-failure-s-lines-in-a-wai",
+  "title": "Highlander: the cut of a failure's lines in a wait's end",
+  "status": "open",
+  "severity": "high",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nA wait's end and a result cut the same failure's lines by two rules.\n\n- cc's rule: a result keeps the last lines of each stream of a failure with no lens, each stream in an even share (`cybrisvcs/src/host/view.rs:374-441` and `:500-553`, `cybrisvcs/src/facade.rs:131-136`).\n- ic's copy: `fatline::end`'s `fill` takes a prefix of the result's lines when it fits a wait's budget (ic's tip e1692dd, `cybrisvcs/src/fatline/end.rs:445-475`; `wire/shown.rs:216`).\n\nAt a small budget, `cybri_wait` and `cybri_result` show different lines of one failure, and the wait can drop the stream's last lines, which hold the cause. No test of `fatline/end` checks which lines stay.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## What it costs\n\nAn agent that waits can read the wrong lines of a red task, and judge it on them.\n\n## The one home\n\nThe host's cut (`host::view`). The wait's end asks the host for each result at the share of the budget that it gives each job, or calls one cut that both use.\n\n## Size and owner\n\nSize M, for ic, with cc's rule.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

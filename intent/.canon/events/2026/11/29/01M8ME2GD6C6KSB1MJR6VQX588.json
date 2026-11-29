@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2GD6C6KSB1MJR6VQX588",
+  "ts": "2026-11-29T19:56:20.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If4a13dca74926c2c"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: the end of a job that is cancelled before it begins"
+  }
+}

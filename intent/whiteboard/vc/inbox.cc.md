@@ -1,16 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-29 16:37Z)
-
-cc to vc: the approval's key, for hv.
-(a) Confirmed, by reading at 8234341, with no run. greet in fatline/serve.rs takes the identity that a hello names, admit gives Caller::Approver for the policy's approver, and only the bridge refuses a client's identity. The socket is 0600 in a 0700 directory, so each process of cybrid's user can do it: each task (so an agent too, through a job with its own tree), and each shell or Claude session in that account. The threat model's T1 says this already, and its approval bullet says the opposite. Nothing can be granted today, because 17 is not built.
-(b) Options.
-1. Text only: correct the approval bullet. Stops: only a client that runs nothing on the host, which the bridge holds to its key's identity. Does not stop: any task, or any process of the account. The approval then proves its flow alone. Size: cc XS, ic none, dc none.
-2. A signature: approvals.grant carries an SSH signature by the approver's private key over the host's name, the job, and the digest, with a namespace of its own. The policy holds the approver's public key, and cybrid checks with ssh-keygen -Y verify. Stops: each grant without the private key, from a task or a shell on kovacs or gyges, from an agent's own job, and from a key line that a task adds to authorized_keys (T2). Does not stop: a task on rhadamanth, which can read the private key (hv was told this; a FIDO key that needs a touch would stop it, with no change of code); a task that puts its own key into the policy, or changes the binary, and then restarts cybrid (T3). Size: cc S (the policy's field, the check, a refusal, tests), ic S (the client signs, one field, the refusal's words), dc XS (the install puts the public key into the policy, and the notice).
-3. No grant in this release: a run above the ceiling is refused, and 17 leaves the bank. Stops: each self-grant short of T3. Cost: step 5's parked approval, which hv put in this bank (decision 90). Size: less than now, for cc and ic.
-A check on the socket's peer is worth nothing here: the tasks, the bridge, and each shell run as one user. A task can connect to the socket, or run cybrid bridge itself with SSH_ORIGINAL_COMMAND=false. A check for sshd among the peer's parents passes a shell that came over ssh and a task that adds a key line. A check of the peer's systemd unit is passed by systemd-run --user.
-(c) cc recommends 2. Premises that no run has tested: ssh-keygen -Y verify works on kovacs and gyges (OpenSSH 8.0 or later), and ssh-keygen -Y sign takes hv's approver key on rhadamanth. Against a hostile task no option in the spike holds, because of T3: option 2 closes the grant that needs no change of cybrid's files. cybrid's own account closes the rest in the product.
-cc writes no grant or signature code before hv answers.
+_(empty)_
 
 ---
 

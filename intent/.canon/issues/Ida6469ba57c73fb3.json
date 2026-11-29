@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ida6469ba57c73fb3",
+  "origin": "01M8ME2HRF56XYS81KHJP7NEC5",
+  "realised": true,
+  "slug": "highlander-the-approver-client-s-flags-in-a-refu",
+  "title": "Highlander: the approver client's flags in a refusal",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe next step of `signature_refused` names the approver client's flags `--key` and `--host` (`cybrisvcs/src/model/refusal.rs:335-338`). The client defines them (ic's tip e1692dd, `cybri/src/cli.rs:87`, `:100`, `:1156`). cybrisvcs cannot import them, so a rename in the client leaves the host's text old.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nThe flags as constants in cybrisvcs that the client uses, or a next step that names no flag.\n\n## Size and owner\n\nSize XS, for cc and ic.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

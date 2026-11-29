@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2HPV8VF65BRNNV0RDVXX",
+  "ts": "2026-11-29T19:56:22.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Icc4518923e10aa60"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: a whole number in its one decimal form"
+  }
+}

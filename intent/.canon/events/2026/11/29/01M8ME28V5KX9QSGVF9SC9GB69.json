@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME28V5KX9QSGVF9SC9GB69",
+  "ts": "2026-11-29T19:56:13.030Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I87f041b0cc441fb9"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "Highlander: whether a job's workspace is ready"
+  }
+}

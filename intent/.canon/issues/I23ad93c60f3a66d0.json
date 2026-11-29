@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I23ad93c60f3a66d0",
+  "origin": "01M8ME2GA0GTBTRF6HMXW9JBFC",
+  "realised": true,
+  "slug": "code-against-doc-secrets-must-be-cywkr-s-first-a",
+  "title": "Code against doc: --secrets must be cywkr's first argument",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`JobSpec::argv` puts `--secrets` after the launcher's own arguments (`cybrisvcs/src/job/files.rs:161-165`). cywkr reads it only as its first argument (`cywkr/src/main.rs:13-16`). So secrets reach a task only when the launcher is cywkr with no arguments, or a wrapper whose arguments end with cywkr's path. With another launcher, eg `/usr/bin/env -i` as the tests use (`cybrid/tests/support.rs:671`), a task with secrets fails at its start.\n\nThe doc says \"The launcher's first argument for a task that gets secrets\" (`job/files.rs:80-82`). The policy's read does not check that a policy with secrets has such a launcher.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`job::files`: say the rule in the doc, and refuse at the policy's read a secret whose launcher cannot take it.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

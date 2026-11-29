@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I75faca226096caeb",
+  "origin": "01M8ME2JCG3NJRYJS9AB1STCR5",
+  "realised": true,
+  "slug": "doc-comments-model",
+  "title": "Doc comments: model",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- `model/result.rs:3-4`: \"That builder comes with cybrid in U4\"; it exists (`host/view.rs:379`).\n- `model/state.rs:107`: \"The disk had less free space than the host's policy needs\"; the fault comes from any I/O error that stops the host writing the exit status (`job/run.rs:608`).\n- `model/state.rs:109-111`: \"The host stops the task when this happens\"; the host sets this fault after the process is gone, and stops no task for it (`job/run.rs:615-627`, `job/machine.rs:382`).\n- `model/verdict.rs:33`: Error is \"The host failed, or the human refused it\"; no method lets the human refuse, and a cancelled parked job ends as not run, which is Incomplete.\n- `model/verdict.rs:27-28`: Fail leaves out a seal gate that is red or refused (`Why::SealRed`, `:183`).\n- `model/grant.rs:13-15` and `model/work.rs:112-113`: \"A project declares a class for each of its verbs\"; the host's policy does (`host/policy.rs:1067-1072`).\n- `model/event.rs:3`: \"human.s\" for \"human's\".\n\nPaths are under `cybrisvcs/src/`.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nEach doc, corrected to the code.\n\n## Size and owner\n\nSize XS, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

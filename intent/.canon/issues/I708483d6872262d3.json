@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I708483d6872262d3",
+  "origin": "01M8ME2HVWYVYMB21T1M7Q6YGE",
+  "realised": true,
+  "slug": "highlander-small-helpers-with-more-than-one-home",
+  "title": "Highlander: small helpers with more than one home",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- A budget's bytes as `usize`: `facade.rs:248-250`, `host/view.rs:129`, `lens/tap.rs:70`, `lens/seal.rs:115`, and `wire/shown.rs:261-263`. The home should be `Budget`.\n- `count(usize) -> u64`: `job/comlog.rs:265-267`, `job/seal.rs:73-75`, and `host/view.rs:623-625`.\n- A bounded read that follows no link: `job/errors.rs:64-81` and `job/secrets.rs:78-90`.\n- Seconds to milliseconds: `job/machine.rs:625-627` saturates, and `host/policy.rs:1088-1094` refuses an overflow. `policy.rs:1086-1087` refuses 0 for both rules, and `machine.rs:260-262` refuses 0 only for `at_once`.\n- The path of a job's workspace is a literal outside `JobDir` (`host.rs:352`).\n\nAll paths are under `cybrisvcs/src/`.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`Budget`, `JobDir`, and one helper each in `job`.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

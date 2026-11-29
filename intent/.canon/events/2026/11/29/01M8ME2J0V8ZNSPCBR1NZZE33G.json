@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2J0V8ZNSPCBR1NZZE33G",
+  "ts": "2026-11-29T19:56:22.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I665f32e7bf1523d5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: a lock file and how a process takes it"
+  }
+}

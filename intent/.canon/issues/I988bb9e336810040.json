@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I988bb9e336810040",
+  "origin": "01M8ME2GYKQBWYV47G030CQXHN",
+  "realised": true,
+  "slug": "highlander-the-sum-of-a-seal-row-s-gate-counts",
+  "title": "Highlander: the sum of a seal row's gate counts",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe verdict's tests make a sealed task's counts with their own copy of the lens rule.\n\n- The lens: `Seal::counts` sums `SealGate::test_counts` (`cybrisvcs/src/lens/seal.rs:173-180`), which cymgr records (`job/files.rs:447-448`).\n- The test helper `sealed` sums them again, \"as cymgr records it\" (`model/verdict.rs:870-874`).\n\nIf the lens rule changes, the fold is tested on counts that cymgr no longer records, and the tests stay green.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`model::seal`, eg `SealRow::test_counts()`, which the lens and the helper both call.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

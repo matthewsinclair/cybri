@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iaa186fbd6137608e",
+  "origin": "01M8ME2GBJ4Q4STBP21XPZY4WW",
+  "realised": true,
+  "slug": "highlander-replacing-a-file-whole-durably",
+  "title": "Highlander: replacing a file whole, durably",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nTwo code paths replace a file by a part file and a rename, and only one is durable.\n\n- `JobDir::write_cancel` writes the part with `write_durably`, renames it, and syncs the directory (`cybrisvcs/src/job/files.rs:401-414`; `job/run.rs:511-520`).\n- `Scrubber::rewrite` flushes and renames, with no sync of the file or the directory (`cybrisvcs/src/job/scrub.rs:122-138`).\n\nThe comlog then syncs `LogSealed` (`job/comlog.rs:150-153`). After a power loss, the log on disk can be the file before the scrub, and the facade shows a sealed log with no live scrubber (`facade.rs:297-305`).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## What it costs\n\nAfter a crash, a sealed log can show a secret's value.\n\n## The one home\n\nOne durable replace helper beside `write_durably` in `job::run`, which both call.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

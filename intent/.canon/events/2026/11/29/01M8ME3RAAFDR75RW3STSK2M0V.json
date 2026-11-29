@@ -1,0 +1,16 @@
+{
+  "id": "01M8ME3RAAFDR75RW3STSK2M0V",
+  "ts": "2026-11-29T19:57:01.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: one stack, one proof chain, and one install (hv's decisions 89 to 91 and 94 to 96). cc's code is complete and green on cc/81f8 at 460d405, with an END to vc for each package. cc's red map is with dc: 4 sets in cc's scratch at 20261129/host-bank/chain/, cut at ic's afe85cbd. Re-cut them with make-reds.py if the stack's final tip changes a planted file. Before the chain: the fixes of cc's 47 issues from hv's decision 98 (I87f041b to I15f4d55), as vc orders them. I87f041b and I8793d68 are of high severity. After the chain: read each panic site of cc's rows in dc's scratch under 20261129/chain-81f8/runs/<stamp>/red-cc-<set>/. cc's next test id is .114, and its range ends at .119."
+  }
+}

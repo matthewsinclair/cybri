@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2HXGVAJA0YTJC3QN3SFK",
+  "ts": "2026-11-29T19:56:22.321Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2bb1210b0f4a83fb"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the size of the secrets on cywkr's stdin"
+  }
+}

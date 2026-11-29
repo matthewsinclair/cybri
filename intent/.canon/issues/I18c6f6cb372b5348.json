@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I18c6f6cb372b5348",
+  "origin": "01M8ME2H05CJZWQ0GRNWKC1CYH",
+  "realised": true,
+  "slug": "highlander-the-rule-of-a-full-revision",
+  "title": "Highlander: the rule of a full revision",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe seal lens has its own rule of a full commit id: 40 or 64 small hex digits (`cybrisvcs/src/lens/seal.rs:357-361`). `Rev` holds the same rule (`model/ids.rs:175-178`, `:207`). The lens's copy decides between `Ignored` and `set` for a line. `Rev` names no constant for its lengths, so its message (`model/ids.rs:33`) and the tests (`model/calls.rs:566-569`) write 40 and 64 again.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`model::ids::Rev`. The lens calls `Rev::parse`, and `Rev` names its two lengths.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

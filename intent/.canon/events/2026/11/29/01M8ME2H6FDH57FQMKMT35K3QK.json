@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2H6FDH57FQMKMT35K3QK",
+  "ts": "2026-11-29T19:56:21.583Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I022de8c1ec1b1d83"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: cc's rules and constants in the MCP tools' words"
+  }
+}

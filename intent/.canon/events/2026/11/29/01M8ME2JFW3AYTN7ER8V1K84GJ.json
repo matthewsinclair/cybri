@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2JFW3AYTN7ER8V1K84GJ",
+  "ts": "2026-11-29T19:56:22.909Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I15f4d55c451a4c0b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Doc comments: cc's tests"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I694c5729b611c1e4",
+  "origin": "01M8ME2HN6F1J3N6NTBCGA5GYX",
+  "realised": true,
+  "slug": "highlander-the-next-step-of-an-internal-error",
+  "title": "Highlander: the next step of an internal error",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe next step \"call again once, and if the host fails again, tell the host's owner\" is in `cybrisvcs/src/model/refusal.rs:344-346` and again in `fatline/bridge.rs:379-386` (ic's).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`model::refusal`: the bridge builds its error from `Refusal::internal`, or both use one constant.\n\n## Size and owner\n\nSize XS, for cc and ic.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

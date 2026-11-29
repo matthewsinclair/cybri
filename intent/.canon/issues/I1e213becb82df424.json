@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I1e213becb82df424",
+  "origin": "01M8ME2HG6ZVRBHB91MBJRRFGA",
+  "realised": true,
+  "slug": "highlander-this-host-s-system-name",
+  "title": "Highlander: this host's system name",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe facts give `env::consts::OS` (`cybrisvcs/src/facade.rs:94`), and the policy's read uses `HostOs::this` (`host/policy.rs:980-994`), whose doc says that it uses the words of the facts' `os`. The two agree on Linux and macOS alone. `cybrid/tests/cases.rs:232` ties them on the host that runs the tests.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`HostOs`: the facts give `HostOs::this().as_str()`.\n\n## Size and owner\n\nSize XS, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

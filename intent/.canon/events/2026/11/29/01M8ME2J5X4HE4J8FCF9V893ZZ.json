@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2J5X4HE4J8FCF9V893ZZ",
+  "ts": "2026-11-29T19:56:22.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Idecfb78c79b6bd5d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the grant's signature check in the tests"
+  }
+}

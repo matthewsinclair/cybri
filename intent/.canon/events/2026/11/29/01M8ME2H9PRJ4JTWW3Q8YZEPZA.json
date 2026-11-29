@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2H9PRJ4JTWW3Q8YZEPZA",
+  "ts": "2026-11-29T19:56:21.687Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id449bd53e88c20e6"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: the order of job ids"
+  }
+}

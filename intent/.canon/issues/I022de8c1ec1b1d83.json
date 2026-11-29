@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I022de8c1ec1b1d83",
+  "origin": "01M8ME2H6FDH57FQMKMT35K3QK",
+  "realised": true,
+  "slug": "highlander-cc-s-rules-and-constants-in-the-mcp-t",
+  "title": "Highlander: cc's rules and constants in the MCP tools' words",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nic's MCP tools restate cc's rules and constants in their descriptions (at ic's tip e1692dd):\n\n- the seal prefix `devbin| seal: ` as a literal (`cybri/src/mcp.rs:378`), where `lens::seal::PREFIX` is the home (`cybrisvcs/src/lens/seal.rs:46`);\n- the bytes of a status row, \"about 180, and a seal about 50 more and 110 for each gate\" (`cybri/src/mcp.rs:226`), from `host::view` over `model::result` and `model::seal`;\n- the rules of exit-only tasks, the seal lens at an accepted revision, `seal_lens`, and a parked job (`cybri/src/mcp.rs:183`, `:191`, `:211`), whose homes are `model/work.rs:124-131`, `:282-291`, `host/devbin.rs:1-19`, `model/calls.rs:229-230`, and `model/state.rs:11-16`;\n- `docs/research/cybri-mcp-tools.md:24`, `:25`, `:28`, and `:45` (\"1 to 32 commits\", \"at most 47 bytes\").\n\nThe work's schema in the same answer carries `model::work`'s own text, so after a change the agent reads two rules.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\ncc's constants and doc text: build the descriptions from them, or a test that ties each one.\n\n## Size and owner\n\nSize S, for ic, with cc's constants.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

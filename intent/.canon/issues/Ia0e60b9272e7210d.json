@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ia0e60b9272e7210d",
+  "origin": "01M8ME2HEH81RDY44N8PYS5B45",
+  "realised": true,
+  "slug": "highlander-the-names-of-jobs-run-in",
+  "title": "Highlander: the names of jobs_run_in",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe match and the error text each list `session` and `systemd_user` (`cybrisvcs/src/host/policy.rs:1168-1178`, `:819`; `host/launch.rs:46-56`), and `JobsRunIn` has no names of its own. `HostOs` shows the one-home form: `ALL`, `as_str`, and `parse` (`host/policy.rs:975-1000`).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`JobsRunIn` with `ALL`, `as_str`, and `parse`, as `HostOs` has.\n\n## Size and owner\n\nSize XS, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

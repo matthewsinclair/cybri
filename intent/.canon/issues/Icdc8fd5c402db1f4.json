@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Icdc8fd5c402db1f4",
+  "origin": "01M8ME2G8GCMFS6Q61MBZ96X86",
+  "realised": true,
+  "slug": "code-against-doc-a-work-s-own-bound-s-has-no-eff",
+  "title": "Code against doc: a work's own bound_s has no effect",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nA work's `bound_s` is never read. The host gives each job the policy's rules (`cybrisvcs/src/host.rs:353`), and the job's bound is `rules.job_bound_s` alone (`host/policy.rs:1088-1094`, `:1149`; `job/machine.rs:420`). No code outside `model/work.rs`'s tests reads `Work::bound`.\n\nThe docs promise the shorter of the two: `model/work.rs:57-60`, which is also the schema's text that an agent reads, and `job/machine.rs:49-51`.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## What it costs\n\nAn agent that asks for a shorter bound gets the policy's longest, with no word.\n\n## The one home\n\n`job::machine`'s rules: the host sets `job_bound` to the work's bound when it is shorter than the policy's. Or the field goes from the work and its schema.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}

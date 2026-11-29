@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2GEVFDJ4Q809D9ZH2PW2",
+  "ts": "2026-11-29T19:56:20.828Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I921736b92f4b1ae4"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Highlander: a planned task with no end is lost"
+  }
+}

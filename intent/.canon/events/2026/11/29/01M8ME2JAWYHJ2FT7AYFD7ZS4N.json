@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2JAWYHJ2FT7AYFD7ZS4N",
+  "ts": "2026-11-29T19:56:22.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I66285df9a57e46bf"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Doc comments: host"
+  }
+}

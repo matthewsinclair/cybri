@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME2HB9W70NTKK15ABZVZYA",
+  "ts": "2026-11-29T19:56:21.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iabee82cf80e8eae2"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Highlander: what a caller may use, and its refusals"
+  }
+}

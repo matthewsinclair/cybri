@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ia020b535d2b920ec",
+  "origin": "01M8ME2J2KX14PE66T465BMVMG",
+  "realised": true,
+  "slug": "highlander-which-fields-of-a-parked-row-come-fro",
+  "title": "Highlander: which fields of a parked row come from its work",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nic's client checks a parked row against its work: repo and rev against the workspace, and each task's path, verb, and args (ic's tip e1692dd, `cybrisvcs/src/fatline/parked.rs:109-120`; its fake `fatline/testing.rs:710-737`). cc's `row_of` builds the same fields, and `class` from the policy (`cybrisvcs/src/host.rs:1012-1052`, `model/calls.rs:393-457`). The check is the edge check of hv's decision 95 and calls `WorkDigest::of` and `Work::plan`. Only the map from a planned task to a row is a copy: a new field from the work in `ParkedTask` would go unchecked, and the fake and the check agree, so the tests stay green.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nOne function in `model::calls` that makes a parked task from a planned task, which `row_of` and the check both call.\n\n## Size and owner\n\nSize S, for ic, with cc's function.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+}
