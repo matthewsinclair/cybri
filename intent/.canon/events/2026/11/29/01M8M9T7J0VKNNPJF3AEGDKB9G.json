@@ -1,0 +1,16 @@
+{
+  "id": "01M8M9T7J0VKNNPJF3AEGDKB9G",
+  "ts": "2026-11-29T18:41:55.269Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go after hv's decisions 89 to 91 and 94 to 96 (was todo 17). ic/81f8 in ic's scratch, worktrees/ic-81f8, holds nineteen commits on cc's 460d405 with a clean tree, tip 1eebf22. The first eighteen, to afe85cb, are green in the Desk's stretch 01M8M7MD (fmt rust, test rust 720 passed 0 failed, clippy, doc, format, on afe85cb's tree), and ic sent their END to vc and dc (host-bank/end-81f8.md). The nineteenth, 1eebf22, is hv's decision 96 (AC-81f8306a.33): approvals.list and approvals.grant connect through an ssh that may ask at the terminal for the approver key's passphrase (no BatchMode, PreferredAuthentications=publickey, no askpass, 120 s for hello); each other connection keeps BatchMode=yes; tests AT-81f8306a.130 to .134. It is NOT built: the Desk is held for fold 17. Next after the bounce: ask the Desk for a short dev run of the tip, fold any fmt into its commit, then send the END for 1eebf22 to vc and dc: the new tip, the tests, and the red map's new sums. Red map: host-bank/plant.zsh (dda9688b), sets 1 to 3 with dry, show, and undo, and host-bank/red-plan.tsv (a8034e8d, 104 rows); dry passes at 1eebf22, and the reds have not run (dc's chain). The ledger is host-bank/at-ledger.tsv. Open for the record: a parked job's identity, parked_at, lane, surface, and classes are the host's word. Scope (vc's todo 45; cc's plan, ninth form 42d326cd): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all."
+  }
+}
