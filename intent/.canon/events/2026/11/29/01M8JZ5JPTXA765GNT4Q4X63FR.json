@@ -1,0 +1,16 @@
+{
+  "id": "01M8JZ5JPTXA765GNT4Q4X63FR",
+  "ts": "2026-11-29T06:16:38.362Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 42,
+    "text": "The test of part 2 of the thesis of hv: less time by parallel work on two workers, gyges and rhadamanth (decision 54 of hv). The workload is the word of hv: W1, the 17 files of the green job at 8 revisions of devbin, one job for each revision (decision 58 of hv). devbin-vc ruled the open choices of cc under the pen (decision 68 of hv; the choices of cc in its scratch at 20261129/two-workers/choices.md, sha256 574aba52): two arms with 3 runs of each, the split named in the statements (6 revisions on rhadamanth and 2 on gyges, or 7 and 1 by the rule of cc), USD 2 a run with a stop at USD 5 in all, the policy values of cc, and no second build. By the model of cc, which no run has measured, the jobs' time gains 11.7 s, or 1.29 times, and the wall time of a session gains nothing, because each further job costs the Claude one submit of about 11.6 s. One submit for several revisions is the one lever for the wall time of a session, and it stays for hv (decision 60, ruling three). The part on gyges is the package ST1d6c2e2/977d of dc, size M, on the list of acts of dc (decision 67 of hv; the list in the scratch of dc at 20261129/gyges/acts.md, sha256 12e871ff): B1, a bank of dc on rhadamanth, and B2, its build, GREEN at 06:13:08Z, go now. Each act on gyges, G1 to G7, waits for the own go of hv, which devbin-vc put to hv by 06:02:49Z, then the ACK of gyges-sysadm of the notice of the act, and the grant of the Desk. The order: the run of the expected answers of W1 on rhadamanth (the driver of cc, on the binaries of B2), the go of hv for gyges, the acts of dc, the proof of the bring-up, whose time sets the split, the arms of ic (S), and one booked run of the arms alone on both hosts. If the measured times give no gain at 8 revisions, the count goes to hv again."
+  }
+}
