@@ -6,7 +6,9 @@
 //! key's forced command is `cybrid bridge`. The client says `hello` first,
 //! in this build's version, and keeps the host's answer. Its hello holds
 //! nothing that an agent chose, and it sends no other line until the
-//! answer to hello is whole and valid, within [`HELLO_WAIT`]. So a peer that
+//! answer to hello is whole and valid, within the endpoint's
+//! [`Endpoint::hello_wait`]: [`HELLO_WAIT`], or [`APPROVER_HELLO_WAIT`] for an
+//! ssh that may first ask the human for the key's passphrase. So a peer that
 //! is not a cybrid gets that one line and no more. A call names a method
 //! that the answer names. For each call the client sends one request line
 //! and reads one response line, through [`lines`](crate::fatline::lines),
@@ -50,6 +52,16 @@ use crate::wire::version::CURRENT;
 /// peer that does not answer in time ends the client's attempt.
 pub const HELLO_WAIT: Duration = Duration::from_secs(30);
 
+/// The longest that the approver's ssh waits for the answer to `hello`,
+/// which comes once the human has typed the key's passphrase (hv's decision
+/// 96).
+pub const APPROVER_HELLO_WAIT: Duration = Duration::from_secs(120);
+
+/// The variable and value that keep an OpenSSH program from asking through
+/// an askpass program: ssh, and ssh-keygen when it signs, ask the human at
+/// the terminal for a key's passphrase.
+pub const NO_ASKPASS: (&str, &str) = ("SSH_ASKPASS_REQUIRE", "never");
+
 /// The most that the client waits for an answer after `hello`, beyond the
 /// call's own bound. A call with no bound of its own, eg `status` or a chunk
 /// of a send, has this margin alone, so it holds the host's slowest answer
@@ -84,6 +96,29 @@ pub enum Endpoint {
   Ssh(Ssh),
 }
 
+impl Endpoint {
+  /// The endpoint as the approver's verbs reach it: an ssh that may ask the
+  /// human at the terminal for the key's passphrase (hv's decision 96).
+  pub fn for_approver(&self) -> Endpoint {
+    match self {
+      Endpoint::Socket(path) => Endpoint::Socket(path.clone()),
+      Endpoint::Ssh(ssh) => Endpoint::Ssh(Ssh {
+        asks_passphrase: true,
+        ..ssh.clone()
+      }),
+    }
+  }
+
+  /// How long a connection waits for the answer to `hello`: an ssh that may
+  /// ask for a passphrase waits while the human types it.
+  pub fn hello_wait(&self) -> Duration {
+    match self {
+      Endpoint::Ssh(ssh) if ssh.asks_passphrase => APPROVER_HELLO_WAIT,
+      _ => HELLO_WAIT,
+    }
+  }
+}
+
 /// A cybrid on another host, through ssh with an agent's key. The host's
 /// line for the key runs `cybrid bridge --identity <name>` in the place of
 /// the remote command that the client names, which is `false`.
@@ -98,6 +133,9 @@ pub struct Ssh {
   pub key: PathBuf,
   /// The known hosts file that holds the host's key: an absolute path.
   pub known_hosts: PathBuf,
+  /// Whether ssh may ask the human at the terminal for the key's passphrase,
+  /// as only the approver's verbs do.
+  pub asks_passphrase: bool,
 }
 
 impl Ssh {
@@ -109,17 +147,26 @@ impl Ssh {
       destination: destination.to_owned(),
       key: key.to_owned(),
       known_hosts: known_hosts.to_owned(),
+      asks_passphrase: false,
     }
   }
 
   /// The arguments that the client gives ssh. ssh reads no config file, so
-  /// only these arguments count. It opens no terminal, takes no escape, and
-  /// asks nothing. It offers the agent's key alone, with no agent. It
+  /// only these arguments count. It opens no terminal on the host, takes no
+  /// escape, and asks nothing, but for an ssh that may ask for its key's
+  /// passphrase: that one asks at the terminal, and offers the public key
+  /// alone, so it never asks for a password of the host. It offers the one
+  /// key, with no agent. It
   /// checks the host's key strictly against the one known hosts file. It
   /// keeps the link live with [`SERVER_ALIVE_INTERVAL_S`] and
   /// [`SERVER_ALIVE_COUNT_MAX`]. After `--` and the destination, it names
   /// the remote command `false`.
   pub fn args(&self) -> Vec<OsString> {
+    let asking = if self.asks_passphrase {
+      "PreferredAuthentications=publickey"
+    } else {
+      "BatchMode=yes"
+    };
     let mut args: Vec<OsString> = [
       "-F",
       "/dev/null",
@@ -127,7 +174,7 @@ impl Ssh {
       "-e",
       "none",
       "-o",
-      "BatchMode=yes",
+      asking,
       "-o",
       "IdentitiesOnly=yes",
       "-o",
@@ -187,8 +234,13 @@ impl Ssh {
     self.check()?;
     let (ours, theirs) = UnixStream::pair().map_err(ClientError::Stream)?;
     let input = OwnedFd::from(theirs.try_clone().map_err(ClientError::Stream)?);
+    // The command is a temporary, so it drops its copies of the child's
+    // ends of the pair as soon as ssh starts. Then the client reads the end
+    // of its stream when ssh exits. An ssh that may ask for the key's
+    // passphrase asks the human at the terminal, never an askpass program.
     let mut child = Command::new(&self.program)
       .args(self.args())
+      .envs(self.asks_passphrase.then_some(NO_ASKPASS))
       .stdin(Stdio::from(input))
       .stdout(Stdio::from(OwnedFd::from(theirs)))
       .spawn()
@@ -410,9 +462,9 @@ impl Drop for Client {
 
 impl Client {
   /// Reaches the cybrid at the endpoint, and says `hello` as `peer`. It
-  /// waits at most [`HELLO_WAIT`] for the answer.
+  /// waits at most [`Endpoint::hello_wait`] for the answer.
   pub fn connect(endpoint: &Endpoint, peer: &Peer) -> Result<Client, ClientError> {
-    Client::connect_within(endpoint, peer, HELLO_WAIT)
+    Client::connect_within(endpoint, peer, endpoint.hello_wait())
   }
 
   /// As [`Client::connect`], with a wait of its own for the answer to
@@ -433,7 +485,7 @@ impl Client {
     peer: &Peer,
     trace: Trace,
   ) -> Result<Client, ClientError> {
-    Client::open(endpoint, peer, HELLO_WAIT, Some(trace))
+    Client::open(endpoint, peer, endpoint.hello_wait(), Some(trace))
   }
 
   /// Reaches the cybrid at the endpoint, says `hello` as `peer`, and waits

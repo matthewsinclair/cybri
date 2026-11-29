@@ -650,12 +650,17 @@ pub fn run(
     Ok(call) => call,
     Err(error) => return Report::usage(&error),
   };
-  // The key that signs a grant is the approver's key of --ssh.
-  let key = match endpoint {
+  // Only the approvals let ssh ask the human for the key's passphrase
+  // (hv's decision 96), and the key that signs a grant is that key.
+  let endpoint = match command.verb {
+    Verb::ApprovalsList | Verb::ApprovalsGrant { .. } => endpoint.for_approver(),
+    _ => endpoint.clone(),
+  };
+  let key = match &endpoint {
     Endpoint::Ssh(ssh) => Some(ssh.key.as_path()),
     Endpoint::Socket(_) => None,
   };
-  connect(endpoint)
+  connect(&endpoint)
     .and_then(|mut client| call.make(&mut client, key))
     .unwrap_or_else(|error| Report::failure(&error))
 }

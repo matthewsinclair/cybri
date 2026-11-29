@@ -69,6 +69,7 @@ fn against_with_key(fake: &Fake, words: &[&str], key: &Path) -> Report {
     destination: "approver@host".to_owned(),
     key: key.to_owned(),
     known_hosts: key.with_extension("known_hosts"),
+    asks_passphrase: false,
   });
   let mut report = None;
   serving(fake, 1, |connector| {
@@ -925,5 +926,45 @@ fn a_send_that_fails_ends_by_what_failed_with_its_words_on_stderr() {
     assert_eq!(report.exit, exit, "{error}");
     assert_eq!(report.out, None, "{error}");
     assert_eq!(report.err, Some(format!("cybri: {error}\n")));
+  }
+}
+
+/// The acceptance test AT-81f8306a.132, for AC-81f8306a.33: approvals.list and
+/// approvals.grant connect through an ssh that can ask for the key's
+/// passphrase, and each other verb through one that cannot.
+#[test]
+fn only_the_approvals_connect_through_an_ssh_that_can_ask_for_a_passphrase() {
+  let digest = "a".repeat(64);
+  let cases: [(&[&str], bool); 3] = [
+    (&["approvals.list"], true),
+    (
+      &["approvals.grant", "j1", "--digest", &digest, "--host", "h1"],
+      true,
+    ),
+    (&["facts"], false),
+  ];
+  let ssh = Ssh::new(
+    "approver@host",
+    Path::new("/keys/approver"),
+    Path::new("/keys/known_hosts"),
+  );
+  for (words, asks) in cases {
+    let command = parse(&args(words)).unwrap();
+    let mut reached = None;
+    let connect = |endpoint: &Endpoint| {
+      reached = Some(endpoint.clone());
+      Err(ClientError::Closed)
+    };
+    let report = run(
+      &command,
+      &Endpoint::Ssh(ssh.clone()),
+      connect,
+      &mut &b""[..],
+    );
+    assert_eq!(report.exit, Exit::Failed, "{words:?}");
+    let Some(Endpoint::Ssh(used)) = reached else {
+      panic!("{words:?} did not connect through ssh");
+    };
+    assert_eq!(used.asks_passphrase, asks, "{words:?}");
   }
 }

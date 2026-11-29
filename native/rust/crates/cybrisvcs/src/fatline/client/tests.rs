@@ -396,6 +396,8 @@ fn failure(ssh: &Ssh) -> ClientError {
 }
 
 /// AT-f40ef29e.1 (with AT-40783178.1): ssh's arguments, with its keepalive.
+/// It is also the acceptance test AT-81f8306a.131, for AC-81f8306a.33: an ssh
+/// that is not the approver's keeps BatchMode=yes and no agent.
 #[test]
 fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_a_keepalive_and_false()
 {
@@ -717,4 +719,88 @@ fn a_call_that_gets_no_answer_sends_nothing_more_so_its_job_goes_on() {
   let read = host.join().unwrap();
   drop(client);
   assert_eq!(methods(&read), ["hello", "wait"]);
+}
+
+/// The ssh of the approver's verbs, to a host.
+fn approver_ssh() -> Ssh {
+  Ssh::new(
+    "approver@host",
+    Path::new("/keys/approver"),
+    Path::new("/keys/known_hosts"),
+  )
+}
+
+/// The words of ssh's arguments.
+fn words(ssh: &Ssh) -> Vec<String> {
+  ssh
+    .args()
+    .into_iter()
+    .map(|arg| arg.into_string().unwrap())
+    .collect()
+}
+
+/// The acceptance test AT-81f8306a.130, for AC-81f8306a.33: the approver's ssh
+/// can ask at the terminal for its key's passphrase: in the place of
+/// BatchMode=yes it offers the public key alone, so it never asks for a
+/// password of the host, and it still takes no agent.
+#[test]
+fn the_approver_s_ssh_asks_for_a_passphrase_with_the_public_key_alone_and_no_agent() {
+  let ssh = approver_ssh();
+  let Endpoint::Ssh(asking) = Endpoint::Ssh(ssh.clone()).for_approver() else {
+    panic!("an ssh endpoint stays an ssh endpoint");
+  };
+  let want: Vec<String> = words(&ssh)
+    .into_iter()
+    .map(|word| {
+      if word == "BatchMode=yes" {
+        "PreferredAuthentications=publickey".to_owned()
+      } else {
+        word
+      }
+    })
+    .collect();
+  assert_eq!(words(&asking), want);
+  assert!(
+    words(&asking)
+      .iter()
+      .any(|word| word == "IdentityAgent=none")
+  );
+}
+
+/// The acceptance test AT-81f8306a.133, for AC-81f8306a.33: the approver's
+/// ssh waits the criterion's 120 s for the answer to hello, and each other
+/// endpoint waits HELLO_WAIT.
+#[test]
+fn the_approver_s_ssh_waits_120_s_for_hello() {
+  let ssh = Endpoint::Ssh(approver_ssh());
+  assert_eq!(ssh.for_approver().hello_wait(), Duration::from_secs(120));
+  assert_eq!(ssh.hello_wait(), HELLO_WAIT);
+  let socket = Endpoint::Socket(PathBuf::from("/run/cybrid.sock"));
+  assert_eq!(socket.for_approver().hello_wait(), HELLO_WAIT);
+}
+
+/// The acceptance test AT-81f8306a.134, for AC-81f8306a.33: the approver's ssh
+/// asks at the terminal, never through an askpass program. A script in the
+/// place of ssh writes what it sees, and ends: the client reads that end at
+/// once, with the script's status.
+#[test]
+fn the_approver_s_ssh_takes_no_askpass() {
+  let dir = TestDir::new("ssh-askpass");
+  let seen = dir.path().join("askpass");
+  let ssh = fake_ssh(
+    dir.path(),
+    &format!(
+      "printf '%s' \"${{SSH_ASKPASS_REQUIRE:-unset}}\" > '{}'\nexit 1",
+      seen.display()
+    ),
+  );
+  let Endpoint::Ssh(asking) = Endpoint::Ssh(ssh).for_approver() else {
+    panic!("an ssh endpoint stays an ssh endpoint");
+  };
+  let error = failure(&asking);
+  assert_eq!(fs::read_to_string(&seen).unwrap(), "never", "{error}");
+  assert!(
+    matches!(error, ClientError::NoBridge { status: 1, .. }),
+    "the client gave {error}"
+  );
 }

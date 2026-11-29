@@ -703,6 +703,7 @@ pub fn fake_ssh(dir: &Path, body: &str) -> Ssh {
     destination: "agent@host".to_owned(),
     key: dir.join("agent.key"),
     known_hosts: dir.join("known_hosts"),
+    asks_passphrase: false,
   }
 }
 

@@ -8,6 +8,8 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 
+use crate::fatline::client::NO_ASKPASS;
+
 /// The program that signs: ssh-keygen, which the system's `PATH` finds.
 pub const SSH_KEYGEN: &str = "ssh-keygen";
 
@@ -49,7 +51,7 @@ pub fn sign(program: &Path, key: &Path, namespace: &str, text: &[u8]) -> Result<
     .args(["-q", "-Y", "sign", "-n", namespace, "-f"])
     .arg(key)
     .env_remove("SSH_AUTH_SOCK")
-    .env("SSH_ASKPASS_REQUIRE", "never")
+    .envs([NO_ASKPASS])
     .stdin(Stdio::piped())
     .stdout(Stdio::piped())
     .spawn()
