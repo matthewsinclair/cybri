@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T14:01:29Z:v0.49: vc - fold 15; the host bank builds as one stack"
+verblock: "2026-11-29T15:53:01Z:v0.50: vc - fold 16; the host bank's stack grows green"
 ---
 
 # Work In Progress
@@ -15,8 +15,9 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 - hv read the threat model's third draft (AC-0.4), and its fourth draft is on main (adf644a). The fourth draft records hv's design of step 5 (decision 91) and devbin-cc's finding that a seal line is the project's own report.
 - hv took each recommendation of cc's plan of the host bank (decision 89). Under hv's rule of one release cycle for all the code that is needed (decision 90), step 5's own parts are in the same stack. So the bank has one proof chain, one install on kovacs, one record run, and one move of the wire to cybri/0.2, about XL.
 - Step 5's design (decision 91): one approver identity, whose key lives only on rhadamanth, grants a parked job by the digest of its work, and never through an MCP tool. Each secret lives in a file of its own in cybrid's state directory on each host, reaches a task by a pipe, and is removed from the task's logs in each encoded form.
-- The package has 29 criteria (AC-81f8306a.1 to .29): 27 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
-- The stack so far: cc's shapes commit (317c8e03), ic's first part (d8a4b8b), and the written parts of cc, ic, and dc. Insight 3, a memory limit for each lane, joins it, because kovacs-sysadm read that systemd on kovacs applies MemoryMax to a user unit.
+- The package has 30 criteria (AC-81f8306a.1 to .30): 28 that the proof chain proves, and 2 that the record run on kovacs proves after the install. vc added .30 for the install's parts of the host bank, after dc checked its text.
+- The stack so far, each commit green by its builder's dev run: cc's shapes commit, its packages 4, 12, 3, 14, 15, 18, 20, and 21, and the types of 17, with check all green over them; ic's six commits on them; and dc's first commit, the install's parts. Still to come: cc's packages 5, 6, 7, 16, the host part of 8, and the rest of 17; ic's parts of 17, 8, and 5; and dc's package 12.
+- No test runs systemd. The fakes prove how the host reads a memory kill, and no real kill runs on kovacs in this bank, because a kill needs a test project in the policy of kovacs, which is an act of its own. vc puts this residual to hv with the install's go.
 - devbin's seal line is on devbin's main (5dda4aa), local, for devbin's next release, which needs hv's word. It is the one change that Cybri needs from devbin's release cycle.
 - The study of FleetLayer went to ccusage-vc for review by Ccusage's Team (decision 87).
 - While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83). hv sees only the windows on rhadamanth.
@@ -32,9 +33,9 @@ Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch 
 
 ## Upcoming Work
 
-- Now, after the Desk's bounce: the seats build the stack in the order of cc's plan (its ninth form, 42d326cd). Then one proof chain on the whole stack, which vc reads and lands.
-- For hv, with the install's notice: the go for the one install on kovacs, and the memory limit of each lane. cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof, 12 GiB of 15.07 GiB.
-- Then one record run on kovacs. It shows that no test result changes, and it reads each job unit's MemoryPeak.
+- Now, after the Desk's bounce: the seats finish the stack in the order of cc's plan (its ninth form, 42d326cd). Then the stack is made linear in the order cc, ic, dc, and dc runs one proof chain on it, which vc reads and lands.
+- For hv, with the install's notice: the go for the one install on kovacs, and the memory limit of each lane. cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof, 12 GiB of 15.07 GiB. Before the install, kovacs-sysadm checks that systemd on kovacs prints the memory peak in its summary of a unit, because the record run reads the peak there.
+- Then one record run on kovacs. It shows that no test result changes, and it reads the memory peak of each job unit.
 - For hv: devbin's next release, which carries the seal line, and its sweep. Then the live proof of the seal lens on a real project.
 - For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm.
 - From hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
@@ -55,6 +56,7 @@ Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch 
 - devbin's test of `brew style` fails on kovacs with today's Homebrew, and it can reach the network. It is devbin's issue Id4e6fa4, in devbin's next release, and vc gave devbin-dc the test's 71 lines of failure from the replay of step 2. Cybri's fix is on its own side: no brew in the reach of a job, so that test skips.
 - Cybri's TAP lens reads only the first `#` of a line, so a skipped bats test whose name holds a `#` reads as a pass. No test of Cybri or devbin hits it today. It is issue Id401266, and its fix is in package 4 of the host bank.
 - A path under the account's home on kovacs goes on a board with a tilde, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
-- An issue for Intent's project waits at the Desk for intent-vc: an announce is refused when one seat's inbox is at its bound.
+- Intent's issue Ie5462d5 (severity low) holds the refusal of an announce when one seat's inbox is at its bound. Intent has not put its fix in a sequence yet.
+- A job unit that succeeds is unloaded at its end, so its MemoryPeak cannot be read after the job. So cc's launcher runs systemd-run with no --quiet, and the summary line of the memory peak goes into cymgr's log.
 - Later gates are hv's: each act on kovacs, and a release of devbin.
 - For the pool's package of ST9bc6d82, hv sets its four limits and chooses its architecture from the prices.

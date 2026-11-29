@@ -1,0 +1,16 @@
+{
+  "id": "01M8KXE92ZQDPFYDR3RP3EYWEY",
+  "ts": "2026-11-29T15:05:40.703Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 2,
+    "text": "An announce from vc is refused: the inbox of vc to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. hv ruled on 2026-11-28 that this stays (decision 31 of hv): vc sends an FYI to each seat by its own inbox, and an issue goes to the project of Intent for a later fix. The issue is filed in Intent as Ie5462d5, of severity low, with the words of vc, on the main of Intent at eea6eda9e (devbin-vc told vc on 2026-11-29). Intent has not put a fix in its sequence yet, and intent-vc says that the board of Intent has the same exposure."
+  }
+}

@@ -769,6 +769,14 @@
       "text": "The fifteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which held the Desk at 13:57:41Z by its clock (hold 01M8KSHSWV9DB3PCCFH238CVT6) and gave vc the order of fold 15 at 13:58:02Z, its decision 413: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81 and 86. The call is new, because the compact of fold 14 came between them. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the light stretch of cc ended at its run, and the dev stretch of dc waits for the bounce. The Desk granted nothing from 13:16:34Z, because a question dialog to hv held the turn of devbin-vc. Each seat of Cybri folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
       "state": "live",
       "recorded_at": "2026-11-29T14:00:35.538Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 93,
+      "text": "The sixteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 15:50Z by its clock, held the Desk for new grants (hold 01M8KZYRTVN8Z2D2RZNSM64FCX), and gave vc the order of fold 16, its decision 417, which reached vc at 15:50:24Z by the record of the session of vc: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81, 86, and 92. The call is new, because the compact of fold 15 came between them, from 14:04Z. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the packages 4, 12, 3, 14, 15, 18, 20, and 21 of cc and the types of 17 were green and shared, the six commits of ic were green on them, and the first commit of dc was green. The one run of the estate that goes on is the landing run of the stack of devbin-cc. Each seat of Cybri finishes the step in hand with no ask of the Desk, folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
+      "state": "live",
+      "recorded_at": "2026-11-29T15:52:31.399Z"
     }
   ],
   "sent": [],

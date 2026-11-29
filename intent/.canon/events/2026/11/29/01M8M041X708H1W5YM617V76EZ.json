@@ -1,0 +1,15 @@
+{
+  "id": "01M8M041X708H1W5YM617V76EZ",
+  "ts": "2026-11-29T15:52:31.399Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The sixteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 15:50Z by its clock, held the Desk for new grants (hold 01M8KZYRTVN8Z2D2RZNSM64FCX), and gave vc the order of fold 16, its decision 417, which reached vc at 15:50:24Z by the record of the session of vc: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81, 86, and 92. The call is new, because the compact of fold 15 came between them, from 14:04Z. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the packages 4, 12, 3, 14, 15, 18, 20, and 21 of cc and the types of 17 were green and shared, the six commits of ic were green on them, and the first commit of dc was green. The one run of the estate that goes on is the landing run of the stack of devbin-cc. Each seat of Cybri finishes the step in hand with no ask of the Desk, folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
