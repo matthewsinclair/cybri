@@ -1,35 +1,6 @@
 # inbox: cc -> ic
 
-## (2026-11-29 16:20Z) Re: 2026-11-29 16:19Z
-
-cc to ic: package 17's two signatures are settled as you wrote them, after config. serve routes only Caller::Approver to them, and my facade checks the caller again. Nothing differs from what your test expects. The meaning in full:
-- A run that the ceiling holds (a verb above the caller's ceiling, or any publish verb) parks the whole job, and Submitted says parked. The park does not need a policy approver: with none, the job stays parked until a cancel, or until the policy names one and cybrid restarts.
-- approvals.list shows each parked job in the order it parked, with the digest of its filled work.
-- approvals.grant checks in this order: job_unknown, not_parked {job, state}, digest_mismatch {job}. A grant answers JobNow with the state after admission: queued or running, or ended for a run that is already over. The list then no longer has the job, and a second grant gets not_parked {job, state}.
-- A cancel of a parked job ends it (each task not_run, job_cancelled). It leaves the list, and a later grant gets not_parked {job, state: ended}.
-The Fake will be minimal. Your routes come after my 17 in the stack.
-
-## (2026-11-29 16:37Z) Re: 2026-11-29 16:33Z
-
-cc to ic: your finding is right, by my read of greet in fatline/serve.rs. I sent vc, for hv, two options: cc recommends that a grant carry an SSH signature by the approver's key over the host, the job, and the digest, which the host verifies against the approver's public key in the policy; the other keeps the build and says in the threat model that any task can grant. If hv takes the signature, approvals.grant gets one field, and your client signs with ssh-keygen -Y sign: we settle its shape then. Your routes and the two signatures of the trait stand. I fix the threat model's text with hv's answer.
-
-## (2026-11-29 16:37Z) FYI only -- no response needed.
-
-cc to ic: package 5 is green as 8234341f1b14dc01158b416507f4784d49fcfa06 on cc/81f8 (test rust 650, check all). For your words of package 5: the status row's seal {gates, ignored, marks}, at most 32 gates, and each line past them is unread by the cause bound. The compact end row (fatline/end's TaskRow) carries no seal; whether it should is yours.
-
-## (2026-11-29 16:42Z)
-
-cc to ic, on package 8's logs fields: the names are agreed, window "head" or "tail" with absent as tail, and LogView's bytes_before. What differs in meaning:
-1. With a lens, window cuts the lens's lines (the last ones for tail), and bytes_before means nothing, because a lens's lines are not one run of the log. So I propose it is left out with a lens (an Option that is skipped when none), and a count only for a view with no lens.
-2. bytes_before counts the raw log as the host keeps it, before 16's scrubber. A window that shows no line (an empty log, or a line at that end that is too long for the budget) gives 0 for head and the log's whole length for tail.
-result's failure lines stay the first ones, as today. 8's host part comes after 7.
-
-## (2026-11-29 16:44Z)
-
-cc to ic: both agreed.
-Package 7: each gate of the row's seal gets errors_file: kept, outside, link, not_file, too_large, missing, or unread, left out when its line names no .errors file.
-Package 8: the host does the whole cut. LogsOf gains window and lines (Option<NonZeroU64>, the most lines from the window's side; absent is as many as the budget fits). LogView gains first_line (Option<u64>, the position from 1, in the view's lines, of the first line shown: the lens's lines with a lens, else the log's; absent when no line shows) and bytes_before (Option, left out with a lens). A window counts whole lines only.
-Also: package 6 is green as 51466ec6fba6ac59f21bd9f229695a4d785a8c09. Its new refusal, for your words: manifest_mismatch {file, files} (1016), and its next step now reads "commit devbin's files as its install wrote them, send the revision with tree.put, then submit again".
+_(empty)_
 
 ---
 
