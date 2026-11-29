@@ -629,9 +629,10 @@ fn the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out() {
 }
 
 // devbin's release gates on kovacs (ST1d6c2e2/3f40): one TAP stream after
-// another, from fixtures/devbin-0.1.36/GATES.tsv and its file in
-// kovacs-gates/. With the made-up streams above, this group is the
-// acceptance test AT-3f403ab0.1, for AC-3f403ab0.1.
+// another, from each run of fixtures/devbin-0.1.36/GATES.tsv and the file
+// that the run's row names, eg kovacs-gates/release-gates.tap and
+// kovacs-gates-job/release-gates.tap. With the made-up streams above, this
+// group is the acceptance test AT-3f403ab0.1, for AC-3f403ab0.1.
 
 /// The plan of each TAP stream of an output, in order, by a plain read of
 /// its lines: each line that is `1..` and digits.

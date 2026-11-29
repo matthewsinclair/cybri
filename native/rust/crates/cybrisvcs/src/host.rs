@@ -46,6 +46,7 @@ pub mod workspace;
 
 pub use policy::{Grant, LaneLimits, Policy, PolicyError, Project, Rights, Secret};
 
+use std::collections::BTreeMap;
 use std::error::Error;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -69,7 +70,7 @@ use crate::model::ids::{HostName, IdentityName, JobId, Sha256, TaskPath};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
-use crate::model::work::{WorkError, Workspace};
+use crate::model::work::{PlannedTask, WorkError, Workspace};
 use crate::wire::line::canonical;
 
 /// The version of cybrid, which each result and the host's facts name.
@@ -723,10 +724,38 @@ impl Shared {
         ends.insert(task.path, Outcome { end, counts: None });
       }
     }
+    if let Some(line) = lost_line(&record.id, &plan, &ends) {
+      eprintln!("{line}");
+    }
     let verdict = fold(&plan, &ends).verdict;
     log.append(wall_clock(), EventKind::JobEnded { verdict })?;
     Ok(())
   }
+}
+
+/// The line for cybrid's log when the host ends a job that no cymgr runs,
+/// and some of its planned tasks have no end, so the fold reads each of
+/// them as lost. Nothing when each task has its end, eg after a cancel. A
+/// launcher can see a clean exit when a stop ends the job's unit: systemd
+/// counts the stop of a unit as a clean exit. So this line is the one that
+/// cybrid's log has of the loss (vc's todo 39).
+fn lost_line(
+  job: &JobId,
+  plan: &[PlannedTask<'_>],
+  ends: &BTreeMap<TaskPath, Outcome>,
+) -> Option<String> {
+  let lost: Vec<String> = plan
+    .iter()
+    .filter(|task| !ends.contains_key(&task.path))
+    .map(|task| task.path.to_string())
+    .collect();
+  (!lost.is_empty()).then(|| {
+    format!(
+      "cybrid: job {job} has no cymgr and no end, so the host ends it, with {} task(s) lost: {}",
+      lost.len(),
+      lost.join(", ")
+    )
+  })
 }
 
 /// Adds one entry at the end of the job's comlog.
@@ -735,3 +764,6 @@ fn append(dir: &JobDir, kind: EventKind) -> Result<(), HostError> {
   log.append(wall_clock(), kind)?;
   Ok(())
 }
+
+#[cfg(test)]
+mod tests;

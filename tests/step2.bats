@@ -58,7 +58,9 @@ REMOTE_COMMAND=false
 RUN=kovacs-gates-job
 
 # The job's bound must be at least this many times the gates' seconds in the
-# list: the first job on kovacs also takes cargo's cold downloads.
+# list: the job's workspace is a fresh tree with a target of its own, so the
+# job compiles each crate from cold. cargo takes its crates from kovacs's own
+# cache, so it downloads nothing.
 BOUND_TIMES=2
 
 # The longest wait, in seconds, from the submit until the job's unit is
