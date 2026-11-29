@@ -8,7 +8,8 @@ use crate::wire::wire_names::wire_names;
 wire_names! {
   /// A method of the protocol.
   pub enum Method {
-    /// The handshake: each side's version, and the methods the host serves.
+    /// The handshake: each side's version, and the methods that the host
+    /// serves for the caller.
     Hello => "hello",
     /// The host's facts: system, cores, memory, load, disk, lanes, and tool
     /// versions.

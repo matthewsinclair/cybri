@@ -168,7 +168,8 @@ pub struct Call {
 /// fake made by [`Fake::mirrored`] has a mirror too, which answers the tree
 /// methods. A fake made by [`Fake::filling`] fills a lens in each run that
 /// names none, as a host does. A fake made by [`Fake::approving`] admits an
-/// identity as the policy's approver.
+/// identity as the policy's approver. [`Fake::parking`] makes each submit
+/// park its job, and [`Fake::numbering`] gives each submit a job of its own.
 #[derive(Default)]
 pub struct Fake {
   calls: Mutex<Vec<Call>>,
@@ -195,6 +196,11 @@ pub struct Fake {
   fills: Option<LensName>,
   /// The identity that `admit` admits as the policy's approver.
   approver: Option<IdentityName>,
+  /// Whether each submit parks its job, as a host does for a run that waits
+  /// for the human's grant.
+  parks: bool,
+  /// Whether each submit gets a job of its own: `j1`, `j2`, and on.
+  numbers: bool,
 }
 
 impl Fake {
@@ -223,6 +229,18 @@ impl Fake {
       fills: Some(lens),
       ..Fake::default()
     }
+  }
+
+  /// This fake, whose submits park their jobs.
+  pub fn parking(mut self) -> Fake {
+    self.parks = true;
+    self
+  }
+
+  /// This fake, whose submits each get a job of their own, in their order.
+  pub fn numbering(mut self) -> Fake {
+    self.numbers = true;
+    self
   }
 
   /// A fake with a mirror. The mirror holds the revision of [`work`], and
@@ -394,13 +412,20 @@ impl Answer for Fake {
       let run = step.does.run_mut();
       run.lens = run.lens.or(self.fills);
     }
+    let job = if self.numbers {
+      let before = self.calls.lock().unwrap();
+      let submits = before.iter().filter(|call| call.method == Method::Submit);
+      JobId::parse(&format!("j{}", submits.count() + 1)).unwrap()
+    } else {
+      job()
+    };
     let submitted = Submitted {
-      job: job(),
+      job,
       lenses: filled.lenses(),
       exit_only_tasks: filled
         .exit_only_tasks()
         .map_err(|why| Refusal::WorkRefused { why })?,
-      parked: false,
+      parked: self.parks,
     };
     self.answer(Method::Submit, caller, &submit, submitted)
   }

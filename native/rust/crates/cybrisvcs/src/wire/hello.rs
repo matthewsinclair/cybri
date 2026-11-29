@@ -43,7 +43,7 @@ pub struct HelloOk {
   pub proto: ProtoVersion,
   /// The host's program.
   pub peer: Peer,
-  /// The methods the host serves, by name.
+  /// The methods that the host serves for the caller, by name.
   pub methods: Vec<String>,
 }
 

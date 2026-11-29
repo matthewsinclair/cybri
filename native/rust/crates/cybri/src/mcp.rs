@@ -825,6 +825,14 @@ impl Server {
       return Err(unfit(&format!("unknown field `{key}`")));
     }
     let submits = submits_at(&request, &sent, &revisions).map_err(|error| unfit(&error))?;
+    // The submits differ only in their revision and their request id, so the
+    // plan of the first stands for each.
+    if let Some(first) = submits.first() {
+      first
+        .work
+        .plan()
+        .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?;
+    }
     let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
     let mut rows = Vec::with_capacity(submits.len());
     let mut stopped = false;

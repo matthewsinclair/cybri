@@ -2,10 +2,10 @@
 //! through serve with the fake of the facade. Each tool's arguments,
 //! less `host`, are its method's params, and its answer is the method's
 //! result, but for cybri_wait, whose answer is the end of each job that has
-//! ended, cybri_logs, whose answer is a window of the log, and cybri_submit,
-//! whose answer also counts the tasks on an exit code alone. A refusal is a
-//! tool error with the host's error object, and
-//! an argument that does not fit is a tool error, with no call. The tests of
+//! ended, cybri_logs, whose answer is a window of the log, and cybri_submit
+//! with `revisions`, whose answer has a row for each revision. A refusal is a
+//! tool error with the host's error object, and an argument that does not fit
+//! is a tool error, with no call. The tests of
 //! a submit that sends a revision through a real cybrid, and of the log of
 //! tool calls, are in cybrid's tests/mcp.rs.
 //!
@@ -744,11 +744,12 @@ fn a_submit_s_answer_counts_the_tasks_that_end_on_their_exit_code_alone() {
 }
 
 /// The acceptance test AT-81f8306a.48, for AC-81f8306a.2: cybri_submit's
-/// answer names each step's lens as the host filled it. The host here fills
-/// tap in the one run of the fake's work, which names no lens.
+/// answer is its host's answer as it came, with each step's lens as the host
+/// filled it, and whether the job parked. The host here fills tap in the one
+/// run of the fake's work, which names no lens, and parks the job.
 #[test]
-fn a_submit_s_answer_names_each_step_s_lens_as_the_host_filled_it() {
-  let fake = Fake::filling(LensName::Tap);
+fn a_submit_s_answer_is_its_host_s_as_it_came_with_the_lenses_that_the_host_filled() {
+  let fake = Fake::filling(LensName::Tap).parking();
   let mut server = server_of(&["h1"]);
   let arguments = json!({ "request": "r1", "work": sent(&work()) });
   let result = tool(&mut server, &fake, "cybri_submit", arguments);
@@ -759,10 +760,8 @@ fn a_submit_s_answer_names_each_step_s_lens_as_the_host_filled_it() {
     json!(work().lenses()),
     "the control: the host filled a lens"
   );
-  assert_eq!(
-    result["structuredContent"]["lenses"], host["lenses"],
-    "{result}"
-  );
+  assert_eq!(host["parked"], json!(true), "the control: the host parked");
+  assert_eq!(result["structuredContent"], host, "{result}");
 }
 
 /// A part of the acceptance test AT-81f8306a.47, for AC-81f8306a.4: a
@@ -1140,15 +1139,29 @@ fn a_list_whose_revisions_share_their_first_hex_digits_is_a_tool_error_and_no_ca
   assert!(fake.methods().is_empty(), "the submit reached a host");
 }
 
+/// The acceptance test AT-81f8306a.57, for AC-81f8306a.2: a work that cannot
+/// be planned, at several revisions, is a tool error, and no call goes.
+#[test]
+fn a_work_that_cannot_be_planned_at_several_revisions_is_a_tool_error_and_no_call_goes() {
+  let mut arguments = submit_with(&[rev_of('1'), rev_of('2')]);
+  arguments["work"]["steps"] = json!([]);
+  let (result, fake) = submitted(arguments);
+  assert_eq!(result["isError"], json!(true), "{result}");
+  let text = result["content"][0]["text"].as_str().unwrap();
+  assert!(text.contains("cannot be planned"), "{text}");
+  assert!(fake.methods().is_empty(), "the submit reached a host");
+}
+
 /// A part of AT-6afed86c.3, changed at cybri/0.2: the answer has one row
 /// for each revision, in the list's order: the revision, and its host's
-/// answer as it came, with the lenses and the exit_only_tasks of that
-/// revision. The tool adds no count of its own. The host here fills tap in
-/// the run that names no lens, so its count is not the work's.
+/// answer as it came, with the job, the lenses, and the exit_only_tasks of
+/// that revision. The tool adds no count of its own. The host here fills tap
+/// in the run that names no lens, so its count is not the work's, and gives
+/// each submit a job of its own.
 #[test]
 fn the_answer_gives_each_revision_its_job_in_order_with_its_hosts_lenses_and_count() {
   let revisions = [rev_of('1'), rev_of('2')];
-  let fake = Fake::filling(LensName::Tap);
+  let fake = Fake::filling(LensName::Tap).numbering();
   let mut server = server_of(&["h1"]);
   let result = tool(&mut server, &fake, "cybri_submit", submit_with(&revisions));
   assert_eq!(result["isError"], json!(false), "{result}");

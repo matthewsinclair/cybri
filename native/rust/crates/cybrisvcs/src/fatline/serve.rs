@@ -400,9 +400,9 @@ pub fn served(answer: &dyn Answer, caller: &Caller) -> Vec<Method> {
 /// Whether `caller` reaches `method`, or the refusal that it gets: the
 /// policy's approver reaches hello and the approvals alone, and each other
 /// caller reaches each method but the approvals, which [`Method::reach`]
-/// gives to the human alone. It is the one home of that rule: serve checks
-/// each call by it, and the answer to `hello` names no method that it
-/// refuses.
+/// gives to the human alone. It is serve's one home of that rule: serve
+/// checks each call by it, and the answer to `hello` names no method that it
+/// refuses. A host checks the caller of an approval again.
 fn reached(caller: &Caller, method: Method) -> Result<(), Refusal> {
   let approval = method.reach() == Reach::Human;
   match caller {

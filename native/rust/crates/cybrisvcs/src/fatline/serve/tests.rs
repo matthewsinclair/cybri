@@ -346,12 +346,14 @@ fn each_method_that_hello_names_reaches_its_own_function_and_its_result_reaches_
 fn a_method_that_hello_does_not_name_gets_method_not_found_and_reaches_no_function() {
   let fake = Fake::default();
   let served = served(&fake, &Caller::Local);
+  let unserved: Vec<Method> = Method::ALL
+    .into_iter()
+    .filter(|m| !served.contains(m) && m.reach() != Reach::Human)
+    .collect();
+  assert!(!unserved.is_empty(), "each method is served");
   serving(&fake, 1, |connector| {
     let mut client = connector.connect();
     ok(client.hello(None));
-    let unserved = Method::ALL
-      .into_iter()
-      .filter(|m| !served.contains(m) && reached(&Caller::Local, *m).is_ok());
     for method in unserved {
       let error = refused(client.call(method, Some(json!({}))));
       assert_eq!(
