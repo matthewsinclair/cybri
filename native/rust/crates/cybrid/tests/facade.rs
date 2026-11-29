@@ -146,6 +146,7 @@ fn facts_give_the_host_its_system_its_lanes_its_tools_and_cybrid_s_version() {
     [Lane {
       lane: LaneName::parse(LANE).unwrap(),
       capacity: 1,
+      memory_max_bytes: None,
       in_use: 0,
     }]
   );

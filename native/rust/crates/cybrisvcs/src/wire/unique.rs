@@ -1,4 +1,5 @@
-//! Maps and sets whose read refuses a key, or an item, that comes twice.
+//! Maps and sets whose read refuses a key, or an item, that comes twice, and
+//! fields that must be there and can be null.
 //!
 //! serde_json keeps the last value of a key that comes twice in an object,
 //! and drops the first with no error. A file that a person writes, eg the
@@ -6,6 +7,10 @@
 //! is read with [`map`], and each list that stands for a set is read with
 //! [`set`]. A struct needs neither, because serde's derive refuses a field
 //! that comes twice.
+//!
+//! serde's derive also reads an `Option` field that is not there as `None`.
+//! So a field of such a file that must be there, and whose value can be
+//! null, is read with [`nullable`], which refuses a field that is not there.
 
 use std::collections::btree_map::Entry;
 use std::collections::{BTreeMap, BTreeSet};
@@ -33,6 +38,18 @@ where
   T: Deserialize<'de> + Ord + Display,
 {
   deserializer.deserialize_seq(Items(PhantomData))
+}
+
+/// Reads a field that must be there and whose value can be null. A field
+/// takes it with `#[serde(deserialize_with = "unique::nullable")]`. With no
+/// `default`, serde's derive then refuses the field when it is not there, in
+/// place of reading it as `None`.
+pub fn nullable<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+  D: Deserializer<'de>,
+  T: Deserialize<'de>,
+{
+  Option::<T>::deserialize(deserializer)
 }
 
 /// The visitor of [`map`].

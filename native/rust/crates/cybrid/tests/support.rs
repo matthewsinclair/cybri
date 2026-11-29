@@ -38,16 +38,18 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
 use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::view::About;
-use cybrisvcs::host::{Config, Grant, Host, Policy, Project, Workspaces};
+use cybrisvcs::host::{Config, Grant, Host, LaneLimits, Policy, Project, Rights, Workspaces};
 use cybrisvcs::job::files::{JobDir, Program};
 use cybrisvcs::job::machine::Rules;
 use cybrisvcs::model::calls::{Caller, Submit, Until, Wait};
 use cybrisvcs::model::event::{EventKind, Millis, Stream};
+use cybrisvcs::model::grant::{Ceiling, EffectClass};
 use cybrisvcs::model::ids::{
   HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
+use cybrisvcs::model::verbs::{ArgsShape, VerbSpec};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
 use cybrisvcs::wire::hello::Peer;
@@ -147,20 +149,27 @@ pub(crate) fn seen_by(
 
 /// The host's policy: one project, whose verb surface is `/usr/bin/env`, so
 /// that a verb's word is the program that its task runs, one lane, and one
-/// agent, whose grant names the project. The launcher `/usr/bin/env -i` has
-/// the contract of cywkr. It keeps no floor of free space.
+/// agent, whose grant names the project. Each verb builds, with no lens and
+/// no secret, and the agent and the host's own user run it with no
+/// approval. The launcher `/usr/bin/env -i` has the contract of cywkr. It
+/// keeps no floor of free space, no approver, and no secret.
 pub(crate) fn policy() -> Result<Policy, IdError> {
   let lane = LaneName::parse(LANE)?;
   let verbs = VERBS
     .into_iter()
-    .map(VerbName::parse)
-    .collect::<Result<_, _>>()?;
+    .map(|verb| Ok((VerbName::parse(verb)?, build_verb())))
+    .collect::<Result<_, IdError>>()?;
   let repo = RepoName::parse(REPO)?;
   let grant = Grant {
     projects: BTreeSet::from([repo.clone()]),
+    rights: rights(),
   };
   Ok(Policy {
     identities: BTreeMap::from([(IdentityName::parse(AGENT)?, grant)]),
+    local: rights(),
+    approver: None,
+    secrets: BTreeMap::new(),
+    devbin_manifests: BTreeSet::new(),
     min_free_bytes: 0,
     projects: BTreeMap::from([(
       repo,
@@ -174,7 +183,13 @@ pub(crate) fn policy() -> Result<Policy, IdError> {
         env: BTreeMap::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
       },
     )]),
-    lanes: BTreeMap::from([(lane, 1)]),
+    lanes: BTreeMap::from([(
+      lane,
+      LaneLimits {
+        jobs_at_once: 1,
+        memory_max_bytes: None,
+      },
+    )]),
     launcher: Program {
       path: PathBuf::from("/usr/bin/env"),
       args: vec!["-i".to_owned()],
@@ -185,6 +200,30 @@ pub(crate) fn policy() -> Result<Policy, IdError> {
       grace: Millis(2_000),
     },
   })
+}
+
+/// The entry of each verb of the test host: it builds, with no lens, no
+/// secret, and no shape of its arguments that a test meets.
+fn build_verb() -> VerbSpec {
+  VerbSpec {
+    class: EffectClass::Build,
+    lens: None,
+    secrets: BTreeSet::new(),
+    args: ArgsShape {
+      options: BTreeMap::new(),
+      values: None,
+    },
+  }
+}
+
+/// The rights of the test host's agent and of its own user: each verb that
+/// builds runs with no approval, with no secret, and with 4 open transfers.
+fn rights() -> Rights {
+  Rights {
+    ceiling: Ceiling::Change,
+    secrets: BTreeSet::new(),
+    transfers_at_once: 4,
+  }
 }
 
 /// What the test host says of itself.
@@ -537,6 +576,11 @@ pub(crate) fn full_home(name: &str) -> Fallible<Home> {
   Ok(home)
 }
 
+/// The entry of each verb of a [`Home`]'s policy file: it builds, with no
+/// lens, no secret, and no argument.
+const VERB_ENTRY: &str =
+  r#"{"class": "build", "lens": null, "secrets": [], "args": {"options": {}, "values": null}}"#;
+
 /// The verb surface of the test project of a [`Home`]. Each verb is one
 /// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
 /// test opens it.
@@ -583,8 +627,12 @@ impl Home {
   "host": "{HOST}",
   "state_dir": "{state}",
   "max_connections": 4,
+  "local": {{"ceiling": "change", "secrets": [], "transfers_at_once": 4}},
+  "approver": null,
+  "secrets": {{}},
+  "devbin": {{"manifests": []}},
   "min_free_bytes": 0,
-  "lanes": {{"{LANE}": {{"jobs_at_once": 1}}}},
+  "lanes": {{"{LANE}": {{"jobs_at_once": 1, "memory_max_bytes": null}}}},
   "launcher": {{"path": "/usr/bin/env", "args": ["-i"]}},
   "rules": {{"job_bound_s": 60, "tasks_at_once": 2, "grace_ms": 2000}},
   "tools": {{"sh": "1"}},
@@ -592,7 +640,11 @@ impl Home {
     "{REPO}": {{
       "repository": "{repo}",
       "surface": {{"path": "bin/surface"}},
-      "verbs": ["fail", "hold", "pass"],
+      "verbs": {{
+        "fail": {VERB_ENTRY},
+        "hold": {VERB_ENTRY},
+        "pass": {VERB_ENTRY}
+      }},
       "lane": "{LANE}",
       "env": {{"PATH": "/usr/bin:/bin"}}
     }}

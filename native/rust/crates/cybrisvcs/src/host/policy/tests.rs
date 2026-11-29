@@ -2,23 +2,41 @@ use serde_json::{Value, json};
 
 use super::*;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
+use crate::model::grant::EffectClass;
 use crate::model::ids::Rev;
+use crate::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape};
 use crate::model::work::{Does, OnFail, Run, Step, Workspace};
 use crate::wire::ErrorKind;
 
 /// The floor of free space in the test's file.
 const FLOOR: u64 = 1 << 30;
 
+/// The SHA-256 of the one devbin manifest that the test's file accepts.
+const MANIFEST: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
 /// A whole policy file, with each field. The identity `core` can use the
-/// project `devbin`, and the identity `idle` can use no project.
+/// project `devbin` with the secret `token`, the identity `idle` can use no
+/// project, and the identity `hv` grants approvals. The verb `test` builds,
+/// with TAP, and takes `--jobs <count>`, `--verbose`, and files. The verb
+/// `release` publishes, with the secret `token`, and takes no argument.
 fn file() -> Value {
   json!({
     "host": "rhadamanth",
     "state_dir": "/var/cybri/state",
     "max_connections": 16,
-    "identities": {"core": {"projects": ["devbin"]}, "idle": {"projects": []}},
+    "identities": {
+      "core": {"projects": ["devbin"], "ceiling": "build", "secrets": ["token"], "transfers_at_once": 2},
+      "idle": {"projects": [], "ceiling": "read", "secrets": [], "transfers_at_once": 1}
+    },
+    "local": {"ceiling": "change", "secrets": ["token"], "transfers_at_once": 4},
+    "approver": "hv",
+    "secrets": {"token": {"env": "REGISTRY_TOKEN"}},
+    "devbin": {"manifests": [MANIFEST]},
     "min_free_bytes": FLOOR,
-    "lanes": {"bats": {"jobs_at_once": 1}, "cargo": {"jobs_at_once": 2}},
+    "lanes": {
+      "bats": {"jobs_at_once": 1, "memory_max_bytes": null},
+      "cargo": {"jobs_at_once": 2, "memory_max_bytes": null}
+    },
     "launcher": {"path": "/opt/cybri/bin/cywkr", "args": []},
     "rules": {"job_bound_s": 3600, "tasks_at_once": 4, "grace_ms": 10000},
     "tools": {"bats": "1.13.0"},
@@ -26,12 +44,69 @@ fn file() -> Value {
       "devbin": {
         "repository": "/var/cybri/repos/devbin.git",
         "surface": {"path": "bin/devbin", "args": []},
-        "verbs": ["test"],
+        "verbs": {
+          "test": {
+            "class": "build",
+            "lens": "tap",
+            "secrets": [],
+            "args": {
+              "options": {"--jobs": {"value": {"count": [1, 64]}}, "--verbose": {"value": null}},
+              "values": {"type": {"file": null}, "min": 0, "max": 64}
+            }
+          },
+          "release": {
+            "class": "publish",
+            "lens": null,
+            "secrets": ["token"],
+            "args": {"options": {}, "values": null}
+          }
+        },
         "lane": "bats",
         "env": {"PATH": "/usr/bin:/bin"}
       }
     }
   })
+}
+
+/// The test verb's entry in [`file`].
+fn test_verb() -> VerbSpec {
+  VerbSpec {
+    class: EffectClass::Build,
+    lens: Some(LensName::Tap),
+    secrets: BTreeSet::new(),
+    args: ArgsShape {
+      options: BTreeMap::from([
+        (
+          OptionName::parse("--jobs").unwrap(),
+          OptionShape {
+            value: Some(ArgType::Count(1, 64)),
+          },
+        ),
+        (
+          OptionName::parse("--verbose").unwrap(),
+          OptionShape { value: None },
+        ),
+      ]),
+      values: Some(ValuesShape {
+        kind: ArgType::File(()),
+        min: 0,
+        max: 64,
+      }),
+    },
+  }
+}
+
+/// The release verb's entry in [`file`].
+fn release_verb() -> VerbSpec {
+  VerbSpec {
+    class: EffectClass::Publish,
+    lens: None,
+    secrets: BTreeSet::from([SecretName::parse("token").unwrap()]),
+    args: ArgsShape {
+      options: BTreeMap::new(),
+      values: None,
+    },
+  }
 }
 
 /// The file with one field set to `value`, by its path of keys.
@@ -57,6 +132,7 @@ fn without(path: &[&str]) -> String {
   file.to_string()
 }
 
+// AT-81f8306a.1: a whole file gives each new field of the policy (C1).
 #[test]
 fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_itself() {
   let read = parse(&file().to_string()).unwrap();
@@ -65,6 +141,7 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
 
   let policy = &read.policy;
   let devbin = RepoName::parse("devbin").unwrap();
+  let token = SecretName::parse("token").unwrap();
   assert_eq!(
     policy.identities,
     BTreeMap::from([
@@ -72,17 +149,58 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
         IdentityName::parse("core").unwrap(),
         Grant {
           projects: BTreeSet::from([devbin.clone()]),
+          rights: Rights {
+            ceiling: Ceiling::Build,
+            secrets: BTreeSet::from([token.clone()]),
+            transfers_at_once: 2,
+          },
         },
       ),
-      (IdentityName::parse("idle").unwrap(), Grant::default()),
+      (
+        IdentityName::parse("idle").unwrap(),
+        Grant {
+          projects: BTreeSet::new(),
+          rights: Rights {
+            ceiling: Ceiling::Read,
+            secrets: BTreeSet::new(),
+            transfers_at_once: 1,
+          },
+        },
+      ),
     ])
   );
+  assert_eq!(
+    policy.local,
+    Rights {
+      ceiling: Ceiling::Change,
+      secrets: BTreeSet::from([token.clone()]),
+      transfers_at_once: 4,
+    }
+  );
+  assert_eq!(policy.approver, Some(IdentityName::parse("hv").unwrap()));
+  assert_eq!(
+    policy.secrets,
+    BTreeMap::from([(
+      token,
+      Secret {
+        env: "REGISTRY_TOKEN".to_owned(),
+      },
+    )])
+  );
+  assert_eq!(
+    policy.devbin_manifests,
+    BTreeSet::from([Sha256::try_from(MANIFEST.to_owned()).unwrap()])
+  );
   assert_eq!(policy.min_free_bytes, FLOOR);
+  let limits = |jobs_at_once| LaneLimits {
+    jobs_at_once,
+    memory_max_bytes: None,
+  };
   assert_eq!(
     policy.lanes,
     BTreeMap::from([
-      (LaneName::parse("bats").unwrap(), 1),
-      (LaneName::parse("cargo").unwrap(), 2),
+      (LaneName::parse("bats").unwrap(), limits(1)),
+      (LaneName::parse("cargo").unwrap(), limits(2)),
     ])
   );
   assert_eq!(policy.launcher.path, PathBuf::from("/opt/cybri/bin/cywkr"));
@@ -99,7 +217,10 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
   assert_eq!(project.surface.path, PathBuf::from("bin/devbin"));
   assert_eq!(
     project.verbs,
-    BTreeSet::from([VerbName::parse("test").unwrap()])
+    BTreeMap::from([
+      (VerbName::parse("release").unwrap(), release_verb()),
+      (VerbName::parse("test").unwrap(), test_verb()),
+    ])
   );
   assert_eq!(
     project.env,
@@ -126,26 +247,28 @@ fn a_floor_of_0_keeps_no_floor() {
   assert_eq!(read.policy.min_free_bytes, 0);
 }
 
+// AT-81f8306a.3: a key that comes twice in each map of the file, the new
+// maps among them, is refused (C1).
 #[test]
 fn a_key_that_comes_twice_in_a_map_is_refused() {
   let text = file().to_string();
-  for (once, twice) in [
+  let whole = file();
+  let project = &whole["projects"]["devbin"];
+  for (key, value) in [
+    ("bats", &whole["lanes"]["bats"]),
+    ("bats", &whole["tools"]["bats"]),
+    ("PATH", &project["env"]["PATH"]),
+    ("core", &whole["identities"]["core"]),
+    ("token", &whole["secrets"]["token"]),
+    ("test", &project["verbs"]["test"]),
     (
-      r#""bats":{"jobs_at_once":1}"#,
-      r#""bats":{"jobs_at_once":1},"bats":{"jobs_at_once":2}"#,
-    ),
-    (r#""bats":"1.13.0""#, r#""bats":"1.13.0","bats":"1.14.0""#),
-    (
-      r#""PATH":"/usr/bin:/bin""#,
-      r#""PATH":"/usr/bin:/bin","PATH":"/bin""#,
-    ),
-    (
-      r#""core":{"projects":["devbin"]}"#,
-      r#""core":{"projects":["devbin"]},"core":{"projects":[]}"#,
+      "--jobs",
+      &project["verbs"]["test"]["args"]["options"]["--jobs"],
     ),
   ] {
-    assert!(text.contains(once), "{once} is not in {text}");
-    let repeated = text.replacen(once, twice, 1);
+    let once = format!(r#""{key}":{value}"#);
+    assert!(text.contains(&once), "{once} is not in {text}");
+    let repeated = text.replacen(&once, &format!("{once},{once}"), 1);
     assert!(
       matches!(parse(&repeated), Err(FileError::Shape(_))),
       "{repeated}"
@@ -164,38 +287,93 @@ fn a_key_that_comes_twice_in_a_map_is_refused() {
   );
 }
 
+// AT-81f8306a.4: an item that comes twice in each set of the file, the new
+// sets among them, is refused (C1).
 #[test]
 fn an_item_that_comes_twice_in_a_list_is_refused() {
-  for path in [
-    &["identities", "core", "projects"][..],
-    &["projects", "devbin", "verbs"],
+  let release = ["projects", "devbin", "verbs", "release", "secrets"];
+  let jobs = [
+    "projects", "devbin", "verbs", "test", "args", "options", "--jobs", "value",
+  ];
+  for (path, twice) in [
+    (
+      &["identities", "core", "projects"][..],
+      json!(["devbin", "devbin"]),
+    ),
+    (
+      &["identities", "core", "secrets"],
+      json!(["token", "token"]),
+    ),
+    (&["local", "secrets"], json!(["token", "token"])),
+    (&["devbin", "manifests"], json!([MANIFEST, MANIFEST])),
+    (&release, json!(["token", "token"])),
+    (&jobs, json!({"choice": ["unit", "unit"]})),
   ] {
-    let text = with(path, json!(["devbin", "devbin"]));
+    let text = with(path, twice);
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
   }
 }
 
+// AT-81f8306a.2: each new field is required, null where it can be null and
+// never left out, and a field that the file does not know is refused (C1).
 #[test]
 fn a_field_that_the_file_does_not_know_or_does_not_have_is_refused() {
+  fn at(parent: &[&'static str], key: &'static str) -> Vec<&'static str> {
+    [parent, &[key]].concat()
+  }
+  let test = ["projects", "devbin", "verbs", "test"];
+  let args = at(&test, "args");
+  let verbose = [&args[..], &["options", "--verbose"]].concat();
+  let values = at(&args, "values");
   for path in [
-    &["extra"][..],
-    &["rules", "job_bound_ms"],
-    &["lanes", "bats", "capacity"],
-    &["projects", "devbin", "command"],
-    &["identities", "core", "lanes"],
+    vec!["extra"],
+    vec!["rules", "job_bound_ms"],
+    vec!["lanes", "bats", "capacity"],
+    vec!["projects", "devbin", "command"],
+    vec!["identities", "core", "lanes"],
+    vec!["local", "projects"],
+    vec!["secrets", "token", "value"],
+    vec!["devbin", "surface"],
+    at(&test, "extra"),
+    at(&args, "extra"),
+    at(&verbose, "extra"),
+    at(&values, "extra"),
   ] {
-    let text = with(path, json!(1));
+    let text = with(&path, json!(1));
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
   }
   for path in [
-    &["host"][..],
-    &["state_dir"],
-    &["min_free_bytes"],
-    &["rules", "grace_ms"],
-    &["projects", "devbin", "verbs"],
-    &["identities", "core", "projects"],
+    vec!["host"],
+    vec!["state_dir"],
+    vec!["min_free_bytes"],
+    vec!["rules", "grace_ms"],
+    vec!["projects", "devbin", "verbs"],
+    vec!["identities", "core", "projects"],
+    vec!["identities", "core", "ceiling"],
+    vec!["identities", "core", "secrets"],
+    vec!["identities", "core", "transfers_at_once"],
+    vec!["local"],
+    vec!["local", "ceiling"],
+    vec!["local", "secrets"],
+    vec!["local", "transfers_at_once"],
+    vec!["approver"],
+    vec!["secrets"],
+    vec!["secrets", "token", "env"],
+    vec!["devbin"],
+    vec!["devbin", "manifests"],
+    vec!["lanes", "bats", "memory_max_bytes"],
+    at(&test, "class"),
+    at(&test, "lens"),
+    at(&test, "secrets"),
+    at(&test, "args"),
+    at(&args, "options"),
+    at(&args, "values"),
+    at(&verbose, "value"),
+    at(&values, "type"),
+    at(&values, "min"),
+    at(&values, "max"),
   ] {
-    let text = without(path);
+    let text = without(&path);
     assert!(matches!(parse(&text), Err(FileError::Shape(_))), "{text}");
   }
 }
@@ -238,6 +416,8 @@ fn a_surface_that_is_not_a_path_in_the_workspace_is_refused() {
   assert!(parse(&here).is_ok());
 }
 
+// AT-81f8306a.5: a count of 0 is refused, each grant's open transfers and a
+// lane's memory among them (C1).
 #[test]
 fn a_count_of_0_is_refused() {
   for path in [
@@ -245,6 +425,9 @@ fn a_count_of_0_is_refused() {
     &["rules", "tasks_at_once"],
     &["rules", "job_bound_s"],
     &["lanes", "bats", "jobs_at_once"],
+    &["lanes", "bats", "memory_max_bytes"],
+    &["identities", "core", "transfers_at_once"],
+    &["local", "transfers_at_once"],
   ] {
     let text = with(path, json!(0));
     assert!(
@@ -318,7 +501,10 @@ fn a_policy_that_breaks_a_rule_of_the_host_is_refused() {
     parse(&lane),
     Err(FileError::Policy(PolicyError::NoLane { .. }))
   ));
-  let local = with(&["identities"], json!({ LOCAL: {"projects": []} }));
+  let local = with(
+    &["identities"],
+    json!({ LOCAL: {"projects": [], "ceiling": "read", "secrets": [], "transfers_at_once": 1} }),
+  );
   assert!(matches!(
     parse(&local),
     Err(FileError::Policy(PolicyError::LocalIdentity))
@@ -521,4 +707,185 @@ fn a_linux_host_takes_a_file_that_names_systemd_user() {
 fn a_file_that_sets_jobs_run_in_to_null_is_refused() {
   let read = parse(&with(&["jobs_run_in"], json!(null)));
   assert!(matches!(read, Err(FileError::Shape(_))), "{read:?}");
+}
+
+/// The rule of the host that the file breaks.
+fn policy_error(text: &str) -> PolicyError {
+  match parse(text) {
+    Err(FileError::Policy(error)) => error,
+    other => panic!("{other:?} for {text}"),
+  }
+}
+
+// AT-81f8306a.6: the approver is null, or a name that is neither the host's
+// own user nor a key of identities (C1).
+#[test]
+fn the_approver_is_null_or_a_name_that_is_not_local_and_not_an_identity() {
+  let none = parse(&with(&["approver"], json!(null))).unwrap();
+  assert_eq!(none.policy.approver, None);
+  assert_eq!(
+    policy_error(&with(&["approver"], json!(LOCAL))),
+    PolicyError::LocalApprover
+  );
+  assert_eq!(
+    policy_error(&with(&["approver"], json!("core"))),
+    PolicyError::ApproverIsIdentity {
+      identity: IdentityName::parse("core").unwrap(),
+    }
+  );
+}
+
+// AT-81f8306a.7: each secret that a grant or a verb names is a secret of the
+// policy, and each secret's variable is a name that a shell can use, not
+// TMPDIR, not another secret's, and not one that the verb's project sets
+// (C1).
+#[test]
+fn each_secret_is_one_of_the_policy_and_has_a_variable_of_its_own() {
+  let nothere = SecretName::parse("nothere").unwrap();
+  assert_eq!(
+    policy_error(&with(
+      &["identities", "core", "secrets"],
+      json!(["nothere"])
+    )),
+    PolicyError::GrantSecret {
+      identity: Some(IdentityName::parse("core").unwrap()),
+      secret: nothere.clone(),
+    }
+  );
+  assert_eq!(
+    policy_error(&with(&["local", "secrets"], json!(["nothere"]))),
+    PolicyError::GrantSecret {
+      identity: None,
+      secret: nothere.clone(),
+    }
+  );
+  assert_eq!(
+    policy_error(&with(
+      &["projects", "devbin", "verbs", "release", "secrets"],
+      json!(["nothere"])
+    )),
+    PolicyError::VerbSecret {
+      repo: RepoName::parse("devbin").unwrap(),
+      verb: VerbName::parse("release").unwrap(),
+      secret: nothere,
+    }
+  );
+  for env in ["NOT-A-NAME", "1ST", "", TMPDIR] {
+    let error = policy_error(&with(&["secrets", "token", "env"], json!(env)));
+    assert!(matches!(error, PolicyError::SecretEnv { .. }), "{env:?}");
+  }
+  let mut twice = file();
+  twice["secrets"]["other"] = json!({"env": "REGISTRY_TOKEN"});
+  assert!(matches!(
+    policy_error(&twice.to_string()),
+    PolicyError::SecretEnvTwice { .. }
+  ));
+  let clash = with(&["projects", "devbin", "env", "REGISTRY_TOKEN"], json!("x"));
+  assert!(matches!(
+    policy_error(&clash),
+    PolicyError::SecretEnvInProject { .. }
+  ));
+}
+
+// AT-81f8306a.8: the policy gives a verb the lens tap or null, and refuses
+// each other lens (C1).
+#[test]
+fn the_policy_gives_a_verb_the_lens_tap_or_null() {
+  let lens = ["projects", "devbin", "verbs", "test", "lens"];
+  let none = parse(&with(&lens, json!(null))).unwrap();
+  let test = VerbName::parse("test").unwrap();
+  let devbin = RepoName::parse("devbin").unwrap();
+  assert_eq!(none.policy.projects[&devbin].verbs[&test].lens, None);
+  assert!(matches!(
+    policy_error(&with(&lens, json!("cargo-test"))),
+    PolicyError::VerbLens { .. }
+  ));
+}
+
+// AT-81f8306a.9: a verb's arguments have a shape that an argument can fit,
+// and a name of an option, a choice, a text, a count, or the values' counts
+// that no argument could fit is refused (C1).
+#[test]
+fn a_shape_of_arguments_that_no_argument_could_fit_is_refused() {
+  for name in ["--", "-", "jobs", "--jobs=4", "---jobs", "--j_b", "-\u{e4}"] {
+    let mut bad = file();
+    bad["projects"]["devbin"]["verbs"]["test"]["args"]["options"] =
+      json!({ name: {"value": null} });
+    assert!(
+      matches!(parse(&bad.to_string()), Err(FileError::Shape(_))),
+      "{name:?}"
+    );
+  }
+  let jobs = [
+    "projects", "devbin", "verbs", "test", "args", "options", "--jobs", "value",
+  ];
+  let values = ["projects", "devbin", "verbs", "test", "args", "values"];
+  let shape_error = |text: String| match policy_error(&text) {
+    PolicyError::VerbArgs { source, .. } => source,
+    other => panic!("{other:?} for {text}"),
+  };
+  assert_eq!(
+    shape_error(with(&jobs, json!({"choice": []}))),
+    ShapeError::ChoiceEmpty
+  );
+  for value in ["-x", "", "a\u{200b}b", "tab\there"] {
+    assert_eq!(
+      shape_error(with(&jobs, json!({ "choice": [value] }))),
+      ShapeError::ChoiceValue {
+        value: value.to_owned(),
+      },
+      "{value:?}"
+    );
+  }
+  assert_eq!(
+    shape_error(with(&jobs, json!({"text": 0}))),
+    ShapeError::TextZero
+  );
+  assert_eq!(
+    shape_error(with(&jobs, json!({"count": [9, 1]}))),
+    ShapeError::CountRange { lo: 9, hi: 1 }
+  );
+  for (min, max) in [(0, 0), (3, 2)] {
+    let text = with(
+      &values,
+      json!({"type": {"file": null}, "min": min, "max": max}),
+    );
+    assert_eq!(shape_error(text), ShapeError::ValuesRange { min, max });
+  }
+  for fits in [
+    json!({"choice": ["unit", "smoke"]}),
+    json!({"text": 64}),
+    json!({"count": [1, 1]}),
+  ] {
+    assert!(parse(&with(&jobs, fits.clone())).is_ok(), "{fits}");
+  }
+}
+
+// AT-81f8306a.10: a lane's memory limit is null, or a count that only a host
+// whose jobs run in systemd's user units takes (C1).
+#[test]
+fn a_lane_s_memory_limit_needs_jobs_that_run_in_systemd_s_user_units() {
+  let limit = 1_u64 << 33;
+  let bats = LaneName::parse("bats").unwrap();
+  let shapes = || {
+    BTreeMap::from([(
+      bats.clone(),
+      LaneShape {
+        jobs_at_once: 1,
+        memory_max_bytes: Some(limit),
+      },
+    )])
+  };
+  let units = lanes(shapes(), &JobsRunIn::SystemdUser).unwrap();
+  assert_eq!(units[&bats].memory_max_bytes, Some(limit));
+  let session = lanes(shapes(), &JobsRunIn::Session).unwrap_err();
+  assert!(
+    matches!(session, FileError::MemoryLimit { .. }),
+    "{session}"
+  );
+  let read = parse(&with(&["lanes", "bats", "memory_max_bytes"], json!(limit)));
+  assert!(
+    matches!(read, Err(FileError::MemoryLimit { .. })),
+    "a file whose jobs run in sessions refuses a limit: {read:?}"
+  );
 }

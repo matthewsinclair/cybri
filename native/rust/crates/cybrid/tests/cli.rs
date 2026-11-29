@@ -282,7 +282,10 @@ fn bridge_by_ssh(home: &Home, ran: &Path) -> Ssh {
 fn name_the_agent(home: &Home) -> Fallible<()> {
   let mut policy: Value = serde_json::from_slice(&fs::read(&home.policy)?)?;
   let mut identities = Map::new();
-  identities.insert(AGENT.to_owned(), json!({ "projects": [REPO] }));
+  identities.insert(
+    AGENT.to_owned(),
+    json!({ "projects": [REPO], "ceiling": "change", "secrets": [], "transfers_at_once": 4 }),
+  );
   policy
     .as_object_mut()
     .ok_or("the home's policy is not an object")?

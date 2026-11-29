@@ -184,7 +184,7 @@ fn absolute(what: &'static str, path: &Path) -> Result<(), SpecError> {
 
 /// True for a name that a shell can use: a letter or `_`, then letters,
 /// digits, and `_`.
-fn is_name(name: &str) -> bool {
+pub(crate) fn is_name(name: &str) -> bool {
   let mut bytes = name.bytes();
   bytes
     .next()

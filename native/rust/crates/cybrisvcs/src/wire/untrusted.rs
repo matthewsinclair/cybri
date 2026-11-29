@@ -85,6 +85,13 @@ pub fn sanitise(raw: &str) -> String {
   out
 }
 
+/// True if `text` holds a character that [`sanitise`] removes, tab and
+/// newline among them: a control or hidden character. A value that the
+/// policy or an agent gives as one argument must hold none.
+pub(crate) fn holds_hidden(text: &str) -> bool {
+  text.chars().any(is_removed)
+}
+
 fn is_removed(c: char) -> bool {
   matches!(
     c,

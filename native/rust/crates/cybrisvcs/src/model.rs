@@ -20,8 +20,12 @@
 //! - Trees go to a host. [`tree`] holds the shapes of `tree.have`, which
 //!   says which revisions the host's mirror holds, and of `tree.put`, which
 //!   sends a git bundle to the mirror in chunks.
+//! - The host's policy gives each verb of a project an entry: its class, its
+//!   lens, its secrets, and the shape of its arguments ([`verbs`]). `config`
+//!   shows the caller the policy in effect for it ([`config`]).
 
 pub mod calls;
+pub mod config;
 pub mod counts;
 pub mod event;
 pub mod facts;
@@ -32,6 +36,7 @@ pub mod refusal;
 pub mod result;
 pub mod state;
 pub mod tree;
+pub mod verbs;
 pub mod verdict;
 pub mod work;
 

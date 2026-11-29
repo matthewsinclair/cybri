@@ -1,10 +1,11 @@
 //! The host's policy, and the file that cybrid reads it from.
 //!
 //! [`Policy`] is what the host takes from its owner: the identities that it
-//! takes, each project and its verbs, each lane, the launcher, and the rules
-//! of each job. It gives no right to run a command of the agent's own (hv's
-//! decision 4): a task runs only its project's surface with one of the
-//! project's verbs.
+//! takes, what the host's own user gets, the approver, the secrets, each
+//! project and the entry of each of its verbs, each lane, the launcher, and
+//! the rules of each job. It gives no right to run a command of the agent's
+//! own (hv's decision 4): a task runs only its project's surface with one of
+//! the project's verbs.
 //!
 //! cybrid's daemon mode reads the policy from a file of JSON: see
 //! [`parse`] for its fields. The meaning of each field is cc's, and the
@@ -25,13 +26,15 @@ use crate::host::admission::LOCAL;
 use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
-use crate::job::files::{Program, SpecError, check_programs};
+use crate::job::files::{Program, SpecError, TMPDIR, check_programs, is_name};
 use crate::job::machine::Rules;
 use crate::model::calls::Caller;
 use crate::model::event::Millis;
-use crate::model::grant::{Widening, Widenings};
-use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, VerbName};
+use crate::model::grant::{Ceiling, Widening, Widenings};
+use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, SecretName, Sha256, VerbName};
+use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
+use crate::model::verbs::{ShapeError, VerbSpec};
 use crate::model::work::Work;
 use crate::wire::unique;
 
@@ -40,12 +43,27 @@ use crate::wire::unique;
 pub struct Policy {
   /// The agents' identities that the host takes, each with its grant. The
   /// host's own user is not one of them: it needs no entry, and it can use
-  /// each project of the policy.
+  /// each project of the policy, with the rights of [`Policy::local`].
   pub identities: BTreeMap<IdentityName, Grant>,
+  /// What the host's own user gets beside each project of the policy. The
+  /// local socket cannot tell a person from a task (T1 of the threat
+  /// model), so the policy says what a local caller can do.
+  pub local: Rights,
+  /// The identity whose key grants a parked approval, or `None` when the
+  /// host takes no grant. It is not a key of `identities`: it has no
+  /// projects, and the host serves it only hello and the approvals.
+  pub approver: Option<IdentityName>,
+  /// Each secret that a verb can get, by its name. Its value is only in its
+  /// own file in cybrid's state directory, never in the policy.
+  pub secrets: BTreeMap<SecretName, Secret>,
+  /// The SHA-256 of each `bin/.devbin/manifest.sha256` that the host
+  /// accepts. At a revision whose manifest has one of them, a project whose
+  /// surface is `bin/devbin` takes the seal lens.
+  pub devbin_manifests: BTreeSet<Sha256>,
   /// Each project that the host serves.
   pub projects: BTreeMap<RepoName, Project>,
-  /// Each lane, and how many jobs it runs at one time.
-  pub lanes: BTreeMap<LaneName, u32>,
+  /// Each lane, with its limits.
+  pub lanes: BTreeMap<LaneName, LaneLimits>,
   /// The program that starts each task: cywkr.
   pub launcher: Program,
   /// What the host gives each job.
@@ -57,12 +75,45 @@ pub struct Policy {
 }
 
 /// What the host's policy gives one agent identity: the projects that it
-/// can use. It is the host's own grant, not a grant that an agent hands
-/// down (`model::grant`).
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+/// can use, and its rights. It is the host's own grant, not a grant that an
+/// agent hands down (`model::grant`).
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Grant {
   /// The projects that the identity can submit work for and send trees to.
   pub projects: BTreeSet<RepoName>,
+  /// What the identity can do in them.
+  pub rights: Rights,
+}
+
+/// What a caller can do beside its projects: the same for an agent
+/// identity and for the host's own user.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Rights {
+  /// The highest class of verb that the caller runs with no approval. A
+  /// publish verb always waits for the human's approval.
+  pub ceiling: Ceiling,
+  /// The secrets that the caller's runs can get, by their names.
+  pub secrets: BTreeSet<SecretName>,
+  /// The most transfers that the caller holds open at one time.
+  pub transfers_at_once: u32,
+}
+
+/// One secret of the policy.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Secret {
+  /// The variable that carries the secret's value in a task.
+  pub env: String,
+}
+
+/// The limits of one lane.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LaneLimits {
+  /// How many jobs the lane runs at one time.
+  pub jobs_at_once: u32,
+  /// The most memory, in bytes, that each job of the lane can use, or
+  /// `None` for no limit. Only a host whose jobs run in systemd's user units
+  /// can apply a limit.
+  pub memory_max_bytes: Option<u64>,
 }
 
 /// What the host's policy says of one project.
@@ -76,10 +127,10 @@ pub struct Project {
   /// job's revision. That rule is the read's alone: a policy that code
   /// builds, eg a test's with `/usr/bin/env`, can name any program.
   pub surface: Program,
-  /// The verbs that a job of the project can run. A task runs only the
-  /// surface with one of them, so the host gives no right to run a command
-  /// of the agent's own (hv's decision 4).
-  pub verbs: BTreeSet<VerbName>,
+  /// The verbs that a job of the project can run, each with its entry. A
+  /// task runs only the surface with one of them, so the host gives no right
+  /// to run a command of the agent's own (hv's decision 4).
+  pub verbs: BTreeMap<VerbName, VerbSpec>,
   /// The whole environment of each task, with nothing from cybrid's own:
   /// cymgr starts the launcher with no environment, and cywkr gives the
   /// task only these variables and `TMPDIR`, which the host sets to the
@@ -109,17 +160,144 @@ pub enum PolicyError {
     /// The project.
     repo: RepoName,
   },
+  /// The approver has the name that stands for the host's own user.
+  #[error("the policy's approver is named {LOCAL}, which stands for the host's own user")]
+  LocalApprover,
+  /// The approver is also a key of `identities`.
+  #[error(
+    "the approver {identity} is also an identity of the policy: the approver has no projects"
+  )]
+  ApproverIsIdentity {
+    /// The identity.
+    identity: IdentityName,
+  },
+  /// A grant names a secret that the policy does not have. `identity` is
+  /// `None` for the host's own user.
+  #[error(
+    "{}'s grant names secret {secret}, which the policy does not have",
+    caller_name(.identity.as_ref())
+  )]
+  GrantSecret {
+    /// The identity, or `None` for the host's own user.
+    identity: Option<IdentityName>,
+    /// The secret.
+    secret: SecretName,
+  },
+  /// A verb names a secret that the policy does not have.
+  #[error("verb {verb} of project {repo} names secret {secret}, which the policy does not have")]
+  VerbSecret {
+    /// The project.
+    repo: RepoName,
+    /// The verb.
+    verb: VerbName,
+    /// The secret.
+    secret: SecretName,
+  },
+  /// A secret's variable is not a name that a shell can use, or it is
+  /// `TMPDIR`, which the host sets for each task.
+  #[error(
+    "secret {secret}'s variable {env:?} is not a name that a shell can use, or it is {TMPDIR}"
+  )]
+  SecretEnv {
+    /// The secret.
+    secret: SecretName,
+    /// The variable.
+    env: String,
+  },
+  /// Two secrets have the same variable.
+  #[error("secrets {first} and {second} have the same variable {env}")]
+  SecretEnvTwice {
+    /// The secret that comes first in the order of names.
+    first: SecretName,
+    /// The other secret.
+    second: SecretName,
+    /// The variable.
+    env: String,
+  },
+  /// A verb's secret has a variable that its project's environment sets too.
+  #[error(
+    "verb {verb} of project {repo} gets secret {secret} in {env}, which the project's environment sets too"
+  )]
+  SecretEnvInProject {
+    /// The project.
+    repo: RepoName,
+    /// The verb.
+    verb: VerbName,
+    /// The secret.
+    secret: SecretName,
+    /// The variable.
+    env: String,
+  },
+  /// A verb's lens is one that the host fills itself, or one that the
+  /// policy cannot give.
+  #[error(
+    "verb {verb} of project {repo} has lens {}: the policy gives a verb tap or null",
+    .lens.as_str()
+  )]
+  VerbLens {
+    /// The project.
+    repo: RepoName,
+    /// The verb.
+    verb: VerbName,
+    /// The lens.
+    lens: LensName,
+  },
+  /// A verb's arguments have a shape that no argument could fit.
+  #[error("verb {verb} of project {repo}: {source}")]
+  VerbArgs {
+    /// The project.
+    repo: RepoName,
+    /// The verb.
+    verb: VerbName,
+    /// Why.
+    source: ShapeError,
+  },
+}
+
+/// The name of a caller in an error: the identity, or the host's own user.
+fn caller_name(identity: Option<&IdentityName>) -> String {
+  identity.map_or_else(
+    || "the host's own user".to_owned(),
+    |identity| format!("identity {identity}"),
+  )
 }
 
 impl Policy {
-  /// Checks the rules that the host needs of its policy.
+  /// How many jobs each lane runs at one time, for the book's admission.
+  pub fn jobs_at_once(&self) -> BTreeMap<LaneName, u32> {
+    self
+      .lanes
+      .iter()
+      .map(|(lane, limits)| (lane.clone(), limits.jobs_at_once))
+      .collect()
+  }
+
+  /// Checks the rules that the host needs of its policy: the callers and
+  /// their grants, the secrets, and the projects with their verbs.
   pub fn check(&self) -> Result<(), PolicyError> {
+    self.check_callers()?;
+    self.check_secrets()?;
+    self.check_projects()
+  }
+
+  /// The identities, the approver, and each grant's projects and secrets.
+  fn check_callers(&self) -> Result<(), PolicyError> {
     if self
       .identities
       .keys()
       .any(|identity| identity.as_str() == LOCAL)
     {
       return Err(PolicyError::LocalIdentity);
+    }
+    if let Some(approver) = &self.approver {
+      if approver.as_str() == LOCAL {
+        return Err(PolicyError::LocalApprover);
+      }
+      if self.identities.contains_key(approver) {
+        return Err(PolicyError::ApproverIsIdentity {
+          identity: approver.clone(),
+        });
+      }
     }
     for (identity, grant) in &self.identities {
       if let Some(repo) = grant
@@ -132,7 +310,56 @@ impl Policy {
           repo: repo.clone(),
         });
       }
+      self.check_grant_secrets(Some(identity), &grant.rights)?;
     }
+    self.check_grant_secrets(None, &self.local)
+  }
+
+  /// Each secret of a grant is a secret of the policy. `identity` is `None`
+  /// for the host's own user.
+  fn check_grant_secrets(
+    &self,
+    identity: Option<&IdentityName>,
+    rights: &Rights,
+  ) -> Result<(), PolicyError> {
+    match rights
+      .secrets
+      .iter()
+      .find(|secret| !self.secrets.contains_key(*secret))
+    {
+      Some(secret) => Err(PolicyError::GrantSecret {
+        identity: identity.cloned(),
+        secret: secret.clone(),
+      }),
+      None => Ok(()),
+    }
+  }
+
+  /// Each secret's variable is a name that a shell can use, is not
+  /// `TMPDIR`, and is not the variable of another secret.
+  fn check_secrets(&self) -> Result<(), PolicyError> {
+    let mut seen: BTreeMap<&str, &SecretName> = BTreeMap::new();
+    for (secret, Secret { env }) in &self.secrets {
+      if !is_name(env) || env == TMPDIR {
+        return Err(PolicyError::SecretEnv {
+          secret: secret.clone(),
+          env: env.clone(),
+        });
+      }
+      if let Some(first) = seen.insert(env, secret) {
+        return Err(PolicyError::SecretEnvTwice {
+          first: first.clone(),
+          second: secret.clone(),
+          env: env.clone(),
+        });
+      }
+    }
+    Ok(())
+  }
+
+  /// Each project's lane is a lane of the policy, and each verb's entry is
+  /// one that the host can use.
+  fn check_projects(&self) -> Result<(), PolicyError> {
     for (repo, project) in &self.projects {
       if !self.lanes.contains_key(&project.lane) {
         return Err(PolicyError::NoLane {
@@ -140,8 +367,52 @@ impl Policy {
           lane: project.lane.clone(),
         });
       }
+      for (verb, spec) in &project.verbs {
+        self.check_verb(repo, project, verb, spec)?;
+      }
     }
     Ok(())
+  }
+
+  /// A verb's lens is tap or none, each of its secrets is a secret of the
+  /// policy whose variable the project's environment does not set, and its
+  /// arguments have a shape that an argument can fit.
+  fn check_verb(
+    &self,
+    repo: &RepoName,
+    project: &Project,
+    verb: &VerbName,
+    spec: &VerbSpec,
+  ) -> Result<(), PolicyError> {
+    if let Some(lens) = spec.lens.filter(|lens| *lens != LensName::Tap) {
+      return Err(PolicyError::VerbLens {
+        repo: repo.clone(),
+        verb: verb.clone(),
+        lens,
+      });
+    }
+    for secret in &spec.secrets {
+      let Some(Secret { env }) = self.secrets.get(secret) else {
+        return Err(PolicyError::VerbSecret {
+          repo: repo.clone(),
+          verb: verb.clone(),
+          secret: secret.clone(),
+        });
+      };
+      if project.env.contains_key(env) {
+        return Err(PolicyError::SecretEnvInProject {
+          repo: repo.clone(),
+          verb: verb.clone(),
+          secret: secret.clone(),
+          env: env.clone(),
+        });
+      }
+    }
+    spec.args.check().map_err(|source| PolicyError::VerbArgs {
+      repo: repo.clone(),
+      verb: verb.clone(),
+      source,
+    })
   }
 
   /// The project that the caller can use. The host's own user can use each
@@ -190,7 +461,10 @@ impl Policy {
     let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
     let repo = &work.workspace.repo;
     let project = self.reach(caller, repo)?;
-    if let Some(task) = plan.iter().find(|task| !project.verbs.contains(task.verb)) {
+    if let Some(task) = plan
+      .iter()
+      .find(|task| !project.verbs.contains_key(task.verb))
+    {
       return Err(Refusal::VerbUnknown {
         repo: repo.clone(),
         verb: task.verb.clone(),
@@ -300,6 +574,15 @@ pub enum FileError {
   /// `jobs_run_in` is systemd_user on a host that is not Linux.
   #[error("jobs_run_in is systemd_user, and only a Linux host has systemd's user units")]
   NotLinux,
+  /// A lane has a memory limit, and the host's jobs do not run in
+  /// systemd's user units, which apply it.
+  #[error(
+    "lanes.{lane}.memory_max_bytes is not null, and only a host whose jobs run in systemd's user units (jobs_run_in systemd_user) can apply it"
+  )]
+  MemoryLimit {
+    /// The lane.
+    lane: LaneName,
+  },
 }
 
 /// The file, as its shape is on disk.
@@ -311,6 +594,12 @@ struct FileShape {
   max_connections: usize,
   #[serde(default, deserialize_with = "unique::map")]
   identities: BTreeMap<IdentityName, GrantShape>,
+  local: RightsShape,
+  #[serde(deserialize_with = "unique::nullable")]
+  approver: Option<IdentityName>,
+  #[serde(deserialize_with = "unique::map")]
+  secrets: BTreeMap<SecretName, SecretShape>,
+  devbin: DevbinShape,
   min_free_bytes: u64,
   #[serde(deserialize_with = "unique::map")]
   lanes: BTreeMap<LaneName, LaneShape>,
@@ -329,12 +618,40 @@ struct FileShape {
 struct GrantShape {
   #[serde(deserialize_with = "unique::set")]
   projects: BTreeSet<RepoName>,
+  ceiling: Ceiling,
+  #[serde(deserialize_with = "unique::set")]
+  secrets: BTreeSet<SecretName>,
+  transfers_at_once: u32,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RightsShape {
+  ceiling: Ceiling,
+  #[serde(deserialize_with = "unique::set")]
+  secrets: BTreeSet<SecretName>,
+  transfers_at_once: u32,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SecretShape {
+  env: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DevbinShape {
+  #[serde(deserialize_with = "unique::set")]
+  manifests: BTreeSet<Sha256>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct LaneShape {
   jobs_at_once: u32,
+  #[serde(deserialize_with = "unique::nullable")]
+  memory_max_bytes: Option<u64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -350,11 +667,40 @@ struct RulesShape {
 struct ProjectShape {
   repository: PathBuf,
   surface: Program,
-  #[serde(deserialize_with = "unique::set")]
-  verbs: BTreeSet<VerbName>,
+  #[serde(deserialize_with = "unique::map")]
+  verbs: BTreeMap<VerbName, VerbSpec>,
   lane: LaneName,
   #[serde(deserialize_with = "unique::map")]
   env: BTreeMap<String, String>,
+}
+
+impl RightsShape {
+  /// The rights, with the count that must be at least 1 checked. `what`
+  /// names the field in an error.
+  fn read(self, what: &str) -> Result<Rights, FileError> {
+    at_least_one(&format!("{what}.transfers_at_once"), self.transfers_at_once)?;
+    Ok(Rights {
+      ceiling: self.ceiling,
+      secrets: self.secrets,
+      transfers_at_once: self.transfers_at_once,
+    })
+  }
+}
+
+impl GrantShape {
+  /// The grant of the identity that `what` names in an error.
+  fn read(self, what: &str) -> Result<Grant, FileError> {
+    let rights = RightsShape {
+      ceiling: self.ceiling,
+      secrets: self.secrets,
+      transfers_at_once: self.transfers_at_once,
+    }
+    .read(what)?;
+    Ok(Grant {
+      projects: self.projects,
+      rights,
+    })
+  }
 }
 
 /// Reads the policy file at `path`.
@@ -372,13 +718,28 @@ pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
 /// - `state_dir`: the absolute path of cybrid's state directory.
 /// - `max_connections`: the most connections that serve holds open.
 /// - `identities`: each agent identity that the host takes, by its name,
-///   with its grant, as `{"projects": [...]}`: the projects that the
-///   identity can use, each one a project of `projects`. None if the field
-///   is not there. The host's own user needs no entry, and it can use each
+///   with its grant, as `{"projects": [...], "ceiling": c, "secrets": [...],
+///   "transfers_at_once": n}`: the projects that the identity can use, each
+///   one a project of `projects`; the highest class of verb that it runs
+///   with no approval, `read`, `build`, or `change`; the secrets that its
+///   runs can get, each one a key of `secrets`; and the most transfers that
+///   it holds open at one time. None if the field is not there.
+/// - `local`: what the host's own user gets, as `{"ceiling": c, "secrets":
+///   [...], "transfers_at_once": n}`. It needs no projects: it can use each
 ///   project.
+/// - `approver`: the identity whose key grants a parked approval, or null
+///   when the host takes no grant. It is not a key of `identities`.
+/// - `secrets`: each secret, by its name, as `{"env": v}`: the variable that
+///   carries its value in a task. The value is only in the secret's own
+///   file in cybrid's state directory. No two secrets have one variable.
+/// - `devbin`: `{"manifests": [...]}`, the SHA-256, as 64 lowercase hex
+///   digits, of each `bin/.devbin/manifest.sha256` that the host accepts.
 /// - `min_free_bytes`: the free space, in bytes, that the host keeps on the
 ///   disk of its state directory. 0 keeps no floor.
-/// - `lanes`: each lane, as `{"jobs_at_once": n}`.
+/// - `lanes`: each lane, as `{"jobs_at_once": n, "memory_max_bytes": m}`:
+///   the most memory, in bytes, that each job of the lane can use, or null
+///   for no limit. Only a host whose jobs run in systemd's user units takes
+///   a limit.
 /// - `launcher`: the program that starts each task (cywkr), as `{"path":
 ///   <absolute>, "args": [...]}`.
 /// - `rules`: what the host gives each job: `job_bound_s`, `tasks_at_once`,
@@ -388,13 +749,16 @@ pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
 /// - `projects`: each project, by its name: `repository`, the absolute path
 ///   of the host's repository of the project; `surface`, the program that
 ///   runs a verb, as a path in the workspace with its first arguments;
-///   `verbs`, the verbs that a job can run; `lane`, the lane of a job that
-///   names none; and `env`, the whole environment of each task.
+///   `verbs`, each verb that a job can run, with its entry
+///   (`model::verbs::VerbSpec`): its `class`, its `lens` (tap or null), its
+///   `secrets`, and its `args`; `lane`, the lane of a job that names none;
+///   and `env`, the whole environment of each task.
 /// - `jobs_run_in`: how cybrid starts each job's cymgr, `session` or
 ///   `systemd_user`, and session if the field is not there. Only a Linux
 ///   host takes systemd_user.
 ///
-/// Each count is at least 1.
+/// Each field is required, but for `identities` and `jobs_run_in`, and each
+/// count is at least 1.
 pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
   let file: FileShape = serde_json::from_str(text)?;
   let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), cfg!(target_os = "linux"))?;
@@ -410,11 +774,7 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
     .ok_or(FileError::Bound {
       seconds: file.rules.job_bound_s,
     })?;
-  let mut lanes = BTreeMap::new();
-  for (lane, shape) in file.lanes {
-    at_least_one(&format!("lanes.{lane}.jobs_at_once"), shape.jobs_at_once)?;
-    lanes.insert(lane, shape.jobs_at_once);
-  }
+  let lanes = lanes(file.lanes, &jobs_run_in)?;
   let mut projects = BTreeMap::new();
   let mut repositories = BTreeMap::new();
   for (repo, shape) in file.projects {
@@ -439,18 +799,22 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
       },
     );
   }
-  let identities = file
-    .identities
+  let mut identities = BTreeMap::new();
+  for (identity, grant) in file.identities {
+    let grant = grant.read(&format!("identities.{identity}"))?;
+    identities.insert(identity, grant);
+  }
+  let secrets = file
+    .secrets
     .into_iter()
-    .map(|(identity, grant)| {
-      let grant = Grant {
-        projects: grant.projects,
-      };
-      (identity, grant)
-    })
+    .map(|(secret, shape)| (secret, Secret { env: shape.env }))
     .collect();
   let policy = Policy {
     identities,
+    local: file.local.read("local")?,
+    approver: file.approver,
+    secrets,
+    devbin_manifests: file.devbin.manifests,
     min_free_bytes: file.min_free_bytes,
     projects,
     lanes,
@@ -485,6 +849,32 @@ fn jobs_run_in(value: Option<&str>, linux: bool) -> Result<JobsRunIn, FileError>
       value: other.to_string(),
     }),
   }
+}
+
+/// Each lane's limits, from the file's lanes. A limit of memory needs jobs
+/// that run in systemd's user units, which apply it.
+fn lanes(
+  shapes: BTreeMap<LaneName, LaneShape>,
+  jobs_run_in: &JobsRunIn,
+) -> Result<BTreeMap<LaneName, LaneLimits>, FileError> {
+  let mut lanes = BTreeMap::new();
+  for (lane, shape) in shapes {
+    at_least_one(&format!("lanes.{lane}.jobs_at_once"), shape.jobs_at_once)?;
+    if let Some(bytes) = shape.memory_max_bytes {
+      at_least_one(&format!("lanes.{lane}.memory_max_bytes"), bytes)?;
+      if !matches!(jobs_run_in, JobsRunIn::SystemdUser) {
+        return Err(FileError::MemoryLimit { lane });
+      }
+    }
+    lanes.insert(
+      lane,
+      LaneLimits {
+        jobs_at_once: shape.jobs_at_once,
+        memory_max_bytes: shape.memory_max_bytes,
+      },
+    );
+  }
+  Ok(lanes)
 }
 
 /// Reads the text of a field that the file can leave out, and refuses a

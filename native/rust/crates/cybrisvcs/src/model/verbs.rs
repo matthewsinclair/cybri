@@ -1,0 +1,252 @@
+//! A project verb's entry in the host's policy: its effect class, its lens,
+//! its secrets, and the shape of its arguments.
+//!
+//! The host's policy holds one entry for each verb of a project
+//! (`host::policy`), and the answer of `config` shows each entry to the
+//! caller. The meaning is cc's, and the shape is ic's.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+
+use serde::{Deserialize, Serialize};
+
+use crate::model::grant::EffectClass;
+use crate::model::ids::SecretName;
+use crate::model::lens::LensName;
+use crate::wire::unique;
+use crate::wire::untrusted::holds_hidden;
+
+/// One verb's entry in the host's policy.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VerbSpec {
+  /// The verb's effect class. A publish verb, and each verb above the
+  /// caller's ceiling, waits for the human's approval.
+  pub class: EffectClass,
+  /// The lens that the policy gives the verb, or null for none. At a
+  /// revision whose manifest the policy accepts, the host gives the seal
+  /// lens in its place.
+  #[serde(deserialize_with = "unique::nullable")]
+  pub lens: Option<LensName>,
+  /// The secrets that each task of the verb gets, by their names.
+  #[serde(deserialize_with = "unique::set")]
+  pub secrets: BTreeSet<SecretName>,
+  /// The shape of the verb's arguments.
+  pub args: ArgsShape,
+}
+
+/// The shape of a verb's arguments: the options that it takes, and its
+/// other arguments. No value starts with `-`, so the verb never reads a
+/// value as an option.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ArgsShape {
+  /// Each option that the verb takes, by its name.
+  #[serde(deserialize_with = "unique::map")]
+  pub options: BTreeMap<OptionName, OptionShape>,
+  /// The arguments that are not options, or null when the verb takes none.
+  #[serde(deserialize_with = "unique::nullable")]
+  pub values: Option<ValuesShape>,
+}
+
+/// One option of a verb.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OptionShape {
+  /// The type of the option's value, which is the next argument, or null
+  /// when the option takes no value.
+  #[serde(deserialize_with = "unique::nullable")]
+  pub value: Option<ArgType>,
+}
+
+/// The arguments of a verb that are not options.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ValuesShape {
+  /// The type of each one. On the wire it is `type`.
+  #[serde(rename = "type")]
+  pub kind: ArgType,
+  /// The least count of them.
+  pub min: u32,
+  /// The most count of them.
+  pub max: u32,
+}
+
+/// The type of one argument. On the wire it is an object with one key.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ArgType {
+  /// One of these values.
+  Choice(#[serde(deserialize_with = "unique::set")] BTreeSet<String>),
+  /// Text of 1 to this many bytes.
+  Text(u32),
+  /// A whole number from the first number to the second, with both in the
+  /// range. It is decimal digits, with no sign and no leading zero.
+  Count(u64, u64),
+  /// A path of a file in the workspace: relative and not empty, with no `.`
+  /// part, no `..` part, and no empty part. On the wire its value is null.
+  File(()),
+}
+
+/// The most bytes in one value of a choice.
+pub const CHOICE_MAX: usize = 256;
+
+/// The name of an option of a verb, eg `--jobs` or `-v`: one or two `-`,
+/// then an ASCII letter or digit, then ASCII letters, digits, or `-`. It has
+/// at most [`OptionName::MAX`] bytes. So `--`, `--x=1`, and `---x` are not
+/// names.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(try_from = "String", into = "String")]
+pub struct OptionName(String);
+
+impl OptionName {
+  /// The most bytes in an option's name.
+  pub const MAX: usize = 64;
+
+  /// Checks `s` and makes the name.
+  pub fn parse(s: &str) -> Result<Self, ShapeError> {
+    let bad = || ShapeError::OptionName {
+      name: s.to_owned(),
+      max: Self::MAX,
+    };
+    if s.len() > Self::MAX {
+      return Err(bad());
+    }
+    let rest = s
+      .strip_prefix("--")
+      .or_else(|| s.strip_prefix('-'))
+      .ok_or_else(bad)?;
+    let mut bytes = rest.bytes();
+    let first_ok = bytes.next().is_some_and(|b| b.is_ascii_alphanumeric());
+    if first_ok && bytes.all(|b| b.is_ascii_alphanumeric() || b == b'-') {
+      Ok(Self(s.to_owned()))
+    } else {
+      Err(bad())
+    }
+  }
+
+  /// The name as text.
+  pub fn as_str(&self) -> &str {
+    &self.0
+  }
+}
+
+impl TryFrom<String> for OptionName {
+  type Error = ShapeError;
+
+  fn try_from(s: String) -> Result<Self, Self::Error> {
+    Self::parse(&s)
+  }
+}
+
+impl From<OptionName> for String {
+  fn from(name: OptionName) -> String {
+    name.0
+  }
+}
+
+impl fmt::Display for OptionName {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    f.write_str(&self.0)
+  }
+}
+
+/// A shape of a verb's arguments that no argument could fit.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum ShapeError {
+  /// A name of an option breaks the rule of [`OptionName`].
+  #[error(
+    "an option's name is one or two -, then an ASCII letter or digit, then ASCII letters, digits, or -, in at most {max} bytes: {name:?} is not"
+  )]
+  OptionName {
+    /// The name.
+    name: String,
+    /// The most bytes in a name.
+    max: usize,
+  },
+  /// A choice holds no value.
+  #[error("a choice holds no value")]
+  ChoiceEmpty,
+  /// A value of a choice is not one that an argument can hold.
+  #[error(
+    "the choice's value {value:?} is not 1 to {CHOICE_MAX} bytes with no hidden character and no - first"
+  )]
+  ChoiceValue {
+    /// The value.
+    value: String,
+  },
+  /// A text type allows no byte.
+  #[error("a text type of 0 bytes allows no argument")]
+  TextZero,
+  /// A count's first number is above its second.
+  #[error("a count's range {lo} to {hi} has its first number above its second")]
+  CountRange {
+    /// The first number.
+    lo: u64,
+    /// The second number.
+    hi: u64,
+  },
+  /// The values' least count is above their most, or their most is 0.
+  #[error(
+    "the values' counts {min} to {max} are not a range with a most of 1 or more: a verb with no values takes null"
+  )]
+  ValuesRange {
+    /// The least count.
+    min: u32,
+    /// The most count.
+    max: u32,
+  },
+}
+
+impl ArgsShape {
+  /// Checks that each type of the shape allows at least one argument.
+  pub fn check(&self) -> Result<(), ShapeError> {
+    for option in self.options.values() {
+      if let Some(kind) = &option.value {
+        kind.check()?;
+      }
+    }
+    if let Some(values) = &self.values {
+      if values.max == 0 || values.min > values.max {
+        return Err(ShapeError::ValuesRange {
+          min: values.min,
+          max: values.max,
+        });
+      }
+      values.kind.check()?;
+    }
+    Ok(())
+  }
+}
+
+impl ArgType {
+  /// Checks that the type allows at least one argument.
+  pub fn check(&self) -> Result<(), ShapeError> {
+    match self {
+      Self::Choice(values) => {
+        if values.is_empty() {
+          return Err(ShapeError::ChoiceEmpty);
+        }
+        match values.iter().find(|value| !is_value(value, CHOICE_MAX)) {
+          Some(value) => Err(ShapeError::ChoiceValue {
+            value: value.clone(),
+          }),
+          None => Ok(()),
+        }
+      }
+      Self::Text(0) => Err(ShapeError::TextZero),
+      Self::Count(lo, hi) if lo > hi => Err(ShapeError::CountRange { lo: *lo, hi: *hi }),
+      Self::Text(_) | Self::Count(..) | Self::File(()) => Ok(()),
+    }
+  }
+}
+
+/// True for text that a value of an argument can be: 1 to `max` bytes, with
+/// no control or hidden character (the rule of `wire::untrusted`), and with
+/// no `-` first, so that a verb never reads it as an option.
+pub fn is_value(text: &str, max: usize) -> bool {
+  !text.is_empty() && text.len() <= max && !text.starts_with('-') && !holds_hidden(text)
+}
+
+#[cfg(test)]
+mod tests;

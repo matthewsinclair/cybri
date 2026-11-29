@@ -59,6 +59,9 @@ pub struct Lane {
   pub lane: LaneName,
   /// How many jobs the lane admits at one time.
   pub capacity: u32,
+  /// The most memory, in bytes, that each job of the lane can use, or null
+  /// for no limit.
+  pub memory_max_bytes: Option<u64>,
   /// How many jobs it holds now.
   pub in_use: u32,
 }

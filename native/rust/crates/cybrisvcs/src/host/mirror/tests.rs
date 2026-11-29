@@ -381,9 +381,16 @@ fn policy_file(mirror: &Path, floor: u64) -> PolicyFile {
     "host": "rhadamanth",
     "state_dir": "/var/cybri/state",
     "max_connections": 1,
-    "identities": {"core": {"projects": ["devbin"]}, "idle": {"projects": []}},
+    "identities": {
+      "core": {"projects": ["devbin"], "ceiling": "build", "secrets": [], "transfers_at_once": 4},
+      "idle": {"projects": [], "ceiling": "read", "secrets": [], "transfers_at_once": 1}
+    },
+    "local": {"ceiling": "change", "secrets": [], "transfers_at_once": 4},
+    "approver": null,
+    "secrets": {},
+    "devbin": {"manifests": []},
     "min_free_bytes": floor,
-    "lanes": {"bats": {"jobs_at_once": 1}},
+    "lanes": {"bats": {"jobs_at_once": 1, "memory_max_bytes": null}},
     "launcher": {"path": "/usr/bin/env", "args": ["-i"]},
     "rules": {"job_bound_s": 60, "tasks_at_once": 1, "grace_ms": 1000},
     "tools": {},
@@ -391,7 +398,9 @@ fn policy_file(mirror: &Path, floor: u64) -> PolicyFile {
       "devbin": {
         "repository": mirror,
         "surface": {"path": "bin/devbin"},
-        "verbs": ["test"],
+        "verbs": {
+          "test": {"class": "build", "lens": "tap", "secrets": [], "args": {"options": {}, "values": null}}
+        },
         "lane": "bats",
         "env": {}
       }

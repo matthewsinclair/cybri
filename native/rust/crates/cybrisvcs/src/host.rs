@@ -41,7 +41,7 @@ pub mod system;
 pub mod view;
 pub mod workspace;
 
-pub use policy::{Grant, Policy, PolicyError, Project};
+pub use policy::{Grant, LaneLimits, Policy, PolicyError, Project, Rights, Secret};
 
 use std::error::Error;
 use std::io;
@@ -456,8 +456,8 @@ impl Host {
     }
   }
 
-  /// Each lane of the policy: how many jobs it runs at one time, and how
-  /// many it holds now.
+  /// Each lane of the policy: how many jobs it runs at one time, the most
+  /// memory of each job, and how many jobs it holds now.
   pub fn lanes(&self) -> Vec<Lane> {
     let in_use = self.shared.book().in_use();
     self
@@ -465,9 +465,10 @@ impl Host {
       .policy
       .lanes
       .iter()
-      .map(|(lane, &capacity)| Lane {
+      .map(|(lane, limits)| Lane {
         lane: lane.clone(),
-        capacity,
+        capacity: limits.jobs_at_once,
+        memory_max_bytes: limits.memory_max_bytes,
         in_use: in_use
           .get(lane)
           .map_or(0, |&held| u32::try_from(held).unwrap_or(u32::MAX)),
@@ -566,7 +567,7 @@ impl Shared {
     if shared.stopped() {
       return Ok(());
     }
-    let taken = shared.book().admit(&shared.policy.lanes);
+    let taken = shared.book().admit(&shared.policy.jobs_at_once());
     for (job, lane) in taken {
       append(&shared.state.job(&job), EventKind::Admitted { lane })?;
       Shared::spawn(shared, job, Resume::Prepare);
