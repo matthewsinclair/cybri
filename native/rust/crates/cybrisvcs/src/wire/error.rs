@@ -78,6 +78,8 @@ wire_names! {
     NotParked => "not_parked",
     /// The caller holds as many open transfers as its rights allow.
     TransfersBusy => "transfers_busy",
+    /// A grant's signature does not verify with the approver's key.
+    SignatureRefused => "signature_refused",
   }
 }
 
@@ -119,6 +121,7 @@ impl ErrorKind {
       ErrorKind::DigestMismatch => 1020,
       ErrorKind::NotParked => 1021,
       ErrorKind::TransfersBusy => 1022,
+      ErrorKind::SignatureRefused => 1023,
     }
   }
 

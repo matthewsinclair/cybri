@@ -207,6 +207,10 @@ pub enum WorkError {
   /// can hold.
   #[error("the work has more steps or items than a task path can hold")]
   TooMany,
+  /// The work waits for the human's grant, and its row in `approvals.list`
+  /// would be larger than an answer, so no one could grant it.
+  #[error("the work waits for a grant, and it is too large for approvals.list to show")]
+  TooLargeToShow,
 }
 
 /// Why a client refuses a work before it sends the work to a host.

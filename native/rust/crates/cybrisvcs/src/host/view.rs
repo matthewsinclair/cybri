@@ -341,6 +341,17 @@ pub fn approvals(jobs: Vec<ParkedJob>) -> Result<Approvals, ViewError> {
   Ok(view)
 }
 
+/// True when `approvals.list` can show `row`: it fits in an answer by
+/// itself, however many jobs the list says it leaves out.
+pub fn listable(row: ParkedJob) -> Result<bool, ViewError> {
+  let total = u64::MAX;
+  let view = Approvals {
+    jobs: Shown::cut(Vec::new(), total)?,
+  };
+  let mut free = free(&view, Budget::MAX)?;
+  Ok(take(vec![row], total, &mut free)?.shown() == 1)
+}
+
 /// True if the job's work plans a task at `task`.
 pub fn plans(record: &Record, task: TaskPath) -> Result<bool, ViewError> {
   Ok(plan(record)?.iter().any(|planned| planned.path == task))

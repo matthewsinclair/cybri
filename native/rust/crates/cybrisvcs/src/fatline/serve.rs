@@ -59,7 +59,8 @@ use serde_json::Value;
 
 use crate::fatline::lines::{Received, read_message, write_line};
 use crate::model::calls::{
-  Approvals, Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
+  ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
+  Submitted, Wait, Waited,
 };
 use crate::model::facts::Facts;
 use crate::model::ids::{IdError, IdentityName};
@@ -121,6 +122,12 @@ pub trait Answer: Sync {
   /// `approvals.list`: each job that waits for the human's grant, for the
   /// approver alone.
   fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal>;
+
+  /// `approvals.grant`: lets a parked job run, for the approver alone, when
+  /// the grant names the digest of its work and carries the approver key's
+  /// signature. It gives the job and where it stands once the grant is on
+  /// disk.
+  fn approvals_grant(&self, caller: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal>;
 
   /// The host's mirror, which answers the tree methods. A host with no
   /// mirror answers neither, so the answer to `hello` does not name them.

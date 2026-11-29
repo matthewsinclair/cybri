@@ -33,8 +33,8 @@ use crate::job::scrub::{Scrubber, chunks};
 use crate::job::seal::for_each_chunk;
 use crate::job::secrets;
 use crate::model::calls::{
-  Approvals, Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
-  Window,
+  ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
+  Submitted, Wait, Waited, Window,
 };
 use crate::model::config::Config;
 use crate::model::event::Stream;
@@ -197,6 +197,10 @@ impl Answer for Facade {
     }
     let jobs = self.host.parked_jobs().map_err(Refusal::internal)?;
     view::approvals(jobs).map_err(Refusal::internal)
+  }
+
+  fn approvals_grant(&self, caller: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal> {
+    self.host.grant(caller, grant, &self.about.host)
   }
 
   fn mirror(&self) -> Option<&dyn Mirror> {

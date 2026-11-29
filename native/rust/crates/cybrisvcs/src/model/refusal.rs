@@ -208,6 +208,17 @@ pub enum Refusal {
     /// The most that its rights allow at one time.
     most: u32,
   },
+  /// A grant's signature does not verify with the approver's key over the
+  /// host's name, the job, and the digest of its work, in the grant's
+  /// namespace. The job stays parked.
+  #[error(
+    "the grant's signature does not verify with the approver's key over this host, job {job}, and \
+     its digest"
+  )]
+  SignatureRefused {
+    /// The job.
+    job: JobId,
+  },
   /// The host failed in a way that the call did not cause.
   #[error("the host failed: {what}")]
   Internal {
@@ -249,6 +260,7 @@ impl Refusal {
       Refusal::DigestMismatch { .. } => ErrorKind::DigestMismatch,
       Refusal::NotParked { .. } => ErrorKind::NotParked,
       Refusal::TransfersBusy { .. } => ErrorKind::TransfersBusy,
+      Refusal::SignatureRefused { .. } => ErrorKind::SignatureRefused,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -320,6 +332,11 @@ impl Refusal {
         "call {} for the jobs that wait for a grant",
         Method::ApprovalsList.as_str()
       ),
+      Refusal::SignatureRefused { .. } => {
+        "grant again with the approver's --key, and with --host as the name of this host in its \
+         policy"
+          .to_owned()
+      }
       Refusal::TransfersBusy { .. } => {
         "finish an open transfer, or wait until an idle one goes, then send the first chunk again"
           .to_owned()
@@ -447,6 +464,9 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       state: JobState::Running,
     },
     Refusal::TransfersBusy { open: 2, most: 2 },
+    Refusal::SignatureRefused {
+      job: JobId::parse("j4").unwrap(),
+    },
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
     },
@@ -543,7 +563,7 @@ mod tests {
   }
 
   // AT-81f8306a.22: the refusals of the approvals have the kinds and the
-  // codes of ic's table, 1018 to 1021, and their details: not_approver an
+  // codes of ic's table, 1018 to 1021, and signature_refused 1023, and their details: not_approver an
   // empty object, approvals_only the method, digest_mismatch the job with
   // no digest, and not_parked the job and its state (C17).
   #[test]
@@ -570,6 +590,13 @@ mod tests {
         },
         1021,
         json!({"job": "j1", "state": "queued"}),
+      ),
+      (
+        Refusal::SignatureRefused {
+          job: JobId::parse("j1").unwrap(),
+        },
+        1023,
+        json!({"job": "j1"}),
       ),
     ] {
       assert_eq!(

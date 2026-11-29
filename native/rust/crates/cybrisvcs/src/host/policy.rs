@@ -1,7 +1,8 @@
 //! The host's policy, and the file that cybrid reads it from.
 //!
 //! [`Policy`] is what the host takes from its owner: the identities that it
-//! takes, what the host's own user gets, the approver, the secrets, each
+//! takes, what the host's own user gets, the approver and its public key, the
+//! secrets, each
 //! project and the entry of each of its verbs, each lane, the launcher, and
 //! the rules of each job. It gives no right to run a command of the agent's
 //! own (hv's decision 4): a task runs only its project's surface with one of
@@ -24,6 +25,7 @@ use std::path::{Component, Path, PathBuf};
 use serde::{Deserialize, Deserializer};
 
 use crate::host::admission::LOCAL;
+use crate::host::approval::{Approver, ApproverKey, KeyError};
 use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
@@ -56,10 +58,10 @@ pub struct Policy {
   /// local socket cannot tell a person from a task (T1 of the threat
   /// model), so the policy says what a local caller can do.
   pub local: Rights,
-  /// The identity whose key grants a parked approval, or `None` when the
-  /// host takes no grant. It is not a key of `identities`: it has no
-  /// projects, and the host serves it only hello and the approvals.
-  pub approver: Option<IdentityName>,
+  /// The approver, whose signature lets a parked job run, or `None` when the
+  /// host takes no grant. Its identity is not a key of `identities`: it has
+  /// no projects, and the host serves it only hello and the approvals.
+  pub approver: Option<Approver>,
   /// Each secret that a verb can get, by its name. Its value is only in its
   /// own file in cybrid's state directory, never in the policy.
   pub secrets: BTreeMap<SecretName, Secret>,
@@ -298,7 +300,7 @@ impl Policy {
     {
       return Err(PolicyError::LocalIdentity);
     }
-    if let Some(approver) = &self.approver {
+    if let Some(approver) = self.approver_identity() {
       if approver.as_str() == LOCAL {
         return Err(PolicyError::LocalApprover);
       }
@@ -424,6 +426,22 @@ impl Policy {
     })
   }
 
+  /// The approver's identity, if the host takes a grant.
+  fn approver_identity(&self) -> Option<&IdentityName> {
+    self.approver.as_ref().map(|approver| &approver.identity)
+  }
+
+  /// The approver, when `caller` is it.
+  pub fn approver_for(&self, caller: &Caller) -> Option<&Approver> {
+    match caller {
+      Caller::Approver(identity) => self
+        .approver
+        .as_ref()
+        .filter(|approver| approver.identity == *identity),
+      Caller::Local | Caller::Agent(_) => None,
+    }
+  }
+
   /// Admits a caller at `hello`, and gives the caller that the host serves.
   /// The host's own user needs no entry. An identity that is the policy's
   /// approver is admitted as [`Caller::Approver`], which the host serves
@@ -433,7 +451,7 @@ impl Policy {
     match caller {
       Caller::Local => Ok(Caller::Local),
       Caller::Agent(identity) | Caller::Approver(identity)
-        if self.approver.as_ref() == Some(identity) =>
+        if self.approver_identity() == Some(identity) =>
       {
         Ok(Caller::Approver(identity.clone()))
       }
@@ -749,6 +767,9 @@ pub enum FileError {
   /// known, a value does not fit its field, or a key or an item comes twice.
   #[error("the policy file is not a policy: {0}")]
   Shape(#[from] serde_json::Error),
+  /// The approver's key is not a public key that the host takes.
+  #[error("approver.key: {0}")]
+  ApproverKey(#[from] KeyError),
   /// A path that must be absolute is not.
   #[error("{what} is {path}, which is not an absolute path")]
   NotAbsolute {
@@ -825,7 +846,7 @@ struct FileShape {
   identities: BTreeMap<IdentityName, GrantShape>,
   local: RightsShape,
   #[serde(deserialize_with = "unique::nullable")]
-  approver: Option<IdentityName>,
+  approver: Option<ApproverShape>,
   #[serde(deserialize_with = "unique::map")]
   secrets: BTreeMap<SecretName, SecretShape>,
   devbin: DevbinShape,
@@ -840,6 +861,13 @@ struct FileShape {
   projects: BTreeMap<RepoName, ProjectShape>,
   #[serde(default, deserialize_with = "not_null")]
   jobs_run_in: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ApproverShape {
+  identity: IdentityName,
+  key: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -1010,8 +1038,12 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 /// - `local`: what the host's own user gets, as `{"ceiling": c, "secrets":
 ///   [...], "transfers_at_once": n}`. It needs no projects: it can use each
 ///   project.
-/// - `approver`: the identity whose key grants a parked approval, or null
-///   when the host takes no grant. It is not a key of `identities`.
+/// - `approver`: who lets a parked job run, as `{"identity": i, "key": k}`,
+///   or null when the host takes no grant. `i` is not a key of `identities`.
+///   `k` is the line of the approver's public key file: a type of
+///   [`approval::KEY_TYPES`](crate::host::approval::KEY_TYPES), a space, its
+///   base64, and nothing or a space and a comment. A grant counts only with
+///   that key's signature.
 /// - `secrets`: each secret, by its name, as `{"env": v}`: the variable that
 ///   carries its value in a task. The value is only in the secret's own
 ///   file in cybrid's state directory. No two secrets have one variable.
@@ -1098,7 +1130,15 @@ pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
   let policy = Policy {
     identities,
     local: file.local.read("local")?,
-    approver: file.approver,
+    approver: file
+      .approver
+      .map(|shape| {
+        ApproverKey::parse(&shape.key).map(|key| Approver {
+          identity: shape.identity,
+          key,
+        })
+      })
+      .transpose()?,
     secrets,
     devbin_manifests: file.devbin.manifests,
     min_free_bytes: file.min_free_bytes,

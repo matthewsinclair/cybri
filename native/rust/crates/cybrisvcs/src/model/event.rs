@@ -1,6 +1,7 @@
 //! The comlog: the events of each job, in order.
 //!
-//! A parked job's grant comes with the rest of step 5 of the spike.
+//! A job that waits for the human.s grant is parked by its `Accepted` event,
+//! and its `Granted` event lets it take its lane.
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -9,6 +10,8 @@ use crate::model::ids::{IdentityName, JobId, LaneName, RequestId, Rev, Sha256, T
 use crate::model::seal::SealRead;
 use crate::model::state::TaskEnd;
 use crate::model::verdict::Verdict;
+use crate::model::work::Work;
+use crate::wire::line::{EncodeError, canonical};
 use crate::wire::rfc3339;
 
 /// A time by the host's clock, to the millisecond. On the wire it has one
@@ -59,6 +62,14 @@ pub struct Millis(pub u64);
 #[serde(transparent)]
 pub struct WorkDigest(pub Sha256);
 
+impl WorkDigest {
+  /// The digest of `work`, which the host takes of each work that it accepts,
+  /// and the approver's client takes of each work that it shows.
+  pub fn of(work: &Work) -> Result<Self, EncodeError> {
+    Ok(Self(Sha256::of(&canonical(work)?)))
+  }
+}
+
 /// One event of a job, as a call that gives a client the events of a host
 /// puts it on the wire.
 ///
@@ -103,6 +114,11 @@ pub enum EventKind {
     /// false.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     parked: bool,
+  },
+  /// The approver granted the parked job: from now on it can take its lane.
+  Granted {
+    /// The approver.
+    by: IdentityName,
   },
   /// The job got its lane.
   Admitted {

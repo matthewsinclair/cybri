@@ -214,6 +214,18 @@ impl Book {
       .collect()
   }
 
+  /// Where the job stands for a grant, whoever submitted it. A parked job
+  /// whose cancel was taken is ending, so it stands as ended.
+  pub fn stands(&self, job: &JobId) -> Option<JobState> {
+    self
+      .jobs
+      .get(job)
+      .map(|held| match (held.state, &held.cancel) {
+        (JobState::Parked, Some(_)) => JobState::Ended,
+        (state, _) => state,
+      })
+  }
+
   /// Takes the cancel that `by` asks for, if the caller can see the job, and
   /// says what the host does next. A parked job has no thread, so its first
   /// cancel ends it. A queued job leaves its queue, and no thread takes it

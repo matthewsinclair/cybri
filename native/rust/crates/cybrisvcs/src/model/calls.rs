@@ -17,7 +17,7 @@ use crate::model::LensName;
 use crate::model::event::{Stream, Timestamp, WorkDigest};
 use crate::model::grant::EffectClass;
 use crate::model::ids::{
-  IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
+  HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
 };
 use crate::model::state::JobState;
 use crate::model::work::{REV, Seconds, SentError, WORKSPACE, Work};
@@ -391,8 +391,11 @@ pub struct Approvals {
 }
 
 /// A parked job, as `approvals.list` shows it to the human: who asked, the
-/// exact revision, the digest that a grant names, and each command that a
-/// grant lets run.
+/// exact revision, the digest that a grant names, the whole work, and each
+/// command that a grant lets run. The approver's client shows nothing of a
+/// row whose digest, repo, rev, or tasks are not those of its work, so what
+/// the human reads is what the human signs. The lane, the surface, and each
+/// verb's class are the host's word, which no digest covers.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ParkedJob {
@@ -407,6 +410,9 @@ pub struct ParkedJob {
   /// The digest of the job's work, as the host filled it. A grant names
   /// it, so a grant lets this work run and no other.
   pub digest: WorkDigest,
+  /// The whole work of the job, as the host filled and digested it: its
+  /// [`WorkDigest::of`] is `digest`.
+  pub work: Work,
   /// The lane that the job takes after the grant.
   pub lane: LaneName,
   /// When the job parked, by the host's clock.
@@ -443,10 +449,11 @@ pub struct ParkedTask {
   pub args: Vec<String>,
 }
 
-/// The params of `approvals.grant`: the parked job, and the digest of its
-/// work as `approvals.list` showed it. The host refuses a grant whose
-/// digest is not the job's. The result is a [`JobNow`]: the job, and its
-/// state when the grant is on disk.
+/// The params of `approvals.grant`: the parked job, the digest of its work as
+/// `approvals.list` showed it, and the approver key's signature over the
+/// [`grant_text`] of them. The host refuses a grant whose digest is not the
+/// job's, or whose signature does not verify. The result is a [`JobNow`]: the
+/// job, and its state once the grant is on disk.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ApprovalGrant {
@@ -454,6 +461,23 @@ pub struct ApprovalGrant {
   pub job: JobId,
   /// The digest of its work.
   pub digest: WorkDigest,
+  /// The SSH signature of the [`grant_text`] by the approver's private key,
+  /// in the namespace [`GRANT_NAMESPACE`], armoured as `ssh-keygen -Y sign`
+  /// writes it.
+  pub signature: String,
+}
+
+/// The namespace of a grant's SSH signature.
+pub const GRANT_NAMESPACE: &str = "cybri-grant";
+
+/// The text that a grant's signature covers: the name and version of its form,
+/// the host's name in its policy, the job, and the digest of the job's work,
+/// each on a line of its own. The approver's client signs the host's name that
+/// the human gives it, never a name that a host reports, and the host checks
+/// the signature over the name in its own policy. So a signature for one
+/// host, job, or work passes for no other.
+pub fn grant_text(host: &HostName, job: &JobId, digest: &WorkDigest) -> String {
+  format!("{GRANT_NAMESPACE}/1\n{host}\n{job}\n{}\n", digest.0)
 }
 
 #[cfg(test)]
@@ -711,6 +735,29 @@ mod tests {
       .unwrap_or_default()
   }
 
+  // AT-81f8306a.111: a grant's signature covers the name and version of its
+  // form, the host's name, the job, and the digest of its work, each on a
+  // line, and the digest of a work is the SHA-256 of its canonical bytes
+  // (.31, .32).
+  #[test]
+  fn a_grant_signs_the_host_the_job_and_the_digest_of_its_work() {
+    let work: Work = serde_json::from_value(json!({
+      "workspace": { "repo": "devbin", "rev": nth_rev(0) },
+      "steps": [{ "does": { "run": { "verb": "release", "args": [], "lens": null } } }]
+    }))
+    .unwrap();
+    let digest = WorkDigest::of(&work).unwrap();
+    let bytes = crate::wire::line::canonical(&work).unwrap();
+    assert_eq!(digest.0, crate::model::ids::Sha256::of(&bytes));
+    let host = HostName::parse("kovacs").unwrap();
+    let job = JobId::parse("j1").unwrap();
+    assert_eq!(
+      grant_text(&host, &job, &digest),
+      format!("cybri-grant/1\nkovacs\nj1\n{}\n", digest.0)
+    );
+    assert_eq!(GRANT_NAMESPACE, "cybri-grant");
+  }
+
   // AT-81f8306a.23: a parked job's row, approvals.list's answer, and
   // approvals.grant's params go on the wire with their names and come back
   // whole, and each refuses a key that it does not know. A job that waits
@@ -738,6 +785,11 @@ mod tests {
         class: EffectClass::Publish,
         args: vec!["--tag".to_owned(), "v1".to_owned()],
       }],
+      work: serde_json::from_value(json!({
+        "workspace": { "repo": "devbin", "rev": nth_rev(0) },
+        "steps": [{ "does": { "run": { "verb": "release", "args": ["--tag", "v1"], "lens": null } } }]
+      }))
+      .unwrap(),
     };
     let wire = serde_json::to_value(&row).unwrap();
     assert_eq!(
@@ -748,6 +800,7 @@ mod tests {
         "repo",
         "rev",
         "digest",
+        "work",
         "lane",
         "parked_at",
         "surface",
@@ -777,9 +830,13 @@ mod tests {
     assert_eq!(keys(&wire), ["jobs"].into());
     assert_eq!(serde_json::from_value::<Approvals>(wire).unwrap(), list);
 
-    let grant = ApprovalGrant { job, digest };
+    let grant = ApprovalGrant {
+      job,
+      digest,
+      signature: "s".to_owned(),
+    };
     let wire = serde_json::to_value(&grant).unwrap();
-    assert_eq!(keys(&wire), ["job", "digest"].into());
+    assert_eq!(keys(&wire), ["job", "digest", "signature"].into());
     assert_eq!(
       serde_json::from_value::<ApprovalGrant>(wire).unwrap(),
       grant

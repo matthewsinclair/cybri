@@ -34,6 +34,7 @@
 //! in a thread of the job's own.
 
 pub mod admission;
+pub mod approval;
 pub mod cases;
 pub mod devbin;
 pub mod launch;
@@ -57,25 +58,29 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use crate::host::admission::{Asked, Book, Launch, Seen, caller_of, name_of};
+use crate::host::approval::Checked;
 use crate::host::devbin::Pin;
 use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
 use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, accepted, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
-use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec};
+use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec, Program};
 use crate::job::run::wall_clock;
 use crate::model::calls::{
-  Caller, JobNow, ParkedJob, ParkedTask, Submit, Submitted, Surface, Until, Wait, Waited,
+  ApprovalGrant, Caller, JobNow, ParkedJob, ParkedTask, Submit, Submitted, Surface, Until, Wait,
+  Waited, grant_text,
 };
 use crate::model::event::{EventKind, Millis, Stream, Timestamp, WorkDigest};
 use crate::model::facts::Lane;
-use crate::model::ids::{HostName, IdentityName, JobId, SecretName, Sha256, TaskPath, VerbName};
+use crate::model::ids::{
+  HostName, IdentityName, JobId, LaneName, SecretName, Sha256, TaskPath, VerbName,
+};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
 use crate::model::work::{PlannedTask, Work, WorkError, Workspace};
-use crate::wire::line::canonical;
+use crate::wire::line::EncodeError;
 
 /// The version of cybrid, which each result and the host's facts name.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -200,6 +205,15 @@ pub enum HostError {
     #[source]
     source: WorkError,
   },
+  /// The host cannot take the digest of a job's work.
+  #[error("cannot take the digest of the work of job {job}: {source}")]
+  Digest {
+    /// The job.
+    job: JobId,
+    /// Why.
+    #[source]
+    source: EncodeError,
+  },
   /// A job that the book holds has no record.
   #[error("job {job} has no record in its directory")]
   NoRecord {
@@ -298,8 +312,30 @@ impl Host {
       parked: placed.waits,
     };
     let project = placed.project;
-    let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
+    let digest = WorkDigest::of(&work).map_err(Refusal::internal)?;
     let who = name_of(caller).map_err(Refusal::internal)?;
+    if placed.waits {
+      // The approver signs only a work that the list showed, so a work that
+      // the list cannot show is refused now.
+      let longest = JobId::parse(&"j".repeat(JobId::MAX)).map_err(Refusal::internal)?;
+      let lane = placed.lane.clone();
+      let row = row_of(
+        project,
+        lane,
+        &work,
+        &project.surface,
+        longest,
+        identity_of(caller),
+        digest,
+      )
+      .map_err(|why| Refusal::WorkRefused { why })?
+      .ok_or_else(|| Refusal::internal("the policy placed the work, but lacks a verb of it"))?;
+      if !view::listable(row).map_err(Refusal::internal)? {
+        return Err(Refusal::WorkRefused {
+          why: WorkError::TooLargeToShow,
+        });
+      }
+    }
 
     let mut book = shared.book();
     match book.seen(caller, &request, &digest) {
@@ -366,8 +402,9 @@ impl Host {
   }
 
   /// Each parked job, as the approver's `approvals.list` shows it, in the
-  /// order in which it parked. A job whose verb the policy no longer has
-  /// cannot run, so it is not listed, and cybrid's log names it.
+  /// order in which it parked. A job that no grant can run as the list would
+  /// show it, as [`parked_row`] says, is not listed, and cybrid's log names
+  /// it.
   pub(crate) fn parked_jobs(&self) -> Result<Vec<ParkedJob>, HostError> {
     let shared = &self.shared;
     let ids = shared.book().parked();
@@ -375,11 +412,67 @@ impl Host {
     for id in ids {
       let record = shared.read(&id)?;
       match parked_row(&shared.policy, &record)? {
-        Some(job) => jobs.push(job),
-        None => eprintln!("cybrid: job {id} waits for a grant, but the policy no longer has it"),
+        Ok(job) => jobs.push(job),
+        Err(why) => eprintln!("cybrid: job {id} waits for a grant, but {why}"),
       }
     }
     Ok(jobs)
+  }
+
+  /// `approvals.grant`: lets a parked job run. The caller must be the
+  /// policy's approver, and the host checks, in this order: that it has the
+  /// job (`job_unknown`), that the job is parked (`not_parked`), that the
+  /// grant names the digest of the job's work (`digest_mismatch`), and that
+  /// the approver's key signed the [`grant_text`] of the grant with `name`,
+  /// the host's name in its policy (`signature_refused`). The grant is in
+  /// the job's comlog before the job takes its place in its lane, so a
+  /// restart keeps it, and no job runs without it.
+  pub(crate) fn grant(
+    &self,
+    caller: &Caller,
+    asked: ApprovalGrant,
+    name: &HostName,
+  ) -> Result<JobNow, Refusal> {
+    let shared = &self.shared;
+    let ApprovalGrant {
+      job,
+      digest,
+      signature,
+    } = asked;
+    let approver = shared
+      .policy
+      .approver_for(caller)
+      .ok_or(Refusal::NotApprover {})?;
+    parked_now(&shared.book(), &job)?;
+    let record = shared.read(&job).map_err(Refusal::internal)?;
+    let row = parked_row(&shared.policy, &record)
+      .map_err(Refusal::internal)?
+      .map_err(|why| Refusal::internal(format_args!("job {job} waits for a grant, but {why}")))?;
+    if row.digest != digest {
+      return Err(Refusal::DigestMismatch { job });
+    }
+    let dir = shared.state.job(&job);
+    let text = grant_text(name, &job, &digest);
+    let checked =
+      approval::check(approver, &text, &signature, dir.root()).map_err(Refusal::internal)?;
+    if let Checked::Bad(why) = checked {
+      eprintln!("cybrid: job {job}: the grant's signature does not verify: {why}");
+      return Err(Refusal::SignatureRefused { job });
+    }
+    let by = name_of(caller).map_err(Refusal::internal)?;
+    // A cancel or another grant can have come while ssh-keygen ran, so the
+    // book is asked again, and held until the grant is on disk.
+    let mut book = shared.book();
+    parked_now(&book, &job)?;
+    append(&dir, EventKind::Granted { by }).map_err(Refusal::internal)?;
+    book.queue(&job, row.lane);
+    drop(book);
+    Shared::admit(shared).map_err(Refusal::internal)?;
+    let state = shared
+      .book()
+      .stands(&job)
+      .ok_or_else(|| Refusal::JobUnknown { job: job.clone() })?;
+    Ok(JobNow { job, state })
   }
 
   /// Waits until the jobs end as `wait` says, or until its bound passes.
@@ -872,30 +965,65 @@ fn lost_line(
   })
 }
 
-/// A parked job's row: who asked, the exact revision, the digest of its work,
-/// the lane that it takes, and each command that a grant lets run. `None`
-/// when the policy no longer has its project, its lane, or a verb of it.
-fn parked_row(policy: &Policy, record: &Record) -> Result<Option<ParkedJob>, HostError> {
+/// A parked job's row from its record, or why `approvals.list` shows none:
+/// its work on disk is not the work that the host accepted, or the policy no
+/// longer has its project, its lane, or a verb of it. A grant reads the same
+/// row, so a job that the list does not show cannot be granted.
+fn parked_row(
+  policy: &Policy,
+  record: &Record,
+) -> Result<Result<ParkedJob, &'static str>, HostError> {
   let job = record.id.clone();
   let not_accepted = || HostError::NotAccepted { job: job.clone() };
   let (_, who, digest) = accepted(&record.entries).ok_or_else(not_accepted)?;
   let parked_at = record.entries.first().ok_or_else(not_accepted)?.at;
   let work = &record.spec.work;
-  let plan = work.plan().map_err(|source| HostError::Plan {
+  let on_disk = WorkDigest::of(work).map_err(|source| HostError::Digest {
     job: job.clone(),
     source,
   })?;
-  let identity = match caller_of(who) {
-    Caller::Local => None,
-    Caller::Agent(identity) | Caller::Approver(identity) => Some(identity),
-  };
+  if on_disk != digest {
+    return Ok(Err(
+      "its work on disk is not the work that the host accepted",
+    ));
+  }
   let (Some(project), Some(lane)) = (
     policy.projects.get(&work.workspace.repo),
     policy.lane_of(work),
   ) else {
-    return Ok(None);
+    return Ok(Err("the policy no longer has its project or its lane"));
   };
-  let tasks = plan
+  let row = row_of(
+    project,
+    lane,
+    work,
+    &record.spec.surface,
+    job.clone(),
+    identity_of(&caller_of(who)),
+    digest,
+  )
+  .map_err(|source| HostError::Plan { job, source })?;
+  Ok(match row {
+    Some(row) => Ok(ParkedJob { parked_at, ..row }),
+    None => Err("the policy no longer has a verb of it"),
+  })
+}
+
+/// The row that `approvals.list` shows of a job of the project, parked now:
+/// who asked, the exact revision, the digest and the whole of its work, the
+/// lane that it takes, the surface, and each command that a grant lets run.
+/// `None` when the project does not have a verb of the work.
+fn row_of(
+  project: &Project,
+  lane: LaneName,
+  work: &Work,
+  surface: &Program,
+  job: JobId,
+  identity: Option<IdentityName>,
+  digest: WorkDigest,
+) -> Result<Option<ParkedJob>, WorkError> {
+  let tasks = work
+    .plan()?
     .iter()
     .map(|task| {
       Some(ParkedTask {
@@ -912,14 +1040,36 @@ fn parked_row(policy: &Policy, record: &Record) -> Result<Option<ParkedJob>, Hos
     repo: work.workspace.repo.clone(),
     rev: work.workspace.rev.clone(),
     digest,
+    work: work.clone(),
     lane,
-    parked_at,
+    parked_at: wall_clock(),
     surface: Surface {
-      path: record.spec.surface.path.clone(),
-      args: record.spec.surface.args.clone(),
+      path: surface.path.clone(),
+      args: surface.args.clone(),
     },
     tasks,
   }))
+}
+
+/// The identity of a caller, or `None` for the host's own user.
+fn identity_of(caller: &Caller) -> Option<IdentityName> {
+  match caller {
+    Caller::Local => None,
+    Caller::Agent(identity) | Caller::Approver(identity) => Some(identity.clone()),
+  }
+}
+
+/// Refuses a grant of a job that the host does not have, or that is not
+/// parked.
+fn parked_now(book: &Book, job: &JobId) -> Result<(), Refusal> {
+  match book.stands(job) {
+    None => Err(Refusal::JobUnknown { job: job.clone() }),
+    Some(JobState::Parked) => Ok(()),
+    Some(state) => Err(Refusal::NotParked {
+      job: job.clone(),
+      state,
+    }),
+  }
 }
 
 /// The secrets that the tasks of the work get: for each of its verbs that

@@ -1,6 +1,7 @@
 use serde_json::{Value, json};
 
 use super::*;
+use crate::host::approval::tests::key_line;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::model::grant::EffectClass;
 use crate::model::ids::Rev;
@@ -29,7 +30,7 @@ pub(crate) fn file() -> Value {
       "idle": {"projects": [], "ceiling": "read", "secrets": [], "transfers_at_once": 1}
     },
     "local": {"ceiling": "change", "secrets": ["token"], "transfers_at_once": 4},
-    "approver": "hv",
+    "approver": {"identity": "hv", "key": key_line("ssh-ed25519", &[32])},
     "secrets": {"token": {"env": "REGISTRY_TOKEN"}},
     "devbin": {"manifests": [MANIFEST]},
     "min_free_bytes": FLOOR,
@@ -177,7 +178,13 @@ fn a_whole_file_gives_the_host_its_policy_its_repositories_and_what_it_says_of_i
       transfers_at_once: 4,
     }
   );
-  assert_eq!(policy.approver, Some(IdentityName::parse("hv").unwrap()));
+  assert_eq!(
+    policy.approver,
+    Some(Approver {
+      identity: IdentityName::parse("hv").unwrap(),
+      key: ApproverKey::parse(&key_line("ssh-ed25519", &[32])).unwrap(),
+    })
+  );
   assert_eq!(
     policy.secrets,
     BTreeMap::from([(
@@ -357,6 +364,8 @@ fn a_field_that_the_file_does_not_know_or_does_not_have_is_refused() {
     vec!["local", "secrets"],
     vec!["local", "transfers_at_once"],
     vec!["approver"],
+    vec!["approver", "identity"],
+    vec!["approver", "key"],
     vec!["secrets"],
     vec!["secrets", "token", "env"],
     vec!["devbin"],
@@ -1091,11 +1100,11 @@ fn the_approver_is_null_or_a_name_that_is_not_local_and_not_an_identity() {
   let none = parse(&with(&["approver"], json!(null))).unwrap();
   assert_eq!(none.policy.approver, None);
   assert_eq!(
-    policy_error(&with(&["approver"], json!(LOCAL))),
+    policy_error(&with(&["approver", "identity"], json!(LOCAL))),
     PolicyError::LocalApprover
   );
   assert_eq!(
-    policy_error(&with(&["approver"], json!("core"))),
+    policy_error(&with(&["approver", "identity"], json!("core"))),
     PolicyError::ApproverIsIdentity {
       identity: IdentityName::parse("core").unwrap(),
     }
@@ -1278,4 +1287,38 @@ fn a_run_whose_secret_the_caller_does_not_hold_is_not_allowed() {
     other => panic!("the core's rights hold no token: {other:?}"),
   }
   assert!(read.policy.decide(&Caller::Local, &release, false).is_ok());
+}
+
+// AT-81f8306a.110: the approver is an identity and the line of its public key
+// file, which the policy keeps without its comment. The old form, a name
+// alone, an extra member, and a line that is not a key are refused (.31).
+#[test]
+fn the_approver_is_an_identity_and_its_public_key() {
+  let line = key_line("ssh-ed25519", &[32]);
+  let commented = json!({"identity": "hv", "key": format!("{line} a comment")});
+  let read = parse(&with(&["approver"], commented)).unwrap();
+  assert_eq!(
+    read.policy.approver,
+    Some(Approver {
+      identity: IdentityName::parse("hv").unwrap(),
+      key: ApproverKey::parse(&line).unwrap(),
+    })
+  );
+  for shape in [
+    json!("hv"),
+    json!({"identity": "hv", "key": line, "note": "x"}),
+  ] {
+    assert!(
+      matches!(
+        parse(&with(&["approver"], shape.clone())),
+        Err(FileError::Shape(_))
+      ),
+      "{shape}"
+    );
+  }
+  let short = json!({"identity": "hv", "key": "ssh-ed25519"});
+  assert!(matches!(
+    parse(&with(&["approver"], short)),
+    Err(FileError::ApproverKey(KeyError::Words))
+  ));
 }

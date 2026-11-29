@@ -71,12 +71,15 @@ pub fn asked_by(entries: &[Entry]) -> Option<IdentityName> {
   })
 }
 
-/// True when the job waits for the human's grant, by its `Accepted` entry.
+/// True when the job waits for the human's grant: its `Accepted` entry says
+/// that it parked, and no `Granted` entry follows.
 pub fn parked(entries: &[Entry]) -> bool {
   matches!(
     entries.first().map(|entry| &entry.kind),
     Some(EventKind::Accepted { parked: true, .. })
-  )
+  ) && !entries
+    .iter()
+    .any(|entry| matches!(entry.kind, EventKind::Granted { .. }))
 }
 
 /// The lane that admitted the job, if one did.
@@ -142,6 +145,29 @@ mod tests {
     }
   }
 
+  fn parked_kind() -> EventKind {
+    match accepted_kind() {
+      EventKind::Accepted {
+        request,
+        identity,
+        work,
+        ..
+      } => EventKind::Accepted {
+        request,
+        identity,
+        work,
+        parked: true,
+      },
+      other => other,
+    }
+  }
+
+  fn granted() -> EventKind {
+    EventKind::Granted {
+      by: IdentityName::parse("hv").unwrap(),
+    }
+  }
+
   fn asked() -> EventKind {
     EventKind::CancelAsked {
       by: IdentityName::parse("core").unwrap(),
@@ -154,6 +180,24 @@ mod tests {
       (vec![accepted_kind()], Resume::Queue),
       (vec![accepted_kind(), admitted()], Resume::Prepare),
       (vec![accepted_kind(), admitted(), ready()], Resume::Launch),
+    ];
+    for (kinds, want) in cases {
+      assert_eq!(
+        resume(&entries(kinds.clone()), false, false),
+        want,
+        "{kinds:?}"
+      );
+    }
+  }
+
+  // AT-81f8306a.113: a parked job stays parked until its comlog holds a
+  // grant, and then it goes on as a queued job does (.17).
+  #[test]
+  fn a_parked_job_goes_on_only_after_its_grant() {
+    let cases = [
+      (vec![parked_kind()], Resume::Park),
+      (vec![parked_kind(), granted()], Resume::Queue),
+      (vec![parked_kind(), granted(), admitted()], Resume::Prepare),
     ];
     for (kinds, want) in cases {
       assert_eq!(

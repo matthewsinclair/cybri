@@ -31,24 +31,29 @@ use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
+use cybrisvcs::host::approval::{Approver, ApproverKey};
 use cybrisvcs::host::launch::Session;
-use cybrisvcs::host::registry::StateDir;
+use cybrisvcs::host::registry::{StateDir, write_spec};
 use cybrisvcs::host::workspace::Repos;
 use cybrisvcs::host::{Config, Host, Secret, VERSION, devbin};
 use cybrisvcs::job::files::Program;
-use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited, Window};
+use cybrisvcs::model::calls::{
+  ApprovalGrant, Caller, GRANT_NAMESPACE, JobRef, JobView, LogsOf, Submit, Waited, Window,
+  grant_text,
+};
 use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
 use cybrisvcs::model::grant::EffectClass;
 use cybrisvcs::model::ids::{
-  IdentityName, JobId, LaneName, RepoName, RequestId, Rev, SecretName, Sha256, TaskPath, VerbName,
+  HostName, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, SecretName, Sha256, TaskPath,
+  VerbName,
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::seal::{ErrorsFile, GateName};
 use cybrisvcs::model::state::{HostFault, JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
-use cybrisvcs::model::work::Step;
+use cybrisvcs::model::work::{Step, WorkError};
 use cybrisvcs::wire::Shown;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
@@ -56,9 +61,9 @@ use cybrisvcs::wire::line::canonical;
 use testkit::dir::TestDir;
 
 use crate::support::{
-  AGENT, CYBRID, Counted, Empty, Fallible, Gate, HeldMake, HeldSession, Hold, Job, LANE, PATIENCE,
-  REPO, TAP_VERB, about, facade, git, holding, kinds, policy, seen_by, step, submit_of, wait_all,
-  work,
+  AGENT, ARG_TEXT_MOST, ARGS_MOST, CYBRID, Counted, Empty, Fallible, Gate, HOST, HeldMake,
+  HeldSession, Hold, Job, LANE, PATIENCE, REPO, TAP_VERB, about, facade, git, holding, kinds,
+  policy, seen_by, step, submit_of, wait_all, work,
 };
 
 /// TAP with one test that passes and one that fails, with a diagnostic.
@@ -1326,7 +1331,14 @@ fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
 /// The facade over a host whose `true` verb publishes, so that a run of it
 /// waits for the human's grant.
 fn publishing_facade(state: &StateDir) -> Fallible<Facade> {
+  approving_facade(state, None)
+}
+
+/// The facade over a host whose `true` verb publishes, with `approver` to
+/// grant its runs.
+fn approving_facade(state: &StateDir, approver: Option<Approver>) -> Fallible<Facade> {
   let mut policy = policy()?;
+  policy.approver = approver;
   let verb = VerbName::parse("true")?;
   for project in policy.projects.values_mut() {
     if let Some(spec) = project.verbs.get_mut(&verb) {
@@ -1439,9 +1451,9 @@ fn a_parked_job_stays_parked_across_a_restart() {
 }
 
 // AT-81f8306a.104: approvals.list shows each parked job, in the order in
-// which it parked, with its identity, repo, revision, work digest, lane,
-// surface, and each task's verb, class, and arguments. Only the approver can
-// list them (C16).
+// which it parked, with its identity, repo, revision, work digest, whole
+// work, lane, surface, and each task's verb, class, and arguments. Only the
+// approver can list them (C16, .32).
 #[test]
 fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
   let dir = TestDir::new("facade-approvals");
@@ -1469,6 +1481,7 @@ fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
   let row = &rows[0];
   let digest = WorkDigest(Sha256::of(&canonical(&record.spec.work).unwrap()));
   assert_eq!(row.digest, digest);
+  assert_eq!(row.work, record.spec.work);
   assert_eq!(row.repo, record.spec.work.workspace.repo);
   assert_eq!(row.rev, record.spec.work.workspace.rev);
   assert_eq!(row.lane, LaneName::parse(LANE).unwrap());
@@ -1486,4 +1499,302 @@ fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
       Some(ErrorKind::NotApprover)
     );
   }
+}
+
+/// A new ed25519 key pair `name` in `dir`: the private key's path, and the
+/// approver `hv` whose public key the policy holds.
+fn approver_key(dir: &Path, name: &str) -> Fallible<(PathBuf, Approver)> {
+  let key = dir.join(name);
+  let made = Command::new("/usr/bin/ssh-keygen")
+    .args(["-q", "-t", "ed25519", "-N", "", "-C", "test", "-f"])
+    .arg(&key)
+    .status()?;
+  assert!(made.success(), "ssh-keygen: {made}");
+  let public = fs::read_to_string(key.with_extension("pub"))?;
+  let approver = Approver {
+    identity: IdentityName::parse("hv")?,
+    key: ApproverKey::parse(public.trim_end())?,
+  };
+  Ok((key, approver))
+}
+
+/// The signature of `text` by the private key at `key`, in `namespace`, as
+/// `ssh-keygen -Y sign` writes it.
+fn signed(key: &Path, namespace: &str, text: &str) -> Fallible<String> {
+  let mut child = Command::new("/usr/bin/ssh-keygen")
+    .args(["-q", "-Y", "sign", "-n", namespace, "-f"])
+    .arg(key)
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .stderr(Stdio::piped())
+    .spawn()?;
+  child
+    .stdin
+    .take()
+    .ok_or("ssh-keygen took no input")?
+    .write_all(text.as_bytes())?;
+  let output = child.wait_with_output()?;
+  assert!(output.status.success(), "ssh-keygen -Y sign: {output:?}");
+  Ok(String::from_utf8(output.stdout)?)
+}
+
+/// A grant of the job's digest, signed by `key` over the host named `host`.
+fn grant_of(key: &Path, host: &str, job: &JobId, digest: WorkDigest) -> Fallible<ApprovalGrant> {
+  let text = grant_text(&HostName::parse(host)?, job, &digest);
+  Ok(ApprovalGrant {
+    job: job.clone(),
+    digest,
+    signature: signed(key, GRANT_NAMESPACE, &text)?,
+  })
+}
+
+/// The digest that approvals.list shows of the job, which is the digest of
+/// the whole work that it shows.
+fn listed_digest(facade: &Facade, job: &JobId) -> Fallible<WorkDigest> {
+  let listed = facade.approvals_list(&approver()?)?;
+  let row = listed
+    .jobs
+    .into_items()
+    .into_iter()
+    .find(|row| row.job == *job)
+    .ok_or_else(|| format!("job {job} is not listed"))?;
+  assert_eq!(WorkDigest::of(&row.work)?, row.digest);
+  Ok(row.digest)
+}
+
+/// Submits the job as the host's own user.
+fn local_job(facade: &Facade, request: &str, job: &Job) -> Fallible<JobId> {
+  Ok(facade.submit(&Caller::Local, submit_of(request, job)?)?.job)
+}
+
+/// The job's state, as its submitter's status shows it.
+fn state_of(facade: &Facade, job: &JobId) -> Fallible<JobState> {
+  Ok(
+    facade
+      .status(&Caller::Local, view(job, Budget::DEFAULT))?
+      .state,
+  )
+}
+
+// AT-81f8306a.105: a grant with the approver key's signature over the host's
+// name, the job, and the digest of the work that approvals.list showed lets
+// a parked job run to its end, and the comlog holds the grant before the
+// job takes its lane (.17, .31, .32).
+#[test]
+fn a_signed_grant_lets_a_parked_job_run_to_its_end() {
+  let dir = TestDir::new("facade-grant");
+  let state = state_in(&dir).unwrap();
+  let (key, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
+  let job = local_job(&facade, "r1", &publishing().unwrap()).unwrap();
+  let digest = listed_digest(&facade, &job).unwrap();
+
+  let grant = grant_of(&key, HOST, &job, digest).unwrap();
+  let now = facade.approvals_grant(&approver().unwrap(), grant).unwrap();
+
+  assert_eq!(now.job, job);
+  assert_ne!(now.state, JobState::Parked);
+  ended(&facade, &Caller::Local, slice::from_ref(&job)).unwrap();
+  let result = facade
+    .result(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(result.verdict, Some(Verdict::Pass));
+  let kinds = kinds(&state, &job).unwrap();
+  let hv = IdentityName::parse("hv").unwrap();
+  let granted = kinds
+    .iter()
+    .position(|kind| matches!(kind, EventKind::Granted { by } if *by == hv));
+  let admitted = kinds
+    .iter()
+    .position(|kind| matches!(kind, EventKind::Admitted { .. }));
+  assert!(granted.is_some() && granted < admitted, "{kinds:?}");
+}
+
+// AT-81f8306a.106: a grant is refused with signature_refused, and the job
+// stays parked, when its signature is not the approver key's over this
+// host's name, this job, and its digest in the grant's namespace. The checks
+// of the approver, the job, its state, and the digest come first (.17,
+// .31).
+#[test]
+fn a_grant_without_a_good_signature_leaves_the_job_parked() {
+  let dir = TestDir::new("facade-grant-refused");
+  let state = state_in(&dir).unwrap();
+  let (key, hv) = approver_key(dir.path(), "hv").unwrap();
+  let (other_key, _) = approver_key(dir.path(), "other").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
+  let job = local_job(&facade, "r1", &publishing().unwrap()).unwrap();
+  let second = local_job(&facade, "r2", &publishing().unwrap()).unwrap();
+  let digest = listed_digest(&facade, &job).unwrap();
+  let host = HostName::parse(HOST).unwrap();
+  let text = grant_text(&host, &job, &digest);
+  let good = grant_of(&key, HOST, &job, digest).unwrap();
+  let with = |signature: String| ApprovalGrant {
+    signature,
+    ..good.clone()
+  };
+  let approver = approver().unwrap();
+
+  let bad = [
+    grant_of(&key, "otherhost", &job, digest).unwrap().signature,
+    signed(&key, GRANT_NAMESPACE, &grant_text(&host, &second, &digest)).unwrap(),
+    signed(&other_key, GRANT_NAMESPACE, &text).unwrap(),
+    signed(&key, "file", &text).unwrap(),
+    String::new(),
+    "not a signature".to_owned(),
+  ];
+  for signature in bad {
+    assert_eq!(
+      kind(facade.approvals_grant(&approver, with(signature.clone()))),
+      Some(ErrorKind::SignatureRefused),
+      "{signature}"
+    );
+  }
+
+  for caller in [Caller::Local, agent().unwrap()] {
+    assert_eq!(
+      kind(facade.approvals_grant(&caller, good.clone())),
+      Some(ErrorKind::NotApprover)
+    );
+  }
+  let unknown = ApprovalGrant {
+    job: JobId::parse("j-unknown").unwrap(),
+    ..with(String::new())
+  };
+  assert_eq!(
+    kind(facade.approvals_grant(&approver, unknown)),
+    Some(ErrorKind::JobUnknown)
+  );
+  let other_work = WorkDigest(Sha256::of(b"other work"));
+  let other_digest = grant_of(&key, HOST, &job, other_work).unwrap();
+  assert_eq!(
+    kind(facade.approvals_grant(&approver, other_digest)),
+    Some(ErrorKind::DigestMismatch)
+  );
+  assert_eq!(state_of(&facade, &job).unwrap(), JobState::Parked);
+
+  facade.approvals_grant(&approver, good.clone()).unwrap();
+  assert_eq!(
+    kind(facade.approvals_grant(&approver, good)),
+    Some(ErrorKind::NotParked)
+  );
+  facade
+    .cancel(
+      &Caller::Local,
+      JobRef {
+        job: second.clone(),
+      },
+    )
+    .unwrap();
+  let cancelled = grant_of(&key, HOST, &second, digest).unwrap();
+  assert!(matches!(
+    facade.approvals_grant(&approver, cancelled),
+    Err(Refusal::NotParked {
+      state: JobState::Ended,
+      ..
+    })
+  ));
+  ended(&facade, &Caller::Local, slice::from_ref(&job)).unwrap();
+}
+
+// AT-81f8306a.107: a granted job that waits for its lane is still granted
+// after a restart: it is queued, not parked, and it runs when the lane frees
+// (.17).
+#[test]
+fn a_granted_job_that_waits_for_its_lane_stays_granted_across_a_restart() {
+  let dir = TestDir::new("facade-grant-restart");
+  let state = state_in(&dir).unwrap();
+  let (key, hv) = approver_key(dir.path(), "hv").unwrap();
+  let before = approving_facade(&state, Some(hv.clone())).unwrap();
+  let gate = Gate::new(dir.path()).unwrap();
+  let held = local_job(&before, "r1", &Job::held(&gate).unwrap()).unwrap();
+  holding(&state, &held).unwrap();
+  let job = local_job(&before, "r2", &publishing().unwrap()).unwrap();
+  let digest = listed_digest(&before, &job).unwrap();
+  let grant = grant_of(&key, HOST, &job, digest).unwrap();
+  let now = before.approvals_grant(&approver().unwrap(), grant).unwrap();
+  assert_eq!(now.state, JobState::Queued);
+  drop(before);
+
+  let after = approving_facade(&state, Some(hv)).unwrap();
+
+  assert_eq!(state_of(&after, &job).unwrap(), JobState::Queued);
+  assert!(
+    after
+      .approvals_list(&approver().unwrap())
+      .unwrap()
+      .jobs
+      .is_empty()
+  );
+  gate.open();
+  ended(&after, &Caller::Local, &[held, job]).unwrap();
+}
+
+/// A job of `steps` runs of the publishing verb, each with as many arguments
+/// of as many bytes as the verb takes.
+fn publishing_steps(steps: usize) -> Fallible<Job> {
+  let text = "a".repeat(usize::try_from(ARG_TEXT_MOST)?);
+  let args = vec![text.as_str(); usize::try_from(ARGS_MOST)?];
+  Ok(Job {
+    steps: vec![step("true", &args)?; steps],
+    codes: Vec::new(),
+    verdict: Verdict::Incomplete,
+  })
+}
+
+// AT-81f8306a.108: a work that waits for a grant, and whose row in
+// approvals.list, with its whole work, is larger than an answer, is refused
+// at submit, so no job waits that no one can grant. A smaller one parks and
+// is listed (.32).
+#[test]
+fn a_work_too_large_for_the_list_to_show_is_refused_at_submit() {
+  let dir = TestDir::new("facade-park-large");
+  let state = state_in(&dir).unwrap();
+  let facade = publishing_facade(&state).unwrap();
+  // A row holds each argument twice, in its work and in its tasks.
+  let step_bytes = usize::try_from(ARG_TEXT_MOST * ARGS_MOST).unwrap();
+  let half = usize::try_from(Budget::MAX.bytes()).unwrap() / step_bytes / 2;
+
+  let too_large = submit_of("r1", &publishing_steps(half + 2).unwrap()).unwrap();
+  let refused = facade.submit(&Caller::Local, too_large);
+  assert!(
+    matches!(
+      refused,
+      Err(Refusal::WorkRefused {
+        why: WorkError::TooLargeToShow
+      })
+    ),
+    "{refused:?}"
+  );
+
+  let job = local_job(&facade, "r1", &publishing_steps(half - 2).unwrap()).unwrap();
+  listed_digest(&facade, &job).unwrap();
+}
+
+// AT-81f8306a.112: a parked job whose work on disk no longer digests to what
+// the host accepted is not listed, and no grant runs it (.32).
+#[test]
+fn a_parked_job_whose_work_changed_on_disk_is_not_listed_or_granted() {
+  let dir = TestDir::new("facade-grant-changed");
+  let state = state_in(&dir).unwrap();
+  let (key, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
+  let job = local_job(&facade, "r1", &publishing().unwrap()).unwrap();
+  let digest = listed_digest(&facade, &job).unwrap();
+  let mut spec = state.read(&job).unwrap().unwrap().spec;
+  spec.work.steps = vec![step("true", &["--other"]).unwrap()];
+  write_spec(&state.job(&job), &spec).unwrap();
+
+  assert!(
+    facade
+      .approvals_list(&approver().unwrap())
+      .unwrap()
+      .jobs
+      .is_empty()
+  );
+  let grant = grant_of(&key, HOST, &job, digest).unwrap();
+  assert_eq!(
+    kind(facade.approvals_grant(&approver().unwrap(), grant)),
+    Some(ErrorKind::Internal)
+  );
+  assert_eq!(state_of(&facade, &job).unwrap(), JobState::Parked);
 }

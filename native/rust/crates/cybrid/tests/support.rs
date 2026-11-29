@@ -212,11 +212,11 @@ pub(crate) fn policy() -> Fallible<Policy> {
 
 /// The most bytes of one value of a verb of the test host, and of a
 /// [`Home`]'s policy file: enough for a script or a path of a test.
-const ARG_TEXT_MOST: u32 = 4096;
+pub(crate) const ARG_TEXT_MOST: u32 = 4096;
 
 /// The most values of one run of a verb of the test host, eg `sh -c` with
 /// its script, its name, and one argument.
-const ARGS_MOST: u32 = 8;
+pub(crate) const ARGS_MOST: u32 = 8;
 
 /// The entry of the test host's `verb`: it builds, with the TAP lens for
 /// [`TAP_VERB`] and no lens for each other verb, and no secret. Its shape
