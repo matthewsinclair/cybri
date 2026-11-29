@@ -1,0 +1,15 @@
+{
+  "id": "01M8KA7CXRFB4MESYSKZ48HR0S",
+  "ts": "2026-11-29T09:29:52.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The host bank of step 5, as a plan only, with no build (asked by vc after the go of hv on the spike, Cybri decision 80): row 6 at the host, E with D (the seal lens, the recognition and the pin, the file input with its copy), row 7 at the host, the verbs of each project in the facts, cargo-test off the wire, cybri/0.2, and the one install on kovacs with the three env pairs; each package with its size and owner, the order, one proof chain, and the notice for kovacs; FleetLayer insights 3, 5, 6, 7, and 10 as options for hv beside it. The notes are banked in cc scratch at 20261129/host-bank/notes.md (e2bb28b6). After the bounce, it comes after the split and the arms. Send vc the path and sha256 of the plan."
+  }
+}
