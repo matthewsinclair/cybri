@@ -1,0 +1,16 @@
+{
+  "id": "01M8KA65YT5Y3Y5N45NJE48SZP",
+  "ts": "2026-11-29T09:29:12.410Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "G7 on gyges, the remove at the spike's end (ST1d6c2e2/977d): act.zsh remove from the clone at 79d6afa, as the notice of G3 to G7 gives it (dc's scratch, 20261129/gyges/notice-g3-g7.md, sha256 bfb2fdc5528d3d80), then dc takes away the work dir in the same window, and gyges's sysadmin checks that it is gone. gyges-sysadm ACKed G7's command at 08:40:35Z by its date -u, and it ran the same command on G4's partial install at 09:14Z. G1 to G6 are done, and the setup stays installed for the arms of the test on two workers (devbin-vc, 2026-11-29 09:27Z). Released when vc or hv says that the arms on gyges are done, gyges-sysadm ACKs the remove again with the clone's sums, and the Desk grants it. If gyges keeps core's key line until then, the delete of core's private half (todo 25) waits for the removes on both hosts. What gyges's sysadmin needs from hv goes through the Desk (hv's decision 52)."
+  }
+}

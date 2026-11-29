@@ -1,0 +1,16 @@
+{
+  "id": "01M8K99QDQDSHJGEZ7CNQ3TC71",
+  "ts": "2026-11-29T09:13:40.023Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 15,
+    "text": "ST1d6c2e2/977d (M), gyges as a second worker, by the pen's rulings and hv's go for the acts on gyges (Cybri hv decision 72). The stack is landed on main (vc, after hv's reset, Cybri decision 78): B1' as 25cdaa5, and the plist fix (LimitLoadToSessionType Background, the pen's ruling, vc decision 394) as 4e2e9ec, a pick of dc's 79d6afa. AC-977dbfe3.1 and AC-977dbfe3.2 are satisfied. On gyges, as of 2026-11-29 09:28Z by date -u, G1 to G6 are done, each on gyges-sysadm's ACK and the Desk's grant. The remove of G4's partial install left no place of the install. G3b moved the clone to 79d6afa, with B2's binaries as the build's record names them. G4 installed cybrid as a launchd agent. G5, the probe in a new ssh login, gave 29 of 29 checks, so the agent stays after the login ends. G6, one run alone on both hosts with B3's client, was GREEN: the facts through core's key line gave the lane bats the capacity 4, the policy's jobs_at_once; W1's job at devbin 2e26e194 gave cc's expected answer b8c101c22c20ea29; and the job took 123,806 ms on gyges against 106,906 ms on rhadamanth, 1.16 times. No temp name was new. The evidence went to vc for AC-977dbfe3.3 at 09:27Z, and cc has the place of G6's status.json for its split. The gyges setup stays installed for the arms of the test on two workers (devbin-vc, 09:27Z). G7, the remove, is at the spike's end (hold 14). The run dirs are in dc's scratch at 20261129/gyges/."
+  }
+}
