@@ -1,0 +1,16 @@
+{
+  "id": "01M8KGKTH135306W3DPTNN0166",
+  "ts": "2026-11-29T11:21:30.913Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "devbin's part of the reader of output that is not TAP, as a bank of devbin for devbin-vc to land, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388): seal-b's parts 1, 2, 3, and 6 (dc's scratch, 20261129/readers/seal-b-for-cc-vc.md). The plan is at sha256 f9183157 (dc's scratch, 20261129/readers/plan-29.md), with the answers of cc, ic, and devbin-vc, the refused verdict of cc's objection, and part six of hv's decision 84: an ignored cargo test is in no field. The bank is written, with no run, in a clone of devbin's canon at 5a807d92 in dc's scratch (20261129/seal/devbin, branch dc/seal-line): the split counters, the seal line devbin-seal/1 in .out and as each top-level gate's last console line, 21 new tests in tests/unit/runlog.bats, three fixtures cut from real logs, and the help. The chain's driver (20261129/seal/chain.zsh) and its 20 planted defects (20261129/seal/defects/) are dry-checked. Next: the critic-shell review, the fixes, the bank's commit, and one ask to the Desk for the chain with the driver and its sha256. Then the hand-over, a git bundle to devbin-vc. A devbin release and Cybri's update each need hv's word."
+  }
+}
