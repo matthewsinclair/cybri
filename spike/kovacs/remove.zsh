@@ -57,6 +57,19 @@
 # cybrid bridge. It fails if something is left. --dry-run makes each check
 # and prints each step. It takes away only the temp files of a remove that
 # stopped, and its own new authorized_keys goes away when it ends.
+#
+# On macOS, eg gyges (ST1d6c2e2/977d), layout-macos.zsh names the places,
+# and the remove also checks that this checkout's layout-macos.zsh is the
+# install's. Steps 1 and 2 change so:
+#   1. the remove ends each job that runs through the client, while cybrid
+#      still answers, and waits up to 60 s until no process holds a job's
+#      lock, because a job's cymgr runs in a session of its own and goes on
+#      when cybrid stops. A job that still runs then stops the remove, and
+#      the agent stays;
+#   2. it boots cybrid's agent out of the account's user domain of launchd,
+#      and waits up to 30 s until the cybrid that launchd ran has gone. Then
+#      a job that still runs stops the remove. The agent's plist and its
+#      logs go with the data dir in step 5.
 emulate -R zsh
 setopt err_exit pipe_fail no_unset
 zmodload zsh/system
@@ -65,6 +78,7 @@ umask 077
 who=remove
 here=${0:A:h}
 source $here/layout.zsh
+source $here/layout-macos.zsh
 
 usage() {
   print -r -- "usage: remove.zsh [--dry-run]" >&2
@@ -111,6 +125,11 @@ done
 # each record but the one of the directories that it made.
 if cybri_layout_recorded; then
   say "this checkout's layout.zsh is the install's"
+  if [[ -n $cybri_macos ]]; then
+    cybri_macos_recorded ||
+      die "there is no record of the install's layout-macos.zsh at $cybri_macos_record, but the record of its layout is there"
+    say "this checkout's layout-macos.zsh is the install's"
+  fi
 elif [[ -e $cybri_binaries_record || -e $cybri_policy || -e $cybri_keys_record || -e $cybri_newline_record ]]; then
   die "there is no record of the install's layout at $cybri_layout_record, but the install's later records are there"
 elif [[ -e $cybri_config_dir ]]; then
@@ -222,32 +241,89 @@ plan_keys() {
 }
 plan_keys
 
-# 1. cybrid's unit, and the link to it in default.target.wants, which
-# systemctl --user enable made. With no unit file, the step does not use
-# systemctl's disable: it takes the link away itself, and it stops the unit
-# if the unit is active.
-wants=${cybri_unit_file:h}/default.target.wants/$cybri_unit
-if [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $wants || -L $wants ]]; then
-  if [[ -e $cybri_unit_file ]]; then
-    run systemctl --user disable --now $cybri_unit
-  elif systemctl --user is-active --quiet $cybri_unit; then
-    run systemctl --user stop $cybri_unit
+# On macOS, step 1: each job that runs ends through the client, while cybrid
+# still answers. A cancel that the client cannot give is no stop here: the
+# wait after it stops the remove if the job still runs.
+end_jobs() {
+  local job
+  local -a jobs
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  if (( ! ${#jobs} )); then
+    say "no job runs"
+    return 0
   fi
-  run rm -f -- $wants $cybri_unit_file
-  run systemctl --user daemon-reload
-fi
+  for job in $jobs; do
+    run $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock cancel $job ||
+      say "the client cannot cancel the job $job: the remove waits for it to end"
+  done
+  (( ${#dry} )) || wait_jobs
+}
 
-# 2. Each job's unit that runs this bin dir's cybrid job. The unit's
-# ExecStart shows its command line.
-units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1}')"})
-for unit in $units; do
-  command_line=$(systemctl --user show --property=ExecStart --value -- $unit)
-  if [[ $command_line == *"$cybri_bin_dir/cybrid job "* || $command_line == *"${cybri_bin_dir:A}/cybrid job "* ]]; then
-    run systemctl --user stop -- $unit
-  else
-    say "keep $unit: it does not run $cybri_bin_dir/cybrid job"
+# Waits up to 60 s until no job runs, and stops the remove if one still
+# runs then.
+wait_jobs() {
+  local deadline=$(( SECONDS + 60 ))
+  local -a jobs
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  while (( ${#jobs} )); do
+    (( SECONDS < deadline )) ||
+      die "these jobs still run 60 s after their cancel, so cybrid's agent stays: ${(j:, :)jobs}"
+    sleep 1
+    jobs=(${(f)"$(cybri_running_jobs)"})
+  done
+  say "no job runs now"
+}
+
+# On macOS, step 2: the agent goes out of the user domain, and launchd stops
+# cybrid. The remove reads cybrid's pid before the bootout, and waits until
+# that process has gone, so that no binary goes while it runs. Then cybrid
+# can start no job, so the remove reads the jobs again: a job that started
+# after the first read and still runs stops the remove.
+boot_out() {
+  local pid=
+  local -a jobs
+  if cybri_agent_loaded; then
+    pid=$(cybri_agent_pid)
+    run launchctl bootout $cybri_agent
   fi
-done
+  (( ! ${#dry} )) || return 0
+  [[ -z $pid ]] || cybri_wait_gone $pid "cybrid"
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  (( ! ${#jobs} )) || die "these jobs run after the bootout, so the remove stops: ${(j:, :)jobs}"
+}
+
+wants=
+if [[ -n $cybri_macos ]]; then
+  end_jobs
+  boot_out
+else
+  # 1. cybrid's unit, and the link to it in default.target.wants, which
+  # systemctl --user enable made. With no unit file, the step does not use
+  # systemctl's disable: it takes the link away itself, and it stops the
+  # unit if the unit is active.
+  wants=${cybri_unit_file:h}/default.target.wants/$cybri_unit
+  if [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $wants || -L $wants ]]; then
+    if [[ -e $cybri_unit_file ]]; then
+      run systemctl --user disable --now $cybri_unit
+    elif systemctl --user is-active --quiet $cybri_unit; then
+      run systemctl --user stop $cybri_unit
+    fi
+    run rm -f -- $wants $cybri_unit_file
+    run systemctl --user daemon-reload
+  fi
+
+  # 2. Each job's unit that runs this bin dir's cybrid job. The unit's
+  # ExecStart shows its command line.
+  units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1}')"})
+  for unit in $units; do
+    command_line=$(systemctl --user show --property=ExecStart --value -- $unit)
+    if [[ $command_line == *"$cybri_bin_dir/cybrid job "* || $command_line == *"${cybri_bin_dir:A}/cybrid job "* ]]; then
+      run systemctl --user stop -- $unit
+    else
+      say "keep $unit: it does not run $cybri_bin_dir/cybrid job"
+    fi
+  done
+fi
 
 # 3. The new authorized_keys, if the old file did not change after the
 # check, and if it is not the old file byte for byte.
@@ -348,6 +424,9 @@ for place in $made_dirs; do
   empty=($place(N/^F))
   (( ! ${#empty} )) || left+=($place)
 done
+if [[ -n $cybri_macos ]] && cybri_agent_loaded; then
+  left+=("the service $cybri_unit in the account's user domain of launchd")
+fi
 for place in $left; do
   say "left: $place"
 done

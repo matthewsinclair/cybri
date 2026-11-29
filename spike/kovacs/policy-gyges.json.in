@@ -1,0 +1,24 @@
+{
+  "host": "gyges",
+  "state_dir": "@STATE_DIR@",
+  "max_connections": 4,
+  "identities": @IDENTITIES@,
+  "min_free_bytes": 1073741824,
+  "lanes": {"bats": {"jobs_at_once": 4}},
+  "launcher": {"path": "@BIN_DIR@/cywkr", "args": []},
+  "rules": {"job_bound_s": 2060, "tasks_at_once": 4, "grace_ms": 5000},
+  "tools": {"bats": "Bats 1.14.0", "git": "git version 2.56.1", "prettier": "3.10.1"},
+  "projects": {
+    "devbin": {
+      "repository": "@REPOS_DIR@/devbin.git",
+      "surface": {"path": "bin/devbin", "args": []},
+      "verbs": ["test bats"],
+      "lane": "bats",
+      "env": {
+        "PATH": "@TASK_PATH@",
+        "HOME": "@TASK_HOME@",
+        "LANG": "en_GB.UTF-8"
+      }
+    }
+  }
+}

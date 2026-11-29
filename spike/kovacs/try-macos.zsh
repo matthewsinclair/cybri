@@ -1,0 +1,739 @@
+#!/usr/bin/env zsh
+# try-macos.zsh: the test of the macOS branch of the bring-up scripts, for a
+# run on a Mac, eg rhadamanth (ST1d6c2e2/977d, AT-977dbfe3.1, which covers
+# AC-977dbfe3.1).
+#
+# Each case runs this checkout's scripts in a fake checkout of its own, as
+# an account with a home of its own, under a temp root in this checkout's
+# tmp/, which git ignores. Run it from a worktree in a seat's scratch. The
+# scripts run with zsh -f, and get stubs of uname, which says Darwin, of
+# launchctl, and of systemctl and journalctl, which log each call and fail.
+# The fake checkout has a copied build of three stubs, with its
+# copied-build.sha256: the stub cybri answers facts while the stub launchctl
+# holds the agent, and its cancel ends a job 2 s later. A fake cybrid is a
+# process whose pid the stub launchctl gives, and which a bootout or a
+# kickstart ends 4 s later, as launchd does. A job that runs is a process
+# named cymgr that holds the job's lock open. The GNU tools of the scripts
+# come first on their PATH, from Homebrew's gnubin dirs, as on gyges.
+# plutil, lsof, ps, git, ssh-keygen, and id are the Mac's own. One case also
+# runs this checkout's own release build of cybrid and cybri, which
+# bin/devbin build makes, on gyges's filled policy, and it fails if that
+# build is not there.
+#
+# Usage: zsh spike/kovacs/try-macos.zsh [--reds]
+#   Each case must pass on this checkout's scripts. With --reds, the cases
+#   run first. Then each plant goes into a copy of the scripts, and each case
+#   that the plant names must fail on that copy, with the plant's own text
+#   in the case's log.
+emulate -R zsh
+setopt err_exit pipe_fail no_unset
+zmodload -F zsh/stat b:zstat
+zmodload zsh/system
+
+here=${0:A:h}
+checkout=${here:h:h}
+gnubin=(/opt/homebrew/opt/coreutils/libexec/gnubin /opt/homebrew/opt/gnu-tar/libexec/gnubin)
+script_path=${(j.:.)gnubin}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+real=$checkout/native/rust/target/release
+uid=$(id -u)
+
+usage() {
+  print -r -- "usage: zsh spike/kovacs/try-macos.zsh [--reds]" >&2
+  exit 2
+}
+reds=()
+zparseopts -D -F -- -reds=reds || usage
+(( $# == 0 )) || usage
+[[ $(uname -s) == Darwin ]] || {
+  print -r -- "try-macos: this test runs on macOS" >&2
+  exit 2
+}
+for dir in $gnubin; do
+  [[ -d $dir ]] || {
+    print -r -- "try-macos: no $dir: Homebrew's coreutils and gnu-tar give it" >&2
+    exit 2
+  }
+done
+
+# The temp root is in this checkout's tmp/, and not in TMPDIR, which other
+# sessions of the account can share. The traps take the root away when the
+# test ends, and stop each process that the test started and that still
+# runs, by the pid files in pids/: EXIT at the top level, ZERR when a command
+# that fails ends the test in a function, and the signals HUP, INT, and
+# TERM. The cleanup acts only in the test's own process, and not in a
+# subshell, where each case runs. macOS's chmod reads a -- after its mode as
+# a file, so this chmod has no --.
+main_pid=$sysparams[pid]
+mkdir -p $checkout/tmp
+root=$(mktemp -d "$checkout/tmp/try-macos.XXXXXXXX")
+pids=$root/pids
+mkdir -p $pids
+clean_root() {
+  local file
+  (( sysparams[pid] == main_pid )) || return 0
+  for file in $pids/*(N); do
+    kill ${file:t} 2>/dev/null || true # it can have ended already
+  done
+  chmod -R u+w "${root:?}" 2>/dev/null || true # a dir with no write bit
+  rm -rf -- "${root:?}"
+}
+trap clean_root EXIT ZERR
+trap 'clean_root; exit 129' HUP
+trap 'clean_root; exit 130' INT
+trap 'clean_root; exit 143' TERM
+print -r -- "try-macos: the temp root is $root"
+
+# The keys of the test, made here in the temp root, so that no key's text is
+# in any file of the tree: core's, for the install's key line, and the
+# owner's, for the line that each fake home's authorized_keys holds first.
+ssh-keygen -q -t ed25519 -N '' -C cybri:core -f $root/core
+ssh-keygen -q -t ed25519 -N '' -C owner@host -f $root/owner
+owner_line=$(<$root/owner.pub)
+
+# The stubs on the scripts' PATH.
+stubs=$root/stubs
+mkdir -p $stubs $root/build
+print -r -- '#!/bin/sh
+case "${1:-}" in
+  -s | "") echo Darwin ;;
+  *) exec /usr/bin/uname "$@" ;;
+esac' >$stubs/uname
+for tool in systemctl journalctl; do
+  print -r -- "#!/bin/sh
+printf '%s\n' \"$tool \$*\" >>\"\$STUB_DIR/log\"
+exit 1" >$stubs/$tool
+done
+# launchctl writes each call to the log. Its state is the file launchd in
+# the stub dir, which holds the plist's path while the agent is in the user
+# domain, and the file serve-pid, which holds the pid of the fake cybrid.
+# bootstrap refuses an agent that is there and a plist that plutil does not
+# read. bootout writes a line to the log for each job whose lock a process
+# holds at that time, and ends the fake cybrid 4 s later, unless the stub
+# dir holds serve-stays. print gives the agent's state and the fake
+# cybrid's pid while the agent is there, and exit 113 for a service that is
+# not there. kickstart -k ends the fake cybrid 4 s later, and starts a new
+# one.
+print -r -- '#!/bin/sh
+printf "%s\n" "launchctl $*" >>"$STUB_DIR/log"
+state=$STUB_DIR/launchd
+serve=$STUB_DIR/serve-pid
+end_later() {
+  (sleep 4; kill "$1" 2>/dev/null) >/dev/null 2>&1 </dev/null &
+}
+case "$1" in
+  bootstrap)
+    [ ! -e "$state" ] || exit 37
+    plutil -lint -s "$3" || exit 5
+    printf "%s\n" "$3" >"$state"
+    ;;
+  bootout)
+    [ -e "$state" ] || exit 113
+    for lock in "$HOME"/.local/share/cybri/state/jobs/*/lock; do
+      [ -e "$lock" ] || continue
+      if lsof -w -t -- "$lock" >/dev/null 2>&1; then
+        printf "%s\n" "bootout while a job runs: $lock" >>"$STUB_DIR/log"
+      fi
+    done
+    if [ -e "$serve" ]; then
+      [ -e "$STUB_DIR/serve-stays" ] || end_later "$(cat "$serve")"
+      rm -f "$serve"
+    fi
+    rm -f "$state"
+    ;;
+  print)
+    case "$2" in
+      */cybri.cybrid)
+        [ -e "$state" ] || exit 113
+        printf "%s\n" "$2 = {" "	state = running"
+        [ ! -e "$serve" ] || printf "%s\n" "	pid = $(cat "$serve")"
+        printf "%s\n" "	last exit code = (never exited)" "}"
+        ;;
+      user/*) ;;
+      *) exit 113 ;;
+    esac
+    ;;
+  kickstart)
+    [ -e "$state" ] || exit 113
+    if [ -e "$serve" ]; then
+      end_later "$(cat "$serve")"
+      zsh -fc "exec -a cybrid sleep 90" </dev/null >/dev/null 2>&1 &
+      printf "%s\n" "$!" >"$serve"
+      : >"$TRY_PIDS/$!"
+    fi
+    ;;
+esac
+exit 0' >$stubs/launchctl
+chmod 0755 $stubs/*
+
+# The build of three stubs. cybri writes each call to the log. It answers
+# facts, unless the stub dir holds facts-fails, and takes a cancel, while
+# the stub launchctl holds the agent. Its cancel of a job ends the process
+# that holds the job's lock 2 s later, unless the stub dir holds
+# cancel-keeps.
+print -r -- '#!/bin/sh
+printf "%s\n" "cybri $*" >>"$STUB_DIR/log"
+[ -e "$STUB_DIR/launchd" ] || exit 4
+case "$3" in
+  facts)
+    [ ! -e "$STUB_DIR/facts-fails" ] || exit 4
+    ;;
+  cancel)
+    if [ -e "$STUB_DIR/holder.$4" ] && [ ! -e "$STUB_DIR/cancel-keeps" ]; then
+      holder=$(cat "$STUB_DIR/holder.$4")
+      (sleep 2; kill "$holder" 2>/dev/null) >/dev/null 2>&1 </dev/null &
+    fi
+    ;;
+esac
+exit 0' >$root/build/cybri
+for name in cybrid cywkr; do
+  print -r -- "#!/bin/sh
+exit 0" >$root/build/$name
+done
+chmod 0755 $root/build/*
+
+# plant <file> <old text> <new text>: changes the one line of the file that
+# holds the old text.
+plant() {
+  local file=$1 old=$2 new=$3 count
+  count=$(grep -cF -- "$old" $file || true) # grep -c exits 1 for a count of 0
+  (( count == 1 )) || {
+    print -r -- "try-macos: the plant's text is on $count lines of $file, not on one: $old" >&2
+    exit 1
+  }
+  cp $file $file.before
+  OLD=$old NEW=$new perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/' $file
+  ! cmp -s $file $file.before || {
+    print -r -- "try-macos: the plant changed nothing in $file" >&2
+    exit 1
+  }
+  rm $file.before
+}
+
+# copied_record <checkout> [<tree>]: writes the copied build's record of
+# the fake checkout: the id of its native/rust tree, or the tree given, and
+# each stub binary's sha256.
+copied_record() {
+  local release=$1/native/rust/target/release tree=${2-} name sum
+  local -a lines
+  [[ -n $tree ]] || tree=$(git -C $1 rev-parse HEAD:native/rust)
+  lines=("tree $tree")
+  for name in cybri cybrid cywkr; do
+    sum=$(sha256sum -- $release/$name | cut -d ' ' -f 1)
+    lines+=("$sum  $name")
+  done
+  print -rl -- $lines >$release/copied-build.sha256
+}
+
+# make_checkout <scripts dir> <dir>: a clean checkout of the scripts and of
+# stub files of the Rust tree, with the copied build of three stubs and its
+# record.
+make_checkout() {
+  local from=$1 dir=$2 name
+  mkdir -p $dir/spike $dir/native/rust/target/release
+  cp -R $from $dir/spike/kovacs
+  print -r -- "native/rust/target/" >$dir/.gitignore
+  print -r -- "[workspace]" >$dir/native/rust/Cargo.toml
+  for name in cybri cybrid cywkr cybrisvcs; do
+    mkdir -p $dir/native/rust/crates/$name/src
+    print -r -- "// $name" >$dir/native/rust/crates/$name/src/lib.rs
+  done
+  (
+    export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+    git -C $dir init --quiet --initial-branch=main
+    git -C $dir add --all
+    git -C $dir -c user.name=try -c user.email=try@cybri.invalid commit --quiet --message checkout
+  )
+  cp $root/build/cybri $root/build/cybrid $root/build/cywkr $dir/native/rust/target/release/
+  copied_record $dir
+}
+
+# new_home <case>: a new dir for this run of the case, with a home of its
+# own that holds one key line of the owner in authorized_keys and the dirs
+# of a desktop account, its Library's empty LaunchAgents dir too, and a
+# fake checkout of the scripts under test. Each run gets a dir of its own,
+# so that a run on a plant never reads what an earlier run of the case left.
+new_home() {
+  dir=$(mktemp -d "$root/$1.XXXXXX")
+  home=$dir/home stub=$dir/stub steps=0 out=
+  fake=$dir/checkout
+  mkdir -p $home/.ssh $home/.config $home/.local/{bin,share,state} $home/Library/LaunchAgents $stub
+  chmod 0700 $home/.ssh
+  print -r -- $owner_line >$home/.ssh/authorized_keys
+  chmod 0600 $home/.ssh/authorized_keys
+  make_checkout $scripts $fake
+}
+
+# script <name> <arg>...: runs the fake checkout's <name>.zsh as the case's
+# account, with zsh -f, and with its output in the case's dir.
+script() {
+  local name=$1
+  shift
+  steps=$(( steps + 1 ))
+  out=$dir/$steps.$name.out
+  HOME=$home STUB_DIR=$stub TRY_PIDS=$pids PATH=$stubs:$script_path LC_ALL=en_GB.UTF-8 \
+    zsh -f $fake/spike/kovacs/$name.zsh "$@" >$out 2>&1 </dev/null
+}
+install_core() {
+  script install --from 10.0.0.1 --key core=$root/core.pub
+}
+
+# must <what> <command>...: the command must pass. refused <what>
+# <command>...: the command must fail. Else the case stops, with the last
+# script's output and the end of the stub's log.
+show_out() {
+  [[ -z $out || ! -f $out ]] || sed 's/^/       | /' $out
+  [[ ! -f $stub/log ]] || tail -n 8 $stub/log | sed 's/^/       log | /'
+}
+must() {
+  local what=$1
+  shift
+  if "$@"; then
+    print -r -- "  ok   $what"
+  else
+    print -r -- "  NOT  $what"
+    show_out
+    exit 1
+  fi
+}
+refused() {
+  local what=$1
+  shift
+  if "$@"; then
+    print -r -- "  NOT  $what"
+    show_out
+    exit 1
+  fi
+  print -r -- "  ok   $what"
+}
+
+# Reads of the home, the plist, the policy, the log, and the output.
+listing() {
+  (cd $home && find . -mindepth 1 | LC_ALL=C sort)
+}
+snapshot() {
+  listing >$dir/$1.list
+  cp $home/.ssh/authorized_keys $dir/$1.keys
+}
+same_listing() {
+  diff -- $dir/$1.list <(listing)
+}
+same_keys() {
+  cmp -- $dir/$1.keys $home/.ssh/authorized_keys
+}
+has_entries() {
+  local -a entries
+  entries=($1/*(DN))
+  (( ${#entries} ))
+}
+plist=
+plist_is() {
+  [[ "$(plutil -extract $1 raw -o - $plist)" == "$2" ]]
+}
+plist_lacks() {
+  plutil -lint -s $plist >/dev/null || return 1
+  ! plutil -extract $1 raw -o - $plist >/dev/null 2>&1
+}
+policy_is() {
+  [[ "$(jq -r $1 $home/.config/cybri/policy.json)" == "$2" ]]
+}
+log_has() {
+  [[ -f $stub/log ]] && grep -qF -- "$1" $stub/log
+}
+# log_before <a> <b>: the log's first line with a comes before its first
+# line with b.
+log_before() {
+  local a b
+  a=$(grep -n -m 1 -F -- "$1" $stub/log | cut -d : -f 1)
+  b=$(grep -n -m 1 -F -- "$2" $stub/log | cut -d : -f 1)
+  [[ -n $a && -n $b ]] && (( a < b ))
+}
+out_has() {
+  grep -qF -- "$1" $out
+}
+agent_held() {
+  [[ -e $stub/launchd ]]
+}
+digest_is() {
+  [[ "$(<$1)" == "$(sha256sum -- $2 | cut -d ' ' -f 1)" ]]
+}
+# gone <pid>: the process has ended. Its pid file goes, so that the cleanup
+# never signals a pid that macOS has given to another process since.
+gone() {
+  if kill -0 $1 2>/dev/null; then
+    return 1
+  fi
+  rm -f -- $pids/$1
+}
+
+# start_job <id>: a job that runs, as cybrid's state shows it: a process
+# named cymgr that holds the job's lock open. The stub cybri's cancel ends
+# it.
+start_job() {
+  local jobdir=$home/.local/share/cybri/state/jobs/$1 pid deadline
+  mkdir -p $jobdir
+  : >$jobdir/lock
+  zsh -fc 'exec 3>>$1; exec -a cymgr sleep 90' zsh $jobdir/lock </dev/null >/dev/null 2>&1 &
+  pid=$!
+  : >$pids/$pid
+  print -r -- $pid >$stub/holder.$1
+  deadline=$(( SECONDS + 5 ))
+  until lsof -w -t -- $jobdir/lock >/dev/null 2>&1; do
+    (( SECONDS < deadline )) || return 1
+    sleep 0.1
+  done
+}
+holder_gone() {
+  gone "$(<$stub/holder.$1)"
+}
+
+# start_serve: a fake cybrid of the agent, whose pid the stub launchctl
+# gives. It prints the pid.
+start_serve() {
+  local pid
+  zsh -fc 'exec -a cybrid sleep 90' </dev/null >/dev/null 2>&1 &
+  pid=$!
+  : >$pids/$pid
+  print -r -- $pid >$stub/serve-pid
+  print -r -- $pid
+}
+
+# The cases. Each one runs in a subshell of its own.
+
+case_install() {
+  new_home install
+  must "the install passes on macOS" install_core
+  plist=$home/.local/share/cybri/cybrid.plist
+  must "the agent's plist is in the install's data dir" test -f $plist
+  refused "the account's LaunchAgents dir holds a file" has_entries $home/Library/LaunchAgents
+  must "plutil reads the plist" plutil -lint -s $plist
+  must "the plist's label is cybri.cybrid" plist_is Label cybri.cybrid
+  must "the plist runs three words" plist_is ProgramArguments 3
+  must "the plist runs the bin dir's cybrid" plist_is ProgramArguments.0 $home/.local/bin/cybrid
+  must "the plist runs it as serve" plist_is ProgramArguments.1 serve
+  must "the plist runs it with the policy file" plist_is ProgramArguments.2 $home/.config/cybri/policy.json
+  must "the plist's ProcessType is Interactive" plist_is ProcessType Interactive
+  must "the plist sets no AbandonProcessGroup" plist_lacks AbandonProcessGroup
+  must "the plist's RunAtLoad is true" plist_is RunAtLoad true
+  must "the plist's KeepAlive is true" plist_is KeepAlive true
+  must "the plist's PATH puts Homebrew's bin dir first" plist_is EnvironmentVariables.PATH /opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+  must "the plist's HOME is the account's" plist_is EnvironmentVariables.HOME $home
+  must "the plist's XDG_STATE_HOME puts the socket in the layout's place" plist_is EnvironmentVariables.XDG_STATE_HOME $home/.local/state
+  must "the plist's logs are in the data dir" plist_is StandardErrorPath $home/.local/share/cybri/cybrid.err
+  must "launchctl bootstraps the plist into the account's user domain" \
+    log_has "launchctl bootstrap user/$uid $plist"
+  refused "the install calls systemctl" log_has "systemctl"
+  refused "the install calls journalctl" log_has "journalctl"
+  must "the policy is gyges's" policy_is .host gyges
+  must "the policy names no jobs_run_in" policy_is '.jobs_run_in // "none"' none
+  must "the policy gives a task the task's HOME" policy_is .projects.devbin.env.HOME $home/.local/share/cybri/task-home
+  must "the policy gives a task Homebrew's bin dir first" policy_is .projects.devbin.env.PATH /opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+  must "the policy's verb is test bats" policy_is '.projects.devbin.verbs | join(",")' "test bats"
+  must "the policy's lane bats takes 4 jobs at once" policy_is .lanes.bats.jobs_at_once 4
+  must "the policy puts devbin's jobs in the lane bats" policy_is .projects.devbin.lane bats
+  must "the policy gives each job 4 tasks at once" policy_is .rules.tasks_at_once 4
+  must "the task's HOME is a dir" test -d $home/.local/share/cybri/task-home
+  must "devbin's mirror is a bare repository" test -f $home/.local/share/cybri/repos/devbin.git/HEAD
+  refused "the install makes a mirror of proof" test -e $home/.local/share/cybri/repos/proof.git
+  must "authorized_keys holds the key line of core" \
+    grep -qxF -- "restrict,from=\"10.0.0.1\",command=\"$home/.local/bin/cybrid bridge --identity core\" $(cut -d ' ' -f 1,2 $root/core.pub) cybri:core" $home/.ssh/authorized_keys
+  must "the record of layout-macos.zsh holds its sha256" digest_is $home/.config/cybri/layout-macos.sha256 $fake/spike/kovacs/layout-macos.zsh
+  must "the record of layout.zsh holds its sha256" digest_is $home/.config/cybri/layout.sha256 $fake/spike/kovacs/layout.zsh
+}
+
+case_probe() {
+  new_home probe
+  must "the install passes on macOS" install_core
+  must "the probe passes" script probe
+  must "the probe checks the agent's ProcessType" out_has "ok   the agent's ProcessType is Interactive"
+  must "the probe checks that the plist sets no AbandonProcessGroup" out_has "ok   the agent's plist sets no AbandonProcessGroup"
+  must "the probe checks the agent's service" out_has "ok   launchd says that the agent's process runs"
+  must "the probe names the jobs that run" out_has "jobs that run: 0"
+  refused "the probe calls systemctl" log_has "systemctl"
+}
+
+case_remove() {
+  local serve
+  new_home remove
+  snapshot before
+  must "the install passes on macOS" install_core
+  must "a job runs" start_job j-1
+  serve=$(start_serve)
+  must "the remove passes" script remove
+  must "the remove cancels the job through the client" \
+    log_has "cybri --socket $home/.local/state/cybri/cybrid.sock cancel j-1"
+  must "the cancel comes before the bootout" log_before "cancel j-1" "launchctl bootout"
+  refused "a process holds a job's lock at the bootout" log_has "bootout while a job runs"
+  must "the process of the job is gone" holder_gone j-1
+  must "the fake cybrid has gone when the remove ends" gone $serve
+  refused "the agent is in the user domain" agent_held
+  refused "the remove calls systemctl" log_has "systemctl"
+  must "authorized_keys is as it was, byte for byte" same_keys before
+  must "no place of the install is left" same_listing before
+}
+
+case_remove_job_stays() {
+  new_home stays
+  must "the install passes on macOS" install_core
+  must "a job runs" start_job j-2
+  : >$stub/cancel-keeps
+  refused "the remove passes while the job still runs" script remove
+  must "the remove says that the job still runs" out_has "these jobs still run 60 s after their cancel"
+  refused "the remove boots the agent out" log_has "launchctl bootout"
+  must "the agent stays in the user domain" agent_held
+  must "cybrid stays in the bin dir" test -x $home/.local/bin/cybrid
+  must "the key line stays" grep -qF -- "cybri:core" $home/.ssh/authorized_keys
+}
+
+case_serve_stays() {
+  new_home serve
+  must "the install passes on macOS" install_core
+  start_serve >/dev/null
+  : >$stub/serve-stays
+  refused "the remove passes while cybrid still runs" script remove
+  must "the remove says that cybrid still runs" out_has "still runs 30 s after its stop"
+  must "cybrid stays in the bin dir" test -x $home/.local/bin/cybrid
+}
+
+case_macos_record_refused() {
+  new_home record
+  must "the install passes on macOS" install_core
+  print -r -- "# a line that is not the install's" >>$fake/spike/kovacs/layout-macos.zsh
+  refused "the remove passes with a layout-macos.zsh that is not the install's" script remove
+  must "the remove says that layout-macos.zsh is not the install's" out_has "layout-macos.zsh is not the install's"
+  must "cybrid stays in the bin dir" test -x $home/.local/bin/cybrid
+}
+
+case_second_form() {
+  new_home second
+  must "the install passes on macOS" install_core
+  print -r -- "# a new build" >>$fake/native/rust/target/release/cybrid
+  copied_record $fake
+  must "the second form puts the new binaries in place" script install --binaries
+  must "the second form restarts the agent with kickstart" \
+    log_has "launchctl kickstart -k user/$uid/cybri.cybrid"
+  refused "the second form calls systemctl" log_has "systemctl"
+  must "the bin dir's cybrid is the new build" cmp -s $fake/native/rust/target/release/cybrid $home/.local/bin/cybrid
+}
+
+case_second_form_waits() {
+  local old
+  new_home waits
+  must "the install passes on macOS" install_core
+  old=$(start_serve)
+  print -r -- "# a new build" >>$fake/native/rust/target/release/cybrid
+  copied_record $fake
+  must "the second form passes" script install --binaries
+  must "the old cybrid has gone when the second form ends" gone $old
+}
+
+case_second_form_not_loaded() {
+  new_home unloaded
+  must "the install passes on macOS" install_core
+  cp $home/.local/bin/cybrid $dir/cybrid.before
+  rm -f -- $stub/launchd
+  print -r -- "# a new build" >>$fake/native/rust/target/release/cybrid
+  copied_record $fake
+  refused "the second form passes with no agent in the user domain" script install --binaries
+  must "the second form says that the agent is not in the user domain" out_has "is not in the account's user domain"
+  must "the bin dir's cybrid is the old build" cmp -s $dir/cybrid.before $home/.local/bin/cybrid
+}
+
+case_copied_refused() {
+  new_home copied
+  snapshot before
+  print -r -- "# not the build of the record" >>$fake/native/rust/target/release/cybrid
+  refused "the install passes with a binary that is not the copied build's" install_core
+  must "the install says which binary is not the record's" out_has "cybrid is not the binary in"
+  refused "the install bootstraps an agent" log_has "launchctl bootstrap"
+  must "no place of the install is made" same_listing before
+}
+
+case_copied_tree_refused() {
+  new_home tree
+  snapshot before
+  copied_record $fake 0000000000000000000000000000000000000000
+  refused "the install passes with a record of another tree" install_core
+  must "the install says that the tree is not the record's" out_has "not the tree 0000000000000000000000000000000000000000"
+  must "no place of the install is made" same_listing before
+}
+
+case_loaded_refused() {
+  new_home loaded
+  snapshot before
+  print -r -- "/elsewhere/cybrid.plist" >$stub/launchd
+  refused "the install passes while the user domain holds the agent" install_core
+  must "the install says that the user domain holds the agent" out_has "holds the service cybri.cybrid already"
+  must "no place of the install is made" same_listing before
+}
+
+case_agent_silent() {
+  new_home silent
+  : >$stub/facts-fails
+  refused "the install passes while cybrid answers no facts" install_core
+  must "the install says that cybrid does not answer facts" out_has "does not answer facts"
+  must "the install shows launchctl's print of the agent" out_has "state = running"
+  must "the install says that the agent stays until the remove" out_has "The agent stays in the user domain"
+}
+
+# The real build's cybrid reads gyges's filled policy, and its facts give
+# the host gyges and the lane bats with a capacity of 4.
+case_real_policy() {
+  local state sock pid deadline facts=
+  new_home real
+  must "this checkout has a release build of cybrid and cybri (bin/devbin build)" test -x $real/cybrid -a -x $real/cybri
+  must "the install passes on macOS" install_core
+  state=$(mktemp -d "$root/s.XXXX")
+  sock=$state/cybri/cybrid.sock
+  must "the socket's path is under macOS's limit of 104 bytes" test ${#sock} -lt 104
+  HOME=$home XDG_STATE_HOME=$state PATH=$script_path \
+    $real/cybrid serve $home/.config/cybri/policy.json >$dir/cybrid.log 2>&1 </dev/null &
+  pid=$!
+  : >$pids/$pid
+  deadline=$(( SECONDS + 15 ))
+  until facts=$($real/cybri --socket $sock facts 2>/dev/null); do
+    if (( SECONDS >= deadline )) || ! kill -0 $pid 2>/dev/null; then
+      out=$dir/cybrid.log
+      must "the real cybrid answers facts on gyges's policy" false
+    fi
+    sleep 0.2
+  done
+  kill $pid
+  wait $pid || true # cybrid ends with the status of the signal
+  rm -f -- $pids/$pid
+  print -r -- $facts >$dir/facts.json
+  out=$dir/facts.json
+  must "the facts name the host gyges" test "$(jq -r .host $dir/facts.json)" = gyges
+  must "the facts give the lane bats a capacity of 4" \
+    test "$(jq -r '.lanes[] | select(.lane == "bats") | .capacity' $dir/facts.json)" = 4
+}
+
+all_cases=(
+  install probe remove remove_job_stays serve_stays macos_record_refused
+  second_form second_form_waits second_form_not_loaded copied_refused
+  copied_tree_refused loaded_refused agent_silent real_policy
+)
+
+# run_case <scripts dir> <case>: runs the case on the scripts, in a
+# subshell, and gives its exit code.
+run_case() {
+  local rc=0
+  (
+    scripts=$1
+    case_$2
+  ) >$root/case.$2.log 2>&1 || rc=$?
+  return $rc
+}
+
+failed=()
+for name in $all_cases; do
+  if run_case $here $name; then
+    print -r -- "try-macos: case $name: ok"
+  else
+    print -r -- "try-macos: case $name: NOT"
+    sed 's/^/  | /' $root/case.$name.log
+    failed+=($name)
+  fi
+done
+if (( ${#failed} )); then
+  print -r -- "try-macos: ${#failed} of ${#all_cases} cases failed: ${(j:, :)failed}"
+  exit 1
+fi
+print -r -- "try-macos: each of the ${#all_cases} cases passed"
+(( ${#reds} )) || exit 0
+
+# The plants: the file, the old text, and the new text, with an index.
+# Then each case that a plant names, with the text that the case's log must
+# hold when the case fails on the plant, so that a case that fails for
+# another reason is no catch.
+plant_files=() plant_olds=() plant_news=()
+add_plant() {
+  plant_files+=("$1") plant_olds+=("$2") plant_news+=("$3")
+}
+reds_plant=() reds_case=() reds_text=()
+add_red() {
+  reds_plant+=("$1") reds_case+=("$2") reds_text+=("$3")
+}
+add_plant layout-macos.zsh '  <string>Interactive</string>' '  <string>Standard</string>'
+add_red 1 install "NOT  the plist's ProcessType is Interactive"
+add_red 1 probe "NOT  the agent's ProcessType is Interactive"
+add_plant layout-macos.zsh '  <key>RunAtLoad</key>' "  <key>AbandonProcessGroup</key>"$'\n'"  <true/>"$'\n'"  <key>RunAtLoad</key>"
+add_red 2 install "NOT  the plist sets no AbandonProcessGroup"
+add_red 2 probe "NOT  the agent's plist sets no AbandonProcessGroup"
+add_plant layout-macos.zsh '[[ $cybri_os == Darwin ]] || return 0' '[[ $cybri_os == Linux ]] || return 0'
+add_red 3 install "systemctl --user show-environment"
+add_plant layout-macos.zsh 'cybri_unit_file=$cybri_data_dir/cybrid.plist' 'cybri_unit_file=$HOME/Library/LaunchAgents/cybrid.plist'
+add_red 4 install "NOT  the agent's plist is in the install's data dir"
+add_plant install.zsh '    check_copied' '    : check_copied'
+add_red 5 copied_refused "NOT  the install passes with a binary that is not the copied build's"
+add_plant install.zsh '    run launchctl kickstart -k $cybri_agent' '    run systemctl --user restart $cybri_unit'
+add_red 6 second_form "systemctl --user restart"
+add_plant probe.zsh 'plist_is ProcessType Interactive' 'plist_is ProcessType Standard'
+add_red 7 probe "NOT  the agent's ProcessType is Interactive"
+add_plant remove.zsh '  end_jobs' '  : end_jobs'
+add_red 8 remove "these jobs run after the bootout"
+add_plant remove.zsh '  (( ${#dry} )) || wait_jobs' '  (( ${#dry} )) || : wait_jobs'
+add_red 9 remove "NOT  a process holds a job's lock at the bootout"
+add_red 9 remove_job_stays "NOT  the remove says that the job still runs"
+add_plant remove.zsh '    run launchctl bootout $cybri_agent' '    :'
+add_red 10 remove "still runs 30 s after its stop"
+add_plant remove.zsh '  [[ -z $pid ]] || cybri_wait_gone $pid "cybrid"' '  :'
+add_red 11 remove "NOT  the fake cybrid has gone when the remove ends"
+add_red 11 serve_stays "NOT  the remove passes while cybrid still runs"
+add_plant install.zsh '  if [[ -n $cybri_macos ]] && cybri_agent_loaded; then' '  if false; then'
+add_red 12 loaded_refused "NOT  the install says that the user domain holds the agent"
+add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4}},' '  "lanes": {"bats": {"jobs_at_once": 3}},'
+add_red 13 real_policy "NOT  the facts give the lane bats a capacity of 4"
+add_red 13 install "NOT  the policy's lane bats takes 4 jobs at once"
+add_plant install.zsh '  [[ $tree == $trees[1] ]] ||' '  true ||'
+add_red 14 copied_tree_refused "NOT  the install passes with a record of another tree"
+add_plant remove.zsh '    cybri_macos_recorded ||' '    true ||'
+add_red 15 macos_record_refused "NOT  the remove passes with a layout-macos.zsh that is not the install's"
+add_plant install.zsh '      service_lines >&2' '      : service_lines >&2'
+add_red 16 agent_silent "NOT  the install shows launchctl's print of the agent"
+add_plant install.zsh '  [[ -z $cybri_macos ]] || cybri_agent_loaded ||' '  true ||'
+add_red 17 second_form_not_loaded "NOT  the second form says that the agent is not in the user domain"
+add_plant install.zsh '    (( ${#dry} )) || [[ -z $old_pid ]] || cybri_wait_gone $old_pid "the old cybrid"' '    :'
+add_red 18 second_form_waits "NOT  the old cybrid has gone when the second form ends"
+
+# Each case must have a plant, and each plant a case.
+for name in $all_cases; do
+  (( ${reds_case[(Ie)$name]} )) || {
+    print -r -- "try-macos: the case $name has no plant" >&2
+    exit 1
+  }
+done
+for n in {1..${#plant_files}}; do
+  (( ${reds_plant[(Ie)$n]} )) || {
+    print -r -- "try-macos: the plant $n names no case" >&2
+    exit 1
+  }
+done
+
+missed=()
+for n in {1..${#plant_files}}; do
+  copy=$root/red-$n/kovacs
+  mkdir -p ${copy:h}
+  cp -R $here $copy
+  plant "$copy/${plant_files[n]}" "${plant_olds[n]}" "${plant_news[n]}"
+  for i in {1..${#reds_plant}}; do
+    [[ ${reds_plant[i]} == $n ]] || continue
+    name=${reds_case[i]}
+    text=${reds_text[i]}
+    if run_case $copy $name; then
+      print -r -- "try-macos: plant $n in ${plant_files[n]}: case $name passed, and it must fail"
+      sed 's/^/  | /' $root/case.$name.log
+      missed+=("$n:$name")
+    elif grep -qF -- "$text" $root/case.$name.log; then
+      print -r -- "try-macos: plant $n in ${plant_files[n]}: case $name fails, as it must, with: $text"
+    else
+      print -r -- "try-macos: plant $n in ${plant_files[n]}: case $name fails, but not with: $text"
+      sed 's/^/  | /' $root/case.$name.log
+      missed+=("$n:$name")
+    fi
+  done
+done
+if (( ${#missed} )); then
+  print -r -- "try-macos: ${#missed} reds of the plants were not as planned: ${(j:, :)missed}"
+  exit 1
+fi
+print -r -- "try-macos: each of the ${#plant_files} plants failed each of the ${#reds_plant} cases that it names, each with its own text"

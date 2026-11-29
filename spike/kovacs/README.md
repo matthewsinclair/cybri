@@ -1,6 +1,8 @@
-# The spike on kovacs
+# The spike on kovacs and gyges
 
 The scripts in this directory put Cybri on kovacs, in hv's own account, for step 2 of the build spike (ST1d6c2e2/530a, hv's decision 16). With the scripts, this file is the tree's record of each file and each line that the spike puts on kovacs, and of how each one goes (AC-530a368d.1).
+
+The same scripts put Cybri on gyges, a Mac, in hv's own account, as the second worker of the test on two workers (ST1d6c2e2/977d). On macOS they take the branch of `layout-macos.zsh`, by uname, and the part "On gyges" below is the tree's record of each write on gyges and of how each one goes (AC-977dbfe3.2). `try-macos.zsh` tests that branch on a Mac (AT-977dbfe3.1).
 
 ## The install
 
@@ -29,3 +31,34 @@ Three things that the spike put on kovacs stay after the remove.
 - Gems of Homebrew. In window 2, a test of devbin in a job ran `brew style`, and Homebrew's bundler changed 10 gems in Homebrew's vendor directory. hv's decision 42 keeps them, because they equal Homebrew's lock. Since window 3, the gates' PATH has no brew (`gates.zsh`).
 - Crates in cargo's cache. The builds of windows 1 and 2 ran cargo with the account's own cargo home, so cargo keeps the crates of Cybri's `native/rust/Cargo.lock` in `$HOME/.cargo/registry`. By kovacs-sysadm's read on 2026-11-28, the first build fetched 12 crates that no other lock on kovacs names: block-buffer, cpufeatures, crypto-common, digest, errno, hashbrown, hybrid-array, itoa, sha2, syn 3.0.10, thiserror, and thiserror-impl. The other crates of the lock were in the cache before, or other locks on kovacs name them too. The remove has no step for them, because the cache is the account's and other builds share it. hv's decision 51 keeps them as part of that shared cache, and kovacs-sysadm agrees.
 - Lines in the journal. cybrid's unit and each job's unit log to the account's user journal, and sshd logs each ssh login of the spike to the system journal. The remove does not take these lines, because journald cannot drop the lines of one unit alone. journald's own retention takes them away.
+
+## On gyges
+
+### The install on gyges
+
+On gyges, `install.zsh` runs from a clone in the work directory, with GNU coreutils' and gnu-tar's gnubin dirs first on its PATH. It puts these in place, and `remove.zsh` takes each one away:
+
+- The binaries `cybri`, `cybrid`, and `cywkr`, in `$HOME/.local/bin`. They are a copy of one release build on rhadamanth, so the clone holds them in `native/rust/target/release/` with the record `copied-build.sha256`: the id of the `native/rust` tree that the build read, and each binary's sha256. The install refuses a binary that is not in that record, and a clone whose `native/rust` is another tree. The remove takes away each binary that is the one in the install's record.
+- The config dir, `$HOME/.config/cybri`: the policy, from `policy-gyges.json.in`, and the install's records, which name the sha256 of `layout.zsh` and of `layout-macos.zsh`. The remove takes this dir away last.
+- The data dir, `$HOME/.local/share/cybri`: cybrid's state, with each job's dir, the bare mirror `repos/devbin.git`, the cache, the task's HOME `task-home`, the agent's plist `cybrid.plist`, and cybrid's two log files `cybrid.out` and `cybrid.err`. A job's workspace, cache, and temp dir are in cybrid's state. The remove takes the data dir away whole.
+- The dir of cybrid's socket, `$HOME/.local/state/cybri`, which cybrid makes when it starts. The remove takes it away.
+- cybrid's launchd agent, `cybri.cybrid`, in the account's user domain of launchd, from the plist in the data dir. It is launchd's state, and not a file. The plist is not in the LaunchAgents dir of the account's Library, so it does not load at a login at the screen. It sets ProcessType Interactive, because launchd throttles the CPU and the I/O of an agent with no ProcessType. It does not come back after a restart of gyges. The remove first ends each job that runs through the client, because a job's cymgr runs in a session of its own and goes on when cybrid stops. Then it boots the agent out, and waits until no cybrid of the bin dir serves.
+- One line at the end of `$HOME/.ssh/authorized_keys`, for the identity core, in the form of hv's decision 29: restrict, from with rhadamanth's one address as gyges sees it, and the forced command of `cybrid bridge`. The remove takes out each line of the install's record, and keeps each other line.
+
+### The work directory on gyges
+
+The seats put the spike's own work on gyges by hand, in one directory, `$HOME/work/cybri-dc`. `$HOME/work` was on gyges before the spike, with other files in it, and the spike makes only `cybri-dc` there. The work directory holds the clone of the Cybri tree that the install runs from, made from a bundle, with the copied build in it; the public key of core and the approved key line; the drivers of the acts; and their runs directories. After the remove, in the same window, dc takes `$HOME/work/cybri-dc` away with `rm -rf`, and gyges's sysadmin checks that it is gone. `$HOME/work` stays.
+
+### Outside the install and the work directory on gyges
+
+- Lines in the unified log. sshd logs each ssh login of the spike, and launchd logs the agent's start and stop. The remove does not take these lines, and the log's own retention takes them away.
+- The per-user temp dir. cymgr gives each task a TMPDIR in its job's dir, but a tool that does not read TMPDIR, eg macOS's mktemp with no template, writes in the per-user temp dir. Each run lists that dir before and after, and dc takes away each file that a run left there.
+- Spotlight indexes the data volume. Not read: whether it indexes `$HOME/.local/share/cybri`. A file that keeps Spotlight out of that dir is a write too, so it waits for hv's go.
+- gyges's own backup tool, which backs up to a disk of its own. Not read: whether it takes the data dir.
+- Homebrew. A task's PATH starts with Homebrew's bin dir, which holds brew, because the task's tools are there, and gyges's cargo is Homebrew's. On kovacs, hv's decision 42 took brew off the gates' PATH after a test of devbin ran `brew style`. By dc's read of W1's tests at its 8 revisions, no test that W1 runs calls brew. A workload that calls brew needs its own read first.
+
+### On rhadamanth, for the client
+
+- A known-hosts file with gyges's host key alone, checked against the fingerprint that gyges's sysadmin gave by live message. Its host field is hashed, in the form of `ssh-keygen -H`, so that the file holds no address in clear text. It is in the harness's scratch, and it goes with that scratch.
+- The client's destination for gyges. It goes to each run by an env pair from a live message, and never in a file, because the client's ssh reads no config file (`-F /dev/null`).
+- The private half of core's key, which kovacs's line uses too. Its place goes by live message only. dc deletes it after the remove has run on both hosts.

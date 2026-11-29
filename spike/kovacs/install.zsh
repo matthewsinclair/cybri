@@ -62,6 +62,23 @@
 # Cargo.toml, so a change to them alone, with no build after it, is not seen.
 #
 # --dry-run prints each step, with each exact key line, and changes nothing.
+#
+# On macOS, eg gyges (ST1d6c2e2/977d), layout-macos.zsh puts cybrid's
+# launchd agent in the place of the user unit, and the steps change so:
+#   1. the install makes the empty task's HOME of gyges's policy, and no
+#      gates' dir;
+#   3. the policy comes from policy-gyges.json.in, with the task's HOME and
+#      PATH;
+#   4. the install makes the mirror of devbin alone;
+#   5. the install writes the agent's plist in its data dir, and bootstraps
+#      it into the account's user domain of launchd. It refuses a user
+#      domain that holds the agent already.
+# The second form refuses an agent that is not in the user domain, eg after
+# a restart of the host, before its first change. It restarts the agent
+# with launchctl kickstart, and waits until the old cybrid has gone before
+# it reads facts. A build that
+# another host made, eg rhadamanth's for gyges, comes with the record
+# copied-build.sha256 beside the binaries (check_copied).
 emulate -R zsh
 setopt err_exit pipe_fail no_unset
 
@@ -69,8 +86,10 @@ who=install
 here=${0:A:h}
 source $here/layout.zsh
 source $here/gates.zsh
+source $here/layout-macos.zsh
 checkout=${here:h:h}
 build=$checkout/native/rust/target/release
+copied_build=$build/copied-build.sha256
 
 usage() {
   print -r -- "usage: install.zsh [--dry-run] --from <address> --key <name>=<public key file>..." >&2
@@ -111,14 +130,43 @@ check_fresh() {
   done
 }
 
+# Refuses a build that another host made, if it is not a build of this
+# checkout's Rust tree. Its dep-info files name the other host's paths, so
+# the copy comes with a record of its own beside the binaries,
+# copied-build.sha256: a line "tree <id>" with the id of the native/rust
+# tree that the build read, and a line "<sha256>  <name>" for each binary.
+# This checkout's native/rust must be that tree, and each binary must have
+# its sha256 in the record.
+check_copied() {
+  local text name line tree
+  local -a lines trees
+  text=$(<$copied_build)
+  lines=(${(f)text})
+  trees=(${${(M)lines:#tree *}#tree })
+  (( ${#trees} == 1 )) && [[ $trees[1] =~ '^[0-9a-f]{40}$' ]] ||
+    die "$copied_build names no tree, or more than one"
+  tree=$(git -C $checkout rev-parse HEAD:native/rust)
+  [[ $tree == $trees[1] ]] ||
+    die "this checkout's native/rust is $tree, not the tree $trees[1] that the copied build read"
+  for name in $cybri_binaries; do
+    line=$(cybri_record_line $build/$name $name)
+    (( ${lines[(Ie)$line]} )) || die "$build/$name is not the binary in $copied_build"
+  done
+}
+
 # The revision of this checkout. The checkout must be clean, and each binary
-# must be its build.
+# must be its build: by cargo's dep-info files, or, for a copied build, by
+# its record.
 revision() {
   local name
   clean_checkout
-  for name in $cybri_binaries; do
-    check_fresh $name
-  done
+  if [[ -e $copied_build ]]; then
+    check_copied
+  else
+    for name in $cybri_binaries; do
+      check_fresh $name
+    done
+  fi
   git -C $checkout rev-parse HEAD
 }
 
@@ -140,13 +188,19 @@ check_free() {
   for place in $cybri_dirs $cybri_unit_file; do
     [[ ! -e $place && ! -L $place ]] || die "$place is there already"
   done
+  if [[ -n $cybri_macos ]] && cybri_agent_loaded; then
+    die "the account's user domain of launchd holds the service $cybri_unit already"
+  fi
   cybri_check_keys_file
 }
 
 # Refuses a user manager that sets XDG_STATE_HOME to a place other than the
-# layout's, because cybrid then makes its socket in that place.
+# layout's, because cybrid then makes its socket in that place. On macOS the
+# agent's plist sets XDG_STATE_HOME to the layout's, so there is nothing to
+# check.
 check_state_home() {
   local env state_home
+  [[ -z $cybri_macos ]] || return 0
   env=$(systemctl --user show-environment)
   state_home=${${(M)${(f)env}:#XDG_STATE_HOME=*}#XDG_STATE_HOME=}
   [[ -z $state_home || $state_home == ${cybri_socket_dir:h} ]] ||
@@ -249,11 +303,16 @@ put_binaries() {
 
 # Prints the policy from its template, with this account's places, the
 # gates' HOME and PATH, and one identity for each name, with a grant for the
-# project devbin. It changes nothing, and it refuses a template with a place
-# that it does not fill.
+# project devbin. On macOS the template is gyges's, and the install fills
+# the task's HOME and PATH of layout-macos.zsh. It changes nothing, and it
+# refuses a template with a place that it does not fill.
 fill_policy() {
-  local text identities="" map name
-  text=$(<$here/policy.json.in)
+  local template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
+  text=$(<$template)
+  if [[ -n $cybri_macos ]]; then
+    text=${text//@TASK_HOME@/$cybri_task_home}
+    text=${text//@TASK_PATH@/$cybri_macos_path}
+  fi
   for name in $names; do
     identities+="${identities:+, }\"$name\": {\"projects\": [\"devbin\"]}"
   done
@@ -266,7 +325,7 @@ fill_policy() {
   text=${text//@STATE_DIR@/$cybri_state_dir}
   text=${text//@REPOS_DIR@/$cybri_repos_dir}
   text=${text//@CACHE_DIR@/$cybri_cache_dir}
-  [[ $text != *@* ]] || die "policy.json.in has a place that the install does not fill"
+  [[ $text != *@* ]] || die "${template:t} has a place that the install does not fill"
   print -r -- $text
 }
 
@@ -319,6 +378,22 @@ put_gates_dirs() {
     say "no file for these tools in devbin's PATH of window 2: ${(j:, :)missing}: the gates' tests that need them skip"
 }
 
+# The dirs of a task: on macOS, the empty task's HOME of gyges's policy; on
+# Linux, the gates' HOME and their links dir.
+put_task_dirs() {
+  if [[ -n $cybri_macos ]]; then
+    run mkdir -p -m 0700 $cybri_task_home
+  else
+    put_gates_dirs
+  fi
+}
+
+# Refuses a list of the gates' tools that names a tool that the gates must
+# not run, on Linux, where the gates run.
+check_task_tools() {
+  [[ -n $cybri_macos ]] || check_gates_tools
+}
+
 # Makes the one commit of proof/, from the files that the checkout's HEAD
 # holds, in a work tree of its own, with git's own defaults and no config of
 # the account's, so that its id is the same on each install. Then it pushes
@@ -345,36 +420,83 @@ commit_proof() {
   say "the main of $mirror is $main"
 }
 
-# Makes a bare mirror for each project: devbin's is empty, and proof's holds
-# the one commit of proof/.
+# Makes a bare mirror for each project: devbin's is empty, and proof's, if
+# the layout has the project proof, holds the one commit of proof/.
 put_mirrors() {
   local project
   for project in $cybri_projects; do
     run git init --quiet --bare $cybri_repos_dir/$project.git
   done
+  (( ${cybri_projects[(Ie)proof]} )) || return 0
   say "commit proof/ in $cybri_repos_dir/proof.git"
   (( ${#dry} )) || commit_proof $cybri_repos_dir/proof.git
 }
 
+# The word for cybrid's service in the install's lines: its user unit on
+# Linux, and its launchd agent on macOS.
+service_word=unit
+[[ -z $cybri_macos ]] || service_word=agent
+
+# True if cybrid's service is there to start cybrid: on Linux, its unit is
+# active; on macOS, its agent is in the user domain, where launchd starts it
+# again if it stops.
+service_active() {
+  if [[ -n $cybri_macos ]]; then
+    cybri_agent_loaded
+  else
+    systemctl --user is-active --quiet $cybri_unit
+  fi
+}
+
+# The service's last lines: on Linux, the unit's journal; on macOS,
+# launchctl's print of the agent and the ends of its two log files. Only
+# check_active's stop reads them, so a read that fails is no stop here: the
+# stop comes next with its own words.
+service_lines() {
+  if [[ -n $cybri_macos ]]; then
+    launchctl print $cybri_agent || true
+    tail -n 20 -- $cybri_agent_out $cybri_agent_err || true
+  else
+    journalctl --user --unit $cybri_unit --lines 20 --no-pager || true
+  fi
+}
+
 # Waits up to 30 s until cybrid answers facts on its socket. If cybrid's
-# unit is not active in that time, it shows cybri's own answer and the
-# unit's last lines, and stops the install. journalctl's failure is no stop
-# here, because the stop comes next with its own words.
+# service is not there in that time, it shows cybri's own answer and the
+# service's last lines, and stops the install. A failure of those reads is
+# no stop here, because the stop comes next with its own words.
 check_active() {
   local socket=$cybri_socket_dir/cybrid.sock deadline=$(( SECONDS + 30 ))
   until $cybri_bin_dir/cybri --socket $socket facts >/dev/null 2>&1; do
-    if (( SECONDS >= deadline )) || ! systemctl --user is-active --quiet $cybri_unit; then
+    if (( SECONDS >= deadline )) || ! service_active; then
       $cybri_bin_dir/cybri --socket $socket facts >&2 || true
-      journalctl --user --unit $cybri_unit --lines 20 --no-pager >&2 || true
-      die "cybrid's unit does not answer facts: cybri's answer and the unit's last lines are above"
+      service_lines >&2
+      die "cybrid's $service_word does not answer facts: cybri's answer and the $service_word's last lines are above${cybri_macos:+. The agent stays in the user domain, where launchd starts cybrid again, until remove.zsh takes it away}"
     fi
     sleep 1
   done
-  say "cybrid's unit is active, and cybrid answers facts on $socket"
+  say "cybrid's $service_word is active, and cybrid answers facts on $socket"
+}
+
+# Writes the agent's plist, checks that plutil reads it, and bootstraps it
+# into the account's user domain of launchd, which starts cybrid.
+put_agent() {
+  say "write $cybri_unit_file"
+  (( ${#dry} )) || {
+    cybri_agent_plist >$cybri_unit_file
+    plutil -lint -s $cybri_unit_file || die "plutil does not read $cybri_unit_file as a plist"
+  }
+  run launchctl bootstrap $cybri_agent_domain $cybri_unit_file
+  (( ${#dry} )) || check_active
 }
 
 # Writes cybrid's user unit, which keeps the default KillMode, and starts it.
+# On macOS it puts the agent in place instead (put_agent).
 put_unit() {
+  if [[ -n $cybri_macos ]]; then
+    put_agent
+    return 0
+  fi
   local unit="[Unit]
 Description=cybrid, the Cybri daemon, for the build spike (ST1d6c2e2)
 
@@ -436,7 +558,7 @@ check_binaries() {
 check_policy() {
   clean_checkout
   read_names
-  check_gates_tools
+  check_task_tools
   policy_text=$(fill_policy)
 }
 
@@ -455,7 +577,7 @@ change_binaries() {
   done_words+=("the binaries of $rev")
 }
 change_policy() {
-  put_gates_dirs
+  put_task_dirs
   write_policy $policy_text
   done_words+=("the policy of $(git -C $checkout rev-parse HEAD), for the identities ${(j:, :)names}")
 }
@@ -464,13 +586,23 @@ if (( ${#binaries} || ${#policy} )); then
   (( ${#from} == 0 && ${#keys} == 0 )) || usage
   [[ -f $cybri_binaries_record ]] || die "no record at $cybri_binaries_record: run the first form first"
   cybri_layout_recorded || die "no record of the install's layout at $cybri_layout_record"
+  [[ -z $cybri_macos ]] || cybri_macos_recorded ||
+    die "no record of the install's layout-macos.zsh at $cybri_macos_record"
+  [[ -z $cybri_macos ]] || cybri_agent_loaded ||
+    die "the service $cybri_unit is not in the account's user domain of launchd, eg after a restart of the host: run the remove, and then the first form"
   check_state_home
   rev= new=() policy_text= done_words=()
   (( ! ${#binaries} )) || check_binaries
   (( ! ${#policy} )) || check_policy
   (( ! ${#binaries} )) || change_binaries
   (( ! ${#policy} )) || change_policy
-  run systemctl --user restart $cybri_unit
+  if [[ -n $cybri_macos ]]; then
+    old_pid=$(cybri_agent_pid)
+    run launchctl kickstart -k $cybri_agent
+    (( ${#dry} )) || [[ -z $old_pid ]] || cybri_wait_gone $old_pid "the old cybrid"
+  else
+    run systemctl --user restart $cybri_unit
+  fi
   (( ${#dry} )) || check_active
   say "done: ${(j: and :)done_words} in place"
   exit 0
@@ -482,7 +614,7 @@ address=${from[-1]}
 check_free
 check_state_home
 check_build
-check_gates_tools
+check_task_tools
 rev=$(revision)
 read_keys
 policy_text=$(fill_policy)
@@ -494,15 +626,20 @@ say "revision $rev, for the identities ${(j:, :)names}"
 # The config dir first, and then the records of the directories that the
 # install makes and of the layout, before any other place.
 run mkdir -p -m 0700 $cybri_config_dir
+[[ -z $cybri_macos ]] || say "write $cybri_macos_record"
 say "write $cybri_dirs_record and $cybri_layout_record"
 (( ${#dry} )) || {
+  # On macOS the record of layout-macos.zsh comes first, so that a stop
+  # between the two records leaves no record of layout.zsh without it,
+  # which the remove would refuse.
+  [[ -z $cybri_macos ]] || cybri_digest $here/layout-macos.zsh >$cybri_macos_record
   : >$cybri_dirs_record
   (( ! ${#absent} )) || print -rl -- $absent >$cybri_dirs_record
   cybri_digest $here/layout.zsh >$cybri_layout_record
 }
 run mkdir -p -m 0700 $cybri_data_dir
 run mkdir -p $cybri_bin_dir $cybri_state_dir $cybri_repos_dir $cybri_cache_dir/devbin-gate
-put_gates_dirs
+put_task_dirs
 put_binaries $rev
 write_policy $policy_text
 put_mirrors

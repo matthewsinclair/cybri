@@ -10,6 +10,12 @@
 # address as <address>. Other lines name places in the account's home, so a
 # public record takes only the probe's count of checks.
 #
+# On macOS, eg gyges (ST1d6c2e2/977d), the probe reads the task's HOME of
+# gyges's policy in the place of the gates' dirs, and cybrid's launchd agent
+# in the place of its user unit: the agent's plist, with plutil, and its
+# service in the account's user domain, with launchctl print. The jobs that
+# run, by their locks, are a line of the report.
+#
 # Usage: probe.zsh
 emulate -R zsh
 setopt err_exit pipe_fail no_unset
@@ -18,6 +24,7 @@ who=probe
 here=${0:A:h}
 source $here/layout.zsh
 source $here/gates.zsh
+source $here/layout-macos.zsh
 
 (( $# == 0 )) || {
   print -r -- "usage: probe.zsh" >&2
@@ -134,6 +141,59 @@ not_on_gates_path() {
   [[ -z $found ]]
 }
 
+# The value of a key of the agent's plist, eg plist_value ProcessType, or of
+# one element, eg plist_value ProgramArguments.0. For an array, plutil gives
+# the count of its elements. plutil fails for a key that the plist does not
+# have.
+plist_value() {
+  plutil -extract $1 raw -o - $cybri_unit_file
+}
+
+# True if the key of the plist has the value.
+plist_is() {
+  local value
+  value=$(plist_value $1) || return 1
+  [[ $value == "$2" ]]
+}
+
+# True if the plist is there and plutil reads it, and it has no such key.
+plist_lacks() {
+  plutil -lint -s $cybri_unit_file >/dev/null 2>&1 || return 1
+  ! plist_value $1 >/dev/null 2>&1
+}
+
+# The state, the pid, and the last exit code of the agent, from launchctl
+# print, or "cannot read" if launchctl gives none of them. As with check,
+# launchctl's own words stay out of the report.
+agent_line() {
+  local text
+  local -a lines
+  text=$(launchctl print $cybri_agent 2>/dev/null) || true
+  lines=(${(f)"$(print -r -- $text | awk '/^[[:space:]]*(state|pid|last exit code) = / { sub(/^[[:space:]]+/, ""); print }')"})
+  print -r -- ${${(j:, :)lines}:-cannot read}
+}
+
+# True if the plist is the one that layout-macos.zsh makes.
+plist_layout() {
+  [[ "$(<$cybri_unit_file)" == "$(cybri_agent_plist)" ]]
+}
+
+# True if the plist runs cybrid serve with the policy file, and nothing more.
+plist_args() {
+  plist_is ProgramArguments 3 &&
+    plist_is ProgramArguments.0 $cybri_bin_dir/cybrid &&
+    plist_is ProgramArguments.1 serve &&
+    plist_is ProgramArguments.2 $cybri_policy
+}
+
+# True if the policy names no jobs_run_in, so that each job's cymgr runs in
+# a session of its own, the only way on macOS.
+no_jobs_run_in() {
+  local rc=0
+  cybri_grep -qF -- '"jobs_run_in"' $cybri_policy || rc=$?
+  (( rc == 1 ))
+}
+
 # True if the key line is in authorized_keys, and no other line there holds
 # its key.
 one_line() {
@@ -162,45 +222,70 @@ if [[ -f $cybri_binaries_record ]]; then
 fi
 
 check "the policy file is at $cybri_policy" test -f $cybri_policy
-check "the policy runs each job in a unit of the user's systemd" \
-  cybri_grep -qF -- '"jobs_run_in": "systemd_user"' $cybri_policy
-check "the policy gives devbin the gates' HOME, $gates_home" \
-  cybri_grep -qF -- "\"HOME\": \"$gates_home\"" $cybri_policy
-check "the policy gives devbin the PATH of the gates' links dir and the system's dirs, $gates_path" \
-  cybri_grep -qF -- "\"PATH\": \"$gates_path\"" $cybri_policy
+if [[ -n $cybri_macos ]]; then
+  check "the policy names no jobs_run_in, so each job's cymgr runs in a session of its own" no_jobs_run_in
+  check "the policy gives devbin the task's HOME, $cybri_task_home" \
+    cybri_grep -qF -- "\"HOME\": \"$cybri_task_home\"" $cybri_policy
+  check "the policy gives devbin the PATH of Homebrew's bin dir and the system's dirs, $cybri_macos_path" \
+    cybri_grep -qF -- "\"PATH\": \"$cybri_macos_path\"" $cybri_policy
+  check "the task's HOME is a directory" test -d $cybri_task_home
+else
+  check "the policy runs each job in a unit of the user's systemd" \
+    cybri_grep -qF -- '"jobs_run_in": "systemd_user"' $cybri_policy
+  check "the policy gives devbin the gates' HOME, $gates_home" \
+    cybri_grep -qF -- "\"HOME\": \"$gates_home\"" $cybri_policy
+  check "the policy gives devbin the PATH of the gates' links dir and the system's dirs, $gates_path" \
+    cybri_grep -qF -- "\"PATH\": \"$gates_path\"" $cybri_policy
 
-# The gates' HOME and their links dir (hv's decision 42).
-check "the gates' HOME is a directory" test -d $gates_home
-check "the gates' links dir is a directory" test -d $gates_bin
-for link in $gates_bin/*(DN); do
-  check "the gates' link ${link:t} is for a tool of gates.zsh, to a file that runs with devbin's PATH, by an absolute path outside the install's data dir, and its real file is not ${(j: or :)gates_never}" \
-    gates_link $link
-done
-for tool in $gates_never; do
-  check "the gates do not find $tool on devbin's PATH" not_on_gates_path $tool
-done
-in_system=() not_found=()
-for tool in $gates_tools; do
-  if [[ -L $gates_bin/$tool ]]; then
-    continue
-  elif not_on_gates_path $tool; then
-    not_found+=($tool)
-  else
-    in_system+=($tool)
-  fi
-done
-say "devbin's PATH finds these tools of gates.zsh in the system's dirs, with no link: ${(j:, :)in_system:-no tool}"
-say "devbin's PATH finds no file for these tools of gates.zsh: ${(j:, :)not_found:-no tool}"
+  # The gates' HOME and their links dir (hv's decision 42).
+  check "the gates' HOME is a directory" test -d $gates_home
+  check "the gates' links dir is a directory" test -d $gates_bin
+  for link in $gates_bin/*(DN); do
+    check "the gates' link ${link:t} is for a tool of gates.zsh, to a file that runs with devbin's PATH, by an absolute path outside the install's data dir, and its real file is not ${(j: or :)gates_never}" \
+      gates_link $link
+  done
+  for tool in $gates_never; do
+    check "the gates do not find $tool on devbin's PATH" not_on_gates_path $tool
+  done
+  in_system=() not_found=()
+  for tool in $gates_tools; do
+    if [[ -L $gates_bin/$tool ]]; then
+      continue
+    elif not_on_gates_path $tool; then
+      not_found+=($tool)
+    else
+      in_system+=($tool)
+    fi
+  done
+  say "devbin's PATH finds these tools of gates.zsh in the system's dirs, with no link: ${(j:, :)in_system:-no tool}"
+  say "devbin's PATH finds no file for these tools of gates.zsh: ${(j:, :)not_found:-no tool}"
+fi
 
-check "cybrid's unit file is at $cybri_unit_file" test -f $cybri_unit_file
-check "cybrid's unit runs cybrid serve with the policy file" \
-  cybri_grep -qxF -- "ExecStart=$cybri_bin_dir/cybrid serve $cybri_policy" $cybri_unit_file
-check "cybrid's unit file names no KillMode" default_kill_mode
-check "cybrid's unit runs with KillMode control-group, the default" kill_mode_in_force
-check "cybrid's unit is enabled" systemctl --user is-enabled --quiet $cybri_unit
-check "cybrid's unit is active" systemctl --user is-active --quiet $cybri_unit
-check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
-say "cybrid's unit is $(systemctl --user show --property=MainPID --property=ActiveEnterTimestamp --value $cybri_unit | tr '\n' ' ')"
+if [[ -n $cybri_macos ]]; then
+  check "cybrid's agent's plist is at $cybri_unit_file" test -f $cybri_unit_file
+  check "plutil reads the agent's plist" plutil -lint -s $cybri_unit_file
+  check "the agent's plist is the one that layout-macos.zsh makes" plist_layout
+  check "the agent's label is $cybri_unit" plist_is Label $cybri_unit
+  check "the agent runs cybrid serve with the policy file" plist_args
+  check "the agent's ProcessType is Interactive" plist_is ProcessType Interactive
+  check "the agent's plist sets no AbandonProcessGroup" plist_lacks AbandonProcessGroup
+  check "the agent's PATH is $cybri_macos_path" plist_is EnvironmentVariables.PATH $cybri_macos_path
+  check "the agent's XDG_STATE_HOME is ${cybri_socket_dir:h}" plist_is EnvironmentVariables.XDG_STATE_HOME ${cybri_socket_dir:h}
+  check "the agent's service is in the account's user domain of launchd" cybri_agent_loaded
+  check "launchd says that the agent's process runs" cybri_agent_running
+  check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
+  say "cybrid's agent: $(agent_line)"
+else
+  check "cybrid's unit file is at $cybri_unit_file" test -f $cybri_unit_file
+  check "cybrid's unit runs cybrid serve with the policy file" \
+    cybri_grep -qxF -- "ExecStart=$cybri_bin_dir/cybrid serve $cybri_policy" $cybri_unit_file
+  check "cybrid's unit file names no KillMode" default_kill_mode
+  check "cybrid's unit runs with KillMode control-group, the default" kill_mode_in_force
+  check "cybrid's unit is enabled" systemctl --user is-enabled --quiet $cybri_unit
+  check "cybrid's unit is active" systemctl --user is-active --quiet $cybri_unit
+  check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
+  say "cybrid's unit is $(systemctl --user show --property=MainPID --property=ActiveEnterTimestamp --value $cybri_unit | tr '\n' ' ')"
+fi
 
 for project in $cybri_projects; do
   check "the mirror of $project is a bare repository" bare $project
@@ -222,8 +307,13 @@ if [[ -f $cybri_keys_record ]]; then
   done
 fi
 
-units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1, $3, $4}')"})
-say "units of jobs: ${#units}${units:+: ${(j:; :)units}}"
+if [[ -n $cybri_macos ]]; then
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  say "jobs that run: ${#jobs}${jobs:+: ${(j:, :)jobs}}"
+else
+  units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1, $3, $4}')"})
+  say "units of jobs: ${#units}${units:+: ${(j:; :)units}}"
+fi
 
 say "$(( checks - failed )) of $checks checks hold"
 (( failed == 0 ))
