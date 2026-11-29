@@ -18,6 +18,16 @@
 //! test AT-4cfb96d5.3, for AC-4cfb96d5.3: its words say that no cybrid
 //! bridge answered, with ssh's status, and both causes that the client
 //! cannot tell apart.
+//!
+//! The acceptance test AT-f40ef29e.1, for AC-f40ef29e.1: the client's ssh
+//! link stays live. The test of ssh's arguments holds its keepalive
+//! options. Through a fake ssh whose bridge goes silent after hello, a wait
+//! ends with no answer within the wait's bound and the client's margin. A
+//! call whose answer comes after the margin, but within its bound and the
+//! margin, takes it. After a call that got no answer, the scripted host
+//! reads no other line, so the client sends no cancel and the job goes on.
+//! The tests give the client a short margin in the place of
+//! ANSWER_MARGIN, so that each one ends in seconds.
 
 use std::fs;
 use std::thread;
@@ -27,15 +37,18 @@ use serde_json::json;
 use testkit::dir::TestDir;
 
 use super::*;
+use crate::fatline::end::{WaitEndError, wait_end};
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
   Connector, Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
 };
-use crate::model::calls::{JobRef, Submit, Submitted};
+use crate::model::calls::{JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
 use crate::model::ids::RequestId;
 use crate::model::refusal::Refusal;
+use crate::model::work::Seconds;
+use crate::wire::Budget;
 use crate::wire::envelope::Response;
 use crate::wire::line::{MAX_LINE_BYTES, decode_line, encode_line};
 use crate::wire::version::ProtoVersion;
@@ -55,6 +68,11 @@ enum Step {
   Say(Vec<u8>),
   /// Read the client's next line, then close the stream.
   ReadThenClose,
+  /// Read the client's next line, wait this long, then write this line.
+  AnswerAfter(Duration, Vec<u8>),
+  /// Read the client's next line, then give no answer and keep the stream
+  /// open for this long, and take each other line that comes in that time.
+  ReadThenListen(Duration),
 }
 
 /// A host that runs the script on a thread of its own, and then closes its
@@ -80,6 +98,25 @@ fn scripted(script: Vec<Step>) -> (UnixStream, thread::JoinHandle<Vec<Vec<u8>>>)
         },
         Step::ReadThenClose => {
           if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
+            read.push(got);
+          }
+          break;
+        }
+        Step::AnswerAfter(delay, line) => match read_line(&mut reader).unwrap() {
+          LineRead::Line(got) => {
+            read.push(got);
+            thread::sleep(delay);
+            write_line(&mut writer, &line).unwrap();
+          }
+          other => panic!("the host read {other:?}, and a line was due"),
+        },
+        Step::ReadThenListen(listen) => {
+          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
+            read.push(got);
+          }
+          // The read ends with an error when the listen passes.
+          reader.get_ref().set_read_timeout(Some(listen)).unwrap();
+          while let Ok(LineRead::Line(got)) = read_line(&mut reader) {
             read.push(got);
           }
           break;
@@ -355,8 +392,10 @@ fn failure(ssh: &Ssh) -> ClientError {
   }
 }
 
+/// AT-f40ef29e.1 (with AT-40783178.1): ssh's arguments, with its keepalive.
 #[test]
-fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_and_false() {
+fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_a_keepalive_and_false()
+{
   let ssh = Ssh::new(
     "agent@host",
     Path::new("/keys/agent"),
@@ -368,6 +407,8 @@ fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_and
     .into_iter()
     .map(|arg| arg.into_string().unwrap())
     .collect();
+  let interval = format!("ServerAliveInterval={SERVER_ALIVE_INTERVAL_S}");
+  let count = format!("ServerAliveCountMax={SERVER_ALIVE_COUNT_MAX}");
   assert_eq!(
     args,
     [
@@ -390,6 +431,10 @@ fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_and
       "GlobalKnownHostsFile=/dev/null",
       "-o",
       "UserKnownHostsFile=/keys/known_hosts",
+      "-o",
+      interval.as_str(),
+      "-o",
+      count.as_str(),
       "--",
       "agent@host",
       "false",
@@ -552,4 +597,121 @@ fn a_path_that_ssh_would_expand_or_split_is_refused_and_no_ssh_starts() {
     !started.exists(),
     "ssh started for a path that it would change"
   );
+}
+
+/// The margin of a client in the tests of AT-f40ef29e.1, in the place of
+/// ANSWER_MARGIN.
+const TEST_MARGIN: Duration = Duration::from_millis(300);
+
+/// The bound of a call in those tests.
+const TEST_BOUND: Duration = Duration::from_secs(1);
+
+/// How much later than its bound and margin a call can end in those tests:
+/// the time that the client takes to wake and to read.
+const SLACK: Duration = Duration::from_secs(3);
+
+/// How long a silent bridge keeps its session open, longer than a call's
+/// bound, margin, and slack, so that a client with no bound on its read sees
+/// the session end, and not the margin.
+const SILENT: Duration = Duration::from_secs(10);
+
+/// A wait for one job, with the tests' bound.
+fn test_wait() -> Wait {
+  Wait {
+    jobs: vec![job()],
+    until: Until::All,
+    bound: Seconds(TEST_BOUND.as_secs()),
+  }
+}
+
+/// AT-f40ef29e.1: a bridge that answers hello and then goes silent. The
+/// wait ends with no answer within its bound and the margin, and the bridge
+/// got the wait.
+#[test]
+fn a_bridge_that_goes_silent_after_hello_ends_a_wait_within_its_bound_and_the_margin() {
+  let dir = TestDir::new("ssh-silent");
+  let answer = dir.path().join("answer");
+  fs::write(&answer, hello_ok()).unwrap();
+  let request = dir.path().join("request");
+  let ssh = fake_ssh(
+    dir.path(),
+    &format!(
+      "IFS= read -r hello\ncat '{}'\nIFS= read -r request\nprintf '%s\\n' \"$request\" > '{}'\nexec sleep {}",
+      answer.display(),
+      request.display(),
+      SILENT.as_secs()
+    ),
+  );
+  let mut client = Client::connect_within(&Endpoint::Ssh(ssh), &client_peer(), REPLY_WAIT)
+    .unwrap()
+    .with_answer_margin(TEST_MARGIN);
+  let start = Instant::now();
+  let ended = wait_end(&mut client, &test_wait(), Budget::DEFAULT);
+  let took = start.elapsed();
+  match ended {
+    Err(WaitEndError::Client(ClientError::NoAnswerWithin { method, waited_ms })) => {
+      assert_eq!(method, Method::Wait);
+      assert_eq!(waited_ms, (TEST_BOUND + TEST_MARGIN).as_millis());
+    }
+    other => panic!("the wait gave {other:?}"),
+  }
+  assert!(
+    took >= TEST_BOUND + TEST_MARGIN && took < TEST_BOUND + TEST_MARGIN + SLACK,
+    "the wait ended after {took:?}"
+  );
+  let sent = fs::read(&request).unwrap();
+  let Ok(Message::Request(wait)) = decode_line(&sent) else {
+    panic!("the bridge got a line that is not a request");
+  };
+  assert_eq!(wait.known_method(), Some(Method::Wait));
+}
+
+/// AT-f40ef29e.1: an answer that comes after the margin, but within the
+/// call's bound and the margin, is the call's answer.
+#[test]
+fn a_call_whose_answer_comes_after_the_margin_but_within_its_bound_and_the_margin_takes_it() {
+  let late = TEST_MARGIN + (TEST_BOUND / 2);
+  let answer = json!({ "jobs": [], "bound_passed": true });
+  let (stream, host) = scripted(vec![
+    Step::Answer(hello_ok()),
+    Step::AnswerAfter(late, line(Response::ok(Id::Num(2), &answer).unwrap())),
+  ]);
+  let mut client = Client::over(stream, &client_peer())
+    .unwrap()
+    .with_answer_margin(TEST_MARGIN);
+  let got: Value = client
+    .call_bounded(Method::Wait, &test_wait(), TEST_BOUND)
+    .unwrap();
+  assert_eq!(got, answer);
+  assert_eq!(methods(&host.join().unwrap()), ["hello", "wait"]);
+}
+
+/// AT-f40ef29e.1: a call that gets no answer ends with no answer within its
+/// bound and the margin, and the client sends no other line, eg no cancel,
+/// so the job goes on.
+#[test]
+fn a_call_that_gets_no_answer_sends_nothing_more_so_its_job_goes_on() {
+  let listen = TEST_BOUND + TEST_MARGIN + SLACK;
+  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::ReadThenListen(listen)]);
+  let mut client = Client::over(stream, &client_peer())
+    .unwrap()
+    .with_answer_margin(TEST_MARGIN);
+  let error = client
+    .call_bounded::<_, Value>(Method::Wait, &test_wait(), TEST_BOUND)
+    .unwrap_err();
+  assert!(
+    matches!(
+      error,
+      ClientError::NoAnswerWithin {
+        method: Method::Wait,
+        ..
+      }
+    ),
+    "{error}"
+  );
+  // The client stays open while the host listens, so that a line that it
+  // sent after the error would reach the host.
+  let read = host.join().unwrap();
+  drop(client);
+  assert_eq!(methods(&read), ["hello", "wait"]);
 }

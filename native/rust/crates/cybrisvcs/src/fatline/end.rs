@@ -38,6 +38,7 @@
 //! the host's tools, or the job's times: a result gives them.
 
 use std::collections::BTreeSet;
+use std::time::Duration;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -288,9 +289,11 @@ pub fn default_budget(jobs: usize) -> Budget {
 }
 
 /// Waits through `client`, and gives the end of each job that has ended,
-/// within `budget`, as the module says.
+/// within `budget`, as the module says. The client waits for the wait's
+/// answer for the wait's bound and its margin.
 pub fn wait_end(client: &mut Client, wait: &Wait, budget: Budget) -> Result<WaitEnd, WaitEndError> {
-  let waited: Waited = client.call(Method::Wait, wait)?;
+  let bound = Duration::from_secs(wait.bound.0);
+  let waited: Waited = client.call_bounded(Method::Wait, wait, bound)?;
   let mut read = BTreeSet::new();
   let mut reads = Vec::new();
   for now in &waited.jobs {

@@ -13,6 +13,15 @@
 //! and gives the result in its shape. It reports each failure by its kind:
 //! see [`ClientError`]. A client of [`Client::connect_traced`] also writes
 //! each line of its session to a [`Trace`].
+//!
+//! The link stays live. After hello, the client reads each answer within
+//! the call's own bound and [`ANSWER_MARGIN`]: a wait's bound for a wait,
+//! and none for the other calls. A host that gives no answer in that time
+//! ends the call with [`ClientError::NoAnswerWithin`], and the client sends
+//! nothing more, so a job of the call goes on on its host. Through ssh, the
+//! client also gives ssh its keepalive, [`SERVER_ALIVE_INTERVAL_S`] and
+//! [`SERVER_ALIVE_COUNT_MAX`], so ssh ends a session whose link broke with
+//! no close message, and the client reads the end of its stream.
 
 use std::ffi::OsString;
 use std::io::{self, BufReader};
@@ -40,6 +49,22 @@ use crate::wire::version::CURRENT;
 /// The longest that the client waits for the host's answer to `hello`. A
 /// peer that does not answer in time ends the client's attempt.
 pub const HELLO_WAIT: Duration = Duration::from_secs(30);
+
+/// The most that the client waits for an answer after `hello`, beyond the
+/// call's own bound. A call with no bound of its own, eg `status` or a chunk
+/// of a send, has this margin alone, so it holds the host's slowest answer
+/// of that kind: the last chunk of a send, which the host verifies and
+/// fetches into its mirror before it answers.
+pub const ANSWER_MARGIN: Duration = Duration::from_secs(120);
+
+/// ssh's `ServerAliveInterval`: after this many seconds with no data from
+/// the host, ssh asks the host's sshd for an answer, inside the session.
+pub const SERVER_ALIVE_INTERVAL_S: u32 = 15;
+
+/// ssh's `ServerAliveCountMax`: after this many asks in a row with no
+/// answer, ssh ends the session. With [`SERVER_ALIVE_INTERVAL_S`], a link
+/// that broke with no close message ends in about 45 s.
+pub const SERVER_ALIVE_COUNT_MAX: u32 = 3;
 
 /// The exit status of ssh when ssh itself failed, eg on a refused host key.
 const SSH_FAILED: i32 = 255;
@@ -90,8 +115,10 @@ impl Ssh {
   /// The arguments that the client gives ssh. ssh reads no config file, so
   /// only these arguments count. It opens no terminal, takes no escape, and
   /// asks nothing. It offers the agent's key alone, with no agent. It
-  /// checks the host's key strictly against the one known hosts file. After
-  /// `--` and the destination, it names the remote command `false`.
+  /// checks the host's key strictly against the one known hosts file. It
+  /// keeps the link live with [`SERVER_ALIVE_INTERVAL_S`] and
+  /// [`SERVER_ALIVE_COUNT_MAX`]. After `--` and the destination, it names
+  /// the remote command `false`.
   pub fn args(&self) -> Vec<OsString> {
     let mut args: Vec<OsString> = [
       "-F",
@@ -122,6 +149,13 @@ impl Ssh {
     known_hosts.push(&self.known_hosts);
     args.push(OsString::from("-o"));
     args.push(known_hosts);
+    for option in [
+      format!("ServerAliveInterval={SERVER_ALIVE_INTERVAL_S}"),
+      format!("ServerAliveCountMax={SERVER_ALIVE_COUNT_MAX}"),
+    ] {
+      args.push(OsString::from("-o"));
+      args.push(OsString::from(option));
+    }
     args.push(OsString::from("--"));
     args.push(OsString::from(&self.destination));
     args.push(OsString::from(REMOTE_COMMAND));
@@ -298,6 +332,20 @@ pub enum ClientError {
     /// The wait, in milliseconds.
     waited_ms: u128,
   },
+  /// After `hello`, the host gave no answer to a call within the call's
+  /// bound and [`ANSWER_MARGIN`], so the client takes the link as broken and
+  /// ends the call. It sends nothing more, eg no cancel, so a job of the
+  /// call goes on on its host.
+  #[error(
+    "the host gave no answer to {} within {waited_ms} ms, so the client takes the link as broken; a job of the call goes on on its host",
+    .method.as_str()
+  )]
+  NoAnswerWithin {
+    /// The call's method.
+    method: Method,
+    /// The wait: the call's bound and the margin, in milliseconds.
+    waited_ms: u128,
+  },
   /// The ssh session ended before an answer to `hello`, with a status of
   /// ssh other than 255, so no cybrid bridge answered. The client knows
   /// that and the status, and not which cause it was: the agent's key has
@@ -435,14 +483,16 @@ impl Client {
       reader: BufReader::new(Tee::new(from_host, trace.clone(), READ)),
       writer: Tee::new(stream, trace, SENT),
       last: 0,
+      margin: ANSWER_MARGIN,
     };
     let greeting = Hello {
       proto: CURRENT,
       peer: peer.clone(),
       identity: None,
     };
+    // The wait for hello's answer is the stream's, set above.
     let answer = connection
-      .exchange(Method::Hello, Some(&json(&greeting)?))
+      .exchange(Method::Hello, Some(&json(&greeting)?), None)
       .map_err(|error| match error {
         ClientError::Refused(object) if object.kind() == ErrorKind::ProtoVersion => {
           ClientError::Version(object)
@@ -479,22 +529,47 @@ impl Client {
   }
 
   /// Calls a method with its params, and gives the result in the shape `R`.
+  /// The client waits for the answer for [`ANSWER_MARGIN`].
   pub fn call<P: Serialize, R: DeserializeOwned>(
     &mut self,
     method: Method,
     params: &P,
   ) -> Result<R, ClientError> {
+    self.call_bounded(method, params, Duration::ZERO)
+  }
+
+  /// As [`Client::call`], for a call that can take up to `bound` at the
+  /// host, eg a `wait` for its bound: the client waits for the answer for
+  /// `bound` and [`ANSWER_MARGIN`].
+  pub fn call_bounded<P: Serialize, R: DeserializeOwned>(
+    &mut self,
+    method: Method,
+    params: &P,
+    bound: Duration,
+  ) -> Result<R, ClientError> {
     self.check(method)?;
-    let result = self.connection.exchange(method, Some(&json(params)?))?;
+    let within = bound.saturating_add(self.connection.margin);
+    let result = self
+      .connection
+      .exchange(method, Some(&json(params)?), Some(within))?;
     serde_json::from_value(result).map_err(ClientError::Shape)
   }
 
   /// Calls a method that takes no params, and gives the result in the shape
-  /// `R`.
+  /// `R`. The client waits for the answer for [`ANSWER_MARGIN`].
   pub fn call_bare<R: DeserializeOwned>(&mut self, method: Method) -> Result<R, ClientError> {
     self.check(method)?;
-    let result = self.connection.exchange(method, None)?;
+    let within = self.connection.margin;
+    let result = self.connection.exchange(method, None, Some(within))?;
     serde_json::from_value(result).map_err(ClientError::Shape)
+  }
+
+  /// The client with another margin in the place of [`ANSWER_MARGIN`], for a
+  /// test that must not wait two minutes for a host that gives no answer.
+  #[cfg(test)]
+  pub(crate) fn with_answer_margin(mut self, margin: Duration) -> Client {
+    self.connection.margin = margin;
+    self
   }
 
   /// Refuses a method that the host's answer to `hello` does not name.
@@ -507,19 +582,28 @@ impl Client {
   }
 }
 
-/// The streams of a connection, each through its tee, and the id of its
-/// last call.
+/// The streams of a connection, each through its tee, the id of its last
+/// call, and the margin of each answer after `hello`.
 struct Connection {
   reader: BufReader<Tee>,
   writer: Tee,
   /// The id of the last call: `hello` has the id 1.
   last: u64,
+  /// The wait for an answer beyond a call's bound: [`ANSWER_MARGIN`].
+  margin: Duration,
 }
 
 impl Connection {
   /// Sends one request for the method, with its params if it takes any, and
-  /// reads the answer: the result, or the host's error object.
-  fn exchange(&mut self, method: Method, params: Option<&Value>) -> Result<Value, ClientError> {
+  /// reads the answer: the result, or the host's error object. With
+  /// `within`, the answer must come within that time, or the call ends with
+  /// [`ClientError::NoAnswerWithin`]; with none, the stream's own wait holds.
+  fn exchange(
+    &mut self,
+    method: Method,
+    params: Option<&Value>,
+    within: Option<Duration>,
+  ) -> Result<Value, ClientError> {
     self.last += 1;
     let id = Id::Num(self.last);
     let request = match params {
@@ -531,7 +615,28 @@ impl Connection {
       Err(SendError::Encode(error)) => return Err(ClientError::Encode(error)),
       Err(SendError::Io(error)) => return Err(self.after_failed_write(error)),
     }
-    let response = match read_message(&mut self.reader).map_err(ClientError::Stream)? {
+    if let Some(within) = within {
+      self
+        .writer
+        .stream()
+        .set_read_timeout(Some(within))
+        .map_err(ClientError::Stream)?;
+    }
+    let received = read_message(&mut self.reader).map_err(|error| match within {
+      Some(within)
+        if matches!(
+          error.kind(),
+          io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+        ) =>
+      {
+        ClientError::NoAnswerWithin {
+          method,
+          waited_ms: within.as_millis(),
+        }
+      }
+      _ => ClientError::Stream(error),
+    })?;
+    let response = match received {
       Received::Message(Message::Response(response)) => response,
       Received::Message(_) => return Err(ClientError::NotResponse),
       Received::Refused(error) => return Err(ClientError::Unreadable(error)),

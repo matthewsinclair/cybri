@@ -1,0 +1,9 @@
+{
+  "id": "AT-f40ef29e.1",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/client/tests.rs",
+  "covers": [
+    "AC-f40ef29e.1"
+  ],
+  "status": "to-write"
+}

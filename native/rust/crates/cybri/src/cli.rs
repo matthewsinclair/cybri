@@ -112,10 +112,10 @@ pub enum Exit {
   NoCybrid,
   /// The run failed after it began: the connection closed, the two
   /// versions cannot talk, an answer is not one that the protocol has, the
-  /// host gave no answer to hello in time, ssh failed or no cybrid bridge
-  /// answered, git could not read the clone of a send or make its bundle,
-  /// the end of a wait does not fit its budget, or stdout did not take the
-  /// result.
+  /// host gave no answer to hello in time, or to a call within its bound and
+  /// the client's margin, ssh failed or no cybrid bridge answered, git could
+  /// not read the clone of a send or make its bundle, the end of a wait does
+  /// not fit its budget, or stdout did not take the result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.
@@ -352,6 +352,7 @@ impl Report {
       | ClientError::NotResponse
       | ClientError::Shape(_)
       | ClientError::NoAnswer { .. }
+      | ClientError::NoAnswerWithin { .. }
       | ClientError::NoBridge { .. }
       | ClientError::SshFailed { .. }
       | ClientError::Spawn { .. }
