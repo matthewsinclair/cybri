@@ -65,7 +65,7 @@ use crate::job::run::wall_clock;
 use crate::model::calls::{Caller, JobNow, Submit, Submitted, Until, Wait, Waited};
 use crate::model::event::{EventKind, Millis, Stream, WorkDigest};
 use crate::model::facts::Lane;
-use crate::model::ids::{IdentityName, JobId, Sha256, TaskPath};
+use crate::model::ids::{HostName, IdentityName, JobId, Sha256, TaskPath};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
@@ -246,6 +246,16 @@ impl Host {
   /// and gives the caller that the host serves.
   pub fn admit(&self, caller: &Caller) -> Result<Caller, Refusal> {
     self.shared.policy.admit(caller)
+  }
+
+  /// The policy in effect for the caller, on the host of that name, as the
+  /// policy says ([`Policy::config`]).
+  pub fn config(
+    &self,
+    caller: &Caller,
+    host: &HostName,
+  ) -> Result<crate::model::config::Config, Refusal> {
+    self.shared.policy.config(caller, host)
   }
 
   /// Takes a submit from the caller, and gives the job that runs its work.

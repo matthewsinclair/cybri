@@ -90,6 +90,12 @@ pub trait Answer: Sync {
   /// `facts`: the host's facts.
   fn facts(&self, caller: &Caller) -> Result<Facts, Refusal>;
 
+  /// `config`: the policy in effect for the caller, with names only: its
+  /// ceiling, its secrets' names, the lanes, and each project of its grant
+  /// with each verb's class, wait, lens, secrets, and arguments. The
+  /// approver gets `approvals_only`.
+  fn config(&self, caller: &Caller) -> Result<crate::model::config::Config, Refusal>;
+
   /// `submit`: takes work, and gives the job that runs it.
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal>;
 

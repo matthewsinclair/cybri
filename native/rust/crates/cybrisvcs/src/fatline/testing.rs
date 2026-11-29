@@ -10,7 +10,7 @@
 // lint that the crate denies.
 #![allow(clippy::unwrap_used)]
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
@@ -30,8 +30,10 @@ use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
 use crate::model::calls::{
   Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
+use crate::model::config;
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::facts::Facts;
+use crate::model::grant::Ceiling;
 use crate::model::ids::{HostName, IdentityName, JobId, RepoName, Rev, Sha256, VerbName};
 use crate::model::refusal::Refusal;
 use crate::model::result::{Inputs, JobResult, JobStatus, Times};
@@ -306,6 +308,24 @@ impl Answer for Fake {
       cybrid: "0.1.0".to_owned(),
     };
     self.answer(Method::Facts, caller, &Value::Null, facts)
+  }
+
+  /// The fake's config: the caller's identity, with a ceiling of build, no
+  /// secret, no lane, and no project.
+  fn config(&self, caller: &Caller) -> Result<config::Config, Refusal> {
+    let identity = match caller {
+      Caller::Agent(identity) | Caller::Approver(identity) => Some(identity.clone()),
+      Caller::Local => None,
+    };
+    let config = config::Config {
+      host: host_name(),
+      identity,
+      ceiling: Ceiling::Build,
+      secrets: BTreeSet::new(),
+      lanes: Vec::new(),
+      projects: BTreeMap::new(),
+    };
+    self.answer(Method::Config, caller, &Value::Null, config)
   }
 
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {

@@ -30,6 +30,7 @@ use crate::host::workspace::Repos;
 use crate::job::files::{Program, SpecError, TMPDIR, check_programs, is_name};
 use crate::job::machine::Rules;
 use crate::model::calls::Caller;
+use crate::model::config::{Config, ProjectConfig, VerbConfig};
 use crate::model::event::Millis;
 use crate::model::grant::{Ceiling, Widening, Widenings};
 use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, SecretName, Sha256, VerbName};
@@ -37,7 +38,12 @@ use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::verbs::{ShapeError, VerbSpec};
 use crate::model::work::Work;
-use crate::wire::unique;
+use crate::wire::{Method, unique};
+
+/// The surface of a project that runs its verbs through devbin. The seal
+/// lens can apply to such a project when the policy accepts a manifest of
+/// devbin (the host bank's packages 5 and 6).
+pub const DEVBIN_SURFACE: &str = "bin/devbin";
 
 /// What the host's policy says.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -433,6 +439,75 @@ impl Policy {
       Caller::Agent(identity) | Caller::Approver(identity) => Err(Refusal::IdentityUnknown {
         identity: identity.clone(),
       }),
+    }
+  }
+
+  /// The policy in effect for the caller on the host `host`, as `config`
+  /// gives it: the caller's ceiling and the names of its secrets, the
+  /// policy's lanes, and each project that the caller can use
+  /// ([`Policy::reach`]), with each verb's class, whether a run of it waits
+  /// for the human's approval, its lens, the names of its secrets, and the
+  /// shape of its arguments. It holds names only. The host's own user can
+  /// use each project, with the policy's `local` rights. An identity that
+  /// the policy does not have gets `identity_unknown`, and the approver gets
+  /// `approvals_only`.
+  pub fn config(&self, caller: &Caller, host: &HostName) -> Result<Config, Refusal> {
+    let (identity, rights, repos): (_, _, Vec<&RepoName>) = match caller {
+      Caller::Local => (None, &self.local, self.projects.keys().collect()),
+      Caller::Agent(identity) => {
+        let grant = self
+          .identities
+          .get(identity)
+          .ok_or_else(|| Refusal::IdentityUnknown {
+            identity: identity.clone(),
+          })?;
+        (
+          Some(identity.clone()),
+          &grant.rights,
+          grant.projects.iter().collect(),
+        )
+      }
+      Caller::Approver(_) => {
+        return Err(Refusal::ApprovalsOnly {
+          method: Method::Config,
+        });
+      }
+    };
+    let mut projects = BTreeMap::new();
+    for repo in repos {
+      let project = self.reach(caller, repo)?;
+      projects.insert(repo.clone(), self.project_config(project, rights.ceiling));
+    }
+    Ok(Config {
+      host: host.clone(),
+      identity,
+      ceiling: rights.ceiling,
+      secrets: rights.secrets.clone(),
+      lanes: self.lanes.keys().cloned().collect(),
+      projects,
+    })
+  }
+
+  /// A project as `config` shows it to a caller whose ceiling is `ceiling`.
+  /// The seal lens can apply when the project's surface is devbin's and the
+  /// policy accepts at least one of devbin's manifests.
+  fn project_config(&self, project: &Project, ceiling: Ceiling) -> ProjectConfig {
+    ProjectConfig {
+      lane: project.lane.clone(),
+      seal_lens: project.surface.path == Path::new(DEVBIN_SURFACE)
+        && !self.devbin_manifests.is_empty(),
+      verbs: project
+        .verbs
+        .iter()
+        .map(|(verb, spec)| VerbConfig {
+          verb: verb.clone(),
+          class: spec.class,
+          waits: !ceiling.admits(spec.class),
+          lens: spec.lens,
+          secrets: spec.secrets.clone(),
+          args: spec.args.clone(),
+        })
+        .collect(),
     }
   }
 

@@ -31,6 +31,7 @@ use crate::job::seal::for_each_chunk;
 use crate::model::calls::{
   Caller, Cancelled, JobRef, JobView, LogView, LogsOf, Submit, Submitted, Wait, Waited,
 };
+use crate::model::config::Config;
 use crate::model::event::Stream;
 use crate::model::facts::Facts;
 use crate::model::lens::LensName;
@@ -94,6 +95,10 @@ impl Answer for Facade {
       lenses: HostLenses::reads(),
       cybrid: self.about.cybrid.clone(),
     })
+  }
+
+  fn config(&self, caller: &Caller) -> Result<Config, Refusal> {
+    self.host.config(caller, &self.about.host)
   }
 
   fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {

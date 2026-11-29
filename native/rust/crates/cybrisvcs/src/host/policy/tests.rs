@@ -724,6 +724,154 @@ fn the_policy_admits_its_approver_as_the_approver_which_reaches_no_project() {
   );
 }
 
+/// The project devbin of [`file`] as config shows it to a caller of
+/// `ceiling`: release publishes, so it always waits, and test waits only
+/// above the ceiling.
+fn devbin_config(ceiling: Ceiling) -> ProjectConfig {
+  let token = SecretName::parse("token").unwrap();
+  ProjectConfig {
+    lane: LaneName::parse("bats").unwrap(),
+    seal_lens: true,
+    verbs: vec![
+      VerbConfig {
+        verb: VerbName::parse("release").unwrap(),
+        class: EffectClass::Publish,
+        waits: true,
+        lens: None,
+        secrets: BTreeSet::from([token]),
+        args: release_verb().args,
+      },
+      VerbConfig {
+        verb: VerbName::parse("test").unwrap(),
+        class: EffectClass::Build,
+        waits: !ceiling.admits(EffectClass::Build),
+        lens: Some(LensName::Tap),
+        secrets: BTreeSet::new(),
+        args: test_verb().args,
+      },
+    ],
+  }
+}
+
+// AT-81f8306a.24: config gives an agent its ceiling, the names of its
+// secrets, the policy's lanes, and only the projects of its grant, each
+// with each verb's class, its wait under that ceiling, its lens, its
+// secrets, and its args. The host's own user gets each project, with the
+// policy's local rights. An identity that the policy does not have gets
+// identity_unknown, and the approver gets approvals_only (C13).
+#[test]
+fn config_gives_each_caller_the_policy_in_effect_for_it() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let host = HostName::parse("rhadamanth").unwrap();
+  let agent = |name: &str| Caller::Agent(IdentityName::parse(name).unwrap());
+  let devbin = RepoName::parse("devbin").unwrap();
+  let token = BTreeSet::from([SecretName::parse("token").unwrap()]);
+  let lanes = vec![
+    LaneName::parse("bats").unwrap(),
+    LaneName::parse("cargo").unwrap(),
+  ];
+
+  assert_eq!(
+    policy.config(&agent("core"), &host).unwrap(),
+    Config {
+      host: host.clone(),
+      identity: Some(IdentityName::parse("core").unwrap()),
+      ceiling: Ceiling::Build,
+      secrets: token.clone(),
+      lanes: lanes.clone(),
+      projects: BTreeMap::from([(devbin.clone(), devbin_config(Ceiling::Build))]),
+    }
+  );
+  assert_eq!(
+    policy.config(&Caller::Local, &host).unwrap(),
+    Config {
+      host: host.clone(),
+      identity: None,
+      ceiling: Ceiling::Change,
+      secrets: token,
+      lanes,
+      projects: BTreeMap::from([(devbin.clone(), devbin_config(Ceiling::Change))]),
+    }
+  );
+  let idle = policy.config(&agent("idle"), &host).unwrap();
+  assert_eq!(idle.ceiling, Ceiling::Read);
+  assert!(
+    idle.projects.is_empty(),
+    "a grant with no project shows none"
+  );
+
+  let reader = parse(&with(
+    &["identities", "idle", "projects"],
+    json!(["devbin"]),
+  ))
+  .unwrap();
+  let shown = reader.policy.config(&agent("idle"), &host).unwrap();
+  assert_eq!(shown.projects[&devbin], devbin_config(Ceiling::Read));
+  assert!(
+    shown.projects[&devbin].verbs.iter().all(|verb| verb.waits),
+    "each verb above the ceiling of read waits"
+  );
+
+  let kind = |refused: Result<Config, Refusal>| refused.err().map(|refusal| refusal.kind());
+  assert_eq!(
+    kind(policy.config(&agent("stranger"), &host)),
+    Some(ErrorKind::IdentityUnknown)
+  );
+  assert_eq!(
+    kind(policy.config(&Caller::Approver(IdentityName::parse("hv").unwrap()), &host)),
+    Some(ErrorKind::ApprovalsOnly)
+  );
+}
+
+// AT-81f8306a.25: config holds names only: no variable of a secret, no
+// digest of a manifest, and no path of the policy. Its seal_lens is true
+// only for a project whose surface is devbin's when the policy accepts at
+// least one manifest (C13).
+#[test]
+fn config_holds_names_only_and_says_when_the_seal_lens_can_apply() {
+  let read = parse(&file().to_string()).unwrap();
+  let host = HostName::parse("rhadamanth").unwrap();
+  let devbin = RepoName::parse("devbin").unwrap();
+  let core = Caller::Agent(IdentityName::parse("core").unwrap());
+  for caller in [Caller::Local, core] {
+    let config = read.policy.config(&caller, &host).unwrap();
+    let text = serde_json::to_string(&config).unwrap();
+    for hidden in [
+      "REGISTRY_TOKEN",
+      MANIFEST,
+      "/var/cybri",
+      "/opt/cybri",
+      "/usr/bin",
+      DEVBIN_SURFACE,
+    ] {
+      assert!(!text.contains(hidden), "{hidden} is in {text}");
+    }
+  }
+
+  let seal_lens = |text: String| {
+    parse(&text)
+      .unwrap()
+      .policy
+      .config(&Caller::Local, &host)
+      .unwrap()
+      .projects[&devbin]
+      .seal_lens
+  };
+  assert!(seal_lens(file().to_string()));
+  assert!(
+    !seal_lens(with(&["devbin", "manifests"], json!([]))),
+    "a policy that accepts no manifest"
+  );
+  assert!(
+    !seal_lens(with(
+      &["projects", "devbin", "surface", "path"],
+      json!("bin/other")
+    )),
+    "a surface that is not devbin's"
+  );
+}
+
 #[test]
 fn an_agent_reaches_only_the_projects_of_its_grant_and_the_host_s_own_user_each_one() {
   let read = parse(&file().to_string()).unwrap();
