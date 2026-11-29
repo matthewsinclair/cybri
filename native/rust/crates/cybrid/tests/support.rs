@@ -35,6 +35,7 @@ use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::host::devbin::Pin;
 use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::view::About;
@@ -45,7 +46,8 @@ use cybrisvcs::model::calls::{Caller, Submit, Until, Wait};
 use cybrisvcs::model::event::{EventKind, Millis, Stream};
 use cybrisvcs::model::grant::{Ceiling, EffectClass};
 use cybrisvcs::model::ids::{
-  HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
+  HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, Sha256, TaskPath,
+  VerbName,
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
@@ -468,6 +470,10 @@ impl Workspaces for Empty {
     Ok(())
   }
 
+  fn pin(&self, _: &Workspace, _: &BTreeSet<Sha256>) -> Result<Pin, Refusal> {
+    Ok(Pin::Policy)
+  }
+
   fn make(&self, _: &Workspace, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>> {
     Ok(fs::create_dir(at)?)
   }
@@ -486,6 +492,10 @@ pub(crate) struct HeldMake(pub(crate) Hold);
 impl Workspaces for HeldMake {
   fn check(&self, _: &Workspace) -> Result<(), Refusal> {
     Ok(())
+  }
+
+  fn pin(&self, _: &Workspace, _: &BTreeSet<Sha256>) -> Result<Pin, Refusal> {
+    Ok(Pin::Policy)
   }
 
   fn make(&self, _: &Workspace, _: &Path) -> Result<(), Box<dyn Error + Send + Sync>> {

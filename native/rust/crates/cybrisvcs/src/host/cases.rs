@@ -241,7 +241,7 @@ impl Checked<'_> {
 pub fn decision(policy: &Policy, caller: &Caller, work: &Work) -> Decision {
   let decided = policy
     .admit(caller)
-    .and_then(|admitted| policy.decide(&admitted, work));
+    .and_then(|admitted| policy.decide(&admitted, work, false));
   match decided {
     Ok(placed) => Decision::Placed(Placed {
       lane: placed.lane,

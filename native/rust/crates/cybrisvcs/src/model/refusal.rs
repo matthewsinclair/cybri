@@ -64,6 +64,18 @@ pub enum Refusal {
     /// The lens that the run names.
     named: LensName,
   },
+  /// The revision's `bin/.devbin/manifest.sha256` is one that the host's
+  /// policy accepts, and files of the revision differ from it, so the host
+  /// runs no task of it.
+  #[error(
+    "the revision's devbin differs from its manifest in {files} of its files, the first {file}"
+  )]
+  ManifestMismatch {
+    /// The path of the first file that differs, in the manifest's order.
+    file: String,
+    /// How many files differ.
+    files: u64,
+  },
   /// An argument of a task does not fit its verb's shape in the policy,
   /// after the `{item}` swap. The detail names the task by its path, so it
   /// echoes no text of the work back.
@@ -220,6 +232,7 @@ impl Refusal {
       Refusal::RepoUnknown { .. } => ErrorKind::RepoUnknown,
       Refusal::VerbUnknown { .. } => ErrorKind::VerbUnknown,
       Refusal::LensMismatch { .. } => ErrorKind::LensMismatch,
+      Refusal::ManifestMismatch { .. } => ErrorKind::ManifestMismatch,
       Refusal::ArgsRefused { .. } => ErrorKind::ArgsRefused,
       Refusal::WorkRefused { .. } => ErrorKind::WorkRefused,
       Refusal::RequestConflict { .. } => ErrorKind::RequestConflict,
@@ -252,6 +265,10 @@ impl Refusal {
       Refusal::LensMismatch { verb, .. } => {
         format!("leave the lens of the run of {verb} out, and the host gives it the verb's lens")
       }
+      Refusal::ManifestMismatch { .. } => format!(
+        "commit devbin's files as its install wrote them, send the revision with {}, then submit again",
+        Method::TreePut.as_str()
+      ),
       Refusal::ArgsRefused { verb, .. } => format!(
         "fit each argument of {verb} to its shape, as {} shows it, then submit again",
         Method::Config.as_str()
@@ -373,6 +390,10 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       verb: VerbName::parse("test bats").unwrap(),
       lens: None,
       named: LensName::Tap,
+    },
+    Refusal::ManifestMismatch {
+      file: "bin/.devbin/lib/runlog".to_owned(),
+      files: 1,
     },
     Refusal::ArgsRefused {
       verb: VerbName::parse("test bats").unwrap(),

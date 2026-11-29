@@ -15,18 +15,22 @@
 //! has a reader for each lens name, so lens_unknown went: a lens name that
 //! is not in the list is invalid params (the host bank's package 4).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
-use std::fs;
+use std::fs::{self, Permissions};
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
 use std::slice;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
-use cybrisvcs::host::VERSION;
 use cybrisvcs::host::launch::Session;
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::workspace::Repos;
+use cybrisvcs::host::{Config, Host, VERSION, devbin};
+use cybrisvcs::job::files::Program;
 use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited};
 use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
@@ -35,8 +39,10 @@ use cybrisvcs::model::ids::{
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
+use cybrisvcs::model::seal::GateName;
 use cybrisvcs::model::state::{JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
+use cybrisvcs::model::work::Step;
 use cybrisvcs::wire::Shown;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
@@ -45,7 +51,7 @@ use testkit::dir::TestDir;
 
 use crate::support::{
   AGENT, CYBRID, Counted, Empty, Fallible, Gate, HeldMake, HeldSession, Hold, Job, LANE, REPO,
-  TAP_VERB, about, facade, git, holding, kinds, seen_by, step, submit_of, wait_all, work,
+  TAP_VERB, about, facade, git, holding, kinds, policy, seen_by, step, submit_of, wait_all, work,
 };
 
 /// TAP with one test that passes and one that fails, with a diagnostic.
@@ -789,4 +795,123 @@ fn the_host_fills_each_run_s_lens_and_the_answer_and_the_status_name_each_one() 
     .status(&Caller::Local, view(&id, Budget::DEFAULT))
     .unwrap();
   assert_eq!(status.lenses, Shown::all(lenses));
+}
+
+/// A devbin of one file: each run prints one green seal line, with the
+/// workspace's revision, which its detached HEAD holds.
+const SEALING: &[u8] = br#"#!/bin/sh
+rev=$(cat .git/HEAD)
+printf 'devbin| seal: devbin-seal/1 {"verdict":"green","exit":0,"gate":"TEST","counts":{"passed":1,"failed":0,"skipped":0},"commit":"%s","commit_at_close":"%s"}\n' "$rev" "$rev"
+"#;
+
+/// Commits the whole work tree of the repository at `repo`.
+fn commit_all(repo: &Path) -> Fallible<Rev> {
+  git(repo, &["add", "--all"])?;
+  git(repo, &["commit", "-q", "-m", "devbin"])?;
+  Ok(Rev::parse(&git(repo, &["rev-parse", "HEAD"])?)?)
+}
+
+/// The facade over a host with `repo` as the test project's repository,
+/// whose surface is devbin's and whose policy accepts `manifests`.
+fn devbin_facade(state: &StateDir, repo: &Path, manifests: BTreeSet<Sha256>) -> Fallible<Facade> {
+  let mut policy = policy()?;
+  policy.devbin_manifests = manifests;
+  for project in policy.projects.values_mut() {
+    project.surface = Program {
+      path: PathBuf::from("bin/devbin"),
+      args: Vec::new(),
+    };
+  }
+  let repos = Repos::new(BTreeMap::from([(RepoName::parse(REPO)?, repo.to_owned())]));
+  let host = Host::open(Config {
+    state: state.clone(),
+    policy,
+    launcher: Box::new(Session::new(CYBRID)),
+    workspaces: Box::new(repos),
+  })?;
+  Ok(Facade::new(host, about()?))
+}
+
+// AT-81f8306a.39: on a host whose policy accepts the devbin of a revision, a
+// submit fills each run's lens with devbin-seal, the job runs devbin, and
+// the fold reads its seal line. A run that names another lens gets
+// lens_mismatch, a revision whose devbin differs from the accepted manifest
+// gets manifest_mismatch, and a policy that accepts no manifest keeps the
+// verb's own lens (C9).
+#[test]
+fn a_revision_whose_devbin_the_policy_accepts_runs_through_the_seal_lens() {
+  let dir = TestDir::new("facade-devbin");
+  let repo = dir.path().join("repo");
+  fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
+  git(&repo, &["init", "-q"]).unwrap();
+  let entry = repo.join("bin/devbin");
+  fs::write(&entry, SEALING).unwrap();
+  fs::set_permissions(&entry, Permissions::from_mode(0o755)).unwrap();
+  let listed: [(&str, &[u8]); 1] = [("bin/devbin", SEALING)];
+  let lines: String = listed
+    .iter()
+    .map(|(path, bytes)| format!("{}  {path}\n", Sha256::of(bytes)))
+    .collect();
+  let manifest = format!("# devbin manifest\n{lines}");
+  fs::write(repo.join(devbin::MANIFEST), &manifest).unwrap();
+  let head = commit_all(&repo).unwrap();
+  let state = state_in(&dir).unwrap();
+  let accepted = BTreeSet::from([devbin::digest(manifest.as_bytes())]);
+  let facade = devbin_facade(&state, &repo, accepted.clone()).unwrap();
+  let at = |rev: &Rev, request: &str, steps: Vec<Step>| {
+    let mut work = work(steps).unwrap();
+    work.workspace.rev = rev.clone();
+    Submit {
+      request: RequestId::parse(request).unwrap(),
+      work,
+    }
+  };
+  let plain = || vec![step("true", &[]).unwrap()];
+
+  let submitted = facade
+    .submit(&Caller::Local, at(&head, "r1", plain()))
+    .unwrap();
+  assert_eq!(submitted.lenses, [Some(LensName::DevbinSeal)]);
+  let job = submitted.job;
+  ended(&facade, &Caller::Local, slice::from_ref(&job)).unwrap();
+  let result = facade
+    .result(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(result.verdict, Some(Verdict::Pass), "{result:?}");
+  let status = facade
+    .status(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  let gates: Vec<Option<GateName>> = status
+    .tasks
+    .items()
+    .iter()
+    .filter_map(|task| task.seal.as_ref())
+    .flat_map(|row| row.gates.iter().map(|gate| gate.gate.clone()))
+    .collect();
+  assert_eq!(gates, [GateName::parse("TEST")]);
+
+  let tapped = vec![seen_by("true", &[], Some(LensName::Tap)).unwrap()];
+  match facade.submit(&Caller::Local, at(&head, "r2", tapped)) {
+    Err(Refusal::LensMismatch { lens, .. }) => assert_eq!(lens, Some(LensName::DevbinSeal)),
+    answer => panic!("the host gives the verb the seal lens: {answer:?}"),
+  }
+
+  fs::write(&entry, b"#!/bin/sh\nexit 0\n").unwrap();
+  let changed = commit_all(&repo).unwrap();
+  match facade.submit(&Caller::Local, at(&changed, "r3", plain())) {
+    Err(Refusal::ManifestMismatch { file, files }) => {
+      let differ = u64::try_from(listed.len()).unwrap();
+      assert_eq!((file.as_str(), files), (listed[0].0, differ));
+    }
+    answer => panic!("devbin differs from its manifest: {answer:?}"),
+  }
+
+  let none = TestDir::new("facade-devbin-none");
+  let state = state_in(&none).unwrap();
+  let unpinned = devbin_facade(&state, &repo, BTreeSet::new()).unwrap();
+  let submitted = unpinned
+    .submit(&Caller::Local, at(&head, "r4", plain()))
+    .unwrap();
+  assert_eq!(submitted.lenses, [None]);
+  ended(&unpinned, &Caller::Local, &[submitted.job]).unwrap();
 }

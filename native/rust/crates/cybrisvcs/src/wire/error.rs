@@ -60,6 +60,9 @@ wire_names! {
     HostStopping => "host_stopping",
     /// A run names a lens that is not the one that the host gives its verb.
     LensMismatch => "lens_mismatch",
+    /// Files of the revision's devbin differ from a manifest that the
+    /// host's policy accepts.
+    ManifestMismatch => "manifest_mismatch",
     /// An argument of a task does not fit its verb's shape.
     ArgsRefused => "args_refused",
     /// The caller is not the policy's approver, so it can neither list nor
@@ -109,6 +112,7 @@ impl ErrorKind {
       ErrorKind::BundleRefused => 1012,
       ErrorKind::HostStopping => 1014,
       ErrorKind::LensMismatch => 1015,
+      ErrorKind::ManifestMismatch => 1016,
       ErrorKind::ArgsRefused => 1017,
       ErrorKind::NotApprover => 1018,
       ErrorKind::ApprovalsOnly => 1019,

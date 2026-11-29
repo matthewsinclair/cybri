@@ -615,7 +615,7 @@ fn the_decision_gives_each_run_that_names_no_lens_its_verb_s_lens_and_fills_the_
   let tap = Some(LensName::Tap);
   let sent = work("devbin", &["test", "release"], None);
 
-  let placed = policy.decide(&Caller::Local, &sent).unwrap();
+  let placed = policy.decide(&Caller::Local, &sent, false).unwrap();
   assert_eq!(placed.lane, LaneName::parse("bats").unwrap());
   assert_eq!(placed.lenses, vec![tap, None]);
   let filled = placed.fill(sent.clone());
@@ -624,7 +624,7 @@ fn the_decision_gives_each_run_that_names_no_lens_its_verb_s_lens_and_fills_the_
 
   let named = with_lenses(sent, &[tap, None]);
   assert_eq!(
-    policy.decide(&Caller::Local, &named).unwrap().lenses,
+    policy.decide(&Caller::Local, &named, false).unwrap().lenses,
     vec![tap, None],
     "a run that names its verb's own lens keeps it"
   );
@@ -635,7 +635,7 @@ fn the_decision_gives_each_run_that_names_no_lens_its_verb_s_lens_and_fills_the_
     at_once: 1,
     run: each.steps[0].does.run().clone(),
   });
-  let placed = policy.decide(&Caller::Local, &each).unwrap();
+  let placed = policy.decide(&Caller::Local, &each, false).unwrap();
   assert_eq!(placed.lenses, vec![tap]);
   assert_eq!(placed.fill(each).steps[0].does.run().lens, tap);
 }
@@ -650,7 +650,7 @@ fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_le
   let tap = Some(LensName::Tap);
 
   let other = with_lenses(work("devbin", &["test", "release"], None), &[tap, tap]);
-  let refused = policy.decide(&Caller::Local, &other).unwrap_err();
+  let refused = policy.decide(&Caller::Local, &other, false).unwrap_err();
   assert_eq!(refused.kind(), ErrorKind::LensMismatch);
   assert_eq!(
     serde_json::to_value(&refused).unwrap(),
@@ -664,7 +664,7 @@ fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_le
   let unknown = with_lenses(work("devbin", &["release", "clean"], None), &[tap, None]);
   assert_eq!(
     policy
-      .decide(&Caller::Local, &unknown)
+      .decide(&Caller::Local, &unknown, false)
       .err()
       .map(|refusal| refusal.kind()),
     Some(ErrorKind::VerbUnknown),
@@ -687,7 +687,7 @@ fn a_work_waits_for_a_grant_when_a_verb_publishes_or_is_above_the_ceiling() {
   let agent = |name: &str| Caller::Agent(IdentityName::parse(name).unwrap());
   let waits = |policy: &Policy, caller: &Caller, verbs: &[&str]| {
     policy
-      .decide(caller, &work("devbin", verbs, None))
+      .decide(caller, &work("devbin", verbs, None), false)
       .unwrap()
       .waits
   };
@@ -727,7 +727,7 @@ fn the_decision_refuses_a_task_whose_argument_does_not_fit_its_verb_s_shape() {
     work
   };
   let detail = |work: &Work| {
-    let refused = policy.decide(&Caller::Local, work).unwrap_err();
+    let refused = policy.decide(&Caller::Local, work, false).unwrap_err();
     assert_eq!(refused.kind(), ErrorKind::ArgsRefused, "{refused}");
     serde_json::to_value(&refused).unwrap()
   };
@@ -736,7 +736,8 @@ fn the_decision_refuses_a_task_whose_argument_does_not_fit_its_verb_s_shape() {
     policy
       .decide(
         &Caller::Local,
-        &with_args(&["test"], &["--jobs", "8", "a.bats"])
+        &with_args(&["test"], &["--jobs", "8", "a.bats"]),
+        false
       )
       .is_ok()
   );
@@ -806,7 +807,7 @@ fn the_policy_admits_its_approver_as_the_approver_which_reaches_no_project() {
   );
   assert_eq!(
     policy
-      .decide(&hv, &work("devbin", &["test"], None))
+      .decide(&hv, &work("devbin", &["test"], None), false)
       .err()
       .map(|refusal| refusal.kind()),
     Some(ErrorKind::NotAllowed),

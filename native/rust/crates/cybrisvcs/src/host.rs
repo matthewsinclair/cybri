@@ -35,6 +35,7 @@
 
 pub mod admission;
 pub mod cases;
+pub mod devbin;
 pub mod launch;
 pub mod mirror;
 pub mod policy;
@@ -46,7 +47,7 @@ pub mod workspace;
 
 pub use policy::{Grant, LaneLimits, Policy, PolicyError, Project, Rights, Secret};
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::error::Error;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -56,6 +57,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use crate::host::admission::{Asked, Book, Launch, Seen, caller_of, name_of};
+use crate::host::devbin::Pin;
 use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
 use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, accepted, asked_by, resume};
@@ -70,7 +72,7 @@ use crate::model::ids::{HostName, IdentityName, JobId, Sha256, TaskPath};
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
 use crate::model::verdict::{Outcome, fold};
-use crate::model::work::{PlannedTask, WorkError, Workspace};
+use crate::model::work::{PlannedTask, Work, WorkError, Workspace};
 use crate::wire::line::canonical;
 
 /// The version of cybrid, which each result and the host's facts name.
@@ -93,6 +95,11 @@ pub trait Workspaces: Send + Sync {
   /// each submit.
   fn check(&self, ws: &Workspace) -> Result<(), Refusal>;
 
+  /// What the pin makes of the devbin at `ws`, by the digests of the
+  /// manifests that the policy accepts ([`devbin::pin`]). A submit calls it,
+  /// after [`Workspaces::check`], for a project that can take the seal lens.
+  fn pin(&self, ws: &Workspace, accepted: &BTreeSet<Sha256>) -> Result<Pin, Refusal>;
+
   /// Makes the workspace for `ws` at `at`, which does not exist.
   fn make(&self, ws: &Workspace, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>>;
 
@@ -114,6 +121,11 @@ impl Workspaces for Repos {
       WorkspaceError::RevMissing { repo, rev } => Refusal::RevMissing { repo, rev },
       other => Refusal::internal(other),
     })
+  }
+
+  fn pin(&self, ws: &Workspace, accepted: &BTreeSet<Sha256>) -> Result<Pin, Refusal> {
+    let repo = self.path(&ws.repo).map_err(Refusal::internal)?;
+    devbin::pin(repo, &ws.rev, accepted).map_err(Refusal::internal)
   }
 
   fn make(&self, ws: &Workspace, at: &Path) -> Result<(), Box<dyn Error + Send + Sync>> {
@@ -260,15 +272,17 @@ impl Host {
   }
 
   /// Takes a submit from the caller, and gives the job that runs its work.
-  /// The policy decides first ([`Policy::decide`]): where the work runs, and
-  /// the lens of each step. The host keeps the work with each run's lens
+  /// The host first finds if the work's revision takes the seal lens. Then
+  /// the policy decides ([`Policy::decide`]): where the work runs, and the
+  /// lens of each step. The host keeps the work with each run's lens
   /// filled, so cymgr reads each task through the lens that the answer
   /// names, and the work's digest is that of the filled work.
   pub fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let shared = &self.shared;
     let caller = &self.admit(caller)?;
     let Submit { request, work } = submit;
-    let placed = shared.policy.decide(caller, &work)?;
+    let sealed = self.sealed(caller, &work)?;
+    let placed = shared.policy.decide(caller, &work, sealed)?;
     let work = placed.fill(work);
     shared.workspaces.check(&work.workspace)?;
     let exit_only_tasks = work
@@ -319,6 +333,28 @@ impl Host {
     drop(book);
     Shared::admit(shared).map_err(Refusal::internal)?;
     Ok(answer(job))
+  }
+
+  /// True when the work's revision takes the seal lens: its project can
+  /// ([`Policy::can_seal`]), and the revision's devbin passes the pin. A
+  /// revision whose devbin differs from an accepted manifest gets
+  /// `manifest_mismatch`. The policy places the work first, so a caller
+  /// learns nothing of a project that it cannot use.
+  fn sealed(&self, caller: &Caller, work: &Work) -> Result<bool, Refusal> {
+    let shared = &self.shared;
+    let (project, _) = shared.policy.place(caller, work)?;
+    if !shared.policy.can_seal(project) {
+      return Ok(false);
+    }
+    shared.workspaces.check(&work.workspace)?;
+    match shared
+      .workspaces
+      .pin(&work.workspace, &shared.policy.devbin_manifests)?
+    {
+      Pin::Seal => Ok(true),
+      Pin::Policy => Ok(false),
+      Pin::Mismatch { file, files } => Err(Refusal::ManifestMismatch { file, files }),
+    }
   }
 
   /// Waits until the jobs end as `wait` says, or until its bound passes.

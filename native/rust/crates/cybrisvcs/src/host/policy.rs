@@ -63,9 +63,11 @@ pub struct Policy {
   /// Each secret that a verb can get, by its name. Its value is only in its
   /// own file in cybrid's state directory, never in the policy.
   pub secrets: BTreeMap<SecretName, Secret>,
-  /// The SHA-256 of each `bin/.devbin/manifest.sha256` that the host
-  /// accepts. At a revision whose manifest has one of them, a project whose
-  /// surface is `bin/devbin` takes the seal lens.
+  /// The digest of each devbin that the host accepts: the SHA-256 of the
+  /// file lines of its `bin/.devbin/manifest.sha256`
+  /// ([`crate::host::devbin::digest`]). At a revision with such a manifest
+  /// and files as it says, a project whose surface is `bin/devbin` takes the
+  /// seal lens.
   pub devbin_manifests: BTreeSet<Sha256>,
   /// Each project that the host serves.
   pub projects: BTreeMap<RepoName, Project>,
@@ -488,14 +490,20 @@ impl Policy {
     })
   }
 
+  /// True when the seal lens can apply to a project: its surface is
+  /// devbin's, and the policy accepts at least one of devbin's manifests. A
+  /// revision of such a project takes the seal lens when its devbin passes
+  /// the pin ([`crate::host::devbin::pin`]).
+  pub fn can_seal(&self, project: &Project) -> bool {
+    project.surface.path == Path::new(DEVBIN_SURFACE) && !self.devbin_manifests.is_empty()
+  }
+
   /// A project as `config` shows it to a caller whose ceiling is `ceiling`.
-  /// The seal lens can apply when the project's surface is devbin's and the
-  /// policy accepts at least one of devbin's manifests.
+  /// The seal lens can apply when [`Policy::can_seal`] says so.
   fn project_config(&self, project: &Project, ceiling: Ceiling) -> ProjectConfig {
     ProjectConfig {
       lane: project.lane.clone(),
-      seal_lens: project.surface.path == Path::new(DEVBIN_SURFACE)
-        && !self.devbin_manifests.is_empty(),
+      seal_lens: self.can_seal(project),
       verbs: project
         .verbs
         .iter()
@@ -583,15 +591,22 @@ impl Policy {
   }
 
   /// The policy's decision on the caller's work: the one that a submit and
-  /// cybrid's cases both take. The policy places the work first
-  /// ([`Policy::place`]). Then the host fills the lens of each step: a run
-  /// that names no lens takes its verb's lens in the policy, and a run that
-  /// names another lens than its verb's gets `lens_mismatch`. Then each
+  /// cybrid's cases both take. `sealed` says that the work's revision takes
+  /// the seal lens, which a case, with no revision, never does. The policy
+  /// places the work first ([`Policy::place`]). Then the host fills the lens
+  /// of each step: a run that names no lens takes the host's lens for its
+  /// verb, the seal lens of a sealed revision or else the verb's lens in the
+  /// policy, and a run that names another lens gets `lens_mismatch`. Then each
   /// task's arguments, after the `{item}` swap, fit its verb's shape, or the
   /// first that does not gets `args_refused`. The work waits for the human's
   /// grant when a step's verb publishes, or when its class is above the
   /// caller's ceiling, the rule that config shows for each verb.
-  pub fn decide(&self, caller: &Caller, work: &Work) -> Result<Placement<'_>, Refusal> {
+  pub fn decide(
+    &self,
+    caller: &Caller,
+    work: &Work,
+    sealed: bool,
+  ) -> Result<Placement<'_>, Refusal> {
     let (project, lane) = self.place(caller, work)?;
     let rights = self.rights(caller).ok_or_else(|| Refusal::NotAllowed {
       widenings: Widenings(vec![Widening::Repo]),
@@ -607,15 +622,20 @@ impl Policy {
     for step in &work.steps {
       let run = step.does.run();
       let spec = spec_of(&run.verb)?;
+      let lens = if sealed {
+        Some(LensName::DevbinSeal)
+      } else {
+        spec.lens
+      };
       match run.lens {
-        Some(named) if Some(named) != spec.lens => {
+        Some(named) if Some(named) != lens => {
           return Err(Refusal::LensMismatch {
             verb: run.verb.clone(),
-            lens: spec.lens,
+            lens,
             named,
           });
         }
-        _ => lenses.push(spec.lens),
+        _ => lenses.push(lens),
       }
       waits |= !rights.ceiling.admits(spec.class);
     }
@@ -983,8 +1003,11 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 /// - `secrets`: each secret, by its name, as `{"env": v}`: the variable that
 ///   carries its value in a task. The value is only in the secret's own
 ///   file in cybrid's state directory. No two secrets have one variable.
-/// - `devbin`: `{"manifests": [...]}`, the SHA-256, as 64 lowercase hex
-///   digits, of each `bin/.devbin/manifest.sha256` that the host accepts.
+/// - `devbin`: `{"manifests": [...]}`, for each devbin that the host accepts
+///   the SHA-256, as 64 lowercase hex digits, of the file lines of its
+///   `bin/.devbin/manifest.sha256`: each line that is not empty and does not
+///   start with `#`, eg
+///   `grep -v -e '^#' -e '^$' bin/.devbin/manifest.sha256 | shasum -a 256`.
 /// - `min_free_bytes`: the free space, in bytes, that the host keeps on the
 ///   disk of its state directory. 0 keeps no floor.
 /// - `lanes`: each lane, as `{"jobs_at_once": n, "memory_max_bytes": m}`:

@@ -394,7 +394,7 @@ pub(crate) fn exec(command: &mut Command, what: &'static str) -> Result<Output, 
 }
 
 /// The error of a git that exited with an error.
-fn git_failed(what: &'static str, output: &Output) -> WorkspaceError {
+pub(crate) fn git_failed(what: &'static str, output: &Output) -> WorkspaceError {
   WorkspaceError::Git {
     what,
     status: output.status,

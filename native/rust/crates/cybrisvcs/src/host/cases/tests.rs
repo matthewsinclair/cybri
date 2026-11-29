@@ -126,7 +126,7 @@ fn a_decision_is_the_one_that_a_submit_takes_from_the_policy() {
   )]))
   .unwrap();
   let work = &cases.cases()[0].work;
-  let placed = policy.decide(&Caller::Local, work).unwrap();
+  let placed = policy.decide(&Caller::Local, work, false).unwrap();
   assert_eq!(
     decision(&policy, &Caller::Local, work),
     Decision::Placed(Placed {
@@ -138,7 +138,7 @@ fn a_decision_is_the_one_that_a_submit_takes_from_the_policy() {
   let stranger = Caller::Agent(IdentityName::parse("stranger").unwrap());
   assert_eq!(
     decision(&policy, &stranger, work),
-    Decision::Refused(policy.decide(&stranger, work).unwrap_err().kind())
+    Decision::Refused(policy.decide(&stranger, work, false).unwrap_err().kind())
   );
 }
 
