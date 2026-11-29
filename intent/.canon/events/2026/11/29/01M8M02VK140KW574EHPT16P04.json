@@ -1,0 +1,16 @@
+{
+  "id": "01M8M02VK140KW574EHPT16P04",
+  "ts": "2026-11-29T15:51:52.161Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: one stack and one install, by hv's decisions 89, 90, and 91. Its plan is in cc's scratch at 20261129/host-bank/plan.md, the ninth form (42d326cd), with the build's notes beside it in build.md. cc's commits come first in the stack, then ic's, then dc's, with one proof chain at the end and reds by planted defects. Green and shared on branch cc/81f8: shapes, packages 4, 12 with 2's host part, 17's types, the cases key, 3's host part, 14, 15, 18, 20, and 21. Committed, to run with 5: 21's summary. In progress: 5, as a patch in cc's scratch at 20261129/host-bank/p5-wip.patch. Then 6, 7, 8's host part, 16, the rest of 17, and the red map for the chain. The resume line holds each sha and AT id."
+  }
+}
