@@ -1,0 +1,10 @@
+{
+  "id": "AT-6afed86c.5",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/model/calls.rs",
+  "covers": [
+    "AC-6afed86c.2"
+  ],
+  "status": "to-write",
+  "note": "cc's model bank of 6afe: four tests of submits_at and request_at, for one submit for each revision in order and each request id"
+}

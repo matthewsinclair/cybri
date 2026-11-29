@@ -1,0 +1,10 @@
+{
+  "id": "AT-6afed86c.4",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/model/calls.rs",
+  "covers": [
+    "AC-6afed86c.1"
+  ],
+  "status": "to-write",
+  "note": "cc's model bank of 6afe: four tests of submits_at, for the list's bounds, a work that names its own revision, and the lens rule"
+}
