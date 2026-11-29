@@ -1,0 +1,16 @@
+{
+  "id": "01M8JXHVVE837WMN1FCHDG5WFH",
+  "ts": "2026-11-29T05:48:23.790Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 46,
+    "text": "A research note on FleetLayer, which hv asked for on 2026-11-29 in the window of vc, at the eleventh fold. hv: \"While we compact, I want you to kick off a deep-dive research task on this: https://fleetlayer.ai/docs/getting-started/ https://fleetlayer.ai/docs/guides/backups/ https://github.com/fleetlayer/fleetlayer And then evaluate what it is doing vs what Cybri is trying to do. Are there any insights that we can take from FleetLayer to bring into Cybri? Please write this up as a research note in docs/research/fleetlayer-deepdive.md. That review work can proceed while we compact. Any recommendations from that review will go into the next round of Cybri development, unless there is something obvious there right now that we should look at before proceeding.\" hv added one more source in the window of vc after the fold: \"Please take a note of this in the research: https://fleetlayer.ai/docs/guides/claude-accounts/ It may be useful for Cybri but also may be useful for ../Ccusage.\" Ccusage is a public project of hv's, matthewsinclair/ccusage on GitHub: a command-line tool for the usage of one or more Claude Code accounts. So the note also gets the guide on Claude accounts and a short part for Ccusage. vc gave the agent both, and the agent reads Ccusage from GitHub alone, never from its local checkout. vc started one background agent for it before the compact, with a brief that names the sources, the files of Cybri to read, the order of the note, the house style, and the rules of the public tree. What vc does: when the result of the agent comes, read the note against its sources, write it to that path, scan it, commit it, push, and tell hv its answer first, with each point that bears on the next steps now. If the result is lost across the compact, start the agent again from these words. Its recommendations go to the next round, unless one bears on the batch of runs, on go or stop, or on the host bank."
+  }
+}
