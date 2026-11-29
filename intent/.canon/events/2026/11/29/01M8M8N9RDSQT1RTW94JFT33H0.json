@@ -1,0 +1,16 @@
+{
+  "id": "01M8M8N9RDSQT1RTW94JFT33H0",
+  "ts": "2026-11-29T18:21:45.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8. Done, each with its END to vc: dc's three commits on dc/81f8, now on ic's tip afe85cbd: 839b332f9c1e62bb856c2fe4bcf891e6fd0d1dcc (AT-81f8306a.70 to .77), dad7eee79cbe28c849c1c4fd1365e6874029261d (package 12, AT .78 to .80), and 3168eeed70191678f0d999b00d72641c1e2b3094 (hv's decision 94, the approver's public key in the policy, AT .81), each proven by dc's dev runs. The stack's tip is 3168eee. Now: the one proof chain on that stack, which dc runs on vc's word only (vc holds it for hv's answer on the approver's key). The driver is dc's scratch, 20261129/chain-81f8/chain.zsh, with cc's 4 and ic's 3 red sets by their sums and dc's own runs; each planned test must fail, others may. Then package 11, the one install on kovacs, with its notice (dc's scratch, 20261129/hb/p12-design.md)."
+  }
+}
