@@ -1,0 +1,16 @@
+{
+  "id": "01M8KDNND6TQHH8KC5BXD8GDXQ",
+  "ts": "2026-11-29T10:30:05.478Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, as a plan only, with no build and no run (vc's todo 45, after hv's go on the spike, Cybri decision 80; vc's go after the Desk's bounce of 10:01:09Z on 2026-11-29). Written at 10:15Z by date -u, in cc scratch at 20261129/host-bank/plan.md (sha256 0e42d816), beside notes.md (e2bb28b6) and facts.md (6b57e99f). vc read it. The answer: about L for cc and ic, M for devbin's part (dc's todo 29), and one act on kovacs; it starts after the test on two workers. Three findings: (1) the bank holds none of step 5's own parts: an identity for each key is done, and verbs by effect class, one secret by name, and one parked approval have types in model::grant and no host code; (2) E reaches none of the measured jobs, because devbin's own tree has no bin/.devbin/manifest.sha256, so the live proof of E is one direct job of a project that vendors the new devbin, on rhadamanth, after devbin's release and that project's sweep; (3) hv reads the threat model before step 5 (hv's decision 7); its second draft was out of date in three places, and the third draft is on main as 11d5620, from cc's bank fec8c95. Three questions for hv, cc's recommendation first: step 5's own parts, with insights 5, 6, and 7 (a second bank at cybri/0.3); insights 10 and 3 (10 in this bank, 3 after a read on kovacs); and what the act on kovacs holds (the bank with the three env pairs, in one act). vc's order: the arms' table and vc's todo 47 go to hv first. ic reads the shape parts of packages 2 to 9 after the arms' END, and cc then makes the next form (hold 8), with question 4. Then the plan's questions go to hv in one round, beside the third draft."
+  }
+}

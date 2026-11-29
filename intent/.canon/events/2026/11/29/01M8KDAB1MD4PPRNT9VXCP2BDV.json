@@ -1,0 +1,15 @@
+{
+  "id": "01M8KDAB1MD4PPRNT9VXCP2BDV",
+  "ts": "2026-11-29T10:23:54.420Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "cc/threat-3 (fec8c95, one commit on base 2f1b750): the third draft of the threat model, banked on vc's go, with the attachment threat-model.md of ST1d6c2e2 and its record (11285 bytes, sha256 3a039bb2). Held until vc lands it on main, by a pick with intent sync --to-store. Then cc removes the worktree cc-threat-3 in cc's scratch by the fold checks: its index tree is its base with the bank, nothing is unstaged or untracked, its base is an ancestor of main, and no stash names it."
+  }
+}
