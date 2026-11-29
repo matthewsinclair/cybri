@@ -1,0 +1,15 @@
+{
+  "id": "01M8KQHT407AJJCEV6VAQ0QD7T",
+  "ts": "2026-11-29T13:22:44.992Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, in dc's worktree (dc's scratch, worktrees/dc-81f8, branch dc/81f8) on cc's shapes commit 317c8e03 (branch cc/81f8). cc's order: the shapes do not reach main by themselves, and vc stacks cc's commits, then ic's, then dc's, and lands the stack after one proof chain. Now: the four policy writers to the new shape (the two templates, install.zsh's identities, and try-macos.zsh's verbs check and its plant), and packages 10, 16, 17, and 21, and package 12's parts that need nothing of cc (step1.bats's policy writer made callable, and the frame of the bats test). Waits for cc: package 12's install step and the cases need the mode cybrid cases <policy> <cases>, whose interface, with ic's three changes, dc had from cc by 13:22Z by dc's clock, and whose sha cc sends; 11 and the chain wait for the whole stack. dc put five points on the values to cc by 13:22Z (each verb's entry, the approver, the secrets' directory, devbin.manifests, and the rights). Todos 26 and 31 hold the detail."
+  }
+}
