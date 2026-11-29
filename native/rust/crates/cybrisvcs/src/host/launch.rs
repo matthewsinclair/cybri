@@ -222,13 +222,15 @@ fn unit_name(dir: &JobDir) -> Option<String> {
 /// own streams as the unit's, the working directory of cybrid, `MemoryMax`
 /// at the job's limit of memory, if it has one, and the command. So the
 /// unit's output and its errors go to cymgr's log, with systemd-run's own
-/// errors. The unit is not collected when it fails: it stays until the
-/// launcher has read its result ([`failed_unit`]).
+/// lines: the unit's name at the start, and its summary at the end, eg its
+/// result and its memory peak, which a record run reads. No lens reads
+/// cymgr's log: each task has logs of its own. The unit is not collected
+/// when it fails: it stays until the launcher has read its result
+/// ([`failed_unit`]).
 fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>) -> Vec<OsString> {
   let mut args = vec![
     OsString::from("--user"),
     OsString::from(format!("--unit={unit}")),
-    OsString::from("--quiet"),
     OsString::from("--wait"),
     OsString::from("--pipe"),
     OsString::from("--same-dir"),
@@ -446,7 +448,6 @@ mod tests {
     let mut want: Vec<OsString> = [
       "--user",
       "--unit=cymgr-1764300000000-1",
-      "--quiet",
       "--wait",
       "--pipe",
       "--same-dir",
@@ -464,7 +465,8 @@ mod tests {
   }
 
   // AT-81f8306a.32: a job's unit gets MemoryMax at its lane's limit, before
-  // the command, and a job with no limit gets none. The unit's result
+  // the command, and a job with no limit gets none. systemd-run keeps its
+  // summary, with the memory peak, for the record run. The unit's result
   // oom-kill is the end at the limit, and each other result is no fact of
   // the launcher's own (C26).
   #[test]
@@ -491,6 +493,10 @@ mod tests {
     assert!(
       !limited.iter().any(|arg| arg == "--collect"),
       "a failed unit stays until its result is read"
+    );
+    assert!(
+      !limited.iter().any(|arg| arg == "--quiet"),
+      "systemd-run puts its summary, with the memory peak, in cymgr's log"
     );
 
     assert_eq!(unit_end("oom-kill\n"), UnitEnd::MemoryLimit);
