@@ -17,10 +17,11 @@
 
 # The secrets' directory (package 16, hv's decision 91): cybrid reads each
 # secret's value from <state dir>/secrets/<name>, a regular file of this
-# user's own with no group or other bits, which hv writes by hand at mode
-# 0600. The install makes the directory, empty, at mode 0700, and writes no
-# value in it. The guard compares the absolute forms, with no . or ..
-# part, so that a place written with .. cannot pass it.
+# user's own with no group or other bits, of at least 8 bytes, which hv
+# writes by hand at mode 0600. The install makes the directory, empty, at
+# mode 0700, and writes no value in it. The guard compares the absolute
+# forms, with no . or .. part, so that a place written with .. cannot pass
+# it.
 cybri_secrets_dir=$cybri_state_dir/secrets
 if [[ ${cybri_secrets_dir:a} != ${cybri_data_dir:a}/?* ]]; then
   print -r -- "$who: the secrets' directory $cybri_secrets_dir is not in the data dir $cybri_data_dir, so the remove would leave it" >&2
@@ -94,17 +95,33 @@ cybri_identity_grant() {
   print -r -- "\"$1\": {\"projects\": [\"devbin\"], \"ceiling\": \"build\", \"secrets\": [], \"transfers_at_once\": 2}"
 }
 
-# cybri_fill_policy <approver> <name>...: the policy from its template, with
-# this account's places, the gates' HOME and PATH, one identity for each
-# name, with its grant (cybri_identity_grant), and the approver's name, or
-# null for an empty <approver>. The template is policy.json.in, or on macOS
-# layout-macos.zsh's cybri_policy_template, gyges's, and there the fill also
-# gives the task's HOME and PATH of layout-macos.zsh. It changes nothing,
-# and it refuses a template with a place that it does not fill. install.zsh
-# writes its output, and the tree's test of the cases reads it.
+# cybri_approver_entry <name> <key>: the policy's approver (hv's decision
+# 94): its name and its public key, "<type> <base64>", with which cybrid
+# checks the signature of each approval. The probe looks for the whole entry
+# in the policy.
+cybri_approver_entry() {
+  print -r -- "{\"identity\": \"$1\", \"key\": \"$2\"}"
+}
+
+# cybri_line_key <line>: the public key of the approver's line of the record
+# of the key lines, "<type> <base64>", or 1 when the line holds none.
+cybri_line_key() {
+  [[ $1 =~ " (${cybri_key_type}) (${cybri_key_form}) ${cybri_approver_mark}:[^ ]*\$" ]] || return 1
+  print -r -- "$match[1] $match[2]"
+}
+
+# cybri_fill_policy <approver> <approver key> <name>...: the policy from its
+# template, with this account's places, the gates' HOME and PATH, one
+# identity for each name, with its grant (cybri_identity_grant), and the
+# approver's entry (cybri_approver_entry), or null for an empty <approver>.
+# It refuses an approver with no key. The template is policy.json.in, or on
+# macOS layout-macos.zsh's cybri_policy_template, gyges's, and there the fill
+# also gives the task's HOME and PATH of layout-macos.zsh. It changes
+# nothing, and it refuses a template with a place that it does not fill.
+# install.zsh writes its output, and the tree's test of the cases reads it.
 cybri_fill_policy() {
-  local approver=$1 template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
-  shift
+  local approver=$1 key=$2 template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
+  shift 2
   text=$(<$template)
   if [[ -n $cybri_macos ]]; then
     text=${text//@TASK_HOME@/$cybri_task_home}
@@ -116,7 +133,8 @@ cybri_fill_policy() {
   map="{$identities}"
   text=${text//@IDENTITIES@/$map}
   if [[ -n $approver ]]; then
-    text=${text//@APPROVER@/\"$approver\"}
+    [[ -n $key ]] || die "no public key of the approver $approver"
+    text=${text//@APPROVER@/$(cybri_approver_entry $approver $key)}
   else
     text=${text//@APPROVER@/null}
   fi

@@ -317,12 +317,18 @@ install_hv() {
   script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/hv.pub
 }
 
+# pub_of <public key file>: the type and the base64 of the key, which the
+# install writes into the policy for an approver (hv's decision 94).
+pub_of() {
+  cut -d ' ' -f 1,2 "$1"
+}
+
 # key_line <name> <public key file> <mark>: the exact key line that the
 # case's install gives the name, with the address of install_core, the
 # case's home, and the comment <mark>:<name>, which is cybri for an identity
 # and cybri-approver for the approver.
 key_line() {
-  print -r -- "restrict,from=\"10.0.0.1\",command=\"$home/.local/bin/cybrid bridge --identity $1\" $(cut -d ' ' -f 1,2 $2) $3:$1"
+  print -r -- "restrict,from=\"10.0.0.1\",command=\"$home/.local/bin/cybrid bridge --identity $1\" $(pub_of $2) $3:$1"
 }
 
 # must <what> <command>...: the command must pass. refused <what>
@@ -745,12 +751,13 @@ case_approver_first() {
     grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.ssh/authorized_keys
   must "the record of the key lines holds the approver's line" \
     grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.config/cybri/key-lines
-  must "the policy names the approver hv" policy_is .approver hv
+  must "the policy names the approver hv" policy_is .approver.identity hv
   must "the policy names the identity core alone" policy_is '.identities | keys | join(",")' core
   must "the probe passes" script probe
   must "the probe checks the approver's line" \
     out_has "ok   the key line of the approver hv has restrict, from, and the bridge's forced command"
-  must "the probe checks that the policy names the approver" out_has "ok   the policy names the approver hv"
+  must "the probe checks that the policy names the approver" \
+    out_has "ok   the policy names the approver hv, with the public key of its line"
   must "the remove passes" script remove
   must "authorized_keys is as it was, byte for byte" same_keys before
   must "no place of the install is left" same_listing before
@@ -773,17 +780,69 @@ case_approver_second() {
     grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.ssh/authorized_keys
   must "the record of the key lines holds the approver's line" \
     grep -qxF -- "$(key_line hv $root/hv.pub cybri-approver)" $home/.config/cybri/key-lines
-  must "the policy names the approver hv" policy_is .approver hv
+  must "the policy names the approver hv" policy_is .approver.identity hv
   must "the second form restarts the agent with kickstart" \
     log_has "launchctl kickstart -k user/$uid/cybri.cybrid"
   must "the probe passes" script probe
   must "--policy alone passes" script install --policy
-  must "the policy still names the approver hv, after --policy alone" policy_is .approver hv
+  must "the policy still names the approver hv, after --policy alone" policy_is .approver.identity hv
   snapshot_all with_approver
   refused "the second form passes with a second approver" \
     script install --policy --approver hv2=$root/hv2.pub
   must "it says why" out_has "holds the approver hv already"
   must "it changes nothing" unchanged with_approver
+  must "the remove passes" script remove
+  must "authorized_keys is as it was, byte for byte" same_keys before
+  must "no place of the install is left" same_listing before
+}
+
+# The policy holds the approver's public key, from --approver's file (hv's
+# decision 94): in the first form, from the second form, and kept from the
+# approver's line of the record at a later --policy. The probe checks the
+# key against that line. The install refuses a key file that holds a cut
+# key or two keys, and the second form an approver's line with no key.
+# AT-81f8306a.81 (AC-81f8306a.30).
+case_approver_key() {
+  new_home approver_key
+  snapshot before
+  print -r -- "$(cut -d ' ' -f 1 $root/hv.pub) $(cut -d ' ' -f 2 $root/hv.pub | cut -c 1-40)" >$dir/cut.pub
+  refused "the first form passes with a cut public key" \
+    script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$dir/cut.pub
+  must "it says that ssh-keygen cannot read the key" out_has "ssh-keygen cannot read the key"
+  cat $root/hv.pub $root/hv2.pub >$dir/two.pub
+  refused "the first form passes with a public key file of two keys" \
+    script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$dir/two.pub
+  must "it says that the file holds more than one line" out_has "holds more than one line"
+  must "each refusal changes nothing" same_listing before
+  must "the install passes on macOS with --approver" install_hv
+  must "the policy holds the approver's public key" policy_is .approver.key "$(pub_of $root/hv.pub)"
+  must "the probe passes" script probe
+  cp $home/.config/cybri/policy.json $dir/policy.ok
+  OLD="$(pub_of $root/hv.pub)" NEW="$(pub_of $root/hv2.pub)" \
+    perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/' $home/.config/cybri/policy.json
+  must "the case gives the policy another key for the approver" policy_is .approver.key "$(pub_of $root/hv2.pub)"
+  refused "the probe passes when the policy's approver key is not the one of its line" script probe
+  must "it says NOT for the approver" out_has "NOT  the policy names the approver hv, with the public key of its line"
+  cp $dir/policy.ok $home/.config/cybri/policy.json
+  must "--policy alone passes" script install --policy
+  must "the policy still holds the approver's public key, after --policy alone" \
+    policy_is .approver.key "$(pub_of $root/hv.pub)"
+  cp $home/.config/cybri/key-lines $dir/key-lines.ok
+  perl -pi -e 's/ ssh-ed25519 \S+ (cybri-approver:hv)$/ $1/' $home/.config/cybri/key-lines
+  snapshot_all no_key
+  refused "the second form passes with an approver's line that holds no key" script install --policy
+  must "it says that the line holds no key" out_has "holds no approver's key"
+  must "it changes nothing then" unchanged no_key
+  cp $dir/key-lines.ok $home/.config/cybri/key-lines
+  must "the remove passes" script remove
+  must "no place of the install is left" same_listing before
+  new_home approver_key_second
+  snapshot before
+  must "the install passes on macOS" install_core
+  must "the second form's --policy --approver passes" script install --policy --approver hv=$root/hv.pub
+  must "the policy holds the approver's public key, from the second form" \
+    policy_is .approver.key "$(pub_of $root/hv.pub)"
+  must "the probe passes" script probe
   must "the remove passes" script remove
   must "authorized_keys is as it was, byte for byte" same_keys before
   must "no place of the install is left" same_listing before
@@ -883,7 +942,7 @@ case_record_refused() {
     script install --policy --approver core=$root/hv.pub
   must "it says why" out_has "the approver core is an identity's name too"
   must "it changes nothing" unchanged installed
-  print -r -- "restrict,command=\"$home/.local/bin/cybrid bridge --identity other\" $(cut -d ' ' -f 1,2 $root/hv2.pub) cybri:other" >>$record
+  print -r -- "restrict,command=\"$home/.local/bin/cybrid bridge --identity other\" $(pub_of $root/hv2.pub) cybri:other" >>$record
   refused "the second form passes with a record line that has no from option" \
     script install --policy --approver hv=$root/hv.pub
   must "it says why" out_has "has no from option with one address"
@@ -1011,7 +1070,7 @@ all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
-  approver_first approver_second reserved_refused newline_refused
+  approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases
 )
 
@@ -1132,12 +1191,12 @@ add_plant install.zsh "  [[ \$1 =~ '^[^=]+=.' ]]" "  [[ \$1 =~ '^[^=]*=.' ]]"
 add_red 33 option_equals "NOT  --key=<name>=<file> gets the usage"
 add_plant layout-added.zsh 'cybri_approver_mark=cybri-approver' 'cybri_approver_mark=cybri'
 add_red 34 approver_first "NOT  authorized_keys holds the approver's exact line"
-add_plant layout-added.zsh '    text=${text//@APPROVER@/\"$approver\"}' '    text=${text//@APPROVER@/null}'
+add_plant layout-added.zsh '    text=${text//@APPROVER@/$(cybri_approver_entry $approver $key)}' '    text=${text//@APPROVER@/null}'
 add_red 35 approver_first "NOT  the policy names the approver hv"
 add_red 35 approver_second "NOT  the policy names the approver hv"
 add_plant probe.zsh '    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]' '    false'
 add_red 36 approver_first "probe: NOT  the key line of the approver hv has restrict, from, and the bridge's forced command"
-add_plant probe.zsh 'cybri_grep -qF -- "\"approver\": \"$name\"" $cybri_policy' 'false'
+add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  false'
 add_red 37 approver_first "probe: NOT  the policy names the approver hv"
 add_plant install.zsh '    address=$(record_address) || exit 1' '    address=10.0.0.2'
 add_red 38 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
@@ -1175,7 +1234,7 @@ add_plant install.zsh '    name_and_file "$spec" || usage' '    name_and_file $s
 add_red 53 option_equals "NOT  an empty --key gets the usage"
 # The fix of the third critic-shell read: a refusal that comes after a
 # write of the policy.
-add_plant install.zsh '  check_secrets_dir' '  write_policy "$(cybri_fill_policy "$approver_name" $names)"; check_secrets_dir'
+add_plant install.zsh '  check_secrets_dir' '  write_policy "$(cybri_fill_policy "$approver_name" "$approver_key" $names)"; check_secrets_dir'
 add_red 54 record_refused "NOT  it changes nothing"
 # The cases of the policy (package 12).
 add_plant install.zsh 'check_cases $build/cybrid' 'true'
@@ -1201,6 +1260,21 @@ add_plant install.zsh '    filled=$(cybri_fill_cases $cybri_cases_template $name
 add_red 64 cases_refused "NOT  the install passes when the cases template has a place that its fill does not fill"
 add_plant install.zsh '    out=$(print -r -- $policy_text | $bin cases /dev/stdin <(print -r -- $filled) 2>&1) || rc=$?' '    out=$({ cat $cybri_policy 2>/dev/null || print -r -- $policy_text; } | $bin cases /dev/stdin <(print -r -- $filled) 2>&1) || rc=$?'
 add_red 65 cases_refused "NOT  it checks the policy that it writes"
+# The approver's public key in the policy (hv's decision 94).
+add_plant install.zsh '  approver_key=$pair' '  approver_key="$cybri_key_type ${seen[1]}"'
+add_red 66 approver_key "NOT  the policy holds the approver's public key"
+add_plant install.zsh '      approver_key=$(cybri_line_key "$line") ||' '      approver_key=$cybri_key_type ||'
+add_red 67 approver_key "NOT  the policy still holds the approver's public key, after --policy alone"
+add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  cybri_grep -qF -- "\"approver\": {\"identity\": \"$1\"" $cybri_policy'
+add_red 68 approver_key "NOT  the probe passes when the policy's approver key is not the one of its line"
+add_plant install.zsh '    read_approver $address' '    read_approver $address; approver_key=${approver_key%% *}'
+add_red 69 approver_key "NOT  the policy holds the approver's public key, from the second form"
+add_plant install.zsh '        die "a line of $cybri_keys_record holds no approver'\''s key: $(cybri_masked $line)"' '        true'
+add_red 70 approver_key "NOT  it says that the line holds no key"
+add_plant install.zsh '  print -r -- "$type $key" | ssh-keygen -l -f - >/dev/null 2>&1 || die "ssh-keygen cannot read the key in $file"' '  true'
+add_red 71 approver_key "NOT  the first form passes with a cut public key"
+add_plant install.zsh '  (( ${#file_lines} <= 1 )) || die "$file holds more than one line: give the file of one public key"' '  true'
+add_red 72 approver_key "NOT  the first form passes with a public key file of two keys"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

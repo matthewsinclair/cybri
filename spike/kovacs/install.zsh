@@ -33,8 +33,9 @@
 #   3. the policy file, from policy.json.in, with this account's places, the
 #      gates' HOME, and a PATH for devbin of the links dir and the system's
 #      dirs alone, one identity for each key, whose grant can use the
-#      project devbin up to the ceiling build, and the approver's name, or
-#      null with no --approver;
+#      project devbin up to the ceiling build, and the approver's name and
+#      public key, or null with no --approver (hv's decision 94: cybrid
+#      checks the signature of each approval with that key);
 #   4. a bare mirror for each project: devbin's is empty, and proof's holds
 #      one commit of proof/, whose id is the same on each install;
 #   5. the secrets' directory, in the state dir, at mode 0700 and empty
@@ -58,9 +59,10 @@
 # written. --policy makes the gates' HOME and their links dir again, makes
 # the secrets' directory if it is not there, and writes the policy from this
 # checkout's template, for the identities and the approver in the record of
-# the key lines, by a rename. --approver, with --policy, also names a new
-# approver in the policy, and appends its key line, after it is in the
-# record, with the address of the record's lines. The form refuses an
+# the key lines, with the approver's public key from its line, by a rename.
+# --approver, with --policy, also names a new approver in the policy, with
+# its public key, and appends its key line, after it is in the record, with
+# the address of the record's lines. The form refuses an
 # approver when the record holds one, and when the first form ended the last
 # line of authorized_keys and that line has no newline again
 # (check_newline). Before its first change, --policy runs the cases of the
@@ -235,18 +237,24 @@ name_and_file() {
 
 # The type and the key of the one ed25519 public key in the file $1, as one
 # line, "<type> <key>". It refuses a file that is not there, a file that
-# holds a private key, no key line, a key of another type or not in base64,
-# and a key that authorized_keys holds. A caller reads it by an assignment
-# with || exit 1, because its die ends only the subshell of $(...).
+# holds a private key, a second line, no key line, a key of another type or
+# not in base64, a key that ssh-keygen cannot read, eg a cut one, which the
+# policy would hold and which would verify no signature, and a key that
+# authorized_keys holds. A caller reads it by an assignment with || exit 1,
+# because its die ends only the subshell of $(...).
 read_key_file() {
   local file=$1 type= key= rest=
+  local -a file_lines
   [[ -f $file ]] || die "no public key file $file"
   if cybri_holds -F -- 'PRIVATE KEY' $file; then
     die "$file holds a private key: give the file of the public key"
   fi
+  file_lines=(${(f)"$(<$file)"})
+  (( ${#file_lines} <= 1 )) || die "$file holds more than one line: give the file of one public key"
   read -r type key rest <$file || [[ -n $type ]] || die "no key line in $file"
   [[ $type == $cybri_key_type ]] || die "$file holds no ed25519 public key"
   [[ $key =~ "^${cybri_key_form}\$" ]] || die "$file holds no key in base64"
+  print -r -- "$type $key" | ssh-keygen -l -f - >/dev/null 2>&1 || die "ssh-keygen cannot read the key in $file"
   if cybri_holds -F -- "$key" $cybri_authorized_keys; then
     die "the key of $file is in $cybri_authorized_keys already"
   fi
@@ -279,11 +287,12 @@ read_keys() {
 
 # The approver (package 17, hv's decision 91), from --approver <name>=<file>:
 # its name, which keeps the rule of identity_name, is not the host's
-# reserved name, and is no identity's, and its key line for the address $1
-# (cybri_approver_line), which joins lines. The file holds one ed25519
-# public key that authorized_keys does not hold, and that no --key of this
-# install names.
-approver_name=
+# reserved name, and is no identity's; its public key, which the policy holds
+# for cybrid's check of each approval's signature (hv's decision 94); and its
+# key line for the address $1 (cybri_approver_line), which joins lines. The
+# file holds one ed25519 public key that authorized_keys does not hold, and
+# that no --key of this install names.
+approver_name= approver_key=
 read_approver() {
   local spec=$approver[2] file pair key
   name_and_file "$spec" || usage
@@ -295,15 +304,17 @@ read_approver() {
   key=${pair#* }
   (( ! ${seen[(Ie)$key]} )) || die "the key of $file is an identity's key too"
   seen+=($key)
+  approver_key=$pair
   lines+=("$(cybri_approver_line $1 $approver_name ${pair%% *} $key)")
 }
 
 # The identities' names, from the record of the key lines: the comment
 # cybri:<name> at the end of each line. A line that ends in the approver's
 # comment, cybri-approver:<name>, gives the approver's name instead
-# (cybri_line_kind, layout-added.zsh), and the record holds one such line at
-# most. It refuses a record that it cannot read, an empty line, a name that
-# breaks the rule, the host's reserved name, a name that comes twice, an
+# (cybri_line_kind, layout-added.zsh), and its public key (cybri_line_key),
+# and the record holds one such line at most. It refuses a record that it
+# cannot read, an empty line, a name that breaks the rule, the host's
+# reserved name, a name that comes twice, an approver's line with no key, an
 # approver that is an identity too, and a record with no identity. grep
 # finds an empty line, as in the remove's check of the record, because a
 # read by $(<file) drops the empty lines at the file's end.
@@ -321,6 +332,8 @@ read_names() {
       not_reserved "the approver in $cybri_keys_record" "$name"
       [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"
       approver_name=$name
+      approver_key=$(cybri_line_key "$line") ||
+        die "a line of $cybri_keys_record holds no approver's key: $(cybri_masked $line)"
       continue
     fi
     identity_name "$name" ||
@@ -678,7 +691,7 @@ check_policy() {
     address=$(record_address) || exit 1
     read_approver $address
   fi
-  policy_text=$(cybri_fill_policy "$approver_name" $names)
+  policy_text=$(cybri_fill_policy "$approver_name" "$approver_key" $names)
   # The binary that will serve the new policy: this checkout's build with
   # --binaries, else the binary in the bin dir.
   (( ! ${#binaries} )) || serving=$build/cybrid
@@ -746,7 +759,7 @@ check_task_tools
 rev=$(revision)
 read_keys
 (( ! ${#approver} )) || read_approver $address
-policy_text=$(cybri_fill_policy "$approver_name" $names)
+policy_text=$(cybri_fill_policy "$approver_name" "$approver_key" $names)
 check_cases $build/cybrid
 absent=()
 for place in $cybri_parent_dirs; do

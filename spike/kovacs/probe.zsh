@@ -9,7 +9,9 @@
 # refs of a mirror and the units of jobs, is a line of the report and not a
 # check. A grep that cannot read its file gives NOT. A key line shows its
 # address as <address>. Other lines name places in the account's home, so a
-# public record takes only the probe's count of checks.
+# public record takes only the probe's count of checks. The policy must name
+# the approver of the record with the public key of its line, or no approver
+# when the record has none.
 #
 # On macOS, eg gyges (ST1d6c2e2/977d), the probe reads the task's HOME of
 # gyges's policy in the place of the gates' dirs, and cybrid's launchd agent
@@ -221,6 +223,16 @@ right_form() {
   fi
 }
 
+# True if the policy names the approver $1 with the public key of its line $2
+# of the record of the key lines (cybri_approver_entry, layout-added.zsh).
+# An empty name, or a line with no key, is never true.
+policy_names_approver() {
+  local key
+  [[ -n $1 ]] || return 1
+  key=$(cybri_line_key "$2") || return 1
+  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy
+}
+
 # True if the secrets' directory is there, as cybrid's read of a value needs
 # (layout-added.zsh). A read of its fault that fails gives NOT.
 secrets_dir_right() {
@@ -359,7 +371,8 @@ if [[ -f $cybri_keys_record ]]; then
       check "the key line of the approver $name is in authorized_keys, and no other line holds its key" one_line "$line"
       check "the key line of the approver $name has restrict, from, and the bridge's forced command" \
         right_form "$line" $cybri_approver_mark
-      check "the policy names the approver $name" cybri_grep -qF -- "\"approver\": \"$name\"" $cybri_policy
+      check "the policy names the approver $name, with the public key of its line" \
+        policy_names_approver "$name" "$line"
       continue
     fi
     say "key line of $name: $(cybri_masked $line)"
