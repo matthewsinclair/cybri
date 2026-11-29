@@ -2,7 +2,7 @@
 wp_id: WP-d81b
 title: cybri_logs reads from the end: the last lines of a log within the tool's budget
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-d81b: cybri_logs reads from the end: the last lines of a log within the tool's budget

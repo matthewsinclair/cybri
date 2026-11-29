@@ -1,0 +1,14 @@
+{
+  "id": "01M8K79MRJ5C8MH5C29TGGSYKT",
+  "ts": "2026-11-29T08:38:40.146Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-6afed86c.4"
+  },
+  "payload": {
+    "evidence": "cc signed the meaning by a read at 652d88c of cybri_submit's words, its request and revisions properties, and design.md's 6afe entry: revisions in the place of workspace.rev, one job for each in order on this host, a request id's room of 47 bytes with the mark and 16 hex digits, 1 to 32 distinct revisions, a refusal as its own row with the others going on, a failed row that may or may not have a job, not_sent after it, and a safe repeat. ic signed the shape by a read at fe011bc: the words say when to name revisions and what the answer holds, the words of revisions and request agree, and each name is the wire's own. design.md section 20 holds the entry, and the tools note holds its row. Landed on main as 0114a2a and af30f92."
+  }
+}

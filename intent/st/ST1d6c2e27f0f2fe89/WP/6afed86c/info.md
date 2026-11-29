@@ -2,7 +2,7 @@
 wp_id: WP-6afe
 title: One submit for several revisions: cybri_submit takes a list of revisions for one work
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-6afe: One submit for several revisions: cybri_submit takes a list of revisions for one work

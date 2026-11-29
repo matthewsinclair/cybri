@@ -1,0 +1,14 @@
+{
+  "id": "01M8K77FVFWBTGMDEMFJ1XDS16",
+  "ts": "2026-11-29T08:37:29.584Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-d81be5b7.3"
+  },
+  "payload": {
+    "evidence": "cc signed the meaning of the tail by a read of ea1716d, held for d5a83d0 (layout only): the cut takes a count of lines and then the lines that fit from one side, with no gap, first_line right from both sides, and the frame within the budget. ic signed the shape by a read at fe011bc: cybri_logs's words give end by default, start, and lines before the budget, and name first_line, log_lines, and host_shown; from is end or start, and budget is 2048 to 40960 with 16384 the default. design.md section 20 holds d81b's entry, and docs/research/cybri-mcp-tools.md holds its change note, its budget rule, and its row. Landed on main as 0fb6aa1."
+  }
+}

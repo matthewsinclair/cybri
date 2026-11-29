@@ -3,6 +3,7 @@
   "text": "The words of cybri_logs say what from gives and what its default is. cc signs the meaning of a tail and ic the shape, and docs/research/cybri-mcp-tools.md and design.md hold the entry.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc signed the meaning of the tail by a read of ea1716d, held for d5a83d0 (layout only): the cut takes a count of lines and then the lines that fit from one side, with no gap, first_line right from both sides, and the frame within the budget. ic signed the shape by a read at fe011bc: cybri_logs's words give end by default, start, and lines before the budget, and name first_line, log_lines, and host_shown; from is end or start, and budget is 2048 to 40960 with 16384 the default. design.md section 20 holds d81b's entry, and docs/research/cybri-mcp-tools.md holds its change note, its budget rule, and its row. Landed on main as 0fb6aa1."
   }
 }

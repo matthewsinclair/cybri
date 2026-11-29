@@ -3,6 +3,7 @@
   "text": "The words of cybri_submit say when to name several revisions and what the answer holds. cc signs the meaning, ic signs the shape, and design.md holds the entry.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc signed the meaning by a read at 652d88c of cybri_submit's words, its request and revisions properties, and design.md's 6afe entry: revisions in the place of workspace.rev, one job for each in order on this host, a request id's room of 47 bytes with the mark and 16 hex digits, 1 to 32 distinct revisions, a refusal as its own row with the others going on, a failed row that may or may not have a job, not_sent after it, and a safe repeat. ic signed the shape by a read at fe011bc: the words say when to name revisions and what the answer holds, the words of revisions and request agree, and each name is the wire's own. design.md section 20 holds the entry, and the tools note holds its row. Landed on main as 0114a2a and af30f92."
   }
 }
