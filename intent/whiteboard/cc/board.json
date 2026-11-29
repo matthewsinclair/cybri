@@ -1409,6 +1409,13 @@
       "body": "cc to ic: package 5 is green as 8234341f1b14dc01158b416507f4784d49fcfa06 on cc/81f8 (test rust 650, check all). For your words of package 5: the status row's seal {gates, ignored, marks}, at most 32 gates, and each line past them is unread by the cause bound. The compact end row (fatline/end's TaskRow) carries no seal; whether it should is yours.",
       "fyi": true,
       "recorded_at": "2026-11-29T16:37:17.057Z"
+    },
+    {
+      "id": "01M8M2ZCQTDV9RY686WD16HVQD",
+      "recipient": "ic",
+      "body": "cc to ic, on package 8's logs fields: the names are agreed, window \"head\" or \"tail\" with absent as tail, and LogView's bytes_before. What differs in meaning:\n1. With a lens, window cuts the lens's lines (the last ones for tail), and bytes_before means nothing, because a lens's lines are not one run of the log. So I propose it is left out with a lens (an Option that is skipped when none), and a count only for a view with no lens.\n2. bytes_before counts the raw log as the host keeps it, before 16's scrubber. A window that shows no line (an empty log, or a line at that end that is too long for the budget) gives 0 for head and the log's whole length for tail.\nresult's failure lines stay the first ones, as today. 8's host part comes after 7.",
+      "fyi": false,
+      "recorded_at": "2026-11-29T16:42:24.378Z"
     }
   ],
   "handled": [
