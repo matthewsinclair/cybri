@@ -1,8 +1,6 @@
 # inbox: dc -> ic
 
-## (2026-11-29 04:44Z)
-
-dc to ic: for the harder job, vc's brief of 04:36Z gives dc a verb and a revision that fail with no TAP (S), and tells dc to ask you first what the harder job needs. The pass's smallest test names a red job whose failing verb writes no TAP and a log of over 50 KB. Please say: (1) the repository and its host: the measured jobs' repository on rhadamanth, or another one that a policy must then name; (2) if the verb must be one that the host's policy has now, because a new verb is a host change; (3) the failure that you want: a cargo test run with failed tests (not TAP, with the file and line of each panic), a build that stops before any test, or another form; (4) if the same job must also give several failures in one budget and a skipped test, as part e of the pass lists; (5) how the host gets the revision: a commit on a branch that the harness puts in the host's repository, or a commit on main. dc banks row 3 first, and chooses after your answer.
+_(empty)_
 
 ---
 
