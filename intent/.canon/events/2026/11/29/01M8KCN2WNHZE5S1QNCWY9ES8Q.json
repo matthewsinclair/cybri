@@ -1,0 +1,16 @@
+{
+  "id": "01M8KCN2WNHZE5S1QNCWY9ES8Q",
+  "ts": "2026-11-29T10:12:17.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 18,
+    "text": "The readers of other output forms (todo 45 of vc; cc page in cc scratch at 20261129/readers/readers-for-hv.md, sha256 16a0d962). hv chose E with D and the pin, as the Desk read it by 07:11Z by date -u (devbin-vc decision 388): a project that uses devbin, by the policy surface bin/devbin and a pinned digest of its bin/.devbin/manifest.sha256, takes the devbin-seal lens, which reads each seal line of devbin and the .errors file that it names through the file input, with a copy in the job directory; a project that does not use devbin keeps TAP; JUnit (C) comes later, only if such a project needs it. cc agreed with ic: cargo-test leaves the wire at cybri/0.2, and the policy names each verb lens, the facts give it, and the host refuses a run that names another (null too, for a verb with a test lens). The work of cc in the host bank (S, S, and S): the lens and its rules, the recognition and the check of the pin at submit, and the file input with its copy; it goes in the order of vc, with the window of logs and its second rule (row 7), and the policy lens of a verb (row 6). By hv's decision 72, dc writes devbin's part as a bank, after the bring-up on gyges, and devbin-vc lands it. A devbin release needs hv's word. The plan of the host bank (todo 20) holds these parts."
+  }
+}

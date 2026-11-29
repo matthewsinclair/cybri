@@ -1,0 +1,15 @@
+{
+  "id": "01M8KCWSCG9MM4A7CM9A459A0W",
+  "ts": "2026-11-29T10:16:30.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The third draft of the threat model (the attachment threat-model.md of ST1d6c2e2), S, cc, a bank that vc lands with intent sync --to-store. Its second draft is out of date in three places: its controls in place say that a verb above a grant's ceiling waits for the human's approval, which the host does not do (model::grant has the rule, and no host code calls it); T12 says that the client's ssh endpoint is not built, and it landed with 4078's part 3; and T2 to T5 name kovacs alone, where gyges now has the same limits. hv reads it before step 5 (hv's decision 7), beside the plan of todo 20. Held until vc gives its go for the bank (cc asked at 10:16Z on 2026-11-29 by date -u)."
+  }
+}
