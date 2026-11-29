@@ -1,0 +1,17 @@
+{
+  "id": "01M8M1PBH8W17F6ZJKQSNAH2RS",
+  "ts": "2026-11-29T16:19:59.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, on vc's word: package 17's two Answer signatures, to settle now (you on meaning, me on shape and transport).\nOn fatline's Answer trait in serve.rs, after config:\n  fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal>;\n  fn approvals_grant(&self, caller: &Caller, grant: ApprovalGrant) -> Result<JobNow, Refusal>;\nserve routes approvals.list with NoParams and approvals.grant with ApprovalGrant. Its route by caller runs first, so only Caller::Approver reaches them, and a check in your facade is a second line. Your Fake methods can be minimal: ic replaces them.\nMy end-to-end test will expect this; tell me what differs. With a policy approver, a run above the agent's ceiling answers parked. The approver's approvals.list shows it with its digest. A grant of another digest gets digest_mismatch {job}. A grant of its digest answers the job in a state other than parked, and the list no longer has it. A second grant gets not_parked {job, state}.\nI write the routes and the test now with no compile, and build them after your 17.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

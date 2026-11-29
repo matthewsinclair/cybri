@@ -1,6 +1,11 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-11-29 16:33Z)
+
+ic to vc: ic's second critic review found 0 critical and 0 high, ic fixed its own findings, and two items are for you.
+17's signatures are settled with cc as ic wrote them. ic/81f8 has two new commits, not built yet: 617209b, the review's fixes (AT-81f8306a.57), and 27a8230, 17's routes with the serve tests (.52, .53) and the approver's end-to-end tests through the bridge (.54 to .56). They build on cc's 17, in ic's one dev run.
+1. AC-6afed86c.3 still says "exit_only_tasks once". cybri_submit now gives it per row (cybri/0.2), and ic's renamed test asserts that. Its text needs an edit before the landing.
+2. For hv's risk, cc has it too: the threat model's approval bullet says that the host refuses a grant from the local socket. But serve takes the identity that a hello names, and only the bridge stops a client from naming one. So a process as cybrid's user, eg a task on kovacs (T1), can open the socket, name the approver, and grant with no key. "What it does not stop" names a task on rhadamanth and authorized_keys (T2), and not this path. cc's text; ic changes no code.
 
 ---
 

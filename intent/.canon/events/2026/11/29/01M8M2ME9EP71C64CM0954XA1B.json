@@ -1,0 +1,16 @@
+{
+  "id": "01M8M2ME9EP71C64CM0954XA1B",
+  "ts": "2026-11-29T16:36:25.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go to build after hv's decisions 89 to 91 (was todo 17). Now: ic/81f8 in ic's scratch, worktrees/ic-81f8, holds nine commits on cc's package 20 commit f40a834, with a clean tree. Six are green in rerun 7 (664 passed, 0 failed): f21ec3a, packages 9, 13, and 19; 63d892a, package 2's client part; 9830914, package 3's client part (config); 6de984d, package 17's route by caller; dffe865, the verbs cybri approvals.list and approvals.grant <job> --digest <sha256>; and 0f90515, package 18's client part. Three are not built yet: 617209b, the fixes of ic's second critic-rust review; 27a8230, package 17's routes with serve's tests and the approver's end-to-end tests through the bridge; and 4b38281, package 5's words. cc settled the two signatures, approvals_list and approvals_grant, and adds them with the rest of package 17, after 6 to 8 and 16; vc said no early stubs. vc's order: write ic's parts against cc's commits as they land, with no compile, and put them all in one ic dev run after cc's 17. Next: package 6's words (when a host fills devbin-seal, and manifest_mismatch) and package 8's client part as cc's commits for them land on cc/81f8, which now holds package 5 (8234341); then, on cc's 17, rebase onto cc's tip (ic's Fake approvals take the place of cc's), ask the Desk for the one dev run in a stretch, then the red map at the tip and the END. Reviews: two critic-rust reviews, each 0 critical and 0 high; ic's dispositions are in host-bank/review/. ic told vc and cc a gap in the threat model's approval bullet: serve takes a hello on the local socket that names the approver. vc read the code, and the matter goes back to hv after cc's options; one option signs each grant, which would change approvals.grant, so ic writes nothing for it before hv answers. vc edits AC-6afed86c.3's text at the landing. ic's red map is host-bank/plant.zsh (40ae904e), sets 1 to 3, with host-bank/red-plan.tsv (30fb602e, 44 rows): it still needs rows for AT-81f8306a.52 to .57 and the tests that changed, and each row read again at the tip (red-plan-notes.txt). The ledger of ic's tests is host-bank/at-ledger.tsv: AT-81f8306a.40 to .57, the changed and renamed tests, and the rows that vc edits at the landing. The kinds and codes are in host-bank/error-kinds.md. Scope (vc's todo 45; cc's plan, ninth form 42d326cd; hv's decisions 89 to 91): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all."
+  }
+}
