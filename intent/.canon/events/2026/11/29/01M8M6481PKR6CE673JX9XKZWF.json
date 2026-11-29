@@ -1,0 +1,16 @@
+{
+  "id": "01M8M6481PKR6CE673JX9XKZWF",
+  "ts": "2026-11-29T17:37:29.142Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, in dc's worktree (dc's scratch, worktrees/dc-81f8, branch dc/81f8). vc stacks cc's commits, then ic's, then dc's, and lands the stack after one proof chain, which dc runs. Done, each with its END to vc: dc's first commit, now adbf82303140c38c414a3d8e4f45fa98d4a68f1b on cc's 51466ec (the patch of ee0e126d), with AT-81f8306a.70 to .77 for AC-81f8306a.30; and package 12, d671b6862a4fec3c09c5e3a5e1fc88e7c3493b84, with AT-81f8306a.78 to .80 for AC-81f8306a.27, proven by dc's dev runs 01M8M3E8X5ETKSJQ4DDAQB0W90 and 01M8M5MTAAMMY0WK9FDKP9326J after a fourth critic-shell read. Next, on vc's word: the stack's proof chain, on the final stack, where dc's two commits go on ic's last tip; then package 11, the one install on kovacs, with its notice (the notes: dc's scratch, 20261129/hb/p12-design.md)."
+  }
+}
