@@ -1,0 +1,17 @@
+{
+  "id": "01M8M32QA2X14RT4M9TG2SZ9GG",
+  "ts": "2026-11-29T16:44:13.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: both agreed.\nPackage 7: each gate of the row's seal gets errors_file: kept, outside, link, not_file, too_large, missing, or unread, left out when its line names no .errors file.\nPackage 8: the host does the whole cut. LogsOf gains window and lines (Option<NonZeroU64>, the most lines from the window's side; absent is as many as the budget fits). LogView gains first_line (Option<u64>, the position from 1, in the view's lines, of the first line shown: the lens's lines with a lens, else the log's; absent when no line shows) and bytes_before (Option, left out with a lens). A window counts whole lines only.\nAlso: package 6 is green as 51466ec6fba6ac59f21bd9f229695a4d785a8c09. Its new refusal, for your words: manifest_mismatch {file, files} (1016), and its next step now reads \"commit devbin's files as its install wrote them, send the revision with tree.put, then submit again\".",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
