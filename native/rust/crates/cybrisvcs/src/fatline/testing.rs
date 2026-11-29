@@ -16,7 +16,8 @@ use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::panic::{self, AssertUnwindSafe};
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -28,8 +29,8 @@ use serde_json::Value;
 use crate::fatline::client::Ssh;
 use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
 use crate::model::calls::{
-  ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
-  Submitted, Wait, Waited,
+  ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, ParkedJob,
+  ParkedTask, Submit, Submitted, Surface, Wait, Waited,
 };
 use crate::model::config;
 use crate::model::event::{Timestamp, WorkDigest};
@@ -168,8 +169,10 @@ pub struct Call {
 /// fake made by [`Fake::mirrored`] has a mirror too, which answers the tree
 /// methods. A fake made by [`Fake::filling`] fills a lens in each run that
 /// names none, as a host does. A fake made by [`Fake::approving`] admits an
-/// identity as the policy's approver. [`Fake::parking`] makes each submit
-/// park its job, and [`Fake::numbering`] gives each submit a job of its own.
+/// identity as the policy's approver, and one made by
+/// [`Fake::approving_local`] the local caller. [`Fake::parking`] makes each
+/// submit park its job, and [`Fake::numbering`] gives each submit a job of
+/// its own.
 #[derive(Default)]
 pub struct Fake {
   calls: Mutex<Vec<Call>>,
@@ -190,8 +193,8 @@ pub struct Fake {
   refused_rev: Mutex<Option<(Rev, Refusal)>>,
   /// The lines that `logs` gives, with the log's count, whatever its
   /// window or budget. With none, one line of a test that passed. Each
-  /// answer says that the first line shown is line 1, with no byte before
-  /// it.
+  /// answer says that the first line shown is line 7, with 40 bytes before
+  /// it, numbers that no client can make from the lines.
   log: Mutex<Option<Shown<Untrusted>>>,
   /// The lens that `submit` fills in each run that names none, as a host
   /// fills the lens of the run's verb. With none, each run keeps its own.
@@ -203,6 +206,10 @@ pub struct Fake {
   parks: bool,
   /// Whether each submit gets a job of its own: `j1`, `j2`, and on.
   numbers: bool,
+  /// Whether `admit` admits the local caller as the policy's approver.
+  approves_local: bool,
+  /// The jobs that `approvals.list` shows.
+  parked: Mutex<Vec<ParkedJob>>,
 }
 
 impl Fake {
@@ -231,6 +238,30 @@ impl Fake {
       fills: Some(lens),
       ..Fake::default()
     }
+  }
+
+  /// A fake whose `admit` admits the local caller as the policy's approver,
+  /// so that a client's test reaches the approvals over a socket, where only
+  /// cybrid's bridge names a caller at hello.
+  pub fn approving_local() -> Fake {
+    Fake {
+      approves_local: true,
+      ..Fake::default()
+    }
+  }
+
+  /// Sets more lines than a window of the tests asks for: five of a log of
+  /// nine.
+  pub fn give_five_lines(&self) {
+    let lines = (1..=5)
+      .map(|n| Untrusted::from_text(&format!("line {n}")))
+      .collect();
+    self.give_log(lines, 9);
+  }
+
+  /// Sets the jobs that `approvals.list` shows.
+  pub fn give_parked(&self, jobs: Vec<ParkedJob>) {
+    *self.parked.lock().unwrap() = jobs;
   }
 
   /// This fake, whose submits park their jobs.
@@ -340,6 +371,7 @@ impl Answer for Fake {
       Caller::Agent(identity) if Some(identity) == self.approver.as_ref() => {
         Ok(Caller::Approver(identity.clone()))
       }
+      Caller::Local if self.approves_local => Ok(Caller::Approver(agent("hv"))),
       _ => Ok(caller.clone()),
     }
   }
@@ -400,7 +432,7 @@ impl Answer for Fake {
 
   fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {
     let approvals = Approvals {
-      jobs: Shown::all(Vec::new()),
+      jobs: Shown::all(self.parked.lock().unwrap().clone()),
     };
     self.answer(Method::ApprovalsList, caller, &Value::Null, approvals)
   }
@@ -514,8 +546,8 @@ impl Answer for Fake {
       .unwrap_or_else(|| Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]));
     let view = LogView {
       lines,
-      first_line: Some(1),
-      bytes_before: Some(0),
+      first_line: Some(7),
+      bytes_before: Some(40),
     };
     self.answer(Method::Logs, caller, &logs, view)
   }
@@ -672,4 +704,71 @@ pub fn fake_ssh(dir: &Path, body: &str) -> Ssh {
     key: dir.join("agent.key"),
     known_hosts: dir.join("known_hosts"),
   }
+}
+
+/// The parked job of `work` as an honest host shows it, with the fake's job.
+pub fn parked_job(work: Work) -> ParkedJob {
+  let tasks = work
+    .plan()
+    .unwrap()
+    .into_iter()
+    .map(|task| ParkedTask {
+      path: task.path,
+      verb: task.verb.clone(),
+      class: EffectClass::Build,
+      args: task.args,
+    })
+    .collect();
+  ParkedJob {
+    job: job(),
+    identity: None,
+    repo: work.workspace.repo.clone(),
+    rev: work.workspace.rev.clone(),
+    digest: WorkDigest::of(&work).unwrap(),
+    lane: LaneName::parse("bats").unwrap(),
+    parked_at: Timestamp { unix_ms: 0 },
+    surface: Surface {
+      path: PathBuf::from("bin/devbin"),
+      args: Vec::new(),
+    },
+    tasks,
+    work,
+  }
+}
+
+/// A new ed25519 key at `key` with no passphrase, which ssh-keygen makes for
+/// one test, and the line of its public key file.
+pub fn make_key(key: &Path) -> String {
+  let made = Command::new("ssh-keygen")
+    .args(["-q", "-t", "ed25519", "-N", "", "-C", "test", "-f"])
+    .arg(key)
+    .stdin(Stdio::null())
+    .status()
+    .unwrap();
+  assert!(made.success(), "ssh-keygen made no key");
+  let mut public = key.as_os_str().to_owned();
+  public.push(".pub");
+  fs::read_to_string(public).unwrap().trim_end().to_owned()
+}
+
+/// Whether ssh-keygen verifies `signature` of `text` in `namespace` against
+/// the public key of `line`, as [`make_key`] gives it. Its two files go in
+/// `dir`.
+pub fn verifies(dir: &Path, line: &str, namespace: &str, text: &[u8], signature: &str) -> bool {
+  let allowed = dir.join("allowed_signers");
+  fs::write(&allowed, format!("signer {line}\n")).unwrap();
+  let file = dir.join("signature");
+  fs::write(&file, signature).unwrap();
+  let mut child = Command::new("ssh-keygen")
+    .args(["-Y", "verify", "-I", "signer", "-n", namespace, "-f"])
+    .arg(&allowed)
+    .arg("-s")
+    .arg(&file)
+    .stdin(Stdio::piped())
+    .stdout(Stdio::null())
+    .stderr(Stdio::null())
+    .spawn()
+    .unwrap();
+  child.stdin.take().unwrap().write_all(text).unwrap();
+  child.wait().unwrap().success()
 }

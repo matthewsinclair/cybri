@@ -3,8 +3,8 @@
 //! cybrid, so the command line shows a list only when each job's digest,
 //! repo, rev, and tasks are those of the whole work that the host sends with
 //! it, and signs a grant only when that work digests to the digest that the
-//! human names. A verb's class, the surface, and the lane stay the host's
-//! word, which no digest covers.
+//! human names. A job's identity and parked_at, its lane and surface, and
+//! each verb's class stay the host's word, which no digest covers.
 
 use crate::model::calls::{Approvals, ParkedJob};
 use crate::model::event::WorkDigest;
@@ -67,6 +67,19 @@ pub enum ParkedError {
     /// The job.
     job: JobId,
   },
+  /// The host cut its list before the job of a grant, so the client cannot
+  /// read its work.
+  #[error(
+    "the host's list is cut at {shown} of {total} parked jobs, and does not show job {job}, so nothing is signed: cancel an older parked job first"
+  )]
+  Cut {
+    /// The job.
+    job: JobId,
+    /// The jobs that the list shows.
+    shown: u64,
+    /// The jobs that are parked.
+    total: u64,
+  },
   /// The work of a grant's job does not have the digest that it names.
   #[error(
     "the work of job {job} has the digest {}, not that of --digest, so nothing is signed",
@@ -120,19 +133,29 @@ pub fn listed(approvals: &Approvals) -> Result<(), ParkedError> {
     .try_for_each(|parked| checked(parked).map(drop))
 }
 
-/// Whether the client signs a grant of `job` with `digest`: the list shows
-/// the job, the job passes the check, and its work has that digest.
+/// Whether the client signs a grant of `job` with `digest`: the list
+/// passes the check, it shows the job, and the job's work has that digest. A
+/// job that is not as its work, the named one or another, shows that the host
+/// cannot be believed, so nothing is signed there.
 pub fn grantable(
   approvals: &Approvals,
   job: &JobId,
   digest: WorkDigest,
 ) -> Result<(), ParkedError> {
-  let parked = approvals
-    .jobs
-    .items()
-    .iter()
-    .find(|parked| parked.job == *job)
-    .ok_or_else(|| ParkedError::Absent { job: job.clone() })?;
+  listed(approvals)?;
+  let jobs = &approvals.jobs;
+  let Some(parked) = jobs.items().iter().find(|parked| parked.job == *job) else {
+    let job = job.clone();
+    return Err(if jobs.is_whole() {
+      ParkedError::Absent { job }
+    } else {
+      ParkedError::Cut {
+        job,
+        shown: jobs.shown(),
+        total: jobs.total(),
+      }
+    });
+  };
   let computed = checked(parked)?;
   if computed != digest {
     return Err(ParkedError::Other {

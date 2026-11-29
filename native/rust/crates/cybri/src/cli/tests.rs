@@ -27,7 +27,9 @@
 use std::os::unix::net::UnixStream;
 
 use cybrisvcs::fatline::end::{Read, default_budget, end};
-use cybrisvcs::fatline::testing::{Connector, Fake, REPLY_WAIT, job, serving, work};
+use cybrisvcs::fatline::testing::{
+  Connector, Fake, REPLY_WAIT, job, make_key, parked_job, serving, verifies, work,
+};
 use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::calls::Waited;
 use cybrisvcs::model::ids::Sha256;
@@ -46,6 +48,35 @@ fn args(words: &[&str]) -> Vec<OsString> {
 /// An endpoint whose path no test connects to.
 fn nowhere() -> Endpoint {
   Endpoint::Socket(PathBuf::from("/nowhere/cybrid.sock"))
+}
+
+/// A new directory for the test named, in the system's temporary directory.
+fn test_dir(name: &str) -> PathBuf {
+  let dir = std::env::temp_dir().join(format!("cybri-{name}-{}", std::process::id()));
+  if dir.exists() {
+    fs::remove_dir_all(&dir).unwrap();
+  }
+  fs::create_dir_all(&dir).unwrap();
+  dir
+}
+
+/// Runs cybri with these words against serve with `fake`, as with `--ssh`
+/// and the `--key` at `key`.
+fn against_with_key(fake: &Fake, words: &[&str], key: &Path) -> Report {
+  let command = parse(&args(words)).unwrap();
+  let endpoint = Endpoint::Ssh(Ssh {
+    program: PathBuf::from("ssh"),
+    destination: "approver@host".to_owned(),
+    key: key.to_owned(),
+    known_hosts: key.with_extension("known_hosts"),
+  });
+  let mut report = None;
+  serving(fake, 1, |connector| {
+    let connect = |_: &Endpoint| Client::over(connected(connector), &peer());
+    report = Some(run(&command, &endpoint, connect, &mut &b""[..]));
+  })
+  .assert_clean();
+  report.unwrap()
 }
 
 /// A connection that serve takes, with the client's wait bounded.
@@ -266,6 +297,7 @@ fn result_makes_its_one_call_with_the_default_budget_and_is_not_yet_before_the_j
 #[test]
 fn logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
+  fake.give_five_lines();
   let words = [
     "logs", "j1", "--task", "1.2", "--stream", "stderr", "--lens", "tap",
   ];
@@ -308,6 +340,7 @@ fn logs_takes_from_lines_and_budget_for_the_host_s_window() {
   ];
   for (flags, asked) in cases {
     let fake = Fake::default();
+    fake.give_five_lines();
     let mut words = vec!["logs", "j1", "--task", "1"];
     words.extend(flags.iter().copied());
     let report = against(&fake, &words, b"");
@@ -484,6 +517,71 @@ fn an_approval_that_the_hello_does_not_name_says_that_only_the_approver_s_key_re
       "{err}"
     );
   }
+}
+
+/// The acceptance test AT-81f8306a.129, for AC-81f8306a.17: a grant over a
+/// connection whose hello does not name it stops at the hello, with a key to
+/// sign with too, and its words name approvals.grant.
+#[test]
+fn a_grant_that_the_hello_does_not_name_stops_before_it_reads_the_list() {
+  let digest = "a".repeat(64);
+  let words = ["approvals.grant", "j1", "--digest", &digest, "--host", "h1"];
+  let report = against_with_key(&Fake::default(), &words, Path::new("/nowhere/approver.key"));
+  let err = report.err.unwrap();
+  assert!(err.contains("does not name approvals.grant"), "{err}");
+}
+
+/// The acceptance test AT-81f8306a.124, for AC-81f8306a.32: approvals.list
+/// shows a list whose jobs are those of their works, and shows nothing of one
+/// that is not, with words on stderr.
+#[test]
+fn approvals_list_shows_nothing_of_a_list_that_is_not_that_of_its_works() {
+  let fake = Fake::approving_local();
+  fake.give_parked(vec![parked_job(work())]);
+  let shown = against(&fake, &["approvals.list"], b"");
+  assert_eq!(shown.exit, Exit::Answered, "{shown:?}");
+  assert_eq!(
+    json_line(shown.out.as_deref()),
+    fake.calls().pop().unwrap().result.unwrap()
+  );
+  let mut lying = parked_job(work());
+  lying.repo = RepoName::parse("harmless").unwrap();
+  fake.give_parked(vec![lying]);
+  let refused = against(&fake, &["approvals.list"], b"");
+  assert_eq!(refused.exit, Exit::Failed, "{refused:?}");
+  assert_eq!(refused.out, None);
+  let err = refused.err.unwrap();
+  assert!(err.contains("grant nothing"), "{err}");
+}
+
+/// The acceptance test AT-81f8306a.125, for AC-81f8306a.31: approvals.grant
+/// signs grant_text of the --host name, the job, and the digest with the
+/// --key, in the grant's namespace, and sends that signature with the grant.
+#[test]
+fn a_grant_signs_the_named_host_the_job_and_the_digest_with_the_key() {
+  let dir = test_dir("grant-sign");
+  let key = dir.join("approver.key");
+  let public = make_key(&key);
+  let fake = Fake::approving_local();
+  let parked = parked_job(work());
+  let digest = parked.digest;
+  fake.give_parked(vec![parked]);
+  let hex = digest.0.to_string();
+  let words = ["approvals.grant", "j1", "--digest", &hex, "--host", "h1"];
+  let report = against_with_key(&fake, &words, &key);
+  assert_eq!(report.exit, Exit::Answered, "{report:?}");
+  let call = fake.calls().pop().unwrap();
+  assert_eq!(call.method, Method::ApprovalsGrant);
+  let sent: ApprovalGrant = serde_json::from_value(call.params).unwrap();
+  assert_eq!((sent.job, sent.digest), (job(), digest));
+  let text = grant_text(&HostName::parse("h1").unwrap(), &job(), &digest);
+  assert!(verifies(
+    &dir,
+    &public,
+    GRANT_NAMESPACE,
+    text.as_bytes(),
+    &sent.signature
+  ));
 }
 
 /// The acceptance test AT-81f8306a.58, for AC-81f8306a.17: a method that

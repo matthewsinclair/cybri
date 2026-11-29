@@ -136,8 +136,9 @@ pub enum Exit {
   /// host gave no answer to hello in time, or to a call within its bound and
   /// the client's margin, ssh failed or no cybrid bridge answered, git could
   /// not read the clone of a send or make its bundle, the end of a wait does
-  /// not fit its budget, a log's window cannot be cut from the host's
-  /// answer, or stdout did not take the result.
+  /// not fit its budget, a list of parked jobs is not that of their works or
+  /// does not show a grant's job, ssh-keygen did not sign a grant, or stdout
+  /// did not take the result.
   Failed,
   /// Not yet: `result` for a job that has not ended, or `wait` when its
   /// bound passed first.

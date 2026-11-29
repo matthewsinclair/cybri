@@ -326,6 +326,7 @@ fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_
 #[test]
 fn cybri_logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
+  fake.give_five_lines();
   let mut server = server_of(&["h1"]);
   let arguments = json!({
     "host": "h1", "job": job(), "task": "1", "stream": "stderr", "lens": "tap"
@@ -364,6 +365,7 @@ fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
   ];
   for (window_arguments, asked) in cases {
     let fake = Fake::default();
+    fake.give_five_lines();
     let mut server = server_of(&["h1"]);
     let mut arguments = json!({ "job": job(), "task": "1" });
     for (key, value) in window_arguments.as_object().unwrap() {

@@ -40,12 +40,16 @@ pub enum SignError {
 }
 
 /// Has `program`, ssh-keygen, sign `text` in `namespace` with the private key
-/// at `key`, and gives the signature as ssh-keygen writes it. A passphrase or
-/// a key's touch, ssh-keygen asks the human for at the terminal.
+/// at `key`, and gives the signature as ssh-keygen writes it. As the ssh
+/// transport, the signer takes no agent, and it takes no askpass: it signs
+/// with the key file at `key` alone, and asks the human at the terminal for a
+/// key's touch, or for the passphrase of an encrypted key.
 pub fn sign(program: &Path, key: &Path, namespace: &str, text: &[u8]) -> Result<String, SignError> {
   let mut child = Command::new(program)
-    .args(["-Y", "sign", "-n", namespace, "-f"])
+    .args(["-q", "-Y", "sign", "-n", namespace, "-f"])
     .arg(key)
+    .env_remove("SSH_AUTH_SOCK")
+    .env("SSH_ASKPASS_REQUIRE", "never")
     .stdin(Stdio::piped())
     .stdout(Stdio::piped())
     .spawn()
