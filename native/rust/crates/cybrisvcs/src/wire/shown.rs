@@ -76,6 +76,11 @@ impl<T> Shown<T> {
     self.total
   }
 
+  /// True when the whole list has no item, so the answer left none out.
+  pub fn is_empty(&self) -> bool {
+    self.total == 0
+  }
+
   /// How many items were left out.
   pub fn omitted(&self) -> u64 {
     // INVARIANT: every constructor keeps shown <= total.

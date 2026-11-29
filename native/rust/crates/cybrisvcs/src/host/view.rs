@@ -272,17 +272,25 @@ pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
   Ok(plan.iter().map(status).collect())
 }
 
-/// The job's status: each task and where it stands, within the budget.
+/// The job's status: the lens of each step, as the host filled it, and each
+/// task and where it stands, within the budget. The tasks take the free
+/// bytes first, and then the lenses: where the tasks stand is what a status
+/// is for, and the submit's answer named each lens. A real work's lenses
+/// take a few bytes, so a status shows them all.
 pub fn status(record: &Record, state: JobState, budget: Budget) -> Result<JobStatus, ViewError> {
+  let lenses = record.spec.work.lenses();
+  let steps = count(&lenses);
   let tasks = tasks(record)?;
   let total = count(&tasks);
   let mut view = JobStatus {
     job: record.id.clone(),
     state,
+    lenses: Shown::cut(Vec::new(), steps)?,
     tasks: Shown::cut(Vec::new(), total)?,
   };
   let mut free = free(&view, budget)?;
   view.tasks = take(tasks, total, &mut free)?;
+  view.lenses = take(lenses, steps, &mut free)?;
   Ok(view)
 }
 

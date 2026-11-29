@@ -28,13 +28,16 @@ use cybrisvcs::host::launch::Session;
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::workspace::Repos;
 use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited};
-use cybrisvcs::model::event::{EventKind, Stream};
+use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
-use cybrisvcs::model::ids::{IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath};
+use cybrisvcs::model::ids::{
+  IdentityName, JobId, LaneName, RepoName, RequestId, Rev, Sha256, TaskPath,
+};
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::state::{JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
+use cybrisvcs::wire::Shown;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::line::canonical;
@@ -42,7 +45,7 @@ use testkit::dir::TestDir;
 
 use crate::support::{
   AGENT, CYBRID, Counted, Empty, Fallible, Gate, HeldMake, HeldSession, Hold, Job, LANE, REPO,
-  about, facade, git, holding, kinds, seen_by, step, submit_of, wait_all, work,
+  TAP_VERB, about, facade, git, holding, kinds, seen_by, step, submit_of, wait_all, work,
 };
 
 /// TAP with one test that passes and one that fails, with a diagnostic.
@@ -734,4 +737,56 @@ fn facts_list_each_lens_name_and_logs_read_through_each_one() {
       lens.as_str()
     );
   }
+}
+
+// AT-81f8306a.17: the host fills the lens of each run that names none with
+// its verb's lens in the policy: TAP_VERB's runs take the TAP lens. The
+// submit's answer names each step's lens and counts the tasks that end on
+// their exit code alone. The job keeps the filled work, so its digest is
+// the filled work's, and cymgr reads each task through its filled lens:
+// TAP fails the task that exits with 0. The status names each step's lens
+// (C2).
+#[test]
+fn the_host_fills_each_run_s_lens_and_the_answer_and_the_status_name_each_one() {
+  let dir = TestDir::new("facade-lens-fill");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let job = Job {
+    steps: vec![step(TAP_VERB, &[TAP]).unwrap(), step("true", &[]).unwrap()],
+    codes: Vec::new(),
+    verdict: Verdict::Fail,
+  };
+
+  let submitted = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap();
+  let lenses = vec![Some(LensName::Tap), None];
+  assert_eq!(submitted.lenses, lenses);
+  assert_eq!(submitted.exit_only_tasks, 1);
+  let id = submitted.job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+
+  let record = state.read(&id).unwrap().unwrap();
+  assert_eq!(record.spec.work.lenses(), lenses);
+  let digest = WorkDigest(Sha256::of(&canonical(&record.spec.work).unwrap()));
+  assert!(
+    kinds(&state, &id)
+      .unwrap()
+      .iter()
+      .any(|kind| matches!(kind, EventKind::Accepted { work, .. } if *work == digest)),
+    "the job's digest is the filled work's"
+  );
+  let result = facade
+    .result(&Caller::Local, view(&id, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(result.verdict, Some(Verdict::Fail));
+  assert_eq!(
+    result.tests.map(|counts| (counts.ok, counts.not_ok)),
+    Some((1, 1))
+  );
+
+  let status = facade
+    .status(&Caller::Local, view(&id, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(status.lenses, Shown::all(lenses));
 }

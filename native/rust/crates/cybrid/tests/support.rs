@@ -80,6 +80,11 @@ pub(crate) const HOST: &str = "testhost";
 /// The programs that a job of the test project can run, each as a verb.
 pub(crate) const VERBS: [&str; 6] = ["false", "ls", "printf", "seq", "sh", "true"];
 
+/// The verb of the test host whose runs print TAP in the tests, so the
+/// policy gives it the TAP lens, and the host fills a run of it with that
+/// lens.
+pub(crate) const TAP_VERB: &str = "printf";
+
 /// What a held task runs: it opens the gate first, then says `held`, then
 /// reads the gate to its end. So once its log says `held`, the task holds
 /// the gate open, and it reads its end of file when the test drops the gate.
@@ -149,15 +154,16 @@ pub(crate) fn seen_by(
 
 /// The host's policy: one project, whose verb surface is `/usr/bin/env`, so
 /// that a verb's word is the program that its task runs, one lane, and one
-/// agent, whose grant names the project. Each verb builds, with no lens and
-/// no secret, and the agent and the host's own user run it with no
-/// approval. The launcher `/usr/bin/env -i` has the contract of cywkr. It
-/// keeps no floor of free space, no approver, and no secret.
+/// agent, whose grant names the project. Each verb builds, with no secret,
+/// and the agent and the host's own user run it with no approval.
+/// [`TAP_VERB`] takes the TAP lens, and each other verb no lens. The
+/// launcher `/usr/bin/env -i` has the contract of cywkr. It keeps no floor
+/// of free space, no approver, and no secret.
 pub(crate) fn policy() -> Result<Policy, IdError> {
   let lane = LaneName::parse(LANE)?;
   let verbs = VERBS
     .into_iter()
-    .map(|verb| Ok((VerbName::parse(verb)?, build_verb())))
+    .map(|verb| Ok((VerbName::parse(verb)?, build_verb(verb))))
     .collect::<Result<_, IdError>>()?;
   let repo = RepoName::parse(REPO)?;
   let grant = Grant {
@@ -202,12 +208,13 @@ pub(crate) fn policy() -> Result<Policy, IdError> {
   })
 }
 
-/// The entry of each verb of the test host: it builds, with no lens, no
-/// secret, and no shape of its arguments that a test meets.
-fn build_verb() -> VerbSpec {
+/// The entry of the test host's `verb`: it builds, with the TAP lens for
+/// [`TAP_VERB`] and no lens for each other verb, no secret, and no shape of
+/// its arguments that a test meets.
+fn build_verb(verb: &str) -> VerbSpec {
   VerbSpec {
     class: EffectClass::Build,
-    lens: None,
+    lens: (verb == TAP_VERB).then_some(LensName::Tap),
     secrets: BTreeSet::new(),
     args: ArgsShape {
       options: BTreeMap::new(),
@@ -576,10 +583,15 @@ pub(crate) fn full_home(name: &str) -> Fallible<Home> {
   Ok(home)
 }
 
-/// The entry of each verb of a [`Home`]'s policy file: it builds, with no
-/// lens, no secret, and no argument.
+/// The entry of a verb of a [`Home`]'s policy file whose output is not TAP:
+/// it builds, with no lens, no secret, and no argument.
 const VERB_ENTRY: &str =
   r#"{"class": "build", "lens": null, "secrets": [], "args": {"options": {}, "values": null}}"#;
+
+/// The entry of a verb of a [`Home`]'s policy file whose output is TAP:
+/// `pass` and `fail`. It is [`VERB_ENTRY`] with the TAP lens.
+const TAP_VERB_ENTRY: &str =
+  r#"{"class": "build", "lens": "tap", "secrets": [], "args": {"options": {}, "values": null}}"#;
 
 /// The verb surface of the test project of a [`Home`]. Each verb is one
 /// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
@@ -641,9 +653,9 @@ impl Home {
       "repository": "{repo}",
       "surface": {{"path": "bin/surface"}},
       "verbs": {{
-        "fail": {VERB_ENTRY},
+        "fail": {TAP_VERB_ENTRY},
         "hold": {VERB_ENTRY},
-        "pass": {VERB_ENTRY}
+        "pass": {TAP_VERB_ENTRY}
       }},
       "lane": "{LANE}",
       "env": {{"PATH": "/usr/bin:/bin"}}

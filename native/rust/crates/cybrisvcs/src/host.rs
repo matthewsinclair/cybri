@@ -17,6 +17,8 @@
 //!
 //! - [`registry`]: the job directories, and a new job's id.
 //! - [`admission`]: the book of requests, jobs, and lanes.
+//! - [`cases`]: a file of expected decisions of the policy, and the
+//!   policy's decision on each one, for cybrid cases.
 //! - [`launch`]: how cymgr starts, and how the host sees that it has gone.
 //! - [`policy`]: the host's policy, and the file that cybrid reads it from.
 //! - [`restart`]: what a restart does with each job that it finds.
@@ -32,6 +34,7 @@
 //! in a thread of the job's own.
 
 pub mod admission;
+pub mod cases;
 pub mod launch;
 pub mod mirror;
 pub mod policy;
@@ -253,20 +256,32 @@ impl Host {
   }
 
   /// Takes a submit from the caller, and gives the job that runs its work.
-  /// The policy places the work first ([`Policy::place`]). Each lens name is
-  /// one that the host reads, so a work's lens can never stop its pass.
+  /// The policy decides first ([`Policy::decide`]): where the work runs, and
+  /// the lens of each step. The host keeps the work with each run's lens
+  /// filled, so cymgr reads each task through the lens that the answer
+  /// names, and the work's digest is that of the filled work.
   pub fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let shared = &self.shared;
     self.admit(caller)?;
     let Submit { request, work } = submit;
-    let (project, lane) = shared.policy.place(caller, &work)?;
+    let placed = shared.policy.decide(caller, &work)?;
+    let work = placed.fill(work);
     shared.workspaces.check(&work.workspace)?;
+    let exit_only_tasks = work
+      .exit_only_tasks()
+      .map_err(|why| Refusal::WorkRefused { why })?;
+    let answer = |job| Submitted {
+      job,
+      lenses: placed.lenses.clone(),
+      exit_only_tasks,
+    };
+    let project = placed.project;
     let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));
     let who = name_of(caller).map_err(Refusal::internal)?;
 
     let mut book = shared.book();
     match book.seen(caller, &request, &digest) {
-      Seen::Again(job) => return Ok(Submitted { job }),
+      Seen::Again(job) => return Ok(answer(job)),
       Seen::Conflict(job) => return Err(Refusal::RequestConflict { request, job }),
       Seen::New => {}
     }
@@ -294,10 +309,10 @@ impl Host {
     )
     .map_err(Refusal::internal)?;
     book.accept(caller.clone(), request, digest, job.clone());
-    book.queue(&job, lane);
+    book.queue(&job, placed.lane.clone());
     drop(book);
     Shared::admit(shared).map_err(Refusal::internal)?;
-    Ok(Submitted { job })
+    Ok(answer(job))
   }
 
   /// Waits until the jobs end as `wait` says, or until its bound passes.

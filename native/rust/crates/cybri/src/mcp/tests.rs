@@ -1173,7 +1173,14 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
     let mut read = Vec::new();
     for answer in [
       answer_line(1, &hello),
-      answer_line(2, &Submitted { job: job() }),
+      answer_line(
+        2,
+        &Submitted {
+          job: job(),
+          lenses: vec![None],
+          exit_only_tasks: 1,
+        },
+      ),
     ] {
       let LineRead::Line(line) = read_line(&mut reader).unwrap() else {
         panic!("the host read no line, and a line was due");

@@ -21,13 +21,25 @@
 //!   ssh key. It relays protocol lines between its stdio and the local
 //!   cybrid's socket, and each call through it carries that identity: see
 //!   `cybrisvcs::fatline::bridge`, which reads and refuses its arguments.
+//! - `cybrid cases [--os linux|macos] <policy file> <cases file>` answers a
+//!   file of expected decisions of the policy, as
+//!   `cybrisvcs::host::cases` says, and serves nothing. It reads the policy
+//!   with serve's own read, so it refuses each policy that serve refuses.
+//!   `--os` changes one input of that read alone: the system of the host,
+//!   because only a Linux host takes `jobs_run_in` systemd_user. With no
+//!   `--os`, it reads for this host. It prints one line for each case, then
+//!   the count of the cases that hold and the system that it read for. It
+//!   exits with 0 when each case holds, with [`CASES_MISS`] when a case
+//!   does not, and with [`CASES_UNREAD`], and one line on stderr, when it
+//!   cannot read the policy file or the cases file, or the cases file has
+//!   no case.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
 use std::env;
 use std::ffi::{OsString, c_int};
 use std::fs::{self, File, OpenOptions, Permissions};
-use std::io;
+use std::io::{self, Write};
 use std::iter;
 use std::mem;
 use std::os::unix::fs::PermissionsExt;
@@ -39,9 +51,10 @@ use std::thread;
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
 use cybrisvcs::fatline::serve::{self, ServeError, Stop};
+use cybrisvcs::host::cases::{Cases, CasesError, Checked, LineError, summary};
 use cybrisvcs::host::launch::{JobsRunIn, Launcher, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
-use cybrisvcs::host::policy::{self, FileError};
+use cybrisvcs::host::policy::{self, FileError, HostOs};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::{Config, Host, HostError, VERSION};
 use cybrisvcs::job::files::JobDir;
@@ -52,14 +65,25 @@ use signal_hook::consts::{SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
 /// How cybrid is used.
-pub const USAGE: &str =
-  "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name>";
+pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file>
+  cases serves nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
 
 /// The exit code when the mode could not run to its end.
 pub const FAILED: u8 = 1;
+
+/// The exit code of cybrid cases when a case does not hold.
+pub const CASES_MISS: u8 = 1;
+
+/// The exit code of cybrid cases when it cannot read the policy file or
+/// the cases file, or the cases file has no case.
+pub const CASES_UNREAD: u8 = 2;
+
+/// The option of cybrid cases that names the system of the host that the
+/// policy is read for.
+pub const OS_OPTION: &str = "--os";
 
 /// The file in the state directory that a cybrid holds while it runs, so
 /// that no second cybrid takes the same jobs.
@@ -87,6 +111,16 @@ pub enum Mode {
     /// itself, with its error line on stdout.
     args: Vec<OsString>,
   },
+  /// Answer a file of expected decisions of the policy, with no serve.
+  Cases {
+    /// The system of the host that the policy is read for, or `None` for
+    /// this host's.
+    os: Option<HostOs>,
+    /// The policy file.
+    policy: PathBuf,
+    /// The cases file.
+    cases: PathBuf,
+  },
 }
 
 /// Why cybrid's arguments ask for no mode that it has.
@@ -106,6 +140,51 @@ pub enum UsageError {
   /// came.
   #[error("the job mode takes one job directory, and {0} arguments came")]
   JobArgs(usize),
+  /// The cases mode takes a policy file and a cases file, after its
+  /// option, and this many came.
+  #[error("the cases mode takes a policy file and a cases file, and {0} arguments came")]
+  CasesArgs(usize),
+  /// `--os` came with no system after it.
+  #[error("--os takes linux or macos, and no system came")]
+  OsMissing,
+  /// `--os` names a system that cybrid does not know.
+  #[error("--os takes linux or macos, and {0:?} came")]
+  OsUnknown(OsString),
+  /// `--os` came twice.
+  #[error("--os comes at most once")]
+  OsTwice,
+}
+
+/// Why cybrid cases could not answer its cases.
+#[derive(Debug, thiserror::Error)]
+pub enum CasesRunError {
+  /// The policy file cannot be read, or it is not a policy.
+  #[error(transparent)]
+  Policy(#[from] FileError),
+  /// The cases file cannot be read.
+  #[error("cannot read the cases file {}: {source}", .path.display())]
+  Read {
+    /// The cases file.
+    path: PathBuf,
+    /// Why the read failed.
+    #[source]
+    source: io::Error,
+  },
+  /// The cases file is not a file of cases, or it has no case.
+  #[error("the cases file {}: {source}", .path.display())]
+  Cases {
+    /// The cases file.
+    path: PathBuf,
+    /// Why it is not a file of cases.
+    #[source]
+    source: CasesError,
+  },
+  /// A case's line could not be made.
+  #[error(transparent)]
+  Line(#[from] LineError),
+  /// The lines could not be written.
+  #[error("cannot write the lines of the cases: {0}")]
+  Write(#[source] io::Error),
 }
 
 /// Why the daemon stopped, or could not start.
@@ -169,6 +248,9 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
       args: rest.to_vec(),
     });
   }
+  if mode == "cases" {
+    return cases_mode(rest);
+  }
   if mode != "job" {
     return Err(UsageError::UnknownMode(mode.clone()));
   }
@@ -177,6 +259,33 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
       dir: PathBuf::from(dir),
     }),
     _ => Err(UsageError::JobArgs(rest.len())),
+  }
+}
+
+/// Reads the arguments of the cases mode: `--os <system>` first, if it
+/// comes, and then the policy file and the cases file.
+fn cases_mode(args: &[OsString]) -> Result<Mode, UsageError> {
+  let (os, files) = match args {
+    [flag, rest @ ..] if flag == OS_OPTION => {
+      let Some((name, files)) = rest.split_first() else {
+        return Err(UsageError::OsMissing);
+      };
+      let os = name
+        .to_str()
+        .and_then(HostOs::parse)
+        .ok_or_else(|| UsageError::OsUnknown(name.clone()))?;
+      (Some(os), files)
+    }
+    files => (None, files),
+  };
+  match files {
+    [flag, ..] if flag == OS_OPTION => Err(UsageError::OsTwice),
+    [policy, cases] => Ok(Mode::Cases {
+      os,
+      policy: PathBuf::from(policy),
+      cases: PathBuf::from(cases),
+    }),
+    _ => Err(UsageError::CasesArgs(files.len())),
   }
 }
 
@@ -231,7 +340,60 @@ pub fn run(mode: &Mode) -> ExitCode {
         }
       }
     }
+    Mode::Cases { os, policy, cases } => {
+      let os = os.unwrap_or_else(HostOs::this);
+      match answer_cases(os, policy, cases, &mut io::stdout().lock()) {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::from(CASES_MISS),
+        Err(error) => {
+          eprintln!("cybrid cases: {}", one_line(&error.to_string()));
+          ExitCode::from(CASES_UNREAD)
+        }
+      }
+    }
   }
+}
+
+/// cybrid cases: reads the policy file as serve reads it on a host of `os`,
+/// reads the cases file, and writes the line of each case and the count of
+/// the cases that hold to `out`. It gives true when each case holds.
+fn answer_cases(
+  os: HostOs,
+  policy_file: &Path,
+  cases_file: &Path,
+  out: &mut impl Write,
+) -> Result<bool, CasesRunError> {
+  let file = policy::read_for(policy_file, os)?;
+  let text = fs::read_to_string(cases_file).map_err(|source| CasesRunError::Read {
+    path: cases_file.to_owned(),
+    source,
+  })?;
+  let cases = Cases::parse(&text).map_err(|source| CasesRunError::Cases {
+    path: cases_file.to_owned(),
+    source,
+  })?;
+  let checked = cases.check(&file.policy);
+  for each in &checked {
+    writeln!(out, "{}", each.line()?).map_err(CasesRunError::Write)?;
+  }
+  writeln!(out, "{}", summary(&checked, os)).map_err(CasesRunError::Write)?;
+  out.flush().map_err(CasesRunError::Write)?;
+  Ok(checked.iter().all(Checked::holds))
+}
+
+/// `text` on one line: each control character in it becomes its escape, eg
+/// `\n`.
+fn one_line(text: &str) -> String {
+  text
+    .chars()
+    .map(|c| {
+      if c.is_control() {
+        c.escape_default().to_string()
+      } else {
+        c.to_string()
+      }
+    })
+    .collect()
 }
 
 /// The daemon: it reads the policy, holds the state directory, listens on
@@ -508,6 +670,73 @@ mod tests {
       parse(&args(&["bridge"])),
       Ok(Mode::Bridge { args: Vec::new() })
     );
+  }
+
+  // AT-81f8306a.20: the cases mode takes `--os <system>` before its two
+  // files, with the facts' names of the systems, and refuses another
+  // system, a second `--os`, and each other count of files (C27).
+  #[test]
+  fn cases_takes_os_before_its_two_files_and_refuses_each_other_form() {
+    let (policy, cases) = ("policy.json", "cases.json");
+    assert_eq!(
+      parse(&args(&["cases", policy, cases])),
+      Ok(Mode::Cases {
+        os: None,
+        policy: PathBuf::from(policy),
+        cases: PathBuf::from(cases),
+      })
+    );
+    for os in HostOs::ALL {
+      assert_eq!(
+        parse(&args(&["cases", OS_OPTION, os.as_str(), policy, cases])),
+        Ok(Mode::Cases {
+          os: Some(os),
+          policy: PathBuf::from(policy),
+          cases: PathBuf::from(cases),
+        })
+      );
+    }
+    assert_eq!(
+      parse(&args(&["cases", OS_OPTION])),
+      Err(UsageError::OsMissing)
+    );
+    assert_eq!(
+      parse(&args(&["cases", OS_OPTION, "windows", policy, cases])),
+      Err(UsageError::OsUnknown(OsString::from("windows")))
+    );
+    assert_eq!(
+      parse(&args(&[
+        "cases", OS_OPTION, "linux", OS_OPTION, "linux", policy, cases
+      ])),
+      Err(UsageError::OsTwice)
+    );
+    for files in [&[][..], &[policy][..], &[policy, cases, cases][..]] {
+      let mut words = vec!["cases"];
+      words.extend_from_slice(files);
+      assert_eq!(
+        parse(&args(&words)),
+        Err(UsageError::CasesArgs(files.len()))
+      );
+    }
+    let after = [policy, cases, OS_OPTION, "linux"];
+    let mut words = vec!["cases"];
+    words.extend_from_slice(&after);
+    assert_eq!(
+      parse(&args(&words)),
+      Err(UsageError::CasesArgs(after.len())),
+      "--os comes before the files"
+    );
+  }
+
+  // AT-81f8306a.20: the reason that cybrid cases prints is one line, so
+  // each control character in it becomes its escape (C27).
+  #[test]
+  fn a_reason_with_a_control_character_is_one_line() {
+    assert_eq!(
+      one_line("two\nlines\tand\u{1b}[31m"),
+      "two\\nlines\\tand\\u{1b}[31m"
+    );
+    assert_eq!(one_line("one line"), "one line");
   }
 
   #[test]

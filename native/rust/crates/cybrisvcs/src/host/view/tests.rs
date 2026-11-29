@@ -319,6 +319,7 @@ fn largest_frames() -> [usize; 3] {
   let status = JobStatus {
     job: job.clone(),
     state: JobState::Preparing,
+    lenses: Shown::cut(Vec::new(), u64::MAX).unwrap(),
     tasks: Shown::cut(Vec::new(), u64::MAX).unwrap(),
   };
   // The largest tools that About::new takes. Each byte that it takes is

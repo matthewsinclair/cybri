@@ -8,7 +8,8 @@
 //! the project's verbs.
 //!
 //! cybrid's daemon mode reads the policy from a file of JSON: see
-//! [`parse`] for its fields. The meaning of each field is cc's, and the
+//! [`parse_for`] for its fields. cybrid cases reads it with the same read
+//! ([`crate::host::cases`]). The meaning of each field is cc's, and the
 //! shape is ic's. The read refuses a field that it does not know, a key that
 //! comes twice in a map, and an item that comes twice in a list, so a value
 //! that a person wrote is never dropped. The rules of the read are the
@@ -478,6 +479,57 @@ impl Policy {
     }
     Ok((project, lane))
   }
+
+  /// The policy's decision on the caller's work: the one that a submit and
+  /// cybrid's cases both take. The policy places the work first
+  /// ([`Policy::place`]). Then the host fills the lens of each step: a run
+  /// that names no lens takes its verb's lens in the policy, and a run that
+  /// names another lens than its verb's gets `lens_mismatch`.
+  pub fn decide(&self, caller: &Caller, work: &Work) -> Result<Placement<'_>, Refusal> {
+    let (project, lane) = self.place(caller, work)?;
+    let mut lenses = Vec::with_capacity(work.steps.len());
+    for step in &work.steps {
+      let run = step.does.run();
+      let lens = project.verbs.get(&run.verb).and_then(|spec| spec.lens);
+      match run.lens {
+        Some(named) if Some(named) != lens => {
+          return Err(Refusal::LensMismatch {
+            verb: run.verb.clone(),
+            lens,
+            named,
+          });
+        }
+        _ => lenses.push(lens),
+      }
+    }
+    Ok(Placement {
+      project,
+      lane,
+      lenses,
+    })
+  }
+}
+
+/// Where the policy puts a work, and the lens of each of its steps.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Placement<'p> {
+  /// The work's project.
+  pub project: &'p Project,
+  /// The work's lane.
+  pub lane: LaneName,
+  /// The lens of each step's run, in the order of the steps, as the host
+  /// fills it.
+  pub lenses: Vec<Option<LensName>>,
+}
+
+impl Placement<'_> {
+  /// `work` with the lens of each step's run filled as the placement says.
+  pub fn fill(&self, mut work: Work) -> Work {
+    for (step, lens) in work.steps.iter_mut().zip(&self.lenses) {
+      step.does.run_mut().lens = *lens;
+    }
+    work
+  }
 }
 
 /// The lane of a work of the project: the one that the work names, or the
@@ -703,16 +755,70 @@ impl GrantShape {
   }
 }
 
-/// Reads the policy file at `path`.
+/// The system of the host that a policy is read for, in the words of the
+/// facts' `os`. The read has one check of it: only a Linux host has
+/// systemd's user units, so only a Linux host takes `jobs_run_in`
+/// systemd_user.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HostOs {
+  /// Linux, `linux`.
+  Linux,
+  /// macOS, `macos`.
+  Macos,
+}
+
+impl HostOs {
+  /// Each system, in the order of its name.
+  pub const ALL: [HostOs; 2] = [HostOs::Linux, HostOs::Macos];
+
+  /// The system of this host. cybrid runs on Linux and macOS.
+  pub fn this() -> HostOs {
+    if cfg!(target_os = "linux") {
+      HostOs::Linux
+    } else {
+      HostOs::Macos
+    }
+  }
+
+  /// The system's name, as the facts give it.
+  pub const fn as_str(self) -> &'static str {
+    match self {
+      HostOs::Linux => "linux",
+      HostOs::Macos => "macos",
+    }
+  }
+
+  /// The system that `name` names, as the facts give it.
+  pub fn parse(name: &str) -> Option<HostOs> {
+    HostOs::ALL.into_iter().find(|os| os.as_str() == name)
+  }
+}
+
+/// Reads the policy file at `path`, as serve on this host reads it.
 pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
+  read_for(path, HostOs::this())
+}
+
+/// Reads the policy file at `path` as serve reads it on a host of `os`,
+/// with one read of the whole file, so the path can be a pipe's, eg
+/// `/dev/stdin`. cybrid cases takes another system to check a policy for
+/// another host, eg kovacs's policy on rhadamanth.
+pub fn read_for(path: &Path, os: HostOs) -> Result<PolicyFile, FileError> {
   let text = fs::read_to_string(path).map_err(|source| FileError::Read {
     path: path.to_owned(),
     source,
   })?;
-  parse(&text)
+  parse_for(&text, os)
 }
 
-/// Reads a policy from the text of its file. The file is one object:
+/// Reads a policy from the text of its file, as serve on this host reads
+/// it: see [`parse_for`].
+pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
+  parse_for(text, HostOs::this())
+}
+
+/// Reads a policy from the text of its file, as serve reads it on a host of
+/// `os`. The file is one object:
 ///
 /// - `host`: the host's name, which its facts and each result give.
 /// - `state_dir`: the absolute path of cybrid's state directory.
@@ -759,9 +865,9 @@ pub fn read(path: &Path) -> Result<PolicyFile, FileError> {
 ///
 /// Each field is required, but for `identities` and `jobs_run_in`, and each
 /// count is at least 1.
-pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
+pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
   let file: FileShape = serde_json::from_str(text)?;
-  let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), cfg!(target_os = "linux"))?;
+  let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), os == HostOs::Linux)?;
   absolute("state_dir", &file.state_dir)?;
   absolute("launcher.path", &file.launcher.path)?;
   at_least_one("max_connections", file.max_connections)?;
@@ -920,4 +1026,4 @@ fn at_least_one<N: PartialEq + From<u8> + Copy>(what: &str, count: N) -> Result<
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

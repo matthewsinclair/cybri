@@ -25,9 +25,9 @@ use crate::wire::{Budget, Shown, Untrusted};
 pub enum Caller {
   /// The host's own user, on the local socket: a hello that names no
   /// identity. The socket's modes let only that user connect, so the policy
-  /// needs no entry for it, and its grant is the widest that the policy
-  /// gives. It sees each job of the host. In the comlog its identity is
-  /// `local`, so the policy refuses an identity of that name.
+  /// needs no identity for it: it can use each project, with the rights of
+  /// the policy's `local`. It sees each job of the host. In the comlog its
+  /// identity is `local`, so the policy refuses an identity of that name.
   Local,
   /// An agent, on a connection that came through ssh. The bridge's forced
   /// command names its identity at hello. It sees only the jobs that it
@@ -53,6 +53,14 @@ pub struct Submit {
 pub struct Submitted {
   /// The job that runs the work.
   pub job: JobId,
+  /// The lens of each step's run, in the order of the steps, as the host
+  /// filled it: the run's own lens, or else its verb's lens in the host's
+  /// policy, or null for none.
+  pub lenses: Vec<Option<LensName>>,
+  /// How many of the job's tasks end on their exit code alone, because
+  /// their run has no test lens once the host filled it. For each of them,
+  /// exit 0 is a pass, also when tests were skipped.
+  pub exit_only_tasks: u64,
 }
 
 /// The most revisions that one submit of the tool can name for one work.

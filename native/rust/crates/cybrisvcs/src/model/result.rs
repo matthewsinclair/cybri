@@ -7,11 +7,11 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::model::TestCounts;
 use crate::model::event::{Millis, Timestamp, WorkDigest};
 use crate::model::ids::{HostName, JobId, RepoName, Rev, TaskPath, VerbName};
 use crate::model::state::{JobState, TaskEnd, TaskState};
 use crate::model::verdict::{Reason, Tally, Verdict};
+use crate::model::{LensName, TestCounts};
 use crate::wire::{Shown, Untrusted};
 
 /// What `result` returns for one job.
@@ -100,6 +100,15 @@ pub struct JobStatus {
   pub job: JobId,
   /// Where the job stands.
   pub state: JobState,
+  /// The lens of each step's run, in the order of the steps, as the host
+  /// filled it at the submit, or null for no lens: once for each step, so
+  /// that the tasks of a step share its one lens. The budget cuts it as it
+  /// cuts the tasks, and it says what it left out. The field is left out
+  /// when the list is empty, as `tests` is, so a status from a host built
+  /// before the field reads and writes the same bytes. A work has at least
+  /// one step, so a host of this build always gives it.
+  #[serde(default, skip_serializing_if = "Shown::is_empty")]
+  pub lenses: Shown<Option<LensName>>,
   /// Each task, in the order of the work.
   pub tasks: Shown<TaskStatus>,
 }
@@ -214,7 +223,8 @@ mod tests {
   /// status as a host of this unit gives it, for a job that runs. Its ended
   /// task holds its lens's counts as `tests`, and its running task and its
   /// planned task hold none, so they keep the bytes that they had before
-  /// the field.
+  /// the field. Its lenses name the lens of each step, as the host filled
+  /// them (AT-81f8306a.17).
   #[test]
   fn a_status_with_a_task_s_counts_makes_its_fixture_and_reads_it_back() {
     let fixture = include_bytes!("../../fixtures/status.counts.jsonl");
@@ -249,6 +259,7 @@ mod tests {
     let status = JobStatus {
       job: JobId::parse("1795890684485-1").unwrap(),
       state: JobState::Running,
+      lenses: Shown::all(vec![Some(LensName::Tap), Some(LensName::Tap), None]),
       tasks: Shown::cut(tasks, total).unwrap(),
     };
     let response = Response::ok(Id::Num(7), &status).unwrap();

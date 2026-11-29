@@ -319,7 +319,15 @@ impl Answer for Fake {
       });
       return Err(refusal);
     }
-    self.answer(Method::Submit, caller, &submit, Submitted { job: job() })
+    let submitted = Submitted {
+      job: job(),
+      lenses: submit.work.lenses(),
+      exit_only_tasks: submit
+        .work
+        .exit_only_tasks()
+        .map_err(|why| Refusal::WorkRefused { why })?,
+    };
+    self.answer(Method::Submit, caller, &submit, submitted)
   }
 
   fn wait(&self, caller: &Caller, wait: Wait) -> Result<Waited, Refusal> {
@@ -340,6 +348,7 @@ impl Answer for Fake {
     let status = JobStatus {
       job: job(),
       state: JobState::Queued,
+      lenses: Shown::default(),
       tasks: Shown::default(),
     };
     self.answer(Method::Status, caller, &view, status)

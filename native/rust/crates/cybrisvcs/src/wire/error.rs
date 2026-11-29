@@ -58,6 +58,8 @@ wire_names! {
     /// The host stops, so it ends a wait and takes no new call. Each job
     /// goes on.
     HostStopping => "host_stopping",
+    /// A run names a lens that is not the one that the host gives its verb.
+    LensMismatch => "lens_mismatch",
   }
 }
 
@@ -91,6 +93,7 @@ impl ErrorKind {
       ErrorKind::ChunkOutOfOrder => 1011,
       ErrorKind::BundleRefused => 1012,
       ErrorKind::HostStopping => 1014,
+      ErrorKind::LensMismatch => 1015,
     }
   }
 

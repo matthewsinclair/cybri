@@ -5,7 +5,7 @@ use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::model::grant::EffectClass;
 use crate::model::ids::Rev;
 use crate::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape};
-use crate::model::work::{Does, OnFail, Run, Step, Workspace};
+use crate::model::work::{Does, Each, OnFail, Run, Step, Workspace};
 use crate::wire::ErrorKind;
 
 /// The floor of free space in the test's file.
@@ -19,7 +19,7 @@ const MANIFEST: &str = "0123456789abcdef0123456789abcdef0123456789abcdef01234567
 /// project, and the identity `hv` grants approvals. The verb `test` builds,
 /// with TAP, and takes `--jobs <count>`, `--verbose`, and files. The verb
 /// `release` publishes, with the secret `token`, and takes no argument.
-fn file() -> Value {
+pub(crate) fn file() -> Value {
   json!({
     "host": "rhadamanth",
     "state_dir": "/var/cybri/state",
@@ -593,6 +593,82 @@ fn the_policy_places_a_work_in_its_project_and_its_lane_or_says_why_not() {
     kind(work("devbin", &["clean"], Some("nolane"))),
     Some(ErrorKind::VerbUnknown),
     "the verb comes before the lane"
+  );
+}
+
+/// `work` with the lens of each step's run set as `lenses` says.
+fn with_lenses(mut work: Work, lenses: &[Option<LensName>]) -> Work {
+  for (step, lens) in work.steps.iter_mut().zip(lenses) {
+    step.does.run_mut().lens = *lens;
+  }
+  work
+}
+
+// AT-81f8306a.15: the policy's decision gives each run that names no lens
+// its verb's lens in the policy, for a run and for the run of each item,
+// keeps a run's lens that is its verb's own, and fills the work with those
+// lenses (C2).
+#[test]
+fn the_decision_gives_each_run_that_names_no_lens_its_verb_s_lens_and_fills_the_work() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let tap = Some(LensName::Tap);
+  let sent = work("devbin", &["test", "release"], None);
+
+  let placed = policy.decide(&Caller::Local, &sent).unwrap();
+  assert_eq!(placed.lane, LaneName::parse("bats").unwrap());
+  assert_eq!(placed.lenses, vec![tap, None]);
+  let filled = placed.fill(sent.clone());
+  assert_eq!(filled, with_lenses(sent.clone(), &[tap, None]));
+  assert_eq!(filled.lenses(), placed.lenses);
+
+  let named = with_lenses(sent, &[tap, None]);
+  assert_eq!(
+    policy.decide(&Caller::Local, &named).unwrap().lenses,
+    vec![tap, None],
+    "a run that names its verb's own lens keeps it"
+  );
+
+  let mut each = work("devbin", &["test"], None);
+  each.steps[0].does = Does::Each(Each {
+    items: vec!["tests/a.bats".to_owned(), "tests/b.bats".to_owned()],
+    at_once: 1,
+    run: each.steps[0].does.run().clone(),
+  });
+  let placed = policy.decide(&Caller::Local, &each).unwrap();
+  assert_eq!(placed.lenses, vec![tap]);
+  assert_eq!(placed.fill(each).steps[0].does.run().lens, tap);
+}
+
+// AT-81f8306a.16: a run that names another lens than its verb's lens in the
+// policy gets lens_mismatch, whose detail is {verb, lens, named}, with
+// null for a verb with no lens. The refusals of the place come first (C3).
+#[test]
+fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_lenses() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let tap = Some(LensName::Tap);
+
+  let other = with_lenses(work("devbin", &["test", "release"], None), &[tap, tap]);
+  let refused = policy.decide(&Caller::Local, &other).unwrap_err();
+  assert_eq!(refused.kind(), ErrorKind::LensMismatch);
+  assert_eq!(
+    serde_json::to_value(&refused).unwrap(),
+    json!({"verb": "release", "lens": null, "named": "tap"})
+  );
+  assert_eq!(
+    refused.to_string(),
+    "the run of verb release names the lens tap, and the host gives that verb no lens"
+  );
+
+  let unknown = with_lenses(work("devbin", &["release", "clean"], None), &[tap, None]);
+  assert_eq!(
+    policy
+      .decide(&Caller::Local, &unknown)
+      .err()
+      .map(|refusal| refusal.kind()),
+    Some(ErrorKind::VerbUnknown),
+    "the place's refusal comes before the lens"
   );
 }
 

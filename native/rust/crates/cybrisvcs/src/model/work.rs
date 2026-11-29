@@ -87,6 +87,24 @@ pub enum Does {
   Each(Each),
 }
 
+impl Does {
+  /// The run of the step: its one run, or the run for each item.
+  pub fn run(&self) -> &Run {
+    match self {
+      Does::Run(run) => run,
+      Does::Each(each) => &each.run,
+    }
+  }
+
+  /// The run of the step, to change.
+  pub fn run_mut(&mut self) -> &mut Run {
+    match self {
+      Does::Run(run) => run,
+      Does::Each(each) => &mut each.run,
+    }
+  }
+}
+
 /// One run of a project verb.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -200,6 +218,12 @@ pub enum SentError {
 }
 
 impl Work {
+  /// The lens of each step's run, in the order of the steps: what the
+  /// answer of a submit and a job's status name.
+  pub fn lenses(&self) -> Vec<Option<LensName>> {
+    self.steps.iter().map(|step| step.does.run().lens).collect()
+  }
+
   /// Checks the work and lists its tasks, in the order of the work.
   ///
   /// The fold checks the ends of a job against this list. So the number of

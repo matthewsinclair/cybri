@@ -9,6 +9,7 @@
 
 use serde::Serialize;
 
+use crate::model::LensName;
 use crate::model::grant::Widenings;
 use crate::model::ids::{
   IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
@@ -45,6 +46,21 @@ pub enum Refusal {
     repo: RepoName,
     /// The verb.
     verb: VerbName,
+  },
+  /// A run names a lens that is not the one that the host gives its verb.
+  /// The host fills each run's lens, so a run can leave it out.
+  #[error(
+    "the run of verb {verb} names the lens {}, and the host gives that verb {}",
+    .named.as_str(),
+    lens_text(*.lens)
+  )]
+  LensMismatch {
+    /// The verb.
+    verb: VerbName,
+    /// The lens that the host gives the verb, or null for none.
+    lens: Option<LensName>,
+    /// The lens that the run names.
+    named: LensName,
   },
   /// The work breaks a rule of its form.
   #[error("the work breaks a rule of its form: {why}")]
@@ -145,6 +161,7 @@ impl Refusal {
       Refusal::RevMissing { .. } => ErrorKind::RevMissing,
       Refusal::RepoUnknown { .. } => ErrorKind::RepoUnknown,
       Refusal::VerbUnknown { .. } => ErrorKind::VerbUnknown,
+      Refusal::LensMismatch { .. } => ErrorKind::LensMismatch,
       Refusal::WorkRefused { .. } => ErrorKind::WorkRefused,
       Refusal::RequestConflict { .. } => ErrorKind::RequestConflict,
       Refusal::NotAllowed { .. } => ErrorKind::NotAllowed,
@@ -168,6 +185,9 @@ impl Refusal {
       ),
       Refusal::RepoUnknown { .. } => "name a project that the host's policy has".to_owned(),
       Refusal::VerbUnknown { repo, .. } => format!("name a verb that {repo} defines"),
+      Refusal::LensMismatch { verb, .. } => {
+        format!("leave the lens of the run of {verb} out, and the host gives it the verb's lens")
+      }
       Refusal::WorkRefused { .. } => {
         "change the work as the detail says, then submit again".to_owned()
       }
@@ -204,6 +224,11 @@ impl Refusal {
       }
     }
   }
+}
+
+/// The text of a lens in a refusal's message: its name, or "no lens".
+fn lens_text(lens: Option<LensName>) -> &'static str {
+  lens.map_or("no lens", LensName::as_str)
 }
 
 /// The step to take next for a bundle that the host does not take, by why.
@@ -243,6 +268,11 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
     Refusal::VerbUnknown {
       repo,
       verb: VerbName::parse("test bats").unwrap(),
+    },
+    Refusal::LensMismatch {
+      verb: VerbName::parse("test bats").unwrap(),
+      lens: None,
+      named: LensName::Tap,
     },
     Refusal::WorkRefused {
       why: WorkError::NoItems { step: 1 },

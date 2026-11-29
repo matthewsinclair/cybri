@@ -12,6 +12,7 @@ use super::*;
 use crate::model::calls::JobNow;
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::ids::{HostName, RepoName, Rev, Sha256, VerbName};
+use crate::model::lens::LensName;
 use crate::model::result::{Inputs, Times};
 use crate::model::state::TaskState;
 use crate::model::verdict::Why;
@@ -175,6 +176,7 @@ impl Job {
     let status = JobStatus {
       job: job(self.id),
       state: JobState::Ended,
+      lenses: Shown::all(vec![Some(LensName::Tap); rows.len()]),
       tasks: Shown::all(rows),
     };
     Read { status, result }

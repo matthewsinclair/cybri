@@ -7,6 +7,8 @@
 
 #[path = "bridge.rs"]
 mod bridge;
+#[path = "cases.rs"]
+mod cases;
 #[path = "cli.rs"]
 mod cli;
 #[path = "daemon.rs"]
