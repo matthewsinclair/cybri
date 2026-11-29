@@ -801,6 +801,14 @@
       "text": "The passphrase on the approver's key, ST1d6c2e2/81f8, which ic raised: as built, the client's ssh runs with BatchMode=yes and no agent, so the approver's key cannot have a passphrase, and any task or Claude session on rhadamanth that reads the key file can approve. One question in the dialog in the window of vc, which opened at 18:16:33Z and which hv answered at 18:29:00Z, by the record of the session of vc. hv's answer: 'Allow a passphrase (Recommended)': only cybri approvals.list and approvals.grant let ssh ask for the passphrase; agents' connections do not change; hv types it 3 times to list and then approve, from a terminal only; XS for ic, in the same stack, before the proof run. The option said: not testable here, typing at a real terminal, so hv tries one list and one approval at the install. The other option: 'Keep a plain key file'. Source: hv on 2026-11-29, by the question dialog in the window of vc. Wording: vc's, from ic's answer. The labels in single quotes are the labels of vc.",
       "state": "live",
       "recorded_at": "2026-11-29T18:29:19.541Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 97,
+      "text": "The seventeenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 18:31Z by its clock, held the Desk (hold 01M8M979GXS1SN9Y1KJTPTW9G7), and gave vc the order of fold 17: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..\". At the call, the host bank (ST1d6c2e2/81f8) had cc's code complete (460d405), ic's 18 commits green on it (afe85cbd), and dc's three commits green on ic's tip (3168eee); ic's change for decision 96 was in its build, and the proof chain had not started. devbin's 0.1.37 release, on hv's go, held rhadamanth and kovacs and runs on to its end. Each seat of Cybri folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
+      "state": "live",
+      "recorded_at": "2026-11-29T18:32:45.793Z"
     }
   ],
   "sent": [],

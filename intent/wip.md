@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T15:53:01Z:v0.50: vc - fold 16; the host bank's stack grows green"
+verblock: "2026-11-29T18:32:20Z:v0.51: vc - fold 17; host bank code complete, proof chain next"
 ---
 
 # Work In Progress
@@ -10,15 +10,15 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5 is in its build as one stack, the package ST1d6c2e2/81f8 (hv's decisions 89, 90, and 91). Next: the rest of the stack, one proof chain, then one install on kovacs on hv's go.**
+**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, has its code complete but for one XS change (hv's decisions 89 to 91 and 94 to 96). Next: that change, one proof chain, the landing, then one install on kovacs on hv's go.**
 
-- hv read the threat model's third draft (AC-0.4), and its fourth draft is on main (adf644a). The fourth draft records hv's design of step 5 (decision 91) and devbin-cc's finding that a seal line is the project's own report.
-- hv took each recommendation of cc's plan of the host bank (decision 89). Under hv's rule of one release cycle for all the code that is needed (decision 90), step 5's own parts are in the same stack. So the bank has one proof chain, one install on kovacs, one record run, and one move of the wire to cybri/0.2, about XL.
-- Step 5's design (decision 91): one approver identity, whose key lives only on rhadamanth, grants a parked job by the digest of its work, and never through an MCP tool. Each secret lives in a file of its own in cybrid's state directory on each host, reaches a task by a pipe, and is removed from the task's logs in each encoded form.
-- The package has 30 criteria (AC-81f8306a.1 to .30): 28 that the proof chain proves, and 2 that the record run on kovacs proves after the install. vc added .30 for the install's parts of the host bank, after dc checked its text.
-- The stack so far, each commit green by its builder's dev run: cc's shapes commit, its packages 4, 12, 3, 14, 15, 18, 20, and 21, and the types of 17, with check all green over them; ic's six commits on them; and dc's first commit, the install's parts. Still to come: cc's packages 5, 6, 7, 16, the host part of 8, and the rest of 17; ic's parts of 17, 8, and 5; and dc's package 12.
+- hv read the threat model's third draft (AC-0.4). The fourth draft is on main, and its approval bullet now records hv's decisions 94 and 95 (9c8a720).
+- hv took each recommendation of cc's plan of the host bank (decision 89), one release cycle for all the code that is needed (decision 90), and step 5's design (decision 91). So the bank has one proof chain, one install on kovacs, one record run, and one move of the wire to cybri/0.2, about XL.
+- A premise of decision 91 proved false: cybrid takes the identity that a hello names on its local socket, so any process in cybrid's account could grant a parked job with no key. hv then took a signed grant (decision 94): each grant carries the approver key's SSH signature over the host, the job, and the job's digest, and cybrid checks it against the approver's public key in the policy. hv closed a second gap (decision 95): cybri shows a parked job only when what it shows is that job's work, and it signs only that work's digest. No touch key is in this release. hv let the approver's key have a passphrase (decision 96).
+- The package has 33 criteria (AC-81f8306a.1 to .33): 31 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
+- The stack, each commit green by its builder's dev run and read by vc off the commit: cc's code is complete (460d405, 681 tests passed); ic's 18 commits are on it (afe85cbd, 720 passed); dc's three commits are on ic's tip (3168eee). Open: ic's XS change for decision 96, with a short dev run. Then dc runs the one proof chain, with each seat's planted defects.
 - No test runs systemd. The fakes prove how the host reads a memory kill, and no real kill runs on kovacs in this bank, because a kill needs a test project in the policy of kovacs, which is an act of its own. vc puts this residual to hv with the install's go.
-- devbin's seal line is on devbin's main (5dda4aa), local, for devbin's next release, which needs hv's word. It is the one change that Cybri needs from devbin's release cycle.
+- devbin's seal line (5dda4aa) is in devbin's 0.1.37 release, which ran on hv's go at the fold.
 - The study of FleetLayer went to ccusage-vc for review by Ccusage's Team (decision 87).
 - While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83). hv sees only the windows on rhadamanth.
 
@@ -33,10 +33,11 @@ Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch 
 
 ## Upcoming Work
 
-- Now, after the Desk's bounce: the seats finish the stack in the order of cc's plan (its ninth form, 42d326cd). Then the stack is made linear in the order cc, ic, dc, and dc runs one proof chain on it, which vc reads and lands.
-- For hv, with the install's notice: the go for the one install on kovacs, and the memory limit of each lane. cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof, 12 GiB of 15.07 GiB. Before the install, kovacs-sysadm checks that systemd on kovacs prints the memory peak in its summary of a unit, because the record run reads the peak there.
+- Now, after the Desk's bounce: ic's XS change for the passphrase and its short dev run. Then dc puts its commits on ic's new tip and runs the one proof chain on the stack, in the order cc, ic, dc. vc reads its END, counts the new tests against the planted defects, lands the stack on main, and makes the test rows and the criterion edits that its ledger names.
+- For hv, with the install's notice: the go for the one install on kovacs, and the memory limit of each lane. cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof, 12 GiB of 15.07 GiB. The notice also holds a check that systemd on kovacs gives the memory peak, a check of `ssh-keygen -Y verify` on kovacs, and the approver's key with its passphrase. hv tries one list and one approval at the install.
+- The residuals that vc puts to hv by kind with the install: no real memory kill on kovacs; insight 7's result item (a match in the result, with "rotate the secret") is not built; a verb's class, the surface, and the lane are the host's word, which no digest covers; a touch key needs a later change.
 - Then one record run on kovacs. It shows that no test result changes, and it reads the memory peak of each job unit.
-- For hv: devbin's next release, which carries the seal line, and its sweep. Then the live proof of the seal lens on a real project.
+- The live proof of the seal lens on a real project, after devbin's 0.1.37 release.
 - For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm.
 - From hv's decision 30: lens records with declared filters, and the client's follow mode. vc proposes where each one lands, and hv gives each package its go.
 - At the end of the spike: the remove on kovacs, read by kovacs-sysadm first.
@@ -57,6 +58,8 @@ Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch 
 - Cybri's TAP lens reads only the first `#` of a line, so a skipped bats test whose name holds a `#` reads as a pass. No test of Cybri or devbin hits it today. It is issue Id401266, and its fix is in package 4 of the host bank.
 - A path under the account's home on kovacs goes on a board with a tilde, never with the account name. vc's scan before a push reads each seat's board text, and one finding holds the push for each seat.
 - Intent's issue Ie5462d5 (severity low) holds the refusal of an announce when one seat's inbox is at its bound. Intent has not put its fix in a sequence yet.
-- A job unit that succeeds is unloaded at its end, so its MemoryPeak cannot be read after the job. So cc's launcher runs systemd-run with no --quiet, and the summary line of the memory peak goes into cymgr's log.
+- A job unit that succeeds is unloaded at its end, so its MemoryPeak cannot be read after the job. So cc's launcher runs systemd-run with no --quiet, and the summary line of the memory peak goes into cymgr's log. By systemd's source at v259, systemd-run prints that line, with a right-aligned label, only with --wait and without --quiet, and only when the user manager gives the value.
+- By OpenSSH's source at 10.5, `ssh-keygen -Y verify` only logs whether a key was touched and never requires it. So a touch key needs a check of its own in cybrid.
+- With a passphrase on the approver's key, hv types it 3 times to list the parked jobs and then approve one: once for each ssh connection and once for the signature. The two commands need a terminal, and each other connection of cybri keeps BatchMode=yes.
 - Later gates are hv's: each act on kovacs, and a release of devbin.
 - For the pool's package of ST9bc6d82, hv sets its four limits and chooses its architecture from the prices.
