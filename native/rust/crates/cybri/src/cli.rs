@@ -41,14 +41,17 @@ use std::process::ExitCode;
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
+use cybrisvcs::fatline::sign::{SSH_KEYGEN, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
-  ApprovalGrant, Approvals, Cancelled, JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Wait,
+  ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE, JobNow, JobRef, JobView, LogsOf, Submit,
+  Submitted, Wait, grant_text,
 };
 use cybrisvcs::model::config::Config;
+use cybrisvcs::model::event::WorkDigest;
 use cybrisvcs::model::facts::Facts;
-use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
+use cybrisvcs::model::ids::{HostName, JobId, RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
@@ -72,7 +75,7 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
   cancel <job>
   approvals.list
-  approvals.grant <job> --digest <sha256>
+  approvals.grant <job> --digest <sha256> --host <name>
   send <repo> <rev> --clone <dir>
        cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
 
@@ -222,8 +225,16 @@ pub enum Verb {
   /// over `--ssh`.
   ApprovalsList,
   /// `approvals.grant`: the grant of one parked job, with its work's
-  /// digest. Only the approver's key reaches it, over `--ssh`.
-  ApprovalsGrant(ApprovalGrant),
+  /// digest and its host's name, which the client signs with the approver's
+  /// `--key`. Only the approver's key reaches it, over `--ssh`.
+  ApprovalsGrant {
+    /// The parked job.
+    job: JobId,
+    /// The digest of its work, as `approvals.list` showed it.
+    digest: WorkDigest,
+    /// The host's name in its policy, as the human gives it.
+    host: HostName,
+  },
   /// `send`: the client's send of a revision of a local repository, which
   /// makes `tree.have` and `tree.put` calls.
   Send {
@@ -428,12 +439,19 @@ impl Report {
   /// eg an end that does not fit its budget. The wait went, so the run ends
   /// as failed, and the words on stderr say why.
   pub fn end_failure(error: &EndError) -> Report {
-    Report::failed_after_call(error)
+    Report::failed_with(error)
   }
 
-  /// The report of a call that went, whose answer cannot be made from what
-  /// the host gave: the run ends as failed, with the words on stderr.
-  fn failed_after_call(error: &dyn std::fmt::Display) -> Report {
+  /// The report of a grant that the approver's key did not sign: no grant
+  /// went, and the run ends as failed, with the words on stderr.
+  pub fn sign_failure(error: &SignError) -> Report {
+    Report::failed_with(error)
+  }
+
+  /// The report of a run that ends as failed, with its reason's words on
+  /// stderr, eg of a call whose answer cannot be made from what the host
+  /// gave.
+  fn failed_with(error: &dyn std::fmt::Display) -> Report {
     Report {
       exit: Exit::Failed,
       out: None,
@@ -543,7 +561,7 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
       Words::read(method, args, &[])?.none()?;
       Verb::ApprovalsList
     }
-    Method::ApprovalsGrant => Verb::ApprovalsGrant(grant(args)?),
+    Method::ApprovalsGrant => grant(args)?,
     Method::Hello | Method::Jobs | Method::TreeHave | Method::TreePut => {
       return Err(UsageError::UnknownVerb(name.to_owned()));
     }
@@ -613,8 +631,13 @@ pub fn run(
     Ok(call) => call,
     Err(error) => return Report::usage(&error),
   };
+  // The key that signs a grant is the approver's key of --ssh.
+  let key = match endpoint {
+    Endpoint::Ssh(ssh) => Some(ssh.key.as_path()),
+    Endpoint::Socket(_) => None,
+  };
   connect(endpoint)
-    .and_then(|mut client| call.make(&mut client))
+    .and_then(|mut client| call.make(&mut client, key))
     .unwrap_or_else(|error| Report::failure(&error))
 }
 
@@ -690,7 +713,11 @@ enum Call<'c> {
   },
   Cancel(&'c JobRef),
   ApprovalsList,
-  ApprovalsGrant(&'c ApprovalGrant),
+  ApprovalsGrant {
+    job: &'c JobId,
+    digest: &'c WorkDigest,
+    host: &'c HostName,
+  },
   Send {
     repo: &'c RepoName,
     rev: &'c Rev,
@@ -725,7 +752,7 @@ impl<'c> Call<'c> {
       },
       Verb::Cancel(job) => Call::Cancel(job),
       Verb::ApprovalsList => Call::ApprovalsList,
-      Verb::ApprovalsGrant(grant) => Call::ApprovalsGrant(grant),
+      Verb::ApprovalsGrant { job, digest, host } => Call::ApprovalsGrant { job, digest, host },
       Verb::Send { repo, rev, clone } => Call::Send {
         repo,
         rev,
@@ -735,7 +762,7 @@ impl<'c> Call<'c> {
   }
 
   /// Makes the call, and gives the report of its answer.
-  fn make(&self, client: &mut Client) -> Result<Report, ClientError> {
+  fn make(&self, client: &mut Client, key: Option<&Path>) -> Result<Report, ClientError> {
     match self {
       Call::Facts => {
         let facts: Facts = client.call_bare(Method::Facts)?;
@@ -789,9 +816,24 @@ impl<'c> Call<'c> {
         let approvals: Approvals = client.call_bare(Method::ApprovalsList)?;
         answered(&approvals, Exit::Answered)
       }
-      Call::ApprovalsGrant(grant) => {
-        let now: JobNow = client.call(Method::ApprovalsGrant, grant)?;
-        answered(&now, Exit::Answered)
+      Call::ApprovalsGrant { job, digest, host } => {
+        // Signed only once hello names the method, so the human gives no
+        // passphrase and no touch for a call that the host would refuse.
+        client.check_served(Method::ApprovalsGrant)?;
+        let key = key.ok_or(ClientError::NotServed(Method::ApprovalsGrant))?;
+        let text = grant_text(host, job, digest);
+        match sign(Path::new(SSH_KEYGEN), key, GRANT_NAMESPACE, text.as_bytes()) {
+          Ok(signature) => {
+            let grant = ApprovalGrant {
+              job: (**job).clone(),
+              digest: **digest,
+              signature,
+            };
+            let now: JobNow = client.call(Method::ApprovalsGrant, &grant)?;
+            answered(&now, Exit::Answered)
+          }
+          Err(error) => Ok(Report::sign_failure(&error)),
+        }
       }
       Call::Send { repo, rev, clone } => match send(client, repo, rev, clone) {
         Ok(sent) => answered(&sent, Exit::Answered),
@@ -1073,13 +1115,16 @@ fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   })
 }
 
-/// `approvals.grant <job> --digest <sha256>`.
-fn grant(args: &[OsString]) -> Result<ApprovalGrant, UsageError> {
-  let words = Words::read(Method::ApprovalsGrant, args, &["--digest"])?;
-  let mut params = Map::new();
-  params.insert("job".to_owned(), Value::from(words.one("a job")?));
-  params.insert("digest".to_owned(), Value::from(words.needed("--digest")?));
-  wire(words.verb, Value::Object(params))
+/// `approvals.grant <job> --digest <sha256> --host <name>`: the parked job,
+/// its work's digest, and the host's name in its policy, which the signature
+/// covers. The client signs this name, and never one that a host gives.
+fn grant(args: &[OsString]) -> Result<Verb, UsageError> {
+  let words = Words::read(Method::ApprovalsGrant, args, &["--digest", "--host"])?;
+  Ok(Verb::ApprovalsGrant {
+    job: wire(words.verb, Value::from(words.one("a job")?))?,
+    digest: wire(words.verb, Value::from(words.needed("--digest")?))?,
+    host: wire(words.verb, Value::from(words.needed("--host")?))?,
+  })
 }
 
 /// `cancel <job>`.

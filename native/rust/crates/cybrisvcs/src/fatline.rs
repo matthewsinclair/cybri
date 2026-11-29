@@ -17,6 +17,7 @@
 //!   within one budget, through a client at any endpoint.
 //! - [`window`]: the window of a task's log, its first or its last lines
 //!   that fit an answer's budget, as cybri's caller asks the host for it.
+//! - [`sign`]: the approver's signature of a grant, made with ssh-keygen.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -31,6 +32,7 @@ pub mod end;
 pub mod lines;
 pub mod send;
 pub mod serve;
+pub mod sign;
 pub mod trace;
 pub mod window;
 

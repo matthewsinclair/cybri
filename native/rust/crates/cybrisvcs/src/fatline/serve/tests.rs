@@ -819,6 +819,7 @@ fn approval_params(method: Method) -> Option<Value> {
     serde_json::to_value(ApprovalGrant {
       job: job(),
       digest: WorkDigest(Sha256::of(b"work")),
+      signature: "a signature".to_owned(),
     })
     .unwrap()
   })

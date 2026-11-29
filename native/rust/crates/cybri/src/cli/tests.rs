@@ -446,6 +446,10 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
   for words in refused {
     assert!(parse(&args(words)).is_err(), "{words:?} was taken");
   }
+  // A grant names its host, which its signature covers.
+  let digest = "a".repeat(64);
+  let no_host = ["approvals.grant", "j1", "--digest", &digest];
+  assert!(parse(&args(&no_host)).is_err(), "{no_host:?} was taken");
   let error = parse(&args(&["status"])).unwrap_err();
   let report = Report::usage(&error);
   assert_eq!(report.exit, Exit::Usage);
@@ -466,7 +470,7 @@ fn an_approval_that_the_hello_does_not_name_says_that_only_the_approver_s_key_re
   let digest = "a".repeat(64);
   let verbs: [&[&str]; 2] = [
     &["approvals.list"],
-    &["approvals.grant", "j1", "--digest", &digest],
+    &["approvals.grant", "j1", "--digest", &digest, "--host", "h1"],
   ];
   for words in verbs {
     let fake = Fake::default();

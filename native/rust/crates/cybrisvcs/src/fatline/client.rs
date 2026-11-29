@@ -547,7 +547,7 @@ impl Client {
     params: &P,
     bound: Duration,
   ) -> Result<R, ClientError> {
-    self.check(method)?;
+    self.check_served(method)?;
     let within = bound.saturating_add(self.connection.margin);
     let result = self
       .connection
@@ -558,7 +558,7 @@ impl Client {
   /// Calls a method that takes no params, and gives the result in the shape
   /// `R`. The client waits for the answer for [`ANSWER_MARGIN`].
   pub fn call_bare<R: DeserializeOwned>(&mut self, method: Method) -> Result<R, ClientError> {
-    self.check(method)?;
+    self.check_served(method)?;
     let within = self.connection.margin;
     let result = self.connection.exchange(method, None, Some(within))?;
     serde_json::from_value(result).map_err(ClientError::Shape)
@@ -572,8 +572,10 @@ impl Client {
     self
   }
 
-  /// Refuses a method that the host's answer to `hello` does not name.
-  fn check(&self, method: Method) -> Result<(), ClientError> {
+  /// Refuses a method that the host's answer to `hello` does not name. Each
+  /// call does so, and a caller that does work before a call, eg signs a
+  /// grant, does so first.
+  pub fn check_served(&self, method: Method) -> Result<(), ClientError> {
     if self.host.methods.iter().any(|name| name == method.as_str()) {
       Ok(())
     } else {
