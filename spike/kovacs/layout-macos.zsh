@@ -104,6 +104,11 @@ cybri_wait_gone() {
 #     socket in the layout's place;
 #   - RunAtLoad and KeepAlive, so that launchd starts cybrid, and starts it
 #     again while the user domain lives;
+#   - LimitLoadToSessionType Background, because the user domain of an ssh
+#     login is a Background session, and launchd loads an agent with no
+#     session type only into Aqua, the session of a login at the screen
+#     (launchctl(1)). Without it, the bootstrap on gyges failed with
+#     "Bootstrap failed: 5: Input/output error";
 #   - ProcessType Interactive, so that launchd puts no limit on the CPU or
 #     the I/O of cybrid and its jobs. With no ProcessType, launchd.plist(5)
 #     says that launchd throttles both;
@@ -142,6 +147,8 @@ cybri_agent_plist() {
   <true/>
   <key>KeepAlive</key>
   <true/>
+  <key>LimitLoadToSessionType</key>
+  <string>Background</string>
   <key>ProcessType</key>
   <string>Interactive</string>
   <key>StandardOutPath</key>

@@ -268,6 +268,7 @@ if [[ -n $cybri_macos ]]; then
   check "the agent's label is $cybri_unit" plist_is Label $cybri_unit
   check "the agent runs cybrid serve with the policy file" plist_args
   check "the agent's ProcessType is Interactive" plist_is ProcessType Interactive
+  check "the agent's session type is Background" plist_is LimitLoadToSessionType Background
   check "the agent's plist sets no AbandonProcessGroup" plist_lacks AbandonProcessGroup
   check "the agent's PATH is $cybri_macos_path" plist_is EnvironmentVariables.PATH $cybri_macos_path
   check "the agent's XDG_STATE_HOME is ${cybri_socket_dir:h}" plist_is EnvironmentVariables.XDG_STATE_HOME ${cybri_socket_dir:h}

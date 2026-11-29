@@ -124,6 +124,12 @@ case "$1" in
   bootstrap)
     [ ! -e "$state" ] || exit 37
     plutil -lint -s "$3" || exit 5
+    # The user domain of an ssh login is a Background session, and launchd
+    # refuses an agent of another session type there, as it did on gyges.
+    if [ "$(plutil -extract LimitLoadToSessionType raw -o - "$3" 2>/dev/null)" != Background ]; then
+      echo "Bootstrap failed: 5: Input/output error" >&2
+      exit 5
+    fi
     printf "%s\n" "$3" >"$state"
     ;;
   bootout)
@@ -415,6 +421,7 @@ case_install() {
   must "the plist sets no AbandonProcessGroup" plist_lacks AbandonProcessGroup
   must "the plist's RunAtLoad is true" plist_is RunAtLoad true
   must "the plist's KeepAlive is true" plist_is KeepAlive true
+  must "the plist's session type is Background" plist_is LimitLoadToSessionType Background
   must "the plist's PATH puts Homebrew's bin dir first" plist_is EnvironmentVariables.PATH /opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
   must "the plist's HOME is the account's" plist_is EnvironmentVariables.HOME $home
   must "the plist's XDG_STATE_HOME puts the socket in the layout's place" plist_is EnvironmentVariables.XDG_STATE_HOME $home/.local/state
@@ -445,6 +452,7 @@ case_probe() {
   must "the install passes on macOS" install_core
   must "the probe passes" script probe
   must "the probe checks the agent's ProcessType" out_has "ok   the agent's ProcessType is Interactive"
+  must "the probe checks the agent's session type" out_has "ok   the agent's session type is Background"
   must "the probe checks that the plist sets no AbandonProcessGroup" out_has "ok   the agent's plist sets no AbandonProcessGroup"
   must "the probe checks the agent's service" out_has "ok   launchd says that the agent's process runs"
   must "the probe names the jobs that run" out_has "jobs that run: 0"
@@ -694,6 +702,10 @@ add_plant install.zsh '  [[ -z $cybri_macos ]] || cybri_agent_loaded ||' '  true
 add_red 17 second_form_not_loaded "NOT  the second form says that the agent is not in the user domain"
 add_plant install.zsh '    (( ${#dry} )) || [[ -z $old_pid ]] || cybri_wait_gone $old_pid "the old cybrid"' '    :'
 add_red 18 second_form_waits "NOT  the old cybrid has gone when the second form ends"
+add_plant layout-macos.zsh '  <string>Background</string>' '  <string>Aqua</string>'
+add_red 19 install "Bootstrap failed: 5: Input/output error"
+add_plant probe.zsh 'plist_is LimitLoadToSessionType Background' 'plist_is LimitLoadToSessionType Aqua'
+add_red 20 probe "NOT  the agent's session type is Background"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do
