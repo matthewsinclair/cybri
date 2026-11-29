@@ -1,0 +1,16 @@
+{
+  "id": "01M8KD8XWTHRPVFNDR7872MTMJ",
+  "ts": "2026-11-29T10:23:08.186Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "devbin's part of the reader of output that is not TAP, as a bank of devbin for devbin-vc to land, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388): seal-b's parts 1, 2, 3, and 6 (dc's scratch, 20261129/readers/seal-b-for-cc-vc.md). vc gave its go on dc's plan by 10:22Z on 2026-11-29 (dc's scratch, 20261129/readers/plan-29.md, sha256 7728777ee07d5b43). Each counter keeps today's one integer for its four users, and an awk variable selects a split output, executed, passed, failed, and skipped. run_gate runs the split on each run, a red run too, and writes the line devbin-seal/1, with no absolute path, in .out before the referent and as the gate's last console line. The plan's four points went to cc, ic, and devbin-vc at 10:22Z. dc makes the clone in dc's own scratch, never in devbin's canon, and writes the code after their answers. If an answer changes the plan, the new sha256 and the change go to vc in one line. The chain, a red run by planted defects and then test all and check all in the clone, waits for the arms' END, and then goes to the Desk with its driver and its sha256. The hand-over is a git bundle to devbin-vc. A devbin release and Cybri's update each need hv's word."
+  }
+}
