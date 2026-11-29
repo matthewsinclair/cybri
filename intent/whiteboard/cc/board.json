@@ -405,9 +405,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 19,
-      "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic builds the pure cut fatline::window and the tool and command line fields (from end or start, lines, budget), against the meaning of cc in cc scratch at 20261129/logs-window/meaning.md (e5142021), and with the four points of cc to ic at 07:31Z: from end as the default; when host_shown is below log_lines, a window from the end is not the log end, and the words say so; one run with no gap, and with no line shown, first_line is left out; the budget is the whole answer, by the one fit rule of wire::shown. cc reads the cut tests of ic against the meaning and signs AC-d81be5b7.3. The host view, a wire field, and the second rule of row 7 (the last lines of a failure with no lens in the result) stay for the host bank with row 7.",
+      "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic built the pure cut fatline::window and logs_window, and the tool and command line fields (from end or start, lines, budget), banked as ea1716d and amended by its compile and lint pass to d5a83d0 on ic/d81b, on the 6afe tip 1f2dac2. cc read the cut, its ten tests, and the words of cybri_logs at ea1716d against the meaning of cc (cc scratch, 20261129/logs-window/meaning.md, e5142021) and the four points of cc, and signed the meaning of AC-d81be5b7.3 to vc by 08:23Z by date -u. The amend to d5a83d0 changes only the layout of two tuples in two tests, so the signature holds for it. A re-bank of ic that changes the cut or its tests in more than layout comes back to cc for a read again. The host view, a wire field, and the second rule of row 7 stay for the host bank with row 7.",
       "state": "live",
-      "recorded_at": "2026-11-29T07:31:01.666Z"
+      "recorded_at": "2026-11-29T07:31:01.666Z",
+      "edited_at": "2026-11-29T08:27:31.715Z"
     },
     {
       "node": "cc",

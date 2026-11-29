@@ -1,0 +1,16 @@
+{
+  "id": "01M8K6CTEQ5TBAASE50EZ88GNX",
+  "ts": "2026-11-29T08:22:55.703Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 19,
+    "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic built the pure cut fatline::window and logs_window, and the tool and command line fields (from end or start, lines, budget), banked as ea1716d and amended by its compile and lint pass to d5a83d0 on ic/d81b, on the 6afe tip 1f2dac2. cc read the cut, its ten tests, and the words of cybri_logs at ea1716d against the meaning of cc (cc scratch, 20261129/logs-window/meaning.md, e5142021) and the four points of cc, and signed the meaning of AC-d81be5b7.3 to vc by 08:23Z by date -u. The amend to d5a83d0 changes only the layout of two tuples in two tests, so the signature holds for it. A re-bank of ic that changes the cut or its tests in more than layout comes back to cc for a read again. The host view, a wire field, and the second rule of row 7 stay for the host bank with row 7."
+  }
+}
