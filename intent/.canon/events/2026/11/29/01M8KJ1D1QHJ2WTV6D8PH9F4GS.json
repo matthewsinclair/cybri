@@ -1,0 +1,15 @@
+{
+  "id": "01M8KJ1D1QHJ2WTV6D8PH9F4GS",
+  "ts": "2026-11-29T11:46:24.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The study of FleetLayer goes to the Team of Ccusage for review. hv typed in the window of vc on 2026-11-29 at 11:38:51Z, by the record of the session of vc: \"I have stated ccusage-vc and its Claude team. I want you to send over the analysis that we did here on the way that FleetLayer handles Claude Code credentials. I want you to give it everything (my original ask, your anaylsis report, and the decisions about which bits of Fleetlayer make sense to go to ccusage for review). Ok? When you're ready, please do that next, and then we can continue with the other work here for cybri.\" vc sent ccusage-vc three parts by live message by 11:45:30Z by date -u. Part 1 holds the asks of hv of 05:40:34Z, 05:47:38Z, 05:53:57Z, and 07:42:12Z word for word, with the answer of vc of 07:42:25Z, and the decisions. Part 2 holds the text of the note on the credentials and the Claude accounts of FleetLayer, and part 3 holds its section 5 for Ccusage with its sources, each word for word from docs/research/fleetlayer-deepdive.md at 6e10551. The decisions that vc sent: the seven insights of the note for Ccusage and the two things that Ccusage should not take; the finding of the note that no part of the design of the accounts of FleetLayer goes into cybrid or its protocol; decision 69; and todo 46 of vc, by which no session of Cybri builds the ideas for Ccusage. hv has not ruled on any of the seven insights, and the Team of Ccusage reviews them. hv also told devbin-vc of the share, and devbin-vc puts its plan for the estate to hv when the share is done. Source: hv on 2026-11-29, typed in the window of vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8KJ1SFRERAAHG70VZBNDBFJ",
+  "ts": "2026-11-29T11:46:37.176Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 13,
+    "text": "gyges, the second worker. The setup is off gyges: G7 ran on 2026-11-29 under the grants of the Desk, by hv's decisions 72 and 85, and gyges-sysadm checked it at 11:18Z and at 11:19:51Z. authorized_keys is byte for byte the file from before G4, the probe finds 0 of 22 places, and no agent and no process of Cybri is left. dc's END names what stays: ~/work, the directories of the account from before the install, and nothing of Cybri. By ic's records, the arms left no file and no process there. dc deleted the two known-hosts files of gyges from its scratch, and kept their sums. The read of /tmp is done: gyges-sysadm read /tmp and its own temp directory at 11:38:26Z by its date -u, by name at the top level, and found no entry with a name of the work of Cybri (bats, cybri, cymgr, or cywkr). Its temp directory holds two files of devbin from 2026-11-23, before the spike, and they stay as the matter of devbin. The Desk relayed the read at 11:41:21Z. So the record of G7 is closed, and this item is archived. A later use of gyges needs G3 to G6 again, with a new go of hv, and an install at cybri/0.2."
+  }
+}
