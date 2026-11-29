@@ -1,0 +1,16 @@
+{
+  "id": "01M8JW0RC332T9R7NPTXPC33J8",
+  "ts": "2026-11-29T05:21:34.595Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 14,
+    "text": "ST1d6c2e2/9a3c's next measure (AC-cc55ce53.3), the harder job: a verb and a revision of devbin that fail with no TAP (S), by ic's answer of 2026-11-29. Made: the fixture commit 4c74669c, one commit on b75db8b4 on a branch of its own in a clone in dc's scratch at 20261129/harder/. Its verb is test rust, an option that the commit adds to devbin's own test handler: cargo test over a fixture crate with no dependency. Its timing run in the Desk's grant (2026-11-29, 05:11Z to 05:19Z, 21 steps in 488 s) gave the red job's counts on the 20 bats steps, with four failed tests in three files and one skip, and cargo's 903 passed, 3 failed for three causes, and 1 ignored, with the causes after the first 50 KB of its stdout. The commit's id, place, results, and times went to ic by live message for the job's bound and cap. Done when ic's statement names the commit, or ic asks for a change."
+  }
+}
