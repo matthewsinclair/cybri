@@ -39,7 +39,7 @@ use cybri::cli::{Exit, Report, connect, endpoint, parse, run, trace};
 use cybrisvcs::fatline::client::{Endpoint, Ssh};
 use cybrisvcs::fatline::end::WaitEnd;
 use cybrisvcs::fatline::send::Sent;
-use cybrisvcs::fatline::testing::fake_ssh;
+use cybrisvcs::fatline::testing::{fake_ssh, make_key};
 use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, LogView, Submitted};
 use cybrisvcs::model::event::WorkDigest;
@@ -311,11 +311,11 @@ fn bridge_by_ssh(home: &Home, ran: &Path, identity: &str) -> Fallible<Ssh> {
 }
 
 /// Names the agent in the home's policy, with a grant of its project up to
-/// `ceiling`, and `approver` as the policy's approver, so that the host takes
-/// a call through the bridge, which names the identity. The home's policy
-/// names no identity, because each other test calls as the local caller. It
-/// runs before the home's cybrid starts.
-fn name_the_agent(home: &Home, ceiling: &str, approver: Option<&str>) -> Fallible<()> {
+/// `ceiling`, and the approver, its identity and the line of its public key,
+/// so that the host takes a call through the bridge, which names the
+/// identity. The home's policy names no identity, because each other test
+/// calls as the local caller. It runs before the home's cybrid starts.
+fn name_the_agent(home: &Home, ceiling: &str, approver: Option<(&str, &str)>) -> Fallible<()> {
   let mut policy: Value = serde_json::from_slice(&fs::read(&home.policy)?)?;
   let mut identities = Map::new();
   identities.insert(
@@ -326,6 +326,7 @@ fn name_the_agent(home: &Home, ceiling: &str, approver: Option<&str>) -> Fallibl
     .as_object_mut()
     .ok_or("the home's policy is not an object")?;
   object.insert("identities".to_owned(), Value::Object(identities));
+  let approver = approver.map(|(identity, key)| json!({ "identity": identity, "key": key }));
   object.insert("approver".to_owned(), json!(approver));
   fs::write(&home.policy, serde_json::to_vec_pretty(&policy)?)?;
   Ok(())
@@ -497,9 +498,13 @@ struct Parked {
 
 fn parked(name: &str) -> Fallible<Parked> {
   let home = Home::new(name)?;
-  name_the_agent(&home, "read", Some(APPROVER))?;
-  let daemon = Daemon::start(&home, "cybrid.log")?;
   let ran = home.dir.path().join("ran");
+  // The approver's key is a throwaway of this test, at the path that its ssh
+  // names as --key.
+  let approver = bridge_by_ssh(&home, &ran, APPROVER)?;
+  let public = make_key(&approver.key);
+  name_the_agent(&home, "read", Some((APPROVER, &public)))?;
+  let daemon = Daemon::start(&home, "cybrid.log")?;
   let agent = bridge_by_ssh(&home, &ran, AGENT)?;
   let work = serde_json::to_vec(&home.work(&[("pass", &[], None)])?)?;
   let report = over_ssh(&agent, &["submit", "--request", "p1", "--work", "-"], &work)?;
@@ -507,7 +512,6 @@ fn parked(name: &str) -> Fallible<Parked> {
   if !submitted.parked {
     return Err(format!("the agent's run did not park: {submitted:?}").into());
   }
-  let approver = bridge_by_ssh(&home, &ran, APPROVER)?;
   Ok(Parked {
     _daemon: daemon,
     job: submitted.job.to_string(),
@@ -608,4 +612,64 @@ fn a_grant_with_the_listed_digest_lets_the_parked_job_run() {
   assert_eq!(result.exit, Exit::Answered, "{result:?}");
   let result: JobResult = serde_json::from_str(answer(&result).unwrap()).unwrap();
   assert_eq!(result.inputs.work, job.digest);
+}
+
+/// The digest of the one parked job, in the words of the wire, as
+/// approvals.list shows it.
+fn parked_digest(approver: &Ssh) -> Fallible<String> {
+  let approvals = listed(approver)?;
+  let [job] = approvals.jobs.items() else {
+    return Err(format!("one job is parked: {approvals:?}").into());
+  };
+  let digest = serde_json::to_value(job.digest)?;
+  Ok(
+    digest
+      .as_str()
+      .ok_or("the digest is not a string")?
+      .to_owned(),
+  )
+}
+
+/// Checks that a grant over `approver` naming `host` gets signature_refused,
+/// and that the job stays parked.
+fn refused_for_its_signature(parked: &Parked, approver: &Ssh, host: &str) -> Fallible<()> {
+  let digest = parked_digest(&parked.approver)?;
+  let words = [
+    "approvals.grant",
+    &parked.job,
+    "--digest",
+    &digest,
+    "--host",
+    host,
+  ];
+  let report = over_ssh(approver, &words, b"")?;
+  let object: ErrorObject = serde_json::from_str(one_line(report.err.as_deref())?)?;
+  if report.exit != Exit::Refused || object.kind() != ErrorKind::SignatureRefused {
+    return Err(format!("the grant was not refused for its signature: {report:?}").into());
+  }
+  parked_digest(&parked.approver).map(drop)
+}
+
+/// The acceptance test AT-81f8306a.122, for AC-81f8306a.31: a grant signed
+/// with another key than the policy's gets signature_refused, and the job
+/// stays parked.
+#[test]
+fn a_grant_signed_with_another_key_is_refused_and_the_job_stays_parked() {
+  let parked = parked("cli-approve-key").unwrap();
+  let other = parked.home.dir.path().join("other.key");
+  make_key(&other);
+  let approver = Ssh {
+    key: other,
+    ..parked.approver.clone()
+  };
+  refused_for_its_signature(&parked, &approver, HOST).unwrap();
+}
+
+/// The acceptance test AT-81f8306a.123, for AC-81f8306a.31: a grant that
+/// names another host than the policy's gets signature_refused, because its
+/// signature covers the host that --host names, and the job stays parked.
+#[test]
+fn a_grant_that_names_another_host_is_refused_and_the_job_stays_parked() {
+  let parked = parked("cli-approve-host").unwrap();
+  refused_for_its_signature(&parked, &parked.approver, "another-host").unwrap();
 }
