@@ -1,0 +1,15 @@
+{
+  "id": "01M8M66MX3XKN77CFHQMRAM98D",
+  "ts": "2026-11-29T17:38:47.843Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The approval's key in the host bank, ST1d6c2e2/81f8: a premise of decision 91 proved false, so vc put it to hv again. One question in the dialog in the window of vc, which opened at 16:37:48Z and which hv answered at 17:37:43Z, by the record of the session of vc. The premise: the option that hv took said \"An agent on kovacs cannot grant\". cybrid admits the identity that a hello names on its local socket, so any process in cybrid's account on a host, eg a task or a Claude session, can name the approver and grant with no key. ic found it, vc read it in the code at 1bbb3e4, and cc confirmed it at 8234341, with no run. No grant was built yet. hv's answer: 'Signed grant (Recommended)'. Each approval carries the approver key's signature over the host, the job, and its digest, which cybrid checks (cc's option: an SSH signature with a namespace of its own, the approver's public key in the policy, and ssh-keygen -Y verify). Same stack and release: S for cc, S for ic, and XS for dc. The option said what it does not stop: a task on rhadamanth, which can read the key (a touch key would stop it, with no change of code), and a task that rewrites cybrid's files. It also said: tested on rhadamanth with a throwaway key, and not run on kovacs. The other options that hv saw: 'Correct the text only' and 'No approval this release'. The question said that cc corrects the threat model's wording on each answer. Source: hv on 2026-11-29, by the question dialog in the window of vc. Wording: vc's, from cc's options. The labels in single quotes are the labels of vc."
+  }
+}
