@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.33",
+  "text": "Only cybri approvals.list and approvals.grant run ssh without BatchMode=yes, with PreferredAuthentications=publickey, so that ssh asks for the approver key's passphrase at the terminal and never for a host's password, and they wait 120 s for hello. Each other connection of cybri keeps BatchMode=yes, and no connection of cybri uses an ssh agent.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

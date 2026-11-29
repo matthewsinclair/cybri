@@ -1,0 +1,15 @@
+{
+  "id": "01M8M935HNQ8EC6NBC2N3CZQG4",
+  "ts": "2026-11-29T18:29:19.541Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The passphrase on the approver's key, ST1d6c2e2/81f8, which ic raised: as built, the client's ssh runs with BatchMode=yes and no agent, so the approver's key cannot have a passphrase, and any task or Claude session on rhadamanth that reads the key file can approve. One question in the dialog in the window of vc, which opened at 18:16:33Z and which hv answered at 18:29:00Z, by the record of the session of vc. hv's answer: 'Allow a passphrase (Recommended)': only cybri approvals.list and approvals.grant let ssh ask for the passphrase; agents' connections do not change; hv types it 3 times to list and then approve, from a terminal only; XS for ic, in the same stack, before the proof run. The option said: not testable here, typing at a real terminal, so hv tries one list and one approval at the install. The other option: 'Keep a plain key file'. Source: hv on 2026-11-29, by the question dialog in the window of vc. Wording: vc's, from ic's answer. The labels in single quotes are the labels of vc."
+  }
+}
