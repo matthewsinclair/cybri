@@ -1,0 +1,15 @@
+{
+  "id": "01M8K3DSD28778NPXSN37ARFST",
+  "ts": "2026-11-29T07:31:01.666Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic builds the pure cut fatline::window and the tool and command line fields (from end or start, lines, budget), against the meaning of cc in cc scratch at 20261129/logs-window/meaning.md (e5142021), and with the four points of cc to ic at 07:31Z: from end as the default; when host_shown is below log_lines, a window from the end is not the log end, and the words say so; one run with no gap, and with no line shown, first_line is left out; the budget is the whole answer, by the one fit rule of wire::shown. cc reads the cut tests of ic against the meaning and signs AC-d81be5b7.3. The host view, a wire field, and the second rule of row 7 (the last lines of a failure with no lens in the result) stay for the host bank with row 7."
+  }
+}

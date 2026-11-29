@@ -391,6 +391,23 @@
       "state": "archived",
       "archived_at": "2026-11-29T06:38:48.972Z",
       "recorded_at": "2026-11-29T06:21:54.239Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 14,
+      "text": "ST1d6c2e2/6afe, the model part of one submit for several revisions (hv choice A, vc decision 388 by the Desk): cc bank 41bb56e5 on cc/6afe, rebased on the amended f40e of ic, 3a7ecd24, with the same patch-id as the first bank 5446435 (a5ccff0b), in the worktree cc-6afe in cc scratch. model::calls holds MOST_REVISIONS, REVISION_SUFFIX_HEX, REVISION_MARK, REQUEST_ROOM_WITH_REVISION, request_at, submits_at, and RevisionsError; model::work names the wire keys of the workspace and its revision. Eight tests under AT-6afed86c.4 (covers AC .1) and AT-6afed86c.5 (covers AC .2), on main as 95a2fb7. The build check passed at 07:21:48Z by date -u (fmt, clippy, doc, and format), and the gate ran on 5446435. Red sets s1 to s3 in cc scratch at 20261129/6afe/ are with dc and ic. Next: add the rows of the tool tests of ic that fail under the sets of cc; the one chain of dc over the tip; sign the words of AC .4 with ic; the design.md entry (todo 7).",
+      "state": "live",
+      "recorded_at": "2026-11-29T07:26:05.073Z",
+      "edited_at": "2026-11-29T07:26:59.372Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 19,
+      "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic builds the pure cut fatline::window and the tool and command line fields (from end or start, lines, budget), against the meaning of cc in cc scratch at 20261129/logs-window/meaning.md (e5142021), and with the four points of cc to ic at 07:31Z: from end as the default; when host_shown is below log_lines, a window from the end is not the log end, and the words say so; one run with no gap, and with no line shown, first_line is left out; the budget is the whole answer, by the one fit rule of wire::shown. cc reads the cut tests of ic against the meaning and signs AC-d81be5b7.3. The host view, a wire field, and the second rule of row 7 (the last lines of a failure with no lens in the result) stay for the host bank with row 7.",
+      "state": "live",
+      "recorded_at": "2026-11-29T07:31:01.666Z"
     }
   ],
   "sent": [
