@@ -1,0 +1,15 @@
+{
+  "id": "01M8K2QNCYT6QJRKPKN2SX7Q2Y",
+  "ts": "2026-11-29T07:18:56.670Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The batch of runs after run 3: the ruling of devbin-vc under the pen, its decision 389, which it sent vc at 07:18Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. Run 3, the harder job on the MCP arm at 4 at once, exited 1 at 07:15:31Z by the harness of ic. It named the 5 failures of bats with their causes and the skip, in a session of 281 s with 8 API calls and USD 0.302. It missed the 3 failures of the Rust tests and the ignored test, so 6 of the 13 checks of its answer failed, and the checker caught it. The cause is in the tools, by the read of ic: cybri_logs reads a log only from its start, the Rust causes start at byte 69,414 of 70,992, Claude Code refuses one MCP answer over its cap of 25,000 tokens, and the tool sends each value twice, in its text and in its structured content. The shell of arm one reads the end of a log with tail. vc proposed a stop of runs 6 and 7, the two later runs of the MCP arm, because they repeat a known failure. devbin-vc first read the batch to go on by its rules, and then ruled: \"Runs 6 and 7 are not run, and runs 4, 5 and 8 run. ic chooses the clean way, and a run that a stop cuts is void.\" The question of a fix now went to hv in the window of devbin-vc, with the recommendation of vc: a window for logs in cybri_logs and no second copy of the text, in the client, with no change of the wire, then 3 runs again of the harder job on the MCP arm. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc."
+  }
+}

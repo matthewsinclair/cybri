@@ -1,0 +1,8 @@
+{
+  "id": "AC-d81be5b7.1",
+  "text": "cybri_logs takes from, end or start, with end the default. With end, the client asks the host for the log at its largest budget and keeps the last lines that fit the tool's budget, in their order. The answer keeps the host's shown and total, gives the number of its first line, and says when its lines are the last lines of what the host gave.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

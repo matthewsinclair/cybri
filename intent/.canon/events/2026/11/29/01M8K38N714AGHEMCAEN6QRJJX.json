@@ -1,0 +1,15 @@
+{
+  "id": "01M8K38N714AGHEMCAEN6QRJJX",
+  "ts": "2026-11-29T07:28:13.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/d81be5b7"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "cybri_logs reads from the end: the last lines of a log within the tool's budget"
+  }
+}

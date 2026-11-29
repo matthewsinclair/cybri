@@ -1,0 +1,8 @@
+{
+  "id": "AC-d81be5b7.2",
+  "text": "The tool's budget for logs has a default of 16 KB and a largest value of 40 KB, so that one answer stays under Claude Code's cap on an MCP answer. The cut of a log to its last lines is one pure function in cybrisvcs's fatline, and the command line's logs takes --from end with the same cut.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
