@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.6",
+  "text": "The MCP server guards the waits of one API call (row 4 of the review, in the batch by hv's decision 62). It takes each tool call that starts at most 0.5 s after its last answer as a part of the same batch, which is the tool calls of one API call. A cybri_wait in a batch gets a bound of at most the cap of a wait less the time since the first call of the batch started, in whole seconds, so the waits of one API call share one cap. A wait with no time left goes to the host with a bound of 0 and answers at once with where its jobs stand, and the Claude waits again in its next API call. The description of cybri_wait says that the calls of one message share the cap. The premise of the guard is read from the code of the client and of the server, and no run has shown the loss that it guards against.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

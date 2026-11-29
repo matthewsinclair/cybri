@@ -1,0 +1,16 @@
+{
+  "id": "01M8JW3VN1KFKGZCG72YBF9DWN",
+  "ts": "2026-11-29T05:23:16.257Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 44,
+    "text": "The batch after the review of hv (decisions 60 and 61 of hv): the work package ST1d6c2e2/9a3c, and its one batch of runs. What vc does, in order. One: land the stack on the END of the one chain of ic, by patch-id, after a read of each claim against its criterion (AC-9a3c7dc3.1 to .5), and push. The stack is the commit of dc, then that of cc, then that of ic. No other full run goes for a part of the batch. Two: edit the words of AC-a5eb5e67.1 for the wait that gives the end of a job, with the shape that ic banks. Three: read the statement of the harder job that ic drafts; dc gives a verb and a revision that fail with no TAP, and cc and ic say if the statement names the verbs or the refusal lists them. Four: give hv the list of the runs of the batch and its cost in one message before the batch runs. Nothing of it runs before that. Five: give hv the table of the batch (AC-cc55ce53.3), and then put go or stop on the spike to hv (AC-cc55ce53.2). The guard for waits in a row (row 4 of the review) is in the batch, by decision 62 of hv: ic adds it to its commit before its bank, with its test and its planted defect, and vc writes its criterion from the words of ic (AC-9a3c7dc3.6). Its premise is read from code, and no run has shown the loss. The restart on rhadamanth that the plan of the estate lists comes later (decision 62 of hv), so Cybri does not fold after the landing for it. Not in the batch: row 5, a bound for each item of an each step, a wait bound on a submit, and the host bank, which stays with step 5 (the lens of the policy, the window for logs, the reader for the test output of cargo, cybri/0.2, and one install on kovacs on a go of hv). The messages of the seats after the review are in the scratch of vc at 20261128/arch-review/seats-after-review.md, and the correction of cc to section 5 of the page of the review is among them."
+  }
+}
