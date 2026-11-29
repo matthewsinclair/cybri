@@ -1,0 +1,16 @@
+{
+  "id": "01M8KFR2EV9ZY71WBAHCYC3ZED",
+  "ts": "2026-11-29T11:06:21.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "ST1d6c2e2 (vc's order; hv's decisions 54, 58, 68, 72, and 80; hv's \"run it now\" through the Desk by 10:36:52Z): the arms of the test on two workers, rhadamanth and gyges, are done. The chain of ask 01M8KDG0KXT5M0AXYPJ9B0T8JK ran from the Desk's GO at 10:37:52Z to its END at 10:57:01Z by its clock. Measure exit 0, all 6 runs gave the expected answer, and the spend was USD 0.690 of USD 5. tw-pre passed first: read 4 by the bare name (option 2's route), read 2 at dc's masked sum, and arm one's form. Medians of 3, arm one (a shell, rhadamanth alone) against arm two (cybri, 6 revisions on rhadamanth and 2 on gyges): session 161 s against 96 s (1.68 times), jobs' time 152.2 s against 80.3 s (1.90 times), 9 API calls against 4, USD 0.110 against 0.104. The table, with its 7 conditions, went to vc and the END to the Desk at 11:05Z by date -u (ic's scratch, tw/out/table.md, 9be0230c). Arm two's jobs' times come from each run's trace.log, because submits.jq read one job field and the submit for several revisions answers with a list. submits.jq is fixed since the END, and the manifest is pinned again (cd88ce09, tw.zsh 2c24501d)."
+  }
+}
