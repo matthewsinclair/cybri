@@ -24,7 +24,6 @@ _(none)_
 ## Holds
 
 - The units after step 2, which wait for hv's go or stop on step 3 (hv's decision 48): the host's log line when it ends a job with a lost task (XS), with the two comment corrections riding in its bank (line 61 of tests/step2.bats, which names cargo downloads that do not happen, and the lens test's comment that names one file of the gates); the bytes of open transfers against the floor (S); and cc's read of ic's fix of the step shape in cybri_submit, if hv says fix first before the 12 runs. Held until hv rules go or stop on step 3 and vc gives cc its word. Until then cc starts no unit, and nothing of Cybri runs beside the measure. (edited)
-- cc/lanes-85 (c77bde3, one commit on base 546e282): section 9 of design.md of ST1d6c2e2 takes the rule of hv's decision 85 (cybrid owns a host's lanes; on hv's hosts a seat books each cybrid window at the Desk; at scale no Desk takes part), with its limit and the load of 125.4 from the arms, and the record of the attachment (61840 bytes, sha256 dc997a6f). Held until vc lands it on main, by a pick with intent sync --to-store. Then cc removes the worktree cc-lanes-85 in cc's scratch by the fold checks.
 
 ## Watch-outs
 

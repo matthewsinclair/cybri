@@ -464,7 +464,8 @@
       "kind": "hold",
       "seq": 9,
       "text": "cc/lanes-85 (c77bde3, one commit on base 546e282): section 9 of design.md of ST1d6c2e2 takes the rule of hv's decision 85 (cybrid owns a host's lanes; on hv's hosts a seat books each cybrid window at the Desk; at scale no Desk takes part), with its limit and the load of 125.4 from the arms, and the record of the attachment (61840 bytes, sha256 dc997a6f). Held until vc lands it on main, by a pick with intent sync --to-store. Then cc removes the worktree cc-lanes-85 in cc's scratch by the fold checks.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:16:48.389Z",
       "recorded_at": "2026-11-29T11:15:26.080Z"
     }
   ],
