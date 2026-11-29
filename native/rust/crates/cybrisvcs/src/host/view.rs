@@ -9,15 +9,18 @@
 //! items, and says how many it has.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::num::NonZeroU64;
 
 use crate::host::registry::Record;
 use crate::host::restart::accepted;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
-use crate::model::calls::LogView;
+use crate::model::calls::{LogView, Window};
 use crate::model::event::EventKind;
 use crate::model::ids::{HostName, JobId, TaskPath};
 use crate::model::lens::LensName;
+use crate::model::lines::Ends;
+pub use crate::model::lines::Lines;
 use crate::model::result::{Failure, Inputs, JobResult, JobStatus, TaskStatus, Times};
 use crate::model::seal::{ErrorsFile, SealVerdict};
 use crate::model::state::{JobState, TaskEnd, TaskState};
@@ -25,7 +28,7 @@ use crate::model::verdict::{Outcome, fold, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
-use crate::wire::shown::{FitError, Shown, ShownError, free, take};
+use crate::wire::shown::{FitError, Shown, ShownError, frame_len, free, size, take};
 
 /// What a host says of itself in each result.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -92,63 +95,45 @@ fn writes_as_itself(byte: u8) -> bool {
   (b' '..=b'~').contains(&byte) && byte != b'"' && byte != b'\\'
 }
 
-/// The lines of one task's log, as a view takes them: the first lines, and
-/// the count of all the lines.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct Lines {
-  /// The first lines.
-  pub first: Vec<Untrusted>,
-  /// The count of all the lines.
-  pub total: u64,
-}
-
-impl Lines {
-  /// The lines that a lens gives: the ones that it shows, and the count of
-  /// all of them.
-  pub fn of_lens(shown: Shown<Untrusted>) -> Lines {
-    let total = shown.total();
-    Lines {
-      first: shown.into_items(),
-      total,
-    }
-  }
-}
-
-/// Reads a log a chunk at a time, as a lens does. It keeps the first lines,
-/// as many as its budget can show, and it counts each line, kept or not. A
-/// last line with no newline is a line too, and a `\r` right before a
-/// newline is not a part of its line. A line that is longer than the budget
-/// is counted and not kept, and no later line is kept.
+/// Reads a log a chunk at a time, as a lens does. It keeps the lines of one
+/// end of it, as many as a count and its budget let it, and it counts each
+/// line, kept or not. A last line with no newline is a line too, and a `\r`
+/// right before a newline is not a part of its line. A line that is longer
+/// than the budget is counted and not kept.
 #[derive(Debug)]
 pub struct LineCount {
-  /// The bytes that the kept lines can take on the wire.
+  ends: Ends,
+  /// The most bytes of a line that the window can show.
   room: usize,
-  first: Vec<Untrusted>,
-  /// The bytes that the kept lines take on the wire.
-  kept: usize,
-  /// True once a line did not fit. No later line is kept, so that the kept
-  /// lines stay the first ones.
-  full: bool,
-  total: u64,
   /// The start of a line whose newline has not come yet, cut at the room,
   /// because a longer line cannot be shown.
   partial: Vec<u8>,
   /// True when the line that `partial` holds has bytes after the cut.
   cut: bool,
+  /// The bytes of the log before that line.
+  before: u64,
+  /// The bytes of that line so far, its newline with it.
+  line: u64,
 }
 
 impl LineCount {
-  /// A count that has read nothing, and that keeps as many lines as the
-  /// budget can show.
+  /// A count that has read nothing, and that keeps the first lines, as many
+  /// as the budget can show.
   pub fn within(budget: Budget) -> LineCount {
+    LineCount::windowed(Window::Head, None, budget)
+  }
+
+  /// A count that keeps the lines of the end `window`, at most `most` of
+  /// them, as many as the budget can show.
+  pub fn windowed(window: Window, most: Option<NonZeroU64>, budget: Budget) -> LineCount {
+    let room = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
     LineCount {
-      room: usize::try_from(budget.bytes()).unwrap_or(usize::MAX),
-      first: Vec::new(),
-      kept: 0,
-      full: false,
-      total: 0,
+      ends: Ends::new(window, most, room),
+      room,
       partial: Vec::new(),
       cut: false,
+      before: 0,
+      line: 0,
     }
   }
 
@@ -156,26 +141,26 @@ impl LineCount {
   /// the next chunk, or for [`LineCount::finish`].
   pub fn feed(&mut self, chunk: &[u8]) {
     for piece in chunk.split_inclusive(|&byte| byte == b'\n') {
+      self.line = self
+        .line
+        .saturating_add(u64::try_from(piece.len()).unwrap_or(u64::MAX));
       match piece.strip_suffix(b"\n") {
         Some(end) => {
           self.hold(end);
-          self.line();
+          self.end_line();
         }
         None => self.hold(piece),
       }
     }
   }
 
-  /// The lines: the first ones that the budget can show, and the count of
-  /// all of them.
+  /// The lines that the window holds, the count of all of them, and the bytes
+  /// of the log.
   pub fn finish(mut self) -> Lines {
     if !self.partial.is_empty() || self.cut {
-      self.line();
+      self.end_line();
     }
-    Lines {
-      first: self.first,
-      total: self.total,
-    }
+    self.ends.lines(self.before)
   }
 
   /// Adds bytes to the line that waits for its newline, up to the cut.
@@ -189,26 +174,16 @@ impl LineCount {
       .extend_from_slice(bytes.get(..room).unwrap_or(bytes));
   }
 
-  /// Counts the line that `partial` holds, and keeps it while it fits.
-  fn line(&mut self) {
-    self.total = self.total.saturating_add(1);
+  /// Gives the window the line that `partial` holds.
+  fn end_line(&mut self) {
     let raw = std::mem::take(&mut self.partial);
-    let cut = std::mem::take(&mut self.cut);
-    if self.full {
-      return;
+    if std::mem::take(&mut self.cut) {
+      self.ends.unshown();
+    } else {
+      let raw = raw.strip_suffix(b"\r").unwrap_or(&raw);
+      self.ends.push(Untrusted::from_bytes(raw), self.before);
     }
-    let raw = raw.strip_suffix(b"\r").unwrap_or(&raw);
-    let line = Untrusted::from_bytes(raw);
-    // INVARIANT: an Untrusted is a string, and serde_json cannot fail to
-    // write a string. So the size here is never the stand-in.
-    let size = serde_json::to_vec(&line).map_or(usize::MAX, |json| json.len());
-    let comma = usize::from(!self.first.is_empty());
-    if cut || self.kept.saturating_add(comma).saturating_add(size) > self.room {
-      self.full = true;
-      return;
-    }
-    self.kept += comma + size;
-    self.first.push(line);
+    self.before = self.before.saturating_add(std::mem::take(&mut self.line));
   }
 }
 
@@ -364,7 +339,7 @@ pub fn result(
   record: &Record,
   state: JobState,
   about: &About,
-  mut lines: BTreeMap<TaskPath, Lines>,
+  mut lines: BTreeMap<TaskPath, Vec<Lines>>,
   budget: Budget,
 ) -> Result<JobResult, ViewError> {
   let plan = plan(record)?;
@@ -381,7 +356,7 @@ pub fn result(
   let failed: Vec<Failure> = failed(&plan, &ends, verdict.is_some())
     .iter()
     .map(|task| {
-      let total = lines.get(&task.path).map_or(0, |held| held.total);
+      let total = lines.get(&task.path).map_or(0, |parts| total_of(parts));
       Ok(Failure {
         task: task.path,
         verb: task.verb.clone(),
@@ -417,8 +392,8 @@ pub fn result(
   view.reasons = take(folded.reasons, reasons_total, &mut free)?;
   let mut shown = take(failed, failures_total, &mut free)?.into_items();
   for failure in &mut shown {
-    if let Some(held) = lines.remove(&failure.task) {
-      failure.lines = take(held.first, held.total, &mut free)?;
+    if let Some(parts) = lines.remove(&failure.task) {
+      failure.lines = shared(parts, &mut free)?;
     }
   }
   view.failures = Shown::cut(shown, failures_total)?;
@@ -426,13 +401,119 @@ pub fn result(
 }
 
 /// The lines of one stream of a task's log, within the budget.
-pub fn logs(lines: Lines, budget: Budget) -> Result<LogView, ViewError> {
+pub fn logs(lines: Lines, raw: bool, budget: Budget) -> Result<LogView, ViewError> {
+  let total = lines.total;
+  // The answer is measured with the widest values that its numbers can
+  // take, so the values that it gives never pass the budget.
   let mut view = LogView {
-    lines: Shown::cut(Vec::new(), lines.total)?,
+    lines: Shown::cut(Vec::new(), total)?,
+    first_line: Some(total.max(1)),
+    bytes_before: raw.then_some(lines.length),
   };
   let mut free = free(&view, budget)?;
-  view.lines = take(lines.first, lines.total, &mut free)?;
+  view.lines = fitted(lines.held, total, lines.window, &mut free)?;
+  let shown = view.lines.shown();
+  view.first_line = (shown > 0).then(|| match lines.window {
+    Window::Head => 1,
+    Window::Tail => total.saturating_sub(shown).saturating_add(1),
+  });
+  let shown = usize::try_from(shown).unwrap_or(usize::MAX);
+  view.bytes_before = raw.then(|| match lines.window {
+    Window::Head => 0,
+    Window::Tail => {
+      // The shown lines are the last of the held ones.
+      let first = lines.before.len().checked_sub(shown);
+      let found = first.and_then(|at| lines.before.get(at));
+      found.copied().unwrap_or(lines.length)
+    }
+  });
   Ok(view)
+}
+
+/// The items of the held lines that fit the free bytes, from the end of the
+/// view that the window shows, in their order.
+fn fitted(
+  mut held: Vec<Untrusted>,
+  total: u64,
+  window: Window,
+  free: &mut usize,
+) -> Result<Shown<Untrusted>, ViewError> {
+  match window {
+    Window::Head => Ok(take(held, total, free)?),
+    Window::Tail => {
+      held.reverse();
+      let mut items = take(held, total, free)?.into_items();
+      items.reverse();
+      Ok(Shown::cut(items, total)?)
+    }
+  }
+}
+
+/// The count of all the lines of a failure's parts.
+fn total_of(parts: &[Lines]) -> u64 {
+  parts
+    .iter()
+    .fold(0, |total, part| total.saturating_add(part.total))
+}
+
+/// A failure's lines from its parts, in their order: one part, or more, as
+/// the two streams of a failure that has no lens. Each part takes its own end
+/// of an even share of the free bytes, and a part that needs less than its
+/// share leaves the rest to the others.
+fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewError> {
+  let total = total_of(&parts);
+  if parts.len() <= 1 {
+    return match parts.into_iter().next() {
+      Some(part) => fitted(part.held, part.total, part.window, free),
+      None => Ok(Shown::cut(Vec::new(), 0)?),
+    };
+  }
+  let empty = Shown::<Untrusted>::cut(Vec::new(), total)?;
+  let place = size(&empty).map_err(FitError::from)?.saturating_add(*free);
+  let mut room = place.saturating_sub(frame_len(total));
+  // Each line takes its bytes and a comma.
+  let costs = parts
+    .iter()
+    .map(|part| part.held.iter().map(cost).collect::<Result<Vec<_>, _>>())
+    .collect::<Result<Vec<_>, _>>()?;
+  let need = |at: usize| costs[at].iter().copied().fold(0, usize::saturating_add);
+  let mut order: Vec<usize> = (0..parts.len()).collect();
+  order.sort_by_key(|&at| need(at));
+  let mut keep = vec![0; parts.len()];
+  for (done, &at) in order.iter().enumerate() {
+    let mut share = room / (order.len() - done);
+    let mut from_end = costs[at].clone();
+    if parts[at].window == Window::Tail {
+      from_end.reverse();
+    }
+    for bytes in from_end {
+      if bytes > share {
+        break;
+      }
+      share -= bytes;
+      room = room.saturating_sub(bytes);
+      keep[at] += 1;
+    }
+  }
+  let items: Vec<Untrusted> = parts
+    .into_iter()
+    .zip(keep)
+    .flat_map(|(part, keep)| {
+      let skip = match part.window {
+        Window::Head => 0,
+        Window::Tail => part.held.len().saturating_sub(keep),
+      };
+      part.held.into_iter().skip(skip).take(keep)
+    })
+    .collect();
+  let shown = Shown::cut(items, total)?;
+  *free = place.saturating_sub(size(&shown).map_err(FitError::from)?);
+  Ok(shown)
+}
+
+/// The bytes that one line takes in a list on the wire, with its comma.
+fn cost(line: &Untrusted) -> Result<usize, ViewError> {
+  Ok(size(line).map_err(FitError::from)?.saturating_add(1))
 }
 
 /// The job's plan.

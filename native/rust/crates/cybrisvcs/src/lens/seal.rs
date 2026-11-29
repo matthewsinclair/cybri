@@ -31,7 +31,9 @@ use std::collections::BTreeSet;
 use serde_json::{Map, Value};
 
 use crate::model::TestCounts;
+use crate::model::calls::Window;
 use crate::model::ids::Rev;
+use crate::model::lines::{Ends, Lines};
 use crate::model::seal::{
   GATES_MAX, GateName, SealCounts, SealGate, SealMark, SealRead, SealRow, SealVerdict, Unread,
   UnreadCause, VERSIONS_MAX,
@@ -53,9 +55,6 @@ pub const LINE_MAX: usize = 512;
 /// The most digits of a count or of an exit code.
 pub const DIGITS_MAX: u32 = 15;
 
-/// The most seal lines that the lens keeps as text for a view.
-pub const SHOWN_MAX: usize = 2 * GATES_MAX;
-
 /// The seal lens over one task's stdout, fed a chunk at a time.
 #[derive(Debug)]
 pub struct Seal {
@@ -72,10 +71,9 @@ pub struct Seal {
   unread_lines: u64,
   versions: Vec<String>,
   causes: BTreeSet<UnreadCause>,
-  /// The text of the first seal lines, for a view.
-  shown: Vec<Untrusted>,
-  /// Each seal line, shown or not.
-  seal_lines: u64,
+  /// The seal lines that the lens's window holds, and the count of all of
+  /// them, for a view.
+  shown: Ends,
 }
 
 /// What one line with the prefix is.
@@ -111,9 +109,22 @@ impl Seal {
       unread_lines: 0,
       versions: Vec::new(),
       causes: BTreeSet::new(),
-      shown: Vec::new(),
-      seal_lines: 0,
+      shown: Ends::new(
+        Window::Head,
+        None,
+        usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX),
+      ),
     }
+  }
+
+  /// The same lens, which keeps its seal lines for a view in `shown`.
+  pub fn keeping(self, shown: Ends) -> Seal {
+    Seal { shown, ..self }
+  }
+
+  /// The seal lines that the window holds.
+  pub fn held(&self) -> Lines {
+    self.shown.lines(0)
   }
 
   /// Reads a chunk of the stdout. A line that the chunk does not end waits
@@ -170,7 +181,8 @@ impl Seal {
 
   /// The seal lines of the stdout, as text from the run, cut to the budget.
   pub fn lines(&self, budget: Budget) -> Result<Shown<Untrusted>, FitError> {
-    shown::fit_first(self.shown.clone(), self.seal_lines, budget)
+    let held = self.held();
+    shown::fit_first(held.held, held.total, budget)
   }
 
   /// Adds bytes to the line that waits for its newline, up to one byte past
@@ -190,11 +202,8 @@ impl Seal {
     if !raw.starts_with(PREFIX.as_bytes()) {
       return;
     }
-    self.seal_lines = self.seal_lines.saturating_add(1);
     let text = String::from_utf8_lossy(&raw);
-    if self.shown.len() < SHOWN_MAX {
-      self.shown.push(Untrusted::from_text(&text));
-    }
+    self.shown.push(Untrusted::from_text(&text), 0);
     match classify(&text, len, &self.rev) {
       Kind::Taken(gate, marks, errors) if self.row.gates.len() < GATES_MAX => {
         self.row.gates.push(gate);

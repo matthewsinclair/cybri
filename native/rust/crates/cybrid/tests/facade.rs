@@ -18,6 +18,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs::{self, Permissions};
+use std::num::NonZeroU64;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::slice;
@@ -31,7 +32,7 @@ use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::workspace::Repos;
 use cybrisvcs::host::{Config, Host, VERSION, devbin};
 use cybrisvcs::job::files::Program;
-use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited};
+use cybrisvcs::model::calls::{Caller, JobRef, JobView, LogsOf, Submit, Waited, Window};
 use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
 use cybrisvcs::model::ids::{
@@ -80,6 +81,8 @@ fn logs(job: &JobId, step: u32, stream: Stream, lens: Option<LensName>, budget: 
     task: task(step),
     stream,
     lens,
+    window: Window::Head,
+    lines: None,
     budget,
   }
 }
@@ -993,4 +996,118 @@ fn a_failed_seal_task_shows_the_lines_of_its_kept_errors_files() {
       "not ok 1 - a test of the third gate",
     ]
   );
+}
+
+/// The logs of the first task's stdout, at the default budget, with no window
+/// named.
+fn default_logs(job: &JobId, lens: Option<LensName>) -> LogsOf {
+  LogsOf {
+    window: Window::default(),
+    ..logs(job, 0, Stream::Stdout, lens, Budget::DEFAULT)
+  }
+}
+
+// AT-81f8306a.43: logs shows the last lines of the view by default, the first
+// ones for a head window, and at most the lines that it asks for. It gives
+// the place of the first line shown, and for a view with no lens the bytes of
+// the raw log before it. Through a lens the window cuts the lens's lines, and
+// there are no such bytes (C11).
+#[test]
+fn logs_shows_the_end_of_the_view_that_it_asks_for() {
+  let dir = TestDir::new("facade-logs-window");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let all = ["1", "2", "3", "4", "5"];
+  let last = all[all.len() - 1];
+  let printed = "not ok 1 a\\nnot ok 2 b\\n1..2\\n";
+  let job = Job {
+    steps: vec![
+      step("seq", &[all[0], last]).unwrap(),
+      seen_by("printf", &[printed], Some(LensName::Tap)).unwrap(),
+    ],
+    codes: Vec::new(),
+    verdict: Verdict::Fail,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+  let view_of = |asked: LogsOf| facade.logs(&Caller::Local, asked).unwrap();
+
+  let whole = view_of(default_logs(&id, None));
+  assert_eq!(texts(&whole.lines), all);
+  assert_eq!(whole.first_line, Some(1));
+  assert_eq!(whole.bytes_before, Some(0));
+
+  let few = 2;
+  let most = NonZeroU64::new(u64::try_from(few).unwrap());
+  let skipped = all.len() - few;
+  let bytes = all[..skipped]
+    .iter()
+    .map(|line| line.len() + 1)
+    .sum::<usize>();
+  let tail = view_of(LogsOf {
+    lines: most,
+    ..default_logs(&id, None)
+  });
+  assert_eq!(texts(&tail.lines), all[skipped..]);
+  assert_eq!(tail.lines.total(), u64::try_from(all.len()).unwrap());
+  assert_eq!(tail.first_line, u64::try_from(skipped + 1).ok());
+  assert_eq!(tail.bytes_before, u64::try_from(bytes).ok());
+
+  let head = view_of(LogsOf {
+    window: Window::Head,
+    lines: most,
+    ..default_logs(&id, None)
+  });
+  assert_eq!(texts(&head.lines), all[..few]);
+  assert_eq!(head.first_line, Some(1));
+  assert_eq!(head.bytes_before, Some(0));
+
+  let failures = view_of(LogsOf {
+    task: task(1),
+    lines: NonZeroU64::new(1),
+    ..default_logs(&id, Some(LensName::Tap))
+  });
+  assert_eq!(texts(&failures.lines), ["not ok 2 b"]);
+  assert_eq!(failures.first_line, Some(failures.lines.total()));
+  assert_eq!(failures.bytes_before, None);
+}
+
+// AT-81f8306a.44: a failure with no lens shows the last lines of each stream
+// that is not empty, stderr first, each in its share of the budget, so a long
+// stream never hides the other one (C11).
+#[test]
+fn a_failure_with_no_lens_shows_the_end_of_each_of_its_streams() {
+  let dir = TestDir::new("facade-failure-tails");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let most = 10_000_u64;
+  let script = format!("seq 1 {most}; echo boom >&2; exit 1");
+  let job = Job {
+    steps: vec![step("sh", &["-c", &script]).unwrap()],
+    codes: vec![1],
+    verdict: Verdict::Fail,
+  };
+  let id = facade
+    .submit(&Caller::Local, submit_of("r1", &job).unwrap())
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
+
+  let result = facade
+    .result(&Caller::Local, view(&id, Budget::DEFAULT))
+    .unwrap();
+  let shown = texts(&result.failures.items()[0].lines);
+  assert_eq!(shown[0], "boom", "{shown:?}");
+  let numbers: Vec<u64> = shown[1..]
+    .iter()
+    .map(|line| line.parse().unwrap())
+    .collect();
+  assert!(numbers.len() > 1, "{shown:?}");
+  let first = numbers[0];
+  let want: Vec<u64> = (first..=most).collect();
+  assert_eq!(numbers, want, "the last lines of stdout, in their order");
+  assert_eq!(result.failures.items()[0].lines.total(), most + 1);
 }

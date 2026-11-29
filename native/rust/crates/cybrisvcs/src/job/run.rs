@@ -615,6 +615,8 @@ mod tests {
   use crate::job::files::{CancelAsk, Program, TMPDIR};
   use crate::job::testdir::{TestDir, spec, step};
   use crate::lens::seal;
+  use crate::model::calls::Window;
+  use crate::model::lines::Ends;
   use crate::model::seal::{GateName, SealMark};
   use crate::model::{LensName, TestCounts};
   use crate::wire::budget::Budget;
@@ -1287,9 +1289,15 @@ mod tests {
       [GateName::parse("SHELL")]
     );
     let log = job.task(FIRST).log(Stream::Stdout);
+    let room = usize::try_from(Budget::DEFAULT.bytes()).unwrap();
     let lines = HostLenses
-      .lines(&LensName::DevbinSeal, &rev, &log, Budget::DEFAULT)
+      .lines(
+        &LensName::DevbinSeal,
+        &rev,
+        &log,
+        Ends::new(Window::Head, None, room),
+      )
       .unwrap();
-    assert_eq!(lines.items(), printed.map(Untrusted::from_text));
+    assert_eq!(lines.held, printed.map(Untrusted::from_text));
   }
 }

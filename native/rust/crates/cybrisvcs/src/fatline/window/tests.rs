@@ -30,6 +30,8 @@ fn line(n: u64) -> Untrusted {
 fn view(count: u64, shown: u64) -> LogView {
   LogView {
     lines: Shown::cut((1..=shown).map(line).collect(), count).unwrap(),
+    first_line: None,
+    bytes_before: None,
   }
 }
 
@@ -135,6 +137,8 @@ fn a_line_that_does_not_fit_stops_the_cut_so_the_lines_shown_have_no_gap() {
   items.extend(lines_of(at + 1, count));
   let log = LogView {
     lines: Shown::all(items),
+    first_line: None,
+    bytes_before: None,
   };
   let end = window(log.clone(), Window::default(), Budget::MIN).unwrap();
   assert_eq!(end.lines.items(), lines_of(at + 1, count));
@@ -153,6 +157,8 @@ fn a_window_that_shows_no_line_gives_no_first_line_and_still_the_log_s_count() {
   let count = u64::try_from(items.len()).unwrap();
   let log = LogView {
     lines: Shown::all(items),
+    first_line: None,
+    bytes_before: None,
   };
   let cut = window(log, Window::default(), Budget::MIN).unwrap();
   assert_eq!(cut.lines.shown(), 0);

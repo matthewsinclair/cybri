@@ -414,7 +414,11 @@ impl Answer for Fake {
       .unwrap()
       .clone()
       .unwrap_or_else(|| Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]));
-    let view = LogView { lines };
+    let view = LogView {
+      lines,
+      first_line: None,
+      bytes_before: None,
+    };
     self.answer(Method::Logs, caller, &logs, view)
   }
 

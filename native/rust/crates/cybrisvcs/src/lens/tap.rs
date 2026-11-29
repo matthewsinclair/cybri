@@ -21,6 +21,8 @@
 use std::collections::BTreeSet;
 
 use crate::model::TestCounts;
+use crate::model::calls::Window;
+use crate::model::lines::{Ends, Lines};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
 use crate::wire::shown::{self, FitError, Shown};
@@ -30,7 +32,7 @@ use crate::wire::shown::{self, FitError, Shown};
 pub const READ_LIMIT: usize = 64 * 1024;
 
 /// Reads TAP, and keeps its counts and the lines of its failures.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct Tap {
   /// The stream that the lens reads now.
   stream: Stream,
@@ -50,20 +52,47 @@ pub struct Tap {
   partial: Vec<u8>,
   /// True while the lines that follow belong to a failure.
   in_failure: bool,
-  /// The first lines of the failures, as many as the largest budget can show.
-  kept: Vec<Untrusted>,
-  kept_bytes: usize,
-  /// True once a line did not fit in `kept`. No later line is kept, so that
-  /// the kept lines stay the first ones.
-  full: bool,
-  /// Every line of the failures, kept or not.
-  failure_lines: u64,
+  /// The lines of the failures that the lens's window holds, and the count of
+  /// all of them.
+  kept: Ends,
+}
+
+impl Default for Tap {
+  fn default() -> Tap {
+    Tap::new()
+  }
 }
 
 impl Tap {
-  /// A lens that has read nothing.
+  /// A lens that has read nothing, and that keeps the first lines of the
+  /// failures, as many as the largest budget can show.
   pub fn new() -> Tap {
-    Tap::default()
+    let most = usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX);
+    Tap::keeping(Ends::new(Window::Head, None, most))
+  }
+
+  /// A lens that has read nothing, and that keeps the failures' lines in
+  /// `kept`.
+  pub fn keeping(kept: Ends) -> Tap {
+    Tap {
+      stream: Stream::default(),
+      earlier_planned: 0,
+      earlier_missing: 0,
+      ok: 0,
+      not_ok: 0,
+      skipped: 0,
+      todo: 0,
+      bailed: false,
+      repeated: 0,
+      partial: Vec::new(),
+      in_failure: false,
+      kept,
+    }
+  }
+
+  /// The lines of the failures that the window holds.
+  pub fn held(&self) -> Lines {
+    self.kept.lines(0)
   }
 
   /// Reads a chunk of a task's output. A line that the chunk does not end
@@ -113,7 +142,8 @@ impl Tap {
   /// out. They are cut to the budget, and the view says how many lines it
   /// left out.
   pub fn lines(&self, budget: Budget) -> Result<Shown<Untrusted>, FitError> {
-    shown::fit_first(self.kept.clone(), self.failure_lines, budget)
+    let held = self.held();
+    shown::fit_first(held.held, held.total, budget)
   }
 
   /// Adds bytes to the line that waits for its newline, up to the limit.
@@ -183,22 +213,9 @@ impl Tap {
     }
   }
 
-  /// Counts a line of a failure, and keeps it while the largest budget
-  /// could still show it.
+  /// Gives the window a line of a failure.
   fn keep(&mut self, raw: &[u8]) {
-    self.failure_lines += 1;
-    if self.full {
-      return;
-    }
-    let line = Untrusted::from_bytes(raw);
-    let size = line.as_str().len();
-    let limit = usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX);
-    if self.kept_bytes.saturating_add(size) > limit {
-      self.full = true;
-      return;
-    }
-    self.kept_bytes += size;
-    self.kept.push(line);
+    self.kept.push(Untrusted::from_bytes(raw), 0);
   }
 }
 

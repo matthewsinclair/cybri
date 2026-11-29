@@ -268,10 +268,12 @@ fn a_result_after_the_job_s_end_has_its_verdict_its_failures_and_their_lines() {
   let total = u64::try_from(first.len()).unwrap() + 1;
   let lines = BTreeMap::from([(
     path(1),
-    Lines {
-      first: first.clone(),
+    vec![Lines {
+      held: first.clone(),
       total,
-    },
+      window: Window::Head,
+      ..Lines::default()
+    }],
   )]);
 
   let view = result(
@@ -315,14 +317,16 @@ fn a_result_keeps_to_the_smallest_budget_and_says_what_it_left_out() {
     kinds.chain([job_ended(Verdict::Fail)]).collect(),
   );
   let line = Untrusted::from_text(&"x".repeat(bytes(Budget::MIN)));
-  let lines: BTreeMap<TaskPath, Lines> = (0..many)
+  let lines: BTreeMap<TaskPath, Vec<Lines>> = (0..many)
     .map(|step| {
       (
         path(step),
-        Lines {
-          first: vec![line.clone()],
+        vec![Lines {
+          held: vec![line.clone()],
           total: 1,
-        },
+          window: Window::Head,
+          ..Lines::default()
+        }],
       )
     })
     .collect();
@@ -342,7 +346,13 @@ fn a_log_view_fits_its_budget_and_counts_every_line() {
     .collect();
   let total = u64::try_from(first.len()).unwrap() + 1;
 
-  let view = logs(Lines { first, total }, Budget::MIN).unwrap();
+  let lines = Lines {
+    held: first,
+    total,
+    window: Window::Head,
+    ..Lines::default()
+  };
+  let view = logs(lines, true, Budget::MIN).unwrap();
 
   assert!(size(&view).unwrap() <= bytes(Budget::MIN));
   assert_eq!(view.lines.total(), total);
@@ -411,6 +421,8 @@ fn largest_frames() -> [usize; 3] {
   };
   let logs = LogView {
     lines: Shown::cut(Vec::new(), u64::MAX).unwrap(),
+    first_line: Some(u64::MAX),
+    bytes_before: Some(u64::MAX),
   };
   [
     size(&status).unwrap(),
@@ -437,10 +449,14 @@ fn a_line_count_keeps_each_line_whole_across_chunks_and_counts_a_last_line_with_
   count.feed(b"o\nthree\r");
   count.feed(b"\nfour");
   let lines = count.finish();
-  let texts: Vec<&str> = lines.first.iter().map(Untrusted::as_str).collect();
+  let texts: Vec<&str> = lines.held.iter().map(Untrusted::as_str).collect();
   assert_eq!(texts, ["one", "two", "three", "four"]);
   assert_eq!(lines.total, u64::try_from(texts.len()).unwrap());
-  assert_eq!(LineCount::within(Budget::MIN).finish(), Lines::default());
+  let none = Lines {
+    window: Window::Head,
+    ..Lines::default()
+  };
+  assert_eq!(LineCount::within(Budget::MIN).finish(), none);
 }
 
 #[test]
@@ -450,7 +466,30 @@ fn a_line_longer_than_the_budget_is_counted_and_neither_it_nor_a_later_line_is_k
   let mut count = LineCount::within(Budget::MIN);
   count.feed(log.as_bytes());
   let lines = count.finish();
-  let texts: Vec<&str> = lines.first.iter().map(Untrusted::as_str).collect();
+  let texts: Vec<&str> = lines.held.iter().map(Untrusted::as_str).collect();
   assert_eq!(texts, ["first"]);
   assert_eq!(lines.total, u64::try_from(log.lines().count()).unwrap());
+}
+
+// AT-81f8306a.43: a tail window keeps the end of the view as one run: a line
+// too long to show drops the lines before it. Each line that it holds says
+// how many bytes of the log come before it (C11).
+#[test]
+fn a_tail_window_holds_the_lines_after_the_last_one_too_long_to_show() {
+  let long = "x".repeat(bytes(Budget::MIN) + 1);
+  let lines = ["a", long.as_str(), "b", "c"];
+  let log: String = lines.iter().map(|line| format!("{line}\n")).collect();
+  let mut count = LineCount::windowed(Window::Tail, None, Budget::MIN);
+  count.feed(log.as_bytes());
+  let held = count.finish();
+  let texts: Vec<&str> = held.held.iter().map(Untrusted::as_str).collect();
+  let after = 2;
+  assert_eq!(texts, lines[after..]);
+  assert_eq!(held.total, u64::try_from(lines.len()).unwrap());
+  assert_eq!(held.length, u64::try_from(log.len()).unwrap());
+  let before: Vec<u64> = (after..lines.len())
+    .map(|at| lines[..at].iter().map(|line| line.len() + 1).sum::<usize>())
+    .map(|bytes| u64::try_from(bytes).unwrap())
+    .collect();
+  assert_eq!(held.before, before);
 }

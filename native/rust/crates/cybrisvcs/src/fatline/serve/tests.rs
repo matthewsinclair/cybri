@@ -62,6 +62,8 @@ fn params_of(method: Method) -> Option<Value> {
       task: TaskPath::Step { step: 0 },
       stream: Stream::Stderr,
       lens: Some(LensName::Tap),
+      window: Default::default(),
+      lines: None,
       budget: Budget::DEFAULT,
     }),
     Method::Cancel => serde_json::to_value(JobRef { job: job() }),

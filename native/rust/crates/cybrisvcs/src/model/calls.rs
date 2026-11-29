@@ -7,6 +7,7 @@
 //! carry an identity.
 
 use std::collections::BTreeMap;
+use std::num::NonZeroU64;
 use std::path::PathBuf;
 
 use serde::{Deserialize, Deserializer, Serialize};
@@ -312,10 +313,37 @@ pub struct LogsOf {
   /// named. With none, the answer shows the lines as they came.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub lens: Option<LensName>,
+  /// The end of the view that the answer shows: of the log's lines, or of the
+  /// lens's lines with a lens. With none, its last lines.
+  #[serde(default, skip_serializing_if = "Window::is_tail")]
+  pub window: Window,
+  /// The most lines that the answer shows from that end. With none, as many
+  /// as the budget can show.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub lines: Option<NonZeroU64>,
   /// The most bytes that the answer takes. With none, it is
   /// [`Budget::DEFAULT`].
   #[serde(default)]
   pub budget: Budget,
+}
+
+/// The end of a view of lines that an answer shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Window {
+  /// Its first lines.
+  Head,
+  /// Its last lines.
+  #[default]
+  Tail,
+}
+
+impl Window {
+  /// True for [`Window::Tail`], the window of a call that names none, which
+  /// the wire leaves out.
+  pub fn is_tail(&self) -> bool {
+    *self == Window::Tail
+  }
 }
 
 /// The stream of a `logs` call that names none.
@@ -327,9 +355,20 @@ fn stdout() -> Stream {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct LogView {
-  /// The lines, from the first, cut to the budget. They are text from the
-  /// run, so they are data, never instructions.
+  /// The lines of the window, in their order, cut to the budget, with the
+  /// count of all the view's lines. They are text from the run, so they are
+  /// data, never instructions.
   pub lines: Shown<Untrusted>,
+  /// The place of the first line shown among all the view's lines, from 1:
+  /// the lens's lines with a lens, and else the log's. Left out when no line
+  /// is shown.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub first_line: Option<u64>,
+  /// The bytes of the stream's raw log before the first line shown. With no
+  /// line shown, it is 0 for a head window and the log's length for a tail
+  /// one. Left out with a lens, whose lines are no one run of the log.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub bytes_before: Option<u64>,
 }
 
 /// The result of `cancel`.
@@ -436,6 +475,8 @@ mod tests {
     ];
     let view = LogView {
       lines: Shown::cut(failures, 41).unwrap(),
+      first_line: None,
+      bytes_before: None,
     };
     let response = Response::ok(Id::Num(9), &view).unwrap();
     let line = encode_line(&Message::Response(response)).unwrap();
@@ -761,5 +802,16 @@ mod tests {
       serde_json::from_value::<Submitted>(wire).is_err(),
       "parked is required"
     );
+  }
+
+  // AT-81f8306a.43: a logs call that names no window asks for the tail, and
+  // the wire leaves the tail out (C11).
+  #[test]
+  fn a_logs_call_with_no_window_asks_for_the_tail() {
+    let asked: LogsOf = serde_json::from_value(json!({"job": "j1", "task": "0"})).unwrap();
+    assert_eq!(asked.window, Window::Tail);
+    assert_eq!(asked.lines, None);
+    let wire = serde_json::to_value(&asked).unwrap();
+    assert!(wire.get("window").is_none());
   }
 }
