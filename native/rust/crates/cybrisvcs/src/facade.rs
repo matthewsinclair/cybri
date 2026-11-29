@@ -74,7 +74,7 @@ impl Facade {
 }
 
 impl Answer for Facade {
-  fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
+  fn admit(&self, caller: &Caller) -> Result<Caller, Refusal> {
     self.host.admit(caller)
   }
 

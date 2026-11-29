@@ -14,6 +14,7 @@ use crate::model::grant::Widenings;
 use crate::model::ids::{
   IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
 };
+use crate::model::state::JobState;
 use crate::model::tree::BundleError;
 use crate::model::work::WorkError;
 use crate::wire::{ErrorKind, Method};
@@ -138,6 +139,34 @@ pub enum Refusal {
   /// needs to call again.
   #[error("the host stops, so it takes no more calls")]
   HostStopping {},
+  /// The caller is not the policy's approver, so it can neither list nor
+  /// grant an approval. The detail is an empty object: the caller's own
+  /// identity is the one fact, and the caller knows it.
+  #[error("only the host's approver lists and grants approvals")]
+  NotApprover {},
+  /// The policy's approver called a method other than hello and the
+  /// approvals, which are all that the host serves it.
+  #[error("the approver calls only hello and the approvals, and {} is neither", .method.as_str())]
+  ApprovalsOnly {
+    /// The method that the approver called.
+    method: Method,
+  },
+  /// A grant names a digest that is not the digest of the parked job's
+  /// work. The detail names the job alone, so a wrong digest shows nothing
+  /// of the right one.
+  #[error("the grant of job {job} names a digest that is not its work's")]
+  DigestMismatch {
+    /// The job.
+    job: JobId,
+  },
+  /// A grant names a job that is not parked.
+  #[error("job {job} is not parked")]
+  NotParked {
+    /// The job.
+    job: JobId,
+    /// Where the job stands.
+    state: JobState,
+  },
   /// The host failed in a way that the call did not cause.
   #[error("the host failed: {what}")]
   Internal {
@@ -172,6 +201,10 @@ impl Refusal {
       Refusal::ChunkOutOfOrder { .. } => ErrorKind::ChunkOutOfOrder,
       Refusal::BundleRefused { .. } => ErrorKind::BundleRefused,
       Refusal::HostStopping {} => ErrorKind::HostStopping,
+      Refusal::NotApprover {} => ErrorKind::NotApprover,
+      Refusal::ApprovalsOnly { .. } => ErrorKind::ApprovalsOnly,
+      Refusal::DigestMismatch { .. } => ErrorKind::DigestMismatch,
+      Refusal::NotParked { .. } => ErrorKind::NotParked,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -219,6 +252,22 @@ impl Refusal {
         "each job goes on: connect again when cybrid is back on this host, and call again"
           .to_owned()
       }
+      Refusal::NotApprover {} => {
+        "ask the human to grant it, with the approver's key on the human's machine".to_owned()
+      }
+      Refusal::ApprovalsOnly { .. } => format!(
+        "call {} or {}, or connect with an agent's key",
+        Method::ApprovalsList.as_str(),
+        Method::ApprovalsGrant.as_str()
+      ),
+      Refusal::DigestMismatch { job } => format!(
+        "call {} again, and grant job {job} with the digest that it shows",
+        Method::ApprovalsList.as_str()
+      ),
+      Refusal::NotParked { .. } => format!(
+        "call {} for the jobs that wait for a grant",
+        Method::ApprovalsList.as_str()
+      ),
       Refusal::Internal { .. } => {
         "call again once, and if the host fails again, tell the host's owner".to_owned()
       }
@@ -308,6 +357,17 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       why: BundleError::NotItsDigest,
     },
     Refusal::HostStopping {},
+    Refusal::NotApprover {},
+    Refusal::ApprovalsOnly {
+      method: Method::Submit,
+    },
+    Refusal::DigestMismatch {
+      job: JobId::parse("j2").unwrap(),
+    },
+    Refusal::NotParked {
+      job: JobId::parse("j3").unwrap(),
+      state: JobState::Running,
+    },
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
     },
@@ -401,6 +461,45 @@ mod tests {
       serde_json::to_value(refused).unwrap(),
       json!({ "bundle": bundle, "why": { "size_changed": { "first": 1, "size": 2 } } })
     );
+  }
+
+  // AT-81f8306a.22: the refusals of the approvals have the kinds and the
+  // codes of ic's table, 1018 to 1021, and their details: not_approver an
+  // empty object, approvals_only the method, digest_mismatch the job with
+  // no digest, and not_parked the job and its state (C17).
+  #[test]
+  fn the_refusals_of_the_approvals_have_their_codes_and_their_details() {
+    let job = JobId::parse("j1").unwrap();
+    for (refusal, code, detail) in [
+      (Refusal::NotApprover {}, 1018, json!({})),
+      (
+        Refusal::ApprovalsOnly {
+          method: Method::Submit,
+        },
+        1019,
+        json!({"method": "submit"}),
+      ),
+      (
+        Refusal::DigestMismatch { job: job.clone() },
+        1020,
+        json!({"job": "j1"}),
+      ),
+      (
+        Refusal::NotParked {
+          job,
+          state: JobState::Queued,
+        },
+        1021,
+        json!({"job": "j1", "state": "queued"}),
+      ),
+    ] {
+      assert_eq!(
+        ErrorKind::from_code(code),
+        Some(refusal.kind()),
+        "{refusal:?}"
+      );
+      assert_eq!(serde_json::to_value(&refusal).unwrap(), detail);
+    }
   }
 
   #[test]

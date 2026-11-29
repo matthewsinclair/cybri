@@ -8,14 +8,18 @@ use crate::wire::Untrusted;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum JobState {
+  /// The host has accepted the job, and it waits for the human's grant
+  /// before its admission, with no lane and no task: its plan has a verb
+  /// that publishes, or a verb above its caller's ceiling. A grant moves it
+  /// to queued. A cancel ends it, and a restart of cybrid keeps it parked.
+  /// The job's bound does not count the time that it is parked.
+  Parked,
   /// The host has accepted the job. It waits for its lane.
   Queued,
   /// The host has admitted the job, and makes its workspace.
   Preparing,
   /// At least one task runs.
   Running,
-  /// No task runs, and at least one task waits for the human's approval.
-  Waiting,
   /// Every task has ended. The job has a verdict, and its state never
   /// changes again.
   Ended,
@@ -29,8 +33,6 @@ pub enum TaskState {
   Planned,
   /// Its process runs.
   Running,
-  /// It waits for the human's approval.
-  Waiting,
   /// It has ended. Its end never changes.
   Ended,
 }
@@ -65,8 +67,6 @@ pub enum TaskEnd {
     /// Why it did not start.
     why: NotRun,
   },
-  /// The task waited for an approval, and the human refused it.
-  Refused,
   /// The host could not run the task, or could not keep its log whole.
   HostFault {
     /// What the host could not do.
@@ -123,7 +123,6 @@ mod tests {
       TaskEnd::NotRun {
         why: NotRun::EarlierStep { step: 2 },
       },
-      TaskEnd::Refused,
       TaskEnd::HostFault {
         fault: HostFault::Disk,
         detail: Untrusted::from_text("no space left on device"),

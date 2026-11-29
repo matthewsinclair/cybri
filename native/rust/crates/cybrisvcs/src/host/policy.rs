@@ -416,26 +416,53 @@ impl Policy {
     })
   }
 
+  /// Admits a caller at `hello`, and gives the caller that the host serves.
+  /// The host's own user needs no entry. An identity that is the policy's
+  /// approver is admitted as [`Caller::Approver`], which the host serves
+  /// only hello and the approvals. Each other identity is one of the
+  /// policy's identities, or it gets `identity_unknown`.
+  pub fn admit(&self, caller: &Caller) -> Result<Caller, Refusal> {
+    match caller {
+      Caller::Local => Ok(Caller::Local),
+      Caller::Agent(identity) | Caller::Approver(identity)
+        if self.approver.as_ref() == Some(identity) =>
+      {
+        Ok(Caller::Approver(identity.clone()))
+      }
+      Caller::Agent(identity) if self.identities.contains_key(identity) => Ok(caller.clone()),
+      Caller::Agent(identity) | Caller::Approver(identity) => Err(Refusal::IdentityUnknown {
+        identity: identity.clone(),
+      }),
+    }
+  }
+
   /// The project that the caller can use. The host's own user can use each
   /// project of the policy, and an agent only a project that its grant
   /// names. For an agent, an identity that the policy does not have gets
   /// `identity_unknown`, and a project that its grant does not name gets
   /// `not_allowed`, whether the policy has the project or not, so an agent
-  /// learns nothing of a project outside its grant. For the host's own
-  /// user, a project that the policy does not have gets `repo_unknown`.
+  /// learns nothing of a project outside its grant. The approver can use no
+  /// project, so it gets `not_allowed` for each one, and never the rights
+  /// of the host's own user. For the host's own user, a project that the
+  /// policy does not have gets `repo_unknown`.
   pub fn reach(&self, caller: &Caller, repo: &RepoName) -> Result<&Project, Refusal> {
-    if let Caller::Agent(identity) = caller {
-      let grant = self
-        .identities
-        .get(identity)
-        .ok_or_else(|| Refusal::IdentityUnknown {
-          identity: identity.clone(),
-        })?;
-      if !grant.projects.contains(repo) {
-        return Err(Refusal::NotAllowed {
-          widenings: Widenings(vec![Widening::Repo]),
-        });
+    let outside = || Refusal::NotAllowed {
+      widenings: Widenings(vec![Widening::Repo]),
+    };
+    match caller {
+      Caller::Local => {}
+      Caller::Agent(identity) => {
+        let grant = self
+          .identities
+          .get(identity)
+          .ok_or_else(|| Refusal::IdentityUnknown {
+            identity: identity.clone(),
+          })?;
+        if !grant.projects.contains(repo) {
+          return Err(outside());
+        }
       }
+      Caller::Approver(_) => return Err(outside()),
     }
     self
       .projects

@@ -672,6 +672,58 @@ fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_le
   );
 }
 
+// AT-81f8306a.21: the policy admits its approver's identity as the
+// approver, each of its identities as an agent, and the host's own user as
+// itself, and it refuses each other identity with identity_unknown. The
+// approver reaches no project, so it never takes the rights of the host's
+// own user, and its work is refused (C17).
+#[test]
+fn the_policy_admits_its_approver_as_the_approver_which_reaches_no_project() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let agent = |name: &str| Caller::Agent(IdentityName::parse(name).unwrap());
+  let hv = Caller::Approver(IdentityName::parse("hv").unwrap());
+  let kind = |refused: Result<Caller, Refusal>| refused.err().map(|refusal| refusal.kind());
+
+  assert_eq!(policy.admit(&agent("hv")).unwrap(), hv);
+  assert_eq!(policy.admit(&hv).unwrap(), hv);
+  assert_eq!(policy.admit(&agent("core")).unwrap(), agent("core"));
+  assert_eq!(policy.admit(&Caller::Local).unwrap(), Caller::Local);
+  for stranger in [
+    agent("stranger"),
+    Caller::Approver(IdentityName::parse("core").unwrap()),
+  ] {
+    assert_eq!(
+      kind(policy.admit(&stranger)),
+      Some(ErrorKind::IdentityUnknown),
+      "{stranger:?}"
+    );
+  }
+  let no_approver = parse(&with(&["approver"], json!(null))).unwrap();
+  assert_eq!(
+    kind(no_approver.policy.admit(&agent("hv"))),
+    Some(ErrorKind::IdentityUnknown)
+  );
+
+  let devbin = RepoName::parse("devbin").unwrap();
+  assert_eq!(
+    policy
+      .reach(&hv, &devbin)
+      .err()
+      .map(|refusal| refusal.kind()),
+    Some(ErrorKind::NotAllowed),
+    "the approver can use no project"
+  );
+  assert_eq!(
+    policy
+      .decide(&hv, &work("devbin", &["test"], None))
+      .err()
+      .map(|refusal| refusal.kind()),
+    Some(ErrorKind::NotAllowed),
+    "the approver's work is refused"
+  );
+}
+
 #[test]
 fn an_agent_reaches_only_the_projects_of_its_grant_and_the_host_s_own_user_each_one() {
   let read = parse(&file().to_string()).unwrap();

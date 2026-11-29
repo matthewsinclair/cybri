@@ -273,7 +273,7 @@ impl Fake {
 }
 
 impl Answer for Fake {
-  fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
+  fn admit(&self, caller: &Caller) -> Result<Caller, Refusal> {
     self.calls.lock().unwrap().push(Call {
       method: Method::Hello,
       caller: caller.clone(),
@@ -286,7 +286,7 @@ impl Answer for Fake {
           identity: identity.clone(),
         })
       }
-      _ => Ok(()),
+      _ => Ok(caller.clone()),
     }
   }
 
@@ -326,6 +326,7 @@ impl Answer for Fake {
         .work
         .exit_only_tasks()
         .map_err(|why| Refusal::WorkRefused { why })?,
+      parked: false,
     };
     self.answer(Method::Submit, caller, &submit, submitted)
   }

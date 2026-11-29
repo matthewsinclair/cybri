@@ -60,6 +60,17 @@ wire_names! {
     HostStopping => "host_stopping",
     /// A run names a lens that is not the one that the host gives its verb.
     LensMismatch => "lens_mismatch",
+    /// The caller is not the policy's approver, so it can neither list nor
+    /// grant an approval.
+    NotApprover => "not_approver",
+    /// The policy's approver called a method other than hello and the
+    /// approvals.
+    ApprovalsOnly => "approvals_only",
+    /// A grant names a digest that is not the digest of the parked job's
+    /// work.
+    DigestMismatch => "digest_mismatch",
+    /// A grant names a job that is not parked.
+    NotParked => "not_parked",
   }
 }
 
@@ -94,6 +105,10 @@ impl ErrorKind {
       ErrorKind::BundleRefused => 1012,
       ErrorKind::HostStopping => 1014,
       ErrorKind::LensMismatch => 1015,
+      ErrorKind::NotApprover => 1018,
+      ErrorKind::ApprovalsOnly => 1019,
+      ErrorKind::DigestMismatch => 1020,
+      ErrorKind::NotParked => 1021,
     }
   }
 

@@ -1179,6 +1179,7 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
           job: job(),
           lenses: vec![None],
           exit_only_tasks: 1,
+          parked: false,
         },
       ),
     ] {

@@ -79,8 +79,6 @@ pub enum Why {
   },
   /// The runner bailed out. A fail.
   BailOut,
-  /// The human refused the task's approval. An error.
-  Refused,
   /// The host could not run the task. An error.
   HostFault {
     /// What the host could not do.
@@ -141,7 +139,7 @@ impl Why {
   pub fn verdict(&self) -> Verdict {
     match self {
       Self::Exit { .. } | Self::Signal { .. } | Self::NotOk { .. } | Self::BailOut => Verdict::Fail,
-      Self::Refused | Self::HostFault { .. } | Self::Unplanned => Verdict::Error,
+      Self::HostFault { .. } | Self::Unplanned => Verdict::Error,
       Self::Skipped { .. }
       | Self::Todo { .. }
       | Self::NoCounts
@@ -224,10 +222,6 @@ fn task_reasons(task: TaskPath, outcome: &Outcome, test_lens: bool) -> Vec<Reaso
     }
     TaskEnd::NotRun { why } => {
       found.push(Why::NotRun { why: *why });
-      false
-    }
-    TaskEnd::Refused => {
-      found.push(Why::Refused);
       false
     }
     TaskEnd::HostFault { fault, .. } => {

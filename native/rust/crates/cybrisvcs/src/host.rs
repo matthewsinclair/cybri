@@ -242,17 +242,10 @@ impl Host {
     Ok(Self { shared })
   }
 
-  /// Admits the caller at `hello`: the host's own user, or an identity that
-  /// the host's policy names.
-  pub fn admit(&self, caller: &Caller) -> Result<(), Refusal> {
-    match caller {
-      Caller::Agent(identity) if !self.shared.policy.identities.contains_key(identity) => {
-        Err(Refusal::IdentityUnknown {
-          identity: identity.clone(),
-        })
-      }
-      Caller::Agent(_) | Caller::Local => Ok(()),
-    }
+  /// Admits the caller at `hello`, as the policy says ([`Policy::admit`]),
+  /// and gives the caller that the host serves.
+  pub fn admit(&self, caller: &Caller) -> Result<Caller, Refusal> {
+    self.shared.policy.admit(caller)
   }
 
   /// Takes a submit from the caller, and gives the job that runs its work.
@@ -262,7 +255,7 @@ impl Host {
   /// names, and the work's digest is that of the filled work.
   pub fn submit(&self, caller: &Caller, submit: Submit) -> Result<Submitted, Refusal> {
     let shared = &self.shared;
-    self.admit(caller)?;
+    let caller = &self.admit(caller)?;
     let Submit { request, work } = submit;
     let placed = shared.policy.decide(caller, &work)?;
     let work = placed.fill(work);
@@ -270,10 +263,12 @@ impl Host {
     let exit_only_tasks = work
       .exit_only_tasks()
       .map_err(|why| Refusal::WorkRefused { why })?;
+    // A submit parks no job until the park of the host bank's package 17.
     let answer = |job| Submitted {
       job,
       lenses: placed.lenses.clone(),
       exit_only_tasks,
+      parked: false,
     };
     let project = placed.project;
     let digest = WorkDigest(Sha256::of(&canonical(&work).map_err(Refusal::internal)?));

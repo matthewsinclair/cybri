@@ -225,9 +225,18 @@ impl Checked<'_> {
   }
 }
 
-/// The policy's decision on `work` from `caller`, as a case names it.
+/// The policy's decision on `work` from `caller`, as a case names it. The
+/// policy admits the caller first, as the host does at `hello`
+/// ([`Policy::admit`]), so an identity that the policy does not have gets
+/// `identity_unknown`, and the approver is the approver. serve refuses the
+/// approver each method but hello and the approvals before any decision,
+/// so the policy's own refusal of its work, `not_allowed`, is the one that
+/// a case of it gets.
 pub fn decision(policy: &Policy, caller: &Caller, work: &Work) -> Decision {
-  match policy.decide(caller, work) {
+  let decided = policy
+    .admit(caller)
+    .and_then(|admitted| policy.decide(&admitted, work));
+  match decided {
     Ok(placed) => Decision::Placed(Placed {
       lane: placed.lane,
       lenses: placed.lenses,

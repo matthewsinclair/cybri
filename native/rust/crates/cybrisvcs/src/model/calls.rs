@@ -7,13 +7,17 @@
 //! carry an identity.
 
 use std::collections::BTreeMap;
+use std::path::PathBuf;
 
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
 use crate::model::LensName;
-use crate::model::event::Stream;
-use crate::model::ids::{IdError, IdentityName, JobId, RequestId, Rev, TaskPath};
+use crate::model::event::{Stream, Timestamp, WorkDigest};
+use crate::model::grant::EffectClass;
+use crate::model::ids::{
+  IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
+};
 use crate::model::state::JobState;
 use crate::model::work::{REV, Seconds, SentError, WORKSPACE, Work};
 use crate::wire::{Budget, Shown, Untrusted};
@@ -33,6 +37,12 @@ pub enum Caller {
   /// command names its identity at hello. It sees only the jobs that it
   /// submitted.
   Agent(IdentityName),
+  /// The policy's approver, on a connection that came through ssh: an
+  /// identity at hello that is the policy's `approver`, which the host
+  /// admits as this caller. Its key lives only on the human's machine. The
+  /// host serves it hello and the approvals alone: it lists the parked jobs
+  /// and grants one, and it submits nothing and sees no job's logs.
+  Approver(IdentityName),
 }
 
 /// The params of `submit`.
@@ -61,6 +71,9 @@ pub struct Submitted {
   /// their run has no test lens once the host filled it. For each of them,
   /// exit 0 is a pass, also when tests were skipped.
   pub exit_only_tasks: u64,
+  /// True when the submit parked the job: it waits for the human's grant,
+  /// with no lane and no task, as `approvals.list` shows it.
+  pub parked: bool,
 }
 
 /// The most revisions that one submit of the tool can name for one work.
@@ -329,6 +342,81 @@ pub struct Cancelled {
   pub state: JobState,
 }
 
+/// The result of `approvals.list`: each parked job, in the order in which
+/// it parked, cut to the wire's bound. A cut list says what it left out.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Approvals {
+  /// The parked jobs.
+  pub jobs: Shown<ParkedJob>,
+}
+
+/// A parked job, as `approvals.list` shows it to the human: who asked, the
+/// exact revision, the digest that a grant names, and each command that a
+/// grant lets run.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ParkedJob {
+  /// The job.
+  pub job: JobId,
+  /// The identity that submitted it, or null for the host's own user.
+  pub identity: Option<IdentityName>,
+  /// The project.
+  pub repo: RepoName,
+  /// The revision of the job's workspace.
+  pub rev: Rev,
+  /// The digest of the job's work, as the host filled it. A grant names
+  /// it, so a grant lets this work run and no other.
+  pub digest: WorkDigest,
+  /// The lane that the job takes after the grant.
+  pub lane: LaneName,
+  /// When the job parked, by the host's clock.
+  pub parked_at: Timestamp,
+  /// The program that runs each task's verb in the workspace.
+  pub surface: Surface,
+  /// Each task, in the order of the work.
+  pub tasks: Vec<ParkedTask>,
+}
+
+/// The program that runs a verb, and its first arguments, as a parked job
+/// shows it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Surface {
+  /// The program's path in the workspace, eg `bin/devbin`.
+  pub path: PathBuf,
+  /// Its first arguments, before each verb's words.
+  pub args: Vec<String>,
+}
+
+/// A task of a parked job: its verb, the verb's class in the policy, and
+/// its arguments after each `{item}` swap.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ParkedTask {
+  /// The task.
+  pub path: TaskPath,
+  /// The verb.
+  pub verb: VerbName,
+  /// The verb's effect class in the policy.
+  pub class: EffectClass,
+  /// The arguments, as the task gets them.
+  pub args: Vec<String>,
+}
+
+/// The params of `approvals.grant`: the parked job, and the digest of its
+/// work as `approvals.list` showed it. The host refuses a grant whose
+/// digest is not the job's. The result is a [`JobNow`]: the job, and its
+/// state when the grant is on disk.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ApprovalGrant {
+  /// The parked job.
+  pub job: JobId,
+  /// The digest of its work.
+  pub digest: WorkDigest,
+}
+
 #[cfg(test)]
 mod tests {
   use serde_json::json;
@@ -572,5 +660,106 @@ mod tests {
         "{refused:?}"
       );
     }
+  }
+
+  /// The keys of a JSON object, as a set.
+  fn keys(value: &Value) -> std::collections::BTreeSet<&str> {
+    value
+      .as_object()
+      .map(|object| object.keys().map(String::as_str).collect())
+      .unwrap_or_default()
+  }
+
+  // AT-81f8306a.23: a parked job's row, approvals.list's answer, and
+  // approvals.grant's params go on the wire with their names and come back
+  // whole, and each refuses a key that it does not know. A job that waits
+  // for a grant is parked on the wire, and a submit's answer says if it
+  // parked the job (C16).
+  #[test]
+  fn the_approvals_go_on_the_wire_with_their_names_and_come_back_whole() {
+    let job = JobId::parse("j1").unwrap();
+    let digest = WorkDigest(crate::model::ids::Sha256::of(b"work"));
+    let row = ParkedJob {
+      job: job.clone(),
+      identity: None,
+      repo: RepoName::parse("devbin").unwrap(),
+      rev: nth_rev(0),
+      digest,
+      lane: LaneName::parse("gates").unwrap(),
+      parked_at: Timestamp { unix_ms: 0 },
+      surface: Surface {
+        path: PathBuf::from("bin/devbin"),
+        args: Vec::new(),
+      },
+      tasks: vec![ParkedTask {
+        path: TaskPath::Step { step: 0 },
+        verb: VerbName::parse("release").unwrap(),
+        class: EffectClass::Publish,
+        args: vec!["--tag".to_owned(), "v1".to_owned()],
+      }],
+    };
+    let wire = serde_json::to_value(&row).unwrap();
+    assert_eq!(
+      keys(&wire),
+      [
+        "job",
+        "identity",
+        "repo",
+        "rev",
+        "digest",
+        "lane",
+        "parked_at",
+        "surface",
+        "tasks"
+      ]
+      .into()
+    );
+    assert_eq!(wire["identity"], Value::Null);
+    assert_eq!(keys(&wire["surface"]), ["path", "args"].into());
+    assert_eq!(
+      keys(&wire["tasks"][0]),
+      ["path", "verb", "class", "args"].into()
+    );
+    assert_eq!(wire["tasks"][0]["class"], json!("publish"));
+    assert_eq!(
+      serde_json::from_value::<ParkedJob>(wire.clone()).unwrap(),
+      row
+    );
+    let mut more = wire;
+    more["note"] = json!("x");
+    assert!(serde_json::from_value::<ParkedJob>(more).is_err());
+
+    let list = Approvals {
+      jobs: Shown::all(vec![row]),
+    };
+    let wire = serde_json::to_value(&list).unwrap();
+    assert_eq!(keys(&wire), ["jobs"].into());
+    assert_eq!(serde_json::from_value::<Approvals>(wire).unwrap(), list);
+
+    let grant = ApprovalGrant { job, digest };
+    let wire = serde_json::to_value(&grant).unwrap();
+    assert_eq!(keys(&wire), ["job", "digest"].into());
+    assert_eq!(
+      serde_json::from_value::<ApprovalGrant>(wire).unwrap(),
+      grant
+    );
+
+    assert_eq!(
+      serde_json::to_value(JobState::Parked).unwrap(),
+      json!("parked")
+    );
+    let submitted = Submitted {
+      job: JobId::parse("j1").unwrap(),
+      lenses: vec![None],
+      exit_only_tasks: 1,
+      parked: true,
+    };
+    let mut wire = serde_json::to_value(&submitted).unwrap();
+    assert_eq!(wire["parked"], json!(true));
+    wire.as_object_mut().unwrap().remove("parked");
+    assert!(
+      serde_json::from_value::<Submitted>(wire).is_err(),
+      "parked is required"
+    );
   }
 }

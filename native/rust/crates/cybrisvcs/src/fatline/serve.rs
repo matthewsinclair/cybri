@@ -82,8 +82,10 @@ use crate::wire::version::CURRENT;
 /// what the call asks.
 pub trait Answer: Sync {
   /// Admits the caller at `hello`, or refuses it, eg an identity that the
-  /// host's policy does not have. serve fixes no caller that this refuses.
-  fn admit(&self, caller: &Caller) -> Result<(), Refusal>;
+  /// host's policy does not have. It gives the caller that serve fixes for
+  /// the connection: an identity that is the policy's approver is admitted
+  /// as [`Caller::Approver`]. serve fixes no caller that this refuses.
+  fn admit(&self, caller: &Caller) -> Result<Caller, Refusal>;
 
   /// `facts`: the host's facts.
   fn facts(&self, caller: &Caller) -> Result<Facts, Refusal>;
@@ -542,8 +544,9 @@ where
   json(&result)
 }
 
-/// Answers `hello`: checks the caller's version, fixes the caller from the
-/// identity that the hello names, and asks [`Answer::admit`] to admit it.
+/// Answers `hello`: checks the caller's version, and asks [`Answer::admit`]
+/// to admit the caller that the hello names. serve fixes the caller that
+/// the admission gives.
 fn greet(
   answer: &dyn Answer,
   config: &Config,
@@ -551,12 +554,12 @@ fn greet(
 ) -> Result<(Value, Caller), ErrorObject> {
   let greeting = request.params_as::<Hello>()?;
   let ok = hello::answer(CURRENT, &config.host, &served(answer), &greeting)?;
-  let caller = match &greeting.identity {
+  let named = match &greeting.identity {
     None => Caller::Local,
     Some(name) => Caller::Agent(IdentityName::parse(name).map_err(|error| not_a_name(&error))?),
   };
-  answer
-    .admit(&caller)
+  let caller = answer
+    .admit(&named)
     .map_err(|refusal| refusal_object(&refusal))?;
   Ok((json(&ok)?, caller))
 }

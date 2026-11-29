@@ -15,10 +15,11 @@ use crate::model::state::JobState;
 /// comlog. The host's policy refuses an identity of this name.
 pub const LOCAL: &str = "local";
 
-/// The name of a caller in a comlog: an agent's identity, or [`LOCAL`].
+/// The name of a caller in a comlog: an agent's or the approver's
+/// identity, or [`LOCAL`].
 pub fn name_of(caller: &Caller) -> Result<IdentityName, IdError> {
   match caller {
-    Caller::Agent(identity) => Ok(identity.clone()),
+    Caller::Agent(identity) | Caller::Approver(identity) => Ok(identity.clone()),
     Caller::Local => IdentityName::parse(LOCAL),
   }
 }
