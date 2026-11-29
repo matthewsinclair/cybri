@@ -1,0 +1,16 @@
+{
+  "id": "01M8K6QCACADMZ8ZS1V2WCX5QV",
+  "ts": "2026-11-29T08:28:41.676Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 15,
+    "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, in the measure batch (Cybri hv decision 66, the pen's rulings, through vc). The harness is in ic's scratch under cc55/. Run 0 gave the job at 4 at once in 236 s and 239 s, against 488 s serial. Arm two's check runs passed, and its harder run missed the Rust failures, because cybri_logs read a log only from its start (decision 73 stopped runs 6 and 7, and d81b fixes the tool). After hv added credit, the pen's decision 391 gave arm one's three harder runs (01M8K3SG, END 08:22:06Z): each was right on 12 of 13 checks in 255 to 273 s, at USD 0.18 to 0.22, with the job at 4 at once in about 210 s. Each missed only the cause words of helpers.bats's total-line test, by naming the fault in the data. Run 3 stopped the driver on a jq step that read a new permission_denied line; its steps were done by hand, its checks pass, and the fix is in run.zsh (manifest 37ae5c30). The batch has spent USD 1.129 of 5. Open: the re-read of each kept answer under cc's widened words (expected/harder4-wide.tsv, a9d58aff), on the pen's word; then arm two's three harder runs on dc's B3, after chain 2."
+  }
+}

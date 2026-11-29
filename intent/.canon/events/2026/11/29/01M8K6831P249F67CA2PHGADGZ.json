@@ -1,0 +1,16 @@
+{
+  "id": "01M8K6831P249F67CA2PHGADGZ",
+  "ts": "2026-11-29T08:20:20.662Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "ST1d6c2e2/f40e, AC-f40ef29e.1 (XS): the client's ssh link stays live, insight 8 of the note on FleetLayer (hv's decision 69, the pen's ruling). Bank 3a7ecd2 on ic/f40e, off main ab7ff30. dc's chain 1 is green on 9dd71c39 (dc's B1, then this bank): ic's red sets gave 4 = 4 and 2 = 2, and 1 = 1 in the resumed run, after a race in job::run's lock test, which cc fixed in 00c1db12 on cc/i7c8. vc lands B1, then f40e. vc holds every commit to main until the push of main is clear."
+  }
+}

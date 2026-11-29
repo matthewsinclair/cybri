@@ -1,0 +1,15 @@
+{
+  "id": "01M8K68AYSJ4HFH9YB6ZYTB3MM",
+  "ts": "2026-11-29T08:20:28.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/6afe: one submit for several revisions, ic's shape of cybri_submit on cc's model (hv's choice A, vc decision 388). Bank 1f2dac2 on ic/6afe, on cc's 41bb56e. The rows AT-6afed86c.1 to .3 cite cybri's mcp/tests.rs. dc's chain 2 is green on 840931cd: ic's red sets gave 4 = 4, 2 = 2, and 2 = 2, and the proof passed. vc lands it after B1 and f40e, when the push of main is clear."
+  }
+}
