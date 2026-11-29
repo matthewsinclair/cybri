@@ -1,0 +1,15 @@
+{
+  "id": "01M8K4674TH7CF9ZKBFWTPGDC4",
+  "ts": "2026-11-29T07:44:22.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "devbin's part of the reader of output that is not TAP, as a bank of devbin for devbin-vc to land, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388): seal-b's parts 1, 2, 3, and 6 (dc's scratch, 20261129/readers/seal-b-for-cc-vc.md). They are the split counters (passed, failed, and skipped) of cargo, mix, bats, and xcodebuild; the counter on each run, a red run too; the seal line devbin-seal/1 in .out and as the console's last line; and devbin's own tests of each, with real logs as fixtures. After the gyges bring-up, in cybri-vc's order. dc writes it in a clone of devbin in dc's own scratch, never in devbin's canon, and books each run with the Desk. No devbin release without hv's word."
+  }
+}

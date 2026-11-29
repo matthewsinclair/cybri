@@ -1,0 +1,16 @@
+{
+  "id": "01M8K4671T3M926WYFB87JC8V4",
+  "ts": "2026-11-29T07:44:22.075Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "The acts G3 to G7 on gyges, from dc's list of acts (dc's scratch, 20261129/gyges/acts.md), with the client's known-hosts file on rhadamanth (ST1d6c2e2/977d, AC-977dbfe3.3). hv gave its own go for G1 to G7 (Cybri hv decision 72, the Desk's decision 388), and G1 and G2 are done. Released for each act when gyges-sysadm has ACKed that act's exact commands and the Desk has granted the act. dc sends G3 to G7's notice to devbin-vc at B1's landing, with its draft in dc's scratch at 20261129/gyges/notice-g3-g7-draft.md. G6 also waits for B3's client. What gyges's sysadmin needs from hv goes through the Desk (hv's decision 52)."
+  }
+}
