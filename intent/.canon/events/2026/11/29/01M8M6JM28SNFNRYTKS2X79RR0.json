@@ -1,0 +1,16 @@
+{
+  "id": "01M8M6JM28SNFNRYTKS2X79RR0",
+  "ts": "2026-11-29T17:45:20.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, the host bank of step 5, on vc's go to build after hv's decisions 89 to 91 and 94 (was todo 17). Now: ic/81f8 in ic's scratch, worktrees/ic-81f8, is rebased onto cc's tip f7483bf and holds fifteen commits with a clean tree, tip ab6c5df. Its first six were green before the rebases (rerun 7); none of the rest is built. The fifteen: d521f60 (packages 9, 13, 19), 1a2077f (2), 442de4f (3), adb9b37 and 76c970b (17's route and verbs), cc41003 (18), 6edd919 (the second review's fixes), 80bcf9a (17's routes and the end-to-end tests), 0b0cb90 (5's words), a38cf51 (a split test), d6efce0 (6's words), 9ee6251 (8's client part: the client's cut goes), 2044c2b (7's words), b7b7aa5 (8's AT ids), and ab6c5df (the client signs a grant, decision 94: approvals.grant takes --host, signs cc's grant_text with ssh-keygen -Y sign and the approver's --key, never a name from a host). Next: on cc's grant commit (approvals_grant, signature, GRANT_NAMESPACE, grant_text, signature_refused, and the approver's key in the policy), rebase, give the end-to-end tests real throwaway keys, add a test of a grant signed with another key and one with another host's name, then ask the Desk for the one dev run (vc). Then the red map at the tip (red-plan-notes.txt), with rows for AT-81f8306a.59 on, and the END, which also gives one line each on what the tests of AC-d81be5b7.1 and .2 now assert (vc). AT ids: ic's are .40 to .69 and then .120 to .129; .59 to .66 are used. cc's residual, a host that shows a list of another job, is with vc; ic's size to close it is XS to S. ic's red map is host-bank/plant.zsh with host-bank/red-plan.tsv. The ledger of ic's tests is host-bank/at-ledger.tsv. Reviews: two critic-rust reviews, each 0 critical and 0 high; ic's dispositions are in host-bank/review/. Shapes are in host-bank/shapes.md; the kinds and codes in host-bank/error-kinds.md. Scope (vc's todo 45; cc's plan, ninth form 42d326cd): ic's parts of packages 2 to 9 and of step 5's own parts, 14 to 17. One stack, one proof chain, one install on kovacs with hv's go, one record run, and one move of the wire to cybri/0.2, about XL in all."
+  }
+}
