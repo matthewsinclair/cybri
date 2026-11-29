@@ -248,5 +248,129 @@ pub fn is_value(text: &str, max: usize) -> bool {
   !text.is_empty() && text.len() <= max && !text.starts_with('-') && !holds_hidden(text)
 }
 
+/// The most bytes in a file's path as an argument: macOS's `PATH_MAX`, the
+/// smaller one of the two systems that cybrid runs on.
+pub const FILE_MAX: usize = 1024;
+
+/// Why an argument does not fit its verb's shape. On the wire it is the
+/// `why` of `args_refused`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ArgsWhy {
+  /// An argument that starts with `-` is not exactly an option of the verb,
+  /// eg `--x=1` or `--`.
+  OptionUnknown,
+  /// An option that takes a value is the last argument.
+  ValueMissing,
+  /// The value after an option starts with `-`.
+  Dash,
+  /// A value does not fit its type.
+  ValueType,
+  /// The verb takes no more values: it takes none, or it has its most.
+  TooManyValues,
+  /// The verb takes more values than came.
+  TooFewValues,
+}
+
+/// The first argument that does not fit its verb's shape, and why.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ArgsMisfit {
+  /// The argument's index in the task's arguments. For `value_missing` it is
+  /// the option's own index, and for `too_few_values` it is the count of
+  /// the arguments.
+  pub at: usize,
+  /// Why it does not fit.
+  pub why: ArgsWhy,
+}
+
+impl ArgsShape {
+  /// Checks a task's arguments against the shape, from left to right, and
+  /// stops at the first that does not fit. An argument that starts with `-`
+  /// is exactly one of the options, and an option can come more than once.
+  /// The argument after an option that takes a value is its value, which
+  /// does not start with `-` and fits the option's type. Each other
+  /// argument is a value of the verb, up to the values' most, and fits
+  /// their type. After the walk, the values are at least their least count.
+  pub fn admit(&self, args: &[String]) -> Result<(), ArgsMisfit> {
+    let misfit = |at, why| Err(ArgsMisfit { at, why });
+    let mut values: u32 = 0;
+    let mut at = 0;
+    while let Some(arg) = args.get(at) {
+      if arg.starts_with('-') {
+        let option = OptionName::parse(arg)
+          .ok()
+          .and_then(|name| self.options.get(&name));
+        let Some(option) = option else {
+          return misfit(at, ArgsWhy::OptionUnknown);
+        };
+        let Some(kind) = &option.value else {
+          at += 1;
+          continue;
+        };
+        let Some(value) = args.get(at + 1) else {
+          return misfit(at, ArgsWhy::ValueMissing);
+        };
+        if value.starts_with('-') {
+          return misfit(at + 1, ArgsWhy::Dash);
+        }
+        if !kind.fits(value) {
+          return misfit(at + 1, ArgsWhy::ValueType);
+        }
+        at += 2;
+        continue;
+      }
+      let Some(shape) = self.values.as_ref().filter(|shape| values < shape.max) else {
+        return misfit(at, ArgsWhy::TooManyValues);
+      };
+      if !shape.kind.fits(arg) {
+        return misfit(at, ArgsWhy::ValueType);
+      }
+      values += 1;
+      at += 1;
+    }
+    let least = self.values.as_ref().map_or(0, |shape| shape.min);
+    if values < least {
+      return misfit(args.len(), ArgsWhy::TooFewValues);
+    }
+    Ok(())
+  }
+}
+
+impl ArgType {
+  /// True when `arg` fits the type: one of a choice's values; text of 1 to
+  /// its most bytes; a count in its range, in decimal digits with no sign
+  /// and no leading zero; or a file's path in the workspace. Each fits
+  /// [`is_value`] too.
+  pub fn fits(&self, arg: &str) -> bool {
+    match self {
+      Self::Choice(values) => values.contains(arg),
+      Self::Text(max) => is_value(arg, usize::try_from(*max).unwrap_or(usize::MAX)),
+      Self::Count(lo, hi) => count_of(arg).is_some_and(|count| (*lo..=*hi).contains(&count)),
+      Self::File(()) => is_file(arg),
+    }
+  }
+}
+
+/// The count that `arg` writes: decimal digits, with no sign and no
+/// leading zero but for `0` itself, that fit in a `u64`.
+fn count_of(arg: &str) -> Option<u64> {
+  let digits = !arg.is_empty() && arg.bytes().all(|byte| byte.is_ascii_digit());
+  let leading_zero = arg.len() > 1 && arg.starts_with('0');
+  (digits && !leading_zero)
+    .then(|| arg.parse().ok())
+    .flatten()
+}
+
+/// True for a file's path in the workspace: a value of at most
+/// [`FILE_MAX`] bytes, relative, with no `.` part, no `..` part, and no
+/// empty part.
+fn is_file(arg: &str) -> bool {
+  is_value(arg, FILE_MAX)
+    && !arg.starts_with('/')
+    && arg
+      .split('/')
+      .all(|part| !part.is_empty() && part != "." && part != "..")
+}
+
 #[cfg(test)]
 mod tests;

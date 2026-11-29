@@ -16,6 +16,7 @@ use crate::model::ids::{
 };
 use crate::model::state::JobState;
 use crate::model::tree::BundleError;
+use crate::model::verbs::ArgsWhy;
 use crate::model::work::WorkError;
 use crate::wire::{ErrorKind, Method};
 
@@ -62,6 +63,25 @@ pub enum Refusal {
     lens: Option<LensName>,
     /// The lens that the run names.
     named: LensName,
+  },
+  /// An argument of a task does not fit its verb's shape in the policy,
+  /// after the `{item}` swap. The detail names the task by its path, so it
+  /// echoes no text of the work back.
+  #[error(
+    "task {task} of verb {verb} has an argument at index {at} that does not fit the verb's shape: {}",
+    args_why_text(*.why)
+  )]
+  ArgsRefused {
+    /// The verb.
+    verb: VerbName,
+    /// The task, eg `2`, or `1.3` for item 3 of step 1.
+    task: TaskPath,
+    /// The argument's index in the task's arguments. For `value_missing` it
+    /// is the option's own index, and for `too_few_values` it is the count
+    /// of the arguments.
+    at: usize,
+    /// Why it does not fit.
+    why: ArgsWhy,
   },
   /// The work breaks a rule of its form.
   #[error("the work breaks a rule of its form: {why}")]
@@ -191,6 +211,7 @@ impl Refusal {
       Refusal::RepoUnknown { .. } => ErrorKind::RepoUnknown,
       Refusal::VerbUnknown { .. } => ErrorKind::VerbUnknown,
       Refusal::LensMismatch { .. } => ErrorKind::LensMismatch,
+      Refusal::ArgsRefused { .. } => ErrorKind::ArgsRefused,
       Refusal::WorkRefused { .. } => ErrorKind::WorkRefused,
       Refusal::RequestConflict { .. } => ErrorKind::RequestConflict,
       Refusal::NotAllowed { .. } => ErrorKind::NotAllowed,
@@ -221,6 +242,10 @@ impl Refusal {
       Refusal::LensMismatch { verb, .. } => {
         format!("leave the lens of the run of {verb} out, and the host gives it the verb's lens")
       }
+      Refusal::ArgsRefused { verb, .. } => format!(
+        "fit each argument of {verb} to its shape, as {} shows it, then submit again",
+        Method::Config.as_str()
+      ),
       Refusal::WorkRefused { .. } => {
         "change the work as the detail says, then submit again".to_owned()
       }
@@ -280,6 +305,18 @@ fn lens_text(lens: Option<LensName>) -> &'static str {
   lens.map_or("no lens", LensName::as_str)
 }
 
+/// The words of why an argument does not fit, in a refusal's message.
+fn args_why_text(why: ArgsWhy) -> &'static str {
+  match why {
+    ArgsWhy::OptionUnknown => "it starts with - and is not an option of the verb",
+    ArgsWhy::ValueMissing => "the option takes a value, and no argument comes after it",
+    ArgsWhy::Dash => "the option's value starts with -",
+    ArgsWhy::ValueType => "the value does not fit its type",
+    ArgsWhy::TooManyValues => "the verb takes no more values",
+    ArgsWhy::TooFewValues => "the verb takes more values than came",
+  }
+}
+
 /// The step to take next for a bundle that the host does not take, by why.
 fn bundle_next(bundle: &Sha256, why: &BundleError) -> String {
   match why {
@@ -322,6 +359,12 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
       verb: VerbName::parse("test bats").unwrap(),
       lens: None,
       named: LensName::Tap,
+    },
+    Refusal::ArgsRefused {
+      verb: VerbName::parse("test bats").unwrap(),
+      task: TaskPath::Item { step: 1, item: 3 },
+      at: 0,
+      why: ArgsWhy::OptionUnknown,
     },
     Refusal::WorkRefused {
       why: WorkError::NoItems { step: 1 },

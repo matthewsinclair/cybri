@@ -72,3 +72,148 @@ fn an_option_s_name_each_type_and_a_value_keep_their_rules_and_their_forms() {
     assert!(!is_value(value, CHOICE_MAX), "{value:?}");
   }
 }
+
+/// A shape of the tests of the walk: `--jobs` takes a count of 1 to 64,
+/// `--mode` fast or slow, and `--verbose` no value, and one or two values
+/// are files.
+fn walk_shape() -> ArgsShape {
+  let option =
+    |name: &str, value: Option<ArgType>| (OptionName::parse(name).unwrap(), OptionShape { value });
+  ArgsShape {
+    options: BTreeMap::from([
+      option("--jobs", Some(ArgType::Count(1, 64))),
+      option(
+        "--mode",
+        Some(ArgType::Choice(BTreeSet::from([
+          "fast".to_owned(),
+          "slow".to_owned(),
+        ]))),
+      ),
+      option("--verbose", None),
+    ]),
+    values: Some(ValuesShape {
+      kind: ArgType::File(()),
+      min: 1,
+      max: 2,
+    }),
+  }
+}
+
+/// The arguments, as a task gets them.
+fn args(words: &[&str]) -> Vec<String> {
+  words.iter().map(|word| (*word).to_owned()).collect()
+}
+
+// AT-81f8306a.27: the walk of a task's arguments takes each option and each
+// value that fits the verb's shape, and gives the first that does not, at
+// its index, with why: an argument with - first that is not exactly an
+// option, an option whose value is missing or starts with -, a value that
+// does not fit its type, a value past the most, and too few values, at the
+// count of the arguments (C19).
+#[test]
+fn the_walk_takes_each_argument_that_fits_and_gives_the_first_that_does_not() {
+  let shape = walk_shape();
+  for fits in [
+    args(&["a.bats"]),
+    args(&[
+      "--verbose",
+      "--verbose",
+      "--jobs",
+      "4",
+      "a.bats",
+      "tests/b.bats",
+    ]),
+    args(&["--mode", "slow", "--jobs", "64", "a.bats"]),
+    args(&["--jobs", "1", "a.bats", "--jobs", "10"]),
+  ] {
+    assert_eq!(shape.admit(&fits), Ok(()), "{fits:?}");
+  }
+
+  let misfit = |at, why| Err(ArgsMisfit { at, why });
+  for (words, want) in [
+    (
+      args(&["--x=1", "a.bats"]),
+      misfit(0, ArgsWhy::OptionUnknown),
+    ),
+    (args(&["--", "a.bats"]), misfit(0, ArgsWhy::OptionUnknown)),
+    (args(&["-v", "a.bats"]), misfit(0, ArgsWhy::OptionUnknown)),
+    (args(&["--x", "--jobs"]), misfit(0, ArgsWhy::OptionUnknown)),
+    (
+      args(&["a.bats", "--jobs"]),
+      misfit(1, ArgsWhy::ValueMissing),
+    ),
+    (args(&["--jobs", "-4", "a.bats"]), misfit(1, ArgsWhy::Dash)),
+    (
+      args(&["--jobs", "0", "a.bats"]),
+      misfit(1, ArgsWhy::ValueType),
+    ),
+    (
+      args(&["--jobs", "65", "a.bats"]),
+      misfit(1, ArgsWhy::ValueType),
+    ),
+    (
+      args(&["--jobs", "065", "a.bats"]),
+      misfit(1, ArgsWhy::ValueType),
+    ),
+    (
+      args(&["--jobs", "+4", "a.bats"]),
+      misfit(1, ArgsWhy::ValueType),
+    ),
+    (
+      args(&["--mode", "medium", "a.bats"]),
+      misfit(1, ArgsWhy::ValueType),
+    ),
+    (
+      args(&["a.bats", "b.bats", "c.bats"]),
+      misfit(2, ArgsWhy::TooManyValues),
+    ),
+  ] {
+    assert_eq!(shape.admit(&words), want, "{words:?}");
+  }
+  for path in [
+    "../a.bats",
+    "/etc/passwd",
+    "a//b.bats",
+    "./a.bats",
+    "a/",
+    "a\tb",
+  ] {
+    assert_eq!(
+      shape.admit(&args(&[path])),
+      misfit(0, ArgsWhy::ValueType),
+      "{path:?}"
+    );
+  }
+  for words in [args(&[]), args(&["--verbose"]), args(&["--jobs", "2"])] {
+    assert_eq!(
+      shape.admit(&words),
+      misfit(words.len(), ArgsWhy::TooFewValues),
+      "{words:?}"
+    );
+  }
+
+  let none = ArgsShape {
+    options: BTreeMap::new(),
+    values: None,
+  };
+  assert_eq!(none.admit(&[]), Ok(()));
+  assert_eq!(
+    none.admit(&args(&["x"])),
+    misfit(0, ArgsWhy::TooManyValues),
+    "a verb with no values"
+  );
+  let text = ArgsShape {
+    options: BTreeMap::new(),
+    values: Some(ValuesShape {
+      kind: ArgType::Text(4),
+      min: 0,
+      max: 1,
+    }),
+  };
+  assert_eq!(text.admit(&args(&["abcd"])), Ok(()));
+  assert_eq!(text.admit(&args(&["abcde"])), misfit(0, ArgsWhy::ValueType));
+  assert_eq!(
+    serde_json::to_value(ArgsWhy::TooFewValues).unwrap(),
+    json!("too_few_values")
+  );
+}

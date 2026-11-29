@@ -49,7 +49,7 @@ use cybrisvcs::model::ids::{
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
-use cybrisvcs::model::verbs::{ArgsShape, VerbSpec};
+use cybrisvcs::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape, VerbSpec};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
 use cybrisvcs::wire::hello::Peer;
@@ -159,12 +159,12 @@ pub(crate) fn seen_by(
 /// [`TAP_VERB`] takes the TAP lens, and each other verb no lens. The
 /// launcher `/usr/bin/env -i` has the contract of cywkr. It keeps no floor
 /// of free space, no approver, and no secret.
-pub(crate) fn policy() -> Result<Policy, IdError> {
+pub(crate) fn policy() -> Fallible<Policy> {
   let lane = LaneName::parse(LANE)?;
   let verbs = VERBS
     .into_iter()
-    .map(|verb| Ok((VerbName::parse(verb)?, build_verb(verb))))
-    .collect::<Result<_, IdError>>()?;
+    .map(|verb| Ok((VerbName::parse(verb)?, build_verb(verb)?)))
+    .collect::<Fallible<_>>()?;
   let repo = RepoName::parse(REPO)?;
   let grant = Grant {
     projects: BTreeSet::from([repo.clone()]),
@@ -208,19 +208,32 @@ pub(crate) fn policy() -> Result<Policy, IdError> {
   })
 }
 
+/// The most bytes of one value of a verb of the test host, and of a
+/// [`Home`]'s policy file: enough for a script or a path of a test.
+const ARG_TEXT_MOST: u32 = 4096;
+
+/// The most values of one run of a verb of the test host, eg `sh -c` with
+/// its script, its name, and one argument.
+const ARGS_MOST: u32 = 8;
+
 /// The entry of the test host's `verb`: it builds, with the TAP lens for
-/// [`TAP_VERB`] and no lens for each other verb, no secret, and no shape of
-/// its arguments that a test meets.
-fn build_verb(verb: &str) -> VerbSpec {
-  VerbSpec {
+/// [`TAP_VERB`] and no lens for each other verb, and no secret. Its shape
+/// takes `-c`, which `sh -c` needs, and up to [`ARGS_MOST`] values of text,
+/// so that each run of the tests fits it.
+fn build_verb(verb: &str) -> Fallible<VerbSpec> {
+  Ok(VerbSpec {
     class: EffectClass::Build,
     lens: (verb == TAP_VERB).then_some(LensName::Tap),
     secrets: BTreeSet::new(),
     args: ArgsShape {
-      options: BTreeMap::new(),
-      values: None,
+      options: BTreeMap::from([(OptionName::parse("-c")?, OptionShape { value: None })]),
+      values: Some(ValuesShape {
+        kind: ArgType::Text(ARG_TEXT_MOST),
+        min: 0,
+        max: ARGS_MOST,
+      }),
     },
-  }
+  })
 }
 
 /// The rights of the test host's agent and of its own user: each verb that
@@ -583,15 +596,15 @@ pub(crate) fn full_home(name: &str) -> Fallible<Home> {
   Ok(home)
 }
 
-/// The entry of a verb of a [`Home`]'s policy file whose output is not TAP:
-/// it builds, with no lens, no secret, and no argument.
-const VERB_ENTRY: &str =
-  r#"{"class": "build", "lens": null, "secrets": [], "args": {"options": {}, "values": null}}"#;
-
-/// The entry of a verb of a [`Home`]'s policy file whose output is TAP:
-/// `pass` and `fail`. It is [`VERB_ENTRY`] with the TAP lens.
-const TAP_VERB_ENTRY: &str =
-  r#"{"class": "build", "lens": "tap", "secrets": [], "args": {"options": {}, "values": null}}"#;
+/// The entry of a verb of a [`Home`]'s policy file, with `lens` as JSON:
+/// `"tap"` for `pass` and `fail`, whose output is TAP, and `null` for
+/// `hold`. It builds, with no secret, and takes up to one value of text,
+/// eg the FIFO that `hold` reads.
+fn verb_entry(lens: &str) -> String {
+  format!(
+    r#"{{"class": "build", "lens": {lens}, "secrets": [], "args": {{"options": {{}}, "values": {{"type": {{"text": {ARG_TEXT_MOST}}}, "min": 0, "max": 1}}}}}}"#
+  )
+}
 
 /// The verb surface of the test project of a [`Home`]. Each verb is one
 /// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
@@ -653,9 +666,9 @@ impl Home {
       "repository": "{repo}",
       "surface": {{"path": "bin/surface"}},
       "verbs": {{
-        "fail": {TAP_VERB_ENTRY},
-        "hold": {VERB_ENTRY},
-        "pass": {TAP_VERB_ENTRY}
+        "fail": {tap},
+        "hold": {plain},
+        "pass": {tap}
       }},
       "lane": "{LANE}",
       "env": {{"PATH": "/usr/bin:/bin"}}
@@ -664,6 +677,8 @@ impl Home {
 }}"#,
       state = state_dir.display(),
       repo = repo.display(),
+      tap = verb_entry(r#""tap""#),
+      plain = verb_entry("null"),
     );
     fs::write(&policy, text)?;
     Ok(Self {

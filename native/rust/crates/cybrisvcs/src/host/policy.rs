@@ -586,26 +586,27 @@ impl Policy {
   /// cybrid's cases both take. The policy places the work first
   /// ([`Policy::place`]). Then the host fills the lens of each step: a run
   /// that names no lens takes its verb's lens in the policy, and a run that
-  /// names another lens than its verb's gets `lens_mismatch`. The work
-  /// waits for the human's grant when a step's verb publishes, or when its
-  /// class is above the caller's ceiling, the rule that config shows for
-  /// each verb.
+  /// names another lens than its verb's gets `lens_mismatch`. Then each
+  /// task's arguments, after the `{item}` swap, fit its verb's shape, or the
+  /// first that does not gets `args_refused`. The work waits for the human's
+  /// grant when a step's verb publishes, or when its class is above the
+  /// caller's ceiling, the rule that config shows for each verb.
   pub fn decide(&self, caller: &Caller, work: &Work) -> Result<Placement<'_>, Refusal> {
     let (project, lane) = self.place(caller, work)?;
     let rights = self.rights(caller).ok_or_else(|| Refusal::NotAllowed {
       widenings: Widenings(vec![Widening::Repo]),
     })?;
+    let spec_of = |verb: &VerbName| {
+      project.verbs.get(verb).ok_or_else(|| Refusal::VerbUnknown {
+        repo: work.workspace.repo.clone(),
+        verb: verb.clone(),
+      })
+    };
     let mut lenses = Vec::with_capacity(work.steps.len());
     let mut waits = false;
     for step in &work.steps {
       let run = step.does.run();
-      let spec = project
-        .verbs
-        .get(&run.verb)
-        .ok_or_else(|| Refusal::VerbUnknown {
-          repo: work.workspace.repo.clone(),
-          verb: run.verb.clone(),
-        })?;
+      let spec = spec_of(&run.verb)?;
       match run.lens {
         Some(named) if Some(named) != spec.lens => {
           return Err(Refusal::LensMismatch {
@@ -617,6 +618,18 @@ impl Policy {
         _ => lenses.push(spec.lens),
       }
       waits |= !rights.ceiling.admits(spec.class);
+    }
+    let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
+    for task in &plan {
+      spec_of(task.verb)?
+        .args
+        .admit(&task.args)
+        .map_err(|misfit| Refusal::ArgsRefused {
+          verb: task.verb.clone(),
+          task: task.path,
+          at: misfit.at,
+          why: misfit.why,
+        })?;
     }
     Ok(Placement {
       project,

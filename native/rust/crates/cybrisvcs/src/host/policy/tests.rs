@@ -5,7 +5,7 @@ use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::model::grant::EffectClass;
 use crate::model::ids::Rev;
 use crate::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape};
-use crate::model::work::{Does, Each, OnFail, Run, Step, Workspace};
+use crate::model::work::{Does, Each, ITEM, OnFail, Run, Step, Workspace};
 use crate::wire::ErrorKind;
 
 /// The floor of free space in the test's file.
@@ -708,6 +708,57 @@ fn a_work_waits_for_a_grant_when_a_verb_publishes_or_is_above_the_ceiling() {
   assert!(
     waits(&reader.policy, &agent("idle"), &["test"]),
     "a build verb above the ceiling of read"
+  );
+}
+
+// AT-81f8306a.28: the policy's decision checks each task's arguments
+// against its verb's shape after the {item} swap, and refuses the first
+// that does not fit with args_refused, whose detail is {verb, task, at,
+// why}: the task by its path, and no text of the work (C19).
+#[test]
+fn the_decision_refuses_a_task_whose_argument_does_not_fit_its_verb_s_shape() {
+  let read = parse(&file().to_string()).unwrap();
+  let policy = &read.policy;
+  let with_args = |verbs: &[&str], args: &[&str]| {
+    let mut work = work("devbin", verbs, None);
+    for step in &mut work.steps {
+      step.does.run_mut().args = args.iter().map(|arg| (*arg).to_owned()).collect();
+    }
+    work
+  };
+  let detail = |work: &Work| {
+    let refused = policy.decide(&Caller::Local, work).unwrap_err();
+    assert_eq!(refused.kind(), ErrorKind::ArgsRefused, "{refused}");
+    serde_json::to_value(&refused).unwrap()
+  };
+
+  assert!(
+    policy
+      .decide(
+        &Caller::Local,
+        &with_args(&["test"], &["--jobs", "8", "a.bats"])
+      )
+      .is_ok()
+  );
+  assert_eq!(
+    detail(&with_args(&["test"], &["--jobs", "0"])),
+    json!({"verb": "test", "task": "0", "at": 1, "why": "value_type"})
+  );
+  assert_eq!(
+    detail(&with_args(&["release"], &["v1"])),
+    json!({"verb": "release", "task": "0", "at": 0, "why": "too_many_values"})
+  );
+
+  let mut each = with_args(&["test"], &["--verbose", ITEM]);
+  each.steps[0].does = Does::Each(Each {
+    items: vec!["tests/a.bats".to_owned(), "../b.bats".to_owned()],
+    at_once: 1,
+    run: each.steps[0].does.run().clone(),
+  });
+  assert_eq!(
+    detail(&each),
+    json!({"verb": "test", "task": "0.1", "at": 1, "why": "value_type"}),
+    "the second item does not fit after the swap"
   );
 }
 
