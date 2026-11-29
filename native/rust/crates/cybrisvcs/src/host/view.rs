@@ -10,8 +10,6 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde::Serialize;
-
 use crate::host::registry::Record;
 use crate::host::restart::accepted;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
@@ -26,8 +24,7 @@ use crate::model::verdict::{Outcome, fold, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
-use crate::wire::line::EncodeError;
-use crate::wire::shown::{FitError, Shown, ShownError, fit_within};
+use crate::wire::shown::{FitError, Shown, ShownError, free, take};
 
 /// What a host says of itself in each result.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -232,18 +229,8 @@ pub enum ViewError {
     /// The job.
     job: JobId,
   },
-  /// The answer, with its lists empty, does not fit the budget.
-  #[error("the answer with no items takes {frame} bytes, and the budget is {budget}")]
-  NoRoom {
-    /// The bytes that the answer takes with its lists empty.
-    frame: usize,
-    /// The budget's bytes.
-    budget: usize,
-  },
-  /// A part of the answer cannot be put on the wire.
-  #[error(transparent)]
-  Encode(#[from] EncodeError),
-  /// A list cannot be fitted.
+  /// A part of the answer cannot be put on the wire, or the answer or one
+  /// of its lists does not fit the budget.
   #[error(transparent)]
   Fit(#[from] FitError),
   /// A list has more items than its total.
@@ -481,36 +468,6 @@ fn times(record: &Record) -> Result<Times, ViewError> {
 /// The count of a list, as a list's total.
 fn count<T>(items: &[T]) -> u64 {
   u64::try_from(items.len()).unwrap_or(u64::MAX)
-}
-
-/// The bytes that the value takes on the wire, as compact JSON.
-fn size<T: Serialize>(value: &T) -> Result<usize, ViewError> {
-  Ok(serde_json::to_vec(value).map_err(EncodeError::from)?.len())
-}
-
-/// The bytes that the budget leaves after the answer with its lists empty.
-fn free<T: Serialize>(answer: &T, budget: Budget) -> Result<usize, ViewError> {
-  let frame = size(answer)?;
-  let budget = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
-  budget
-    .checked_sub(frame)
-    .ok_or(ViewError::NoRoom { frame, budget })
-}
-
-/// The first of `items`, of a list of `total`, that fit the list's place in
-/// the answer and the bytes that are free. The answer was measured with this
-/// list empty, so the list may take that place and the free bytes, and the
-/// bytes that it takes are no longer free.
-fn take<T: Serialize>(items: Vec<T>, total: u64, free: &mut usize) -> Result<Shown<T>, ViewError> {
-  let empty = Shown::<T>::cut(Vec::new(), total)?;
-  let place = size(&empty)?.saturating_add(*free);
-  let shown = match fit_within(items, total, place) {
-    Ok(shown) => shown,
-    Err(FitError::NoRoom { .. }) => empty,
-    Err(error) => return Err(error.into()),
-  };
-  *free = place.saturating_sub(size(&shown)?);
-  Ok(shown)
 }
 
 #[cfg(test)]

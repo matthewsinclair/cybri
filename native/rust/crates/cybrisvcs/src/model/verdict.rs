@@ -185,10 +185,7 @@ pub struct Outcome {
 /// of each step both call it.
 pub fn planned_reasons(task: &PlannedTask<'_>, ends: &BTreeMap<TaskPath, Outcome>) -> Vec<Reason> {
   match ends.get(&task.path) {
-    Some(outcome) => {
-      let test_lens = task.lens.is_some_and(|lens| lens.is_test());
-      task_reasons(task.path, outcome, test_lens)
-    }
+    Some(outcome) => task_reasons(task.path, outcome, task.counts_tests()),
     None => vec![Reason {
       task: task.path,
       why: Why::Lost,

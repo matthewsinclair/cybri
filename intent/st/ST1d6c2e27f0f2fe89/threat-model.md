@@ -57,8 +57,8 @@ The rest of this draft gives the reasons and the options.
   - Today: a task has a bound in time, and nothing else.
   - What closes it: the unit's limits on Linux (MemoryMax, TasksMax, CPUQuota), resource limits that cywkr sets on both systems, and the disk check at admission (`disk_low`).
 - T8. A task's output carries instructions to the Core (prompt injection), or control sequences.
-  - Today: text from a run is marked `Untrusted`, and its control and invisible characters are removed. A verdict rests on counts, not on text.
-  - What closes it: the Core treats `Untrusted` text as data. A result shows counts first, and lines only when asked, cut to a budget.
+  - Today: text from a run is marked `Untrusted`, and its control and invisible characters are removed. A verdict rests on counts and exit codes, not on text.
+  - What closes it: the Core treats `Untrusted` text as data. A wait or a result shows counts first, and then a lens's lines of each failure, cut to a budget and marked as untrusted text. A raw log reaches the model only when the agent asks for it with logs.
 - T9. A task forges its own test output, eg TAP lines that say "ok".
   - Today: the verdict rests on what the runner wrote. A seal proves only that the log did not change after the task ended.
   - What closes it: nothing in Cybri can close it. Trust in a result is trust in the repository at its rev. A proof states the rev and the work's digest, so that a reader knows what the proof rests on.

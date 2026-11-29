@@ -6,6 +6,7 @@ use crate::model::TestCounts;
 use crate::model::event::{Millis, Timestamp, WorkDigest};
 use crate::model::ids::{IdentityName, RepoName, RequestId, Rev, Sha256};
 use crate::model::verdict::{Tally, Verdict};
+use crate::wire::shown::size;
 
 const AT: Timestamp = Timestamp {
   unix_ms: 1_764_259_200_000,

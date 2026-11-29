@@ -1,4 +1,9 @@
 //! A list cut to fit, which says what it left out: "shown 3 of 41".
+//!
+//! An answer whose lists share one budget measures itself with each list
+//! empty ([`free`]). Then each list, in the order of the answer, gets the
+//! bytes that are still free ([`take`]). So an answer never takes more than
+//! its budget, and each list says what it left out.
 
 use serde::ser::SerializeStruct;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -138,6 +143,14 @@ pub enum FitError {
     /// The bytes that the frame takes.
     frame: usize,
   },
+  /// The answer, with its lists empty, does not fit the budget.
+  #[error("the answer with no items takes {frame} bytes, and the budget is {budget}")]
+  AnswerNoRoom {
+    /// The bytes that the answer takes with its lists empty.
+    frame: usize,
+    /// The budget's bytes.
+    budget: usize,
+  },
 }
 
 /// Takes items from the front of the list while the `Shown`'s JSON stays
@@ -187,12 +200,12 @@ pub fn fit_within<T: Serialize>(
   let mut used = frame;
   let mut taken = Vec::new();
   for item in items {
-    let size = serde_json::to_vec(&item).map_err(EncodeError::from)?.len();
+    let len = size(&item)?;
     let comma = usize::from(!taken.is_empty());
-    if used + comma + size > limit {
+    if used + comma + len > limit {
       break;
     }
-    used += comma + size;
+    used += comma + len;
     taken.push(item);
   }
   // INVARIANT: `taken` is a prefix of the items, and the caller gives at most
@@ -201,6 +214,42 @@ pub fn fit_within<T: Serialize>(
     items: taken,
     total,
   })
+}
+
+/// The bytes that the value takes on the wire, as compact JSON.
+pub fn size<T: Serialize>(value: &T) -> Result<usize, EncodeError> {
+  Ok(serde_json::to_vec(value).map_err(EncodeError::from)?.len())
+}
+
+/// The bytes that the budget leaves after the answer with its lists empty.
+/// A frame over the budget gets [`FitError::AnswerNoRoom`].
+pub fn free<T: Serialize>(answer: &T, budget: Budget) -> Result<usize, FitError> {
+  let frame = size(answer)?;
+  let budget = bytes_of(budget);
+  budget
+    .checked_sub(frame)
+    .ok_or(FitError::AnswerNoRoom { frame, budget })
+}
+
+/// The first of `items`, of a list of `total`, that fit the list's place in
+/// the answer and the bytes that are free. The answer was measured with this
+/// list empty, so the list may take that place and the free bytes, and the
+/// bytes that it takes are no longer free. A list that gets no room shows
+/// none of its items, and says how many it has.
+pub fn take<T: Serialize>(
+  items: Vec<T>,
+  total: u64,
+  free: &mut usize,
+) -> Result<Shown<T>, FitError> {
+  let empty = Shown::<T>::cut(Vec::new(), total)?;
+  let place = size(&empty)?.saturating_add(*free);
+  let shown = match fit_within(items, total, place) {
+    Ok(shown) => shown,
+    Err(FitError::NoRoom { .. }) => empty,
+    Err(error) => return Err(error),
+  };
+  *free = place.saturating_sub(size(&shown)?);
+  Ok(shown)
 }
 
 /// A budget's bytes.
