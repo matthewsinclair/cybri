@@ -45,7 +45,9 @@ use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{
   LogsWindowError, Window, WindowError, default_window_budget, logs_window,
 };
-use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogsOf, Submit, Submitted, Wait};
+use cybrisvcs::model::calls::{
+  ApprovalGrant, Approvals, Cancelled, JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Wait,
+};
 use cybrisvcs::model::config::Config;
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
@@ -55,7 +57,7 @@ use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SocketPathError, socket_path};
-use cybrisvcs::wire::{Budget, Method};
+use cybrisvcs::wire::{Budget, Method, Reach};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Map, Value};
@@ -71,6 +73,8 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   result <job> [--budget <bytes>]
   logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
   cancel <job>
+  approvals.list
+  approvals.grant <job> --digest <sha256>
   send <repo> <rev> --clone <dir>
        cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
 
@@ -215,6 +219,12 @@ pub enum Verb {
   },
   /// `cancel`.
   Cancel(JobRef),
+  /// `approvals.list`: the parked jobs. Only the approver's key reaches it,
+  /// over `--ssh`.
+  ApprovalsList,
+  /// `approvals.grant`: the grant of one parked job, with its work's
+  /// digest. Only the approver's key reaches it, over `--ssh`.
+  ApprovalsGrant(ApprovalGrant),
   /// `send`: the client's send of a revision of a local repository, which
   /// makes `tree.have` and `tree.put` calls.
   Send {
@@ -375,7 +385,13 @@ impl Report {
       | ClientError::Spawn { .. }
       | ClientError::Stream(_) => Exit::Failed,
     };
-    let text = format!("cybri: {error}\n");
+    let text = match error {
+      ClientError::NotServed(method) if method.reach() == Reach::Human => format!(
+        "cybri: {error}\ncybri: only the approver's key reaches {}: call it over {SSH} with the approver's {KEY}\n",
+        method.as_str()
+      ),
+      _ => format!("cybri: {error}\n"),
+    };
     let err = match error {
       ClientError::Refused(object) => {
         serde_json::to_string(object).map_or(text, |line| line + "\n")
@@ -531,12 +547,14 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
     Method::Result => Verb::Result(job_view(method, args)?),
     Method::Logs => logs(args)?,
     Method::Cancel => Verb::Cancel(cancel(args)?),
-    Method::Hello
-    | Method::Jobs
-    | Method::TreeHave
-    | Method::TreePut
-    | Method::ApprovalsList
-    | Method::ApprovalsGrant => return Err(UsageError::UnknownVerb(name.to_owned())),
+    Method::ApprovalsList => {
+      Words::read(method, args, &[])?.none()?;
+      Verb::ApprovalsList
+    }
+    Method::ApprovalsGrant => Verb::ApprovalsGrant(grant(args)?),
+    Method::Hello | Method::Jobs | Method::TreeHave | Method::TreePut => {
+      return Err(UsageError::UnknownVerb(name.to_owned()));
+    }
   })
 }
 
@@ -679,6 +697,8 @@ enum Call<'c> {
     budget: Option<Budget>,
   },
   Cancel(&'c JobRef),
+  ApprovalsList,
+  ApprovalsGrant(&'c ApprovalGrant),
   Send {
     repo: &'c RepoName,
     rev: &'c Rev,
@@ -712,6 +732,8 @@ impl<'c> Call<'c> {
         budget: *budget,
       },
       Verb::Cancel(job) => Call::Cancel(job),
+      Verb::ApprovalsList => Call::ApprovalsList,
+      Verb::ApprovalsGrant(grant) => Call::ApprovalsGrant(grant),
       Verb::Send { repo, rev, clone } => Call::Send {
         repo,
         rev,
@@ -773,6 +795,14 @@ impl<'c> Call<'c> {
       Call::Cancel(job) => {
         let cancelled: Cancelled = client.call(Method::Cancel, job)?;
         answered(&cancelled, Exit::Answered)
+      }
+      Call::ApprovalsList => {
+        let approvals: Approvals = client.call_bare(Method::ApprovalsList)?;
+        answered(&approvals, Exit::Answered)
+      }
+      Call::ApprovalsGrant(grant) => {
+        let now: JobNow = client.call(Method::ApprovalsGrant, grant)?;
+        answered(&now, Exit::Answered)
       }
       Call::Send { repo, rev, clone } => match send(client, repo, rev, clone) {
         Ok(sent) => answered(&sent, Exit::Answered),
@@ -1052,6 +1082,15 @@ fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
     window,
     budget,
   })
+}
+
+/// `approvals.grant <job> --digest <sha256>`.
+fn grant(args: &[OsString]) -> Result<ApprovalGrant, UsageError> {
+  let words = Words::read(Method::ApprovalsGrant, args, &["--digest"])?;
+  let mut params = Map::new();
+  params.insert("job".to_owned(), Value::from(words.one("a job")?));
+  params.insert("digest".to_owned(), Value::from(words.needed("--digest")?));
+  wire(words.verb, Value::Object(params))
 }
 
 /// `cancel <job>`.

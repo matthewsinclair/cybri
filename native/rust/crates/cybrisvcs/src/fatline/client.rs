@@ -294,9 +294,9 @@ pub enum ClientError {
   /// The host speaks a version that this build cannot talk to.
   #[error("the host speaks a version that this build cannot talk to: {}", .0.message())]
   Version(ErrorObject),
-  /// The host's answer to `hello` does not name the method, so the client
-  /// sent nothing.
-  #[error("the host does not answer {}", .0.as_str())]
+  /// The host's answer to `hello` does not name the method for this
+  /// connection's caller, so the client sent nothing.
+  #[error("the host's hello does not name {} for this caller", .0.as_str())]
   NotServed(Method),
   /// The stream closed before the host answered.
   #[error("the stream closed before the host answered")]

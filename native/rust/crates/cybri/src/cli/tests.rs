@@ -16,6 +16,9 @@
 //! comes before the verb, and a file that cannot be opened is a usage
 //! error. The test of what a trace holds is in cybrid's tests.
 //!
+//! The test of an approval that the hello does not name is the acceptance
+//! test AT-81f8306a.51, for AC-81f8306a.17.
+//!
 //! The last four tests are parts of the acceptance tests AT-4cfb96d5.1 and
 //! AT-4cfb96d5.2, for AC-4cfb96d5.1 and AC-4cfb96d5.2: the flags of an ssh
 //! endpoint and their usage errors, and the words and the exits of `send`.
@@ -470,6 +473,10 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
     &["logs", "j1", "--task", "1", "--budget", "1"],
     &["cancel"],
     &["cancel", "j1", "--now", "yes"],
+    &["approvals.list", "j1"],
+    &["approvals.grant"],
+    &["approvals.grant", "j1"],
+    &["approvals.grant", "j1", "--digest", "abc"],
   ];
   for words in refused {
     assert!(parse(&args(words)).is_err(), "{words:?} was taken");
@@ -483,6 +490,27 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
     err.starts_with(&format!("cybri: {error}\n")) && err.contains(USAGE),
     "{err}"
   );
+}
+
+/// The acceptance test AT-81f8306a.51, for AC-81f8306a.17: an approval on a
+/// connection whose hello does not name it, eg the local socket's, sends
+/// nothing and exits as failed. Its words say that only the approver's key
+/// reaches it, over --ssh.
+#[test]
+fn an_approval_that_the_hello_does_not_name_says_that_only_the_approver_s_key_reaches_it() {
+  let digest = "a".repeat(64);
+  let verbs: [&[&str]; 2] = [
+    &["approvals.list"],
+    &["approvals.grant", "j1", "--digest", &digest],
+  ];
+  for words in verbs {
+    let fake = Fake::default();
+    let report = against(&fake, words, b"");
+    assert_eq!(report.exit, Exit::Failed, "{words:?}");
+    assert_eq!(fake.methods(), [Method::Hello], "{words:?}");
+    let err = report.err.unwrap();
+    assert!(err.contains("only the approver's key reaches"), "{err}");
+  }
 }
 
 #[test]
