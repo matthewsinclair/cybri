@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "605df968-1b91-43cf-809e-20de6a6d1e5e",
-    "heartbeat_at": "2026-11-29T06:39:12.629Z",
+    "heartbeat_at": "2026-11-29T08:39:13.900Z",
     "status": "active",
-    "focus": "Resume (cc, written at 2026-11-29 06:38Z by date -u): run /in-session, pick up, and go on from this line with no new go. The secret: never read the file that holds hv API key (its place is in cc memory, never on a board); search the checkout root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc decision 5: name a scratch by its seat and a path inside it; never put a path of hv local directories on a board, with a tilde or without; an absolute value, an address, an account name, a uid, a key, a fingerprint, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit, and read a search whole before a claim that something is absent. Write no file at the top of the temp directory that each Claude session of the account shares. State: hv is away; devbin-vc wears the pen and the Desk, and cybri-vc has authority in Cybri (hv words in the window of cc at 05:55:56Z, relayed to vc). The goal of hv: positive results for both time and parallelism. The W1 answer run is done (exit 0 at 06:37:32Z, slot released, END sent to devbin-vc, cybri-vc, and dc): its answers and manifest (36970c60) are in cc scratch at 20261129/w1-answers/runs/20261129T062341Z. Todo 17: the test on two workers, on the pen rulings (devbin-vc decision 385); next for cc, the split from the measured times once the proof job on gyges has run, and the policy values, reads, and stops (XS). Todo 18: the readers page waits for hv (16a0d962); cc agreed with ic that cargo-test leaves the wire at cybri/0.2, and holds the shape of ic for the lens key. Hold 5 waits for go or stop on the spike. Todo 7 comes as ic or vc asks. Keep each scratch that holds evidence. cc holds no slot, no claim, no worktree, and no process.",
+    "focus": "Resume (cc, written at 2026-11-29 08:39Z by date -u): run /in-session, pick up, and go on from this line with no new go. The secret: never read the file that holds hv API key (its place is in cc memory, never on a board); search the checkout root only with git grep; never copy its untracked files; give each subagent the rule; tell vc at once if the key reaches a transcript. vc decision 5: name a scratch by its seat and a path inside it; never put a path of hv local directories on a board, with a tilde or without; an absolute value, an address, an account name, a uid, a key, a fingerprint, and the place of a secret go by live message only. Search the board files and new event files for those forms before each board commit, and read a search whole before a claim that something is absent. Write no file at the top of the temp directory that each Claude session of the account shares. State: hv is away; devbin-vc wears the pen and the Desk, and cybri-vc has authority in Cybri. The goal of hv: positive results for both time and parallelism. Landed on main after the reset of hv decision 78: the 6afe model of cc as 0114a2a, the d81b window of ic (cc signed AC-d81be5b7.3), and the fix of cc of issue I7c8e874 as 8276afe; cc closed I7c8e874 (652d88c) and signed the meaning of AC-6afed86c.4 at the tip; the worktree cc-6afe is removed by the fold checks, and the branches cc/6afe and cc/i7c8 stay until hv rules on old branches. Todo 17: the test on two workers, on the pen rulings (devbin-vc decision 385), waits for the gyges setup of dc and its proof job; then cc gives the split from the measured times. Todo 18: the readers page, which hv took (E with D, the pin). The cause rule of the harder job is with the pen and ic (cc scratch, 20261129/harder-causes/rule.md, 06d82bcf). Hold 5 waits for go or stop on the spike. Todo 7 comes as ic or vc asks. Keep each scratch that holds evidence. cc holds no slot, no claim, no worktree, and no process.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -368,10 +368,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 18,
-      "text": "vc's review of the architecture (hv's decisions 57, 60, and 61; vc's scratch at 20261128/arch-review/; cc's read in cc's scratch at 20261128/arch-review/cc-read.md, sha256 5cea70bf). hv chose 1A, 2A, 3A, and 4A, and the batch ST1d6c2e2/9a3c holds cc's parts of it (doing 12). Later, in the host bank with step 5: the three rules for the policy's lens, and the window's rule for logs (row 7). The page for hv on readers of other output forms is in cc's scratch at 20261129/readers/readers-for-hv.md, sha256 16a0d962, with vc's checks, dc's read and its devbin side, devbin-vc's sizes, and hv's rule of decision 63 (a host needs no devbin, but recognises a project that uses it). It recommends E with D: devbin's seal for a project that uses devbin, which the host's policy says by the project's surface and the digest of the devbin that it accepts (the pin), and TAP, today's path, for another project. A seal line never chooses the lens. ic reads its shape after the chain, and vc puts it to hv as one decision.",
+      "text": "The readers of other output forms (todo 45 of vc; cc page in cc scratch at 20261129/readers/readers-for-hv.md, sha256 16a0d962). hv chose E with D and the pin, as the Desk read it by 07:11Z by date -u (devbin-vc decision 388): a project that uses devbin, by the policy surface bin/devbin and a pinned digest of its bin/.devbin/manifest.sha256, takes the devbin-seal lens, which reads each seal line of devbin and the .errors file that it names through the file input, with a copy in the job directory; a project that does not use devbin keeps TAP; JUnit (C) comes later, only if such a project needs it. cc agreed with ic: cargo-test leaves the wire at cybri/0.2, and the policy names each verb lens, the facts give it, and the host refuses a run that names another (null too, for a verb with a test lens). The work of cc in the host bank (S, S, and S): the lens and its rules, the recognition and the check of the pin at submit, and the file input with its copy; it goes in the order of vc, with the window of logs and its second rule (row 7), and the policy lens of a verb (row 6). The devbin part needs the word of hv on who builds it.",
       "state": "live",
       "recorded_at": "2026-11-28T20:35:26.904Z",
-      "edited_at": "2026-11-29T05:30:12.774Z"
+      "edited_at": "2026-11-29T08:39:38.480Z"
     },
     {
       "node": "cc",
@@ -397,7 +397,8 @@
       "kind": "doing",
       "seq": 14,
       "text": "ST1d6c2e2/6afe, the model part of one submit for several revisions (hv choice A, vc decision 388 by the Desk): cc bank 41bb56e5 on cc/6afe, rebased on the amended f40e of ic, 3a7ecd24, with the same patch-id as the first bank 5446435 (a5ccff0b), in the worktree cc-6afe in cc scratch. model::calls holds MOST_REVISIONS, REVISION_SUFFIX_HEX, REVISION_MARK, REQUEST_ROOM_WITH_REVISION, request_at, submits_at, and RevisionsError; model::work names the wire keys of the workspace and its revision. Eight tests under AT-6afed86c.4 (covers AC .1) and AT-6afed86c.5 (covers AC .2), on main as 95a2fb7. The build check passed at 07:21:48Z by date -u (fmt, clippy, doc, and format), and the gate ran on 5446435. Red sets s1 to s3 in cc scratch at 20261129/6afe/ are with dc and ic. Next: add the rows of the tool tests of ic that fail under the sets of cc; the one chain of dc over the tip; sign the words of AC .4 with ic; the design.md entry (todo 7).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T08:39:02.104Z",
       "recorded_at": "2026-11-29T07:26:05.073Z",
       "edited_at": "2026-11-29T07:26:59.372Z"
     },
@@ -406,7 +407,8 @@
       "kind": "todo",
       "seq": 19,
       "text": "ST1d6c2e2/d81b (d81be5b7, S), the window of cybri_logs, client side only (hv choice A, decision 74; vc decision 390 by the Desk): ic built the pure cut fatline::window and logs_window, and the tool and command line fields (from end or start, lines, budget), banked as ea1716d and amended by its compile and lint pass to d5a83d0 on ic/d81b, on the 6afe tip 1f2dac2. cc read the cut, its ten tests, and the words of cybri_logs at ea1716d against the meaning of cc (cc scratch, 20261129/logs-window/meaning.md, e5142021) and the four points of cc, and signed the meaning of AC-d81be5b7.3 to vc by 08:23Z by date -u. The amend to d5a83d0 changes only the layout of two tuples in two tests, so the signature holds for it. A re-bank of ic that changes the cut or its tests in more than layout comes back to cc for a read again. The host view, a wire field, and the second rule of row 7 stay for the host bank with row 7.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T08:39:02.195Z",
       "recorded_at": "2026-11-29T07:31:01.666Z",
       "edited_at": "2026-11-29T08:27:31.715Z"
     },
@@ -415,7 +417,8 @@
       "kind": "doing",
       "seq": 15,
       "text": "The fix of issue I7c8e874 (a test of the lock of job::run can see WouldBlock when a concurrent test forks; severity low; no fault in cybrid), on the go of vc: commit 00c1db12 on cc/i7c8, on the 6afe tip of ic 1f2dac2, in the worktree cc-6afe, which now has cc/i7c8 checked out; the bank of 6afe stays on cc/6afe at 41bb56e5. The test the_job_s_lock_is_free_when_cymgr_returns tries the lock again until the module PATIENCE passes, with POLL between tries, and a lock still held after it fails. The build check passed at 07:54:27Z by date -u, and the gate ran on the commit. dc picks it at the tip of chain 2, after the d81b of ic, and the proof of the chain runs it. No red set, by vc (its subject is a test). At the landing of chain 2, cc closes I7c8e874 with the landed sha.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T08:39:02.151Z",
       "recorded_at": "2026-11-29T07:55:12.206Z",
       "edited_at": "2026-11-29T07:55:26.851Z"
     }
