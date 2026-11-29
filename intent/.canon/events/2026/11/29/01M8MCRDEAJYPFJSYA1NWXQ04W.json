@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRDEAJYPFJSYA1NWXQ04W",
+  "ts": "2026-11-29T19:33:21.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 27,
+    "text": "From hv's six ideas of 2026-11-28 (decisions 30, 31, and 36; the note docs/research/agent-contract-logs-and-views.md), two things are left for vc: (1) a proposal to hv of where the lens records with declared filters and the client's follow mode land (the spike's thread, the swarm's thread, or a new one), with no package before hv's go; (2) signed submits come up again with the proof records, after a go."
+  }
+}

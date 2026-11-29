@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRD1HG0JTNXAH7HSHX4CS",
+  "ts": "2026-11-29T19:33:21.073Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end, on hv's go (decision 80). In order: (1) the host bank ST1d6c2e2/81f8 as one stack with one proof chain; vc reads its END, lands it, and makes the test rows from its ledger (todo 45); (2) one install on kovacs with hv's go, and one record run; (3) the next release of devbin, on hv's word; (4) the remove on kovacs at the end of the spike (AC-0.7). Each act on kovacs needs a new notice to kovacs-sysadm and hv's go. While hv is away, devbin-vc wears the pen and the Desk (decisions 65 and 83). Rules: decisions 2, 4, and 5 of vc; a reset of main needs hv's word each time; push only through push-scanned, after push-scanned --check on main; count a plan's proof chains, installs, record runs, and releases before it goes to hv, and propose one of each (decision 90)."
+  }
+}

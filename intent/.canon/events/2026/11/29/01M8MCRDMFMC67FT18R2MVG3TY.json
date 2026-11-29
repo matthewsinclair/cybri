@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRDMFMC67FT18R2MVG3TY",
+  "ts": "2026-11-29T19:33:21.679Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 46,
+    "text": "The research note on FleetLayer, docs/research/fleetlayer-deepdive.md (6e10551): insights 2, 4, 9, and 11 wait with the swarm for a later round of hv, and the others are built or in the host bank (decisions 69 and 89 to 91). Its part for Ccusage is with ccusage-vc, for review by that Team (decision 87). Questions on the note from that Team come to vc."
+  }
+}

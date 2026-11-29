@@ -93,7 +93,8 @@
       "kind": "decision",
       "seq": 10,
       "text": "Name check. dc checks the name cybri on crates.io, Homebrew, and GitHub. The project's name is cybri, and cybrid is the name of its daemon. Source: hv on 2026-11-27, in vc's window. Wording: vc's. hv's words, exact, to the end of this item: Ok, but it's \"cybri\" not \"cybrid\". \"cybrid\" is the the name of the running daemon, as in \"cybri daemon\"",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:38.716Z",
       "recorded_at": "2026-11-27T16:12:15.690Z"
     },
     {
@@ -101,7 +102,8 @@
       "kind": "decision",
       "seq": 11,
       "text": "Pass line for step 3 of the spike. It stays open, and hv rules on it when the measure is in. hv: \"I don't know what the level should be. I would keep this open-ended and then I'll make a decision about it once we get into it.\" Source: hv on 2026-11-27, in vc's window. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.637Z",
       "recorded_at": "2026-11-27T16:12:15.706Z"
     },
     {
@@ -109,7 +111,8 @@
       "kind": "decision",
       "seq": 12,
       "text": "Where work is built. hv first asked why work went into scratch: \"Let's build it all here in the actual project\". hv then said that builders' worktrees are in order: \"If that's what this is, then that's ok.\" hv then withdrew the concern: \"I misread a log and it's all good wrt to the scratch dirs.\" So hv rules nothing against a seat's scratch directory. vc's own rule stands, as vc's: a unit is built in a worktree of the project, on its own branch, and raw evidence logs stay outside the tree. Source: hv on 2026-11-27, in vc's window, and the first quote also directly to cc, ic, and dc. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.694Z",
       "recorded_at": "2026-11-27T16:27:54.733Z",
       "edited_at": "2026-11-27T16:37:37.838Z"
     },
@@ -150,7 +153,8 @@
       "kind": "decision",
       "seq": 17,
       "text": "Canvas record. The tree records the link of the brand canvas and its owner, in a file beside the brand pack. hv to ic: \"please record this canvas URL: https://claude.ai/artifact/TxSfRm6cszVAd3hRyHQYF6#page-dcb81aee8d83 as being owned by hello@matthewsinclair.com\". ic made the file on its brand branch, and it lands with the brand pack. Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.749Z",
       "recorded_at": "2026-11-27T17:15:46.019Z"
     },
     {
@@ -166,7 +170,8 @@
       "kind": "decision",
       "seq": 19,
       "text": "Mark file. The reverse mark on an ink ground is in the tree as an SVG file, beside the logo. hv to ic, on an image from the brand canvas: \"Can I have an svg of this please? In the same loc as the other .svg.\" ic made the file, and it is on main as a44814d. Source: hv on 2026-11-27, directly to ic, relayed to vc by ic. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.811Z",
       "recorded_at": "2026-11-27T17:21:29.628Z"
     },
     {
@@ -182,7 +187,8 @@
       "kind": "decision",
       "seq": 21,
       "text": "Shape. Cybri is to take the same kind of shape as Intent has in its daemon, its services, and its command line, and the Team gets that right before more code lands. cc leads a short study with ic, and vc puts their proposal for the crate list to hv, because it changes hv's decision 7. Until hv rules, the units in flight do not bank. hv: \"we might as well get the shape of this right from the beginning: also check out how Intent works with intentd, intent-svc, and intent-cli. We will almost certainly have (or need) the same kind of thing here.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.872Z",
       "recorded_at": "2026-11-27T17:33:48.432Z"
     },
     {
@@ -198,7 +204,8 @@
       "kind": "decision",
       "seq": 23,
       "text": "Toolchain on the hosts. Cybri pins no toolchain (hv's decision 20). The rustup toolchain 1.100.0 that the pin put on rhadamanth is removed, and kovacs-sysadm is asked to bring kovacs to Rust 1.100.0, as rhadamanth has. hv, on vc's two host facts: \"Remove it, and ask kovacs-sysadm to update kovacs to 1.100.0\" and \"Ok\". Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.931Z",
       "recorded_at": "2026-11-27T17:49:59.447Z"
     },
     {
@@ -206,7 +213,8 @@
       "kind": "decision",
       "seq": 24,
       "text": "Agentic Build Swarm. A new steel thread with that title is the target that Cybri heads towards: a pool of N identical workers, each made from one worker image that a Nix-based standard environment defines, as hv's research note says (docs/research/agentic-build-swarm.md), refined as needed. The thread is made and started now, and its work packages are elaborated, but no active work starts on it yet. It takes on the learnings from the dev VM that another project of hv's built. A subagent of vc makes the thread and elaborates its work packages, and hv reviews the result. The work already in progress goes on as planned. hv: \"I want you to create and start a new steel thread \"Agentic Build Swarm\" and use that as the basis. I don't to start any active work on this yet, but I want to have a target for cybri that we head towards.\" hv: \"we have a Nix based SoE for the development worker image and we can run up N of these things as per that tech note (refined as needed).\" hv: \"We should use the work we have done with [the Claudes of another project] to build the devvm. That was done as part of [that project's course], but there are some learnings there we should take on board. Kick off this ST creation and WP elaboration now (as a subagent task) and then when its done, let me review. We continue with the other work already started here as planned.\" Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's, and the words in brackets stand for another project's name.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:43.986Z",
       "recorded_at": "2026-11-27T18:19:09.209Z"
     },
     {
@@ -222,7 +230,8 @@
       "kind": "decision",
       "seq": 26,
       "text": "Push. hv gives the word for a push of main to every remote. vc pushes what is on main at that time, with the research note in it. hv: \"We can bank, commit, and push to all remotes now.\" vc's reading: the word covers this push, and a later push needs hv's word again, unless hv says that the word stands. Source: hv on 2026-11-27, in vc's window. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.039Z",
       "recorded_at": "2026-11-27T18:29:16.944Z"
     },
     {
@@ -272,7 +281,8 @@
       "kind": "decision",
       "seq": 32,
       "text": "Two answers of hv of 2026-11-28, on the two items that block step 2. hv answered by the question dialog in the window of devbin-vc, the Desk, which read the answers by 08:34Z and gave vc the choices and the text that hv read. One, the commit of the bank of part 3 of 4078, the bridge and the ssh endpoint. hv chose: \"A: you type ic's line (Recommended)\". hv types one line with ! in the session of ic, as the window of ic shows it now, and the line commits the staged bank with its message and the (C) line of hv. The other options were a bank with no (C) line, and a change to the settings of the privacy plugin. Two, the first window on kovacs, the bring-up by dc. hv chose: \"Go in its window now (Recommended)\". hv types the go for the bring-up in the own window of kovacs-sysadm, which acked the plan of dc at 08:10Z. The other option was that the Desk asks hv again when the bring-up is ready. The proof of step 2 by cc is a second window and needs a second go. Source: hv on 2026-11-28, in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc, from that relay. The words in quotes are the labels of the options that hv chose, in the wording of devbin-vc. Each answer is an act of hv that is still to come: vc checks the commit in the worktree of ic, and dc names the go of hv in its ask to the Desk.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.092Z",
       "recorded_at": "2026-11-28T08:35:17.055Z"
     },
     {
@@ -280,7 +290,8 @@
       "kind": "decision",
       "seq": 33,
       "text": "Two answers of hv of 2026-11-28, on two items that block nothing. hv answered by the question dialog in the window of vc, at 08:37Z. One, the graceful stop of cybrid, a new unit of size M that cc sized. hv chose: \"After step 2 work (Recommended)\". cc writes it after its work for the proof of step 2, which is the lens fix and tests/step2.bats. It lands when its own proof is in, and it never holds a window on kovacs. The question said that the unit takes one new dependency, signal-hook (MIT OR Apache-2.0), and one new refusal kind on the wire, and that step 2 does not need it. The other options were to start it after the proof of step 2, and to leave it out of the spike. The unit is ST1d6c2e2/3ee0736f. Two, how the proof of step 2 shows that an ssh key with no forced command gets no shell from the client, on the real sshd of kovacs. hv chose: \"Mechanism only (Recommended)\". The proof runs ssh to kovacs with the command false and a protocol line on its input, through the own ssh of hv as the install uses it, and shows that nothing runs. The words of the client for that case rest on the tests by ic with a fake ssh. No key line is added, and the client does not use the key of hv. The other options were one run of the client with the own key of hv, and one more key line for the window with no forced command. The criterion is AC-025d49b7.5. Source: hv on 2026-11-28, in the window of vc. Wording: vc. The words in quotes are the labels of the options that hv chose.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.144Z",
       "recorded_at": "2026-11-28T08:39:10.807Z"
     },
     {
@@ -288,7 +299,8 @@
       "kind": "decision",
       "seq": 34,
       "text": "A go of hv to dc, on 2026-11-28. hv wrote one word to dc directly, in the window of dc, at 08:42Z by the read of the clock by dc: \"go\". What the go answered, as dc gave it to vc: the last reply of dc on its screen ended with the words \"I'm still waiting for the critic-shell review. Then I'll fix, bank 530a, and send kovacs-sysadm the scripts' paths and sha256s.\" The reading is that of dc: dc goes on now with the first window on kovacs, the bring-up, and does not wait for the review by the critic of the scripts of 530a. If the critic finds a fault before the start, dc fixes it and sends kovacs-sysadm new sums. vc notes two limits, which are those of vc. One: kovacs-sysadm asked for the go of hv in its own session before each window. hv wrote in the window of vc at 08:43Z that this go is given, and kovacs-sysadm told dc that hv gave the go for the window of 530a. Two: kovacs-sysadm reads the scripts by their sha256 before they run, and hv confirms each key line there, as decision 29 says. Source: hv on 2026-11-28, in the window of dc, passed to vc by two messages of dc. Wording: vc. The word \"go\" is that of hv, and the other words in quotes are those of dc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.198Z",
       "recorded_at": "2026-11-28T08:43:23.109Z",
       "edited_at": "2026-11-28T08:44:48.369Z"
     },
@@ -305,7 +317,8 @@
       "kind": "decision",
       "seq": 36,
       "text": "The review of how a Claude instructs a cybrid (decision 30, question one): hv finds the contract good. vc made a transcript of one real job on 2026-11-28 and sent it to hv as a private file in two parts, with a summary in the window of vc. Part one, made by 09:56Z, is run 1 of step 1 through one cybrid on rhadamanth, at the code of main with the trace flag: 21 calls of cybri, with each line on the wire and each answer. Part two, in the whole file made by 10:02Z, is 14 more calls: a result after a restart of cybrid, a list that the budget cuts, three refusals, a submit sent twice, the same request id with another work, and a cancel. vc gave six points as facts: the instruction is one call; one result call is enough for that job; a wait that ends at its bound says only that the job runs; the status names a task by its number; the status of 22 tasks is near the default budget; and the logs through the TAP lens repeat the lines of the result. vc named one gap: the refusal of the host for a lens that it cannot read is not in the file. vc wrote: \"Your review of the contract is still the thing that ic's MCP server waits for.\" hv quoted that line and answered: \"Yep, LGTM.\" vc's reading: the contract stands as the transcript shows it, with no change first, and ic starts the MCP server (a5eb) after its bank of cybri over ssh. Source: hv on 2026-11-28, in the window of vc, typed at 10:05Z by the record of the session. Wording: vc's. The answer in quotes is hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.250Z",
       "recorded_at": "2026-11-28T10:06:51.939Z"
     },
     {
@@ -313,7 +326,8 @@
       "kind": "decision",
       "seq": 37,
       "text": "The session of kovacs-sysadm. On 2026-11-28 the list of sessions showed kovacs-sysadm offline, and a new Remote Control session on kovacs, kovacs-shimmying-pike, idle. The notice of dc for the first window on kovacs waited, and vc asked hv which session is kovacs-sysadm now. hv answered in the window of vc with the link of a session: \"kovacs-sysadm is here:\". That session then sent vc a ping from the same address, named itself kovacs-sysadm (kovacs), and said that it wrote at the request of hv. vc's reading: the new session is kovacs-sysadm from now, with the same role as before: it reads the scripts of each window on kovacs before they run, and it asks hv for the go of each window in its own session. The link is not written here, because this board is public. A seat takes the address of that session from a message of hv or from the address of a message that the session sends, and from no other seat. hv then answered the same question in the window of devbin-vc, the Desk, which read the answer at 10:30Z and passed it to vc: \"1, the new sessions are the sysadms\". Option 1 was that the new session is the sysadm. So the new session on gyges, gyges-mutable-cake, is gyges-sysadm too; Cybri needs nothing on gyges. Sources: hv on 2026-11-28, in the window of vc, where vc read the clock at 10:22Z when the message came, and in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.302Z",
       "recorded_at": "2026-11-28T10:23:36.817Z",
       "edited_at": "2026-11-28T10:31:40.561Z"
     },
@@ -322,7 +336,8 @@
       "kind": "decision",
       "seq": 38,
       "text": "The route to hv while hv is on an iPad, and the third fold of 2026-11-28. One, the route: hv said in the window of devbin-vc, the Desk, which read it by 10:35Z and passed it to vc: \"I am on my ipad and only have two herdr sessions here: cybri-vc and devbin-vc, so if anyone else needs me to do something, then can it be routed thru here, please?\" vc's reading: each seat of Cybri sends what it needs from hv to vc, as before, and each other session sends it to devbin-vc. The go of hv for a window on kovacs now comes in the window of vc or of devbin-vc, and it reaches kovacs-sysadm by relay, quoted with its time; kovacs-sysadm still reads the scripts of each window by their sha256 before they run. This holds until hv says that it is at the other windows again. Two, the fold: hv called an estate-wide localfold, typed in the window of vc at 10:35Z by the record of the session, and in the window of devbin-vc: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams. Please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" devbin-vc corrals the estate, and vc folds Cybri. Sources: hv on 2026-11-28, in the windows of vc and of devbin-vc; the words from the window of devbin-vc came to vc by its message. Wording: vc's. The words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.354Z",
       "recorded_at": "2026-11-28T10:36:53.008Z"
     },
     {
@@ -330,7 +345,8 @@
       "kind": "decision",
       "seq": 39,
       "text": "A local path on the board, and how it leaves main. At the third fold of 2026-11-28, the scan of vc before its push found a local path with the account name on kovacs, as the value of a variable, in a message of dc to cc. A board commit of dc had brought it onto main, with nine board commits in all that only the machine of the team held; no remote had it, and vc pushed nothing. vc put two ways to hv by the question dialog in the window of vc, and hv chose the first: \"Reset and recommit (Recommended)\". As hv read it: vc takes the unpushed board commits off main with a reset to the pushed tip, 7616d71; each change stays in the working tree; dc corrects its message; each seat commits its own paths again; and vc scans and pushes. It keeps the rule of hv of no local path on the public board. Its cost is about XS of care on the bounce, and it changes the local history of the shared main, which the rules of vc forbid without the word of hv. hv did not choose \"Allow this one path\", which keeps the history and makes the path public for good. vc does it first on the bounce, before any seat commits. The word covers this one reset of commits that no remote holds, and no other change of the shared main. From now on, a seat writes a path on a board from the home directory as a tilde, or by its variable. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 10:43Z after the answer. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option. Carried out on 2026-11-28, after the bounce. vc first took an intent backup and a git bundle of all refs, and checked both, as the house rule of hv for a destructive git operation on a shared tree says. vc reset main to 7616d71 at 11:04Z, which took ten board commits off it, and each file stayed as it was, by a checksum of each file. dc corrected its message, and cc, ic, and dc committed their own paths again. The scan of the tree and of the whole history was clean, and vc pushed main as 4aec7f0 to both remotes at 11:12Z. The word is used: it covers no other reset.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.406Z",
       "recorded_at": "2026-11-28T10:43:56.012Z",
       "edited_at": "2026-11-28T11:12:24.014Z"
     },
@@ -339,7 +355,8 @@
       "kind": "decision",
       "seq": 40,
       "text": "The second go for kovacs: window 2. hv: \"go for window 2\". hv typed it in the window of devbin-vc on 2026-11-28, and devbin-vc read it by 11:21:16Z and relayed it to vc and to kovacs-sysadm, as decision 38 of hv says. The reading of devbin-vc, and of vc: it is the go of hv for the second window on kovacs for Cybri; it covers the install of that window by dc and the one replay of tests/step2.bats by cc through the sshd of kovacs, each alone; and it does not take the place of the reads and the acks of kovacs-sysadm, or of the grants of the Desk. It stays inside the limits of decisions 16, 29, and 33 of hv. The go came before the notice of dc was ready, and kovacs-sysadm asked that four points be put to hv. devbin-vc put them to hv twice by the question dialog in its window, and hv chose \"Go stands (Recommended)\" each time. The first time, read by 11:23:05Z, the points said that the gates run with the HOME of the account and that their downloads go into its caches; that was wider than what the install does. vc gave devbin-vc the correction from the bank of dc, and devbin-vc checked it. The second time, read by 11:25:07Z, the option said: \"dc installs window 2, then cc runs its one replay, each alone and after kovacs-sysadm's reads. The gates' files go to gates-home and cybri's cache dir and are removed with the spike. ~/.rustup can get a toolchain part only if rustup needs one.\" What the go covers, as hv read it: through the key of the agent and the bridge, cybrid runs the release gates of devbin as the user of hv on kovacs, with a HOME of their own, with the directories of the account for its tools on PATH, and with the toolchain of the account; the replay restarts the unit of cybrid once while a job runs; one empty commit and the whole history of devbin stay in the mirror of cybrid until the remove of the spike; and from the install on, the one approved key line is live, because the cybrid of that window has the bridge. Source: hv on 2026-11-28, in the window of devbin-vc, three times, each relayed to vc by a message of devbin-vc. Wording: vc's. The words in quotes are hv's words and the labels and texts of the options that hv chose, as devbin-vc quoted them.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.462Z",
       "recorded_at": "2026-11-28T11:22:44.088Z",
       "edited_at": "2026-11-28T11:25:54.370Z"
     },
@@ -357,7 +374,8 @@
       "kind": "decision",
       "seq": 42,
       "text": "The replay of step 2 on kovacs, a write in Homebrew, and how step 2 goes on: two rulings. The replay by cc ran on 2026-11-28 from 11:31Z to 11:50Z, inside the go of decision 40, and ended with 4 of 7 tests. The job ran on kovacs to its end: the revision came over ssh, the job ran in a unit of its own, and it outlived its connection. One test of devbin in the job ran brew style, and the bundler of brew fetched 10 gems from the network and replaced the older ones in the vendor directory of Homebrew on kovacs. The go of hv said that the gates write only in the directories of cybri, so this write was outside it, and the remove of the spike does not undo it. cc had told kovacs-sysadm that no gate runs brew, and that was wrong. vc put two questions to hv by the question dialog in the window of vc, with the views of cc and of kovacs-sysadm, and hv chose the first option of each. One, the gems: \"Keep the gems (Recommended)\". They equal the lock of Homebrew, and no act on kovacs follows. Two, how step 2 goes on: \"No brew, replay again (Recommended)\". The install by dc gives the gates a bin directory of links to the named tools alone, with no brew, and the PATH of the policy drops the bin of Homebrew, so the test of brew style skips and no job can write in Homebrew through brew. Then one direct run of the gates records the counts again, and cc replays once more for a green proof. The cost is about M, with three acts on kovacs: the install, a record run of about 20 minutes, and the replay of about 30 minutes, each after the read of kovacs-sysadm and the go of hv on its list. hv did not choose to keep brew in reach, to accept step 2 on this replay, or to wait for devbin. In the same minutes, devbin-vc had its own question on the finding in front of hv, in its window: whether the go for the second window stands for reruns. hv chose \"Go stands (Recommended)\" there, read by devbin-vc by 12:03:35Z. The text of that option said that reruns go ahead, each alone after the reads of kovacs-sysadm, and that brew may change its own gems again. That question named 43 gems installed; the right number is 10 gems changed, of 43 gem directories in all. vc and devbin-vc read the two answers together: the go of decision 40 stands for the second replay, and the way of it is the second ruling here, with no brew in the reach of the gates. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 12:03Z after the answers. Wording: vc's, from the options that hv chose. The words in quotes are the labels of those options.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.514Z",
       "recorded_at": "2026-11-28T12:03:34.384Z",
       "edited_at": "2026-11-28T12:06:01.958Z"
     },
@@ -366,7 +384,8 @@
       "kind": "decision",
       "seq": 43,
       "text": "A second local path on the board, and how it leaves main. At the fourth fold of 2026-11-28, the scan of vc before its push found the path of the scratch directory, written from the home directory with a tilde, in the fold commit of ic, in the text of its board. The list of the scan of vc holds the names of the local directories of hv as private, by the rule of hv of no local path on the public board (decision 3 of hv). The last sentence of decision 39 was too wide: it let a seat write any path from the home directory with a tilde, and ic kept to it. Five board commits since the pushed tip, a1abd3c, were on the machine of the team only; no remote had them, and vc pushed nothing. vc put two ways to hv by the question dialog in the window of vc, and hv chose the first: \"Reset and recommit (Recommended)\". As hv read it: the same fix as decision 39, first on the bounce and before any seat commits: a backup and a bundle, then vc takes the unpushed board commits off main with a mixed reset to the pushed tip, ic corrects its line, each seat commits its own paths again, and vc scans and pushes. Its cost is about XS of care, and it changes the local history of the shared main once more. hv did not choose to take the names of those directories out of the list of the scan. The word covers this one reset of commits that no remote holds, and no other change of the shared main. From now on, a seat names a scratch on a board by its seat and a path inside it, and never by a path of the local directories of hv, with a tilde or without; a path under the home of the account on kovacs stays allowed with a tilde. Source: hv on 2026-11-28, by the question dialog in the window of vc; vc read the clock at 12:18Z after the answer. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option. Carried out on 2026-11-28, after the bounce. vc first took an intent backup and a git bundle of all refs, and checked both. vc reset main to a1abd3c at 12:29Z, which took seven board commits off it, and each file stayed as it was, by a checksum of each file. ic corrected its text, and a scan of the working files of each seat then had no finding. cc, ic, and dc committed their own paths again. vc commits this record last, and then it scans the tree and the whole history and pushes. The word is used: it covers no other reset.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.567Z",
       "recorded_at": "2026-11-28T12:18:21.479Z",
       "edited_at": "2026-11-28T12:36:52.434Z"
     },
@@ -375,7 +394,8 @@
       "kind": "decision",
       "seq": 44,
       "text": "The cap of the dry run of the measure of step 3 (unit cc55). Decision 41 of hv gives each run of the measure a cap. vc put the cap of the dry run to hv, first as a list in the window of vc and then by the question dialog there, and hv chose the first option: \"USD 10 a run (Recommended)\". As hv read it: the dry run is 2 runs, one of each arm, on the API key of hv; the worst case is USD 20; the cap is about 4 times the estimate of vc, so it stops a runaway and cuts no valid run; a run that the cap cuts is void and takes its 35 minutes of machine time again. The estimate that hv read: USD 1 to 2.50 a run at the list prices of Opus 5.5, and about USD 7 for an inefficient run. The list in the window gave the prices in USD for a million tokens, as the reference of the API lists them: input 4, output 20, a cache write 5, and a cache read 0.20. It also named one premise that vc cannot check before the dry run: that the prompt cache works in a bare headless run; without the cache, a red job costs about USD 5 by the counts of the baseline. hv did not choose USD 5 a run or USD 20 a run. The cap covers the dry run alone: after it, vc gives hv the cost of each run from the report of the harness, and hv sets the cap of the 12 runs. Before the dialog, hv answered the list with \"Ok. Go.\" The reading of vc: those words are the go of hv for the plan of this session, which vc showed in its window after the bounce of the fourth fold, with its two outcomes: step 2 proven by a second replay on kovacs, and the measure of step 3 in. They named no cap, so vc asked again by the dialog. Source: hv on 2026-11-28, in the window of vc; vc read the clock at 12:42Z after the answer of the dialog. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option and the words of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.618Z",
       "recorded_at": "2026-11-28T12:42:15.998Z"
     },
     {
@@ -383,7 +403,8 @@
       "kind": "decision",
       "seq": 45,
       "text": "The spend of the measure of step 3 on the API key of hv: hv confirms decisions 41 and 44. hv asked on 2026-11-28, in the window of vc (typed at 12:49Z by the record of the session), in the window of devbin-vc (read by the Desk by 12:51Z), and in the window of ic (read by ic at 12:53Z): \"why is this process using api tokens at all? Isn't the whole point that one Claude controls a bunch of cybri's of all kinds and they don't touch a Claude at all. What am I missing?\" vc, the Desk, and ic each answered the same, from decisions 35, 41, and 44. The parts of Cybri call no Claude. The key pays only for the 14 subject Claudes of the measure, 2 of the dry run and 12 runs, and their tokens are the thing that the measure counts. Bare mode takes only an API key, by the help text of the installed claude. Nothing is spent yet. vc gave hv its estimate of USD 15 to 35 for the 14 sessions, and two other ways, each with its cost: the runs under the subscription login of hv in a config directory of the measure, and no fresh Claudes. The Desk held the dry run until the word of hv. hv then answered by the question dialog in the window of devbin-vc, which read the answer by 12:53:47Z and relayed it to vc: \"Go ahead as ruled (Recommended)\". The question, as devbin-vc quoted it: the measure of step 3 of Cybri runs 14 fresh test Claudes, 2 trial runs and then 12 full runs, at about USD 15 to 35 on the API key of hv, with each trial run capped at USD 10; nothing has been spent, and the trial run is held. The text of the option, as devbin-vc quoted it: each test Claude runs with no settings of its own, on the API key of hv, with the cap; the trial run starts after the chain of ic lands, on the grant of the Desk; hv sees the trial cost before the 12 full runs start. vc checked each point of that text against decisions 41 and 44, and each is right. So the hold is over, the bare form stays, and the dry run goes when the unit 6fe5 is on main, on the grant of the Desk. hv sets the cap of the 12 runs after the report of the dry run (decision 44). In the window of vc, hv typed \"Ok\" at 12:53Z by the record of the session, after the answer of vc; vc reads it as received. Source: hv on 2026-11-28, by the question dialog in the window of devbin-vc, relayed to vc by the message of devbin-vc. Wording: vc's, from that relay. The words in quotes are the words of hv and the label of the option that hv chose, as devbin-vc quoted it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.669Z",
       "recorded_at": "2026-11-28T12:55:47.943Z"
     },
     {
@@ -391,7 +412,8 @@
       "kind": "decision",
       "seq": 46,
       "text": "The go of hv for the third window on kovacs: three acts. hv typed one word in the own window of kovacs-sysadm on 2026-11-28 at 13:18:02Z, by the time that kovacs-sysadm gave: \"go\". It came after the report of kovacs-sysadm to hv of its ACKs of act 3, of the list by cc, and of act 2. kovacs-sysadm relayed it to vc and to devbin-vc, and it takes it as the go of hv for the three acts of the third window: act 1, the install by dc with --policy alone, which gives the gates of devbin a directory of links to the named tools with no brew, and a PATH with no directory of Homebrew; act 2, the record run by cc, one direct run of the release gates of devbin on kovacs, outside cybrid, as the user of hv, in the environment of a job, which records the counts again; and act 3, the second replay of tests/step2.bats by cc. hv then wrote in the window of devbin-vc, which read it by 13:19:01Z: \"i gave it the go\". The conditions that still hold, in the words of kovacs-sysadm as vc sums them up: act 1 runs only after the read and the ACK by kovacs-sysadm of the notice of dc and its files; act 3 runs only after its ACK of the sums of the list of the counts and of each fixture file, which change after act 2; and each act needs the grant of the Desk, alone, with rhadamanth idle. What kovacs-sysadm had read at the go, each whole, on kovacs, by its sha256: the notice of act 3 with its driver and the test file at the bank c485108 of cc; the list by cc of each command of the gates that can write outside the job or use the network; and the notice of act 2 with its script and its driver. The notice of act 1 did not exist yet. This is the go of the option that hv chose in decision 42: each act after the read of kovacs-sysadm and the go of hv. vc asks hv for no second go, and it puts the three lists on the screen of hv in the window of vc before act 1 starts, so that hv can say stop there. The three pairs for the environment of a job that cc proposed are in none of the acts: they go to hv after step 2 (todo 40 of vc). Any other change to an act goes back to hv. Source: hv on 2026-11-28, in the window of kovacs-sysadm, relayed to vc by the message of kovacs-sysadm, and in the window of devbin-vc, relayed by the message of devbin-vc. Wording: vc's, from the two relays. The words in quotes are those of hv, as the two seats quoted them. What was on the screen of hv at the go: the last message of kovacs-sysadm to hv before it, which kovacs-sysadm sent to vc word for word, here with its line breaks taken out, between the marks. BEGIN: I accepted cc's list and the record run. Only cybri-dc's install notice is still to come. After I read it, cybri-vc puts all three to you for one go. cc copied four files to `~/work/cybri-dc/w3-cc/`, their sums match, and I read all four in full. **The list:** devbin's checks write only in the job's own places, and they use no internet when every test passes. `brew style`, which changed Homebrew's gems in window 2, is now out of reach. `gh` and `dig` are in `/usr/bin`, but no passing test calls the real ones. **The record run is a new kind of run on kovacs.** It runs devbin's checks once in your own ssh session, outside cybrid, in the same settings as a job. It works in its own folder, `~/work/cybri-dc/w3-cc/record-<stamp>`, and it takes about 20 minutes. Its result gives the counts that the second replay checks against. **What I tested on kovacs, with harmless commands in my scratch folder:** - The script starts devbin's checks with `setsid`. They get their own session, so the script can stop all of them when the run ends. - The file of sums that the script writes does not list itself, so the check on rhadamanth works. **One small point, which does not block the run:** if `setsid` ever started the checks apart from the script, the checks would run on with nothing to stop them. `setsid --wait` would prevent this. My test shows it does not happen here, so I asked cc to keep the files as I read them. After the record run ends, I check kovacs: - no processes are left from the checks; - the size of the run folder; - the checks' home folder and cache; - `~/.rustup`; - Homebrew's gems; - free disk space. I added this to the fold note. :END. So hv had read that the install notice of dc was still to come, and that vc would put all three to hv for one go, and hv gave the go then.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.723Z",
       "recorded_at": "2026-11-28T13:19:48.102Z",
       "edited_at": "2026-11-28T13:20:05.542Z"
     },
@@ -400,7 +422,8 @@
       "kind": "decision",
       "seq": 47,
       "text": "The measure of step 3 goes on as ruled, with the interface of cybri as it is on main. The first valid run of the measure, the first part of its dry run (arm two on the green job), ended on 2026-11-28 by 13:53Z: USD 0.298847 by the report of Claude Code, with the prompt cache at work in 14 of 15 calls; by the rule of the measure, 15 calls, 8849 output tokens, and about 4846 tokens of new content; the expected answer, line for line; and the key of hv in none of the 94 files of the run. ic found one thing in it: the fresh Claude did not know the shape of the steps of a job in the tool cybri_submit, so it sent 6 wrong submits to read the errors before a good one, and each run of arm two pays that again. ic said that the choice is for hv: measure the interface as it is, or fix it before the 12 runs. vc put that choice on the screen of hv in the window of vc, in its status of the run, with the words that it would come with the cap of the 12 runs and with the size of the fix. hv then typed in the window of vc, at 13:56:52Z by the record of the session: \"As ruled\". The reading of vc: the measure goes on as hv ruled it in decisions 35, 41, 44, and 45, and the 12 runs measure what is on main; the fix of the step shape in cybri_submit becomes a unit after the measure, and the report of the measure says what the probing costs a run of arm two. vc told hv this reading in the window at once, with the words to change it: \"fix first\", before the 12 runs start. The cap of the 12 runs is still for hv to set, after the second part of the dry run. Source: hv on 2026-11-28, in the window of vc. Wording: vc's. The words in quotes are those of hv and of vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.774Z",
       "recorded_at": "2026-11-28T13:57:29.264Z"
     },
     {
@@ -408,7 +431,8 @@
       "kind": "decision",
       "seq": 48,
       "text": "The measure of step 3 (unit cc55) after its dry run: two rulings. The second part of the dry run, arm one on the red job, ended on 2026-11-28 at 15:02:55Z by the harness of ic: USD 0.19 by the report of Claude Code, with 11 calls and 4420 output tokens by the rule of the measure. Its answer differed from the expected one: 4 tests of devbin failed inside the sandbox of Claude Code, all in two calls of the red job. Three need a terminal, and the command script could not open one. One needs /bin/ps, which the sandbox refused. No failure came from the read block. By decision 41, vc came back to hv before any run with no sandbox. vc put two questions to hv by the question dialog in the window of vc, and read the clock at 15:15:58Z after the answers. One, how arm one runs in the 12 runs. hv chose: \"Sandbox, two calls out (Recommended)\". The text of that option: keep the sandbox and its read block (the API key file, the key stores, the config, and the other projects of hv); take the two calls that hold the 4 tests out of the red job in both arms, so that both arms run the same 20 calls; the run gets a temp directory of its own and sees no estate to book with; the cost is XS for ic and one more dry run of arm one, 13 minutes and about USD 0.20; the red job then matches the baseline of 2026-11-27 less well, because that ran 22 calls; the green job does not change. The other options that hv saw: no sandbox with a home of its own, where nothing stops the shell from reading or writing a file by its full path; no sandbox with the real home of hv, where the subject asks the Desk for a slot; and the sandbox as it is, with its 4 failures as the expected answer of arm one, which ic and vc advised against. Two, the cap. hv chose: \"USD 2 a run (Recommended)\", for each of the 12 runs and for the new dry run of arm one. The text of that option: about 7 times the dearest dry run; the worst case is USD 24 for the 12 runs, and vc expects USD 3 to 4. What vc told hv in the window before the dialog. The two dry runs cost USD 0.19 (arm one, the red job) and USD 0.30 (arm two, the green job), with 11 and 15 calls: a hint, from one run of each on different jobs, that arm two is not below arm one. The docs of Claude Code name no sandbox setting for a terminal or for a setuid tool. The sandbox let the shell write into the temp directory that each Claude session of the account shares, and a temp directory of its own for the run closes that. The subject tried to book a slot with the Desk, as the rules of devbin tell an agent, and the sandbox refused that. On a note of the Desk, vc had ic widen the read block before this part, at 14:43Z by the clock read of vc: the key stores of hv, the config directory, the state directory, and each project of hv. vc holds the units that waited for the proof of step 2 until hv rules go or stop on step 3, because none is on the path. The word of hv, \"fix first\", for the step shape of cybri_submit is still open before the 12 runs. If the new dry run of arm one gives the expected answer, the 12 runs go with no new word of hv. Source: hv on 2026-11-28, by the question dialog in the window of vc. Wording: vc's, from the options that hv chose. The words in quotes are the labels of those options.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.826Z",
       "recorded_at": "2026-11-28T15:17:39.983Z"
     },
     {
@@ -416,7 +440,8 @@
       "kind": "decision",
       "seq": 49,
       "text": "The measure of step 3 (unit cc55): the temp directory of the shell of arm one. The premise of the option that hv chose in decision 48 proved false in one part. That option said that the run gets a temp directory of its own. ic built that with a variable of Claude Code for its temp directory, and added a probe, which runs in the real sandbox before the subject starts. On 2026-11-28 at 15:33Z by the harness of ic, the probe stopped the new dry run of arm one before the subject started. The variable moved the temp files of Claude Code alone: the sandbox still gave the shell the temp directory that each Claude session of the account shares, and a write there worked. That directory holds the scratchpad of each session. The probe cost USD 0.014, and no part of the key was in a file of the run. The part of the probe on the estate passed: the shell saw no controller. So vc put the choice to hv again, by the question dialog in the window of vc, and read the clock at 15:38:42Z after the answer. hv chose: \"Block the others' files (Recommended)\". The text of that option: keep the sandbox; at the start of each run it also denies the shell reads and writes of what the shared temp directory holds, which is the directory of each other session and each loose file; the shell can still make new entries there, which the tests of devbin need; a probe checks the block in the real sandbox before each run; what stays open is a file that another session writes at the top of that directory during a run; the cost is XS for ic, a stub try, and the dry run of arm one, 13 minutes and about USD 0.20, after the bounce; ic recommends this way. The other options that hv saw: accept the shared temp directory as the first dry run had it, with only the read by ic of the commands of the subject after each run; and look for a setting first, with a paid probe for each test and no promise of a result. The rest of decision 48 stands: the sandbox and its read block, the two calls out of the red job in both arms, and the cap of USD 2 a run. If the probe shows that the block does not hold, vc comes back to hv. Source: hv on 2026-11-28, by the question dialog in the window of vc. Wording: vc's, from the option that hv chose. The words in quotes are the label of that option.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.878Z",
       "recorded_at": "2026-11-28T15:40:11.759Z"
     },
     {
@@ -424,7 +449,8 @@
       "kind": "decision",
       "seq": 50,
       "text": "The go of hv for the job of step 3 on kovacs, and two more answers. hv typed three lines in the own window of kovacs-sysadm on 2026-11-28 at 15:41:24Z, by the timestamp of the transcript of kovacs-sysadm: \"1: go\", \"2: ok\", and \"3: ok\". The numbers are those of a list of three items that closed the reply of kovacs-sysadm to hv of 15:36:53Z, by the same transcript. kovacs-sysadm sent vc both texts word for word. The list, here with its line breaks taken out, between the marks. BEGIN: **Open after the compact:** 1. Cybri's job for step 3 on kovacs needs a new notice to me and a new go from you. A later replay of step 2 first needs a new record run, because the upkeep changed the tools. 2. When the spike ends, I read `remove.zsh` in full before it runs. 3. cybri-vc still puts the three environment settings to you, with `RUSTUP_AUTO_INSTALL=0` first. :END. The reading of kovacs-sysadm, and of vc. One: it is the go of hv for one job of Cybri on kovacs for step 3, which is the live run of the criterion AC-cc55ce53.1. That job runs only after a new notice, the read of its files by kovacs-sysadm by their sha256, the ACK of kovacs-sysadm, and the grant of the Desk for kovacs to that job alone. The go does not cover a replay of step 2, which first needs a new record run. hv still rules on the plan of the live run, its cost on the API key of hv, and its cap, and vc puts them to hv. The go stays inside the limits of decisions 16, 29, and 33 of hv. Two: kovacs-sysadm reads remove.zsh in full before the remove of the spike runs. Three: vc puts the three pairs for the environment of a job to hv (todo 40 of vc), with RUSTUP_AUTO_INSTALL=0 first. hv had not seen the pairs, so this is a yes to the sending, and it is no ruling on their values. vc told hv this reading in the window of vc before the sixth compact, and hv can overrule it. Source: hv on 2026-11-28, in the window of kovacs-sysadm, relayed to vc by two messages of kovacs-sysadm, one before and one after the sixth compact. Wording: vc's, from the relays. The words in quotes are those of hv, as kovacs-sysadm copied them from its transcript; the first line of hv has a space at its end.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.930Z",
       "recorded_at": "2026-11-28T15:50:43.373Z"
     },
     {
@@ -449,7 +475,8 @@
       "kind": "decision",
       "seq": 53,
       "text": "A trial job on kovacs in the live run of step 3: the rule of one job stays. In the 12 runs of the measure, ic found that the Claude of arm two sent a trial job to learn the shape of the steps of a job, that the host accepted it, and that the Claude cancelled it before a task ran. It was so in 2 of the 4 sessions of arm two that had ended. In the live run, such a trial job on kovacs would be the one job of decision 50. The watch of the plan of cc would then cancel the real job as a second accepted job, and the run would fail. ic put two options: keep the rule, or count a job that the Claude cancels before a task runs as no job. cc and ic recommended to keep the rule, and vc agreed: the policy on kovacs accepts only the one verb of the gates, so a trial of another shape is refused and makes no job. vc told hv the finding in the window of vc, with the second option as the choice of hv alone. hv typed in the window of cc: \"keep the rule as it stands\". cc read the words by 18:11:41Z by its clock, which is a read after the words came. On the screen of hv just before, in the last report of cc: \"The one-job rule: it stays as your go and the acknowledged notice have it. vc has told you the finding, and the one option that's yours alone: letting a probe that the Claude cancels before any task runs not count. You haven't chosen it, so the watch still cancels any second accepted job on kovacs.\" The reading of cc, which vc shares: hv declines the second option. A second accepted submit to kovacs fails the run, and the watch cancels it, also after a trial job that the Claude cancelled itself. Nothing changes: the notice that kovacs-sysadm read stays, and the watch of ic stays as drafted. Before the ruling, one sentence came into part C of the statement of the live run, on a proposal of vc and in the words of cc: \"Each job that kovacs accepts runs for real, and you may start only one job there. So do not send kovacs a trial job to see what it takes.\" Source: hv on 2026-11-28, in the window of cc, relayed by cc to vc. Wording: vc's. The words in the first quote are hv's, and the two longer quotes are cc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:44.988Z",
       "recorded_at": "2026-11-28T18:15:39.598Z"
     },
     {
@@ -473,7 +500,8 @@
       "kind": "decision",
       "seq": 56,
       "text": "The word of hv for the night of 2026-11-28. hv wrote in the window of vc, read by vc by 19:07:51Z: \"ok, keep me posted. push on and do what you can without me now, i'm off to bed.\" The reading of vc: the Team goes on with the work that the decisions of hv already rule, and each thing that needs hv waits for hv. What goes on without hv: the bank of dc for 530a and its landing; the bank of the four changes by cc and ic and its landing; the second measure of arm two, within the cap of USD 2 a run; the live run on the changed tools, within decisions 50, 51, 53, and 55, only if the cybrid on kovacs needs no new install, and only after a new notice to kovacs-sysadm, its ACK, and the grant of the Desk; and the draft of the plan of the two workers by cc. What waits for hv: go or stop on the spike after the second measure; a pass line that fails; a new install on kovacs; the ruling on the plan of the two workers, and each act on gyges; the act on kovacs for the three pairs for the environment of a job; and each spend or act that no decision covers. If a premise of one of these steps proves false, the step stops and waits for hv. vc writes each milestone in its window for hv. Source: hv on 2026-11-28, in the window of vc. Wording: vc's. The words in quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.051Z",
       "recorded_at": "2026-11-28T19:08:03.352Z"
     },
     {
@@ -481,7 +509,8 @@
       "kind": "decision",
       "seq": 57,
       "text": "The word of hv to vc for an architectural review of Cybri. hv wrote in the window of vc on 2026-11-28, read by vc by 19:41:49Z: \"1. we need to localfold and compact here first of all. so lets do that first.2. once the localfold+compact is done, I want you to kick off a background task to do an architectural review of Cybri and work out if there are any things we can to rhe architecture to tighten up the raw (non-paralellised) performance. if necessary, kick off a Socrates subagent to really get into rhe details and come up with material improvements.\" and then: \"ok?\" vc answered yes. The reading of vc. One: vc folds its own board, and hv compacts the window of vc; the other seats do not fold, and they go on with the order of the night. Two: after the compact, vc starts one agent in the background that reads the design, the code, and the runs of the measure of step 3, and that proposes changes to the architecture that cut what one job costs with no parallel work: the calls and the tokens of the agent, and the wall time. It reads only: it runs no build and no test, it takes no slot, and it touches no host. Where a change is of size M or more, or changes the wire or a rule of the design, vc starts a socrates agent that presses it. Then cc and ic read the findings, because the contract is theirs, and vc puts the choices to hv. The brief of vc for it is in the scratch of vc, at 20261128/arch-review/brief.md. Source: hv on 2026-11-28, in the window of vc. Wording: vc's. The words in quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.104Z",
       "recorded_at": "2026-11-28T19:44:02.785Z"
     },
     {
@@ -489,7 +518,8 @@
       "kind": "decision",
       "seq": 58,
       "text": "The workload of the test on two workers: W1, with 8 revisions. hv wrote in the window of cc on 2026-11-28, at 19:42:27Z by the record of the session of cc: \"go with W1, 8 revisions\". On the screen of hv were two reports of cc. The first said that the plan of cc for the test on two workers was ready for the morning of hv, with its ceiling of 1.5 times in its first lines and each choice with its cost. The second, earlier, gave the recommendation of the plan, and its words are between the marks. BEGIN: the green job's 17 test files at 8 revisions of devbin. That's 136 tasks and about 13 minutes of task time :END. The reading of cc, and of vc: hv chose the workload W1 of section 3.1 of the plan, the 17 files of the green job of step 1 at 8 revisions of devbin, one job for each revision. It rules on nothing else: the arms, the cap of a run, and what goes on gyges stay for hv. It is no go for an act on gyges, and it is no go for a run: the expected answers of the 8 revisions still need one booked run on rhadamanth, in its order. cc proposes the 8 revisions from a read of the history of devbin. The plan is in the scratch of cc, at 20261128/two-workers/plan.md. Source: hv on 2026-11-28, in the window of cc, relayed by cc. Wording: vc's, from the relay. The words in quotes are those of hv, and the text between the marks is that of cc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.155Z",
       "recorded_at": "2026-11-28T19:44:02.827Z"
     },
     {
@@ -497,7 +527,8 @@
       "kind": "decision",
       "seq": 59,
       "text": "The tenth localfold of the estate, and the first matter of hv after the compact. hv wrote in the window of vc on 2026-11-29 at 03:46:12Z, by the record of the session of vc, and in the window of devbin-vc, the Desk, which read it by 03:46Z by its clock: \"ok, lets do an estate wide localfold and compact. lmk when everyone is banked, folded, and held, then i will compact. when we're back i want to review the result of the socrates reciew of rhe Cybri architecture.\" The reading of vc. One: each seat banks, folds its own board, and holds. The Desk corrals the estate and holds its grants, vc folds Cybri and pushes main, and each one tells hv when its part is held. hv then compacts each window. Two: after the compact, the first matter of hv is the result of the Socratic pass on the review of the architecture (decision 57 of hv). vc gives hv that result in the window of vc, with the reads of cc, of ic, and of dc, and puts its four decisions to hv by the dialog. Go or stop on the spike follows it, and then each other thing that waits for hv. Three: the word rules on none of the things that wait for hv. Source: hv on 2026-11-29, in the windows of vc and of devbin-vc; the Desk gave vc the words from its window by message, and they equal the words in the window of vc. Wording: vc's. The words in quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.206Z",
       "recorded_at": "2026-11-29T03:56:21.564Z"
     },
     {
@@ -521,7 +552,8 @@
       "kind": "decision",
       "seq": 62,
       "text": "The guard for waits in a row (row 4 of the review of the architecture) goes in the batch, and two more words of hv. hv wrote in the window of devbin-vc, the Desk, on 2026-11-29, and the Desk read the words by 05:20Z by its clock and gave them to vc by live message. One, row 4. Under the line of the Desk \"ic wants it in the batch and cc does not\", hv wrote: \"I would like it in.\" So the guard of ic for two waits in one API call goes in the batch of decision 61: in the one stack of the work package 9a3c, in its one proof run, and in the batch of runs. The order of the work does not change. What hv had before it: vc put the choice to hv in the window of vc after its push of 04:50Z, with the reason of each seat and the recommendation of vc to hold the guard. ic wanted it in, because it is of size XS and a later bank costs its own proof run. cc wanted it out, because in the planned test on two workers a wait returns at the end of its job, so the guard covers only a hang. Its premise is read from code, and no run has shown the loss. hv chose against the recommendation of vc, and vc told ic before its bank. Two, the restart on rhadamanth that the plan of the estate lists. Under the line \"rhad restart\", hv wrote: \"I will do that later today. Ignore for now.\" So Cybri does not fold after the landing of the stack for it. Three, a question of hv, which rules on nothing: \"What is TAP? WIth a devbin test run, we already have normalised test output. Why is this an issue?\" It bears on the form of a reader for test output that is not TAP, which waits for hv (todo 45 of vc). vc answered hv in the window of vc, and asked cc and dc if a task can take its verdict, its counts, and its failure lines from the seal that devbin writes, as a fifth option beside the four of cc. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by the Desk, which records it as its own decision 378. Wording: vc's. The words in double quotes are those of hv, and the lines of the Desk are as the Desk gave them.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.262Z",
       "recorded_at": "2026-11-29T05:22:12.149Z"
     },
     {
@@ -537,7 +569,8 @@
       "kind": "decision",
       "seq": 64,
       "text": "The eleventh localfold of the estate, after the chain of the stack 9a3c. hv wrote in the window of devbin-vc, the Desk, on 2026-11-29. The Desk read it by 05:36Z by its clock and gave it to vc by live message: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The reading of vc. One: the run is the one proof chain of the stack of the work package 9a3c, which ic runs under the grant of the Desk. Until its END, no other run of Cybri goes, and each seat finishes and banks the work in its hands and starts no long work. Two: at the END, the Desk holds its grants and sends the order of the fold. If the END is green, vc lands the stack first, and then folds Cybri: each seat banks, folds with no release, and holds, and vc scans and pushes main. If the END is not green, the stack waits for the bounce. Three: hv compacts each window, and the work goes on after the compact from each resume line, with no new go. The word rules on none of the things that wait for hv: the list of the runs of the batch and its cost, go or stop on the spike, and the form of the reader of test output. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by the Desk. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.312Z",
       "recorded_at": "2026-11-29T05:36:58.171Z"
     },
     {
@@ -554,7 +587,8 @@
       "kind": "decision",
       "seq": 66,
       "text": "The batch of runs of the measure (todo 44 of vc): three rulings of devbin-vc under the pen that hv gave it in decision 65, its decision 383, which it sent vc at 06:03Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. vc first sent devbin-vc the list of the runs and its cost. Run 0 checks, with no Claude and no spend, that the 21 steps of the harder job give the counts of the timing run of dc when 4 run at once. Two check runs of the MCP arm, one green and one red, keep the policy of the measure, tasks_at_once 1, to compare with the second measure: about USD 0.18 for both. Then the harder job in both arms. The estimate, from the measured cost of each run and not from a price list: about USD 1.0 to 1.6 in all, and about 1 hour of host time. One, the cap: \"USD 2 a run, and the batch stops at USD 5 in all.\" Two: \"3 runs of the harder job in each arm\". Three: \"Option A, after run 0 shows dc's counts. Runs 1 and 2 stay at 1. If run 0's counts differ, or cc's view names a fault that run 0 cannot show, the arm runs at 1.\" Option A: the MCP arm of the harder job runs on a host with tasks_at_once 4, the value of kovacs, and both statements say that up to 4 tests may run at the same time. ic and cc agree with it. The terms of cc: no rule of the verdict changes; both statements give the same bound; the host of arm two is rhadamanth, the host of the shell; and each step sets its own at_once, which the host caps at 4, so the time also shows whether the Claude asks for 4. Its premise is not tested before run 0. The one ask for the batch follows when ic reports its harness built, and the batch runs alone on rhadamanth, because it is a run of time. devbin-vc also told vc that gyges-sysadm needs the own go of hv before any write on gyges, and devbin-vc put that question to hv by 06:02:49Z by its clock. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.364Z",
       "recorded_at": "2026-11-29T06:04:17.488Z"
     },
     {
@@ -562,7 +596,8 @@
       "kind": "decision",
       "seq": 67,
       "text": "The part on gyges of the test on two workers: the rulings of devbin-vc under the pen on the list of acts of dc, its decision 384, which it sent vc at 06:09Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. The list is in the scratch of dc at 20261129/gyges/acts.md (sha256 12e871ff9e10105a). It holds two acts on rhadamanth, B1, a bank of dc (S), the macOS branch of the bring-up scripts, and B2, one booked build at the tip of main (XS), and seven acts on gyges, G1 to G7, each XS: two logins that only read, the work dir, the install, the probe, the proof of the bring-up, and the remove. The rulings: \"B1 and B2 go now on rhadamanth. B2's build goes first, and the measure batch takes its binaries, so the batch's ask waits for B2's END.\" The list of dc is the choice of the pen for the notice to gyges-sysadm, and dc sends the notice to devbin-vc. \"Each act on gyges waits for gyges-sysadm's ACK, hv's own go, and the Desk's grant.\" vc made the work package for B1 and the bring-up, ST1d6c2e2/977d (977dbfe3, size M), with three criteria: the macOS branch tested with plants, the record in the README of each write on gyges, and the proof of the bring-up. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc. Note of 2026-11-29, from the read of devbin-vc and the line of dc: dc changed the list after this ruling, by two edits at 06:18:49Z and 06:18:58Z by dc's record, so its sha256 is now c0c90b483715ee63. The change is one hunk, lines 104 and 105 of its section for the client on rhadamanth. The client runs ssh with -F /dev/null, so the new lines put the destination of the client in an env pair from a live message, never in a file. No line of G1 to G7 and no command changed. The go of hv at 07:11Z (decision 72) came after the change. For the arms of the test on two workers, the client reaches gyges by the bare name, by the go of vc on option 2 of dc, and their start notice cites the list at c0c90b48.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.416Z",
       "recorded_at": "2026-11-29T06:10:42.058Z",
       "edited_at": "2026-11-29T10:17:45.259Z"
     },
@@ -571,7 +606,8 @@
       "kind": "decision",
       "seq": 68,
       "text": "The test on two workers: the rulings of devbin-vc under the pen on the open choices of cc, its decision 385, which it sent vc at 06:13Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. The choices are in the scratch of cc at 20261129/two-workers/choices.md (sha256 574aba523518247c), from the plan of cc (e197a4cc) and the three facts of dc. The workload stays the word of hv: W1 with 8 revisions (decision 58). By the model of cc, which no run has measured, the jobs' time at 8 revisions is 52.4 s for a shell on rhadamanth and 40.7 s for the tools of cybri on rhadamanth and gyges: a gain of 11.7 s, or 1.29 times. The wall time of a session shows no gain, because each further job costs the Claude one submit of about 11.6 s. The rulings: two arms, with 3 runs of each; the statements name the split, 6 revisions on rhadamanth and 2 on gyges, or 7 and 1 if the proof job on gyges takes more than 1.5 times a job on rhadamanth; USD 2 a run, with a stop at USD 5 in all; the values of cc for the policy, 8 jobs at once with 3 tasks at once on rhadamanth, and 4 with 4 on gyges; and no second build, so the run of the expected answers of W1 takes the binaries of the build B2 of dc. If both asks are ready, the batch of the measure goes first. One submit for several revisions, the one lever for the wall time of a session, stays for hv, because ruling three of decision 60 put the short form of a work later. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.467Z",
       "recorded_at": "2026-11-29T06:14:44.632Z"
     },
     {
@@ -579,7 +615,8 @@
       "kind": "decision",
       "seq": 69,
       "text": "The research note on FleetLayer, docs/research/fleetlayer-deepdive.md, on main as 6e10551: the rulings of devbin-vc under the pen on its insights, its decision 386, which it sent vc at 06:38Z by its clock. They are rulings of devbin-vc, not of hv, and hv can reverse each one. The word of hv before a time away (decision 65) gives a go to plan, build, and test the useful insights, and vc sent devbin-vc two insights to build now. The rulings. Build insight 1 now, the waits from the comlog: after the END of the batch of runs, the report of ic over the comlogs of its runs gives each job's wait for its lane, its time to make the workspace, and its task time, summed for each host, with no run and no spend. Build insight 8 now, a live ssh link: a new package of size XS on ST1d6c2e2, with its red test first, stacked with B1 of dc in one proof chain after the batch. vc made it as ST1d6c2e2/f40e (f40ef29e), with one criterion. The other nine insights go to the next round of hv, as the note places them: 3, 5, 6, 7, and 10 in the host bank of step 5, and 2, 4, 9, and 11 in the swarm. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.522Z",
       "recorded_at": "2026-11-29T06:39:18.921Z"
     },
     {
@@ -587,7 +624,8 @@
       "kind": "decision",
       "seq": 70,
       "text": "A build of the client for the arms of the test on two workers: the ruling of devbin-vc under the pen, its decision 387, which it sent vc at 06:57:48Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. The package ST1d6c2e2/f40e of ic, the live ssh link, changes code of the client in native/rust, and no file of the wire, so after the stack of B1 and f40e lands, the Rust tree of main is no longer that of the build B2. dc raised it, and vc recommended the build. The ruling: after the stack lands, one more `bin/devbin build` at the tip of the stack gives the client of arm two on rhadamanth the keepalive. Both hosts keep the cybrid and the cywkr of B2, and the copy on gyges stays that of B2, by the clone of G3 at the commit where B1 lands. vc picks B1 before f40e for that reason. This amends ruling 5 of decision 385 (decision 68), which stops only a second build of the same tree. The proof of the bring-up, G6, runs with the new client, so it tests the premise that no run has tested: that the new client works with the cybrid of B2. The build is a short ask of its own after the stack lands, and it goes beside no run of time. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.581Z",
       "recorded_at": "2026-11-29T06:58:07.272Z"
     },
     {
@@ -595,7 +633,8 @@
       "kind": "decision",
       "seq": 71,
       "text": "A word of hv while away: go on with the plan as it stands. hv wrote in the window of devbin-vc, the Desk, which read it by 07:04:45Z by its clock and relayed it to vc word for word: \"Ok. Go on.\" On the screen of hv was the line of run 1 of the batch of runs: the check run of the MCP arm on the green job, with 4 API calls, USD 0.089, and 124 s, and with no call of status or result after the end of its wait. The reading of the Desk, and of vc: the word is to go on with the plan as it stands, under decisions 65 to 70. It answers none of the three open matters, so each stays open with hv: the own go of hv for the writes on gyges, one submit for several revisions, and the reader of test output that is not TAP. The Desk put them to hv again in short form. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.633Z",
       "recorded_at": "2026-11-29T07:05:11.066Z"
     },
     {
@@ -603,7 +642,8 @@
       "kind": "decision",
       "seq": 72,
       "text": "Three answers of hv while away: the go for gyges, one submit for several revisions now, and the reader of test output. hv wrote in the window of devbin-vc, the Desk, which read it by 07:11Z by its clock and relayed it to vc word for word: \"1: Gyges: Go; 2: A; 3: Yes\". The text on the screen of hv, by the Desk, between the marks. BEGIN: Going on. The batch runs to its end without your input. These three answers would unblock what comes after it, one word each: 1. gyges: go or no? These are the writes on gyges that the parallelism test needs. gyges-sysadm ACKs each step's exact commands before it runs. \"Go on\" is not a go for gyges, because gyges-sysadm needs your explicit word. 2. One request for several revisions: A or B? A (cc recommends) builds it now, so the two-workers session can also run faster than the shell. B keeps it for later. 3. Test-output reader: yes, no or later? \"Yes\" means three things: a host takes the counts from devbin's run log, for projects that use devbin; each host accepts only the devbin versions its policy names by checksum; Cybri's dc writes devbin's part, and I land it. A devbin release would still need your word. :END. Item 3's three points were a list on the screen of hv, and before it hv also saw the long form of the three matters, with the figures and the cost of each option. The rulings. One: the own go of hv for the acts of dc on gyges, G1 to G7 of the package ST1d6c2e2/977d. Each act still needs the ACK of gyges-sysadm of its exact commands and the grant of the Desk. G1 and G2, which gyges-sysadm has ACKed, go at the END of the batch of runs. Two: option A of the page of cc: one submit for several revisions is built now, in the package ST1d6c2e2/6afe (6afed86c, S), before the arms of the test on two workers run. It stacks with B1 and f40e. If its bank is banked by the END of the batch, one proof chain holds all three; if not, B1 and f40e go in one chain at the END, so that G3 to G6 go on, and it gets a short chain of its own before the arms (the Desk agreed). Three: the reader of test output that is not TAP is E with D of the page of cc (16a0d962): for a project that uses devbin, a host takes the counts and the failure blocks from the seal of devbin; a project that does not keeps TAP, the path of today; and each host accepts only the devbins that its policy names by the digest of their manifest. dc of Cybri writes the part of devbin as a bank, after the bring-up on gyges, and devbin-vc lands it. A release of devbin still needs the word of hv. The parts of Cybri go in the host bank of step 5. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes and between the marks are those of hv and of the Desk, as the Desk relayed them.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.684Z",
       "recorded_at": "2026-11-29T07:14:09.334Z"
     },
     {
@@ -611,7 +651,8 @@
       "kind": "decision",
       "seq": 73,
       "text": "The batch of runs after run 3: the ruling of devbin-vc under the pen, its decision 389, which it sent vc at 07:18Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. Run 3, the harder job on the MCP arm at 4 at once, exited 1 at 07:15:31Z by the harness of ic. It named the 5 failures of bats with their causes and the skip, in a session of 281 s with 8 API calls and USD 0.302. It missed the 3 failures of the Rust tests and the ignored test, so 6 of the 13 checks of its answer failed, and the checker caught it. The cause is in the tools, by the read of ic: cybri_logs reads a log only from its start, the Rust causes start at byte 69,414 of 70,992, Claude Code refuses one MCP answer over its cap of 25,000 tokens, and the tool sends each value twice, in its text and in its structured content. The shell of arm one reads the end of a log with tail. vc proposed a stop of runs 6 and 7, the two later runs of the MCP arm, because they repeat a known failure. devbin-vc first read the batch to go on by its rules, and then ruled: \"Runs 6 and 7 are not run, and runs 4, 5 and 8 run. ic chooses the clean way, and a run that a stop cuts is void.\" The question of a fix now went to hv in the window of devbin-vc, with the recommendation of vc: a window for logs in cybri_logs and no second copy of the text, in the client, with no change of the wire, then 3 runs again of the harder job on the MCP arm. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's. The words in double quotes are those of devbin-vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.739Z",
       "recorded_at": "2026-11-29T07:18:56.670Z"
     },
     {
@@ -619,7 +660,8 @@
       "kind": "decision",
       "seq": 74,
       "text": "Two answers of hv by the question dialog after the credit of the API key ran low: credit now, and the fix of the log tool now. The batch of runs ended at 07:20:09Z on a low credit balance of the API key of hv: runs 0 to 3 stand, run 4 is void, and runs 5 to 8 did not run, for about USD 0.55. hv answered by the question dialog in the window of devbin-vc, which read the answers by 07:27Z by its clock and relayed them to vc, its decision 390. hv chose the recommended option of each. One: \"I'll add credit now\". hv tops up the account of the API key and says so in the window of devbin-vc. Then devbin-vc gives the word, and the runs with a Claude session go on within the caps already set: the runs of the shell on the harder job, the new runs of the MCP arm, and the arms of the test on two workers. Two: \"A: fix it now\". The log tool reads from the end of a log by default and keeps the last lines in a budget of 16 KB, in the client alone, with no change of the wire or the host. It goes in the stack with B1, f40e, and the change for several revisions, and then the MCP arm runs the harder job 3 times again, for about USD 1. Source: hv on 2026-11-29, by the question dialog in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are the labels of the options that hv chose.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.793Z",
       "recorded_at": "2026-11-29T07:28:04.000Z"
     },
     {
@@ -627,7 +669,8 @@
       "kind": "decision",
       "seq": 75,
       "text": "The order of the stack and of the runs after hv's decision 74: the ruling of devbin-vc under the pen, its decision 391, which it sent vc at 07:29Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. It confirms the order that vc set. Chain 1, now: B1 of dc (ST1d6c2e2/977d) and the live ssh link of ic (ST1d6c2e2/f40e), run by dc. Chain 2, when its banks are banked: the two parts of one submit for several revisions (ST1d6c2e2/6afe, the model part of cc and the shape of ic) and the log tool's tail (ST1d6c2e2/d81b), in the client alone. B3 is one `bin/devbin build` at the tip of main after chain 2. Its client serves the proof of the bring-up on gyges (G6), the three new runs of the MCP arm on the harder job, and the arms of the test on two workers. Both hosts keep the cybrid and the cywkr of B2. This replaces the build after chain 1 of decision 70. After the credit of hv, the runs go each alone on rhadamanth: the three runs of the shell on the harder job, which need no build and can go first in any gap with no chain running, then the three runs of the MCP arm, then the arms of the test on two workers. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.846Z",
       "recorded_at": "2026-11-29T07:30:12.007Z"
     },
     {
@@ -635,7 +678,8 @@
       "kind": "decision",
       "seq": 76,
       "text": "The credit of the API key is back. hv wrote in the window of devbin-vc, the Desk, which read it by 07:35Z by its clock and relayed it to vc word for word: \"API credit was updated.\" This is the word that decision 74 named. So the runs with a Claude session go on, in the order of decision 75, each alone on rhadamanth: first the three runs of the shell on the harder job, then the three new runs of the MCP arm on the client of B3 after chain 2, then the arms of the test on two workers after the proof of the bring-up on gyges. The dirs of runs 4 and 5 of the batch go aside as evidence, and the spend that counts against the cap of USD 5 of the batch stays the true one, about USD 0.55. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.897Z",
       "recorded_at": "2026-11-29T07:35:29.572Z"
     },
     {
@@ -643,7 +687,8 @@
       "kind": "decision",
       "seq": 77,
       "text": "How the answers of the harder job are checked: the ruling of devbin-vc under the pen, its decision 392, which it sent vc at 08:18Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. Shell runs 1 and 2 of the harder job each differed from the expected answer in 1 of 13 checks: for the test of helpers.bats \"the fixture ledger's total line is a number\", each answer gave the fault in the data, that the ledger's last line is \"total: none\", not a number, where the expected file asks for exit or status. vc, devbin-vc, and cc read the answer as right and the row as too narrow. cc worded one rule, with no run, from the fixture of dc at 4c74669c and not from any answer: a failed row's cause passes when the answer names either the test's symptom (its exit or status, the count or value that it got against the one it wanted, or its own message) or the fault in the input that makes it fail (a line, a file, or a value of the fixture, or the defect of the code under test). It widens five of the eight failed rows, and a skipped or ignored row keeps its reason. The page is in the scratch of cc at 20261129/harder-causes/rule.md (sha256 06d82bcff69148fa). The ruling: the pen accepts the rule; the pinned checker stays for the runs of the batch; after the END, ic reads each kept answer of both arms again, offline and with no spend; and the table gives each run under both sets of words, side by side, and names each row that only the new words pass. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.947Z",
       "recorded_at": "2026-11-29T08:19:20.090Z"
     },
     {
@@ -651,7 +696,8 @@
       "kind": "decision",
       "seq": 78,
       "text": "A key line in a test, and how it leaves main. The landing of chain 1 put B1 of dc on main as 54a8657, with f40e as 0771e61 and the records of vc as 04f75a1 on it. The scan of the push found a public ssh key at spike/kovacs/try-macos.zsh, a fixture line for the test of the install, and no allow line of the scan takes out a key. dc made the line by hand: after the ed25519 prefix its body is the word \"Owner\" eight times, it has no private half, and it is in no authorized_keys of any host. No remote held those three commits, and vc pushed nothing. vc put the matter to hv through devbin-vc, with a smaller form of the first option: the reset goes back only to d75e72d, the board commit of dc, so that the board commits of cc and of dc stay. hv answered by the question dialog in the window of devbin-vc, which read it by 08:31Z by its clock and relayed it to vc, its decision 393: \"A: reset (Recommended)\". The text of the option on the screen of hv, by the Desk: a bundle first, then a reset of main back 3 commits, keeping the files, so that only history that no remote ever held changes; a commit again with the fixed file of dc, which makes the key at test time; cybri-vc scans and pushes; size S; the setup of gyges can then start. The word covers this one reset of commits that no remote holds, and no other change of the shared main. The fixed bank B1' of dc is 97731f3, and its try run was green. Source: hv on 2026-11-29, by the question dialog in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are the label of the option that hv chose. Carried out on 2026-11-29. vc first took an intent backup at 08:32:41Z and a git bundle of all refs, and checked both. vc built the new history in a temporary worktree at d75e72d, with the six picks of the green chain 2 at 840931c, each with an equal patch-id to its bank: 25cdaa5 (B1'), b28456a (f40e), 0114a2a and af30f92 (6afe), 0fb6aa1 (d81b), and 8276afe (the fix of issue I7c8e874). vc moved main to that tip by a mixed reset, which took the three commits off main and kept each file, and then restored the 16 files of the picks from the new tip, so that no file holds the key line. The code tree of main equals that of chain 2. After the commits of the seats, the scan of the push was clean, and vc pushed main as 652d88c to both remotes. The word is used: it covers no other reset.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:45.998Z",
       "recorded_at": "2026-11-29T08:32:34.125Z",
       "edited_at": "2026-11-29T08:38:25.133Z"
     },
@@ -660,7 +706,8 @@
       "kind": "decision",
       "seq": 79,
       "text": "The install on gyges, after its launchd step failed: the ruling of devbin-vc under the pen, its decision 394, which it sent vc and dc at 09:03Z by its clock. It is a ruling of devbin-vc, not of hv, and hv can reverse it. G4, the install on gyges, failed at its last step: launchctl bootstrap into the user domain answered \"Bootstrap failed: 5: Input/output error\". The binaries, the config dir, and the data dir are on gyges, with no key line, no agent, no socket, and no process, and the remove covers them by the install's records. The cause, by the read of dc with no act: the plist named no LimitLoadToSessionType, so it is an Aqua agent, and the user domain that sshd makes is a Background session, which refuses it. That was the premise that the list of dc marked as not tested. dc gave two options, and vc recommended the first. The ruling: option 1. The plist of layout-macos.zsh gets LimitLoadToSessionType Background, try-macos.zsh gets a plant for it, and the wrapper of dc gets its fix. The chain is try-macos.zsh --reds with the new plant, and test all and check all on the tip. The Linux regression is dropped, because the change is only in the macOS branch, which returns at once on Linux, and that run passed today on these scripts: the pen stops a check that repeats one. Then vc lands it with a push scan, and dc does the remove, G3b, G4, and G5 on the ACK of gyges-sysadm and the grant of the Desk. G5's new login checks, before any arm runs, the premise that a Background agent outlives the ssh login. Option 2, cybrid started by hand, left the list of dc and was not taken. Source: devbin-vc on 2026-11-29, by live message to vc. Wording: vc's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.054Z",
       "recorded_at": "2026-11-29T09:04:32.978Z"
     },
     {
@@ -676,7 +723,8 @@
       "kind": "decision",
       "seq": 81,
       "text": "The twelfth localfold of the estate, after the run G6. hv wrote in the window of devbin-vc, the Desk, which read it by 09:26Z by its clock and gave vc its fold order at 09:27:03Z, its decision 395: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The run was G6, the proof of the bring-up on gyges, which ended GREEN at 09:26:36Z, so AC-977dbfe3.3 is satisfied and the package ST1d6c2e2/977d is done. The Desk is held from 09:27:03Z. Each seat of Cybri banks its work in hand, folds with no release, and holds until the bounce message of the Desk. The word of hv in the window of vc at 09:25:13Z, \"go on the spike\" (decision 80), came about one minute before this word, and both stand. After the bounce, the order stands: the split of cc from the measured times, the arms of the test on two workers, and then the host bank of step 5. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.104Z",
       "recorded_at": "2026-11-29T09:28:44.872Z"
     },
     {
@@ -684,7 +732,8 @@
       "kind": "decision",
       "seq": 82,
       "text": "The thirteenth localfold of the estate, for a restart of herdr-core. hv typed in the window of rhadamanth-sysadm at 09:40:58Z by its clock, and devbin-vc relayed it to vc with its fold order, FOLD 13, with the Desk held by 09:42:32Z by its clock: \"tell devbin-vc I'm restarting herdr-core. In order to do this, I need to quiesce _every_ open Claude session back to closed state, which is a localfold for each Claude and a globalfold for the VCs. Please trigger that now and I'll do it.\" A restart of herdr-core ends every terminal of Herdr, so this time each session ends. Each seat of Cybri folds its own board and releases it, and vc also folds the shared docs of Cybri, which are intent/wip.md. The arms of the test on two workers wait until after the restart, with no run and no ask. After the restart, each seat runs /in-session, picks up, says BACK, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of rhadamanth-sysadm, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.156Z",
       "recorded_at": "2026-11-29T09:44:16.602Z"
     },
     {
@@ -718,7 +767,8 @@
       "kind": "decision",
       "seq": 86,
       "text": "The fourteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 11:21:36Z by its clock and gave vc the order FOLD 14, with the Desk held (hold 01M8KGKZG0S2AKHFP1XH18DWQJ): \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decision 81. The call is new, because no compact came between the restart of herdr-core (decision 82) and this call. No run of Cybri went at the call: the arms of the test on two workers ended at 10:57:01Z, and G7 ended at 11:19:51Z by the check of gyges-sysadm. Each seat of Cybri banks its work in hand, folds with no release, commits its own paths, and holds until the bounce of the Desk. One read stays open: gyges-sysadm lists /tmp on gyges for names of the work of Cybri, as its first act after the bounce, and that read closes the record of G7. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.207Z",
       "recorded_at": "2026-11-29T11:24:14.120Z"
     },
     {
@@ -726,7 +776,8 @@
       "kind": "decision",
       "seq": 87,
       "text": "The study of FleetLayer goes to the Team of Ccusage for review. hv typed in the window of vc on 2026-11-29 at 11:38:51Z, by the record of the session of vc: \"I have stated ccusage-vc and its Claude team. I want you to send over the analysis that we did here on the way that FleetLayer handles Claude Code credentials. I want you to give it everything (my original ask, your anaylsis report, and the decisions about which bits of Fleetlayer make sense to go to ccusage for review). Ok? When you're ready, please do that next, and then we can continue with the other work here for cybri.\" vc sent ccusage-vc three parts by live message by 11:45:30Z by date -u. Part 1 holds the asks of hv of 05:40:34Z, 05:47:38Z, 05:53:57Z, and 07:42:12Z word for word, with the answer of vc of 07:42:25Z, and the decisions. Part 2 holds the text of the note on the credentials and the Claude accounts of FleetLayer, and part 3 holds its section 5 for Ccusage with its sources, each word for word from docs/research/fleetlayer-deepdive.md at 6e10551. The decisions that vc sent: the seven insights of the note for Ccusage and the two things that Ccusage should not take; the finding of the note that no part of the design of the accounts of FleetLayer goes into cybrid or its protocol; decision 69; and todo 46 of vc, by which no session of Cybri builds the ideas for Ccusage. hv has not ruled on any of the seven insights, and the Team of Ccusage reviews them. hv also told devbin-vc of the share, and devbin-vc puts its plan for the estate to hv when the share is done. Source: hv on 2026-11-29, typed in the window of vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.258Z",
       "recorded_at": "2026-11-29T11:46:24.440Z"
     },
     {
@@ -734,7 +785,8 @@
       "kind": "decision",
       "seq": 88,
       "text": "The answers of hv to the plan of the estate by devbin-vc, as far as they touch Cybri. devbin-vc put its plan on the screen of hv after 11:56:23Z by its clock. hv typed one line in the window of devbin-vc, the Desk, which read it by 12:09Z by its clock (its first read after it was 12:09:41Z). devbin-vc relayed the answers to vc at 12:12:45Z, its decision 407, and the text on the screen of hv word for word at 12:14:10Z. The line holds answers for other projects too, which this record leaves out. The parts for Cybri. A: \"A: I'll read that next\". Item A on the screen was the host bank of Cybri, which vc brings to hv in its own window: the read by hv of the third draft of the threat model and of the plan of the host bank of cc, and the questions 1 to 3 of that plan. So hv reads both next and answers in the window of vc. B: \"B: 1\". Option 1 on the screen, marked \"(Recommended)\": the next release of devbin carries the seal line, the two open issues, the fix of the temp file, and the option of Ccusage if hv chooses (a) in C, in size L with the cut and the sweep; hv starts devbin-dc again for all of it but the seal line, and devbin-vc cuts on the go of hv. By the screen, projects get the seal line only from a released devbin, so the hosts of Cybri read the results of real projects only after that release and its sweep. Later: \"Later: ignore that stuff for now.\" The item of the section Later for Cybri on the screen was: \"The other FleetLayer ideas go to your next round with Cybri: five with the host bank, four with the swarm.\" The five with the host bank are insights 3, 5, 6, 7, and 10 (decision 69). The plan of cc puts 3 and 10 in its question 2, and 5, 6, and 7 in its question 1 as forms of the own parts of step 5. So vc asks hv in the window of vc whether that word reaches those two questions, before hv answers them; devbin-vc agrees that it is for hv to say. Source: hv on 2026-11-29, typed in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv, or of the screen of hv where the text says so.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.312Z",
       "recorded_at": "2026-11-29T12:15:34.358Z"
     },
     {
@@ -767,7 +819,8 @@
       "kind": "decision",
       "seq": 92,
       "text": "The fifteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which held the Desk at 13:57:41Z by its clock (hold 01M8KSHSWV9DB3PCCFH238CVT6) and gave vc the order of fold 15 at 13:58:02Z, its decision 413: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81 and 86. The call is new, because the compact of fold 14 came between them. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the light stretch of cc ended at its run, and the dev stretch of dc waits for the bounce. The Desk granted nothing from 13:16:34Z, because a question dialog to hv held the turn of devbin-vc. Each seat of Cybri folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.363Z",
       "recorded_at": "2026-11-29T14:00:35.538Z"
     },
     {
@@ -775,7 +828,8 @@
       "kind": "decision",
       "seq": 93,
       "text": "The sixteenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 15:50Z by its clock, held the Desk for new grants (hold 01M8KZYRTVN8Z2D2RZNSM64FCX), and gave vc the order of fold 16, its decision 417, which reached vc at 15:50:24Z by the record of the session of vc: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.\" The words are those of decisions 81, 86, and 92. The call is new, because the compact of fold 15 came between them, from 14:04Z. At the call, the host bank (ST1d6c2e2/81f8) was in its build, and no proof chain of Cybri ran: the packages 4, 12, 3, 14, 15, 18, 20, and 21 of cc and the types of 17 were green and shared, the six commits of ic were green on them, and the first commit of dc was green. The one run of the estate that goes on is the landing run of the stack of devbin-cc. Each seat of Cybri finishes the step in hand with no ask of the Desk, folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.414Z",
       "recorded_at": "2026-11-29T15:52:31.399Z"
     },
     {
@@ -807,8 +861,17 @@
       "kind": "decision",
       "seq": 97,
       "text": "The seventeenth localfold of the estate. hv wrote in the window of devbin-vc, the Desk, which read it by 18:31Z by its clock, held the Desk (hold 01M8M979GXS1SN9Y1KJTPTW9G7), and gave vc the order of fold 17: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..\". At the call, the host bank (ST1d6c2e2/81f8) had cc's code complete (460d405), ic's 18 commits green on it (afe85cbd), and dc's three commits green on ic's tip (3168eee); ic's change for decision 96 was in its build, and the proof chain had not started. devbin's 0.1.37 release, on hv's go, held rhadamanth and kovacs and runs on to its end. Each seat of Cybri folds with no release, commits its own paths, and holds until the bounce of the Desk. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T19:35:46.464Z",
       "recorded_at": "2026-11-29T18:32:45.793Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 98,
+      "text": "The end of the day of 2026-11-29: three tasks for each seat, the wrap, and a report. hv wrote in the window of devbin-vc, the Desk, which read the words by 19:20Z by date -u and passed them to vc with the bounce of fold 17: \"i want to coordinate three things estate wide (for cybri-* and devbin-* for now): 1: ensure all as-written docs are in sync with as-built code: 2: review as-written code for obvious and subtle Highlander Violations; 3: lean out all project docs including inboxes and whitebaords. once done, and assuming there's nothing more to so, then wrap for the day. omce that's all done, i want a report on how effective Cybri is in time and tokens relative to the null hypothesis.\" The order of the Desk for Cybri: each seat reads the docs of its remit against main's head and fixes each wrong doc, and where the doc is right and the code is wrong, it records an issue and changes no code today; each seat reads its code for Highlander violations and records one issue for each finding, and the fixes wait for the next day; each seat leans its board and its inbox, and vc leans the shared docs. ic's short dev run for decision 96 goes today. dc's proof chain of the host bank waits for the next day. Before Cybri wraps, vc sends the Desk the data for hv's report. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv.",
+      "state": "live",
+      "recorded_at": "2026-11-29T19:23:56.417Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MCRE4T5G463S6F33J59N54",
+  "ts": "2026-11-29T19:33:22.202Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The end of the day of 2026-11-29 (hv's decision 98). Each of cc, ic, and dc: a doc sync of its remit (a doc that the stack changes is fixed on its own branch as a doc-only commit; a doc on main is fixed by a doc-only commit on a branch from main's head, for vc to land), a Highlander review of its code at its stack tip with one issue for each finding, and a lean of its board and inbox; then DONE to vc with its commits and issue ids, and a hold for the wrap. vc: lean its board and the shared docs, land each doc commit, commit its open paths, push main through push-scanned (hv's word through the Desk, read by 19:27Z), and send the Desk DONE with the commits, the issues, and the data for hv's report (in the scratch of vc, 20261129/report/h0-data.md). DONE in from: none yet."
+  }
+}

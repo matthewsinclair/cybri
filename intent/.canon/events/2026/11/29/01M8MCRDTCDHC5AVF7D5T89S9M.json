@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRDTCDHC5AVF7D5T89S9M",
+  "ts": "2026-11-29T19:33:21.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 2,
+    "text": "An announce from vc is refused: vc's inbox to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. It stays by hv's decision 31: vc sends each seat its own FYI with wb ask and --fyi. Intent's issue Ie5462d5 (low) holds the fix, with no sequence yet."
+  }
+}

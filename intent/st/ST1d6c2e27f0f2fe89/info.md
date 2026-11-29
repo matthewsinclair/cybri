@@ -12,7 +12,7 @@ completed:
 
 Find out, by a build spike of five steps, whether one coding agent can direct many runs on remote hosts through cybrid. cybrid is a daemon, one for each host, that does the work without inference and returns curated results.
 
-The spike ends at a go or a stop. It stops after step 3 if a green job does not cost the agent at least ten times less to specify and read than it costs today. It stops after step 4 if a plan is not much shorter than the scripts it replaces.
+The spike ends at a go or a stop. hv's pass line for step 3 is that the agent's API calls and cost through cybri's tools are under those of a shell on the same job (hv's decision 55). Step 3 met it on three jobs, and hv gave the go on 2026-11-29 (hv's decision 80). The spike stops after step 4 if a plan is not much shorter than the scripts it replaces.
 
 ## Context
 

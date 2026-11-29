@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRE1DM7NS5QMRWGSC07AY",
+  "ts": "2026-11-29T19:33:22.093Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (hv's decisions 89 to 91 and 94 to 96), with 33 criteria, AC-81f8306a.1 to .33: 31 that the proof chain proves, and .28 and .29 that the record run on kovacs proves. The stack, each commit green by its builder's dev run and read by vc off the commit: cc's code at 460d405 on cc/81f8 (681 passed); ic's 19 commits on it, tip e1692dd on ic/81f8 (724 passed, hv's decision 96 in the nineteenth); dc's three commits, tip 3168eee on dc/81f8, on afe85cbd, to move onto e1692dd. The stack's base is adf644a, and it shares no path with main since then. Next: the Highlander fixes for the stack's code go into the stack, the stack moves onto main's tip (devbin 0.1.37 at bc13f2b), and dc runs the one proof chain with each seat's reds. vc reads its END, counts the new tests against the reds, lands the stack, and makes the test rows and the criterion edits that its ledger names (in the scratch of vc, 20261129/land-81f8/ledger.md), each red before green, with AC-6afed86c.3 and AC-d81be5b7.1 and .2. Then the one install on kovacs with hv's go: its notice gives each lane's memory limit, the check of the memory peak line, ssh-keygen -Y verify on kovacs, and the approver's key with its passphrase, and vc puts the residuals in the ledger to hv by kind. Then one record run."
+  }
+}

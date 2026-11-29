@@ -1,0 +1,16 @@
+{
+  "id": "01M8MCRD83RD0TX1MMRSXDV7F3",
+  "ts": "2026-11-29T19:33:21.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 1,
+    "text": "hv calls an estate-wide localfold and compact when the context of the sessions is high: 17 times by 2026-11-29, in the window of vc or through the Desk. The order: each seat folds at its next gap with no release, commits its own paths, and holds, and a run that goes ends first (hv: \"Wait until there isa gap, don't stop anything prematurely.\"); vc sends the Desk FOLDED and QUIESCED with the commits; hv compacts each window; each seat runs /in-session and pickup; vc sends the Desk BACK with each seat's compact time from its session record and its heartbeat; the Desk sends the bounce. An idle window can compact by itself, and /in-session then runs at the next message. After a compact, an old message of hv can come again as a new turn: read its typing time in the session record before acting on it. hv answers a numbered list by its numbers, so give each list its time, and read an answer against the list on hv's screen then. A bare Ok from hv is received, not a ruling. The rules of the Desk (2026-11-28): at most two heavy runs at once on rhadamanth; each ask names its driver's path and sha256, its worktree, and its HEAD; START and END go to the Desk by message too, and each run releases its slot on every exit; a run on kovacs takes rhadamanth's lanes as heavy and alone, one at a time, by hv's rule of 2026-11-12: \"we can't run rhad and kovacs at the same time, they need to be serialised\"; before each run on kovacs, the asking seat sends kovacs-sysadm a notice and names its ACK in the ask. Before a window on kovacs starts, each ready ask for a run on rhadamanth goes first."
+  }
+}

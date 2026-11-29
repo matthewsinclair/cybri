@@ -1,0 +1,15 @@
+{
+  "id": "01M8MC75M1BZN5G9QQ2GS3QF4X",
+  "ts": "2026-11-29T19:23:56.417Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The end of the day of 2026-11-29: three tasks for each seat, the wrap, and a report. hv wrote in the window of devbin-vc, the Desk, which read the words by 19:20Z by date -u and passed them to vc with the bounce of fold 17: \"i want to coordinate three things estate wide (for cybri-* and devbin-* for now): 1: ensure all as-written docs are in sync with as-built code: 2: review as-written code for obvious and subtle Highlander Violations; 3: lean out all project docs including inboxes and whitebaords. once done, and assuming there's nothing more to so, then wrap for the day. omce that's all done, i want a report on how effective Cybri is in time and tokens relative to the null hypothesis.\" The order of the Desk for Cybri: each seat reads the docs of its remit against main's head and fixes each wrong doc, and where the doc is right and the code is wrong, it records an issue and changes no code today; each seat reads its code for Highlander violations and records one issue for each finding, and the fixes wait for the next day; each seat leans its board and its inbox, and vc leans the shared docs. ic's short dev run for decision 96 goes today. dc's proof chain of the host bank waits for the next day. Before Cybri wraps, vc sends the Desk the data for hv's report. Source: hv on 2026-11-29, in the window of devbin-vc, relayed by devbin-vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}
