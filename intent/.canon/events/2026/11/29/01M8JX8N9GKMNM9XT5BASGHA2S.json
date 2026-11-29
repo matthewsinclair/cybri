@@ -1,0 +1,15 @@
+{
+  "id": "01M8JX8N9GKMNM9XT5BASGHA2S",
+  "ts": "2026-11-29T05:43:22.160Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ic's read of cc's readers page for hv's decision on the lens gap (cc's scratch, 20261129/readers/readers-for-hv.md, sha256 16a0d962, 72 lines, with option E, devbin's seal, by hv's decision 63): one paragraph to vc on the shape of each option where it is ic's (the lens's name, the report's path in the policy, and what the facts and the tools say), ic's sizes, and each disagreement. ic's size there is S."
+  }
+}

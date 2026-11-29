@@ -1,0 +1,15 @@
+{
+  "id": "01M8JX8N838KKD4P0Y05WBR2ZX",
+  "ts": "2026-11-29T05:43:22.115Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/cc55ce53, AC-cc55ce53.3: the harder job, with vc, beside the landed stack of 9a3c and before step 4. Its statement names the verbs from the policy that the harness writes (cc's proposal, which ic agrees with), gives a goal and no list of calls, and asks for each failure with its cause, each skip, and the verdict. Its revision is dc's commit 4c74669c on devbin's branch harder-job: 8 failures (5 TAP, 3 cargo, whose causes come after the first 50 KB of a log that is not TAP), a bats skip, and an ignored Rust test, about 8 minutes on rhadamanth. The draft statement and expected answers, and dc's facts, are in ic's scratch under 9a3c/harder/. Next: vc reads the statement, then ic builds the harness's job (its policy with the verb test rust, its checker, and both arms), and vc sends hv the run list and its cost before any run."
+  }
+}
