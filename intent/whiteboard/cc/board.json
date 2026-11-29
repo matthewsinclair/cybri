@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "bc1375af-d055-42f2-803f-bb772ec4f5c2",
-    "heartbeat_at": "2026-11-29T19:57:01.742Z",
+    "heartbeat_at": "2026-11-29T20:01:58.536Z",
     "status": "active",
-    "focus": "Resume (cc, 2026-11-29 19:56Z by date -u): hv's decision 98 is done for cc. Doc commit A is on main as 3ff304b, and B (cc/docs-20261129 at bd93266) waits for vc's pick after the stack. 47 issues are recorded (I87f041b to I15f4d55), and the board is lean. Hold for vc's wrap. Next: the issues' fixes in the stack as vc orders them, then dc's chain (todo 20). Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once.",
+    "focus": "Resume (cc, 2026-11-29 20:01Z by date -u): hv's decision 98 is done for cc, and DONE is with vc. Doc commit A is on main as 3ff304b, and B (cc/docs-20261129 at c65d52a, on main's f6ae5e7) waits for vc's pick after the stack. 47 issues are in f6ae5e7 (I87f041b to I15f4d55), and the board is lean. Hold for vc's wrap. Next: the issues' fixes in the stack as vc orders them, then dc's chain (todo 20). Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -94,10 +94,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 7,
-      "text": "ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (bd93266), which vc picks after the stack. ic writes the entries of ic's units.",
+      "text": "ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (c65d52a, rebased onto main after ic's 58f5336), which vc picks after the stack. ic writes the entries of ic's units.",
       "state": "live",
       "recorded_at": "2026-11-27T16:28:17.522Z",
-      "edited_at": "2026-11-29T19:56:52.319Z"
+      "edited_at": "2026-11-29T20:01:58.435Z"
     },
     {
       "node": "cc",

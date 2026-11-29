@@ -1,0 +1,16 @@
+{
+  "id": "01M8MECT53ECST1QN334TNXJA4",
+  "ts": "2026-11-29T20:01:58.435Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 7,
+    "text": "ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (c65d52a, rebased onto main after ic's 58f5336), which vc picks after the stack. ic writes the entries of ic's units."
+  }
+}

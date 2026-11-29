@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: bc1375af-d055-42f2-803f-bb772ec4f5c2
-heartbeat_at: 2026-11-29 19:57Z
+heartbeat_at: 2026-11-29 20:01Z
 status: active
-focus: "Resume (cc, 2026-11-29 19:56Z by date -u): hv's decision 98 is done for cc. Doc commit A is on main as 3ff304b, and B (cc/docs-20261129 at bd93266) waits for vc's pick after the stack. 47 issues are recorded (I87f041b to I15f4d55), and the board is lean. Hold for vc's wrap. Next: the issues' fixes in the stack as vc orders them, then dc's chain (todo 20). Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once."
+focus: "Resume (cc, 2026-11-29 20:01Z by date -u): hv's decision 98 is done for cc, and DONE is with vc. Doc commit A is on main as 3ff304b, and B (cc/docs-20261129 at c65d52a, on main's f6ae5e7) waits for vc's pick after the stack. 47 issues are in f6ae5e7 (I87f041b to I15f4d55), and the board is lean. Hold for vc's wrap. Next: the issues' fixes in the stack as vc orders them, then dc's chain (todo 20). Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (bd93266), which vc picks after the stack. ic writes the entries of ic's units. (edited)
+- ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (c65d52a, rebased onto main after ic's 58f5336), which vc picks after the stack. ic writes the entries of ic's units. (edited)
 - The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: one stack, one proof chain, and one install (hv's decisions 89 to 91 and 94 to 96). cc's code is complete and green on cc/81f8 at 460d405, with an END to vc for each package. cc's red map is with dc: 4 sets in cc's scratch at 20261129/host-bank/chain/, cut at ic's afe85cbd. Re-cut them with make-reds.py if the stack's final tip changes a planted file. Before the chain: the fixes of cc's 47 issues from hv's decision 98 (I87f041b to I15f4d55), as vc orders them. I87f041b and I8793d68 are of high severity. After the chain: read each panic site of cc's rows in dc's scratch under 20261129/chain-81f8/runs/<stamp>/red-cc-<set>/. cc's next test id is .114, and its range ends at .119. (edited)
 
 ## Holds
