@@ -12,15 +12,18 @@
 # launchctl, and of systemctl and journalctl, which log each call and fail.
 # The fake checkout has a copied build of three stubs, with its
 # copied-build.sha256: the stub cybri answers facts while the stub launchctl
-# holds the agent, and its cancel ends a job 2 s later. A fake cybrid is a
+# holds the agent, and its cancel ends a job 2 s later, and the stub cybrid
+# answers the install's cases. A fake cybrid is a
 # process whose pid the stub launchctl gives, and which a bootout or a
 # kickstart ends 4 s later, as launchd does. A job that runs is a process
 # named cymgr that holds the job's lock open. The GNU tools of the scripts
 # come first on their PATH, from Homebrew's gnubin dirs, as on gyges.
-# plutil, lsof, ps, git, ssh-keygen, and id are the Mac's own. One case also
-# runs this checkout's own release build of cybrid and cybri, which
-# bin/devbin build makes, on gyges's filled policy, and it fails if that
-# build is not there.
+# plutil, lsof, ps, git, ssh-keygen, and id are the Mac's own. Two cases also
+# run this checkout's own release build, which bin/devbin build makes:
+# real_policy runs cybrid and cybri on gyges's filled policy, and real_cases
+# runs the first form's dry run with the three binaries. Each fails if a
+# binary that it runs is not there, or is older than a source file that its
+# build read.
 #
 # Usage: zsh spike/kovacs/try-macos.zsh [--reds]
 #   Each case must pass on this checkout's scripts. With --reds, the cases
@@ -196,10 +199,33 @@ case "$3" in
     ;;
 esac
 exit 0' >$root/build/cybri
-for name in cybrid cywkr; do
-  print -r -- "#!/bin/sh
-exit 0" >$root/build/$name
-done
+# cybrid answers cases: it keeps the policy that it reads on its stdin in
+# cases-policy of the stub dir, writes the call to the log with its own path,
+# and says that each case holds, with the line of cases_line, unless the stub
+# dir holds cases-miss, when it gives a miss and exit 1, or cases-unread,
+# when it gives exit 2, as cybrid does for a file that it cannot read.
+cases_line="1 of 1 cases hold, read for macos"
+print -r -- '#!/bin/sh
+case "${1:-}" in
+  cases)
+    cat >"$STUB_DIR/cases-policy"
+    printf "%s\n" "cybrid cases $0" >>"$STUB_DIR/log"
+    if [ -e "$STUB_DIR/cases-unread" ]; then
+      echo "cybrid cases: the stub cannot read its cases" >&2
+      exit 2
+    fi
+    if [ -e "$STUB_DIR/cases-miss" ]; then
+      echo "miss: the identity runs test bats on one file: want placed, got refused"
+      echo "0 of 1 cases hold, read for macos"
+      exit 1
+    fi
+    echo "ok: the identity runs test bats on one file"
+    echo "'$cases_line'"
+    ;;
+esac
+exit 0' >$root/build/cybrid
+print -r -- "#!/bin/sh
+exit 0" >$root/build/cywkr
 chmod 0755 $root/build/*
 
 # plant <file> <old text> <new text>: changes the one line of the file that
@@ -390,6 +416,11 @@ secrets_made() {
 }
 log_has() {
   [[ -f $stub/log ]] && grep -qF -- "$1" $stub/log
+}
+# last_cases_is <binary>: the log's last call of cybrid cases is the one of
+# <binary>.
+last_cases_is() {
+  [[ -f $stub/log ]] && [[ "$(grep -F -- 'cybrid cases ' $stub/log | tail -n 1)" == "cybrid cases $1" ]]
 }
 # log_before <a> <b>: the log's first line with a comes before its first
 # line with b.
@@ -645,12 +676,32 @@ case_agent_silent() {
   must "the install says that the agent stays until the remove" out_has "The agent stays in the user domain"
 }
 
+# real_fresh <name>...: each named binary of this checkout's release build is
+# the build of the sources as they are (cybri_check_fresh, layout-added.zsh),
+# so that no real case passes against an older build.
+real_fresh() {
+  local name
+  for name in "$@"; do
+    zsh -f -c '
+      emulate -R zsh
+      setopt err_exit pipe_fail no_unset
+      who=try-macos here=$1
+      source $here/layout.zsh
+      source $here/gates.zsh
+      source $here/layout-macos.zsh
+      source $here/layout-added.zsh
+      cybri_check_fresh $2 $3
+    ' zsh $here $real $name || return 1
+  done
+}
+
 # The real build's cybrid reads gyges's filled policy, and its facts give
 # the host gyges and the lane bats with a capacity of 4.
 case_real_policy() {
   local state sock pid deadline facts=
   new_home real
   must "this checkout has a release build of cybrid and cybri (bin/devbin build)" test -x $real/cybrid -a -x $real/cybri
+  must "that build is the build of the sources as they are" real_fresh cybrid cybri
   must "the install passes on macOS" install_core
   state=$(mktemp -d "$root/s.XXXX")
   sock=$state/cybri/cybrid.sock
@@ -865,12 +916,103 @@ case_record_refused() {
   must "the second form passes with the install's record and directory" script install --policy
 }
 
+# fake_git <argument>...: git in the fake checkout as make_checkout runs it,
+# with no config of the system or the account, and with the test's identity.
+fake_git() {
+  (
+    export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+    git -C $fake -c user.name=try -c user.email=try@cybri.invalid "$@"
+  )
+}
+
+# The install checks the cases of the policy with the binary that will serve
+# it, before the first change, and stops on each exit of cybrid cases that is
+# not 0, and on a cases template that its fill refuses (package 12): the
+# first form with the build's cybrid, --policy alone with the bin dir's
+# cybrid, and --binaries --policy with the new build's. The installed policy
+# gets a blank line first, so that a write before the check shows.
+# AT-81f8306a.79 (AC-81f8306a.27).
+case_cases_refused() {
+  new_home cases_refused
+  snapshot before
+  : >$stub/cases-miss
+  refused "the first form passes when a case misses" install_core
+  must "it shows cybrid's miss" out_has "miss: the identity runs test bats on one file"
+  must "it changes nothing" same_listing before
+  refused "it bootstraps the agent" log_has "launchctl bootstrap"
+  rm -f -- $stub/cases-miss
+  : >$stub/log
+  must "the install passes on macOS" install_core
+  must "the first form checks the cases with the build's cybrid" last_cases_is $fake/native/rust/target/release/cybrid
+  must "it checks them before the agent's bootstrap" log_before "cybrid cases" "launchctl bootstrap"
+  must "it says that they hold" \
+    out_has "the cases of cases-gyges.json.in for core, with $fake/native/rust/target/release/cybrid: $cases_line"
+  print -r -- "" >>$home/.config/cybri/policy.json
+  snapshot_all installed
+  : >$stub/cases-miss
+  refused "the second form's --policy passes when a case misses" script install --policy
+  must "it shows cybrid's miss" out_has "miss: the identity runs test bats on one file"
+  must "it changes nothing" unchanged installed
+  rm -f -- $stub/cases-miss
+  : >$stub/cases-unread
+  refused "the second form's --policy passes when cybrid cannot read the cases" script install --policy
+  must "it shows cybrid's reason" out_has "cybrid cases: the stub cannot read its cases"
+  must "it changes nothing" unchanged installed
+  rm -f -- $stub/cases-unread
+  print -r -- "@NONE@" >>$fake/spike/kovacs/cases-gyges.json.in
+  fake_git commit --quiet --all --message "a place that no fill fills"
+  refused "the install passes when the cases template has a place that its fill does not fill" script install --policy
+  must "it says why" out_has "cases-gyges.json.in has a place that the install does not fill"
+  must "it changes nothing" unchanged installed
+  fake_git reset --quiet --hard HEAD~1
+  print -r -- "# a new build" >>$fake/native/rust/target/release/cybrid
+  copied_record $fake
+  cp $home/.local/bin/cybrid $dir/installed.cybrid
+  cp $home/.config/cybri/binaries $dir/installed.binaries
+  : >$stub/cases-miss
+  refused "--binaries --policy passes when a case misses" script install --binaries --policy
+  must "it leaves the bin dir's cybrid" cmp -s -- $dir/installed.cybrid $home/.local/bin/cybrid
+  must "it leaves the record of the binaries" cmp -s -- $dir/installed.binaries $home/.config/cybri/binaries
+  must "it leaves the policy and the rest" unchanged installed
+  rm -f -- $stub/cases-miss
+  : >$stub/log
+  must "--policy alone passes" script install --policy
+  must "--policy alone runs the cases with the bin dir's cybrid" last_cases_is $home/.local/bin/cybrid
+  must "it checks the policy that it writes" cmp -s -- $stub/cases-policy $home/.config/cybri/policy.json
+  : >$stub/log
+  must "--binaries --policy passes" script install --binaries --policy
+  must "--binaries --policy runs the cases with the new build's cybrid" \
+    last_cases_is $fake/native/rust/target/release/cybrid
+}
+
+# The install's check of the cases, with this checkout's real release build
+# in the place of the stubs: the first form's dry run makes each check and
+# changes nothing, so the real cybrid reads gyges's filled policy on its
+# stdin and the filled cases, for this host, and each case holds.
+# AT-81f8306a.80 (AC-81f8306a.27).
+case_real_cases() {
+  local count
+  new_home real_cases
+  must "this checkout has a release build of cybri, cybrid, and cywkr (bin/devbin build)" \
+    test -x $real/cybri -a -x $real/cybrid -a -x $real/cywkr
+  must "that build is the build of the sources as they are" real_fresh cybri cybrid cywkr
+  cp $real/cybri $real/cybrid $real/cywkr $fake/native/rust/target/release/
+  copied_record $fake
+  snapshot before
+  must "the first form's dry run passes with the real build" \
+    script install --dry-run --from 10.0.0.1 --key core=$root/core.pub
+  count=$(grep -c '"name": ' $fake/spike/kovacs/cases-gyges.json.in)
+  must "the real cybrid holds each of the $count cases of cases-gyges.json.in" \
+    out_has "the cases of cases-gyges.json.in for core, with $fake/native/rust/target/release/cybrid: $count of $count cases hold, read for macos"
+  must "the dry run changes nothing" same_listing before
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second reserved_refused newline_refused
-  option_equals record_refused
+  option_equals record_refused cases_refused real_cases
 )
 
 # run_case <scripts dir> <case>: runs the case on the scripts, in a
@@ -990,7 +1132,7 @@ add_plant install.zsh "  [[ \$1 =~ '^[^=]+=.' ]]" "  [[ \$1 =~ '^[^=]*=.' ]]"
 add_red 33 option_equals "NOT  --key=<name>=<file> gets the usage"
 add_plant layout-added.zsh 'cybri_approver_mark=cybri-approver' 'cybri_approver_mark=cybri'
 add_red 34 approver_first "NOT  authorized_keys holds the approver's exact line"
-add_plant install.zsh '    text=${text//@APPROVER@/\"$approver_name\"}' '    text=${text//@APPROVER@/null}'
+add_plant layout-added.zsh '    text=${text//@APPROVER@/\"$approver\"}' '    text=${text//@APPROVER@/null}'
 add_red 35 approver_first "NOT  the policy names the approver hv"
 add_red 35 approver_second "NOT  the policy names the approver hv"
 add_plant probe.zsh '    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]' '    false'
@@ -1033,8 +1175,32 @@ add_plant install.zsh '    name_and_file "$spec" || usage' '    name_and_file $s
 add_red 53 option_equals "NOT  an empty --key gets the usage"
 # The fix of the third critic-shell read: a refusal that comes after a
 # write of the policy.
-add_plant install.zsh '  check_secrets_dir' '  write_policy "$(fill_policy)"; check_secrets_dir'
+add_plant install.zsh '  check_secrets_dir' '  write_policy "$(cybri_fill_policy "$approver_name" $names)"; check_secrets_dir'
 add_red 54 record_refused "NOT  it changes nothing"
+# The cases of the policy (package 12).
+add_plant install.zsh 'check_cases $build/cybrid' 'true'
+add_red 55 cases_refused "NOT  the first form passes when a case misses"
+add_plant install.zsh '  check_cases $serving' '  true'
+add_red 56 cases_refused "NOT  the second form's --policy passes when a case misses"
+add_plant install.zsh '  (( ! ${#binaries} )) || serving=$build/cybrid' '  true'
+add_red 57 cases_refused "NOT  --binaries --policy runs the cases with the new build's cybrid"
+add_plant install.zsh '  local address serving=$cybri_bin_dir/cybrid' '  local address serving=$build/cybrid'
+add_red 58 cases_refused "NOT  --policy alone runs the cases with the bin dir's cybrid"
+add_plant install.zsh '    if (( rc != 0 )); then' '    if false; then'
+add_red 59 cases_refused "NOT  the first form passes when a case misses"
+add_plant cases-gyges.json.in '      "expect": {"refused": "verb_unknown"}' '      "expect": {"refused": "repo_unknown"}'
+add_red 60 real_cases "miss: the identity runs release gates, which devbin does not have on gyges"
+# The fixes of the fourth critic-shell read (package 12).
+add_plant install.zsh '    if (( rc != 0 )); then' '    if (( rc == 1 )); then'
+add_red 61 cases_refused "NOT  the second form's --policy passes when cybrid cannot read the cases"
+add_plant install.zsh '  check_cases $serving' '  write_policy $policy_text; check_cases $serving'
+add_red 62 cases_refused "NOT  it changes nothing"
+add_plant install.zsh '  check_cases $serving' '  (( ! ${#binaries} )) || change_binaries; check_cases $serving'
+add_red 63 cases_refused "NOT  it leaves the bin dir's cybrid"
+add_plant install.zsh '    filled=$(cybri_fill_cases $cybri_cases_template $name) || exit 1' '    filled=$(cybri_fill_cases $cybri_cases_template $name) || true'
+add_red 64 cases_refused "NOT  the install passes when the cases template has a place that its fill does not fill"
+add_plant install.zsh '    out=$(print -r -- $policy_text | $bin cases /dev/stdin <(print -r -- $filled) 2>&1) || rc=$?' '    out=$({ cat $cybri_policy 2>/dev/null || print -r -- $policy_text; } | $bin cases /dev/stdin <(print -r -- $filled) 2>&1) || rc=$?'
+add_red 65 cases_refused "NOT  it checks the policy that it writes"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

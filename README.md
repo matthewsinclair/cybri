@@ -20,7 +20,7 @@ Build and test the tree through `bin/devbin` only. Do not run cargo directly. Th
 | `bin/devbin doctor`    | Checks devbin's own install and config.                         |
 | `bin/devbin --help`    | Lists every verb.                                               |
 
-Each host builds Cybri with the stable Rust toolchain on its PATH. The tree pins no version. The licence gate needs cargo-deny.
+Each host builds Cybri with the stable Rust toolchain on its PATH. The tree pins no version. The licence gate needs cargo-deny. The shell suite of `bin/devbin test all` runs the release build, so run `bin/devbin build` first.
 
 ## Licence
 

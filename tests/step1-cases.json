@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "the host's own user runs test bats on one file",
+      "identity": null,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"placed": {"lane": "step1", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the host's own user runs test bats on one file with filter tags",
+      "identity": null,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats", "--filter-tags", "serial"]}}}]},
+      "expect": {"placed": {"lane": "step1", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the host's own user runs test bats with no file",
+      "identity": null,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": []}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "an identity that the policy does not have runs test bats",
+      "identity": "core",
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "identity_unknown"}
+    }
+  ]
+}

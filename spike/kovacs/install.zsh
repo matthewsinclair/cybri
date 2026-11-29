@@ -18,7 +18,9 @@
 # already (layout.zsh), so that each place that remove.zsh takes away is the
 # install's own. It also refuses an authorized_keys that is not one plain
 # file of this user's own, and a user manager that sets XDG_STATE_HOME to
-# another place than the layout's. It makes each check before its first
+# another place than the layout's. Its last check runs the cases of the
+# policy (check_cases, package 12) with the build's cybrid on the filled
+# policy, and stops on a miss. It makes each check before its first
 # change, and it writes each record before the thing that the record names,
 # so that a stop part way leaves nothing that the remove cannot find. Then it
 # puts these in place, in this order:
@@ -61,10 +63,12 @@
 # record, with the address of the record's lines. The form refuses an
 # approver when the record holds one, and when the first form ended the last
 # line of authorized_keys and that line has no newline again
-# (check_newline). Then the form restarts cybrid's unit
-# once. Each job runs on in its own unit. --policy alone writes this
-# checkout's template for the binaries that are in place, so those binaries
-# must read it; else give --binaries too.
+# (check_newline). Before its first change, --policy runs the cases of the
+# policy (check_cases) with the binary that will serve the new policy: this
+# checkout's build with --binaries, else the binary in the bin dir. So a
+# binary that cannot read the new policy, or that has no mode cases, stops
+# the form before any change. Then the form restarts cybrid's unit once.
+# Each job runs on in its own unit.
 #
 # A build is this checkout's when each source file that cargo's dep-info
 # file beside a binary lists is there and no newer than that binary. cargo
@@ -121,27 +125,6 @@ clean_checkout() {
   [[ -z $state ]] || die "the checkout $checkout is not clean"
 }
 
-# Refuses the build of the binary $1 if it is not this checkout's: cargo's
-# dep-info file beside it must list each source file that the build read,
-# and each one must be there and no newer than the binary. cargo writes the
-# file as one line, "<binary>: <source> <source>...". The lines go into an
-# array first: a split that gives one line is a scalar in zsh, and its [1]
-# is the line's first character.
-check_fresh() {
-  local name=$1 bin=$build/$1 dep=$build/$1.d text src
-  local -a lines srcs
-  [[ -f $dep ]] || die "no $dep beside the build of $name: run bin/devbin build again"
-  text=$(<$dep)
-  lines=(${(f)text})
-  srcs=(${(s: :)${${lines[1]-}#*: }})
-  (( ${#srcs} )) || die "$dep lists no source file of $name"
-  for src in $srcs; do
-    [[ $src != *\\* ]] || die "$dep has a path with a backslash, which this check cannot read: $src"
-    [[ -e $src ]] || die "$src, which the build of $name read, is not there: run bin/devbin build again"
-    [[ ! $src -nt $bin ]] || die "$src is newer than the build of $name: run bin/devbin build again"
-  done
-}
-
 # Refuses a build that another host made, if it is not a build of this
 # checkout's Rust tree. Its dep-info files name the other host's paths, so
 # the copy comes with a record of its own beside the binaries,
@@ -176,7 +159,7 @@ revision() {
     check_copied
   else
     for name in $cybri_binaries; do
-      check_fresh $name
+      cybri_check_fresh $build $name
     done
   fi
   git -C $checkout rev-parse HEAD
@@ -392,39 +375,31 @@ put_binaries() {
   done
 }
 
-# Prints the policy from its template, with this account's places, the
-# gates' HOME and PATH, one identity for each name, with its grant
-# (cybri_identity_grant, layout-added.zsh), and the approver's name, or null
-# if there is none. On macOS the
-# template is gyges's, and the install fills the task's HOME and PATH of
-# layout-macos.zsh. It changes nothing, and it refuses a template with a
-# place that it does not fill.
-fill_policy() {
-  local template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
-  text=$(<$template)
-  if [[ -n $cybri_macos ]]; then
-    text=${text//@TASK_HOME@/$cybri_task_home}
-    text=${text//@TASK_PATH@/$cybri_macos_path}
-  fi
+# Checks the cases of this checkout (cybri_cases_template, layout-added.zsh)
+# on the filled policy $policy_text, with the binary $1 that will serve that
+# policy, once for each identity, before the first change (package 12, hv's
+# decision 89). cybrid cases reads the policy on a pipe through /dev/stdin,
+# and each filled cases text by a process substitution, so the check writes
+# no file. The fill comes first, on its own, so that its refusal stops the
+# install: a process substitution loses its exit. On the host, cybrid reads
+# the policy for its own OS, as its serve does. Each exit that is not 0
+# stops the install, with cybrid's lines: a miss, a policy or a cases file
+# that cybrid cannot read, or a binary with no mode cases, eg each build
+# before the host bank.
+check_cases() {
+  local bin=$1 name rc out filled
+  local -a lines
   for name in $names; do
-    identities+="${identities:+, }$(cybri_identity_grant $name)"
+    filled=$(cybri_fill_cases $cybri_cases_template $name) || exit 1
+    rc=0
+    out=$(print -r -- $policy_text | $bin cases /dev/stdin <(print -r -- $filled) 2>&1) || rc=$?
+    if (( rc != 0 )); then
+      print -r -- $out >&2
+      die "the cases of ${cybri_cases_template:t} for $name do not hold with $bin, exit $rc: its lines are above"
+    fi
+    lines=(${(f)out})
+    say "the cases of ${cybri_cases_template:t} for $name, with $bin: ${lines[-1]-no line}"
   done
-  map="{$identities}"
-  text=${text//@IDENTITIES@/$map}
-  if [[ -n $approver_name ]]; then
-    text=${text//@APPROVER@/\"$approver_name\"}
-  else
-    text=${text//@APPROVER@/null}
-  fi
-  text=${text//@GATES_HOME@/$gates_home}
-  text=${text//@GATES_PATH@/$gates_path}
-  text=${text//@HOME@/$HOME}
-  text=${text//@BIN_DIR@/$cybri_bin_dir}
-  text=${text//@STATE_DIR@/$cybri_state_dir}
-  text=${text//@REPOS_DIR@/$cybri_repos_dir}
-  text=${text//@CACHE_DIR@/$cybri_cache_dir}
-  [[ $text != *@* ]] || die "${template:t} has a place that the install does not fill"
-  print -r -- $text
 }
 
 # Writes the filled policy $1 beside the policy, and puts it in the policy's
@@ -691,7 +666,7 @@ check_binaries() {
   done
 }
 check_policy() {
-  local address
+  local address serving=$cybri_bin_dir/cybrid
   clean_checkout
   read_names
   check_task_tools
@@ -703,7 +678,11 @@ check_policy() {
     address=$(record_address) || exit 1
     read_approver $address
   fi
-  policy_text=$(fill_policy)
+  policy_text=$(cybri_fill_policy "$approver_name" $names)
+  # The binary that will serve the new policy: this checkout's build with
+  # --binaries, else the binary in the bin dir.
+  (( ! ${#binaries} )) || serving=$build/cybrid
+  check_cases $serving
 }
 
 # The second form's changes, after each check. The record holds the old
@@ -767,7 +746,8 @@ check_task_tools
 rev=$(revision)
 read_keys
 (( ! ${#approver} )) || read_approver $address
-policy_text=$(fill_policy)
+policy_text=$(cybri_fill_policy "$approver_name" $names)
+check_cases $build/cybrid
 absent=()
 for place in $cybri_parent_dirs; do
   [[ -e $place ]] || absent+=($place)

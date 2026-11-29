@@ -6,7 +6,8 @@
 # the install's, so a place or a helper that comes after an install is here
 # and not there. This file is only sourced: its first line names zsh so
 # that tools read it as zsh. install.zsh and probe.zsh source it after
-# layout.zsh.
+# layout.zsh, gates.zsh, and layout-macos.zsh, which its fills read, and
+# tests/cases.bats and try-macos.zsh do the same for their checks.
 #
 # remove.zsh does not source this file. So each place here must be in the
 # data dir, which the remove takes away whole, or be a line of the record of
@@ -91,4 +92,85 @@ cybri_line_kind() {
 # entry in the policy.
 cybri_identity_grant() {
   print -r -- "\"$1\": {\"projects\": [\"devbin\"], \"ceiling\": \"build\", \"secrets\": [], \"transfers_at_once\": 2}"
+}
+
+# cybri_fill_policy <approver> <name>...: the policy from its template, with
+# this account's places, the gates' HOME and PATH, one identity for each
+# name, with its grant (cybri_identity_grant), and the approver's name, or
+# null for an empty <approver>. The template is policy.json.in, or on macOS
+# layout-macos.zsh's cybri_policy_template, gyges's, and there the fill also
+# gives the task's HOME and PATH of layout-macos.zsh. It changes nothing,
+# and it refuses a template with a place that it does not fill. install.zsh
+# writes its output, and the tree's test of the cases reads it.
+cybri_fill_policy() {
+  local approver=$1 template=${cybri_policy_template:-$here/policy.json.in} text identities="" map name
+  shift
+  text=$(<$template)
+  if [[ -n $cybri_macos ]]; then
+    text=${text//@TASK_HOME@/$cybri_task_home}
+    text=${text//@TASK_PATH@/$cybri_macos_path}
+  fi
+  for name in "$@"; do
+    identities+="${identities:+, }$(cybri_identity_grant "$name")"
+  done
+  map="{$identities}"
+  text=${text//@IDENTITIES@/$map}
+  if [[ -n $approver ]]; then
+    text=${text//@APPROVER@/\"$approver\"}
+  else
+    text=${text//@APPROVER@/null}
+  fi
+  text=${text//@GATES_HOME@/$gates_home}
+  text=${text//@GATES_PATH@/$gates_path}
+  text=${text//@HOME@/$HOME}
+  text=${text//@BIN_DIR@/$cybri_bin_dir}
+  text=${text//@STATE_DIR@/$cybri_state_dir}
+  text=${text//@REPOS_DIR@/$cybri_repos_dir}
+  text=${text//@CACHE_DIR@/$cybri_cache_dir}
+  [[ $text != *@* ]] || die "${template:t} has a place that the install does not fill"
+  print -r -- $text
+}
+
+# The cases of the policy (package 12, hv's decision 89, question 2): the
+# decisions that the filled policy must give, which cybrid cases checks,
+# each in a file beside its template: cases.json.in for kovacs's
+# policy.json.in, and cases-gyges.json.in for gyges's. A case's identity is
+# @IDENTITY@, or null for the host's own user. Each identity has the same
+# grant, so the install checks the cases once for each identity's name.
+cybri_cases_template=$here/cases.json.in
+[[ -z $cybri_macos ]] || cybri_cases_template=$here/cases-gyges.json.in
+
+# cybri_fill_cases <template> <name>: the cases of <template>, with the
+# identity <name> in the place of each @IDENTITY@. It refuses a template
+# with a place that it does not fill.
+cybri_fill_cases() {
+  local text
+  text=$(<$1)
+  text=${text//@IDENTITY@/\"$2\"}
+  [[ $text != *@* ]] || die "${1:t} has a place that the install does not fill"
+  print -r -- $text
+}
+
+# cybri_check_fresh <build dir> <name>: refuses the built binary <name> of
+# the build dir if it is not the build of the sources as they are: cargo's
+# dep-info file beside it must list each source file that the build read,
+# and each one must be there and no newer than the binary. cargo writes the
+# file as one line, "<binary>: <source> <source>...". The lines go into an
+# array first: a split that gives one line is a scalar in zsh, and its [1]
+# is the line's first character. install.zsh checks each binary of a build
+# with it, and tests/cases.bats and try-macos.zsh each binary of this
+# checkout that they run.
+cybri_check_fresh() {
+  local name=$2 bin=$1/$2 dep=$1/$2.d text src
+  local -a lines srcs
+  [[ -f $dep ]] || die "no $dep beside the build of $name: run bin/devbin build again"
+  text=$(<$dep)
+  lines=(${(f)text})
+  srcs=(${(s: :)${${lines[1]-}#*: }})
+  (( ${#srcs} )) || die "$dep lists no source file of $name"
+  for src in $srcs; do
+    [[ $src != *\\* ]] || die "$dep has a path with a backslash, which this check cannot read: $src"
+    [[ -e $src ]] || die "$src, which the build of $name read, is not there: run bin/devbin build again"
+    [[ ! $src -nt $bin ]] || die "$src is newer than the build of $name: run bin/devbin build again"
+  done
 }

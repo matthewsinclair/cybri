@@ -38,6 +38,9 @@
 
 bats_require_minimum_version 1.5.0
 
+# The replay's policy has one writer, step1_policy, which cases.bats checks.
+load step1-policy
+
 # The budget of each result and status, in bytes: room for every task of a
 # run, so that no list leaves an item out.
 BUDGET=262144
@@ -245,45 +248,9 @@ replay() {
   printf '%s\n' "$short" >"$BATS_FILE_TMPDIR/short"
   SOCK="$short/xdg/cybri/cybrid.sock"
   path="$(task_path)"
-  # The policy has no identities field: step 1 runs as the host's own user,
-  # which needs no entry and gets the policy's local rights. Its ceiling is
-  # build, so test bats runs with no approval, and the policy has no
-  # approver, no secret, and no devbin manifest. The verb's arguments are
-  # those of each row: one file, then --filter-tags or --filter with its
-  # value. Its min_free_bytes, which the reader needs, keeps 1 GiB free on
-  # the disk of the state directory, as kovacs's policy does. The floor stops
-  # only a send to the mirror, and step 1 sends nothing.
-  jq -n --arg state "$short/state" --arg cywkr "$bin/cywkr" --arg repo "$repo" \
-    --arg path "$path" --arg home "$HOME" --argjson bound "$job_bound" \
-    --argjson tools "$(tools_json)" '{
-      host: "step1",
-      state_dir: $state,
-      max_connections: 4,
-      local: {ceiling: "build", secrets: [], transfers_at_once: 4},
-      approver: null,
-      secrets: {},
-      devbin: {manifests: []},
-      min_free_bytes: 1073741824,
-      lanes: {step1: {jobs_at_once: 1, memory_max_bytes: null}},
-      launcher: {path: $cywkr, args: []},
-      rules: {job_bound_s: $bound, tasks_at_once: 1, grace_ms: 5000},
-      tools: $tools,
-      projects: {devbin: {
-        repository: $repo,
-        surface: {path: "bin/devbin", args: []},
-        verbs: {"test bats": {
-          class: "build",
-          lens: "tap",
-          secrets: [],
-          args: {
-            options: {"--filter": {value: {text: 512}}, "--filter-tags": {value: {text: 64}}},
-            values: {"type": {file: null}, min: 1, max: 1}
-          }
-        }},
-        lane: "step1",
-        env: ({PATH: $path, HOME: $home} + (if env.LANG then {LANG: env.LANG} else {} end))
-      }}
-    }' >"$ANSWERS/policy.json"
+  # The policy's fields, and why each one is so, are in step1-policy.bash.
+  step1_policy "$short/state" "$bin/cywkr" "$repo" "$path" "$HOME" "$job_bound" \
+    "$(tools_json)" >"$ANSWERS/policy.json"
   XDG_STATE_HOME="$short/xdg" "$bin/cybrid" serve "$ANSWERS/policy.json" \
     >"$ANSWERS/cybrid.out" 2>"$ANSWERS/cybrid.err" 3>&- &
   printf '%s\n' "$!" >"$BATS_FILE_TMPDIR/cybrid.pid"

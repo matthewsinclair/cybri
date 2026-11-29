@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "the identity runs release gates",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "release gates", "args": []}}}]},
+      "expect": {"placed": {"lane": "gates", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the identity runs release gates with an argument, which the verb does not take",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "release gates", "args": ["tests"]}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs a verb that devbin does not have",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "verb_unknown"}
+    },
+    {
+      "name": "the identity runs hold short of proof, which its grant does not hold",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "proof", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "hold short", "args": []}}}]},
+      "expect": {"refused": "not_allowed"}
+    },
+    {
+      "name": "the host's own user runs a repo that the policy does not have",
+      "identity": null,
+      "work": {"workspace": {"repo": "other", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "release gates", "args": []}}}]},
+      "expect": {"refused": "repo_unknown"}
+    },
+    {
+      "name": "the host's own user runs release gates",
+      "identity": null,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "release gates", "args": []}}}]},
+      "expect": {"placed": {"lane": "gates", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the host's own user runs hold short",
+      "identity": null,
+      "work": {"workspace": {"repo": "proof", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "hold short", "args": []}}}]},
+      "expect": {"placed": {"lane": "proof", "lenses": [null], "waits": false}}
+    },
+    {
+      "name": "the host's own user runs hold long",
+      "identity": null,
+      "work": {"workspace": {"repo": "proof", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "hold long", "args": []}}}]},
+      "expect": {"placed": {"lane": "proof", "lenses": [null], "waits": false}}
+    }
+  ]
+}

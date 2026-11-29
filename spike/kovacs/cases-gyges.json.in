@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "name": "the identity runs test bats on one file",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the identity runs test bats on one file with a filter",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["--filter", "a test", "tests/unit/a.bats"]}}}]},
+      "expect": {"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the identity runs test bats on one file with filter tags",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["--filter-tags", "serial", "tests/unit/a.bats"]}}}]},
+      "expect": {"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}
+    },
+    {
+      "name": "the identity runs test bats with no file",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": []}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs test bats on two files",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats", "tests/unit/b.bats"]}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs test bats with an option that the verb does not list",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["--jobs", "tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs test bats with a filter that starts with a dash",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["--filter", "-x", "tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs test bats on a file with a .. part",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["../a.bats"]}}}]},
+      "expect": {"refused": "args_refused"}
+    },
+    {
+      "name": "the identity runs release gates, which devbin does not have on gyges",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "release gates", "args": []}}}]},
+      "expect": {"refused": "verb_unknown"}
+    },
+    {
+      "name": "the identity runs a repo that its grant does not name",
+      "identity": @IDENTITY@,
+      "work": {"workspace": {"repo": "other", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "not_allowed"}
+    },
+    {
+      "name": "the host's own user runs a repo that the policy does not have",
+      "identity": null,
+      "work": {"workspace": {"repo": "other", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"refused": "repo_unknown"}
+    },
+    {
+      "name": "the host's own user runs test bats on one file",
+      "identity": null,
+      "work": {"workspace": {"repo": "devbin", "rev": "0123456789abcdef0123456789abcdef01234567"}, "steps": [{"does": {"run": {"verb": "test bats", "args": ["tests/unit/a.bats"]}}}]},
+      "expect": {"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}
+    }
+  ]
+}
