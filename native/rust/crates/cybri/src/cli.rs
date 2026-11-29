@@ -20,6 +20,14 @@
 //! through fatline's ssh endpoint, with the agent's key and the known hosts
 //! file that holds the host's key.
 //!
+//! The approvals are the approver's. The command line shows a list of parked
+//! jobs only when each job's digest, repo, rev, and tasks are those of the
+//! work that the host sends with it, through fatline's
+//! [`parked`]. A grant first reads that list,
+//! and signs the `--host` name, the job, and the digest with the approver's
+//! `--key`, through fatline's [`sign`](cybrisvcs::fatline::sign), only
+//! once the job's work has that digest.
+//!
 //! The result goes to stdout as one line of JSON, in the protocol's shape. A
 //! refusal by the host puts its error object on stderr as one line of JSON,
 //! and each other failure puts one line of text there. Each way that a run
@@ -40,6 +48,7 @@ use std::process::ExitCode;
 
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
+use cybrisvcs::fatline::parked::{self, ParkedError};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::sign::{SSH_KEYGEN, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
@@ -221,12 +230,14 @@ pub enum Verb {
   },
   /// `cancel`.
   Cancel(JobRef),
-  /// `approvals.list`: the parked jobs. Only the approver's key reaches it,
-  /// over `--ssh`.
+  /// `approvals.list`: the parked jobs, which the command line shows only
+  /// when each is that of its work. Only the approver's key reaches it, over
+  /// `--ssh`.
   ApprovalsList,
   /// `approvals.grant`: the grant of one parked job, with its work's
   /// digest and its host's name, which the client signs with the approver's
-  /// `--key`. Only the approver's key reaches it, over `--ssh`.
+  /// `--key`, once the host's list shows the job's work with that digest.
+  /// Only the approver's key reaches it, over `--ssh`.
   ApprovalsGrant {
     /// The parked job.
     job: JobId,
@@ -439,6 +450,13 @@ impl Report {
   /// eg an end that does not fit its budget. The wait went, so the run ends
   /// as failed, and the words on stderr say why.
   pub fn end_failure(error: &EndError) -> Report {
+    Report::failed_with(error)
+  }
+
+  /// The report of a list of parked jobs that the client does not show, or
+  /// of a grant that it does not sign: the run ends as failed, with the words
+  /// on stderr.
+  pub fn parked_failure(error: &ParkedError) -> Report {
     Report::failed_with(error)
   }
 
@@ -814,13 +832,23 @@ impl<'c> Call<'c> {
       }
       Call::ApprovalsList => {
         let approvals: Approvals = client.call_bare(Method::ApprovalsList)?;
-        answered(&approvals, Exit::Answered)
+        // A list that is not that of its works is not shown.
+        match parked::listed(&approvals) {
+          Ok(()) => answered(&approvals, Exit::Answered),
+          Err(error) => Ok(Report::parked_failure(&error)),
+        }
       }
       Call::ApprovalsGrant { job, digest, host } => {
         // Signed only once hello names the method, so the human gives no
         // passphrase and no touch for a call that the host would refuse.
         client.check_served(Method::ApprovalsGrant)?;
         let key = key.ok_or(ClientError::NotServed(Method::ApprovalsGrant))?;
+        // The job that the host shows now must have the digest that the
+        // human names, or nothing is signed.
+        let approvals: Approvals = client.call_bare(Method::ApprovalsList)?;
+        if let Err(error) = parked::grantable(&approvals, job, **digest) {
+          return Ok(Report::parked_failure(&error));
+        }
         let text = grant_text(host, job, digest);
         match sign(Path::new(SSH_KEYGEN), key, GRANT_NAMESPACE, text.as_bytes()) {
           Ok(signature) => {

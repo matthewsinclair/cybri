@@ -42,6 +42,7 @@ use cybrisvcs::fatline::send::Sent;
 use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, LogView, Submitted};
+use cybrisvcs::model::event::WorkDigest;
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::grant::EffectClass;
 use cybrisvcs::model::ids::IdentityName;
@@ -539,6 +540,7 @@ fn approvals_list_over_the_approver_s_key_shows_the_parked_job() {
   assert_eq!(job.repo.as_str(), REPO);
   assert_eq!(job.rev, parked.home.rev);
   assert_eq!(job.surface.path, Path::new("bin/surface"));
+  assert_eq!(job.digest, WorkDigest::of(&job.work).unwrap());
   assert_eq!(job.surface.args, Vec::<String>::new());
   let [task] = job.tasks.as_slice() else {
     panic!("the job has one task: {job:?}");
@@ -548,22 +550,25 @@ fn approvals_list_over_the_approver_s_key_shows_the_parked_job() {
   assert_eq!(task.args, Vec::<String>::new());
 }
 
-/// The acceptance test AT-81f8306a.55, for AC-81f8306a.17: `cybri
-/// approvals.grant` with another digest gets digest_mismatch, and the job
-/// stays parked.
+/// The acceptance test AT-81f8306a.55, for AC-81f8306a.17 and .32: `cybri
+/// approvals.grant` with another digest than that of the job's work signs
+/// nothing and sends no grant, and the job stays parked.
 #[test]
-fn a_grant_with_another_digest_is_refused_and_the_job_stays_parked() {
+fn a_grant_with_another_digest_signs_nothing_and_the_job_stays_parked() {
   let parked = parked("cli-approve-digest").unwrap();
   let other = "0".repeat(64);
-  let report = over_ssh(
-    &parked.approver,
-    &["approvals.grant", &parked.job, "--digest", &other],
-    b"",
-  )
-  .unwrap();
-  assert_eq!(report.exit, Exit::Refused, "{report:?}");
-  let object: ErrorObject = serde_json::from_str(one_line(report.err.as_deref()).unwrap()).unwrap();
-  assert_eq!(object.kind(), ErrorKind::DigestMismatch);
+  let words = [
+    "approvals.grant",
+    &parked.job,
+    "--digest",
+    &other,
+    "--host",
+    HOST,
+  ];
+  let report = over_ssh(&parked.approver, &words, b"").unwrap();
+  assert_eq!(report.exit, Exit::Failed, "{report:?}");
+  let err = report.err.unwrap();
+  assert!(err.contains("nothing is signed"), "{err}");
   let approvals = listed(&parked.approver).unwrap();
   assert_eq!(approvals.jobs.items().len(), 1, "{approvals:?}");
 }
@@ -586,6 +591,8 @@ fn a_grant_with_the_listed_digest_lets_the_parked_job_run() {
       &parked.job,
       "--digest",
       digest.as_str().unwrap(),
+      "--host",
+      HOST,
     ],
     b"",
   )
