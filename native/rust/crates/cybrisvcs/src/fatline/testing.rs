@@ -189,7 +189,9 @@ pub struct Fake {
   /// submits of the other revisions go on.
   refused_rev: Mutex<Option<(Rev, Refusal)>>,
   /// The lines that `logs` gives, with the log's count, whatever its
-  /// budget. With none, one line of a test that passed.
+  /// window or budget. With none, one line of a test that passed. Each
+  /// answer says that the first line shown is line 1, with no byte before
+  /// it.
   log: Mutex<Option<Shown<Untrusted>>>,
   /// The lens that `submit` fills in each run that names none, as a host
   /// fills the lens of the run's verb. With none, each run keeps its own.
@@ -512,8 +514,8 @@ impl Answer for Fake {
       .unwrap_or_else(|| Shown::all(vec![Untrusted::from_text("ok 1 - lints the tree")]));
     let view = LogView {
       lines,
-      first_line: None,
-      bytes_before: None,
+      first_line: Some(1),
+      bytes_before: Some(0),
     };
     self.answer(Method::Logs, caller, &logs, view)
   }

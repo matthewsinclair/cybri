@@ -10,10 +10,10 @@
 //! end of each job that has ended on the same connection, through fatline's
 //! [`end`](cybrisvcs::fatline::end), as cybri's MCP server does: its result
 //! is that end. `logs` also takes `--from` and `--lines`, and asks the host
-//! for the log at the largest budget, through fatline's
+//! for that window of the log within `--budget`, through fatline's
 //! [`window`](cybrisvcs::fatline::window), as cybri's MCP server does: its
-//! result is the window of that log within `--budget`, its last lines by
-//! default. [`run`] makes the calls through fatline's client and gives a
+//! result is the host's answer, the log's last lines by default. [`run`]
+//! makes the calls through fatline's client and gives a
 //! [`Report`]: the line for stdout, the line for stderr, and the [`Exit`].
 //!
 //! cybri reaches the cybrid at a socket, or with `--ssh` on another host,
@@ -42,9 +42,7 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
-use cybrisvcs::fatline::window::{
-  LogsWindowError, Window, WindowError, default_window_budget, logs_window,
-};
+use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
   ApprovalGrant, Approvals, Cancelled, JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Wait,
 };
@@ -210,10 +208,11 @@ pub enum Verb {
   Result(JobView),
   /// `logs`, which gives a window of the log.
   Logs {
-    /// The method's params. The client asks at the largest budget.
+    /// The method's params, less the window and the budget, which fatline's
+    /// window puts in the call.
     logs: LogsOf,
     /// The window.
-    window: Window,
+    window: Asked,
     /// The budget of the window. With none, it is the window's default.
     budget: Option<Budget>,
   },
@@ -429,13 +428,6 @@ impl Report {
   /// eg an end that does not fit its budget. The wait went, so the run ends
   /// as failed, and the words on stderr say why.
   pub fn end_failure(error: &EndError) -> Report {
-    Report::failed_after_call(error)
-  }
-
-  /// The report of a logs call whose window cannot be cut from what the
-  /// host gave. The call went, so the run ends as failed, and the words on
-  /// stderr say why.
-  pub fn window_failure(error: &WindowError) -> Report {
     Report::failed_after_call(error)
   }
 
@@ -693,7 +685,7 @@ enum Call<'c> {
   Result(&'c JobView),
   Logs {
     logs: &'c LogsOf,
-    window: Window,
+    window: Asked,
     budget: Option<Budget>,
   },
   Cancel(&'c JobRef),
@@ -786,11 +778,8 @@ impl<'c> Call<'c> {
         budget,
       } => {
         let budget = budget.unwrap_or_else(default_window_budget);
-        match logs_window(client, logs, *window, budget) {
-          Ok(windowed) => answered(&windowed, Exit::Answered),
-          Err(LogsWindowError::Client(error)) => Err(error),
-          Err(LogsWindowError::Window(error)) => Ok(Report::window_failure(&error)),
-        }
+        let view = logs_window(client, logs, *window, budget)?;
+        answered(&view, Exit::Answered)
       }
       Call::Cancel(job) => {
         let cancelled: Cancelled = client.call(Method::Cancel, job)?;
@@ -1049,8 +1038,8 @@ fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
 
 /// `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>]
 /// [--from end|start] [--lines <count>] [--budget <bytes>]`. The window and
-/// its budget are the client's, which asks the host at the largest budget,
-/// so they are not params of the method.
+/// its budget are the client's words, which fatline's window puts in the
+/// call, so they are not params of the method here.
 fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   let takes = [
     "--task", "--stream", "--lens", "--from", "--lines", "--budget",

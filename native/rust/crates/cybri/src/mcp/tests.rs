@@ -47,16 +47,12 @@
 //! row for each revision after it. The tests of the model's part are
 //! AT-6afed86c.4 and .5, in cybrisvcs's model/calls.rs.
 //!
-//! The acceptance test AT-d81be5b7.1, for AC-d81be5b7.1, is the tool's side
-//! of the window of a log: cybri_logs makes its one call at the largest
-//! budget, and its answer is the window of the host's answer by fatline's
-//! own cut, from the end by default, with the number of its first line and
-//! the log's count, and the host's count when the host left lines out;
-//! from, lines, and a budget up to the tool's most make the window; and a
-//! side, a count, or a budget out of range is a tool error with no call.
-//! The tests of the cut itself are AT-d81be5b7.3, in cybrisvcs's
-//! fatline/window/tests.rs, and those of the command line's logs are
-//! AT-d81be5b7.2, in cli/tests.rs.
+//! The window of a log is the host's (the host bank's package 8): cybri_logs
+//! makes its one call for the window that its arguments name, from the end
+//! by default, and its answer is the host's as it came; from, lines, and a
+//! budget up to the tool's most are the window, the count, and the budget of
+//! that call; and a side, a count, or a budget out of range is a tool error
+//! with no call. The tests of the command line's logs are in cli/tests.rs.
 
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -68,9 +64,9 @@ use cybrisvcs::fatline::end::{Read, default_budget, end};
 use cybrisvcs::fatline::lines::{LineRead, read_line};
 use cybrisvcs::fatline::serve::served;
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, host_peer, job, sent, serving, work};
-use cybrisvcs::fatline::window::{DEFAULT_WINDOW_BYTES, window};
+use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::LensName;
-use cybrisvcs::model::calls::{Caller, LogView, Submitted, Waited, request_at};
+use cybrisvcs::model::calls::{Caller, Submitted, Waited, request_at};
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -79,7 +75,7 @@ use cybrisvcs::wire::envelope::{Id, Message, Response};
 use cybrisvcs::wire::hello::HelloOk;
 use cybrisvcs::wire::line::{decode_line, encode_line};
 use cybrisvcs::wire::version::CURRENT;
-use cybrisvcs::wire::{Budget, Reach, Untrusted};
+use cybrisvcs::wire::{Budget, Reach};
 
 use super::*;
 use crate::cli::peer;
@@ -323,37 +319,12 @@ fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_
   }
 }
 
-/// A log's length that the window's default budget cuts: as many lines as
-/// that budget has bytes, as each line takes more than a byte.
-fn long() -> u64 {
-  u64::from(default_window_budget().bytes())
-}
-
-/// Gives the fake a log of `count` lines, `line <n>`, of which the host's
-/// answer holds the first `shown`.
-fn give_log(fake: &Fake, count: u64, shown: u64) {
-  let lines = (1..=shown)
-    .map(|n| Untrusted::from_text(&format!("line {n}")))
-    .collect();
-  fake.give_log(lines, count);
-}
-
-/// The window `asked` within `budget` of the fake's answer to its last call
-/// of logs, by fatline's own cut, in JSON.
-fn window_of(fake: &Fake, asked: Window, budget: Budget) -> Value {
-  let view: LogView = result_of(fake, Method::Logs);
-  serde_json::to_value(window(view, asked, budget).unwrap()).unwrap()
-}
-
-/// AT-d81be5b7.1: cybri_logs makes its one call at the largest budget, with
-/// the params of logs that its arguments name, and its answer is the window
-/// of the host's answer: by default, the last lines that fit the window's
-/// default budget, with the number of the first and the log's count.
+/// cybri_logs makes its one call for the log's tail within the window's
+/// default budget, with the params of logs that its arguments name, and its
+/// answer is the host's as it came.
 #[test]
-fn cybri_logs_asks_at_the_largest_budget_and_gives_the_last_lines_that_fit() {
+fn cybri_logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
-  let count = long();
-  give_log(&fake, count, count);
   let mut server = server_of(&["h1"]);
   let arguments = json!({
     "host": "h1", "job": job(), "task": "1", "stream": "stderr", "lens": "tap"
@@ -362,55 +333,35 @@ fn cybri_logs_asks_at_the_largest_budget_and_gives_the_last_lines_that_fit() {
   assert_eq!(result["isError"], json!(false), "{result}");
   assert_eq!(fake.methods(), [Method::Hello, Method::Logs]);
   let asked = json!({
-    "job": job(), "task": "1", "stream": "stderr", "lens": "tap", "budget": Budget::MAX.bytes()
+    "job": job(), "task": "1", "stream": "stderr", "lens": "tap", "budget": DEFAULT_WINDOW_BYTES
   });
   assert_eq!(params_of(&fake, Method::Logs), [asked]);
-  let answer = &result["structuredContent"];
-  assert_eq!(
-    answer,
-    &window_of(&fake, Window::default(), default_window_budget())
-  );
-  let shown = answer["lines"]["shown"].as_u64().unwrap();
-  assert!(shown > 0 && shown < count, "{shown} of {count}");
-  assert_eq!(answer["first_line"], json!(count - shown + 1));
-  assert_eq!(answer["log_lines"], json!(count));
-  assert!(answer.get("host_shown").is_none(), "{answer}");
+  let host = fake.calls().pop().unwrap().result.unwrap();
+  assert_eq!(result["structuredContent"], host, "{result}");
   let text = result["content"][0]["text"].as_str().unwrap();
-  assert_eq!(serde_json::from_str::<Value>(text).unwrap(), *answer);
+  assert_eq!(serde_json::from_str::<Value>(text).unwrap(), host);
 }
 
-/// AT-d81be5b7.1: from, lines, and a budget up to the tool's most make the
-/// window, by the same cut, of the answer to one call at the largest
-/// budget, and the answer stays within its budget.
+/// from, lines, and a budget up to the tool's most are the window, the
+/// count, and the budget of cybri_logs's one call.
 #[test]
 fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
-  let count = long();
-  let lines = 3;
-  let most = Budget::new(LOGS_MOST_BYTES).unwrap();
-  let start = Window {
-    from: Side::Start,
-    lines: None,
-  };
-  let last = Window {
-    from: Side::End,
-    lines: NonZeroU64::new(lines),
-  };
   let cases = [
-    (json!({ "from": "start" }), start, default_window_budget()),
     (
-      json!({ "from": "end", "lines": lines }),
-      last,
-      default_window_budget(),
+      json!({ "from": "start" }),
+      json!({ "window": "head", "budget": DEFAULT_WINDOW_BYTES }),
+    ),
+    (
+      json!({ "from": "end", "lines": 3 }),
+      json!({ "lines": 3, "budget": DEFAULT_WINDOW_BYTES }),
     ),
     (
       json!({ "budget": LOGS_MOST_BYTES }),
-      Window::default(),
-      most,
+      json!({ "budget": LOGS_MOST_BYTES }),
     ),
   ];
-  for (window_arguments, asked, budget) in cases {
+  for (window_arguments, asked) in cases {
     let fake = Fake::default();
-    give_log(&fake, count, count);
     let mut server = server_of(&["h1"]);
     let mut arguments = json!({ "job": job(), "task": "1" });
     for (key, value) in window_arguments.as_object().unwrap() {
@@ -427,41 +378,28 @@ fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
       [Method::Hello, Method::Logs],
       "{window_arguments}"
     );
-    let params = fake.calls().pop().unwrap().params;
-    assert_eq!(params["budget"], json!(Budget::MAX.bytes()));
-    assert_eq!(
-      result["structuredContent"],
-      window_of(&fake, asked, budget),
-      "{window_arguments}"
-    );
-    let text = result["content"][0]["text"].as_str().unwrap();
-    assert!(
-      text.len() <= usize::try_from(budget.bytes()).unwrap(),
-      "{window_arguments}: {} bytes",
-      text.len()
-    );
+    let mut want = json!({ "job": job(), "task": "1", "stream": "stdout" });
+    for (key, value) in asked.as_object().unwrap() {
+      want[key] = value.clone();
+    }
+    assert_eq!(params_of(&fake, Method::Logs), [want], "{window_arguments}");
+    let host = fake.calls().pop().unwrap().result.unwrap();
+    assert_eq!(result["structuredContent"], host, "{window_arguments}");
   }
 }
 
-/// AT-d81be5b7.1: when the host's largest answer held only the log's first
-/// lines, a window from the end is the end of those lines, and the answer
-/// says how many the host showed.
+/// cybri_logs takes no window, which from names: one given is a tool error,
+/// and no call goes.
 #[test]
-fn cybri_logs_says_when_its_lines_are_the_end_of_what_the_host_gave() {
-  let count = long();
-  let host = count / 2;
+fn cybri_logs_takes_no_window_because_from_names_the_side() {
   let fake = Fake::default();
-  give_log(&fake, count, host);
   let mut server = server_of(&["h1"]);
-  let arguments = json!({ "job": job(), "task": "1" });
+  let arguments = json!({ "job": job(), "task": "1", "window": "head" });
   let result = tool(&mut server, &fake, "cybri_logs", arguments);
-  assert_eq!(result["isError"], json!(false), "{result}");
-  let answer = &result["structuredContent"];
-  assert_eq!(answer["host_shown"], json!(host), "{answer}");
-  assert_eq!(answer["log_lines"], json!(count), "{answer}");
-  let shown = answer["lines"]["shown"].as_u64().unwrap();
-  assert!(shown > 0 && shown < host, "{shown} of {host}");
-  assert_eq!(answer["first_line"], json!(host - shown + 1), "{answer}");
+  assert_eq!(result["isError"], json!(true), "{result}");
+  let text = result["content"][0]["text"].as_str().unwrap();
+  assert!(text.contains("from"), "{text}");
+  assert!(fake.methods().is_empty(), "the call reached a host");
 }
 
 /// AT-d81be5b7.1 and .2: cybri_logs's schema takes from, end or start with

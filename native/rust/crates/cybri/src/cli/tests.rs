@@ -2,11 +2,10 @@
 //! command line makes its one call through fatline's client: facts, submit,
 //! status, result, logs, and cancel. wait makes its call, and then reads the
 //! end of each job that has ended through fatline's end, as the
-//! acceptance test AT-9a3c7dc3.5, for AC-9a3c7dc3.1. logs makes its call at
-//! the largest budget, and gives the window of the answer through fatline's
-//! window, as the acceptance test AT-d81be5b7.2, for AC-d81be5b7.2. The
-//! tests run each verb
-//! against serve with the fake of the facade, and check the method, the
+//! acceptance test AT-9a3c7dc3.5, for AC-9a3c7dc3.1. logs makes its call for
+//! the window that its words name, through fatline's window, and gives the
+//! host's answer as it came (the host bank's package 8). The tests
+//! run each verb against serve with the fake of the facade, and check the method, the
 //! params, the output, and the exit code. The result goes to stdout as one
 //! JSON line in the protocol's shape, and a refusal's error object goes to
 //! stderr as one JSON line. Each way that a run ends has an exit code of its
@@ -25,17 +24,16 @@
 //! The tests of a verb through ssh and of a send to a host are in cybrid's
 //! tests.
 
-use std::num::NonZeroU64;
 use std::os::unix::net::UnixStream;
 
 use cybrisvcs::fatline::end::{Read, default_budget, end};
 use cybrisvcs::fatline::testing::{Connector, Fake, REPLY_WAIT, job, serving, work};
-use cybrisvcs::fatline::window::{Side, window};
-use cybrisvcs::model::calls::{LogView, Waited};
+use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
+use cybrisvcs::model::calls::Waited;
 use cybrisvcs::model::ids::Sha256;
 use cybrisvcs::model::refusal::Refusal;
+use cybrisvcs::wire::Budget;
 use cybrisvcs::wire::error::ErrorObject;
-use cybrisvcs::wire::{Budget, Untrusted};
 use serde_json::json;
 
 use super::*;
@@ -261,101 +259,66 @@ fn result_makes_its_one_call_with_the_default_budget_and_is_not_yet_before_the_j
   makes_its_one_call(&["result", "j1"], b"", expected);
 }
 
-/// Line `n` of the fake's log in the tests of logs.
-fn log_line(n: u64) -> Untrusted {
-  Untrusted::from_text(&format!("line {n}"))
-}
-
-/// Gives the fake a log with as many lines as the window's default budget
-/// has bytes, so that the default budget cuts it, and gives its count.
-fn give_long_log(fake: &Fake) -> u64 {
-  let count = u64::from(default_window_budget().bytes());
-  fake.give_log((1..=count).map(log_line).collect(), count);
-  count
-}
-
-/// The window `asked` within `budget` of the fake's answer to its last call,
-/// by fatline's own cut.
-fn window_of(fake: &Fake, asked: Window, budget: Budget) -> Value {
-  let call = fake.calls().pop().unwrap();
-  let view: LogView = serde_json::from_value(call.result.unwrap()).unwrap();
-  serde_json::to_value(window(view, asked, budget).unwrap()).unwrap()
-}
-
-/// AT-d81be5b7.2: logs makes its one call at the largest budget, with its
-/// job, its task, its stream, and its lens, and its result is the window of
-/// the host's answer: the last lines that fit the window's default budget.
+/// logs makes its one call for the log's tail within the window's default
+/// budget, with its job, its task, its stream, and its lens, and its result
+/// is the host's answer as it came.
 #[test]
-fn logs_asks_at_the_largest_budget_and_gives_the_last_lines_that_fit() {
+fn logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came() {
   let fake = Fake::default();
-  let count = give_long_log(&fake);
   let words = [
     "logs", "j1", "--task", "1.2", "--stream", "stderr", "--lens", "tap",
   ];
   let report = against(&fake, &words, b"");
   assert_eq!(fake.methods(), [Method::Hello, Method::Logs]);
-  let params = fake.calls().pop().unwrap().params;
+  let call = fake.calls().pop().unwrap();
   let want = json!({
     "job": "j1",
     "task": "1.2",
     "stream": "stderr",
     "lens": "tap",
-    "budget": Budget::MAX.bytes(),
+    "budget": DEFAULT_WINDOW_BYTES,
   });
-  assert_eq!(params, want);
-  let out = json_line(report.out.as_deref());
-  assert_eq!(
-    out,
-    window_of(&fake, Window::default(), default_window_budget())
-  );
-  let shown = out["lines"]["shown"].as_u64().unwrap();
-  assert!(shown > 0 && shown < count, "{shown} of {count}");
-  assert_eq!(out["first_line"], json!(count - shown + 1));
-  assert_eq!(out["log_lines"], json!(count));
+  assert_eq!(call.params, want);
+  assert_eq!(json_line(report.out.as_deref()), call.result.unwrap());
   assert_eq!(report.err, None);
   assert_eq!(report.exit, Exit::Answered);
 }
 
-/// AT-d81be5b7.2: --from, --lines, and --budget make the window, by the
-/// same cut, of the answer to one call at the largest budget.
+/// --from, --lines, and --budget are the window, the count, and the budget of
+/// logs' one call.
 #[test]
-fn logs_takes_from_lines_and_budget_for_its_window() {
-  let count = 3;
+fn logs_takes_from_lines_and_budget_for_the_host_s_window() {
   let bytes = Budget::MIN.bytes() * 2;
-  let (count_text, bytes_text) = (count.to_string(), bytes.to_string());
-  let start = Window {
-    from: Side::Start,
-    lines: None,
-  };
-  let last = Window {
-    from: Side::End,
-    lines: NonZeroU64::new(count),
-  };
+  let bytes_text = bytes.to_string();
   let cases = [
-    (vec!["--from", "start"], start, default_window_budget()),
     (
-      vec!["--from", "end", "--lines", count_text.as_str()],
-      last,
-      default_window_budget(),
+      vec!["--from", "start"],
+      json!({ "window": "head", "budget": DEFAULT_WINDOW_BYTES }),
+    ),
+    (
+      vec!["--from", "end", "--lines", "3"],
+      json!({ "lines": 3, "budget": DEFAULT_WINDOW_BYTES }),
     ),
     (
       vec!["--from", "start", "--budget", bytes_text.as_str()],
-      start,
-      Budget::new(bytes).unwrap(),
+      json!({ "window": "head", "budget": bytes }),
     ),
   ];
-  for (flags, asked, budget) in cases {
+  for (flags, asked) in cases {
     let fake = Fake::default();
-    give_long_log(&fake);
     let mut words = vec!["logs", "j1", "--task", "1"];
     words.extend(flags.iter().copied());
     let report = against(&fake, &words, b"");
     assert_eq!(fake.methods(), [Method::Hello, Method::Logs], "{flags:?}");
-    let params = fake.calls().pop().unwrap().params;
-    assert_eq!(params["budget"], json!(Budget::MAX.bytes()), "{flags:?}");
+    let call = fake.calls().pop().unwrap();
+    let mut want = json!({ "job": "j1", "task": "1", "stream": "stdout" });
+    for (key, value) in asked.as_object().unwrap() {
+      want[key] = value.clone();
+    }
+    assert_eq!(call.params, want, "{flags:?}");
     assert_eq!(
       json_line(report.out.as_deref()),
-      window_of(&fake, asked, budget),
+      call.result.unwrap(),
       "{flags:?}"
     );
     assert_eq!(report.exit, Exit::Answered, "{flags:?}");

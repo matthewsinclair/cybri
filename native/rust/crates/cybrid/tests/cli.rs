@@ -41,8 +41,7 @@ use cybrisvcs::fatline::end::WaitEnd;
 use cybrisvcs::fatline::send::Sent;
 use cybrisvcs::fatline::testing::fake_ssh;
 use cybrisvcs::fatline::trace::{READ, SENT};
-use cybrisvcs::fatline::window::Windowed;
-use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, Submitted};
+use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, LogView, Submitted};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::grant::EffectClass;
 use cybrisvcs::model::ids::IdentityName;
@@ -195,7 +194,7 @@ fn the_command_line_reaches_each_verb_of_a_local_cybrid() {
   )
   .unwrap();
   assert_eq!(logs.exit, Exit::Answered);
-  let logs: Windowed = serde_json::from_str(answer(&logs).unwrap()).unwrap();
+  let logs: LogView = serde_json::from_str(answer(&logs).unwrap()).unwrap();
   let lines: Vec<&str> = logs
     .lines
     .items()
@@ -208,6 +207,28 @@ fn the_command_line_reaches_each_verb_of_a_local_cybrid() {
   assert_eq!(cancelled.exit, Exit::Answered);
   let cancelled: Cancelled = serde_json::from_str(answer(&cancelled).unwrap()).unwrap();
   assert_eq!(cancelled.state, JobState::Ended);
+}
+
+/// logs gives the host's window of a log: with a count and no side, its last
+/// lines, the number of the first, and the bytes of the log before it.
+#[test]
+fn logs_with_a_count_gives_the_host_s_last_lines_and_the_bytes_before_them() {
+  let home = Home::new("cli-window").unwrap();
+  let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
+  let job = submit(&home, "w1", &[("pass", &[], Some(LensName::Tap))]).unwrap();
+  ended(&home, &job).unwrap();
+  let logs = cybri(&home, &["logs", &job, "--task", "0", "--lines", "1"], b"").unwrap();
+  assert_eq!(logs.exit, Exit::Answered, "{logs:?}");
+  let logs: LogView = serde_json::from_str(answer(&logs).unwrap()).unwrap();
+  let lines: Vec<&str> = logs
+    .lines
+    .items()
+    .iter()
+    .map(|line| line.as_str())
+    .collect();
+  assert_eq!(lines, ["ok 1 - it passes"]);
+  assert_eq!(logs.first_line, Some(2));
+  assert_eq!(logs.bytes_before, u64::try_from("1..1\n".len()).ok());
 }
 
 #[test]
