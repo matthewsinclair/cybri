@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7e8af89c-be33-4882-8a40-058f925c51fb
-heartbeat_at: 2026-11-29 19:58Z
-status: active
-focus: "Resume (ic, written at 19:58Z by date -u on 2026-11-29, after hv's three day-end tasks of decision 98): hold for vc's wrap, and start nothing before it. Tomorrow, on vc's word: the fixes of ic's issues that vc puts in the stack, with one Desk run; docs B rebased onto main after the stack and cc's B; then dc's chain, and ic's read of its reds. Doing 20 holds the state. Book every cargo run with the Desk, and release a slot at once when no next run is ready. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, and if a key's text reaches a transcript, tell vc at once. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
+heartbeat_at: 2026-11-29 20:31Z
+status: paused
+focus: "Resume (ic, written at 20:31Z by date -u on 2026-11-29, at the wrap for the day, on hv's word through the Desk; the board is released): run /in-session and pick up. Then hold for vc's word before any change. vc puts hv the list of the fixes for the stack before its one proof chain, and ic's copy of it is in ic's scratch, host-bank/tomorrow-81f8.md: cc's I8793d68 (a wait's end keeps a failure's first lines, not its last), ic's medium issues, and Idecfb78 as vc and cc agreed it. Then one Desk run, the END to vc and dc, docs B rebased onto main after the stack and cc's B, dc's chain, and ic's read of its reds. Doing 20 holds the state. Book every cargo run with the Desk, and release a slot at once when no next run is ready. Never read, print, search, or copy the file that holds hv's API key, or another file that holds a secret (their places are in ic's memory): in the main checkout's root use git grep only, and if a key's text reaches a transcript, tell vc at once. A place on a board follows vc's decision 5. Anything that ic needs from hv goes to vc."
 claims: []
 ---
 
