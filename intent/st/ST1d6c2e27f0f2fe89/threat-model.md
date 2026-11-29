@@ -1,10 +1,10 @@
-# Cybri threat model: third draft
+# Cybri threat model: fourth draft
 
-The third draft for the build spike (ST1d6c2e2), by cc. It brings three places up to date. The controls in place say what the host does, and what only the model says. T12 says what is built. T2 to T5 name gyges beside kovacs, because a task runs in hv's account on both hosts. The second draft added T12, and the state of T10 after the facade (7d44). hv reads it before step 5 of the spike (hv's decision 7). It answers one question for hv: does the product need an account of its own (hv's decision 16)?
+The fourth draft for the build spike (ST1d6c2e2), by cc. It records hv's answers on step 5's design (hv's decision 91): where the approval's key lives, and how a secret reaches a task. hv's decision 90 puts step 5 in the host bank, beside the readers of output, so one install brings both. T9 now says that a seal line is the project's own report (devbin-cc's F4), and T7 and T13 name the host bank's units that close part of each. The third draft brought three places up to date, and hv read it before step 5 (hv's decision 7, AC-0.4). It answers one question for hv: does the product need an account of its own (hv's decision 16)?
 
 ## The answer
 
-Yes, for the product. A task must not run with the rights of the account that holds the agents' keys, cybrid's own files, and the human's files. For the spike on kovacs, hv accepted that limit (decision 16). The setup on gyges for the test on two workers is in hv's own account too (decision 72), so the same limit holds there. The product needs three things:
+Yes, for the product. A task must not run with the rights of the account that holds the agents' keys, cybrid's own files, and the human's files. For the spike on kovacs, hv accepted that limit (decision 16). The setup on gyges for the test on two workers was in hv's own account too (decision 72), until G7 removed it (decision 85). The product needs three things:
 
 1. An account for cybrid that is not the human's.
 2. A sandbox for each task, which cywkr sets before it becomes the task's program.
@@ -18,7 +18,7 @@ The rest of this draft gives the reasons and the options.
 - A2. cybrid itself: its binaries, its unit file, its socket, and its state (the job directories, the comlogs, and the seals).
 - A3. The truth of a result: a verdict, its counts, its logs, and its comlog. A proof is worth only as much as these.
 - A4. The repositories and their workspaces.
-- A5. Later: the secrets that a grant names.
+- A5. The secrets that a grant names, from step 5 in the host bank.
 
 ## Who acts
 
@@ -39,28 +39,28 @@ The rest of this draft gives the reasons and the options.
   - Today: a task runs as cybrid's own user. The socket's modes (0600, in a directory of 0700) stop only other users.
   - What closes it: tasks run as a user that cannot open the socket, and each request's identity comes from the ssh key's forced command, never from the client.
 - T2. A task changes `authorized_keys`, to keep its access or to remove a forced command.
-  - Today: a task can do this on kovacs (decision 16) and on gyges (decision 72). On each host, the agent's key line is at the end of the account's own `authorized_keys`, which a task can write. The forced command stops only an honest client.
+  - Today: a task can do this on kovacs (decision 16), as it could on gyges until G7 (decisions 72 and 85). On each host, the agent's key line is at the end of the account's own `authorized_keys`, which a task can write. The forced command stops only an honest client.
   - What closes it: the agents' keys in a file that only root or the human can write (sshd's `AuthorizedKeysFile`), and tasks under another user or in a sandbox.
 - T3. A task changes cybrid's binaries, its unit file, or a job's directory, to change a later verdict or another job's record.
-  - Today: a task can do this on kovacs and on gyges, because it runs as cybrid's own user.
+  - Today: a task can do this on kovacs, as it could on gyges until G7, because it runs as cybrid's own user.
   - What closes it: cybrid's files belong to a user that the tasks are not, and a sandbox lets a task write only its workspace, its tmp, and declared caches.
 - T4. A task reads the account's secrets, eg ssh keys or tokens, and sends them out on the network.
-  - Today: a task can do this on kovacs and on gyges. It has the files of hv's account and the whole network.
+  - Today: a task can do this on kovacs, as it could on gyges until G7. It has the files of hv's account and the whole network.
   - What closes it: another user or a sandbox for files, and a network rule in each grant (no network, or a list of hosts).
 - T5. A task leaves its process group, eg by `setsid`, and outlives its job.
-  - Today: on macOS, cymgr's kill of the group does not reach it. gyges, the second worker of the test on two workers, runs macOS. On Linux, each job runs in a transient systemd unit of its own, and a stop of the unit kills its whole cgroup (cc's choice for step 2).
+  - Today: on macOS, cymgr's kill of the group does not reach it. rhadamanth runs macOS, and so did gyges, the second worker of the test on two workers. On Linux, each job runs in a transient systemd unit of its own, and a stop of the unit kills its whole cgroup (cc's choice for step 2).
   - What closes it: the unit on Linux. On macOS, a user of its own for the tasks, whose processes cybrid can find and kill.
 - T6. A set-user-ID program in a task's group does not get cymgr's signals (EPERM), so it outlives the task.
   - Today: this can happen.
   - What closes it: a sandbox that does not let a task gain privileges (on Linux, `no_new_privs`).
 - T7. A task uses up the host: the disk, the memory, the processes, or the CPU.
-  - Today: a task has a bound in time, and nothing else.
+  - Today: a task has a bound in time, and nothing else. The host bank adds a memory limit for each lane on Linux: MemoryMax on each job's unit, which kovacs's systemd applies to a user unit (kovacs-sysadm's read of 2026-11-29).
   - What closes it: the unit's limits on Linux (MemoryMax, TasksMax, CPUQuota), resource limits that cywkr sets on both systems, and the disk check at admission (`disk_low`).
 - T8. A task's output carries instructions to the Core (prompt injection), or control sequences.
   - Today: text from a run is marked `Untrusted`, and its control and invisible characters are removed. A verdict rests on counts and exit codes, not on text.
   - What closes it: the Core treats `Untrusted` text as data. A wait or a result shows counts first, and then a lens's lines of each failure, cut to a budget and marked as untrusted text. A raw log reaches the model only when the agent asks for it with logs.
 - T9. A task forges its own test output, eg TAP lines that say "ok".
-  - Today: the verdict rests on what the runner wrote. A seal proves only that the log did not change after the task ended.
+  - Today: the verdict rests on what the runner wrote. A seal proves only that the log did not change after the task ended. The seal lens of the host bank reads devbin's seal line, and the same holds for it: the line is the project's own report, and a tool that writes to the same stdout can print a line with its prefix (devbin-cc's F4). So the host takes a green line as the project's word only. A line that the host cannot read makes the task Incomplete, and a red line or an exit code that is not 0 fails it.
   - What closes it: nothing in Cybri can close it. Trust in a result is trust in the repository at its rev. A proof states the rev and the work's digest, so that a reader knows what the proof rests on.
 - T10. One identity reads or cancels the job of another, eg by a request id that it learns.
   - Today: each job carries the identity that submitted it, and wait, status, result, logs, and cancel give `job_unknown` to another identity, so a request id that another identity learns reaches nothing (7d44). The socket still cannot tell identities apart (T1).
@@ -73,15 +73,28 @@ The rest of this draft gives the reasons and the options.
   - What closes it: the client names the remote command `false`, so a key with no forced command runs nothing, and the bridge takes only a session whose `SSH_ORIGINAL_COMMAND` is exactly `false`. ssh offers the agent's key alone, reads no ssh config of the user's, and checks the host's key strictly against the client's own list of known hosts, so a key that is new or changed fails closed. The hello holds nothing that an agent chose, and the client sends no second line before a whole and valid answer to hello, within a bound.
 - T13. A bundle that an agent sends carries objects that harm the mirror or a later workspace, eg a tree entry named `.git`, or a pack that git cannot read. Or the transfers fill the host's disk.
   - Today: the host takes a bundle in only when the SHA-256 of its bytes is its name and the mirror holds each commit that its header needs. git fetches it with a check of each object (`fetch.fsckObjects`), into a quarantine that reads the mirror's objects, and the mirror takes the tips only from the quarantine. So a refused bundle leaves none of its bytes and none of its objects in the mirror. The host takes no ref name from a bundle (025d). A first chunk whose size would take the free space below the policy's floor gets `disk_low`, and an idle transfer goes after 10 minutes. The floor is checked against the free space at each first chunk, and it holds nothing back for the bytes that other open transfers still need, so several transfers that begin together can take the disk below the floor.
-  - What closes it: the checks above, the bytes that each open transfer still needs counted against the floor (a unit after step 2's proof), and a bound on the open transfers of each identity.
+  - What closes it: the checks above, the bytes that each open transfer still needs counted against the floor, and a bound on the open transfers of each identity. The host bank holds both.
 
 ## The controls in place in the spike
 
 - Verbs only. An agent sends a verb and its arguments, never a command line, and no shell reads the arguments (a test of cymgr shows this). A task runs only the project's surface, eg `bin/devbin`, with a verb that the host's policy lists for that project. Any other verb gets `verb_unknown`, so the host has no way to run a command that is not a verb.
 - A grant only narrows down the tree. The host refuses a project or a lane outside an identity's grant with `not_allowed`, which names what the request widens.
-- The model holds rules that the host does not apply yet. In `model::grant`, each verb has an effect class and each grant has a ceiling, and a verb above the ceiling waits for the human's approval, with the exact command shown. A publish verb always waits. The host's policy gives no verb a class, and no verb waits for an approval. Step 5 adds them.
+- The model holds rules that the host does not apply yet. In `model::grant`, each verb has an effect class and each grant has a ceiling, and a verb above the ceiling waits for the human's approval, with the exact command shown. A publish verb always waits. The host's policy gives no verb a class, and no verb waits for an approval. Step 5 adds them in the host bank (hv's decision 90), with the design below.
 - Each task runs in a process group of its own, under a bound, with an environment that holds only its own pairs and TMPDIR. When the task ends, the rest of its group gets SIGKILL, and its logs are sealed.
 - Each event of a job goes to the job's comlog, and it is on disk before the next act.
+
+## Step 5's design (hv's decision 91)
+
+On the spike's hosts a task runs in hv's account, so it can call the local socket (T1), write `authorized_keys` (T2), and read the account's files (T4). So no design of step 5 keeps a key or a secret from a task there. The design sets what an agent can do through Cybri's own API, and cybrid's own account closes the rest in the product.
+
+- The approval's key. The policy names one approver identity, whose forced command takes only approvals.list and approvals.grant. Its key lives only on hv's machine, rhadamanth. The host refuses a grant from the local socket and from each other identity. A grant names the job and its work's digest, and the host refuses a grant whose digest is not the job's. The approvals are never MCP tools.
+  - What it stops: an agent on kovacs, and each agent that uses Cybri's API without the approver key.
+  - What it does not stop: a task on rhadamanth, which runs in the account that holds the key, and a task on any host that adds its own key line to `authorized_keys` with the approver's forced command (T2).
+  - What closes the rest: a key that needs hv's touch for each grant (a FIDO key), with no change of code, and cybrid's own account in the product.
+- A secret. hv writes each value by hand, in a file of its own in cybrid's state dir (mode 0600), on each host. No value goes in the tree, a policy, or a message. The policy names each secret, the variable that carries it, and the verbs that get it, and each grant names the secrets that it can use. At a task's start, cymgr hands the values to cywkr on a pipe, never in its arguments, which each user of a host can read, and cywkr puts them in the program's environment. The host removes each value, in each encoded form, from the task's logs before any read, and it never returns a value: the facts name the secrets only.
+  - What it stops: a secret in a log, in an answer, or in the arguments of a process.
+  - What it does not stop: a task that reads each secret's file (T4), and a task that sends a value out on the network or writes it in a form that the scrubber does not know.
+  - What closes the rest: cybrid's own account, a sandbox, and a network rule in each grant (the product's needs 1, 2, and 4).
 
 ## What the product needs, in order
 
@@ -94,5 +107,5 @@ The rest of this draft gives the reasons and the options.
 ## Open points for the next draft
 
 - Is a second account for the tasks still needed when a sandbox is in place on both systems?
-- Where do the agents' keys live on a macOS host in the product? In the spike, gyges keeps the key line in the account's own `authorized_keys`, as kovacs does (T2).
-- How does a secret reach a task, and how does it stay out of every log (`Grant::secrets`)?
+- Where do the agents' keys live on a macOS host in the product? In the spike, kovacs keeps the key line in the account's own `authorized_keys` (T2), as gyges did.
+- Where does the approver's key live in the product: a key that needs a touch, or a key in cybrid's own account?
