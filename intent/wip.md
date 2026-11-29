@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-29T03:56:28Z:v0.41: vc - fold 10; hv reviews the Socratic pass first, then go or stop"
+verblock: "2026-11-29T04:47:36Z:v0.42: vc - hv ruled on the review; one batch of changes, then of runs"
 ---
 
 # Work In Progress
@@ -10,9 +10,9 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. Next, hv reviews the result of the Socratic pass on the architecture, and then rules go or stop on the spike.**
+**ST1d6c2e2: the build spike. Steps 1 and 2 are proven. In step 3, the second measure met hv's pass line, and the live run met its criterion: one Claude ran steps 1 and 2 through cybri's tools alone. hv reviewed the architecture review and ruled on its four decisions. The seats now build one batch of changes, one batch of runs follows it, and then hv rules go or stop on the spike.**
 
-The path of the night of 2026-11-28 is done (hv's decision 56), and each thing that is left waits for hv. On 2026-11-29, hv called a localfold of the estate and set its first matter after the compact: the review of the result of the Socratic pass on Cybri's architecture (hv's decision 59). Each seat is folded and holds. No edit and no run goes before hv's word.
+On 2026-11-29, hv reviewed the result of the Socratic pass on Cybri's architecture and chose the first option in each of its four decisions (hv's decision 60). hv then gave the word for the edits, with one rule: the seats make each change that is recommended, reviewed, and agreed, and the expensive runs go as one batch after them (hv's decision 61). The batch is the work package 9a3c, by cc, ic, and dc. It changes no wire, and it needs no act on kovacs. No run of the measure and no spend goes before vc gives hv the batch's list of runs and its cost.
 
 What the two measures gave, for hv's ruling. As built, a fresh Claude with cybri's tools took about 2 times the API calls and 2.3 to 2.6 times the USD of a fresh Claude with a shell (hv's decision 55 has the figures). After four small changes in the tools, it takes 5 calls and USD 0.08 on the green job, against the shell's 9 and 0.13, and 6 calls and USD 0.10 on the red job, against the shell's 8 and 0.14. Each of the six runs gave its expected answer. Net of the shell's calls to the measure's own sandbox, the red job is level in calls, 6 against 6. The wall time is level with the shell on both jobs. Against the count of 2026-11-27, the changed tools take 6.2 times fewer calls on the green job and 6.7 times fewer on the red job, so the thread's line of ten times is not met.
 
@@ -21,19 +21,21 @@ What the live run gave, for hv's ruling. On 2026-11-28, one fresh Claude ran ste
 - kovacs keeps the cybrid that is installed there. cc and ic kept the wire's version at `cybri/0.1`, so the changed client can talk to it, and nothing was installed on kovacs. The code's own rule moves the minor when the wire grows, and that rule's doc comment now says what the tree does and what it costs. hv can overrule it.
 - One of the four changes has a half in the host: the counts of each task in a status. So a status of the job on kovacs has no counts, and that job's answer rests on its result.
 
-What is left of step 3 is hv's ruling: go or stop on the spike. Two lines bear on it, and they do not agree:
+What is left of step 3: the batch of changes, its one batch of runs, and then hv's ruling, go or stop on the spike. Two lines bear on that ruling, and they do not agree:
 
 1. The thread's own rule stops the spike after step 3 if a green job does not cost the agent at least ten times less than it costs today. Against the count of 2026-11-27, the changed tools take 6.2 times fewer API calls and 5.3 times fewer output tokens on the green job. So that line is not met. The count is an upper bound: it includes a driver written from a kit, a booking, and a report.
 2. hv's pass line of decision 55 is met: fewer API calls and less USD than a shell on both jobs.
 
-The review of the architecture gives a third fact: two changes of size S bring the green job to 2 or 3 API calls, by its model, which no run shows yet.
+The batch gives a third fact when its runs are in. vc's estimates for it, which no run shows yet: 7.8 to 10.3 times fewer API calls than the count of 2026-11-27 on the green job, and 5.8 to 9.6 times fewer output tokens.
 
 Beside the path:
 
 - hv's thesis has two parts (hv's decision 54): fewer tokens, by filtering output in the host, and less time, by parallel work on worker nodes. The measure tests the first part alone. For the second part, hv set gyges and rhadamanth as two workers. cc wrote the plan. gyges has 8 cores against rhadamanth's 16, so the test can show at best 1.5 times less wall time, and only for a workload that one host cannot run at once. hv chose the workload (hv's decision 58): the green job's 17 test files at 8 revisions of devbin. By cc's model, 8 equal jobs cannot split two to one between the hosts, so that workload gives at best 1.33 times. vc puts the workload to hv again with that fact, with hv's choice first and with 9 and 12 revisions beside it. hv still rules on the arms, the cap, and what goes on gyges, and each act on gyges needs hv's go. cc and dc agree on the part of the plan for gyges: nothing is installed there.
-- The review of the architecture, on hv's word (hv's decision 57), is in. It proposes seven changes that cut what one job costs with no parallel work, and none is of size M or more. The two largest: one call that gives a job's end (2 fewer API calls a job, size S), and a shorter form of a job's steps (about a third of the output tokens, size S). A Socratic pass pressed the four changes that touch the wire or a rule of the design, and cc, ic, and dc read their rows. The pass ends on four decisions for hv: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure and the short form of a job's steps, and the wire's version at the next change that a host must know. cc and ic agree with its order and with its first option in each. The pass also names three more pieces of work, and one of them is of size M: a reader for the output of cargo's tests. hv reviews this result first after the compact of 2026-11-29 (hv's decision 59), and vc then puts the four decisions to hv. No edit is made before hv's word.
-- One row of the review is measured: a job waits about 10 s before its first task, because git has no identity in cybrid's environment and looks up the host's name two times. dc proposes a fix of size XS, and cc read it.
-- A finding of the review on the verdict, which cc confirmed from the code: a job whose steps name no test lens passes on exit 0, also with skipped tests. In the six runs of the second measure, each step named the lens. The fixes and their costs go to hv with the review's choices.
+- The review of the architecture (hv's decision 57) and its Socratic pass are ruled (hv's decision 60). The four rulings: the tool says now when a pass rests on an exit code, and the policy closes that gap with step 5; `cybri_wait` gives a job's end; two check runs and then a harder job are the next measure; and the wire becomes `cybri/0.2` at the host bank, with one install on kovacs on hv's go. The host bank stays with step 5: the policy names each verb's lens, a window for logs, and a reader for the output of cargo's tests (size M).
+- The batch, the work package 9a3c (size M). `cybri_wait` gives the end of each job that has ended, with cc's rule for several jobs in one wait. Each run names its lens or null, and a submit's answer counts the tasks whose verdict rests on an exit code alone. One sentence in the tool asks for an `each` step. cybrid gives git a fixed identity, which removes the 10 s that a job on rhadamanth waits before its first task. The seats build it as one stack with one proof run: dc's commit, then cc's, then ic's, and ic runs the chain. vc lands the stack on that chain's END.
+- The runs after the batch go as one batch too, under the measure's unit (AC-cc55ce53.3): two check runs of the MCP arm on the measured jobs, and a harder job in both arms. vc gives hv the list of the runs and its cost before any of them runs.
+- hv named a gap on 2026-11-29: a cybrid runs a job in any language, and the host reads only one output form, TAP. So a test run of an Elixir project, or of cargo, gets a verdict on its exit code, with no counts and no failure lines. hv ruled the general fix on 2026-11-28 (hv's decision 30): a lens as a declared pipeline that a project can define in its own tree. It is not built. cc proposes how it lands after its part of the batch is banked, and vc puts that to hv.
+- A finding of the review on the verdict, which cc confirmed from the code: a job whose steps name no test lens passes on exit 0, also with skipped tests. In the six runs of the second measure, each step named the lens. The batch makes the gap visible, and the policy closes it with step 5 (hv's decision 60).
 - No run of Cybri goes beside a run of the measure: a load can push one of its calls past its bound.
 - vc lands each bank on its builder's proof, one bank at a time, and pushes through `bin/devbin push-scanned` after each landing.
 
@@ -43,13 +45,16 @@ Each run of cargo or bats needs a slot from the Desk. A run on kovacs holds each
 
 ## Active Steel Threads
 
-- ST1d6c2e2: the build spike. Steps 1 and 2 are proven. Step 3's measure and live run are in, and its go or stop is hv's. Steps 4 and 5 follow a go of hv.
+- ST1d6c2e2: the build spike. Steps 1 and 2 are proven. Step 3's measure and live run are in. One batch of changes and one batch of runs go before hv's go or stop. Steps 4 and 5 follow a go of hv.
 - ST9bc6d82: Agentic Build Swarm. hv accepted it as Cybri's target (hv's decision 28). No package starts before hv's go.
 
 ## Upcoming Work
 
-- For hv, first (hv's decision 59): the review of the result of the Socratic pass, and its four decisions. They are: what a pass can rest on when a job names no test lens, how a Claude learns a job's end, the next measure with the short form of a job's steps, and the wire's version at the next change that a host must know. With them comes dc's fix of size XS for the 10 s that a job waits before its first task.
-- For hv, next: go or stop on the spike, with the second measure, the live run, and the review in hand.
+- Now: the batch 9a3c, as one stack with one proof run. Then its one batch of runs.
+- For hv, before the runs: the list of the runs of the batch and its cost, in one message.
+- For hv, open: the place of the guard for waits in a row (row 4 of the review). ic wants it in the batch, because it is of size XS and a later bank costs its own proof run. cc wants it out, because in the planned test on two workers it covers only a hang. It is out until hv says in.
+- For hv, with the runs of the batch: go or stop on the spike.
+- For hv, after cc's proposal: how a new test form gets its reader, with ExUnit and cargo as the first two cases.
 - For hv: the plan of the test on two workers: the workload again (8 revisions give at best 1.33 times), its arms and who chooses the split of the jobs between the hosts, its cap, and what goes on gyges. The setup on gyges is dc's, of size M, and it starts only after hv's ruling.
 - After the live run (hv's decision 51): three settings for a job's environment that forbid a fetch by cargo and an install by rustup. They go in together, as one small unit: dc changes the policy's template (size XS), one act on kovacs installs it, and a record run shows that no test result changes. That act needs hv's go.
 - For hv to place, after go or stop: the units that waited for step 2's proof. A unit of size S that counts the bytes of open transfers against the floor of free bytes; a unit of size XS that lets a send go on after an interrupted one; a line in cybrid's log when a stop ends a job's unit (size XS); a guard for the two writers of the policy's shape outside Rust; and a comment-only correction in `tests/step2.bats` and in the lens test. No package is made before hv's word.

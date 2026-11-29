@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.1",
+  "text": "cybri_wait answers with the end of each job of its call that has ended, so a Claude needs no call of status and no call of result to learn how a job ended. An end holds the verdict and the tally first, then the reasons, then the failures with their lines, and then a row for each task with the bytes that are left. Each list says what it left out. When one wait names several jobs, each verdict and each tally is in the answer and is never cut, and the failures and the rows share the bytes that are left by the rule that cc wrote. A job that has not ended has no end in the answer. cybri_submit takes no wait bound. One function in cybrisvcs makes the end, and the MCP server and the command line both use it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

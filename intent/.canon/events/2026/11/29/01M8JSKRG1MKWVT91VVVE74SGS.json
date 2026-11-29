@@ -1,0 +1,15 @@
+{
+  "id": "01M8JSKRG1MKWVT91VVVE74SGS",
+  "ts": "2026-11-29T04:39:31.586Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST1d6c2e27f0f2fe89/9a3c7dc3"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "The agent's side after the review: a job's end in cybri_wait, a lens named in each run, a sentence for each, and an identity for cybrid's git"
+  }
+}

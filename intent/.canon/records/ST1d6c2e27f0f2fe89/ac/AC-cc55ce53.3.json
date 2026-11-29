@@ -1,0 +1,8 @@
+{
+  "id": "AC-cc55ce53.3",
+  "text": "After the unit 9a3c, the expensive runs went as one batch on its build (hv's decision 61): two check runs of the MCP arm on the measured jobs, one green and one red, and a harder job in both arms. The harder job has a failure that is not TAP, several failures in one budget, a skipped test, and a form that the Claude chooses. hv had the list of the runs and its cost before the batch ran. Each run gave its expected answer, or vc told hv which run did not. vc gave hv the table. For the check runs it shows the API calls against the second measure, whether the Claude called status or result after the end of a wait, and whether it wrote an each step. For the harder job it shows both arms against the pass line of hv's decision 55.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

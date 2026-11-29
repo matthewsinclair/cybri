@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.4",
+  "text": "The words of the tools and the written rules say what the tree does. The description of cybri_submit asks, in one sentence, for one each step for a list of like items. The description of cybri_wait says that its answer holds the end of a job. The design's entry for the MCP server, ic's note on the tools, and T8 of the threat model say that a wait gives the end of a job, with the lines of a failure in it marked as not trusted. AC-a5eb5e67.1 says the same. cc has signed the meaning of the end's order and of the rule for several jobs, and ic has signed their shape. The wire's version is cybri/0.1, and no shape of the wire changed.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

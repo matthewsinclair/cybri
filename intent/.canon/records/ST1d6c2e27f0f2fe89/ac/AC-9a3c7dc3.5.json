@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.5",
+  "text": "The batch landed as one stack on one proof run (hv's decision 61). Each new test has a planted defect that turns it red, and one proof on the tip of the stack is green. No other full run of the suite went for a part of the batch.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

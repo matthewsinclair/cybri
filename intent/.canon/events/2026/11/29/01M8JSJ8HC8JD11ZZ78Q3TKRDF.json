@@ -1,0 +1,15 @@
+{
+  "id": "01M8JSJ8HC8JD11ZZ78Q3TKRDF",
+  "ts": "2026-11-29T04:38:42.476Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The runs go as one batch after the changes: an update of hv to decision 60, and the word of hv for the edits. hv typed in the window of vc on 2026-11-29 at 04:31:01Z, by the record of the session of vc, 1 minute and 45 s after the answers of decision 60: \"one update: i dont need to see indivdual full runs for each small change. thats too expensive. make all of the recommended, reviewed, and agreed changes, and then do the expensive runs as one batch over all changes\". The reading of vc, which vc told hv in the window of vc at once. One: it is the word of hv for the edits. The seats build each change that is recommended, reviewed, and agreed, and no run of the measure goes between two changes. Two: those changes are the changes that decision 60 places now. They are the three parts of the bank of the tool (the lens in each run with the count of tasks on an exit code alone, the wait that gives the end of a job, and the sentence for the each step), the fix of dc for the 10 s before the first task of a job (row 3 of the review, which cc read), and the rule for how several jobs share the budget of one wait. None changes the wire, and none needs an act on kovacs. The guard for waits in a row (row 4) goes in the batch only if cc and ic both agree, and otherwise vc puts its place to hv. The host bank stays where decision 60 puts it: the lens of the policy with step 5, and cybri/0.2 with one install on kovacs on a go of hv. Three: the seats build the batch as one stack with one proof run. The expensive runs then go as one batch on that build: the two check runs of ruling three of decision 60 and the runs of the harder job together. vc gives hv the list of the runs of that batch and its cost in one message before it runs. Four: go or stop on the spike comes with the runs of that batch. hv can change each point of this reading. Source: hv on 2026-11-29, typed in the window of vc. Wording: vc's. The words in double quotes are those of hv."
+  }
+}

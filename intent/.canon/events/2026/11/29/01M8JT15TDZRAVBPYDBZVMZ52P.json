@@ -1,0 +1,15 @@
+{
+  "id": "01M8JT15TDZRAVBPYDBZVMZ52P",
+  "ts": "2026-11-29T04:46:51.213Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The gap of the lenses, which hv named on 2026-11-29 in the window of vc. hv asked at 04:43:09Z, by the record of the session of vc: \"i also have a question: i get that Cybri is _built_ on rust, thats obvious. but i assume we havent made any unnecessarily narrow assumptions that it can only run rust jobs? cybrids can run arbitrary jobs right?\" hv asked at 04:45:39Z: \"what about elixir test runs? and why would that above limitation be true? that feels like a gap\". The answer of vc to hv, from the code. A cybrid runs any verb of a project, in any language: the policy of the host names the repository of the project, one program in it as its verb surface, and its verbs. Three limits exist, and none is about a language: verbs only, by decision 4 of hv; a project needs a verb surface; and the host reads only one output form. A lens is a name in the code, tap or cargo-test, and only tap has a reader. So a run of the tests of an Elixir project, or of cargo, gets a verdict on its exit code, with no counts and no failure lines. The limit is there because the spike built only what its three steps needed, and its jobs write TAP. hv ruled the general fix on 2026-11-28 (decision 30 of hv, question 3, option A): each lens writes records, the filters are a declared pipeline, and a project can define a lens in its own tree. It is not built. What vc does: ask cc, after its part of the batch 9a3c is banked, for a short proposal with ExUnit and cargo as the first two cases: a reader by hand for each form, or the declared pipeline first, with the size of each and its place against the host bank of step 5. Then put it to hv. It does not hold the batch."
+  }
+}

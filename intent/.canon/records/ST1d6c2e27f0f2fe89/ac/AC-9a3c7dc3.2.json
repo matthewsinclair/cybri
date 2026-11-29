@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.2",
+  "text": "Each run of a work names its lens, with null for no lens. The schema of a work has lens in the required list of a run, and the schema of the tool stays equal to that of the model. The tool refuses arguments whose run leaves the lens key out, and no call goes to a host. The answer of cybri_submit says how many tasks of the work have a verdict that rests on an exit code alone, which is each task with no test lens. The submit of a host takes a work as it did before this unit.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

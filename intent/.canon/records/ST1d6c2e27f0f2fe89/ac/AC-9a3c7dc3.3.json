@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a3c7dc3.3",
+  "text": "The one function of cybrisvcs that starts git gives each git command a fixed identity of Cybri's own, for its author and for its committer, and an inherited value is not read. So git asks the system for no user's name and no address, and the make of a job's workspace does not wait on a lookup of the host's name.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
