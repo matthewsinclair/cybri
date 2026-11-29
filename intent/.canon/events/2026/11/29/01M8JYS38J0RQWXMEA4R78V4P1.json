@@ -1,0 +1,16 @@
+{
+  "id": "01M8JYS38J0RQWXMEA4R78V4P1",
+  "ts": "2026-11-29T06:09:49.330Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "The acts G1 to G7 on gyges, from dc's list of acts (dc's scratch, 20261129/gyges/acts.md, sha256 12e871ff9e10105a), with the client's known-hosts file on rhadamanth (ST1d6c2e2/977d, AC-977dbfe3.3). The pen chose the list for the gyges notice and for hv's go (devbin-vc's decision 384, 2026-11-29 06:09Z by date -u), and the setup stays until the spike ends, then G7. Released for each act when gyges-sysadm has ACKed that act's notice, hv has given its own go, and the Desk has granted the act: the pen does not cover a write on gyges, by gyges-sysadm's condition. dc writes the notice with each act's exact commands and sha256s and sends it to devbin-vc, who passes it to gyges-sysadm. Until then, dc writes nothing on gyges. What gyges's sysadmin needs from hv goes through the Desk (hv's decision 52)."
+  }
+}

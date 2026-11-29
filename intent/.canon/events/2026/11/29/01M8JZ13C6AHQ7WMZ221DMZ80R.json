@@ -1,0 +1,15 @@
+{
+  "id": "01M8JZ13C6AHQ7WMZ221DMZ80R",
+  "ts": "2026-11-29T06:14:11.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST1d6c2e2/977d (M), gyges as a second worker, by the pen's ruling of 2026-11-29 (devbin-vc's decision 384), in dc's worktree at worktrees/dc-977d in dc's scratch, on branch dc/977d at main's tip 6ce50d4. B2 is done: one booked release build there (01M8JYWZPKZTV3FMSBEMATPKET, green, released at 06:13:30Z by date -u; cybri b81b3d5d, cybrid 52c3c4df, cywkr 3fcefcf9; each links only system libraries and takes macOS 11.0 or later). Its END went to vc, ic, and the Desk, so the measure batch can take these binaries; dc keeps them in place for gyges too. Next, B1, the bank for AC-977dbfe3.1 and .2: a macOS branch of the kovacs scripts by uname, with no copy of spike/kovacs; a policy template for gyges; the README's record of each write on gyges; and try.zsh's plants, in booked try runs that are light and never beside the measure batch. Then the gyges notice for G1 to G7 to devbin-vc. AC-977dbfe3.3, the bring-up's proof, waits for hold 14."
+  }
+}
