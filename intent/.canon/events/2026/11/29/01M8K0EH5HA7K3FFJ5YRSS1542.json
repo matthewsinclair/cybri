@@ -1,0 +1,16 @@
+{
+  "id": "01M8K0EH5HA7K3FFJ5YRSS1542",
+  "ts": "2026-11-29T06:39:00.273Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 17,
+    "text": "The test on two workers (hv decisions 54 and 58: W1 with 8 revisions, on gyges and rhadamanth). The plan is in cc scratch at 20261128/two-workers/plan.md (e197a4cc), with changes.md beside it, and the open choices are in 20261129/two-workers/choices.md (574aba52). The pen ruled on them at 06:13Z by date -u (devbin-vc decision 385; hv may reverse each one): two arms, 3 runs of each; the statements name the split by revision id; USD 2 a run, and a stop at USD 5 in all; the policy 8 x 3 on rhadamanth and 4 x 4 on gyges (jobs_at_once x tasks_at_once). One submit for several revisions stays for hv. The W1 answer run ended at 06:37:32Z by date -u with exit 0 (slot 01M8JZG7A62M0TJ010D2XKND0Q, released): 8 of 8 GREEN; the first revision equals the expected answer of the measure; nothing left; its manifest is 59 of 59 OK, sha256 36970c60, in cc scratch at 20261129/w1-answers/runs/20261129T062341Z. The time before each first task was 871 to 962 ms, against 10.9 to 11.1 s in both measures, so the fix of dc holds on 8 real jobs. Serial jobs took 94.3 to 107.0 s. By list scheduling of the measured task times (at-once.zsh beside the driver), a job takes 33.4 to 39.4 s at 3 at once and 24.6 to 28.6 s at 4 at once; arm one takes at least 50.9 s, and arm two at 6 and 2 about 40 to 45 s, if a gyges job at 4 at once takes at most about 40 s. The split rule: from the measured task times of both hosts, the split that makes the larger of the two modelled host times smallest. dc facts hold for cc (dc scratch, 20261129/gyges/acts.md, 12e871ff). Open for the pen, with the count of waits by dc and the view of cc (yes, in both arms, with a second answer run): the env pair EMAIL=cybrid@invalid. Order: hv own go for gyges, which the Desk put to hv by 06:02:49Z, then the acts of dc (M); the proof job on gyges at 2e26e194; the split from the measured times, and if they give no gain at 8 revisions, vc puts the count to hv again; ic builds the arms (S), and cc gives the policy values, the reads, and the stops (XS); one booked run of the 6 runs; vc gives hv the table."
+  }
+}
