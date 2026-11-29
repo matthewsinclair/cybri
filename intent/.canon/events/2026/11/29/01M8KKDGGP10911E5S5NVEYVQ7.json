@@ -1,0 +1,16 @@
+{
+  "id": "01M8KKDGGP10911E5S5NVEYVQ7",
+  "ts": "2026-11-29T12:10:29.782Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 29,
+    "text": "devbin's part of the reader of output that is not TAP, as a bank of devbin for devbin-vc to land, on hv's word \"3: Yes\" (relayed by the Desk, vc decision 388): seal-b's parts 1, 2, 3, and 6 (dc's scratch, 20261129/readers/seal-b-for-cc-vc.md). The plan is at sha256 479d7bef (dc's scratch, 20261129/readers/plan-29.md), with the answers of cc, ic, and devbin-vc, the refused verdict of cc's objection, part six of hv's decision 84 (an ignored cargo test is in no field), and the changes from the critic-shell review: devbin-vc's option A for the marker, the bound with its LF, 15 digits for a count, refused for an absent seal, TAP's SKIP directive, and cc's fix that a split that fails gives each count null. The bank is committed in a clone of devbin's canon in dc's scratch (20261129/seal/devbin, branch dc/seal-line) as 49ce324e on 5a807d92: the split counters, the seal line devbin-seal/1 in .out and as the last console line of each top-level gate, 27 seal tests in tests/unit/runlog.bats, three fixtures cut from real logs, the isolation of devbin's suite from the marker, and the help. The chain's driver (20261129/seal/chain.zsh, bd6b16da) and its 38 planted defects are dry-checked, and its ask to the Desk is 01M8KKBRDHHNPS24VEGHAZK8PM. Next: the grant, the chain, the END to vc, then the hand-over, a git bundle to devbin-vc. A devbin release and Cybri's update each need hv's word."
+  }
+}
