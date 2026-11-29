@@ -19,6 +19,7 @@ use crate::model::event::EventKind;
 use crate::model::ids::{HostName, JobId, TaskPath};
 use crate::model::lens::LensName;
 use crate::model::result::{Failure, Inputs, JobResult, JobStatus, TaskStatus, Times};
+use crate::model::seal::{ErrorsFile, SealVerdict};
 use crate::model::state::{JobState, TaskEnd, TaskState};
 use crate::model::verdict::{Outcome, fold, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
@@ -312,6 +313,27 @@ pub fn failures(record: &Record) -> Result<Vec<(TaskPath, Option<LensName>)>, Vi
       .map(|task| (task.path, task.lens.copied()))
       .collect(),
   )
+}
+
+/// The gates of a task, counted from 0 in its row, whose `.errors` copies
+/// explain its failure: each gate that is not green and whose file the host
+/// kept. [`result`]'s lines of a failed seal task come from these, in their
+/// order.
+pub fn kept_errors(record: &Record, task: TaskPath) -> Vec<usize> {
+  let ends = comlog::ends(&record.entries);
+  let Some(seal) = ends.get(&task).and_then(|outcome| outcome.seal.as_ref()) else {
+    return Vec::new();
+  };
+  seal
+    .row
+    .gates
+    .iter()
+    .enumerate()
+    .filter(|(_, gate)| {
+      gate.verdict != SealVerdict::Green && gate.errors_file == Some(ErrorsFile::Kept)
+    })
+    .map(|(at, _)| at)
+    .collect()
 }
 
 /// True if the job's work plans a task at `task`.

@@ -7,7 +7,9 @@
 //! - `comlog.jsonl`: the job's events (see [`crate::job::comlog`]).
 //! - `cancel`: a [`CancelAsk`], which cybrid writes whole to cancel the job.
 //! - `tasks/<task>/`, one for each task that started: `stdout`, `stderr`,
-//!   `pid`, `status`, and `tmp/`, the task's own temporary directory.
+//!   `pid`, `status`, `tmp/`, the task's own temporary directory, and
+//!   `errors.<gate>`, the host's copy of each `.errors` file that the task's
+//!   seal lines name ([`crate::job::errors`]).
 //!
 //! A task's lens reads its sealed stdout through [`HostLenses`].
 
@@ -264,6 +266,12 @@ impl TaskDir {
     &self.root
   }
 
+  /// The host's copy of the `.errors` file that the seal line of the gate at
+  /// `gate`, counted from 0 in the task's row, names.
+  pub fn errors_file(&self, gate: usize) -> PathBuf {
+    self.root.join(format!("errors.{gate}"))
+  }
+
   /// One of the task's two logs.
   pub fn log(&self, stream: Stream) -> PathBuf {
     self.root.join(match stream {
@@ -369,6 +377,8 @@ pub struct LensRead {
   pub counts: Option<TestCounts>,
   /// What the seal lens read, for a task whose lens is the seal lens.
   pub seal: Option<SealRead>,
+  /// The `.errors` file that each gate of `seal` names, in their order.
+  pub errors: Vec<Option<String>>,
 }
 
 /// Reads a task's output through a lens.
@@ -387,11 +397,12 @@ impl Lens for HostLenses {
     Ok(match read(*lens, rev, stdout)? {
       Reading::Tap(tap) => LensRead {
         counts: Some(tap.counts()),
-        seal: None,
+        ..LensRead::default()
       },
       Reading::Seal(seal) => LensRead {
         counts: seal.counts(),
         seal: Some(seal.read()),
+        errors: seal.errors().to_vec(),
       },
     })
   }

@@ -67,6 +67,8 @@ pub struct Seal {
   /// The bytes of that line so far, all of them.
   partial_len: usize,
   row: SealRow,
+  /// The `.errors` file that each gate of the row names, in their order.
+  errors: Vec<Option<String>>,
   unread_lines: u64,
   versions: Vec<String>,
   causes: BTreeSet<UnreadCause>,
@@ -79,8 +81,8 @@ pub struct Seal {
 /// What one line with the prefix is.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Kind {
-  /// The lens takes it.
-  Taken(SealGate, BTreeSet<SealMark>),
+  /// The lens takes it, with the `.errors` file that it names.
+  Taken(SealGate, BTreeSet<SealMark>, Option<String>),
   /// The lens can read it, and its commit at the open is another commit.
   Ignored,
   /// The lens cannot read it, for this cause, with its version token, if
@@ -105,6 +107,7 @@ impl Seal {
       partial: Vec::new(),
       partial_len: 0,
       row: SealRow::default(),
+      errors: Vec::new(),
       unread_lines: 0,
       versions: Vec::new(),
       causes: BTreeSet::new(),
@@ -148,6 +151,12 @@ impl Seal {
     }
   }
 
+  /// The `.errors` file that each gate of the row names, as its line wrote
+  /// it, in the gates' order: a path in the run's workspace, or `None`.
+  pub fn errors(&self) -> &[Option<String>] {
+    &self.errors
+  }
+
   /// The task's tests: the sum of the counts of each gate that the lens
   /// took whose counts are whole, or `None` when no gate has them.
   pub fn counts(&self) -> Option<TestCounts> {
@@ -187,9 +196,10 @@ impl Seal {
       self.shown.push(Untrusted::from_text(&text));
     }
     match classify(&text, len, &self.rev) {
-      Kind::Taken(gate, marks) if self.row.gates.len() < GATES_MAX => {
+      Kind::Taken(gate, marks, errors) if self.row.gates.len() < GATES_MAX => {
         self.row.gates.push(gate);
         self.row.marks.extend(marks);
+        self.errors.push(errors);
       }
       Kind::Taken(..) => self.unread(UnreadCause::Bound, Some(VERSION.to_owned())),
       Kind::Ignored => self.row.ignored = self.row.ignored.saturating_add(1),
@@ -229,15 +239,17 @@ fn classify(text: &str, len: usize, rev: &str) -> Kind {
   let Ok(Value::Object(fields)) = serde_json::from_str::<Value>(json) else {
     return Kind::Unread(UnreadCause::Json, version);
   };
-  let Some((gate, open, close)) = read_fields(&fields) else {
+  let Some((gate, open, close, errors)) = read_fields(&fields) else {
     return Kind::Unread(UnreadCause::Set, version);
   };
   match (open, close) {
     (Commit::Sha(open, _), _) if open != rev => Kind::Ignored,
     (Commit::Unknown, _) => Kind::Ignored,
-    (Commit::Sha(_, open_mark), Commit::Sha(close, close_mark)) if close == rev => {
-      Kind::Taken(gate, open_mark.into_iter().chain(close_mark).collect())
-    }
+    (Commit::Sha(_, open_mark), Commit::Sha(close, close_mark)) if close == rev => Kind::Taken(
+      gate,
+      open_mark.into_iter().chain(close_mark).collect(),
+      errors,
+    ),
     (Commit::Sha(..), _) => Kind::Unread(UnreadCause::Close, version),
   }
 }
@@ -249,9 +261,10 @@ fn is_version(token: &str) -> bool {
     .is_some_and(|digits| !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()))
 }
 
-/// The gate of a line, with its commits at the open and at the close, or
-/// `None` when a field is missing or a value is outside its set.
-fn read_fields(fields: &Map<String, Value>) -> Option<(SealGate, Commit, Commit)> {
+/// The gate of a line, with its commits at the open and at the close and the
+/// `.errors` file that it names, or `None` when a field is missing or a
+/// value is outside its set.
+fn read_fields(fields: &Map<String, Value>) -> Option<(SealGate, Commit, Commit, Option<String>)> {
   let verdict = match fields.get("verdict")?.as_str()? {
     "green" => SealVerdict::Green,
     "red" => SealVerdict::Red,
@@ -275,6 +288,10 @@ fn read_fields(fields: &Map<String, Value>) -> Option<(SealGate, Commit, Commit)
     }),
     _ => return None,
   };
+  let errors = match fields.get("errors") {
+    None | Some(Value::Null) => None,
+    Some(value) => Some(value.as_str()?.to_owned()),
+  };
   let open = commit(fields.get("commit")?.as_str()?)?;
   let close = commit(fields.get("commit_at_close")?.as_str()?)?;
   let gate = SealGate {
@@ -282,8 +299,9 @@ fn read_fields(fields: &Map<String, Value>) -> Option<(SealGate, Commit, Commit)
     verdict,
     exit,
     counts,
+    errors_file: None,
   };
-  Some((gate, open, close))
+  Some((gate, open, close, errors))
 }
 
 /// The largest number of [`DIGITS_MAX`] digits.

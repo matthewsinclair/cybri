@@ -852,6 +852,7 @@ mod tests {
       verdict,
       exit: Some(exit),
       counts,
+      errors_file: None,
     }
   }
 

@@ -39,7 +39,7 @@ use cybrisvcs::model::ids::{
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
-use cybrisvcs::model::seal::GateName;
+use cybrisvcs::model::seal::{ErrorsFile, GateName};
 use cybrisvcs::model::state::{JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Step;
@@ -914,4 +914,83 @@ fn a_revision_whose_devbin_the_policy_accepts_runs_through_the_seal_lens() {
     .unwrap();
   assert_eq!(submitted.lenses, [None]);
   ended(&unpinned, &Caller::Local, &[submitted.job]).unwrap();
+}
+
+/// A devbin whose run fails two gates and passes one: each red gate writes
+/// its .errors file, the second with no newline at its end, and the green
+/// gate names a file that is not there.
+const FAILING: &[u8] = br#"#!/bin/sh
+rev=$(cat .git/HEAD)
+mkdir -p tmp
+printf 'not ok 2 - the second test\n# a diagnostic\n' > tmp/red.errors
+printf 'not ok 1 - a test of the third gate' > tmp/third.errors
+seal() {
+  printf 'devbin| seal: devbin-seal/1 {"verdict":"%s","exit":%s,"gate":"%s","counts":null,"commit":"%s","commit_at_close":"%s","errors":"%s"}\n' "$1" "$2" "$3" "$rev" "$rev" "$4"
+}
+seal red 1 SHELL tmp/red.errors
+seal green 0 RUST tmp/none.errors
+seal red 1 BATS tmp/third.errors
+exit 1
+"#;
+
+// AT-81f8306a.41: a failed seal task keeps a copy of each .errors file that
+// its lines name, its row says what became of each one, and its failure
+// lines in the result are the lines of the copies of its gates that are not
+// green, in their order (C10).
+#[test]
+fn a_failed_seal_task_shows_the_lines_of_its_kept_errors_files() {
+  let dir = TestDir::new("facade-errors");
+  let repo = dir.path().join("repo");
+  fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
+  git(&repo, &["init", "-q"]).unwrap();
+  let entry = repo.join("bin/devbin");
+  fs::write(&entry, FAILING).unwrap();
+  fs::set_permissions(&entry, Permissions::from_mode(0o755)).unwrap();
+  let manifest = format!("# devbin manifest\n{}  bin/devbin\n", Sha256::of(FAILING));
+  fs::write(repo.join(devbin::MANIFEST), &manifest).unwrap();
+  let head = commit_all(&repo).unwrap();
+  let state = state_in(&dir).unwrap();
+  let accepted = BTreeSet::from([devbin::digest(manifest.as_bytes())]);
+  let facade = devbin_facade(&state, &repo, accepted).unwrap();
+  let mut work = work(vec![step("true", &[]).unwrap()]).unwrap();
+  work.workspace.rev = head;
+  let request = RequestId::parse("r1").unwrap();
+
+  let job = facade
+    .submit(&Caller::Local, Submit { request, work })
+    .unwrap()
+    .job;
+  ended(&facade, &Caller::Local, slice::from_ref(&job)).unwrap();
+
+  let status = facade
+    .status(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  let kept: Vec<Option<ErrorsFile>> = status
+    .tasks
+    .items()
+    .iter()
+    .filter_map(|task| task.seal.as_ref())
+    .flat_map(|row| row.gates.iter().map(|gate| gate.errors_file))
+    .collect();
+  assert_eq!(
+    kept,
+    [
+      Some(ErrorsFile::Kept),
+      Some(ErrorsFile::Missing),
+      Some(ErrorsFile::Kept)
+    ]
+  );
+  let result = facade
+    .result(&Caller::Local, view(&job, Budget::DEFAULT))
+    .unwrap();
+  assert_eq!(result.verdict, Some(Verdict::Fail), "{result:?}");
+  let failures = result.failures.items();
+  assert_eq!(
+    texts(&failures[0].lines),
+    [
+      "not ok 2 - the second test",
+      "# a diagnostic",
+      "not ok 1 - a test of the third gate",
+    ]
+  );
 }

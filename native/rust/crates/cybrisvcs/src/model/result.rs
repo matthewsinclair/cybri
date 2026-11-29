@@ -225,6 +225,7 @@ mod tests {
           failed: Some(0),
           skipped: None,
         }),
+        errors_file: None,
       }],
       ignored: 2,
       marks: BTreeSet::from([SealMark::Unreadable, SealMark::Dirty]),

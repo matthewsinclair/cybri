@@ -16,6 +16,7 @@
 //!   machine says.
 
 pub mod comlog;
+pub mod errors;
 pub mod files;
 pub mod machine;
 pub mod run;

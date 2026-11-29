@@ -164,6 +164,7 @@ fn an_ended_seal_task_shows_the_row_of_what_its_lens_read() {
       verdict: SealVerdict::Green,
       exit: Some(0),
       counts: None,
+      errors_file: None,
     }],
     ignored: 2,
     marks: BTreeSet::from([SealMark::Dirty]),

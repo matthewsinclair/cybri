@@ -84,6 +84,7 @@ fn a_line_is_taken_ignored_or_unread_by_its_commits_and_its_form() {
         failed: Some(0),
         skipped: Some(1),
       }),
+      errors_file: None,
     }]
   );
 
@@ -264,5 +265,38 @@ fn the_tests_are_the_sum_of_the_whole_counts_of_the_taken_gates() {
     wide.row.gates[0].counts.unwrap().passed,
     None,
     "a count of more than 15 digits is a null field"
+  );
+}
+
+// AT-81f8306a.42: the lens keeps the .errors file that each taken line
+// names, in the order of the gates, and none for a line that names none. A
+// value that is not text is outside the set, so the line is unread (C10).
+#[test]
+fn the_lens_keeps_the_errors_file_that_each_taken_line_names() {
+  let named = fields()["errors"].as_str().unwrap().to_owned();
+  let mut none = fields();
+  none.as_object_mut().unwrap().remove("errors");
+  let text = [
+    line(&fields()),
+    line(&none),
+    line(&with("errors", Value::Null)),
+  ]
+  .concat();
+  let mut seal = Seal::new(&rev());
+  seal.feed(text.as_bytes());
+  seal.finish();
+  assert_eq!(seal.errors(), [Some(named), None, None]);
+  assert!(
+    seal
+      .read()
+      .row
+      .gates
+      .iter()
+      .all(|gate| gate.errors_file.is_none())
+  );
+
+  assert_eq!(
+    unread(&line(&with("errors", json!(7)))),
+    (1, vec![UnreadCause::Set])
   );
 }

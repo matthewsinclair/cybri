@@ -454,6 +454,12 @@ impl Host {
     self.shared.state.job(job).task(task).log(stream)
   }
 
+  /// The path of the host's copy of the `.errors` file of a task's gate. The
+  /// caller checks first that it can see the job, as [`Host::job`] does.
+  pub(crate) fn errors_file(&self, job: &JobId, task: TaskPath, gate: usize) -> PathBuf {
+    self.shared.state.job(job).task(task).errors_file(gate)
+  }
+
   /// The host's state directory.
   pub fn state_dir(&self) -> &Path {
     self.shared.state.root()

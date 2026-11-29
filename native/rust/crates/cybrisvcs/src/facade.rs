@@ -19,7 +19,7 @@
 use std::collections::BTreeMap;
 use std::env;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::fatline::serve::{Answer, Mirror};
 use crate::host::mirror::HostMirror;
@@ -123,9 +123,20 @@ impl Answer for Facade {
       let Some(lens) = lens else {
         continue;
       };
-      let log = self.host.log(&record.id, task, Stream::Stdout);
-      let rev = &record.spec.work.workspace.rev;
-      let held = lens_lines(lens, rev, &log, started.contains(&task), asked.budget)?;
+      // A seal task that failed shows the .errors copies of its gates that
+      // are not green, and its seal lines when the host kept none.
+      let kept = view::kept_errors(&record, task);
+      let held = if kept.is_empty() {
+        let log = self.host.log(&record.id, task, Stream::Stdout);
+        let rev = &record.spec.work.workspace.rev;
+        lens_lines(lens, rev, &log, started.contains(&task), asked.budget)?
+      } else {
+        let copies: Vec<PathBuf> = kept
+          .into_iter()
+          .map(|gate| self.host.errors_file(&record.id, task, gate))
+          .collect();
+        files_lines(&copies, asked.budget)?
+      };
       lines.insert(task, held);
     }
     view::result(&record, state, &self.about, lines, asked.budget).map_err(Refusal::internal)
@@ -172,6 +183,30 @@ fn raw_lines(log: &Path, began: bool, budget: Budget) -> Result<Lines, Refusal> 
     Ok(()) => Ok(count.finish()),
     Err(error) => unread(log, began, &error),
   }
+}
+
+/// The lines of the files one after another, as [`LineCount`] keeps them
+/// within the budget. A file that does not end with a newline ends its last
+/// line there.
+fn files_lines(files: &[PathBuf], budget: Budget) -> Result<Lines, Refusal> {
+  let mut count = LineCount::within(budget);
+  for file in files {
+    let mut ended = true;
+    for_each_chunk(file, |chunk| {
+      ended = chunk.ends_with(b"\n");
+      count.feed(chunk);
+    })
+    .map_err(|error| {
+      Refusal::internal(format_args!(
+        "cannot read the errors file {}: {error}",
+        file.display()
+      ))
+    })?;
+    if !ended {
+      count.feed(b"\n");
+    }
+  }
+  Ok(count.finish())
 }
 
 /// The lines that the lens gives of a log of a job at `rev`, within the

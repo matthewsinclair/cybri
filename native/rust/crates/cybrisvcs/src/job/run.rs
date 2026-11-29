@@ -29,13 +29,14 @@ use rustix::process::{
 };
 
 use crate::model::event::{Millis, Stream, Timestamp};
-use crate::model::ids::{Rev, TaskPath};
+use crate::model::ids::TaskPath;
 use crate::model::state::HostFault;
 use crate::model::verdict::Folded;
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 
 use crate::job::comlog::{self, Comlog, ComlogError};
+use crate::job::errors;
 use crate::job::files::{
   CancelError, HostLenses, JobDir, JobSpec, Lens, LensRead, SpecError, TaskDir,
 };
@@ -249,7 +250,7 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
     let now = clock.now();
     for (task, status) in tasks.exited()? {
       let planned = plan.get(&task).ok_or(RunError::Unplanned { task })?;
-      let input = tasks.reap(dir, planned, status, lens, &spec.work.workspace.rev)?;
+      let input = tasks.reap(dir, planned, status, lens, spec)?;
       inbox.push_back((input, now));
     }
     if !cancel_seen && let Some(ask) = dir.read_cancel()? {
@@ -367,7 +368,7 @@ impl Tasks {
     task: &PlannedTask<'_>,
     status: ExitStatus,
     lens: &dyn Lens,
-    rev: &Rev,
+    spec: &JobSpec,
   ) -> Result<Input, RunError> {
     let path = task.path;
     let files = dir.task(path);
@@ -385,7 +386,7 @@ impl Tasks {
       .map_err(|source| RunError::Wait { task: path, source })?;
     self.running.remove(&path);
     let (kept, read) =
-      keep(&files, task, lens, rev, written).unwrap_or_else(|fault| (fault, LensRead::default()));
+      keep(&files, task, lens, spec, written).unwrap_or_else(|fault| (fault, LensRead::default()));
     Ok(Input::Exited {
       task: path,
       status,
@@ -545,13 +546,15 @@ fn exit_status(task: TaskPath, found: &WaitIdStatus) -> Result<ExitStatus, RunEr
 }
 
 /// What the coordinator keeps of a task whose process group is gone: the
-/// seals of its logs, then what its lens reads of its stdout, for a job at
-/// `rev`. A failure gives a fault, which ends the task as a host fault.
+/// seals of its logs, then what its lens reads of its stdout, and a copy of
+/// each `.errors` file that its seal lines name. A failure gives a fault,
+/// which ends the task as a host fault. A `.errors` file that the host cannot
+/// keep is none: its gate's row says why.
 fn keep(
   files: &TaskDir,
   task: &PlannedTask<'_>,
   lens: &dyn Lens,
-  rev: &Rev,
+  spec: &JobSpec,
   status: io::Result<()>,
 ) -> Result<(Kept, LensRead), Kept> {
   status.map_err(|error| fault(HostFault::Disk, "write", &files.status(), &error))?;
@@ -561,17 +564,26 @@ fn keep(
     seal_file(&stdout_path).map_err(|error| fault(HostFault::Log, "seal", &stdout_path, &error))?;
   let stderr =
     seal_file(&stderr_path).map_err(|error| fault(HostFault::Log, "seal", &stderr_path, &error))?;
-  let read = match task.lens {
-    Some(name) => lens.read(name, rev, &stdout_path).map_err(|error| {
-      fault(
-        HostFault::Log,
-        "read through its lens",
-        &stdout_path,
-        &error,
-      )
-    })?,
+  let mut read = match task.lens {
+    Some(name) => lens
+      .read(name, &spec.work.workspace.rev, &stdout_path)
+      .map_err(|error| {
+        fault(
+          HostFault::Log,
+          "read through its lens",
+          &stdout_path,
+          &error,
+        )
+      })?,
     None => LensRead::default(),
   };
+  if let Some(seal) = &mut read.seal {
+    for (at, (gate, path)) in seal.row.gates.iter_mut().zip(&read.errors).enumerate() {
+      gate.errors_file = path
+        .as_deref()
+        .map(|path| errors::keep(&spec.workspace, path, &files.errors_file(at)));
+    }
+  }
   Ok((Kept::Logs { stdout, stderr }, read))
 }
 

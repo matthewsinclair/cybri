@@ -63,7 +63,37 @@ pub struct SealGate {
   /// The gate's counts, or null when its grammar has none or its tool
   /// printed no summary.
   pub counts: Option<SealCounts>,
+  /// What became of the `.errors` file that the line names, or `None` when
+  /// it names none, as a run with `--no-out` does. The field is left out
+  /// then.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub errors_file: Option<ErrorsFile>,
 }
+
+/// What became of the `.errors` file that a seal line names. The host keeps
+/// a copy of the file that it opens, because the workspace goes at the
+/// job's end. No word here changes a verdict.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ErrorsFile {
+  /// The host keeps a copy of it in the task's directory.
+  Kept,
+  /// The line names no plain relative path in the workspace.
+  Outside,
+  /// A part of the path is a symbolic link.
+  Link,
+  /// The path names no regular file, eg a directory or a pipe.
+  NotFile,
+  /// The file is over [`ERRORS_MAX`] bytes.
+  TooLarge,
+  /// The workspace holds nothing at the path.
+  Missing,
+  /// The host could not read the file, or could not write its copy.
+  Unread,
+}
+
+/// The most bytes of a `.errors` file that the host keeps.
+pub const ERRORS_MAX: u64 = 1024 * 1024;
 
 impl SealGate {
   /// The gate's counts as a test lens's counts, when each of its fields is
