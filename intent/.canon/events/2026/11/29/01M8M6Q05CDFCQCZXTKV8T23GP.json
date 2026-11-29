@@ -1,0 +1,14 @@
+{
+  "id": "01M8M6Q05CDFCQCZXTKV8T23GP",
+  "ts": "2026-11-29T17:47:43.661Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-81f8306a.17"
+  },
+  "payload": {
+    "text": "approvals.grant {job, digest} lets a parked job go only from the policy's approver identity and only with the job's digest. The host refuses a grant from a caller that names no identity, from each other identity, with another digest, and for a job that is not parked."
+  }
+}

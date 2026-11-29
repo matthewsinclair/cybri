@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.32",
+  "text": "approvals.list carries each parked job's whole filled work. cybri computes the digest of the work that it shows and shows that digest, and it signs a grant only when the digest of the work that it read for the job equals --digest.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

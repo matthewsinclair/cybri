@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.31",
+  "text": "approvals.grant carries an SSH signature by the approver's private key over the host's name, the job, and its digest, in a namespace of its own, and cybri signs the host that --host names, never a name that a host reports. The policy's approver names an identity and its public key, and cybrid checks the signature against that key. A grant without a good signature is refused with signature_refused, and the job stays parked.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
