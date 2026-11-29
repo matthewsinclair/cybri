@@ -1123,6 +1123,13 @@ mod tests {
     );
   }
 
+  /// The job's lock is free once run_dir returns. Each test of this binary
+  /// runs in one process, so a child that another test forks through std's
+  /// fork and exec, while run_dir holds the lock, gets a copy of the lock's
+  /// open file description, and a flock stays held through that copy until
+  /// the child's exec closes it (issue I7c8e874). So the test waits for the
+  /// lock as for a process that should be gone, and a lock that is still
+  /// held after PATIENCE has a holder that does not go.
   #[test]
   fn the_job_s_lock_is_free_when_cymgr_returns() {
     let dir = TestDir::new("run-dir-free");
@@ -1130,7 +1137,17 @@ mod tests {
 
     run_dir(&job).unwrap();
 
-    File::open(job.lock()).unwrap().try_lock().unwrap();
+    let lock = File::open(job.lock()).unwrap();
+    let deadline = Instant::now() + PATIENCE;
+    loop {
+      match lock.try_lock() {
+        Ok(()) => break,
+        Err(TryLockError::WouldBlock) if Instant::now() < deadline => thread::sleep(POLL),
+        Err(error) => {
+          panic!("the job's lock is held {PATIENCE:?} after run_dir returned: {error:?}")
+        }
+      }
+    }
   }
 
   #[test]
