@@ -376,9 +376,18 @@ fn git_in(at: &Path, args: &[&str], what: &'static str) -> Result<Vec<u8>, Works
 }
 
 /// Runs a git command, and gives what it wrote to its stdout. A git that
-/// exits with an error gives [`WorkspaceError::Git`].
-fn run(command: &mut Command, what: &'static str) -> Result<Vec<u8>, WorkspaceError> {
+/// exits with an error gives [`WorkspaceError::Git`]. This is the one place
+/// where the host runs git to its end and judges its exit: each part of the
+/// host that runs git calls it, and maps the error to its own.
+pub(crate) fn run(command: &mut Command, what: &'static str) -> Result<Vec<u8>, WorkspaceError> {
   let output = exec(command, what)?;
+  stdout_of(what, output)
+}
+
+/// What a git that ran to its end wrote to its stdout, or
+/// [`WorkspaceError::Git`] if it exited with an error. [`run`] calls it, and
+/// so does a caller that feeds git's stdin itself.
+pub(crate) fn stdout_of(what: &'static str, output: Output) -> Result<Vec<u8>, WorkspaceError> {
   if output.status.success() {
     Ok(output.stdout)
   } else {
@@ -386,19 +395,24 @@ fn run(command: &mut Command, what: &'static str) -> Result<Vec<u8>, WorkspaceEr
   }
 }
 
-/// Runs a git command to its end, and gives its exit and what it wrote.
+/// Runs a git command to its end, and gives its exit and what it wrote. A
+/// caller that reads one of git's own exit codes as an answer calls it, as
+/// [`check`] does, and gives each other exit to [`git_failed`].
 pub(crate) fn exec(command: &mut Command, what: &'static str) -> Result<Output, WorkspaceError> {
   command
     .output()
     .map_err(|source| WorkspaceError::Io { what, source })
 }
 
-/// The error of a git that exited with an error.
-pub(crate) fn git_failed(what: &'static str, output: &Output) -> WorkspaceError {
+/// The error of a git that exited with an error, with what git wrote to its
+/// stderr, less the blanks at its end.
+fn git_failed(what: &'static str, output: &Output) -> WorkspaceError {
   WorkspaceError::Git {
     what,
     status: output.status,
-    stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+    stderr: String::from_utf8_lossy(&output.stderr)
+      .trim_end()
+      .to_owned(),
   }
 }
 

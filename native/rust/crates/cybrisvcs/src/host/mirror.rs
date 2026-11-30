@@ -530,12 +530,12 @@ fn quarantined(mirror: &Path, quarantine: &Path, part: &Path, tips: &[Rev]) -> R
 }
 
 /// Runs git to its end, and gives what git said if it exits with an error.
+/// A git that cannot run is the host's own failure.
 fn refused(command: &mut Command, what: &'static str) -> Result<Option<Untrusted>, TakeIn> {
-  let output = workspace::exec(command, what).map_err(|error| TakeIn::Host(error.to_string()))?;
-  if output.status.success() {
-    Ok(None)
-  } else {
-    Ok(Some(Untrusted::from_bytes(&output.stderr)))
+  match workspace::run(command, what) {
+    Ok(_) => Ok(None),
+    Err(WorkspaceError::Git { stderr, .. }) => Ok(Some(Untrusted::from_text(&stderr))),
+    Err(error) => Err(TakeIn::Host(error.to_string())),
   }
 }
 
@@ -556,15 +556,7 @@ fn git_text(dir: &Path, args: &[&str], what: &'static str) -> Result<String, Tak
 
 /// Runs git, whose failure is the host's own, and gives its stdout.
 fn git_out(command: &mut Command, what: &'static str) -> Result<Vec<u8>, TakeIn> {
-  let output = workspace::exec(command, what).map_err(|error| TakeIn::Host(error.to_string()))?;
-  if output.status.success() {
-    Ok(output.stdout)
-  } else {
-    Err(TakeIn::Host(format!(
-      "git cannot {what}: {}",
-      String::from_utf8_lossy(&output.stderr).trim_end()
-    )))
-  }
+  workspace::run(command, what).map_err(|error| TakeIn::Host(error.to_string()))
 }
 
 /// Removes the directory at `path` and all that it holds, if it is there.

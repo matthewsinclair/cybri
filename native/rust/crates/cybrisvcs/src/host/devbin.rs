@@ -195,12 +195,9 @@ fn entries<'a>(
       "--",
     ])
     .args(paths);
-  let output = workspace::exec(&mut command, LIST)?;
-  if !output.status.success() {
-    return Err(workspace::git_failed(LIST, &output));
-  }
+  let stdout = workspace::run(&mut command, LIST)?;
   let mut found = BTreeMap::new();
-  for record in output.stdout.split(|&byte| byte == 0) {
+  for record in stdout.split(|&byte| byte == 0) {
     if record.is_empty() {
       continue;
     }
@@ -258,10 +255,8 @@ fn contents(repo: &Path, wanted: &[&Entry]) -> Result<Vec<Vec<u8>>, WorkspaceErr
   })
   .map_err(|_| unexpected(READ))?
   .map_err(failed)?;
-  if !output.status.success() {
-    return Err(workspace::git_failed(READ, &output));
-  }
-  let mut rest = output.stdout.as_slice();
+  let stdout = workspace::stdout_of(READ, output)?;
+  let mut rest = stdout.as_slice();
   wanted
     .iter()
     .map(|entry| {
