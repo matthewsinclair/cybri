@@ -25,19 +25,16 @@ use crate::model::ids::IdentityName;
 /// ssh-keygen that the human's PATH finds, which is a setting of its own.
 const SSH_KEYGEN_PATH: &str = "/usr/bin/ssh-keygen";
 
-/// The types of public key that the policy can give the approver.
-pub const KEY_TYPES: &[&str] = &[
-  "ssh-ed25519",
-  "ssh-rsa",
-  "ecdsa-sha2-nistp256",
-  "ecdsa-sha2-nistp384",
-  "ecdsa-sha2-nistp521",
-  "sk-ssh-ed25519@openssh.com",
-  "sk-ecdsa-sha2-nistp256@openssh.com",
-];
+/// The types of public key that the policy can give the approver, and the
+/// one list of them: the install takes the approver's key through cybrid's
+/// reader of the policy, which checks it against this list. This release
+/// takes ssh-ed25519 alone (hv's decisions 95 and 103). A touch key needs a
+/// later change, which adds its type here and makes [`check`] require the
+/// touch.
+pub const KEY_TYPES: &[&str] = &["ssh-ed25519"];
 
-/// The most bytes of a signature that the host checks. A signature of the
-/// largest key that the host takes is a few thousand bytes.
+/// The most bytes of a signature that the host checks, far more than a
+/// signature of a key of [`KEY_TYPES`] takes.
 pub const SIGNATURE_MAX: usize = 16 * 1024;
 
 /// The policy's approver.

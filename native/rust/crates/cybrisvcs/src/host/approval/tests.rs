@@ -18,7 +18,9 @@ pub(crate) fn key_line(kind: &str, fields: &[usize]) -> String {
 
 // AT-81f8306a.109: the approver's key is the line of a public key file: a
 // type that the host takes, the base64 of a public key of that type, and
-// nothing more but a comment, which the host drops (.31).
+// nothing more but a comment, which the host drops (.31). This release takes
+// ssh-ed25519 alone, so each other type of OpenSSH's keys is refused, the
+// touch keys too (hv's decisions 95 and 103, I5179890).
 #[test]
 fn the_approver_key_is_a_public_key_line_of_a_type_that_the_host_takes() {
   for kind in KEY_TYPES {
@@ -26,6 +28,15 @@ fn the_approver_key_is_a_public_key_line_of_a_type_that_the_host_takes() {
     let key = ApproverKey::parse(&format!("{line} hv's laptop")).unwrap();
     assert_eq!(key, ApproverKey::parse(&line).unwrap());
     assert_eq!(key.0, line);
+  }
+  for kind in [
+    "ssh-rsa",
+    "ecdsa-sha2-nistp256",
+    "sk-ssh-ed25519@openssh.com",
+    "sk-ecdsa-sha2-nistp256@openssh.com",
+  ] {
+    let refused = key_line(kind, &[32]);
+    assert_eq!(ApproverKey::parse(&refused), Err(KeyError::Type), "{kind}");
   }
   let line = key_line("ssh-ed25519", &[32]);
   let (kind, base64) = line.split_once(' ').unwrap();
