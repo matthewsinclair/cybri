@@ -683,7 +683,7 @@ impl Server {
         self.submit_each(endpoint, arguments, connect)
       }
       _ => checked(tool.params, arguments).and_then(|params| {
-        let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+        let mut client = self.connection(endpoint, connect)?;
         match tool.params {
           Params::None => client.call_bare(tool.method).map_err(Failure::of),
           Params::Submit => self.submit(&mut client, &params),
@@ -704,20 +704,14 @@ impl Server {
     connect: &Connect<'_>,
     left: u64,
   ) -> Result<Value, Failure> {
-    let unfit =
-      |error: serde_json::Error| Failure::Failed(format!("the arguments do not fit: {error}"));
-    let budget = arguments
-      .remove("budget")
-      .map(serde_json::from_value::<Budget>)
-      .transpose()
-      .map_err(unfit)?;
+    let budget = budget_of(&mut arguments)?;
     let wait: Wait = serde_json::from_value(checked(Params::Wait, arguments)?).map_err(unfit)?;
     let wait = Wait {
       bound: Seconds(wait.bound.0.min(left)),
       ..wait
     };
     let budget = budget.unwrap_or_else(|| default_budget(wait.jobs.len()));
-    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let mut client = self.connection(endpoint, connect)?;
     let end = wait_end(&mut client, &wait, budget).map_err(|error| match error {
       WaitEndError::Client(error) => Failure::of(error),
       WaitEndError::End(error) => Failure::Failed(words(error)),
@@ -737,8 +731,6 @@ impl Server {
     mut arguments: Map<String, Value>,
     connect: &Connect<'_>,
   ) -> Result<Value, Failure> {
-    let unfit =
-      |error: serde_json::Error| Failure::Failed(format!("the arguments do not fit: {error}"));
     let mut asked = Map::new();
     for key in WINDOW_ARGUMENTS {
       if let Some(value) = arguments.remove(key) {
@@ -749,26 +741,25 @@ impl Server {
     // The wire's window is the tool's from, and fatline's window would drop
     // one given beside it, so the tool refuses it.
     if arguments.contains_key("window") {
-      return Err(Failure::Failed(
-        "the arguments do not fit: unknown field `window`: name the side with from".to_owned(),
-      ));
+      return Err(unfit("unknown field `window`: name the side with from"));
     }
-    let budget = arguments
-      .remove("budget")
-      .map(serde_json::from_value::<Budget>)
-      .transpose()
-      .map_err(unfit)?
-      .unwrap_or_else(default_window_budget);
+    let budget = budget_of(&mut arguments)?.unwrap_or_else(default_window_budget);
     if budget.bytes() > LOGS_MOST_BYTES {
-      return Err(Failure::Failed(format!(
-        "the arguments do not fit: cybri_logs takes a budget of at most {LOGS_MOST_BYTES} bytes"
+      return Err(unfit(format!(
+        "cybri_logs takes a budget of at most {LOGS_MOST_BYTES} bytes"
       )));
     }
     let logs = serde_json::from_value(checked(Params::Logs, arguments)?).map_err(unfit)?;
-    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let mut client = self.connection(endpoint, connect)?;
     let view = logs_window(&mut client, &logs, asked, budget).map_err(Failure::of)?;
     serde_json::to_value(&view)
       .map_err(|error| Failure::Failed(words(format!("the window cannot be written: {error}"))))
+  }
+
+  /// A connection to the host at `endpoint`, through `connect`, with the
+  /// server's trace. A failure to connect is the client's, in its words.
+  fn connection(&self, endpoint: &Endpoint, connect: &Connect<'_>) -> Result<Client, Failure> {
+    connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))
   }
 
   /// The host that a tool names, or the one host of the list.
@@ -810,19 +801,17 @@ impl Server {
     mut arguments: Map<String, Value>,
     connect: &Connect<'_>,
   ) -> Result<Value, Failure> {
-    let unfit =
-      |error: &dyn std::fmt::Display| Failure::Failed(format!("the arguments do not fit: {error}"));
     let revisions: Vec<Rev> =
       serde_json::from_value(arguments.remove(REVISIONS).unwrap_or(Value::Null))
-        .map_err(|error| unfit(&format!("revisions: {error}")))?;
+        .map_err(|error| unfit(format!("revisions: {error}")))?;
     let request: RequestId =
       serde_json::from_value(arguments.remove("request").unwrap_or(Value::Null))
-        .map_err(|error| unfit(&format!("request: {error}")))?;
+        .map_err(|error| unfit(format!("request: {error}")))?;
     let sent = arguments.remove("work").unwrap_or(Value::Null);
     if let Some(key) = arguments.keys().next() {
-      return Err(unfit(&format!("unknown field `{key}`")));
+      return Err(unfit(format!("unknown field `{key}`")));
     }
-    let submits = submits_at(&request, &sent, &revisions).map_err(|error| unfit(&error))?;
+    let submits = submits_at(&request, &sent, &revisions).map_err(unfit)?;
     // The submits differ only in their revision and their request id, so the
     // plan of the first stands for each.
     if let Some(first) = submits.first() {
@@ -831,7 +820,7 @@ impl Server {
         .plan()
         .map_err(|error| Failure::Failed(words(format!("the work cannot be planned: {error}"))))?;
     }
-    let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
+    let mut client = self.connection(endpoint, connect)?;
     let mut rows = Vec::with_capacity(submits.len());
     let mut stopped = false;
     for submit in &submits {
@@ -962,6 +951,22 @@ fn failed(error: &ClientError) -> Failure {
   Failure::Failed(words(error))
 }
 
+/// The failure of arguments that do not fit a tool, and why: the one form of
+/// that tool error.
+fn unfit(why: impl std::fmt::Display) -> Failure {
+  Failure::Failed(format!("the arguments do not fit: {why}"))
+}
+
+/// The budget that a tool's arguments name, taken out of them, or none when
+/// they name none.
+fn budget_of(arguments: &mut Map<String, Value>) -> Result<Option<Budget>, Failure> {
+  arguments
+    .remove("budget")
+    .map(serde_json::from_value::<Budget>)
+    .transpose()
+    .map_err(unfit)
+}
+
 /// The params of a method, read from a tool's arguments into the method's
 /// own shape, and written again. A wait over [`WAIT_CAP_S`] is refused. A
 /// submit's work is read first as the model reads a work that a client
@@ -986,28 +991,23 @@ fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failu
       .and_then(Value::as_object)
       .is_some_and(|workspace| !workspace.contains_key("rev"))
     {
-      return Err(Failure::Failed(format!(
-        "the arguments do not fit: name the work's revision in workspace.rev, or several revisions in {REVISIONS}"
+      return Err(unfit(format!(
+        "name the work's revision in workspace.rev, or several revisions in {REVISIONS}"
       )));
     }
-    Work::read_sent(&work)
-      .map_err(|error| Failure::Failed(format!("the arguments do not fit: {error}")))?;
+    Work::read_sent(&work).map_err(unfit)?;
   }
   let arguments = Value::Object(arguments);
   let fitted = match params {
     Params::None if arguments.as_object().is_some_and(Map::is_empty) => return Ok(Value::Null),
-    Params::None => {
-      return Err(Failure::Failed(
-        "the arguments do not fit: this tool takes no arguments but host".to_owned(),
-      ));
-    }
+    Params::None => return Err(unfit("this tool takes no arguments but host")),
     Params::Submit => fit::<Submit>(arguments),
     Params::Wait => fit::<Wait>(arguments),
     Params::View => fit::<JobView>(arguments),
     Params::Logs => fit::<LogsOf>(arguments),
     Params::Job => fit::<JobRef>(arguments),
   };
-  fitted.map_err(|error| Failure::Failed(format!("the arguments do not fit: {error}")))
+  fitted.map_err(unfit)
 }
 
 /// The arguments, read into the shape `P` as the wire reads it, and
