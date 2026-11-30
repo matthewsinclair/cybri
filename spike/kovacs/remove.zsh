@@ -32,15 +32,22 @@
 #     record's lines in the old file. The new file gets the old file's mode.
 #     It ends its last line as the old file did. If the install ended that
 #     line, and the new file is the file of that time with the newline, the
-#     remove takes the newline away again.
+#     remove takes the newline away again;
+#   - cybrid must answer the query of the jobs that run (cybrid running on
+#     the install's policy, helpers.zsh). A cybrid that cannot answer, eg an
+#     older install's binary that does not know the mode, stops the remove.
+#     With no cybrid or no policy file, cybrid never served the install, so
+#     no job of it can run, and the remove goes on.
 # Then, in this order, it:
 #   1. stops and disables cybrid's user unit, removes its file and the link
 #      to it in default.target.wants that enable made, and reloads the user
 #      manager. It does this step if the file or the link is there: a person
 #      can take the file away and leave the link. If the file is not there,
 #      it stops the unit only if the unit is active;
-#   2. stops each job's unit cymgr-<job id> that runs this bin dir's cybrid
-#      job, so that each process of each job ends, and keeps each other one;
+#   2. stops the unit of each job that cybrid running lists, so that each
+#      process of each job ends. cybrid stopped in step 1, so no job starts
+#      after the list. A job that still runs after the stops stops the
+#      remove;
 #   3. puts the new authorized_keys in place of the old one, by a rename, if
 #      the old file did not change after the check. If the new file is the
 #      old one, byte for byte, the old file stays as it is;
@@ -67,11 +74,11 @@
 # On macOS, eg gyges (ST1d6c2e2/977d), layout-macos.zsh names the places,
 # and the remove also checks that this checkout's layout-macos.zsh is the
 # install's. Steps 1 and 2 change so:
-#   1. the remove ends each job that runs through the client, while cybrid
-#      still answers, and waits up to 60 s until no process holds a job's
-#      lock, because a job's cymgr runs in a session of its own and goes on
-#      when cybrid stops. A job that still runs then stops the remove, and
-#      the agent stays;
+#   1. the remove ends each job that cybrid running lists through the
+#      client, while cybrid still answers, and waits up to 60 s until
+#      cybrid running lists no job, because a job's cymgr runs in a session
+#      of its own and goes on when cybrid stops. A job that still runs then
+#      stops the remove, and the agent stays;
 #   2. it boots cybrid's agent out of the account's user domain of launchd,
 #      and waits up to 30 s until the cybrid that launchd ran has gone. Then
 #      a job that still runs stops the remove. The agent's plist and its
@@ -268,6 +275,12 @@ plan_keys() {
 }
 plan_keys
 
+# The last check: cybrid answers the query of the jobs that run
+# (helpers.zsh). A cybrid that cannot answer stops the remove here, while
+# nothing has changed, and not after step 1 has stopped cybrid. Each step
+# below reads the list again when it needs it.
+cybri_running_jobs >/dev/null
+
 # On macOS, step 1: each job that runs ends through the client, while cybrid
 # still answers. A cancel that the client cannot give is no stop here: the
 # wait after it stops the remove if the job still runs.
@@ -319,6 +332,27 @@ boot_out() {
   (( ! ${#jobs} )) || die "these jobs run after the bootout, so the remove stops: ${(j:, :)jobs}"
 }
 
+# On Linux, step 2: the unit of each job that runs stops, with the job's
+# cymgr in it. cybrid stopped in step 1, so no job starts after the list,
+# and a job that still runs after the stops stops the remove.
+stop_job_units() {
+  local line
+  local -a jobs
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  if (( ! ${#jobs} )); then
+    say "no job runs"
+    return 0
+  fi
+  for line in $jobs; do
+    [[ $line == ?*$'\t'?* ]] || die "cybrid running gives the job $line no unit, so the remove cannot stop it"
+    run systemctl --user stop -- ${line#*$'\t'}
+  done
+  (( ! ${#dry} )) || return 0
+  jobs=(${(f)"$(cybri_running_jobs)"})
+  (( ! ${#jobs} )) || die "these jobs still run after their units stopped: ${(j:, :)${(@)jobs%%$'\t'*}}"
+  say "no job runs now"
+}
+
 wants=
 if [[ -n $cybri_macos ]]; then
   end_jobs
@@ -339,17 +373,8 @@ else
     run systemctl --user daemon-reload
   fi
 
-  # 2. Each job's unit that runs this bin dir's cybrid job. The unit's
-  # ExecStart shows its command line.
-  units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1}')"})
-  for unit in $units; do
-    command_line=$(systemctl --user show --property=ExecStart --value -- $unit)
-    if [[ $command_line == *"$cybri_bin_dir/cybrid job "* || $command_line == *"${cybri_bin_dir:A}/cybrid job "* ]]; then
-      run systemctl --user stop -- $unit
-    else
-      say "keep $unit: it does not run $cybri_bin_dir/cybrid job"
-    fi
-  done
+  # 2. The unit of each job that runs.
+  stop_job_units
 fi
 
 # 3. The new authorized_keys, if the old file did not change after the

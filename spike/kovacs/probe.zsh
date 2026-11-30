@@ -4,24 +4,24 @@
 # the binaries, the policy file, the gates' HOME and their links dir
 # (gates.zsh), the secrets' directory (layout-added.zsh), cybrid's user
 # unit, the mirrors, and authorized_keys, with the approver's key line, and
-# it asks cybrid for its facts. Each check gives one line, ok or NOT, and the
-# probe exits 0 only when each check holds. A state that jobs change, the
-# refs of a mirror and the units of jobs, is a line of the report and not a
-# check. A grep that cannot read its file gives NOT. A key line shows its
-# address as <address>. Other lines name places in the account's home, so a
-# public record takes only the probe's count of checks. The record of the
-# key lines must be one that the install reads by its rules of a valid
-# record (cybri_read_key_record, layout-added.zsh), so the probe and the
-# install's second form take the same records. The policy must be the
-# install's fill of this checkout's template for the record's identities
-# and approver (cybri_fill_policy, layout-added.zsh), byte for byte, and the
-# report shows each line that differs.
+# it asks cybrid for its facts and for the jobs that run. Each check gives
+# one line, ok or NOT, and the probe exits 0 only when each check holds. A
+# state that jobs change, the refs of a mirror and the list of the jobs that
+# run, is a line of the report and not a check: cybrid's answer to the query
+# of the jobs is a check. A grep that cannot read its file gives NOT. A key
+# line shows its address as <address>. Other lines name places in the
+# account's home, so a public record takes only the probe's count of checks.
+# The record of the key lines must be one that the install reads by its
+# rules of a valid record (cybri_read_key_record, layout-added.zsh), so the
+# probe and the install's second form take the same records. The policy
+# must be the install's fill of this checkout's template for the record's
+# identities and approver (cybri_fill_policy, layout-added.zsh), byte for
+# byte, and the report shows each line that differs.
 #
 # On macOS, eg gyges (ST1d6c2e2/977d), the probe reads the task's HOME of
 # gyges's policy in the place of the gates' dirs, and cybrid's launchd agent
 # in the place of its user unit: the agent's plist, with plutil, and its
-# service in the account's user domain, with launchctl print. The jobs that
-# run, by their locks, are a line of the report.
+# service in the account's user domain, with launchctl print.
 #
 # Usage: probe.zsh
 emulate -R zsh
@@ -355,13 +355,16 @@ if [[ -f $cybri_keys_record ]]; then
   done
 fi
 
-if [[ -n $cybri_macos ]]; then
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  say "jobs that run: ${#jobs}${jobs:+: ${(j:, :)jobs}}"
-else
-  units=(${(f)"$(systemctl --user list-units --all --plain --no-legend --type=service 'cymgr-*' | awk '{print $1, $3, $4}')"})
-  say "units of jobs: ${#units}${units:+: ${(j:; :)units}}"
-fi
+# The jobs that run, by cybrid's own rule (cybri_running_jobs, helpers.zsh):
+# each one's id, and on Linux its unit. A cybrid that cannot answer gives
+# NOT, and an empty list.
+job_lines=
+list_jobs() {
+  job_lines=$(cybri_running_jobs)
+}
+check "cybrid lists the jobs that run" list_jobs
+jobs=(${(f)job_lines})
+say "jobs that run: ${#jobs}${jobs:+: ${(j:, :)${(@)jobs//$'\t'/ }}}"
 
 say "$(( checks - failed )) of $checks checks hold"
 (( failed == 0 ))

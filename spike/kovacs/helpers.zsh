@@ -1,11 +1,12 @@
 #!/usr/bin/env zsh
 # helpers.zsh: the helpers and the names that install.zsh and remove.zsh
 # share, which layout.zsh and layout-macos.zsh cannot hold, because each
-# install records those two files, so they cannot change. remove.zsh sources
-# this file from the checkout, after the two recorded files, by vc's ruling
-# of 2026-11-29 on the issues Iceea221, I204218a, Ic0fe1ff, and I5332267. So
-# this file holds no place that the remove takes away whole: only the names
-# of the install's temp files, with their record, and helpers. load.zsh
+# install records those two files, so they cannot change while an install
+# stands. remove.zsh sources this file from the checkout, after the two
+# recorded files, by vc's ruling of 2026-11-29 on the issues Iceea221,
+# I204218a, Ic0fe1ff, and I5332267. So this file holds no place that the
+# remove takes away whole: only the names of the install's temp files, with
+# their record, and helpers, eg the query of the jobs that run. load.zsh
 # sources it for the install, the probe, and the tests. This file is only
 # sourced: its first line names zsh so that tools read it as zsh.
 
@@ -44,4 +45,22 @@ cybri_last_line_open() {
   [[ -s $1 ]] || return 1
   last=$(tail -c 1 -- $1) || die "tail cannot read $1"
   [[ -n $last ]]
+}
+
+# cybri_running_jobs: the jobs of the install that a cymgr runs now, one line
+# each, by cybrid's own rule (cybrid running, host::launch::running): the
+# job's id, and with the jobs in units of the user's systemd, as on kovacs, a
+# tab and the job's unit, in the form that systemctl --user stop takes.
+# cybrid reads each job's lock in the state dir of the install's policy. With
+# no cybrid or no policy file in the install's places, cybrid never served
+# the install, so no job of it runs: the list is empty, and a line on stderr
+# says why. When cybrid fails, the script stops with cybrid's words, eg
+# from a cybrid that does not know the mode, as an older install's binary.
+cybri_running_jobs() {
+  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then
+    say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, so cybrid never served the install" >&2
+    return 0
+  fi
+  $cybri_bin_dir/cybrid running $cybri_policy ||
+    die "cybrid running cannot list the jobs that run (exit $?): cybrid's words are above"
 }

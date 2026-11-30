@@ -13,10 +13,11 @@
 # The fake checkout has a copied build of three stubs, with its
 # copied-build.sha256: the stub cybri answers facts while the stub launchctl
 # holds the agent, and its cancel ends a job 2 s later, and the stub cybrid
-# answers the install's cases. A fake cybrid is a
-# process whose pid the stub launchctl gives, and which a bootout or a
-# kickstart ends 4 s later, as launchd does. A job that runs is a process
-# named cymgr that holds the job's lock open. The GNU tools of the scripts
+# answers the install's cases and the query of the jobs that run. A fake
+# cybrid is a process whose pid the stub launchctl gives, and which a
+# bootout or a kickstart ends 4 s later, as launchd does. A job that runs is
+# a process named cymgr that holds the job's lock open, and the stub dir
+# holds its pid, by which the stub cybrid lists it. The GNU tools of the scripts
 # come first on their PATH, from Homebrew's gnubin dirs, as on gyges.
 # plutil, lsof, ps, git, ssh-keygen, and id are the Mac's own. Two cases also
 # run this checkout's own release build, which bin/devbin build makes:
@@ -198,7 +199,12 @@ exit 0' >$root/build/cybri
 # cases-policy of the stub dir, writes the call to the log with its own path,
 # and says that each case holds, with the line of cases_line, unless the stub
 # dir holds cases-miss, when it gives a miss and exit 1, or cases-unread,
-# when it gives exit 2, as cybrid does for a file that it cannot read.
+# when it gives exit 2, as cybrid does for a file that it cannot read. It
+# answers running with each job whose holder in the stub dir is alive, as
+# cybrid lists each job whose lock a cymgr holds, and writes the call to the
+# log. With no policy file it gives exit 1, as cybrid's reader does, and
+# with running-unknown in the stub dir exit 2, as a cybrid that does not
+# know the mode, eg an older install's binary.
 cases_line="1 of 1 cases hold, read for macos"
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -216,6 +222,23 @@ case "${1:-}" in
     fi
     echo "ok: the identity runs test bats on one file"
     echo "'$cases_line'"
+    ;;
+  running)
+    printf "%s\n" "cybrid running $2" >>"$STUB_DIR/log"
+    if [ -e "$STUB_DIR/running-unknown" ]; then
+      echo "cybrid: the stub, as an older cybrid, has no mode running" >&2
+      exit 2
+    fi
+    if [ ! -f "$2" ]; then
+      echo "cybrid running: the stub cannot read the policy file $2" >&2
+      exit 1
+    fi
+    for holder in "$STUB_DIR"/holder.*; do
+      [ -e "$holder" ] || continue
+      if kill -0 "$(cat "$holder")" 2>/dev/null; then
+        echo "${holder##*/holder.}"
+      fi
+    done
     ;;
 esac
 exit 0' >$root/build/cybrid
@@ -543,7 +566,8 @@ case_install() {
 }
 
 # AT-977dbfe3.1, and AT-81f8306a.76 for its checks of the host bank's parts
-# (AC-81f8306a.30).
+# (AC-81f8306a.30). AT-81f8306a.180 for the jobs that run, which the probe
+# takes from cybrid running.
 case_probe() {
   new_home probe
   must "the install passes on macOS" install_core
@@ -553,6 +577,13 @@ case_probe() {
   must "the probe checks that the plist sets no AbandonProcessGroup" out_has "ok   the agent's plist sets no AbandonProcessGroup"
   must "the probe checks the agent's service" out_has "ok   launchd says that the agent's process runs"
   must "the probe names the jobs that run" out_has "jobs that run: 0"
+  must "a job runs" start_job j-5
+  must "the probe passes while the job runs" script probe
+  must "the probe names the job that runs, from cybrid running" out_has "jobs that run: 1: j-5"
+  : >$stub/running-unknown
+  refused "the probe passes when cybrid cannot list the jobs that run" script probe
+  must "it says NOT for cybrid's list of the jobs" out_has "NOT  cybrid lists the jobs that run"
+  rm -- $stub/running-unknown
   refused "the probe calls systemctl" log_has "systemctl"
   must "the probe checks the secrets' directory" out_has "ok   the secrets' directory"
   must "the probe checks the whole policy, with core's grant and no approver" \
@@ -565,6 +596,8 @@ case_probe() {
   must "it shows the line of the policy that differs" out_has "the policy differs from the fill: >"
 }
 
+# AT-81f8306a.180 for the jobs that run, which the remove takes from cybrid
+# running.
 case_remove() {
   local serve
   new_home remove
@@ -573,6 +606,8 @@ case_remove() {
   must "a job runs" start_job j-1
   serve=$(start_serve)
   must "the remove passes" script remove
+  must "the remove asks cybrid for the jobs that run, on the install's policy" \
+    log_has "cybrid running $home/.config/cybri/policy.json"
   must "the remove cancels the job through the client" \
     log_has "cybri --socket $home/.local/state/cybri/cybrid.sock cancel j-1"
   must "the cancel comes before the bootout" log_before "cancel j-1" "launchctl bootout"
@@ -1154,13 +1189,46 @@ case_copied_writer() {
   must "it says that native/rust differs from HEAD" grep -qF -- "differs from its HEAD" $dir/writer.out
 }
 
+# A cybrid that cannot answer the query of the jobs that run (cybrid
+# running), eg an older install's binary that does not know the mode, stops
+# the remove before any change, with cybrid's words. AT-81f8306a.181.
+case_remove_old_cybrid() {
+  new_home old_cybrid
+  must "the install passes on macOS" install_core
+  must "a job runs" start_job j-6
+  snapshot_all installed
+  : >$stub/running-unknown
+  refused "the remove passes with a cybrid that cannot list the jobs that run" script remove
+  must "it says that cybrid cannot list the jobs that run" \
+    out_has "cybrid running cannot list the jobs that run (exit 2)"
+  must "it shows cybrid's words" out_has "has no mode running"
+  refused "the remove cancels the job" log_has "cancel j-6"
+  must "the agent stays in the user domain" agent_held
+  must "it changes nothing" unchanged installed
+}
+
+# With no policy file, eg after an install that stopped before it wrote the
+# policy, cybrid never served the install, so no job of it can run: the
+# remove says so, asks cybrid nothing, and takes away each place.
+# AT-81f8306a.182.
+case_remove_no_policy() {
+  new_home no_policy
+  snapshot before
+  must "the install passes on macOS" install_core
+  rm -- $home/.config/cybri/policy.json
+  must "the remove passes with no policy file" script remove
+  must "it says that no job of the install can run" out_has "no job of the install can run"
+  refused "it asks cybrid for the jobs that run" log_has "cybrid running"
+  must "no place of the install is left" same_listing before
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
-  copied_writer
+  copied_writer remove_old_cybrid remove_no_policy
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1410,6 +1478,17 @@ add_red 81 copied_writer "NOT  the writer passes for a build with no dep-info fi
 # read of the Highlander fixes).
 add_plant remove.zsh '  recorded=(${(f)"$(<$cybri_temps_record)"})' '  recorded=(${(f)"$(cat -- $cybri_temps_record 2>/dev/null || true)"})'
 add_red 82 temps_record "NOT  the remove passes with a record that it cannot read"
+
+# The jobs that run come from cybrid running (I204218a, helpers.zsh).
+add_plant helpers.zsh '  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then' '  if true; then'
+add_red 83 remove "NOT  the remove asks cybrid for the jobs that run, on the install's policy"
+add_plant helpers.zsh '    die "cybrid running cannot list' '    true || die "cybrid running cannot list'
+add_red 84 remove_old_cybrid "NOT  the remove passes with a cybrid that cannot list the jobs that run"
+add_red 84 probe "NOT  the probe passes when cybrid cannot list the jobs that run"
+add_plant probe.zsh '  job_lines=$(cybri_running_jobs)' '  job_lines='
+add_red 85 probe "NOT  the probe names the job that runs, from cybrid running"
+add_plant helpers.zsh '  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then' '  if [[ ! -x $cybri_bin_dir/cybrid ]]; then'
+add_red 86 remove_no_policy "NOT  the remove passes with no policy file"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

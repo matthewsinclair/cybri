@@ -158,36 +158,3 @@ cybri_agent_plist() {
 </dict>
 </plist>"
 }
-
-# The jobs that run, one id on each line: each job's dir in cybrid's state
-# whose lock a cymgr holds open. cymgr holds its job's lock while it runs the
-# job (job::run), lsof names each process that holds a file open, and the
-# command of a cymgr starts with the word cymgr, because host::launch sets
-# its argv[0]. So another process that opens the lock for a time, eg
-# cybrid's own read of it, or Spotlight, is not a job. lsof -t prints only
-# pids, so a line that is not a pid is lsof's own words. lsof's exit 1 with
-# no pid and no words means that no process holds the file; any other
-# answer stops the script, with lsof's words. The substitution turns
-# err_exit off in its own subshell, so that lsof's exit 1 does not end that
-# subshell before it prints the exit code.
-cybri_running_jobs() {
-  local dir text rc pid command
-  local -a lines pids words
-  for dir in $cybri_state_dir/jobs/*(N/); do
-    [[ -e $dir/lock ]] || continue
-    text=$(setopt no_err_exit; lsof -w -t -- $dir/lock 2>&1; print -r -- "rc=$?")
-    lines=(${(f)text})
-    rc=${lines[-1]#rc=}
-    pids=(${(M)lines[1,-2]:#<->})
-    words=(${lines[1,-2]:#<->})
-    (( rc == 1 && ! ${#pids} && ! ${#words} )) && continue
-    (( rc == 0 && ! ${#words} )) || die "lsof cannot read $dir/lock (exit $rc): ${(j: :)words}"
-    for pid in $pids; do
-      command=$(ps -o command= -p $pid 2>/dev/null) || continue
-      if [[ ${command%% *} == cymgr ]]; then
-        print -r -- ${dir:t}
-        break
-      fi
-    done
-  done
-}
