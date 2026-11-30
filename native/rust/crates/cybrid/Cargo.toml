@@ -33,10 +33,12 @@ thiserror = "2"
 
 # testkit holds the test helpers that the crates' tests share. The tests of
 # the command line drive cybri's library against this binary, and read its
-# lines of JSON. The feature testing opens the helpers of cybrisvcs that the
-# tests take; a dev-dependency's feature stays out of the binary.
+# lines of JSON. cybrisvcs's feature testing opens the helpers that the
+# tests take, and cybri's feature testing gives the request of each tool
+# call that the tests of the MCP server make. A dev-dependency's feature
+# stays out of the binary.
 [dev-dependencies]
-cybri = { path = "../cybri" }
+cybri = { path = "../cybri", features = ["testing"] }
 cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 testkit = { path = "../testkit" }

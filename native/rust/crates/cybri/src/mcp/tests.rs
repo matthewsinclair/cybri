@@ -104,15 +104,10 @@ fn request(method: &str, params: Value) -> Value {
   json!({ "jsonrpc": JSONRPC, "id": 7, "method": method, "params": params })
 }
 
-/// The result of a `tools/call` of `name` with `arguments`, against `fake`.
-/// cybrid's tests make the same request in their own `call`: the two stay
-/// apart, because cybri has no feature `testing` that could give one helper
-/// to the tests of another crate, and the request is a few lines.
+/// The result of a tool call of `name` with `arguments`, against `fake`. The
+/// request is `testing::tools_call`'s, which cybrid's tests send too.
 fn tool(server: &mut Server, fake: &Fake, name: &str, arguments: Value) -> Value {
-  let call = request(
-    "tools/call",
-    json!({ "name": name, "arguments": arguments }),
-  );
+  let call = testing::tools_call(7, name, arguments);
   let answer = ask(server, fake, &call).unwrap();
   assert_eq!(answer["id"], json!(7), "{answer}");
   answer["result"].clone()
@@ -875,7 +870,7 @@ fn json_rpc_errors_for_a_bad_line_an_unknown_method_or_tool_and_no_answer_to_a_n
   let mut server = server_of(&["h1"]);
   let connect = |_: &Endpoint, _: Option<Trace>| Err(ClientError::Closed);
   let unknown_method = request("resources/list", json!({})).to_string();
-  let unknown_tool = request("tools/call", json!({ "name": "cybri_push" })).to_string();
+  let unknown_tool = testing::tools_call(7, "cybri_push", json!({})).to_string();
   let cases = [
     ("not json", json!(null), ErrorKind::ParseError),
     (unknown_method.as_str(), json!(7), ErrorKind::MethodNotFound),
@@ -1181,10 +1176,7 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
     let stream = stream.borrow_mut().take().ok_or(ClientError::Closed)?;
     Client::over(stream, &peer())
   };
-  let call = request(
-    "tools/call",
-    json!({ "name": "cybri_submit", "arguments": submit_with(&revisions) }),
-  );
+  let call = testing::tools_call(7, "cybri_submit", submit_with(&revisions));
   let mut server = server_of(&["h1"]);
   let answer = server.answer(&call.to_string(), &connect).unwrap();
   let result = &answer["result"];

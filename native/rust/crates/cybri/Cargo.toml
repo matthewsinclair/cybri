@@ -32,6 +32,14 @@ cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
 # own directory, which it removes at its end.
 testkit = { path = "../testkit" }
 
+[features]
+# mcp::testing, the request of a tool call as a client sends it, for the
+# tests of another crate, eg cybrid's. Only a dev-dependency turns it on,
+# and the workspace's resolver keeps a dev-dependency's feature out of the
+# binaries. testkit's guard of the feature testing reads only cybrisvcs's:
+# this one gives one function that builds a JSON value.
+testing = []
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"

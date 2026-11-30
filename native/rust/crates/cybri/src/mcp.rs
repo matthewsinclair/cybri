@@ -88,6 +88,10 @@ const CALLS: &str = "--calls";
 /// The versions of MCP that the server speaks, newest first.
 pub const VERSIONS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
+/// The MCP method of a tool call, which the server serves, and which the
+/// request of `testing::tools_call` names.
+const TOOLS_CALL: &str = "tools/call";
+
 /// The longest bound that `cybri_wait` takes, in seconds. It keeps the API
 /// call after a wait within the 5 minutes of claude's prompt cache: in step
 /// 3's measure, a gap of 252 s between two calls still read the cache, and
@@ -618,7 +622,7 @@ impl Server {
         .tools()
         .map(|tools| json!({ "tools": tools }))
         .map_err(|error| (ErrorKind::Internal, words(error))),
-      "tools/call" => self.call(&params, connect),
+      TOOLS_CALL => self.call(&params, connect),
       _ => Err((
         ErrorKind::MethodNotFound,
         format!("the server does not serve {method}"),
@@ -1171,6 +1175,9 @@ pub fn main(args: &[OsString]) -> ExitCode {
     }
   }
 }
+
+#[cfg(any(test, feature = "testing"))]
+pub mod testing;
 
 #[cfg(test)]
 mod tests;

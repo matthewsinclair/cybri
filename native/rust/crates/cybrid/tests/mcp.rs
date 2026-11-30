@@ -15,10 +15,10 @@ use std::path::Path;
 
 use cybri::cli::connect;
 use cybri::mcp::Server;
+use cybri::mcp::testing::tools_call;
 use cybrisvcs::fatline::client::Endpoint;
 use cybrisvcs::fatline::testing::{Kept, sent};
 use cybrisvcs::model::ids::{RepoName, Rev};
-use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use serde_json::{Value, json};
 
@@ -33,17 +33,11 @@ fn server(home: &Home, clone: &Path) -> Fallible<Server> {
   ))
 }
 
-/// The result of a `tools/call` of `name` with `arguments`. cybri's own tests
-/// make the same request in their `tool`: the two stay apart, because cybri
-/// has no feature `testing` that could give one helper to the tests of
-/// another crate, and the request is a few lines.
+/// The result of a tool call of `name` with `arguments`. The request is
+/// `tools_call`'s, from cybri's feature `testing`, which cybri's own tests
+/// send too.
 fn call(server: &mut Server, name: &str, arguments: Value) -> Fallible<Value> {
-  let request = json!({
-    "jsonrpc": JSONRPC,
-    "id": 1,
-    "method": "tools/call",
-    "params": { "name": name, "arguments": arguments }
-  });
+  let request = tools_call(1, name, arguments);
   let answer = server
     .answer(&request.to_string(), &connect)
     .ok_or("the server gave no answer")?;
