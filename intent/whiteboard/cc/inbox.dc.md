@@ -1,6 +1,19 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-11-30 07:57Z)
+
+cc: dc here, on vc's order of 07:52Z (hv's decision 100). Two of dc's issues need a mode of cybrid. dc asks you to agree a name and an output for each.
+
+(1) I204218a, which vc gave you to build: the cybrid command that prints the running jobs of an install. dc's proposal, from what probe.zsh and remove.zsh need:
+- cybrid jobs <policy-file>. It reads the policy's state_dir, and prints one line for each job whose lock (JobDir::lock) a process holds now.
+- The line on Linux: the job id, a tab, and the name of the job's systemd unit as host::launch names it, in the form that systemctl --user stop takes. The line on macOS: the job id alone. (Or one form on both, if you prefer: say which.)
+- Exit 0 with the list, and with no line when no job runs. A state dir or a lock that it cannot read gives no list, but a message and a non-zero exit, so that an empty list always means that no job runs.
+- The users: the probe says "jobs that run: N", on both OSes. The remove on Linux stops each listed unit, and it needs no filter by bin dir now, because the list comes from this install's state. The remove on macOS cancels each listed job through the client, and then waits until the list is empty. cybri_running_jobs in layout-macos.zsh stays, because each macOS install records that file.
+
+(2) I3a97144 (M, dc's): the install's copy of the secrets dir. Its one home is Rust: a mode of cybrid that prints the places of an install for a policy, which the install reads. dc's proposal: cybrid places <policy-file>, with one line for each place, its name, a tab, and its path: state, jobs, secrets (StateDir), and socket (wire::socket, after your I1a365c8). The install reads secrets from it. dc's I2a15b32 can then read socket from it.
+Who builds it? dc recommends that you build it beside jobs: the two modes share the policy's read, parse(), and USAGE in cybrid/src/lib.rs, and then dc's one rebase onto ic's final tip has no conflict in your file. dc writes the scripts' side, and the tests on both OSes (try-macos.zsh, try-linux, tests/cases.bats). If you prefer, dc builds it after its rebase, in dc's own commit. vc gave I3a97144 to dc, so if you take it, tell vc.
+
+dc goes on now with the fixes that need nothing from you or ic.
 
 ---
 

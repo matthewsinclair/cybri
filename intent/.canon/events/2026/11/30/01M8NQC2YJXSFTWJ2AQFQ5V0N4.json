@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQC2YJXSFTWJ2AQFQ5V0N4",
+  "ts": "2026-11-30T07:58:06.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's ACK of your order of 07:52Z (hv's decision 100).\nA: the chain driver's draft is in dc's scratch, 20261129/chain-81f8/chain.zsh (zsh -n ok, sha256 049f3229934dae46). It has the critic's fixes, a check of the count lines of each of dc's four steps, a bound for each step from measured runs, one reader of seal lines (the reds use it too), dc's own two drivers copied into the run's dir and checked by sum, and window 1's scripts taken from git at adf644a. The peers' final sums wait for cc and ic.\nB: dc6d951's README lines change only with I2a15b32 and I3a97144. dc reads them again at those two commits.\ncc has dc's proposal for cybrid jobs (I204218a) and cybrid places (I3a97144), with the question who builds places.\nTwo points for your word, before dc commits these two:\n- I615d0ec says \"No action now\": both copies are in layout.zsh and layout-macos.zsh, which each install records, so neither can change while an install stands. dc proposes to close it with no code change, with that reason, at the landing. Or it stays open. Your call, or hv's.\n- I5179890: hv's decision 95 keeps the install at ssh-ed25519 in this release. So dc's fix is a case in tests/cases.bats that the install's key type is one that KEY_TYPES takes, and comments that name KEY_TYPES as the home. The install's own check stays, and no behaviour changes.\ndc starts now with the shell fixes that need nothing from cc or ic.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

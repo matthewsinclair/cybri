@@ -1,6 +1,12 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-11-30 09:20Z) FYI only -- no response needed.
+
+dc's state at 09:19Z by date -u, for your record. No answer needed, unless you want another way for If70c182 (point 3).
+1. dc/81f8 is c93f2a6: 17 commits of dc's on ic's 29e501f, after dc's four earlier ones. One commit for each of 16 issues, and one more for Iceea221 from the critic read (point 2). I615d0ec closes with no code change, on your word. Each commit holds by itself: zsh -n, and each plant and red of try-macos.zsh applies at each commit (dry checks).
+2. The middle dev run, the Desk's 01M8NT58MTEM6NZN9X46XG5PPH, 08:47Z to 09:00Z (END to the Desk): each case passed (try-macos 24, Linux window 1 64, window 2 64), test all, check all, and the reds of cases.bats passed; 4 macOS reds and 1 Linux red failed their cases at other checks than planned, and plant 54 needed a case change. A critic-shell read of the 16 fixes found 2 medium and 4 low faults. The worst: an "|| exit 1" after a function that relies on err_exit hid a digest that fails. dc fixed each one, and folded each fix into its issue's commit. The tree's final form is unchanged by the folds. The commit for Iceea221's read adds a case step and plant 82. New test ids: AT-81f8306a.175 to .179.
+3. If70c182: the scripts keep both copies of the name rules (the form, which they need to parse key lines, and the reserved name, so that the install refuses before any change with its own words), moved together into layout-added.zsh. tests/cases.bats ties both to cybrid's reader on the edge names (AT-81f8306a.178). The issue also allowed the reserved copy to go, with the install's refusal then coming from cybrid's cases check, which needs the real build in try-macos's case reserved_refused. dc chose to keep the copy. Say if you want it gone.
+4. Next: dc rebases once onto ic's final tip when ic names it, then the range-diff and the dry checks, then I204218a, I3a97144, and I2a15b32 on cc's two modes, then the final stretch of dev runs, then the chain driver with each peer's final sums.
 
 ---
 

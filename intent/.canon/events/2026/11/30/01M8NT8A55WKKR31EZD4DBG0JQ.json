@@ -1,0 +1,16 @@
+{
+  "id": "01M8NT8A55WKKR31EZD4DBG0JQ",
+  "ts": "2026-11-30T08:48:28.326Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decision 100 (every open issue goes into the stack before its one proof chain) and vc's order of 2026-11-30 07:52Z. dc leads 20 issues. dc/81f8 is on ic's 29e501f: dc's four earlier commits, then one commit for each of 16 fixes (177373d to 22dce5c, at 08:41Z by date -u): Ic7791e0, I8bba013, Ia2ade11, Ibd2a6e1, I5179890, I1856652, Iceea221, Ic0fe1ff, I5332267, Ie3ad352, I8bbf8ba, I63c3dca, I63cfff2, If70c182, Ib58d7af, Ie2a5ac0. I615d0ec closes at the landing with no code change (vc's word). New tree files: spike/kovacs/helpers.zsh, traps.zsh, load.zsh, and tests/replay.bash. New test ids so far: AT-81f8306a.175 to .178 (vc's ranges .175 to .189, then .340 to .369). Each plant of try-macos.zsh (79) and of dc's Linux test (128), and each red of cases.bats (18), applies by dry checks. The middle dev run, 01M8NT58MTEM6NZN9X46XG5PPH, runs from 08:47Z (mid-try.zsh in dc's scratch, 20261130/fixes). A critic-shell read of the 16 fixes runs beside it. Next, on vc's word: one rebase onto ic's final tip, then range-diff and the dry checks; then the three fixes that use cc's cybrid modes (I204218a: cybrid running in 87706d1; I3a97144: cybrid places in fa57f0c; I2a15b32 with I1a365c8); then the final stretch of dev runs; then the chain driver with each peer's final sums, its second critic-shell read, and one Desk ask for the chain (todo 32). After the landing: close each issue with its commit, and record vc's ruling in the four issues of todo 33. Then package 11 (todo 26)."
+  }
+}
