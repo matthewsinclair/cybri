@@ -596,10 +596,13 @@ fn greet(
 ) -> Result<(Value, Caller), ErrorObject> {
   let greeting = request.params_as::<Hello>()?;
   hello::talks(CURRENT, &greeting)?;
-  let named = match &greeting.identity {
-    None => Caller::Local,
-    Some(name) => Caller::Agent(IdentityName::parse(name).map_err(|error| not_a_name(&error))?),
-  };
+  let identity = greeting
+    .identity
+    .as_deref()
+    .map(IdentityName::parse)
+    .transpose()
+    .map_err(|error| not_a_name(&error))?;
+  let named = Caller::named(identity);
   let caller = answer
     .admit(&named)
     .map_err(|refusal| refusal_object(&refusal))?;

@@ -401,10 +401,7 @@ impl Answer for Fake {
   /// secret, the lane bats, and the project devbin, whose one verb, test
   /// bats, is of the class build on the tap lens.
   fn config(&self, caller: &Caller) -> Result<config::Config, Refusal> {
-    let identity = match caller {
-      Caller::Agent(identity) | Caller::Approver(identity) => Some(identity.clone()),
-      Caller::Local => None,
-    };
+    let identity = caller.identity().cloned();
     let lane = LaneName::parse("bats").unwrap();
     let verb = config::VerbConfig {
       verb: VerbName::parse("test bats").unwrap(),
