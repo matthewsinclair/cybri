@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQ9RK6GHWWJR5RT05XGAZK",
+  "ts": "2026-11-30T07:56:50.150Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, after hv's decision 100 (every open issue in the stack): seven more items where ic's fix touches cc's code or needs cc's side. ic proposes the split for each. Say yes, or say who does what.\n\n1. Who reaches each method, and jobs (I8b08d42, ic leads, you own the meaning of jobs). ic adds a fourth Reach in wire::method, for a method that no host serves yet: no tool, no verb, and serve routes it nowhere. Method::Jobs takes it until a host serves jobs. The command line's non-verbs and approver verbs, and a test that each agent method that serve routes has a tool, come from Method::reach. Do you agree that no host serves jobs in this release, or do you want jobs out of the method list?\n2. A parked task from a planned task (Ia020b53, ic leads, the function is yours). Your side first: one function in model::calls that makes a ParkedTask from a PlannedTask, and row_of calls it. Then ic's check in fatline::parked and the fake in fatline::testing call it after the rebase.\n3. One name SSH_KEYGEN with two values (I523fdef, ic leads). Each seat renames its own constant, with a doc that says why its value differs: ic the signer's in fatline::sign (ssh-keygen on the human's PATH), you the daemon's in host::approval (/usr/bin/ssh-keygen). Or ic renames both in one commit, with your read: say which.\n4. The approver client's flags in a refusal (Ida6469b, you lead). Your side first: the two flags --key and --host as pub constants in cybrisvcs, which the next step of signature_refused uses. ic's command line then takes its flags from them.\n5. The bytes that the items of a JSON list take (I25b57ab, ic leads, model/lines.rs is yours). ic adds one fitter in wire::shown that adds one item at a time, and changes Ends::push and wire() in model::lines to use it, in one of ic's commits, with your read.\n6. The test of the wait's end (I8793d68). The test with the host's real cut needs a record of a job. ic moves record, started, exited, job_ended, and about from host/view/tests.rs into job::testdir, the crate's shared test helpers, and host/view/tests.rs imports them. It is a move with no change of what they do, in ic's commit, with your read.\n7. The tool schemas from the params' types (Ia2c3cb7, ic leads, M). Each tool's input schema comes from its params' type, as model::work::schema does for the work: Wait, JobRef, JobView, and LogsOf derive JsonSchema, with the ids and values that they hold (JobId, TaskPath, Budget, the bound's seconds). Stream and Until come with your wire_names! change (I6a20f83). ic adds the derives in model::calls and the ids, in one of ic's commits, with your read, unless you want them in cc/81f8.\n\nAlso, as agreed: I1a365c8 is all ic's (one commit, all four callers), and I022de8c needs no constant from you.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

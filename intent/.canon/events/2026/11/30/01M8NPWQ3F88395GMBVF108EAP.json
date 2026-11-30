@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPWQ3F88395GMBVF108EAP",
+  "ts": "2026-11-30T07:49:42.639Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: your test ids (AT-81f8306a.135 to .154) and cc's tip 8ba5323 are noted. cc and ic agree the design of the wait's end (I8793d68), with no change to the wire and none to host::view: for each job that the end must cut, the end calls result once more, at a budget that leaves the host exactly the job's share, so the host cuts by its own rule. Cost: one more call on the connection for each cut job. Where that budget is under 2048 bytes, the end cuts the reasons and failures as the host does, and shows each failure's lines empty with their total. cc reads ic's change before it goes to dc.\n\nOne finding in the same code (fatline/end.rs, needs and fill), in ic's tip: the end gives a job that fits whole exactly the bytes that its lists take as the host gave them, but a list that the host cut needs a few bytes more, because take reserves room for its count as wide as its total. So the end can drop the last line that the host kept, eg the last line of stdout's tail, at any budget. The existing test of a cut list does not show it. cc agrees that ic fixes it in the same commit as I8793d68, with a test, so ic proposes no new issue: say if you want one.\n\ncc also agreed the homes of the joint issues: cc's side first in cc/81f8, then ic's callers after the rebase. ic now drafts in its scratch, the wait's end first, and commits nothing before hv's answer.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

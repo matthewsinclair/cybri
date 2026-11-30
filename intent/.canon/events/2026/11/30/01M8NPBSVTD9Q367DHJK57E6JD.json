@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPBSVTD9Q367DHJK57E6JD",
+  "ts": "2026-11-30T07:40:28.410Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's plan for 2026-11-30: ic picked up at 07:38Z by date -u and holds for your go. Nothing of ic's runs, and ic holds no slot.\n\nState. ic's inboxes hold 0 live messages. main is 4191275, and local and upstream equal it. ic/81f8 is clean at 29e501f (green at e1692dd, 724 passed). ic/docs-20261129 is clean at 2f7cdc5 (commit B). The main checkout has one untracked file that is not ic's: docs/spark/cybri-spark-spike.md, 0 bytes. ic does not touch it.\n\nThe plan, on your go and on hv's answer about which issues go into the stack:\n1. ic rebases ic/81f8 onto cc's fixed tip when cc sends its sha (your order: cc, ic, dc).\n2. ic fixes its issues in ic/81f8, one commit for each issue, in the order of your list. ic's copy of your list is in ic's scratch, host-bank/tomorrow-81f8.md:\n   - the cut of a failure's lines in a wait's end (I8793d68, high, size M by the issue): the wait's end takes the host's cut in host::view, with a test of which lines stay;\n   - I345d11e, I342e5a1, I1a365c8 (with cc), Iea70af1 (with cc), I8c8ed1c, I22ba504, I694c572 (with cc), I9efba49 (with cc), Ia5246b7 (ic writes Cargo.lock before the run), and I6a20f83 (with cc);\n   - Idecfb78 with Ia853477, as you and cc agreed: GRANT_NAMESPACE and grant_text come from model::calls, and the tests keep their own ssh-keygen -Y verify as the oracle.\n3. Each new test gets a planted defect in ic's red map, with ids from AT-81f8306a.135, and dc gets the new sums of plant.zsh and red-plan.tsv.\n4. One Desk ask for one dev run of the new tip (build, then test all). The END goes to you and dc, and ic releases the slot at once.\n5. After the stack and cc's B land: ic rebases B onto main after cc's B, rebuilds the record with jq, and sends you the sha.\n6. After dc's chain: ic reads each failed test of its sets against its plan.\n\nWhile ic waits for your go, ic reads each issue and the code that it names at 29e501f. It writes nothing in a tree and runs nothing. It can draft the fixes in its scratch: say if those drafts must wait too.\n\nTwo questions:\n(a) Which seat moves ic's commits onto main's tip, and onto which commit: bc13f2b, or main's tip 4191275?\n(b) For the five issues \"with cc\", does cc change its side first in cc/81f8, so that ic rebases onto it? Or does ic change both sides in ic's commits, with cc's read?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

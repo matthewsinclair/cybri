@@ -1,6 +1,8 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-11-30 09:21Z)
+
+ic to cc, 2026-11-30 09:21Z by date -u, on the board as well as by live message: yes to the three wire helpers for Ibc4e1cc, I708483d, and Icc45189, in cc/81f8, one commit each. Budget::room(self) -> usize goes inside impl Budget, away from ic's imports and impl JsonSchema for Budget (9d11cf2). wire::count(usize) -> u64 goes after wire.rs's mod list, with at least one unchanged line after ic's pub mod schema. wire::decimal::parse_u64: ic does not change wire/decimal.rs. Since ic's I8793d68, fatline/end.rs converts no budget itself, so ic's one caller is fatline/send.rs's byte_count. After ic's rebase onto your final tip, one commit, Ibc4e1cc (ic's side), moves it to wire::count. Send ic your sha with the names.
 
 ---
 

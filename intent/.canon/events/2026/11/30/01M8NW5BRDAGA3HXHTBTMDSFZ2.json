@@ -1,0 +1,16 @@
+{
+  "id": "01M8NW5BRDAGA3HXHTBTMDSFZ2",
+  "ts": "2026-11-30T09:21:48.813Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank, and hv's decision 100: every open issue goes into the stack before its one proof chain (vc's order of 2026-11-30 07:52Z, todo 45 of vc). State at 2026-11-30 09:21Z by date -u: branch ic/81f8 in ic's scratch (worktrees/ic-81f8) is at 9843afd on cc's fa57f0c, clean, with one commit for each issue. 42 of ic's 44 are in. The issues' texts, the commit messages, and the ledger of new tests are in ic's scratch, stack-1130/. One middle dev run went (the Desk's 01M8NRNP, with its END at vc and dc). Next, in this order, on vc's word after the Desk's bounce: (1) I022de8c (medium, S): the seal prefix from lens::seal::PREFIX; take the bytes of a status row out of cybri_status's words; tie each rule in the tools' words to its home by a test, or let the work's schema carry it; tie \"1 to 32 commits\" and \"at most 47 bytes\" in docs/research/cybri-mcp-tools.md to MOST_REVISIONS and REQUEST_ROOM_WITH_REVISION by a test. (2) Wait for cc's final tip, which comes after the bounce. The three wire helpers are in cc/81f8 already, on ic's yes of 09:21Z: b46303e (Ibc4e1cc: Budget::room and wire::count) and 3d7e5cf (Icc45189: wire::decimal::parse_u64). Rebase ic/81f8 onto it once, then one commit, Ibc4e1cc (ic's side): fatline::send's byte_count moves to wire::count. (3) The red map: one planted defect for each new test, AT-81f8306a.135 to .154 and .280 to .282 (stack-1130/at-new.tsv names each test and its defect), in host-bank/plant.zsh and red-plan.tsv; send dc the new sums. (4) The final dev run through the Desk on the rebased tip: fmt with no change, and test, clippy, doc, and format green; the END to vc and dc; release the slot at once. (5) After the landing: close each issue in the main checkout with the commit that fixes it, and I25b57ab with cc's fix; then doc commit B (stack-1130/docs-b-todo.md); then delete the branch ic/81f8-pre-fa57. Also propose to vc one new issue that the design agent found: the type scale and size.page.w are not in tokens.css, and components.css and preview.html write the type sizes and the version 0.1.0 by hand."
+  }
+}
