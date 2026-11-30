@@ -1,22 +1,23 @@
 /*
-  Cybri design system 0.1.0. The values of tokens.json, written by hand.
+  Cybri design system 0.1.0. tokens.zsh writes this file from tokens.json.
+  Do not edit it by hand: change tokens.json, and run tokens.zsh again.
   Dark first: :root holds the dark theme, and data-theme="light" on an
   element changes it and everything in it to the light theme.
 */
 :root {
   color-scheme: dark;
 
-  --ink: #0e1a1d;
-  --signal: #35c9d6; /* the drop and accents on ink: never on paper, never a status */
-  --paper: #f2f5f4;
-  --signal-deep: #0a6f7a; /* the drop, links, and labels on paper */
+  --ink: #0e1a1d; /* The dark ground, and text on paper. 16.2:1 with paper */
+  --signal: #35c9d6; /* The drop, and accents on ink. 8.8:1 on ink. Never on paper, and never a status */
+  --paper: #f2f5f4; /* Text on ink, and the light ground */
+  --signal-deep: #0a6f7a; /* The drop, links, and labels on paper. 5.4:1 on paper */
 
   --ground: #0e1a1d;
   --surface: #152528;
   --sunken: #091315;
   --line: #2b3d41;
   --text: #f2f5f4;
-  --muted: #97a8ac;
+  --muted: #97a8ac; /* Secondary text. 7.2:1 on ground, 6.4:1 on surface */
   --accent: #35c9d6;
   --on-accent: #0e1a1d;
 
@@ -60,7 +61,7 @@
   --sunken: #e2e9e8;
   --line: #c9d4d3;
   --text: #0e1a1d;
-  --muted: #4d5f63;
+  --muted: #4d5f63; /* Secondary text. 6.1:1 on ground, 5.4:1 on sunken */
   --accent: #0a6f7a;
   --on-accent: #f2f5f4;
 

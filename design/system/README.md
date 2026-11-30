@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-27T17:08:20Z:v0.1.0: ic - A very basic design system that follows from the brand pack"
+verblock: "2026-11-30T08:19:34Z:v0.1.1: ic - tokens.zsh writes tokens.css from tokens.json"
 ---
 
 # Cybri design system
@@ -10,12 +10,19 @@ A very basic design system for Cybri's screens: the web page that shows a cybrid
 
 | File             | Holds                                                                                   |
 | ---------------- | --------------------------------------------------------------------------------------- |
-| `tokens.json`    | The source of truth: colour, type, space, radius, and sizes                             |
-| `tokens.css`     | The same values as CSS custom properties                                                |
+| `tokens.json`    | The one source of the values: colour, type, space, radius, and sizes                    |
+| `tokens.zsh`     | The script that writes `tokens.css` from `tokens.json`                                  |
+| `tokens.css`     | The colours, fonts, space, radius, and touch size, as CSS custom properties             |
 | `components.css` | The components, as plain classes. It loads `tokens.css` and the two fonts               |
 | `preview.html`   | One page that shows each token and each component, in both themes. Open it in a browser |
 
-`tokens.css` is written by hand from `tokens.json`. A change to a value goes into both files.
+`tokens.json` is the one source of the values. `tokens.zsh` writes `tokens.css` from it, with jq. Do not edit `tokens.css` by hand. To change a value, edit `tokens.json`, and then run the script from the root of the repository:
+
+```sh
+zsh design/system/tokens.zsh
+```
+
+If a value in `tokens.json` is not of the right kind, eg a colour that is not a hex, the script stops and does not change `tokens.css`.
 
 ## Rules from the brand pack
 
