@@ -1097,8 +1097,9 @@ temps_are() {
 # writes the temp file of a binary or of the policy, it names the file in
 # the record. The remove takes away each temp file that the record names,
 # also one of a name that this checkout does not give, as an older install's
-# can be. A name in the record that is not in the bin dir or in the config
-# dir stops the remove before any change. AT-81f8306a.176.
+# can be. A record that the remove cannot read, and a name in the record
+# that is not in the bin dir or in the config dir, each stop the remove
+# before any change. AT-81f8306a.176.
 case_temps_record() {
   local record old keep
   local -a lines
@@ -1109,6 +1110,11 @@ case_temps_record() {
   must "the record names the temp file of each binary and of the policy, in the install's order" temps_are \
     $home/.local/bin/.cybri.cybri-next $home/.local/bin/.cybrid.cybri-next \
     $home/.local/bin/.cywkr.cybri-next $home/.config/cybri/policy.json.cybri-next
+  chmod 0000 $record
+  refused "the remove passes with a record that it cannot read" script remove
+  must "it says that it cannot read the record" out_has "permission denied"
+  must "it keeps the binaries" test -x $home/.local/bin/cybrid
+  chmod 0600 $record
   old=$home/.local/bin/.cybrid.v0.cybri-next keep=$home/.ssh/keep.cybri-next
   : >$old
   : >$keep
@@ -1384,7 +1390,7 @@ add_red 73 install "cybri_macos: parameter not set"
 add_plant install.zsh '  print -r -- $1 >>$cybri_temps_record' '  :'
 add_red 74 temps_record "NOT  the record names the temp file of each binary and of the policy, in the install's order"
 add_plant remove.zsh 'if [[ -f $cybri_temps_record ]]; then' 'if false; then'
-add_red 75 temps_record "NOT  the remove passes with a record that names a file in another dir"
+add_red 75 temps_record "NOT  the remove passes with a record that it cannot read"
 add_plant remove.zsh '    [[ (${place:h} == $cybri_bin_dir || ${place:h} == $cybri_config_dir) && $place == *$cybri_temp_suffix ]] ||' '    true ||'
 add_red 76 temps_record "NOT  the remove passes with a record that names a file in another dir"
 # The test that the last line of a file has no newline (Ic0fe1ff).
@@ -1400,6 +1406,10 @@ add_plant layout-added.zsh '    [[ -z $state ]] ||' '    true ||'
 add_red 80 copied_writer "NOT  it says that native/rust differs from HEAD"
 add_plant layout-added.zsh '      cybri_check_fresh $release $name' '      :'
 add_red 81 copied_writer "NOT  the writer passes for a build with no dep-info files"
+# The remove's read of the record of the temp files (Iceea221, the critic's
+# read of the Highlander fixes).
+add_plant remove.zsh '  recorded=(${(f)"$(<$cybri_temps_record)"})' '  recorded=(${(f)"$(cat -- $cybri_temps_record 2>/dev/null || true)"})'
+add_red 82 temps_record "NOT  the remove passes with a record that it cannot read"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

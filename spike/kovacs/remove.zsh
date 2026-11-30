@@ -173,7 +173,10 @@ for name in $cybri_binaries; do
 done
 temps+=("$(cybri_policy_next)")
 if [[ -f $cybri_temps_record ]]; then
-  for place in ${(f)"$(<$cybri_temps_record)"}; do
+  # An assignment, so that a record that the remove cannot read stops it:
+  # err_exit does not act on the word list of a for.
+  recorded=(${(f)"$(<$cybri_temps_record)"})
+  for place in $recorded; do
     [[ (${place:h} == $cybri_bin_dir || ${place:h} == $cybri_config_dir) && $place == *$cybri_temp_suffix ]] ||
       die "$cybri_temps_record names $place, which is not a temp file in the bin dir or in the config dir"
     (( ${temps[(Ie)$place]} )) || temps+=($place)
