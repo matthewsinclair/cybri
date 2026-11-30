@@ -1074,6 +1074,25 @@ all_cases=(
   option_equals record_refused cases_refused real_cases
 )
 
+# The case functions are the one home of the cases, and all_cases keeps
+# their order. So each case_<name> function must be in all_cases, and each
+# name in all_cases must be a case function: a case that is not in the list
+# never runs, and the run would still say that each case passed.
+zmodload zsh/parameter
+case_functions=(${${(Mk)functions:#case_*}#case_})
+for name in $case_functions; do
+  (( ${all_cases[(Ie)$name]} )) || {
+    print -r -- "try-macos: the function case_$name is not in all_cases, so the case would not run" >&2
+    exit 1
+  }
+done
+for name in $all_cases; do
+  (( ${case_functions[(Ie)$name]} )) || {
+    print -r -- "try-macos: all_cases names $name, but there is no function case_$name" >&2
+    exit 1
+  }
+done
+
 # run_case <scripts dir> <case>: runs the case on the scripts, in a
 # subshell, and gives its exit code.
 run_case() {
