@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.159",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/wire/shown.rs:474",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: a_list_s_items_take_their_bytes_and_a_comma_between_each_two (red in cc:s2). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

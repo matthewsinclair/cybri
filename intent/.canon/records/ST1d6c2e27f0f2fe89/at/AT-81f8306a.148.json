@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.148",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/cli/tests.rs:951",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: each_method_is_a_verb_but_the_methods_that_only_the_client_reaches (red in ic:4). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

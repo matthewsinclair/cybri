@@ -1,0 +1,14 @@
+{
+  "id": "01M8PV27N3SE6SF561K94Q6CEP",
+  "ts": "2026-11-30T18:21:52.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-1c95694d.1"
+  },
+  "payload": {
+    "reason": "hv's decision 89 took cc's plan of the host bank, whose package 4 removes lens_unknown. An unknown lens name is now invalid params (AC-81f8306a.4), and the test of facts' list against the host's readers is AT-81f8306a.12."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.168",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/job/run.rs:1265",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: a_replace_puts_the_new_file_in_place_and_a_failed_write_keeps_the_old_one (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

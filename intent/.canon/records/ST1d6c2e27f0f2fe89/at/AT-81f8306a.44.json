@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.44",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/view/tests.rs:240",
+  "covers": [
+    "AC-81f8306a.14"
+  ],
+  "status": "green",
+  "note": "Tests: a_result_s_admitted_is_the_time_of_the_first_admitted_entry (red in ic:1); a_result_s_workspace_ready_is_the_time_of_the_first_workspace_ready_entry (red in ic:1); a_result_s_admitted_is_null_before_its_entry (red in ic:2); a_result_s_workspace_ready_is_null_before_its_entry (red in ic:2); a_result_s_admitted_and_workspace_ready_go_on_the_wire_by_name_as_null_or_a_time (red in ic:3). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

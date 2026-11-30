@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.75",
+  "kind": "test",
+  "file": "spike/kovacs/try-macos.zsh:573",
+  "covers": [
+    "AC-81f8306a.30"
+  ],
+  "status": "green",
+  "note": "Tests: try-macos case install (its host bank checks; the case is AT-977dbfe3.1 too) (red in try-macos plants 13 21 22 23 24 25 (case install's plants 1 2 3 4 19 73 79 are AT-977dbfe3.1's or a helper's)). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

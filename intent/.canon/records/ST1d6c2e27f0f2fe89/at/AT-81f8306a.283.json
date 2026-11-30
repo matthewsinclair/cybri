@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.283",
+  "kind": "test",
+  "file": "tests/design.bats:113",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: tokens.css is what tokens.zsh writes from tokens.json (AT-81f8306a.283) (red in ic:6). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

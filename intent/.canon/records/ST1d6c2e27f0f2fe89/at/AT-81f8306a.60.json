@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.60",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/mcp/tests.rs:322",
+  "covers": [
+    "AC-81f8306a.11"
+  ],
+  "status": "green",
+  "note": "Tests: cybri_logs_asks_for_the_tail_and_gives_the_host_s_answer_as_it_came (red in cc:s2,ic:1,ic:2). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

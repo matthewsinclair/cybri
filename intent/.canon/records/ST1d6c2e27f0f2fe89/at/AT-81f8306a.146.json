@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.146",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/wire/line.rs:458",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: an_error_line_is_the_error_response_on_one_line_with_its_id_or_none (red in ic:4). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

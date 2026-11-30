@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.10",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/policy/tests.rs:1283",
+  "covers": [
+    "AC-81f8306a.1"
+  ],
+  "status": "green",
+  "note": "Tests: a_lane_s_memory_limit_needs_jobs_that_run_in_systemd_s_user_units (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

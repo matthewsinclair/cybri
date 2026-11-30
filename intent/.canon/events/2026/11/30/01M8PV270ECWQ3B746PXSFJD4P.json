@@ -1,0 +1,14 @@
+{
+  "id": "01M8PV270ECWQ3B746PXSFJD4P",
+  "ts": "2026-11-30T18:21:51.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-d81be5b7.1"
+  },
+  "payload": {
+    "text": "cybri_logs takes from, end or start, with end the default, lines from 1, and a budget of 16 KB by default and 40 KB at most, so that one answer stays under Claude Code's cap on an MCP answer. It makes one call of logs for the window that from and lines name, within its budget, and gives the host's answer as it came."
+  }
+}

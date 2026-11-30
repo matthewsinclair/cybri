@@ -1,0 +1,8 @@
+{
+  "id": "AC-81f8306a.34",
+  "text": "Each open issue of 2026-11-29 that hv's decision 100 put in the stack has its fix on main, and each new test of a fix fails in a planted red of the proof chain. vc's record of decision 100, which hv can overrule.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

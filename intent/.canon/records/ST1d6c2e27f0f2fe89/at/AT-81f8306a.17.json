@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.17",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/facade.rs:757",
+  "covers": [
+    "AC-81f8306a.2"
+  ],
+  "status": "green",
+  "note": "Tests: the_host_fills_each_run_s_lens_and_the_answer_and_the_status_name_each_one (red in cc:s3); a_status_with_a_task_s_counts_makes_its_fixture_and_reads_it_back (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

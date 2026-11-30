@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.129",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/cli/tests.rs:506",
+  "covers": [
+    "AC-81f8306a.17"
+  ],
+  "status": "green",
+  "note": "Tests: a_grant_that_the_hello_does_not_name_stops_before_it_reads_the_list (red in ic:1,ic:2,ic:3). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

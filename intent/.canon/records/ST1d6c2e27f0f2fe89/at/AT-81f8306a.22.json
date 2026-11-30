@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.22",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/model/refusal.rs:570",
+  "covers": [
+    "AC-81f8306a.17"
+  ],
+  "status": "green",
+  "note": "Tests: the_refusals_of_the_approvals_have_their_codes_and_their_details (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

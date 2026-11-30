@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-11-30 18:14Z
+heartbeat_at: 2026-11-30 18:16Z
 status: active
 focus: "vc, 2026-11-30 18:14Z by date -u: folded at the Desk's fold order of 17:57Z (hv's estate-wide localfold and compact). The proof chain is GREEN: 01M8PSCJQJ281VSCKB8YYNSFM2 on dc's tip ac84495b, one whole run (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). The stack: cc 6443920, ic ea688a01 (cb5094c6 plus the OWNERSHIP fix for Ia2c3cb7), dc ac84495b (I615d0ec last; install commit 3a9f7179). At the bounce: /in-session, pickup, read each seat's FOLDED and resume line, then land ac84495b by todo 45 and the ledger (vc's scratch, 20261129/land-81f8/ledger.md); hv types the push (decision 107). ic holds STaeb93a77076efadc for the next code cycle (decision 108). Rules: decisions 2, 4, and 5 of vc; a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; scan each board text against the names file before a commit; count a plan's proof chains, installs, record runs, and releases before it goes to hv (decision 90); book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only; label each option for hv in words."
 claims: []

@@ -3,6 +3,8 @@
   "text": "logs through a lens that the host has no reader for gets lens_unknown, with the lens in its detail and a next step that names the lenses of the host's facts. facts lists each lens that the host reads, and one test holds that list and the host's readers together. A submit whose task names a lens that the host does not read gets lens_unknown, and the host makes no job.",
   "kind": "test",
   "state": {
-    "is": "computed"
+    "is": "withdrawn",
+    "reason": "hv's decision 89 took cc's plan of the host bank, whose package 4 removes lens_unknown. An unknown lens name is now invalid params (AC-81f8306a.4), and the test of facts' list against the host's readers is AT-81f8306a.12.",
+    "by": "hv"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "AC-d81be5b7.1",
-  "text": "cybri_logs takes from, end or start, with end the default. With end, the client asks the host for the log at its largest budget and keeps the last lines that fit the tool's budget, in their order. The answer keeps the host's shown and total, gives the number of its first line, and says when its lines are the last lines of what the host gave.",
+  "text": "cybri_logs takes from, end or start, with end the default, lines from 1, and a budget of 16 KB by default and 40 KB at most, so that one answer stays under Claude Code's cap on an MCP answer. It makes one call of logs for the window that from and lines name, within its budget, and gives the host's answer as it came.",
   "kind": "test",
   "state": {
     "is": "computed"

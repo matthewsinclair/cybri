@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.34",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/lens/seal/tests.rs:65",
+  "covers": [
+    "AC-81f8306a.8"
+  ],
+  "status": "green",
+  "note": "Tests: a_line_is_taken_ignored_or_unread_by_its_commits_and_its_form (red in cc:s3); the_marks_the_versions_the_bound_of_gates_and_the_line_bound_keep_their_rules (red in cc:s1,cc:s3); a_line_split_across_chunks_and_a_last_line_with_no_lf_read_as_one_line (red in cc:s3); the_tests_are_the_sum_of_the_whole_counts_of_the_taken_gates (red in cc:s3). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

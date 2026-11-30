@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.40",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/send/tests.rs:133",
+  "covers": [
+    "AC-81f8306a.24"
+  ],
+  "status": "green",
+  "note": "Tests: a_send_goes_on_from_the_byte_that_the_hosts_refusal_of_its_bundle_names (red in ic:2); a_send_goes_on_from_the_bundles_size_when_the_host_holds_each_byte (red in ic:2); a_send_does_not_go_on_from_a_refusal_of_another_bundle (red in ic:1); a_send_does_not_go_on_from_a_refusal_that_names_no_byte_held (red in ic:1); a_send_does_not_go_on_from_a_byte_past_the_bundles_size (red in ic:1); a_send_does_not_go_on_from_a_refusal_of_another_kind (red in ic:1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

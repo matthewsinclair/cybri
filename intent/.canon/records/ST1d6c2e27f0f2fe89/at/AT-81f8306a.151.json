@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.151",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/mcp/tests.rs:1208",
+  "covers": [
+    "AC-81f8306a.34"
+  ],
+  "status": "green",
+  "note": "Tests: a_host_list_that_names_a_host_or_a_clone_twice_is_refused (red in ic:4). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

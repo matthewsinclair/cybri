@@ -1,0 +1,14 @@
+{
+  "id": "01M8PV26H0RGDMZZKWE9YFFVAR",
+  "ts": "2026-11-30T18:21:51.009Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-6afed86c.3"
+  },
+  "payload": {
+    "text": "The answer gives one row for each revision, in the list's order. A job that the host took is the revision and the host's answer as it came: its job, its lenses, and its exit_only_tasks. The tool adds no count of its own. A refusal is the revision and its refusal with the host's error object, and the tool goes on to the next revision, so a refusal does not undo the jobs before it. A link failure is the revision and failed with the client's words, because the host may or may not hold that job, and the tool stops; each revision after it is not_sent. The words say that a repeat of the same call is safe, because each request id gives the same job, so a repeat finishes the list with no second job."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.98",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/facade.rs:1197",
+  "covers": [
+    "AC-81f8306a.20"
+  ],
+  "status": "green",
+  "note": "Tests: a_secret_that_other_users_can_read_stops_its_task_as_a_host_fault (red in cc:s1); a_secret_is_read_only_from_a_private_file_of_its_own_user (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

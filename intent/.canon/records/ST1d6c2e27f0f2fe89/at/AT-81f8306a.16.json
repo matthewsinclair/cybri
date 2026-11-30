@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.16",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/policy/tests.rs:658",
+  "covers": [
+    "AC-81f8306a.3"
+  ],
+  "status": "green",
+  "note": "Tests: a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_lenses (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

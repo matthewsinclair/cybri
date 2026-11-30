@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.78",
+  "kind": "test",
+  "file": "tests/cases.bats:112",
+  "covers": [
+    "AC-81f8306a.27"
+  ],
+  "status": "green",
+  "note": "Tests: bats: the cases hold on each policy writer's output (red in cases-reds plants kovacs_case gyges_case step1_case grant_ceiling step1_field os_wrong count_check host_stub approver_entry approver_policy approver_no_key gyges_approver_null gyges_approver_extra no_release_build stale_release_build). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}

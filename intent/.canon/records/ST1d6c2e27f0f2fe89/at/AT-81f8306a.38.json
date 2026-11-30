@@ -1,0 +1,10 @@
+{
+  "id": "AT-81f8306a.38",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/devbin/tests.rs:70",
+  "covers": [
+    "AC-81f8306a.9"
+  ],
+  "status": "green",
+  "note": "Tests: the_pin_takes_an_accepted_devbin_only_when_each_file_is_as_its_manifest_says (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."
+}
