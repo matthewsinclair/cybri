@@ -1,0 +1,16 @@
+{
+  "id": "01M8P5TR4503VXFWCANPXGDFE0",
+  "ts": "2026-11-30T12:10:46.789Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100) and 09:57Z (hv's decision 103), and vc's bounce of 11:15Z. cc's final sha is 6443920 (tree 937f3ab), on fa57f0c with 37 commits, one for each issue, and the fmt fold done; ic, dc, and vc have it (12:09Z), and vc accepted the END (12:10Z). The final run took three tries and a doc run: try 1 red at the build (a thiserror message from I9aed621); try 2 red with 5 failures (four park tests needed a policy approver after I164a6f4's check; the TAP lens's tests named host, from I43a13c9); try 3 green at fmt, test rust (701 passed), and clippy, red at check doc (four private links); then check doc alone, green on the tree that the fold kept. vc withdrew a fourth whole run, because only doc text and comments changed after try 3. The two tests of the view of the TAP lens's lines are now in host/view/tests.rs, with vc's AT notes. The state of each issue and its sha: cc's scratch, 20261130/progress.md and final-map.txt. Next: todo 21's read of ic's If11ba4f commit before ic's final run; the red map cut on ic's final tip (todo 20), with its sums to dc; after the landing, the close of each issue (I6e790cd closes with f0831e4). The tests: AT-81f8306a.155 to .174, .200 to .202, .204, and .205; .203 stays unused, and the next id is .206."
+  }
+}
