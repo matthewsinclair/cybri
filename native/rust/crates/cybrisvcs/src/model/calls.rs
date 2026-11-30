@@ -716,11 +716,6 @@ mod tests {
   // that names its own revision, and AT-6afed86c.5 for one submit for each
   // revision and its request id.
 
-  /// The hex digits of a SHA-1 object id.
-  const SHA1_HEX: usize = 40;
-  /// The hex digits of a SHA-256 object id.
-  const SHA256_HEX: usize = 64;
-
   /// A revision of `len` hex digits: `head`, and then `fill` to the end.
   fn rev_from(head: &str, fill: char, len: usize) -> Rev {
     Rev::parse(&format!(
@@ -734,7 +729,7 @@ mod tests {
   /// of its own.
   fn nth_rev(index: usize) -> Rev {
     let head = format!("{index:0width$x}", width = REVISION_SUFFIX_HEX);
-    rev_from(&head, '0', SHA1_HEX)
+    rev_from(&head, '0', Rev::SHA1_HEX)
   }
 
   /// A work as a client sends it with a list of revisions: no revision of
@@ -873,7 +868,7 @@ mod tests {
       .cycle()
       .take(REVISION_SUFFIX_HEX)
       .collect();
-    for len in [SHA1_HEX, SHA256_HEX] {
+    for len in [Rev::SHA1_HEX, Rev::SHA256_HEX] {
       let id = request_at(&request(), &rev_from(&head, 'f', len)).unwrap();
       assert_eq!(id.as_str(), format!("{}{REVISION_MARK}{head}", request()));
     }
@@ -903,8 +898,8 @@ mod tests {
   #[test]
   fn submits_at_refuses_two_revisions_that_share_their_first_hex_digits() {
     let head = "a".repeat(REVISION_SUFFIX_HEX);
-    let first = rev_from(&head, 'b', SHA1_HEX);
-    let shared = rev_from(&head, 'c', SHA256_HEX);
+    let first = rev_from(&head, 'b', Rev::SHA1_HEX);
+    let shared = rev_from(&head, 'c', Rev::SHA256_HEX);
     for second in [first.clone(), shared] {
       let refused = submits_at(
         &request(),

@@ -332,8 +332,9 @@ fn count(value: &Value) -> Option<Option<u64>> {
 /// [`DIGITS_TOP`] as a float, for a count that JSON reads as one.
 const DIGITS_FLOAT: f64 = 999_999_999_999_999.0;
 
-/// A commit as a seal line gives it: `unknown`, or a full commit id with
-/// ` +dirty` or ` +unreadable` after it, or none. `None` for another text.
+/// A commit as a seal line gives it: `unknown`, or a full commit id, by
+/// [`Rev`]'s one rule, with ` +dirty` or ` +unreadable` after it, or none.
+/// `None` for another text.
 fn commit(text: &str) -> Option<Commit> {
   if text == "unknown" {
     return Some(Commit::Unknown);
@@ -344,11 +345,9 @@ fn commit(text: &str) -> Option<Commit> {
     Some((sha, "+unreadable")) => (sha, Some(SealMark::Unreadable)),
     Some(_) => return None,
   };
-  let full = matches!(sha.len(), 40 | 64)
-    && sha
-      .bytes()
-      .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
-  full.then(|| Commit::Sha(sha.to_owned(), mark))
+  Rev::parse(sha)
+    .ok()
+    .map(|full| Commit::Sha(full.as_str().to_owned(), mark))
 }
 
 #[cfg(test)]

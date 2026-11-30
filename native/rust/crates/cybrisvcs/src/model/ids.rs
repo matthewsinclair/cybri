@@ -29,8 +29,13 @@ pub enum IdError {
     /// The index of the first byte that is not allowed.
     at: usize,
   },
-  /// A revision is not a full object id of 40 or 64 lowercase hex digits.
-  #[error("a revision must be a full object id of 40 or 64 lowercase hex digits")]
+  /// A revision is not a full object id of [`Rev::SHA1_HEX`] or
+  /// [`Rev::SHA256_HEX`] lowercase hex digits.
+  #[error(
+    "a revision must be a full object id of {sha1} or {sha256} lowercase hex digits",
+    sha1 = Rev::SHA1_HEX,
+    sha256 = Rev::SHA256_HEX
+  )]
   NotFullRev,
   /// A verb has too many words, or a space that is not between two words.
   #[error("a verb is 1 to 4 words, with one space between two words")]
@@ -177,8 +182,8 @@ fn is_lower_hex(s: &str) -> bool {
   s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
-/// A full git object id of a commit: 40 lowercase hex digits for SHA-1, or 64
-/// for SHA-256.
+/// A full git object id of a commit: [`Rev::SHA1_HEX`] lowercase hex digits
+/// for SHA-1, or [`Rev::SHA256_HEX`] for SHA-256.
 ///
 /// A short id, a branch, and a tag are refused, because each one can name a
 /// different commit later. A proof of a run records the full id.
@@ -189,6 +194,12 @@ fn is_lower_hex(s: &str) -> bool {
 pub struct Rev(String);
 
 impl Rev {
+  /// The hex digits of a full SHA-1 object id.
+  pub const SHA1_HEX: usize = 40;
+
+  /// The hex digits of a full SHA-256 object id.
+  pub const SHA256_HEX: usize = 64;
+
   /// Checks `s` and makes the revision.
   pub fn parse(s: &str) -> Result<Self, IdError> {
     Self::try_from(s.to_owned())
@@ -204,7 +215,7 @@ impl TryFrom<String> for Rev {
   type Error = IdError;
 
   fn try_from(s: String) -> Result<Self, Self::Error> {
-    if matches!(s.len(), 40 | 64) && is_lower_hex(&s) {
+    if matches!(s.len(), Self::SHA1_HEX | Self::SHA256_HEX) && is_lower_hex(&s) {
       Ok(Self(s))
     } else {
       Err(IdError::NotFullRev)
