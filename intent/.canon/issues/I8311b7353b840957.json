@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I8311b7353b840957",
+  "origin": "01M8PGKVEH82J7MXGHVKQD0EEN",
+  "realised": true,
+  "slug": "the-remove-checks-each-job-s-lock-when-cybrid-an",
+  "title": "The remove checks each job's lock when cybrid and its service's sign are both gone",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-30",
+  "reporter": "Matthew Sinclair",
+  "body": "The remove (spike/kovacs/remove.zsh) asks cybrid for the jobs that run (cybrid running), and stops each one before it takes the data dir away. Since 69b3dcb on dc/81f8 (ST1d6c2e2/81f8), it stops when cybrid or the policy file is not there while cybrid's service is (on Linux, cybrid's unit file; on macOS, the agent in the account's user domain).\n\nA gap remains, from the fourth critic-shell read (low 4, dc's scratch, 20261130/fixes/critic-shell-last6.md). A person can take away both cybrid and the service's sign by hand while jobs still run:\n\n- On Linux: cybrid and its unit file are gone, but cybrid.service or the jobs' units are still active.\n- On macOS: the agent is booted out and cybrid is gone, but a cymgr runs on in a session of its own.\n\nThen the remove says that no job of the install can run, goes on, and step 5 takes the data dir away under the jobs.\n\nFix, for the next code cycle (hv's decision 90): with no cybrid, the remove checks each job's lock under the state dir's jobs dir (eg with lsof), and stops if a process holds one. On Linux it can also take an active cybrid.service or a link in default.target.wants as a sign of the service. Open question: is lsof on kovacs, and if not, which tool reads a lock's holder there.\n\nUntil then, spike/kovacs/README.md says to run the remove only with the install's cybrid, its policy file, and its service in place. vc puts the gap to hv as a residual of the install, and kovacs-sysadm reads it with the remove.\n"
+}

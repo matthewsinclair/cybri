@@ -1,0 +1,15 @@
+{
+  "id": "01M8PGKVEH82J7MXGHVKQD0EEN",
+  "ts": "2026-11-30T15:19:15.155Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I8311b7353b840957"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The remove checks each job's lock when cybrid and its service's sign are both gone"
+  }
+}
