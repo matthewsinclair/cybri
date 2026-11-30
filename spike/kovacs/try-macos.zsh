@@ -1045,7 +1045,7 @@ case_option_equals() {
 # AT-81f8306a.77 (AC-81f8306a.30), and AT-81f8306a.177 for the probe's read
 # of the record by the install's rules.
 case_record_refused() {
-  local record secrets
+  local record secrets line
   new_home record_refused
   must "the install passes on macOS" install_core
   record=$home/.config/cybri/key-lines
@@ -1096,6 +1096,15 @@ case_record_refused() {
   print -r -- "$(key_line core $root/hv.pub cybri-approver)" >>$record
   refused "the second form passes with a record whose approver is an identity too" script install --policy
   must "it says why" out_has "the approver core in $record is an identity's name too"
+  must "it changes nothing" unchanged installed
+  # The approver's type goes into the policy's JSON as it is, so a quote or a
+  # backslash in it would change the JSON's text.
+  cp $dir/key-lines.before $record
+  line=$(key_line hv $root/hv.pub cybri-approver)
+  print -r -- "${line/ ssh-ed25519 / ssh-ed25519\"\\x }" >>$record
+  refused "the second form passes with an approver's type that holds a quote and a backslash" \
+    script install --policy
+  must "it says why" out_has "is not a key line of the install's form"
   must "it changes nothing" unchanged installed
   # A record whose fill differs from the installed policy, so that a write of
   # the policy before the check of the secrets' directory shows (plant 54).
@@ -1718,6 +1727,10 @@ add_red 98 remove_no_cybrid "NOT  the remove passes with no cybrid while the age
 # third critic-shell read, its low 4).
 add_plant install.zsh '  (( rc == 1 )) || die "$serving names cannot check' '  true || die "$serving names cannot check'
 add_red 99 reserved_refused "NOT  it says that cybrid cannot check the name"
+# The parser keeps the quote and the backslash out of the approver's type
+# (the third critic-shell read, its low 5).
+add_plant layout-added.zsh "cybri_type_form='[^[:space:]\"\\\\]+'" "cybri_type_form='[^[:space:]]+'"
+add_red 100 record_refused "NOT  the second form passes with an approver's type that holds a quote and a backslash"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

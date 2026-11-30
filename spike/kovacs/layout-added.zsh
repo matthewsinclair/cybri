@@ -57,12 +57,15 @@ cybri_secrets_dir_fault() {
 # it, and a touch key for the approver needs a change of KEY_TYPES alone
 # (hv's decision 95). The rules of a name have their home in Rust too: the
 # scripts ask cybrid names (cybri_names_hold, helpers.zsh), so the parser of
-# a key line takes a name by a loose form, any bytes but white space.
-# cybri_line_parts takes the parts after the address by the index of their
-# group, so the address form must keep its one group, and the other forms
-# must have none.
+# a key line takes a name by a loose form, any bytes but white space. The
+# type of the approver's key goes into the policy's JSON as it is
+# (cybri_approver_entry), so its form keeps white space, the quote, and the
+# backslash out, and Rust checks the rest. cybri_line_parts takes the parts
+# after the address by the index of their group, so the address form must
+# keep its one group, and the other forms must have none.
 cybri_address_form='[0-9]{1,3}(\.[0-9]{1,3}){3}'
 cybri_key_form='[A-Za-z0-9+/]+={0,2}'
+cybri_type_form='[^[:space:]"\\]+'
 cybri_key_type=ssh-ed25519
 
 # The comment that ends the approver's key line (package 17): an agent's
@@ -103,7 +106,7 @@ cybri_approver_line() {
 # report of each line call it.
 cybri_line_parts() {
   local address type key mark name kind line
-  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" ([^[:space:]]+) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):([^[:space:]]+)\$" ]] || return 1
+  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_type_form}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):([^[:space:]]+)\$" ]] || return 1
   address=$match[1] type=$match[3] key=$match[4] mark=$match[5] name=$match[6]
   if [[ $mark == $cybri_approver_mark ]]; then
     kind=approver
