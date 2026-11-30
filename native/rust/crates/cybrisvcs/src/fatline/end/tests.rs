@@ -919,3 +919,39 @@ fn a_cut_that_takes_more_than_its_share_is_an_error() {
     "{refused:?}"
   );
 }
+
+/// The acceptance test AT-81f8306a.147, for I008b712: each column of a task
+/// row is the name of a field of the task's status or of its test counts, as
+/// serde writes them, and the row's value in that column is that field's.
+#[test]
+fn each_task_column_is_a_field_of_a_task_s_status_or_counts_as_serde_writes_it() {
+  let status = TaskStatus {
+    task: TaskPath::Item { step: 1, item: 3 },
+    state: TaskState::Ended,
+    end: Some(TaskEnd::Exited { code: 1 }),
+    took: Some(Millis(812)),
+    tests: Some(TestCounts {
+      planned: Some(9),
+      ok: 6,
+      not_ok: 1,
+      skipped: 2,
+      todo: 3,
+      ..TestCounts::default()
+    }),
+    seal: None,
+  };
+  let fields = serde_json::to_value(&status).unwrap();
+  let counts = serde_json::to_value(status.tests).unwrap();
+  let model: Vec<serde_json::Value> = TASK_COLUMNS
+    .iter()
+    .map(|column| {
+      fields
+        .get(*column)
+        .or_else(|| counts.get(*column))
+        .cloned()
+        .unwrap_or_else(|| panic!("{column} is a field of neither the status nor its counts"))
+    })
+    .collect();
+  let row = serde_json::to_value(TaskRow::of(&status)).unwrap();
+  assert_eq!(row, serde_json::Value::Array(model));
+}
