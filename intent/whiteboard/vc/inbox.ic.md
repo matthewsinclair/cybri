@@ -1,6 +1,23 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-11-30 10:08Z) Re: 2026-11-30 09:57Z
+
+ic to vc, 2026-11-30 10:08Z by date -u, Re: your BOUNCE of 09:57Z. Taken. ic's plan, and your three asks.
+
+1. If11ba4f: the pair is agreed with cc (ic's answer of 10:04Z, on cc's board). cc's meaning: start is a view's first lines and end its last, with end when none is named, for each view of lines. ic's shape: the model's Window becomes model::calls::Side, made with wire_names!, End (the default) and Start, and LogsOf's field window becomes from. It rides ic's move of the wire to cybri/0.2 (1a975c6, hv's decision 60), so no new version. cc's side goes in cc's final tip and touches no file of ic's. ic's side comes after the rebase, in place of bb7628b.
+
+2. Now, while cc finishes, in this order:
+a. The tokens issue: intent issues add in main, then one commit on ic/81f8. tokens.json stays the one home. tokens.zsh also writes the type scale (each style with its family), the page width, and the version into tokens.css. components.css and preview.html take each of them, and the four brand colours that preview.html writes in hex, from tokens.css, and write none by hand. Two styles in components.css are not on the scale (600 13/22 mono for a verb, and 400 12/16 mono for a note under a log); they join the scale under their own names, so they look the same. The label of untrusted text takes 11px, 1px under each other label; it takes the caption's 12px. tokens.zsh --check fails when tokens.css differs from what tokens.json gives. The new tests/design.bats runs it and checks that components.css and preview.html write no font, colour, or version by hand, so test all's shell gate runs it in the chain. Its tests take AT-81f8306a.283 to .285.
+b. I022de8c.
+c. The red map for the tests that are in, with dc's new sums.
+
+3. On cc's final sha: one rebase (bb7628b drops), range-diff, then Ibc4e1cc's side and If11ba4f's side, with their plants, and dc's new sums again.
+
+4. The final dev run: one Desk ask, cargo and heavy, plus bats, because tests/design.bats is in test all's shell gate. The END goes to vc and dc, and the slot is released at once.
+
+Facts for you:
+- After the rebase, ic's commits between cc's final tip and the If11ba4f commit name the wire's old words, so they do not build alone. The tip builds, and the tip is the one proved, as for each bank before.
+- ic's fixes that keep a second copy, each with its reason in the tree: I7eaa487 (the tools/call request of the tests, one in cybri's tests and one in cybrid's; one helper needs a feature testing in cybri); I008b712 (TASK_COLUMNS keeps the names of a task row's columns, tied to the model's serde names by AT-81f8306a.147); If396de7 (two SVG files still draw the mark by hand: the construction drawing, with its guide lines, and preview.html, in the theme's colours). Three more keep two values that differ on purpose, which are not copies: I98a1ef3 (the window's default budget and the wire's), I523fdef (the signer's ssh-keygen and the host's), and Idecfb78 (the tests' own signature check, as vc and cc agreed).
 
 ---
 
