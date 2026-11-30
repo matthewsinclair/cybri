@@ -23,8 +23,8 @@ use std::collections::BTreeSet;
 use crate::model::TestCounts;
 use crate::model::calls::Window;
 use crate::model::lines::{Ends, Lines, Splitter};
-use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
+use crate::wire::{Untrusted, count};
 
 /// The most bytes of one line that the lens reads. It skips the rest of a
 /// longer line, because no TAP line is that long, and the line still counts.
@@ -67,7 +67,7 @@ impl Tap {
   /// A lens that has read nothing, and that keeps the first lines of the
   /// failures, as many as the largest budget can show.
   pub fn new() -> Tap {
-    let most = usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX);
+    let most = Budget::MAX.room();
     Tap::keeping(Ends::new(Window::Head, None, most))
   }
 
@@ -223,7 +223,7 @@ impl Stream {
         .iter()
         .filter(|&&number| (1..=planned).contains(&number))
         .count();
-      planned.saturating_sub(u64::try_from(seen).unwrap_or(u64::MAX))
+      planned.saturating_sub(count(seen))
     })
   }
 }

@@ -107,11 +107,7 @@ impl Seal {
       unread_lines: 0,
       versions: Vec::new(),
       causes: BTreeSet::new(),
-      shown: Ends::new(
-        Window::Head,
-        None,
-        usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX),
-      ),
+      shown: Ends::new(Window::Head, None, Budget::MAX.room()),
     }
   }
 

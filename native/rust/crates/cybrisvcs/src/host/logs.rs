@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 
 use super::Host;
 use super::registry::Record;
-use super::view::{self, LineCount, Lines, room};
+use super::view::{self, LineCount, Lines};
 use crate::job::files::HostLenses;
 use crate::job::scrub::{Scrubber, chunks};
 use crate::job::seal::for_each_chunk;
@@ -56,7 +56,7 @@ impl Host {
         scrubber,
       ),
       Some(lens) => {
-        let ends = Ends::new(asked.window, asked.lines, room(asked.budget));
+        let ends = Ends::new(asked.window, asked.lines, asked.budget.room());
         let rev = &record.spec.work.workspace.rev;
         lens_lines(lens, rev, &log, began, ends, scrubber)
       }
@@ -91,7 +91,7 @@ impl Host {
       let held = if kept.is_empty() {
         let log = self.log(&record.id, task, Stream::Stdout);
         let rev = &record.spec.work.workspace.rev;
-        let ends = Ends::new(Window::Head, None, room(budget));
+        let ends = Ends::new(Window::Head, None, budget.room());
         lens_lines(lens, rev, &log, began, ends, scrubber.as_ref())?
       } else {
         let copies: Vec<PathBuf> = kept

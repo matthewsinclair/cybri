@@ -12,6 +12,7 @@ use serde_json::Value;
 
 use crate::model::LensName;
 use crate::model::ids::{LaneName, RepoName, Rev, TaskPath, VerbName};
+use crate::wire::count;
 
 /// A length of time in whole seconds.
 #[derive(
@@ -286,7 +287,7 @@ impl Work {
   pub fn exit_only_tasks(&self) -> Result<u64, WorkError> {
     let tasks = self.plan()?;
     let exit_only = tasks.iter().filter(|task| !task.counts_tests()).count();
-    Ok(u64::try_from(exit_only).unwrap_or(u64::MAX))
+    Ok(count(exit_only))
   }
 }
 

@@ -12,6 +12,7 @@ use std::path::Path;
 use crate::model::event::LogSeal;
 use crate::model::ids::Sha256Hasher;
 use crate::model::lines::Splitter;
+use crate::wire::count;
 
 /// The size of each read of a log.
 const CHUNK: usize = 64 * 1024;
@@ -81,10 +82,6 @@ pub fn for_each_chunk(path: &Path, mut each: impl FnMut(&[u8])) -> io::Result<()
       Err(error) => return Err(error),
     }
   }
-}
-
-fn count(n: usize) -> u64 {
-  u64::try_from(n).unwrap_or(u64::MAX)
 }
 
 #[cfg(test)]

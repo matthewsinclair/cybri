@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 use crate::model::event::{EventKind, Millis, Timestamp};
 use crate::model::ids::TaskPath;
 use crate::model::verdict::{Outcome, Verdict};
+use crate::wire::count;
 
 /// One line of a job's comlog.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -275,10 +276,6 @@ fn io_error(what: &'static str, path: &Path, source: io::Error) -> ComlogError {
     path: path.to_owned(),
     source,
   }
-}
-
-fn count(n: usize) -> u64 {
-  u64::try_from(n).unwrap_or(u64::MAX)
 }
 
 #[cfg(test)]

@@ -10,8 +10,8 @@ use std::collections::VecDeque;
 use std::num::NonZeroU64;
 
 use crate::model::calls::Window;
-use crate::wire::Untrusted;
 use crate::wire::shown::{ListBytes, size};
+use crate::wire::{Untrusted, count};
 
 /// The lines that one end of a view holds.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -215,9 +215,7 @@ impl Splitter {
   }
 
   fn hold(&mut self, bytes: &[u8]) {
-    self.len = self
-      .len
-      .saturating_add(u64::try_from(bytes.len()).unwrap_or(u64::MAX));
+    self.len = self.len.saturating_add(count(bytes.len()));
     if let Some(&byte) = bytes.last() {
       self.last = Some(byte);
     }

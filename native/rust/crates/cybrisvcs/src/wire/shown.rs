@@ -162,7 +162,7 @@ pub enum FitError {
 /// within the budget. What does not fit is left out, and `total` counts it.
 pub fn fit<T: Serialize>(items: Vec<T>, budget: Budget) -> Result<Shown<T>, FitError> {
   let total = items.len() as u64;
-  fit_within(items, total, bytes_of(budget))
+  fit_within(items, total, budget.room())
 }
 
 /// The bytes that the JSON of a `Shown` with no items takes, for a list of
@@ -265,7 +265,7 @@ pub fn size<T: Serialize>(value: &T) -> Result<usize, EncodeError> {
 /// A frame over the budget gets [`FitError::AnswerNoRoom`].
 pub fn free<T: Serialize>(answer: &T, budget: Budget) -> Result<usize, FitError> {
   let frame = size(answer)?;
-  let budget = bytes_of(budget);
+  let budget = budget.room();
   budget
     .checked_sub(frame)
     .ok_or(FitError::AnswerNoRoom { frame, budget })
@@ -290,11 +290,6 @@ pub fn take<T: Serialize>(
   };
   *free = place.saturating_sub(size(&shown)?);
   Ok(shown)
-}
-
-/// A budget's bytes.
-fn bytes_of(budget: Budget) -> usize {
-  usize::try_from(budget.bytes()).unwrap_or(usize::MAX)
 }
 
 #[cfg(test)]

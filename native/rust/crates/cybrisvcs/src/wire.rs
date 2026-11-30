@@ -31,3 +31,9 @@ pub use method::{Method, Reach};
 pub use shown::Shown;
 pub use untrusted::Untrusted;
 pub use version::ProtoVersion;
+
+/// A length, eg of a list or of a text, as the wire's `u64`. A length that
+/// a `u64` cannot hold saturates.
+pub fn count(length: usize) -> u64 {
+  u64::try_from(length).unwrap_or(u64::MAX)
+}

@@ -26,9 +26,9 @@ use crate::model::seal::{ErrorsFile, SealVerdict};
 use crate::model::state::{JobState, TaskState};
 use crate::model::verdict::{Outcome, fold, outcome_once_ended, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
-use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
 use crate::wire::shown::{FitError, ListBytes, Shown, ShownError, frame_len, free, size, take};
+use crate::wire::{Untrusted, count};
 
 /// What a host says of itself in each result.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -118,7 +118,7 @@ impl LineCount {
   /// A count that keeps the lines of the end `window`, at most `most` of
   /// them, as many as the budget can show.
   pub fn windowed(window: Window, most: Option<NonZeroU64>, budget: Budget) -> LineCount {
-    let room = room(budget);
+    let room = budget.room();
     LineCount {
       ends: Ends::new(window, most, room),
       split: Splitter::new(room),
@@ -142,11 +142,6 @@ impl LineCount {
       .finish(|line| take_line(&mut self.ends, &mut self.before, line));
     self.ends.lines(self.before)
   }
-}
-
-/// The most bytes of the lines that a view of the budget can show.
-pub(crate) fn room(budget: Budget) -> usize {
-  usize::try_from(budget.bytes()).unwrap_or(usize::MAX)
 }
 
 /// Gives the window one line of the log, which `before` bytes of the log come
@@ -233,9 +228,9 @@ pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
 /// take a few bytes, so a status shows them all.
 pub fn status(record: &Record, state: JobState, budget: Budget) -> Result<JobStatus, ViewError> {
   let lenses = record.spec.work.lenses();
-  let steps = count(&lenses);
+  let steps = count(lenses.len());
   let tasks = tasks(record)?;
-  let total = count(&tasks);
+  let total = count(tasks.len());
   let mut view = JobStatus {
     job: record.id.clone(),
     state,
@@ -308,7 +303,7 @@ pub fn verb_of(record: &Record, task: TaskPath) -> Result<Option<VerbName>, View
 /// The answer of `approvals.list`: the parked jobs, cut to the largest
 /// budget that an answer takes.
 pub fn approvals(jobs: Vec<ParkedJob>) -> Result<Approvals, ViewError> {
-  let total = count(&jobs);
+  let total = count(jobs.len());
   let mut view = Approvals {
     jobs: Shown::cut(Vec::new(), total)?,
   };
@@ -365,7 +360,7 @@ pub fn result(
   let counted = counted(&plan, &ends, verdict.is_some());
   let folded = fold(&counted, &ends);
   let mut tally = folded.tally;
-  tally.planned = count(&plan);
+  tally.planned = count(plan.len());
   let work = accepted(&record.entries)
     .ok_or_else(|| ViewError::NotAccepted {
       job: record.id.clone(),
@@ -385,8 +380,8 @@ pub fn result(
       })
     })
     .collect::<Result<_, ViewError>>()?;
-  let reasons_total = count(&folded.reasons);
-  let failures_total = count(&failed);
+  let reasons_total = count(folded.reasons.len());
+  let failures_total = count(failed.len());
   let mut view = JobResult {
     job: record.id.clone(),
     state,
@@ -598,11 +593,6 @@ fn times(record: &Record) -> Result<Times, ViewError> {
     started: at(|kind| matches!(kind, EventKind::TaskStarted { .. })),
     ended: at(|kind| matches!(kind, EventKind::JobEnded { .. })),
   })
-}
-
-/// The count of a list, as a list's total.
-fn count<T>(items: &[T]) -> u64 {
-  u64::try_from(items.len()).unwrap_or(u64::MAX)
 }
 
 #[cfg(test)]

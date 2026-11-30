@@ -16,6 +16,7 @@ use rustix::fs::{CWD, Mode, OFlags, openat};
 
 use crate::job::scrub::Scrubber;
 use crate::model::ids::SecretName;
+use crate::wire::count;
 
 /// The fewest bytes of a value. A shorter one cannot be kept out of a log,
 /// because it would match too much of it (insight 7).
@@ -92,7 +93,7 @@ pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
     return Err(SecretError::Mode { name: name.clone() });
   }
   let mut value = Vec::new();
-  let most = u64::try_from(VALUE_MAX + 2).unwrap_or(u64::MAX);
+  let most = count(VALUE_MAX + 2);
   file.take(most).read_to_end(&mut value).map_err(open)?;
   if value.last() == Some(&b'\n') {
     value.pop();

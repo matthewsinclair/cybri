@@ -73,7 +73,7 @@ use crate::model::ids::{IdentityName, RepoName, Rev, Sha256, Sha256Hasher};
 use crate::model::refusal::Refusal;
 use crate::model::tree::{BundleError, Held, Receipt, TreeHave, TreePut};
 use crate::model::work::Workspace;
-use crate::wire::Untrusted;
+use crate::wire::{Untrusted, count};
 
 /// How long the host keeps a transfer that takes no chunk, and the answer
 /// of a finished transfer.
@@ -570,7 +570,7 @@ fn remove_tree(path: &Path) -> io::Result<()> {
 fn read_head(path: &Path) -> io::Result<Vec<u8>> {
   let mut head = Vec::new();
   fs::File::open(path)?
-    .take(u64::try_from(HEADER_MAX).unwrap_or(u64::MAX))
+    .take(count(HEADER_MAX))
     .read_to_end(&mut head)?;
   Ok(head)
 }
@@ -612,7 +612,7 @@ impl Mirror for HostMirror {
     let chunk = Chunk {
       size: put.size,
       offset: put.offset,
-      len: u64::try_from(put.data.len()).unwrap_or(u64::MAX),
+      len: count(put.data.len()),
     };
     let mut transfers = self
       .transfers

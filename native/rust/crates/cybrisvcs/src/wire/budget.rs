@@ -48,6 +48,12 @@ impl Budget {
   pub const fn bytes(self) -> u32 {
     self.0
   }
+
+  /// The budget in bytes as a `usize`: the most bytes that a view of the
+  /// budget can show, eg the lines of a window.
+  pub fn room(self) -> usize {
+    usize::try_from(self.0).unwrap_or(usize::MAX)
+  }
 }
 
 impl Default for Budget {
