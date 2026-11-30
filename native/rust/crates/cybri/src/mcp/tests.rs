@@ -1253,3 +1253,25 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
   want.extend((0..=failed_at).map(|_| Method::Submit.as_str().to_owned()));
   assert_eq!(host.join().unwrap(), want);
 }
+
+/// The acceptance test AT-81f8306a.151, for I345d11e: a host list that names
+/// a host twice, or a clone twice, is refused, as each file that a person
+/// writes is, so it loses no entry.
+#[test]
+fn a_host_list_that_names_a_host_or_a_clone_twice_is_refused() {
+  let host = r#"{ "socket": "/run/cybri/a.sock" }"#;
+  let once = format!(r#"{{ "hosts": {{ "h1": {host} }}, "clones": {{ "devbin": "/src/a" }} }}"#);
+  assert!(serde_json::from_str::<ListShape>(&once).is_ok(), "{once}");
+  let twice = [
+    format!(r#"{{ "hosts": {{ "h1": {host}, "h1": {host} }} }}"#),
+    format!(
+      r#"{{ "hosts": {{ "h1": {host} }}, "clones": {{ "devbin": "/src/a", "devbin": "/src/b" }} }}"#
+    ),
+  ];
+  assert!(
+    twice
+      .iter()
+      .all(|text| serde_json::from_str::<ListShape>(text).is_err()),
+    "{twice:?}"
+  );
+}

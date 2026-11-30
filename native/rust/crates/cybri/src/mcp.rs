@@ -70,6 +70,7 @@ use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
+use cybrisvcs::wire::unique;
 use cybrisvcs::wire::{Budget, Method};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -383,8 +384,11 @@ impl Options {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ListShape {
+  // A file that a person writes refuses a host or a clone named twice, so
+  // it loses no entry.
+  #[serde(deserialize_with = "unique::map")]
   hosts: BTreeMap<String, HostShape>,
-  #[serde(default)]
+  #[serde(default, deserialize_with = "unique::map")]
   clones: BTreeMap<RepoName, PathBuf>,
 }
 
