@@ -60,7 +60,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::fatline::lines::{Received, read_message, write_line};
+use crate::fatline::lines::{Received, read_message, timed_out, write_line};
 use crate::model::calls::{
   ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
   Submitted, Wait, Waited,
@@ -449,7 +449,7 @@ fn connection(
     let line = match read {
       // A connection that drains has answered each line on its stream: its
       // read waited for DRAIN_WAIT, and no line came.
-      Err(error) if drains && drained(&error) => return Ok(()),
+      Err(error) if drains && timed_out(&error) => return Ok(()),
       Err(error) => return Err(ServeError::Stream(error)),
       Ok(Received::End) => return Ok(()),
       Ok(Received::Refused(error)) => no_id_line(error.to_error_object())?,
@@ -467,16 +467,6 @@ fn connection(
     };
     write_line(&mut writer, &line).map_err(ServeError::Stream)?;
   }
-}
-
-/// True for the error of a read whose wait passed with no byte, which ends
-/// a connection that drains. Unix gives `WouldBlock` for it, and other
-/// systems can give `TimedOut`.
-fn drained(error: &io::Error) -> bool {
-  matches!(
-    error.kind(),
-    io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
-  )
 }
 
 /// The outcome of one request: its result, or its error object. `caller` is

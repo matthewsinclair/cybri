@@ -39,7 +39,7 @@ use serde::de::DeserializeOwned;
 use serde_json::Value;
 
 use crate::fatline::bridge::REMOTE_COMMAND;
-use crate::fatline::lines::{Received, SendError, read_message, write_message};
+use crate::fatline::lines::{Received, SendError, read_message, timed_out, write_message};
 use crate::fatline::trace::{READ, SENT, Tee, Trace};
 use crate::wire::envelope::{Id, Message, Outcome, Request, ResultError};
 use crate::wire::error::{ErrorKind, ErrorObject};
@@ -549,16 +549,9 @@ impl Client {
         ClientError::Refused(object) if object.kind() == ErrorKind::ProtoVersion => {
           ClientError::Version(object)
         }
-        ClientError::Stream(error)
-          if matches!(
-            error.kind(),
-            io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
-          ) =>
-        {
-          ClientError::NoAnswer {
-            waited_ms: wait.unwrap_or_default().as_millis(),
-          }
-        }
+        ClientError::Stream(error) if timed_out(&error) => ClientError::NoAnswer {
+          waited_ms: wait.unwrap_or_default().as_millis(),
+        },
         other => other,
       })?;
     let host = serde_json::from_value(answer).map_err(ClientError::Shape)?;
@@ -677,17 +670,10 @@ impl Connection {
         .map_err(ClientError::Stream)?;
     }
     let received = read_message(&mut self.reader).map_err(|error| match within {
-      Some(within)
-        if matches!(
-          error.kind(),
-          io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
-        ) =>
-      {
-        ClientError::NoAnswerWithin {
-          method,
-          waited_ms: within.as_millis(),
-        }
-      }
+      Some(within) if timed_out(&error) => ClientError::NoAnswerWithin {
+        method,
+        waited_ms: within.as_millis(),
+      },
       _ => ClientError::Stream(error),
     })?;
     let response = match received {

@@ -92,6 +92,17 @@ pub fn read_message<R: BufRead>(reader: &mut R) -> io::Result<Received> {
   })
 }
 
+/// True for the error of a read whose wait passed with no byte. Unix gives
+/// `WouldBlock` for it, and other systems can give `TimedOut`. Each wait of
+/// fatline on a read of a stream asks this, so a wait that passed is never
+/// taken for a failure of the stream.
+pub(crate) fn timed_out(error: &io::Error) -> bool {
+  matches!(
+    error.kind(),
+    io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+  )
+}
+
 /// Why a message did not go on the stream.
 #[derive(Debug, thiserror::Error)]
 pub enum SendError {
@@ -303,5 +314,32 @@ mod tests {
       Received::Refused(error) => assert_eq!(error.kind(), crate::wire::ErrorKind::LineTooLong),
       other => panic!("the line read as {other:?}"),
     }
+  }
+
+  /// The acceptance test AT-81f8306a.143, for I22ba504: the two kinds of
+  /// error of a read whose wait passed are a wait that passed, and each
+  /// other kind is not.
+  #[test]
+  fn a_read_s_wait_passed_on_would_block_and_on_timed_out_alone() {
+    use std::io::ErrorKind;
+    let passed = [ErrorKind::WouldBlock, ErrorKind::TimedOut];
+    let others = [
+      ErrorKind::BrokenPipe,
+      ErrorKind::ConnectionReset,
+      ErrorKind::Interrupted,
+      ErrorKind::UnexpectedEof,
+      ErrorKind::Other,
+    ];
+    let kinds: Vec<(ErrorKind, bool)> = passed
+      .iter()
+      .chain(&others)
+      .map(|kind| (*kind, timed_out(&io::Error::from(*kind))))
+      .collect();
+    let want: Vec<(ErrorKind, bool)> = passed
+      .iter()
+      .map(|kind| (*kind, true))
+      .chain(others.iter().map(|kind| (*kind, false)))
+      .collect();
+    assert_eq!(kinds, want);
   }
 }
