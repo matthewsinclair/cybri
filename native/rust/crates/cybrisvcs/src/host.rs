@@ -58,7 +58,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use crate::host::admission::{Asked, Book, Launch, Seen, caller_of, name_of};
+use crate::host::admission::{Asked, Book, Launch, Seen};
 use crate::host::approval::Checked;
 use crate::host::devbin::Pin;
 use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
@@ -314,7 +314,7 @@ impl Host {
     };
     let project = placed.project;
     let digest = WorkDigest::of(&work).map_err(Refusal::internal)?;
-    let who = name_of(caller).map_err(Refusal::internal)?;
+    let who = caller.comlog_name().map_err(Refusal::internal)?;
     if placed.waits {
       // The approver signs only a work that the list showed, so a work that
       // the list cannot show is refused now.
@@ -326,7 +326,7 @@ impl Host {
         &work,
         &project.surface,
         longest,
-        identity_of(caller),
+        caller.identity().cloned(),
         digest,
       )
       .map_err(|why| Refusal::WorkRefused { why })?
@@ -460,7 +460,7 @@ impl Host {
       eprintln!("cybrid: job {job}: the grant's signature does not verify: {why}");
       return Err(Refusal::SignatureRefused { job });
     }
-    let by = name_of(caller).map_err(Refusal::internal)?;
+    let by = caller.comlog_name().map_err(Refusal::internal)?;
     // A cancel or another grant can have come while ssh-keygen ran, so the
     // book is asked again, and held until the grant is on disk.
     let mut book = shared.book();
@@ -595,7 +595,7 @@ impl Host {
     if self.state(caller, job)? == JobState::Ended {
       return Ok(JobState::Ended);
     }
-    let by = name_of(caller).map_err(Refusal::internal)?;
+    let by = caller.comlog_name().map_err(Refusal::internal)?;
     let dir = shared.state.job(job);
     dir
       .write_cancel(&CancelAsk { by: by.clone() })
@@ -675,7 +675,7 @@ impl Shared {
       accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: id.clone() })?;
     let cancel = dir.read_cancel()?;
     let mut book = self.book();
-    book.accept(caller_of(who), request, work, id.clone());
+    book.accept(Caller::of_comlog_name(who), request, work, id.clone());
     let from = resume(&record.entries, self.cymgr_runs(&dir)?, cancel.is_some());
     match from {
       Resume::Ended { .. } => {
@@ -1001,7 +1001,7 @@ fn parked_row(
     work,
     &record.spec.surface,
     job.clone(),
-    identity_of(&caller_of(who)),
+    Caller::of_comlog_name(who).identity().cloned(),
     digest,
   )
   .map_err(|source| HostError::Plan { job, source })?;
@@ -1051,14 +1051,6 @@ fn row_of(
     },
     tasks,
   }))
-}
-
-/// The identity of a caller, or `None` for the host's own user.
-fn identity_of(caller: &Caller) -> Option<IdentityName> {
-  match caller {
-    Caller::Local => None,
-    Caller::Agent(identity) | Caller::Approver(identity) => Some(identity.clone()),
-  }
 }
 
 /// Refuses a grant of a job that the host does not have, or that is not

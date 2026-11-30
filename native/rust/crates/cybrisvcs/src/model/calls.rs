@@ -47,6 +47,49 @@ pub enum Caller {
   Approver(IdentityName),
 }
 
+/// The name that stands for the host's own user ([`Caller::Local`]) in a
+/// comlog. The host's policy and the bridge refuse an identity of this
+/// name.
+pub const LOCAL: &str = "local";
+
+impl Caller {
+  /// The caller that a hello names, before the host's policy admits it:
+  /// the host's own user for a hello with no identity, and an agent for an
+  /// identity. The policy admits the agent that is its approver as
+  /// [`Caller::Approver`].
+  pub fn named(identity: Option<IdentityName>) -> Caller {
+    identity.map_or(Caller::Local, Caller::Agent)
+  }
+
+  /// The caller's identity, or `None` for the host's own user.
+  pub fn identity(&self) -> Option<&IdentityName> {
+    match self {
+      Caller::Local => None,
+      Caller::Agent(identity) | Caller::Approver(identity) => Some(identity),
+    }
+  }
+
+  /// The caller's name in a comlog: its identity, or [`LOCAL`] for the
+  /// host's own user.
+  pub fn comlog_name(&self) -> Result<IdentityName, IdError> {
+    match self.identity() {
+      Some(identity) => Ok(identity.clone()),
+      None => IdentityName::parse(LOCAL),
+    }
+  }
+
+  /// The caller that a name in a comlog stands for: the host's own user for
+  /// [`LOCAL`], and an agent for each other name. A job's owner is never the
+  /// approver, because the approver submits nothing.
+  pub fn of_comlog_name(name: IdentityName) -> Caller {
+    if name.as_str() == LOCAL {
+      Caller::Local
+    } else {
+      Caller::Agent(name)
+    }
+  }
+}
+
 /// The params of `submit`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -490,6 +533,24 @@ mod tests {
   use crate::wire::Message;
   use crate::wire::envelope::{Id, Response};
   use crate::wire::line::{decode_line, encode_line};
+
+  // AT-81f8306a.156: Caller is the one home of a caller's identity
+  // (Iec04085). A hello with no identity names the host's own user, and one
+  // with an identity names an agent. A caller's name in a comlog reads back
+  // as the same caller, with LOCAL for the host's own user.
+  #[test]
+  fn a_hello_names_its_caller_and_a_caller_s_name_in_a_comlog_reads_back() {
+    let core = IdentityName::parse("core").unwrap();
+    assert_eq!(Caller::named(None), Caller::Local);
+    let agent = Caller::Agent(core.clone());
+    assert_eq!(Caller::named(Some(core.clone())), agent);
+    assert_eq!(Caller::Local.identity(), None);
+    assert_eq!(Caller::Approver(core.clone()).identity(), Some(&core));
+    let local = Caller::Local.comlog_name().unwrap();
+    assert_eq!(local.as_str(), LOCAL);
+    assert_eq!(Caller::of_comlog_name(local), Caller::Local);
+    assert_eq!(Caller::of_comlog_name(agent.comlog_name().unwrap()), agent);
+  }
 
   #[test]
   fn a_log_view_makes_the_result_shown_lines_fixture_and_reads_it_back() {

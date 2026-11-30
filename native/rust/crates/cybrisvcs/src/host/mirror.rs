@@ -63,7 +63,6 @@ use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use crate::fatline::serve::Mirror;
-use crate::host::admission::name_of;
 use crate::host::policy::Policy;
 use crate::host::system;
 use crate::host::workspace::{self, Repos, WorkspaceError};
@@ -606,7 +605,7 @@ impl Mirror for HostMirror {
   fn put(&self, caller: &Caller, put: TreePut) -> Result<Receipt, Refusal> {
     self.policy.reach(caller, &put.repo)?;
     let key = Key {
-      who: name_of(caller).map_err(Refusal::internal)?,
+      who: caller.comlog_name().map_err(Refusal::internal)?,
       repo: put.repo.clone(),
       bundle: put.bundle,
     };

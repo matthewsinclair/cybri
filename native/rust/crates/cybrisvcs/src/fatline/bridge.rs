@@ -44,7 +44,7 @@ pub const REMOTE_COMMAND: &str = "false";
 
 /// The name that stands for the host's own user in a comlog. No agent has
 /// it.
-const LOCAL: &str = crate::host::admission::LOCAL;
+const LOCAL: &str = crate::model::calls::LOCAL;
 
 /// Why the bridge's arguments are not `--identity <name>`.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

@@ -180,7 +180,7 @@ impl Cases {
       })?;
       cases.push(Case {
         name: shape.name,
-        caller: shape.identity.map_or(Caller::Local, Caller::Agent),
+        caller: Caller::named(shape.identity),
         work,
         expect: shape.expect,
       });

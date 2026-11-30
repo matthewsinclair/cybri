@@ -24,14 +24,13 @@ use std::path::{Component, Path, PathBuf};
 
 use serde::{Deserialize, Deserializer};
 
-use crate::host::admission::LOCAL;
 use crate::host::approval::{Approver, ApproverKey, KeyError};
 use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
 use crate::job::files::{Program, SpecError, TMPDIR, check_programs, is_name};
 use crate::job::machine::Rules;
-use crate::model::calls::Caller;
+use crate::model::calls::{Caller, LOCAL};
 use crate::model::config::{Config, ProjectConfig, VerbConfig};
 use crate::model::event::Millis;
 use crate::model::grant::{Ceiling, Widening, Widenings};

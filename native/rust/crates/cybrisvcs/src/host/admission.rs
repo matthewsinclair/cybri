@@ -8,30 +8,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
 use crate::model::calls::Caller;
 use crate::model::event::WorkDigest;
-use crate::model::ids::{IdError, IdentityName, JobId, LaneName, RequestId};
+use crate::model::ids::{IdentityName, JobId, LaneName, RequestId};
 use crate::model::state::JobState;
-
-/// The name that stands for the host's own user ([`Caller::Local`]) in a
-/// comlog. The host's policy refuses an identity of this name.
-pub const LOCAL: &str = "local";
-
-/// The name of a caller in a comlog: an agent's or the approver's
-/// identity, or [`LOCAL`].
-pub fn name_of(caller: &Caller) -> Result<IdentityName, IdError> {
-  match caller {
-    Caller::Agent(identity) | Caller::Approver(identity) => Ok(identity.clone()),
-    Caller::Local => IdentityName::parse(LOCAL),
-  }
-}
-
-/// The caller that a name in a comlog stands for.
-pub fn caller_of(name: IdentityName) -> Caller {
-  if name.as_str() == LOCAL {
-    Caller::Local
-  } else {
-    Caller::Agent(name)
-  }
-}
 
 /// What the book holds for a request id.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -300,15 +278,6 @@ mod tests {
 
   fn digest(text: &str) -> WorkDigest {
     WorkDigest(Sha256::of(text.as_bytes()))
-  }
-
-  #[test]
-  fn local_names_the_host_s_own_user_in_a_comlog_and_back() {
-    let local = name_of(&Caller::Local).unwrap();
-    assert_eq!(local.as_str(), LOCAL);
-    assert_eq!(caller_of(local), Caller::Local);
-    let core = agent("core");
-    assert_eq!(caller_of(name_of(&core).unwrap()), core);
   }
 
   #[test]
