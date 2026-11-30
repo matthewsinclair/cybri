@@ -718,13 +718,8 @@ pub fn parked_job(work: Work) -> ParkedJob {
   let tasks = work
     .plan()
     .unwrap()
-    .into_iter()
-    .map(|task| ParkedTask {
-      path: task.path,
-      verb: task.verb.clone(),
-      class: EffectClass::Build,
-      args: task.args,
-    })
+    .iter()
+    .map(|task| ParkedTask::of(task, EffectClass::Build))
     .collect();
   ParkedJob {
     job: job(),

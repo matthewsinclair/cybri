@@ -6,7 +6,7 @@
 //! human names. A job's identity and parked_at, its lane and surface, and
 //! each verb's class stay the host's word, which no digest covers.
 
-use crate::model::calls::{Approvals, ParkedJob};
+use crate::model::calls::{Approvals, ParkedJob, ParkedTask};
 use crate::model::event::WorkDigest;
 use crate::model::ids::JobId;
 use crate::model::work::WorkError;
@@ -114,10 +114,14 @@ fn checked(parked: &ParkedJob) -> Result<WorkDigest, ParkedError> {
     .work
     .plan()
     .map_err(|why| ParkedError::Plan { job: job(), why })?;
+  // Each row is made again from its planned task by the host's own
+  // ParkedTask::of, with the row's own class, and compared whole, so a field
+  // that the work gives a row is never left unchecked.
   let same = planned.len() == parked.tasks.len()
-    && planned.iter().zip(&parked.tasks).all(|(want, shown)| {
-      want.path == shown.path && *want.verb == shown.verb && want.args == shown.args
-    });
+    && planned
+      .iter()
+      .zip(&parked.tasks)
+      .all(|(want, shown)| ParkedTask::of(want, shown.class) == *shown);
   if !same {
     return Err(ParkedError::Tasks { job: job() });
   }
