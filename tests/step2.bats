@@ -48,7 +48,8 @@
 
 bats_require_minimum_version 1.5.0
 
-# The helpers that the two replay tests share: cybri's exit codes and holds.
+# The helpers that the two replay tests share: cybri's exit codes, holds, and
+# the writer of a job's work.
 load replay
 
 # The budget of each result and status, in bytes: room for each reason of the
@@ -304,13 +305,9 @@ replay() {
   keep send-new client "$ANSWERS/known-good" send devbin "$rev2" --clone "$clone"
 
   # The job: the list's one command, with the TAP lens, under the bound of
-  # the host's rules.
-  jq -n -c --arg rev "$rev2" --arg verb "$(field command | sed 's#^bin/devbin ##')" --argjson bound "$bound" '{
-    workspace: {repo: "devbin", rev: $rev},
-    lane: "gates",
-    bound_s: $bound,
-    steps: [{does: {run: {verb: $verb, args: [], bound_s: $bound, lens: "tap"}}, on_fail: "go"}]
-  }' >"$ANSWERS/work.json"
+  # the host's rules (work_json, replay.bash).
+  jq -n -c --arg verb "$(field command | sed 's#^bin/devbin ##')" --argjson bound "$bound" \
+    '{verb: $verb, args: [], bound_s: $bound}' | work_json "$rev2" gates >"$ANSWERS/work.json"
   # A request id that a replay uses once: a second replay makes a new
   # commit, so its work differs, and the host refuses an id that it holds
   # with another work.

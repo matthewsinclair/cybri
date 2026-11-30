@@ -41,7 +41,8 @@ bats_require_minimum_version 1.5.0
 # The replay's policy has one writer, step1_policy, which cases.bats checks.
 load step1-policy
 
-# The helpers that the two replay tests share: cybri's exit codes and holds.
+# The helpers that the two replay tests share: cybri's exit codes, holds, and
+# the writer of a job's work.
 load replay
 
 # The budget of each result and status, in bytes: room for every task of a
@@ -148,33 +149,23 @@ verdict_of() {
   fi
 }
 
-# work_of <run> <rev>: the run's work, as one object of JSON. Each call is a
-# step of the verb test bats, with the row's file and option, the TAP lens,
-# and the row's bound: twice the time that the call took on 2026-11-27, and
-# 30 seconds more for the workspace and devbin's start. The job's bound is
-# the sum. Each step runs whatever the steps before it give. jq splits each
-# row at each tab, so an empty option stays a field of its own: a tab in a
-# shell's IFS would join two tabs into one.
+# work_of <run> <rev>: the run's work, as one object of JSON (work_json,
+# replay.bash). Each call is a step of the verb test bats, with the row's
+# file and option, and the row's bound: twice the time that the call took
+# on 2026-11-27, and 30 seconds more for the workspace and devbin's start.
+# The job's bound is the sum. Each step runs whatever the steps before it
+# give. jq splits each row at each tab, so an empty option stays a field of
+# its own: a tab in a shell's IFS would join two tabs into one.
 work_of() {
   local rows
   rows="$(rows_of "$1")"
-  printf '%s\n' "$rows" | jq -R -s -c --arg rev "$2" '
-    split("\n") | map(select(length > 0) | split("\t")) |
-    map({file: .[3], option: .[4], value: .[5], bound: ((.[11] | tonumber) * 2 + 30)}) |
+  printf '%s\n' "$rows" | jq -R -s -c '
+    split("\n") | map(select(length > 0) | split("\t")) | .[] |
     {
-      workspace: {repo: "devbin", rev: $rev},
-      lane: "step1",
-      bound_s: (map(.bound) | add),
-      steps: map({
-        does: {run: {
-          verb: "test bats",
-          args: ([.file] + (if .option == "" then [] else [.option, .value] end)),
-          bound_s: .bound,
-          lens: "tap"
-        }},
-        on_fail: "go"
-      })
-    }'
+      verb: "test bats",
+      args: ([.[3]] + (if .[4] == "" then [] else [.[4], .[5]] end)),
+      bound_s: ((.[11] | tonumber) * 2 + 30)
+    }' | work_json "$2" step1
 }
 
 # exits_of <run>: the exit code of each of the run's rows, one in each line.
