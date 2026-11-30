@@ -16,14 +16,17 @@
 use std::error::Error;
 use std::ffi::{OsStr, OsString};
 use std::fmt;
+use std::io::{self, Read};
 use std::os::unix::ffi::OsStrExt;
 
 /// The first argument of a task that gets secrets: cywkr reads their
-/// variables from its stdin. cybrisvcs defines it too, because cywkr links
-/// no part of it (hv's decision 22).
+/// variables from its stdin. cymgr takes it from here: cybrisvcs links this
+/// library, which links no part of cybrisvcs (hv's decision 22).
 pub const SECRETS: &str = "--secrets";
 
-/// The most bytes of the secrets on stdin.
+/// The most bytes of the secrets on stdin. cywkr refuses more whole, and
+/// never cuts them ([`secrets`]), and cymgr refuses to start a task whose
+/// secrets take more ([`secrets_pipe`]).
 pub const SECRETS_MAX: u64 = 1024 * 1024;
 
 /// The exit code when cywkr cannot read its arguments.
@@ -59,6 +62,9 @@ pub enum ParseError {
   /// The secrets on stdin are not a name, a NUL, a value, and a NUL, for
   /// each one. The error holds no part of them.
   Secrets,
+  /// The secrets on stdin are longer than [`SECRETS_MAX`] bytes. cywkr
+  /// refuses them whole, so that no cut of them drops a secret.
+  SecretsLong,
 }
 
 impl fmt::Display for ParseError {
@@ -67,6 +73,10 @@ impl fmt::Display for ParseError {
       ParseError::NoProgram => f.write_str("no program follows the pairs"),
       ParseError::NoName { pair } => write!(f, "the pair {pair:?} has no name"),
       ParseError::Secrets => f.write_str("the secrets on stdin are not in their form"),
+      ParseError::SecretsLong => write!(
+        f,
+        "the secrets on stdin are longer than {SECRETS_MAX} bytes"
+      ),
     }
   }
 }
@@ -94,9 +104,38 @@ pub fn parse(args: &[OsString]) -> Result<Exec, ParseError> {
   })
 }
 
+/// The bytes that hand a task's secrets to cywkr on its stdin, which cymgr
+/// writes and [`secrets`] reads: each variable's name, a NUL, its value, and
+/// a NUL. cymgr refuses to start a task whose bytes are more than
+/// [`SECRETS_MAX`], because cywkr would refuse them whole.
+pub fn secrets_pipe<'a>(pairs: impl IntoIterator<Item = (&'a str, &'a [u8])>) -> Vec<u8> {
+  let mut bytes = Vec::new();
+  for (name, value) in pairs {
+    bytes.extend_from_slice(name.as_bytes());
+    bytes.push(0);
+    bytes.extend_from_slice(value);
+    bytes.push(0);
+  }
+  bytes
+}
+
+/// The bytes of the secrets on `input`, cywkr's stdin: at most one byte more
+/// than [`SECRETS_MAX`], so that [`secrets`] can refuse longer secrets whole.
+pub fn secrets_input(input: impl Read) -> io::Result<Vec<u8>> {
+  let mut bytes = Vec::new();
+  input
+    .take(SECRETS_MAX.saturating_add(1))
+    .read_to_end(&mut bytes)?;
+  Ok(bytes)
+}
+
 /// The variables that carry secrets, from the bytes that cymgr writes on
-/// stdin: `NAME`, a NUL, the value, and a NUL, for each.
+/// stdin ([`secrets_input`]): `NAME`, a NUL, the value, and a NUL, for each.
+/// More than [`SECRETS_MAX`] bytes are refused whole.
 pub fn secrets(input: &[u8]) -> Result<Vec<(OsString, OsString)>, ParseError> {
+  if !u64::try_from(input.len()).is_ok_and(|len| len <= SECRETS_MAX) {
+    return Err(ParseError::SecretsLong);
+  }
   if input.is_empty() {
     return Ok(Vec::new());
   }
@@ -193,13 +232,32 @@ mod tests {
       "no NUL at the end"
     );
     assert_eq!(secrets(b""), Ok(vec![]));
+    let piped = secrets_pipe([("A", &b"x=y"[..]), ("B", &b"two words"[..])]);
+    assert_eq!(piped, b"A\0x=y\0B\0two words\0");
     assert_eq!(
-      secrets(b"A\0x=y\0B\0two words\0"),
+      secrets(&piped),
       Ok(vec![pair("A", "x=y"), pair("B", "two words")])
     );
     for odd in [&b"A\0"[..], b"=\0v\0", b"\0v\0"] {
       assert_eq!(secrets(odd), Err(ParseError::Secrets), "{odd:?}");
     }
+  }
+
+  // AT-81f8306a.201: cywkr takes secrets of SECRETS_MAX bytes, and refuses
+  // longer secrets whole, also when a cut at SECRETS_MAX ends after a NUL,
+  // so that a program never runs with only the first secrets (I2bb1210).
+  #[test]
+  fn secrets_longer_than_the_most_are_refused_whole_and_never_cut() {
+    let most = usize::try_from(SECRETS_MAX).unwrap();
+    let value = "v".repeat(most - "A\0\0".len());
+    let mut input = format!("A\0{value}\0").into_bytes();
+    assert_eq!(input.len(), most);
+    let whole = secrets_input(input.as_slice()).unwrap();
+    assert_eq!(secrets(&whole), Ok(vec![pair("A", &value)]));
+
+    input.extend_from_slice(b"B\0a second value\0");
+    let longer = secrets_input(input.as_slice()).unwrap();
+    assert_eq!(secrets(&longer), Err(ParseError::SecretsLong));
   }
 
   #[test]

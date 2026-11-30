@@ -11,6 +11,10 @@ autotests = false
 
 [dependencies]
 base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+# cywkr's library, std only, is the one home of the contract between cymgr
+# and cywkr: the flag --secrets, and the form and the bound of the pipe of a
+# task's secrets. cywkr links no part of this library (hv's decision 22).
+cywkr = { path = "../cywkr" }
 rustix = { version = "1.1.6", features = ["fs", "process"] }
 # The JSON Schema of a work, from its types, for the client's tools (hv's
 # decision 55).

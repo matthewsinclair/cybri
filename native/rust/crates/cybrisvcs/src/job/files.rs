@@ -77,14 +77,6 @@ pub struct JobSecrets {
   pub verbs: BTreeMap<VerbName, BTreeMap<String, SecretName>>,
 }
 
-/// cywkr's first argument for a task that gets secrets: cywkr then reads
-/// their variables from its stdin. cymgr puts it right after the launcher's
-/// own words, and cywkr reads it only as its first argument, so a task gets
-/// secrets only through a launcher that ends with cywkr
-/// ([`Program::takes_secrets`]). cywkr defines it too, because it links no
-/// part of this library (hv's decision 22).
-pub const SECRETS: &str = "--secrets";
-
 /// The file name of cywkr, the program that gives a task its environment
 /// and its secrets.
 pub const CYWKR: &str = "cywkr";
@@ -101,10 +93,10 @@ pub struct Program {
 }
 
 impl Program {
-  /// True if [`SECRETS`] after this launcher's own words reaches cywkr as
-  /// its first argument: the launcher's last word, its last argument or its
-  /// path when it has none, names cywkr. So cywkr alone can take secrets,
-  /// and so can a wrapper whose last argument is cywkr's path.
+  /// True if cywkr's flag [`cywkr::SECRETS`] after this launcher's own words
+  /// reaches cywkr as its first argument: the launcher's last word, its last
+  /// argument or its path when it has none, names cywkr. So cywkr alone can
+  /// take secrets, and so can a wrapper whose last argument is cywkr's path.
   pub fn takes_secrets(&self) -> bool {
     let last = self
       .args
@@ -226,13 +218,16 @@ impl JobSpec {
   }
 
   /// The program of a task's process, and its arguments: the launcher's
-  /// arguments, [`SECRETS`] for a task that gets secrets, the environment as
-  /// `K=V` pairs, the verb surface and its arguments, the verb's words, then
-  /// the task's arguments. No secret's value is among them.
+  /// arguments, cywkr's flag [`cywkr::SECRETS`] for a task that gets
+  /// secrets, the environment as `K=V` pairs, the verb surface and its
+  /// arguments, the verb's words, then the task's arguments. cywkr reads the
+  /// flag only as its first argument, so it comes right after the launcher's
+  /// own words ([`Program::takes_secrets`]). No secret's value is among the
+  /// arguments.
   pub fn argv(&self, task: &PlannedTask<'_>, tmp: &Path) -> (&Path, Vec<OsString>) {
     let mut args: Vec<OsString> = self.launcher.args.iter().map(OsString::from).collect();
     if self.secrets_of(task.verb).is_some() {
-      args.push(OsString::from(SECRETS));
+      args.push(OsString::from(cywkr::SECRETS));
     }
     let mut env: BTreeMap<&str, OsString> = self
       .env

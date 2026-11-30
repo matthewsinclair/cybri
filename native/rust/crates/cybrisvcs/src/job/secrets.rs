@@ -1,6 +1,7 @@
 //! The secrets that a task gets: their values, each from a file of its own in
-//! cybrid's state directory, and the form in which cymgr hands them to cywkr
-//! on a pipe (the host bank's package 16, hv's decision 91).
+//! cybrid's state directory, and the pipe on which cymgr hands them to cywkr,
+//! in the form that cywkr's library gives (the host bank's package 16, hv's
+//! decision 91).
 //!
 //! A value never goes in a process's arguments, which each user of a host can
 //! read, and no message of the host holds one: an error names the secret
@@ -12,6 +13,7 @@ use std::io::{self, Read};
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
+use cywkr::{SECRETS_MAX, secrets_pipe};
 use rustix::fs::{CWD, Mode, OFlags, openat};
 
 use crate::job::scrub::Scrubber;
@@ -66,6 +68,12 @@ pub enum SecretError {
   Nul {
     /// The secret.
     name: SecretName,
+  },
+  /// The task's secrets take more bytes on the pipe than cywkr takes.
+  #[error("the secrets of the task take {bytes} bytes on cywkr's stdin, more than {SECRETS_MAX}")]
+  Total {
+    /// The bytes that they take.
+    bytes: u64,
   },
 }
 
@@ -137,17 +145,19 @@ pub fn values(
     .collect()
 }
 
-/// The variables as cywkr reads them from its stdin: `NAME`, a NUL, the
-/// value, and a NUL, for each.
-pub fn pipe(values: &[Carried]) -> Vec<u8> {
-  let mut bytes = Vec::new();
-  for carried in values {
-    bytes.extend_from_slice(carried.variable.as_bytes());
-    bytes.push(0);
-    bytes.extend_from_slice(&carried.value);
-    bytes.push(0);
+/// The variables as cywkr reads them from its stdin, in the form that
+/// cywkr's library gives ([`secrets_pipe`]). More than cywkr's
+/// [`SECRETS_MAX`] bytes are refused, because cywkr would refuse them whole.
+pub fn pipe(values: &[Carried]) -> Result<Vec<u8>, SecretError> {
+  let pairs = values
+    .iter()
+    .map(|carried| (carried.variable.as_str(), &carried.value[..]));
+  let bytes = secrets_pipe(pairs);
+  let total = count(bytes.len());
+  if total > SECRETS_MAX {
+    return Err(SecretError::Total { bytes: total });
   }
-  bytes
+  Ok(bytes)
 }
 
 /// The scrubber of the values that a task's variables carry.

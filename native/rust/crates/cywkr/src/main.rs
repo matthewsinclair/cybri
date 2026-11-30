@@ -3,11 +3,11 @@
 
 use std::env;
 use std::ffi::OsString;
-use std::io::{self, ErrorKind, Read};
+use std::io::{self, ErrorKind};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode, Stdio};
 
-use cywkr::{CANNOT_RUN, NOT_FOUND, SECRETS, SECRETS_MAX, USAGE, parse, secrets};
+use cywkr::{CANNOT_RUN, NOT_FOUND, SECRETS, USAGE, parse, secrets, secrets_input};
 
 fn main() -> ExitCode {
   let args: Vec<OsString> = env::args_os().skip(1).collect();
@@ -29,9 +29,7 @@ fn main() -> ExitCode {
     .env_clear()
     .envs(exec.env.iter().map(|(name, value)| (name, value)));
   if secret {
-    let mut input = Vec::new();
-    let read = io::stdin().take(SECRETS_MAX).read_to_end(&mut input);
-    let carried = match read.map(|_| secrets(&input)) {
+    let carried = match secrets_input(io::stdin()).map(|input| secrets(&input)) {
       Ok(Ok(carried)) => carried,
       Ok(Err(error)) => {
         eprintln!("cywkr: {error}");

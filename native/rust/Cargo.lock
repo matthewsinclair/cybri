@@ -74,6 +74,7 @@ name = "cybrisvcs"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "cywkr",
  "rustix",
  "schemars",
  "serde",

@@ -449,7 +449,8 @@ enum StartError {
 
 /// Starts one task's process, puts its pid on disk, then hands it the
 /// secrets that its verb names on its stdin, and closes it. A task with no
-/// secret has no stdin.
+/// secret has no stdin. The pipe of the secrets is made before the process
+/// starts, so a task whose secrets cywkr would refuse does not start.
 fn start(
   files: &TaskDir,
   spec: &JobSpec,
@@ -468,12 +469,13 @@ fn start(
     .zip(spec.secrets_of(task.verb))
     .map(|(secrets, carried)| secrets::values(&secrets.dir, carried))
     .transpose()?;
+  let pipe = carried.as_deref().map(secrets::pipe).transpose()?;
   let (program, args) = spec.argv(task, &tmp);
   let mut child = Command::new(program)
     .args(args)
     .env_clear()
     .current_dir(&spec.workspace)
-    .stdin(if carried.is_some() {
+    .stdin(if pipe.is_some() {
       Stdio::piped()
     } else {
       Stdio::null()
@@ -491,8 +493,8 @@ fn start(
     stop(task.path, &mut child);
     return Err(StartError::Pid { path, source });
   }
-  if let Some(values) = &carried
-    && let Err(source) = hand(&mut child, &secrets::pipe(values))
+  if let Some(bytes) = &pipe
+    && let Err(source) = hand(&mut child, bytes)
   {
     stop(task.path, &mut child);
     return Err(StartError::Pipe { source });
