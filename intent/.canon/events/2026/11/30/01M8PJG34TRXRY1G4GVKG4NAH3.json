@@ -1,0 +1,16 @@
+{
+  "id": "01M8PJG34TRXRY1G4GVKG4NAH3",
+  "ts": "2026-11-30T15:52:09.115Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's GO of 2026-11-30 14:58Z; todo 45 of vc). State at 2026-11-30 15:52Z by date -u: END sent to vc. ic's final sha is cb5094c6 on ic/81f8 in ic's scratch (worktrees/ic-81f8), 69 commits on cc's final 6443920, green: part A at cb5094c6 (fmt rust no change, build, test rust 770 passed 0 failed, clippy, doc, format) and part B (bats 41 passed, 0 failed, 12 skipped for step 1 and step 2). dc and cc have the sha. ic's red map, 7 sets, is dry at cb5094c6, and dc has its sums. Doc commit B is 3aea759e on ic/docs-20261129, on cc's 5970152, and vc picks it after the stack lands. Open: (1) after the landing, close each issue in the main checkout with its last commit (I25b57ab with cc's fix); (2) delete the branches ic/81f8-pre-fa57, -pre-6443, -pre-fmt, -pre-turn, -pre-sock, and -pre-doc; (3) then STaeb93a77076efadc, the Swarm view: a design and acceptance criteria to vc, with cc on the meaning of what a cybrid reports. Before each commit on main, run vc's names scan over each file that the commit holds."
+  }
+}

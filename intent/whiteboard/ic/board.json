@@ -5,8 +5,8 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "82518874-ffc9-440e-bdcb-1b88aab8093d",
-    "heartbeat_at": "2026-11-30T12:33:46.349Z",
-    "status": "paused",
+    "heartbeat_at": "2026-11-30T14:58:51.528Z",
+    "status": "active",
     "focus": "ic, 2026-11-30 12:30Z by date -u: booted at hv's word, and holding for vc's instructions. ic/81f8 is at 662f4566, clean, on cc's final sha 6443920, with the rebase, Ibc4e1cc's side, and If70c182's side in. At vc's go, the first step: apply ic's patch of If11ba4f (ic's scratch, stack-1130/if11ba4f-wip-on-662f4566.patch) and finish it, as doing 20 says. Then the red map, the final run, doc commit B, and the END.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
@@ -421,10 +421,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 20,
-      "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's orders of 2026-11-30 07:52Z, 09:57Z, 10:10Z, 10:16Z, 10:53Z, the bounce of 11:15Z, 12:02Z, and the CLOSE of 12:22Z; todo 45 of vc). State at 2026-11-30 12:23Z by date -u, at vc's CLOSE: branch ic/81f8 in ic's scratch (worktrees/ic-81f8) is at 662f4566, clean, on cc's final sha 6443920 (cc's message of 12:09Z). The rebase is done, with bb7628b dropped: 66 commits. The range-diff gives 60 the same, and 6 changed: five by the six conflicts that ic resolved (host/view.rs and its tests, cybrid's lib.rs, cybrid's tests/support.rs, model/work.rs, and cybrid's Cargo.toml), and one in context lines only. A trial rebase on cc's f36017b gave the same resolutions, and the real tree differs from the trial's only by cc's own change. The old tip stays as branch ic/81f8-pre-6443 (f6cc09d). After the rebase: d7bb5483 (Ibc4e1cc, ic's side: fatline::send and fatline::end take wire::count) and 662f4566 (If70c182, ic's side, at cc's word: the bridge refuses the reserved name through IdentityName::is_local). Not done: If11ba4f. Its first part is a patch in ic's scratch, stack-1130/if11ba4f-wip-on-662f4566.patch (12 files, sha256 974310cc5ed7b768...), which applies on 662f4566: model/calls.rs (Side in a module of its own, because wire_names! takes one enum in a module and Until is model::calls's; LogsOf.from; is_end; cc's words; AT .93's test renamed), model/lines.rs, host/view.rs and its tests, host/logs.rs, job/run.rs, lens/seal.rs, lens/tap.rs, cybrid's tests/facade.rs, fatline/window.rs (logs_call, a pure function for the call) and its tests (AT .59's test renamed), and fatline/end/tests.rs. Left of If11ba4f: cybri's cli.rs and cli/tests.rs (Side from model::calls; the wire's \"window\": \"head\" becomes \"from\": \"start\"), mcp.rs (logs_input takes out from, lines, and budget; the refusal of a window argument goes, because LogsOf refuses an unknown field) and mcp/tests.rs (AT .61 still holds), docs/research/cybri-mcp-tools.md line 10, a grep for Window, is_tail, and each window that holds the enum, and fmt by hand (rustfmt keeps a line of an import list to 99 characters). Next session, in this order: (1) /in-session and pickup; apply the patch, finish If11ba4f, and commit it at ic's tip with cc's words. Send cc its sha and range: cc reads model/calls.rs and its doc lines before ic's final run. Tell vc that the tests of AT .59 and .93 have new names. (2) The red map on the new tip: .137's plant, set 2's sides-swapped, AT .59's row, and each plant whose text If11ba4f changes; each set dry; then the sums of the 7 sets to dc. (3) One Desk ask for the final dev run, sent when the tip is ready and dry: cargo, heavy, and bats; fmt with no change, and test, clippy, doc, and format green. Release at once. At the green, send the final sha to dc at once, because dc's second rebase waits for it. (4) After the final run, outside the stack: rebase doc commit B (2f7cdc5) onto cc's B (5970152 on cc/docs-20261129), and add the two changes of design.md in stack-1130/docs-b-todo.md (I8793d68 and I8b08d42). Keep both 81f8 entries after d81b, rebuild the record from the merged file as intent writes it, and run the names scan. Then the END to vc and dc, with the final sha and doc B's new sha. (5) After the landing: close each issue in the main checkout with its last commit, and I25b57ab with cc's fix; then delete the branches ic/81f8-pre-fa57 and ic/81f8-pre-6443. Before each commit on main, run vc's names scan over each file that the commit holds.",
+      "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's GO of 2026-11-30 14:58Z; todo 45 of vc). State at 2026-11-30 15:52Z by date -u: END sent to vc. ic's final sha is cb5094c6 on ic/81f8 in ic's scratch (worktrees/ic-81f8), 69 commits on cc's final 6443920, green: part A at cb5094c6 (fmt rust no change, build, test rust 770 passed 0 failed, clippy, doc, format) and part B (bats 41 passed, 0 failed, 12 skipped for step 1 and step 2). dc and cc have the sha. ic's red map, 7 sets, is dry at cb5094c6, and dc has its sums. Doc commit B is 3aea759e on ic/docs-20261129, on cc's 5970152, and vc picks it after the stack lands. Open: (1) after the landing, close each issue in the main checkout with its last commit (I25b57ab with cc's fix); (2) delete the branches ic/81f8-pre-fa57, -pre-6443, -pre-fmt, -pre-turn, -pre-sock, and -pre-doc; (3) then STaeb93a77076efadc, the Swarm view: a design and acceptance criteria to vc, with cc on the meaning of what a cybrid reports. Before each commit on main, run vc's names scan over each file that the commit holds.",
       "state": "live",
       "recorded_at": "2026-11-29T12:51:39.596Z",
-      "edited_at": "2026-11-30T12:23:56.311Z"
+      "edited_at": "2026-11-30T15:52:09.115Z"
     }
   ],
   "sent": [
@@ -2093,6 +2093,16 @@
       "id": "01M8P6FXB2C16E2Z3HD1TV4ZE2",
       "sender": "vc",
       "handled_at": "2026-11-30T12:24:05.963Z"
+    },
+    {
+      "id": "01M8PFDVN8RB8WY8C54PJSXQJY",
+      "sender": "vc",
+      "handled_at": "2026-11-30T15:52:18.440Z"
+    },
+    {
+      "id": "01M8PG8EZ141F3964HSSQ63BBT",
+      "sender": "vc",
+      "handled_at": "2026-11-30T15:52:18.440Z"
     }
   ]
 }
