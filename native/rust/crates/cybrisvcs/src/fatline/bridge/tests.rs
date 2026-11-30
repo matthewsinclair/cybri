@@ -19,7 +19,7 @@ use crate::fatline::testing::{Connector, Fake, Kept, REPLY_WAIT, agent, client_p
 use crate::model::calls::Caller;
 use crate::model::ids::Sha256;
 use crate::model::tree::TreePut;
-use crate::wire::envelope::{Id, ResultError};
+use crate::wire::envelope::{Id, Response, ResultError};
 use crate::wire::line::MAX_LINE_BYTES;
 use crate::wire::version::CURRENT;
 

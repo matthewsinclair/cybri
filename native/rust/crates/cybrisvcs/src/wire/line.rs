@@ -7,7 +7,7 @@
 use serde::Serialize;
 use serde_json::error::Category;
 
-use crate::wire::envelope::{EnvelopeError, Message, RawMessage};
+use crate::wire::envelope::{EnvelopeError, Id, Message, RawMessage, Response};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::method::Method;
 
@@ -102,6 +102,14 @@ pub fn encode_line(message: &Message) -> Result<Vec<u8>, EncodeError> {
   check_line_len(bytes.len()).map_err(|len| EncodeError::TooLong { len })?;
   bytes.push(b'\n');
   Ok(bytes)
+}
+
+/// Puts an error response on one line: the error that answers the request
+/// of `id`, or, with no id, an error that answers no request that can be
+/// named, eg a line that is not a request. Each side of fatline writes its
+/// error responses through this one function.
+pub fn error_line(id: Option<Id>, error: ErrorObject) -> Result<Vec<u8>, EncodeError> {
+  encode_line(&Message::Response(Response::error(id, error)))
 }
 
 /// Reads the message on one line. The newline at its end may be there or
@@ -458,5 +466,33 @@ mod tests {
       vec![bytes.len() - 1],
       "a newline is inside the line"
     );
+  }
+
+  /// The acceptance test AT-81f8306a.146, for Idd77a1f: an error line is the
+  /// error response on one line, with the id of the request that it answers
+  /// or with none, and it reads back as that response.
+  #[test]
+  fn an_error_line_is_the_error_response_on_one_line_with_its_id_or_none() {
+    let error = ErrorObject::new(ErrorKind::Busy, "the host is busy", "connect again later");
+    let ids = [Some(Id::Num(7)), None];
+    let lines: Vec<Vec<u8>> = ids
+      .iter()
+      .map(|id| error_line(id.clone(), error.clone()).unwrap())
+      .collect();
+    let read: Vec<Message> = lines
+      .iter()
+      .map(|line| decode_line(line).unwrap())
+      .collect();
+    let want: Vec<Message> = ids
+      .iter()
+      .map(|id| Message::Response(Response::error(id.clone(), error.clone())))
+      .collect();
+    assert_eq!(read, want);
+    let newlines: Vec<Vec<usize>> = lines
+      .iter()
+      .map(|line| (0..line.len()).filter(|at| line[*at] == b'\n').collect())
+      .collect();
+    let last: Vec<Vec<usize>> = lines.iter().map(|line| vec![line.len() - 1]).collect();
+    assert_eq!(newlines, last, "a line's one newline is its last byte");
   }
 }

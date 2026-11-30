@@ -73,7 +73,7 @@ use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
 use crate::wire::envelope::{Id, Message, Request, Response};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::{self, Hello, Peer};
-use crate::wire::line::{EncodeError, encode_line};
+use crate::wire::line::{EncodeError, encode_line, error_line};
 use crate::wire::method::{Method, Reach};
 use crate::wire::version::CURRENT;
 
@@ -695,20 +695,17 @@ fn answer_line(id: &Id, outcome: Result<Value, ErrorObject>) -> Result<Vec<u8>, 
   let line = match outcome {
     Ok(result) => Response::ok(id.clone(), &result)
       .and_then(|response| encode_line(&Message::Response(response))),
-    Err(error) => encode_line(&Message::Response(Response::error(Some(id.clone()), error))),
+    Err(error) => error_line(Some(id.clone()), error),
   };
   line
-    .or_else(|error| {
-      let response = Response::error(Some(id.clone()), unsendable(&error));
-      encode_line(&Message::Response(response))
-    })
+    .or_else(|error| error_line(Some(id.clone()), unsendable(&error)))
     .map_err(ServeError::Encode)
 }
 
 /// The line of an error with no id: the answer to a line that serve could
 /// not read as a request, and to a connection over the cap.
 fn no_id_line(error: ErrorObject) -> Result<Vec<u8>, ServeError> {
-  encode_line(&Message::Response(Response::error(None, error))).map_err(ServeError::Encode)
+  error_line(None, error).map_err(ServeError::Encode)
 }
 
 /// Writes the `busy` error, with no id, on a connection over the cap. The

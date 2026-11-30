@@ -28,10 +28,10 @@ use std::thread;
 
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::model::ids::{IdError, IdentityName};
-use crate::wire::envelope::{Message, Request, Response};
+use crate::wire::envelope::{Message, Request};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::Hello;
-use crate::wire::line::{DecodeError, decode_line, encode_line};
+use crate::wire::line::{DecodeError, decode_line, encode_line, error_line};
 use crate::wire::method::Method;
 use crate::wire::socket::{SocketPathError, socket_path};
 
@@ -306,26 +306,23 @@ fn whole(mut line: Vec<u8>) -> Vec<u8> {
 
 /// Writes a refusal's error line on the output, and gives the refusal.
 fn refuse<W: Write>(output: &mut W, error: ErrorObject) -> Result<(), BridgeError> {
-  let line = encode_line(&Message::Response(Response::error(None, error.clone())))
-    .map_err(|encode| io::Error::other(encode.to_string()))?;
+  let line =
+    error_line(None, error.clone()).map_err(|encode| io::Error::other(encode.to_string()))?;
   write_line(output, &line)?;
   Err(BridgeError::Refused(error))
 }
 
 /// Writes an error with no id on the client's output.
 fn to_client<W: Write>(output: &Mutex<W>, error: &ErrorObject) -> io::Result<()> {
-  let line = encode_line(&Message::Response(Response::error(None, error.clone())))
-    .map_err(|encode| io::Error::other(encode.to_string()))?;
+  let line =
+    error_line(None, error.clone()).map_err(|encode| io::Error::other(encode.to_string()))?;
   pass(output, &line)
 }
 
 /// Writes the error that answers a request on the client's output.
 fn answer<W: Write>(output: &Mutex<W>, request: &Request, error: ErrorObject) -> io::Result<()> {
-  let line = encode_line(&Message::Response(Response::error(
-    Some(request.id().clone()),
-    error,
-  )))
-  .map_err(|encode| io::Error::other(encode.to_string()))?;
+  let line = error_line(Some(request.id().clone()), error)
+    .map_err(|encode| io::Error::other(encode.to_string()))?;
   pass(output, &line)
 }
 
