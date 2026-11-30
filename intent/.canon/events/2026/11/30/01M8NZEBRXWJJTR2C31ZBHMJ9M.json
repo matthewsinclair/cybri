@@ -1,0 +1,15 @@
+{
+  "id": "01M8NZEBRXWJJTR2C31ZBHMJ9M",
+  "ts": "2026-11-30T10:19:09.469Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The names of the columns of a task's status row, I008b712, a follow-up of decision 103: the one Highlander copy in the host bank's stack whose one home is not cheap. After decision 103, vc asked each seat for every fix that keeps a second copy. ic named I008b712: TASK_COLUMNS in the command line names 8 of TaskStatus's fields, by choice, and those 8 names copy the model's wire names, which serde's derive takes only as literals. vc put one question to hv by the question dialog in the window of vc on 2026-11-30, which opened at 10:16:45Z and which hv answered at 10:18:56Z, by the record of the session of vc. The question: \"One more Highlander duplicate in the host bank's stack has no cheap fix. A task status row in the CLI names its 8 columns, and those 8 names copy the model's wire names (I008b712). A test already fails if the model renames one. One home needs a new macro in cc's core model, which changes how the core types are written. Keep the test tie, or build the macro before the one proof chain?\" hv chose 'Keep the test tie (Recommended)': \"The 8 names stay in the row. AT-81f8306a.147 reads each name from the model's serde output, so a rename in the model fails that test. No change to the core types, and no delay to the chain. ic recommends this.\" The other option that hv saw: 'Build the macro' (M for cc by ic's estimate, which cc had not checked; the core types change form, and the chain starts later by about one M). So TASK_COLUMNS stays as ic built it, tied by AT-81f8306a.147. In the same round, on vc's word and inside decision 103: ic's I7eaa487 (the tools/call request of the tests) gets one home in a feature testing of cybri (XS), and ic's If396de7 (the mark drawn by hand in two files) gets one home in export.zsh, with a check in tests/design.bats and each output byte-equal to the file in git (S). cc's flag --secrets, the pipe's bound, and the pipe's form get one home in cywkr's library, which cybrisvcs takes as a dependency; vc reads it as inside decision 22, because no crate is added and cywkr links no part of cybrisvcs, and hv can overrule it. Source: hv on 2026-11-30, by the question dialog in the window of vc. Wording: vc's, from ic's answer. The labels in single quotes are the labels of vc, and the text in double quotes is the text on the screen of hv."
+  }
+}

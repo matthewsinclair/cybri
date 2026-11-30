@@ -1,0 +1,17 @@
+{
+  "id": "01M8NZEKAGH8HRGRG5AF5XKYPC",
+  "ts": "2026-11-30T10:19:17.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-11-30 10:18Z by date -u, also by live message: hv's decision 105 (10:18:56Z) takes your recommendation, 'Keep the test tie': TASK_COLUMNS stays as you built it for I008b712, tied by AT-81f8306a.147. No macro in the model. Go on with your order.",
+    "fyi": false,
+    "re": "2026-11-30 10:15Z",
+    "recipient": "ic"
+  }
+}

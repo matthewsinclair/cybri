@@ -1,0 +1,17 @@
+{
+  "id": "01M8NZ9SQ9BF09H5NACCEWRB79",
+  "ts": "2026-11-30T10:16:39.913Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-11-30 10:16Z by date -u, also by live message: (1) I7eaa487: go, XS, in ic/81f8, with the feature testing in cybri. Get cc's yes for the one line of cybrid's Cargo.toml. (3) If396de7: go, S, in ic/81f8. export.zsh writes the mark's path and drop from the master into both files, export.zsh --check runs in tests/design.bats, and each output stays byte-equal to the file in git, so nothing of hv's decision 14 changes. The Geometry table in design/brand/README.md stays, with the line that the master wins. Check that tests/design.bats runs with the tools that each host of the chain has (macOS and the Linux windows); if it needs a tool that a host does not have, tell vc before your final dev run. (2) I008b712 goes to hv now, with your recommendation to keep the test tie. Do not start it before hv's answer.",
+    "fyi": false,
+    "re": "2026-11-30 10:15Z",
+    "recipient": "ic"
+  }
+}
