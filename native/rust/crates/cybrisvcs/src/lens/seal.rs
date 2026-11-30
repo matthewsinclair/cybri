@@ -167,15 +167,11 @@ impl Seal {
     &self.errors
   }
 
-  /// The task's tests: the sum of the counts of each gate that the lens
-  /// took whose counts are whole, or `None` when no gate has them.
+  /// The task's tests, by the row's one sum ([`SealRow::test_counts`]): the
+  /// counts of each gate that the lens took whose counts are whole, or
+  /// `None` when no gate has them.
   pub fn counts(&self) -> Option<TestCounts> {
-    self
-      .row
-      .gates
-      .iter()
-      .filter_map(SealGate::test_counts)
-      .reduce(|sum, counts| sum + counts)
+    self.row.test_counts()
   }
 
   /// Adds bytes to the line that waits for its newline, up to one byte past

@@ -112,6 +112,20 @@ impl SealGate {
   }
 }
 
+impl SealRow {
+  /// The task's tests: the sum of the counts of each gate whose counts are
+  /// whole ([`SealGate::test_counts`]), or `None` when no gate has them. It
+  /// is the one sum: the seal lens gives it, cymgr records it with the
+  /// task's end, and the fold's tests make a sealed task's counts with it.
+  pub fn test_counts(&self) -> Option<TestCounts> {
+    self
+      .gates
+      .iter()
+      .filter_map(SealGate::test_counts)
+      .reduce(|sum, counts| sum + counts)
+  }
+}
+
 /// A gate's counts on its seal line: each one, or null when devbin could
 /// not read it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

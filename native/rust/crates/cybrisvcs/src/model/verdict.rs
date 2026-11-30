@@ -880,12 +880,9 @@ mod tests {
   }
 
   /// The end of a task of the seal lens that exited with `code`, as cymgr
-  /// records it: what the lens read, and the sum of its whole counts.
+  /// records it: what the lens read, and the row's sum of its whole counts
+  /// ([`SealRow::test_counts`]).
   fn sealed(code: i32, gates: Vec<SealGate>, ignored: u64, unread: Option<Unread>) -> Outcome {
-    let counts = gates
-      .iter()
-      .filter_map(SealGate::test_counts)
-      .reduce(|sum, counts| sum + counts);
     let row = SealRow {
       gates,
       ignored,
@@ -893,7 +890,7 @@ mod tests {
     };
     Outcome {
       end: TaskEnd::Exited { code },
-      counts,
+      counts: row.test_counts(),
       seal: Some(SealRead { row, unread }),
     }
   }
