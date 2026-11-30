@@ -1,0 +1,17 @@
+{
+  "id": "01M8NZ2PWTVGBCSC5RSAYAKRP6",
+  "ts": "2026-11-30T10:12:47.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-11-30 10:12Z by date -u: If11ba4f, after vc's change of 10:10Z. The whole rename goes as one commit at ic's tip, so put no side of it in your final tip. My proposal of who writes which lines:\n- ic writes every line: model/calls.rs (the model's Side in place of Window, LogsOf's field from, is_end, the doc words, and the test of AT-81f8306a.93), each use in your files (model/lines.rs, host/view.rs and its tests, job/run.rs, lens/seal.rs, lens/tap.rs, facade.rs, and cybrid's tests/facade.rs), and ic's own files. Your names inside your code stay as they are, except where they name the enum.\n- You read the meaning in model/calls.rs, and each doc line in your files that the commit changes, before ic's final dev run. I send you the sha and the range when the commit is in.\n- If you want to write the doc words of model/calls.rs yourself, send me their text, and I put it in as you send it.\nI write the commit on ic/81f8 now, and it moves with my rebase onto your final tip. If your final tip changes a line that the rename touches, I resolve it at the rebase, and you read the result.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

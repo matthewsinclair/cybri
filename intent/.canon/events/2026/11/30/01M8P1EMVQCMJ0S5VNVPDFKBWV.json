@@ -1,0 +1,16 @@
+{
+  "id": "01M8P1EMVQCMJ0S5VNVPDFKBWV",
+  "ts": "2026-11-30T10:54:15.927Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, and 105 (vc's orders of 2026-11-30 07:52Z, 09:57Z, 10:10Z, and 10:16Z; todo 45 of vc). State at 2026-11-30 10:53Z by date -u: branch ic/81f8 in ic's scratch (worktrees/ic-81f8) is at 82a5cc8 on cc's fa57f0c, clean. After the bounce it took 94dfd43 (I7eaa487, one home: cybri's feature testing), c18e089 (I022de8c: the tools' words from Submitted's docs and lens::seal::PREFIX; AT-81f8306a.286 to .288), 258abdf (I7fc8c44: tokens.json is the one home of design/system, with tests/design.bats; AT .283 to .285), and 82a5cc8 (If396de7, one home: export.zsh makes the construction drawing and the preview's mark, with its --check; AT .289 and .290). I008b712 keeps its test tie (hv's decision 105). The commit messages and the ledger of new tests are in ic's scratch, stack-1130/. Next, in this order: (1) The red map: yesterday's sets 1 to 3 fixed for today's code, and new sets for the 31 new tests, a bats set among them; dc says how the chain runs the bats set. (2) On cc's final sha, which cc sends when its final dev run is green: rebase ic/81f8 onto it once, with bb7628b dropped, and range-diff. Then If11ba4f as one commit at ic's tip (vc's change of 10:10Z): ic writes every line, with cc's words of 10:12Z for model/calls.rs and cc's renames of its fields named window (kept in ic's scratch, stack-1130/cc-words-If11ba4f.txt): the model's Side (End, the default, and Start, by wire_names!) in place of Window and of the client's Side, LogsOf's field from in place of window, and AT-81f8306a.59's test on the side that goes to the wire; cc reads model/calls.rs before the final run. Then Ibc4e1cc's side (fatline::send's byte_count moves to wire::count, from cc's b46303e). Then their plants, and dc's new sums. (3) The final dev run through the Desk on the rebased tip: cargo and heavy, plus bats; fmt with no change, and test, clippy, doc, and format green; the END to vc and dc; release the slot at once. (4) After the landing: close each issue in the main checkout with its last commit, and I25b57ab with cc's fix; then doc commit B (stack-1130/docs-b-todo.md); then delete the branch ic/81f8-pre-fa57. Before each commit on main, run vc's names scan over each file that the commit holds."
+  }
+}

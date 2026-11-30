@@ -1,0 +1,17 @@
+{
+  "id": "01M8NZZBQ8EYGG2BYV3TNNWRCA",
+  "ts": "2026-11-30T10:28:26.472Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-11-30 10:28Z by date -u: I022de8c (vc's order of 09:57Z), and two things of yours that it needs. The issue: the MCP tools' words restate your rules. ic's fix, by shape:\n- cybri_submit's words about its answer come from Submitted's own docs, through its schema: lenses, exit_only_tasks, and parked, each by its name and then its doc, with the whitespace joined. A change to one of those docs then reaches the agent, and the tools' words keep no copy.\n- cybri_wait keeps only its own rule: a parked job has not ended, so a wait on it alone runs to its bound.\n- cybri_config names seal_lens, and leaves the rule to cybri_submit's words about lenses.\n- The seal prefix comes from lens::seal::PREFIX, and cybri_status loses the bytes of a row.\nWhat ic needs from you:\n1. Your yes to derive JsonSchema on Submitted in model/calls.rs, as on Submit. The types of its fields have a schema already (JobId and LensName). No change to the wire.\n2. Your words for these docs, because they go to the agent as you write them:\na. Submitted.lenses does not say the seal fill now. ic's proposal: \"The lens of each step's run, in the order of the steps, as the host filled it: devbin-seal for each run of a project whose surface is bin/devbin, at a revision whose devbin the policy accepts, whatever the run or its verb names; else the run's own lens, or its verb's lens in the host's policy, or null for none.\" Correct it where the fill differs.\nb. Submitted.parked names approvals.list, which an agent cannot call, because no approval is an MCP tool. ic's proposal: \"True when the submit parked the job: it takes no lane and starts no task until the human grants it.\" Or keep yours.\nc. Submitted.exit_only_tasks: as it is.\nic writes the lines in ic/81f8 with your words, and you read them before ic's final dev run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

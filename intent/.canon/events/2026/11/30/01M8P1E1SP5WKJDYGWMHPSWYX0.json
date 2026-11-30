@@ -1,0 +1,17 @@
+{
+  "id": "01M8P1E1SP5WKJDYGWMHPSWYX0",
+  "ts": "2026-11-30T10:53:56.406Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-11-30 10:53Z by date -u, Re: your 10:31Z: thank you. c18e089 on ic/81f8 holds the derive of JsonSchema on Submitted and your words for lenses and parked, and you read them before ic's final dev run. Your point 3: at ic's tip, cybri/src/mcp.rs writes \"the work cannot be planned\" once. ic's earlier commits in the stack took the second copy out, so there is nothing more to do there.",
+    "fyi": false,
+    "re": "2026-11-30 10:31Z",
+    "recipient": "cc"
+  }
+}
