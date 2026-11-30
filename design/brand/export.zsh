@@ -1,37 +1,59 @@
 #!/usr/bin/env zsh
-# Export the cybri brand pack from its SVG sources.
+# Export the cybri brand pack from its SVG sources, or check it.
 #
 # The SVG files that are drawn by hand are the only source. The master mark,
 # svg/mark/mark-colour.svg, and the master wordmark,
 # svg/wordmark/wordmark-colour.svg, are the only files that hold the shapes of
 # the mark and of the wordmark. The drawn small marks, the drawn small icons,
-# and the story drawings are also drawn by hand.
+# and the story drawing of the machine are also drawn by hand.
 #
 # This script writes these SVG files from the two masters:
 #
 #   - the other colourways of the mark and of the wordmark
 #   - every file in svg/lockup/
 #   - the 512 px icons in svg/icon/
+#   - the construction drawing, svg/story/mark-construction.svg: the mark of
+#     the master on the drawing's own grid, guides, and points
 #   - cybri-logo.svg and cybri-mark.svg in design/images/
+#   - the mark of design/system/preview.html, between its two marker
+#     comments, in the colours of the page's theme
 #
 # The box, the title, and the ground of each of these files, and the place of
 # a master in it, are in this script.
 #
-# Then it writes every file in png/, and these files in web/: favicon.svg,
-# favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png,
+# Then it writes favicon.svg in web/, every file in png/, and these files in
+# web/: favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png,
 # icon-maskable-512.png, and og-image.png. head.html and site.webmanifest in
 # web/ are written by hand.
 #
-# It needs rsvg-convert (librsvg) and magick (ImageMagick 7). Run it from any
-# directory:
+# With --check, the script writes nothing. It makes the text of each SVG file
+# above, and of favicon.svg, and of the mark of preview.html. It exits 0 when
+# each file holds that text, and 1, with the name of each file that does not,
+# when one does not. It makes no PNG file, because the bytes of a PNG file
+# depend on the rasterizer. The tests run the check (tests/design.bats). A
+# bad argument exits 2.
 #
-#   zsh design/brand/export.zsh
+# It needs rsvg-convert (librsvg) and magick (ImageMagick 7) to write, and
+# neither to check. Run it from any directory:
+#
+#   zsh design/brand/export.zsh [--check]
 
 emulate -L zsh
 setopt err_exit no_unset pipe_fail warn_create_global
 
-typeset -r here=${0:A:h}
+case $#:${1-} in
+  (0:) typeset -r check=0 ;;
+  (1:--check) typeset -r check=1 ;;
+  (*)
+    print -u2 -r -- 'usage: zsh design/brand/export.zsh [--check]'
+    exit 2
+    ;;
+esac
+
+typeset -r self=${0:A}
+typeset -r here=${self:h}
 typeset -r root=${here:h:h} svg=$here/svg png=$here/png web=$here/web images=${here:h}/images
+typeset -r preview=${here:h}/system/preview.html
 
 # The two masters. Each one is drawn in the colour colourway.
 typeset -r master_mark=$svg/mark/mark-colour.svg
@@ -66,6 +88,21 @@ typeset -ra clear_guide=(
   '<rect x="-155.5" y="-8.5" width="20" height="20" fill="#35C9D6" fill-opacity="0.3"/>'
   '<rect x="203.5" y="106.5" width="20" height="20" fill="#35C9D6" fill-opacity="0.3"/>'
 )
+
+# The construction drawing: the mark of the master, in paper on an ink
+# ground, with its centre line and its drop in signal, on a grid of 6 units.
+# Its guides and its points are its own, as the Geometry table of the README
+# is: when they and the master differ, the master wins.
+typeset -r construction_title='Construction of the cybri mark on a grid of 6 units'
+typeset -r construction_grid=6 construction_grid_line='#1E2E32'
+typeset -r construction_guides='<g fill="none" stroke="#3D5257" stroke-width="0.75" stroke-dasharray="2 2"><path d="M22 34L58 70M98 34L62 70"/><circle cx="60" cy="82" r="15"/></g>'
+typeset -r construction_points="<g fill=\"$signal\"><circle cx=\"22\" cy=\"34\" r=\"1.5\"/><circle cx=\"98\" cy=\"34\" r=\"1.5\"/><circle cx=\"46\" cy=\"58\" r=\"1.5\"/><circle cx=\"74\" cy=\"58\" r=\"1.5\"/></g>"
+
+# The mark of design/system/preview.html: the master at the preview's size,
+# in the colours of the page's theme, between two marker comments.
+typeset -r preview_begin='<!-- export.zsh writes this mark from the master mark -->'
+typeset -r preview_end='<!-- the end of the mark that export.zsh writes -->'
+typeset -r preview_size=56
 
 # The 512 px icons: the master mark on a ground of 120 by 120. The ground has
 # round corners, except on the square icon. The square icon keeps the mark
@@ -107,6 +144,23 @@ need() {
 # made <path>: say which file the script wrote.
 made() {
   print -r -- ${1#$root/}
+}
+
+# The files that the check found to differ from what the masters give.
+typeset -a stale=()
+
+# put <out> <text>: write the text to the file, with a newline at its end.
+# With --check, compare them, write nothing, and note a file that differs.
+put() {
+  if (( check )); then
+    if ! print -r -- "$2" | cmp -s - "$1"; then
+      stale+=("${1#$root/}")
+    fi
+    return 0
+  fi
+  mkdir -p -- "${1:h}"
+  print -r -- "$2" > "$1"
+  made "$1"
 }
 
 # to_png <out> <width> [<height>] < svg: one PNG from the SVG on standard
@@ -201,6 +255,37 @@ themed() {
   print -r -- $text
 }
 
+# paged <drawing>: a drawing in colour, in the colours of the page's theme:
+# its strokes in the theme's text, and its drop in the theme's accent.
+paged() {
+  local text=$1
+  if [[ $text != *" stroke=\"$ink\""* || $text != *" fill=\"$deep\""* ]]; then
+    print -u2 -r -- "export: a drawing in colour has no stroke in ink $ink or no drop in signal deep $deep"
+    exit 1
+  fi
+  text=${text//" stroke=\"$ink\""/' style="stroke: var(--text)"'}
+  print -r -- ${text//" fill=\"$deep\""/' style="fill: var(--accent)"'}
+}
+
+# construction: the drawing of the construction of the mark. Its thick
+# stroke, its centre line, and its drop come from the master, which is one
+# path and then one circle.
+construction() {
+  local -a parts=(${(s:<:)mark_drawing})
+  local stroke_path circle d across= down= line
+  if (( $#parts != 2 )) || [[ $parts[1] != 'path '*'/>' || $parts[2] != 'circle '*'/>' ]]; then
+    print -u2 -r -- "export: ${master_mark#$root/} is not one path and then one circle"
+    exit 1
+  fi
+  stroke_path="<$parts[1]" circle="<$parts[2]"
+  d=${${stroke_path#*' d="'}%%'"'*}
+  for (( line = construction_grid; line < 120; line += construction_grid )); do
+    across+="M$line 0V120"
+    down+="M0 ${line}H120"
+  done
+  print -r -- "<rect width=\"120\" height=\"120\" fill=\"$ink\"/><g stroke=\"$construction_grid_line\" stroke-width=\"0.5\"><path d=\"$across\"/><path d=\"$down\"/></g>$construction_guides${${stroke_path//$ink/$paper}%'/>'} stroke-opacity=\"0.92\"/><path d=\"$d\" fill=\"none\" stroke=\"$signal\" stroke-width=\"0.75\"/>${circle//$deep/$signal}$construction_points"
+}
+
 # svg_file <out> <box> <size> <title> <drawing>: write one SVG file. <size> is
 # <width>x<height> in px, or empty to leave the size to the box.
 svg_file() {
@@ -209,13 +294,14 @@ svg_file() {
   if [[ -n $size ]]; then
     open+=" width=\"${size%x*}\" height=\"${size#*x}\""
   fi
-  mkdir -p -- ${out:h}
-  print -r -- "$open role=\"img\"><title>$title</title>$drawing</svg>" > $out
-  made $out
+  put $out "$open role=\"img\"><title>$title</title>$drawing</svg>"
 }
 
-need rsvg-convert "install librsvg"
-need magick "install ImageMagick 7"
+# The check needs neither tool, because it makes no PNG file.
+if (( ! check )); then
+  need rsvg-convert "install librsvg"
+  need magick "install ImageMagick 7"
+fi
 
 # The drawings of the two masters. Each SVG file below that holds the mark or
 # the wordmark takes its drawing from here.
@@ -227,9 +313,7 @@ wordmark_drawing=$(drawing $master_wordmark)
 for master in $master_mark $master_wordmark; do
   for way in ${ways:#colour}; do
     art=$(recolour $way_stroke[$way] $way_drop[$way] < $master)
-    out=${master%-colour.svg}-$way.svg
-    print -r -- $art > $out
-    made $out
+    put ${master%-colour.svg}-$way.svg "$art"
   done
 done
 
@@ -263,6 +347,34 @@ art=$(themed $wordmark_drawing)
 svg_file $images/cybri-logo.svg $box $logo_size cybri $theme_style$art
 art=$(themed $mark_drawing)
 svg_file $images/cybri-mark.svg $close_mark_box $close_mark_size 'cybri mark' $theme_style$art
+
+# The construction drawing, on the box of the master.
+box=$(box_of $master_mark)
+art=$(construction)
+svg_file $svg/story/mark-construction.svg $box '' $construction_title $art
+
+# The mark of preview.html, between its two marker comments. The rest of the
+# page is its own.
+page=$(<$preview)
+if [[ $page != *"$preview_begin"*"$preview_end"* ]]; then
+  print -u2 -r -- "export: ${preview#$root/} has no marker comments round its mark"
+  exit 1
+fi
+art=$(paged $mark_drawing)
+put $preview "${page%%"$preview_begin"*}$preview_begin<svg width=\"$preview_size\" height=\"$preview_size\" viewBox=\"$box\" role=\"img\" aria-label=\"cybri mark\">$art</svg>$preview_end${page#*"$preview_end"}"
+
+# The favicon: the drawn 16 px mark, with the colours of a dark browser theme.
+favicon=$(<$svg/mark/mark-colour-16.svg)
+put $web/favicon.svg ${favicon/$title_tag/$favicon_dark$title_tag}
+
+# The check ends here, because it makes no PNG file.
+if (( check )); then
+  if (( $#stale )); then
+    print -u2 -r -- "export: each of these files is not what its master gives: ${(j:, :)stale}. Run zsh ${self#$root/} to write them."
+    exit 1
+  fi
+  exit 0
+fi
 
 # png/ holds only what this script writes, so a source that is gone leaves
 # no old PNG file behind.
@@ -309,9 +421,6 @@ done
 
 # The web files.
 mkdir -p -- $web
-favicon=$(<$svg/mark/mark-colour-16.svg)
-print -r -- ${favicon/$title_tag/$favicon_dark$title_tag} > $web/favicon.svg
-made $web/favicon.svg
 magick $png/icon/icon-16.png $png/icon/icon-32.png $png/icon/icon-48.png $web/favicon.ico
 made $web/favicon.ico
 to_png $web/apple-touch-icon.png 180 180 < $svg/icon/icon-square-512.svg

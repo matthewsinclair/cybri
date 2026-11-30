@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 #
-# design.bats -- the one home of each value of the design system
-# (ST1d6c2e2/81f8).
+# design.bats -- the one home of each value of the design system, and of
+# each copy of the brand's masters (ST1d6c2e2/81f8).
 #
 # tokens.json is the one source of the values of design/system. tokens.zsh
 # writes tokens.css from it, and its --check fails when tokens.css is not
@@ -15,6 +15,13 @@
 # write no part of a style of text, no hex colour or colour function, no
 # URL, no import but tokens.css, and not the version by hand. A named
 # colour, eg white, is outside this check.
+#
+# design/brand/export.zsh makes each copy of the brand's two masters, and
+# its --check fails when a copy is not what its master gives.
+# AT-81f8306a.289, for If396de7: each SVG file that it makes holds what its
+# master gives, the construction drawing and the mark of preview.html too.
+# AT-81f8306a.290, for If396de7: a changed master fails the check, which
+# names each copy that the change leaves old, and writes nothing.
 #
 # Each check of the pages first shows that its pattern finds its form where
 # that form is, so a check that reads nothing cannot pass. The tests read
@@ -105,4 +112,30 @@ unlike() {
   hand="$(found "$version" -F)"
   echo "the version by hand: $hand"
   [ -z "$hand" ]
+}
+
+@test "each SVG file that export.zsh makes from a master holds what the master gives (AT-81f8306a.289)" {
+  run zsh "$ROOT/design/brand/export.zsh" --check
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
+@test "export.zsh --check fails, names each copy that a changed master leaves old, and writes nothing (AT-81f8306a.290)" {
+  local copy="$BATS_TEST_TMPDIR/root" master text
+  mkdir -p "$copy/design/brand" "$copy/design/system"
+  cp -R "$ROOT/design/brand/export.zsh" "$ROOT/design/brand/svg" "$ROOT/design/brand/web" "$copy/design/brand/"
+  cp -R "$ROOT/design/images" "$copy/design/"
+  cp "$ROOT/design/system/preview.html" "$copy/design/system/"
+  # The master's path starts with a move, so one more move before it
+  # changes the master and each copy of it, whatever its shape.
+  master="$copy/design/brand/svg/mark/mark-colour.svg"
+  text="$(cat "$master")"
+  [[ "$text" == *' d="M'* ]]
+  printf '%s\n' "${text/' d="M'/' d="M1 1M'}" >"$master"
+  cp -R "$copy/design" "$BATS_TEST_TMPDIR/before"
+  run zsh "$copy/design/brand/export.zsh" --check
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"design/brand/svg/story/mark-construction.svg"* ]]
+  [[ "$output" == *"design/system/preview.html"* ]]
+  diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/before"
 }
