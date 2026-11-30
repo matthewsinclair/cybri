@@ -436,3 +436,36 @@ fn a_tail_window_holds_the_lines_after_the_last_one_too_long_to_show() {
     .collect();
   assert_eq!(held.before, before);
 }
+
+/// The lines of a view held whole, at the end that `window` shows.
+fn part(texts: &[&str], window: Window) -> Lines {
+  Lines {
+    held: texts.iter().copied().map(Untrusted::from_text).collect(),
+    before: Vec::new(),
+    total: u64::try_from(texts.len()).unwrap(),
+    window,
+    length: 0,
+  }
+}
+
+// AT-81f8306a.160: a failure's lines from two parts take the bytes of one
+// list, each line and a comma between each two (I064ab33). Free bytes that
+// hold all the lines, with no comma before the first, show each line, and
+// none are left.
+#[test]
+fn two_parts_whose_lines_fill_the_free_bytes_exactly_show_each_line() {
+  let texts = ["boom", "1", "2", "3"];
+  let all: Vec<Untrusted> = texts.into_iter().map(Untrusted::from_text).collect();
+  let total = u64::try_from(all.len()).unwrap();
+  let empty = Shown::<Untrusted>::cut(Vec::new(), total).unwrap();
+  let mut free = size(&Shown::all(all.clone())).unwrap() - size(&empty).unwrap();
+  let parts = vec![
+    part(&texts[..1], Window::Tail),
+    part(&texts[1..], Window::Tail),
+  ];
+
+  let shown = shared(parts, &mut free).unwrap();
+
+  assert_eq!(shown.items(), all.as_slice());
+  assert_eq!(free, 0);
+}

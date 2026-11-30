@@ -11,7 +11,7 @@ use std::num::NonZeroU64;
 
 use crate::model::calls::Window;
 use crate::wire::Untrusted;
-use crate::wire::shown::size;
+use crate::wire::shown::{ListBytes, size};
 
 /// The lines that one end of a view holds.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -48,8 +48,8 @@ pub struct Ends {
   /// between them.
   room: usize,
   held: VecDeque<Held>,
-  /// The bytes that the held lines take on the wire, with no comma.
-  bytes: usize,
+  /// The bytes that the held lines take on the wire.
+  list: ListBytes,
   /// True once a head window can hold no later line.
   full: bool,
   total: u64,
@@ -64,7 +64,7 @@ impl Ends {
       most: most.map_or(u64::MAX, NonZeroU64::get),
       room,
       held: VecDeque::new(),
-      bytes: 0,
+      list: ListBytes::default(),
       full: false,
       total: 0,
     }
@@ -88,8 +88,7 @@ impl Ends {
     self.total = self.total.saturating_add(1);
     match self.window {
       Window::Head => {
-        let comma = usize::from(!self.held.is_empty());
-        let wide = self.wire().saturating_add(comma).saturating_add(size) > self.room;
+        let wide = self.list.with(size) > self.room;
         if wide || u64::try_from(self.held.len()).is_ok_and(|held| held >= self.most) {
           self.full = true;
           return;
@@ -98,13 +97,13 @@ impl Ends {
       }
       Window::Tail => {
         self.hold(Held { line, size, before });
-        while self.wire() > self.room
+        while self.list.bytes() > self.room
           || u64::try_from(self.held.len()).is_ok_and(|held| held > self.most)
         {
           let Some(first) = self.held.pop_front() else {
             break;
           };
-          self.bytes = self.bytes.saturating_sub(first.size);
+          self.list.pop(first.size);
         }
       }
     }
@@ -119,7 +118,7 @@ impl Ends {
       Window::Head => self.full = true,
       Window::Tail => {
         self.held.clear();
-        self.bytes = 0;
+        self.list = ListBytes::default();
       }
     }
   }
@@ -137,12 +136,7 @@ impl Ends {
   }
 
   fn hold(&mut self, line: Held) {
-    self.bytes = self.bytes.saturating_add(line.size);
+    self.list.push(line.size);
     self.held.push_back(line);
-  }
-
-  /// The bytes that the held lines take on the wire, with their commas.
-  fn wire(&self) -> usize {
-    self.bytes.saturating_add(self.held.len().saturating_sub(1))
   }
 }

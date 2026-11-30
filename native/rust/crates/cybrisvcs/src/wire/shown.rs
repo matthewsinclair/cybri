@@ -201,16 +201,15 @@ pub fn fit_within<T: Serialize>(
   if bytes < frame {
     return Err(FitError::NoRoom { bytes, frame });
   }
-  let limit = bytes;
-  let mut used = frame;
+  let room = bytes - frame;
+  let mut list = ListBytes::default();
   let mut taken = Vec::new();
   for item in items {
     let len = size(&item)?;
-    let comma = usize::from(!taken.is_empty());
-    if used + comma + len > limit {
+    if list.with(len) > room {
       break;
     }
-    used += comma + len;
+    list.push(len);
     taken.push(item);
   }
   // INVARIANT: `taken` is a prefix of the items, and the caller gives at most
@@ -219,6 +218,53 @@ pub fn fit_within<T: Serialize>(
     items: taken,
     total,
   })
+}
+
+/// The bytes that the items of a JSON list take on the wire, with a comma
+/// between each two, as items come in or go. It is the one count of a
+/// list's items: [`fit_within`], a view's lines (`model::lines`), and the
+/// host's list of several parts each count with it, so they agree on what
+/// fits.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ListBytes {
+  /// How many items the list holds.
+  count: usize,
+  /// The bytes of the items, with no comma.
+  sum: usize,
+}
+
+impl ListBytes {
+  /// The count of a list of items of `sizes` bytes.
+  pub fn of(sizes: &[usize]) -> ListBytes {
+    sizes.iter().fold(ListBytes::default(), |mut list, &size| {
+      list.push(size);
+      list
+    })
+  }
+
+  /// The bytes that the items take, with their commas.
+  pub fn bytes(self) -> usize {
+    self.sum.saturating_add(self.count.saturating_sub(1))
+  }
+
+  /// The bytes that the items would take with one more item of `size`
+  /// bytes at either end: a comma comes with it after the first item.
+  pub fn with(self, size: usize) -> usize {
+    let comma = usize::from(self.count > 0);
+    self.bytes().saturating_add(comma).saturating_add(size)
+  }
+
+  /// Adds an item of `size` bytes.
+  pub fn push(&mut self, size: usize) {
+    self.count = self.count.saturating_add(1);
+    self.sum = self.sum.saturating_add(size);
+  }
+
+  /// Takes out an item of `size` bytes.
+  pub fn pop(&mut self, size: usize) {
+    self.count = self.count.saturating_sub(1);
+    self.sum = self.sum.saturating_sub(size);
+  }
 }
 
 /// The bytes that the value takes on the wire, as compact JSON.
@@ -448,5 +494,25 @@ mod tests {
     let shown = fit(vec![big], Budget::MIN).unwrap();
     assert_eq!(shown.shown(), 0);
     assert_eq!(shown.omitted(), shown.total());
+  }
+
+  // AT-81f8306a.159: ListBytes is the one count of a list's items (I064ab33
+  // and I25b57ab): each item's bytes and a comma between each two, as items
+  // come in or go, which is what the list's JSON takes.
+  #[test]
+  fn a_list_s_items_take_their_bytes_and_a_comma_between_each_two() {
+    let items = ["a", "bb", "ccc"];
+    let sizes: Vec<usize> = items.iter().map(|item| size(item).unwrap()).collect();
+    let json = |count: usize| serde_json::to_vec(&items[..count]).unwrap().len() - "[]".len();
+    let mut list = ListBytes::default();
+    assert_eq!(list.bytes(), json(0));
+    for (count, &item) in sizes.iter().enumerate() {
+      assert_eq!(list.with(item), json(count + 1));
+      list.push(item);
+      assert_eq!(list.bytes(), json(count + 1));
+    }
+    assert_eq!(ListBytes::of(&sizes), list);
+    list.pop(sizes[2]);
+    assert_eq!(list.bytes(), json(2));
   }
 }

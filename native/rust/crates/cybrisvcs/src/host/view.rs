@@ -28,7 +28,7 @@ use crate::model::verdict::{Outcome, fold, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
-use crate::wire::shown::{FitError, Shown, ShownError, frame_len, free, size, take};
+use crate::wire::shown::{FitError, ListBytes, Shown, ShownError, frame_len, free, size, take};
 
 /// What a host says of itself in each result.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -512,27 +512,37 @@ fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewE
   let empty = Shown::<Untrusted>::cut(Vec::new(), total)?;
   let place = size(&empty).map_err(FitError::from)?.saturating_add(*free);
   let mut room = place.saturating_sub(frame_len(total));
-  // Each line takes its bytes and a comma.
-  let costs = parts
+  let sizes = parts
     .iter()
-    .map(|part| part.held.iter().map(cost).collect::<Result<Vec<_>, _>>())
+    .map(|part| {
+      part
+        .held
+        .iter()
+        .map(line_size)
+        .collect::<Result<Vec<_>, _>>()
+    })
     .collect::<Result<Vec<_>, _>>()?;
-  let need = |at: usize| costs[at].iter().copied().fold(0, usize::saturating_add);
+  let need = |at: usize| ListBytes::of(&sizes[at]).bytes();
   let mut order: Vec<usize> = (0..parts.len()).collect();
   order.sort_by_key(|&at| need(at));
+  // The parts' lines go in one list, so each line takes its bytes and the
+  // comma that the list gives it, as ListBytes counts them.
+  let mut list = ListBytes::default();
   let mut keep = vec![0; parts.len()];
   for (done, &at) in order.iter().enumerate() {
     let mut share = room / (order.len() - done);
-    let mut from_end = costs[at].clone();
+    let mut from_end = sizes[at].clone();
     if parts[at].window == Window::Tail {
       from_end.reverse();
     }
-    for bytes in from_end {
-      if bytes > share {
+    for line in from_end {
+      let cost = list.with(line).saturating_sub(list.bytes());
+      if cost > share {
         break;
       }
-      share -= bytes;
-      room = room.saturating_sub(bytes);
+      share -= cost;
+      room = room.saturating_sub(cost);
+      list.push(line);
       keep[at] += 1;
     }
   }
@@ -552,9 +562,9 @@ fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewE
   Ok(shown)
 }
 
-/// The bytes that one line takes in a list on the wire, with its comma.
-fn cost(line: &Untrusted) -> Result<usize, ViewError> {
-  Ok(size(line).map_err(FitError::from)?.saturating_add(1))
+/// The bytes that one line takes on the wire, with no comma.
+fn line_size(line: &Untrusted) -> Result<usize, ViewError> {
+  Ok(size(line).map_err(FitError::from)?)
 }
 
 /// The job's plan.
