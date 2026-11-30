@@ -473,9 +473,7 @@ impl Policy {
         Ok(Caller::Approver(identity.clone()))
       }
       Caller::Agent(identity) if self.identities.contains_key(identity) => Ok(caller.clone()),
-      Caller::Agent(identity) | Caller::Approver(identity) => Err(Refusal::IdentityUnknown {
-        identity: identity.clone(),
-      }),
+      Caller::Agent(identity) | Caller::Approver(identity) => Err(unknown(identity)),
     }
   }
 
@@ -485,39 +483,30 @@ impl Policy {
   /// ([`Policy::reach`]), with each verb's class, whether a run of it waits
   /// for the human's approval, its lens, the names of its secrets, and the
   /// shape of its arguments. It holds names only. The host's own user can
-  /// use each project, with the policy's `local` rights. An identity that
-  /// the policy does not have gets `identity_unknown`, and the approver gets
-  /// `approvals_only`.
+  /// use each project, with the policy's `local` rights. The approver gets
+  /// `approvals_only`, and each other caller with no rights gets what
+  /// [`Policy::rights`] gives it.
   pub fn config(&self, caller: &Caller, host: &HostName) -> Result<Config, Refusal> {
-    let (identity, rights, repos): (_, _, Vec<&RepoName>) = match caller {
-      Caller::Local => (None, &self.local, self.projects.keys().collect()),
-      Caller::Agent(identity) => {
-        let grant = self
-          .identities
-          .get(identity)
-          .ok_or_else(|| Refusal::IdentityUnknown {
-            identity: identity.clone(),
-          })?;
-        (
-          Some(identity.clone()),
-          &grant.rights,
-          grant.projects.iter().collect(),
-        )
-      }
-      Caller::Approver(_) => {
-        return Err(Refusal::ApprovalsOnly {
-          method: Method::Config,
-        });
-      }
-    };
+    if let Caller::Approver(_) = caller {
+      return Err(Refusal::ApprovalsOnly {
+        method: Method::Config,
+      });
+    }
+    let rights = self.rights(caller)?;
     let mut projects = BTreeMap::new();
-    for repo in repos {
-      let project = self.reach(caller, repo)?;
-      projects.insert(repo.clone(), self.project_config(project, rights.ceiling));
+    for repo in self.projects.keys() {
+      match self.reach(caller, repo) {
+        Ok(project) => {
+          projects.insert(repo.clone(), self.project_config(project, rights.ceiling));
+        }
+        // A project outside the caller's grant is not one that it can use.
+        Err(Refusal::NotAllowed { .. }) => {}
+        Err(refusal) => return Err(refusal),
+      }
     }
     Ok(Config {
       host: host.clone(),
-      identity,
+      identity: caller.identity().cloned(),
       ceiling: rights.ceiling,
       secrets: rights.secrets.clone(),
       lanes: self.lanes.keys().cloned().collect(),
@@ -564,23 +553,10 @@ impl Policy {
   /// of the host's own user. For the host's own user, a project that the
   /// policy does not have gets `repo_unknown`.
   pub fn reach(&self, caller: &Caller, repo: &RepoName) -> Result<&Project, Refusal> {
-    let outside = || Refusal::NotAllowed {
-      widenings: Widenings(vec![Widening::Repo]),
-    };
-    match caller {
-      Caller::Local => {}
-      Caller::Agent(identity) => {
-        let grant = self
-          .identities
-          .get(identity)
-          .ok_or_else(|| Refusal::IdentityUnknown {
-            identity: identity.clone(),
-          })?;
-        if !grant.projects.contains(repo) {
-          return Err(outside());
-        }
-      }
-      Caller::Approver(_) => return Err(outside()),
+    if let Some(grant) = self.grant(caller)?
+      && !grant.projects.contains(repo)
+    {
+      return Err(outside());
     }
     self
       .projects
@@ -644,15 +620,8 @@ impl Policy {
     sealed: bool,
   ) -> Result<Placement<'_>, Refusal> {
     let (project, lane) = self.place(caller, work)?;
-    let rights = self.rights(caller).ok_or_else(|| Refusal::NotAllowed {
-      widenings: Widenings(vec![Widening::Repo]),
-    })?;
-    let spec_of = |verb: &VerbName| {
-      project.verbs.get(verb).ok_or_else(|| Refusal::VerbUnknown {
-        repo: work.workspace.repo.clone(),
-        verb: verb.clone(),
-      })
-    };
+    let rights = self.rights(caller)?;
+    let spec_of = |verb: &VerbName| project.verbs.get(verb).ok_or_else(|| unplaced(verb));
     // A run of a verb that names a secret needs the caller's right to it.
     let mut missing = BTreeSet::new();
     for step in &work.steps {
@@ -707,15 +676,54 @@ impl Policy {
   }
 
   /// The rights of the caller: the policy's `local` for the host's own
-  /// user, and its grant's for an agent. The approver has none, and neither
-  /// has an identity that the policy does not have.
-  pub fn rights(&self, caller: &Caller) -> Option<&Rights> {
+  /// user, and its grant's for an agent. Each other caller gets the refusal
+  /// that [`Policy::reach`] gives it.
+  pub fn rights(&self, caller: &Caller) -> Result<&Rights, Refusal> {
+    Ok(
+      self
+        .grant(caller)?
+        .map_or(&self.local, |grant| &grant.rights),
+    )
+  }
+
+  /// What the caller can use, the one answer for [`Policy::rights`] and
+  /// [`Policy::reach`]: `None` for the host's own user, who can use each
+  /// project with the policy's `local` rights, and its grant for an agent.
+  /// An identity that the policy does not have gets `identity_unknown`, and
+  /// the approver, who can use no project, gets `not_allowed`.
+  fn grant(&self, caller: &Caller) -> Result<Option<&Grant>, Refusal> {
     match caller {
-      Caller::Local => Some(&self.local),
-      Caller::Agent(identity) => self.identities.get(identity).map(|grant| &grant.rights),
-      Caller::Approver(_) => None,
+      Caller::Local => Ok(None),
+      Caller::Agent(identity) => self
+        .identities
+        .get(identity)
+        .map(Some)
+        .ok_or_else(|| unknown(identity)),
+      Caller::Approver(_) => Err(outside()),
     }
   }
+}
+
+/// The refusal of a project outside the caller's grant: `not_allowed`, with
+/// the repository as its one widening.
+fn outside() -> Refusal {
+  Refusal::NotAllowed {
+    widenings: Widenings(vec![Widening::Repo]),
+  }
+}
+
+/// The refusal of an identity that the policy does not have.
+fn unknown(identity: &IdentityName) -> Refusal {
+  Refusal::IdentityUnknown {
+    identity: identity.clone(),
+  }
+}
+
+/// The refusal of a verb that [`Policy::place`] let through, and that the
+/// work's project does not list. place checks each verb of the work, so it
+/// is a fault of the host.
+fn unplaced(verb: &VerbName) -> Refusal {
+  Refusal::internal(format_args!("the placed verb {verb} is not its project's"))
 }
 
 /// Where the policy puts a work, the lens of each of its steps, and if it

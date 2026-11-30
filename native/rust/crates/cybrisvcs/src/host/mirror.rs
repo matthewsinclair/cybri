@@ -68,7 +68,6 @@ use crate::host::system;
 use crate::host::workspace::{self, Repos, WorkspaceError};
 use crate::job::seal::for_each_chunk;
 use crate::model::calls::Caller;
-use crate::model::grant::{Widening, Widenings};
 use crate::model::ids::{IdentityName, RepoName, Rev, Sha256, Sha256Hasher};
 use crate::model::refusal::Refusal;
 use crate::model::tree::{BundleError, Held, Receipt, TreeHave, TreePut};
@@ -624,13 +623,7 @@ impl Mirror for HostMirror {
     let free = system::disk(&self.staging)
       .map_err(Refusal::internal)?
       .free_bytes;
-    let most = self
-      .policy
-      .rights(caller)
-      .ok_or_else(|| Refusal::NotAllowed {
-        widenings: Widenings(vec![Widening::Repo]),
-      })?
-      .transfers_at_once;
+    let most = self.policy.rights(caller)?.transfers_at_once;
     match transfers.take(&key, chunk, free, self.policy.min_free_bytes, most, now) {
       Step::Again(receipt) => Ok(receipt),
       Step::Refuse { refusal, drop } => {
