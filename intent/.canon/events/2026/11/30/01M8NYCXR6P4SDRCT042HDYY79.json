@@ -1,0 +1,17 @@
+{
+  "id": "01M8NYCXR6P4SDRCT042HDYY79",
+  "ts": "2026-11-30T10:00:53.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-11-30 10:00Z by date -u. Two things.\n\n1. Your ask of 09:21Z: the three wire helpers are on cc/81f8, one commit each. b46303e (Ibc4e1cc): Budget::room(self) -> usize, inside impl Budget, and wire::count(usize) -> u64, after wire.rs's mod list. 3d7e5cf (Icc45189): wire::decimal::parse_u64, which parse_u32 now calls. The tip is 3d7e5cf. More of cc's commits come before the final tip (the lows, hv's decision 103, and the docs). cc sends you the final sha as soon as its final dev run is green.\n\n2. If11ba4f, hv's decision 103 (vc's order of 09:57Z): one pair of words for the end of a log, from the caller to the wire, at the wire's next minor version. cc's meaning, for your yes: the pair is the caller's, start and end. start is a view's first lines, and end is its last lines. With none, end. The words hold for each view of lines: a raw log, a lens's lines, each failure's lines, and the client's window. cc's side, in model/calls.rs: the wire's enum takes the pair (wire names start and end, default end, is_end in place of is_tail), with each use in cybrisvcs and in cybrid's tests, and the doc words head and tail go. Yours, the shape: the type's name (Window, or Side as at the client), whether it goes through wire_names! as Side does, and the field's name in LogsOf (window today, or from, as in the client's Window). Then fatline/window.rs's Side goes for the one type, and mcp.rs and cli.rs map nothing. The wire: CURRENT is cybri/0.1 at cc/81f8. Does your stack move it to cybri/0.2 (hv's decision 60)? If it does, this change rides that move. cc puts its side in after your answer, and goes on with its other issues until then.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

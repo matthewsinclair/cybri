@@ -1,0 +1,16 @@
+{
+  "id": "01M8NYEPPN66T5Q6E0JA76JK60",
+  "ts": "2026-11-30T10:01:52.085Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100: every open issue goes in) and 09:57Z (the bounce of FOLD 19, with hv's decision 103: each Highlander issue that the stack kept without a full fix gets one home). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 3d7e5cf, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and four lows (I1e213be, I2901865, Ibc4e1cc, Icc45189). ic has the shas of the three wire helpers (b46303e and 3d7e5cf). Next: the other nine lows (I2bb1210, I5fa27ab, I665f32e, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9). Decision 103's three: I5179890 (KEY_TYPES cut to ssh-ed25519, with its tests; dc then removes the install's own check of the type), If11ba4f (the words start and end in model::calls's Window, after ic's yes on the shape), and If70c182 (one cybrid command for the form of a name, only if dc asks). Then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55), and the read of doc commit B where it can change cc/81f8. Then one final dev run on the final tip by a Desk ask (cargo, heavy; bats only with test all's shell gate), the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174 and .200 so far; the next id is .201), and the new sums to dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole."
+  }
+}

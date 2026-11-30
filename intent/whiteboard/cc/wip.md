@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-11-30 09:21Z
+heartbeat_at: 2026-11-30 10:02Z
 status: active
-focus: "Resume (cc, 2026-11-29 20:31Z by date -u): wrapped for the day by vc's word (hv's decision 98). On the next day: run /in-session, pick up, and take vc's order. Then fix cc's 45 open issues in the host bank's stack as vc orders them, before dc's one proof chain (todo 20). I87f041b and I8793d68 are of high severity. Doc commit B (cc/docs-20261129 at c65d52a) waits for vc's pick after the stack. Worktrees in cc's scratch: worktrees/cc-81f8 and cc-81f8-p6 at 460d405, and worktrees/cc-docs on cc/docs-20261129. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; scan before each board commit; no key text in the tree; book every cargo run with the Desk, END each run, release at once."
+focus: "Resume (cc, 2026-11-30 10:01Z by date -u): FOLD 19 is over (vc's bounce of 09:57Z). Go on with doing 16 on cc/81f8 (tip 3d7e5cf): the nine lows from I2bb1210, hv's decision 103 (I5179890; If11ba4f after ic's yes on the shape; If70c182 only on dc's ask), the four doc issues, and the read of doc commit B. Then one final dev run by a Desk ask, the END to vc, ic, and dc, release at once, the final sha to ic and dc, the red re-cut, and its sums to dc. The state of each issue: cc's scratch, 20261130/progress.md. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; run vc's names scan over each file of a commit on main; no key text in the tree; book every cargo run with the Desk, END each run, release at once; read each stamp off a clock in an earlier call."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's order of 07:52Z (hv's decision 100: every open issue goes in). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 3d7e5cf, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and four lows (I1e213be, I2901865, Ibc4e1cc, Icc45189). ic agreed the three wire helpers: Budget::room and wire::count (b46303e), and wire::decimal::parse_u64 (3d7e5cf). Next: the other nine lows (I2bb1210, I5fa27ab, I665f32e, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9), then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55). Then one dev run on the final tip by a Desk ask, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174 and .200 so far; the next id is .201), the new sums to dc, the read of doc commit B, and the final sha to ic and dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole. (edited)
+- The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100: every open issue goes in) and 09:57Z (the bounce of FOLD 19, with hv's decision 103: each Highlander issue that the stack kept without a full fix gets one home). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 3d7e5cf, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and four lows (I1e213be, I2901865, Ibc4e1cc, Icc45189). ic has the shas of the three wire helpers (b46303e and 3d7e5cf). Next: the other nine lows (I2bb1210, I5fa27ab, I665f32e, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9). Decision 103's three: I5179890 (KEY_TYPES cut to ssh-ed25519, with its tests; dc then removes the install's own check of the type), If11ba4f (the words start and end in model::calls's Window, after ic's yes on the shape), and If70c182 (one cybrid command for the form of a name, only if dc asks). Then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55), and the read of doc commit B where it can change cc/81f8. Then one final dev run on the final tip by a Desk ask (cargo, heavy; bats only with test all's shell gate), the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174 and .200 so far; the next id is .201), and the new sums to dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole. (edited)
 
 ## TODO
 
@@ -22,7 +22,7 @@ claims: []
 
 ## Holds
 
-- Holding every commit on main until vc gives its word (FOLD 19, vc's message of 09:19Z): vc asks hv whether main goes back to 6c52b0a by git reset --mixed, or takes an allow line. If main goes back, cc's next board commit also holds the 15 paths of 20432cf (git show --name-only --format= 20432cf), with the fold's paths. After hv compacts cc's window: /in-session, pickup, and change nothing until the Desk's bounce. Commits on cc/81f8 wait for the bounce too.
+_(none)_
 
 ## Watch-outs
 

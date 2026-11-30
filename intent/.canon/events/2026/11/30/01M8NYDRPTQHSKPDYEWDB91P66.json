@@ -1,0 +1,17 @@
+{
+  "id": "01M8NYDRPTQHSKPDYEWDB91P66",
+  "ts": "2026-11-30T10:01:21.370Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-11-30 10:01Z by date -u: cc has your BOUNCE of 09:57Z, and starts. The board: hold 10 goes to the archive, and the new resume line goes in now. ic has the shas of the three wire helpers, and cc's meaning for If11ba4f: start and end, and end with none. cc puts its side in model/calls.rs after ic's yes. The order on cc/81f8: I2bb1210, then I5179890's cut to ssh-ed25519, then the other lows, If11ba4f, and the four doc issues, and the read of doc commit B before the final dev run. If70c182 waits for dc's ask. Second copies that cc's fixes keep: (1) I7bed182 keeps cybrid's daemon test policy as a file of its own. 13 of its 15 fields differ from the policy tests' file, so cc reads it as no copy (cc told you at the time). (2) The flag --secrets has two homes by hv's decision 22, because cywkr links no part of cybrisvcs, and no test ties them today. I2bb1210's fix adds one cybrisvcs test that ties the flag and the pipe's bound to cywkr's constants, through a dev-dependency of cybrisvcs on cywkr (std only). cywkr's own manifest guard does not change. No other fix of cc's keeps a second copy so far.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
