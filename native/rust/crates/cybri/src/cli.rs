@@ -51,10 +51,10 @@ use cybrisvcs::fatline::parked::{self, ParkedError};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::sign::{SIGNER, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
-use cybrisvcs::fatline::window::{Asked, Side, default_window_budget, logs_window};
+use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
   APPROVER_HOST_FLAG, APPROVER_KEY_FLAG, ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE,
-  JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Until, Wait, Window, grant_text,
+  JobNow, JobRef, JobView, LogsOf, Side, Submit, Submitted, Until, Wait, grant_text,
 };
 use cybrisvcs::model::config::Config;
 use cybrisvcs::model::event::{Stream, WorkDigest};
@@ -1162,9 +1162,10 @@ fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
 
 /// `logs <job> --task <path> [--stream <stream>] [--lens <name>]
 /// [--from <side>] [--lines <count>] [--budget <bytes>]`, with a name of
-/// [`Stream`] as `<stream>` and of [`Side`] as `<side>`. The window and its
-/// budget are the client's words, which fatline's window puts in the call,
-/// so the params here hold the wire's defaults for them.
+/// [`Stream`] as `<stream>` and of [`Side`] as `<side>`. The side, the
+/// count of lines, and the budget are the client's words, which fatline's
+/// window puts in the call, so the params here hold the wire's defaults for
+/// them.
 fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   let takes = [
     "--task", "--stream", "--lens", "--from", "--lines", "--budget",
@@ -1175,7 +1176,7 @@ fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
     task: wire(words.verb, Value::from(words.needed("--task")?))?,
     stream: text_of(&words, "--stream")?.unwrap_or_default(),
     lens: text_of(&words, "--lens")?,
-    window: Window::default(),
+    from: Side::default(),
     lines: None,
     budget: Budget::default(),
   };

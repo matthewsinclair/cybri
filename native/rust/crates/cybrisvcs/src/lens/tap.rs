@@ -21,7 +21,7 @@
 use std::collections::BTreeSet;
 
 use crate::model::TestCounts;
-use crate::model::calls::Window;
+use crate::model::calls::Side;
 use crate::model::lines::{Ends, Lines, Splitter};
 use crate::wire::budget::Budget;
 use crate::wire::{Untrusted, count};
@@ -68,7 +68,7 @@ impl Tap {
   /// failures, as many as the largest budget can show.
   pub fn new() -> Tap {
     let most = Budget::MAX.room();
-    Tap::keeping(Ends::new(Window::Head, None, most))
+    Tap::keeping(Ends::new(Side::Start, None, most))
   }
 
   /// A lens that has read nothing, and that keeps the failures' lines in

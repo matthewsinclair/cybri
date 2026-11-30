@@ -9,7 +9,7 @@
 use std::collections::VecDeque;
 use std::num::NonZeroU64;
 
-use crate::model::calls::Window;
+use crate::model::calls::Side;
 use crate::wire::shown::{ListBytes, size};
 use crate::wire::{Untrusted, count};
 
@@ -22,8 +22,8 @@ pub struct Lines {
   pub before: Vec<u64>,
   /// The count of all the lines of the view.
   pub total: u64,
-  /// The end of the view that is held.
-  pub window: Window,
+  /// The side of the view that is held.
+  pub side: Side,
   /// The bytes of a raw log that the view read.
   pub length: u64,
 }
@@ -41,7 +41,7 @@ struct Held {
 /// Keeps the lines of one end of a view as they come.
 #[derive(Debug, Clone)]
 pub struct Ends {
-  window: Window,
+  side: Side,
   /// The most lines.
   most: u64,
   /// The most bytes that the held lines take on the wire, with the commas
@@ -50,17 +50,17 @@ pub struct Ends {
   held: VecDeque<Held>,
   /// The bytes that the held lines take on the wire.
   list: ListBytes,
-  /// True once a head window can hold no later line.
+  /// True once a view from the start can hold no later line.
   full: bool,
   total: u64,
 }
 
 impl Ends {
-  /// A window that has no line yet: the end `window`, at most `most` lines,
-  /// or any count with none, and at most `room` bytes on the wire.
-  pub fn new(window: Window, most: Option<NonZeroU64>, room: usize) -> Ends {
+  /// A window that has no line yet: from the side `side`, at most `most`
+  /// lines, or any count with none, and at most `room` bytes on the wire.
+  pub fn new(side: Side, most: Option<NonZeroU64>, room: usize) -> Ends {
     Ends {
-      window,
+      side,
       most: most.map_or(u64::MAX, NonZeroU64::get),
       room,
       held: VecDeque::new(),
@@ -86,8 +86,8 @@ impl Ends {
       return;
     }
     self.total = self.total.saturating_add(1);
-    match self.window {
-      Window::Head => {
+    match self.side {
+      Side::Start => {
         let wide = self.list.with(size) > self.room;
         if wide || u64::try_from(self.held.len()).is_ok_and(|held| held >= self.most) {
           self.full = true;
@@ -95,7 +95,7 @@ impl Ends {
         }
         self.hold(Held { line, size, before });
       }
-      Window::Tail => {
+      Side::End => {
         self.hold(Held { line, size, before });
         while self.list.bytes() > self.room
           || u64::try_from(self.held.len()).is_ok_and(|held| held > self.most)
@@ -110,13 +110,13 @@ impl Ends {
   }
 
   /// Counts a line that no window can show, eg one too long to read whole. A
-  /// head window holds no later line, and a tail window none before it, so
-  /// that the lines that are held stay one run of the view.
+  /// view from the start holds no later line, and a view from the end none
+  /// before it, so that the lines that are held stay one run of the view.
   pub fn unshown(&mut self) {
     self.total = self.total.saturating_add(1);
-    match self.window {
-      Window::Head => self.full = true,
-      Window::Tail => {
+    match self.side {
+      Side::Start => self.full = true,
+      Side::End => {
         self.held.clear();
         self.list = ListBytes::default();
       }
@@ -130,7 +130,7 @@ impl Ends {
       held: self.held.iter().map(|held| held.line.clone()).collect(),
       before: self.held.iter().map(|held| held.before).collect(),
       total: self.total,
-      window: self.window,
+      side: self.side,
       length,
     }
   }

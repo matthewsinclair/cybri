@@ -16,7 +16,7 @@ use std::num::NonZeroU64;
 use crate::host::registry::{Record, RecordError};
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
-use crate::model::calls::{Approvals, LogView, ParkedJob, Window};
+use crate::model::calls::{Approvals, LogView, ParkedJob, Side};
 use crate::model::event::EventKind;
 use crate::model::ids::{HostName, TaskPath, VerbName};
 use crate::model::lens::LensName;
@@ -113,15 +113,15 @@ impl LineCount {
   /// A count that has read nothing, and that keeps the first lines, as many
   /// as the budget can show.
   pub fn within(budget: Budget) -> LineCount {
-    LineCount::windowed(Window::Head, None, budget)
+    LineCount::windowed(Side::Start, None, budget)
   }
 
-  /// A count that keeps the lines of the end `window`, at most `most` of
+  /// A count that keeps the lines from the side `side`, at most `most` of
   /// them, as many as the budget can show.
-  pub fn windowed(window: Window, most: Option<NonZeroU64>, budget: Budget) -> LineCount {
+  pub fn windowed(side: Side, most: Option<NonZeroU64>, budget: Budget) -> LineCount {
     let room = budget.room();
     LineCount {
-      ends: Ends::new(window, most, room),
+      ends: Ends::new(side, most, room),
       split: Splitter::new(room),
       before: 0,
     }
@@ -409,16 +409,16 @@ pub fn logs(lines: Lines, raw: bool, budget: Budget) -> Result<LogView, ViewErro
     bytes_before: raw.then_some(lines.length),
   };
   let mut free = free(&view, budget)?;
-  view.lines = fitted(lines.held, total, lines.window, &mut free)?;
+  view.lines = fitted(lines.held, total, lines.side, &mut free)?;
   let shown = view.lines.shown();
-  view.first_line = (shown > 0).then(|| match lines.window {
-    Window::Head => 1,
-    Window::Tail => total.saturating_sub(shown).saturating_add(1),
+  view.first_line = (shown > 0).then(|| match lines.side {
+    Side::Start => 1,
+    Side::End => total.saturating_sub(shown).saturating_add(1),
   });
   let shown = usize::try_from(shown).unwrap_or(usize::MAX);
-  view.bytes_before = raw.then(|| match lines.window {
-    Window::Head => 0,
-    Window::Tail => {
+  view.bytes_before = raw.then(|| match lines.side {
+    Side::Start => 0,
+    Side::End => {
       // The shown lines are the last of the held ones.
       let first = lines.before.len().checked_sub(shown);
       let found = first.and_then(|at| lines.before.get(at));
@@ -428,17 +428,17 @@ pub fn logs(lines: Lines, raw: bool, budget: Budget) -> Result<LogView, ViewErro
   Ok(view)
 }
 
-/// The items of the held lines that fit the free bytes, from the end of the
-/// view that the window shows, in their order.
+/// The items of the held lines that fit the free bytes, from the side `side`
+/// of the view, in their order.
 fn fitted(
   mut held: Vec<Untrusted>,
   total: u64,
-  window: Window,
+  side: Side,
   free: &mut usize,
 ) -> Result<Shown<Untrusted>, ViewError> {
-  match window {
-    Window::Head => Ok(take(held, total, free)?),
-    Window::Tail => {
+  match side {
+    Side::Start => Ok(take(held, total, free)?),
+    Side::End => {
       held.reverse();
       let mut items = take(held, total, free)?.into_items();
       items.reverse();
@@ -462,7 +462,7 @@ fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewE
   let total = total_of(&parts);
   if parts.len() <= 1 {
     return match parts.into_iter().next() {
-      Some(part) => fitted(part.held, part.total, part.window, free),
+      Some(part) => fitted(part.held, part.total, part.side, free),
       None => Ok(Shown::cut(Vec::new(), 0)?),
     };
   }
@@ -489,7 +489,7 @@ fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewE
   for (done, &at) in order.iter().enumerate() {
     let mut share = room / (order.len() - done);
     let mut from_end = sizes[at].clone();
-    if parts[at].window == Window::Tail {
+    if parts[at].side == Side::End {
       from_end.reverse();
     }
     for line in from_end {
@@ -507,9 +507,9 @@ fn shared(parts: Vec<Lines>, free: &mut usize) -> Result<Shown<Untrusted>, ViewE
     .into_iter()
     .zip(keep)
     .flat_map(|(part, keep)| {
-      let skip = match part.window {
-        Window::Head => 0,
-        Window::Tail => part.held.len().saturating_sub(keep),
+      let skip = match part.side {
+        Side::Start => 0,
+        Side::End => part.held.len().saturating_sub(keep),
       };
       part.held.into_iter().skip(skip).take(keep)
     })

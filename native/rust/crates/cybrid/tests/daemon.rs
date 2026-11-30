@@ -78,7 +78,7 @@ fn holding(client: &mut Client, job: &JobId) -> Fallible<()> {
     task: TaskPath::Step { step: 0 },
     stream: Stream::Stdout,
     lens: None,
-    window: Default::default(),
+    from: Default::default(),
     lines: None,
     budget: Budget::DEFAULT,
   };
@@ -164,7 +164,7 @@ fn a_client_over_the_socket_reaches_each_call_of_a_cybrid_in_its_daemon_mode() {
     task: TaskPath::Step { step: 0 },
     stream: Stream::Stdout,
     lens: None,
-    window: Default::default(),
+    from: Default::default(),
     lines: None,
     budget: Budget::DEFAULT,
   };
@@ -334,7 +334,7 @@ fn a_revision_that_a_client_sends_with_tree_put_runs_and_its_job_goes_on_after_t
     task: TaskPath::Step { step: 1 },
     stream: Stream::Stdout,
     lens: None,
-    window: Default::default(),
+    from: Default::default(),
     lines: None,
     budget: Budget::DEFAULT,
   };

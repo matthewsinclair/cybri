@@ -311,7 +311,7 @@ fn logs_takes_from_lines_and_budget_for_the_host_s_window() {
   let cases = [
     (
       vec!["--from", "start"],
-      json!({ "window": "head", "budget": DEFAULT_WINDOW_BYTES }),
+      json!({ "from": "start", "budget": DEFAULT_WINDOW_BYTES }),
     ),
     (
       vec!["--from", "end", "--lines", "3"],
@@ -319,7 +319,7 @@ fn logs_takes_from_lines_and_budget_for_the_host_s_window() {
     ),
     (
       vec!["--from", "start", "--budget", bytes_text.as_str()],
-      json!({ "window": "head", "budget": bytes }),
+      json!({ "from": "start", "budget": bytes }),
     ),
   ];
   for (flags, asked) in cases {

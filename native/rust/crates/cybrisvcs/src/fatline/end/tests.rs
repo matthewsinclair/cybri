@@ -16,7 +16,7 @@ use super::*;
 use crate::fatline::testing::{Fake, client_peer, cut_result, serving};
 use crate::host::view;
 use crate::job::testdir::{TestDir, about, exited, job_ended, record, started, step_path};
-use crate::model::calls::{JobNow, Until, Window};
+use crate::model::calls::{JobNow, Side, Until};
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::ids::{HostName, RepoName, Rev, Sha256, VerbName};
 use crate::model::lens::LensName;
@@ -724,14 +724,13 @@ fn the_end_of_a_failure_with_two_streams_shows_the_host_s_cut_with_the_last_line
       .map(|at| Untrusted::from_text(&format!("{name} line {at}")))
       .collect(),
     total: 200,
-    window: Window::Tail,
+    side: Side::End,
     ..Lines::default()
   };
   let parts = vec![stream("stderr"), stream("stdout")];
   let lines = BTreeMap::from([(step_path(0), parts.clone())]);
-  let host = |budget: Budget| {
-    view::result(&job, JobState::Ended, &about(), lines.clone(), budget).unwrap()
-  };
+  let host =
+    |budget: Budget| view::result(&job, JobState::Ended, &about(), lines.clone(), budget).unwrap();
   let read = Read {
     status: view::status(&job, JobState::Ended, Budget::MAX).unwrap(),
     result: host(Budget::MAX),

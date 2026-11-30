@@ -7,12 +7,19 @@ use serde_json::json;
 
 use super::*;
 
-/// The acceptance test AT-81f8306a.59, for AC-81f8306a.11: a window from the
-/// end is the host's tail, and from the start its head.
+/// The acceptance test AT-81f8306a.59, for AC-81f8306a.11: the side that the
+/// caller names is the side that the wire carries. The wire leaves out the
+/// end, the side of a call that names none, and carries the start as
+/// `"from": "start"`.
 #[test]
-fn a_window_from_the_end_is_the_host_s_tail_and_from_the_start_its_head() {
-  assert_eq!(Side::End.window(), Window::Tail);
-  assert_eq!(Side::Start.window(), Window::Head);
+fn the_side_that_the_caller_names_is_the_side_that_the_wire_carries() {
+  let logs: LogsOf = serde_json::from_value(json!({ "job": "j1", "task": "0" })).unwrap();
+  let call = |from| {
+    let asked = Asked { from, lines: None };
+    serde_json::to_value(logs_call(&logs, asked, Budget::DEFAULT)).unwrap()
+  };
+  assert_eq!(call(Side::End).get("from"), None);
+  assert_eq!(call(Side::Start)["from"], json!("start"));
 }
 
 #[test]

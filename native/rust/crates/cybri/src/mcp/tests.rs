@@ -352,7 +352,7 @@ fn cybri_logs_takes_from_lines_and_a_budget_up_to_its_most() {
   let cases = [
     (
       json!({ "from": "start" }),
-      json!({ "window": "head", "budget": DEFAULT_WINDOW_BYTES }),
+      json!({ "from": "start", "budget": DEFAULT_WINDOW_BYTES }),
     ),
     (
       json!({ "from": "end", "lines": 3 }),

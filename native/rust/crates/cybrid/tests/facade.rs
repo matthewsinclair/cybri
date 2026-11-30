@@ -39,8 +39,7 @@ use cybrisvcs::job::files::Program;
 use cybrisvcs::job::secrets;
 use cybrisvcs::lens::seal;
 use cybrisvcs::model::calls::{
-  ApprovalGrant, Caller, GRANT_NAMESPACE, JobRef, JobView, LogsOf, Submit, Waited, Window,
-  grant_text,
+  ApprovalGrant, Caller, GRANT_NAMESPACE, JobRef, JobView, LogsOf, Side, Submit, Waited, grant_text,
 };
 use cybrisvcs::model::event::{EventKind, Millis, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
@@ -93,7 +92,7 @@ fn logs(job: &JobId, step: u32, stream: Stream, lens: Option<LensName>, budget: 
     task: task(step),
     stream,
     lens,
-    window: Window::Head,
+    from: Side::Start,
     lines: None,
     budget,
   }
@@ -1017,17 +1016,17 @@ fn a_failed_seal_task_shows_the_lines_of_its_kept_errors_files() {
   );
 }
 
-/// The logs of the first task's stdout, at the default budget, with no window
+/// The logs of the first task's stdout, at the default budget, with no side
 /// named.
 fn default_logs(job: &JobId, lens: Option<LensName>) -> LogsOf {
   LogsOf {
-    window: Window::default(),
+    from: Side::default(),
     ..logs(job, 0, Stream::Stdout, lens, Budget::DEFAULT)
   }
 }
 
 // AT-81f8306a.93: logs shows the last lines of the view by default, the first
-// ones for a head window, and at most the lines that it asks for. It gives
+// ones from the start, and at most the lines that it asks for. It gives
 // the place of the first line shown, and for a view with no lens the bytes of
 // the raw log before it. Through a lens the window cuts the lens's lines, and
 // there are no such bytes (C11).
@@ -1076,7 +1075,7 @@ fn logs_shows_the_end_of_the_view_that_it_asks_for() {
   assert_eq!(tail.bytes_before, u64::try_from(bytes).ok());
 
   let head = view_of(LogsOf {
-    window: Window::Head,
+    from: Side::Start,
     lines: most,
     ..default_logs(&id, None)
   });

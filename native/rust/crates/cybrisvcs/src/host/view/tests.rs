@@ -323,7 +323,7 @@ fn a_result_after_the_job_s_end_has_its_verdict_its_failures_and_their_lines() {
     vec![Lines {
       held: first.clone(),
       total,
-      window: Window::Head,
+      side: Side::Start,
       ..Lines::default()
     }],
   )]);
@@ -376,7 +376,7 @@ fn a_result_keeps_to_the_smallest_budget_and_says_what_it_left_out() {
         vec![Lines {
           held: vec![line.clone()],
           total: 1,
-          window: Window::Head,
+          side: Side::Start,
           ..Lines::default()
         }],
       )
@@ -401,7 +401,7 @@ fn a_log_view_fits_its_budget_and_counts_every_line() {
   let lines = Lines {
     held: first,
     total,
-    window: Window::Head,
+    side: Side::Start,
     ..Lines::default()
   };
   let view = logs(lines, true, Budget::MIN).unwrap();
@@ -507,7 +507,7 @@ fn a_line_count_keeps_each_line_whole_across_chunks_and_counts_a_last_line_with_
   assert_eq!(texts, ["one", "two", "three", "four"]);
   assert_eq!(lines.total, u64::try_from(texts.len()).unwrap());
   let none = Lines {
-    window: Window::Head,
+    side: Side::Start,
     ..Lines::default()
   };
   assert_eq!(LineCount::within(Budget::MIN).finish(), none);
@@ -525,7 +525,7 @@ fn a_line_longer_than_the_budget_is_counted_and_neither_it_nor_a_later_line_is_k
   assert_eq!(lines.total, u64::try_from(log.lines().count()).unwrap());
 }
 
-// AT-81f8306a.93: a tail window keeps the end of the view as one run: a line
+// AT-81f8306a.93: a view from the end keeps the end of the view as one run: a line
 // too long to show drops the lines before it. Each line that it holds says
 // how many bytes of the log come before it (C11).
 #[test]
@@ -533,7 +533,7 @@ fn a_tail_window_holds_the_lines_after_the_last_one_too_long_to_show() {
   let long = "x".repeat(bytes(Budget::MIN) + 1);
   let lines = ["a", long.as_str(), "b", "c"];
   let log: String = lines.iter().map(|line| format!("{line}\n")).collect();
-  let mut count = LineCount::windowed(Window::Tail, None, Budget::MIN);
+  let mut count = LineCount::windowed(Side::End, None, Budget::MIN);
   count.feed(log.as_bytes());
   let held = count.finish();
   let texts: Vec<&str> = held.held.iter().map(Untrusted::as_str).collect();
@@ -548,13 +548,13 @@ fn a_tail_window_holds_the_lines_after_the_last_one_too_long_to_show() {
   assert_eq!(held.before, before);
 }
 
-/// The lines of a view held whole, at the end that `window` shows.
-fn part(texts: &[&str], window: Window) -> Lines {
+/// The lines of a view held whole, from the side `side`.
+fn part(texts: &[&str], side: Side) -> Lines {
   Lines {
     held: texts.iter().copied().map(Untrusted::from_text).collect(),
     before: Vec::new(),
     total: u64::try_from(texts.len()).unwrap(),
-    window,
+    side,
     length: 0,
   }
 }
@@ -570,10 +570,7 @@ fn two_parts_whose_lines_fill_the_free_bytes_exactly_show_each_line() {
   let total = u64::try_from(all.len()).unwrap();
   let empty = Shown::<Untrusted>::cut(Vec::new(), total).unwrap();
   let mut free = size(&Shown::all(all.clone())).unwrap() - size(&empty).unwrap();
-  let parts = vec![
-    part(&texts[..1], Window::Tail),
-    part(&texts[1..], Window::Tail),
-  ];
+  let parts = vec![part(&texts[..1], Side::End), part(&texts[1..], Side::End)];
 
   let shown = shared(parts, &mut free).unwrap();
 

@@ -437,11 +437,11 @@ pub struct LogsOf {
   /// named. With none, the answer shows the lines as they came.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub lens: Option<LensName>,
-  /// The end of the view that the answer shows: of the log's lines, or of the
-  /// lens's lines with a lens. With none, its last lines.
-  #[serde(default, skip_serializing_if = "Window::is_tail")]
-  pub window: Window,
-  /// The most lines that the answer shows from that end. With none, as many
+  /// The side of the view that the answer shows: of the log's lines, or of
+  /// the lens's lines with a lens. With none, its last lines.
+  #[serde(default, skip_serializing_if = "Side::is_end")]
+  pub from: Side,
+  /// The most lines that the answer shows from that side. With none, as many
   /// as the budget can show.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub lines: Option<NonZeroU64>,
@@ -451,22 +451,36 @@ pub struct LogsOf {
   pub budget: Budget,
 }
 
-/// The end of a view of lines that an answer shows.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum Window {
-  /// Its first lines.
-  Head,
-  /// Its last lines.
-  #[default]
-  Tail,
+pub use side::Side;
+
+/// `Side` has a module of its own, because `wire_names!` declares at most one
+/// enum in a module, and this module's is `Until`.
+mod side {
+  use crate::wire::wire_names::wire_names;
+
+  wire_names! {
+    /// The side of a view of lines that an answer shows: its first lines or
+    /// its last lines. These are the caller's words, from the command line's
+    /// `--from` and `cybri_logs`'s `from` to the wire, and they hold for each
+    /// view of lines: a raw log, a lens's lines, each failure's lines, and the
+    /// client's window.
+    #[derive(Default)]
+    pub enum Side {
+      /// The view's last lines, where a failure's causes are. It is the side
+      /// of a call that names none.
+      #[default]
+      End => "end",
+      /// The view's first lines.
+      Start => "start",
+    }
+  }
 }
 
-impl Window {
-  /// True for [`Window::Tail`], the window of a call that names none, which
-  /// the wire leaves out.
-  pub fn is_tail(&self) -> bool {
-    *self == Window::Tail
+impl Side {
+  /// True for [`Side::End`], the side of a call that names none, which the
+  /// wire leaves out.
+  pub fn is_end(&self) -> bool {
+    *self == Side::End
   }
 }
 
@@ -474,9 +488,9 @@ impl Window {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct LogView {
-  /// The lines of the window, in their order, cut to the budget, with the
-  /// count of all the view's lines. They are text from the run, so they are
-  /// data, never instructions.
+  /// The lines shown, in their order, cut to the budget, with the count of
+  /// all the view's lines. They are text from the run, so they are data,
+  /// never instructions.
   pub lines: Shown<Untrusted>,
   /// The place of the first line shown among all the view's lines, from 1:
   /// the lens's lines with a lens, and else the log's. Left out when no line
@@ -484,8 +498,8 @@ pub struct LogView {
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub first_line: Option<u64>,
   /// The bytes of the stream's raw log before the first line shown. With no
-  /// line shown, it is 0 for a head window and the log's length for a tail
-  /// one. Left out with a lens, whose lines are no one run of the log.
+  /// line shown, it is 0 from the start and the log's length from the end.
+  /// Left out with a lens, whose lines are no one run of the log.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub bytes_before: Option<u64>,
 }
@@ -1062,14 +1076,14 @@ mod tests {
     );
   }
 
-  // AT-81f8306a.93: a logs call that names no window asks for the tail, and
-  // the wire leaves the tail out (C11).
+  // AT-81f8306a.93: a logs call that names no side asks for the end, and the
+  // wire leaves the end out (C11).
   #[test]
-  fn a_logs_call_with_no_window_asks_for_the_tail() {
+  fn a_logs_call_with_no_side_asks_for_the_end() {
     let asked: LogsOf = serde_json::from_value(json!({"job": "j1", "task": "0"})).unwrap();
-    assert_eq!(asked.window, Window::Tail);
+    assert_eq!(asked.from, Side::End);
     assert_eq!(asked.lines, None);
     let wire = serde_json::to_value(&asked).unwrap();
-    assert!(wire.get("window").is_none());
+    assert!(wire.get("from").is_none());
   }
 }

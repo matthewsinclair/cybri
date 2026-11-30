@@ -23,7 +23,7 @@ use std::collections::BTreeSet;
 use serde_json::{Map, Value};
 
 use crate::model::TestCounts;
-use crate::model::calls::Window;
+use crate::model::calls::Side;
 use crate::model::ids::Rev;
 use crate::model::lines::{Ends, Lines, Split, Splitter};
 use crate::model::seal::{
@@ -97,7 +97,7 @@ impl Seal {
       unread_lines: 0,
       versions: Vec::new(),
       causes: BTreeSet::new(),
-      shown: Ends::new(Window::Head, None, Budget::MAX.room()),
+      shown: Ends::new(Side::Start, None, Budget::MAX.room()),
     }
   }
 

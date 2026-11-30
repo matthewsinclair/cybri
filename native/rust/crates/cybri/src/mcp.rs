@@ -366,13 +366,13 @@ fn view_input() -> Result<Input, InputMissing> {
   Ok(input)
 }
 
-/// cybri_logs's input: the params of `logs` less the window and its budget,
-/// which fatline's window puts in the call, the window as cybri's caller
-/// asks for it ([`Asked`]), and the budget of the window. Its lens is one of
-/// the lenses that a host reads.
+/// cybri_logs's input: the params of `logs` less the side, the count of
+/// lines, and the budget, which fatline's window puts in the call; the window
+/// as cybri's caller asks for it ([`Asked`]); and the budget of the window.
+/// Its lens is one of the lenses that a host reads.
 fn logs_input() -> Result<Input, InputMissing> {
   let mut input = input_of(shape_of::<LogsOf>())?;
-  for client in ["window", "lines", "budget"] {
+  for client in ["from", "lines", "budget"] {
     input.without(client)?;
   }
   input.replace("lens", lens_schema())?;
@@ -849,11 +849,6 @@ impl Server {
       }
     }
     let asked: Asked = serde_json::from_value(Value::Object(asked)).map_err(unfit)?;
-    // The wire's window is the tool's from, and fatline's window would drop
-    // one given beside it, so the tool refuses it.
-    if arguments.contains_key("window") {
-      return Err(unfit("unknown field `window`: name the side with from"));
-    }
     let budget = budget_of(&mut arguments)?.unwrap_or_else(default_window_budget);
     if budget.bytes() > LOGS_MOST_BYTES {
       return Err(unfit(format!(

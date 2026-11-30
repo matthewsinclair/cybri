@@ -4,7 +4,8 @@
 //! the host for the window that its caller names, within the caller's
 //! budget, and gives the host's answer as it came: the lines, with the
 //! count of all the view's lines, the number of the first line shown, and,
-//! with no lens, the bytes of the log before it.
+//! with no lens, the bytes of the log before it. The caller names the side
+//! of the window in the wire's own words, [`Side`].
 //!
 //! Before cybri/0.2 the client cut the host's largest answer itself
 //! (AC-d81be5b7.1 and .2).
@@ -15,8 +16,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::fatline::client::{Client, ClientError};
-use crate::model::calls::{LogView, LogsOf, Window};
-use crate::wire::wire_names::wire_names;
+use crate::model::calls::{LogView, LogsOf, Side};
 use crate::wire::{Budget, Method};
 
 /// The bytes of a window's answer when cybri's caller names no budget.
@@ -32,31 +32,6 @@ pub const DEFAULT_WINDOW_BYTES: u32 = 16_384;
 /// [`DEFAULT_WINDOW_BYTES`], which a test holds in a budget's range.
 pub fn default_window_budget() -> Budget {
   Budget::new(DEFAULT_WINDOW_BYTES).unwrap_or(Budget::DEFAULT)
-}
-
-wire_names! {
-  /// The side of the log that a window starts from, as cybri's caller names
-  /// it.
-  #[derive(Default)]
-  pub enum Side {
-    /// The log's last line, where a failure's causes are. It is the
-    /// default.
-    #[default]
-    End => "end",
-    /// The log's first line.
-    Start => "start",
-  }
-}
-
-impl Side {
-  /// The host's window from this side: its tail from the end, and its head
-  /// from the start.
-  pub fn window(self) -> Window {
-    match self {
-      Side::End => Window::Tail,
-      Side::Start => Window::Head,
-    }
-  }
 }
 
 /// A window as cybri's caller asks for it: its side, and how many lines
@@ -75,21 +50,27 @@ pub struct Asked {
 
 /// Calls `logs` through `client`, after `hello`, for the window `asked` of
 /// the log that `logs` names, within `budget`, and gives the host's answer
-/// as it came. The window, the count, and the budget that `logs` holds do
-/// not count.
+/// as it came.
 pub fn logs_window(
   client: &mut Client,
   logs: &LogsOf,
   asked: Asked,
   budget: Budget,
 ) -> Result<LogView, ClientError> {
-  let call = LogsOf {
-    window: asked.from.window(),
+  client.call(Method::Logs, &logs_call(logs, asked, budget))
+}
+
+/// The call of `logs` for the window `asked` of the log that `logs` names,
+/// within `budget`: the side and the most lines that the caller names, as the
+/// wire carries them. The side, the count, and the budget that `logs` holds
+/// do not count.
+fn logs_call(logs: &LogsOf, asked: Asked, budget: Budget) -> LogsOf {
+  LogsOf {
+    from: asked.from,
     lines: asked.lines,
     budget,
     ..logs.clone()
-  };
-  client.call(Method::Logs, &call)
+  }
 }
 
 #[cfg(test)]

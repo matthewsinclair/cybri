@@ -721,7 +721,7 @@ mod tests {
   use crate::job::files::{CancelAsk, Program, TMPDIR};
   use crate::job::testdir::{self, TestDir, spec, step};
   use crate::lens::seal;
-  use crate::model::calls::Window;
+  use crate::model::calls::Side;
   use crate::model::lines::Ends;
   use crate::model::seal::{GateName, SealMark};
   use crate::model::{LensName, TestCounts};
@@ -1434,7 +1434,7 @@ mod tests {
         &LensName::DevbinSeal,
         &rev,
         &log,
-        Ends::new(Window::Head, None, room),
+        Ends::new(Side::Start, None, room),
         None,
       )
       .unwrap();

@@ -21,7 +21,7 @@ use crate::job::files::HostLenses;
 use crate::job::scrub::{Scrubber, chunks};
 use crate::job::seal::for_each_chunk;
 use crate::job::secrets;
-use crate::model::calls::{LogsOf, Window};
+use crate::model::calls::{LogsOf, Side};
 use crate::model::event::Stream;
 use crate::model::ids::{Rev, TaskPath};
 use crate::model::lens::LensName;
@@ -47,16 +47,9 @@ impl Host {
     let scrubber = live_scrubber(record, asked.task, began)?;
     let scrubber = scrubber.as_ref();
     match asked.lens {
-      None => raw_lines(
-        &log,
-        began,
-        asked.window,
-        asked.lines,
-        asked.budget,
-        scrubber,
-      ),
+      None => raw_lines(&log, began, asked.from, asked.lines, asked.budget, scrubber),
       Some(lens) => {
-        let ends = Ends::new(asked.window, asked.lines, asked.budget.room());
+        let ends = Ends::new(asked.from, asked.lines, asked.budget.room());
         let rev = &record.spec.work.workspace.rev;
         lens_lines(lens, rev, &log, began, ends, scrubber)
       }
@@ -91,7 +84,7 @@ impl Host {
       let held = if kept.is_empty() {
         let log = self.log(&record.id, task, Stream::Stdout);
         let rev = &record.spec.work.workspace.rev;
-        let ends = Ends::new(Window::Head, None, budget.room());
+        let ends = Ends::new(Side::Start, None, budget.room());
         lens_lines(lens, rev, &log, began, ends, scrubber.as_ref())?
       } else {
         let copies: Vec<PathBuf> = kept
@@ -106,18 +99,18 @@ impl Host {
   }
 }
 
-/// The lines of the end `window` of a log, at most `most` of them, as
+/// The lines of a log from the side `side`, at most `most` of them, as
 /// [`LineCount`] keeps them within the budget. `began` says if the task has
 /// started.
 fn raw_lines(
   log: &Path,
   began: bool,
-  window: Window,
+  side: Side,
   most: Option<NonZeroU64>,
   budget: Budget,
   scrubber: Option<&Scrubber>,
 ) -> Result<Lines, Refusal> {
-  let mut count = LineCount::windowed(window, most, budget);
+  let mut count = LineCount::windowed(side, most, budget);
   match chunks(scrubber, log, |chunk| count.feed(chunk)) {
     Ok(()) => Ok(count.finish()),
     Err(error) => unread(log, began, &error),
@@ -134,7 +127,7 @@ fn tails(
 ) -> Result<Vec<Lines>, Refusal> {
   let mut parts = Vec::with_capacity(logs.len());
   for log in logs {
-    let held = raw_lines(log, began, Window::Tail, None, budget, scrubber)?;
+    let held = raw_lines(log, began, Side::End, None, budget, scrubber)?;
     if held.total > 0 {
       parts.push(held);
     }

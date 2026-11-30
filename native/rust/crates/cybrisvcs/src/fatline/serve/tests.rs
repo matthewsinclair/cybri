@@ -71,7 +71,7 @@ fn params_of(method: Method) -> Option<Value> {
       task: TaskPath::Step { step: 0 },
       stream: Stream::Stderr,
       lens: Some(LensName::Tap),
-      window: Default::default(),
+      from: Default::default(),
       lines: None,
       budget: Budget::DEFAULT,
     }),
