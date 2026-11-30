@@ -53,10 +53,7 @@ pub fn resume(entries: &[Entry], cymgr_runs: bool, cancel_file: bool) -> Resume 
     Resume::Park
   } else if lane(entries).is_none() {
     Resume::Queue
-  } else if entries
-    .iter()
-    .any(|entry| matches!(entry.kind, EventKind::WorkspaceReady { .. }))
-  {
+  } else if comlog::workspace_ready(entries) {
     Resume::Launch
   } else {
     Resume::Prepare

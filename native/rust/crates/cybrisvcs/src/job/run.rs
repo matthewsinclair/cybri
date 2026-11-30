@@ -213,8 +213,8 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
     .map(|task| (task.path, task))
     .collect();
   let mut machine = Machine::new(&spec.work, spec.rules)?;
-  let (mut comlog, torn) = Comlog::open(&dir.comlog())?;
-  if let Some(torn) = torn {
+  let (mut comlog, held) = Comlog::open(&dir.comlog())?;
+  if let Some(torn) = held.torn {
     eprintln!(
       "cymgr: a crash left a torn last line of {} bytes in the comlog {}, and it is cut",
       torn.bytes,
@@ -231,7 +231,7 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
     cancel_seen = true;
     inbox.push_back((Input::Cancel { by: ask.by }, clock.now()));
   }
-  inbox.push_back((first_input(spec), clock.now()));
+  inbox.push_back((first_input(spec, &held.entries), clock.now()));
   loop {
     while let Some((input, at)) = inbox.pop_front() {
       for action in machine.on(input, at)? {
@@ -265,20 +265,17 @@ pub fn run(dir: &JobDir, spec: &JobSpec, lens: &dyn Lens) -> Result<Folded, RunE
   }
 }
 
-/// The first input of a job: `Begin` when its workspace is a directory.
-/// Otherwise the detail says why not, with the error of the look, if any.
-fn first_input(spec: &JobSpec) -> Input {
-  match fs::metadata(&spec.workspace) {
-    Ok(found) if found.is_dir() => Input::Begin,
-    Ok(_) => workspace_failed(spec, "it is not a directory"),
-    Err(error) => workspace_failed(spec, &error.to_string()),
+/// The first input of a job: `Begin` when the comlog's `entries` hold the
+/// host's `WorkspaceReady` entry, by the one rule of
+/// [`comlog::workspace_ready`]. Otherwise the host did not make the
+/// workspace, and the machine ends each task as a host fault.
+fn first_input(spec: &JobSpec, entries: &[comlog::Entry]) -> Input {
+  if comlog::workspace_ready(entries) {
+    return Input::Begin;
   }
-}
-
-fn workspace_failed(spec: &JobSpec, why: &str) -> Input {
   Input::WorkspaceFailed {
     detail: Untrusted::from_text(&format!(
-      "the workspace {}: {why}",
+      "the host did not make the workspace {}, and cybrid's log says why",
       spec.workspace.display()
     )),
   }
@@ -668,7 +665,7 @@ mod tests {
   use super::*;
   use crate::job::comlog;
   use crate::job::files::{CancelAsk, Program, TMPDIR};
-  use crate::job::testdir::{TestDir, spec, step};
+  use crate::job::testdir::{self, TestDir, spec, step};
   use crate::lens::seal;
   use crate::model::calls::Window;
   use crate::model::lines::Ends;
@@ -700,7 +697,25 @@ mod tests {
     printed_step(text, LensName::Tap)
   }
 
+  /// A job's directory as the host leaves it for cymgr: its comlog holds
+  /// the host's `WorkspaceReady` entry for the revision of [`spec`].
   fn job_dir(dir: &TestDir) -> JobDir {
+    let job = bare_job_dir(dir);
+    let (mut log, _) = Comlog::open(&job.comlog()).unwrap();
+    log.append(wall_clock(), ready()).unwrap();
+    job
+  }
+
+  /// The host's entry that the workspace of [`spec`] is ready.
+  fn ready() -> EventKind {
+    EventKind::WorkspaceReady {
+      rev: testdir::rev(),
+    }
+  }
+
+  /// A job's directory whose comlog has no entry, as the host leaves it
+  /// when it could not make the job's workspace.
+  fn bare_job_dir(dir: &TestDir) -> JobDir {
     let root = dir.path().join("job");
     fs::create_dir_all(&root).unwrap();
     JobDir::new(root)
@@ -919,6 +934,7 @@ mod tests {
     });
     let files = job.task(FIRST);
     let want = vec![
+      ready(),
       EventKind::TaskStarted { task: FIRST },
       EventKind::LogSealed {
         task: FIRST,
@@ -1024,44 +1040,31 @@ mod tests {
       .collect()
   }
 
+  // AT-81f8306a.155: cymgr begins a job only on its comlog's WorkspaceReady
+  // entry (I87f041b). A directory at the workspace's path, with files in
+  // it, as a make that failed can leave, does not begin the job: each task
+  // ends as a host fault of the workspace, whose detail names the path, and
+  // no task runs.
   #[test]
-  fn a_workspace_that_does_not_exist_ends_each_task_as_a_host_fault() {
-    let dir = TestDir::new("run-no-workspace");
-    let spec = JobSpec {
-      workspace: dir.path().join("no-such-workspace"),
-      ..spec(&dir, vec![step("true", &[], None)])
-    };
-    let job = job_dir(&dir);
-    let error = fs::metadata(&spec.workspace).unwrap_err().to_string();
+  fn a_job_whose_comlog_has_no_workspace_ready_entry_ends_each_task_as_a_host_fault() {
+    let dir = TestDir::new("run-not-ready");
+    let steps = vec![step("true", &[], None), step("true", &[], None)];
+    let spec = spec(&dir, steps);
+    fs::write(
+      spec.workspace.join("half"),
+      "a make that failed left this\n",
+    )
+    .unwrap();
+    let job = bare_job_dir(&dir);
 
     let folded = run(&job, &spec, &HostLenses).unwrap();
 
     let details = workspace_faults(&job);
     assert_eq!(details.len(), spec.work.plan().unwrap().len());
+    let path = spec.workspace.display().to_string();
     assert!(
-      details.iter().all(|detail| detail.contains(&error)),
+      details.iter().all(|detail| detail.contains(&path)),
       "{details:?}"
-    );
-    assert!(!job.task(FIRST).root().exists());
-    assert_eq!(folded.verdict, Verdict::Error);
-  }
-
-  #[test]
-  fn a_workspace_that_is_a_file_ends_each_task_as_a_host_fault() {
-    let dir = TestDir::new("run-file-workspace");
-    let file = dir.path().join("a-file");
-    fs::write(&file, "").unwrap();
-    let spec = JobSpec {
-      workspace: file,
-      ..spec(&dir, vec![step("true", &[], None)])
-    };
-    let job = job_dir(&dir);
-
-    let folded = run(&job, &spec, &HostLenses).unwrap();
-
-    assert_eq!(
-      workspace_faults(&job).len(),
-      spec.work.plan().unwrap().len()
     );
     assert!(!job.task(FIRST).root().exists());
     assert_eq!(folded.verdict, Verdict::Error);
@@ -1175,6 +1178,7 @@ mod tests {
   fn a_spec_that_is_missing_or_not_a_spec_is_refused() {
     let dir = TestDir::new("run-dir-bad");
     let job = job_dir(&dir);
+    let before = comlog::read(&job.comlog()).unwrap();
     let missing = run_dir(&job);
     assert!(
       matches!(&missing, Err(RunError::ReadSpec { path, .. }) if *path == job.spec()),
@@ -1184,10 +1188,7 @@ mod tests {
     fs::write(job.spec(), "{}").unwrap();
     let junk = run_dir(&job);
     assert!(matches!(junk, Err(RunError::ParseSpec { .. })), "{junk:?}");
-    assert_eq!(
-      comlog::read(&job.comlog()).unwrap(),
-      comlog::Contents::default()
-    );
+    assert_eq!(comlog::read(&job.comlog()).unwrap(), before);
   }
 
   /// A job directory with a spec of one step that runs `true`.
@@ -1202,6 +1203,7 @@ mod tests {
   fn a_second_cymgr_is_refused_while_the_first_holds_the_job_s_lock() {
     let dir = TestDir::new("run-dir-locked");
     let job = job_with_spec(&dir);
+    let before = comlog::read(&job.comlog()).unwrap();
     let held = File::create(job.lock()).unwrap();
     held.try_lock().unwrap();
 
@@ -1211,10 +1213,7 @@ mod tests {
       matches!(&second, Err(RunError::Locked { path }) if *path == job.lock()),
       "{second:?}"
     );
-    assert_eq!(
-      comlog::read(&job.comlog()).unwrap(),
-      comlog::Contents::default()
-    );
+    assert_eq!(comlog::read(&job.comlog()).unwrap(), before);
   }
 
   /// The job's lock is free once run_dir returns. Each test of this binary

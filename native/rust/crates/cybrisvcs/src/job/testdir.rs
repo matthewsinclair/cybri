@@ -29,6 +29,11 @@ pub fn step(verb: &str, args: &[&str], bound: Option<u64>) -> Step {
   }
 }
 
+/// The revision of each job that [`spec`] makes.
+pub fn rev() -> Rev {
+  Rev::parse(&"a".repeat(40)).unwrap()
+}
+
 /// A job whose launcher is `/usr/bin/env -i`, which has the contract of
 /// cywkr, and whose verb surface is `/usr/bin/env`. So a verb's word is
 /// the program that the task runs. Its workspace is made in `dir`.
@@ -40,7 +45,7 @@ pub fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
     work: Work {
       workspace: Workspace {
         repo: RepoName::parse("devbin").unwrap(),
-        rev: Rev::parse(&"a".repeat(40)).unwrap(),
+        rev: rev(),
       },
       lane: None,
       bound: None,

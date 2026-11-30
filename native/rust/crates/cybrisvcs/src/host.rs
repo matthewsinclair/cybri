@@ -7,8 +7,9 @@
 //! - `job.json`, cymgr's spec, which the host writes before the job's first
 //!   event;
 //! - `comlog.jsonl`, the comlog. The host writes `Accepted`, `Admitted`, and
-//!   `WorkspaceReady`, and cymgr goes on from the last entry. The host
-//!   writes the end of a job only when no cymgr runs it;
+//!   `WorkspaceReady`, and cymgr goes on from the last entry. cymgr begins
+//!   a job only when its comlog holds `WorkspaceReady`. The host writes the
+//!   end of a job only when no cymgr runs it;
 //! - `workspace/`, the job's workspace at its commit;
 //! - `lock`, which cymgr holds while it runs, so a host can see if a cymgr
 //!   still runs the job;
@@ -95,8 +96,8 @@ pub const TOOL_TEXT_MAX: usize = 32;
 /// How the host checks and makes a job's workspace. cybrid gives the host
 /// the repositories of `host::workspace`. A test gives its own. The errors of
 /// `make` and `remove` are for the host's log alone: the host gives no client
-/// one of them, and a job whose workspace the host cannot make ends each of
-/// its tasks as a host fault.
+/// one of them. A job whose workspace the host cannot make has no
+/// `WorkspaceReady` entry, so it ends each of its tasks as a host fault.
 pub trait Workspaces: Send + Sync {
   /// Says if the host can make a workspace for `ws`. Admission calls it at
   /// each submit.
@@ -826,10 +827,11 @@ impl Shared {
     Ok(())
   }
 
-  /// Makes the job's workspace. A workspace that the host cannot make is
-  /// no error here: its cymgr then ends each task as a host fault, and the
-  /// host's log says why. A host that stopped while the workspace was made
-  /// writes nothing more.
+  /// Makes the job's workspace, and writes `WorkspaceReady` only after a
+  /// good make. A workspace that the host cannot make is no error here: its
+  /// comlog has no `WorkspaceReady` entry, so its cymgr ends each task as a
+  /// host fault, and the host's log says why. A host that stopped while the
+  /// workspace was made writes nothing more.
   fn prepare(&self, job: &JobId, dir: &JobDir) -> Result<(), HostError> {
     let record = self.read(job)?;
     let spec = &record.spec;

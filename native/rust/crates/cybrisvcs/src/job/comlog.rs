@@ -1,14 +1,16 @@
 //! The comlog: the events of one job, one JSON object to a line.
 //!
 //! cybrid writes a job's first events, from its acceptance to its
-//! workspace. cymgr adds the rest. Each entry is on disk before the next
-//! act, so a crash loses at most the act that was in progress.
+//! workspace. cymgr adds the rest, and it begins a job only when its comlog
+//! holds the workspace's entry ([`workspace_ready`]). Each entry is on disk
+//! before the next act, so a crash loses at most the act that was in
+//! progress.
 //!
 //! An entry is in the comlog when its newline is on disk. A crash in the
 //! middle of an append can leave a torn last line: bytes after the last
 //! newline. [`read`] gives the whole entries and reports the torn line.
-//! [`Comlog::open`] cuts the torn line off, and gives it back to its caller,
-//! so that the caller can say so.
+//! [`Comlog::open`] cuts the torn line off, and gives it back to its caller
+//! with the entries, so that the caller can say so.
 
 use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
@@ -104,20 +106,21 @@ pub struct Comlog {
 }
 
 impl Comlog {
-  /// Opens the comlog at `path`, or makes it. Each entry that is there
-  /// already must be whole and in its place.
+  /// Opens the comlog at `path`, or makes it, and gives what it held: its
+  /// whole entries, and its torn last line, if a crash left one. Each entry
+  /// that is there already must be whole and in its place.
   ///
   /// A torn last line is cut off, and the cut is on disk before `open`
   /// returns. `open` gives the torn line back, so that the caller can say
   /// that a crash left it.
-  pub fn open(path: &Path) -> Result<(Self, Option<Torn>), ComlogError> {
-    let Contents { entries, torn } = read(path)?;
+  pub fn open(path: &Path) -> Result<(Self, Contents), ComlogError> {
+    let contents = read(path)?;
     let file = OpenOptions::new()
       .create(true)
       .append(true)
       .open(path)
       .map_err(|source| io_error("open", path, source))?;
-    if let Some(torn) = torn {
+    if let Some(torn) = contents.torn {
       file
         .set_len(torn.at)
         .map_err(|source| io_error("cut the torn last line of", path, source))?;
@@ -128,9 +131,9 @@ impl Comlog {
     let comlog = Self {
       path: path.to_owned(),
       file,
-      next: count(entries.len()).saturating_add(1),
+      next: count(contents.entries.len()).saturating_add(1),
     };
-    Ok((comlog, torn))
+    Ok((comlog, contents))
   }
 
   /// Adds one entry at the end of the comlog. It returns when the entry is
@@ -193,6 +196,18 @@ pub fn read(path: &Path) -> Result<Contents, ComlogError> {
     bytes: count(rest.len()),
   });
   Ok(Contents { entries, torn })
+}
+
+/// True if the entries hold the host's `WorkspaceReady` entry. The host
+/// writes it only after it made the job's workspace, so it is the one rule
+/// that the workspace is ready: cymgr begins a job only on it, and a
+/// restart starts the job's cymgr only on it. A directory at the
+/// workspace's path is not enough, because a make that failed can leave
+/// one.
+pub fn workspace_ready(entries: &[Entry]) -> bool {
+  entries
+    .iter()
+    .any(|entry| matches!(entry.kind, EventKind::WorkspaceReady { .. }))
 }
 
 /// True if the entries show that cymgr began the job: a task's start, a
@@ -344,8 +359,8 @@ mod tests {
   fn entries_come_back_in_order_with_seqs_from_1() {
     let dir = TestDir::new("comlog-order");
     let path = dir.path().join("comlog.jsonl");
-    let (mut comlog, torn) = Comlog::open(&path).unwrap();
-    assert_eq!(torn, None);
+    let (mut comlog, opened) = Comlog::open(&path).unwrap();
+    assert_eq!(opened, Contents::default());
     for kind in kinds() {
       comlog.append(AT, kind).unwrap();
     }
@@ -395,8 +410,8 @@ mod tests {
     assert_eq!(contents.torn, Some(want));
     assert_eq!(contents.entries.len(), kinds().len());
 
-    let (mut comlog, cut) = Comlog::open(&path).unwrap();
-    assert_eq!(cut, Some(want));
+    let (mut comlog, opened) = Comlog::open(&path).unwrap();
+    assert_eq!(opened, contents);
     assert_eq!(fs::read(&path).unwrap(), whole);
     comlog.append(AT, kinds()[0].clone()).unwrap();
     let after = read(&path).unwrap();
