@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I342e5a1feb34222f",
   "origin": "01M8ME2J49WZ0RWSFB4CH1NMDM",
-  "realised": true,
   "slug": "highlander-the-client-s-read-of-a-work",
   "title": "Highlander: the client's read of a work",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe command line reads a work with serde alone (ic's tip e1692dd, `cybri/src/cli.rs:902-920`, `:919`). The MCP server checks it with `Work::read_sent` and then sends serde's read (`cybri/src/mcp.rs:998-1009`). `Work::read_sent` is the home (`cybrisvcs/src/model/work.rs:277-281`), which `host/cases.rs:177` and `model/calls.rs:167` call. It is `Work::deserialize` today, so a new rule in it would reach neither client.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`Work::read_sent`, called by both clients.\n\n## Size and owner\n\nSize XS, for ic.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+  "body": "## What is broken\n\nThe command line reads a work with serde alone (ic's tip e1692dd, `cybri/src/cli.rs:902-920`, `:919`). The MCP server checks it with `Work::read_sent` and then sends serde's read (`cybri/src/mcp.rs:998-1009`). `Work::read_sent` is the home (`cybrisvcs/src/model/work.rs:277-281`), which `host/cases.rs:177` and `model/calls.rs:167` call. It is `Work::deserialize` today, so a new rule in it would reach neither client.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`Work::read_sent`, called by both clients.\n\n## Size and owner\n\nSize XS, for ic.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n\nResolution: Fixed by 98d7951ea36a19f00c0fe4dc67d4d344cf6204e5 on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f."
 }

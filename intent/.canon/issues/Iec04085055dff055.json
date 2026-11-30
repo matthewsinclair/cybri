@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Iec04085055dff055",
   "origin": "01M8ME2GGE5MC45N5ATRSTZ97H",
-  "realised": true,
   "slug": "highlander-a-caller-s-identity-and-the-caller-of",
   "title": "Highlander: a caller's identity, and the caller of an identity",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nFive places map a `Caller` to an identity, or an identity to a `Caller`.\n\n- `name_of` and `caller_of` (`cybrisvcs/src/host/admission.rs:18-34`);\n- `identity_of` (`cybrisvcs/src/host.rs:1054-1060`), which `parked_row` chains with a second (`host.rs:1002`);\n- `Policy::config`'s own match (`host/policy.rs:475-489`);\n- `cybrid cases`: `shape.identity.map_or(Caller::Local, Caller::Agent)` (`host/cases.rs:183`);\n- serve's hello (`fatline/serve.rs:574-577`, ic's), and `fatline/testing.rs:317-320`.\n\n`cases.rs:183` must read an identity exactly as serve's hello does, or a case stops predicting a submit.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nMethods on `model::calls::Caller`: its identity, its name in a comlog, and the caller that a hello's identity names.\n\n## Size and owner\n\nSize S, for cc, with ic for serve.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+  "body": "## What is broken\n\nFive places map a `Caller` to an identity, or an identity to a `Caller`.\n\n- `name_of` and `caller_of` (`cybrisvcs/src/host/admission.rs:18-34`);\n- `identity_of` (`cybrisvcs/src/host.rs:1054-1060`), which `parked_row` chains with a second (`host.rs:1002`);\n- `Policy::config`'s own match (`host/policy.rs:475-489`);\n- `cybrid cases`: `shape.identity.map_or(Caller::Local, Caller::Agent)` (`host/cases.rs:183`);\n- serve's hello (`fatline/serve.rs:574-577`, ic's), and `fatline/testing.rs:317-320`.\n\n`cases.rs:183` must read an identity exactly as serve's hello does, or a case stops predicting a submit.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nMethods on `model::calls::Caller`: its identity, its name in a comlog, and the caller that a hello's identity names.\n\n## Size and owner\n\nSize S, for cc, with ic for serve.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n\nResolution: Fixed on main by 234d70d45e84c11a46331b35951af216640ce97d, and last by c7ab62e1d0698ad13a5f7eaf0a16be3d5ab52de4, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f."
 }
