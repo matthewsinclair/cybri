@@ -67,6 +67,7 @@ use cybrisvcs::model::calls::{
 };
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::work::{Seconds, Work};
+use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
 use cybrisvcs::wire::{Budget, Method};
@@ -123,19 +124,6 @@ pub const LOCAL: &str = "local";
 /// How the server connects to a host's endpoint, with the trace: cybri's
 /// own [`connect`] in `cybri mcp`, or a connection to a fake in a test.
 pub type Connect<'a> = dyn Fn(&Endpoint, Option<Trace>) -> Result<Client, ClientError> + 'a;
-
-/// JSON-RPC's code for a line that is not JSON.
-const PARSE_ERROR: i64 = -32700;
-
-/// JSON-RPC's code for a message that is not a request.
-const INVALID_REQUEST: i64 = -32600;
-
-/// JSON-RPC's code for a method that the server does not serve.
-const METHOD_NOT_FOUND: i64 = -32601;
-
-/// JSON-RPC's code for params that do not fit, eg a tool that the server
-/// does not have.
-const INVALID_PARAMS: i64 = -32602;
 
 /// The params of a tool's method, by their shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -564,11 +552,15 @@ impl Server {
   pub fn answer(&mut self, line: &str, connect: &Connect<'_>) -> Option<Value> {
     let message: Value = match serde_json::from_str(line) {
       Ok(message) => message,
-      Err(error) => return Some(failure(&Value::Null, PARSE_ERROR, &error.to_string())),
+      Err(error) => {
+        let kind = ErrorKind::ParseError;
+        return Some(failure(&Value::Null, kind, &error.to_string()));
+      }
     };
     let id = message.get("id").cloned();
     let Some(method) = message.get("method").and_then(Value::as_str) else {
-      return id.map(|id| failure(&id, INVALID_REQUEST, "a request names its method"));
+      let kind = ErrorKind::InvalidRequest;
+      return id.map(|id| failure(&id, kind, "a request names its method"));
     };
     let params = message.get("params").cloned().unwrap_or(Value::Null);
     let id = id?;
@@ -578,12 +570,12 @@ impl Server {
       "tools/list" => Ok(json!({ "tools": self.tools() })),
       "tools/call" => self.call(&params, connect),
       _ => Err((
-        METHOD_NOT_FOUND,
+        ErrorKind::MethodNotFound,
         format!("the server does not serve {method}"),
       )),
     };
     Some(match outcome {
-      Ok(result) => json!({ "jsonrpc": "2.0", "id": id, "result": result }),
+      Ok(result) => json!({ "jsonrpc": JSONRPC, "id": id, "result": result }),
       Err((code, message)) => failure(&id, code, &message),
     })
   }
@@ -622,10 +614,13 @@ impl Server {
 
   /// Calls a tool, and logs the call. A tool that the server does not have
   /// is an error of the request; each other failure is a tool error.
-  fn call(&mut self, params: &Value, connect: &Connect<'_>) -> Result<Value, (i64, String)> {
+  fn call(&mut self, params: &Value, connect: &Connect<'_>) -> Result<Value, (ErrorKind, String)> {
     let name = params.get("name").and_then(Value::as_str).unwrap_or("");
     let Some(tool) = TOOLS.iter().find(|tool| tool.name == name) else {
-      return Err((INVALID_PARAMS, format!("the server has no tool {name:?}")));
+      return Err((
+        ErrorKind::InvalidParams,
+        format!("the server has no tool {name:?}"),
+      ));
     };
     let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
     let start = (self.clock)();
@@ -1046,9 +1041,10 @@ fn initialized(params: &Value) -> Value {
   })
 }
 
-/// A JSON-RPC error.
-fn failure(id: &Value, code: i64, message: &str) -> Value {
-  json!({ "jsonrpc": "2.0", "id": id, "error": { "code": code, "message": message } })
+/// A JSON-RPC error of this kind. Its version and its code are the wire's
+/// own: MCP is another protocol, but these values are JSON-RPC's.
+fn failure(id: &Value, kind: ErrorKind, message: &str) -> Value {
+  json!({ "jsonrpc": JSONRPC, "id": id, "error": { "code": kind.code(), "message": message } })
 }
 
 /// The server of a host list file.

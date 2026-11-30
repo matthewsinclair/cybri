@@ -107,7 +107,7 @@ fn ask(server: &mut Server, fake: &Fake, request: &Value) -> Option<Value> {
 
 /// A request of `method` with `params`.
 fn request(method: &str, params: Value) -> Value {
-  json!({ "jsonrpc": "2.0", "id": 7, "method": method, "params": params })
+  json!({ "jsonrpc": JSONRPC, "id": 7, "method": method, "params": params })
 }
 
 /// The result of a `tools/call` of `name` with `arguments`, against `fake`.
@@ -880,16 +880,16 @@ fn json_rpc_errors_for_a_bad_line_an_unknown_method_or_tool_and_no_answer_to_a_n
   let unknown_method = request("resources/list", json!({})).to_string();
   let unknown_tool = request("tools/call", json!({ "name": "cybri_push" })).to_string();
   let cases = [
-    ("not json", json!(null), PARSE_ERROR),
-    (unknown_method.as_str(), json!(7), METHOD_NOT_FOUND),
-    (unknown_tool.as_str(), json!(7), INVALID_PARAMS),
+    ("not json", json!(null), ErrorKind::ParseError),
+    (unknown_method.as_str(), json!(7), ErrorKind::MethodNotFound),
+    (unknown_tool.as_str(), json!(7), ErrorKind::InvalidParams),
   ];
-  for (line, id, code) in cases {
+  for (line, id, kind) in cases {
     let answer = server.answer(line, &connect).unwrap();
     assert_eq!(answer["id"], id, "{line}");
-    assert_eq!(answer["error"]["code"], json!(code), "{line}");
+    assert_eq!(answer["error"]["code"], json!(kind.code()), "{line}");
   }
-  let notification = json!({ "jsonrpc": "2.0", "method": "notifications/initialized" });
+  let notification = json!({ "jsonrpc": JSONRPC, "method": "notifications/initialized" });
   assert_eq!(server.answer(&notification.to_string(), &connect), None);
   let ping = server
     .answer(&request("ping", json!({})).to_string(), &connect)
