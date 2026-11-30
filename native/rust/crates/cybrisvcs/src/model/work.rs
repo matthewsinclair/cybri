@@ -55,9 +55,9 @@ pub struct Work {
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub lane: Option<LaneName>,
   /// The longest time that the job can run, from the start of its first
-  /// task. With no bound, the job can run for the longest time that the
-  /// grant allows. Time in the queue does not count. On the wire it is
-  /// `bound_s`.
+  /// task. A bound longer than the host's policy allows, or no bound, gives
+  /// the job the policy's bound. Time in the queue does not count. On the
+  /// wire it is `bound_s`.
   #[serde(rename = "bound_s", default, skip_serializing_if = "Option::is_none")]
   pub bound: Option<Seconds>,
   /// The steps. A step starts when the step before it has ended.

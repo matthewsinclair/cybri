@@ -351,7 +351,7 @@ impl Host {
     let spec = JobSpec {
       job: job.clone(),
       workspace: dir.root().join("workspace"),
-      rules: shared.policy.rules,
+      rules: shared.policy.rules.for_work(&work),
       launcher: shared.policy.launcher.clone(),
       surface: project.surface.clone(),
       env: project.env.clone(),

@@ -41,7 +41,7 @@ use cybrisvcs::model::calls::{
   ApprovalGrant, Caller, GRANT_NAMESPACE, JobRef, JobView, LogsOf, Submit, Waited, Window,
   grant_text,
 };
-use cybrisvcs::model::event::{EventKind, Stream, WorkDigest};
+use cybrisvcs::model::event::{EventKind, Millis, Stream, WorkDigest};
 use cybrisvcs::model::facts::Lane;
 use cybrisvcs::model::grant::EffectClass;
 use cybrisvcs::model::ids::{
@@ -53,7 +53,7 @@ use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::seal::{ErrorsFile, GateName};
 use cybrisvcs::model::state::{HostFault, JobState, NotRun, TaskEnd, TaskState};
 use cybrisvcs::model::verdict::Verdict;
-use cybrisvcs::model::work::{Step, WorkError};
+use cybrisvcs::model::work::{Seconds, Step, WorkError};
 use cybrisvcs::wire::Shown;
 use cybrisvcs::wire::budget::Budget;
 use cybrisvcs::wire::error::ErrorKind;
@@ -1797,4 +1797,36 @@ fn a_parked_job_whose_work_changed_on_disk_is_not_listed_or_granted() {
     Some(ErrorKind::Internal)
   );
   assert_eq!(state_of(&facade, &job).unwrap(), JobState::Parked);
+}
+
+// AT-81f8306a.166: the host gives a job the work's own bound when the work
+// gives one that is shorter than the policy's, and the policy's bound when
+// the work's is longer or the work gives none (Icdc8fd5).
+#[test]
+fn a_job_s_bound_is_its_work_s_own_bound_when_that_is_shorter_than_the_policy_s() {
+  let dir = TestDir::new("facade-work-bound");
+  let state = state_in(&dir).unwrap();
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let policy_bound = policy().unwrap().rules.job_bound;
+  let short = Seconds(1);
+  let long = Seconds(policy_bound.0 / 1000 + 1);
+  let mut jobs = Vec::new();
+  for (request, bound, want) in [
+    ("r1", Some(short), Millis(short.0 * 1000)),
+    ("r2", Some(long), policy_bound),
+    ("r3", None, policy_bound),
+  ] {
+    let job = Job {
+      steps: vec![step("true", &[]).unwrap()],
+      codes: vec![0],
+      verdict: Verdict::Pass,
+    };
+    let mut submit = submit_of(request, &job).unwrap();
+    submit.work.bound = bound;
+    let id = facade.submit(&Caller::Local, submit).unwrap().job;
+    let spec = state.read(&id).unwrap().unwrap().spec;
+    assert_eq!(spec.rules.job_bound, want, "{request}");
+    jobs.push(id);
+  }
+  ended(&facade, &Caller::Local, &jobs).unwrap();
 }

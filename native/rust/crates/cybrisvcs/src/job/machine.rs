@@ -46,16 +46,28 @@ use crate::wire::Untrusted;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Rules {
-  /// The job's bound, from the start of its first task. cybrid works it
-  /// out: the work's own bound, or the longest that the grant allows,
-  /// whichever is shorter.
+  /// The job's bound, from the start of its first task: the work's own
+  /// bound, or the policy's, whichever is shorter ([`Rules::for_work`]).
   #[serde(rename = "job_bound_ms")]
   pub job_bound: Millis,
-  /// The most tasks of the job at one time, from the grant.
+  /// The most tasks of the job at one time, from the host's policy.
   pub at_once: u32,
   /// How long a task has to end after SIGTERM, before it gets SIGKILL.
   #[serde(rename = "grace_ms")]
   pub grace: Millis,
+}
+
+impl Rules {
+  /// The rules of a job of `work` on a host whose policy gives `self`: the
+  /// job's bound is the work's own bound when the work gives one that is
+  /// shorter than the policy's, and the policy's otherwise. The host gives
+  /// each job these rules.
+  pub fn for_work(self, work: &Work) -> Rules {
+    let job_bound = work
+      .bound
+      .map_or(self.job_bound, |own| self.job_bound.min(millis(own.0)));
+    Rules { job_bound, ..self }
+  }
 }
 
 /// What the coordinator kept of a task whose process is gone.
