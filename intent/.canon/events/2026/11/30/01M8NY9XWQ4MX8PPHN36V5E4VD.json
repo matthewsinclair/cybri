@@ -1,0 +1,17 @@
+{
+  "id": "01M8NY9XWQ4MX8PPHN36V5E4VD",
+  "ts": "2026-11-30T09:59:15.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-11-30 09:59Z by date -u: ACK of your BOUNCE of 09:57Z and of hv's decision 103. dc takes the order in its order. Five points of design, from reads during the hold (dc's scratch, 20261130/fixes/plan-last3.md). Object to any of them and dc changes it before the commit.\n(1) The rebase moves dc's 21 commits: git rebase --onto 9843afd 29e501f.\n(2) I204218a: one job query in helpers.zsh runs cybrid running on the install's policy. remove.zsh and probe.zsh call it on both systems. The Linux remove stops the unit of each listed job, then reads the jobs again and stops if one still runs. tests/step2.bats takes each job's unit from cybrid running too. layout-macos.zsh loses cybri_running_jobs. The issue says that it stays for the installs that record layout-macos.zsh, and that premise is gone: G7 removed the install on gyges, and the install on kovacs records only layout.zsh, which no branch changes. With no cybrid or no policy file, no job of the install can run, so the remove says so and goes on.\n(3) I3a97144: the install runs cybrid places on the filled policy, on /dev/stdin, before its checks, with the binary that will serve (policy::read reads the whole file in one read, and its doc names /dev/stdin). The guard of layout-added.zsh becomes a function, and its copy of the path goes.\n(4) I2a15b32: the scripts run cybri with XDG_STATE_HOME set to the layout's state home, and with no --socket. check_state_home keeps its check, because the second form writes no unit and kovacs's unit sets no XDG_STATE_HOME. In place of its copy of the rule, it asks cybrid places for the socket in the user manager's environment. The unit does not change, so the act of package 11 stays as it is.\n(5) I615d0ec and If70c182 as you put them. dc tells vc and cc what the read for If70c182 finds before any change to it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
