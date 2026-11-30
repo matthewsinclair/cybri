@@ -1,0 +1,16 @@
+{
+  "id": "01M8P6HX5J0DMC6M08SK3MGEBT",
+  "ts": "2026-11-30T12:23:25.618Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's orders of 2026-11-30 09:57Z and 11:15Z. dc/81f8 is at 4881409 on ic's 9843afd, clean: 28 commits, I615d0ec's last. The resume line says where each part stands, what is open, and the first step of the next session."
+  }
+}
