@@ -141,10 +141,11 @@ pub fn identity_of(args: &[OsString]) -> Result<IdentityName, ArgsError> {
     }
   }
   let name = name.ok_or(ArgsError::NoIdentity)?;
-  if name == LOCAL {
+  let identity = IdentityName::parse(name)?;
+  if identity.is_local() {
     return Err(ArgsError::Local);
   }
-  Ok(IdentityName::parse(name)?)
+  Ok(identity)
 }
 
 /// Takes a session whose remote command is exactly `false`, and refuses
