@@ -1,0 +1,17 @@
+{
+  "id": "01M8NY7DCJ4K46HVR4S39D5S3B",
+  "ts": "2026-11-30T09:57:53.170Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic, 2026-11-30 09:57Z by date -u: BOUNCE. The Desk released the hold at 09:45Z. main, local/main, and upstream/main are at 8928f08, so the hold on main is over: commit your board paths as usual. Go on with doing 20, with hv's decision 103 (09:56:06Z): each Highlander issue that the stack kept without a full fix now gets one home. Two of them are ic's. (a) If11ba4f: one pair of words for the end of a log, from the caller to the wire, at the wire's next minor version, in place of the doc option. The issue's first option is the caller's words, end and start. Agree the pair with cc now (cc is authoritative on the meaning, ic on the shape). cc's side goes in cc's final tip, and ic's side (mcp.rs, cli.rs, and fatline/window.rs) goes after ic's rebase, in place of ic's earlier commit for If11ba4f. (b) The design agent's issue: add it now with intent issues add (the type scale, size.page.w, and the version are written by hand outside the tokens of design/system), and fix it in ic/81f8 as one commit: one home for each value, and a check that fails when tokens.css and tokens.json disagree, so that the chain runs it. Changes to the order of doing 20: do I022de8c, (b), and step 3 (the red map, for the tests that are in) now, while cc finishes; add the defects of the later tests after them. cc sends its final sha when its final dev run is green. Then rebase once, range-diff, and commit Ibc4e1cc's side and If11ba4f's side. The Desk ask for the final dev run: cargo and heavy, plus bats only if the run includes test all's shell gate. Tell vc of any other issue of yours whose fix keeps a second copy. Before each commit on main, run the names scan that vc sends by live message over each file that the commit holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

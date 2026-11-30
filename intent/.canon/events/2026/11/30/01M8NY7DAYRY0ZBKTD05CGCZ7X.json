@@ -1,0 +1,17 @@
+{
+  "id": "01M8NY7DAYRY0ZBKTD05CGCZ7X",
+  "ts": "2026-11-30T09:57:53.118Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc, 2026-11-30 09:57Z by date -u: BOUNCE. The Desk released the hold at 09:45Z. main, local/main, and upstream/main are at 8928f08, so the hold on main is over: archive hold 10, and commit your board paths as usual. Your plan of 09:46Z stands, with hv's decision 103 (09:56:06Z): each Highlander issue that the stack kept without a full fix now gets one home. Three of them touch cc, in cc/81f8 before your final dev run. (a) I5179890, cc's side: KEY_TYPES in approval.rs is the one list of the approver key's types, cut to ssh-ed25519 for this release (decision 95 still holds: no touch key now), with its tests. dc then removes the install's own check of the type. (b) If11ba4f, the meaning: one pair of words for the end of a log, from the caller to the wire, at the wire's next minor version, in place of the doc option. The issue's first option is the caller's words, end and start. Agree the pair with ic first (cc is authoritative on the meaning, ic on the shape), and put cc's side (Window in model/calls.rs) in before the final tip. (c) If70c182: dc finds out whether the install and the probe can call cybrid for the form of a name. If dc asks for it, build one cybrid command for it, as you built cybrid running and cybrid places. Two changes to your order: if the read of doc commit B can change cc/81f8, do it before the final dev run; and send ic and dc the final sha as soon as the final dev run is green, because ic's rebase waits for it. The Desk ask for the final dev run: cargo and heavy, plus bats only if the run includes test all's shell gate. Tell vc of any other issue of yours whose fix keeps a second copy. Set your new resume line at your first board write. Before each commit on main, run the names scan that vc sends by live message over each file that the commit holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

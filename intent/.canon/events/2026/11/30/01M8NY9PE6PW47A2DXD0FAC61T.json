@@ -1,0 +1,16 @@
+{
+  "id": "01M8NY9PE6PW47A2DXD0FAC61T",
+  "ts": "2026-11-30T09:59:07.974Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (hv's decisions 89 to 91, 94 to 96, 100, and 103), with 33 criteria, AC-81f8306a.1 to .33: 31 that the proof chain proves, and .28 and .29 that the record run on kovacs proves. The stack at the bounce of FOLD 19 (the Desk, 09:45Z): cc/81f8 at 3d7e5cf on main's 4191275, ic/81f8 at 9843afd on cc's fa57f0c, and dc/81f8 at c93f2a6 on ic's 29e501f. hv's decision 100 puts all 100 open issues of 2026-11-29 into the stack before its one proof chain: cc leads 42, ic 38, and dc 20, and 12 need both cc and ic. The lists are in the scratch of vc, 20261130/stack-issues/. hv's decision 103 gives one home to each Highlander issue that the stack kept without a full fix: If11ba4f (one pair of words for the end of a log on the wire; cc and ic), I5179890 (KEY_TYPES cut to ssh-ed25519, and the install's own check goes; cc and dc), If70c182 (the name rules; dc, and cc if the scripts can call cybrid; a copy that must stay goes to hv), I615d0ec (one helper; dc), and ic's new issue of the design tokens. vc's orders of 09:57Z: cc ends its nine lows, its four doc issues, and its sides of decision 103, then one final dev run, and sends the final sha at its green. ic does I022de8c, the token issue, and its red map now, then rebases once onto cc's final tip and adds Ibc4e1cc's and If11ba4f's sides, then one final dev run. dc rebases now onto ic's 9843afd and does I204218a, I3a97144, I2a15b32, I615d0ec, and If70c182; then it rebases onto ic's final tip, adds I5179890's side, runs its final stretch, and runs the one proof chain. Test ids: ic .135 to .154 and .280 to .339; cc .155 to .174 and .200 to .279; dc .175 to .189 and .340 to .369. Then vc reads the chain's END, counts the new tests against the reds, lands the stack, and makes the test rows and the criterion edits that its ledger names (in the scratch of vc, 20261129/land-81f8/ledger.md), each red before green, with AC-6afed86c.3 and AC-d81be5b7.1 and .2. vc checks that Id401266 is fixed by 7a0a1d4. Then vc picks cc's doc commit B (c65d52a), and then ic's B rebased onto it, with intent sync --to-store ST1d6c2e2 after each pick. Each seat closes its issues after the landing. Then the one install on kovacs with hv's go: its notice gives each lane's memory limit, the check of the memory peak line, ssh-keygen -Y verify on kovacs, and the approver's key with its passphrase, and vc puts the residuals in the ledger to hv by kind. Then one record run."
+  }
+}
