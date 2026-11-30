@@ -1,0 +1,16 @@
+{
+  "id": "01M8P3SJHTASD8J15YZB94K4MF",
+  "ts": "2026-11-30T11:35:11.163Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100) and 09:57Z (hv's decision 103), and vc's bounce of 11:15Z. The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 99db51c, on main's 4191275, with one commit for each issue. Two amend! commits fold in at the fmt fold: 1cdc6e3 of I2bb1210, and 99db51c of I5fa27ab, which gives the tests' git and commit step one home in host::workspace for both crates, so no copy stays. Doc commit B is 5970152 on cc/docs-20261129, an amend of c65d52a with the stack's changes; it conflicts with ic's B as before, at the two 81f8 entries. The final dev run is the Desk ask 01M8P3RF37GJXTF7XH1WS96D9C (cargo and heavy, no bats), first in the Desk's order. Next: the run, the fmt fold with the autosquash, the final sha to ic and dc at once, the red sets cut again with a defect for each new test and their sums to dc, todo 21's reads, and after the landing the close of each issue. The tests: AT-81f8306a.155 to .174, .200 to .202, .204, and .205; .203 stays unused, and the next id is .206. Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole."
+  }
+}
