@@ -1,8 +1,9 @@
 //! Admission: cybrid is the one arbiter of what runs on its host.
 //!
 //! The book keeps one job for each caller and request id, each job's owner
-//! and state, and a queue and a limit for each lane. It does no I/O, so the
-//! host rebuilds it from the comlogs at each start.
+//! and state, and the queue and the running jobs of each lane. The lanes'
+//! limits come with each admit. It does no I/O, so the host rebuilds it from
+//! the comlogs at each start.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
@@ -28,12 +29,14 @@ pub enum Seen {
 pub enum Asked {
   /// The job has ended, so the cancel changes nothing.
   Ended,
-  /// The job waited in its lane's queue. The book has taken it out, and the
-  /// host ends it now.
+  /// This is the first cancel of a job that waited in its lane's queue, or
+  /// that parked for the human's grant, in no lane. The book has taken it
+  /// out of its queue, if it had one, and the host ends it now.
   Dequeued,
-  /// A thread of the host holds the job, which is in this state. The job's
-  /// thread ends it before its cymgr starts, or its cymgr reads the cancel
-  /// file.
+  /// The job is in this state, and a thread of the host holds it, or an
+  /// earlier cancel of a queued or parked job was taken. The job's thread
+  /// ends it before its cymgr starts, its cymgr reads the cancel file, or
+  /// the caller of the first cancel ends it.
   Held(JobState),
 }
 

@@ -129,7 +129,8 @@ fn holds(blob: &[u8], kind: &str) -> bool {
 pub enum Checked {
   /// The approver's key signed the text, for a grant.
   Good,
-  /// It did not, with what ssh-keygen said of why.
+  /// It did not, with why: what ssh-keygen said, or the host's own text for
+  /// a signature too long to check, which ssh-keygen never reads.
   Bad(String),
 }
 

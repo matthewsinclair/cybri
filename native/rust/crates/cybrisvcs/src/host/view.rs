@@ -3,8 +3,10 @@
 //! Each view is a pure function of what the host read: a job's record, and
 //! for a result the lines of the tasks that did not pass. Each answer fits
 //! the caller's budget. The view measures the answer with each of its lists
-//! empty. Then each list, in the order of the answer, gets the bytes that
-//! are still free. So an answer never takes more than its budget, and each
+//! empty. Then each list gets the bytes that are still free, in the order
+//! of its view: in the order of the answer, but for `status`, which fits its
+//! tasks before its lenses, which come first in the answer. So an answer
+//! never takes more than its budget, and each
 //! list says what it left out. A list that gets no room shows none of its
 //! items, and says how many it has.
 
@@ -234,8 +236,8 @@ pub fn status(record: &Record, state: JobState, budget: Budget) -> Result<JobSta
 /// work, each with the lens that its work names: each task that has ended
 /// and did not pass, and, once the job has ended, each task with no end.
 /// The host reads the lines of these tasks through their lenses for
-/// [`result`]. A failure whose task names no lens shows no lines, and a
-/// caller reads its log with `logs`.
+/// [`result`]. A failure whose task names no lens shows the last lines of
+/// each of its streams that is not empty (`Host::failure_lines`).
 pub fn failures(record: &Record) -> Result<Vec<(TaskPath, Option<LensName>)>, ViewError> {
   let plan = record.plan()?;
   let ends = comlog::ends(&record.entries);

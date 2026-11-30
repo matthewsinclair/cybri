@@ -52,7 +52,9 @@ pub enum Pin {
   Policy,
   /// The policy accepts the manifest, and files differ from it.
   Mismatch {
-    /// The path of the first file that differs, in the manifest's order.
+    /// The path of the first file that differs, in the manifest's order, or
+    /// the whole line when that line is not a file's line or comes after
+    /// [`LINES_MAX`] lines.
     file: String,
     /// How many files differ.
     files: u64,

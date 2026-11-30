@@ -79,9 +79,10 @@ pub struct Policy {
   pub launcher: Program,
   /// What the host gives each job.
   pub rules: Rules,
-  /// The free space, in bytes, that the host keeps on the disk of its state
+  /// The floor of free space, in bytes, on the disk of the host's state
   /// directory. A first chunk of a bundle whose size would take the free
-  /// space below it gets `disk_low`. 0 keeps no floor.
+  /// space below it gets `disk_low`. Only that check reads it: a
+  /// workspace's make does not. 0 keeps no floor.
   pub min_free_bytes: u64,
 }
 
@@ -144,8 +145,8 @@ pub struct Project {
   pub verbs: BTreeMap<VerbName, VerbSpec>,
   /// The whole environment of each task, with nothing from cybrid's own:
   /// cymgr starts the launcher with no environment, and cywkr gives the
-  /// task only these variables and `TMPDIR`, which the host sets to the
-  /// task's own directory.
+  /// task only these variables, `TMPDIR`, which the host sets to the task's
+  /// own directory, and the variable of each secret that its verb gets.
   pub env: BTreeMap<String, String>,
 }
 
@@ -1080,8 +1081,9 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 ///   `bin/.devbin/manifest.sha256`: each line that is not empty and does not
 ///   start with `#`, eg
 ///   `grep -v -e '^#' -e '^$' bin/.devbin/manifest.sha256 | shasum -a 256`.
-/// - `min_free_bytes`: the free space, in bytes, that the host keeps on the
-///   disk of its state directory. 0 keeps no floor.
+/// - `min_free_bytes`: the floor of free space, in bytes, on the disk of the
+///   state directory, which the first chunk of each bundle checks
+///   ([`Policy::min_free_bytes`]). 0 keeps no floor.
 /// - `lanes`: each lane, as `{"jobs_at_once": n, "memory_max_bytes": m}`:
 ///   the most memory, in bytes, that each job of the lane can use, or null
 ///   for no limit. Only a host whose jobs run in systemd's user units takes
@@ -1103,8 +1105,8 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 ///   `systemd_user`, and session if the field is not there. Only a Linux
 ///   host takes systemd_user.
 ///
-/// Each field is required, but for `identities` and `jobs_run_in`, and each
-/// count is at least 1.
+/// Each field is required, but for `identities`, `jobs_run_in`, and a
+/// program's `args`, and each count is at least 1.
 pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
   let file: FileShape = serde_json::from_str(text)?;
   let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), os == HostOs::Linux)?;

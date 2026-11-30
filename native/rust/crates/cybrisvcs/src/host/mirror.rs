@@ -51,8 +51,10 @@
 //! and pins it under `refs/cybri/held/<the id>`, so that no gc drops it.
 //! Neither fetch runs git's maintenance, so no git process outlives a put:
 //! the mirror's owner runs it. The host takes one chunk at a time. cybrid
-//! makes no repository: the mirror of a project is the policy's repository
-//! of it. The floor of free space is the policy's `min_free_bytes`.
+//! makes no repository of a project: the mirror of a project is the policy's
+//! repository of it, and the one repository that cybrid makes is the
+//! quarantine of step 4. The floor of free space is the policy's
+//! `min_free_bytes`, which the first chunk of each bundle checks.
 
 use std::collections::BTreeMap;
 use std::fs::{self, OpenOptions};

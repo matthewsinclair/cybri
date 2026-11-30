@@ -77,7 +77,9 @@ pub enum Refusal {
     "the revision's devbin differs from its manifest in {files} of its files, the first {file}"
   )]
   ManifestMismatch {
-    /// The path of the first file that differs, in the manifest's order.
+    /// The path of the first file that differs, in the manifest's order, or
+    /// the whole line when that line is not a file's line or comes after the
+    /// most lines that the host reads (`host::devbin::LINES_MAX`).
     file: String,
     /// How many files differ.
     files: u64,

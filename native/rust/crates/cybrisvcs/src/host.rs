@@ -6,10 +6,12 @@
 //!
 //! - `job.json`, cymgr's spec, which the host writes before the job's first
 //!   event;
-//! - `comlog.jsonl`, the comlog. The host writes `Accepted`, `Admitted`, and
-//!   `WorkspaceReady`, and cymgr goes on from the last entry. cymgr begins
-//!   a job only when its comlog holds `WorkspaceReady`. The host writes the
-//!   end of a job only when no cymgr runs it;
+//! - `comlog.jsonl`, the comlog. The host writes `Accepted`, `Admitted`,
+//!   `WorkspaceReady`, and a parked job's `Granted`, and cymgr goes on from
+//!   the last entry. cymgr begins a job only when its comlog holds
+//!   `WorkspaceReady`. The host writes a cancel's `CancelAsked`, and the end
+//!   of a job, only when no cymgr runs it;
+//! - `cancel`, which the host writes to ask the job's cymgr to stop;
 //! - `workspace/`, the job's workspace at its commit;
 //! - `lock`, which cymgr holds while it runs, so a host can see if a cymgr
 //!   still runs the job;
@@ -18,9 +20,16 @@
 //!
 //! - [`registry`]: the job directories, and a new job's id.
 //! - [`admission`]: the book of requests, jobs, and lanes.
+//! - [`approval`]: the approver of a parked job, and the check of a grant's
+//!   signature.
 //! - [`cases`]: a file of expected decisions of the policy, and the
 //!   policy's decision on each one, for cybrid cases.
+//! - [`devbin`]: the pin of a revision's devbin against the manifests that
+//!   the policy accepts, for the seal lens.
 //! - [`launch`]: how cymgr starts, and how the host sees that it has gone.
+//! - `logs`: the lines of a task's logs that a view shows.
+//! - [`mirror`]: the host's mirror of each project, which takes the
+//!   bundles that a client sends.
 //! - [`policy`]: the host's policy, and the file that cybrid reads it from.
 //! - [`restart`]: what a restart does with each job that it finds.
 //! - [`system`]: the host's memory, load, and disk, for `facts`.
