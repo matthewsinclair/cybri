@@ -168,10 +168,10 @@ impl StateDir {
   pub fn claim(&self, at: Timestamp) -> Result<(JobId, JobDir), RegistryError> {
     let jobs = self.jobs();
     fs::create_dir_all(&jobs).map_err(|source| io_error("make", &jobs, source))?;
-    let ms = at.unix_ms.max(0);
+    let ms = u64::try_from(at.unix_ms).unwrap_or(0);
     let mut count: u64 = 1;
     loop {
-      let name = format!("{ms}-{count}");
+      let name = JobId::name_at(ms, count);
       let id = JobId::parse(&name).map_err(|source| RegistryError::NotAJob {
         path: jobs.join(&name),
         source,
@@ -210,7 +210,7 @@ impl StateDir {
       })?;
       ids.push(id);
     }
-    ids.sort_by_key(order);
+    ids.sort();
     Ok(ids)
   }
 
@@ -250,17 +250,6 @@ pub fn write_spec(dir: &JobDir, spec: &JobSpec) -> Result<(), RegistryError> {
   let path = dir.spec();
   let bytes = serde_json::to_vec(spec).map_err(RegistryError::Encode)?;
   write_durably(&path, &bytes).map_err(|source| io_error("write", &path, source))
-}
-
-/// The place of an id in the order in which the host took the ids: its
-/// milliseconds, then its count. An id of another form comes after them.
-fn order(id: &JobId) -> (u64, u64, String) {
-  let text = id.as_str();
-  let taken = text
-    .split_once('-')
-    .and_then(|(ms, count)| Some((ms.parse().ok()?, count.parse().ok()?)));
-  let (ms, count) = taken.unwrap_or((u64::MAX, u64::MAX));
-  (ms, count, text.to_owned())
 }
 
 fn io_error(what: &'static str, path: &Path, source: io::Error) -> RegistryError {

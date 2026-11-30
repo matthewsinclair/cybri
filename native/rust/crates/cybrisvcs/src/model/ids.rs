@@ -77,12 +77,13 @@ pub fn check_name(s: &str, max: usize) -> Result<(), IdError> {
 }
 
 /// Makes a name type that [`check_name`] checks, and that goes on the wire as
-/// a string.
+/// a string. Its values order by their text, unless it says `order = own`:
+/// then it gives its own order ([`JobId`]).
 macro_rules! name_type {
-  ($(#[$doc:meta])* $ty:ident, max = $max:expr) => {
+  (@with [$($order:ident),*] $(#[$doc:meta])* $ty:ident, max = $max:expr) => {
     $(#[$doc])*
     #[derive(
-      Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+      Debug, Clone, PartialEq, Eq, $($order,)* Hash, Serialize, Deserialize, JsonSchema,
     )]
     #[serde(try_from = "String", into = "String")]
     pub struct $ty(String);
@@ -123,6 +124,12 @@ macro_rules! name_type {
         f.write_str(&self.0)
       }
     }
+  };
+  ($(#[$doc:meta])* $ty:ident, max = $max:expr) => {
+    name_type!(@with [PartialOrd, Ord] $(#[$doc])* $ty, max = $max);
+  };
+  ($(#[$doc:meta])* $ty:ident, max = $max:expr, order = own) => {
+    name_type!(@with [] $(#[$doc])* $ty, max = $max);
   };
 }
 
@@ -175,10 +182,49 @@ name_type!(
 
 name_type!(
   /// The host's id for a job. It is unique on the host, and the host never
-  /// gives it to another job.
+  /// gives it to another job. Ids order as the host took them, by the
+  /// milliseconds of their submit and then their count, and not by their
+  /// text ([`JobId::name_at`]).
   JobId,
-  max = 64
+  max = 64,
+  order = own
 );
+
+impl JobId {
+  /// The text between the milliseconds and the count of an id that the
+  /// host takes.
+  const BETWEEN: char = '-';
+
+  /// The name of the id that the host takes at `ms` milliseconds with
+  /// `count`: the one form that the order of ids reads.
+  pub fn name_at(ms: u64, count: u64) -> String {
+    format!("{ms}{}{count}", Self::BETWEEN)
+  }
+
+  /// The place of the id in the order in which the host took the ids: its
+  /// milliseconds, then its count. An id of another form comes after them,
+  /// by its text.
+  fn place(&self) -> (u64, u64, &str) {
+    let text = self.as_str();
+    let (ms, count) = text
+      .split_once(Self::BETWEEN)
+      .and_then(|(ms, count)| Some((ms.parse().ok()?, count.parse().ok()?)))
+      .unwrap_or((u64::MAX, u64::MAX));
+    (ms, count, text)
+  }
+}
+
+impl PartialOrd for JobId {
+  fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+    Some(self.cmp(other))
+  }
+}
+
+impl Ord for JobId {
+  fn cmp(&self, other: &Self) -> Ordering {
+    self.place().cmp(&other.place())
+  }
+}
 
 /// True if each byte of `s` is a lowercase hex digit.
 fn is_lower_hex(s: &str) -> bool {
@@ -624,5 +670,18 @@ mod tests {
     assert!(serde_json::from_str::<RepoName>("\"../devbin\"").is_err());
     assert!(serde_json::from_str::<Rev>("\"b75db8b4\"").is_err());
     assert!(serde_json::from_str::<VerbName>("\"rm -rf\"").is_err());
+  }
+
+  // AT-81f8306a.205: job ids order as the host took them, by their
+  // milliseconds and then their count, and not by their text, so the tenth
+  // job of one millisecond comes after the second, and an id of more digits
+  // after one of fewer. An id of another form comes after them (Id449bd5).
+  #[test]
+  fn job_ids_order_as_the_host_took_them() {
+    let id = |ms, count| JobId::parse(&JobId::name_at(ms, count)).unwrap();
+    let other = JobId::parse("another").unwrap();
+    let mut ids = vec![other.clone(), id(5, 10), id(1000, 1), id(5, 2), id(999, 1)];
+    ids.sort();
+    assert_eq!(ids, [id(5, 2), id(5, 10), id(999, 1), id(1000, 1), other]);
   }
 }
