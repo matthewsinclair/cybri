@@ -17,6 +17,7 @@ use rustix::io::Errno;
 
 use crate::job::run::write_durably;
 use crate::job::scrub::Scrubber;
+use crate::model::paths::plain_parts;
 use crate::model::seal::{ERRORS_MAX, ErrorsFile};
 
 /// Copies the file that a seal line names, at `path` in the workspace at
@@ -46,7 +47,7 @@ pub fn keep(workspace: &Path, path: &str, to: &Path, scrubber: Option<&Scrubber>
 /// The bytes of the file at `path` in the workspace, or why the host does not
 /// keep it.
 fn read(workspace: &Path, path: &str) -> Result<Vec<u8>, ErrorsFile> {
-  let parts = names(path).ok_or(ErrorsFile::Outside)?;
+  let parts = plain_parts(path).ok_or(ErrorsFile::Outside)?;
   let (name, above) = parts.split_last().ok_or(ErrorsFile::Outside)?;
   let mut dir = open(CWD, workspace, OFlags::DIRECTORY)?;
   for part in above {
@@ -79,19 +80,6 @@ fn read(workspace: &Path, path: &str) -> Result<Vec<u8>, ErrorsFile> {
     Ok(len) if len <= ERRORS_MAX => Ok(bytes),
     _ => Err(ErrorsFile::TooLarge),
   }
-}
-
-/// The names of a plain relative path, or `None` for a path that is not one:
-/// an empty one, an absolute one, or one with an empty part, `.`, `..`, or a
-/// NUL.
-fn names(path: &str) -> Option<Vec<&str>> {
-  if path.contains('\0') {
-    return None;
-  }
-  path
-    .split('/')
-    .map(|part| (!matches!(part, "" | "." | "..")).then_some(part))
-    .collect()
 }
 
 /// The kind of the entry `name` in the directory `dir`, a link as itself.

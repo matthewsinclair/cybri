@@ -20,7 +20,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io;
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Deserializer};
 
@@ -36,6 +36,7 @@ use crate::model::event::Millis;
 use crate::model::grant::{Ceiling, Widening, Widenings};
 use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, SecretName, Sha256, VerbName};
 use crate::model::lens::LensName;
+use crate::model::paths::plain_parts;
 use crate::model::refusal::Refusal;
 use crate::model::verbs::{ShapeError, VerbSpec};
 use crate::model::work::Work;
@@ -1227,17 +1228,18 @@ fn not_null<'de, D: Deserializer<'de>>(de: D) -> Result<Option<String>, D::Error
   String::deserialize(de).map(Some)
 }
 
-/// True for a path of a program in the workspace: relative, with at least
-/// one normal part, and with no `..` part. So it cannot name a program
-/// outside the workspace, or the workspace itself, eg `.`.
+/// True for a path of a program in the workspace: a plain relative path
+/// ([`plain_parts`]) after one leading `./`, which may name the workspace
+/// as the place of the path, and with a `/` in it as written. Without a
+/// `/`, the launcher looks for the program on PATH and not in the
+/// workspace. So the path cannot name a program outside the workspace, or
+/// the workspace itself, eg `.`.
 fn in_workspace(path: &Path) -> bool {
-  let parts: Vec<Component<'_>> = path.components().collect();
-  parts
-    .iter()
-    .any(|part| matches!(part, Component::Normal(_)))
-    && parts
-      .iter()
-      .all(|part| matches!(part, Component::Normal(_) | Component::CurDir))
+  let Some(text) = path.to_str() else {
+    return false;
+  };
+  let inside = text.strip_prefix("./").unwrap_or(text);
+  text.contains('/') && plain_parts(inside).is_some()
 }
 
 fn absolute(what: &str, path: &Path) -> Result<(), FileError> {

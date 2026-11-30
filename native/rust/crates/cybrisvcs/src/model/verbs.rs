@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use crate::model::grant::EffectClass;
 use crate::model::ids::SecretName;
 use crate::model::lens::LensName;
+use crate::model::paths::plain_parts;
 use crate::wire::unique;
 use crate::wire::untrusted::holds_hidden;
 
@@ -362,14 +363,9 @@ fn count_of(arg: &str) -> Option<u64> {
 }
 
 /// True for a file's path in the workspace: a value of at most
-/// [`FILE_MAX`] bytes, relative, with no `.` part, no `..` part, and no
-/// empty part.
+/// [`FILE_MAX`] bytes that is a plain relative path ([`plain_parts`]).
 fn is_file(arg: &str) -> bool {
-  is_value(arg, FILE_MAX)
-    && !arg.starts_with('/')
-    && arg
-      .split('/')
-      .all(|part| !part.is_empty() && part != "." && part != "..")
+  is_value(arg, FILE_MAX) && plain_parts(arg).is_some()
 }
 
 #[cfg(test)]

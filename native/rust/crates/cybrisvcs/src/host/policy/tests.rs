@@ -403,6 +403,9 @@ fn each_path_that_must_be_absolute_is_refused_when_it_is_not() {
   }
 }
 
+// AT-81f8306a.171: a verb surface is a plain relative path in the workspace,
+// after one leading `./`, with a `/` in it, so that the launcher runs it
+// from the workspace and does not look for it on PATH (Id4da293).
 #[test]
 fn a_surface_that_is_not_a_path_in_the_workspace_is_refused() {
   for surface in [
@@ -412,6 +415,9 @@ fn a_surface_that_is_not_a_path_in_the_workspace_is_refused() {
     "./.",
     "../bin/devbin",
     "bin/../../devbin",
+    "devbin",
+    "bin//devbin",
+    "bin/./devbin",
   ] {
     let text = with(&["projects", "devbin", "surface", "path"], json!(surface));
     assert!(
@@ -419,11 +425,10 @@ fn a_surface_that_is_not_a_path_in_the_workspace_is_refused() {
       "{surface:?}"
     );
   }
-  let here = with(
-    &["projects", "devbin", "surface", "path"],
-    json!("./bin/devbin"),
-  );
-  assert!(parse(&here).is_ok());
+  for surface in ["./bin/devbin", "./devbin"] {
+    let here = with(&["projects", "devbin", "surface", "path"], json!(surface));
+    assert!(parse(&here).is_ok(), "{surface:?}");
+  }
 }
 
 // AT-81f8306a.5: a count of 0 is refused, each grant's open transfers and a
