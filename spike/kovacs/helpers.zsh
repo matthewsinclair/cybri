@@ -88,7 +88,7 @@ cybri_running_jobs() {
     die "$cybri_policy is not there, but $cybri_unit_file is: cybrid served the install, and with no policy it cannot list a job of it that still runs"
   if ! cybri_can_serve; then
     ! cybri_service_there ||
-      die "$cybri_bin_dir/cybrid or $cybri_policy is not there, but cybrid's service is: a job of the install can still run, and the script cannot ask cybrid for it"
+      die "$cybri_bin_dir/cybrid or $cybri_policy is not there, but cybrid's service is: a job of the install can still run, and the script cannot ask cybrid for it. Put back the install's cybrid and policy file, or end each job and cybrid's service by hand, then run the script again"
     say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, and cybrid's service is not there" >&2
     return 0
   fi
