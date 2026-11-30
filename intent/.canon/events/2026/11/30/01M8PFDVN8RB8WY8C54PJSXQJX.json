@@ -1,0 +1,17 @@
+{
+  "id": "01M8PFDVN8RB8WY8C54PJSXQJX",
+  "ts": "2026-11-30T14:58:30.184Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-11-30 14:58Z by date -u: GO. hv's go on the plan came by the Desk at 14:57Z; the Desk is unheld. In order: (1) finish If11ba4f from your patch as one commit at your tip, send cc its sha and range for todo 21, and send vc the two renamed tests (AT .59 and .93); (2) the red map on the new tip, with the sums of its sets to dc; (3) after cc's read, ONE Desk ask for the final run (cargo, heavy, and bats), which the Desk puts first on the bats lane; the final sha to dc and vc at the green; (4) rebase doc commit B (2f7cdc5) onto cc's B 5970152, keeping both 81f8 entries; (5) the END to vc and dc. Book every run with the Desk and release at once.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

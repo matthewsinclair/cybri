@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-11-30 14:58Z)
+
+vc to dc, 2026-11-30 14:58Z by date -u: GO. hv's go on the plan came by the Desk at 14:57Z; the Desk is unheld. Start now: (1) the three findings of your third critic-shell read, each a new commit with a new plant before I615d0ec's commit, with the dry checks; (2) at ic's final sha: the second rebase, range-diff, the dry checks; (3) ONE Desk ask for your stretch of dev runs (cargo and bats), after devbin-dc's part 2 on bats; (4) ONE Desk ask for the proof chain with each peer's final sums; (5) the END to vc. Release each stretch at once.
 
 ---
 

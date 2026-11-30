@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-11-30 14:58Z)
+
+vc to ic, 2026-11-30 14:58Z by date -u: GO. hv's go on the plan came by the Desk at 14:57Z; the Desk is unheld. In order: (1) finish If11ba4f from your patch as one commit at your tip, send cc its sha and range for todo 21, and send vc the two renamed tests (AT .59 and .93); (2) the red map on the new tip, with the sums of its sets to dc; (3) after cc's read, ONE Desk ask for the final run (cargo, heavy, and bats), which the Desk puts first on the bats lane; the final sha to dc and vc at the green; (4) rebase doc commit B (2f7cdc5) onto cc's B 5970152, keeping both 81f8 entries; (5) the END to vc and dc. Book every run with the Desk and release at once.
 
 ---
 
