@@ -5,7 +5,13 @@
 //! - `job.json`: the [`JobSpec`], which cybrid writes before it starts
 //!   cymgr.
 //! - `comlog.jsonl`: the job's events (see [`crate::job::comlog`]).
-//! - `cancel`: a [`CancelAsk`], which cybrid writes whole to cancel the job.
+//! - `workspace/`: the job's workspace, which cybrid makes from its mirror
+//!   ([`JobDir::workspace`]).
+//! - `lock`: the lock that cymgr holds while it runs the job
+//!   ([`JobDir::lock`]).
+//! - `cymgr.log`: cymgr's own output, eg why it could not run the job.
+//! - `cancel`: a [`CancelAsk`], which cybrid writes whole to cancel the job,
+//!   through a `cancel.<pid>.<n>.part` file beside it that takes its name.
 //! - `tasks/<task>/`, one for each task that started: `stdout`, `stderr`,
 //!   `pid`, `status`, `tmp/`, the task's own temporary directory, and
 //!   `errors.<gate>`, the host's copy of each `.errors` file that the task's

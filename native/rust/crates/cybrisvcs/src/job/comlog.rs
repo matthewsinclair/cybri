@@ -1,10 +1,15 @@
 //! The comlog: the events of one job, one JSON object to a line.
 //!
 //! cybrid writes a job's first events, from its acceptance to its
-//! workspace. cymgr adds the rest, and it begins a job only when its comlog
-//! holds the workspace's entry ([`workspace_ready`]). Each entry is on disk
-//! before the next act, so a crash loses at most the act that was in
-//! progress.
+//! workspace, and its grant. cymgr adds the rest, and it begins a job only
+//! when its comlog holds the workspace's entry ([`workspace_ready`]). cybrid
+//! also writes the ends of a job that no cymgr runs: a cancel's events,
+//! `CancelAsked` and the ends that the job machine gives, the ends of a job
+//! whose cymgr is gone, and the ends of a job whose unit the memory limit
+//! stopped. Each entry is on disk before the next act, so a crash loses at
+//! most the act that was in progress. A crash of cybrid while it writes a
+//! cancel's ends can leave a task's end with no job's end, and a restart
+//! then ends the job as lost, not as cancelled (`host::restart`).
 //!
 //! An entry is in the comlog when its newline is on disk. A crash in the
 //! middle of an append can leave a torn last line: bytes after the last
@@ -211,9 +216,10 @@ pub fn workspace_ready(entries: &[Entry]) -> bool {
     .any(|entry| matches!(entry.kind, EventKind::WorkspaceReady { .. }))
 }
 
-/// True if the entries show that cymgr began the job: a task's start, a
-/// task's end, or the seal of a log. Only cymgr writes these, and the host
-/// writes the entries before them.
+/// True if the entries show that the job began: a task's start, a task's
+/// end, or the seal of a log. cymgr writes these, and cybrid writes a task's
+/// end only for a job that no cymgr runs: one that a cancel ends, one whose
+/// cymgr is gone, or one whose unit the memory limit stopped.
 pub fn began(entries: &[Entry]) -> bool {
   entries.iter().any(|entry| {
     matches!(

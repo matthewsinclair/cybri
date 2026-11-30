@@ -191,8 +191,11 @@ impl Seal {
 }
 
 /// What a line with the prefix is, for a job at `rev`: `len` is its length
-/// with its LF. The checks go in the order of the module's list of causes,
-/// and a line that the lens can read is ignored or taken by its commits.
+/// with its LF. The checks go in this order: the bound, the form of the
+/// version token, the version, the JSON object, the set of its fields, and
+/// the commits. So a line of another version gets the cause version,
+/// whatever its body holds. A line that the lens can read is ignored or
+/// taken by its commits.
 fn classify(text: &str, len: usize, rev: &str) -> Kind {
   let rest = text.get(PREFIX.len()..).unwrap_or_default();
   let (token, json) = rest.split_once(' ').unwrap_or((rest, ""));

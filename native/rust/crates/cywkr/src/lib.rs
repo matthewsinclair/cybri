@@ -6,8 +6,8 @@
 //! reads them. With [`SECRETS`] as its first argument, it first reads the
 //! variables that carry the task's secrets from its stdin ([`secrets`]),
 //! because a process's arguments are open to each user of the host. It gives
-//! the program those variables too, and no stdin. Later, cywkr also sets the
-//! task's limits and sandbox, before it becomes the program.
+//! the program those variables too, and no stdin. cywkr sets no limit and no
+//! sandbox for the task yet: that is a plan for a later step.
 //!
 //! The exit codes are those of `env`: [`USAGE`] when cywkr cannot read its
 //! arguments, [`NOT_FOUND`] when there is no such program, and

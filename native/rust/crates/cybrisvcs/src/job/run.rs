@@ -1,11 +1,14 @@
 //! The coordinator: it runs one job. It feeds the job machine one input at
 //! a time, and does the machine's actions in the order given.
 //!
-//! A task's process is the launcher. Its arguments are the task's
-//! environment as `K=V` pairs, the verb surface, the verb's words, and the
-//! task's arguments. No shell reads them. It runs in a process group of its
-//! own, in the workspace, with an empty environment of its own, stdin from
-//! `/dev/null`, and its stdout and stderr in the task's files.
+//! A task's process is the launcher. Its arguments are the launcher's own,
+//! cywkr's flag for a task that gets secrets, the task's environment as
+//! `K=V` pairs, the verb surface and its arguments, the verb's words, and
+//! the task's arguments ([`JobSpec::argv`]). No shell reads them. It runs in
+//! a process group of its own, in the workspace, with an empty environment
+//! of its own, and its stdout and stderr in the task's files. Its stdin is
+//! `/dev/null`, or for a task that gets secrets the pipe that hands them to
+//! cywkr.
 //!
 //! When a task's process exits, the coordinator acts in this order. Its exit
 //! status goes on disk. SIGKILL goes to the rest of its process group, so no
