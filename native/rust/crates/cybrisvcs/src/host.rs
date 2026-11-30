@@ -671,11 +671,16 @@ impl Shared {
   fn resume(&self, record: &Record) -> Result<Option<Resume>, HostError> {
     let id = &record.id;
     let dir = self.state.job(id);
-    let (request, who, work) =
+    let took =
       accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: id.clone() })?;
     let cancel = dir.read_cancel()?;
     let mut book = self.book();
-    book.accept(Caller::of_comlog_name(who), request, work, id.clone());
+    book.accept(
+      Caller::of_comlog_name(took.identity),
+      took.request,
+      took.work,
+      id.clone(),
+    );
     let from = resume(&record.entries, self.cymgr_runs(&dir)?, cancel.is_some());
     match from {
       Resume::Ended { .. } => {
@@ -907,16 +912,11 @@ impl Shared {
 }
 
 /// The limit of memory of the job's lane, by the lane that the job's comlog
-/// `entries` say it was admitted to, or `None` for no limit.
+/// `entries` say it was admitted to ([`restart::lane`]), or `None` for no
+/// limit.
 fn memory_max(policy: &Policy, entries: &[Entry]) -> Option<u64> {
-  entries
-    .iter()
-    .rev()
-    .find_map(|entry| match &entry.kind {
-      EventKind::Admitted { lane } => Some(lane),
-      _ => None,
-    })
-    .and_then(|lane| policy.lanes.get(lane))
+  restart::lane(entries)
+    .and_then(|lane| policy.lanes.get(&lane))
     .and_then(|limits| limits.memory_max_bytes)
 }
 
@@ -976,15 +976,14 @@ fn parked_row(
   record: &Record,
 ) -> Result<Result<ParkedJob, &'static str>, HostError> {
   let job = record.id.clone();
-  let not_accepted = || HostError::NotAccepted { job: job.clone() };
-  let (_, who, digest) = accepted(&record.entries).ok_or_else(not_accepted)?;
-  let parked_at = record.entries.first().ok_or_else(not_accepted)?.at;
+  let took =
+    accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: job.clone() })?;
   let work = &record.spec.work;
   let on_disk = WorkDigest::of(work).map_err(|source| HostError::Digest {
     job: job.clone(),
     source,
   })?;
-  if on_disk != digest {
+  if on_disk != took.work {
     return Ok(Err(
       "its work on disk is not the work that the host accepted",
     ));
@@ -1001,12 +1000,15 @@ fn parked_row(
     work,
     &record.spec.surface,
     job.clone(),
-    Caller::of_comlog_name(who).identity().cloned(),
-    digest,
+    Caller::of_comlog_name(took.identity).identity().cloned(),
+    took.work,
   )
   .map_err(|source| HostError::Plan { job, source })?;
   Ok(match row {
-    Some(row) => Ok(ParkedJob { parked_at, ..row }),
+    Some(row) => Ok(ParkedJob {
+      parked_at: took.at,
+      ..row
+    }),
     None => Err("the policy no longer has a verb of it"),
   })
 }

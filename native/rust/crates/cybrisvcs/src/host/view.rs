@@ -393,9 +393,11 @@ pub fn result(
   let folded = fold(&counted, &ends);
   let mut tally = folded.tally;
   tally.planned = count(&plan);
-  let (_, _, work) = accepted(&record.entries).ok_or_else(|| ViewError::NotAccepted {
-    job: record.id.clone(),
-  })?;
+  let work = accepted(&record.entries)
+    .ok_or_else(|| ViewError::NotAccepted {
+      job: record.id.clone(),
+    })?
+    .work;
   let workspace = &record.spec.work.workspace;
   let failed: Vec<Failure> = failed(&plan, &ends, verdict.is_some())
     .iter()
@@ -615,16 +617,11 @@ fn times(record: &Record) -> Result<Times, ViewError> {
       .find(|entry| wanted(&entry.kind))
       .map(|entry| entry.at)
   };
-  let accepted = record
-    .entries
-    .first()
-    .filter(|entry| matches!(entry.kind, EventKind::Accepted { .. }))
-    .map(|entry| entry.at)
-    .ok_or_else(|| ViewError::NotAccepted {
-      job: record.id.clone(),
-    })?;
+  let took = accepted(&record.entries).ok_or_else(|| ViewError::NotAccepted {
+    job: record.id.clone(),
+  })?;
   Ok(Times {
-    accepted,
+    accepted: took.at,
     started: at(|kind| matches!(kind, EventKind::TaskStarted { .. })),
     ended: at(|kind| matches!(kind, EventKind::JobEnded { .. })),
   })

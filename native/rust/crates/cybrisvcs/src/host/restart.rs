@@ -6,7 +6,7 @@
 //! lost, and the host ends it.
 
 use crate::job::comlog::{self, Entry};
-use crate::model::event::{EventKind, WorkDigest};
+use crate::model::event::{EventKind, Timestamp, WorkDigest};
 use crate::model::ids::{IdentityName, LaneName, RequestId};
 use crate::model::verdict::Verdict;
 
@@ -71,15 +71,16 @@ pub fn asked_by(entries: &[Entry]) -> Option<IdentityName> {
 /// True when the job waits for the human's grant: its `Accepted` entry says
 /// that it parked, and no `Granted` entry follows.
 pub fn parked(entries: &[Entry]) -> bool {
-  matches!(
-    entries.first().map(|entry| &entry.kind),
-    Some(EventKind::Accepted { parked: true, .. })
-  ) && !entries
-    .iter()
-    .any(|entry| matches!(entry.kind, EventKind::Granted { .. }))
+  accepted(entries).is_some_and(|accepted| accepted.parked)
+    && !entries
+      .iter()
+      .any(|entry| matches!(entry.kind, EventKind::Granted { .. }))
 }
 
-/// The lane that admitted the job, if one did.
+/// The lane that admitted the job, if one did. A job has one `Admitted`
+/// entry, because a restart never queues an admitted job again. It is the
+/// one reader of that entry: a restart and the host's limit of memory both
+/// call it.
 pub fn lane(entries: &[Entry]) -> Option<LaneName> {
   entries.iter().find_map(|entry| match &entry.kind {
     EventKind::Admitted { lane } => Some(lane.clone()),
@@ -87,16 +88,39 @@ pub fn lane(entries: &[Entry]) -> Option<LaneName> {
   })
 }
 
-/// The request id, the caller's name, and the work's digest from the job's
-/// `Accepted` entry, which must be its first.
-pub fn accepted(entries: &[Entry]) -> Option<(RequestId, IdentityName, WorkDigest)> {
-  match &entries.first()?.kind {
+/// A job's `Accepted` entry: when the host took the job, and what it took.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Acceptance {
+  /// When the host took the job.
+  pub at: Timestamp,
+  /// The client's id for the submit.
+  pub request: RequestId,
+  /// The caller's name in the comlog.
+  pub identity: IdentityName,
+  /// The digest of the work.
+  pub work: WorkDigest,
+  /// True when the job parked to wait for the human's grant.
+  pub parked: bool,
+}
+
+/// The job's `Accepted` entry, whole, which must be its first. It is the
+/// one reader of that entry: a restart, a parked job's row, and the views
+/// of a job each call it.
+pub fn accepted(entries: &[Entry]) -> Option<Acceptance> {
+  let first = entries.first()?;
+  match &first.kind {
     EventKind::Accepted {
       request,
       identity,
       work,
-      ..
-    } => Some((request.clone(), identity.clone(), *work)),
+      parked,
+    } => Some(Acceptance {
+      at: first.at,
+      request: request.clone(),
+      identity: identity.clone(),
+      work: *work,
+      parked: *parked,
+    }),
     _ => None,
   }
 }
@@ -278,12 +302,16 @@ mod tests {
   #[test]
   fn the_accepted_entry_is_the_first_or_the_job_has_none() {
     let first = accepted(&entries(vec![accepted_kind(), admitted()]));
-    let Some((request, identity, work)) = first else {
-      panic!("no accepted entry");
-    };
-    assert_eq!(request, RequestId::parse("r1").unwrap());
-    assert_eq!(identity, IdentityName::parse("core").unwrap());
-    assert_eq!(work, WorkDigest(Sha256::of(b"work")));
+    assert_eq!(
+      first,
+      Some(Acceptance {
+        at: AT,
+        request: RequestId::parse("r1").unwrap(),
+        identity: IdentityName::parse("core").unwrap(),
+        work: WorkDigest(Sha256::of(b"work")),
+        parked: false,
+      })
+    );
     assert_eq!(accepted(&entries(vec![admitted(), accepted_kind()])), None);
     assert_eq!(accepted(&[]), None);
   }
