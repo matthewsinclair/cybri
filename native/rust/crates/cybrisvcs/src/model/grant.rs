@@ -59,21 +59,10 @@ impl Ceiling {
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Widening {
-  /// The call names an identity that is not the grant's.
-  Identity,
   /// The call names a project that the grant does not give.
   Repo,
-  /// The call needs a ceiling above the grant's.
-  Ceiling,
-  /// The call asks to run a command that is not a verb, which the grant
-  /// does not give.
-  AnyCommand,
   /// The call names a lane that the grant does not give.
   Lane(LaneName),
-  /// The call asks for a longer bound than the grant gives.
-  Bound,
-  /// The call asks for more tasks at one time than the grant gives.
-  AtOnce,
   /// The call names a secret that the grant does not give.
   Secret(SecretName),
 }
