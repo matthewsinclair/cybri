@@ -273,18 +273,14 @@ fn a_revision_that_a_client_sends_with_tree_put_runs_and_its_job_goes_on_after_t
   let (rev, bytes) = new_commit(&home).unwrap();
   let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
   let mut first = client(&home).unwrap();
-  for method in [Method::TreeHave, Method::TreePut] {
-    assert!(
-      first
-        .host()
-        .methods
-        .iter()
-        .any(|name| name == method.as_str()),
-      "hello does not name {}: {:?}",
-      method.as_str(),
-      first.host()
-    );
-  }
+  // hello names each tree method, by the client's own check of a method.
+  assert!(
+    [Method::TreeHave, Method::TreePut]
+      .into_iter()
+      .all(|method| first.check_served(method).is_ok()),
+    "{:?}",
+    first.host()
+  );
 
   let repo = RepoName::parse(REPO).unwrap();
   let have = TreeHave {
