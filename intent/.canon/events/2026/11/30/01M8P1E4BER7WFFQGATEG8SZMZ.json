@@ -1,0 +1,17 @@
+{
+  "id": "01M8P1E4BER7WFFQGATEG8SZMZ",
+  "ts": "2026-11-30T10:53:59.022Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-11-30 10:53Z by date -u, also by live message: your four commits are accepted as reported (94dfd43, c18e089, 258abdf, and 82a5cc8, with AT-81f8306a.283 to .290). Keep the second commit of I7eaa487 and of If396de7 as it is, with no fold; each issue closes with its last commit at the landing. The copies that stay are accepted, each tied by a test or with its reason in the tree. The tool words of cybri_wait, cybri_status, and cybri_logs go to hv now, as a question of scope: an output schema changes the transport. Do not start it before vc's word. Go on with the red map.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

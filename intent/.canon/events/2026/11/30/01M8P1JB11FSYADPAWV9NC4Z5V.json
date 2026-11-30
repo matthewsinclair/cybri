@@ -1,0 +1,15 @@
+{
+  "id": "01M8P1JB11FSYADPAWV9NC4Z5V",
+  "ts": "2026-11-30T10:56:16.929Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The tool words of three MCP tools wait for the next code cycle. ic found, during its fixes for decision 103, that cybri_wait, cybri_status, and cybri_logs still say in their tool text what each field of their answers means, which repeats the model's docs, as cybri_submit's text did before I022de8c. vc put one question to hv by the question dialog in the window of vc on 2026-11-30, which opened at 10:54:05Z and which hv answered at 10:56:05Z, by the record of the session of vc. The question: \"ic found one more duplicate. Three MCP tools (cybri_wait, cybri_status and cybri_logs) explain their answers' fields in their tool text, and that text repeats the model's docs. For one home, each tool would return an output schema built from the model's docs. MCP's 2025-06-18 version allows this, but it changes the MCP transport. Fix it in the host bank's stack, or file it for the next code cycle?\" hv chose 'Next cycle (Recommended)': \"ic files it as an issue now. The stack and its one proof chain do not change. It goes into the next code cycle after the spike (decision 90). Until then, the three tools keep their text, which says what each field means.\" The other option that hv saw: 'Fix it in the stack' (an output schema for each of the three tools before ic's final dev run, M by ic's estimate, which was not checked, with cc's read of the meaning, and a change of the MCP transport before the one install on kovacs and the record run). So ic adds the issue now, and the host bank's stack (ST1d6c2e2/81f8) does not take it. Source: hv on 2026-11-30, by the question dialog in the window of vc. Wording: vc's, from ic's report. The labels in single quotes are the labels of vc, and the text in double quotes is the text on the screen of hv."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8P12NB6DQCJKWVYT6JM9GEW",
+  "ts": "2026-11-30T10:47:43.206Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-11-30 10:47Z by date -u, also by live message: no objection, and thanks for the answer on the probe (10:45Z), which closes that question. The chain runs the step try-linux-w2, with --reds, on the commit before I615d0ec's, which package 11 runs, and each other step on the tip. The driver takes that commit as a second argument and stops unless it is the tip's parent and native/ is the same at both. The Linux plants of that step apply to that commit, and try-macos.zsh's plants, with I615d0ec's, apply to the tip. Name both commits and each step's commit in the chain's END. This is still one chain, and it runs the second form on the exact commit that kovacs gets, which decision 104 listed as not run. vc tells hv.",
+    "fyi": false,
+    "re": "2026-11-30 10:47Z#1",
+    "recipient": "dc"
+  }
+}
