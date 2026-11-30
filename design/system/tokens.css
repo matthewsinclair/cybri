@@ -4,6 +4,8 @@
   Dark first: :root holds the dark theme, and data-theme="light" on an
   element changes it and everything in it to the light theme.
 */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
+
 :root {
   color-scheme: dark;
 
@@ -41,6 +43,16 @@
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
 
+  --t-caption: 600 12px/16px var(--sans);
+  --t-body: 400 15px/22px var(--sans);
+  --t-body-strong: 600 15px/22px var(--sans);
+  --t-title: 600 20px/26px var(--sans);
+  --t-display: 700 28px/34px var(--sans);
+  --t-code: 400 13px/20px var(--mono);
+  --t-code-strong: 600 13px/20px var(--mono);
+  --t-code-caption: 400 12px/16px var(--mono);
+  --t-verb: 600 13px/22px var(--mono);
+
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -53,6 +65,9 @@
   --r-lg: 12px;
   --r-pill: 999px;
   --touch: 48px;
+  --page-w: 1280px;
+
+  --version: "0.1.0";
 }
 
 [data-theme="light"] {
