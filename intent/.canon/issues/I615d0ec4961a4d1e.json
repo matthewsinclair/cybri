@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I615d0ec4961a4d1e",
   "origin": "01M8MDZAMGGR73AGAWYJSFEKN5",
-  "realised": true,
   "slug": "highlander-the-check-of-a-recorded-file-s-sha256",
   "title": "Highlander: the check of a recorded file's sha256",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Concern: the check that the install's record of a file's sha256 is there and names this file.\n\nPlaces: spike/kovacs/layout.zsh:116-125 (cybri_layout_recorded) and layout-macos.zsh:51-60 (cybri_macos_recorded, which says that it copies the form).\n\nState: they agree. They cannot drift while an install stands, because each install records both files.\n\nOne home: for the next recorded file, one helper, eg cybri_recorded <record> <file>, in a file that the install does not record. No action now.\n\nSize: XS.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+  "body": "Concern: the check that the install's record of a file's sha256 is there and names this file.\n\nPlaces: spike/kovacs/layout.zsh:116-125 (cybri_layout_recorded) and layout-macos.zsh:51-60 (cybri_macos_recorded, which says that it copies the form).\n\nState: they agree. They cannot drift while an install stands, because each install records both files.\n\nOne home: for the next recorded file, one helper, eg cybri_recorded <record> <file>, in a file that the install does not record. No action now.\n\nSize: XS.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n\nResolution: Fixed on main by ebcd618f (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches."
 }

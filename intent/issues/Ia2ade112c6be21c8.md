@@ -1,9 +1,10 @@
 ---
 issue: Ia2ade11
 title: Highlander: the sha256 in the newline record
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -20,6 +21,8 @@ One home: cybri_digest, which remove.zsh already has from layout.zsh. remove.zsh
 Size: XS.
 
 Lines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.
+
+Resolution: Fixed on main by abfc2705 (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches.
 
 ---
 

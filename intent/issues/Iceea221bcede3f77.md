@@ -1,9 +1,10 @@
 ---
 issue: Iceea221
 title: Highlander: the names of the install's temp files
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -23,6 +24,8 @@ Decision: remove.zsh sources only layout.zsh and layout-macos.zsh, the two files
 Size: XS with the new file, S with the record.
 
 Lines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.
+
+Resolution: Fixed on main by 6e2e111f 62e4fda8 (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches. This applies vc's ruling of 2026-11-29 on dc's proposal: remove.zsh may source helpers from the checkout (the cleanup traps, the newline test, and the job query), and the install's record names its temp files, so that a newer remove finds an older install's files.
 
 ---
 

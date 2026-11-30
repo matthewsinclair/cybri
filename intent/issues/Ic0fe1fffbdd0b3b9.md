@@ -1,9 +1,10 @@
 ---
 issue: Ic0fe1ff
 title: Highlander: the test that authorized_keys ends with no newline
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One home: one helper, eg cybri_last_line_open. install.zsh gets it from layout-a
 Size: XS.
 
 Lines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.
+
+Resolution: Fixed on main by b7818b4c (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches. This applies vc's ruling of 2026-11-29 on dc's proposal: remove.zsh may source helpers from the checkout (the cleanup traps, the newline test, and the job query), and the install's record names its temp files, so that a newer remove finds an older install's files.
 
 ---
 

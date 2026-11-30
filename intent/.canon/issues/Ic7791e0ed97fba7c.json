@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic7791e0ed97fba7c",
   "origin": "01M8MDZ9Y86YT3ZVE10SKPJ1KM",
-  "realised": true,
   "slug": "highlander-the-list-of-try-macos-zsh-s-cases",
   "title": "Highlander: the list of try-macos.zsh's cases",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Concern: which cases try-macos.zsh runs.\n\nPlaces:\n- The case_* functions, spike/kovacs/try-macos.zsh:493-1067.\n- The list all_cases, try-macos.zsh:1069-1075.\n- The check at try-macos.zsh:1279-1291 compares the list with the plants, but not with the functions.\n\nState: they agree now: 23 functions and 23 names, the same set. A drift is silent. A new case_<name> that is not in the list never runs, and the run still says that each of the 23 cases passed.\n\nOne home: the functions. Keep the list for its order. Add a check, beside the check of the plants, that each case_* function is in the list and each name in the list is a function.\n\nSize: XS.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n"
+  "body": "Concern: which cases try-macos.zsh runs.\n\nPlaces:\n- The case_* functions, spike/kovacs/try-macos.zsh:493-1067.\n- The list all_cases, try-macos.zsh:1069-1075.\n- The check at try-macos.zsh:1279-1291 compares the list with the plants, but not with the functions.\n\nState: they agree now: 23 functions and 23 names, the same set. A drift is silent. A new case_<name> that is not in the list never runs, and the run still says that each of the 23 cases passed.\n\nOne home: the functions. Keep the list for its order. Add a check, beside the check of the plants, that each case_* function is in the list and each name in the list is a function.\n\nSize: XS.\n\nLines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.\n\nResolution: Fixed on main by 21b3c856 (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches."
 }
