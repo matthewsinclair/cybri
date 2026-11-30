@@ -561,7 +561,6 @@ fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
     Method::ApprovalsGrant => Route::Call(|answer, caller, request| {
       call(request, |grant| answer.approvals_grant(caller, grant))
     }),
-    Method::Jobs => return None,
   };
   Some(route)
 }

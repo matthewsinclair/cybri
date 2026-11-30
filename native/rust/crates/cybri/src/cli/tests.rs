@@ -959,3 +959,23 @@ fn only_the_approvals_connect_through_an_ssh_that_can_ask_for_a_passphrase() {
     assert_eq!(used.asks_passphrase, asks, "{words:?}");
   }
 }
+
+/// The acceptance test AT-81f8306a.148, for I8b08d42: each method is a verb
+/// of the command line, but the methods that only the client reaches, as
+/// Method::reach says, are no verbs.
+#[test]
+fn each_method_is_a_verb_but_the_methods_that_only_the_client_reaches() {
+  let refused: Vec<(&str, bool)> = Method::ALL
+    .iter()
+    .map(|method| {
+      let parsed = parse(&args(&[method.as_str()]));
+      let unknown = matches!(parsed, Err(UsageError::UnknownVerb(_)));
+      (method.as_str(), unknown)
+    })
+    .collect();
+  let want: Vec<(&str, bool)> = Method::ALL
+    .iter()
+    .map(|method| (method.as_str(), method.reach() == Reach::Client))
+    .collect();
+  assert_eq!(refused, want);
+}

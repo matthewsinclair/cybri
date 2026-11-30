@@ -55,7 +55,7 @@
 //! with no call. The tests of the command line's logs are in cli/tests.rs.
 
 use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::collections::{BTreeSet, VecDeque};
 use std::io::BufReader;
 use std::os::unix::net::UnixStream;
 use std::thread;
@@ -63,7 +63,7 @@ use std::thread;
 use cybrisvcs::fatline::end::{Read, default_budget, end};
 use cybrisvcs::fatline::lines::{LineRead, read_line};
 use cybrisvcs::fatline::serve::served;
-use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, host_peer, job, sent, serving, work};
+use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, agent, host_peer, job, sent, serving, work};
 use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::LensName;
 use cybrisvcs::model::calls::{Caller, Submitted, Waited, request_at};
@@ -190,6 +190,20 @@ fn each_tool_calls_a_method_that_an_agent_reaches_so_no_approval_is_a_tool() {
       tool.method.as_str()
     );
   }
+}
+
+/// The acceptance test AT-81f8306a.149, for I8b08d42: each method that serve
+/// routes for an agent, and that an agent reaches, is the method of a tool,
+/// so the tools are the methods of the facade that an agent calls.
+#[test]
+fn each_method_that_serve_routes_for_an_agent_is_the_method_of_a_tool() {
+  let routed: BTreeSet<&str> = served(&Fake::default(), &Caller::Agent(agent("core")))
+    .into_iter()
+    .filter(|method| method.reach() == Reach::Agent)
+    .map(Method::as_str)
+    .collect();
+  let tools: BTreeSet<&str> = TOOLS.iter().map(|tool| tool.method.as_str()).collect();
+  assert_eq!(tools, routed);
 }
 
 /// The input schema of the tool `name`, as tools/list gives it.

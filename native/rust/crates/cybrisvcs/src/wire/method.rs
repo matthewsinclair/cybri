@@ -17,8 +17,6 @@ wire_names! {
     /// The policy in effect for this identity: its projects, its verbs, its
     /// lanes, and the names of its secrets. It never gives a secret's value.
     Config => "config",
-    /// This identity's jobs on the host.
-    Jobs => "jobs",
     /// Send work. The same request id gives the same job.
     Submit => "submit",
     /// Block until a job changes state, or a bound passes.
@@ -59,7 +57,6 @@ impl Method {
     match self {
       Method::Facts
       | Method::Config
-      | Method::Jobs
       | Method::Submit
       | Method::Wait
       | Method::Status

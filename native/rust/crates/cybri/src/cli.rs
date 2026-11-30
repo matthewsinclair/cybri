@@ -259,6 +259,27 @@ pub enum Verb {
   },
 }
 
+impl Verb {
+  /// The method of the protocol that the verb calls, or none for `send`,
+  /// which makes the client's own calls of the tree. Who reaches a verb
+  /// is its method's [`Method::reach`].
+  pub fn method(&self) -> Option<Method> {
+    Some(match self {
+      Verb::Facts => Method::Facts,
+      Verb::Config => Method::Config,
+      Verb::Submit { .. } => Method::Submit,
+      Verb::Wait { .. } => Method::Wait,
+      Verb::Status(_) => Method::Status,
+      Verb::Result(_) => Method::Result,
+      Verb::Logs { .. } => Method::Logs,
+      Verb::Cancel(_) => Method::Cancel,
+      Verb::ApprovalsList => Method::ApprovalsList,
+      Verb::ApprovalsGrant { .. } => Method::ApprovalsGrant,
+      Verb::Send { .. } => return None,
+    })
+  }
+}
+
 /// Where the work of a submit comes from: one JSON object in the protocol's
 /// shape of a work.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -581,7 +602,7 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
       Verb::ApprovalsList
     }
     Method::ApprovalsGrant => grant(args)?,
-    Method::Hello | Method::Jobs | Method::TreeHave | Method::TreePut => {
+    Method::Hello | Method::TreeHave | Method::TreePut => {
       return Err(UsageError::UnknownVerb(name.to_owned()));
     }
   })
@@ -650,11 +671,17 @@ pub fn run(
     Ok(call) => call,
     Err(error) => return Report::usage(&error),
   };
-  // Only the approvals let ssh ask the human for the key's passphrase
-  // (hv's decision 96), and the key that signs a grant is that key.
-  let endpoint = match command.verb {
-    Verb::ApprovalsList | Verb::ApprovalsGrant { .. } => endpoint.for_approver(),
-    _ => endpoint.clone(),
+  // Only the methods that the human alone reaches, the approvals, let ssh
+  // ask the human for the key's passphrase (hv's decision 96), and the key
+  // that signs a grant is that key.
+  let human = command
+    .verb
+    .method()
+    .is_some_and(|method| method.reach() == Reach::Human);
+  let endpoint = if human {
+    endpoint.for_approver()
+  } else {
+    endpoint.clone()
   };
   let key = match &endpoint {
     Endpoint::Ssh(ssh) => Some(ssh.key.as_path()),
