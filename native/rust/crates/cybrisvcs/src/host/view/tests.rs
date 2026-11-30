@@ -9,7 +9,7 @@ use crate::lens::tap::READ_LIMIT;
 use crate::lens::tap::tests::{read_all, runs, tap_files};
 use crate::model::TestCounts;
 use crate::model::event::{Millis, WorkDigest};
-use crate::model::ids::{RepoName, Rev, Sha256};
+use crate::model::ids::{JobId, RepoName, Rev, Sha256};
 use crate::model::seal::{GateName, SealGate, SealMark, SealRead, SealRow, SealVerdict};
 use crate::model::state::TaskEnd;
 use crate::model::verdict::{Tally, Verdict};

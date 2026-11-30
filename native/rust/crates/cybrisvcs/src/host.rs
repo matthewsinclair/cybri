@@ -63,8 +63,8 @@ use crate::host::admission::{Asked, Book, Launch, Seen};
 use crate::host::approval::Checked;
 use crate::host::devbin::Pin;
 use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
-use crate::host::registry::{Record, RegistryError, StateDir, write_spec};
-use crate::host::restart::{Resume, accepted, asked_by, resume};
+use crate::host::registry::{Record, RecordError, RegistryError, StateDir, write_spec};
+use crate::host::restart::{Resume, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
 use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec, Program};
@@ -186,27 +186,15 @@ pub enum HostError {
     #[source]
     source: io::Error,
   },
-  /// A job's comlog does not start with its `Accepted` entry.
-  #[error("the comlog of job {job} does not start with its Accepted entry")]
-  NotAccepted {
-    /// The job.
-    job: JobId,
-  },
+  /// A job's record cannot give its plan or its acceptance.
+  #[error(transparent)]
+  Record(#[from] RecordError),
   /// A job that has begun has no `Admitted` entry, so the host has no lane
   /// for it.
   #[error("job {job} has begun, and its comlog has no Admitted entry")]
   NotAdmitted {
     /// The job.
     job: JobId,
-  },
-  /// A job's work cannot be planned.
-  #[error("the work of job {job} cannot be planned: {source}")]
-  Plan {
-    /// The job.
-    job: JobId,
-    /// Why.
-    #[source]
-    source: WorkError,
   },
   /// The host cannot take the digest of a job's work.
   #[error("cannot take the digest of the work of job {job}: {source}")]
@@ -437,7 +425,7 @@ impl Host {
       let record = shared.read(&id)?;
       match parked_row(&shared.policy, &record)? {
         Ok(job) => jobs.push(job),
-        Err(why) => eprintln!("cybrid: job {id} waits for a grant, but {why}"),
+        Err(why) => eprintln!("cybrid: {}", no_row(&id, why)),
       }
     }
     Ok(jobs)
@@ -471,7 +459,7 @@ impl Host {
     let record = shared.read(&job).map_err(Refusal::internal)?;
     let row = parked_row(&shared.policy, &record)
       .map_err(Refusal::internal)?
-      .map_err(|why| Refusal::internal(format_args!("job {job} waits for a grant, but {why}")))?;
+      .map_err(|why| Refusal::internal(no_row(&job, why)))?;
     if row.digest != digest {
       return Err(Refusal::DigestMismatch { job });
     }
@@ -694,8 +682,7 @@ impl Shared {
   fn resume(&self, record: &Record) -> Result<Option<Resume>, HostError> {
     let id = &record.id;
     let dir = self.state.job(id);
-    let took =
-      accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: id.clone() })?;
+    let took = record.accepted()?;
     let cancel = dir.read_cancel()?;
     let mut book = self.book();
     book.accept(
@@ -908,10 +895,7 @@ impl Shared {
       }
       return Ok(());
     }
-    let plan = record.spec.work.plan().map_err(|source| HostError::Plan {
-      job: record.id.clone(),
-      source,
-    })?;
+    let plan = record.plan()?;
     let ends = comlog::ends(&record.entries);
     if let Some(line) = lost_line(&record.id, &plan, &ends) {
       eprintln!("{line}");
@@ -1006,6 +990,12 @@ fn lost_line(
   })
 }
 
+/// The line that says why the parked job `job` has no row ([`parked_row`]),
+/// in the one form that cybrid's log and a refused grant both give.
+fn no_row(job: &JobId, why: &str) -> String {
+  format!("job {job} waits for a grant, but {why}")
+}
+
 /// A parked job's row from its record, or why `approvals.list` shows none:
 /// its work on disk is not the work that the host accepted, or the policy no
 /// longer has its project, its lane, or a verb of it. A grant reads the same
@@ -1015,8 +1005,7 @@ fn parked_row(
   record: &Record,
 ) -> Result<Result<ParkedJob, &'static str>, HostError> {
   let job = record.id.clone();
-  let took =
-    accepted(&record.entries).ok_or_else(|| HostError::NotAccepted { job: job.clone() })?;
+  let took = record.accepted()?;
   let work = &record.spec.work;
   let on_disk = WorkDigest::of(work).map_err(|source| HostError::Digest {
     job: job.clone(),
@@ -1042,7 +1031,7 @@ fn parked_row(
     Caller::of_comlog_name(took.identity).identity().cloned(),
     took.work,
   )
-  .map_err(|source| HostError::Plan { job, source })?;
+  .map_err(|source| RecordError::Plan { job, source })?;
   Ok(match row {
     Some(row) => Ok(ParkedJob {
       parked_at: took.at,

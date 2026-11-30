@@ -11,13 +11,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::num::NonZeroU64;
 
-use crate::host::registry::Record;
-use crate::host::restart::accepted;
+use crate::host::registry::{Record, RecordError};
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
 use crate::model::calls::{Approvals, LogView, ParkedJob, Window};
 use crate::model::event::EventKind;
-use crate::model::ids::{HostName, JobId, TaskPath, VerbName};
+use crate::model::ids::{HostName, TaskPath, VerbName};
 use crate::model::lens::LensName;
 pub use crate::model::lines::Lines;
 use crate::model::lines::{Ends, Split, Splitter};
@@ -25,7 +24,7 @@ use crate::model::result::{Failure, Inputs, JobResult, JobStatus, TaskStatus, Ti
 use crate::model::seal::{ErrorsFile, SealVerdict};
 use crate::model::state::{JobState, TaskState};
 use crate::model::verdict::{Outcome, fold, outcome_once_ended, planned_reasons};
-use crate::model::work::{PlannedTask, WorkError};
+use crate::model::work::PlannedTask;
 use crate::wire::budget::Budget;
 use crate::wire::shown::{FitError, ListBytes, Shown, ShownError, frame_len, free, size, take};
 use crate::wire::{Untrusted, count};
@@ -158,21 +157,9 @@ fn take_line(ends: &mut Ends, before: &mut u64, line: Split<'_>) {
 /// Why a view cannot be made.
 #[derive(Debug, thiserror::Error)]
 pub enum ViewError {
-  /// The job's work cannot be planned.
-  #[error("the work of job {job} cannot be planned: {source}")]
-  Plan {
-    /// The job.
-    job: JobId,
-    /// Why.
-    #[source]
-    source: WorkError,
-  },
-  /// The job's comlog does not start with its `Accepted` entry.
-  #[error("the comlog of job {job} does not start with its Accepted entry")]
-  NotAccepted {
-    /// The job.
-    job: JobId,
-  },
+  /// The job's record cannot give its plan or its acceptance.
+  #[error(transparent)]
+  Record(#[from] RecordError),
   /// A part of the answer cannot be put on the wire, or the answer or one
   /// of its lists does not fit the budget.
   #[error(transparent)]
@@ -188,7 +175,7 @@ pub enum ViewError {
 /// task shows the counts of its test lens from its end, and the row of what
 /// the seal lens read, and a task with no end shows neither.
 pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
-  let plan = plan(record)?;
+  let plan = record.plan()?;
   let started = started(record);
   let ends = comlog::task_ends(&record.entries);
   let job_ended = comlog::verdict(&record.entries).is_some();
@@ -250,7 +237,7 @@ pub fn status(record: &Record, state: JobState, budget: Budget) -> Result<JobSta
 /// [`result`]. A failure whose task names no lens shows no lines, and a
 /// caller reads its log with `logs`.
 pub fn failures(record: &Record) -> Result<Vec<(TaskPath, Option<LensName>)>, ViewError> {
-  let plan = plan(record)?;
+  let plan = record.plan()?;
   let ends = comlog::ends(&record.entries);
   let ended = comlog::verdict(&record.entries).is_some();
   Ok(
@@ -293,7 +280,8 @@ pub fn sealed(record: &Record, task: TaskPath) -> bool {
 /// The verb of the task at `task`, if the job's work plans one there.
 pub fn verb_of(record: &Record, task: TaskPath) -> Result<Option<VerbName>, ViewError> {
   Ok(
-    plan(record)?
+    record
+      .plan()?
       .iter()
       .find(|planned| planned.path == task)
       .map(|planned| planned.verb.clone()),
@@ -325,7 +313,7 @@ pub fn listable(row: ParkedJob) -> Result<bool, ViewError> {
 
 /// True if the job's work plans a task at `task`.
 pub fn plans(record: &Record, task: TaskPath) -> Result<bool, ViewError> {
-  Ok(plan(record)?.iter().any(|planned| planned.path == task))
+  Ok(record.plan()?.iter().any(|planned| planned.path == task))
 }
 
 /// Each task of the job that has started, by its record. A task that has
@@ -354,18 +342,14 @@ pub fn result(
   mut lines: BTreeMap<TaskPath, Vec<Lines>>,
   budget: Budget,
 ) -> Result<JobResult, ViewError> {
-  let plan = plan(record)?;
+  let plan = record.plan()?;
   let ends = comlog::ends(&record.entries);
   let verdict = comlog::verdict(&record.entries);
   let counted = counted(&plan, &ends, verdict.is_some());
   let folded = fold(&counted, &ends);
   let mut tally = folded.tally;
   tally.planned = count(plan.len());
-  let work = accepted(&record.entries)
-    .ok_or_else(|| ViewError::NotAccepted {
-      job: record.id.clone(),
-    })?
-    .work;
+  let work = record.accepted()?.work;
   let workspace = &record.spec.work.workspace;
   let failed: Vec<Failure> = failed(&plan, &ends, verdict.is_some())
     .iter()
@@ -538,14 +522,6 @@ fn line_size(line: &Untrusted) -> Result<usize, ViewError> {
   Ok(size(line).map_err(FitError::from)?)
 }
 
-/// The job's plan.
-fn plan(record: &Record) -> Result<Vec<PlannedTask<'_>>, ViewError> {
-  record.spec.work.plan().map_err(|source| ViewError::Plan {
-    job: record.id.clone(),
-    source,
-  })
-}
-
 /// The tasks that the fold counts: each one once the job has ended, and
 /// before its end each one that has ended.
 fn counted<'w>(
@@ -585,9 +561,7 @@ fn times(record: &Record) -> Result<Times, ViewError> {
       .find(|entry| wanted(&entry.kind))
       .map(|entry| entry.at)
   };
-  let took = accepted(&record.entries).ok_or_else(|| ViewError::NotAccepted {
-    job: record.id.clone(),
-  })?;
+  let took = record.accepted()?;
   Ok(Times {
     accepted: took.at,
     started: at(|kind| matches!(kind, EventKind::TaskStarted { .. })),

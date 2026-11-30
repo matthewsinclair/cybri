@@ -9,11 +9,13 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use crate::host::restart::{Acceptance, accepted};
 use crate::job::comlog::{self, ComlogError, Entry, Torn};
 use crate::job::files::{JobDir, JobSpec};
 use crate::job::run::write_durably;
 use crate::model::event::Timestamp;
 use crate::model::ids::{IdError, JobId};
+use crate::model::work::{PlannedTask, WorkError};
 
 /// Why the registry cannot read or write a job's directory.
 #[derive(Debug, thiserror::Error)]
@@ -73,6 +75,45 @@ pub struct Record {
   pub entries: Vec<Entry>,
   /// The torn last line of the comlog, which a crash left.
   pub torn: Option<Torn>,
+}
+
+/// Why a job's record cannot give its plan or its acceptance: the one error
+/// of a record, for the host and for each view of a job.
+#[derive(Debug, thiserror::Error)]
+pub enum RecordError {
+  /// The job's work cannot be planned.
+  #[error("the work of job {job} cannot be planned: {source}")]
+  Plan {
+    /// The job.
+    job: JobId,
+    /// Why.
+    #[source]
+    source: WorkError,
+  },
+  /// The job's comlog does not start with its `Accepted` entry.
+  #[error("the comlog of job {job} does not start with its Accepted entry")]
+  NotAccepted {
+    /// The job.
+    job: JobId,
+  },
+}
+
+impl Record {
+  /// The tasks of the job's work, in the order of the work.
+  pub fn plan(&self) -> Result<Vec<PlannedTask<'_>>, RecordError> {
+    self.spec.work.plan().map_err(|source| RecordError::Plan {
+      job: self.id.clone(),
+      source,
+    })
+  }
+
+  /// The job's `Accepted` entry, which must be the first entry of its
+  /// comlog ([`accepted`]).
+  pub fn accepted(&self) -> Result<Acceptance, RecordError> {
+    accepted(&self.entries).ok_or_else(|| RecordError::NotAccepted {
+      job: self.id.clone(),
+    })
+  }
 }
 
 /// cybrid's state directory.
