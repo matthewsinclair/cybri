@@ -8,14 +8,14 @@
 //! holds open, and a host's own work waits at a hold that the test lets go.
 //!
 //! The helpers give their errors back, and only a test unwraps them, as in
-//! cywkr's suite. A helper that waits asserts what the test waits for, eg a
-//! job that ends within the patience, so a test that waits too long fails
-//! with what it saw.
+//! cywkr's suite. A wait ([`in_time`]) that runs past the tests' patience
+//! gives an error that says what did not come, and a check of an answer, eg
+//! [`each_ended`], asserts, so a test that fails says what it saw.
 //!
-//! The tests of the daemon mode share a [`Home`], the [`Daemon`] that runs
-//! in it, a [`client`] of it, and the [`calls`] through a client:
-//! daemon.rs's tests of the protocol, stop.rs's tests of the graceful stop,
-//! and cli.rs's tests of the command line.
+//! The tests of cybrid's binary share a [`Home`]: its policy file, its
+//! state directory, its socket, and its project. The tests of the daemon
+//! mode run a [`Daemon`] in it, and a test that calls it through its socket
+//! takes a [`client`] of it and the [`calls`] through a client.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
@@ -444,7 +444,9 @@ impl Gate {
   pub(crate) fn new(dir: &Path) -> io::Result<Self> {
     let path = dir.join("gate");
     let made = Command::new("/usr/bin/mkfifo").arg(&path).status()?;
-    assert!(made.success(), "mkfifo: {made}");
+    if !made.success() {
+      return Err(io::Error::other(format!("mkfifo: {made}")));
+    }
     let held = OpenOptions::new().read(true).write(true).open(&path)?;
     let path = path
       .to_str()

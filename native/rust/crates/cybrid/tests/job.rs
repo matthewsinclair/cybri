@@ -1,5 +1,5 @@
-//! Runs the cybrid binary, as cybrid starts each job: by its own path, with
-//! `argv[0]` `cymgr`.
+//! Runs the cybrid binary with no mode, and as cybrid starts each job: by its
+//! own path, with `argv[0]` `cymgr`.
 
 use std::env;
 use std::os::unix::process::CommandExt;

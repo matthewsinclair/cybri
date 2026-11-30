@@ -14,8 +14,9 @@ use crate::model::calls::LOCAL;
 use crate::model::work::Work;
 use crate::wire::ErrorKind;
 
-/// The size of the test's bundle: three chunks of [`PART`] bytes.
+/// The size of one chunk of the test's bundle.
 const PART: u64 = 100;
+/// The size of the test's bundle: three chunks of [`PART`] bytes.
 const SIZE: u64 = 3 * PART;
 
 /// Free space that the test's transfers always have.

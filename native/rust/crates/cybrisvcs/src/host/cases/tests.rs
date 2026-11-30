@@ -54,7 +54,7 @@ fn policy() -> Policy {
 }
 
 /// The lines that cybrid cases prints for `cases` on `policy` ([`report`]),
-/// the last one the summary.
+/// read for the system [`OS`], the last one the summary.
 fn lines(cases: &Cases, policy: &Policy) -> Vec<String> {
   report(&cases.check(policy), OS).unwrap()
 }

@@ -1229,7 +1229,8 @@ fn a_secret_that_other_users_can_read_stops_its_task_as_a_host_fault() {
   }
 }
 
-/// `value` in the standard base64, as the host's `base64` writes it.
+/// `value` in the standard base64, as the host's `base64` writes it, less its
+/// `=` padding.
 fn in_base64(value: &str) -> Fallible<String> {
   let mut child = Command::new("base64")
     .stdin(Stdio::piped())
