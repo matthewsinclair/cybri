@@ -19,7 +19,9 @@ use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
 
+use crate::host::registry::{RegistryError, StateDir};
 use crate::job::files::JobDir;
+use crate::model::ids::JobId;
 
 /// Why a cymgr did not start.
 #[derive(Debug, thiserror::Error)]
@@ -351,8 +353,8 @@ impl Started for UnitJob {
 /// True if a cymgr holds the job's lock, so a cymgr runs the job.
 ///
 /// The look takes a shared lock for a moment. A cymgr that starts in that
-/// moment cannot take the lock, and stops with no change to the job. So a
-/// host looks only at a job that it did not start in its own life.
+/// moment finds its lock busy, and tries again until its patience ends
+/// (`job::run`), so a look does not stop it.
 pub fn runs(dir: &JobDir) -> io::Result<bool> {
   let Some(lock) = open_lock(&dir.lock())? else {
     return Ok(false);
@@ -382,6 +384,58 @@ fn open_lock(path: &Path) -> io::Result<Option<File>> {
   }
 }
 
+/// A job that a cymgr runs now.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Running {
+  /// The job.
+  pub job: JobId,
+  /// The transient unit of the user's systemd that holds the job's cymgr,
+  /// in the form that `systemctl --user stop` takes, when the host's jobs
+  /// run in such units ([`JobsRunIn::SystemdUser`]), and `None` otherwise.
+  pub unit: Option<String>,
+}
+
+/// Why the jobs that run could not be listed.
+#[derive(Debug, thiserror::Error)]
+pub enum RunningError {
+  /// The state directory's list of jobs cannot be read.
+  #[error(transparent)]
+  Jobs(#[from] RegistryError),
+  /// A job's lock cannot be looked at.
+  #[error("cannot look at the lock of job {job}: {source}")]
+  Lock {
+    /// The job.
+    job: JobId,
+    /// Why the look failed.
+    #[source]
+    source: io::Error,
+  },
+}
+
+/// The jobs of the state directory that a cymgr runs now, by their locks
+/// ([`runs`], the host's own rule), in the order in which the host took
+/// them. Each has its unit when `run_in` puts each job in a unit of its
+/// own. cybrid running prints them, so that a script that stops or removes
+/// a host finds its jobs from Rust's own rules.
+pub fn running(state: &StateDir, run_in: JobsRunIn) -> Result<Vec<Running>, RunningError> {
+  let mut found = Vec::new();
+  for job in state.ids()? {
+    let dir = state.job(&job);
+    let held = runs(&dir).map_err(|source| RunningError::Lock {
+      job: job.clone(),
+      source,
+    })?;
+    if held {
+      let unit = match run_in {
+        JobsRunIn::Session => None,
+        JobsRunIn::SystemdUser => unit_name(&dir),
+      };
+      found.push(Running { job, unit });
+    }
+  }
+  Ok(found)
+}
+
 #[cfg(test)]
 mod tests {
   use std::os::unix::process::ExitStatusExt;
@@ -390,9 +444,8 @@ mod tests {
   use std::time::Duration;
 
   use super::*;
-  use crate::host::registry::StateDir;
   use crate::job::testdir::TestDir;
-  use crate::model::ids::JobId;
+  use crate::model::event::Timestamp;
 
   /// How long a test sees a wait go on before it takes the wait as one that
   /// waits. A wait that ends at once ends well inside it, so a planted
@@ -413,6 +466,44 @@ mod tests {
     });
     is_held.recv().unwrap();
     (release, holder)
+  }
+
+  // AT-81f8306a.162: the jobs that run are the jobs of the state directory
+  // whose lock a cymgr holds, in the order in which the host took them, each
+  // with its unit when the jobs run in units of the user's systemd
+  // (I204218a).
+  #[test]
+  fn the_jobs_that_run_are_those_whose_lock_is_held_with_a_unit_when_jobs_run_in_units() {
+    let dir = TestDir::new("launch-running");
+    let state = StateDir::new(dir.path());
+    let at = |unix_ms| Timestamp { unix_ms };
+    let (first, first_dir) = state.claim(at(1)).unwrap();
+    let (_, second_dir) = state.claim(at(2)).unwrap();
+    let (third, third_dir) = state.claim(at(3)).unwrap();
+    File::create(second_dir.lock()).unwrap();
+    let held = [hold_lock(&third_dir), hold_lock(&first_dir)];
+
+    let ran = |job: &JobId, unit: Option<String>| Running {
+      job: job.clone(),
+      unit,
+    };
+    assert_eq!(
+      running(&state, JobsRunIn::Session).unwrap(),
+      [ran(&first, None), ran(&third, None)]
+    );
+    assert_eq!(
+      running(&state, JobsRunIn::SystemdUser).unwrap(),
+      [
+        ran(&first, unit_name(&first_dir)),
+        ran(&third, unit_name(&third_dir)),
+      ]
+    );
+
+    for (release, holder) in held {
+      release.send(()).unwrap();
+      holder.join().unwrap();
+    }
+    assert!(running(&state, JobsRunIn::SystemdUser).unwrap().is_empty());
   }
 
   #[test]

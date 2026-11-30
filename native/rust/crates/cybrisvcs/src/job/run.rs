@@ -49,6 +49,12 @@ use crate::job::secrets::{self, SecretError};
 /// and at the cancel file.
 const POLL: Duration = Duration::from_millis(10);
 
+/// How long cymgr tries again to take a job's lock that is busy. A look at
+/// the lock (`host::launch::runs`, at a restart or for cybrid running) holds
+/// a shared lock for a moment, well within it. A second cymgr holds the
+/// lock for its whole job, so it is refused when the patience ends.
+const LOCK_PATIENCE: Duration = Duration::from_secs(1);
+
 /// Why a job could not run to its end.
 #[derive(Debug, thiserror::Error)]
 pub enum RunError {
@@ -181,7 +187,9 @@ pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
 }
 
 /// Takes the job's lock, which this process holds while the file is open.
-/// The lock goes when the process exits, in whatever way it exits.
+/// The lock goes when the process exits, in whatever way it exits. A busy
+/// lock is tried again every [`POLL`] until [`LOCK_PATIENCE`] ends, so a
+/// look at the lock does not stop a cymgr that starts in that moment.
 fn take_lock(dir: &JobDir) -> Result<File, RunError> {
   let path = dir.lock();
   let file = OpenOptions::new()
@@ -193,10 +201,14 @@ fn take_lock(dir: &JobDir) -> Result<File, RunError> {
       path: path.clone(),
       source,
     })?;
-  match file.try_lock() {
-    Ok(()) => Ok(file),
-    Err(TryLockError::WouldBlock) => Err(RunError::Locked { path }),
-    Err(TryLockError::Error(source)) => Err(RunError::Lock { path, source }),
+  let deadline = Instant::now() + LOCK_PATIENCE;
+  loop {
+    match file.try_lock() {
+      Ok(()) => return Ok(file),
+      Err(TryLockError::WouldBlock) if Instant::now() < deadline => thread::sleep(POLL),
+      Err(TryLockError::WouldBlock) => return Err(RunError::Locked { path }),
+      Err(TryLockError::Error(source)) => return Err(RunError::Lock { path, source }),
+    }
   }
 }
 
@@ -1197,6 +1209,25 @@ mod tests {
     let job = job_dir(dir);
     fs::write(job.spec(), serde_json::to_vec(&spec).unwrap()).unwrap();
     job
+  }
+
+  // AT-81f8306a.161: a cymgr whose lock is busy for a moment, as a look at
+  // the lock makes it, tries again and runs the job (I204218a).
+  #[test]
+  fn a_cymgr_whose_lock_a_look_holds_for_a_moment_runs_the_job() {
+    let dir = TestDir::new("run-dir-look");
+    let job = job_with_spec(&dir);
+    let look = File::create(job.lock()).unwrap();
+    look.lock_shared().unwrap();
+    let released = thread::spawn(move || {
+      thread::sleep(LOCK_PATIENCE / 4);
+      drop(look);
+    });
+
+    let folded = run_dir(&job).unwrap();
+
+    released.join().unwrap();
+    assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
   }
 
   #[test]

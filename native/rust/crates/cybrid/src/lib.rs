@@ -33,6 +33,16 @@
 //!   does not, and with [`CASES_UNREAD`], and one line on stderr, when it
 //!   cannot read the policy file or the cases file, or the cases file has
 //!   no case.
+//! - `cybrid running <policy file>` prints the jobs of the policy's state
+//!   directory that a cymgr runs now, by their locks, one line each: the
+//!   job's id, and a tab and the job's unit when the policy's
+//!   `jobs_run_in` is systemd_user. It serves nothing.
+//!
+//! The scripts that probe and remove a host read the last mode, so that
+//! they take each running job from Rust's own rules. It exits with 0 and
+//! its lines, and with [`FAILED`], and one line on stderr, when it cannot
+//! give each line, so that a list with no line always means that there is
+//! none.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
@@ -52,7 +62,7 @@ use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
 use cybrisvcs::fatline::serve::{self, ServeError, Stop};
 use cybrisvcs::host::cases::{Cases, CasesError, Checked, LineError, summary};
-use cybrisvcs::host::launch::{JobsRunIn, Launcher, Session, UserUnit};
+use cybrisvcs::host::launch::{self, JobsRunIn, Launcher, RunningError, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
 use cybrisvcs::host::policy::{self, FileError, HostOs};
 use cybrisvcs::host::registry::StateDir;
@@ -65,8 +75,8 @@ use signal_hook::consts::{SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
 /// How cybrid is used.
-pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file>
-  cases serves nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
+pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file> | cybrid running <policy-file>
+  cases and running serve nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
@@ -121,6 +131,11 @@ pub enum Mode {
     /// The cases file.
     cases: PathBuf,
   },
+  /// Print the jobs that a cymgr runs now, with no serve.
+  Running {
+    /// The policy file.
+    policy: PathBuf,
+  },
 }
 
 /// Why cybrid's arguments ask for no mode that it has.
@@ -144,6 +159,10 @@ pub enum UsageError {
   /// option, and this many came.
   #[error("the cases mode takes a policy file and a cases file, and {0} arguments came")]
   CasesArgs(usize),
+  /// The running mode takes one argument, the policy file, and this many
+  /// came.
+  #[error("the running mode takes one policy file, and {0} arguments came")]
+  RunningArgs(usize),
   /// `--os` came with no system after it.
   #[error("--os takes linux or macos, and no system came")]
   OsMissing,
@@ -184,6 +203,20 @@ pub enum CasesRunError {
   Line(#[from] LineError),
   /// The lines could not be written.
   #[error("cannot write the lines of the cases: {0}")]
+  Write(#[source] io::Error),
+}
+
+/// Why cybrid running printed no list.
+#[derive(Debug, thiserror::Error)]
+pub enum ListError {
+  /// The policy file cannot be read, or it is not a policy.
+  #[error(transparent)]
+  Policy(#[from] FileError),
+  /// The jobs that run cannot be found.
+  #[error(transparent)]
+  Running(#[from] RunningError),
+  /// The lines could not be written.
+  #[error("cannot write the lines: {0}")]
   Write(#[source] io::Error),
 }
 
@@ -250,6 +283,14 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
   }
   if mode == "cases" {
     return cases_mode(rest);
+  }
+  if mode == "running" {
+    return match rest {
+      [policy] => Ok(Mode::Running {
+        policy: PathBuf::from(policy),
+      }),
+      _ => Err(UsageError::RunningArgs(rest.len())),
+    };
   }
   if mode != "job" {
     return Err(UsageError::UnknownMode(mode.clone()));
@@ -351,7 +392,39 @@ pub fn run(mode: &Mode) -> ExitCode {
         }
       }
     }
+    Mode::Running { policy } => listed(
+      "cybrid running",
+      print_running(policy, &mut io::stdout().lock()),
+    ),
   }
+}
+
+/// The exit code of a mode that prints a list: 0 when it printed each line,
+/// and [`FAILED`], with one line on stderr, when it could not.
+fn listed(mode: &str, printed: Result<(), ListError>) -> ExitCode {
+  match printed {
+    Ok(()) => ExitCode::SUCCESS,
+    Err(error) => {
+      eprintln!("{mode}: {}", one_line(&error.to_string()));
+      ExitCode::from(FAILED)
+    }
+  }
+}
+
+/// cybrid running: reads the policy file as serve reads it, and writes to
+/// `out` one line for each job of its state directory that a cymgr runs
+/// now: the job's id, and a tab and the job's unit when the jobs run in
+/// units of the user's systemd.
+fn print_running(policy_file: &Path, out: &mut impl Write) -> Result<(), ListError> {
+  let file = policy::read(policy_file)?;
+  for each in launch::running(&StateDir::new(&file.state_dir), file.jobs_run_in)? {
+    match each.unit {
+      Some(unit) => writeln!(out, "{}\t{unit}", each.job),
+      None => writeln!(out, "{}", each.job),
+    }
+    .map_err(ListError::Write)?;
+  }
+  out.flush().map_err(ListError::Write)
 }
 
 /// cybrid cases: reads the policy file as serve reads it on a host of `os`,
@@ -761,6 +834,7 @@ mod tests {
     for (mode, error) in [
       ("job", UsageError::JobArgs as fn(usize) -> UsageError),
       ("serve", UsageError::ServeArgs),
+      ("running", UsageError::RunningArgs),
     ] {
       let none = [mode];
       assert_eq!(parse(&args(&none)), Err(error(none.len() - 1)));
