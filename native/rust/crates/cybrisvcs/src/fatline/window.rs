@@ -18,7 +18,13 @@ use crate::model::calls::{LogView, LogsOf, Window};
 use crate::wire::wire_names::wire_names;
 use crate::wire::{Budget, Method};
 
-/// The bytes of a window's answer when the call names no budget.
+/// The bytes of a window's answer when cybri's caller names no budget.
+///
+/// The client always sends a budget in `logs`, so the wire's default for a
+/// call that names none, [`Budget::DEFAULT`] in [`LogsOf`], never applies to
+/// cybri's calls. The two differ on purpose: the wire's default is the
+/// smallest answer that any client of the wire gets, and this one is the
+/// size of a window that cybri's caller reads, which holds more lines.
 pub const DEFAULT_WINDOW_BYTES: u32 = 16_384;
 
 /// The budget of a window's answer when the call names none,
