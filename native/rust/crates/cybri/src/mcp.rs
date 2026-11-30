@@ -76,8 +76,8 @@ use serde_json::{Map, Value, json};
 
 use crate::cli::{Exit, MCP, TRACE, UsageError, Words, append, connect, peer, words};
 
-/// How `cybri mcp` is used.
-pub const USAGE: &str = "usage: cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
+/// The line of `cybri mcp` in its usage and in cybri's.
+pub const LINE: &str = "cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
 
 /// The flag of `cybri mcp` that names the host list.
 const HOSTS: &str = "--hosts";
@@ -401,7 +401,8 @@ fn logs_budget_schema() -> Value {
 }
 
 /// The schema of a wait's budget: the range of a view's budget, and the
-/// budget of a wait that gives none, which grows with its jobs.
+/// budget of a wait that gives none, which grows with its jobs, as
+/// [`default_budget`] makes it.
 fn wait_budget_schema() -> Value {
   let mut schema = budget_schema();
   if let Some(map) = schema.as_object_mut() {
@@ -410,8 +411,8 @@ fn wait_budget_schema() -> Value {
       "description".to_owned(),
       json!(format!(
         "The most bytes that the answer takes. With none, it is {} for each job of the wait, and at most {}.",
-        Budget::DEFAULT.bytes(),
-        Budget::MAX.bytes()
+        default_budget(1).bytes(),
+        default_budget(usize::MAX).bytes()
       )),
     );
   }
@@ -1146,7 +1147,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
   let options = match Options::parse(args) {
     Ok(options) => options,
     Err(error) => {
-      eprintln!("cybri mcp: {error}\n{USAGE}");
+      eprintln!("cybri mcp: {error}\nusage: {LINE}");
       return ExitCode::from(Exit::Usage.code());
     }
   };

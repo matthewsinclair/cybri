@@ -1321,3 +1321,27 @@ fn each_tool_s_arguments_come_from_its_params_own_type() {
   );
   assert_eq!(wait["required"], model["required"]);
 }
+
+/// The acceptance test AT-81f8306a.281, for I538fac1: the words of a wait's
+/// budget give the rule of default_budget, a share for each job up to a
+/// most, with its numbers.
+#[test]
+fn a_wait_s_budget_words_give_the_rule_of_the_default_budget() {
+  let budget = &input_schema("cybri_wait")["properties"]["budget"];
+  let words = budget["description"].as_str().unwrap();
+  let each = u64::from(default_budget(1).bytes());
+  let most = u64::from(default_budget(usize::MAX).bytes());
+  assert!(
+    words.contains(&format!("it is {each} for each job")),
+    "{words}"
+  );
+  assert!(words.contains(&format!("at most {most}.")), "{words}");
+  for jobs in 1..=most / each + 1 {
+    let given = default_budget(usize::try_from(jobs).unwrap());
+    assert_eq!(
+      u64::from(given.bytes()),
+      (each * jobs).min(most),
+      "{jobs} jobs"
+    );
+  }
+}

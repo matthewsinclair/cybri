@@ -1004,3 +1004,23 @@ fn the_usage_gives_each_until_and_stream_of_their_types_and_each_is_taken() {
     assert_eq!(logs.stream.as_str(), stream);
   }
 }
+
+/// The acceptance test AT-81f8306a.282, for I538fac1: the usage gives the
+/// sides of a log's window from their type, the command line takes each
+/// side that the usage gives, and the usage ends with the line of cybri mcp
+/// that cybri mcp gives.
+#[test]
+fn the_usage_gives_each_side_of_its_type_and_the_line_of_cybri_mcp() {
+  let sides = usage_choices("--from");
+  assert_eq!(sides, Side::ALL.map(Side::as_str));
+  for side in &sides {
+    let words = ["logs", "j1", "--task", "1", "--from", side.as_str()];
+    let command = parse(&args(&words)).unwrap();
+    let Verb::Logs { window, .. } = &command.verb else {
+      panic!("logs parsed as {:?}", command.verb);
+    };
+    assert_eq!(window.from.as_str(), side);
+  }
+  let text = usage();
+  assert!(text.ends_with(&format!(" {}", crate::mcp::LINE)), "{text}");
+}

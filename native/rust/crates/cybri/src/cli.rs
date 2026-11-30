@@ -51,7 +51,7 @@ use cybrisvcs::fatline::parked::{self, ParkedError};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::sign::{SIGNER, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
-use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
+use cybrisvcs::fatline::window::{Asked, Side, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
   APPROVER_HOST_FLAG, APPROVER_KEY_FLAG, ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE,
   JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Until, Wait, Window, grant_text,
@@ -71,8 +71,9 @@ use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
-/// How cybri is used. The names of a wait's until and of a log's stream come
-/// from their types.
+/// How cybri is used. The names of a wait's until, a log's stream, and a
+/// window's side come from their types, and the line of `cybri mcp` from
+/// [`crate::mcp::LINE`].
 pub fn usage() -> String {
   format!(
     "\
@@ -83,14 +84,16 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   wait <job>... --bound <seconds> [--until {until}] [--budget <bytes>]
   status <job> [--budget <bytes>]
   result <job> [--budget <bytes>]
-  logs <job> --task <path> [--stream {stream}] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
+  logs <job> --task <path> [--stream {stream}] [--lens <name>] [--from {from}] [--lines <count>] [--budget <bytes>]
   cancel <job>
   approvals.list
   approvals.grant <job> --digest <sha256> --host <name>
   send <repo> <rev> --clone <dir>
-       cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]",
+       {mcp}",
     until = choices(&Until::ALL.map(Until::as_str)),
-    stream = choices(&Stream::ALL.map(Stream::as_str))
+    stream = choices(&Stream::ALL.map(Stream::as_str)),
+    from = choices(&Side::ALL.map(Side::as_str)),
+    mcp = crate::mcp::LINE
   )
 }
 
@@ -1158,10 +1161,10 @@ fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
 }
 
 /// `logs <job> --task <path> [--stream <stream>] [--lens <name>]
-/// [--from end|start] [--lines <count>] [--budget <bytes>]`, with a name of
-/// [`Stream`] as `<stream>`. The window and its budget are the client's
-/// words, which fatline's window puts in the call, so the params here hold
-/// the wire's defaults for them.
+/// [--from <side>] [--lines <count>] [--budget <bytes>]`, with a name of
+/// [`Stream`] as `<stream>` and of [`Side`] as `<side>`. The window and its
+/// budget are the client's words, which fatline's window puts in the call,
+/// so the params here hold the wire's defaults for them.
 fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   let takes = [
     "--task", "--stream", "--lens", "--from", "--lines", "--budget",
