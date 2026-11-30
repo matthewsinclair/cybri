@@ -14,8 +14,8 @@ use crate::model::grant::EffectClass;
 use crate::model::ids::SecretName;
 use crate::model::lens::LensName;
 use crate::model::paths::plain_parts;
-use crate::wire::unique;
 use crate::wire::untrusted::holds_hidden;
+use crate::wire::{decimal, unique};
 
 /// One verb's entry in the host's policy.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -352,14 +352,11 @@ impl ArgType {
   }
 }
 
-/// The count that `arg` writes: decimal digits, with no sign and no
-/// leading zero but for `0` itself, that fit in a `u64`.
+/// The count that `arg` writes, in the one form of a whole number
+/// ([`decimal::parse_u64`]): decimal digits, with no sign and no leading
+/// zero but for `0` itself, that fit in a `u64`.
 fn count_of(arg: &str) -> Option<u64> {
-  let digits = !arg.is_empty() && arg.bytes().all(|byte| byte.is_ascii_digit());
-  let leading_zero = arg.len() > 1 && arg.starts_with('0');
-  (digits && !leading_zero)
-    .then(|| arg.parse().ok())
-    .flatten()
+  decimal::parse_u64(arg).ok()
 }
 
 /// True for a file's path in the workspace: a value of at most
