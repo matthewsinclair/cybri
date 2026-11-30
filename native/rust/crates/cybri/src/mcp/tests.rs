@@ -435,7 +435,8 @@ fn cybri_logs_takes_from_end_by_default_lines_from_one_and_a_budget_up_to_its_mo
     DEFAULT_WINDOW_BYTES <= LOGS_MOST_BYTES && LOGS_MOST_BYTES <= Budget::MAX.bytes(),
     "the default or the most is out of a budget's range"
   );
-  for key in WINDOW_ARGUMENTS {
+  let window = shape_of::<Asked>();
+  for key in window["properties"].as_object().unwrap().keys() {
     assert!(properties.get(key).is_some(), "the schema has no {key}");
   }
 }

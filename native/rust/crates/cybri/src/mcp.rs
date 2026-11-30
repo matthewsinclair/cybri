@@ -117,11 +117,6 @@ const REVISIONS: &str = "revisions";
 /// run 3.
 pub const LOGS_MOST_BYTES: u32 = 40_960;
 
-/// cybri_logs's arguments that name its window, as fatline's [`Asked`]
-/// reads them. The tool takes them out of the arguments, and fatline's
-/// window puts them in the call.
-const WINDOW_ARGUMENTS: [&str; 2] = ["from", "lines"];
-
 /// The name of the one host when no list is given: the cybrid on this
 /// host, at its own socket.
 pub const LOCAL: &str = "local";
@@ -789,10 +784,14 @@ impl Server {
     mut arguments: Map<String, Value>,
     connect: &Connect<'_>,
   ) -> Result<Value, Failure> {
+    // The arguments that name the window are the fields of fatline's Asked,
+    // by its shape. The tool takes them out of the arguments, and fatline's
+    // window puts them in the call.
+    let window = input_of(shape_of::<Asked>()).map_err(|error| Failure::Failed(words(error)))?;
     let mut asked = Map::new();
-    for key in WINDOW_ARGUMENTS {
-      if let Some(value) = arguments.remove(key) {
-        asked.insert(key.to_owned(), value);
+    for name in window.properties.keys() {
+      if let Some(value) = arguments.remove(name) {
+        asked.insert(name.clone(), value);
       }
     }
     let asked: Asked = serde_json::from_value(Value::Object(asked)).map_err(unfit)?;
