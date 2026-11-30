@@ -10,8 +10,12 @@ use std::process::{Command, ExitStatus, Stdio};
 
 use crate::fatline::client::{NO_AGENT, NO_ASKPASS};
 
-/// The program that signs: ssh-keygen, which the system's `PATH` finds.
-pub const SSH_KEYGEN: &str = "ssh-keygen";
+/// The program that signs a grant on the human's machine: ssh-keygen, which
+/// the human's `PATH` finds, so the human's own OpenSSH signs with the
+/// approver's key. It differs on purpose from the program that a host runs
+/// to check a grant, `host::approval::SSH_KEYGEN_PATH`, a full path, so
+/// that no `PATH` of a task can stand in for the host's check.
+pub const SIGNER: &str = "ssh-keygen";
 
 /// Why [`sign`] gives no signature.
 #[derive(Debug, thiserror::Error)]

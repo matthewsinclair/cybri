@@ -26,7 +26,7 @@ fn a_signature_verifies_over_its_text_in_its_namespace_alone() {
   let public = make_key(&key);
   let digest = WorkDigest::of(&work()).unwrap();
   let text = grant_text(&HostName::parse("kovacs").unwrap(), &job(), &digest);
-  let signature = sign(Path::new(SSH_KEYGEN), &key, GRANT_NAMESPACE, text.as_bytes()).unwrap();
+  let signature = sign(Path::new(SIGNER), &key, GRANT_NAMESPACE, text.as_bytes()).unwrap();
   let check = |namespace: &str, text: &str| {
     verifies(dir.path(), &public, namespace, text.as_bytes(), &signature)
   };
@@ -42,7 +42,7 @@ fn a_signature_verifies_over_its_text_in_its_namespace_alone() {
 fn a_key_that_cannot_sign_is_an_error_that_names_it() {
   let dir = TestDir::new("sign-no-key");
   let key = dir.path().join("absent.key");
-  let error = sign(Path::new(SSH_KEYGEN), &key, GRANT_NAMESPACE, b"text\n").unwrap_err();
+  let error = sign(Path::new(SIGNER), &key, GRANT_NAMESPACE, b"text\n").unwrap_err();
   assert!(matches!(error, SignError::Failed { .. }), "{error}");
   assert!(error.to_string().contains("absent.key"), "{error}");
 }
@@ -66,7 +66,11 @@ fn the_signer_takes_no_agent_and_no_askpass() {
 /// environment, and with no askpass.
 #[test]
 fn the_signer_runs_with_no_agent_and_no_askpass_in_its_environment() {
-  let signer = command(Path::new(SSH_KEYGEN), Path::new("approver.key"), GRANT_NAMESPACE);
+  let signer = command(
+    Path::new(SIGNER),
+    Path::new("approver.key"),
+    GRANT_NAMESPACE,
+  );
   let envs: Vec<(&OsStr, Option<&OsStr>)> = signer.get_envs().collect();
   let (asking, never) = NO_ASKPASS;
   assert!(envs.contains(&(OsStr::new(NO_AGENT), None)), "{envs:?}");

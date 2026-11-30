@@ -50,7 +50,7 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::parked::{self, ParkedError};
 use cybrisvcs::fatline::send::{SendError, send};
-use cybrisvcs::fatline::sign::{SSH_KEYGEN, SignError, sign};
+use cybrisvcs::fatline::sign::{SIGNER, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
@@ -856,7 +856,7 @@ impl<'c> Call<'c> {
           return Ok(Report::parked_failure(&error));
         }
         let text = grant_text(host, job, digest);
-        match sign(Path::new(SSH_KEYGEN), key, GRANT_NAMESPACE, text.as_bytes()) {
+        match sign(Path::new(SIGNER), key, GRANT_NAMESPACE, text.as_bytes()) {
           Ok(signature) => {
             let grant = ApprovalGrant {
               job: (**job).clone(),
