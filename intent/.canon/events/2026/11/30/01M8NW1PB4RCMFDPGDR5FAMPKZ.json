@@ -1,0 +1,17 @@
+{
+  "id": "01M8NW1PB4RCMFDPGDR5FAMPKZ",
+  "ts": "2026-11-30T09:19:48.580Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc, 09:19Z by date -u: FOLD 19, from the Desk on hv's words, which the Desk read by 09:18Z: an estate-wide localfold and compact when devbin's run is done. At your next gap: a localfold with NO release, then hold. A run that goes ends first; do not stop one. Ask the Desk for nothing new.\n\nOne change to the usual order: commit NOTHING on main until vc's word. vc's commit 02344a6 holds a name that the push scan lists, in vc's own text of hv's decision 101, so the scan refused the push. vc asks hv now whether main goes back to 6c52b0a (git reset --mixed, so that every file stays in the working tree) or takes an allow line. After hv's answer, vc says when to commit.\n\nIf main goes back to 6c52b0a, your 20432cf comes off with it, so your next commit holds its 15 paths too (git show --name-only --format= 20432cf), with your fold's paths. Then send vc your commit's sha and anything in flight. After hv compacts your window: /in-session, pickup, and wait for the Desk's bounce.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

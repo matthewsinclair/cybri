@@ -81,6 +81,39 @@ Caveats on this arithmetic:
 | E2B / Daytona managed sandboxes | $0.0504 per vCPU-hour + $0.0162 per GiB-hour, per second | Prototyping the daemon protocol with zero ops. ~$0.92/hr at 8 vCPU / 32GB |
 | Fly.io performance-16x, 32GB | $0.7333/hr | Not competitive here |
 | Hetzner Cloud | CCX/CPX up 113-175% since June 2026; new server creation restricted since 26 June 2026 | Avoid for now |
+| Hostinger VPS KVM 8 (UK or EU) | $25.99/month on a 24-month term paid upfront ($623.76), renews at $49.99/month | Not for the elastic pool: no hourly billing, and CPU credits throttle long full-load use. Worth a measure as the remote cache, or as a small fixed test fleet. See below |
+
+### Hostinger VPS (checked 30 November 2026)
+
+Prices are from the USD pricing page, for a 24-month term paid upfront, before tax. Terms of 1 and 12 months exist and cost more each month; the page did not show their prices.
+
+| Plan  | vCPU | RAM  | NVMe  | Traffic | Price (24-month term) | Renews at    |
+| ----- | ---- | ---- | ----- | ------- | --------------------- | ------------ |
+| KVM 1 | 1    | 4GB  | 50GB  | 4TB     | $6.49/month           | $11.99/month |
+| KVM 2 | 2    | 8GB  | 100GB | 8TB     | $8.79/month           | $14.99/month |
+| KVM 4 | 4    | 16GB | 200GB | 16TB    | $12.99/month          | $28.99/month |
+| KVM 8 | 8    | 32GB | 400GB | 32TB    | $25.99/month          | $49.99/month |
+
+What matters for build workers:
+
+- **CPU credits.** The vCPUs share physical hosts. Each plan has a baseline of 60% of its vCPUs: use above it spends credits, and use below it earns them. A full balance gives about three hours of 100% use on all vCPUs. With no credits left, a KVM 8 is held to 30% of its vCPUs (KVM 1: 40%) until its balance is back at 20% of the maximum. A second support article says 5% to 20% instead, and the credit article's own formula uses a 30% baseline, so these numbers are not certain. A separate limit throttles "sustained high CPU usage for a long period", with no published threshold. So a KVM 8 sustains about 4.8 vCPUs over a long session, and bursts to 8 for up to about three hours.
+- **Billing.** Every term is paid upfront. There is no hourly billing, so a worker cannot scale to zero: an idle worker is paid for, as with a dedicated box. A 30-day money-back guarantee applies.
+- **Locations.** VPS plans run in the UK, France, Germany, and Lithuania in Europe. A VPS stays in the data centre where it was set up.
+- **API.** The public API can buy a VPS and manage it (`POST /api/vps/v1/virtual-machines`, with a plan, a data centre, an OS template, and an SSH key), and a CLI, SDKs, and a Terraform provider exist. This comes from Hostinger's MCP server and Coolify's docs; the API reference itself was not read. Each purchase starts a prepaid term.
+- **Hardware.** AMD EPYC, NVMe, 1 Gbps, one dedicated IPv4, and free weekly backups. The page shows no setup fee.
+
+The arithmetic against the rates above, for one KVM 8 as one 8 vCPU / 32GB worker (730 hours a month):
+
+- Break-even against Spot: about 170 worker-hours a month (23%) at $25.99, and about 327 (45%) at the renewal price.
+- Break-even against On-Demand: about 56 worker-hours a month (8%) at $25.99, and about 107 (15%) at the renewal price.
+- The worked example (480 worker-hours, 4 workers): four KVM 8 cost about $104 a month at $25.99 and about $200 at the renewal price, against ~$73 on Spot and ~$224 On-Demand. This is before the credit limit, and it needs about $2,495 upfront for four 24-month terms.
+- Against the AX42: two KVM 8 (16 vCPU, 64GB) cost about $52 a month at $25.99 and about $100 at the renewal price, against €97.30 for 16 dedicated threads with no credit limit.
+
+The fit:
+
+- **The elastic pool: no.** Prepaid terms pay for idle hours, and the credit limit can cut a worker to 30% in a long full-load session. At the renewal price, the AX42 gives dedicated threads for about the same money.
+- **The remote cache: worth a measure.** This note puts a remote cache in phase one. A cache host uses little CPU, so the credits matter less. A KVM 4 in the UK gives 200GB NVMe and 16TB of traffic for $12.99 a month.
+- **A small fixed test fleet: possible.** For a cybrid test on remote hosts, two KVM 8 on a 1-month term are cheap, if the credits last the test. Measure the credit balance during one real build first.
 
 ## Worker lifecycle on AWS
 
@@ -349,6 +382,13 @@ The target architecture is a zero-to-N disposable worker pool built from one Nix
 - Hetzner AX42 press release: https://www.hetzner.com/pressroom/new-ax42
 - Sandbox pricing (Upstash): https://upstash.com/blog/ai-sandbox-pricing-active-cpu-vs-wall-clock
 - Fly.io 2026 pricing update: https://fly.io/pricing-update/
+- Hostinger VPS pricing: https://www.hostinger.com/pricing/vps-hosting
+- Hostinger CPU use limit for VPS: https://www.hostinger.com/support/6899741-what-is-the-cpu-use-limit-for-vps
+- Hostinger CPU credits on VPS: https://www.hostinger.com/support/?p=19381
+- Hostinger server locations: https://www.hostinger.com/support/1583267-where-are-your-servers-located
+- Hostinger API: https://developers.hostinger.com/
+- Hostinger API MCP server: https://github.com/hostinger/api-mcp-server
+- Coolify, buying a Hostinger VPS through its API: https://coolify.io/docs/api/endpoints/hostinger/create-hostinger-server
 - `nixos-rebuild build-image` docs: https://nixos.org/manual/nixpkgs/unstable/#sec-image-nixos-rebuild-build-image
 - nixpkgs EC2 scripts: https://github.com/NixOS/nixpkgs/tree/master/nixos/maintainers/scripts/ec2
 - microvm.nix: https://github.com/microvm-nix/microvm.nix

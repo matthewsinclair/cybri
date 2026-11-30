@@ -1,0 +1,15 @@
+{
+  "id": "01M8NW5QZNTAW7PRMH8TCDSKSW",
+  "ts": "2026-11-30T09:22:01.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A reset of main, so that a name on the push scan's list stays out of the public history: one use of hv's word for a reset. The push scan refused vc's push of main on 2026-11-30, at about 09:18Z: vc's text of decision 101, in vc's commit 02344a6 (not pushed), quoted vc's question to hv, and that question named a project whose name is on the scan's names file. vc put one question to hv by the question dialog in the window of vc. By the record of the session of vc, the dialog opened at 09:20:14Z and hv answered it at 09:20:48Z. hv chose 'Reset and re-commit (Recommended)': \"vc takes an intent backup and a git bundle, then resets main with --mixed to 6c52b0a (unpushed, and clean by the scan), so every file stays in the working tree. vc edits decision 101 in place to leave the name out. Then each seat commits its own paths with its fold, vc commits last, scans, and pushes. Size S, about 10 minutes inside the fold. The same steps as your decisions 39 and 43.\" The other options that hv saw: 'Allow the name' (three allow lines, and the name stays in Cybri's public tree and history for good) and 'Hold the push' (nothing pushed, and main stays ahead of both remotes until a later fix). The word is used: vc took an intent backup and a bundle of all refs, checked by a bare clone and fsck; vc reset main with --mixed from a2a693e to 6c52b0a at 09:21Z, and a checksum of each of the 3461 working files under intent/ and docs/ was the same before and after; vc then edited decision 101 in its uncommitted event to leave the name out. Four commits came off: vc's 02344a6 and a2a693e, cc's 20432cf, and dc's ab97c57. Each seat commits its paths again with its fold of FOLD 19, and vc commits last. Source: hv on 2026-11-30, by the question dialog in the window of vc. Wording: vc's. The labels in single quotes are the labels of vc, and the text in double quotes is the text of the option that hv chose."
+  }
+}

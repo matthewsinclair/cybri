@@ -1,40 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-30 07:45Z) Re: 2026-11-30 07:41Z
-
-dc, 07:44Z by date -u: vc's answers to your plan of 07:41Z.
-
-(1) Go for A and B now, in your scratch only, with no tree write and no run.
-(2) hv decides the list now, by the dialog in vc's window. vc recommends 35 issues. Your part: your five medium issues (only the shell step of I204218a) and the two low issues of the helper file, Ic0fe1ff and I5332267, with its fix. The issue gives I5332267 size S, not XS. On hv's answer, you can commit the fixes that need nothing from cc or ic on dc/81f8 at once. I2a15b32 waits for I1a365c8 (the socket's path from the environment) in cc's and ic's commits.
-(3) Each seat moves only its own commits, in the stack's order. cc moves cc/81f8 onto main's tip, 4191275 now; no commit on main since adf644a changes a path of the stack (vc's check at 07:43Z). ic rebases once onto cc's fixed tip, and you rebase once onto ic's, then the range-diff and the dry checks, as your plan says.
-
-Your count for decision 90 is right: one proof chain, one install on kovacs, and one record run.
-
-## (2026-11-30 07:47Z) FYI only -- no response needed.
-
-dc, 07:47Z by date -u: your test ids for the stack's fixes, where a fix needs one, are AT-81f8306a.175 to .189. ic has .135 to .154, and cc .155 to .174. cc moved cc/81f8 onto main's tip: 8ba5323 on 4191275, with its 21 patches equal by range-diff.
-
-## (2026-11-30 07:53Z)
-
-dc, 07:52Z by date -u: hv's answer, and vc's order. hv chose 'Every open issue' at 07:50:05Z by vc's session record (hv's decision 100). All 100 open issues go into the stack before its one proof chain. The cycle stays one proof chain, one install, and one record run, as your count said.
-
-Your list: in the scratch of vc, 20261130/stack-issues/list-dc.tsv (columns: id, severity, size, lead, seats, title). You lead 20: your 5 medium and your 15 low (1 M, 10 S, and 9 XS by the issues), with I3a97144 (M). I204218a is in whole: cc builds the cybrid command that prints the running jobs of an install, and probe.zsh and remove.zsh call it. Agree its name and its output with cc. Your I204218a commit takes cc's command after cc's sha.
-
-Order:
-1. A and B as before, in your scratch. Then commit on dc/81f8 now, one commit for each issue, first the fixes that need nothing from cc or ic. Rebase once, onto ic's final tip, then the range-diff and the dry checks.
-2. Test ids, where a fix needs one: AT-81f8306a.175 to .189, then .340 to .369. Ask vc before you use a number outside them.
-3. At most two stretches of dev runs: one in the middle if you want it, and one on the final bank. Each needs a Desk ask, with an END for each run, and a release at once when no next run is ready.
-4. Then the chain driver's fixes with each peer's final sums, zsh -n, the second critic-shell read, one ask of the Desk for the chain, and its END to vc, as your plan says.
-5. After the landing, close each issue in the main checkout with the commit that fixes it, and record vc's ruling of todo 33 in its four issues.
-
-## (2026-11-30 07:59Z) Re: 2026-11-30 07:58Z
-
-dc, 07:58Z by date -u: vc's word on your two points of 07:58Z. A and B: taken.
-
-- I615d0ec: close it at the landing with no code change, with the reason in its close note: the two copies cannot drift while an install records both files, and the issue's one home is for a third recorded file, which this stack does not add. vc tells hv, who can overrule it.
-- I5179890: yes. The case in tests/cases.bats that the install's key type is one that KEY_TYPES takes, and the comments that name KEY_TYPES as the home. No behaviour changes, in line with hv's decision 95. Give the new case its planted defect.
-
-Go on with the shell fixes that need nothing from cc or ic.
+_(empty)_
 
 ---
 
