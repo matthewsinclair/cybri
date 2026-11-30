@@ -5,6 +5,7 @@ use std::env;
 use std::os::unix::process::CommandExt;
 use std::process::{self, Command};
 
+use cybrisvcs::host::launch::{CYMGR, JOB_MODE};
 use cybrisvcs::job::files::JobDir;
 
 const CYBRID: &str = env!("CARGO_BIN_EXE_cybrid");
@@ -25,8 +26,8 @@ fn the_job_mode_reads_the_spec_in_the_job_s_directory_and_says_why_it_cannot() {
   let spec = JobDir::new(&dir).spec();
 
   let out = Command::new(CYBRID)
-    .arg0("cymgr")
-    .arg("job")
+    .arg0(CYMGR)
+    .arg(JOB_MODE)
     .arg(&dir)
     .output()
     .unwrap();

@@ -324,7 +324,7 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
       _ => Err(UsageError::PlacesArgs(rest.len())),
     };
   }
-  if mode != "job" {
+  if mode != launch::JOB_MODE {
     return Err(UsageError::UnknownMode(mode.clone()));
   }
   match rest {
@@ -772,7 +772,7 @@ mod tests {
   fn job_and_a_directory_ask_for_the_job_mode() {
     let dir = "/var/cybri/jobs/j1";
     assert_eq!(
-      parse(&args(&["job", dir])),
+      parse(&args(&[launch::JOB_MODE, dir])),
       Ok(Mode::Job {
         dir: PathBuf::from(dir)
       })
@@ -899,7 +899,10 @@ mod tests {
   #[test]
   fn each_mode_takes_exactly_one_path() {
     for (mode, error) in [
-      ("job", UsageError::JobArgs as fn(usize) -> UsageError),
+      (
+        launch::JOB_MODE,
+        UsageError::JobArgs as fn(usize) -> UsageError,
+      ),
       ("serve", UsageError::ServeArgs),
       ("running", UsageError::RunningArgs),
       ("places", UsageError::PlacesArgs),

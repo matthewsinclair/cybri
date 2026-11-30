@@ -23,6 +23,14 @@ use crate::host::registry::{RegistryError, StateDir};
 use crate::job::files::JobDir;
 use crate::model::ids::JobId;
 
+/// The mode of cybrid that runs one job as its cymgr: `cybrid job <dir>`.
+/// Each launcher starts it, and cybrid's parse reads it.
+pub const JOB_MODE: &str = "job";
+
+/// cymgr's name: its `argv[0]` in a session ([`Session`]), and the stem of
+/// its unit's name, `cymgr-<job id>` ([`UserUnit`]).
+pub const CYMGR: &str = "cymgr";
+
 /// Why a cymgr did not start.
 #[derive(Debug, thiserror::Error)]
 pub enum LaunchError {
@@ -110,7 +118,7 @@ impl Session {
 impl Launcher for Session {
   fn start(&self, dir: &JobDir, _: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
     let mut command = Command::new(&self.cybrid);
-    command.arg0("cymgr").arg("job").arg(dir.root());
+    command.arg0(CYMGR).arg(JOB_MODE).arg(dir.root());
     let cymgr = spawn_logged(dir, &mut command, "start cymgr")?;
     Ok(Box::new(SessionChild {
       cymgr,
@@ -216,7 +224,7 @@ impl UserUnit {
 /// part that is text.
 fn unit_name(dir: &JobDir) -> Option<String> {
   let id = dir.root().file_name()?.to_str()?;
-  Some(format!("cymgr-{id}"))
+  Some(format!("{CYMGR}-{id}"))
 }
 
 /// The arguments of systemd-run for the job in `dir`, in the unit `unit`:
@@ -243,7 +251,7 @@ fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>
   args.extend([
     OsString::from("--"),
     cybrid.as_os_str().to_owned(),
-    OsString::from("job"),
+    OsString::from(JOB_MODE),
     dir.root().as_os_str().to_owned(),
   ]);
   args
@@ -535,16 +543,17 @@ mod tests {
   fn a_job_s_unit_is_named_for_the_job_and_runs_cybrid_job_by_its_own_path_with_no_shell() {
     let job = StateDir::new("/var/cybri/state").job(&JobId::parse("1764300000000-1").unwrap());
     let unit = unit_name(&job).unwrap();
-    assert_eq!(unit, "cymgr-1764300000000-1");
+    assert_eq!(unit, format!("{CYMGR}-1764300000000-1"));
+    let named = format!("--unit={unit}");
     let mut want: Vec<OsString> = [
       "--user",
-      "--unit=cymgr-1764300000000-1",
+      named.as_str(),
       "--wait",
       "--pipe",
       "--same-dir",
       "--",
       "/opt/cybri/bin/cybrid",
-      "job",
+      JOB_MODE,
     ]
     .map(OsString::from)
     .into();
