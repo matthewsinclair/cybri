@@ -1,0 +1,14 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "STaeb93a77076efadc",
+  "origin": "01M8PG7N5DA46BNJGPY706XFBR",
+  "realised": true,
+  "title": "Swarm view: discover the swarm and draw it from the CLI",
+  "slug": "swarm-view-discover-the-swarm-and-draw-it-from-t",
+  "status": "wip",
+  "created": "2026-11-30",
+  "objective": "Give hv one CLI verb that discovers the swarm and shows it as a graph: each host, the cybrid on each host, and under each cybrid its cymgrs and their cywkrs. The verb prints a text view in the terminal, as `intent estate status` does. With `--url`, it serves the same view as a local web page, with a token in the URL's fragment.",
+  "context": "hv asked for this thread on 2026-11-30, in vc's window, for ic.\n\nThe names are hv's decision 1: one cybrid for each host, one cymgr for each job, and one cywkr for each task.\n\nThe model to follow is Intent's `intent estate status` (Intent's repository, github.com/matthewsinclair/intent):\n\n- The text view has one header line (the estate, the version, the time, and the counts), a table with one row for each item, and sections after the table.\n- `intent estate status --url` prints a loopback URL with a token and the root in the fragment. The URL serves a live web view of the same data.\n\nDiscovery is open, and the design names it: how the verb finds each host and each cybrid, and how it reads each cybrid (eg a list of hosts, ssh to each host, the cybrid's socket). The verb only reads. It changes no job and writes nothing on a host.\n\nThis thread reads a swarm. It builds no pool: the pool is ST9bc6d82 (Agentic Build Swarm, hv's decision 28), which waits for hv's go.\n\nOwners: ic builds the verb and its views (interface). cc rules on the meaning of what a cybrid reports (control). A change to cybrid's wire contract needs both.\n\nSequence: ic starts after its END on ST1d6c2e2/81f8, unless hv says otherwise. ic proposes the design and the acceptance criteria first. Each cargo or bats run is booked with the Desk.",
+  "body": "",
+  "preamble": ""
+}

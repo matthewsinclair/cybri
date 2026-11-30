@@ -1,0 +1,14 @@
+{
+  "id": "01M8PG7N5DA46BNJGPY706XFBR",
+  "ts": "2026-11-30T15:12:35.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "STaeb93a77076efadc"
+  },
+  "payload": {
+    "title": "Swarm view: discover the swarm and draw it from the CLI"
+  }
+}
