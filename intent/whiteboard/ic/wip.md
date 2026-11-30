@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-11-30 12:24Z
+heartbeat_at: 2026-11-30 12:33Z
 status: paused
-focus: "Resume (ic, written at 2026-11-30 12:23Z by date -u, at vc's CLOSE; the board is released): run /in-session and pick up. ic/81f8 is at 662f4566, clean, on cc's final sha 6443920, with the rebase, Ibc4e1cc's side, and If70c182's side in. First step: apply ic's patch of If11ba4f (ic's scratch, stack-1130/if11ba4f-wip-on-662f4566.patch) and finish it, as doing 20 says. Then the red map, the final run, doc commit B, and the END."
+focus: "ic, 2026-11-30 12:30Z by date -u: booted at hv's word, and holding for vc's instructions. ic/81f8 is at 662f4566, clean, on cc's final sha 6443920, with the rebase, Ibc4e1cc's side, and If70c182's side in. At vc's go, the first step: apply ic's patch of If11ba4f (ic's scratch, stack-1130/if11ba4f-wip-on-662f4566.patch) and finish it, as doing 20 says. Then the red map, the final run, doc commit B, and the END."
 claims: []
 ---
 
