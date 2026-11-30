@@ -13,7 +13,8 @@
 # account's home, so a public record takes only the probe's count of checks.
 # The record of the key lines must be one that the install reads by its
 # rules of a valid record (cybri_read_key_record, layout-added.zsh), so the
-# probe and the install's second form take the same records. The policy
+# probe and the install's second form take the same records, and cybrid
+# names must take each of its names, as in the install. The policy
 # must be the install's fill of this checkout's template for the record's
 # identities and approver (cybri_fill_policy, layout-added.zsh), byte for
 # byte, and the report shows each line that differs.
@@ -213,6 +214,16 @@ record_reads() {
   return 1
 }
 
+# True if cybrid names takes each name of the record of the key lines, the
+# identities' and the approver's (cybri_names_hold, helpers.zsh), because the
+# reader of the record takes a name by a loose form. The read runs in the
+# subshell of $(...), as record_reads's does.
+record_names_hold() {
+  local text
+  text=$(cybri_read_key_record && print -rl -- $cybri_record_names $cybri_record_approver) || return 1
+  cybri_names_hold $cybri_bin_dir/cybrid ${(f)text}
+}
+
 # policy_fill: the policy that the install writes for the record of the key
 # lines: the fill of this checkout's template (cybri_fill_policy,
 # layout-added.zsh) for the record's identities and approver, which the
@@ -351,6 +362,7 @@ check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys
 if [[ -f $cybri_keys_record ]]; then
   check "the install reads the record of the key lines, by its rules of a valid record" record_reads
   [[ -z $record_fault ]] || say "the record's fault: ${record_fault#$who: }"
+  check "cybrid takes each name of the record as an identity's name" record_names_hold
   # Each line, in authorized_keys. The policy's check above covers each
   # identity's grant and the approver's entry.
   for line in "${(@f)$(<$cybri_keys_record)}"; do

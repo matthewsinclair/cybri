@@ -219,12 +219,21 @@ read_key_file() {
   print -r -- "$type $key"
 }
 
+# check_name <what> <name>: stops the install if the cybrid that will serve
+# refuses the name as the name of an identity of the policy
+# (cybri_names_hold, helpers.zsh), whose rules have their home in Rust. A
+# name goes into the policy's JSON and into a key line's options as it is, so
+# the check comes before the policy's fill and before each key line, and so
+# before any change.
+check_name() {
+  cybri_names_hold $serving "$2" || die "$1 has the name $2, which the policy does not take: cybrid's words are above"
+}
+
 # Each identity's name and its key line, from each --key <name>=<file>, as
-# zparseopts keeps them: an option, then its value. A name keeps the rule of
-# cybri_identity_name, and is not the host's reserved name
-# (cybri_not_reserved, layout-added.zsh). The file holds one ed25519 public
-# key that authorized_keys does not hold, and that no other --key of this
-# install names.
+# zparseopts keeps them: an option, then its value. cybrid names takes each
+# name (check_name). The file holds one ed25519 public key that
+# authorized_keys does not hold, and that no other --key of this install
+# names.
 names=() seen=() lines=()
 read_keys() {
   local opt spec name file pair key
@@ -232,8 +241,7 @@ read_keys() {
   for opt spec in "${keys[@]}"; do
     name_and_file "$spec" || usage
     name=${spec%%=*} file=${spec#*=}
-    cybri_identity_name "$name" || die "the identity $name breaks the rule of an IdentityName"
-    cybri_not_reserved "the identity" "$name"
+    check_name "the identity" "$name"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice"
     pair=$(read_key_file $file) || exit 1
     key=${pair#* }
@@ -245,8 +253,8 @@ read_keys() {
 }
 
 # The approver (package 17, hv's decision 91), from --approver <name>=<file>:
-# its name, which keeps the rule of cybri_identity_name, is not the host's
-# reserved name, and is no identity's; its public key, which the policy holds
+# its name, which cybrid names takes (check_name), and which is no
+# identity's; its public key, which the policy holds
 # for cybrid's check of each approval's signature (hv's decision 94); and its
 # key line for the address $1 (cybri_approver_line), which joins lines. The
 # file holds one ed25519 public key that authorized_keys does not hold, and
@@ -256,8 +264,7 @@ read_approver() {
   local spec=$approver[2] file pair key
   name_and_file "$spec" || usage
   approver_name=${spec%%=*} file=${spec#*=}
-  cybri_identity_name "$approver_name" || die "the approver $approver_name breaks the rule of an IdentityName"
-  cybri_not_reserved "the approver" "$approver_name"
+  check_name "the approver" "$approver_name"
   (( ! ${names[(Ie)$approver_name]} )) || die "the approver $approver_name is an identity's name too"
   pair=$(read_key_file $file) || exit 1
   key=${pair#* }
@@ -270,15 +277,15 @@ read_approver() {
 # The identities' names, the approver's name, and the approver's public key,
 # from the record of the key lines, by the one set of rules of a valid
 # record (cybri_read_key_record, layout-added.zsh, which also sets the one
-# address of the lines). The host's reserved name is refused too
-# (cybri_not_reserved).
+# address of the lines). That reader takes a name by a loose form, so
+# cybrid names takes each name too (check_name).
 read_names() {
   local name
   cybri_read_key_record
   for name in $cybri_record_names; do
-    cybri_not_reserved "an identity in $cybri_keys_record" "$name"
+    check_name "an identity in $cybri_keys_record" "$name"
   done
-  [[ -z $cybri_record_approver ]] || cybri_not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"
+  [[ -z $cybri_record_approver ]] || check_name "the approver in $cybri_keys_record" "$cybri_record_approver"
   names=($cybri_record_names) approver_name=$cybri_record_approver approver_key=$cybri_record_approver_key
 }
 
@@ -701,8 +708,8 @@ if (( ${#binaries} || ${#policy} )); then
     die "the service $cybri_unit is not in the account's user domain of launchd, eg after a restart of the host: run the remove, and then the first form"
   rev= new=() policy_text= done_words=()
   # The binary that will serve: this checkout's build with --binaries, else
-  # the binary in the bin dir. It checks the new policy's cases, and it
-  # gives the install's places.
+  # the binary in the bin dir. It checks each name and the new policy's
+  # cases, and it gives the install's places.
   serving=$cybri_bin_dir/cybrid
   (( ! ${#binaries} )) || serving=$build/cybrid
   (( ! ${#binaries} )) || check_binaries
@@ -727,6 +734,9 @@ address=${from[-1]}
 [[ $address =~ "^${cybri_address_form}\$" ]] || die "--from takes one IPv4 address"
 check_free
 check_build
+# The binary that will serve is this checkout's build: it checks each name,
+# the policy's cases, and the install's places.
+serving=$build/cybrid
 check_task_tools
 rev=$(revision)
 read_keys

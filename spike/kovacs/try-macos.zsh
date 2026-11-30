@@ -215,7 +215,10 @@ exit 0' >$root/build/cybri
 # wire::socket's rule from XDG_STATE_HOME and HOME, and writes the call to
 # the log with its XDG_STATE_HOME. The files places-secrets and
 # places-socket in the stub dir give another place for the secrets or the
-# socket, and places-fails gives exit 1.
+# socket, and places-fails gives exit 1. It answers names as cybrid names
+# does: it refuses each name that the stub dir's names-refused holds on a
+# line, with one line on stderr for each and exit 1, and writes the call to
+# the log.
 cases_line="1 of 1 cases hold, read for macos"
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -270,6 +273,18 @@ case "${1:-}" in
     esac
     [ ! -f "$STUB_DIR/places-socket" ] || socket=$(cat "$STUB_DIR/places-socket")
     printf "state\t%s\njobs\t%s\nsecrets\t%s\nsocket\t%s\n" "$state" "$state/jobs" "$secrets" "$socket"
+    ;;
+  names)
+    shift
+    printf "%s\n" "cybrid names $*" >>"$STUB_DIR/log"
+    refused=0
+    for name in "$@"; do
+      if [ -f "$STUB_DIR/names-refused" ] && grep -qxF -- "$name" "$STUB_DIR/names-refused"; then
+        echo "cybrid names: \"$name\": the stub refuses it" >&2
+        refused=1
+      fi
+    done
+    exit $refused
     ;;
 esac
 exit 0' >$root/build/cybrid
@@ -921,36 +936,43 @@ case_approver_key() {
 }
 
 # The name local stands for the host's own user, and the host's policy
-# refuses it for an identity and for the approver, so each form refuses it
-# before any change: from --key, from --approver, and from a line of the
-# record of the key lines. AT-81f8306a.72 (AC-81f8306a.30).
+# refuses it for an identity and for the approver. The install asks cybrid
+# names for each name (check_name, If70c182), here the stub, which refuses
+# the names of its names-refused, so each form refuses local before any
+# change: from --key, from --approver, and from a line of the record of the
+# key lines. The probe says NOT for a record that names it.
+# AT-81f8306a.72 (AC-81f8306a.30).
 case_reserved_refused() {
   local record
   new_home reserved
+  print -r -- local >$stub/names-refused
   snapshot before
   refused "the first form passes with the identity local" \
     script install --from 10.0.0.1 --key local=$root/core.pub
-  must "it says why" out_has "the identity is local, the name of the host's own user"
+  must "it says why" out_has "the identity has the name local, which the policy does not take"
+  must "it asks cybrid names" log_has "cybrid names local"
   refused "the first form passes with the approver local" \
     script install --from 10.0.0.1 --key core=$root/core.pub --approver local=$root/hv.pub
-  must "it says why" out_has "the approver is local, the name of the host's own user"
+  must "it says why" out_has "the approver has the name local, which the policy does not take"
   must "each refusal changes nothing" same_listing before
   must "the install passes on macOS" install_core
   snapshot_all installed
   refused "the second form passes with the approver local" \
     script install --policy --approver local=$root/hv.pub
-  must "it says why" out_has "the approver is local, the name of the host's own user"
+  must "it says why" out_has "the approver has the name local, which the policy does not take"
   must "it changes nothing" unchanged installed
   record=$home/.config/cybri/key-lines
   cp $record $dir/key-lines.before
   print -r -- "$(key_line local $root/hv.pub cybri)" >>$record
   refused "the second form passes with a record that names the identity local" script install --policy
-  must "it says why" out_has "an identity in $record is local"
+  must "it says why" out_has "an identity in $record has the name local"
   must "it changes nothing" unchanged installed
+  refused "the probe passes with a record that names the identity local" script probe
+  must "it says NOT for the record's names" out_has "NOT  cybrid takes each name of the record as an identity's name"
   cp $dir/key-lines.before $record
   print -r -- "$(key_line local $root/hv.pub cybri-approver)" >>$record
   refused "the second form passes with a record that names the approver local" script install --policy
-  must "it says why" out_has "the approver in $record is local"
+  must "it says why" out_has "the approver in $record has the name local"
   must "it changes nothing" unchanged installed
 }
 
@@ -1467,13 +1489,13 @@ add_plant layout-added.zsh '  [[ ${1:a} == ${cybri_data_dir:a}/?* ]]' '  true'
 add_red 26 secrets_outside "NOT  the install passes with a secrets' directory outside the data dir"
 add_plant probe.zsh '  [[ "$(<$cybri_policy)" == "$fill" ]] && return 0' '  return 0'
 add_red 27 probe "NOT  the probe passes when core's grant is not the install's"
-add_plant install.zsh '    cybri_not_reserved "the identity" "$name"' '    true'
+add_plant install.zsh '    check_name "the identity" "$name"' '    true'
 add_red 28 reserved_refused "NOT  the first form passes with the identity local"
-add_plant install.zsh '  cybri_not_reserved "the approver" "$approver_name"' '  true'
+add_plant install.zsh '  check_name "the approver" "$approver_name"' '  true'
 add_red 29 reserved_refused "NOT  the first form passes with the approver local"
-add_plant install.zsh '  [[ -z $cybri_record_approver ]] || cybri_not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"' '  true'
+add_plant install.zsh '  [[ -z $cybri_record_approver ]] || check_name "the approver in $cybri_keys_record" "$cybri_record_approver"' '  true'
 add_red 30 reserved_refused "NOT  the second form passes with a record that names the approver local"
-add_plant install.zsh '    cybri_not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
+add_plant install.zsh '    check_name "an identity in $cybri_keys_record" "$name"' '    true'
 add_red 31 reserved_refused "NOT  the second form passes with a record that names the identity local"
 add_plant install.zsh '  ! cybri_last_line_open $cybri_authorized_keys ||' '  true ||'
 add_red 32 newline_refused "NOT  the second form passes with a last line that has no newline"
@@ -1629,6 +1651,11 @@ add_plant helpers.zsh '  [[ -f $cybri_policy || ! ( -e $cybri_unit_file || -L $c
 add_red 93 remove_no_policy "NOT  the remove passes with no policy file and the agent's plist"
 add_plant probe.zsh '  cybri_can_serve || return 1' '  true || return 1'
 add_red 94 probe "NOT  it says NOT for the list of the jobs, which it cannot ask for"
+
+# The names come from cybrid names (If70c182, helpers.zsh): the probe asks
+# it for the names of the record of the key lines.
+add_plant probe.zsh 'as an identity'"'"'s name" record_names_hold' 'as an identity'"'"'s name" true'
+add_red 95 reserved_refused "NOT  it says NOT for the record's names"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

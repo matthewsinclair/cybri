@@ -49,38 +49,21 @@ cybri_secrets_dir_fault() {
 }
 
 # The forms of the parts of a key line, as extended regular expressions with
-# no anchor: the one IPv4 address of its from option, its key in base64, and
-# a name, which keeps the rule of the model's IdentityName (model::ids): 1 to
-# 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _,
-# or '.'. A key's type is ed25519 alone, for an agent's key line (hv's
-# decision 29) and for the approver's key (hv's decision 95). The types that
-# the policy's reader takes for the approver's key have their home in Rust,
+# no anchor: the one IPv4 address of its from option, and its key in base64.
+# A key's type is ed25519 alone, for an agent's key line (hv's decision 29)
+# and for the approver's key (hv's decision 95). The types that the policy's
+# reader takes for the approver's key have their home in Rust,
 # host::approval's KEY_TYPES, so this type must be one of them, which
 # tests/cases.bats checks. A touch key for the approver needs a later change
-# here and in KEY_TYPES (hv's decision 95). cybri_line_parts takes the parts
-# after the address by the index of their group, so the address form must
-# keep its one group, and the other forms must have none.
+# here and in KEY_TYPES (hv's decision 95). The rules of a name have their
+# home in Rust too: the scripts ask cybrid names (cybri_names_hold,
+# helpers.zsh), so the parser of a key line takes a name by a loose form,
+# any bytes but white space. cybri_line_parts takes the parts after the
+# address by the index of their group, so the address form must keep its one
+# group, and the other forms must have none.
 cybri_address_form='[0-9]{1,3}(\.[0-9]{1,3}){3}'
 cybri_key_form='[A-Za-z0-9+/]+={0,2}'
-cybri_name_form='[A-Za-z0-9][A-Za-z0-9._-]{0,63}'
 cybri_key_type=ssh-ed25519
-
-# The rules of an identity's name, which have their home in Rust: the form
-# of model::ids's IdentityName, and the reserved name of the host's own user
-# in a comlog (host::admission::LOCAL), which the host's policy refuses for
-# an identity and for the approver. The scripts keep these copies, because
-# they parse key lines by the form, and the install refuses a name before
-# any change, with its own words. tests/cases.bats checks that they agree
-# with cybrid's reader on the edge names. cybri_identity_name <name> is true
-# if the name has the form. cybri_not_reserved <what> <name> stops the
-# script if the name is the reserved name.
-cybri_reserved_name=local
-cybri_identity_name() {
-  [[ $1 =~ "^${cybri_name_form}\$" ]]
-}
-cybri_not_reserved() {
-  [[ $2 != $cybri_reserved_name ]] || die "$1 is $2, the name of the host's own user, which the policy refuses"
-}
 
 # The comment that ends the approver's key line (package 17): an agent's
 # line ends in cybri:<name>, and the approver's in cybri-approver:<name>, so
@@ -111,12 +94,14 @@ cybri_approver_line() {
 # restrict, from with one IPv4 address, the bridge's forced command for the
 # name by the bin dir's absolute path, a key of the install's type in
 # base64, and the mark with the name. It gives 1, and prints nothing, for
-# each other line. It is the one parser of a key line: the reader of the
-# record (cybri_read_key_record) and the probe's report of each line call
-# it.
+# each other line. It takes the name by a loose form, because the line must
+# be the one that the name makes, and cybrid names checks the name's rules
+# (install.zsh's check_name, and the probe). It is the one parser of a key
+# line: the reader of the record (cybri_read_key_record) and the probe's
+# report of each line call it.
 cybri_line_parts() {
   local address type key mark name kind line
-  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):(${cybri_name_form})\$" ]] || return 1
+  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):([^[:space:]]+)\$" ]] || return 1
   address=$match[1] type=$match[3] key=$match[4] mark=$match[5] name=$match[6]
   if [[ $mark == $cybri_approver_mark ]]; then
     kind=approver

@@ -124,6 +124,19 @@ cybri_read_places() {
   cybri_places=("${(@kv)got}")
 }
 
+# cybri_names_hold <cybrid> <name>...: true if cybrid names takes each name
+# as the name of an identity of the policy, by Rust's rules alone
+# (If70c182): the form of model::ids's IdentityName, and not local, which
+# stands for the host's own user. So the scripts hold no copy of the rules.
+# cybrid's words on stderr name each name that it refuses, and why. The
+# install calls it before a name goes into the policy or a key line, and the
+# probe on the names of the record of the key lines.
+cybri_names_hold() {
+  local bin=$1
+  shift
+  $bin names "$@"
+}
+
 # cybri_client <verb> <arg>...: the install's client, cybri, on cybrid's
 # socket, with no --socket (I2a15b32). cybri takes the socket's place by
 # wire::socket's own rule, from XDG_STATE_HOME, which is the parent of the
