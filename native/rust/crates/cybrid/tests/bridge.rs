@@ -10,7 +10,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use cybrisvcs::fatline::client::{Client, Endpoint, Ssh};
-use cybrisvcs::fatline::testing::{Fake, agent, client_peer, fake_ssh, serving_at, work};
+use cybrisvcs::fatline::testing::{Fake, agent, client_peer, serving_at, work};
 use cybrisvcs::model::calls::Caller;
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::Sha256;
@@ -18,6 +18,8 @@ use cybrisvcs::model::tree::{Receipt, TreePut};
 use cybrisvcs::wire::Method;
 use cybrisvcs::wire::socket::socket_path;
 use testkit::dir::TestDir;
+
+use crate::support::bridge_by_ssh;
 
 /// The path of cybrid's socket under the test's own state directory, with
 /// its directory made.
@@ -29,17 +31,10 @@ fn socket_in(dir: &TestDir) -> Result<PathBuf, Box<dyn Error>> {
   Ok(path)
 }
 
-/// A fake ssh that runs the binary `cybrid bridge --identity <identity>` as
-/// sshd runs a key's forced command: with the last argument that the client
-/// gave, its remote command, in `SSH_ORIGINAL_COMMAND`, and with the test's
-/// state directory.
-fn bridge_by_ssh(dir: &TestDir, identity: &str) -> Ssh {
-  let body = format!(
-    "for arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport XDG_STATE_HOME='{}'\nexec '{}' bridge --identity {identity}",
-    dir.path().join("state").display(),
-    env!("CARGO_BIN_EXE_cybrid"),
-  );
-  fake_ssh(dir.path(), &body)
+/// A fake ssh in the test's directory, as [`bridge_by_ssh`] makes it, with
+/// the test's state directory.
+fn ssh_of(dir: &TestDir, identity: &str) -> Ssh {
+  bridge_by_ssh(dir.path(), &dir.path().join("state"), identity, None)
 }
 
 #[test]
@@ -57,7 +52,7 @@ fn a_call_through_the_ssh_endpoint_gets_the_answer_that_the_same_call_through_th
   fs::remove_file(&path).unwrap();
   let mut through = None;
   serving_at(&fake, &path, 1, |_| {
-    let endpoint = Endpoint::Ssh(bridge_by_ssh(&dir, "agent-1"));
+    let endpoint = Endpoint::Ssh(ssh_of(&dir, "agent-1"));
     let mut client = Client::connect(&endpoint, &client_peer()).unwrap();
     through = Some(client.call_bare::<Facts>(Method::Facts).unwrap());
   })
@@ -96,7 +91,7 @@ fn a_tree_put_through_the_binary_bridge_reaches_the_host_s_mirror_with_its_data_
     data: data.clone(),
   };
   serving_at(&fake, &path, 1, |_| {
-    let endpoint = Endpoint::Ssh(bridge_by_ssh(&dir, "agent-1"));
+    let endpoint = Endpoint::Ssh(ssh_of(&dir, "agent-1"));
     let mut client = Client::connect(&endpoint, &client_peer()).unwrap();
     let receipt: Receipt = client.call(Method::TreePut, &put).unwrap();
     assert_eq!(

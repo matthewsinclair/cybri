@@ -34,8 +34,8 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
-use cybrisvcs::fatline::testing::client_peer;
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::testing::{client_peer, fake_ssh};
 use cybrisvcs::host::devbin::Pin;
 use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
 use cybrisvcs::host::registry::StateDir;
@@ -57,11 +57,26 @@ use cybrisvcs::model::state::JobState;
 use cybrisvcs::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape, VerbSpec};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
-use cybrisvcs::wire::socket::socket_path;
+use cybrisvcs::wire::socket::{STATE_HOME_VAR, socket_path};
 use testkit::dir::TestDir;
 
 /// The cybrid binary of this build.
 pub(crate) const CYBRID: &str = env!("CARGO_BIN_EXE_cybrid");
+
+/// A fake ssh in `dir` that runs the binary `cybrid bridge --identity
+/// <identity>` as sshd runs a key's forced command: with the remote command
+/// that the client named, its last argument, in `SSH_ORIGINAL_COMMAND`, and
+/// with `state` as its state home. With `ran`, it first marks that it ran,
+/// at that path. Each test of the bridge through ssh, in bridge.rs and in
+/// cli.rs, makes its fake here.
+pub(crate) fn bridge_by_ssh(dir: &Path, state: &Path, identity: &str, ran: Option<&Path>) -> Ssh {
+  let mark = ran.map_or_else(String::new, |ran| format!("touch '{}'\n", ran.display()));
+  let body = format!(
+    "{mark}for arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport {STATE_HOME_VAR}='{}'\nexec '{CYBRID}' bridge --identity {identity}",
+    state.display(),
+  );
+  fake_ssh(dir, &body)
+}
 
 /// How long a test waits for a job or a host before it fails.
 pub(crate) const PATIENCE: Duration = Duration::from_secs(30);

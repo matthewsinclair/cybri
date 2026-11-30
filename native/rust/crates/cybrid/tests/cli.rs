@@ -39,7 +39,7 @@ use cybri::cli::{Exit, Report, connect, endpoint, parse, run, trace};
 use cybrisvcs::fatline::client::{Endpoint, Ssh};
 use cybrisvcs::fatline::end::WaitEnd;
 use cybrisvcs::fatline::send::Sent;
-use cybrisvcs::fatline::testing::{fake_ssh, make_key};
+use cybrisvcs::fatline::testing::make_key;
 use cybrisvcs::fatline::trace::{READ, SENT};
 use cybrisvcs::model::calls::{Approvals, Cancelled, JobNow, LogView, Submitted};
 use cybrisvcs::model::event::WorkDigest;
@@ -58,7 +58,7 @@ use cybrisvcs::wire::{Message, Method};
 use serde_json::{Map, Value, json};
 
 use crate::support::{
-  AGENT, CYBRID, Daemon, Fallible, Gate, HOST, Home, PATIENCE, REPO, clone_of, commit_file,
+  AGENT, Daemon, Fallible, Gate, HOST, Home, PATIENCE, REPO, bridge_by_ssh, clone_of, commit_file,
 };
 
 /// Runs cybri with these words after `--socket` and the home's socket, with
@@ -294,21 +294,13 @@ fn each_run_with_a_trace_adds_each_line_that_cybri_sent_and_read_to_the_end_of_t
   assert_eq!(lines, want);
 }
 
-/// A fake ssh that marks that it ran, at `ran`, and then runs the binary
-/// `cybrid bridge --identity <identity>` as sshd runs a key's forced
-/// command: with the remote command that the client named, its last
-/// argument, in `SSH_ORIGINAL_COMMAND`, and with the home's state
-/// directory. Each identity's fake has a directory of its own, so a home can
-/// have more than one.
-fn bridge_by_ssh(home: &Home, ran: &Path, identity: &str) -> Fallible<Ssh> {
+/// A fake ssh, as [`bridge_by_ssh`] makes it, with the home's state directory,
+/// which marks that it ran, at `ran`. Each identity's fake has a directory of
+/// its own, so a home can have more than one.
+fn bridge_in(home: &Home, ran: &Path, identity: &str) -> Fallible<Ssh> {
   let dir = home.dir.path().join(format!("ssh-{identity}"));
   fs::create_dir(&dir)?;
-  let body = format!(
-    "touch '{}'\nfor arg; do last=$arg; done\nexport SSH_ORIGINAL_COMMAND=\"$last\"\nexport XDG_STATE_HOME='{}'\nexec '{CYBRID}' bridge --identity {identity}",
-    ran.display(),
-    home.xdg.display(),
-  );
-  Ok(fake_ssh(&dir, &body))
+  Ok(bridge_by_ssh(&dir, &home.xdg, identity, Some(ran)))
 }
 
 /// Names the agent in the home's policy, with a grant of its project up to
@@ -339,7 +331,7 @@ fn a_verb_with_an_ssh_endpoint_goes_through_the_ssh_endpoint_of_fatlines_client(
   name_the_agent(&home, "change", None).unwrap();
   let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
   let ran = home.dir.path().join("ran");
-  let fake = bridge_by_ssh(&home, &ran, AGENT).unwrap();
+  let fake = bridge_in(&home, &ran, AGENT).unwrap();
   let words = [
     "--ssh",
     fake.destination.as_str(),
@@ -502,11 +494,11 @@ fn parked(name: &str) -> Fallible<Parked> {
   let ran = home.dir.path().join("ran");
   // The approver's key is a throwaway of this test, at the path that its ssh
   // names as --key.
-  let approver = bridge_by_ssh(&home, &ran, APPROVER)?;
+  let approver = bridge_in(&home, &ran, APPROVER)?;
   let public = make_key(&approver.key);
   name_the_agent(&home, "read", Some((APPROVER, &public)))?;
   let daemon = Daemon::start(&home, "cybrid.log")?;
-  let agent = bridge_by_ssh(&home, &ran, AGENT)?;
+  let agent = bridge_in(&home, &ran, AGENT)?;
   let work = serde_json::to_vec(&home.work(&[("pass", &[], None)])?)?;
   let report = over_ssh(&agent, &["submit", "--request", "p1", "--work", "-"], &work)?;
   let submitted: Submitted = serde_json::from_str(answer(&report)?)?;
