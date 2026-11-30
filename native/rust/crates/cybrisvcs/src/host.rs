@@ -79,7 +79,7 @@ use crate::model::ids::{
 };
 use crate::model::refusal::Refusal;
 use crate::model::state::{JobState, NotRun, TaskEnd};
-use crate::model::verdict::{Outcome, fold};
+use crate::model::verdict::{Outcome, fold, outcome_once_ended};
 use crate::model::work::{PlannedTask, Work, WorkError, Workspace};
 use crate::wire::line::EncodeError;
 
@@ -943,11 +943,11 @@ fn limit_ends(entries: &[Entry], now: Timestamp) -> Vec<EventKind> {
 }
 
 /// The line for cybrid's log when the host ends a job that no cymgr runs,
-/// and some of its planned tasks have no end, so the fold reads each of
-/// them as lost. Nothing when each task has its end, eg after a cancel. A
-/// launcher can see a clean exit when a stop ends the job's unit: systemd
-/// counts the stop of a unit as a clean exit. So this line is the one that
-/// cybrid's log has of the loss (vc's todo 39).
+/// and some of its planned tasks are lost by the fold's own rule
+/// ([`outcome_once_ended`]). Nothing when each task has its end, eg after a
+/// cancel. A launcher can see a clean exit when a stop ends the job's unit:
+/// systemd counts the stop of a unit as a clean exit. So this line is the
+/// one that cybrid's log has of the loss (vc's todo 39).
 fn lost_line(
   job: &JobId,
   plan: &[PlannedTask<'_>],
@@ -955,7 +955,7 @@ fn lost_line(
 ) -> Option<String> {
   let lost: Vec<String> = plan
     .iter()
-    .filter(|task| !ends.contains_key(&task.path))
+    .filter(|task| outcome_once_ended(ends.get(&task.path)).end == TaskEnd::Lost)
     .map(|task| task.path.to_string())
     .collect();
   (!lost.is_empty()).then(|| {

@@ -6,6 +6,7 @@
 //! task's end, and the counts of its test lens. They never read a count that
 //! the work gives.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
@@ -237,20 +238,33 @@ impl From<TaskEnd> for Outcome {
   }
 }
 
+/// The outcome of a planned task once its job has ended, from `found`, the
+/// outcome that the task's entries hold, if any: a task with no end is lost,
+/// with no counts and no seal. It is the one rule of a planned task with no
+/// end: the fold ([`planned_reasons`]), the views of a job, and the host's
+/// log line of a lost job each take a task's outcome from it.
+pub fn outcome_once_ended(found: Option<&Outcome>) -> Cow<'_, Outcome> {
+  found.map_or_else(
+    || {
+      Cow::Owned(Outcome {
+        end: TaskEnd::Lost,
+        counts: None,
+        seal: None,
+      })
+    },
+    Cow::Borrowed,
+  )
+}
+
 /// The facts about one planned task that stop a pass, from the ends of the
 /// job's tasks. An empty list means that the task passed. A planned task
-/// with no end is lost.
+/// with no end is lost ([`outcome_once_ended`]).
 ///
 /// It is the one rule for a planned task: the fold of a job and the close
 /// of each step both call it.
 pub fn planned_reasons(task: &PlannedTask<'_>, ends: &BTreeMap<TaskPath, Outcome>) -> Vec<Reason> {
-  match ends.get(&task.path) {
-    Some(outcome) => task_reasons(task.path, outcome, task.counts_tests()),
-    None => vec![Reason {
-      task: task.path,
-      why: Why::Lost,
-    }],
-  }
+  let outcome = outcome_once_ended(ends.get(&task.path));
+  task_reasons(task.path, &outcome, task.counts_tests())
 }
 
 /// The facts about one task that stop a pass, from its end. An empty list

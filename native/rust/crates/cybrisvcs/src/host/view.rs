@@ -23,8 +23,8 @@ use crate::model::lines::Ends;
 pub use crate::model::lines::Lines;
 use crate::model::result::{Failure, Inputs, JobResult, JobStatus, TaskStatus, Times};
 use crate::model::seal::{ErrorsFile, SealVerdict};
-use crate::model::state::{JobState, TaskEnd, TaskState};
-use crate::model::verdict::{Outcome, fold, planned_reasons};
+use crate::model::state::{JobState, TaskState};
+use crate::model::verdict::{Outcome, fold, outcome_once_ended, planned_reasons};
 use crate::model::work::{PlannedTask, WorkError};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
@@ -226,17 +226,20 @@ pub fn tasks(record: &Record) -> Result<Vec<TaskStatus>, ViewError> {
   let job_ended = comlog::verdict(&record.entries).is_some();
   let status = |task: &PlannedTask<'_>| {
     let path = task.path;
-    let (state, end, took, tests, seal) = match ends.get(&path) {
-      Some((outcome, took)) => (
+    let found = ends.get(&path);
+    let (state, end, took, tests, seal) = if found.is_some() || job_ended {
+      let outcome = outcome_once_ended(found.map(|(outcome, _)| outcome));
+      (
         TaskState::Ended,
         Some(outcome.end.clone()),
-        Some(*took),
+        found.map(|(_, took)| *took),
         outcome.counts,
         outcome.seal.as_ref().map(|read| read.row.clone()),
-      ),
-      None if job_ended => (TaskState::Ended, Some(TaskEnd::Lost), None, None, None),
-      None if started.contains(&path) => (TaskState::Running, None, None, None, None),
-      None => (TaskState::Planned, None, None, None, None),
+      )
+    } else if started.contains(&path) {
+      (TaskState::Running, None, None, None, None)
+    } else {
+      (TaskState::Planned, None, None, None, None)
     };
     TaskStatus {
       task: path,
@@ -402,9 +405,7 @@ pub fn result(
         task: task.path,
         verb: task.verb.clone(),
         args: task.args.clone(),
-        end: ends
-          .get(&task.path)
-          .map_or(TaskEnd::Lost, |outcome| outcome.end.clone()),
+        end: outcome_once_ended(ends.get(&task.path)).end.clone(),
         lines: Shown::cut(Vec::new(), total)?,
       })
     })
