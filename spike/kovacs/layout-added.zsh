@@ -62,6 +62,23 @@ cybri_key_form='[A-Za-z0-9+/]+={0,2}'
 cybri_name_form='[A-Za-z0-9][A-Za-z0-9._-]{0,63}'
 cybri_key_type=ssh-ed25519
 
+# The rules of an identity's name, which have their home in Rust: the form
+# of model::ids's IdentityName, and the reserved name of the host's own user
+# in a comlog (host::admission::LOCAL), which the host's policy refuses for
+# an identity and for the approver. The scripts keep these copies, because
+# they parse key lines by the form, and the install refuses a name before
+# any change, with its own words. tests/cases.bats checks that they agree
+# with cybrid's reader on the edge names. cybri_identity_name <name> is true
+# if the name has the form. cybri_not_reserved <what> <name> stops the
+# script if the name is the reserved name.
+cybri_reserved_name=local
+cybri_identity_name() {
+  [[ $1 =~ "^${cybri_name_form}\$" ]]
+}
+cybri_not_reserved() {
+  [[ $2 != $cybri_reserved_name ]] || die "$1 is $2, the name of the host's own user, which the policy refuses"
+}
+
 # The comment that ends the approver's key line (package 17): an agent's
 # line ends in cybri:<name>, and the approver's in cybri-approver:<name>, so
 # that the record of the key lines tells the two apart. The line is an

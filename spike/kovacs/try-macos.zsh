@@ -1278,13 +1278,13 @@ add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_s
 add_red 26 install "is not in the data dir"
 add_plant probe.zsh '  [[ "$(<$cybri_policy)" == "$fill" ]] && return 0' '  return 0'
 add_red 27 probe "NOT  the probe passes when core's grant is not the install's"
-add_plant install.zsh '    not_reserved "the identity" "$name"' '    true'
+add_plant install.zsh '    cybri_not_reserved "the identity" "$name"' '    true'
 add_red 28 reserved_refused "NOT  the first form passes with the identity local"
-add_plant install.zsh '  not_reserved "the approver" "$approver_name"' '  true'
+add_plant install.zsh '  cybri_not_reserved "the approver" "$approver_name"' '  true'
 add_red 29 reserved_refused "NOT  the first form passes with the approver local"
-add_plant install.zsh '  [[ -z $cybri_record_approver ]] || not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"' '  true'
+add_plant install.zsh '  [[ -z $cybri_record_approver ]] || cybri_not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"' '  true'
 add_red 30 reserved_refused "NOT  the second form passes with a record that names the approver local"
-add_plant install.zsh '    not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
+add_plant install.zsh '    cybri_not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
 add_red 31 reserved_refused "NOT  the second form passes with a record that names the identity local"
 add_plant install.zsh '  ! cybri_last_line_open $cybri_authorized_keys ||' '  true ||'
 add_red 32 newline_refused "NOT  the second form passes with a last line that has no newline"

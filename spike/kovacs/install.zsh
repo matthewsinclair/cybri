@@ -189,20 +189,6 @@ check_gates_tools() {
   done
 }
 
-# True if the name keeps the rule of the model's IdentityName (model::ids),
-# by its form in layout-added.zsh.
-identity_name() {
-  [[ $1 =~ "^${cybri_name_form}\$" ]]
-}
-
-# The name that stands for the host's own user in a comlog
-# (host::admission::LOCAL). The host's policy refuses an identity and an
-# approver of that name, so the install refuses it before any change.
-# not_reserved <what> <name> stops the install if the name is that name.
-reserved_name=local
-not_reserved() {
-  [[ $2 != $reserved_name ]] || die "$1 is $2, the name of the host's own user, which the policy refuses"
-}
 
 # True if the value of --key or --approver has the form <name>=<file>, with
 # a name and a file. zparseopts keeps the value of --key=<name>=<file> as
@@ -241,9 +227,10 @@ read_key_file() {
 
 # Each identity's name and its key line, from each --key <name>=<file>, as
 # zparseopts keeps them: an option, then its value. A name keeps the rule of
-# identity_name, and is not the host's reserved name (not_reserved). The
-# file holds one ed25519 public key that authorized_keys does not hold, and
-# that no other --key of this install names.
+# cybri_identity_name, and is not the host's reserved name
+# (cybri_not_reserved, layout-added.zsh). The file holds one ed25519 public
+# key that authorized_keys does not hold, and that no other --key of this
+# install names.
 names=() seen=() lines=()
 read_keys() {
   local opt spec name file pair key
@@ -251,8 +238,8 @@ read_keys() {
   for opt spec in "${keys[@]}"; do
     name_and_file "$spec" || usage
     name=${spec%%=*} file=${spec#*=}
-    identity_name "$name" || die "the identity $name breaks the rule of an IdentityName"
-    not_reserved "the identity" "$name"
+    cybri_identity_name "$name" || die "the identity $name breaks the rule of an IdentityName"
+    cybri_not_reserved "the identity" "$name"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice"
     pair=$(read_key_file $file) || exit 1
     key=${pair#* }
@@ -264,7 +251,7 @@ read_keys() {
 }
 
 # The approver (package 17, hv's decision 91), from --approver <name>=<file>:
-# its name, which keeps the rule of identity_name, is not the host's
+# its name, which keeps the rule of cybri_identity_name, is not the host's
 # reserved name, and is no identity's; its public key, which the policy holds
 # for cybrid's check of each approval's signature (hv's decision 94); and its
 # key line for the address $1 (cybri_approver_line), which joins lines. The
@@ -275,8 +262,8 @@ read_approver() {
   local spec=$approver[2] file pair key
   name_and_file "$spec" || usage
   approver_name=${spec%%=*} file=${spec#*=}
-  identity_name "$approver_name" || die "the approver $approver_name breaks the rule of an IdentityName"
-  not_reserved "the approver" "$approver_name"
+  cybri_identity_name "$approver_name" || die "the approver $approver_name breaks the rule of an IdentityName"
+  cybri_not_reserved "the approver" "$approver_name"
   (( ! ${names[(Ie)$approver_name]} )) || die "the approver $approver_name is an identity's name too"
   pair=$(read_key_file $file) || exit 1
   key=${pair#* }
@@ -290,14 +277,14 @@ read_approver() {
 # from the record of the key lines, by the one set of rules of a valid
 # record (cybri_read_key_record, layout-added.zsh, which also sets the one
 # address of the lines). The host's reserved name is refused too
-# (not_reserved).
+# (cybri_not_reserved).
 read_names() {
   local name
   cybri_read_key_record
   for name in $cybri_record_names; do
-    not_reserved "an identity in $cybri_keys_record" "$name"
+    cybri_not_reserved "an identity in $cybri_keys_record" "$name"
   done
-  [[ -z $cybri_record_approver ]] || not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"
+  [[ -z $cybri_record_approver ]] || cybri_not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"
   names=($cybri_record_names) approver_name=$cybri_record_approver approver_key=$cybri_record_approver_key
 }
 
