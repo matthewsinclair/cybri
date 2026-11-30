@@ -8,9 +8,13 @@
 //! job of the answer that has ended, in the order of the wait's jobs and once
 //! for each job, it calls `status` and `result` on the same connection, each
 //! with [`Budget::MAX`], so the end can show all that its own budget holds.
-//! Those bytes go over the connection, not to the caller. A job that has not
-//! ended gets no other call, and the answer shows only its id and its state.
-//! So a wait whose bound passed before any job ended makes the one call.
+//! Then, for each job whose part 2 of the rule below needs more than its
+//! share, it calls `result` once more, at the budget that leaves the host
+//! that share ([`rereads`]). So the host cuts that part by its own rule, and
+//! the end shows what `result` shows at that budget. Those bytes go over the
+//! connection, not to the caller. A job that has not ended gets no other
+//! call, and the answer shows only its id and its state. So a wait whose
+//! bound passed before any job ended makes the one call.
 //!
 //! [`end`] makes the answer from what the host gave, as a pure function, by
 //! cc's rule for the end of the jobs of one wait. One job is the same rule
@@ -24,10 +28,15 @@
 //!    they take.
 //! 2. Then, for each ended job that did not pass, its reasons, its failures,
 //!    and the lines of each failure, in equal shares of the bytes that part 1
-//!    left. A job that needs less than its share takes what it needs, and the
-//!    bytes that it leaves go in equal shares to the other jobs that did not
-//!    pass. In a job's share, its reasons come first, then its failures, then
-//!    the lines of each failure shown, in the order of a result.
+//!    left. A job whose part fits its share shows it whole, as the host gave
+//!    it, and the bytes that it leaves go in equal shares to the other jobs
+//!    that did not pass. The host cuts the part of each other job to its
+//!    share, by the host's own rule: the reasons first, then the failures,
+//!    then the lines of each failure shown, with the last lines of each
+//!    stream of a failure that has no lens. When the budget that leaves the
+//!    host a share is not a budget, eg under [`Budget::MIN`], the end cuts
+//!    the reasons and the failures as the host does, and shows the lines of
+//!    each failure empty, with their total.
 //! 3. Last, the task rows of each ended job, in the order of the wait, with
 //!    the bytes that are left.
 //!
@@ -50,7 +59,7 @@ use crate::model::ids::{JobId, TaskPath};
 use crate::model::result::{Failure, JobResult, JobStatus, TaskStatus};
 use crate::model::state::{JobState, TaskEnd};
 use crate::model::verdict::{Reason, Tally, Verdict};
-use crate::wire::shown::{FitError, ShownError, free, take};
+use crate::wire::shown::{FitError, ShownError, free, size, take};
 use crate::wire::{Budget, Method, Shown};
 
 /// The name of each value of a task row, in the order of the row. A row
@@ -253,6 +262,26 @@ pub enum EndError {
     /// The budget's bytes.
     budget: usize,
   },
+  /// A job's part 2 needs more than its share, and the host's result of it
+  /// at that share was not given.
+  #[error("job {job} needs the host's result at its share, and none was read")]
+  Uncut {
+    /// The job.
+    job: JobId,
+  },
+  /// Part 2 of a job's end needs more bytes than its room, eg the host's
+  /// result at a share takes more than the share.
+  #[error(
+    "the reasons, the failures, and their lines of job {job} take {bytes} bytes, and their room is {room}"
+  )]
+  OverRoom {
+    /// The job.
+    job: JobId,
+    /// The bytes that the part takes.
+    bytes: usize,
+    /// The bytes of its room.
+    room: usize,
+  },
   /// A list has more items than its total.
   #[error(transparent)]
   Shown(#[from] ShownError),
@@ -308,7 +337,12 @@ pub fn wait_end(client: &mut Client, wait: &Wait, budget: Budget) -> Result<Wait
     let result: JobResult = client.call(Method::Result, &view)?;
     reads.push(Read { status, result });
   }
-  Ok(end(waited, &reads, budget)?)
+  let mut cuts = Vec::new();
+  for view in rereads(&waited, &reads, budget)? {
+    let cut: JobResult = client.call(Method::Result, &view)?;
+    cuts.push(cut);
+  }
+  Ok(end(waited, &reads, &cuts, budget)?)
 }
 
 /// What one end can show beyond its part that is never cut: the items of
@@ -320,21 +354,113 @@ struct Held {
   rows: Vec<TaskRow>,
 }
 
+/// The bytes of part 2 of the rule that one end gets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Room {
+  /// The part fits these bytes, so the end shows each item that the host
+  /// gave at [`Budget::MAX`].
+  Whole(usize),
+  /// The part needs more than this share, so the host cuts it to the share.
+  Share(usize),
+}
+
+/// The plan of the answer of a wait: part 1, with each list of each end
+/// empty; the items that the host gave of each end's lists; the bytes of
+/// part 2 that each end gets, by the rule of the module; and the bytes that
+/// part 1 left.
+struct Plan {
+  answer: WaitEnd,
+  held: Vec<Held>,
+  rooms: Vec<Option<Room>>,
+  room: usize,
+}
+
+/// The calls of `result` that the end of a wait needs beyond `reads`: one
+/// for each ended job whose part 2 needs more than its share, once for each
+/// job, at the budget that leaves the host that share. A job whose share
+/// the host cannot be asked for gets none, and its end shows the lines of
+/// each failure empty. `reads` holds a read of each job that the wait gives
+/// as ended, at [`Budget::MAX`].
+pub fn rereads(waited: &Waited, reads: &[Read], budget: Budget) -> Result<Vec<JobView>, EndError> {
+  let plan = plan(waited.clone(), reads, budget)?;
+  let mut views: Vec<JobView> = Vec::new();
+  for (job, room) in plan.answer.jobs.iter().zip(&plan.rooms) {
+    let Some(Room::Share(share)) = room else {
+      continue;
+    };
+    if views.iter().any(|view| view.job == job.job) {
+      continue;
+    }
+    if let Some(at) = cut_budget(&read_of(reads, &job.job)?.result, *share)? {
+      views.push(JobView {
+        job: job.job.clone(),
+        budget: at,
+      });
+    }
+  }
+  Ok(views)
+}
+
 /// The answer of a wait: the wait's own answer, and the end of each of its
-/// jobs that has ended, from `reads`, within `budget`, by the rule of the
-/// module. `reads` holds a read of each job that the wait gives as ended.
-pub fn end(waited: Waited, reads: &[Read], budget: Budget) -> Result<WaitEnd, EndError> {
+/// jobs that has ended, within `budget`, by the rule of the module. `reads`
+/// holds a read of each job that the wait gives as ended, at
+/// [`Budget::MAX`]. `cuts` holds the host's result of each job that
+/// [`rereads`] names, at the budget that it names.
+pub fn end(
+  waited: Waited,
+  reads: &[Read],
+  cuts: &[JobResult],
+  budget: Budget,
+) -> Result<WaitEnd, EndError> {
+  let Plan {
+    mut answer,
+    mut held,
+    rooms,
+    mut room,
+  } = plan(waited, reads, budget)?;
+  for ((job, items), given) in answer.jobs.iter_mut().zip(held.iter_mut()).zip(rooms) {
+    let (Some(end), Some(given)) = (job.end.as_mut(), given) else {
+      continue;
+    };
+    let reasons = std::mem::take(&mut items.reasons);
+    let failures = std::mem::take(&mut items.failures);
+    let Room::Share(share) = given else {
+      put(end, &job.job, reasons, failures, &mut room)?;
+      continue;
+    };
+    let mut left = share;
+    if cut_budget(&read_of(reads, &job.job)?.result, share)?.is_some() {
+      let cut = cuts
+        .iter()
+        .find(|cut| cut.job == job.job)
+        .ok_or_else(|| EndError::Uncut {
+          job: job.job.clone(),
+        })?;
+      let (reasons, failures) = (cut.reasons.items().to_vec(), cut.failures.items().to_vec());
+      put(end, &job.job, reasons, failures, &mut left)?;
+    } else {
+      end.reasons = take(reasons, end.reasons.total(), &mut left)?;
+      end.failures = take(framed_failures(&failures)?, end.failures.total(), &mut left)?;
+    }
+    room = room.saturating_sub(share.saturating_sub(left));
+  }
+  for (job, items) in answer.jobs.iter_mut().zip(held.iter_mut()) {
+    if let Some(end) = job.end.as_mut() {
+      let rows = std::mem::take(&mut items.rows);
+      end.tasks = take(rows, end.tasks.total(), &mut room)?;
+    }
+  }
+  Ok(answer)
+}
+
+/// The plan of the answer of a wait, from `reads` at [`Budget::MAX`], within
+/// `budget`.
+fn plan(waited: Waited, reads: &[Read], budget: Budget) -> Result<Plan, EndError> {
   let mut jobs = Vec::new();
   let mut held = Vec::new();
   for now in waited.jobs {
     let (end, items) = if now.state == JobState::Ended {
-      let read = reads
-        .iter()
-        .find(|read| read.result.job == now.job)
-        .ok_or_else(|| EndError::Unread {
-          job: now.job.clone(),
-        })?;
-      let (end, items) = framed(&now.job, read)?;
+      let (end, items) = framed(&now.job, read_of(reads, &now.job)?)?;
       (Some(end), items)
     } else {
       (None, Held::default())
@@ -346,7 +472,7 @@ pub fn end(waited: Waited, reads: &[Read], budget: Budget) -> Result<WaitEnd, En
     });
     held.push(items);
   }
-  let mut answer = WaitEnd {
+  let answer = WaitEnd {
     task_columns: jobs
       .iter()
       .any(|job| job.end.is_some())
@@ -354,18 +480,25 @@ pub fn end(waited: Waited, reads: &[Read], budget: Budget) -> Result<WaitEnd, En
     jobs,
     bound_passed: waited.bound_passed,
   };
-  let mut room = free(&answer, budget).map_err(|error| match error {
+  let room = free(&answer, budget).map_err(|error| match error {
     FitError::AnswerNoRoom { frame, budget } => EndError::NoRoom { frame, budget },
     other => EndError::Fit(other),
   })?;
-  share_failures(&mut answer.jobs, &mut held, &mut room)?;
-  for (job, items) in answer.jobs.iter_mut().zip(held.iter_mut()) {
-    if let Some(end) = job.end.as_mut() {
-      let rows = std::mem::take(&mut items.rows);
-      end.tasks = take(rows, end.tasks.total(), &mut room)?;
-    }
-  }
-  Ok(answer)
+  let rooms = rooms(&answer.jobs, &held, room)?;
+  Ok(Plan {
+    answer,
+    held,
+    rooms,
+    room,
+  })
+}
+
+/// The read of `job` in `reads`.
+fn read_of<'r>(reads: &'r [Read], job: &JobId) -> Result<&'r Read, EndError> {
+  reads
+    .iter()
+    .find(|read| read.result.job == *job)
+    .ok_or_else(|| EndError::Unread { job: job.clone() })
 }
 
 /// The part of a job's end that is never cut, with each of its lists empty
@@ -392,67 +525,126 @@ fn framed(job: &JobId, read: &Read) -> Result<(End, Held), EndError> {
   Ok((end, items))
 }
 
-/// Part 2 of the rule: the reasons, the failures, and their lines of each
-/// ended job that did not pass, in equal shares of `room`. A job whose part
-/// fits its share takes it whole, and the shares of the other jobs grow by
-/// what it leaves, until each job left needs more than its share. Each of
-/// those then takes its share, in the order of the wait. The bytes that a
-/// share does not use stay in `room`, for the rows.
-fn share_failures(
-  jobs: &mut [JobEnd],
-  held: &mut [Held],
-  room: &mut usize,
-) -> Result<(), EndError> {
+/// Part 2 of the rule: the bytes of the reasons, the failures, and their
+/// lines that each ended job that did not pass gets, in the order of the
+/// wait, in equal shares of `room`. A job whose part fits its share takes
+/// only what its part needs, and the shares of the other jobs grow by what
+/// it leaves, until each job left needs more than its share. Each of those
+/// gets its share.
+fn rooms(jobs: &[JobEnd], held: &[Held], mut room: usize) -> Result<Vec<Option<Room>>, EndError> {
+  let mut rooms = vec![None; jobs.len()];
   let mut pending = Vec::new();
-  for (at, (job, items)) in jobs.iter().zip(held.iter()).enumerate() {
+  for (at, (job, items)) in jobs.iter().zip(held).enumerate() {
     if let Some(end) = job.end.as_ref().filter(|end| end.verdict != Verdict::Pass) {
-      pending.push((at, needs(end, items)?));
+      let part = whole(end, items.reasons.clone(), items.failures.clone())?;
+      pending.push((at, part.bytes));
     }
   }
   while !pending.is_empty() {
-    let share = *room / pending.len();
-    let (whole, cut): (Vec<_>, Vec<_>) = pending.into_iter().partition(|(_, need)| *need <= share);
-    let last = whole.is_empty();
-    let parts = if last {
-      cut.iter().map(|(at, _)| (*at, share)).collect()
+    let share = room / pending.len();
+    let (fits, over): (Vec<_>, Vec<_>) =
+      pending.into_iter().partition(|(_, bytes)| *bytes <= share);
+    let last = fits.is_empty();
+    let given: Vec<(usize, Room)> = if last {
+      over
+        .iter()
+        .map(|(at, _)| (*at, Room::Share(share)))
+        .collect()
     } else {
-      whole
+      fits
+        .iter()
+        .map(|(at, bytes)| (*at, Room::Whole(*bytes)))
+        .collect()
     };
-    for (at, part) in parts {
-      let (Some(job), Some(items)) = (jobs.get_mut(at), held.get_mut(at)) else {
-        continue;
-      };
-      if let Some(end) = job.end.as_mut() {
-        let mut left = part;
-        fill(end, items, &mut left)?;
-        *room = room.saturating_sub(part.saturating_sub(left));
+    for (at, part) in given {
+      if let Room::Whole(bytes) = part {
+        room = room.saturating_sub(bytes);
+      }
+      if let Some(slot) = rooms.get_mut(at) {
+        *slot = Some(part);
       }
     }
-    pending = if last { Vec::new() } else { cut };
+    pending = if last { Vec::new() } else { over };
   }
+  Ok(rooms)
+}
+
+/// Part 2 of one end with each of its items, and the bytes by which it makes
+/// the end longer than its lists empty.
+struct Whole {
+  reasons: Shown<Reason>,
+  failures: Shown<Failure>,
+  bytes: usize,
+}
+
+/// Part 2 of `end` whole: these reasons, and these failures, each with its
+/// lines as the host gave them, with the host's totals of `end`'s lists.
+fn whole(end: &End, reasons: Vec<Reason>, failures: Vec<Failure>) -> Result<Whole, EndError> {
+  let reasons = Shown::cut(reasons, end.reasons.total())?;
+  let failures = Shown::cut(failures, end.failures.total())?;
+  let bytes = grown(&end.reasons, &reasons)?.saturating_add(grown(&end.failures, &failures)?);
+  Ok(Whole {
+    reasons,
+    failures,
+    bytes,
+  })
+}
+
+/// The bytes by which `list` is longer on the wire than `empty`, the same
+/// list with no item.
+fn grown<T: Serialize>(empty: &Shown<T>, list: &Shown<T>) -> Result<usize, EndError> {
+  let empty = size(empty).map_err(FitError::from)?;
+  let list = size(list).map_err(FitError::from)?;
+  Ok(list.saturating_sub(empty))
+}
+
+/// Puts part 2 of the end of `job` in its lists whole: these reasons and
+/// these failures, with their lines, as the host gave them. It takes their
+/// bytes from `room`, and refuses a part that needs more, so the end never
+/// passes its budget.
+fn put(
+  end: &mut End,
+  job: &JobId,
+  reasons: Vec<Reason>,
+  failures: Vec<Failure>,
+  room: &mut usize,
+) -> Result<(), EndError> {
+  let part = whole(end, reasons, failures)?;
+  let free = *room;
+  *room = free
+    .checked_sub(part.bytes)
+    .ok_or_else(|| EndError::OverRoom {
+      job: job.clone(),
+      bytes: part.bytes,
+      room: free,
+    })?;
+  end.reasons = part.reasons;
+  end.failures = part.failures;
   Ok(())
 }
 
-/// The bytes that part 2 of one end takes when none of it is cut. The host
-/// fitted its result to [`Budget::MAX`], so the part never needs more.
-fn needs(end: &End, items: &Held) -> Result<usize, EndError> {
-  let all = usize::try_from(Budget::MAX.bytes()).unwrap_or(usize::MAX);
-  let mut left = all;
-  fill(&mut end.clone(), &mut items.clone(), &mut left)?;
-  Ok(all.saturating_sub(left))
+/// The budget of a call of `result` at which the host leaves `share` bytes
+/// for the reasons, the failures, and their lines of the job of `result`:
+/// the bytes of `result` with those two lists empty, and the share. None
+/// when that is not a budget, eg under [`Budget::MIN`].
+fn cut_budget(result: &JobResult, share: usize) -> Result<Option<Budget>, EndError> {
+  let empty = JobResult {
+    reasons: Shown::cut(Vec::new(), result.reasons.total())?,
+    failures: Shown::cut(Vec::new(), result.failures.total())?,
+    ..result.clone()
+  };
+  let bytes = size(&empty).map_err(FitError::from)?.saturating_add(share);
+  Ok(
+    u32::try_from(bytes)
+      .ok()
+      .and_then(|bytes| Budget::new(bytes).ok()),
+  )
 }
 
-/// Puts part 2 of one end in its lists, within `room`, in the order of a
-/// result: the reasons, then the failures, each with its lines empty, then
-/// the lines of each failure shown.
-fn fill(end: &mut End, items: &mut Held, room: &mut usize) -> Result<(), EndError> {
-  end.reasons = take(
-    std::mem::take(&mut items.reasons),
-    end.reasons.total(),
-    room,
-  )?;
-  let whole = std::mem::take(&mut items.failures);
-  let framed = whole
+/// The failures with their lines left out, and the total of each one's
+/// lines kept: what the host shows of the failures before their lines.
+fn framed_failures(failures: &[Failure]) -> Result<Vec<Failure>, EndError> {
+  failures
     .iter()
     .map(|failure| -> Result<Failure, EndError> {
       Ok(Failure {
@@ -463,15 +655,7 @@ fn fill(end: &mut End, items: &mut Held, room: &mut usize) -> Result<(), EndErro
         lines: Shown::cut(Vec::new(), failure.lines.total())?,
       })
     })
-    .collect::<Result<Vec<_>, EndError>>()?;
-  let total = end.failures.total();
-  let mut shown = take(framed, total, room)?.into_items();
-  for (failure, held) in shown.iter_mut().zip(whole) {
-    let lines_total = held.lines.total();
-    failure.lines = take(held.lines.into_items(), lines_total, room)?;
-  }
-  end.failures = Shown::cut(shown, total)?;
-  Ok(())
+    .collect()
 }
 
 #[cfg(test)]

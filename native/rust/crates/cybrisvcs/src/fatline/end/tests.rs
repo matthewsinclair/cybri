@@ -1,21 +1,30 @@
 //! The tests of the client's end of a wait, with no host: the shape of an
 //! end, the order in which it spends its budget, and cc's rule for the jobs
 //! of one wait. A part of the acceptance test AT-9a3c7dc3.1, for
-//! AC-9a3c7dc3.1. The tests of the calls that wait_end makes, through the
-//! MCP server and the command line, are cybri's, with the fake of the
-//! facade.
+//! AC-9a3c7dc3.1. Where the end needs the host's cut of a job, the tests
+//! take it from fatline's fake, which cuts as a host does. One test drives
+//! wait_end through serve and the fake, for its second call of result. The
+//! tests of the calls that wait_end makes, through the MCP server and the
+//! command line, are cybri's, with the fake of the facade.
 //!
 //! Each budget here comes from the sizes of the answer itself, so no test
 //! rests on a count of bytes written by hand.
 
+use std::collections::BTreeMap;
+
 use super::*;
-use crate::model::calls::JobNow;
+use crate::fatline::testing::{Fake, REPLY_WAIT, client_peer, cut_result, serving};
+use crate::host::view;
+use crate::job::testdir::{TestDir, about, exited, job_ended, record, started, step_path};
+use crate::model::calls::{JobNow, Until, Window};
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::ids::{HostName, RepoName, Rev, Sha256, VerbName};
 use crate::model::lens::LensName;
+use crate::model::lines::Lines;
 use crate::model::result::{Inputs, Times};
 use crate::model::state::TaskState;
 use crate::model::verdict::Why;
+use crate::model::work::Seconds;
 use crate::wire::Untrusted;
 
 /// The bytes that the value takes on the wire, as compact JSON.
@@ -200,11 +209,17 @@ fn ended(jobs: &[&Job]) -> Waited {
   }
 }
 
-/// The end of these ended jobs within `budget`, which the test checks the
-/// answer never passes.
+/// The end of these ended jobs within `budget`, as wait_end makes it, which
+/// the test checks the answer never passes.
 fn end_of(jobs: &[&Job], budget: Budget) -> WaitEnd {
   let reads: Vec<Read> = jobs.iter().map(|each| each.read()).collect();
-  let answer = end(ended(jobs), &reads, budget).unwrap();
+  let answer = end(
+    ended(jobs),
+    &reads,
+    &cuts(&ended(jobs), &reads, budget),
+    budget,
+  )
+  .unwrap();
   let bytes = usize::try_from(budget.bytes()).unwrap();
   assert!(
     size(&answer) <= bytes,
@@ -212,6 +227,31 @@ fn end_of(jobs: &[&Job], budget: Budget) -> WaitEnd {
     size(&answer)
   );
   answer
+}
+
+/// The host's result of each job that rereads names, at the budget that it
+/// names, as fatline's fake cuts a result.
+fn cuts(waited: &Waited, reads: &[Read], budget: Budget) -> Vec<JobResult> {
+  rereads(waited, reads, budget)
+    .unwrap()
+    .iter()
+    .map(|view| cut_result(&read_of(reads, &view.job).unwrap().result, view.budget))
+    .collect()
+}
+
+/// The bytes of a budget.
+fn bytes_of(budget: Budget) -> usize {
+  usize::try_from(budget.bytes()).unwrap()
+}
+
+/// The result with its reasons and its failures empty, as the host measures
+/// it before it puts them in.
+fn emptied(result: &JobResult) -> JobResult {
+  JobResult {
+    reasons: cut(Vec::new(), result.reasons.total()),
+    failures: cut(Vec::new(), result.failures.total()),
+    ..result.clone()
+  }
 }
 
 /// The end of the job at `at` of an answer.
@@ -384,7 +424,7 @@ fn a_job_that_has_not_ended_has_no_end_and_needs_no_read() {
     }],
     bound_passed: true,
   };
-  let answer = end(waited, &[], Budget::DEFAULT).unwrap();
+  let answer = end(waited, &[], &[], Budget::DEFAULT).unwrap();
   assert_eq!(answer.jobs[0].end, None);
   assert_eq!(answer.task_columns, None);
   assert!(answer.bound_passed);
@@ -398,7 +438,7 @@ fn a_job_that_has_not_ended_has_no_end_and_needs_no_read() {
 #[test]
 fn an_ended_job_with_no_read_is_an_error() {
   let failed = Job::failed("j1", 2, &[1]);
-  let refused = end(ended(&[&failed]), &[], Budget::MAX);
+  let refused = end(ended(&[&failed]), &[], &[], Budget::MAX);
   assert!(
     matches!(refused, Err(EndError::Unread { .. })),
     "{refused:?}"
@@ -410,7 +450,7 @@ fn an_ended_job_whose_result_has_no_verdict_is_an_error() {
   let failed = Job::failed("j1", 2, &[1]);
   let mut read = failed.read();
   read.result.verdict = None;
-  let refused = end(ended(&[&failed]), &[read], Budget::MAX);
+  let refused = end(ended(&[&failed]), &[read], &[], Budget::MAX);
   assert!(
     matches!(refused, Err(EndError::NoVerdict { .. })),
     "{refused:?}"
@@ -489,7 +529,7 @@ fn an_end_keeps_the_host_s_total_of_a_list_that_the_host_cut() {
     read.status.tasks.items()[..2].to_vec(),
     read.status.tasks.total() + more,
   );
-  let answer = end(ended(&[&failed]), &[read.clone()], Budget::MAX).unwrap();
+  let answer = end(ended(&[&failed]), &[read.clone()], &[], Budget::MAX).unwrap();
   let end = end_at(&answer, 0);
   let host = &read.result;
   assert_eq!(
@@ -527,7 +567,7 @@ fn a_budget_that_cannot_hold_each_verdict_and_tally_is_refused_and_the_default_f
     "the jobs' frame of {frame} bytes fits {small}"
   );
   let reads: Vec<Read> = all.iter().map(|each| each.read()).collect();
-  let refused = end(ended(&all), &reads, Budget::MIN);
+  let refused = end(ended(&all), &reads, &[], Budget::MIN);
   assert!(
     matches!(refused, Err(EndError::NoRoom { frame: said, budget }) if said == frame && budget == small),
     "{refused:?}"
@@ -538,13 +578,18 @@ fn a_budget_that_cannot_hold_each_verdict_and_tally_is_refused_and_the_default_f
 
 #[test]
 fn the_failures_of_two_jobs_that_need_more_than_their_share_get_equal_shares() {
-  let one = Job::failed("j1", 2, &[40]);
-  let two = Job::failed("j2", 2, &[40]);
+  let one = Job::failed("j1", 2, &[120]);
+  let two = Job::failed("j2", 2, &[120]);
   let whole = end_of(&[&one, &two], Budget::MAX);
-  let answer = end_of(
-    &[&one, &two],
-    budget(size(&whole) - part_two(end_at(&whole, 0))),
-  );
+  let tight = budget(size(&whole) - part_two(end_at(&whole, 0)));
+  let reads = [one.read(), two.read()];
+  let asked: Vec<JobId> = rereads(&ended(&[&one, &two]), &reads, tight)
+    .unwrap()
+    .into_iter()
+    .map(|view| view.job)
+    .collect();
+  assert_eq!(asked, [job("j1"), job("j2")]);
+  let answer = end_of(&[&one, &two], tight);
   let (first, second) = (end_at(&answer, 0), end_at(&answer, 1));
   assert_eq!(lines_shown(first), lines_shown(second));
   assert!(lines_shown(first)[0] > 0, "{:?}", lines_shown(first));
@@ -553,10 +598,10 @@ fn the_failures_of_two_jobs_that_need_more_than_their_share_get_equal_shares() {
 
 #[test]
 fn a_job_that_needs_less_than_its_share_leaves_the_rest_to_the_others() {
-  let big = Job::failed("j2", 2, &[40]);
-  let even = end_of(&[&Job::failed("j1", 2, &[40]), &big], Budget::MAX);
+  let big = Job::failed("j2", 2, &[120]);
+  let even = end_of(&[&Job::failed("j1", 2, &[120]), &big], Budget::MAX);
   let tight = budget(size(&even) - part_two(end_at(&even, 0)));
-  let beside_big = end_of(&[&Job::failed("j1", 2, &[40]), &big], tight);
+  let beside_big = end_of(&[&Job::failed("j1", 2, &[120]), &big], tight);
   let small = Job::failed("j1", 2, &[1]);
   let beside_small = end_of(&[&small, &big], tight);
   assert!(
@@ -601,4 +646,278 @@ fn a_wait_s_default_budget_is_the_default_for_each_job_and_at_most_the_largest()
   let past = usize::try_from(Budget::MAX.bytes() / each + 1).unwrap();
   assert_eq!(default_budget(past), Budget::MAX);
   assert_eq!(default_budget(usize::MAX), Budget::MAX);
+}
+
+/// A budget at which the part 2 of `failed`'s end needs more than its share:
+/// the bytes of its whole end at the largest budget, less its rows and half
+/// of its lines.
+fn short_of(failed: &Job) -> Budget {
+  let whole = end_of(&[failed], Budget::MAX);
+  let all = end_at(&whole, 0);
+  budget(size(&whole) - items_bytes(&all.tasks) - lines_bytes(all) / 2)
+}
+
+/// The acceptance test AT-81f8306a.135, for I8793d68: a job whose part 2
+/// needs more than its share is read again at the budget that leaves the
+/// host exactly that share, and a job whose part fits its share is not.
+#[test]
+fn a_job_whose_failures_need_more_than_their_share_is_read_again_at_the_budget_that_leaves_the_host_its_share()
+ {
+  let failed = Job::failed("j1", 4, &[200]);
+  let read = failed.read();
+  let short = short_of(&failed);
+  let views = rereads(&ended(&[&failed]), std::slice::from_ref(&read), short).unwrap();
+  let frame = size(&never_cut(&end_of(&[&failed], Budget::MAX)));
+  let share = bytes_of(short) - frame;
+  let at = budget(size(&emptied(&read.result)) + share);
+  assert_eq!(
+    views,
+    [JobView {
+      job: job("j1"),
+      budget: at
+    }]
+  );
+  let none = rereads(&ended(&[&failed]), &[read], Budget::MAX).unwrap();
+  assert!(none.is_empty(), "{none:?}");
+}
+
+/// The acceptance test AT-81f8306a.136, for I8793d68: the end of a job that
+/// the host cut to its share shows the host's reasons and failures whole, so
+/// the last line that the host kept of a failure stays.
+#[test]
+fn the_end_of_a_job_that_the_host_cut_to_its_share_shows_what_the_host_kept() {
+  let failed = Job::failed("j1", 4, &[200]);
+  let read = failed.read();
+  let short = short_of(&failed);
+  let views = rereads(&ended(&[&failed]), std::slice::from_ref(&read), short).unwrap();
+  let host = cut_result(&read.result, views[0].budget);
+  let answer = end(
+    ended(&[&failed]),
+    std::slice::from_ref(&read),
+    std::slice::from_ref(&host),
+    short,
+  )
+  .unwrap();
+  assert!(size(&answer) <= bytes_of(short), "{} bytes", size(&answer));
+  let end = end_at(&answer, 0);
+  assert_eq!(
+    (&end.reasons, &end.failures),
+    (&host.reasons, &host.failures)
+  );
+  let lines = &end.failures.items()[0].lines;
+  assert!(lines.shown() > 0 && !lines.is_whole(), "{lines:?}");
+  let last = read.result.failures.items()[0].lines.items().last();
+  assert_eq!(lines.items().last(), last);
+}
+
+/// The acceptance test AT-81f8306a.137, for I8793d68: a failure with no lens
+/// and two streams, each with more lines than the share holds, through the
+/// host's own cut. The end shows the lines of the host's result at the
+/// budget that rereads names, and the last line of each stream stays.
+#[test]
+fn the_end_of_a_failure_with_two_streams_shows_the_host_s_cut_with_the_last_line_of_each() {
+  let dir = TestDir::new("end-two-streams");
+  let kinds = vec![started(0), exited(0, 1), job_ended(Verdict::Fail)];
+  let job = record(&dir, 1, kinds);
+  let stream = |name: &str| Lines {
+    held: (0..200)
+      .map(|at| Untrusted::from_text(&format!("{name} line {at}")))
+      .collect(),
+    total: 200,
+    window: Window::Tail,
+    ..Lines::default()
+  };
+  let parts = vec![stream("stderr"), stream("stdout")];
+  let lines = BTreeMap::from([(step_path(0), parts.clone())]);
+  let host = |budget: Budget| {
+    view::result(&job, JobState::Ended, &about(), lines.clone(), budget).unwrap()
+  };
+  let read = Read {
+    status: view::status(&job, JobState::Ended, Budget::MAX).unwrap(),
+    result: host(Budget::MAX),
+  };
+  let waited = Waited {
+    jobs: vec![JobNow {
+      job: job.id.clone(),
+      state: JobState::Ended,
+    }],
+    bound_passed: false,
+  };
+  // Twice the smallest budget, so that the share of the job leaves the host
+  // a budget.
+  let within = budget(2 * bytes_of(Budget::MIN));
+  let views = rereads(&waited, std::slice::from_ref(&read), within).unwrap();
+  let cut = host(views[0].budget);
+  let answer = end(
+    waited,
+    std::slice::from_ref(&read),
+    std::slice::from_ref(&cut),
+    within,
+  )
+  .unwrap();
+  let shown = &end_at(&answer, 0).failures.items()[0].lines;
+  assert_eq!(shown, &cut.failures.items()[0].lines);
+  assert!(!shown.is_whole(), "{shown:?}");
+  let lasts: Vec<&Untrusted> = parts.iter().filter_map(|part| part.held.last()).collect();
+  assert!(
+    lasts.iter().all(|last| shown.items().contains(last)),
+    "{shown:?}"
+  );
+}
+
+/// The acceptance test AT-81f8306a.138, for I8793d68: when the budget that
+/// leaves the host a job's share is under the smallest budget, the end asks
+/// the host for nothing more. It cuts the reasons and the failures as the
+/// host does, and shows each failure's lines empty, with their total.
+#[test]
+fn a_share_that_no_budget_leaves_the_host_shows_each_failure_with_its_lines_empty() {
+  let ids = ["j1", "j2", "j3", "j4"];
+  let jobs: Vec<Job> = ids
+    .into_iter()
+    .map(|id| Job::failed(id, 2, &[60]))
+    .collect();
+  let all: Vec<&Job> = jobs.iter().collect();
+  let reads: Vec<Read> = all.iter().map(|each| each.read()).collect();
+  let whole = end_of(&all, Budget::MAX);
+  let under = bytes_of(Budget::MIN) - size(&emptied(&reads[0].result)) - 1;
+  assert!(
+    part_two(end_at(&whole, 0)) > under,
+    "a job's part fits a share of {under} bytes"
+  );
+  let short = budget(size(&never_cut(&whole)) + under * all.len());
+  let views = rereads(&ended(&all), &reads, short).unwrap();
+  assert!(views.is_empty(), "{views:?}");
+  let answer = end(ended(&all), &reads, &[], short).unwrap();
+  assert!(size(&answer) <= bytes_of(short), "{} bytes", size(&answer));
+  let shown: Vec<Framed<'_>> = answer
+    .jobs
+    .iter()
+    .filter_map(|each| each.end.as_ref())
+    .map(|end| (&end.reasons, counts_of_lines(&end.failures)))
+    .collect();
+  let held: Vec<Framed<'_>> = reads
+    .iter()
+    .map(|read| {
+      let lines: Vec<(u64, u64)> = read
+        .result
+        .failures
+        .items()
+        .iter()
+        .map(|failure| (0, failure.lines.total()))
+        .collect();
+      (&read.result.reasons, lines)
+    })
+    .collect();
+  assert_eq!(shown, held);
+}
+
+/// The reasons of an end, and the count shown and the total of the lines of
+/// each of its failures.
+type Framed<'a> = (&'a Shown<Reason>, Vec<(u64, u64)>);
+
+/// The count shown and the total of the lines of each failure of a list.
+fn counts_of_lines(failures: &Shown<Failure>) -> Vec<(u64, u64)> {
+  failures
+    .items()
+    .iter()
+    .map(|failure| (failure.lines.shown(), failure.lines.total()))
+    .collect()
+}
+
+/// The acceptance test AT-81f8306a.139, for I8793d68: a job whose part fits
+/// its share keeps each line that the host kept of a list that the host
+/// cut, also when the list's total has more digits than its count shown.
+#[test]
+fn a_job_that_fits_its_share_keeps_each_line_that_the_host_kept_of_a_list_that_it_cut() {
+  let failed = Job::failed("j1", 2, &[9]);
+  let mut read = failed.read();
+  let mut failures = read.result.failures.items().to_vec();
+  // A total with one digit more than the count of the lines shown.
+  let total = failures[0].lines.total() * 10;
+  failures[0].lines = cut(failures[0].lines.items().to_vec(), total);
+  read.result.failures = cut(failures, read.result.failures.total());
+  let answer = end(ended(&[&failed]), &[read.clone()], &[], Budget::MAX).unwrap();
+  assert_eq!(end_at(&answer, 0).failures, read.result.failures);
+}
+
+/// The acceptance test AT-81f8306a.140, for I8793d68: wait_end reads the
+/// result of a job whose failure needs more than its share once more, at
+/// the budget that rereads names, and the end shows what the host gave at
+/// that budget, with the last line of the failure.
+#[test]
+fn a_wait_reads_the_result_again_at_the_share_of_a_job_whose_failure_needs_more() {
+  let fake = Fake::default();
+  fake.give_verdict(Some(Verdict::Fail));
+  let lines: Vec<Untrusted> = (0..200)
+    .map(|at| Untrusted::from_text(&format!("line {at} of the log of a run that failed")))
+    .collect();
+  fake.give_failure(lines.clone());
+  let wait = Wait {
+    jobs: vec![job("j1")],
+    until: Until::All,
+    bound: Seconds(60),
+  };
+  // Twice the smallest budget, so that the share of the job leaves the host
+  // a budget.
+  let within = budget(2 * bytes_of(Budget::MIN));
+  let mut answer = None;
+  serving(&fake, 1, |connector| {
+    let stream = connector.stream();
+    stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+    let mut client = Client::over(stream, &client_peer()).unwrap();
+    answer = Some(wait_end(&mut client, &wait, within).unwrap());
+  })
+  .assert_clean();
+  assert_eq!(
+    fake.methods(),
+    [
+      Method::Hello,
+      Method::Wait,
+      Method::Status,
+      Method::Result,
+      Method::Result
+    ]
+  );
+  let again = fake.calls().pop().unwrap();
+  let view: JobView = serde_json::from_value(again.params).unwrap();
+  let host: JobResult = serde_json::from_value(again.result.unwrap()).unwrap();
+  assert!(view.budget < Budget::MAX, "{view:?}");
+  let answer = answer.unwrap();
+  let end = end_at(&answer, 0);
+  assert_eq!(end.failures, host.failures);
+  let shown = &end.failures.items()[0].lines;
+  assert!(!shown.is_whole(), "{shown:?}");
+  assert_eq!(shown.items().last(), lines.last());
+}
+
+/// The acceptance test AT-81f8306a.141, for I8793d68: an end that needs the
+/// host's result of a job at its share, and has none, is an error that
+/// names the job.
+#[test]
+fn an_end_with_no_cut_of_a_job_that_needs_one_is_an_error() {
+  let failed = Job::failed("j1", 4, &[200]);
+  let refused = end(ended(&[&failed]), &[failed.read()], &[], short_of(&failed));
+  assert!(
+    matches!(&refused, Err(EndError::Uncut { job: named }) if *named == job("j1")),
+    "{refused:?}"
+  );
+}
+
+/// The acceptance test AT-81f8306a.142, for I8793d68: a result of the host at
+/// a share that takes more than the share is an error, so the end never
+/// passes its budget.
+#[test]
+fn a_cut_that_takes_more_than_its_share_is_an_error() {
+  let failed = Job::failed("j1", 4, &[200]);
+  let read = failed.read();
+  let refused = end(
+    ended(&[&failed]),
+    std::slice::from_ref(&read),
+    std::slice::from_ref(&read.result),
+    short_of(&failed),
+  );
+  assert!(
+    matches!(&refused, Err(EndError::OverRoom { job: named, .. }) if *named == job("j1")),
+    "{refused:?}"
+  );
 }

@@ -36,18 +36,21 @@ use crate::model::config;
 use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::facts::Facts;
 use crate::model::grant::{Ceiling, EffectClass};
-use crate::model::ids::{HostName, IdentityName, JobId, LaneName, RepoName, Rev, Sha256, VerbName};
+use crate::model::ids::{
+  HostName, IdentityName, JobId, LaneName, RepoName, Rev, Sha256, TaskPath, VerbName,
+};
 use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
-use crate::model::result::{Inputs, JobResult, JobStatus, Times};
-use crate::model::state::JobState;
+use crate::model::result::{Failure, Inputs, JobResult, JobStatus, Times};
+use crate::model::state::{JobState, TaskEnd};
 use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
 use crate::model::verbs::ArgsShape;
-use crate::model::verdict::{Tally, Verdict};
+use crate::model::verdict::{Reason, Tally, Verdict, Why};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
+use crate::wire::budget::Budget;
 use crate::wire::hello::Peer;
 use crate::wire::method::Method;
-use crate::wire::shown::Shown;
+use crate::wire::shown::{self, Shown};
 use crate::wire::untrusted::Untrusted;
 
 /// The longest time that a test's client waits for a line from the host. A
@@ -210,6 +213,9 @@ pub struct Fake {
   approves_local: bool,
   /// The jobs that `approvals.list` shows.
   parked: Mutex<Vec<ParkedJob>>,
+  /// The lines of the one failure of the job's result, on its first task.
+  /// With none, the result has no failure.
+  failure: Mutex<Option<Vec<Untrusted>>>,
 }
 
 impl Fake {
@@ -312,6 +318,13 @@ impl Fake {
   /// ended, and its result has no verdict.
   pub fn give_verdict(&self, verdict: Option<Verdict>) {
     *self.verdict.lock().unwrap() = verdict;
+  }
+
+  /// Sets one failure of the job's result, on its first task, with these
+  /// lines and one reason. `result` gives them cut to the asked budget by
+  /// [`cut_result`], as a host cuts a result.
+  pub fn give_failure(&self, lines: Vec<Untrusted>) {
+    *self.failure.lock().unwrap() = Some(lines);
   }
 
   /// Sets whether a wait's bound passes before its jobs end.
@@ -534,6 +547,10 @@ impl Answer for Fake {
         ended: None,
       },
     };
+    let result = match self.failure.lock().unwrap().clone() {
+      Some(lines) => cut_result(&with_failure(result, lines), view.budget),
+      None => result,
+    };
     self.answer(Method::Result, caller, &view, result)
   }
 
@@ -735,6 +752,64 @@ pub fn parked_job(work: Work) -> ParkedJob {
     tasks,
     work,
   }
+}
+
+/// `result` with one failure, on the first task of [`work`], with these
+/// lines, and its reason: the whole result that the fake holds.
+fn with_failure(result: JobResult, lines: Vec<Untrusted>) -> JobResult {
+  let task = TaskPath::Step { step: 0 };
+  JobResult {
+    reasons: Shown::all(vec![Reason {
+      task,
+      why: Why::Exit { code: 1 },
+    }]),
+    failures: Shown::all(vec![Failure {
+      task,
+      verb: VerbName::parse("lint").unwrap(),
+      args: Vec::new(),
+      end: TaskEnd::Exited { code: 1 },
+      lines: Shown::all(lines),
+    }]),
+    ..result
+  }
+}
+
+/// `whole` cut to `budget` as a host cuts a result, for the tests: its
+/// reasons first, then its failures, then the lines of each failure shown,
+/// each list with the bytes that are left. It keeps the last lines of each
+/// failure, as a host keeps the last lines of a stream. The host's own rule,
+/// for each stream of a failure, is host::view's.
+pub fn cut_result(whole: &JobResult, budget: Budget) -> JobResult {
+  let mut cut = JobResult {
+    reasons: Shown::cut(Vec::new(), whole.reasons.total()).unwrap(),
+    failures: Shown::cut(Vec::new(), whole.failures.total()).unwrap(),
+    ..whole.clone()
+  };
+  let mut free = shown::free(&cut, budget).unwrap();
+  let reasons = whole.reasons.items().to_vec();
+  cut.reasons = shown::take(reasons, whole.reasons.total(), &mut free).unwrap();
+  let framed = whole
+    .failures
+    .items()
+    .iter()
+    .map(|failure| Failure {
+      lines: Shown::cut(Vec::new(), failure.lines.total()).unwrap(),
+      ..failure.clone()
+    })
+    .collect();
+  let mut failures = shown::take(framed, whole.failures.total(), &mut free)
+    .unwrap()
+    .into_items();
+  for (failure, held) in failures.iter_mut().zip(whole.failures.items()) {
+    let last = held.lines.items().iter().rev().cloned().collect();
+    let mut kept = shown::take(last, held.lines.total(), &mut free)
+      .unwrap()
+      .into_items();
+    kept.reverse();
+    failure.lines = Shown::cut(kept, held.lines.total()).unwrap();
+  }
+  cut.failures = Shown::cut(failures, whole.failures.total()).unwrap();
+  cut
 }
 
 /// A new ed25519 key at `key` with no passphrase, which ssh-keygen makes for

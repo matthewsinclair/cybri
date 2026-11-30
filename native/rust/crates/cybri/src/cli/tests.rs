@@ -197,7 +197,7 @@ fn wait_gives_the_end_of_a_job_that_has_ended_through_fatline_s_end() {
     status: result_at(&fake, 2),
     result: result_at(&fake, 3),
   };
-  let want = end(waited, &[read], default_budget(1)).unwrap();
+  let want = end(waited, &[read], &[], default_budget(1)).unwrap();
   assert_eq!(
     json_line(report.out.as_deref()),
     serde_json::to_value(&want).unwrap()

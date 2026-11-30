@@ -484,7 +484,7 @@ fn a_wait_whose_job_has_ended_gives_its_end_from_a_wait_a_status_and_a_result_on
     status: result_of::<JobStatus>(&fake, Method::Status),
     result: result_of::<JobResult>(&fake, Method::Result),
   };
-  let want = end(waited, &[read], default_budget(1)).unwrap();
+  let want = end(waited, &[read], &[], default_budget(1)).unwrap();
   assert_eq!(
     result["structuredContent"],
     serde_json::to_value(&want).unwrap()
