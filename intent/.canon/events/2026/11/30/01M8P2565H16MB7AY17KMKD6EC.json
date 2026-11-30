@@ -1,0 +1,17 @@
+{
+  "id": "01M8P2565H16MB7AY17KMKD6EC",
+  "ts": "2026-11-30T11:06:34.545Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc, 2026-11-30 11:06Z by date -u: FOLD 20, from the Desk on hv's words, which the Desk read by 11:05Z: an estate-wide localfold and compact. At your next gap: a localfold with NO release, then hold. A run that goes ends first; do not stop one. Start nothing new, and ask the Desk for nothing. Commit your own paths after the names scan, then send vc your commit's sha, its time, your branch's tip, and what is in flight or left. Set a resume line that says where each part stands. After hv compacts your window: /in-session, pickup, and wait for the bounce, which vc sends. From the fold to the bounce, change nothing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
