@@ -92,8 +92,8 @@ cybri_approver_line() {
 # name by the bin dir's absolute path, a key of the install's type in
 # base64, and the mark with the name. It gives 1, and prints nothing, for
 # each other line. It is the one parser of a key line: the reader of the
-# record (cybri_read_key_record), cybri_line_key, and the probe's report of
-# each line call it.
+# record (cybri_read_key_record) and the probe's report of each line call
+# it.
 cybri_line_parts() {
   local address type key mark name kind line
   [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):(${cybri_name_form})\$" ]] || return 1
@@ -111,30 +111,18 @@ cybri_line_parts() {
 
 # cybri_identity_grant <name>: the identity's entry in the policy's
 # identities, as the install writes it: the project devbin up to the ceiling
-# build, no secret, and two transfers at once. The probe looks for the whole
-# entry in the policy.
+# build, no secret, and two transfers at once. The probe compares the whole
+# policy with the fill (cybri_fill_policy).
 cybri_identity_grant() {
   print -r -- "\"$1\": {\"projects\": [\"devbin\"], \"ceiling\": \"build\", \"secrets\": [], \"transfers_at_once\": 2}"
 }
 
 # cybri_approver_entry <name> <key>: the policy's approver (hv's decision
 # 94): its name and its public key, "<type> <base64>", with which cybrid
-# checks the signature of each approval. The probe looks for the whole entry
-# in the policy.
+# checks the signature of each approval. The probe compares the whole policy
+# with the fill (cybri_fill_policy).
 cybri_approver_entry() {
   print -r -- "{\"identity\": \"$1\", \"key\": \"$2\"}"
-}
-
-# cybri_line_key <line>: the public key of the approver's line of the record
-# of the key lines, "<type> <base64>", or 1 when the line is not an
-# approver's line of the install's form (cybri_line_parts).
-cybri_line_key() {
-  local text
-  local -a parts
-  text=$(cybri_line_parts "$1") || return 1
-  parts=(${(s: :)text})
-  [[ $parts[1] == approver ]] || return 1
-  print -r -- "$parts[4] $parts[5]"
 }
 
 # cybri_read_key_record: reads the record of the key lines by the one set of

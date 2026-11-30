@@ -12,9 +12,10 @@
 # public record takes only the probe's count of checks. The record of the
 # key lines must be one that the install reads by its rules of a valid
 # record (cybri_read_key_record, layout-added.zsh), so the probe and the
-# install's second form take the same records. The policy must name the
-# approver of the record with the public key of its line, or no approver
-# when the record has none.
+# install's second form take the same records. The policy must be the
+# install's fill of this checkout's template for the record's identities
+# and approver (cybri_fill_policy, layout-added.zsh), byte for byte, and the
+# report shows each line that differs.
 #
 # On macOS, eg gyges (ST1d6c2e2/977d), the probe reads the task's HOME of
 # gyges's policy in the place of the gates' dirs, and cybrid's launchd agent
@@ -190,12 +191,6 @@ plist_args() {
     plist_is ProgramArguments.2 $cybri_policy
 }
 
-# True if the policy names no jobs_run_in, so that each job's cymgr runs in
-# a session of its own, the only way on macOS.
-no_jobs_run_in() {
-  lacks -F -- '"jobs_run_in"' $cybri_policy
-}
-
 # True if the key line is in authorized_keys, and no other line there holds
 # its key.
 one_line() {
@@ -218,14 +213,32 @@ record_reads() {
   return 1
 }
 
-# True if the policy names the approver $1 with the public key of its line $2
-# of the record of the key lines (cybri_approver_entry, layout-added.zsh).
-# An empty name, or a line with no key, is never true.
-policy_names_approver() {
-  local key
-  [[ -n $1 ]] || return 1
-  key=$(cybri_line_key "$2") || return 1
-  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy
+# policy_fill: the policy that the install writes for the record of the key
+# lines: the fill of this checkout's template (cybri_fill_policy,
+# layout-added.zsh) for the record's identities and approver, which the
+# reader of the record gives. It stops for a record that the install does
+# not read, so a caller runs it in a subshell.
+policy_fill() {
+  cybri_read_key_record
+  cybri_fill_policy "$cybri_record_approver" "$cybri_record_approver_key" $cybri_record_names
+}
+
+# True if the policy file is the install's fill for the record, byte for
+# byte, as plist_layout checks the agent's plist, so the probe holds no copy
+# of the template's text. The lines that differ, or why there is no fill, go
+# into policy_diff, which the report shows after the check.
+policy_diff=
+policy_is_fill() {
+  local fill
+  policy_diff=
+  if ! fill=$(policy_fill 2>&1); then
+    policy_diff="there is no fill: ${fill#$who: }"
+    return 1
+  fi
+  [[ -f $cybri_policy ]] || return 1
+  [[ "$(<$cybri_policy)" == "$fill" ]] && return 0
+  policy_diff=$(diff -- <(print -r -- $fill) $cybri_policy | head -n 20) || true
+  return 1
 }
 
 # True if the secrets' directory is there, as cybrid's read of a value needs
@@ -237,21 +250,6 @@ secrets_dir_right() {
   [[ -z $fault ]]
 }
 
-# The pairs of devbin's env in this checkout's policy.json.in that hold no
-# place for the install to fill, one on each line, eg "CARGO_NET_OFFLINE":
-# "true": each line of that env at an indent of 8 whose value has no @, with
-# no indent and no comma. The probe checks that the policy holds each one,
-# so it holds no name or value of its own for them. It fails if grep finds
-# no such line, or cannot read the file.
-template_pairs() {
-  local text line
-  text=$(cybri_grep -E -- '^        "[A-Z_][A-Z0-9_]*": "[^"@]*",?$' $here/policy.json.in) || return 1
-  for line in "${(@f)text}"; do
-    line=${line#        }
-    print -r -- ${line%,}
-  done
-}
-
 check "the record of the binaries is at $cybri_binaries_record" test -f $cybri_binaries_record
 if [[ -f $cybri_binaries_record ]]; then
   say "the record's $(head -n 1 $cybri_binaries_record)"
@@ -261,31 +259,16 @@ if [[ -f $cybri_binaries_record ]]; then
 fi
 
 check "the policy file is at $cybri_policy" test -f $cybri_policy
+# The policy, whole: it must be the install's fill of this checkout's
+# template, gyges's on macOS and kovacs's on Linux, for the record's
+# identities and approver, byte for byte. The probe does not judge the
+# template itself: tests/cases.bats has cybrid's reader read each fill, and
+# try-macos.zsh's case install checks gyges's fill by its values.
+check "the policy is the install's fill of this checkout's template, for the record's identities and approver" policy_is_fill
+for line in ${(f)policy_diff}; do say "the policy differs from the fill: $line"; done
 if [[ -n $cybri_macos ]]; then
-  check "the policy names no jobs_run_in, so each job's cymgr runs in a session of its own" no_jobs_run_in
-  check "the policy gives devbin the task's HOME, $cybri_task_home" \
-    cybri_grep -qF -- "\"HOME\": \"$cybri_task_home\"" $cybri_policy
-  check "the policy gives devbin the PATH of Homebrew's bin dir and the system's dirs, $cybri_macos_path" \
-    cybri_grep -qF -- "\"PATH\": \"$cybri_macos_path\"" $cybri_policy
   check "the task's HOME is a directory" test -d $cybri_task_home
 else
-  check "the policy runs each job in a unit of the user's systemd" \
-    cybri_grep -qF -- '"jobs_run_in": "systemd_user"' $cybri_policy
-  check "the policy gives devbin the gates' HOME, $gates_home" \
-    cybri_grep -qF -- "\"HOME\": \"$gates_home\"" $cybri_policy
-  check "the policy gives devbin the PATH of the gates' links dir and the system's dirs, $gates_path" \
-    cybri_grep -qF -- "\"PATH\": \"$gates_path\"" $cybri_policy
-  # The env pairs of a job's task with no place to fill (hv's decision 51,
-  # ruling one), from this checkout's policy.json.in. A grep that finds no
-  # pair, or cannot read the file, gives no pair, so the check of the count
-  # gives NOT.
-  pairs=(${(f)"$(template_pairs 2>/dev/null)"}) || pairs=()
-  check "policy.json.in gives devbin's tasks a pair with no place to fill" test ${#pairs} -gt 0
-  for pair in $pairs; do
-    name=${${pair#\"}%%\"*}
-    check "the policy gives devbin's tasks $name as policy.json.in has it" cybri_grep -qF -- "$pair" $cybri_policy
-  done
-
   # The gates' HOME and their links dir (hv's decision 42).
   check "the gates' HOME is a directory" test -d $gates_home
   check "the gates' links dir is a directory" test -d $gates_bin
@@ -356,7 +339,8 @@ check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys
 if [[ -f $cybri_keys_record ]]; then
   check "the install reads the record of the key lines, by its rules of a valid record" record_reads
   [[ -z $record_fault ]] || say "the record's fault: ${record_fault#$who: }"
-  approvers=0
+  # Each line, in authorized_keys. The policy's check above covers each
+  # identity's grant and the approver's entry.
   for line in "${(@f)$(<$cybri_keys_record)}"; do
     [[ -n $line ]] || continue
     if ! parts=$(cybri_line_parts "$line"); then
@@ -365,20 +349,10 @@ if [[ -f $cybri_keys_record ]]; then
     fi
     part=(${(s: :)parts})
     name=$part[3]
-    if [[ $part[1] == approver ]]; then
-      approvers=$(( approvers + 1 ))
-      say "key line of the approver $name: $(cybri_masked $line)"
-      check "the key line of the approver $name is in authorized_keys, and no other line holds its key" one_line "$line"
-      check "the policy names the approver $name, with the public key of its line" \
-        policy_names_approver "$name" "$line"
-      continue
-    fi
+    [[ $part[1] == identity ]] || name="the approver $name"
     say "key line of $name: $(cybri_masked $line)"
     check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
-    check "the policy gives the identity $name the install's grant (cybri_identity_grant)" \
-      cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy
   done
-  (( approvers )) || check "the policy names no approver" cybri_grep -qF -- '"approver": null' $cybri_policy
 fi
 
 if [[ -n $cybri_macos ]]; then

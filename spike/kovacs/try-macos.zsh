@@ -544,13 +544,14 @@ case_probe() {
   must "the probe names the jobs that run" out_has "jobs that run: 0"
   refused "the probe calls systemctl" log_has "systemctl"
   must "the probe checks the secrets' directory" out_has "ok   the secrets' directory"
-  must "the probe checks core's whole grant" out_has "ok   the policy gives the identity core the install's grant"
-  must "the probe checks that the policy names no approver" out_has "ok   the policy names no approver"
+  must "the probe checks the whole policy, with core's grant and no approver" \
+    out_has "ok   the policy is the install's fill of this checkout's template"
   OLD='"core": {"projects": ["devbin"], "ceiling": "build"' NEW='"core": {"projects": ["devbin"], "ceiling": "change"' \
     perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/' $home/.config/cybri/policy.json
   must "a hand edit gives core the ceiling change" policy_is .identities.core.ceiling change
   refused "the probe passes when core's grant is not the install's" script probe
-  must "it says NOT for core's grant" out_has "NOT  the policy gives the identity core the install's grant"
+  must "it says NOT for the policy" out_has "NOT  the policy is the install's fill of this checkout's template"
+  must "it shows the line of the policy that differs" out_has "the policy differs from the fill: >"
 }
 
 case_remove() {
@@ -748,8 +749,8 @@ case_approver_first() {
   must "the probe passes" script probe
   must "the probe reads the record, with the approver's line" \
     out_has "ok   the install reads the record of the key lines, by its rules of a valid record"
-  must "the probe checks that the policy names the approver" \
-    out_has "ok   the policy names the approver hv, with the public key of its line"
+  must "the probe checks the whole policy, with the approver" \
+    out_has "ok   the policy is the install's fill of this checkout's template"
   must "the remove passes" script remove
   must "authorized_keys is as it was, byte for byte" same_keys before
   must "no place of the install is left" same_listing before
@@ -814,7 +815,7 @@ case_approver_key() {
     perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/' $home/.config/cybri/policy.json
   must "the case gives the policy another key for the approver" policy_is .approver.key "$(pub_of $root/hv2.pub)"
   refused "the probe passes when the policy's approver key is not the one of its line" script probe
-  must "it says NOT for the approver" out_has "NOT  the policy names the approver hv, with the public key of its line"
+  must "it says NOT for the policy" out_has "NOT  the policy is the install's fill of this checkout's template"
   cp $dir/policy.ok $home/.config/cybri/policy.json
   must "--policy alone passes" script install --policy
   must "the policy still holds the approver's public key, after --policy alone" \
@@ -1237,7 +1238,6 @@ add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4, "memory_
 add_red 21 install "NOT  the policy's lane bats has no memory limit, because macOS has no cgroups"
 add_plant policy-gyges.json.in '  "approver": @APPROVER@,' '  "approver": "hv",'
 add_red 22 install "NOT  the policy names no approver, with no --approver"
-add_red 22 probe "probe: NOT  the policy names no approver"
 add_plant layout-added.zsh '\"ceiling\": \"build\"' '\"ceiling\": \"change\"'
 add_red 23 install "NOT  the policy gives core the ceiling build"
 add_plant install.zsh '  run mkdir -m 0700 -- $dir' '  true'
@@ -1248,7 +1248,7 @@ add_red 25 install "NOT  the install makes the secrets' directory, empty, at mod
 add_red 25 probe "probe: NOT  the secrets' directory"
 add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_secrets_dir=$HOME/.cybri-secrets'
 add_red 26 install "is not in the data dir"
-add_plant probe.zsh 'cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy' 'true'
+add_plant probe.zsh '  [[ "$(<$cybri_policy)" == "$fill" ]] && return 0' '  return 0'
 add_red 27 probe "NOT  the probe passes when core's grant is not the install's"
 add_plant install.zsh '    not_reserved "the identity" "$name"' '    true'
 add_red 28 reserved_refused "NOT  the first form passes with the identity local"
@@ -1269,8 +1269,8 @@ add_red 35 approver_first "NOT  the policy names the approver hv"
 add_red 35 approver_second "NOT  the policy names the approver hv"
 add_plant layout-added.zsh '    line=$(cybri_approver_line $address $name $type $key)' '    line=$(cybri_key_line $address $name $type $key)'
 add_red 36 approver_first "probe: NOT  the install reads the record of the key lines, by its rules of a valid record"
-add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  false'
-add_red 37 approver_first "probe: NOT  the policy names the approver hv"
+add_plant probe.zsh '  cybri_fill_policy "$cybri_record_approver" "$cybri_record_approver_key" $cybri_record_names' '  cybri_fill_policy "" "" $cybri_record_names'
+add_red 37 approver_first "probe: NOT  the policy is the install's fill of this checkout's template"
 add_plant install.zsh '    address=$cybri_record_address' '    address=10.0.0.2'
 add_red 38 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
 add_plant install.zsh '    [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"' '    true'
@@ -1338,9 +1338,9 @@ add_red 65 cases_refused "NOT  it checks the policy that it writes"
 add_plant install.zsh '  approver_key=$pair' '  approver_key="$cybri_key_type ${seen[1]}"'
 add_red 66 approver_key "NOT  the policy holds the approver's public key"
 add_plant layout-added.zsh '      cybri_record_approver_key="$part[4] $part[5]"' '      cybri_record_approver_key=$part[4]'
-add_red 67 approver_key "NOT  the policy still holds the approver's public key, after --policy alone"
-add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  cybri_grep -qF -- "\"approver\": {\"identity\": \"$1\"" $cybri_policy'
-add_red 68 approver_key "NOT  the probe passes when the policy's approver key is not the one of its line"
+add_red 67 approver_key "probe: NOT  the policy is the install's fill of this checkout's template, for the record's identities and approver"
+add_plant probe.zsh 'for line in ${(f)policy_diff}; do say "the policy differs from the fill: $line"; done' ':'
+add_red 68 probe "NOT  it shows the line of the policy that differs"
 add_plant install.zsh '    read_approver $address' '    read_approver $address; approver_key=${approver_key%% *}'
 add_red 69 approver_key "NOT  the policy holds the approver's public key, from the second form"
 add_plant layout-added.zsh '  (( ${#cybri_record_names} )) || die "no identity'\''s name in $record"' '  true'
