@@ -20,6 +20,11 @@ use crate::model::verbs::ArgsWhy;
 use crate::model::work::WorkError;
 use crate::wire::{ErrorKind, Method};
 
+/// The next step of an `internal` error, whether the host gives it
+/// ([`Refusal::Internal`]) or the bridge does.
+pub const INTERNAL_NEXT: &str =
+  "call again once, and if the host fails again, tell the host's owner";
+
 /// Why the host does not do what a call asks. Each variant is one error
 /// kind of the host's side, or `internal`. Its fields go on the wire as the
 /// error's detail, an object with no tag, because the kind names the
@@ -341,9 +346,7 @@ impl Refusal {
         "finish an open transfer, or wait until an idle one goes, then send the first chunk again"
           .to_owned()
       }
-      Refusal::Internal { .. } => {
-        "call again once, and if the host fails again, tell the host's owner".to_owned()
-      }
+      Refusal::Internal { .. } => INTERNAL_NEXT.to_owned(),
     }
   }
 }
