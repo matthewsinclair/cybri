@@ -51,7 +51,7 @@
 
 use std::env;
 use std::ffi::{OsString, c_int};
-use std::fs::{self, File, OpenOptions, Permissions};
+use std::fs::{self, File, Permissions};
 use std::io::{self, Write};
 use std::iter;
 use std::mem;
@@ -60,6 +60,7 @@ use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
 use std::process::{self, ExitCode};
 use std::thread;
+use std::time::Duration;
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
@@ -71,7 +72,7 @@ use cybrisvcs::host::policy::{self, FileError, HostOs};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::{Config, Host, HostError, VERSION};
 use cybrisvcs::job::files::JobDir;
-use cybrisvcs::job::run::{own_session, run_dir};
+use cybrisvcs::job::run::{LockError, own_session, run_dir, take_lock};
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
 use signal_hook::consts::{SIGINT, SIGTERM};
@@ -97,10 +98,6 @@ pub const CASES_UNREAD: u8 = 2;
 /// The option of cybrid cases that names the system of the host that the
 /// policy is read for.
 pub const OS_OPTION: &str = "--os";
-
-/// The file in the state directory that a cybrid holds while it runs, so
-/// that no second cybrid takes the same jobs.
-pub const STATE_LOCK: &str = "cybrid.lock";
 
 /// The name that cybrid gives itself at `hello`.
 pub const NAME: &str = "cybrid";
@@ -544,7 +541,8 @@ fn one_line(text: &str) -> String {
 /// SIGINT. Each job's cymgr is this program, started by its own path.
 fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
   let file = policy::read(policy_file)?;
-  let held = hold(&file.state_dir)?;
+  let state = StateDir::new(&file.state_dir);
+  let held = hold(&state)?;
   let socket = socket_from_env()?;
   // cybrid catches the signals before its socket takes a connection, so
   // each signal that comes once a client can connect stops it in order.
@@ -555,7 +553,6 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
     path: PathBuf::from(NAME),
     source,
   })?;
-  let state = StateDir::new(&file.state_dir);
   let transfers = state.transfers();
   let mirror =
     HostMirror::open(file.policy.clone(), file.repos.clone(), &transfers).map_err(|source| {
@@ -697,35 +694,26 @@ fn passing(error: &io::Error) -> bool {
 }
 
 /// Makes the state directory if it is not there, and holds its lock for as
-/// long as the file stays open, so that no second cybrid takes its jobs.
-fn hold(state_dir: &Path) -> Result<File, DaemonError> {
-  fs::create_dir_all(state_dir).map_err(|source| DaemonError::Io {
+/// long as the file stays open, so that no second cybrid takes its jobs. A
+/// lock that another cybrid holds is refused at once.
+fn hold(state: &StateDir) -> Result<File, DaemonError> {
+  let root = state.root();
+  fs::create_dir_all(root).map_err(|source| DaemonError::Io {
     what: "make the state directory",
-    path: state_dir.to_owned(),
+    path: root.to_owned(),
     source,
   })?;
-  let path = state_dir.join(STATE_LOCK);
-  let lock = OpenOptions::new()
-    .create(true)
-    .truncate(false)
-    .write(true)
-    .open(&path)
-    .map_err(|source| DaemonError::Io {
-      what: "open the lock",
-      path: path.clone(),
-      source,
-    })?;
-  match lock.try_lock() {
-    Ok(()) => Ok(lock),
-    Err(fs::TryLockError::WouldBlock) => Err(DaemonError::StateHeld {
-      path: state_dir.to_owned(),
-    }),
-    Err(fs::TryLockError::Error(source)) => Err(DaemonError::Io {
+  let path = state.lock();
+  take_lock(&path, Duration::ZERO).map_err(|error| match error {
+    LockError::Held => DaemonError::StateHeld {
+      path: root.to_owned(),
+    },
+    LockError::Io(source) => DaemonError::Io {
       what: "take the lock",
       path,
       source,
-    }),
-  }
+    },
+  })
 }
 
 /// Listens on the socket. It makes the socket's directory with mode

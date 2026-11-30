@@ -110,6 +110,12 @@ impl StateDir {
     self.root.join("transfers")
   }
 
+  /// The lock that a cybrid holds while it runs, so that no second cybrid
+  /// takes the same jobs ([`take_lock`](crate::job::run::take_lock)).
+  pub fn lock(&self) -> PathBuf {
+    self.root.join("cybrid.lock")
+  }
+
   /// The directory of the job `id`.
   pub fn job(&self, id: &JobId) -> JobDir {
     JobDir::new(self.jobs().join(id.as_str()))

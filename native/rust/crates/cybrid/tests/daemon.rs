@@ -24,6 +24,7 @@ use std::thread;
 use std::time::Instant;
 
 use cybrisvcs::fatline::client::{Client, ClientError};
+use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogView, LogsOf, Wait, Waited};
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
@@ -238,7 +239,7 @@ fn a_second_cybrid_on_the_same_state_directory_is_refused() {
     said.contains("another cybrid holds the state directory"),
     "{said}"
   );
-  assert!(home.state_dir.join(cybrid::STATE_LOCK).exists());
+  assert!(StateDir::new(&home.state_dir).lock().exists());
 }
 
 /// The line that `pass` prints at the client's new commit, in place of

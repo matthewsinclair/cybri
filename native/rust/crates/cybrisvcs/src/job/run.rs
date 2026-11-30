@@ -49,10 +49,12 @@ use crate::job::secrets::{self, SecretError};
 /// and at the cancel file.
 const POLL: Duration = Duration::from_millis(10);
 
-/// How long cymgr tries again to take a job's lock that is busy. A look at
-/// the lock (`host::launch::runs`, at a restart or for cybrid running) holds
-/// a shared lock for a moment, well within it. A second cymgr holds the
-/// lock for its whole job, so it is refused when the patience ends.
+/// How long cymgr tries again to take a job's lock that is busy
+/// ([`take_lock`]). A look at the lock (`host::launch::runs`, at a restart or
+/// for cybrid running) holds a shared lock for a moment, well within it, so a
+/// look does not stop a cymgr that starts in that moment. A second cymgr
+/// holds the lock for its whole job, so it is refused when the patience
+/// ends.
 const LOCK_PATIENCE: Duration = Duration::from_secs(1);
 
 /// Why a job could not run to its end.
@@ -178,7 +180,11 @@ pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   })?;
   let spec: JobSpec =
     serde_json::from_slice(&text).map_err(|source| RunError::ParseSpec { path, source })?;
-  let _lock = take_lock(dir)?;
+  let path = dir.lock();
+  let _lock = take_lock(&path, LOCK_PATIENCE).map_err(|error| match error {
+    LockError::Held => RunError::Locked { path },
+    LockError::Io(source) => RunError::Lock { path, source },
+  })?;
   let before = comlog::read(&dir.comlog())?.entries;
   if comlog::began(&before) || comlog::verdict(&before).is_some() {
     return Err(RunError::RanBefore { path: dir.comlog() });
@@ -186,28 +192,35 @@ pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   run(dir, &spec, &HostLenses)
 }
 
-/// Takes the job's lock, which this process holds while the file is open.
-/// The lock goes when the process exits, in whatever way it exits. A busy
-/// lock is tried again every [`POLL`] until [`LOCK_PATIENCE`] ends, so a
-/// look at the lock does not stop a cymgr that starts in that moment.
-fn take_lock(dir: &JobDir) -> Result<File, RunError> {
-  let path = dir.lock();
+/// Why a process cannot take a lock ([`take_lock`]).
+#[derive(Debug)]
+pub enum LockError {
+  /// Another process holds the lock.
+  Held,
+  /// The lock cannot be opened or taken.
+  Io(io::Error),
+}
+
+/// Takes the lock at `path`, which this process holds while the file is
+/// open: the one way in which a cybrid takes its state directory's lock
+/// ([`StateDir::lock`](crate::host::registry::StateDir::lock)) and a cymgr
+/// its job's ([`JobDir::lock`]). The lock goes when the process exits, in
+/// whatever way it exits. A busy lock is tried again every `POLL` until
+/// `patience` ends.
+pub fn take_lock(path: &Path, patience: Duration) -> Result<File, LockError> {
   let file = OpenOptions::new()
     .create(true)
     .truncate(false)
     .write(true)
-    .open(&path)
-    .map_err(|source| RunError::Lock {
-      path: path.clone(),
-      source,
-    })?;
-  let deadline = Instant::now() + LOCK_PATIENCE;
+    .open(path)
+    .map_err(LockError::Io)?;
+  let deadline = Instant::now() + patience;
   loop {
     match file.try_lock() {
       Ok(()) => return Ok(file),
       Err(TryLockError::WouldBlock) if Instant::now() < deadline => thread::sleep(POLL),
-      Err(TryLockError::WouldBlock) => return Err(RunError::Locked { path }),
-      Err(TryLockError::Error(source)) => return Err(RunError::Lock { path, source }),
+      Err(TryLockError::WouldBlock) => return Err(LockError::Held),
+      Err(TryLockError::Error(source)) => return Err(LockError::Io(source)),
     }
   }
 }
