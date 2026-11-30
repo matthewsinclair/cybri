@@ -111,22 +111,26 @@ pub struct Submit {
   pub work: Work,
 }
 
-/// The result of `submit`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// The result of `submit`. Its schema gives cybri_submit's words on each
+/// field to the agent, so each doc here is the agent's rule too.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Submitted {
   /// The job that runs the work.
   pub job: JobId,
   /// The lens of each step's run, in the order of the steps, as the host
-  /// filled it: the run's own lens, or else its verb's lens in the host's
-  /// policy, or null for none.
+  /// filled it. A run of a project whose surface is bin/devbin, at a
+  /// revision whose devbin manifest the host's policy accepts, takes
+  /// devbin-seal. Each other run takes its verb's lens in the host's policy,
+  /// or null for none. A run that names a lens must name that one, or the
+  /// host refuses the submit with lens_mismatch.
   pub lenses: Vec<Option<LensName>>,
   /// How many of the job's tasks end on their exit code alone, because
   /// their run has no test lens once the host filled it. For each of them,
   /// exit 0 is a pass, also when tests were skipped.
   pub exit_only_tasks: u64,
-  /// True when the submit parked the job: it waits for the human's grant,
-  /// with no lane and no task, as `approvals.list` shows it.
+  /// True when the submit parked the job: it takes no lane and starts no
+  /// task until the human grants it.
   pub parked: bool,
 }
 

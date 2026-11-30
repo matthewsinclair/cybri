@@ -59,15 +59,17 @@ use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::job::files::HostLenses;
+use cybrisvcs::lens::seal;
 use cybrisvcs::model::calls::{
   JobRef, JobView, LogsOf, REQUEST_ROOM_WITH_REVISION, REVISION_MARK, REVISION_SUFFIX_HEX,
-  SchemaMissing, Submit, Wait, revisions_schema, submit_work_schema, submits_at, work_at_its_rev,
+  SchemaMissing, Submit, Submitted, Wait, revisions_schema, submit_work_schema, submits_at,
+  work_at_its_rev,
 };
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
-use cybrisvcs::wire::schema::shape_of;
+use cybrisvcs::wire::schema::{schema_of, shape_of};
 use cybrisvcs::wire::unique;
 use cybrisvcs::wire::{Budget, Method};
 use serde::de::DeserializeOwned;
@@ -147,13 +149,15 @@ enum Params {
 }
 
 /// A tool: its name, the method that it calls, the shape of the method's
-/// params, its description, and how to make its input, its arguments less
+/// params, its description, the words on its answer that come from the docs
+/// of the answer's type, and how to make its input, its arguments less
 /// `host`.
 struct Tool {
   name: &'static str,
   method: Method,
   params: Params,
   description: &'static str,
+  answer: Option<fn() -> Result<String, InputMissing>>,
   input: fn() -> Result<Input, InputMissing>,
 }
 
@@ -165,34 +169,39 @@ static TOOLS: [Tool; 8] = [
     method: Method::Facts,
     params: Params::None,
     description: "The host's facts: its system, cores, memory, load, disks, lanes, and tool versions.",
+    answer: None,
     input: || Ok(Input::default()),
   },
   Tool {
     name: "cybri_config",
     method: Method::Config,
     params: Params::None,
-    description: "The policy in effect for you on the host: your ceiling, the names of your secrets, the host's lanes, and each project that your grant holds. For each verb of a project it gives its class, whether a run of it waits for the human's approval, its lens, the names of its secrets, and the shape of its arguments. A project with seal_lens true takes the lens devbin-seal for each run, at a revision whose devbin the policy accepts, whatever its verbs' lenses. Read it before a submit, to name a verb and its arguments as the host takes them. It names each secret, and never gives a value.",
+    description: "The policy in effect for you on the host: your ceiling, the names of your secrets, the host's lanes, and each project that your grant holds. For each verb of a project it gives its class, whether a run of it waits for the human's approval, its lens, the names of its secrets, and the shape of its arguments. A project's seal_lens is true when the host can give its runs the lens devbin-seal, and cybri_submit's words on its answer's lenses say which runs take it. Read it before a submit, to name a verb and its arguments as the host takes them. It names each secret, and never gives a value.",
+    answer: None,
     input: || Ok(Input::default()),
   },
   Tool {
     name: "cybri_submit",
     method: Method::Submit,
     params: Params::Submit,
-    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The host fills the lens of each run that leaves it out, and the answer's lenses give each step's lens. For a devbin project, at a revision whose devbin the host's policy accepts, each run takes the lens devbin-seal, which reads devbin's own counts, so leave the lens out. The answer's exit_only_tasks is how many tasks end on their exit code alone, because their run has no test lens. For each of them, exit 0 is a pass, also when tests were skipped. A job whose verb waits for the human's approval parks: the answer says parked, and the job takes no lane and starts no task until the human grants it. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job with its lenses and exit_only_tasks, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
+    description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. Leave each run's lens out, and the host fills it. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job with its lenses and exit_only_tasks, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
+    answer: Some(submit_answer),
     input: submit_input,
   },
   Tool {
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
-    description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended: it waits for the human's grant, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
+    description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
+    answer: None,
     input: wait_input,
   },
   Tool {
     name: "cybri_status",
     method: Method::Status,
     params: Params::View,
-    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and a task takes up to about 180, and a seal about 50 more and 110 for each gate.",
+    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and each list says what it left out.",
+    answer: None,
     input: view_input,
   },
   Tool {
@@ -200,6 +209,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Result,
     params: Params::View,
     description: "A job's verdict and what it rests on: counts, and the first failures that fit the budget in bytes.",
+    answer: None,
     input: view_input,
   },
   Tool {
@@ -207,6 +217,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Logs,
     params: Params::Logs,
     description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side. The answer's lines give shown, total, and items, and first_line is the number of its first line, from 1, so call again with from or lines for other lines. With no lens, bytes_before is the bytes of the log before its first line.",
+    answer: None,
     input: logs_input,
   },
   Tool {
@@ -214,6 +225,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Cancel,
     params: Params::Job,
     description: "Cancels a job, and gives its state after the cancel is on disk.",
+    answer: None,
     input: || input_of(shape_of::<JobRef>()),
   },
 ];
@@ -229,6 +241,9 @@ enum InputMissing {
   /// The shape of a tool's params has nothing at this JSON pointer.
   #[error("the shape of the tool's params has nothing at {0}")]
   Shape(String),
+  /// The schema of a tool's answer has no doc at this JSON pointer.
+  #[error("the schema of the tool's answer has no doc at {0}")]
+  Doc(String),
 }
 
 /// A tool's arguments less `host`: the schema of each, and the names of the
@@ -433,8 +448,38 @@ fn lens_schema() -> Value {
   json!({
     "type": "string",
     "enum": lens_names(),
-    "description": "Lens tap gives only the lines that explain a failure, so a task that passes gives 0 lines; its counts are in cybri_status. Lens devbin-seal gives only the lines that start with `devbin| seal: `, which devbin prints to stdout."
+    "description": format!(
+      "Lens tap gives only the lines that explain a failure, so a task that passes gives 0 lines; its counts are in cybri_status. Lens devbin-seal gives only the lines that start with `{}`, which devbin prints to stdout.",
+      seal::PREFIX
+    )
   })
+}
+
+/// cybri_submit's words on its answer: each field of [`Submitted`], by its
+/// name and then its own doc, so the rules of the lenses, of the tasks that
+/// end on their exit code alone, and of a parked job have one home, the
+/// model's docs.
+fn submit_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<Submitted>())
+}
+
+/// The words on an answer from its type's schema: each property by its name
+/// and then its description, in the order of the type's fields, with the
+/// line breaks of the doc as spaces.
+fn answer_words(schema: &Value) -> Result<String, InputMissing> {
+  let properties = schema["properties"]
+    .as_object()
+    .ok_or_else(|| InputMissing::Doc("/properties".to_owned()))?;
+  let mut words = vec!["The answer's fields:".to_owned()];
+  for (name, property) in properties {
+    let at = format!("/properties/{name}/description");
+    let doc = property["description"]
+      .as_str()
+      .ok_or(InputMissing::Doc(at))?;
+    let doc: Vec<&str> = doc.split_whitespace().collect();
+    words.push(format!("{name}: {}", doc.join(" ")));
+  }
+  Ok(words.join(" "))
 }
 
 /// What `cybri mcp`'s arguments name.
@@ -649,9 +694,14 @@ impl Server {
         if names.len() > 1 {
           input.required.insert(0, json!("host"));
         }
+        let mut description = tool.description.to_owned();
+        if let Some(answer) = tool.answer {
+          description.push(' ');
+          description.push_str(&answer()?);
+        }
         Ok(json!({
           "name": tool.name,
-          "description": tool.description,
+          "description": description,
           "inputSchema": {
             "type": "object",
             "properties": input.properties,

@@ -1338,3 +1338,66 @@ fn a_wait_s_budget_words_give_the_rule_of_the_default_budget() {
     );
   }
 }
+
+/// The acceptance test AT-81f8306a.286, for I022de8c: cybri_submit's words
+/// on its answer are the docs of Submitted's own fields, so the rules of the
+/// lenses, of the tasks that end on their exit code alone, and of a parked
+/// job have one home, the model's docs.
+#[test]
+fn cybri_submit_s_words_on_its_answer_are_the_docs_of_submitted() {
+  let listed = server_of(&["h1"]).tools().unwrap();
+  let submit = listed
+    .iter()
+    .find(|tool| tool["name"] == json!("cybri_submit"))
+    .unwrap();
+  let said = submit["description"].as_str().unwrap();
+  let schema = schema_of::<Submitted>();
+  let fields = schema["properties"].as_object().unwrap();
+  assert!(!fields.is_empty(), "{schema}");
+  for (name, field) in fields {
+    let doc: Vec<&str> = field["description"]
+      .as_str()
+      .unwrap()
+      .split_whitespace()
+      .collect();
+    let words = format!("{name}: {}", doc.join(" "));
+    assert!(said.contains(&words), "{said} does not hold {words}");
+  }
+}
+
+/// The acceptance test AT-81f8306a.287, for I022de8c: the words on the lens
+/// devbin-seal give the prefix of a seal line from lens::seal, its one home.
+#[test]
+fn the_words_on_the_seal_lens_give_its_prefix_from_its_home() {
+  let words = lens_schema()["description"].as_str().unwrap().to_owned();
+  assert!(words.contains(&format!("`{}`", seal::PREFIX)), "{words}");
+}
+
+/// The acceptance test AT-81f8306a.288, for I022de8c: the note on the MCP
+/// tools, docs/research/cybri-mcp-tools.md, gives the numbers that the code
+/// takes, so a change to one of them fails here until the note says it too.
+#[test]
+fn the_note_on_the_tools_gives_the_numbers_that_the_code_takes() {
+  let note = include_str!("../../../../../../docs/research/cybri-mcp-tools.md");
+  assert_eq!(
+    Budget::DEFAULT,
+    Budget::MIN,
+    "the note says that the default is also the smallest budget"
+  );
+  let default = Budget::DEFAULT.bytes();
+  let max = LOGS_MOST_BYTES;
+  let each = default_budget(1).bytes();
+  let gap = BATCH_GAP.as_secs_f64();
+  for said in [
+    format!("1 to {MOST_REVISIONS} commits"),
+    format!("the request id then has at most {REQUEST_ROOM_WITH_REVISION} bytes"),
+    format!("`budget` (at most {max})"),
+    format!("the protocol's default, {default} bytes, which is also the smallest budget"),
+    format!("`cybri_wait`'s default is {each} bytes for each job that it names"),
+    format!("`cybri_logs`'s default is {DEFAULT_WINDOW_BYTES} bytes, and its largest is {max}"),
+    format!("the cap of `cybri_wait`'s bound, {WAIT_CAP_S} s"),
+    format!("at most {gap} s after the server's last answer"),
+  ] {
+    assert!(note.contains(&said), "the note does not say: {said}");
+  }
+}
