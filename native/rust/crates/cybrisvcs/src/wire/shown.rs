@@ -165,17 +165,6 @@ pub fn fit<T: Serialize>(items: Vec<T>, budget: Budget) -> Result<Shown<T>, FitE
   fit_within(items, total, bytes_of(budget))
 }
 
-/// As [`fit`], for items that are the first of a longer list of `total`, eg
-/// the lines that a lens kept of all the lines that it saw. The frame is
-/// measured with the real total, so the view stays within the budget.
-pub fn fit_first<T: Serialize>(
-  items: Vec<T>,
-  total: u64,
-  budget: Budget,
-) -> Result<Shown<T>, FitError> {
-  fit_within(items, total, bytes_of(budget))
-}
-
 /// The bytes that the JSON of a `Shown` with no items takes, for a list of
 /// `total`. `shown` is measured as wide as `total`, because it is never
 /// more, so the frame is never smaller than it will be.
@@ -428,39 +417,30 @@ mod tests {
   }
 
   #[test]
-  fn fit_first_stays_within_the_budget_when_the_total_is_wider() {
-    // One long item, then short ones, of a far longer list. Each budget is
+  fn fit_within_stays_within_its_bytes_when_the_total_is_wider() {
+    // One long item, then short ones, of a far longer list. Each limit is
     // the exact size of a view of the first items, so a frame measured with
     // the count of the items, not the real total, would go over it.
     let mut items = vec!["x".repeat(Budget::MIN.bytes() as usize)];
     items.extend(std::iter::repeat_n("x".to_owned(), 8));
     let total = u64::from(u32::MAX);
-    let mut tried = 0;
     for count in 1..=items.len() {
       let exact = Shown::cut(items[..count].to_vec(), total).unwrap();
       let bytes = serde_json::to_vec(&exact).unwrap().len();
-      let Ok(budget) = Budget::new(u32::try_from(bytes).unwrap()) else {
-        continue;
-      };
-      let shown = fit_first(items.clone(), total, budget).unwrap();
+      let shown = fit_within(items.clone(), total, bytes).unwrap();
       let len = serde_json::to_vec(&shown).unwrap().len();
-      assert!(len <= bytes, "{len} bytes went over a budget of {bytes}");
+      assert!(len <= bytes, "{len} bytes went over a limit of {bytes}");
       assert_eq!(shown.total(), total, "the real total was lost");
       assert_eq!(shown.items(), &items[..shown.items().len()]);
-      tried += 1;
     }
-    assert!(
-      tried > 0,
-      "no count gave a budget in range, so nothing was tried"
-    );
   }
 
   #[test]
-  fn fit_first_refuses_more_items_than_the_total() {
+  fn fit_within_refuses_more_items_than_the_total() {
     let items = vec![1u64, 2, 3];
     let total = items.len() as u64 - 1;
     assert!(matches!(
-      fit_first(items, total, Budget::DEFAULT),
+      fit_within(items, total, usize::MAX),
       Err(FitError::Shown(ShownError::MoreThanTotal { .. }))
     ));
   }

@@ -1,6 +1,8 @@
 //! The TAP lens's tests. One group reads devbin 0.1.36's howto run from the
 //! fixtures. That group is the acceptance test AT-0ad18fac.1, for
-//! AC-0ad18fac.1. The test before it checks step 1's task list against the
+//! AC-0ad18fac.1, and its test of the view of a failure within a budget is
+//! in host/view/tests.rs, because it reads the host's view and lens names no
+//! host. The test before the group checks step 1's task list against the
 //! same fixtures. The tests of one TAP stream after another, and the last
 //! group, which reads devbin's release gates on kovacs from the fixtures,
 //! are the acceptance test AT-3f403ab0.1, for AC-3f403ab0.1. Each expected
@@ -17,20 +19,20 @@ use crate::model::ids::{TaskPath, VerbName};
 use crate::model::state::TaskEnd;
 use crate::model::verdict::{Outcome, Reason, Verdict, Why, classify, planned_reasons};
 use crate::model::work::PlannedTask;
-use crate::wire::line::canonical;
 
 use super::*;
 
 /// Reads a whole output in one chunk.
-fn read_all(output: &[u8]) -> Tap {
+pub(crate) fn read_all(output: &[u8]) -> Tap {
   let mut tap = Tap::new();
   tap.feed(output);
   tap.finish();
   tap
 }
 
-fn shown_text(view: &Shown<Untrusted>) -> Vec<&str> {
-  view.items().iter().map(Untrusted::as_str).collect()
+/// The text of each line that the lens holds.
+fn held_text(lines: &Lines) -> Vec<&str> {
+  lines.held.iter().map(Untrusted::as_str).collect()
 }
 
 fn test_line(ok: bool, number: Option<u64>, directive: Option<Directive>) -> Line {
@@ -298,7 +300,7 @@ fn a_bail_out_is_counted_and_shown() {
   assert!(counts.bailed);
   let planned = counts.planned.unwrap();
   assert_eq!(counts.missing, planned - counts.seen());
-  assert_eq!(shown_text(&tap.lines(Budget::DEFAULT).unwrap()), [bail]);
+  assert_eq!(held_text(&tap.held()), [bail]);
 }
 
 #[test]
@@ -320,11 +322,9 @@ fn a_failure_keeps_the_comments_right_after_it_and_no_others() {
     "ok 4 # skip",
     "verdict: /work/devbin/tmp/test/a.bats.errors",
   ]);
-  let view = read_all(output.join("\n").as_bytes())
-    .lines(Budget::DEFAULT)
-    .unwrap();
-  assert_eq!(shown_text(&view), failure);
-  assert!(view.is_whole());
+  let held = read_all(output.join("\n").as_bytes()).held();
+  assert_eq!(held_text(&held), failure);
+  assert_eq!(held.total, u64::try_from(failure.len()).unwrap());
 }
 
 #[test]
@@ -345,11 +345,7 @@ fn chunks_of_any_size_give_the_same_reading() {
     }
     tap.finish();
     assert_eq!(tap.counts(), counts, "chunks of {size}");
-    assert_eq!(
-      tap.lines(Budget::DEFAULT).unwrap(),
-      whole.lines(Budget::DEFAULT).unwrap(),
-      "chunks of {size}"
-    );
+    assert_eq!(tap.held(), whole.held(), "chunks of {size}");
   }
 }
 
@@ -359,27 +355,9 @@ fn a_line_longer_than_the_read_limit_still_counts() {
   let tap = read_all(format!("1..1\n{long}\n").as_bytes());
   let counts = tap.counts();
   assert_eq!(Some(counts.not_ok), counts.planned);
-  let view = tap.lines(Budget::MAX).unwrap();
-  let line = view.items().first().expect("the failure line is shown");
+  let held = tap.held();
+  let line = held.held.first().expect("the failure line is held");
   assert_eq!(line.as_str().len(), READ_LIMIT);
-}
-
-#[test]
-fn a_failure_longer_than_the_largest_budget_is_counted_and_not_all_kept() {
-  let comment = format!("# {}", "y".repeat(READ_LIMIT / 2));
-  let max = Budget::MAX.bytes() as usize;
-  // More comment bytes than the largest budget can show.
-  let comments = max / comment.len() + 2;
-  let mut output = String::from("1..1\nnot ok 1 fails\n");
-  for _ in 0..comments {
-    output.push_str(&comment);
-    output.push('\n');
-  }
-  let view = read_all(output.as_bytes()).lines(Budget::MAX).unwrap();
-  // The failure's lines: its not ok line and each comment.
-  assert_eq!(view.total(), comments as u64 + 1);
-  assert!(canonical(&view).unwrap().len() <= max);
-  assert!(!view.is_whole());
 }
 
 // Step 1's task list (ST1d6c2e2/5b9d): fixtures/devbin-0.1.36/TASKS.tsv holds
@@ -466,7 +444,7 @@ fn fixtures() -> PathBuf {
 }
 
 /// The red run and the green rerun, as the fixtures' README names them.
-fn runs() -> [(PathBuf, bool); 2] {
+pub(crate) fn runs() -> [(PathBuf, bool); 2] {
   let fixtures = fixtures();
   [
     (fixtures.join("howto-run1"), true),
@@ -475,7 +453,7 @@ fn runs() -> [(PathBuf, bool); 2] {
 }
 
 /// Each TAP file of a run, in name order.
-fn tap_files(run: &Path) -> Vec<PathBuf> {
+pub(crate) fn tap_files(run: &Path) -> Vec<PathBuf> {
   let mut files: Vec<PathBuf> = fs::read_dir(run)
     .unwrap()
     .map(|entry| entry.unwrap().path())
@@ -568,64 +546,6 @@ fn the_counts_of_each_run_add_up_to_its_plans() {
     assert_eq!(total.seen(), planned, "{}", run.display());
     assert_eq!(total.not_ok > 0, red, "{}", run.display());
   }
-}
-
-#[test]
-fn the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out() {
-  let mut outputs: Vec<(String, String)> = Vec::new();
-  for (run, _) in runs() {
-    for file in tap_files(&run) {
-      outputs.push((
-        file.display().to_string(),
-        fs::read_to_string(&file).unwrap(),
-      ));
-    }
-  }
-  // Each failure of the fixtures fits the smallest budget, so this one has
-  // more lines than that budget holds.
-  let mut long = "1..1\nnot ok 1 - a failure with a long diagnostic\n".to_owned();
-  while long.len() <= 2 * Budget::MIN.bytes() as usize {
-    long.push_str("# one more line of the diagnostic\n");
-  }
-  outputs.push(("a long failure".to_owned(), long));
-
-  let budgets = [Budget::MIN, Budget::DEFAULT, Budget::MAX];
-  let mut cut = false;
-  let mut whole = false;
-  for (name, output) in &outputs {
-    // The failure's lines, by a plain reading: each not ok line, and the
-    // comment lines right after it.
-    let mut want = Vec::new();
-    let mut in_failure = false;
-    for line in output.lines() {
-      in_failure = line.starts_with("not ok ") || (in_failure && line.starts_with('#'));
-      if in_failure {
-        want.push(line);
-      }
-    }
-    let tap = read_all(output.as_bytes());
-    for budget in budgets {
-      let view = tap.lines(budget).unwrap();
-      let bytes = canonical(&view).unwrap().len();
-      assert!(
-        bytes <= budget.bytes() as usize,
-        "{name}: {bytes} bytes went over a budget of {}",
-        budget.bytes()
-      );
-      assert_eq!(view.total(), want.len() as u64, "{name}");
-      let shown = shown_text(&view);
-      assert_eq!(shown, want[..shown.len()], "{name}");
-      if !want.is_empty() {
-        cut |= !view.is_whole();
-        whole |= view.is_whole();
-      }
-    }
-  }
-  assert!(
-    cut,
-    "no failure was cut by a budget, so the cut was not tried"
-  );
-  assert!(whole, "no failure was shown whole");
 }
 
 // devbin's release gates on kovacs (ST1d6c2e2/3f40): one TAP stream after

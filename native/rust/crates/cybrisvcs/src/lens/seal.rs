@@ -40,7 +40,6 @@ use crate::model::seal::{
 };
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
-use crate::wire::shown::{self, FitError, Shown};
 
 /// The prefix of each seal line.
 pub const PREFIX: &str = "devbin| seal: ";
@@ -177,12 +176,6 @@ impl Seal {
       .iter()
       .filter_map(SealGate::test_counts)
       .reduce(|sum, counts| sum + counts)
-  }
-
-  /// The seal lines of the stdout, as text from the run, cut to the budget.
-  pub fn lines(&self, budget: Budget) -> Result<Shown<Untrusted>, FitError> {
-    let held = self.held();
-    shown::fit_first(held.held, held.total, budget)
   }
 
   /// Adds bytes to the line that waits for its newline, up to one byte past

@@ -1,14 +1,19 @@
+use std::fs;
+
 use super::*;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX};
 use crate::job::testdir::{
   AT, TOOK, TestDir, about, exited, job_ended, record, started, step_path,
 };
+use crate::lens::tap::READ_LIMIT;
+use crate::lens::tap::tests::{read_all, runs, tap_files};
 use crate::model::TestCounts;
 use crate::model::event::{Millis, WorkDigest};
 use crate::model::ids::{RepoName, Rev, Sha256};
 use crate::model::seal::{GateName, SealGate, SealMark, SealRead, SealRow, SealVerdict};
 use crate::model::state::TaskEnd;
 use crate::model::verdict::{Tally, Verdict};
+use crate::wire::line::canonical;
 use crate::wire::shown::size;
 
 /// The end of a task whose test lens gave `counts`.
@@ -469,4 +474,92 @@ fn two_parts_whose_lines_fill_the_free_bytes_exactly_show_each_line() {
 
   assert_eq!(shown.items(), all.as_slice());
   assert_eq!(free, 0);
+}
+
+// The view of the TAP lens's lines, which logs cuts to a budget. lens names
+// no host (the shape's rule), so these tests of the view are here, on the
+// lens's own reads of its fixtures.
+
+/// The text of each line that a view shows.
+fn shown_text(view: &Shown<Untrusted>) -> Vec<&str> {
+  view.items().iter().map(Untrusted::as_str).collect()
+}
+
+#[test]
+fn a_failure_longer_than_the_largest_budget_is_counted_and_not_all_kept() {
+  let comment = format!("# {}", "y".repeat(READ_LIMIT / 2));
+  let max = Budget::MAX.bytes() as usize;
+  // More comment bytes than the largest budget can show.
+  let comments = max / comment.len() + 2;
+  let mut output = String::from("1..1\nnot ok 1 fails\n");
+  for _ in 0..comments {
+    output.push_str(&comment);
+    output.push('\n');
+  }
+  // The host's view of the lens's lines, as logs gives it.
+  let view = logs(read_all(output.as_bytes()).held(), false, Budget::MAX).unwrap();
+  // The failure's lines: its not ok line and each comment.
+  assert_eq!(view.lines.total(), comments as u64 + 1);
+  assert!(canonical(&view).unwrap().len() <= max);
+  assert!(!view.lines.is_whole());
+}
+
+// AT-0ad18fac.1, for AC-0ad18fac.1: one of the five tests on devbin 0.1.36's
+// howto run. The other four are in the howto group of lens/tap/tests.rs.
+#[test]
+fn the_view_of_a_failure_stays_within_its_budget_and_says_what_it_left_out() {
+  let mut outputs: Vec<(String, String)> = Vec::new();
+  for (run, _) in runs() {
+    for file in tap_files(&run) {
+      outputs.push((
+        file.display().to_string(),
+        fs::read_to_string(&file).unwrap(),
+      ));
+    }
+  }
+  // Each failure of the fixtures fits the smallest budget, so this one has
+  // more lines than that budget holds.
+  let mut long = "1..1\nnot ok 1 - a failure with a long diagnostic\n".to_owned();
+  while long.len() <= 2 * Budget::MIN.bytes() as usize {
+    long.push_str("# one more line of the diagnostic\n");
+  }
+  outputs.push(("a long failure".to_owned(), long));
+
+  let budgets = [Budget::MIN, Budget::DEFAULT, Budget::MAX];
+  let mut cut = false;
+  let mut whole = false;
+  for (name, output) in &outputs {
+    // The failure's lines, by a plain reading: each not ok line, and the
+    // comment lines right after it.
+    let mut want = Vec::new();
+    let mut in_failure = false;
+    for line in output.lines() {
+      in_failure = line.starts_with("not ok ") || (in_failure && line.starts_with('#'));
+      if in_failure {
+        want.push(line);
+      }
+    }
+    let tap = read_all(output.as_bytes());
+    for budget in budgets {
+      let view = logs(tap.held(), false, budget).unwrap();
+      let bytes = canonical(&view).unwrap().len();
+      assert!(
+        bytes <= budget.bytes() as usize,
+        "{name}: {bytes} bytes went over a budget of {}",
+        budget.bytes()
+      );
+      assert_eq!(view.lines.total(), want.len() as u64, "{name}");
+      let shown = shown_text(&view.lines);
+      assert_eq!(shown, want[..shown.len()], "{name}");
+      if !want.is_empty() {
+        cut |= !view.lines.is_whole();
+        whole |= view.lines.is_whole();
+      }
+    }
+  }
+  assert!(
+    cut,
+    "no failure was cut by a budget, so the cut was not tried"
+  );
+  assert!(whole, "no failure was shown whole");
 }

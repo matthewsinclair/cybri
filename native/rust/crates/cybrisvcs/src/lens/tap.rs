@@ -25,7 +25,6 @@ use crate::model::calls::Window;
 use crate::model::lines::{Ends, Lines};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
-use crate::wire::shown::{self, FitError, Shown};
 
 /// The most bytes of one line that the lens reads. It skips the rest of a
 /// longer line, because no TAP line is that long, and the line still counts.
@@ -135,15 +134,6 @@ impl Tap {
       missing: self.earlier_missing.saturating_add(self.stream.missing()),
       repeated: self.repeated,
     }
-  }
-
-  /// The lines that explain the failures: each `not ok` line that has no
-  /// skip or todo mark, with the comment lines right after it, and each bail
-  /// out. They are cut to the budget, and the view says how many lines it
-  /// left out.
-  pub fn lines(&self, budget: Budget) -> Result<Shown<Untrusted>, FitError> {
-    let held = self.held();
-    shown::fit_first(held.held, held.total, budget)
   }
 
   /// Adds bytes to the line that waits for its newline, up to the limit.
@@ -387,4 +377,4 @@ fn directive_after(after: &str) -> Option<Directive> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
