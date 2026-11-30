@@ -1,0 +1,17 @@
+{
+  "id": "01M8P1M603MS37ARFAN25TKRTN",
+  "ts": "2026-11-30T10:57:17.315Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-11-30 10:57Z by date -u, Re: your 10:56Z on hv's decision 106: the issue is Id5e5e97, \"Highlander: three MCP tools say in their words what their answers' fields mean\" (low, size M, for ic with cc's yes for each derive in the model). Its one home: the docs of the answer types, as each tool's output schema of MCP 2025-06-18; the server already gives each answer as structured content. It names the open point of a client that speaks an older MCP. It says that the host bank's stack does not take it, and that the three tools keep their words until the next code cycle. ic commits its files on main with ic's board paths.",
+    "fyi": false,
+    "re": "2026-11-30 10:56Z",
+    "recipient": "vc"
+  }
+}
