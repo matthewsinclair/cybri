@@ -8,8 +8,11 @@
 //! - Work goes down the tree. A job runs one [`work::Work`]: a workspace and
 //!   a list of steps. A step runs one verb once, or once for each item of a
 //!   list.
-//! - Authority narrows down the tree. A [`grant::Grant`] says what a worker
-//!   can do. A worker can give its own workers less than it holds, never more.
+//! - Authority comes from the host's policy, which the human writes: each
+//!   identity's grant names its projects, its ceiling ([`grant::Ceiling`]),
+//!   its secrets, and its transfers (`host::policy`). A call that asks for
+//!   more than its grant gives gets `not_allowed`, with its
+//!   [`grant::Widenings`].
 //! - Results fold up the tree. Each task ends with a [`state::TaskEnd`] and,
 //!   from a test lens, its counts. The fold makes one [`verdict::Verdict`]
 //!   from them, with the reasons it rests on.

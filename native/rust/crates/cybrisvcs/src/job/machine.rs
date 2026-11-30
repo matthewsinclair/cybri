@@ -14,7 +14,7 @@
 //!   before it has ended.
 //! - In a step that runs once for each item, the items start in order, and
 //!   no more of them run at one time than the step's `at_once` and the
-//!   grant's `at_once` allow.
+//!   rules' `at_once`, from the host's policy, allow.
 //! - When a step that says stop does not pass, the tasks of the later steps
 //!   end as not run.
 //! - When a task's process is gone, the seals of its two logs go in the
