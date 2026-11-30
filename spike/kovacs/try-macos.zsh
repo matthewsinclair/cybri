@@ -647,7 +647,9 @@ case_probe() {
   refused "the probe passes when core's grant is not the install's" script probe
   must "it says NOT for the policy" out_has "NOT  the policy is the install's fill of this checkout's template"
   must "it shows the line of the policy that differs" out_has "the policy differs from the fill: >"
-  rm -- $home/.local/bin/cybrid
+  # With the agent out of the user domain too, so that no stop of
+  # cybri_running_jobs hides a probe that asks a missing cybrid (plant 94).
+  rm -- $home/.local/bin/cybrid $stub/launchd
   refused "the probe passes with no cybrid in the bin dir" script probe
   must "it says NOT for the list of the jobs, which it cannot ask for" out_has "NOT  cybrid lists the jobs that run"
 }
