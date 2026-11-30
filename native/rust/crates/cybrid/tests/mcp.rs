@@ -18,6 +18,7 @@ use cybri::mcp::Server;
 use cybrisvcs::fatline::client::Endpoint;
 use cybrisvcs::fatline::testing::{Kept, sent};
 use cybrisvcs::model::ids::{RepoName, Rev};
+use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use serde_json::{Value, json};
 
@@ -32,10 +33,13 @@ fn server(home: &Home, clone: &Path) -> Fallible<Server> {
   ))
 }
 
-/// The result of a `tools/call` of `name` with `arguments`.
+/// The result of a `tools/call` of `name` with `arguments`. cybri's own tests
+/// make the same request in their `tool`: the two stay apart, because cybri
+/// has no feature `testing` that could give one helper to the tests of
+/// another crate, and the request is a few lines.
 fn call(server: &mut Server, name: &str, arguments: Value) -> Fallible<Value> {
   let request = json!({
-    "jsonrpc": "2.0",
+    "jsonrpc": JSONRPC,
     "id": 1,
     "method": "tools/call",
     "params": { "name": name, "arguments": arguments }

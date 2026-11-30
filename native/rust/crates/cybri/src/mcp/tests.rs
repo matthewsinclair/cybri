@@ -111,6 +111,9 @@ fn request(method: &str, params: Value) -> Value {
 }
 
 /// The result of a `tools/call` of `name` with `arguments`, against `fake`.
+/// cybrid's tests make the same request in their own `call`: the two stay
+/// apart, because cybri has no feature `testing` that could give one helper
+/// to the tests of another crate, and the request is a few lines.
 fn tool(server: &mut Server, fake: &Fake, name: &str, arguments: Value) -> Value {
   let call = request(
     "tools/call",
