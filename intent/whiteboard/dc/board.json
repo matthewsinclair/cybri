@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "0439dc42-dbc7-4576-b20d-5f77e61cfe6b",
-    "heartbeat_at": "2026-11-30T12:30:35.348Z",
-    "status": "paused",
-    "focus": "Resume (dc, written at 2026-11-30 12:22Z by date -u, at vc's CLOSE of 12:22Z; the board is released). dc/81f8 is at 4881409 on ic's 9843afd, clean, 28 commits: the 21 rebased ones, then 9afe549 (I204218a), 033d976 (I3a97144), 6a2c93a (I2a15b32), d129cb2 (I204218a: the second critic-shell read's lows 3 to 7, with the third read's high fix of case_remove_no_policy's snapshot squashed in), 50c7158 (If70c182 on cybrid names), d17933d (I5179890's second part), and 4881409 (I615d0ec, the cherry-pick of b5b4b15, last). The dry checks hold at the tip (try-macos: 29 cases, 97 plants, 107 reds). Open: three findings of the third critic-shell read (dc's scratch, 20261130/fixes/critic-shell-last5.md). Medium 3: the remove must stop when cybrid is not there but its service is (the unit file on Linux, cybri_agent_loaded on macOS), with a test and a plant on each system. Low 4: check_name takes exit 1 as a refusal, and each other exit says that cybrid cannot check the name, with a stub names-unknown, a test, and a plant. Low 5: the parser's form of the approver's type keeps the quote and the backslash out, with a test and a plant. Each needs a new plant, so each goes in a new commit before I615d0ec's: git reset --hard HEAD~1 in dc's worktree, add the commits, and cherry-pick b5b4b15 back. First step of the next session: /in-session, pickup, take vc's bounce, then those three fixes. Then, on ic's final tip (on cc's final 6443920): the second rebase (a trial onto 6443920 was clean, and cc's names, KEY_TYPES, and reader's words match dc's cases), range-diff, the dry checks (the Linux plants at the commit before I615d0ec's), one stretch of dev runs by one Desk ask, the chain with each peer's final sums by one Desk ask (dc's own sums change: try-linux.zsh and cases-reds.zsh in dc's scratch, 20261129/hb), and the END to vc. Rules: never read the file that holds hv's API key; in the main checkout's root search with git grep only; book each run with the Desk and release a stretch at once; try-macos.zsh's plants are positional, so a new plant goes only in the last commit that adds plants, or in a new commit; before each commit on main, run vc's names scan over each file that the commit holds; vc's decision 5 holds for each board text.",
+    "heartbeat_at": "2026-11-30T15:07:26.274Z",
+    "status": "active",
+    "focus": "dc, 2026-11-30 15:07Z by date -u: on vc's GO of 14:58Z. Step 1 done (doing 16): dc/81f8 at 1b38161, clean, I615d0ec's commit last. Waiting for ic's final sha for the second rebase; then the stretch and the chain, each by one Desk ask. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; book each run with the Desk and release a stretch at once; try-macos.zsh's plants are positional; run vc's names scan over each file of a commit on main.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -637,10 +637,10 @@
       "node": "dc",
       "kind": "doing",
       "seq": 16,
-      "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's orders of 2026-11-30 09:57Z and 11:15Z. dc/81f8 is at 4881409 on ic's 9843afd, clean: 28 commits, I615d0ec's last. The resume line says where each part stands, what is open, and the first step of the next session.",
+      "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's GO of 2026-11-30 14:58Z. dc/81f8 is at 1b38161 on ic's 9843afd, clean: 31 commits. Step 1 is done: the three findings of the third critic-shell read are in three new commits before I615d0ec's, each with a new plant: 69b3dcb (the remove stops when cybrid's service is there with no cybrid, plant 98, and the Linux case no_cybrid), aab4939 (the install tells a refused name from a cybrid that cannot check it, plant 99), and f3589f4 (the parser keeps the quote and the backslash out of the approver's type, plant 100). I615d0ec's commit is last again, 1b38161. Dry checks: try-macos 30 cases, 100 plants, 110 reds, 0 faults at the tip; each new commit's plants check; the Linux test's 134 plants each on one line at the commit before I615d0ec's. Next: the second rebase at ic's final sha, then one Desk ask for the stretch, after devbin-dc's part 2 on bats, then one Desk ask for the chain with each peer's final sums, then the END to vc.",
       "state": "live",
       "recorded_at": "2026-11-29T13:22:44.992Z",
-      "edited_at": "2026-11-30T12:23:25.618Z"
+      "edited_at": "2026-11-30T15:07:21.071Z"
     },
     {
       "node": "dc",

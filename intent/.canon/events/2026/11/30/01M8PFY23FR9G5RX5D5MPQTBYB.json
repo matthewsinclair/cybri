@@ -1,0 +1,16 @@
+{
+  "id": "01M8PFY23FR9G5RX5D5MPQTBYB",
+  "ts": "2026-11-30T15:07:21.071Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's GO of 2026-11-30 14:58Z. dc/81f8 is at 1b38161 on ic's 9843afd, clean: 31 commits. Step 1 is done: the three findings of the third critic-shell read are in three new commits before I615d0ec's, each with a new plant: 69b3dcb (the remove stops when cybrid's service is there with no cybrid, plant 98, and the Linux case no_cybrid), aab4939 (the install tells a refused name from a cybrid that cannot check it, plant 99), and f3589f4 (the parser keeps the quote and the backslash out of the approver's type, plant 100). I615d0ec's commit is last again, 1b38161. Dry checks: try-macos 30 cases, 100 plants, 110 reds, 0 faults at the tip; each new commit's plants check; the Linux test's 134 plants each on one line at the commit before I615d0ec's. Next: the second rebase at ic's final sha, then one Desk ask for the stretch, after devbin-dc's part 2 on bats, then one Desk ask for the chain with each peer's final sums, then the END to vc."
+  }
+}
