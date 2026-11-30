@@ -62,11 +62,11 @@ use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, Side, default_window_budget, logs_window};
 use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::model::calls::{
-  JobRef, JobView, LogsOf, MOST_REVISIONS, REQUEST_ROOM_WITH_REVISION, REVISION_MARK,
-  REVISION_SUFFIX_HEX, Submit, Wait, submits_at,
+  JobRef, JobView, LogsOf, REQUEST_ROOM_WITH_REVISION, REVISION_MARK, REVISION_SUFFIX_HEX,
+  SchemaMissing, Submit, Wait, revisions_schema, submit_work_schema, submits_at, work_at_its_rev,
 };
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
-use cybrisvcs::model::work::{Seconds, Work};
+use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::socket::socket_path;
@@ -149,7 +149,7 @@ struct Tool {
   method: Method,
   params: Params,
   description: &'static str,
-  properties: fn() -> Value,
+  properties: fn() -> Result<Value, SchemaMissing>,
   required: &'static [&'static str],
 }
 
@@ -161,7 +161,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Facts,
     params: Params::None,
     description: "The host's facts: its system, cores, memory, load, disks, lanes, and tool versions.",
-    properties: || json!({}),
+    properties: || Ok(json!({})),
     required: &[],
   },
   Tool {
@@ -169,7 +169,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Config,
     params: Params::None,
     description: "The policy in effect for you on the host: your ceiling, the names of your secrets, the host's lanes, and each project that your grant holds. For each verb of a project it gives its class, whether a run of it waits for the human's approval, its lens, the names of its secrets, and the shape of its arguments. A project with seal_lens true takes the lens devbin-seal for each run, at a revision whose devbin the policy accepts, whatever its verbs' lenses. Read it before a submit, to name a verb and its arguments as the host takes them. It names each secret, and never gives a value.",
-    properties: || json!({}),
+    properties: || Ok(json!({})),
     required: &[],
   },
   Tool {
@@ -178,7 +178,16 @@ static TOOLS: [Tool; 8] = [
     params: Params::Submit,
     description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The host fills the lens of each run that leaves it out, and the answer's lenses give each step's lens. For a devbin project, at a revision whose devbin the host's policy accepts, each run takes the lens devbin-seal, which reads devbin's own counts, so leave the lens out. The answer's exit_only_tasks is how many tasks end on their exit code alone, because their run has no test lens. For each of them, exit 0 is a pass, also when tests were skipped. A job whose verb waits for the human's approval parks: the answer says parked, and the job takes no lane and starts no task until the human grants it. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job with its lenses and exit_only_tasks, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
     properties: || {
-      json!({
+      let mut revisions = revisions_schema()?;
+      if let Some(map) = revisions.as_object_mut() {
+        map.insert(
+          "description".to_owned(),
+          json!(
+            "Commits at which to run the one work on this host, one job for each, in this order. With them, leave workspace.rev out of the work."
+          ),
+        );
+      }
+      Ok(json!({
         "request": {
           "type": "string",
           "maxLength": RequestId::MAX,
@@ -186,9 +195,9 @@ static TOOLS: [Tool; 8] = [
             "An id that you choose for this submit. With revisions, it has at most {REQUEST_ROOM_WITH_REVISION} bytes, because each job's request id adds \"{REVISION_MARK}\" and the first {REVISION_SUFFIX_HEX} hex digits of its revision."
           )
         },
-        "work": submit_work_schema(),
-        "revisions": revisions_schema()
-      })
+        "work": submit_work_schema(&HostLenses::reads())?,
+        "revisions": revisions
+      }))
     },
     required: &["request", "work"],
   },
@@ -198,12 +207,12 @@ static TOOLS: [Tool; 8] = [
     params: Params::Wait,
     description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended: it waits for the human's grant, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
     properties: || {
-      json!({
+      Ok(json!({
         "jobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "until": { "type": "string", "enum": ["any", "all"] },
         "bound_s": { "type": "integer", "minimum": 0, "maximum": WAIT_CAP_S },
         "budget": wait_budget_schema()
-      })
+      }))
     },
     required: &["jobs", "until", "bound_s"],
   },
@@ -212,7 +221,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Status,
     params: Params::View,
     description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and a task takes up to about 180, and a seal about 50 more and 110 for each gate.",
-    properties: || json!({ "job": { "type": "string" }, "budget": budget_schema() }),
+    properties: || Ok(json!({ "job": { "type": "string" }, "budget": budget_schema() })),
     required: &["job"],
   },
   Tool {
@@ -220,7 +229,7 @@ static TOOLS: [Tool; 8] = [
     method: Method::Result,
     params: Params::View,
     description: "A job's verdict and what it rests on: counts, and the first failures that fit the budget in bytes.",
-    properties: || json!({ "job": { "type": "string" }, "budget": budget_schema() }),
+    properties: || Ok(json!({ "job": { "type": "string" }, "budget": budget_schema() })),
     required: &["job"],
   },
   Tool {
@@ -229,7 +238,7 @@ static TOOLS: [Tool; 8] = [
     params: Params::Logs,
     description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side. The answer's lines give shown, total, and items, and first_line is the number of its first line, from 1, so call again with from or lines for other lines. With no lens, bytes_before is the bytes of the log before its first line.",
     properties: || {
-      json!({
+      Ok(json!({
         "job": { "type": "string" },
         "task": { "type": "string" },
         "stream": { "type": "string", "enum": ["stdout", "stderr"] },
@@ -241,7 +250,7 @@ static TOOLS: [Tool; 8] = [
           "description": "The most lines from that side. The budget can show fewer."
         },
         "budget": logs_budget_schema()
-      })
+      }))
     },
     required: &["job", "task"],
   },
@@ -250,48 +259,10 @@ static TOOLS: [Tool; 8] = [
     method: Method::Cancel,
     params: Params::Job,
     description: "Cancels a job, and gives its state after the cancel is on disk.",
-    properties: || json!({ "job": { "type": "string" } }),
+    properties: || Ok(json!({ "job": { "type": "string" } })),
     required: &["job"],
   },
 ];
-
-/// The schema of a work, made from the work's own types, with the lenses
-/// that a host reads, so a model reads each field and each closed set of a
-/// work before its first submit.
-fn work_schema() -> Value {
-  cybrisvcs::model::work::schema(&HostLenses::reads())
-}
-
-/// The schema of cybri_submit's work: the work's schema, but its
-/// workspace's revision is not required, because a submit with `revisions`
-/// leaves it out. The tool refuses a work that names both or neither.
-fn submit_work_schema() -> Value {
-  let mut schema = work_schema();
-  if let Some(required) = schema
-    .pointer_mut("/properties/workspace/required")
-    .and_then(Value::as_array_mut)
-  {
-    required.retain(|key| key != "rev");
-  }
-  schema
-}
-
-/// The schema of cybri_submit's `revisions`: 1 to [`MOST_REVISIONS`]
-/// distinct commits, each in the shape of the work's own revision.
-fn revisions_schema() -> Value {
-  let rev = work_schema()
-    .pointer("/properties/workspace/properties/rev")
-    .cloned()
-    .unwrap_or_else(|| json!({ "type": "string" }));
-  json!({
-    "type": "array",
-    "items": rev,
-    "minItems": 1,
-    "maxItems": MOST_REVISIONS,
-    "uniqueItems": true,
-    "description": "Commits at which to run the one work on this host, one job for each, in this order. With them, leave workspace.rev out of the work."
-  })
-}
 
 /// The schema of a view's budget: the bytes that its answer may take, from
 /// the smallest budget that a host takes to the largest, and the budget of
@@ -567,7 +538,10 @@ impl Server {
     let outcome = match method {
       "initialize" => Ok(initialized(&params)),
       "ping" => Ok(json!({})),
-      "tools/list" => Ok(json!({ "tools": self.tools() })),
+      "tools/list" => self
+        .tools()
+        .map(|tools| json!({ "tools": tools }))
+        .map_err(|error| (ErrorKind::Internal, words(error))),
       "tools/call" => self.call(&params, connect),
       _ => Err((
         ErrorKind::MethodNotFound,
@@ -582,12 +556,12 @@ impl Server {
 
   /// Each tool, with its schema. `host` is a name of the list, and it is
   /// needed when the list has more than one host.
-  fn tools(&self) -> Vec<Value> {
+  fn tools(&self) -> Result<Vec<Value>, SchemaMissing> {
     let names: Vec<&String> = self.hosts.keys().collect();
     TOOLS
       .iter()
       .map(|tool| {
-        let mut properties = (tool.properties)();
+        let mut properties = (tool.properties)()?;
         if let Some(map) = properties.as_object_mut() {
           map.insert(
             "host".to_owned(),
@@ -598,7 +572,7 @@ impl Server {
         if names.len() > 1 {
           required.insert(0, "host");
         }
-        json!({
+        Ok(json!({
           "name": tool.name,
           "description": tool.description,
           "inputSchema": {
@@ -607,7 +581,7 @@ impl Server {
             "required": required,
             "additionalProperties": false
           }
-        })
+        }))
       })
       .collect()
   }
@@ -978,19 +952,10 @@ fn budget_of(arguments: &mut Map<String, Value>) -> Result<Option<Budget>, Failu
 /// reads a work that a client sends.
 fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failure> {
   if params == Params::Submit {
+    // A submit with no revisions names its work's revision, which the
+    // schema does not require, by the model's rule.
     let work = arguments.get("work").cloned().unwrap_or(Value::Null);
-    // A submit with no revisions must name its work's revision. The schema
-    // does not require it, because a submit with revisions leaves it out.
-    if work
-      .pointer("/workspace")
-      .and_then(Value::as_object)
-      .is_some_and(|workspace| !workspace.contains_key("rev"))
-    {
-      return Err(unfit(format!(
-        "name the work's revision in workspace.rev, or several revisions in {REVISIONS}"
-      )));
-    }
-    Work::read_sent(&work).map_err(unfit)?;
+    work_at_its_rev(&work).map_err(unfit)?;
   }
   let arguments = Value::Object(arguments);
   let fitted = match params {

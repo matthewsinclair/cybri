@@ -66,7 +66,7 @@ use cybrisvcs::fatline::serve::served;
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, agent, host_peer, job, sent, serving, work};
 use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::LensName;
-use cybrisvcs::model::calls::{Caller, Submitted, Waited, request_at};
+use cybrisvcs::model::calls::{Caller, MOST_REVISIONS, Submitted, Waited, request_at};
 use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -210,7 +210,7 @@ fn each_method_that_serve_routes_for_an_agent_is_the_method_of_a_tool() {
 
 /// The input schema of the tool `name`, as tools/list gives it.
 fn input_schema(name: &str) -> Value {
-  let listed = server_of(&["h1"]).tools();
+  let listed = server_of(&["h1"]).tools().unwrap();
   let tool = listed
     .iter()
     .find(|tool| tool["name"] == json!(name))
@@ -252,18 +252,14 @@ fn each_view_takes_a_budget_from_the_smallest_to_the_largest_with_the_default() 
 }
 
 /// A part of the acceptance test AT-cceb6251.1: cybri_submit's work is the
-/// one schema that the model makes from the work's types, with the lenses
-/// that a host reads, so the tool and the host's types cannot differ.
+/// one schema that the model makes from the work's types for a submit, with
+/// the lenses that a host reads, so the tool and the host's types cannot
+/// differ. AT-6afed86c.1: that schema leaves the work's revision out of its
+/// required fields, because a submit with revisions leaves it out.
 #[test]
 fn a_submits_work_is_the_works_schema_with_the_lenses_that_a_host_reads() {
   let work = &input_schema("cybri_submit")["properties"]["work"];
-  let mut model = cybrisvcs::model::work::schema(&HostLenses::reads());
-  // AT-6afed86c.1: the tool's work leaves its revision out with revisions,
-  // so the tool's schema does not require it, and else is the model's.
-  model["properties"]["workspace"]["required"]
-    .as_array_mut()
-    .unwrap()
-    .retain(|key| key != "rev");
+  let model = submit_work_schema(&HostLenses::reads()).unwrap();
   assert_eq!(work, &model, "{work}");
 }
 
@@ -972,7 +968,7 @@ fn a_submit_s_revisions_take_up_to_the_most_distinct_commits_in_the_shape_of_a_w
   ] {
     assert!(words.contains(&part), "{words}");
   }
-  let listed = server_of(&["h1"]).tools();
+  let listed = server_of(&["h1"]).tools().unwrap();
   let submit = listed
     .iter()
     .find(|tool| tool["name"] == json!("cybri_submit"))
