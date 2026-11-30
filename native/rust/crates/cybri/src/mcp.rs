@@ -226,7 +226,7 @@ static TOOLS: [Tool; 8] = [
     params: Params::Job,
     description: "Cancels a job, and gives its state after the cancel is on disk.",
     answer: None,
-    input: || input_of(shape_of::<JobRef>()),
+    input: || input_of(&shape_of::<JobRef>()),
   },
 ];
 
@@ -301,7 +301,7 @@ impl Input {
 /// The input of a tool whose arguments are the params of one type, from
 /// `shape`, the type's shape ([`shape_of`]): each field with its closed set
 /// or its bound, and the fields that the type requires.
-fn input_of(shape: Value) -> Result<Input, InputMissing> {
+fn input_of(shape: &Value) -> Result<Input, InputMissing> {
   let properties = shape
     .get("properties")
     .and_then(Value::as_object)
@@ -326,7 +326,7 @@ const BUDGET_WORDS: &str = "The most bytes that the answer takes.";
 /// submit's work, with the lenses that a host reads, and the list of
 /// revisions.
 fn submit_input() -> Result<Input, InputMissing> {
-  let mut input = input_of(shape_of::<Submit>())?;
+  let mut input = input_of(&shape_of::<Submit>())?;
   input.set("request", "maxLength", json!(RequestId::MAX))?;
   input.set(
     "request",
@@ -352,7 +352,7 @@ fn submit_input() -> Result<Input, InputMissing> {
 /// cybri_wait's input: the params of `wait`, whose bound is at most
 /// [`WAIT_CAP_S`], and the budget of the end.
 fn wait_input() -> Result<Input, InputMissing> {
-  let mut input = input_of(shape_of::<Wait>())?;
+  let mut input = input_of(&shape_of::<Wait>())?;
   input.set("bound_s", "maximum", json!(WAIT_CAP_S))?;
   input.add("budget", wait_budget_schema());
   Ok(input)
@@ -361,7 +361,7 @@ fn wait_input() -> Result<Input, InputMissing> {
 /// The input of cybri_status and cybri_result: the params of a view, whose
 /// budget's schema gives its range and its default.
 fn view_input() -> Result<Input, InputMissing> {
-  let mut input = input_of(shape_of::<JobView>())?;
+  let mut input = input_of(&shape_of::<JobView>())?;
   input.set("budget", "description", json!(BUDGET_WORDS))?;
   Ok(input)
 }
@@ -371,12 +371,12 @@ fn view_input() -> Result<Input, InputMissing> {
 /// as cybri's caller asks for it ([`Asked`]); and the budget of the window.
 /// Its lens is one of the lenses that a host reads.
 fn logs_input() -> Result<Input, InputMissing> {
-  let mut input = input_of(shape_of::<LogsOf>())?;
+  let mut input = input_of(&shape_of::<LogsOf>())?;
   for client in ["from", "lines", "budget"] {
     input.without(client)?;
   }
   input.replace("lens", lens_schema())?;
-  input.extend(input_of(shape_of::<Asked>())?);
+  input.extend(input_of(&shape_of::<Asked>())?);
   input.set(
     "from",
     "description",
@@ -841,7 +841,7 @@ impl Server {
     // The arguments that name the window are the fields of fatline's Asked,
     // by its shape. The tool takes them out of the arguments, and fatline's
     // window puts them in the call.
-    let window = input_of(shape_of::<Asked>()).map_err(|error| Failure::Failed(words(error)))?;
+    let window = input_of(&shape_of::<Asked>()).map_err(|error| Failure::Failed(words(error)))?;
     let mut asked = Map::new();
     for name in window.properties.keys() {
       if let Some(value) = arguments.remove(name) {
