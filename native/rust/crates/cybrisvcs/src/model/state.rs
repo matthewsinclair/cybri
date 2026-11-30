@@ -104,11 +104,11 @@ pub enum HostFault {
   Workspace,
   /// It could not start the process.
   Spawn,
-  /// The disk had less free space than the host's policy needs.
+  /// It could not write the task's exit status, eg because the disk is full.
   Disk,
-  /// It could not write the task's log whole. The host stops the task when
-  /// this happens. So the log of each task that ends in another way is
-  /// whole.
+  /// After the task's process was gone, it could not take the secrets out of
+  /// the task's logs, seal them, or read them through the task's lens. So
+  /// the task's logs may not be whole, sealed, or read.
   Log,
 }
 

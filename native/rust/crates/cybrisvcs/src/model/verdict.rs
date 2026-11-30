@@ -26,12 +26,14 @@ pub enum Verdict {
   /// runner's whole plan pass, with no test skipped and none marked todo.
   Pass,
   /// No. The work ran and said no: an exit code that is not 0, a signal, a
-  /// test that is not ok, or a bail out.
+  /// test that is not ok, a bail out, or a seal gate that is red or refused.
   Fail,
   /// The run is not a proof. Nothing said no, but some of the evidence for a
-  /// pass is missing.
+  /// pass is missing. A job that ends before its tasks run, eg a parked job
+  /// that a cancel ends, is incomplete.
   Incomplete,
-  /// The work could not run. The host failed, or the human refused it.
+  /// The host failed, so the work did not run to its end: a fault of the
+  /// host, or an end for a task that the work does not plan.
   Error,
 }
 

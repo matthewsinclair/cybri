@@ -1,7 +1,7 @@
 //! Results: what `result` and `status` return.
 //!
-//! cybrid builds a result from a job's fold and fits it to the client's
-//! budget. That builder comes with cybrid in U4.
+//! The host builds a result from a job's fold and fits it to the client's
+//! budget (`host::view`).
 
 use std::collections::BTreeMap;
 

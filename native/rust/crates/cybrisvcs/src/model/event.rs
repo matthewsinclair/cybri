@@ -1,6 +1,6 @@
 //! The comlog: the events of each job, in order.
 //!
-//! A job that waits for the human.s grant is parked by its `Accepted` event,
+//! A job that waits for the human's grant is parked by its `Accepted` event,
 //! and its `Granted` event lets it take its lane.
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};

@@ -110,11 +110,9 @@ impl Does {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Run {
-  /// The verb. The host reads its effect class from the project, never from
-  /// the request.
+  /// The verb. The host reads its effect class from the host's policy for
+  /// the project, never from the request.
   pub verb: VerbName,
-  // Step 5 of the spike checks the arguments against the shape that the
-  // verb declares.
   /// The arguments, in order. Each one goes to the verb as one argument,
   /// and no shell reads it.
   #[serde(default)]
