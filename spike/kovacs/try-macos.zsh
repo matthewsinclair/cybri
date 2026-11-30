@@ -1063,12 +1063,51 @@ case_real_cases() {
   must "the dry run changes nothing" same_listing before
 }
 
+# temps_are <file>...: the install's record of its temp files names these
+# files, in this order, and nothing else.
+temps_are() {
+  [[ "$(<$home/.config/cybri/temp-files)" == ${(F)@} ]]
+}
+
+# The install's record of its temp files (Iceea221): before the install
+# writes the temp file of a binary or of the policy, it names the file in
+# the record. The remove takes away each temp file that the record names,
+# also one of a name that this checkout does not give, as an older install's
+# can be. A name in the record that is not in the bin dir or in the config
+# dir stops the remove before any change. AT-81f8306a.176.
+case_temps_record() {
+  local record old keep
+  local -a lines
+  new_home temps_record
+  snapshot before
+  must "the install passes on macOS" install_core
+  record=$home/.config/cybri/temp-files
+  must "the record names the temp file of each binary and of the policy, in the install's order" temps_are \
+    $home/.local/bin/.cybri.cybri-next $home/.local/bin/.cybrid.cybri-next \
+    $home/.local/bin/.cywkr.cybri-next $home/.config/cybri/policy.json.cybri-next
+  old=$home/.local/bin/.cybrid.v0.cybri-next keep=$home/.ssh/keep.cybri-next
+  : >$old
+  : >$keep
+  print -rl -- $old $keep >>$record
+  refused "the remove passes with a record that names a file in another dir" script remove
+  must "it says that the name is not a temp file of the install" \
+    out_has "names $keep, which is not a temp file in the bin dir or in the config dir"
+  must "it keeps that file" test -e $keep
+  must "it keeps the binaries" test -x $home/.local/bin/cybrid
+  lines=(${(f)"$(<$record)"})
+  print -rl -- ${lines:#$keep} >$record
+  rm -- $keep
+  must "the remove passes" script remove
+  must "it takes away the temp file of a name that this checkout does not give" test ! -e $old
+  must "no place of the install is left" same_listing before
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second approver_key reserved_refused newline_refused
-  option_equals record_refused cases_refused real_cases
+  option_equals record_refused cases_refused real_cases temps_record
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1294,6 +1333,13 @@ add_red 72 approver_key "NOT  the first form passes with a public key file of tw
 # The loader of the layout files (I1856652).
 add_plant load.zsh 'source $here/layout-macos.zsh' 'true'
 add_red 73 install "cybri_macos: parameter not set"
+# The record of the install's temp files (Iceea221).
+add_plant install.zsh '  print -r -- $1 >>$cybri_temps_record' '  :'
+add_red 74 temps_record "NOT  the record names the temp file of each binary and of the policy, in the install's order"
+add_plant remove.zsh 'if [[ -f $cybri_temps_record ]]; then' 'if false; then'
+add_red 75 temps_record "NOT  the remove passes with a record that names a file in another dir"
+add_plant remove.zsh '    [[ (${place:h} == $cybri_bin_dir || ${place:h} == $cybri_config_dir) && $place == *$cybri_temp_suffix ]] ||' '    true ||'
+add_red 76 temps_record "NOT  the remove passes with a record that names a file in another dir"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

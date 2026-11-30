@@ -22,7 +22,10 @@
 # policy (check_cases, package 12) with the build's cybrid on the filled
 # policy, and stops on a miss. It makes each check before its first
 # change, and it writes each record before the thing that the record names,
-# so that a stop part way leaves nothing that the remove cannot find. Then it
+# so that a stop part way leaves nothing that the remove cannot find: so the
+# name of each temp file, from which a new binary or a new policy goes into
+# its place by a rename, goes into the record of the temp files first
+# (helpers.zsh). Then it
 # puts these in place, in this order:
 #   1. devbin's gates' HOME and their links dir, in the install's data dir
 #      (gates.zsh): one link for each tool that the gates run whose file,
@@ -361,11 +364,26 @@ record_address() {
   print -r -- $address
 }
 
+# note_temp <file>: records the name of a temp file (helpers.zsh) in the
+# record of the temp files, if the record does not hold it yet, before the
+# install writes the file. So the remove can find each temp file that a stop
+# part way left, by its name in the record. The config dir is there before
+# the first temp file.
+note_temp() {
+  (( ! ${#dry} )) || return 0
+  if [[ -f $cybri_temps_record ]] && cybri_holds -xF -- $1 $cybri_temps_record; then
+    return 0
+  fi
+  print -r -- $1 >>$cybri_temps_record
+}
+
 # Puts one binary in place by a rename in the bin dir, so that no running
-# program's file is written. remove.zsh's binary_next names the same new
-# file, which it takes away if a stop leaves it.
+# program's file is written. The new file has its temp name (helpers.zsh),
+# which the remove takes away if a stop leaves it.
 put_binary() {
-  local name=$1 next=$cybri_bin_dir/.$1.cybri-next
+  local name=$1 next
+  next=$(cybri_binary_next $name)
+  note_temp $next
   run install -m 0755 $build/$name $next
   run mv -f -- $next $cybri_bin_dir/$name
 }
@@ -423,14 +441,16 @@ check_cases() {
   done
 }
 
-# Writes the filled policy $1 beside the policy, and puts it in the policy's
-# place by a rename, so that cybrid never reads half a file. remove.zsh's
-# policy_next names the same new file, which it takes away if a stop leaves
-# it.
+# Writes the filled policy $1 beside the policy, under its temp name
+# (helpers.zsh), and puts it in the policy's place by a rename, so that
+# cybrid never reads half a file. The remove takes the temp file away if a
+# stop leaves it.
 write_policy() {
-  local next=$cybri_policy.cybri-next
+  local next
+  next=$(cybri_policy_next)
   say "write $cybri_policy"
   (( ${#dry} )) || {
+    note_temp $next
     print -r -- $1 >$next
     mv -f -- $next $cybri_policy
   }

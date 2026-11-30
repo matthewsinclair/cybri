@@ -20,6 +20,9 @@
 #     stopped before it wrote its later records;
 #   - the record of the key lines must have no empty line. With no record
 #     of the key lines, or an empty one, the remove takes out no line;
+#   - each name in the install's record of its temp files must be in the
+#     bin dir or in the config dir, and end in the temp suffix
+#     (helpers.zsh);
 #   - authorized_keys must be one plain file of this user's own: not a
 #     link, not in a directory that is a link, and with no second hard
 #     link. So the remove keeps a link a link;
@@ -41,8 +44,11 @@
 #   3. puts the new authorized_keys in place of the old one, by a rename, if
 #      the old file did not change after the check. If the new file is the
 #      old one, byte for byte, the old file stays as it is;
-#   4. removes each binary that is the one in the record, and each new
-#      binary and the new policy that the install left part way;
+#   4. removes each binary that is the one in the record, and each temp file
+#      of a new binary or a new policy that the install left part way: each
+#      one that this checkout's helpers.zsh names, and each one in the
+#      install's record of its temp files, whose names can be an older
+#      install's;
 #   5. removes the install's directories: first the data dir, which holds
 #      the state, the mirrors, the cache, the gates' HOME, the gates' links
 #      dir, and a work tree of the proof that a stopped install left; then
@@ -79,6 +85,10 @@ who=remove
 here=${0:A:h}
 source $here/layout.zsh
 source $here/layout-macos.zsh
+# The shared helpers and the names of the install's temp files. They are this
+# checkout's, and no install records them, so they hold no place that this
+# remove takes away whole.
+source $here/helpers.zsh
 
 usage() {
   print -r -- "usage: remove.zsh [--dry-run]" >&2
@@ -155,6 +165,25 @@ newline_digest=
 if [[ -f $cybri_newline_record ]]; then
   newline_digest=$(<$cybri_newline_record)
   [[ $newline_digest =~ '^[0-9a-f]{64}$' ]] || die "$cybri_newline_record holds no sha256"
+fi
+
+# The install's temp files (helpers.zsh), which step 4 takes away if a stop
+# part way left them: each one that this checkout names, and each one that
+# the install's record of its temp files names, because the names of an
+# older install can differ from this checkout's. A name in the record must be
+# in the bin dir or in the config dir, and end in the temp suffix, so that no
+# record makes the remove take away another file.
+temps=()
+for name in $cybri_binaries; do
+  temps+=("$(cybri_binary_next $name)")
+done
+temps+=("$(cybri_policy_next)")
+if [[ -f $cybri_temps_record ]]; then
+  for place in ${(f)"$(<$cybri_temps_record)"}; do
+    [[ (${place:h} == $cybri_bin_dir || ${place:h} == $cybri_config_dir) && $place == *$cybri_temp_suffix ]] ||
+      die "$cybri_temps_record names $place, which is not a temp file in the bin dir or in the config dir"
+    (( ${temps[(Ie)$place]} )) || temps+=($place)
+  done
 fi
 
 # Writes the new authorized_keys at keys_new, with each line of the record
@@ -349,17 +378,13 @@ keys_after=$cybri_authorized_keys
 bridge_count=0
 [[ ! -f $keys_after ]] || bridge_count=$(cybri_count -F -- "$cybri_bridge_start" $keys_after)
 
-# binary_next <name>: the new file of a binary that install.zsh's put_binary
-# writes beside the binary, and then renames. A stop part way leaves it.
-binary_next() {
-  print -r -- $cybri_bin_dir/.$1.cybri-next
-}
-
-# 4. Each binary that is the one in the record, and each new binary that the
-# install left part way.
+# 4. Each binary that is the one in the record, and each temp file of the
+# install that a stop part way left. Step 5 takes a temp file in the config
+# dir away with that dir, but not when the remove keeps that dir, so each
+# temp file goes here.
 kept=()
 for name in $cybri_binaries; do
-  bin=$cybri_bin_dir/$name next=$(binary_next $name)
+  bin=$cybri_bin_dir/$name
   if [[ -f $bin && ! -L $bin && -f $cybri_binaries_record ]] &&
     cybri_holds -xF -- "$(cybri_record_line $bin $name)" $cybri_binaries_record; then
     run rm -f -- $bin
@@ -367,18 +392,12 @@ for name in $cybri_binaries; do
     say "keep $bin: it is not the binary in the record"
     kept+=($bin)
   fi
-  if [[ -e $next || -L $next ]]; then
-    run rm -f -- $next
+done
+for place in $temps; do
+  if [[ -e $place || -L $place ]]; then
+    run rm -f -- $place
   fi
 done
-
-# The new policy that the install left part way: install.zsh's write_policy
-# writes it beside the policy, and then renames it. Step 5 takes it away with
-# the config dir, but not when the remove keeps that dir, so it goes here.
-policy_next=$cybri_policy.cybri-next
-if [[ -e $policy_next || -L $policy_next ]]; then
-  run rm -f -- $policy_next
-fi
 
 # 5. The install's directories, and the directory of cybrid's socket, with
 # the config dir last (layout.zsh). The records stay if the remove keeps a
@@ -415,13 +434,12 @@ fi
 
 # What is left.
 left=()
-for place in $cybri_dirs $cybri_unit_file $wants $policy_next; do
+for place in $cybri_dirs $cybri_unit_file $wants $temps; do
   [[ ! -e $place && ! -L $place ]] || left+=($place)
 done
 for name in $cybri_binaries; do
-  for place in $cybri_bin_dir/$name "$(binary_next $name)"; do
-    [[ ! -e $place && ! -L $place ]] || left+=($place)
-  done
+  place=$cybri_bin_dir/$name
+  [[ ! -e $place && ! -L $place ]] || left+=($place)
 done
 for place in $made_dirs; do
   empty=($place(N/^F))

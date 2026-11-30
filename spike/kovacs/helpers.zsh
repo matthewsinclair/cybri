@@ -1,0 +1,33 @@
+#!/usr/bin/env zsh
+# helpers.zsh: the helpers and the names that install.zsh and remove.zsh
+# share, which layout.zsh and layout-macos.zsh cannot hold, because each
+# install records those two files, so they cannot change. remove.zsh sources
+# this file from the checkout, after the two recorded files, by vc's ruling
+# of 2026-11-29 on the issues Iceea221, I204218a, Ic0fe1ff, and I5332267. So
+# this file holds no place that the remove takes away whole: only the names
+# of the install's temp files, with their record, and helpers. load.zsh
+# sources it for the install, the probe, and the tests. This file is only
+# sourced: its first line names zsh so that tools read it as zsh.
+
+# The install's temp files. The install writes a new binary or a new policy
+# beside its place, under a temp name, and then puts it in place by a
+# rename, so that no program reads half a file. A stop part way leaves the
+# temp file, which the remove takes away. Each temp name ends in
+# cybri_temp_suffix. Before the install writes a temp file, it records the
+# file's name in cybri_temps_record, in the config dir, so that a newer
+# remove, whose names here can differ, also finds the temp files of an older
+# install. So the record's own name must not change: a newer remove finds an
+# older install's record by it.
+cybri_temp_suffix=.cybri-next
+cybri_temps_record=$cybri_config_dir/temp-files
+
+# cybri_binary_next <name>: the temp file of the binary <name>, hidden in the
+# bin dir.
+cybri_binary_next() {
+  print -r -- $cybri_bin_dir/.$1$cybri_temp_suffix
+}
+
+# cybri_policy_next: the temp file of the policy.
+cybri_policy_next() {
+  print -r -- $cybri_policy$cybri_temp_suffix
+}
