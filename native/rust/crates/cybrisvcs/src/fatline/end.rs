@@ -60,7 +60,7 @@ use crate::model::result::{Failure, JobResult, JobStatus, TaskStatus};
 use crate::model::state::{JobState, TaskEnd};
 use crate::model::verdict::{Reason, Tally, Verdict};
 use crate::wire::shown::{FitError, ShownError, free, size, take};
-use crate::wire::{Budget, Method, Shown};
+use crate::wire::{Budget, Method, Shown, count};
 
 /// The name of each value of a task row, in the order of the row. A row
 /// whose counts are each null is a task with no counts. A row whose planned
@@ -307,7 +307,7 @@ pub enum WaitEndError {
 /// that is never cut has room.
 pub fn default_budget(jobs: usize) -> Budget {
   let each = u64::from(Budget::DEFAULT.bytes());
-  let jobs = u64::try_from(jobs.max(1)).unwrap_or(u64::MAX);
+  let jobs = count(jobs.max(1));
   let bytes = each
     .saturating_mul(jobs)
     .min(u64::from(Budget::MAX.bytes()));

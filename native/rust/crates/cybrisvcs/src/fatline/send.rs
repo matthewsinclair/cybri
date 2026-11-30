@@ -61,6 +61,7 @@ use crate::fatline::client::{Client, ClientError};
 use crate::host::workspace::{self, WorkspaceError};
 use crate::model::ids::{RepoName, Rev, Sha256};
 use crate::model::tree::{Held, MAX_CHUNK_BYTES, Receipt, TreeHave, TreePut};
+use crate::wire::count;
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::method::Method;
 
@@ -268,7 +269,7 @@ fn put(
   bundle: Sha256,
   bytes: &[u8],
 ) -> Result<u64, SendError> {
-  let size = byte_count(bytes.len());
+  let size = count(bytes.len());
   if bytes.is_empty() {
     return Ok(size);
   }
@@ -295,13 +296,13 @@ fn chunk_at(
   bytes: &[u8],
   offset: u64,
 ) -> Result<u64, SendError> {
-  let size = byte_count(bytes.len());
+  let size = count(bytes.len());
   // INVARIANT: put calls this only with an offset below the bundle's size,
   // so the offset fits a usize and the cut is never empty.
   let from = usize::try_from(offset).unwrap_or(bytes.len());
   let rest = bytes.get(from..).unwrap_or_default();
   let data = rest.get(..MAX_CHUNK_BYTES).unwrap_or(rest);
-  let end = offset + byte_count(data.len());
+  let end = offset + count(data.len());
   let chunk = TreePut {
     repo: repo.clone(),
     bundle,
@@ -337,11 +338,6 @@ fn goes_on_from(error: &ErrorObject, bundle: Sha256, size: u64) -> Option<u64> {
   }
   let copy = OutOfOrder::deserialize(error.detail()?).ok()?;
   (copy.bundle == bundle && copy.received > 0 && copy.received <= size).then_some(copy.received)
-}
-
-/// A count of bytes as the wire gives it.
-fn byte_count(len: usize) -> u64 {
-  u64::try_from(len).unwrap_or(u64::MAX)
 }
 
 /// Checks that the repository holds a commit whose id is `rev`. A revision
