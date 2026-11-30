@@ -134,7 +134,9 @@ fn initialize_names_the_server_its_tools_and_the_version_that_both_speak() {
     .unwrap();
     let result = &answer["result"];
     assert_eq!(result["protocolVersion"], json!(given), "{answer}");
-    assert_eq!(result["serverInfo"]["name"], json!("cybri"), "{answer}");
+    let me = peer();
+    let info = json!({ "name": me.name, "version": me.version });
+    assert_eq!(result["serverInfo"], info, "{answer}");
     assert_eq!(result["capabilities"]["tools"]["listChanged"], json!(false));
   }
   assert!(fake.methods().is_empty(), "initialize reached a host");

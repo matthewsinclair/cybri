@@ -400,7 +400,7 @@ impl Report {
     Report {
       exit: Exit::Usage,
       out: None,
-      err: Some(format!("cybri: {error}\n{USAGE}\n")),
+      err: Some(format!("{}\n{USAGE}\n", words(error))),
     }
   }
 
@@ -429,11 +429,14 @@ impl Report {
       | ClientError::Stream(_) => Exit::Failed,
     };
     let text = match error {
-      ClientError::NotServed(method) if method.reach() == Reach::Human => format!(
-        "cybri: {error}\ncybri: only the approver's key reaches {}: call it over {SSH} with the approver's {KEY}\n",
-        method.as_str()
-      ),
-      _ => format!("cybri: {error}\n"),
+      ClientError::NotServed(method) if method.reach() == Reach::Human => {
+        let only = format!(
+          "only the approver's key reaches {}: call it over {SSH} with the approver's {KEY}",
+          method.as_str()
+        );
+        format!("{}\n{}\n", words(error), words(only))
+      }
+      _ => format!("{}\n", words(error)),
     };
     let err = match error {
       ClientError::Refused(object) => {
@@ -464,7 +467,7 @@ impl Report {
     Report {
       exit,
       out: None,
-      err: Some(format!("cybri: {error}\n")),
+      err: Some(format!("{}\n", words(error))),
     }
   }
 
@@ -495,15 +498,26 @@ impl Report {
     Report {
       exit: Exit::Failed,
       out: None,
-      err: Some(format!("cybri: {error}\n")),
+      err: Some(format!("{}\n", words(error))),
     }
   }
 }
 
-/// The program that cybri names in its `hello`.
+/// cybri's name: the name of its peer at each hello and of its MCP server,
+/// and the start of each line of its own words.
+pub const NAME: &str = "cybri";
+
+/// cybri's own words: `text` after cybri's name, as each line of its own
+/// starts, on stderr and in a tool's error.
+pub fn words(text: impl std::fmt::Display) -> String {
+  format!("{NAME}: {text}")
+}
+
+/// The program that cybri names in its `hello`, and that its MCP server names
+/// in the answer to `initialize`.
 pub fn peer() -> Peer {
   Peer {
-    name: "cybri".to_owned(),
+    name: NAME.to_owned(),
     version: env!("CARGO_PKG_VERSION").to_owned(),
   }
 }

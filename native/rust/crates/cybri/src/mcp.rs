@@ -75,7 +75,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
-use crate::cli::{Exit, UsageError, connect};
+use crate::cli::{Exit, UsageError, connect, peer, words};
 
 /// How `cybri mcp` is used.
 pub const USAGE: &str = "usage: cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
@@ -720,10 +720,10 @@ impl Server {
     let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
     let end = wait_end(&mut client, &wait, budget).map_err(|error| match error {
       WaitEndError::Client(error) => Failure::of(error),
-      WaitEndError::End(error) => Failure::Failed(format!("cybri: {error}")),
+      WaitEndError::End(error) => Failure::Failed(words(error)),
     })?;
     serde_json::to_value(&end)
-      .map_err(|error| Failure::Failed(format!("cybri: the end cannot be written: {error}")))
+      .map_err(|error| Failure::Failed(words(format!("the end cannot be written: {error}"))))
   }
 
   /// Gives a window of a task's log through fatline's window: the window
@@ -768,7 +768,7 @@ impl Server {
     let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
     let view = logs_window(&mut client, &logs, asked, budget).map_err(Failure::of)?;
     serde_json::to_value(&view)
-      .map_err(|error| Failure::Failed(format!("cybri: the window cannot be written: {error}")))
+      .map_err(|error| Failure::Failed(words(format!("the window cannot be written: {error}"))))
   }
 
   /// The host that a tool names, or the one host of the list.
@@ -829,7 +829,7 @@ impl Server {
       first
         .work
         .plan()
-        .map_err(|error| Failure::Failed(format!("cybri: the work cannot be planned: {error}")))?;
+        .map_err(|error| Failure::Failed(words(format!("the work cannot be planned: {error}"))))?;
     }
     let mut client = connect(endpoint, self.trace.clone()).map_err(|error| failed(&error))?;
     let mut rows = Vec::with_capacity(submits.len());
@@ -841,7 +841,7 @@ impl Server {
         continue;
       }
       let params = serde_json::to_value(submit)
-        .map_err(|error| Failure::Failed(format!("cybri: a submit cannot be written: {error}")))?;
+        .map_err(|error| Failure::Failed(words(format!("a submit cannot be written: {error}"))))?;
       match self.submit(&mut client, &params) {
         Ok(answer) => {
           let mut row = Map::new();
@@ -900,12 +900,12 @@ impl Server {
     let sent =
       send(client, &workspace.repo, &workspace.rev, clone).map_err(|error| match error {
         SendError::Client(error) => Failure::of(error),
-        other => Failure::Failed(format!("cybri: {other}")),
+        other => Failure::Failed(words(other)),
       })?;
     let sent = serde_json::to_value(&sent).map_err(|error| {
-      Failure::Failed(format!(
-        "cybri: the send's result cannot be written: {error}"
-      ))
+      Failure::Failed(words(format!(
+        "the send's result cannot be written: {error}"
+      )))
     })?;
     let mut answer: Value = client.call(Method::Submit, params).map_err(Failure::of)?;
     if let Some(map) = answer.as_object_mut() {
@@ -959,7 +959,7 @@ impl Failure {
 
 /// A failure of the client, in its words.
 fn failed(error: &ClientError) -> Failure {
-  Failure::Failed(format!("cybri: {error}"))
+  Failure::Failed(words(error))
 }
 
 /// The params of a method, read from a tool's arguments into the method's
@@ -1034,10 +1034,11 @@ fn initialized(params: &Value) -> Value {
   let version = asked
     .filter(|asked| VERSIONS.contains(asked))
     .unwrap_or(VERSIONS[0]);
+  let me = peer();
   json!({
     "protocolVersion": version,
     "capabilities": { "tools": { "listChanged": false } },
-    "serverInfo": { "name": "cybri", "version": env!("CARGO_PKG_VERSION") }
+    "serverInfo": { "name": me.name, "version": me.version }
   })
 }
 
