@@ -1,0 +1,16 @@
+{
+  "id": "01M8P191SEBH1SM690JAQ0TRJH",
+  "ts": "2026-11-30T10:51:12.558Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's order of 2026-11-30 09:57Z. dc/81f8 is b5b4b15 on ic's 9843afd: dc's four earlier commits, one commit for each of 16 issues and one more for Iceea221's read of its record (the rebase gave = for each of the 21 in the range-diff), then I204218a (9afe549: the jobs that run from cybrid running), I3a97144 (bc7122c: the secrets' directory from cybrid places), I2a15b32 (f82a2fd: the socket's place by XDG_STATE_HOME, with no shell copy), and I615d0ec (b5b4b15: one helper for the check of a recorded file), which stays the last commit of the stack by decision 104. New tree files: spike/kovacs/helpers.zsh, traps.zsh, load.zsh, and tests/replay.bash. Test ids: AT-81f8306a.175 to .184. By dry checks, try-macos.zsh's plants and reds hold at each commit (92 plants and 102 reds at the tip), each of the 131 plants of dc's Linux test is on one line at the commit before I615d0ec's, where the chain plants them, and cases.bats plants 18 of 18 reds. cc's 7e07412 takes each job's unit in tests/step2.bats from cybrid running, and cc's 9acd4ea gives cybrid names for If70c182. The chain driver takes two commits: the tip, and the install's commit, the tip's parent, on which the step try-linux-w2 runs (vc's word of 10:47Z); the END names both and each step's commit. Waiting for the second critic-shell read, and for ic's final sha on cc's final. Then: the second rebase, range-diff, and the dry checks; If70c182 on cybrid names (the copies of the form and of the reserved name go); I5179890's second part (the install's own check of the approver key's type goes, with a case that shows cybrid's reader refuses another type before any change); I615d0ec back on top; one stretch of dev runs (a bin/devbin build first, for the real cases; cargo and heavy, plus bats); the chain driver with each peer's final sums; one Desk ask for the chain; its END to vc (todo 32). Tell vc of any other issue of dc's whose fix keeps a second copy."
+  }
+}
