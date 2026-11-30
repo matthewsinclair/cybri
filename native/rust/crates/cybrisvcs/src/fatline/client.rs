@@ -35,8 +35,8 @@ use std::process::{Child, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use serde::Serialize;
 use serde::de::DeserializeOwned;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::fatline::bridge::REMOTE_COMMAND;
@@ -131,10 +131,18 @@ impl Endpoint {
 /// A cybrid on another host, through ssh with an agent's key. The host's
 /// line for the key runs `cybrid bridge --identity <name>` in the place of
 /// the remote command that the client names, which is `false`.
-#[derive(Debug, Clone, PartialEq, Eq)]
+///
+/// It is the one home of an ssh endpoint's destination, key, and known
+/// hosts file: the command line builds one from its flags, and a file that a
+/// person writes, eg cybri mcp's host list, reads into one. A file names
+/// those three alone: its program is the system's ssh, and it asks for no
+/// passphrase.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Ssh {
   /// The program: `ssh`, which the system's `PATH` finds. A test can name
   /// another one.
+  #[serde(skip_deserializing, default = "system_ssh")]
   pub program: PathBuf,
   /// The destination, with its user, eg `agent@host`.
   pub destination: String,
@@ -144,7 +152,13 @@ pub struct Ssh {
   pub known_hosts: PathBuf,
   /// Whether ssh may ask the human at the terminal for the key's passphrase,
   /// as only the approver's verbs do.
+  #[serde(skip_deserializing)]
   pub asks_passphrase: bool,
+}
+
+/// The system's ssh, which `PATH` finds.
+fn system_ssh() -> PathBuf {
+  PathBuf::from("ssh")
 }
 
 impl Ssh {
@@ -152,7 +166,7 @@ impl Ssh {
   /// hosts file that holds the host's key.
   pub fn new(destination: &str, key: &Path, known_hosts: &Path) -> Ssh {
     Ssh {
-      program: PathBuf::from("ssh"),
+      program: system_ssh(),
       destination: destination.to_owned(),
       key: key.to_owned(),
       known_hosts: known_hosts.to_owned(),

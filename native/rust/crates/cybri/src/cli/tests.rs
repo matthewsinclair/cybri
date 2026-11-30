@@ -701,11 +701,11 @@ fn a_trace_file_that_cannot_be_opened_is_a_usage_error() {
 /// ssh.
 #[test]
 fn ssh_names_a_cybrid_on_another_host_with_its_key_and_its_known_hosts_in_any_order() {
-  let remote = Remote {
-    destination: "agent@host".to_owned(),
-    key: PathBuf::from("/keys/agent"),
-    known_hosts: PathBuf::from("/keys/known_hosts"),
-  };
+  let remote = Ssh::new(
+    "agent@host",
+    Path::new("/keys/agent"),
+    Path::new("/keys/known_hosts"),
+  );
   let orders: &[&[&str]] = &[
     &[
       "--ssh",
@@ -734,11 +734,7 @@ fn ssh_names_a_cybrid_on_another_host_with_its_key_and_its_known_hosts_in_any_or
     assert_eq!(command.socket, None, "{words:?}");
     assert_eq!(
       endpoint(&command, socket_path(None, None)),
-      Ok(Endpoint::Ssh(Ssh::new(
-        "agent@host",
-        &remote.key,
-        &remote.known_hosts
-      ))),
+      Ok(Endpoint::Ssh(remote.clone())),
       "{words:?}"
     );
   }

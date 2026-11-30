@@ -175,23 +175,11 @@ pub struct Command {
   /// The socket of the cybrid, when the arguments name one.
   pub socket: Option<PathBuf>,
   /// The cybrid on another host, when the arguments name one with `--ssh`.
-  pub ssh: Option<Remote>,
+  pub ssh: Option<Ssh>,
   /// The file of the trace, when the arguments name one.
   pub trace: Option<PathBuf>,
   /// The verb, with its params.
   pub verb: Verb,
-}
-
-/// A cybrid on another host, as `--ssh`, `--key`, and `--known-hosts` name
-/// it. fatline's ssh endpoint checks the two paths before ssh starts.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Remote {
-  /// The destination, with its user, eg `agent@host`.
-  pub destination: String,
-  /// The agent's private key.
-  pub key: PathBuf,
-  /// The known hosts file that holds the host's key.
-  pub known_hosts: PathBuf,
 }
 
 /// A verb, with the params of its method.
@@ -564,7 +552,7 @@ pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
 /// The cybrid on another host that the flags before the verb name, if they
 /// name one: `--ssh` needs `--key` and `--known-hosts`, and each of those
 /// needs `--ssh`.
-fn remote(flags: &BTreeMap<&'static str, &OsStr>) -> Result<Option<Remote>, UsageError> {
+fn remote(flags: &BTreeMap<&'static str, &OsStr>) -> Result<Option<Ssh>, UsageError> {
   let Some(destination) = flags.get(SSH) else {
     let alone = [KEY, KNOWN_HOSTS]
       .into_iter()
@@ -584,11 +572,11 @@ fn remote(flags: &BTreeMap<&'static str, &OsStr>) -> Result<Option<Remote>, Usag
         needs: flag,
       })
   };
-  Ok(Some(Remote {
-    destination: text(destination)?.to_owned(),
-    key: path(KEY)?,
-    known_hosts: path(KNOWN_HOSTS)?,
-  }))
+  Ok(Some(Ssh::new(
+    text(destination)?,
+    &path(KEY)?,
+    &path(KNOWN_HOSTS)?,
+  )))
 }
 
 /// The verb `name`, with its arguments.
@@ -631,12 +619,8 @@ pub fn endpoint(
   command: &Command,
   socket: Result<PathBuf, SocketPathError>,
 ) -> Result<Endpoint, UsageError> {
-  if let Some(remote) = &command.ssh {
-    return Ok(Endpoint::Ssh(Ssh::new(
-      &remote.destination,
-      &remote.key,
-      &remote.known_hosts,
-    )));
+  if let Some(ssh) = &command.ssh {
+    return Ok(Endpoint::Ssh(ssh.clone()));
   }
   match &command.socket {
     Some(path) => Ok(Endpoint::Socket(path.clone())),

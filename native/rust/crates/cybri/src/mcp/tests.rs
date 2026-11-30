@@ -1232,3 +1232,31 @@ fn a_host_list_that_names_a_host_or_a_clone_twice_is_refused() {
     "{twice:?}"
   );
 }
+
+/// The acceptance test AT-81f8306a.152, for Ic9db7a4: an ssh host of the
+/// host list reads into fatline's Ssh, the one home of an ssh endpoint's
+/// destination, key, and known hosts file, as the command line's flags make
+/// it, and the list cannot name ssh's program.
+#[test]
+fn a_host_list_s_ssh_host_is_fatline_s_ssh_and_names_no_program() {
+  let ssh = json!({
+    "destination": "agent@host",
+    "key": "/keys/agent",
+    "known_hosts": "/keys/known_hosts"
+  });
+  let text = json!({ "hosts": { "h1": { "ssh": ssh } } });
+  let list: ListShape = serde_json::from_value(text).unwrap();
+  let want = Ssh::new(
+    "agent@host",
+    Path::new("/keys/agent"),
+    Path::new("/keys/known_hosts"),
+  );
+  assert!(
+    matches!(list.hosts.get("h1"), Some(HostShape::Ssh(read)) if *read == want),
+    "{list:?}"
+  );
+  let mut named = ssh.clone();
+  named["program"] = json!("/bin/sh");
+  let refused = serde_json::from_value::<ListShape>(json!({ "hosts": { "h1": { "ssh": named } } }));
+  assert!(refused.is_err(), "{refused:?}");
+}

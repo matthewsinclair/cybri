@@ -395,11 +395,7 @@ struct ListShape {
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 enum HostShape {
   Socket(PathBuf),
-  Ssh {
-    destination: String,
-    key: PathBuf,
-    known_hosts: PathBuf,
-  },
+  Ssh(Ssh),
 }
 
 /// Why the server cannot start.
@@ -1025,11 +1021,7 @@ fn read_list(path: &Path) -> Result<Server, StartError> {
     .map(|(name, host)| {
       let endpoint = match host {
         HostShape::Socket(path) => Endpoint::Socket(path),
-        HostShape::Ssh {
-          destination,
-          key,
-          known_hosts,
-        } => Endpoint::Ssh(Ssh::new(&destination, &key, &known_hosts)),
+        HostShape::Ssh(ssh) => Endpoint::Ssh(ssh),
       };
       (name, endpoint)
     })
