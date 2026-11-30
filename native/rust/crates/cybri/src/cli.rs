@@ -105,7 +105,7 @@ const KEY: &str = APPROVER_KEY_FLAG;
 const KNOWN_HOSTS: &str = "--known-hosts";
 
 /// The flag that names the file of the trace. It comes before the verb.
-const TRACE: &str = "--trace";
+pub(crate) const TRACE: &str = "--trace";
 
 /// Each flag that comes before the verb, in any order, each at most once.
 const BEFORE_THE_VERB: [&str; 5] = [SOCKET, SSH, KEY, KNOWN_HOSTS, TRACE];
@@ -114,7 +114,7 @@ const BEFORE_THE_VERB: [&str; 5] = [SOCKET, SSH, KEY, KNOWN_HOSTS, TRACE];
 const SEND: &str = "send";
 
 /// The word that runs the MCP server, in the place of a verb and its flags.
-const MCP: &str = "mcp";
+pub(crate) const MCP: &str = "mcp";
 
 /// How a run of cybri ends. Its code is the exit code of the process.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -522,13 +522,8 @@ pub fn parse(args: &[OsString]) -> Result<Command, UsageError> {
     .first()
     .and_then(|first| BEFORE_THE_VERB.into_iter().find(|flag| first == *flag))
   {
-    let [_, value, after @ ..] = rest else {
-      return Err(UsageError::NoValue { flag });
-    };
-    if flags.insert(flag, value.as_os_str()).is_some() {
-      return Err(UsageError::Twice { flag });
-    }
-    rest = after;
+    set_once(&mut flags, flag, rest.get(1))?;
+    rest = rest.get(2..).unwrap_or_default();
   }
   let socket = flags.get(SOCKET).copied().map(PathBuf::from);
   let ssh = remote(&flags)?;
@@ -628,16 +623,20 @@ pub fn endpoint(
   }
 }
 
+/// The file at `path`, opened to append, and made if it is not there: the one
+/// way that cybri opens a file of its own, eg a trace, or `cybri mcp`'s log
+/// of tool calls.
+pub(crate) fn append(path: &Path) -> io::Result<fs::File> {
+  OpenOptions::new().create(true).append(true).open(path)
+}
+
 /// The trace of a command: its file, opened to append, when the command
 /// names one. So each run adds its session to the end of the file.
 pub fn trace(command: &Command) -> Result<Option<Trace>, UsageError> {
   let Some(path) = &command.trace else {
     return Ok(None);
   };
-  OpenOptions::new()
-    .create(true)
-    .append(true)
-    .open(path)
+  append(path)
     .map(|file| Some(Trace::to(file)))
     .map_err(|error| UsageError::TraceFile {
       path: path.clone(),
@@ -949,9 +948,24 @@ fn text(arg: &OsStr) -> Result<&str, UsageError> {
     .ok_or_else(|| UsageError::NotText(arg.to_owned()))
 }
 
+/// Puts `value` as the value of `flag`, which takes one value and comes at
+/// most once: the one rule of each flag of cybri's arguments, before the
+/// verb, after it, and after `cybri mcp`.
+fn set_once<'a>(
+  flags: &mut BTreeMap<&'static str, &'a OsStr>,
+  flag: &'static str,
+  value: Option<&'a OsString>,
+) -> Result<(), UsageError> {
+  let value = value.ok_or(UsageError::NoValue { flag })?;
+  if flags.insert(flag, value.as_os_str()).is_some() {
+    return Err(UsageError::Twice { flag });
+  }
+  Ok(())
+}
+
 /// The arguments of one verb: its words in order, and the value of each
 /// flag that it takes.
-struct Words<'a> {
+pub(crate) struct Words<'a> {
   /// The verb.
   verb: &'static str,
   /// The words that are not flags, in order.
@@ -971,8 +985,9 @@ impl<'a> Words<'a> {
   }
 
   /// Reads the arguments of the verb `verb`, which takes the flags in
-  /// `takes`. Each flag takes one value, and comes at most once.
-  fn of(
+  /// `takes`. Each flag takes one value, and comes at most once. `cybri mcp`
+  /// reads its flags here too, and refuses each word with [`Words::none`].
+  pub(crate) fn of(
     verb: &'static str,
     args: &'a [OsString],
     takes: &[&'static str],
@@ -990,10 +1005,7 @@ impl<'a> Words<'a> {
               argument: flag.to_owned(),
             });
           };
-          let value = args.next().ok_or(UsageError::NoValue { flag: known })?;
-          if flags.insert(known, value.as_os_str()).is_some() {
-            return Err(UsageError::Twice { flag: known });
-          }
+          set_once(&mut flags, known, args.next())?;
         }
         _ => words.push(text(arg)?),
       }
@@ -1002,7 +1014,7 @@ impl<'a> Words<'a> {
   }
 
   /// Refuses any word.
-  fn none(&self) -> Result<(), UsageError> {
+  pub(crate) fn none(&self) -> Result<(), UsageError> {
     match self.words.first() {
       None => Ok(()),
       Some(word) => Err(self.unknown(word)),
@@ -1039,6 +1051,11 @@ impl<'a> Words<'a> {
     } else {
       Ok(&self.words)
     }
+  }
+
+  /// The value of a flag, as a path, if it came.
+  pub(crate) fn path(&self, flag: &'static str) -> Option<PathBuf> {
+    self.flags.get(flag).copied().map(PathBuf::from)
   }
 
   /// The value of a flag, as text, if it came.

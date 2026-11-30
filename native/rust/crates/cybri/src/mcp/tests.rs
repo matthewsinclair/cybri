@@ -1260,3 +1260,32 @@ fn a_host_list_s_ssh_host_is_fatline_s_ssh_and_names_no_program() {
   let refused = serde_json::from_value::<ListShape>(json!({ "hosts": { "h1": { "ssh": named } } }));
   assert!(refused.is_err(), "{refused:?}");
 }
+
+/// The acceptance test AT-81f8306a.153, for I8eb2a66: cybri mcp reads its
+/// flags by the command line's one rule: each flag takes one value and comes
+/// at most once, and an argument that is no flag of it is refused.
+#[test]
+fn cybri_mcp_reads_its_flags_by_the_command_line_s_rule() {
+  let read = |words: &[&str]| {
+    let args: Vec<OsString> = words.iter().map(OsString::from).collect();
+    Options::parse(&args)
+  };
+  let given = Options {
+    hosts: Some(PathBuf::from("hosts.json")),
+    trace: Some(PathBuf::from("trace.jsonl")),
+    calls: None,
+  };
+  assert_eq!(
+    read(&[HOSTS, "hosts.json", TRACE, "trace.jsonl"]),
+    Ok(given)
+  );
+  assert_eq!(
+    read(&[HOSTS, "a.json", HOSTS, "b.json"]),
+    Err(UsageError::Twice { flag: HOSTS })
+  );
+  assert_eq!(read(&[CALLS]), Err(UsageError::NoValue { flag: CALLS }));
+  assert!(
+    matches!(read(&["serve"]), Err(UsageError::Unknown { .. })),
+    "a word was taken"
+  );
+}

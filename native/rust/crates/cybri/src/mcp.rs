@@ -47,7 +47,7 @@
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
-use std::fs::{self, OpenOptions};
+use std::fs;
 use std::io::{self, BufRead, Write};
 use std::num::NonZeroU64;
 use std::path::{Path, PathBuf};
@@ -74,10 +74,16 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
-use crate::cli::{Exit, UsageError, connect, peer, words};
+use crate::cli::{Exit, MCP, TRACE, UsageError, Words, append, connect, peer, words};
 
 /// How `cybri mcp` is used.
 pub const USAGE: &str = "usage: cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
+
+/// The flag of `cybri mcp` that names the host list.
+const HOSTS: &str = "--hosts";
+
+/// The flag of `cybri mcp` that names the file of the log of tool calls.
+const CALLS: &str = "--calls";
 
 /// The versions of MCP that the server speaks, newest first.
 pub const VERSIONS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -349,32 +355,17 @@ pub struct Options {
 }
 
 impl Options {
-  /// Reads the arguments of `cybri mcp`, after `mcp`. Each flag comes at
+  /// Reads the arguments of `cybri mcp`, after `mcp`, as the command line
+  /// reads a verb's, with no word: each flag takes one value, and comes at
   /// most once.
   pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
-    let mut options = Options::default();
-    let mut rest = args;
-    while let Some((flag, after)) = rest.split_first() {
-      let (name, slot) = match flag.to_str() {
-        Some("--hosts") => ("--hosts", &mut options.hosts),
-        Some("--trace") => ("--trace", &mut options.trace),
-        Some("--calls") => ("--calls", &mut options.calls),
-        _ => {
-          return Err(UsageError::Unknown {
-            verb: "mcp",
-            argument: flag.to_string_lossy().into_owned(),
-          });
-        }
-      };
-      let Some((value, after)) = after.split_first() else {
-        return Err(UsageError::NoValue { flag: name });
-      };
-      if slot.replace(PathBuf::from(value)).is_some() {
-        return Err(UsageError::Twice { flag: name });
-      }
-      rest = after;
-    }
-    Ok(options)
+    let given = Words::of(MCP, args, &[HOSTS, TRACE, CALLS])?;
+    given.none()?;
+    Ok(Options {
+      hosts: given.path(HOSTS),
+      trace: given.path(TRACE),
+      calls: given.path(CALLS),
+    })
   }
 }
 
@@ -499,10 +490,10 @@ impl Server {
       }
     };
     if let Some(path) = &options.trace {
-      server.trace = Some(Trace::to(append(path)?));
+      server.trace = Some(Trace::to(opened(path)?));
     }
     if let Some(path) = &options.calls {
-      server.calls = Some(Box::new(append(path)?));
+      server.calls = Some(Box::new(opened(path)?));
     }
     Ok(server)
   }
@@ -1029,16 +1020,13 @@ fn read_list(path: &Path) -> Result<Server, StartError> {
   Ok(Server::new(hosts, list.clones))
 }
 
-/// A file, opened to append.
-fn append(path: &Path) -> Result<fs::File, StartError> {
-  OpenOptions::new()
-    .create(true)
-    .append(true)
-    .open(path)
-    .map_err(|error| StartError::File {
-      path: path.to_path_buf(),
-      why: error.to_string(),
-    })
+/// A file of the server's own, opened to append by the command line's
+/// [`append`].
+fn opened(path: &Path) -> Result<fs::File, StartError> {
+  append(path).map_err(|error| StartError::File {
+    path: path.to_path_buf(),
+    why: error.to_string(),
+  })
 }
 
 /// Serves the lines of `input` until it ends, and writes each answer as
