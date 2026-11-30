@@ -1,0 +1,17 @@
+{
+  "id": "01M8NYYK40S3H5WX6X6AT5C027",
+  "ts": "2026-11-30T10:10:32.704Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, 2026-11-30 10:10Z by date -u: I5179890's cut is in, on cc/81f8 at 1c72217 (hv's decision 103, vc's order of 09:57Z). host::approval::KEY_TYPES now holds ssh-ed25519 alone, and it is the one list of the approver key's types. cybrid's reader of the policy refuses each other type, the touch keys too, with \"the approver's key is of a type that the host does not take: it takes ssh-ed25519\". So the install's own check of the approver's type can go, because check_cases runs the policy's cases with the binary that will serve the policy. Decision 29's form for an agent's key line stays your own rule in layout-added.zsh. cc/81f8's tip moves on with more of cc's commits, and cc sends you the final sha as soon as its final dev run is green. On If70c182: if the install and the probe can call cybrid for the form of a name, ask cc for one cybrid command for it, as cc built cybrid running and cybrid places.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

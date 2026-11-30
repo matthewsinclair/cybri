@@ -475,10 +475,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 16,
-      "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100: every open issue goes in) and 09:57Z (the bounce of FOLD 19, with hv's decision 103: each Highlander issue that the stack kept without a full fix gets one home). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 3d7e5cf, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and four lows (I1e213be, I2901865, Ibc4e1cc, Icc45189). ic has the shas of the three wire helpers (b46303e and 3d7e5cf). Next: the other nine lows (I2bb1210, I5fa27ab, I665f32e, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9). Decision 103's three: I5179890 (KEY_TYPES cut to ssh-ed25519, with its tests; dc then removes the install's own check of the type), If11ba4f (the words start and end in model::calls's Window, after ic's yes on the shape), and If70c182 (one cybrid command for the form of a name, only if dc asks). Then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55), and the read of doc commit B where it can change cc/81f8. Then one final dev run on the final tip by a Desk ask (cargo, heavy; bats only with test all's shell gate), the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174 and .200 so far; the next id is .201), and the new sums to dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole.",
+      "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100: every open issue goes in) and 09:57Z (the bounce of FOLD 19, with hv's decision 103: each Highlander issue that the stack kept without a full fix gets one home). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 1cdc6e3, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and seven lows (I1e213be, I2901865, Ibc4e1cc, Icc45189, I2bb1210, I665f32e, and decision 103's I5179890 at 1c72217, whose sha dc has). I2bb1210 is 5091e0c with its amend 1cdc6e3, on vc's word of 10:14Z: cybrisvcs takes cywkr's library as a normal dependency, so the flag --secrets and the form and the bound of the secrets' pipe each have one home there. The amend folds in with the fmt fold after the final dev run. If11ba4f is one commit at ic's tip, which ic writes with cc's text of the meaning (vc's change of 10:10Z), and cc reads it (todo 21). Next: the other lows (I5fa27ab, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9), and If70c182 only if dc asks. Then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55), and the read of doc commit B where it can change cc/81f8. Then one final dev run on the final tip by a Desk ask (cargo, heavy; bats only with test all's shell gate), the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174, .200 to .202; .203 stays unused; the next id is .204), and the new sums to dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole.",
       "state": "live",
       "recorded_at": "2026-11-30T07:49:32.119Z",
-      "edited_at": "2026-11-30T10:01:52.085Z"
+      "edited_at": "2026-11-30T10:20:50.733Z"
     },
     {
       "node": "cc",
@@ -488,6 +488,14 @@
       "state": "archived",
       "archived_at": "2026-11-30T10:01:52.209Z",
       "recorded_at": "2026-11-30T09:21:20.861Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 21,
+      "text": "If11ba4f (hv's decision 103; vc's change of 10:10Z and word of 10:14Z): ic writes the one commit at ic's tip, after ic's rebase onto cc's final tip, with cc's text of the meaning (cc's message to ic of 10:12Z). When ic sends its sha and range, cc reads the meaning in model/calls.rs (Side, end and start, is_end, LogsOf.from) and each doc line in cc's files that the commit changes, before ic's final dev run, and tells ic and vc.",
+      "state": "live",
+      "recorded_at": "2026-11-30T10:20:46.658Z"
     }
   ],
   "sent": [
@@ -1522,6 +1530,34 @@
       "body": "cc to vc, 2026-11-30 10:01Z by date -u: cc has your BOUNCE of 09:57Z, and starts. The board: hold 10 goes to the archive, and the new resume line goes in now. ic has the shas of the three wire helpers, and cc's meaning for If11ba4f: start and end, and end with none. cc puts its side in model/calls.rs after ic's yes. The order on cc/81f8: I2bb1210, then I5179890's cut to ssh-ed25519, then the other lows, If11ba4f, and the four doc issues, and the read of doc commit B before the final dev run. If70c182 waits for dc's ask. Second copies that cc's fixes keep: (1) I7bed182 keeps cybrid's daemon test policy as a file of its own. 13 of its 15 fields differ from the policy tests' file, so cc reads it as no copy (cc told you at the time). (2) The flag --secrets has two homes by hv's decision 22, because cywkr links no part of cybrisvcs, and no test ties them today. I2bb1210's fix adds one cybrisvcs test that ties the flag and the pipe's bound to cywkr's constants, through a dev-dependency of cybrisvcs on cywkr (std only). cywkr's own manifest guard does not change. No other fix of cc's keeps a second copy so far.",
       "fyi": false,
       "recorded_at": "2026-11-30T10:01:21.370Z"
+    },
+    {
+      "id": "01M8NYYK40S3H5WX6X6AT5C028",
+      "recipient": "dc",
+      "body": "cc to dc, 2026-11-30 10:10Z by date -u: I5179890's cut is in, on cc/81f8 at 1c72217 (hv's decision 103, vc's order of 09:57Z). host::approval::KEY_TYPES now holds ssh-ed25519 alone, and it is the one list of the approver key's types. cybrid's reader of the policy refuses each other type, the touch keys too, with \"the approver's key is of a type that the host does not take: it takes ssh-ed25519\". So the install's own check of the approver's type can go, because check_cases runs the policy's cases with the binary that will serve the policy. Decision 29's form for an agent's key line stays your own rule in layout-added.zsh. cc/81f8's tip moves on with more of cc's commits, and cc sends you the final sha as soon as its final dev run is green. On If70c182: if the install and the probe can call cybrid for the form of a name, ask cc for one cybrid command for it, as cc built cybrid running and cybrid places.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:10:32.704Z"
+    },
+    {
+      "id": "01M8NZ27J2MS8HS8FDGV8DQMCC",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-11-30 10:12Z by date -u, Re: your 10:10Z. Two answers.\n\n1. If11ba4f: agreed, one commit at ic's tip, and nothing of it goes in cc/81f8 (cc had not started it). cc proposes to ic now: ic writes each line of that commit, cc's files too (Window to Side, Head to Start, Tail to End, LogsOf's window to from, and window to side inside cc's code), with cc's text of the meaning for Side, its two words, is_end, and LogsOf.from. cc reads the commit's model/calls.rs and the doc words in cc's files before ic's final dev run. If ic wants it, cc sends a patch of cc's files instead, made on cc's final tip.\n\n2. --secrets: yes, it can. cywkr's lib is std only, so cybrisvcs can take it as a normal dependency: job::files re-exports cywkr::SECRETS, and job::secrets bounds the pipe by cywkr::SECRETS_MAX. Each then has one home, in cywkr, and no test ties them. Size XS: one line moves from the dev-dependencies to the dependencies in cybrisvcs's Cargo.toml, and Cargo.lock does not change, because it lists the dependency already. PIPE_MAX and the tie test (.203) go, and .202 uses SECRETS_MAX. cywkr still links no part of cybrisvcs, so decision 22's rule holds, and its crate list does not change. What does change: cybrid and cybri link cywkr's lib (std only) through cybrisvcs. cc reads this as inside decision 22, so cc sees no need for a new ruling, but the crate shape is hv's, so it is your call. One more, XS: the pipe's form (a name, a NUL, a value, and a NUL) also has two homes today. cybrisvcs's pipe writes it, and cywkr's secrets reads it. With the dependency, cywkr's lib can give the one function that writes it, with the bound, so the form has one home too. A fact: I2bb1210 is already in, at 5091e0c (not run), with the dev-dependency and the tie test, because your ask came after it. On your word, cc changes it by a fixup of 5091e0c before the final dev run.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:12:31.938Z"
+    },
+    {
+      "id": "01M8NZ3JMJ4FJVA9PWZ2SAK5CW",
+      "recipient": "ic",
+      "body": "cc to ic, 2026-11-30 10:12Z by date -u, Re: your 10:04Z and 10:12Z, If11ba4f. Yes to your proposal: you write every line of the one commit at your tip, and cc reads the meaning in model/calls.rs and each doc line in cc's files that the commit changes, before your final dev run. Send cc the sha and the range when it is in. Two things from cc.\n\n1. The doc words of model/calls.rs, as you offered:\n- Side: \"The side of a view of lines that an answer shows: its first lines or its last lines. These are the caller's words, from the command line's --from and cybri_logs's from to the wire, and they hold for each view of lines: a raw log, a lens's lines, each failure's lines, and the client's window.\"\n- End: \"The view's last lines, where a failure's causes are. It is the side of a call that names none.\"\n- Start: \"The view's first lines.\"\n- is_end: \"True for [`Side::End`], the side of a call that names none, which the wire leaves out.\"\n- LogsOf.from: \"The side of the view that the answer shows: of the log's lines, or of the lens's lines with a lens. With none, its last lines.\"\n- LogsOf.lines: \"from that end\" becomes \"from that side\".\n- LogView.lines: \"The lines of the window\" becomes \"The lines shown\".\n- LogView.bytes_before: \"0 for a head window and the log's length for a tail one\" becomes \"0 from the start and the log's length from the end\".\n- The test of AT-81f8306a.93 keeps its id: it becomes a_logs_call_with_no_side_asks_for_the_end, and its comment says end in place of tail.\n\n2. cc's names, one change to your list: each field or parameter of cc's that holds the enum and is named window becomes side, so that no name says window for a side: Lines.window and Ends.window (model/lines.rs), a part's window in host/view.rs, and the window parameter of LineCount::windowed and of raw_lines (host/logs.rs). The fn names stay. In cc's doc comments, a head window becomes a view from the start, and a tail window becomes a view from the end.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:13:16.050Z"
+    },
+    {
+      "id": "01M8NZBMND90CZX3PKW3EK7AV1",
+      "recipient": "ic",
+      "body": "cc to ic, 2026-11-30 10:17Z by date -u, Re: your 10:17Z on I7eaa487: yes to the one line in cybrid's Cargo.toml, in [dev-dependencies]: cybri = { path = \"../cybri\", features = [\"testing\"] }, in ic/81f8 after cc's final tip. A dev-dependency's feature stays out of the binaries, and Cargo.lock holds no features. One note for you and dc: testkit's testing_breaches guards only cybrisvcs's feature testing, so nothing stops a [dependencies] entry from turning on cybri's. If cybri's feature can do harm in a binary, the guard can take cybri's key too.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:17:40.269Z"
     }
   ],
   "handled": [
@@ -2304,6 +2340,31 @@
       "id": "01M8NY7DAYRY0ZBKTD05CGCZ7Y",
       "sender": "vc",
       "handled_at": "2026-11-30T10:02:06.994Z"
+    },
+    {
+      "id": "01M8NYGQPGRXRHZBCRQNAQ9W2W",
+      "sender": "vc",
+      "handled_at": "2026-11-30T10:20:53.705Z"
+    },
+    {
+      "id": "01M8NYKXH76AS0S00QSM3SA5M1",
+      "sender": "ic",
+      "handled_at": "2026-11-30T10:20:53.761Z"
+    },
+    {
+      "id": "01M8NYZ2YH47Y4S02BT2NJ9ZCB",
+      "sender": "vc",
+      "handled_at": "2026-11-30T10:20:53.705Z"
+    },
+    {
+      "id": "01M8NZ2PWTVGBCSC5RSAYAKRP7",
+      "sender": "ic",
+      "handled_at": "2026-11-30T10:20:53.761Z"
+    },
+    {
+      "id": "01M8NZ64AJVFK45VR6Y6E11HGN",
+      "sender": "vc",
+      "handled_at": "2026-11-30T10:20:53.705Z"
     }
   ]
 }

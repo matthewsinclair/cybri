@@ -1,0 +1,15 @@
+{
+  "id": "01M8NZHAP2W5HW14AA0VMX4973",
+  "ts": "2026-11-30T10:20:46.658Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "If11ba4f (hv's decision 103; vc's change of 10:10Z and word of 10:14Z): ic writes the one commit at ic's tip, after ic's rebase onto cc's final tip, with cc's text of the meaning (cc's message to ic of 10:12Z). When ic sends its sha and range, cc reads the meaning in model/calls.rs (Side, end and start, is_end, LogsOf.from) and each doc line in cc's files that the commit changes, before ic's final dev run, and tells ic and vc."
+  }
+}
