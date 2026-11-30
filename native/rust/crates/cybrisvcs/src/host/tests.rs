@@ -1,5 +1,8 @@
 use super::*;
+use crate::job::testdir::{TestDir, spec, step};
 use crate::model::ids::{RepoName, Rev, VerbName};
+use crate::model::state::NotRun;
+use crate::model::verdict::Verdict;
 use crate::model::work::{Does, OnFail, Run, Step, Work};
 
 /// A work of `steps` runs of the verb `true`.
@@ -146,4 +149,45 @@ fn a_job_at_its_limit_of_memory_ends_each_started_task_at_the_limit() {
     serde_json::to_value(Why::MemoryLimit).unwrap(),
     json!("memory_limit")
   );
+}
+
+// AT-81f8306a.173: a job that a cancel ends before its cymgr began it ends
+// by the job machine, as cymgr ends it (If4a13dc): the ask, each task's end
+// as not run, and the job's end, incomplete. An ask that the comlog holds
+// already is not recorded twice.
+#[test]
+fn a_cancel_before_the_job_began_ends_it_by_the_job_machine_with_one_ask() {
+  let dir = TestDir::new("host-cancelled");
+  let spec = spec(&dir, vec![step("true", &[], None), step("true", &[], None)]);
+  let by = IdentityName::parse("core").unwrap();
+  let asked = EventKind::CancelAsked { by: by.clone() };
+  let ends: Vec<EventKind> = spec
+    .work
+    .plan()
+    .unwrap()
+    .iter()
+    .map(|task| EventKind::TaskEnded {
+      task: task.path,
+      end: TaskEnd::NotRun {
+        why: NotRun::JobCancelled,
+      },
+      took: Millis(0),
+      counts: None,
+      seal: None,
+    })
+    .collect();
+  let ended = EventKind::JobEnded {
+    verdict: Verdict::Incomplete,
+  };
+
+  let fresh = cancelled_records(&spec, &[], by.clone()).unwrap();
+  let mut want = vec![asked.clone()];
+  want.extend(ends.clone());
+  want.push(ended.clone());
+  assert_eq!(fresh, want);
+
+  let again = cancelled_records(&spec, &[entry(1, 0, asked)], by).unwrap();
+  let mut want = ends;
+  want.push(ended);
+  assert_eq!(again, want);
 }

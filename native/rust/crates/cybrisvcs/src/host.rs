@@ -67,6 +67,7 @@ use crate::host::restart::{Resume, accepted, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
 use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec, Program};
+use crate::job::machine::{Action, Input, Machine, MachineError};
 use crate::job::run::wall_clock;
 use crate::model::calls::{
   ApprovalGrant, Caller, JobNow, ParkedJob, ParkedTask, Submit, Submitted, Surface, Until, Wait,
@@ -78,7 +79,7 @@ use crate::model::ids::{
   HostName, IdentityName, JobId, LaneName, SecretName, Sha256, TaskPath, VerbName,
 };
 use crate::model::refusal::Refusal;
-use crate::model::state::{JobState, NotRun, TaskEnd};
+use crate::model::state::{JobState, TaskEnd};
 use crate::model::verdict::{Outcome, fold, outcome_once_ended};
 use crate::model::work::{PlannedTask, Work, WorkError, Workspace};
 use crate::wire::line::EncodeError;
@@ -220,6 +221,15 @@ pub enum HostError {
   NoRecord {
     /// The job.
     job: JobId,
+  },
+  /// The job machine refused a job that the host ends itself.
+  #[error("the job machine cannot end job {job}: {source}")]
+  Machine {
+    /// The job.
+    job: JobId,
+    /// Why.
+    #[source]
+    source: MachineError,
   },
 }
 
@@ -875,45 +885,33 @@ impl Shared {
 
   /// Ends a job that no cymgr runs: one whose cymgr is gone with no end, or
   /// one that `cancel` names who asked to stop before its cymgr began it.
-  /// For a cancel, the comlog records the ask, if it has none, and each
-  /// task with no end ends as not run. Then the fold of the task ends gives
-  /// the job's verdict, and a planned task with no end is lost.
+  /// A cancel ends the job by the job machine, as cymgr does
+  /// ([`cancelled_records`]). With no cancel, the fold of the task ends
+  /// gives the job's verdict, and a planned task with no end is lost.
   fn end_here(
     &self,
     dir: &JobDir,
     record: &Record,
     cancel: Option<IdentityName>,
   ) -> Result<(), HostError> {
+    let (mut log, _) = Comlog::open(&dir.comlog())?;
+    if let Some(by) = cancel {
+      let records = cancelled_records(&record.spec, &record.entries, by).map_err(|source| {
+        HostError::Machine {
+          job: record.id.clone(),
+          source,
+        }
+      })?;
+      for kind in records {
+        log.append(wall_clock(), kind)?;
+      }
+      return Ok(());
+    }
     let plan = record.spec.work.plan().map_err(|source| HostError::Plan {
       job: record.id.clone(),
       source,
     })?;
-    let mut ends = comlog::ends(&record.entries);
-    let (mut log, _) = Comlog::open(&dir.comlog())?;
-    if let Some(by) = cancel {
-      if asked_by(&record.entries).is_none() {
-        log.append(wall_clock(), EventKind::CancelAsked { by })?;
-      }
-      for task in &plan {
-        if ends.contains_key(&task.path) {
-          continue;
-        }
-        let end = TaskEnd::NotRun {
-          why: NotRun::JobCancelled,
-        };
-        log.append(
-          wall_clock(),
-          EventKind::TaskEnded {
-            task: task.path,
-            end: end.clone(),
-            took: Millis(0),
-            counts: None,
-            seal: None,
-          },
-        )?;
-        ends.insert(task.path, end.into());
-      }
-    }
+    let ends = comlog::ends(&record.entries);
     if let Some(line) = lost_line(&record.id, &plan, &ends) {
       eprintln!("{line}");
     }
@@ -921,6 +919,34 @@ impl Shared {
     log.append(wall_clock(), EventKind::JobEnded { verdict })?;
     Ok(())
   }
+}
+
+/// The records that end a job that `by` asked to stop before its cymgr
+/// began it, from the job machine, as cymgr's coordinator takes them when
+/// it finds the cancel file at its start: the ask, each task's end as not
+/// run, and the job's end with its verdict. So the job machine is the one
+/// rule of such an end. An ask that the comlog holds already is left out,
+/// so that the comlog keeps one. Before its job begins, a cancel gives the
+/// machine no task to start, stop, or kill (the machine's test of a cancel
+/// before the job begins), so the records and the machine's finish are all
+/// that it gives.
+fn cancelled_records(
+  spec: &JobSpec,
+  entries: &[Entry],
+  by: IdentityName,
+) -> Result<Vec<EventKind>, MachineError> {
+  let asked = asked_by(entries).is_some();
+  let mut machine = Machine::new(&spec.work, spec.rules)?;
+  let records = machine
+    .on(Input::Cancel { by }, Millis(0))?
+    .into_iter()
+    .filter_map(|action| match action {
+      Action::Record(EventKind::CancelAsked { .. }) if asked => None,
+      Action::Record(kind) => Some(kind),
+      Action::Spawn { .. } | Action::Term { .. } | Action::Kill { .. } | Action::Finish(_) => None,
+    })
+    .collect();
+  Ok(records)
 }
 
 /// The limit of memory of the job's lane, by the lane that the job's comlog
