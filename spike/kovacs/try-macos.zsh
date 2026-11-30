@@ -91,12 +91,14 @@ print -r -- "try-macos: the temp root is $root"
 
 # The keys of the test, made here in the temp root, so that no key's text is
 # in any file of the tree: core's, for the install's key line, hv's and
-# hv2's, for the approver's line, and the owner's, for the line that each
-# fake home's authorized_keys holds first.
+# hv2's, for the approver's line, the owner's, for the line that each fake
+# home's authorized_keys holds first, and an ecdsa key, of a type that the
+# install refuses for an identity and cybrid's reader for the approver.
 ssh-keygen -q -t ed25519 -N '' -C cybri:core -f $root/core
 ssh-keygen -q -t ed25519 -N '' -C cybri-approver:hv -f $root/hv
 ssh-keygen -q -t ed25519 -N '' -C cybri-approver:hv2 -f $root/hv2
 ssh-keygen -q -t ed25519 -N '' -C owner@host -f $root/owner
+ssh-keygen -q -t ecdsa -N '' -C cybri:ecdsa -f $root/ecdsa
 owner_line=$(<$root/owner.pub)
 
 # The stubs on the scripts' PATH.
@@ -887,11 +889,15 @@ case_approver_second() {
 # decision 94): in the first form, from the second form, and kept from the
 # approver's line of the record at a later --policy. The probe checks the
 # key against that line. The install refuses a key file that holds a cut
-# key or two keys, and the second form an approver's line with no key.
+# key or two keys, and an identity's key that is not ed25519 (hv's decision
+# 29), and the second form an approver's line with no key.
 # AT-81f8306a.81 (AC-81f8306a.30).
 case_approver_key() {
   new_home approver_key
   snapshot before
+  refused "the first form passes with an identity's key that is not ed25519" \
+    script install --from 10.0.0.1 --key core=$root/ecdsa.pub
+  must "it says that the key is not ed25519" out_has "holds no ed25519 public key"
   print -r -- "$(cut -d ' ' -f 1 $root/hv.pub) $(cut -d ' ' -f 2 $root/hv.pub | cut -c 1-40)" >$dir/cut.pub
   refused "the first form passes with a cut public key" \
     script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$dir/cut.pub
@@ -1185,6 +1191,15 @@ case_real_cases() {
   must "the real cybrid holds each of the $count cases of cases-gyges.json.in" \
     out_has "the cases of cases-gyges.json.in for core, with $fake/native/rust/target/release/cybrid: $count of $count cases hold, read for macos"
   must "the dry run changes nothing" same_listing before
+  # The approver's key of a type that cybrid's reader refuses (I5179890): the
+  # install has no check of the approver's type of its own, so the refusal
+  # is the reader's, in the check of the cases, before any change.
+  # AT-81f8306a.175.
+  refused "the first form's dry run passes with an approver's ecdsa key" \
+    script install --dry-run --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/ecdsa.pub
+  must "cybrid's reader refuses the type of the key" \
+    out_has "the approver's key is of a type that the host does not take"
+  must "that dry run changes nothing too" same_listing before
 }
 
 # temps_are <file>...: the install's record of its temp files names these
@@ -1656,6 +1671,14 @@ add_red 94 probe "NOT  it says NOT for the list of the jobs, which it cannot ask
 # it for the names of the record of the key lines.
 add_plant probe.zsh 'as an identity'"'"'s name" record_names_hold' 'as an identity'"'"'s name" true'
 add_red 95 reserved_refused "NOT  it says NOT for the record's names"
+
+# The type of the approver's key comes from cybrid's reader (I5179890): a
+# check of the type in the install would refuse the key before the reader,
+# with the install's own words. An identity's key stays ed25519 alone.
+add_plant install.zsh '  approver_key=$pair' '  [[ ${pair%% *} == $cybri_key_type ]] || die "$file holds no ed25519 public key"; approver_key=$pair'
+add_red 96 real_cases "NOT  cybrid's reader refuses the type of the key"
+add_plant install.zsh '    [[ ${pair%% *} == $cybri_key_type ]] || die "$file holds no ed25519 public key"' '    true'
+add_red 97 approver_key "NOT  the first form passes with an identity's key that is not ed25519"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

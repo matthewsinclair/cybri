@@ -191,15 +191,17 @@ name_and_file() {
   [[ $1 =~ '^[^=]+=.' ]]
 }
 
-# The type and the key of the one ed25519 public key in the file $1, as one
-# line, "<type> <key>". The type is layout-added.zsh's cybri_key_type, one of
-# the types of host::approval's KEY_TYPES (hv's decision 95). It refuses a
-# file that is not there, a file that
-# holds a private key, a second line, no key line, a key of another type or
-# not in base64, a key that ssh-keygen cannot read, eg a cut one, which the
-# policy would hold and which would verify no signature, and a key that
-# authorized_keys holds. A caller reads it by an assignment with || exit 1,
-# because its die ends only the subshell of $(...).
+# The type and the key of the one public key in the file $1, as one line,
+# "<type> <key>". It refuses a file that is not there, a file that holds a
+# private key, a second line, no key line, a key not in base64, a key that
+# ssh-keygen cannot read, eg a cut one, which the policy would hold and
+# which would verify no signature, and a key that authorized_keys holds. The
+# type is the caller's to check: an identity's key is ed25519 alone (hv's
+# decision 29, read_keys), and the approver's key has a type of
+# host::approval's KEY_TYPES, which cybrid's reader of the policy checks in
+# check_cases, before any change (I5179890). A caller reads it by an
+# assignment with || exit 1, because its die ends only the subshell of
+# $(...).
 read_key_file() {
   local file=$1 type= key= rest=
   local -a file_lines
@@ -210,7 +212,6 @@ read_key_file() {
   file_lines=(${(f)"$(<$file)"})
   (( ${#file_lines} <= 1 )) || die "$file holds more than one line: give the file of one public key"
   read -r type key rest <$file || [[ -n $type ]] || die "no key line in $file"
-  [[ $type == $cybri_key_type ]] || die "$file holds no ed25519 public key"
   [[ $key =~ "^${cybri_key_form}\$" ]] || die "$file holds no key in base64"
   print -r -- "$type $key" | ssh-keygen -l -f - >/dev/null 2>&1 || die "ssh-keygen cannot read the key in $file"
   if cybri_holds -F -- "$key" $cybri_authorized_keys; then
@@ -244,6 +245,7 @@ read_keys() {
     check_name "the identity" "$name"
     (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice"
     pair=$(read_key_file $file) || exit 1
+    [[ ${pair%% *} == $cybri_key_type ]] || die "$file holds no ed25519 public key"
     key=${pair#* }
     (( ! ${seen[(Ie)$key]} )) || die "the key of $file comes twice in this install"
     names+=($name)
@@ -257,8 +259,10 @@ read_keys() {
 # identity's; its public key, which the policy holds
 # for cybrid's check of each approval's signature (hv's decision 94); and its
 # key line for the address $1 (cybri_approver_line), which joins lines. The
-# file holds one ed25519 public key that authorized_keys does not hold, and
-# that no --key of this install names.
+# file holds one public key that authorized_keys does not hold, and that no
+# --key of this install names. Its type is one of host::approval's
+# KEY_TYPES, which cybrid's reader of the policy checks in check_cases, and
+# not the install (I5179890).
 approver_name= approver_key=
 read_approver() {
   local spec=$approver[2] file pair key

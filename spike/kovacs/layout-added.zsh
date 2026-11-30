@@ -50,17 +50,17 @@ cybri_secrets_dir_fault() {
 
 # The forms of the parts of a key line, as extended regular expressions with
 # no anchor: the one IPv4 address of its from option, and its key in base64.
-# A key's type is ed25519 alone, for an agent's key line (hv's decision 29)
-# and for the approver's key (hv's decision 95). The types that the policy's
-# reader takes for the approver's key have their home in Rust,
-# host::approval's KEY_TYPES, so this type must be one of them, which
-# tests/cases.bats checks. A touch key for the approver needs a later change
-# here and in KEY_TYPES (hv's decision 95). The rules of a name have their
-# home in Rust too: the scripts ask cybrid names (cybri_names_hold,
-# helpers.zsh), so the parser of a key line takes a name by a loose form,
-# any bytes but white space. cybri_line_parts takes the parts after the
-# address by the index of their group, so the address form must keep its one
-# group, and the other forms must have none.
+# The type of an agent's key is ed25519 alone (hv's decision 29),
+# cybri_key_type. The types of the approver's key have their home in Rust,
+# host::approval's KEY_TYPES, which cybrid's reader of the policy checks
+# (I5179890), so the scripts take the approver's type as its key file gives
+# it, and a touch key for the approver needs a change of KEY_TYPES alone
+# (hv's decision 95). The rules of a name have their home in Rust too: the
+# scripts ask cybrid names (cybri_names_hold, helpers.zsh), so the parser of
+# a key line takes a name by a loose form, any bytes but white space.
+# cybri_line_parts takes the parts after the address by the index of their
+# group, so the address form must keep its one group, and the other forms
+# must have none.
 cybri_address_form='[0-9]{1,3}(\.[0-9]{1,3}){3}'
 cybri_key_form='[A-Za-z0-9+/]+={0,2}'
 cybri_key_type=ssh-ed25519
@@ -92,21 +92,24 @@ cybri_approver_line() {
 # the approver's mark. The line must be the one that cybri_key_line, or
 # cybri_approver_line for the approver, makes of its parts, byte for byte:
 # restrict, from with one IPv4 address, the bridge's forced command for the
-# name by the bin dir's absolute path, a key of the install's type in
-# base64, and the mark with the name. It gives 1, and prints nothing, for
-# each other line. It takes the name by a loose form, because the line must
-# be the one that the name makes, and cybrid names checks the name's rules
-# (install.zsh's check_name, and the probe). It is the one parser of a key
+# name by the bin dir's absolute path, a key in base64, and the mark with
+# the name. It gives 1, and prints nothing, for each other line. It takes
+# the name, and the type of the approver's key, by a loose form, because the
+# line must be the one that its parts make, and Rust has the rules of each:
+# cybrid names checks the name (install.zsh's check_name, and the probe),
+# and cybrid's reader of the policy the approver's type. An identity's key
+# is ed25519 alone (hv's decision 29). It is the one parser of a key
 # line: the reader of the record (cybri_read_key_record) and the probe's
 # report of each line call it.
 cybri_line_parts() {
   local address type key mark name kind line
-  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):([^[:space:]]+)\$" ]] || return 1
+  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" ([^[:space:]]+) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):([^[:space:]]+)\$" ]] || return 1
   address=$match[1] type=$match[3] key=$match[4] mark=$match[5] name=$match[6]
   if [[ $mark == $cybri_approver_mark ]]; then
     kind=approver
     line=$(cybri_approver_line $address $name $type $key)
   else
+    [[ $type == $cybri_key_type ]] || return 1
     kind=identity
     line=$(cybri_key_line $address $name $type $key)
   fi
