@@ -693,7 +693,7 @@ mod tests {
   use crate::model::event::EventKind;
   use crate::model::ids::{IdentityName, VerbName};
   use crate::model::state::{NotRun, TaskEnd};
-  use crate::model::verdict::{Outcome, Verdict, fold};
+  use crate::model::verdict::{Verdict, fold};
   use crate::model::work::{Does, OnFail, Run, Step};
 
   use std::collections::BTreeSet;
@@ -1008,19 +1008,9 @@ mod tests {
 
     let folded = run(&job, &spec, &HostLenses).unwrap();
 
-    let ends: BTreeMap<TaskPath, Outcome> = kinds(&job)
-      .into_iter()
-      .filter_map(|kind| match kind {
-        EventKind::TaskEnded {
-          task,
-          end,
-          counts,
-          seal,
-          ..
-        } => Some((task, Outcome { end, counts, seal })),
-        _ => None,
-      })
-      .collect();
+    let contents = comlog::read(&job.comlog()).unwrap();
+    assert_eq!(contents.torn, None);
+    let ends = comlog::ends(&contents.entries);
     assert_eq!(fold(&spec.work.plan().unwrap(), &ends), folded);
   }
 

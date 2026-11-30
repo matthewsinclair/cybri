@@ -7,8 +7,10 @@ use std::slice;
 use serde_json::json;
 
 use super::*;
+use crate::host::policy::tests::file;
 use crate::host::policy::{PolicyFile, parse};
 use crate::job::testdir::{TestDir, commit, git_ok, step};
+use crate::model::calls::LOCAL;
 use crate::model::work::Work;
 use crate::wire::ErrorKind;
 
@@ -132,7 +134,7 @@ fn the_floor_counts_the_bytes_that_each_open_transfer_still_needs() {
   let now = Instant::now();
   let floor = 1000;
   let free = SIZE + floor;
-  let (first, second) = (of("core", b"first"), of("local", b"second"));
+  let (first, second) = (of("core", b"first"), of(LOCAL, b"second"));
   assert!(writes(&transfers.take(
     &first,
     at(0),
@@ -203,7 +205,7 @@ fn a_caller_that_holds_its_most_open_transfers_gets_transfers_busy() {
     "an open transfer goes on"
   );
   assert!(
-    writes(&transfers.take(&of("local", b"three"), at(0), ROOMY, 0, most, now)),
+    writes(&transfers.take(&of(LOCAL, b"three"), at(0), ROOMY, 0, most, now)),
     "another caller's transfers do not count"
   );
 
@@ -310,7 +312,7 @@ fn each_identity_s_put_of_one_bundle_is_a_transfer_of_its_own() {
   let now = Instant::now();
   transfers.take(&key("core"), at(0), ROOMY, 0, UNBOUND, now);
   assert_eq!(
-    transfers.take(&key("local"), at(0), ROOMY, 0, UNBOUND, now),
+    transfers.take(&key(LOCAL), at(0), ROOMY, 0, UNBOUND, now),
     Step::Write {
       receipt: receipt(PART, false),
       whole: false,
@@ -330,7 +332,7 @@ fn a_transfer_that_takes_no_chunk_for_the_idle_time_goes_and_so_does_a_kept_answ
   let mut transfers = Transfers::new(idle);
   let start = Instant::now();
   let core = key("core");
-  let done = key("local");
+  let done = key(LOCAL);
   transfers.take(&core, at(0), ROOMY, 0, UNBOUND, start);
   let whole = Chunk {
     size: PART,
@@ -496,37 +498,16 @@ impl Bench {
   }
 }
 
-/// The policy of the bench, read from a file as cybrid reads it.
+/// The policy of the bench, read from a file as cybrid reads it: the policy
+/// tests' file ([`file`]), with the values that the mirror reads changed.
+/// The project devbin's repository is the mirror, the floor of free space is
+/// `floor`, and the identity core, like the host's own user, holds four
+/// open transfers at most.
 fn policy_file(mirror: &Path, floor: u64) -> PolicyFile {
-  let text = json!({
-    "host": "rhadamanth",
-    "state_dir": "/var/cybri/state",
-    "max_connections": 1,
-    "identities": {
-      "core": {"projects": ["devbin"], "ceiling": "build", "secrets": [], "transfers_at_once": 4},
-      "idle": {"projects": [], "ceiling": "read", "secrets": [], "transfers_at_once": 1}
-    },
-    "local": {"ceiling": "change", "secrets": [], "transfers_at_once": 4},
-    "approver": null,
-    "secrets": {},
-    "devbin": {"manifests": []},
-    "min_free_bytes": floor,
-    "lanes": {"bats": {"jobs_at_once": 1, "memory_max_bytes": null}},
-    "launcher": {"path": "/usr/bin/env", "args": ["-i"]},
-    "rules": {"job_bound_s": 60, "tasks_at_once": 1, "grace_ms": 1000},
-    "tools": {},
-    "projects": {
-      "devbin": {
-        "repository": mirror,
-        "surface": {"path": "bin/devbin"},
-        "verbs": {
-          "test": {"class": "build", "lens": "tap", "secrets": [], "args": {"options": {}, "values": null}}
-        },
-        "lane": "bats",
-        "env": {}
-      }
-    }
-  });
+  let mut text = file();
+  text["projects"]["devbin"]["repository"] = json!(mirror);
+  text["min_free_bytes"] = json!(floor);
+  text["identities"]["core"]["transfers_at_once"] = json!(4);
   parse(&text.to_string()).unwrap()
 }
 

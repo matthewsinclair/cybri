@@ -37,6 +37,8 @@ use cybrisvcs::host::registry::{StateDir, write_spec};
 use cybrisvcs::host::workspace::Repos;
 use cybrisvcs::host::{Config, Host, Secret, VERSION, devbin};
 use cybrisvcs::job::files::Program;
+use cybrisvcs::job::secrets;
+use cybrisvcs::lens::seal;
 use cybrisvcs::model::calls::{
   ApprovalGrant, Caller, GRANT_NAMESPACE, JobRef, JobView, LogsOf, Submit, Waited, Window,
   grant_text,
@@ -518,7 +520,7 @@ fn status_and_result_fit_the_smallest_budget_and_say_what_they_left_out() {
 /// The comlog names who asked for the job's cancel.
 fn assert_cancel_asked(state: &StateDir, job: &JobId) -> Fallible<()> {
   let kinds = kinds(state, job)?;
-  let local = IdentityName::parse("local")?;
+  let local = Caller::Local.comlog_name()?;
   assert!(
     kinds
       .iter()
@@ -788,7 +790,7 @@ fn the_host_fills_each_run_s_lens_and_the_answer_and_the_status_name_each_one() 
 
   let record = state.read(&id).unwrap().unwrap();
   assert_eq!(record.spec.work.lenses(), lenses);
-  let digest = WorkDigest(Sha256::of(&canonical(&record.spec.work).unwrap()));
+  let digest = WorkDigest::of(&record.spec.work).unwrap();
   assert!(
     kinds(&state, &id)
       .unwrap()
@@ -811,12 +813,19 @@ fn the_host_fills_each_run_s_lens_and_the_answer_and_the_status_name_each_one() 
   assert_eq!(status.lenses, Shown::all(lenses));
 }
 
-/// A devbin of one file: each run prints one green seal line, with the
-/// workspace's revision, which its detached HEAD holds.
-const SEALING: &[u8] = br#"#!/bin/sh
+/// A devbin of one file: each run prints one green seal line, with the seal
+/// lens's prefix and version, and with the workspace's revision, which its
+/// detached HEAD holds.
+fn sealing() -> String {
+  format!(
+    r#"#!/bin/sh
 rev=$(cat .git/HEAD)
-printf 'devbin| seal: devbin-seal/1 {"verdict":"green","exit":0,"gate":"TEST","counts":{"passed":1,"failed":0,"skipped":0},"commit":"%s","commit_at_close":"%s"}\n' "$rev" "$rev"
-"#;
+printf '{prefix}{version} {{"verdict":"green","exit":0,"gate":"TEST","counts":{{"passed":1,"failed":0,"skipped":0}},"commit":"%s","commit_at_close":"%s"}}\n' "$rev" "$rev"
+"#,
+    prefix = seal::PREFIX,
+    version = seal::VERSION,
+  )
+}
 
 /// Commits the whole work tree of the repository at `repo`.
 fn commit_all(repo: &Path) -> Fallible<Rev> {
@@ -859,12 +868,13 @@ fn a_revision_whose_devbin_the_policy_accepts_runs_through_the_seal_lens() {
   fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
   git(&repo, &["init", "-q"]).unwrap();
   let entry = repo.join("bin/devbin");
-  fs::write(&entry, SEALING).unwrap();
+  let sealing = sealing();
+  fs::write(&entry, &sealing).unwrap();
   fs::set_permissions(&entry, Permissions::from_mode(0o755)).unwrap();
-  let listed: [(&str, &[u8]); 1] = [("bin/devbin", SEALING)];
+  let listed: [(&str, &[u8]); 1] = [("bin/devbin", sealing.as_bytes())];
   let lines: String = listed
     .iter()
-    .map(|(path, bytes)| format!("{}  {path}\n", Sha256::of(bytes)))
+    .map(|(path, bytes)| devbin::file_line(path, bytes))
     .collect();
   let manifest = format!("# devbin manifest\n{lines}");
   fs::write(repo.join(devbin::MANIFEST), &manifest).unwrap();
@@ -932,20 +942,27 @@ fn a_revision_whose_devbin_the_policy_accepts_runs_through_the_seal_lens() {
 
 /// A devbin whose run fails two gates and passes one: each red gate writes
 /// its .errors file, the second with no newline at its end, and the green
-/// gate names a file that is not there.
-const FAILING: &[u8] = br#"#!/bin/sh
+/// gate names a file that is not there. Each seal line has the seal lens's
+/// prefix and version.
+fn failing() -> String {
+  format!(
+    r#"#!/bin/sh
 rev=$(cat .git/HEAD)
 mkdir -p tmp
 printf 'not ok 2 - the second test\n# a diagnostic\n' > tmp/red.errors
 printf 'not ok 1 - a test of the third gate' > tmp/third.errors
-seal() {
-  printf 'devbin| seal: devbin-seal/1 {"verdict":"%s","exit":%s,"gate":"%s","counts":null,"commit":"%s","commit_at_close":"%s","errors":"%s"}\n' "$1" "$2" "$3" "$rev" "$rev" "$4"
-}
+seal() {{
+  printf '{prefix}{version} {{"verdict":"%s","exit":%s,"gate":"%s","counts":null,"commit":"%s","commit_at_close":"%s","errors":"%s"}}\n' "$1" "$2" "$3" "$rev" "$rev" "$4"
+}}
 seal red 1 SHELL tmp/red.errors
 seal green 0 RUST tmp/none.errors
 seal red 1 BATS tmp/third.errors
 exit 1
-"#;
+"#,
+    prefix = seal::PREFIX,
+    version = seal::VERSION,
+  )
+}
 
 // AT-81f8306a.91: a failed seal task keeps a copy of each .errors file that
 // its lines name, its row says what became of each one, and its failure
@@ -958,9 +975,13 @@ fn a_failed_seal_task_shows_the_lines_of_its_kept_errors_files() {
   fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
   git(&repo, &["init", "-q"]).unwrap();
   let entry = repo.join("bin/devbin");
-  fs::write(&entry, FAILING).unwrap();
+  let failing = failing();
+  fs::write(&entry, &failing).unwrap();
   fs::set_permissions(&entry, Permissions::from_mode(0o755)).unwrap();
-  let manifest = format!("# devbin manifest\n{}  bin/devbin\n", Sha256::of(FAILING));
+  let manifest = format!(
+    "# devbin manifest\n{}",
+    devbin::file_line("bin/devbin", failing.as_bytes())
+  );
   fs::write(repo.join(devbin::MANIFEST), &manifest).unwrap();
   let head = commit_all(&repo).unwrap();
   let state = state_in(&dir).unwrap();
@@ -1150,7 +1171,7 @@ fn secret_facade(state: &StateDir, value: &str, mode: u32) -> Fallible<Facade> {
     args: Vec::new(),
   };
   fs::create_dir_all(state.secrets())?;
-  let file = state.secrets().join(api.as_str());
+  let file = secrets::file_of(&state.secrets(), &api);
   fs::write(&file, format!("{value}\n"))?;
   fs::set_permissions(&file, Permissions::from_mode(mode))?;
   let host = Host::open(Config {
@@ -1476,7 +1497,7 @@ fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
   assert_eq!(identities, [None, IdentityName::parse(AGENT).ok()]);
   let record = state.read(&local).unwrap().unwrap();
   let row = &rows[0];
-  let digest = WorkDigest(Sha256::of(&canonical(&record.spec.work).unwrap()));
+  let digest = WorkDigest::of(&record.spec.work).unwrap();
   assert_eq!(row.digest, digest);
   assert_eq!(row.work, record.spec.work);
   assert_eq!(row.repo, record.spec.work.workspace.repo);

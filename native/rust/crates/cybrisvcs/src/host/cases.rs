@@ -252,6 +252,18 @@ pub fn decision(policy: &Policy, caller: &Caller, work: &Work) -> Decision {
   }
 }
 
+/// The lines that cybrid cases prints for `checked`, with the policy read
+/// for a host of `os`: the line of each case ([`Checked::line`]), in the
+/// order of the file, and last the summary ([`summary`]).
+pub fn report(checked: &[Checked<'_>], os: HostOs) -> Result<Vec<String>, LineError> {
+  let mut lines = checked
+    .iter()
+    .map(Checked::line)
+    .collect::<Result<Vec<_>, _>>()?;
+  lines.push(summary(checked, os));
+  Ok(lines)
+}
+
 /// The last line that cybrid cases prints: how many of the cases hold, and
 /// the system of the host that the policy was read for.
 pub fn summary(checked: &[Checked<'_>], os: HostOs) -> String {

@@ -64,7 +64,7 @@ use std::thread;
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
 use cybrisvcs::fatline::serve::{self, ServeError, Stop};
-use cybrisvcs::host::cases::{Cases, CasesError, Checked, LineError, summary};
+use cybrisvcs::host::cases::{Cases, CasesError, Checked, LineError, report};
 use cybrisvcs::host::launch::{self, JobsRunIn, Launcher, RunningError, Session, UserUnit};
 use cybrisvcs::host::mirror::HostMirror;
 use cybrisvcs::host::policy::{self, FileError, HostOs};
@@ -517,10 +517,9 @@ fn answer_cases(
     source,
   })?;
   let checked = cases.check(&file.policy);
-  for each in &checked {
-    writeln!(out, "{}", each.line()?).map_err(CasesRunError::Write)?;
+  for line in report(&checked, os)? {
+    writeln!(out, "{line}").map_err(CasesRunError::Write)?;
   }
-  writeln!(out, "{}", summary(&checked, os)).map_err(CasesRunError::Write)?;
   out.flush().map_err(CasesRunError::Write)?;
   Ok(checked.iter().all(Checked::holds))
 }

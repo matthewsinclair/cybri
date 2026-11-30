@@ -10,7 +10,7 @@ use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::{self, Read};
 use std::os::unix::fs::MetadataExt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use rustix::fs::{CWD, Mode, OFlags, openat};
 
@@ -68,8 +68,14 @@ pub enum SecretError {
   },
 }
 
-/// The value of the secret `name`, from its file in `dir`: the file's bytes
-/// less one last newline.
+/// The file of the secret `name` in `dir`: the secret's own name, with no
+/// other part.
+pub fn file_of(dir: &Path, name: &SecretName) -> PathBuf {
+  dir.join(name.as_str())
+}
+
+/// The value of the secret `name`, from its file in `dir` ([`file_of`]): the
+/// file's bytes less one last newline.
 pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
   let open = |source: io::Error| SecretError::Open {
     name: name.clone(),
@@ -77,7 +83,7 @@ pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
   };
   // NONBLOCK, so a pipe in the file's place cannot hold the open.
   let flags = OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC;
-  let file = openat(CWD, dir.join(name.as_str()), flags, Mode::empty())
+  let file = openat(CWD, file_of(dir, name), flags, Mode::empty())
     .map(File::from)
     .map_err(|errno| open(errno.into()))?;
   let found = file.metadata().map_err(open)?;

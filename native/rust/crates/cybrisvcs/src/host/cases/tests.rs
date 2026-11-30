@@ -1,30 +1,41 @@
 use serde_json::{Value, json};
 
 use super::*;
-use crate::host::policy::parse;
+use crate::fatline::testing;
+use crate::host::policy::parse_for;
 use crate::host::policy::tests::file;
+use crate::model::ids::{RepoName, Rev, VerbName};
+use crate::model::work::{Does, OnFail, Run, Step, Workspace};
 
-/// A work of the project devbin as a client sends it, with one run of each
-/// verb, each with the lens that it names, and the lane that it names.
+/// The system of the host that the tests read the policy for, which each
+/// summary names.
+const OS: HostOs = HostOs::Linux;
+
+/// A work of the project devbin as a client sends it ([`testing::sent`]),
+/// with one run of each verb, each with the lens that it names, and the
+/// lane that it names.
 fn sent(runs: &[(&str, Option<&str>)], lane: Option<&str>) -> Value {
-  let steps: Vec<Value> = runs
+  let steps = runs
     .iter()
-    .map(|(verb, lens)| {
-      let mut run = json!({"verb": verb, "args": []});
-      if let Some(lens) = lens {
-        run["lens"] = json!(lens);
-      }
-      json!({"does": {"run": run}})
+    .map(|(verb, lens)| Step {
+      does: Does::Run(Run {
+        verb: VerbName::parse(verb).unwrap(),
+        args: Vec::new(),
+        bound: None,
+        lens: lens.map(|lens| LensName::parse(lens).unwrap()),
+      }),
+      on_fail: OnFail::default(),
     })
     .collect();
-  let mut work = json!({
-    "workspace": {"repo": "devbin", "rev": "a".repeat(40)},
-    "steps": steps,
-  });
-  if let Some(lane) = lane {
-    work["lane"] = json!(lane);
-  }
-  work
+  testing::sent(&Work {
+    workspace: Workspace {
+      repo: RepoName::parse("devbin").unwrap(),
+      rev: Rev::parse(&"a".repeat(40)).unwrap(),
+    },
+    lane: lane.map(|lane| LaneName::parse(lane).unwrap()),
+    bound: None,
+    steps,
+  })
 }
 
 /// A case, as a file of cases holds it, from the caller of `identity`.
@@ -37,18 +48,15 @@ fn text(cases: &[Value]) -> String {
   json!({ "cases": cases }).to_string()
 }
 
-/// The policy of the policy's own test file.
+/// The policy of the policy's own test file, read for [`OS`].
 fn policy() -> Policy {
-  parse(&file().to_string()).unwrap().policy
+  parse_for(&file().to_string(), OS).unwrap().policy
 }
 
-/// The lines that cybrid cases prints for `cases` on `policy`, the last one
-/// the summary.
+/// The lines that cybrid cases prints for `cases` on `policy` ([`report`]),
+/// the last one the summary.
 fn lines(cases: &Cases, policy: &Policy) -> Vec<String> {
-  let checked = cases.check(policy);
-  let mut lines: Vec<String> = checked.iter().map(|each| each.line().unwrap()).collect();
-  lines.push(summary(&checked, HostOs::Linux));
-  lines
+  report(&cases.check(policy), OS).unwrap()
 }
 
 // AT-81f8306a.18: each case gets the policy's decision before any revision
@@ -97,21 +105,26 @@ fn each_case_gets_the_policy_s_decision_and_a_line_that_says_if_it_holds() {
     Caller::Agent(IdentityName::parse("core").unwrap())
   );
   assert_eq!(cases.cases()[1].caller, Caller::Local);
-  assert_eq!(
-    lines(&cases, &policy()),
-    [
-      "ok: core runs test",
-      "ok: local runs release in cargo",
-      "ok: idle may not use devbin",
-      "ok: release names tap",
-      concat!(
-        "miss: a lane that the policy has not: ",
-        r#"want {"placed":{"lane":"heavy","lenses":["tap"],"waits":false}}, "#,
-        r#"got {"refused":"not_allowed"}"#
-      ),
-      "4 of 5 cases hold, read for linux",
-    ]
-  );
+  let mut want: Vec<String> = [
+    "ok: core runs test",
+    "ok: local runs release in cargo",
+    "ok: idle may not use devbin",
+    "ok: release names tap",
+    concat!(
+      "miss: a lane that the policy has not: ",
+      r#"want {"placed":{"lane":"heavy","lenses":["tap"],"waits":false}}, "#,
+      r#"got {"refused":"not_allowed"}"#
+    ),
+  ]
+  .map(str::to_owned)
+  .to_vec();
+  let held = want.iter().filter(|line| line.starts_with("ok: ")).count();
+  want.push(format!(
+    "{held} of {} cases hold, read for {}",
+    cases.cases().len(),
+    OS.as_str()
+  ));
+  assert_eq!(lines(&cases, &policy()), want);
 }
 
 // AT-81f8306a.18

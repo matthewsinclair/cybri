@@ -21,7 +21,7 @@ const FILES: [(&str, &[u8]); 3] = [
 fn manifest(source: &str, files: &[(&str, &[u8])]) -> String {
   let mut text = format!("# devbin manifest\n# source: {source}\n\n");
   for (path, bytes) in files {
-    text.push_str(&format!("{}  {path}\n", Sha256::of(bytes)));
+    text.push_str(&file_line(path, bytes));
   }
   text
 }
@@ -113,8 +113,9 @@ fn the_pin_takes_an_accepted_devbin_only_when_each_file_is_as_its_manifest_says(
 
   fs::remove_file(root.join("bin/devbin")).unwrap();
   write(&root, &FILES);
-  let outside = [format!("{}  ../escape", Sha256::of(b""))];
-  let odd = format!("{listed}{}\n", outside[0]);
+  let line = file_line("../escape", b"");
+  let outside = [line.trim_end_matches('\n').to_owned()];
+  let odd = format!("{listed}{line}");
   write(&root, &[(MANIFEST, odd.as_bytes())]);
   let with_odd = commit_all(&root);
   assert_eq!(

@@ -18,24 +18,56 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
-use cybrid::{CASES_MISS, CASES_UNREAD, USAGE_CODE};
+use cybrid::{CASES_MISS, CASES_UNREAD, OS_OPTION, USAGE_CODE};
+use cybrisvcs::fatline::testing;
 use cybrisvcs::host::policy::HostOs;
+use cybrisvcs::model::ids::{RepoName, VerbName};
+use cybrisvcs::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use serde_json::{Value, json};
 
 use crate::support::{CYBRID, Fallible, Home, LANE, REPO};
 
 /// A case of the home's policy: the host's own user runs `verb` once, and
-/// the case expects `expect`.
-fn case(home: &Home, name: &str, verb: &str, expect: Value) -> Value {
-  json!({
+/// the case expects `expect`. Its work is as a client sends it
+/// ([`testing::sent`]).
+fn case(home: &Home, name: &str, verb: &str, expect: Value) -> Fallible<Value> {
+  let work = Work {
+    workspace: Workspace {
+      repo: RepoName::parse(REPO)?,
+      rev: home.rev.clone(),
+    },
+    lane: None,
+    bound: None,
+    steps: vec![Step {
+      does: Does::Run(Run {
+        verb: VerbName::parse(verb)?,
+        args: Vec::new(),
+        bound: None,
+        lens: None,
+      }),
+      on_fail: OnFail::default(),
+    }],
+  };
+  Ok(json!({
     "name": name,
     "identity": null,
-    "work": {
-      "workspace": {"repo": REPO, "rev": home.rev.as_str()},
-      "steps": [{"does": {"run": {"verb": verb}}}],
-    },
+    "work": testing::sent(&work),
     "expect": expect,
-  })
+  }))
+}
+
+/// What cybrid cases prints for cases whose lines are `lines`, one line for
+/// each case, with the policy read for `os`: each line, and then the count
+/// of the cases that hold.
+fn printed(lines: &[&str], os: HostOs) -> String {
+  let held = lines.iter().filter(|line| line.starts_with("ok: ")).count();
+  let mut out: String = lines.iter().map(|line| format!("{line}\n")).collect();
+  out.push_str(&format!(
+    "{held} of {} cases hold, read for {}\n",
+    lines.len(),
+    os.as_str()
+  ));
+  out
 }
 
 /// The decision that a run of the home's verb `pass` gets: its lane, the
@@ -128,17 +160,17 @@ fn os(path: &Path) -> &OsStr {
 #[test]
 fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line() -> Fallible<()> {
   let home = Home::new("cases-hold")?;
-  let this = HostOs::this().as_str();
+  let this = HostOs::this();
   let holds = cases_file(
     &home,
     &[
-      case(&home, "local runs pass", "pass", placed()),
+      case(&home, "local runs pass", "pass", placed())?,
       case(
         &home,
         "an unknown verb",
         "deploy",
         json!({"refused": "verb_unknown"}),
-      ),
+      )?,
     ],
   )?;
   let output = cases(&[os(&home.policy), os(&holds)])?;
@@ -146,7 +178,7 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
   assert_eq!(
     streams(&output)?,
     (
-      format!("ok: local runs pass\nok: an unknown verb\n2 of 2 cases hold, read for {this}\n"),
+      printed(&["ok: local runs pass", "ok: an unknown verb"], this),
       String::new()
     )
   );
@@ -154,13 +186,13 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
   let misses = cases_file(
     &home,
     &[
-      case(&home, "local runs pass", "pass", placed()),
+      case(&home, "local runs pass", "pass", placed())?,
       case(
         &home,
         "pass in bats",
         "pass",
         json!({"placed": {"lane": "bats", "lenses": ["tap"], "waits": false}}),
-      ),
+      )?,
     ],
   )?;
   let output = cases(&[os(&home.policy), os(&misses)])?;
@@ -169,12 +201,8 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
   assert_eq!(err, "");
   let want = r#"{"placed":{"lane":"bats","lenses":["tap"],"waits":false}}"#;
   let got = format!(r#"{{"placed":{{"lane":"{LANE}","lenses":["tap"],"waits":false}}}}"#);
-  assert_eq!(
-    out,
-    format!(
-      "ok: local runs pass\nmiss: pass in bats: want {want}, got {got}\n1 of 2 cases hold, read for {this}\n"
-    )
-  );
+  let miss = format!("miss: pass in bats: want {want}, got {got}");
+  assert_eq!(out, printed(&["ok: local runs pass", &miss], this));
   Ok(())
 }
 
@@ -183,7 +211,7 @@ fn a_file_whose_cases_hold_exits_0_and_a_miss_exits_with_cases_miss_and_its_line
 fn a_file_that_cannot_be_read_or_has_no_case_exits_with_cases_unread_and_one_line() -> Fallible<()>
 {
   let home = Home::new("cases-unread")?;
-  let good = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())])?;
+  let good = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())?])?;
   let nothere = home.dir.path().join("nothere.json");
   let not_policy = home.dir.path().join("not-policy.json");
   fs::write(&not_policy, "{}")?;
@@ -210,16 +238,13 @@ fn a_file_that_cannot_be_read_or_has_no_case_exits_with_cases_unread_and_one_lin
 #[test]
 fn the_policy_can_come_on_a_pipe_through_dev_stdin() -> Fallible<()> {
   let home = Home::new("cases-pipe")?;
-  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())])?;
+  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())?])?;
   let policy = fs::read(&home.policy)?;
   let output = cases_on_a_pipe(&[OsStr::new("/dev/stdin"), os(&holds)], &policy)?;
   assert_eq!(code(&output)?, 0, "{output:?}");
   let (out, err) = streams(&output)?;
   assert_eq!(err, "");
-  assert!(
-    out.starts_with("ok: local runs pass\n1 of 1 cases hold"),
-    "{out}"
-  );
+  assert_eq!(out, printed(&["ok: local runs pass"], HostOs::this()));
   Ok(())
 }
 
@@ -227,26 +252,25 @@ fn the_policy_can_come_on_a_pipe_through_dev_stdin() -> Fallible<()> {
 #[test]
 fn os_names_the_system_that_the_read_is_for_and_no_os_reads_for_this_host() -> Fallible<()> {
   let home = Home::new("cases-os")?;
-  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())])?;
+  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())?])?;
   let linux = linux_policy(&home)?;
   assert_eq!(HostOs::this().as_str(), std::env::consts::OS);
 
   let output = cases(&[
-    OsStr::new("--os"),
-    OsStr::new("linux"),
+    OsStr::new(OS_OPTION),
+    OsStr::new(HostOs::Linux.as_str()),
     os(&linux),
     os(&holds),
   ])?;
   assert_eq!(code(&output)?, 0, "{output:?}");
-  assert!(
-    streams(&output)?
-      .0
-      .ends_with("1 of 1 cases hold, read for linux\n")
+  assert_eq!(
+    streams(&output)?.0,
+    printed(&["ok: local runs pass"], HostOs::Linux)
   );
 
   let output = cases(&[
-    OsStr::new("--os"),
-    OsStr::new("macos"),
+    OsStr::new(OS_OPTION),
+    OsStr::new(HostOs::Macos.as_str()),
     os(&linux),
     os(&holds),
   ])?;
@@ -254,7 +278,7 @@ fn os_names_the_system_that_the_read_is_for_and_no_os_reads_for_this_host() -> F
   assert!(reason(&output)?.contains("systemd_user"));
 
   let named = cases(&[
-    OsStr::new("--os"),
+    OsStr::new(OS_OPTION),
     OsStr::new(HostOs::this().as_str()),
     os(&linux),
     os(&holds),
@@ -272,10 +296,10 @@ fn os_names_the_system_that_the_read_is_for_and_no_os_reads_for_this_host() -> F
 fn an_os_that_is_not_known_or_comes_twice_or_a_wrong_count_of_files_is_a_usage_error()
 -> Fallible<()> {
   let home = Home::new("cases-usage")?;
-  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())])?;
+  let holds = cases_file(&home, &[case(&home, "local runs pass", "pass", placed())?])?;
   let (policy, file) = (os(&home.policy), os(&holds));
-  let flag = OsStr::new("--os");
-  let linux = OsStr::new("linux");
+  let flag = OsStr::new(OS_OPTION);
+  let linux = OsStr::new(HostOs::Linux.as_str());
   for args in [
     vec![flag],
     vec![flag, OsStr::new("windows"), policy, file],

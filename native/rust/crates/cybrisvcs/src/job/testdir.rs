@@ -166,7 +166,7 @@ pub fn job_ended(verdict: Verdict) -> EventKind {
 pub fn about() -> About {
   About {
     host: HostName::parse("rhadamanth").unwrap(),
-    cybrid: "0.1.0".to_owned(),
+    cybrid: crate::host::VERSION.to_owned(),
     tools: BTreeMap::new(),
   }
 }

@@ -464,6 +464,30 @@ pub(crate) fn tap_files(run: &Path) -> Vec<PathBuf> {
   files
 }
 
+/// True when the verdict's one rule for a planned task reads `counts` as a
+/// fail: a task with the TAP lens whose runner exits 0, so that the counts
+/// alone decide.
+fn counts_fail(counts: TestCounts) -> bool {
+  let verb = VerbName::parse("test").unwrap();
+  let lens = LensName::Tap;
+  let task = PlannedTask {
+    path: TaskPath::Step { step: 0 },
+    verb: &verb,
+    args: Vec::new(),
+    bound: None,
+    lens: Some(&lens),
+  };
+  let ends = BTreeMap::from([(
+    task.path,
+    Outcome {
+      end: TaskEnd::Exited { code: 0 },
+      counts: Some(counts),
+      seal: None,
+    },
+  )]);
+  classify(&planned_reasons(&task, &ends)) == Verdict::Fail
+}
+
 /// The runner's own word: devbin's trailer names the exit of a run whose
 /// tests failed, and a run that passed has no trailer.
 fn runner_said_it_failed(output: &str) -> bool {
@@ -513,8 +537,7 @@ fn the_lens_finds_a_failure_where_the_runner_said_so_and_nowhere_else() {
     let mut failed = false;
     for file in tap_files(&run) {
       let output = fs::read_to_string(&file).unwrap();
-      let counts = read_all(output.as_bytes()).counts();
-      let lens_says = counts.not_ok > 0 || counts.bailed || counts.missing > 0;
+      let lens_says = counts_fail(read_all(output.as_bytes()).counts());
       assert_eq!(
         lens_says,
         runner_said_it_failed(&output),

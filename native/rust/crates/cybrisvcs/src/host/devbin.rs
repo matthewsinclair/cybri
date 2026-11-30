@@ -85,11 +85,23 @@ struct Listed {
   path: String,
 }
 
-/// A file line as devbin writes it, `<sha256>  <path>`, with a path in the
-/// tree of names alone, with no `.` or `..`. `None` for another line.
+/// What separates a file line's sum from its path: two spaces, as
+/// sha256sum writes it.
+const SEPARATOR: &str = "  ";
+
+/// A file line of a manifest as devbin writes it, with its LF: the SHA-256
+/// of `bytes`, then the path in the tree. [`listed`] reads it.
+#[cfg(any(test, feature = "testing"))]
+pub fn file_line(path: &str, bytes: &[u8]) -> String {
+  format!("{}{SEPARATOR}{path}\n", Sha256::of(bytes))
+}
+
+/// A file line as devbin writes it, `<sha256>  <path>` ([`SEPARATOR`]), with
+/// a path in the tree of names alone, with no `.` or `..`. `None` for
+/// another line.
 fn listed(line: &[u8]) -> Option<Listed> {
   let text = std::str::from_utf8(line).ok()?;
-  let (sum, path) = text.split_once("  ")?;
+  let (sum, path) = text.split_once(SEPARATOR)?;
   let sum = Sha256::try_from(sum.to_owned()).ok()?;
   let in_tree = !path.is_empty()
     && !path.contains('\0')
