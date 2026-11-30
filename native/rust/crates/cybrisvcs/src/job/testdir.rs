@@ -1,6 +1,6 @@
 //! Test helpers: testkit's directory of its own for each test, the spec of
-//! a job whose steps run programs that each host has, and git, as the host
-//! runs it.
+//! a job whose steps run programs that each host has, git, as the host
+//! runs it, and the record of a job, as the host reads it for a view.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -8,11 +8,18 @@ use std::path::{Path, PathBuf};
 
 pub use testkit::dir::TestDir;
 
+use crate::host::registry::Record;
+use crate::host::view::About;
 use crate::host::workspace::git;
+use crate::job::comlog::Entry;
 use crate::job::files::{JobSpec, Program};
 use crate::job::machine::Rules;
-use crate::model::event::Millis;
-use crate::model::ids::{JobId, RepoName, Rev, VerbName};
+use crate::model::event::{EventKind, Millis, Timestamp, WorkDigest};
+use crate::model::ids::{
+  HostName, IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
+};
+use crate::model::state::TaskEnd;
+use crate::model::verdict::Verdict;
 use crate::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
 
 /// A step that runs the verb `verb` with `args`, under a bound of `bound`
@@ -94,4 +101,72 @@ pub fn commit(repo: &Path, name: &str) -> Rev {
   git_ok(repo, &["add", name]);
   git_ok(repo, &["commit", "--quiet", "--message", name]);
   Rev::parse(&git_ok(repo, &["rev-parse", "HEAD"])).unwrap()
+}
+
+/// The time of each entry of a [`record`].
+pub const AT: Timestamp = Timestamp {
+  unix_ms: 1_764_259_200_000,
+};
+
+/// How long each task took that [`exited`] ends.
+pub const TOOK: Millis = Millis(5);
+
+/// The path of step `step` of a work.
+pub fn step_path(step: u32) -> TaskPath {
+  TaskPath::Step { step }
+}
+
+/// The record of a job with `steps` steps, whose comlog has its Accepted
+/// entry and then `kinds`, as the host reads it for a view.
+pub fn record(dir: &TestDir, steps: u32, kinds: Vec<EventKind>) -> Record {
+  let steps = (0..steps).map(|_| step("true", &[], None)).collect();
+  let spec = spec(dir, steps);
+  let accepted = EventKind::Accepted {
+    request: RequestId::parse("r1").unwrap(),
+    identity: IdentityName::parse("core").unwrap(),
+    work: WorkDigest(Sha256::of(b"work")),
+    parked: false,
+  };
+  let entries = (1..)
+    .zip(std::iter::once(accepted).chain(kinds))
+    .map(|(seq, kind)| Entry { seq, at: AT, kind })
+    .collect();
+  Record {
+    id: spec.job.clone(),
+    spec,
+    entries,
+    torn: None,
+  }
+}
+
+/// The start of step `step`.
+pub fn started(step: u32) -> EventKind {
+  EventKind::TaskStarted {
+    task: step_path(step),
+  }
+}
+
+/// The end of step `step`, which exited with `code` after [`TOOK`].
+pub fn exited(step: u32, code: i32) -> EventKind {
+  EventKind::TaskEnded {
+    task: step_path(step),
+    end: TaskEnd::Exited { code },
+    took: TOOK,
+    counts: None,
+    seal: None,
+  }
+}
+
+/// The end of a job, with `verdict`.
+pub fn job_ended(verdict: Verdict) -> EventKind {
+  EventKind::JobEnded { verdict }
+}
+
+/// What a test's host says of itself in each result.
+pub fn about() -> About {
+  About {
+    host: HostName::parse("rhadamanth").unwrap(),
+    cybrid: "0.1.0".to_owned(),
+    tools: BTreeMap::new(),
+  }
 }

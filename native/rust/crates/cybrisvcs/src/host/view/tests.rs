@@ -1,81 +1,23 @@
 use super::*;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX};
-use crate::job::comlog::Entry;
-use crate::job::testdir::{TestDir, spec, step};
+use crate::job::testdir::{
+  AT, TOOK, TestDir, about, exited, job_ended, record, started, step_path,
+};
 use crate::model::TestCounts;
-use crate::model::event::{Millis, Timestamp, WorkDigest};
-use crate::model::ids::{IdentityName, RepoName, RequestId, Rev, Sha256};
+use crate::model::event::{Millis, WorkDigest};
+use crate::model::ids::{RepoName, Rev, Sha256};
 use crate::model::seal::{GateName, SealGate, SealMark, SealRead, SealRow, SealVerdict};
 use crate::model::verdict::{Tally, Verdict};
 use crate::wire::shown::size;
 
-const AT: Timestamp = Timestamp {
-  unix_ms: 1_764_259_200_000,
-};
-
-const TOOK: Millis = Millis(5);
-
-fn path(step: u32) -> TaskPath {
-  TaskPath::Step { step }
-}
-
-/// The record of a job with `steps` steps, whose comlog has its Accepted
-/// entry and then `kinds`.
-fn record(dir: &TestDir, steps: u32, kinds: Vec<EventKind>) -> Record {
-  let steps = (0..steps).map(|_| step("true", &[], None)).collect();
-  let spec = spec(dir, steps);
-  let accepted = EventKind::Accepted {
-    request: RequestId::parse("r1").unwrap(),
-    identity: IdentityName::parse("core").unwrap(),
-    work: WorkDigest(Sha256::of(b"work")),
-    parked: false,
-  };
-  let entries = (1..)
-    .zip(std::iter::once(accepted).chain(kinds))
-    .map(|(seq, kind)| Entry { seq, at: AT, kind })
-    .collect();
-  Record {
-    id: spec.job.clone(),
-    spec,
-    entries,
-    torn: None,
-  }
-}
-
-fn started(step: u32) -> EventKind {
-  EventKind::TaskStarted { task: path(step) }
-}
-
-fn exited(step: u32, code: i32) -> EventKind {
-  EventKind::TaskEnded {
-    task: path(step),
-    end: TaskEnd::Exited { code },
-    took: TOOK,
-    counts: None,
-    seal: None,
-  }
-}
-
-fn job_ended(verdict: Verdict) -> EventKind {
-  EventKind::JobEnded { verdict }
-}
-
 /// The end of a task whose test lens gave `counts`.
 fn counted(step: u32, counts: TestCounts) -> EventKind {
   EventKind::TaskEnded {
-    task: path(step),
+    task: step_path(step),
     end: TaskEnd::Exited { code: 1 },
     took: TOOK,
     counts: Some(counts),
     seal: None,
-  }
-}
-
-fn about() -> About {
-  About {
-    host: HostName::parse("rhadamanth").unwrap(),
-    cybrid: "0.1.0".to_owned(),
-    tools: BTreeMap::new(),
   }
 }
 
@@ -171,7 +113,7 @@ fn an_ended_seal_task_shows_the_row_of_what_its_lens_read() {
     marks: BTreeSet::from([SealMark::Dirty]),
   };
   let sealed = EventKind::TaskEnded {
-    task: path(0),
+    task: step_path(0),
     end: TaskEnd::Exited { code: 0 },
     took: TOOK,
     counts: None,
@@ -236,7 +178,7 @@ fn a_result_before_the_job_s_end_has_no_verdict_and_folds_only_the_tasks_that_en
     .iter()
     .map(|failure| failure.task)
     .collect();
-  assert_eq!(failed, [path(0)]);
+  assert_eq!(failed, [step_path(0)]);
   let paths: Vec<TaskPath> = failures(&job)
     .unwrap()
     .into_iter()
@@ -268,7 +210,7 @@ fn a_result_after_the_job_s_end_has_its_verdict_its_failures_and_their_lines() {
   ];
   let total = u64::try_from(first.len()).unwrap() + 1;
   let lines = BTreeMap::from([(
-    path(1),
+    step_path(1),
     vec![Lines {
       held: first.clone(),
       total,
@@ -299,7 +241,7 @@ fn a_result_after_the_job_s_end_has_its_verdict_its_failures_and_their_lines() {
   );
   assert!(view.reasons.is_whole());
   let failure = &view.failures.items()[0];
-  assert_eq!(failure.task, path(1));
+  assert_eq!(failure.task, step_path(1));
   assert_eq!(failure.end, TaskEnd::Exited { code: 1 });
   assert_eq!(failure.lines.items(), first.as_slice());
   assert_eq!(failure.lines.total(), total);
@@ -321,7 +263,7 @@ fn a_result_keeps_to_the_smallest_budget_and_says_what_it_left_out() {
   let lines: BTreeMap<TaskPath, Vec<Lines>> = (0..many)
     .map(|step| {
       (
-        path(step),
+        step_path(step),
         vec![Lines {
           held: vec![line.clone()],
           total: 1,
