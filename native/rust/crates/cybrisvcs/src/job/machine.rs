@@ -68,6 +68,29 @@ impl Rules {
       .map_or(self.job_bound, |own| self.job_bound.min(millis(own.0)));
     Rules { job_bound, ..self }
   }
+
+  /// The first of the rules that is 0, with which no job could run, or
+  /// `None`. The policy's read and the machine each check rules here.
+  pub fn zero(&self) -> Option<ZeroRule> {
+    if self.at_once == 0 {
+      Some(ZeroRule::AtOnce)
+    } else if self.job_bound == Millis(0) {
+      Some(ZeroRule::JobBound)
+    } else {
+      None
+    }
+  }
+}
+
+/// A rule of 0, with which no job could run ([`Rules::zero`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum ZeroRule {
+  /// The rules give an `at_once` of 0, so no task could start.
+  #[error("the rules give an at_once of 0, so no task could start")]
+  AtOnce,
+  /// The rules give a job bound of 0, so each job would end as it begins.
+  #[error("the rules give a job bound of 0, so each job would end as it begins")]
+  JobBound,
 }
 
 /// What the coordinator kept of a task whose process is gone.
@@ -182,9 +205,9 @@ pub enum MachineError {
   /// The work cannot run.
   #[error("the work cannot run: {0}")]
   Work(#[from] WorkError),
-  /// The rules give an `at_once` of 0, so no task could start.
-  #[error("the rules give an at_once of 0, so no task could start")]
-  ZeroAtOnce,
+  /// A rule is 0, so no job could run.
+  #[error(transparent)]
+  Zero(#[from] ZeroRule),
   /// An input names a task that the work does not plan.
   #[error("the work plans no task {task}")]
   UnknownTask {
@@ -269,8 +292,8 @@ pub struct Machine<'w> {
 impl<'w> Machine<'w> {
   /// The machine for one job, before it begins.
   pub fn new(work: &'w Work, rules: Rules) -> Result<Self, MachineError> {
-    if rules.at_once == 0 {
-      return Err(MachineError::ZeroAtOnce);
+    if let Some(zero) = rules.zero() {
+      return Err(MachineError::Zero(zero));
     }
     let plan = work.plan()?;
     let index = plan
@@ -634,8 +657,11 @@ fn elapsed(since: Millis, now: Millis) -> Millis {
   Millis(now.0.saturating_sub(since.0))
 }
 
+/// A bound of the work in milliseconds ([`Millis::of_seconds`]). A bound too
+/// long to hold in milliseconds holds nothing back: the policy's job bound,
+/// which its read holds in milliseconds, still ends the job and each task.
 fn millis(seconds: u64) -> Millis {
-  Millis(seconds.saturating_mul(1000))
+  Millis::of_seconds(seconds).unwrap_or(Millis(u64::MAX))
 }
 
 #[cfg(test)]
@@ -1273,7 +1299,7 @@ mod tests {
   }
 
   #[test]
-  fn rules_with_an_at_once_of_0_are_refused() {
+  fn rules_with_an_at_once_of_0_or_a_job_bound_of_0_are_refused() {
     let w = work(vec![lint(OnFail::Stop)]);
     let rules = Rules {
       at_once: 0,
@@ -1281,7 +1307,15 @@ mod tests {
     };
     assert_eq!(
       Machine::new(&w, rules).err(),
-      Some(MachineError::ZeroAtOnce)
+      Some(MachineError::Zero(ZeroRule::AtOnce))
+    );
+    let rules = Rules {
+      job_bound: Millis(0),
+      ..RULES
+    };
+    assert_eq!(
+      Machine::new(&w, rules).err(),
+      Some(MachineError::Zero(ZeroRule::JobBound))
     );
   }
 

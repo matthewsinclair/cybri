@@ -8,13 +8,13 @@
 //! the gate's row says why ([`ErrorsFile`]).
 
 use std::fs::File;
-use std::io::Read;
 use std::os::fd::OwnedFd;
 use std::path::Path;
 
 use rustix::fs::{AtFlags, CWD, FileType, Mode, OFlags, openat, statat};
 use rustix::io::Errno;
 
+use crate::job::files::{READ_NO_FOLLOW, read_most};
 use crate::job::run::write_durably;
 use crate::job::scrub::Scrubber;
 use crate::model::paths::plain_parts;
@@ -62,8 +62,7 @@ fn read(workspace: &Path, path: &str) -> Result<Vec<u8>, ErrorsFile> {
     FileType::Symlink => return Err(ErrorsFile::Link),
     _ => return Err(ErrorsFile::NotFile),
   }
-  // NONBLOCK, so a pipe that took the file's place cannot hold the open.
-  let file = File::from(open(&dir, *name, OFlags::NOFOLLOW | OFlags::NONBLOCK)?);
+  let file = File::from(open(&dir, *name, READ_NO_FOLLOW)?);
   let found = file.metadata().map_err(|_| ErrorsFile::Unread)?;
   if !found.is_file() {
     return Err(ErrorsFile::NotFile);
@@ -71,11 +70,7 @@ fn read(workspace: &Path, path: &str) -> Result<Vec<u8>, ErrorsFile> {
   if found.len() > ERRORS_MAX {
     return Err(ErrorsFile::TooLarge);
   }
-  let mut bytes = Vec::new();
-  file
-    .take(ERRORS_MAX + 1)
-    .read_to_end(&mut bytes)
-    .map_err(|_| ErrorsFile::Unread)?;
+  let bytes = read_most(file, ERRORS_MAX).map_err(|_| ErrorsFile::Unread)?;
   match u64::try_from(bytes.len()) {
     Ok(len) if len <= ERRORS_MAX => Ok(bytes),
     _ => Err(ErrorsFile::TooLarge),

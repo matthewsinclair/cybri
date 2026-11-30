@@ -15,11 +15,12 @@
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
-use std::fs;
-use std::io::{self, Write};
+use std::fs::{self, File};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use rustix::fs::OFlags;
 use serde::{Deserialize, Serialize};
 
 use crate::lens::{Seal, Tap};
@@ -37,6 +38,24 @@ use crate::job::scrub::{Scrubber, chunks};
 /// The name of the variable that cymgr sets to each task's own temporary
 /// directory.
 pub const TMPDIR: &str = "TMPDIR";
+
+/// The flags of each open of a file that a task or a human can put in the
+/// host's way, eg a `.errors` file or a secret's file: read only, no follow
+/// of a link, no wait on a pipe that took the file's place, and closed at an
+/// exec.
+pub(crate) const READ_NO_FOLLOW: OFlags = OFlags::RDONLY
+  .union(OFlags::NOFOLLOW)
+  .union(OFlags::NONBLOCK)
+  .union(OFlags::CLOEXEC);
+
+/// At most `most` bytes of `file`, and one more when the file has more, so
+/// that a caller can refuse a longer file whole, and never takes a cut of
+/// it.
+pub(crate) fn read_most(file: File, most: u64) -> io::Result<Vec<u8>> {
+  let mut bytes = Vec::new();
+  file.take(most.saturating_add(1)).read_to_end(&mut bytes)?;
+  Ok(bytes)
+}
 
 /// The job that cybrid gives cymgr, in `job.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -328,6 +347,12 @@ impl JobDir {
   /// The job's spec, which cybrid writes.
   pub fn spec(&self) -> PathBuf {
     self.root.join("job.json")
+  }
+
+  /// The job's workspace: the tree of the work's revision that the host
+  /// makes for the job, in which its tasks run. The spec names it.
+  pub fn workspace(&self) -> PathBuf {
+    self.root.join("workspace")
   }
 
   /// The job's comlog.

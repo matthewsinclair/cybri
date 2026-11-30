@@ -349,7 +349,7 @@ impl Host {
       .map_err(Refusal::internal)?;
     let spec = JobSpec {
       job: job.clone(),
-      workspace: dir.root().join("workspace"),
+      workspace: dir.workspace(),
       rules: shared.policy.rules.for_work(&work),
       launcher: shared.policy.launcher.clone(),
       surface: project.surface.clone(),

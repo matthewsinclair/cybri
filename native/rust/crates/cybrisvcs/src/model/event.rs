@@ -56,6 +56,15 @@ impl<'de> Deserialize<'de> for Timestamp {
 #[serde(transparent)]
 pub struct Millis(pub u64);
 
+impl Millis {
+  /// `seconds` in milliseconds, or `None` when they are too many to hold:
+  /// the one way in which a bound in seconds becomes milliseconds. A caller
+  /// decides what a bound that does not fit means.
+  pub fn of_seconds(seconds: u64) -> Option<Millis> {
+    seconds.checked_mul(1000).map(Millis)
+  }
+}
+
 /// The digest of a work: the SHA-256 of [`crate::wire::line::canonical`] of the
 /// work as the host read it from the submit, never of the client's bytes. So
 /// the client's spacing, its field order, and a default that it leaves out do

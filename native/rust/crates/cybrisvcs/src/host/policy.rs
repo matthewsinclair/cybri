@@ -29,7 +29,7 @@ use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
 use crate::job::files::{Program, SpecError, VarError, check_programs, check_task_vars, check_var};
-use crate::job::machine::Rules;
+use crate::job::machine::{Rules, ZeroRule};
 use crate::model::calls::{Caller, LOCAL};
 use crate::model::config::{Config, ProjectConfig, VerbConfig};
 use crate::model::event::Millis;
@@ -1107,15 +1107,24 @@ pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
   absolute("state_dir", &file.state_dir)?;
   absolute("launcher.path", &file.launcher.path)?;
   at_least_one("max_connections", file.max_connections)?;
-  at_least_one("rules.tasks_at_once", file.rules.tasks_at_once)?;
-  at_least_one("rules.job_bound_s", file.rules.job_bound_s)?;
-  let job_bound = file
-    .rules
-    .job_bound_s
-    .checked_mul(1000)
-    .ok_or(FileError::Bound {
-      seconds: file.rules.job_bound_s,
-    })?;
+  let job_bound = Millis::of_seconds(file.rules.job_bound_s).ok_or(FileError::Bound {
+    seconds: file.rules.job_bound_s,
+  })?;
+  let rules = Rules {
+    job_bound,
+    at_once: file.rules.tasks_at_once,
+    grace: Millis(file.rules.grace_ms),
+  };
+  // The rules' one check of a rule of 0, by the file's names of the rules.
+  if let Some(zero) = rules.zero() {
+    let what = match zero {
+      ZeroRule::AtOnce => "rules.tasks_at_once",
+      ZeroRule::JobBound => "rules.job_bound_s",
+    };
+    return Err(FileError::Zero {
+      what: what.to_owned(),
+    });
+  }
   let lanes = lanes(file.lanes, &jobs_run_in)?;
   let mut projects = BTreeMap::new();
   let mut repositories = BTreeMap::new();
@@ -1169,11 +1178,7 @@ pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
     projects,
     lanes,
     launcher: file.launcher,
-    rules: Rules {
-      job_bound: Millis(job_bound),
-      at_once: file.rules.tasks_at_once,
-      grace: Millis(file.rules.grace_ms),
-    },
+    rules,
   };
   policy.check()?;
   Ok(PolicyFile {

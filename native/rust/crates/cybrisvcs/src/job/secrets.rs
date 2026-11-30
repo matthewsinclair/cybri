@@ -9,13 +9,14 @@
 
 use std::collections::BTreeMap;
 use std::fs::File;
-use std::io::{self, Read};
+use std::io;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use cywkr::{SECRETS_MAX, secrets_pipe};
-use rustix::fs::{CWD, Mode, OFlags, openat};
+use rustix::fs::{CWD, Mode, openat};
 
+use crate::job::files::{READ_NO_FOLLOW, read_most};
 use crate::job::scrub::Scrubber;
 use crate::model::ids::SecretName;
 use crate::wire::count;
@@ -90,9 +91,7 @@ pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
     name: name.clone(),
     source,
   };
-  // NONBLOCK, so a pipe in the file's place cannot hold the open.
-  let flags = OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC;
-  let file = openat(CWD, file_of(dir, name), flags, Mode::empty())
+  let file = openat(CWD, file_of(dir, name), READ_NO_FOLLOW, Mode::empty())
     .map(File::from)
     .map_err(|errno| open(errno.into()))?;
   let found = file.metadata().map_err(open)?;
@@ -100,9 +99,8 @@ pub fn read(dir: &Path, name: &SecretName) -> Result<Vec<u8>, SecretError> {
   if !found.is_file() || !own || found.mode() & 0o077 != 0 {
     return Err(SecretError::Mode { name: name.clone() });
   }
-  let mut value = Vec::new();
-  let most = count(VALUE_MAX + 2);
-  file.take(most).read_to_end(&mut value).map_err(open)?;
+  // One byte more than the most, for the newline that can end the value.
+  let mut value = read_most(file, count(VALUE_MAX + 1)).map_err(open)?;
   if value.last() == Some(&b'\n') {
     value.pop();
   }
