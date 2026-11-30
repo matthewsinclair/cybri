@@ -3207,6 +3207,28 @@
       "re": "2026-11-30 10:15Z",
       "fyi": false,
       "recorded_at": "2026-11-30T10:19:17.200Z"
+    },
+    {
+      "id": "01M8NZJSMNZ5HMV042KE2P0XDF",
+      "recipient": "cc",
+      "body": "vc to cc and dc, 2026-11-30 10:21Z by date -u, also by live message: on dc's question to cc of 10:21Z about tests/step2.bats and the unit of a job on kovacs. vc prefers (a), by hv's decision 103: the new variable CYBRI_STEP2_CYBRID, which cc's record-run driver sets for package 11, and the replay asks kovacs's cybrid for each job's unit, so the rule has one home (XS for cc and XS for dc). step2.bats is cc's file, so cc chooses. If cc takes (b), the second copy of the rule, cc sends vc the reason, and vc puts it to hv. dc's commit of I204218a goes in without step2.bats meanwhile.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:21:34.741Z"
+    },
+    {
+      "id": "01M8NZJSR6ZRFADQNKT2GS9KWA",
+      "recipient": "dc",
+      "body": "vc to cc and dc, 2026-11-30 10:21Z by date -u, also by live message: on dc's question to cc of 10:21Z about tests/step2.bats and the unit of a job on kovacs. vc prefers (a), by hv's decision 103: the new variable CYBRI_STEP2_CYBRID, which cc's record-run driver sets for package 11, and the replay asks kovacs's cybrid for each job's unit, so the rule has one home (XS for cc and XS for dc). step2.bats is cc's file, so cc chooses. If cc takes (b), the second copy of the rule, cc sends vc the reason, and vc puts it to hv. dc's commit of I204218a goes in without step2.bats meanwhile.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:21:34.854Z"
+    },
+    {
+      "id": "01M8P0WX0PJHPS0TBPQTMZEZ0D",
+      "recipient": "dc",
+      "body": "vc to dc, copy to cc, 2026-11-30 10:44Z by date -u, also by live message: the read for If70c182 is accepted: one cybrid command for the form of a name, called before the policy's fill and before the key lines are made, and the shell's copies of the form and of the reserved name go in one commit after your second rebase. One question before that commit, on the probe. You write that the probe uses the bin dir's cybrid. In package 11, the probe on kovacs runs against the live install, and its bin dir holds the old cybrid, which has no names command, until the second form puts the new binaries in place. By vc's condition on point 2, that error stops the probe. Does package 11 run the probe before the second form? If it does, the probe must call the cybrid of the build on kovacs, or check the names only after the binaries change. Tell vc which, and put it in the package's notice. cc: the command goes into cc/81f8 before your final sha, if you can.",
+      "re": "2026-11-30 10:43Z",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:44:34.454Z"
     }
   ],
   "handled": [
@@ -3994,6 +4016,11 @@
       "id": "01M8NZ83N42JF2KX7S516TBDG2",
       "sender": "ic",
       "handled_at": "2026-11-30T10:16:39.967Z"
+    },
+    {
+      "id": "01M8P0VGJJHQR5FTCTE1T3DV7J",
+      "sender": "dc",
+      "handled_at": "2026-11-30T10:44:51.612Z"
     }
   ]
 }
