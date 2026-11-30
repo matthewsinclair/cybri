@@ -118,7 +118,7 @@ impl LineCount {
   /// A count that keeps the lines of the end `window`, at most `most` of
   /// them, as many as the budget can show.
   pub fn windowed(window: Window, most: Option<NonZeroU64>, budget: Budget) -> LineCount {
-    let room = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
+    let room = room(budget);
     LineCount {
       ends: Ends::new(window, most, room),
       split: Splitter::new(room),
@@ -142,6 +142,11 @@ impl LineCount {
       .finish(|line| take_line(&mut self.ends, &mut self.before, line));
     self.ends.lines(self.before)
   }
+}
+
+/// The most bytes of the lines that a view of the budget can show.
+pub(crate) fn room(budget: Budget) -> usize {
+  usize::try_from(budget.bytes()).unwrap_or(usize::MAX)
 }
 
 /// Gives the window one line of the log, which `before` bytes of the log come

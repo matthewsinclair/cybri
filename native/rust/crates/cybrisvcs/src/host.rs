@@ -39,6 +39,7 @@ pub mod approval;
 pub mod cases;
 pub mod devbin;
 pub mod launch;
+mod logs;
 pub mod mirror;
 pub mod policy;
 pub mod registry;
@@ -591,13 +592,13 @@ impl Host {
 
   /// The path of one stream of a task's log. The caller checks first that
   /// it can see the job, as [`Host::job`] does.
-  pub(crate) fn log(&self, job: &JobId, task: TaskPath, stream: Stream) -> PathBuf {
+  fn log(&self, job: &JobId, task: TaskPath, stream: Stream) -> PathBuf {
     self.shared.state.job(job).task(task).log(stream)
   }
 
   /// The path of the host's copy of the `.errors` file of a task's gate. The
   /// caller checks first that it can see the job, as [`Host::job`] does.
-  pub(crate) fn errors_file(&self, job: &JobId, task: TaskPath, gate: usize) -> PathBuf {
+  fn errors_file(&self, job: &JobId, task: TaskPath, gate: usize) -> PathBuf {
     self.shared.state.job(job).task(task).errors_file(gate)
   }
 
