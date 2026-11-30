@@ -29,12 +29,14 @@
   --incomplete-ground: #313325;
   --error: #c9a0ff;
   --error-ground: #2c2f41;
+  --parked: #8ab4ff;
+  --parked-ground: #223341;
   --queued: #97a8ac;
   --queued-ground: #243134;
+  --preparing: #f2f5f4;
+  --preparing-ground: #323d3f;
   --running: #f2f5f4;
   --running-ground: #323d3f;
-  --waiting: #8ab4ff;
-  --waiting-ground: #223341;
 
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
@@ -73,10 +75,12 @@
   --incomplete-ground: #e7e5dc;
   --error: #7a3db8;
   --error-ground: #e6e3ee;
+  --parked: #2556b8;
+  --parked-ground: #dee5ee;
   --queued: #4d5f63;
   --queued-ground: #e2e6e6;
+  --preparing: #0e1a1d;
+  --preparing-ground: #dbdfde;
   --running: #0e1a1d;
   --running-ground: #dbdfde;
-  --waiting: #2556b8;
-  --waiting-ground: #dee5ee;
 }

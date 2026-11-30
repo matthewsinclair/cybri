@@ -114,17 +114,21 @@ a {
   color: var(--error);
   background: var(--error-ground);
 }
+.chip-parked {
+  color: var(--parked);
+  background: var(--parked-ground);
+}
 .chip-queued {
   color: var(--queued);
   background: var(--queued-ground);
 }
+.chip-preparing {
+  color: var(--preparing);
+  background: var(--preparing-ground);
+}
 .chip-running {
   color: var(--running);
   background: var(--running-ground);
-}
-.chip-waiting {
-  color: var(--waiting);
-  background: var(--waiting-ground);
 }
 .chip-pass::before {
   border-radius: 50%;
@@ -153,23 +157,28 @@ a {
 .chip-error::before {
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
-.chip-queued::before {
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: transparent;
-}
-.chip-running::before {
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: conic-gradient(currentColor 0 25%, transparent 0);
-}
-.chip-waiting::before {
+.chip-parked::before {
   background: linear-gradient(
     90deg,
     currentColor 0 35%,
     transparent 35% 65%,
     currentColor 65%
   );
+}
+.chip-queued::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.chip-preparing::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(currentColor 0 25%, transparent 30%);
+}
+.chip-running::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: conic-gradient(currentColor 0 25%, transparent 0);
 }
 
 /*

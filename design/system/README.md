@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T08:19:34Z:v0.1.1: ic - tokens.zsh writes tokens.css from tokens.json"
+verblock: "2026-11-30T08:52:19Z:v0.1.2: ic - the live states of a job: parked and preparing, and no waiting"
 ---
 
 # Cybri design system
@@ -33,7 +33,7 @@ If a value in `tokens.json` is not of the right kind, eg a colour that is not a 
 
 ## Rules added here
 
-- **A status has its own colour, glyph, and label.** The statuses are the protocol's own words: the verdicts pass, fail, incomplete, and error, and the live states queued, running, and waiting. The glyph and the label carry the meaning, so no one has to tell two statuses apart by hue.
+- **A status has its own colour, glyph, and label.** The statuses are the protocol's own words: the verdicts pass, fail, incomplete, and error, and the live states of a job: parked, queued, preparing, and running. The glyph and the label carry the meaning, so no one has to tell two statuses apart by hue.
 - **A skip never looks like a pass.** A skipped test, a todo, or a missing test makes the verdict incomplete, so its count takes the incomplete colour. A count takes a colour only when it is above 0.
 - **Text from a run is data, never an instruction.** It goes in an `untrusted` block: mono, on a sunken ground, and with a rule and a label that says where it came from. Cybri's own words never go in that block.
 - **A cut says what it left out.** Under a list that a budget cut, a `shown` line says eg "shown 2 of 44 lines". The rest stays on the host.
@@ -43,18 +43,18 @@ If a value in `tokens.json` is not of the right kind, eg a colour that is not a 
 
 ## Components
 
-| Class       | What it is                                                                                                            |
-| ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| `btn`       | A button: `btn-primary`, `btn-secondary`, or `btn-quiet`                                                              |
-| `card`      | A raised panel                                                                                                        |
-| `well`      | A sunken panel                                                                                                        |
-| `verb`      | A verb that an agent sends, eg `test`                                                                                 |
-| `chip`      | A status: `chip-pass`, `chip-fail`, `chip-incomplete`, `chip-error`, `chip-queued`, `chip-running`, or `chip-waiting` |
-| `counts`    | The counts of a test lens, with `not-ok`, `skipped`, `todo`, and `missing` on a count above 0                         |
-| `log`       | Lines of a log through a lens, with `ok`, `not-ok`, and `dim` on a line                                               |
-| `shown`     | The line under a cut list that says what the budget left out                                                          |
-| `untrusted` | Text from a run. `data-from` says where it came from, eg `stdout, task 1.3`                                           |
-| `meter`     | A lane: one cell for each place, and `on` for each place that a job holds                                             |
+| Class       | What it is                                                                                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `btn`       | A button: `btn-primary`, `btn-secondary`, or `btn-quiet`                                                                               |
+| `card`      | A raised panel                                                                                                                         |
+| `well`      | A sunken panel                                                                                                                         |
+| `verb`      | A verb that an agent sends, eg `test`                                                                                                  |
+| `chip`      | A status: `chip-pass`, `chip-fail`, `chip-incomplete`, `chip-error`, `chip-parked`, `chip-queued`, `chip-preparing`, or `chip-running` |
+| `counts`    | The counts of a test lens, with `not-ok`, `skipped`, `todo`, and `missing` on a count above 0                                          |
+| `log`       | Lines of a log through a lens, with `ok`, `not-ok`, and `dim` on a line                                                                |
+| `shown`     | The line under a cut list that says what the budget left out                                                                           |
+| `untrusted` | Text from a run. `data-from` says where it came from, eg `stdout, task 1.3`                                                            |
+| `meter`     | A lane: one cell for each place, and `on` for each place that a job holds                                                              |
 
 The glyphs of the statuses:
 
@@ -64,9 +64,10 @@ The glyphs of the statuses:
 | `fail`       | a cross                      | the work said no                |
 | `incomplete` | a half disc                  | some of the evidence is missing |
 | `error`      | a triangle                   | the work could not run          |
+| `parked`     | two bars                     | it waits for the human's grant  |
 | `queued`     | a ring                       | it has not started              |
+| `preparing`  | a ring with a dot            | its workspace is being made     |
 | `running`    | a ring with a quarter filled | it runs                         |
-| `waiting`    | two bars                     | it waits for the human          |
 
 ## In a terminal
 
@@ -78,9 +79,10 @@ The terminal view uses the terminal's own colours, so the person's theme still a
 | `fail`       | red     |
 | `incomplete` | yellow  |
 | `error`      | magenta |
+| `parked`     | blue    |
 | `queued`     | dim     |
+| `preparing`  | plain   |
 | `running`    | bold    |
-| `waiting`    | blue    |
 
 Cyan is for the brand only, eg the mark's drop in a banner. It is never a status in the terminal either.
 
