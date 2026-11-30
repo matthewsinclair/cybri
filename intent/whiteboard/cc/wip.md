@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-11-30 12:23Z
+heartbeat_at: 2026-11-30 12:34Z
 status: paused
 focus: "Resume (cc, 2026-11-30 12:23Z by date -u): closed at vc's CLOSE of 12:22Z; the board is released. Where each part stands: cc/81f8 is 6443920 (tree 937f3ab), cc's final sha, 37 commits on fa57f0c, sent to ic, dc, and vc, and vc accepted it; doc commit B is 5970152 on cc/docs-20261129, which vc picks at the landing; each worktree is clean at a commit, and cc holds no slot. Open, for the next session: todo 21, the read of ic's If11ba4f commit before ic's final run; todo 20, the red map cut on ic's final tip with its sums to dc (cc's scratch, 20261130/chain; a trial on 6443920 gives 110 defects in 5 sets, each applying); after the landing, the close of each issue (20261130/final-map.txt). First step of the next session: /in-session, pickup, then wait for vc's go, and read cc's scratch, 20261130/progress.md, its CLOSE section. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; run vc's names scan over each file of a commit on main; no key text in the tree; book every cargo run with the Desk, END each run, release at once; after a red, run the failing check alone first; read each stamp off a clock in an earlier call."
 claims: []
