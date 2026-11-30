@@ -438,3 +438,15 @@ fn the_bridge_starts_no_process() {
     assert!(!code.contains(name), "the bridge's code names {name}");
   }
 }
+
+/// The acceptance test AT-81f8306a.150, for I694c572: an internal error of
+/// the bridge gives the next step of the host's own internal error, from
+/// model::refusal, so an agent reads one step for both.
+#[test]
+fn an_internal_error_of_the_bridge_gives_the_host_s_next_step() {
+  let gone = no_cybrid(&io::Error::from(io::ErrorKind::NotFound));
+  assert_eq!(
+    (gone.kind(), gone.next()),
+    (ErrorKind::Internal, INTERNAL_NEXT)
+  );
+}

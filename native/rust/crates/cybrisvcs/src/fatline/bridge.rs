@@ -28,6 +28,7 @@ use std::thread;
 
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::model::ids::{IdError, IdentityName};
+use crate::model::refusal::INTERNAL_NEXT;
 use crate::wire::envelope::{Message, Request};
 use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::Hello;
@@ -373,13 +374,10 @@ fn host_fault(error: &DecodeError) -> ErrorObject {
   ))
 }
 
-/// An `internal` error, with the step to take next.
+/// An `internal` error, with the step to take next, which the host's own
+/// internal error gives too: [`INTERNAL_NEXT`].
 fn internal(what: &str) -> ErrorObject {
-  ErrorObject::new(
-    ErrorKind::Internal,
-    what.to_owned(),
-    "call again once, and if the host fails again, tell the host's owner",
-  )
+  ErrorObject::new(ErrorKind::Internal, what.to_owned(), INTERNAL_NEXT)
 }
 
 #[cfg(test)]
