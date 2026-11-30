@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method, with cc) has its slot in the next code cycle, after ST1d6c2e2/81f8 lands, by vc's word. Its design (draft 2) and its criteria AC-0.1 to AC-0.8 are on main as 8eed6e2b. The remote reach (a right for the approver to see each job of a remote host) is with hv through vc, and until hv rules, the design stands as written. No code before that slot.
+- STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method, with cc) has its slot in the next code cycle, after ST1d6c2e2/81f8 lands (hv's decision 108). Its design (draft 2) and its criteria AC-0.1 to AC-0.8 are on main as 8eed6e2b. hv's decision 109: no new right for the reach over ssh now, so the design stands as written. No code before that slot. (edited)
 
 ## Watch-outs
 
