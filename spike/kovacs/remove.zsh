@@ -202,8 +202,11 @@ plan_keys() {
   zstat -A size +size -- $keys_new
   trim=
   if [[ -n $newline_digest ]]; then
+    # The install wrote the record with cybri_digest, so the digest here
+    # comes from it too: GNU sha256sum reads stdin for the file -, also
+    # after --.
     digest=
-    (( ! size[1] )) || digest=$(head -c $(( size[1] - 1 )) -- $keys_new | sha256sum | cut -d ' ' -f 1)
+    (( ! size[1] )) || digest=$(head -c $(( size[1] - 1 )) -- $keys_new | cybri_digest -)
     if [[ -n $digest && $digest == $newline_digest ]]; then
       trim="the install ended the file's last line"
     else
