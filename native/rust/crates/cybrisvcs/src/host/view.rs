@@ -19,8 +19,8 @@ use crate::model::calls::{Approvals, LogView, ParkedJob, Window};
 use crate::model::event::EventKind;
 use crate::model::ids::{HostName, JobId, TaskPath, VerbName};
 use crate::model::lens::LensName;
-use crate::model::lines::Ends;
 pub use crate::model::lines::Lines;
+use crate::model::lines::{Ends, Split, Splitter};
 use crate::model::result::{Failure, Inputs, JobResult, JobStatus, TaskStatus, Times};
 use crate::model::seal::{ErrorsFile, SealVerdict};
 use crate::model::state::{JobState, TaskState};
@@ -95,25 +95,17 @@ fn writes_as_itself(byte: u8) -> bool {
   (b' '..=b'~').contains(&byte) && byte != b'"' && byte != b'\\'
 }
 
-/// Reads a log a chunk at a time, as a lens does. It keeps the lines of one
-/// end of it, as many as a count and its budget let it, and it counts each
-/// line, kept or not. A last line with no newline is a line too, and a `\r`
-/// right before a newline is not a part of its line. A line that is longer
-/// than the budget is counted and not kept.
+/// Reads a log a chunk at a time, by the one rule of a line ([`Splitter`]),
+/// as each lens does. It keeps the lines of one end of it, as many as a
+/// count and its budget let it, and it counts each line, kept or not. A line
+/// that is longer than the budget is counted and not kept.
 #[derive(Debug)]
 pub struct LineCount {
   ends: Ends,
-  /// The most bytes of a line that the window can show.
-  room: usize,
-  /// The start of a line whose newline has not come yet, cut at the room,
-  /// because a longer line cannot be shown.
-  partial: Vec<u8>,
-  /// True when the line that `partial` holds has bytes after the cut.
-  cut: bool,
-  /// The bytes of the log before that line.
+  /// The log's lines, each cut at the budget.
+  split: Splitter,
+  /// The bytes of the log before the line that waits.
   before: u64,
-  /// The bytes of that line so far, its newline with it.
-  line: u64,
 }
 
 impl LineCount {
@@ -129,62 +121,38 @@ impl LineCount {
     let room = usize::try_from(budget.bytes()).unwrap_or(usize::MAX);
     LineCount {
       ends: Ends::new(window, most, room),
-      room,
-      partial: Vec::new(),
-      cut: false,
+      split: Splitter::new(room),
       before: 0,
-      line: 0,
     }
   }
 
   /// Reads a chunk of the log. A line that the chunk does not end waits for
   /// the next chunk, or for [`LineCount::finish`].
   pub fn feed(&mut self, chunk: &[u8]) {
-    for piece in chunk.split_inclusive(|&byte| byte == b'\n') {
-      self.line = self
-        .line
-        .saturating_add(u64::try_from(piece.len()).unwrap_or(u64::MAX));
-      match piece.strip_suffix(b"\n") {
-        Some(end) => {
-          self.hold(end);
-          self.end_line();
-        }
-        None => self.hold(piece),
-      }
-    }
+    self.split.feed(chunk, |line| {
+      take_line(&mut self.ends, &mut self.before, line)
+    });
   }
 
   /// The lines that the window holds, the count of all of them, and the bytes
   /// of the log.
   pub fn finish(mut self) -> Lines {
-    if !self.partial.is_empty() || self.cut {
-      self.end_line();
-    }
+    self
+      .split
+      .finish(|line| take_line(&mut self.ends, &mut self.before, line));
     self.ends.lines(self.before)
   }
+}
 
-  /// Adds bytes to the line that waits for its newline, up to the cut.
-  fn hold(&mut self, bytes: &[u8]) {
-    let room = self.room.saturating_sub(self.partial.len());
-    if bytes.len() > room {
-      self.cut = true;
-    }
-    self
-      .partial
-      .extend_from_slice(bytes.get(..room).unwrap_or(bytes));
+/// Gives the window one line of the log, which `before` bytes of the log come
+/// before: a line cut at the budget is counted, and no window shows it.
+fn take_line(ends: &mut Ends, before: &mut u64, line: Split<'_>) {
+  if line.is_cut() {
+    ends.unshown();
+  } else {
+    ends.push(Untrusted::from_bytes(line.kept), *before);
   }
-
-  /// Gives the window the line that `partial` holds.
-  fn end_line(&mut self) {
-    let raw = std::mem::take(&mut self.partial);
-    if std::mem::take(&mut self.cut) {
-      self.ends.unshown();
-    } else {
-      let raw = raw.strip_suffix(b"\r").unwrap_or(&raw);
-      self.ends.push(Untrusted::from_bytes(raw), self.before);
-    }
-    self.before = self.before.saturating_add(std::mem::take(&mut self.line));
-  }
+  *before = before.saturating_add(line.raw);
 }
 
 /// Why a view cannot be made.

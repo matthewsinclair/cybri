@@ -22,7 +22,7 @@ use std::collections::BTreeSet;
 
 use crate::model::TestCounts;
 use crate::model::calls::Window;
-use crate::model::lines::{Ends, Lines};
+use crate::model::lines::{Ends, Lines, Splitter};
 use crate::wire::Untrusted;
 use crate::wire::budget::Budget;
 
@@ -47,8 +47,9 @@ pub struct Tap {
   bailed: bool,
   /// The test numbers that a stream showed more than once.
   repeated: u64,
-  /// The start of a line whose newline has not come yet.
-  partial: Vec<u8>,
+  /// The output's lines, each cut at [`READ_LIMIT`], by the one rule of a
+  /// line ([`Splitter`]).
+  split: Splitter,
   /// True while the lines that follow belong to a failure.
   in_failure: bool,
   /// The lines of the failures that the lens's window holds, and the count of
@@ -83,7 +84,7 @@ impl Tap {
       todo: 0,
       bailed: false,
       repeated: 0,
-      partial: Vec::new(),
+      split: Splitter::new(READ_LIMIT),
       in_failure: false,
       kept,
     }
@@ -97,24 +98,16 @@ impl Tap {
   /// Reads a chunk of a task's output. A line that the chunk does not end
   /// waits for the next chunk, or for [`Tap::finish`].
   pub fn feed(&mut self, chunk: &[u8]) {
-    for piece in chunk.split_inclusive(|&b| b == b'\n') {
-      match piece.strip_suffix(b"\n") {
-        Some(end) => {
-          self.hold(end);
-          let line = std::mem::take(&mut self.partial);
-          self.read_line(&line);
-        }
-        None => self.hold(piece),
-      }
-    }
+    let mut split = std::mem::replace(&mut self.split, Splitter::new(READ_LIMIT));
+    split.feed(chunk, |line| self.read_line(line.kept));
+    self.split = split;
   }
 
   /// Reads the last line, when the output does not end with a newline.
   pub fn finish(&mut self) {
-    if !self.partial.is_empty() {
-      let line = std::mem::take(&mut self.partial);
-      self.read_line(&line);
-    }
+    let mut split = std::mem::replace(&mut self.split, Splitter::new(READ_LIMIT));
+    split.finish(|line| self.read_line(line.kept));
+    self.split = split;
   }
 
   /// The counts so far: the sums of the streams. Each stream after the
@@ -136,16 +129,8 @@ impl Tap {
     }
   }
 
-  /// Adds bytes to the line that waits for its newline, up to the limit.
-  fn hold(&mut self, bytes: &[u8]) {
-    let room = READ_LIMIT.saturating_sub(self.partial.len());
-    self
-      .partial
-      .extend_from_slice(bytes.get(..room).unwrap_or(bytes));
-  }
-
+  /// Reads one line, with no CR at its end and no LF.
   fn read_line(&mut self, raw: &[u8]) {
-    let raw = raw.strip_suffix(b"\r").unwrap_or(raw);
     let text = String::from_utf8_lossy(raw);
     match Line::parse(&text) {
       Line::Plan(planned) => {

@@ -210,7 +210,8 @@ pub const VERSIONS_MAX: usize = 4;
 #[serde(rename_all = "snake_case")]
 pub enum UnreadCause {
   /// The line, with its LF, is over 512 bytes, or the host would take it
-  /// past the [`GATES_MAX`] gates of a row.
+  /// past the [`GATES_MAX`] gates of a row. A CR before the LF is not a
+  /// part of the line ([`crate::model::lines::Splitter`]).
   Bound,
   /// The token after the prefix is not of the form `devbin-seal/<digits>`,
   /// or the rest is not one strict JSON object.

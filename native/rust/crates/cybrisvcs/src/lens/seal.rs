@@ -11,7 +11,9 @@
 //! other line with the prefix is unread, with one cause ([`UnreadCause`]):
 //!
 //! - bound: the line with its LF is over [`LINE_MAX`] bytes, or the lens
-//!   would take it past the [`GATES_MAX`] gates of a row;
+//!   would take it past the [`GATES_MAX`] gates of a row. A CR before the
+//!   LF is not a part of the line, by the one rule of a line
+//!   ([`crate::model::lines::Splitter`]);
 //! - json: the token after the prefix is not `devbin-seal/<digits>`, or the
 //!   rest is not one strict JSON object;
 //! - set: a field is missing, or a value is outside its set;
@@ -33,7 +35,7 @@ use serde_json::{Map, Value};
 use crate::model::TestCounts;
 use crate::model::calls::Window;
 use crate::model::ids::Rev;
-use crate::model::lines::{Ends, Lines};
+use crate::model::lines::{Ends, Lines, Split, Splitter};
 use crate::model::seal::{
   GATES_MAX, GateName, SealCounts, SealGate, SealMark, SealRead, SealRow, SealVerdict, Unread,
   UnreadCause, VERSIONS_MAX,
@@ -59,11 +61,9 @@ pub const DIGITS_MAX: u32 = 15;
 pub struct Seal {
   /// The job's revision, as text.
   rev: String,
-  /// The start of a line whose newline has not come yet, up to one byte
-  /// more than [`LINE_MAX`].
-  partial: Vec<u8>,
-  /// The bytes of that line so far, all of them.
-  partial_len: usize,
+  /// The stdout's lines, each cut at [`LINE_MAX`], by the one rule of a
+  /// line ([`Splitter`]).
+  split: Splitter,
   row: SealRow,
   /// The `.errors` file that each gate of the row names, in their order.
   errors: Vec<Option<String>>,
@@ -101,8 +101,7 @@ impl Seal {
   pub fn new(rev: &Rev) -> Seal {
     Seal {
       rev: rev.as_str().to_owned(),
-      partial: Vec::new(),
-      partial_len: 0,
+      split: Splitter::new(LINE_MAX),
       row: SealRow::default(),
       errors: Vec::new(),
       unread_lines: 0,
@@ -129,23 +128,17 @@ impl Seal {
   /// Reads a chunk of the stdout. A line that the chunk does not end waits
   /// for the next chunk, or for [`Seal::finish`].
   pub fn feed(&mut self, chunk: &[u8]) {
-    for piece in chunk.split_inclusive(|&b| b == b'\n') {
-      match piece.strip_suffix(b"\n") {
-        Some(end) => {
-          self.hold(end);
-          self.end_line(1);
-        }
-        None => self.hold(piece),
-      }
-    }
+    let mut split = std::mem::replace(&mut self.split, Splitter::new(LINE_MAX));
+    split.feed(chunk, |line| self.read_line(line));
+    self.split = split;
   }
 
   /// Reads the last line, when the stdout does not end with a newline. It
   /// counts as a line with its LF.
   pub fn finish(&mut self) {
-    if self.partial_len > 0 {
-      self.end_line(1);
-    }
+    let mut split = std::mem::replace(&mut self.split, Splitter::new(LINE_MAX));
+    split.finish(|line| self.read_line(line));
+    self.split = split;
   }
 
   /// What the lens read.
@@ -174,24 +167,17 @@ impl Seal {
     self.row.test_counts()
   }
 
-  /// Adds bytes to the line that waits for its newline, up to one byte past
-  /// the bound, and counts each of them.
-  fn hold(&mut self, bytes: &[u8]) {
-    self.partial_len = self.partial_len.saturating_add(bytes.len());
-    let room = (LINE_MAX + 1).saturating_sub(self.partial.len());
-    self
-      .partial
-      .extend_from_slice(bytes.get(..room).unwrap_or(bytes));
-  }
-
-  /// Ends the line that waits, whose end takes `lf` bytes more.
-  fn end_line(&mut self, lf: usize) {
-    let raw = std::mem::take(&mut self.partial);
-    let len = std::mem::take(&mut self.partial_len).saturating_add(lf);
-    if !raw.starts_with(PREFIX.as_bytes()) {
+  /// Reads one line of the stdout. A line with the prefix is a seal line,
+  /// and its bytes for the bound are its bytes with one LF, with no CR, as
+  /// the one rule of a line gives them. The lens passes by each other line.
+  fn read_line(&mut self, line: Split<'_>) {
+    if !line.kept.starts_with(PREFIX.as_bytes()) {
       return;
     }
-    let text = String::from_utf8_lossy(&raw);
+    let len = usize::try_from(line.len)
+      .unwrap_or(usize::MAX)
+      .saturating_add(1);
+    let text = String::from_utf8_lossy(line.kept);
     self.shown.push(Untrusted::from_text(&text), 0);
     match classify(&text, len, &self.rev) {
       Kind::Taken(gate, marks, errors) if self.row.gates.len() < GATES_MAX => {

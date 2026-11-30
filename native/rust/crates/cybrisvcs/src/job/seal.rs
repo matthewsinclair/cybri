@@ -11,17 +11,30 @@ use std::path::Path;
 
 use crate::model::event::LogSeal;
 use crate::model::ids::Sha256Hasher;
+use crate::model::lines::Splitter;
 
 /// The size of each read of a log.
 const CHUNK: usize = 64 * 1024;
 
 /// Makes the seal of a log from its bytes, given in chunks of any size.
-#[derive(Default)]
 pub struct Sealer {
   hasher: Sha256Hasher,
   bytes: u64,
-  newlines: u64,
-  last: Option<u8>,
+  /// The log's lines, by the one rule of a line ([`Splitter`]). The seal
+  /// counts them and keeps none of their bytes, so the cap is 0.
+  split: Splitter,
+  lines: u64,
+}
+
+impl Default for Sealer {
+  fn default() -> Sealer {
+    Sealer {
+      hasher: Sha256Hasher::default(),
+      bytes: 0,
+      split: Splitter::new(0),
+      lines: 0,
+    }
+  }
 }
 
 impl Sealer {
@@ -29,20 +42,20 @@ impl Sealer {
   pub fn update(&mut self, chunk: &[u8]) {
     self.hasher.update(chunk);
     self.bytes = self.bytes.saturating_add(count(chunk.len()));
-    let newlines = chunk.iter().filter(|&&byte| byte == b'\n').count();
-    self.newlines = self.newlines.saturating_add(count(newlines));
-    if let Some(&byte) = chunk.last() {
-      self.last = Some(byte);
-    }
+    self
+      .split
+      .feed(chunk, |_| self.lines = self.lines.saturating_add(1));
   }
 
   /// The seal of every byte given. A last line with no newline at its end
   /// is a line too.
-  pub fn finish(self) -> LogSeal {
-    let open_line = u64::from(self.last.is_some_and(|byte| byte != b'\n'));
+  pub fn finish(mut self) -> LogSeal {
+    self
+      .split
+      .finish(|_| self.lines = self.lines.saturating_add(1));
     LogSeal {
       bytes: self.bytes,
-      lines: self.newlines.saturating_add(open_line),
+      lines: self.lines,
       sha256: self.hasher.finish(),
     }
   }

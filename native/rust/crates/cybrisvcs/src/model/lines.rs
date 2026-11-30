@@ -140,3 +140,159 @@ impl Ends {
     self.held.push_back(line);
   }
 }
+
+/// One line that a [`Splitter`] gives.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Split<'a> {
+  /// The line's first bytes, at most the splitter's cap, with no CR at its
+  /// end and no LF.
+  pub kept: &'a [u8],
+  /// The bytes of the whole line, with no CR at its end and no LF. A line
+  /// that is longer than `kept` was cut at the cap.
+  pub len: u64,
+  /// The bytes that the line takes in the log, its CR and its LF with it.
+  pub raw: u64,
+}
+
+impl Split<'_> {
+  /// True when the line has bytes after the cap, so `kept` is not all of
+  /// it.
+  pub fn is_cut(&self) -> bool {
+    u64::try_from(self.kept.len()).is_ok_and(|kept| kept < self.len)
+  }
+}
+
+/// Splits a log into lines, a chunk at a time, by the one rule of a line of
+/// a log: a line ends at a LF, a last line with no LF is a line too, and a
+/// CR at the end of a line is not a part of it. Each reader of a log's
+/// lines takes its lines from it: the seal of a log, the host's view of a
+/// log, and each lens.
+#[derive(Debug, Clone)]
+pub struct Splitter {
+  /// The most bytes of a line that it keeps.
+  cap: usize,
+  /// The line that waits for its LF, cut one byte past the cap, so that a
+  /// CR in that byte is still seen.
+  kept: Vec<u8>,
+  /// The bytes of that line so far.
+  len: u64,
+  /// The last byte of that line so far.
+  last: Option<u8>,
+}
+
+impl Splitter {
+  /// A splitter that has read nothing, and that keeps at most `cap` bytes
+  /// of each line.
+  pub fn new(cap: usize) -> Splitter {
+    Splitter {
+      cap,
+      kept: Vec::new(),
+      len: 0,
+      last: None,
+    }
+  }
+
+  /// Reads a chunk of the log, and gives `each` each line that it ends. A
+  /// line that the chunk does not end waits for the next chunk, or for
+  /// [`Splitter::finish`].
+  pub fn feed(&mut self, chunk: &[u8], mut each: impl FnMut(Split<'_>)) {
+    for piece in chunk.split_inclusive(|&byte| byte == b'\n') {
+      match piece.strip_suffix(b"\n") {
+        Some(end) => {
+          self.hold(end);
+          self.end(1, &mut each);
+        }
+        None => self.hold(piece),
+      }
+    }
+  }
+
+  /// Gives `each` the last line, when the log does not end with a LF.
+  pub fn finish(&mut self, mut each: impl FnMut(Split<'_>)) {
+    if self.len > 0 {
+      self.end(0, &mut each);
+    }
+  }
+
+  fn hold(&mut self, bytes: &[u8]) {
+    self.len = self
+      .len
+      .saturating_add(u64::try_from(bytes.len()).unwrap_or(u64::MAX));
+    if let Some(&byte) = bytes.last() {
+      self.last = Some(byte);
+    }
+    let room = self.cap.saturating_add(1).saturating_sub(self.kept.len());
+    self
+      .kept
+      .extend_from_slice(bytes.get(..room).unwrap_or(bytes));
+  }
+
+  /// Ends the line that waits, whose LF takes `lf` bytes.
+  fn end(&mut self, lf: u64, each: &mut impl FnMut(Split<'_>)) {
+    let mut kept = std::mem::take(&mut self.kept);
+    let raw = std::mem::take(&mut self.len);
+    let cr = std::mem::take(&mut self.last) == Some(b'\r');
+    // The CR is the line's last byte, so `kept` holds it only when it holds
+    // the whole line.
+    if cr && u64::try_from(kept.len()).is_ok_and(|held| held == raw) {
+      kept.pop();
+    }
+    kept.truncate(self.cap);
+    each(Split {
+      kept: &kept,
+      len: raw.saturating_sub(u64::from(cr)),
+      raw: raw.saturating_add(lf),
+    });
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  /// Each line that a splitter of `cap` gives of `log`, in chunks of
+  /// `size`: what it kept, as text, its length, and its bytes in the log.
+  fn split(log: &str, cap: usize, size: usize) -> Vec<(String, u64, u64)> {
+    let mut lines = Vec::new();
+    let mut splitter = Splitter::new(cap);
+    let mut each = |line: Split<'_>| {
+      lines.push((
+        String::from_utf8_lossy(line.kept).into_owned(),
+        line.len,
+        line.raw,
+      ));
+    };
+    for chunk in log.as_bytes().chunks(size) {
+      splitter.feed(chunk, &mut each);
+    }
+    splitter.finish(&mut each);
+    lines
+  }
+
+  // AT-81f8306a.174: one rule splits a log into lines (Ib244042): a line
+  // ends at a LF, a last line with no LF is a line too, and a CR at the end
+  // of a line is not a part of it, also when the line is cut at the cap.
+  // Each chunk size gives the same lines. A line is cut only when its bytes
+  // with no CR are more than the cap.
+  #[test]
+  fn a_line_ends_at_a_lf_and_a_cr_at_its_end_is_not_a_part_of_it() {
+    let log = "ab\r\ncd\n\r\nefgh\r\nlast\r";
+    let want = vec![
+      ("ab".to_owned(), 2, 4),
+      ("cd".to_owned(), 2, 3),
+      (String::new(), 0, 2),
+      ("efg".to_owned(), 4, 6),
+      ("las".to_owned(), 4, 5),
+    ];
+    for size in 1..=log.len() {
+      assert_eq!(split(log, 3, size), want, "chunks of {size}");
+    }
+    assert_eq!(split("", 3, 1), Vec::new());
+    assert_eq!(split("a\n", 3, 1), vec![("a".to_owned(), 1, 2)]);
+
+    let mut splitter = Splitter::new(3);
+    let mut cuts = Vec::new();
+    splitter.feed(b"abc\r\nabcd\n", |line| cuts.push(line.is_cut()));
+    assert_eq!(cuts, [false, true], "a CR past the cap is no cut");
+  }
+}

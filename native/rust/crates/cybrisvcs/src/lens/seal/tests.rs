@@ -300,3 +300,31 @@ fn the_lens_keeps_the_errors_file_that_each_taken_line_names() {
     (1, vec![UnreadCause::Set])
   );
 }
+
+// AT-81f8306a.200: a CR before the LF of a seal line is not a part of the
+// line, by the one rule of a line (Ib244042). A line of LINE_MAX bytes with
+// its LF reads the same with a CR before its LF, and the lens holds the
+// same line for a view.
+#[test]
+fn a_cr_before_the_lf_of_a_seal_line_is_not_a_part_of_it() {
+  let mut at_bound = fields();
+  let room = LINE_MAX - line(&fields()).len();
+  at_bound["log"] = json!(format!(
+    "{}{}",
+    fields()["log"].as_str().unwrap(),
+    "x".repeat(room)
+  ));
+  let lf = line(&at_bound);
+  assert_eq!(lf.len(), LINE_MAX);
+  let crlf = lf.replace('\n', "\r\n");
+  let lens = |text: &str| {
+    let mut seal = Seal::new(&rev());
+    seal.feed(text.as_bytes());
+    seal.finish();
+    seal
+  };
+  let (plain, with_cr) = (lens(&lf), lens(&crlf));
+  assert_eq!(plain.read().row.gates.len(), 1);
+  assert_eq!(with_cr.read(), plain.read());
+  assert_eq!(with_cr.held(), plain.held());
+}
