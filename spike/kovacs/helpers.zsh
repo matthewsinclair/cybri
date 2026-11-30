@@ -64,3 +64,27 @@ cybri_running_jobs() {
   $cybri_bin_dir/cybrid running $cybri_policy ||
     die "cybrid running cannot list the jobs that run (exit $?): cybrid's words are above"
 }
+
+# The install's places by cybrid's own rules, by name: state, jobs, secrets,
+# and socket. cybri_read_places fills it.
+typeset -gA cybri_places
+
+# cybri_read_places <cybrid> <policy file>: reads the install's places from
+# cybrid places, which reads the policy as serve reads it (I3a97144), into
+# cybri_places. The policy file can be /dev/stdin. cybrid gives the socket's
+# place from this environment's XDG_STATE_HOME and HOME. It gives 1, with
+# cybrid's words on stderr, when cybrid gives no list, or a list that lacks a
+# place by name or holds a line of another form, and then it leaves
+# cybri_places as it was. It acts by its own tests, so that a caller can
+# test it in a condition, where err_exit does not act.
+cybri_read_places() {
+  local text line
+  local -A got
+  text=$("$1" places "$2") || return 1
+  for line in ${(f)text}; do
+    [[ $line == ?*$'\t'?* ]] || return 1
+    got[${line%%$'\t'*}]=${line#*$'\t'}
+  done
+  (( ${+got[state]} && ${+got[jobs]} && ${+got[secrets]} && ${+got[socket]} )) || return 1
+  cybri_places=("${(@kv)got}")
+}

@@ -2,7 +2,7 @@
 # probe.zsh: shows each place that install.zsh put on kovacs, and changes
 # nothing (ST1d6c2e2/530a, AC-530a368d.2). It reads the install's record,
 # the binaries, the policy file, the gates' HOME and their links dir
-# (gates.zsh), the secrets' directory (layout-added.zsh), cybrid's user
+# (gates.zsh), the secrets' directory (cybrid places), cybrid's user
 # unit, the mirrors, and authorized_keys, with the approver's key line, and
 # it asks cybrid for its facts and for the jobs that run. Each check gives
 # one line, ok or NOT, and the probe exits 0 only when each check holds. A
@@ -241,12 +241,19 @@ policy_is_fill() {
   return 1
 }
 
-# True if the secrets' directory is there, as cybrid's read of a value needs
-# (layout-added.zsh). A read of its fault that fails gives NOT.
+# The secrets' directory, where cybrid places it (cybrid places), or nothing
+# if cybrid gives no places. secrets_in_data_dir: true if it is in the data
+# dir, which the remove takes away whole. secrets_dir_right: true if it is
+# there, as cybrid's read of a value needs (layout-added.zsh). A read of its
+# fault that fails gives NOT.
+secrets_dir=
+secrets_in_data_dir() {
+  [[ -n $secrets_dir ]] && cybri_in_data_dir $secrets_dir
+}
 secrets_dir_right() {
   local fault
-  [[ -e $cybri_secrets_dir ]] || return 1
-  fault=$(cybri_secrets_dir_fault) || return 1
+  [[ -n $secrets_dir && -e $secrets_dir ]] || return 1
+  fault=$(cybri_secrets_dir_fault $secrets_dir) || return 1
   [[ -z $fault ]]
 }
 
@@ -266,6 +273,10 @@ check "the policy file is at $cybri_policy" test -f $cybri_policy
 # try-macos.zsh's case install checks gyges's fill by its values.
 check "the policy is the install's fill of this checkout's template, for the record's identities and approver" policy_is_fill
 for line in ${(f)policy_diff}; do say "the policy differs from the fill: $line"; done
+# The install's places, by cybrid's own rules (cybrid places on the policy,
+# helpers.zsh). If cybrid gives none, the checks of the places give NOT.
+check "cybrid gives the install's places for its policy" cybri_read_places $cybri_bin_dir/cybrid $cybri_policy
+secrets_dir=${cybri_places[secrets]-}
 if [[ -n $cybri_macos ]]; then
   check "the task's HOME is a directory" test -d $cybri_task_home
 else
@@ -328,10 +339,11 @@ done
 
 # The secrets' directory (package 16). The count of its files is a line of
 # the report and not a check, because hv writes them by hand.
-check "the secrets' directory $cybri_secrets_dir is a plain directory of this user's own, with no group or other bits" \
+check "the secrets' directory $secrets_dir is in the data dir, which the remove takes away" secrets_in_data_dir
+check "the secrets' directory $secrets_dir is a plain directory of this user's own, with no group or other bits" \
   secrets_dir_right
-if [[ -d $cybri_secrets_dir ]]; then
-  secret_files=($cybri_secrets_dir/*(DN))
+if [[ -n $secrets_dir && -d $secrets_dir ]]; then
+  secret_files=($secrets_dir/*(DN))
   say "the secrets' directory holds ${#secret_files} files"
 fi
 

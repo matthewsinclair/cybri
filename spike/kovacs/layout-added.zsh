@@ -8,30 +8,33 @@
 # that tools read it as zsh. load.zsh sources it, after the files that its
 # fills read.
 #
-# remove.zsh does not source this file. So each place here must be in the
-# data dir, which the remove takes away whole, or be a line of the record of
-# the key lines, which the remove takes out line by line. A guard below
-# stops each script that sources this file if a place is not in the data
-# dir.
+# remove.zsh does not source this file. So each place that the host bank
+# adds must be in the data dir, which the remove takes away whole, or be a
+# line of the record of the key lines, which the remove takes out line by
+# line. The secrets' directory is cybrid's place (cybrid places), and the
+# install and the probe check that it is in the data dir
+# (cybri_in_data_dir).
+
+# cybri_in_data_dir <path>: true if the path is in the data dir, which the
+# remove takes away whole. It compares the absolute forms, with no . or ..
+# part, so that a path written with .. cannot pass it.
+cybri_in_data_dir() {
+  [[ ${1:a} == ${cybri_data_dir:a}/?* ]]
+}
 
 # The secrets' directory (package 16, hv's decision 91): cybrid reads each
 # secret's value from <state dir>/secrets/<name>, a regular file of this
 # user's own with no group or other bits, of at least 8 bytes, which hv
-# writes by hand at mode 0600. The install makes the directory, empty, at
-# mode 0700, and writes no value in it. The guard compares the absolute
-# forms, with no . or .. part, so that a place written with .. cannot pass
-# it.
-cybri_secrets_dir=$cybri_state_dir/secrets
-if [[ ${cybri_secrets_dir:a} != ${cybri_data_dir:a}/?* ]]; then
-  print -r -- "$who: the secrets' directory $cybri_secrets_dir is not in the data dir $cybri_data_dir, so the remove would leave it" >&2
-  exit 2
-fi
-
-# cybri_secrets_dir_fault: why the secrets' directory is not as cybrid's
-# read of a value needs, or nothing when it is: a plain directory of this
-# user's own, with no group or other bits. It reads with layout.zsh's zstat.
+# writes by hand at mode 0600. Its place is cybrid's (cybrid places, the
+# place secrets). The install makes the directory, empty, at mode 0700, and
+# writes no value in it.
+#
+# cybri_secrets_dir_fault <dir>: why the secrets' directory is not as
+# cybrid's read of a value needs, or nothing when it is: a plain directory
+# of this user's own, with no group or other bits. It reads with layout.zsh's
+# zstat.
 cybri_secrets_dir_fault() {
-  local dir=$cybri_secrets_dir
+  local dir=$1
   local -a info
   if [[ ! -d $dir || -L $dir ]]; then
     print -r -- "$dir is not a plain directory"

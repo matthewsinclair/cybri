@@ -72,13 +72,18 @@ mkdir -p $checkout/tmp
 root=$(mktemp -d "$checkout/tmp/try-macos.XXXXXXXX")
 pids=$root/pids
 mkdir -p $pids
+# A second root with a short path, for the home of the case that runs the
+# real cybrid's places through the install: the real cybrid refuses a socket
+# path of more than 103 bytes, macOS's limit, and a home in this checkout's
+# tmp/ gives a longer one. mktemp makes it new, and at mode 0700.
+short=$(mktemp -d /tmp/cybri-try.XXXXXX)
 clean_root() {
   local file
   for file in $pids/*(N); do
     kill ${file:t} 2>/dev/null || true # it can have ended already
   done
-  chmod -R u+w "${root:?}" 2>/dev/null || true # a dir with no write bit
-  rm -rf -- "${root:?}"
+  chmod -R u+w "${root:?}" "${short:?}" 2>/dev/null || true # a dir with no write bit
+  rm -rf -- "${root:?}" "${short:?}"
 }
 cybri_cleanup=clean_root
 source $here/traps.zsh
@@ -204,7 +209,11 @@ exit 0' >$root/build/cybri
 # cybrid lists each job whose lock a cymgr holds, and writes the call to the
 # log. With no policy file it gives exit 1, as cybrid's reader does, and
 # with running-unknown in the stub dir exit 2, as a cybrid that does not
-# know the mode, eg an older install's binary.
+# know the mode, eg an older install's binary. It answers places as cybrid
+# does: the policy's state dir, its jobs, its secrets, and the socket by
+# wire::socket's rule from XDG_STATE_HOME and HOME, and writes the call to
+# the log. The file places-secrets in the stub dir gives another place for
+# the secrets, and places-fails gives exit 1.
 cases_line="1 of 1 cases hold, read for macos"
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -239,6 +248,25 @@ case "${1:-}" in
         echo "${holder##*/holder.}"
       fi
     done
+    ;;
+  places)
+    printf "%s\n" "cybrid places $2" >>"$STUB_DIR/log"
+    if [ -e "$STUB_DIR/places-fails" ]; then
+      echo "cybrid places: the stub cannot read the policy file $2" >&2
+      exit 1
+    fi
+    state=$(sed -n "s/^ *\"state_dir\": *\"\([^\"]*\)\".*/\1/p" "$2")
+    if [ -z "$state" ]; then
+      echo "cybrid places: the stub finds no state_dir in $2" >&2
+      exit 1
+    fi
+    secrets=$state/secrets
+    [ ! -f "$STUB_DIR/places-secrets" ] || secrets=$(cat "$STUB_DIR/places-secrets")
+    case "${XDG_STATE_HOME:-}" in
+      /*) socket=$XDG_STATE_HOME/cybri/cybrid.sock ;;
+      *) socket=$HOME/.local/state/cybri/cybrid.sock ;;
+    esac
+    printf "state\t%s\njobs\t%s\nsecrets\t%s\nsocket\t%s\n" "$state" "$state/jobs" "$secrets" "$socket"
     ;;
 esac
 exit 0' >$root/build/cybrid
@@ -1108,6 +1136,10 @@ case_cases_refused() {
 case_real_cases() {
   local count
   new_home real_cases
+  # The install asks the real cybrid places for the socket in the home's
+  # XDG_STATE_HOME, so the home must be short (the second root).
+  mv -- $home $short/home
+  home=$short/home
   must "this checkout has a release build of cybri, cybrid, and cywkr (bin/devbin build)" \
     test -x $real/cybri -a -x $real/cybrid -a -x $real/cywkr
   must "that build is the build of the sources as they are" real_fresh cybri cybrid cywkr
@@ -1222,13 +1254,48 @@ case_remove_no_policy() {
   must "no place of the install is left" same_listing before
 }
 
+# The install takes the secrets' directory from cybrid places (I3a97144), on
+# the filled policy, before any change. The remove takes the data dir away
+# whole, so the install refuses a secrets' directory that cybrid places
+# outside it, also one that names the data dir with a .. part, and a cybrid
+# that gives no places. The probe says NOT for each of the same faults.
+# AT-81f8306a.183.
+case_secrets_outside() {
+  new_home secrets_outside
+  snapshot before
+  print -r -- $home/.cybri-secrets >$stub/places-secrets
+  refused "the install passes with a secrets' directory outside the data dir" install_core
+  must "it says why" out_has "which is not in the data dir"
+  must "it changes nothing" same_listing before
+  print -r -- $home/.local/share/cybri/../secrets >$stub/places-secrets
+  refused "the install passes with a secrets' directory that names the data dir with a .. part" install_core
+  must "it says why, for that one too" out_has "which is not in the data dir"
+  must "it changes nothing then" same_listing before
+  rm -- $stub/places-secrets
+  : >$stub/places-fails
+  refused "the install passes when cybrid gives no places" install_core
+  must "it says that cybrid gives no list of the install's places" out_has "places gives no list of the install's places"
+  must "it changes nothing then too" same_listing before
+  rm -- $stub/places-fails
+  must "the install passes with cybrid's own places" install_core
+  must "it asks cybrid for the install's places, on the filled policy" log_has "cybrid places /dev/stdin"
+  must "it makes the secrets' directory where cybrid places it" secrets_made
+  print -r -- $home/.cybri-secrets >$stub/places-secrets
+  refused "the probe passes when cybrid places the secrets' directory outside the data dir" script probe
+  must "it says NOT for the place" out_has "NOT  the secrets' directory $home/.cybri-secrets is in the data dir"
+  rm -- $stub/places-secrets
+  : >$stub/places-fails
+  refused "the probe passes when cybrid gives no places" script probe
+  must "it says NOT for cybrid's places" out_has "NOT  cybrid gives the install's places for its policy"
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
-  copied_writer remove_old_cybrid remove_no_policy
+  copied_writer remove_old_cybrid remove_no_policy secrets_outside
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1348,8 +1415,8 @@ add_red 24 install "NOT  the install makes the secrets' directory, empty, at mod
 add_plant install.zsh '  run mkdir -m 0700 -- $dir' '  run mkdir -m 0750 -- $dir'
 add_red 25 install "NOT  the install makes the secrets' directory, empty, at mode 0700"
 add_red 25 probe "probe: NOT  the secrets' directory"
-add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_secrets_dir=$HOME/.cybri-secrets'
-add_red 26 install "is not in the data dir"
+add_plant layout-added.zsh '  [[ ${1:a} == ${cybri_data_dir:a}/?* ]]' '  true'
+add_red 26 secrets_outside "NOT  the install passes with a secrets' directory outside the data dir"
 add_plant probe.zsh '  [[ "$(<$cybri_policy)" == "$fill" ]] && return 0' '  return 0'
 add_red 27 probe "NOT  the probe passes when core's grant is not the install's"
 add_plant install.zsh '    cybri_not_reserved "the identity" "$name"' '    true'
@@ -1404,13 +1471,13 @@ add_plant layout-added.zsh '  [[ -z $cybri_record_approver ]] || (( ! ${cybri_re
 add_red 50 record_refused "NOT  the second form passes with a record whose approver is an identity too"
 add_plant install.zsh '  [[ -z $fault ]] || die $fault' '  true'
 add_red 51 record_refused "NOT  the second form passes with a secrets' directory at 0750"
-add_plant layout-added.zsh 'cybri_secrets_dir=$cybri_state_dir/secrets' 'cybri_secrets_dir=$cybri_data_dir/../secrets'
-add_red 52 install "is not in the data dir"
+add_plant layout-added.zsh '  [[ ${1:a} == ${cybri_data_dir:a}/?* ]]' '  [[ $1 == $cybri_data_dir/?* ]]'
+add_red 52 secrets_outside "NOT  the install passes with a secrets' directory that names the data dir with a .. part"
 add_plant install.zsh '    name_and_file "$spec" || usage' '    name_and_file $spec || usage'
 add_red 53 option_equals "NOT  an empty --key gets the usage"
 # The fix of the third critic-shell read: a refusal that comes after a
 # write of the policy.
-add_plant install.zsh '  check_secrets_dir' '  write_policy "$(cybri_fill_policy "$approver_name" "$approver_key" $names)"; check_secrets_dir'
+add_plant install.zsh '  check_secrets_dir' '  [[ -z $policy_text || ! -d $cybri_config_dir ]] || write_policy $policy_text; check_secrets_dir'
 add_red 54 record_refused "NOT  it changes nothing"
 # The cases of the policy (package 12).
 add_plant install.zsh 'check_cases $build/cybrid' 'true'
@@ -1419,7 +1486,7 @@ add_plant install.zsh '  check_cases $serving' '  true'
 add_red 56 cases_refused "NOT  the second form's --policy passes when a case misses"
 add_plant install.zsh '  (( ! ${#binaries} )) || serving=$build/cybrid' '  true'
 add_red 57 cases_refused "NOT  --binaries --policy runs the cases with the new build's cybrid"
-add_plant install.zsh '  local address serving=$cybri_bin_dir/cybrid' '  local address serving=$build/cybrid'
+add_plant install.zsh '  serving=$cybri_bin_dir/cybrid' '  serving=$build/cybrid'
 add_red 58 cases_refused "NOT  --policy alone runs the cases with the bin dir's cybrid"
 add_plant install.zsh '    if (( rc != 0 )); then' '    if false; then'
 add_red 59 cases_refused "NOT  the first form passes when a case misses"
@@ -1489,6 +1556,14 @@ add_plant probe.zsh '  job_lines=$(cybri_running_jobs)' '  job_lines='
 add_red 85 probe "NOT  the probe names the job that runs, from cybrid running"
 add_plant helpers.zsh '  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then' '  if [[ ! -x $cybri_bin_dir/cybrid ]]; then'
 add_red 86 remove_no_policy "NOT  the remove passes with no policy file"
+
+# The secrets' directory comes from cybrid places (I3a97144, helpers.zsh).
+add_plant probe.zsh 'is in the data dir, which the remove takes away" secrets_in_data_dir' 'is in the data dir, which the remove takes away" true'
+add_red 87 secrets_outside "NOT  it says NOT for the place"
+add_plant install.zsh '  fi || die "$serving places gives no list' '  fi || : "$serving places gives no list'
+add_red 88 secrets_outside "NOT  it says that cybrid gives no list of the install's places"
+add_plant probe.zsh 'for its policy" cybri_read_places' 'for its policy" true; cybri_read_places'
+add_red 89 secrets_outside "NOT  it says NOT for cybrid's places"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

@@ -18,15 +18,17 @@
 # already (layout.zsh), so that each place that remove.zsh takes away is the
 # install's own. It also refuses an authorized_keys that is not one plain
 # file of this user's own, and a user manager that sets XDG_STATE_HOME to
-# another place than the layout's. Its last check runs the cases of the
+# another place than the layout's. Its last checks run the cases of the
 # policy (check_cases, package 12) with the build's cybrid on the filled
-# policy, and stops on a miss. It makes each check before its first
-# change, and it writes each record before the thing that the record names,
-# so that a stop part way leaves nothing that the remove cannot find: so the
-# name of each temp file, from which a new binary or a new policy goes into
-# its place by a rename, goes into the record of the temp files first
-# (helpers.zsh). Then it
-# puts these in place, in this order:
+# policy, and stop on a miss, and then read the install's places from the
+# same cybrid (check_places, cybrid places): the secrets' directory must be
+# in the data dir, which the remove takes away. It makes each check before
+# its first change, and it writes each record before the thing that the
+# record names, so that a stop part way leaves nothing that the remove
+# cannot find: so the name of each temp file, from which a new binary or a
+# new policy goes into its place by a rename, goes into the record of the
+# temp files first (helpers.zsh). Then it puts these in place, in this
+# order:
 #   1. devbin's gates' HOME and their links dir, in the install's data dir
 #      (gates.zsh): one link for each tool that the gates run whose file,
 #      the first in the dirs of devbin's PATH in window 2, is not in a
@@ -41,8 +43,9 @@
 #      checks the signature of each approval with that key);
 #   4. a bare mirror for each project: devbin's is empty, and proof's holds
 #      one commit of proof/, whose id is the same on each install;
-#   5. the secrets' directory, in the state dir, at mode 0700 and empty
-#      (layout-added.zsh): hv writes each secret's value there by hand;
+#   5. the secrets' directory, at mode 0700 and empty, where cybrid places
+#      it (cybrid places), in the data dir: hv writes each secret's value
+#      there by hand;
 #   6. cybrid's user unit, which runs cybrid serve <policy file> with the
 #      default KillMode, then systemctl --user daemon-reload and
 #      enable --now, and a check that cybrid answers facts;
@@ -72,7 +75,10 @@
 # policy (check_cases) with the binary that will serve the new policy: this
 # checkout's build with --binaries, else the binary in the bin dir. So a
 # binary that cannot read the new policy, or that has no mode cases, stops
-# the form before any change. Then the form restarts cybrid's unit once.
+# the form before any change. With --binaries or --policy, the form also
+# reads the install's places from the binary that will serve, on the new
+# policy or the policy in place (check_places), before its first change.
+# Then the form restarts cybrid's unit once.
 # Each job runs on in its own unit.
 #
 # A build is this checkout's when each source file that cargo's dep-info
@@ -426,21 +432,41 @@ put_task_dirs() {
   fi
 }
 
-# Refuses a secrets' directory (layout-added.zsh) that is there and is not a
-# plain directory of this user's own with no group or other bits, as
-# cybrid's read of a value needs. Its files are hv's values, which the
-# install neither reads nor changes. It changes nothing.
+# Reads the install's places from the cybrid that will serve, on the policy
+# that it will serve (cybri_read_places, helpers.zsh), before any change:
+# the filled policy on stdin, or with --binaries alone the policy in place.
+# The remove takes the data dir away whole, so the secrets' directory that
+# cybrid places must be in it. A secrets' directory that is there must be as
+# cybrid's read of a value needs (check_secrets_dir). It changes nothing.
+secrets_dir=
+check_places() {
+  local serving=$1
+  if [[ -n $policy_text ]]; then
+    cybri_read_places $serving /dev/stdin <<<$policy_text
+  else
+    cybri_read_places $serving $cybri_policy
+  fi || die "$serving places gives no list of the install's places: cybrid's words are above"
+  secrets_dir=$cybri_places[secrets]
+  cybri_in_data_dir $secrets_dir ||
+    die "cybrid places the secrets' directory at $secrets_dir, which is not in the data dir $cybri_data_dir, so the remove would leave it"
+  check_secrets_dir
+}
+
+# Refuses a secrets' directory that is there and is not a plain directory of
+# this user's own with no group or other bits, as cybrid's read of a value
+# needs. Its files are hv's values, which the install neither reads nor
+# changes. It changes nothing.
 check_secrets_dir() {
   local fault
-  [[ -e $cybri_secrets_dir || -L $cybri_secrets_dir ]] || return 0
-  fault=$(cybri_secrets_dir_fault)
+  [[ -e $secrets_dir || -L $secrets_dir ]] || return 0
+  fault=$(cybri_secrets_dir_fault $secrets_dir)
   [[ -z $fault ]] || die $fault
 }
 
 # Makes the secrets' directory, empty, at mode 0700, if it is not there. The
 # first form makes it in its new state dir, so it is empty.
 put_secrets_dir() {
-  local dir=$cybri_secrets_dir
+  local dir=$secrets_dir
   if [[ -e $dir || -L $dir ]]; then
     say "the secrets' directory $dir is there, and the install leaves it as it is"
     return 0
@@ -623,11 +649,10 @@ check_binaries() {
   new=(${(f)text})
 }
 check_policy() {
-  local address serving=$cybri_bin_dir/cybrid
+  local address
   clean_checkout
   read_names
   check_task_tools
-  check_secrets_dir
   if (( ${#approver} )); then
     [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"
     cybri_check_keys_file
@@ -636,9 +661,6 @@ check_policy() {
     read_approver $address
   fi
   policy_text=$(cybri_fill_policy "$approver_name" "$approver_key" $names)
-  # The binary that will serve the new policy: this checkout's build with
-  # --binaries, else the binary in the bin dir.
-  (( ! ${#binaries} )) || serving=$build/cybrid
   check_cases $serving
 }
 
@@ -677,8 +699,14 @@ if (( ${#binaries} || ${#policy} )); then
     die "the service $cybri_unit is not in the account's user domain of launchd, eg after a restart of the host: run the remove, and then the first form"
   check_state_home
   rev= new=() policy_text= done_words=()
+  # The binary that will serve: this checkout's build with --binaries, else
+  # the binary in the bin dir. It checks the new policy's cases, and it
+  # gives the install's places.
+  serving=$cybri_bin_dir/cybrid
+  (( ! ${#binaries} )) || serving=$build/cybrid
   (( ! ${#binaries} )) || check_binaries
   (( ! ${#policy} )) || check_policy
+  check_places $serving
   (( ! ${#binaries} )) || change_binaries
   (( ! ${#policy} )) || change_policy
   if [[ -n $cybri_macos ]]; then
@@ -705,6 +733,7 @@ read_keys
 (( ! ${#approver} )) || read_approver $address
 policy_text=$(cybri_fill_policy "$approver_name" "$approver_key" $names)
 check_cases $build/cybrid
+check_places $build/cybrid
 absent=()
 for place in $cybri_parent_dirs; do
   [[ -e $place ]] || absent+=($place)
