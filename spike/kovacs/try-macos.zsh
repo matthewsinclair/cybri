@@ -220,7 +220,8 @@ exit 0' >$root/build/cybri
 # socket, and places-fails gives exit 1. It answers names as cybrid names
 # does: it refuses each name that the stub dir's names-refused holds on a
 # line, with one line on stderr for each and exit 1, and writes the call to
-# the log.
+# the log. With names-unknown in the stub dir it gives exit 2, as a cybrid
+# that does not know the mode.
 cases_line="1 of 1 cases hold, read for macos"
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -279,6 +280,10 @@ case "${1:-}" in
   names)
     shift
     printf "%s\n" "cybrid names $*" >>"$STUB_DIR/log"
+    if [ -e "$STUB_DIR/names-unknown" ]; then
+      echo "cybrid: the stub, as an older cybrid, has no mode names" >&2
+      exit 2
+    fi
     refused=0
     for name in "$@"; do
       if [ -f "$STUB_DIR/names-refused" ] && grep -qxF -- "$name" "$STUB_DIR/names-refused"; then
@@ -979,6 +984,13 @@ case_reserved_refused() {
   print -r -- "$(key_line local $root/hv.pub cybri-approver)" >>$record
   refused "the second form passes with a record that names the approver local" script install --policy
   must "it says why" out_has "the approver in $record has the name local"
+  must "it changes nothing" unchanged installed
+  cp $dir/key-lines.before $record
+  : >$stub/names-unknown
+  refused "the second form passes with a cybrid that cannot check a name" script install --policy
+  must "it says that cybrid cannot check the name" \
+    out_has "$home/.local/bin/cybrid names cannot check the name core (exit 2)"
+  must "it shows cybrid's words" out_has "has no mode names"
   must "it changes nothing" unchanged installed
 }
 
@@ -1702,6 +1714,10 @@ add_red 97 approver_key "NOT  the first form passes with an identity's key that 
 # third critic-shell read of I204218a's fix, its medium 3).
 add_plant helpers.zsh '    ! cybri_service_there ||' '    true ||'
 add_red 98 remove_no_cybrid "NOT  the remove passes with no cybrid while the agent is in the user domain"
+# The install tells a refused name from a cybrid that cannot check it (the
+# third critic-shell read, its low 4).
+add_plant install.zsh '  (( rc == 1 )) || die "$serving names cannot check' '  true || die "$serving names cannot check'
+add_red 99 reserved_refused "NOT  it says that cybrid cannot check the name"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

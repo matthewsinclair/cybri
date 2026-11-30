@@ -225,9 +225,15 @@ read_key_file() {
 # (cybri_names_hold, helpers.zsh), whose rules have their home in Rust. A
 # name goes into the policy's JSON and into a key line's options as it is, so
 # the check comes before the policy's fill and before each key line, and so
-# before any change.
+# before any change. cybrid names gives exit 1 for a name that it refuses.
+# Each other exit is no answer, eg exit 2 from an older cybrid that does not
+# know the mode, so the install says that cybrid cannot check the name.
 check_name() {
-  cybri_names_hold $serving "$2" || die "$1 has the name $2, which the policy does not take: cybrid's words are above"
+  local rc=0
+  cybri_names_hold $serving "$2" || rc=$?
+  (( rc != 0 )) || return 0
+  (( rc == 1 )) || die "$serving names cannot check the name $2 (exit $rc): cybrid's words are above"
+  die "$1 has the name $2, which the policy does not take: cybrid's words are above"
 }
 
 # Each identity's name and its key line, from each --key <name>=<file>, as
