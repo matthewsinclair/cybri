@@ -33,6 +33,7 @@ use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
 use cybrisvcs::host::approval::{Approver, ApproverKey};
 use cybrisvcs::host::launch::Session;
+use cybrisvcs::host::policy::HostOs;
 use cybrisvcs::host::registry::{StateDir, write_spec};
 use cybrisvcs::host::workspace::Repos;
 use cybrisvcs::host::{Config, Host, Secret, VERSION, devbin};
@@ -146,7 +147,7 @@ fn facts_give_the_host_its_system_its_lanes_its_tools_and_cybrid_s_version() {
 
   let facts = facade.facts(&Caller::Local).unwrap();
   assert_eq!(facts.host, about.host);
-  assert_eq!(facts.os, env::consts::OS);
+  assert_eq!(facts.os, HostOs::this().as_str());
   assert_eq!(facts.arch, env::consts::ARCH);
   assert!(facts.cores >= 1, "{facts:?}");
   assert!(facts.memory_bytes > 0, "{facts:?}");

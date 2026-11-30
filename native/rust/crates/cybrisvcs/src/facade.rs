@@ -17,6 +17,7 @@ use std::env;
 
 use crate::fatline::serve::{Answer, Mirror};
 use crate::host::mirror::HostMirror;
+use crate::host::policy::HostOs;
 use crate::host::view::{self, About};
 use crate::host::{Host, system};
 use crate::job::files::HostLenses;
@@ -75,7 +76,7 @@ impl Answer for Facade {
     Ok(Facts {
       host: self.about.host.clone(),
       at: wall_clock(),
-      os: env::consts::OS.to_owned(),
+      os: HostOs::this().as_str().to_owned(),
       arch: env::consts::ARCH.to_owned(),
       cores: system::cores().map_err(Refusal::internal)?,
       memory_bytes: figures.memory_bytes,
