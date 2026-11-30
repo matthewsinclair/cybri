@@ -1,0 +1,16 @@
+{
+  "id": "01M8PTN3J6M9ZYRJ973VF6PEBP",
+  "ts": "2026-11-30T18:14:41.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (hv's decisions 89 to 91, 94 to 96, and 100 to 106), with 33 criteria, AC-81f8306a.1 to .33: 31 that the proof chain proves, and .28 and .29 that the record run on kovacs proves. The proof chain is GREEN: 01M8PSCJQJ281VSCKB8YYNSFM2, 17:53:10Z to 18:13:51Z on 2026-11-30, exit 0, one whole run (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z; vc's ledger holds each step's counts). The stack to land: cc/81f8 final at 6443920 (37 commits on fa57f0c; cc's map of issues to commits in cc's scratch, 20261130/final-map.txt); ic/81f8 final at ea688a01 (cb5094c6 plus one commit for Ia2c3cb7: input_of takes &Value, the OWNERSHIP gate's fix; check all green); dc/81f8 at ac84495b (36 commits on ea688a01, I615d0ec's last). The install's commit is now 3a9f7179, the tip's parent (decision 104). Decision 100 puts all 100 open issues of 2026-11-29 into the stack (lists in vc's scratch, 20261130/stack-issues/). Decision 103 gives one home to each Highlander copy that the stack kept. Decision 104 puts I615d0ec's commit last, and package 11's install and the remove at the spike's end run from the commit before it. Decision 105 keeps TASK_COLUMNS tied by AT-81f8306a.147. Decision 106 sends the tool words of three MCP tools to Id5e5e97. Decision 108 puts the Swarm view's new cybrid method (STaeb93a77076efadc) in the next code cycle, beside Id5e5e97 and I8311b73. vc's word, which hv can overrule: --secrets, the pipe's bound, and the pipe's form have one home in cywkr's library, which cybrisvcs takes as a dependency (inside decision 22). Test ids: ic .135 to .154 and .280 to .339; cc .155 to .174 and .200 to .279 (.203 unused); dc .175 to .189 and .340 to .369. Next, at the bounce: vc counts the new tests against the reds, lands ac84495b on main, and makes the test rows and the criterion edits that its ledger names (vc's scratch, 20261129/land-81f8/ledger.md), each red before green: AT .59 and .93 renamed, AT .288's test, AC-6afed86c.3, AC-d81be5b7.1 and .2, and the note of AT-0ad18fac.1. vc checks that Id401266 is fixed by 7a0a1d4, and names on main the install's commit 3a9f7179 for dc's notice. Then vc picks cc's doc commit B (5970152), then ic's B (3aea759, on cc's B), with intent sync --to-store ST1d6c2e2 after each pick. hv types the push (decision 107). Each seat closes its issues after the landing; ic deletes its ic/81f8-pre-* branches. Then the one install on kovacs with hv's go (package 11 from 3a9f7179, with CYBRI_STEP2_CYBRID for the replay): its notice gives each lane's memory limit, the check of the memory peak line, ssh-keygen -Y verify on kovacs, and the approver's key with its passphrase; vc puts the residuals to hv by kind (I8311b73 among them). Then one record run."
+  }
+}

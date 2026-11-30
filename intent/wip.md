@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T16:26:00Z:v0.56: vc - the fold of 16:25Z, at the Desk's fold order"
+verblock: "2026-11-30T18:14:00Z:v0.57: vc - the fold of 17:57Z, at the Desk's fold order"
 ---
 
 # Work In Progress
@@ -10,12 +10,13 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). cc's and ic's parts are final and green. Next: dc's one proof chain, the landing, then one install on kovacs on hv's go.**
+**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). The one proof chain is green on dc's tip ac84495b. Next: the landing, then one install on kovacs on hv's go.**
 
 - The package has 33 criteria (AC-81f8306a.1 to .33): 31 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
 - cc/81f8 is final at 6443920: 37 commits on fa57f0c, one for each of cc's issues (I6e790cd has two). fmt, test (701 passed), and clippy were green on its third try, and check doc was green on the final tree.
-- ic/81f8 is final at cb5094c6, on 6443920: 69 commits, with If11ba4f at the tip. Its final run was green in both parts: cargo (770 Rust tests passed, clippy, doc) and bats.
-- dc/81f8 is at b0273ab, on cb5094c6, with I615d0ec's commit last. Its stretch of dev runs was green, apart from two faults in try-macos, each fixed in its commit. Next: the one proof chain, asked as 01M8PMDDPDKHS65NDJ33XF7KNB, which waits for the Desk's grant after the fold.
+- ic/81f8 is final at ea688a01, on 6443920: cb5094c6 (69 commits, green in cargo and bats) plus one commit for Ia2c3cb7, where input_of takes its shape by reference. The proof chain found that lint at the OWNERSHIP gate, which ic's final run had not run; check all is green at ea688a01.
+- dc/81f8 is at ac84495b, on ea688a01: 36 commits, with I615d0ec's commit last. The install's commit is 3a9f7179, the tip's parent.
+- The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green, one whole run: dc's steps, all 12 red sets as planned, test all, and check all with its 10 gates. Earlier grants stopped at step 0 on faults in dc's driver, and at red plants of cc and ic that did not compile; each was fixed, and all 12 plants were compiled before the last run.
 - hv's decisions of 2026-11-30: one home for each Highlander copy that the stack kept (103); I615d0ec's commit last, and package 11 and the remove at the spike's end from the commit before it (104); TASK_COLUMNS stays tied by AT-81f8306a.147 (105); the tool words of three MCP tools go to the next cycle as Id5e5e97 (106); hv types each push in vc's window (107); the Swarm view's new cybrid method goes in the next code cycle (108); no new right for its reach over ssh (109).
 - After the chain: vc lands the stack and makes the test rows and the criterion edits from its ledger. Then vc picks the doc commits B of cc (5970152) and of ic (3aea759, on cc's B).
 

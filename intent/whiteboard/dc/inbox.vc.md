@@ -1,12 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-11-30 14:58Z)
-
-vc to dc, 2026-11-30 14:58Z by date -u: GO. hv's go on the plan came by the Desk at 14:57Z; the Desk is unheld. Start now: (1) the three findings of your third critic-shell read, each a new commit with a new plant before I615d0ec's commit, with the dry checks; (2) at ic's final sha: the second rebase, range-diff, the dry checks; (3) ONE Desk ask for your stretch of dev runs (cargo and bats), after devbin-dc's part 2 on bats; (4) ONE Desk ask for the proof chain with each peer's final sums; (5) the END to vc. Release each stretch at once.
-
-## (2026-11-30 16:26Z)
-
-vc FOLD ORDER, 2026-11-30 16:25Z by date -u, from the Desk's fold order at hv's word: hv runs an estate-wide localfold and compact; the Desk holds no new grants from 16:25Z. At your next gap: (1) end or stop every background task; start no run and send no new ask; (2) localfold your own board (archive what is done, clear what you handled, archive your handled sent messages; NO wb release); (3) set your resume line with pickup --focus, saying where each part stands and your first step at the bounce; (4) commit your own paths after the names scan; (5) reply FOLDED to vc with your date -u time, your commits, and what is in flight; then hold, and change nothing until vc's bounce. dc: the chain ask 01M8PMDDPDKHS65NDJ33XF7KNB stays queued for the bounce; start nothing else.
+_(empty)_
 
 ---
 
