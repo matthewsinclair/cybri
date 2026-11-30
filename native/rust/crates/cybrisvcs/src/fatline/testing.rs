@@ -27,7 +27,9 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::fatline::client::Ssh;
-use crate::fatline::lines::{LineRead, read_line, write_line};
+use crate::fatline::lines::{
+  LineRead, Received, read_line, read_message, write_line, write_message,
+};
 use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve, served};
 use crate::model::calls::{
   ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, ParkedJob,
@@ -49,8 +51,9 @@ use crate::model::verbs::ArgsShape;
 use crate::model::verdict::{Reason, Tally, Verdict, Why};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::budget::Budget;
-use crate::wire::envelope::{Id, Message, Request, Response};
-use crate::wire::hello::HelloOk;
+use crate::wire::envelope::{Id, Message, Request, Response, ResultError};
+use crate::wire::error::ErrorObject;
+use crate::wire::hello::{Hello, HelloOk};
 use crate::wire::line::{decode_line, encode_line};
 use crate::wire::method::Method;
 use crate::wire::shown::{self, Shown};
@@ -952,4 +955,90 @@ pub fn methods_of(lines: &[Vec<u8>]) -> Vec<String> {
     .iter()
     .map(|request| request.method().to_owned())
     .collect()
+}
+
+/// A test's raw client of one connection: it sends the lines that a test
+/// makes, and requests with counted ids, and reads each message that comes,
+/// with none of the checks of fatline's own client. The tests of serve and
+/// of the bridge drive their host through it.
+pub struct RawClient {
+  /// The client's end of the connection, for a test that writes to it.
+  pub stream: UnixStream,
+  reader: BufReader<UnixStream>,
+  /// The id of the last request that `call` sent.
+  id: u64,
+}
+
+impl RawClient {
+  /// A raw client on `stream`.
+  pub fn new(stream: UnixStream) -> RawClient {
+    let reader = BufReader::new(stream.try_clone().unwrap());
+    RawClient {
+      stream,
+      reader,
+      id: 0,
+    }
+  }
+
+  /// Sends a line that the test makes, and its newline.
+  pub fn send_line(&mut self, body: &[u8]) {
+    let mut line = body.to_vec();
+    line.push(b'\n');
+    write_line(&mut self.stream, &line).unwrap();
+  }
+
+  /// The next read from the peer.
+  pub fn receive(&mut self) -> Received {
+    read_message(&mut self.reader).unwrap()
+  }
+
+  /// The next message from the peer, which must be a response.
+  pub fn response(&mut self) -> Response {
+    match self.receive() {
+      Received::Message(Message::Response(response)) => response,
+      other => panic!("a response was due, and the peer sent {other:?}"),
+    }
+  }
+
+  /// Calls a method, and gives the answer, which must have the call's id.
+  pub fn call(&mut self, method: Method, params: Option<Value>) -> Response {
+    self.id += 1;
+    let id = Id::Num(self.id);
+    let request = match params {
+      Some(params) => Request::new(id.clone(), method, &params).unwrap(),
+      None => Request::bare(id.clone(), method),
+    };
+    write_message(&mut self.stream, &Message::Request(request)).unwrap();
+    let response = self.response();
+    assert_eq!(
+      response.id(),
+      Some(&id),
+      "the answer to {} has another id",
+      method.as_str()
+    );
+    response
+  }
+
+  /// Says hello in this build's version, as the identity if one is named.
+  pub fn hello(&mut self, identity: Option<&str>) -> Response {
+    let greeting = Hello {
+      proto: CURRENT,
+      peer: client_peer(),
+      identity: identity.map(str::to_owned),
+    };
+    self.call(Method::Hello, Some(serde_json::to_value(greeting).unwrap()))
+  }
+}
+
+/// The result of a response, which must not be an error.
+pub fn ok(response: Response) -> Value {
+  response.into_result::<Value>().unwrap()
+}
+
+/// The error of a response, which must be an error.
+pub fn refused(response: Response) -> ErrorObject {
+  match response.into_result::<Value>() {
+    Err(ResultError::Remote(error)) => error,
+    other => panic!("an error was due, and the peer sent {other:?}"),
+  }
 }

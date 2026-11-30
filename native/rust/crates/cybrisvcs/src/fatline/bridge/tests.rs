@@ -6,6 +6,7 @@
 //! [`REPLY_WAIT`] for a line, and a test that runs the bridge waits at most
 //! as long for it to end.
 
+use std::ops::{Deref, DerefMut};
 use std::os::unix::net::UnixListener;
 use std::sync::mpsc;
 use std::thread::JoinHandle;
@@ -14,14 +15,15 @@ use serde_json::{Value, json};
 use testkit::dir::TestDir;
 
 use super::*;
-use crate::fatline::lines::{Received, read_message, write_message};
-use crate::fatline::testing::{Connector, Fake, Kept, REPLY_WAIT, agent, client_peer, serving};
+use crate::fatline::lines::write_message;
+use crate::fatline::testing::{
+  Connector, Fake, Kept, REPLY_WAIT, RawClient, agent, refused, serving,
+};
 use crate::model::calls::Caller;
 use crate::model::ids::Sha256;
 use crate::model::tree::TreePut;
-use crate::wire::envelope::{Id, Response, ResultError};
+use crate::wire::envelope::{Id, Response};
 use crate::wire::line::MAX_LINE_BYTES;
-use crate::wire::version::CURRENT;
 
 /// The arguments, as the process gives them.
 fn words(words: &[&str]) -> Vec<OsString> {
@@ -52,22 +54,12 @@ fn bounded_run(args: &[OsString], env: &Env, output: &Kept) -> Result<(), Bridge
   }
 }
 
-/// The error of a response, which must be an error.
-fn refused(response: Response) -> ErrorObject {
-  match response.into_result::<Value>() {
-    Err(ResultError::Remote(error)) => error,
-    other => panic!("an error was due, and the bridge sent {other:?}"),
-  }
-}
-
-/// The client's side of one session through the bridge. The relay runs on
-/// a thread of its own, with the host on the far side of `socket`.
+/// The client's side of one session through the bridge: fatline's raw test
+/// client, which the session derefs to, and the relay on a thread of its own,
+/// with the host on the far side of `socket`.
 struct Session {
-  stream: UnixStream,
-  reader: BufReader<UnixStream>,
+  client: RawClient,
   relay: JoinHandle<Result<(), BridgeError>>,
-  /// The id of the last request that the session sent.
-  id: u64,
 }
 
 impl Session {
@@ -79,10 +71,8 @@ impl Session {
     let input = theirs.try_clone().unwrap();
     let relay = thread::spawn(move || relay(identity, input, theirs, socket));
     Session {
-      reader: BufReader::new(ours.try_clone().unwrap()),
-      stream: ours,
+      client: RawClient::new(ours),
       relay,
-      id: 0,
     }
   }
 
@@ -92,48 +82,25 @@ impl Session {
     Session::open(name, connector.stream())
   }
 
-  /// Sends a line that the test makes, and its newline.
-  fn send_line(&mut self, body: &[u8]) {
-    write_line(&mut self.stream, &whole(body.to_vec())).unwrap();
-  }
-
-  /// The next message from the bridge, which must be a response.
-  fn response(&mut self) -> Response {
-    match read_message(&mut self.reader).unwrap() {
-      Received::Message(Message::Response(response)) => response,
-      other => panic!("a response was due, and the bridge sent {other:?}"),
-    }
-  }
-
-  /// Sends a request, and gives its answer, which must have its id.
-  fn call(&mut self, method: Method, params: Option<Value>) -> Response {
-    self.id += 1;
-    let id = Id::Num(self.id);
-    let request = match params {
-      Some(params) => Request::new(id.clone(), method, &params).unwrap(),
-      None => Request::bare(id.clone(), method),
-    };
-    write_message(&mut self.stream, &Message::Request(request)).unwrap();
-    let response = self.response();
-    assert_eq!(response.id(), Some(&id), "{}", method.as_str());
-    response
-  }
-
-  /// Says hello in this build's version, naming `identity` if it is given.
-  fn hello(&mut self, identity: Option<&str>) -> Response {
-    let greeting = Hello {
-      proto: CURRENT,
-      peer: client_peer(),
-      identity: identity.map(str::to_owned),
-    };
-    self.call(Method::Hello, Some(serde_json::to_value(greeting).unwrap()))
-  }
-
   /// Ends the client's side, and gives the relay's result when the host's
   /// side has ended too.
   fn close(self) -> Result<(), BridgeError> {
-    self.stream.shutdown(Shutdown::Write).unwrap();
+    self.client.stream.shutdown(Shutdown::Write).unwrap();
     self.relay.join().unwrap()
+  }
+}
+
+impl Deref for Session {
+  type Target = RawClient;
+
+  fn deref(&self) -> &RawClient {
+    &self.client
+  }
+}
+
+impl DerefMut for Session {
+  fn deref_mut(&mut self) -> &mut RawClient {
+    &mut self.client
   }
 }
 

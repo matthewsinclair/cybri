@@ -33,7 +33,7 @@ use serde_json::json;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Call, Connector, Fake, agent, client_peer, host_peer, job, serving, work,
+  Call, Connector, Fake, RawClient, agent, client_peer, host_peer, job, ok, refused, serving, work,
 };
 use crate::model::LensName;
 use crate::model::calls::{ApprovalGrant, Until};
@@ -44,7 +44,6 @@ use crate::model::refusal;
 use crate::model::tree::{MAX_CHUNK_BYTES, one_of_each_why};
 use crate::model::work::Seconds;
 use crate::wire::Budget;
-use crate::wire::envelope::ResultError;
 use crate::wire::hello::HelloOk;
 use crate::wire::line::MAX_LINE_BYTES;
 use crate::wire::version::ProtoVersion;
@@ -107,91 +106,10 @@ fn hosts() -> [Fake; 2] {
   [Fake::default(), Fake::mirrored()]
 }
 
-/// The client's end of one connection.
-struct Client {
-  stream: UnixStream,
-  reader: BufReader<UnixStream>,
-  /// The id of the last request that `call` sent.
-  id: u64,
-}
-
-impl Client {
-  fn new(stream: UnixStream) -> Client {
-    let reader = BufReader::new(stream.try_clone().unwrap());
-    Client {
-      stream,
-      reader,
-      id: 0,
-    }
-  }
-
-  /// Sends a line that the test makes, and its newline.
-  fn send_line(&mut self, body: &[u8]) {
-    let mut line = body.to_vec();
-    line.push(b'\n');
-    write_line(&mut self.stream, &line).unwrap();
-  }
-
-  /// The next read from the host.
-  fn receive(&mut self) -> Received {
-    read_message(&mut self.reader).unwrap()
-  }
-
-  /// The next message from the host, which must be a response.
-  fn response(&mut self) -> Response {
-    match self.receive() {
-      Received::Message(Message::Response(response)) => response,
-      other => panic!("a response was due, and the host sent {other:?}"),
-    }
-  }
-
-  /// Calls a method, and gives the answer, which must have the call's id.
-  fn call(&mut self, method: Method, params: Option<Value>) -> Response {
-    self.id += 1;
-    let id = Id::Num(self.id);
-    let request = match params {
-      Some(params) => Request::new(id.clone(), method, &params).unwrap(),
-      None => Request::bare(id.clone(), method),
-    };
-    write_message(&mut self.stream, &Message::Request(request)).unwrap();
-    let response = self.response();
-    assert_eq!(
-      response.id(),
-      Some(&id),
-      "the answer to {} has another id",
-      method.as_str()
-    );
-    response
-  }
-
-  /// Says hello in this build's version, as the identity if one is named.
-  fn hello(&mut self, identity: Option<&str>) -> Response {
-    let greeting = Hello {
-      proto: CURRENT,
-      peer: client_peer(),
-      identity: identity.map(str::to_owned),
-    };
-    self.call(Method::Hello, Some(serde_json::to_value(greeting).unwrap()))
-  }
-}
-
-/// The result of a response, which must not be an error.
-fn ok(response: Response) -> Value {
-  response.into_result::<Value>().unwrap()
-}
-
-/// The error of a response, which must be an error.
-fn refused(response: Response) -> ErrorObject {
-  match response.into_result::<Value>() {
-    Err(ResultError::Remote(error)) => error,
-    other => panic!("an error was due, and the host sent {other:?}"),
-  }
-}
-
 impl Connector {
   /// A new connection, which serve takes, and the test's raw client on it.
-  fn connect(&self) -> Client {
-    Client::new(self.stream())
+  fn connect(&self) -> RawClient {
+    RawClient::new(self.stream())
   }
 }
 
@@ -553,7 +471,7 @@ fn a_connection_over_the_cap_gets_busy_with_no_id_and_a_place_that_is_free_takes
   const CAP: usize = 2;
   let fake = Fake::default();
   serving(&fake, CAP, |connector| {
-    let mut open: Vec<Client> = (0..CAP).map(|_| connector.connect()).collect();
+    let mut open: Vec<RawClient> = (0..CAP).map(|_| connector.connect()).collect();
     for client in &mut open {
       ok(client.hello(None));
     }
