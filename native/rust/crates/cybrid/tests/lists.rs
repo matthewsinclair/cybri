@@ -3,16 +3,19 @@
 //! (I204218a and I3a97144). cybrid running prints each job that a cymgr
 //! runs now, by its lock, and cybrid places prints the places of an
 //! install. Each exits with 0 and its lines, and with FAILED, no line, and
-//! one line on stderr when it cannot give each line.
+//! one line on stderr when it cannot give each line. And AT-81f8306a.204:
+//! cybrid names, which those scripts call to check each name (If70c182).
 
 use std::fs::{self, File};
 use std::process::{Command, Output, Stdio};
 use std::thread;
 use std::time::Instant;
 
-use cybrid::FAILED;
+use cybrid::{FAILED, USAGE_CODE};
 use cybrisvcs::host::registry::StateDir;
+use cybrisvcs::model::calls::LOCAL;
 use cybrisvcs::model::event::Timestamp;
+use cybrisvcs::model::ids::IdentityName;
 
 use crate::support::{CYBRID, Fallible, Home, PATIENCE, POLL};
 
@@ -113,5 +116,51 @@ fn cybrid_places_prints_the_state_its_jobs_its_secrets_and_the_socket() -> Falli
   .concat();
   assert_eq!(stdout(&places)?, want);
   assert!(places.stderr.is_empty(), "{places:?}");
+  Ok(())
+}
+
+/// Runs `cybrid names` with `names`, and no variable.
+fn named(names: &[&str]) -> Fallible<Output> {
+  Ok(
+    Command::new(CYBRID)
+      .arg("names")
+      .args(names)
+      .env_clear()
+      .stdin(Stdio::null())
+      .output()?,
+  )
+}
+
+// AT-81f8306a.204: cybrid names checks each name by the rule of an
+// identity's name and refuses local, with no policy (If70c182). It exits
+// with 0 and no output when each name holds, with FAILED and one line on
+// stderr for each refused name, in their order, and with USAGE_CODE when no
+// name comes.
+#[test]
+fn cybrid_names_refuses_each_name_that_no_identity_can_take() -> Fallible<()> {
+  let longest = "a".repeat(IdentityName::MAX);
+  let held = named(&["agent-1", "Local", "a.b_c", &longest])?;
+  assert_eq!(held.status.code(), Some(0), "{held:?}");
+  assert!(held.stdout.is_empty() && held.stderr.is_empty(), "{held:?}");
+
+  let longer = "a".repeat(IdentityName::MAX + 1);
+  let refused = [LOCAL, "-agent", "agent 1", longer.as_str()];
+  let mut asked = vec!["agent-1"];
+  asked.extend(refused);
+  let mixed = named(&asked)?;
+  assert_eq!(mixed.status.code(), Some(i32::from(FAILED)), "{mixed:?}");
+  assert!(mixed.stdout.is_empty(), "{mixed:?}");
+  let stderr = String::from_utf8(mixed.stderr)?;
+  let lines: Vec<&str> = stderr.lines().collect();
+  assert_eq!(lines.len(), refused.len(), "{stderr}");
+  for (line, name) in lines.iter().zip(refused) {
+    assert!(
+      line.starts_with(&format!("cybrid names: {name:?}: ")),
+      "{line}"
+    );
+  }
+
+  let none = named(&[])?;
+  assert_eq!(none.status.code(), Some(i32::from(USAGE_CODE)), "{none:?}");
   Ok(())
 }

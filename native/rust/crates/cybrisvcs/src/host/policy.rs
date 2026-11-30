@@ -305,15 +305,11 @@ impl Policy {
 
   /// The identities, the approver, and each grant's projects and secrets.
   fn check_callers(&self) -> Result<(), PolicyError> {
-    if self
-      .identities
-      .keys()
-      .any(|identity| identity.as_str() == LOCAL)
-    {
+    if self.identities.keys().any(IdentityName::is_local) {
       return Err(PolicyError::LocalIdentity);
     }
     if let Some(approver) = self.approver_identity() {
-      if approver.as_str() == LOCAL {
+      if approver.is_local() {
         return Err(PolicyError::LocalApprover);
       }
       if self.identities.contains_key(approver) {

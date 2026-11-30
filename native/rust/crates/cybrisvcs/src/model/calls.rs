@@ -52,6 +52,14 @@ pub enum Caller {
 /// name.
 pub const LOCAL: &str = "local";
 
+impl IdentityName {
+  /// True for [`LOCAL`], which stands for the host's own user: the one test
+  /// of the name that no identity of the host's policy can take.
+  pub fn is_local(&self) -> bool {
+    self.as_str() == LOCAL
+  }
+}
+
 impl Caller {
   /// The caller that a hello names, before the host's policy admits it:
   /// the host's own user for a hello with no identity, and an agent for an
@@ -82,7 +90,7 @@ impl Caller {
   /// [`LOCAL`], and an agent for each other name. A job's owner is never the
   /// approver, because the approver submits nothing.
   pub fn of_comlog_name(name: IdentityName) -> Caller {
-    if name.as_str() == LOCAL {
+    if name.is_local() {
       Caller::Local
     } else {
       Caller::Agent(name)

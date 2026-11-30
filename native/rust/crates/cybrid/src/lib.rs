@@ -40,12 +40,20 @@
 //! - `cybrid places <policy file>` prints the places of an install, one
 //!   line each: its name, a tab, and its path, for the state directory, its
 //!   jobs, its secrets, and the socket. It serves nothing.
+//! - `cybrid names <name>...` checks each name as the name of an identity
+//!   of the policy: the form of an identity's name ([`IdentityName`]), and
+//!   not [`LOCAL`], which stands for the host's own user. It serves nothing
+//!   and reads no policy. It exits with 0 and no output when each name
+//!   holds, and with [`FAILED`] and one line on stderr for each name that it
+//!   refuses, in their order.
 //!
-//! The scripts that install, probe, and remove a host read the last two
-//! modes, so that they take each place and each running job from Rust's
+//! The scripts that install, probe, and remove a host read running and
+//! places, so that they take each place and each running job from Rust's
 //! own rules. Each of the two exits with 0 and its lines, and with
 //! [`FAILED`], and one line on stderr, when it cannot give each line, so
-//! that a list with no line always means that there is none.
+//! that a list with no line always means that there is none. The scripts
+//! check each name with names before a name goes into a policy or a key
+//! line, so that the rule of a name is Rust's alone.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
@@ -73,6 +81,8 @@ use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::{Config, Host, HostError, VERSION};
 use cybrisvcs::job::files::JobDir;
 use cybrisvcs::job::run::{LockError, own_session, run_dir, take_lock};
+use cybrisvcs::model::calls::LOCAL;
+use cybrisvcs::model::ids::IdentityName;
 use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
 use signal_hook::consts::{SIGINT, SIGTERM};
@@ -86,8 +96,8 @@ pub fn usage() -> String {
   let units = JobsRunIn::SystemdUser.as_str();
   let linux = HostOs::Linux.as_str();
   format!(
-    "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge {identity} <name> | cybrid cases [{OS_OPTION} {systems}] <policy-file> <cases-file> | cybrid running <policy-file> | cybrid places <policy-file>
-  cases, running, and places serve nothing. {OS_OPTION} changes only the read's check of the host's system: {units} needs {linux}."
+    "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge {identity} <name> | cybrid cases [{OS_OPTION} {systems}] <policy-file> <cases-file> | cybrid running <policy-file> | cybrid places <policy-file> | cybrid names <name>...
+  cases, running, places, and names serve nothing. {OS_OPTION} changes only the read's check of the host's system: {units} needs {linux}."
   )
 }
 
@@ -155,6 +165,12 @@ pub enum Mode {
     /// The policy file.
     policy: PathBuf,
   },
+  /// Check each name as the name of an identity of the policy, with no
+  /// serve and no policy.
+  Names {
+    /// The names, at least one.
+    names: Vec<OsString>,
+  },
 }
 
 /// Why cybrid's arguments ask for no mode that it has.
@@ -186,6 +202,9 @@ pub enum UsageError {
   /// came.
   #[error("the places mode takes one policy file, and {0} arguments came")]
   PlacesArgs(usize),
+  /// The names mode takes at least one name, and none came.
+  #[error("the names mode takes one name or more, and none came")]
+  NoNames,
   /// `--os` came with no system after it.
   #[error("{} takes {}, and no system came", OS_OPTION, systems(" or "))]
   OsMissing,
@@ -335,6 +354,15 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
       _ => Err(UsageError::PlacesArgs(rest.len())),
     };
   }
+  if mode == "names" {
+    return if rest.is_empty() {
+      Err(UsageError::NoNames)
+    } else {
+      Ok(Mode::Names {
+        names: rest.to_vec(),
+      })
+    };
+  }
   if mode != launch::JOB_MODE {
     return Err(UsageError::UnknownMode(mode.clone()));
   }
@@ -443,7 +471,40 @@ pub fn run(mode: &Mode) -> ExitCode {
       "cybrid places",
       print_places(policy, &mut io::stdout().lock()),
     ),
+    Mode::Names { names } => {
+      let refused = refused_names(names);
+      for line in &refused {
+        eprintln!("cybrid names: {line}");
+      }
+      if refused.is_empty() {
+        ExitCode::SUCCESS
+      } else {
+        ExitCode::from(FAILED)
+      }
+    }
   }
+}
+
+/// cybrid names: the line of each name of `names` that cannot be the name of
+/// an identity of the policy, in their order, with why. It breaks the form
+/// of an identity's name, or it is [`LOCAL`], which stands for the host's
+/// own user. The line holds the name in Rust's quotes, so no control
+/// character of a name reaches a terminal.
+fn refused_names(names: &[OsString]) -> Vec<String> {
+  names
+    .iter()
+    .filter_map(|name| {
+      let why = match name.to_str().map(IdentityName::parse) {
+        None => "it is not UTF-8".to_owned(),
+        Some(Err(error)) => error.to_string(),
+        Some(Ok(identity)) if identity.is_local() => {
+          format!("{LOCAL} stands for the host's own user")
+        }
+        Some(Ok(_)) => return None,
+      };
+      Some(format!("{name:?}: {why}"))
+    })
+    .collect()
 }
 
 /// The exit code of a mode that prints a list: 0 when it printed each line,
