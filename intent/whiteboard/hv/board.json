@@ -937,6 +937,30 @@
       "text": "The tool words of three MCP tools wait for the next code cycle. ic found, during its fixes for decision 103, that cybri_wait, cybri_status, and cybri_logs still say in their tool text what each field of their answers means, which repeats the model's docs, as cybri_submit's text did before I022de8c. vc put one question to hv by the question dialog in the window of vc on 2026-11-30, which opened at 10:54:05Z and which hv answered at 10:56:05Z, by the record of the session of vc. The question: \"ic found one more duplicate. Three MCP tools (cybri_wait, cybri_status and cybri_logs) explain their answers' fields in their tool text, and that text repeats the model's docs. For one home, each tool would return an output schema built from the model's docs. MCP's 2025-06-18 version allows this, but it changes the MCP transport. Fix it in the host bank's stack, or file it for the next code cycle?\" hv chose 'Next cycle (Recommended)': \"ic files it as an issue now. The stack and its one proof chain do not change. It goes into the next code cycle after the spike (decision 90). Until then, the three tools keep their text, which says what each field means.\" The other option that hv saw: 'Fix it in the stack' (an output schema for each of the three tools before ic's final dev run, M by ic's estimate, which was not checked, with cc's read of the meaning, and a change of the MCP transport before the one install on kovacs and the record run). So ic adds the issue now, and the host bank's stack (ST1d6c2e2/81f8) does not take it. Source: hv on 2026-11-30, by the question dialog in the window of vc. Wording: vc's, from ic's report. The labels in single quotes are the labels of vc, and the text in double quotes is the text on the screen of hv.",
       "state": "live",
       "recorded_at": "2026-11-30T10:56:16.929Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 107,
+      "text": "The push of main's board and thread commits of 2026-11-30, while vc's own push is refused by vc's session's permission check. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"You type it now (Recommended). You run bin/devbin push-scanned with vc's names file in vc's window now. The scan runs first. The next push after the landing carries the stack.\" vc's push stays refused; hv types each push until hv says otherwise.",
+      "state": "live",
+      "recorded_at": "2026-11-30T16:12:19.228Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 108,
+      "text": "The Swarm view's new read method (STaeb93a77076efadc, package 1) changes cybrid, so it goes in the next code cycle. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"Next code cycle (Recommended). After the host bank lands, beside issues I8311b73 and Id5e5e97. The one install on kovacs does not have it, so a view of kovacs's jobs needs a later install. The current stack's chain and landing do not wait.\"",
+      "state": "live",
+      "recorded_at": "2026-11-30T16:12:19.287Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 109,
+      "text": "The Swarm view's reach over ssh: no new right now. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"No new right now (Recommended). The design stands as written: remote hosts show the connecting identity's jobs. A right can come later as its own issue, with cc's design of who holds it.\" The new method's reach is status's (host/admission.rs): the local cybrid shows each job, and a remote host the jobs of the identity that the host list connects as.",
+      "state": "live",
+      "recorded_at": "2026-11-30T16:12:19.343Z"
     }
   ],
   "sent": [],

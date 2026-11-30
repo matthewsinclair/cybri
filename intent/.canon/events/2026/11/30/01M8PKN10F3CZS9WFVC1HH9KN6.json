@@ -1,0 +1,15 @@
+{
+  "id": "01M8PKN10F3CZS9WFVC1HH9KN6",
+  "ts": "2026-11-30T16:12:19.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The Swarm view's reach over ssh: no new right now. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"No new right now (Recommended). The design stands as written: remote hosts show the connecting identity's jobs. A right can come later as its own issue, with cc's design of who holds it.\" The new method's reach is status's (host/admission.rs): the local cybrid shows each job, and a remote host the jobs of the identity that the host list connects as."
+  }
+}

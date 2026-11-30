@@ -1,0 +1,15 @@
+{
+  "id": "01M8PKN0WWWMBM0AHZHMSNGW0M",
+  "ts": "2026-11-30T16:12:19.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The push of main's board and thread commits of 2026-11-30, while vc's own push is refused by vc's session's permission check. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"You type it now (Recommended). You run bin/devbin push-scanned with vc's names file in vc's window now. The scan runs first. The next push after the landing carries the stack.\" vc's push stays refused; hv types each push until hv says otherwise."
+  }
+}
