@@ -236,7 +236,9 @@ name_and_file() {
 }
 
 # The type and the key of the one ed25519 public key in the file $1, as one
-# line, "<type> <key>". It refuses a file that is not there, a file that
+# line, "<type> <key>". The type is layout-added.zsh's cybri_key_type, one of
+# the types of host::approval's KEY_TYPES (hv's decision 95). It refuses a
+# file that is not there, a file that
 # holds a private key, a second line, no key line, a key of another type or
 # not in base64, a key that ssh-keygen cannot read, eg a cut one, which the
 # policy would hold and which would verify no signature, and a key that

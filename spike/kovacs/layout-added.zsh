@@ -50,7 +50,12 @@ cybri_secrets_dir_fault() {
 # no anchor: the one IPv4 address of its from option, its key in base64, and
 # a name, which keeps the rule of the model's IdentityName (model::ids): 1 to
 # 64 bytes, an ASCII letter or digit first, then ASCII letters, digits, -, _,
-# or '.'. A key's type is ed25519 alone. probe.zsh's right_form takes the
+# or '.'. A key's type is ed25519 alone, for an agent's key line (hv's
+# decision 29) and for the approver's key (hv's decision 95). The types that
+# the policy's reader takes for the approver's key have their home in Rust,
+# host::approval's KEY_TYPES, so this type must be one of them, which
+# tests/cases.bats checks. A touch key for the approver needs a later change
+# here and in KEY_TYPES (hv's decision 95). probe.zsh's right_form takes the
 # parts after the address by the index of their group, so the address form
 # must keep its one group, and the other forms must have none.
 cybri_address_form='[0-9]{1,3}(\.[0-9]{1,3}){3}'

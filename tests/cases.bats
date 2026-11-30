@@ -10,7 +10,9 @@
 # build's cybrid checks its output with the cases beside it, for the OS of
 # the host that serves it: Linux for kovacs, and macOS for gyges and for
 # step 1, which runs on rhadamanth. It also fills each template with an
-# approver and a public key that the test makes (hv's decision 94). The
+# approver and a public key that the test makes (hv's decision 94). In the
+# same test, AT-81f8306a.175 (I5179890) checks that the policy's reader
+# takes an approver's key of the type that the install takes. The
 # test needs the release build of bin/devbin build, and fails with no build,
 # or with one that is older than a source file that it read: it never
 # skips.
@@ -31,12 +33,14 @@ setup() {
   spike "$(uname -s)" fresh "$RELEASE"
 }
 
-# spike <uname> <policy|approved|cases|fresh> <identity or release dir>
-# [<approver key>]: install.zsh's fill of the policy's template, or of its
-# cases, as on a host whose uname says <uname>, for the identity, with no
+# spike <uname> <policy|approved|cases|fresh|key_type> <identity or release
+# dir> [<approver key>]: install.zsh's fill of the policy's template, or of
+# its cases, as on a host whose uname says <uname>, for the identity, with no
 # approver (policy) or with the approver hv and its key (approved); or, for
 # fresh, its check that the release dir's cybrid is the build of the sources
-# as they are. zsh reads the spike's layout files as install.zsh does, with
+# as they are; or, for key_type, the type of key that the install takes for
+# the approver (cybri_key_type). zsh reads the spike's layout files as
+# install.zsh does, with
 # a HOME of the test's own and a stub of uname first on its PATH, so that
 # the layout takes that host's branch. The zsh program is in single quotes
 # on purpose, so that bash expands none of it.
@@ -59,6 +63,7 @@ spike() {
       approved) cybri_fill_policy hv "$4" $3 ;;
       cases) cybri_fill_cases $cybri_cases_template $3 ;;
       fresh) cybri_check_fresh $3 cybrid ;;
+      key_type) print -r -- $cybri_key_type ;;
       *) die "no such step: $2" ;;
     esac
   ' zsh "$ROOT/spike/kovacs" "$2" "$3" "${4-}"
@@ -82,6 +87,17 @@ approver_is() {
     printf 'the policy does not name the approver hv with its key: %s\n' "$1" >&2
     return 1
   }
+}
+
+# blob_of <type>: the base64 of a key's blob that holds the type and one more
+# field, as host::approval's reader parses a key: each field is a 4-byte
+# big-endian length and its bytes, the type is the first field, and a key has
+# more than one field. It holds no key's bytes, so the reader can only read
+# its type from it.
+blob_of() {
+  local octal
+  octal="$(printf '%03o' "${#1}")"
+  printf '%b%s%b' "\\0000\\0000\\0000\\0$octal" "$1" '\0000\0000\0000\0001x' | base64 | tr -d '\n'
 }
 
 # holds <writer> <os> <policy file> <cases file>: cybrid cases exits 0 for
@@ -127,6 +143,16 @@ holds() {
   spike Darwin approved core "$key" >"$dir/gyges-approver.json"
   approver_is "$dir/gyges-approver.json" "$key"
   holds "gyges's filled policy with an approver" macos "$dir/gyges-approver.json" "$dir/gyges-cases.json"
+  # AT-81f8306a.175 (I5179890): the install takes the approver's key of one
+  # type alone, cybri_key_type (hv's decision 95), and the home of the types
+  # that the policy's reader takes is host::approval's KEY_TYPES. So the
+  # reader must take a key of the install's type. ssh-keygen names its types
+  # by other words, so the key here is a blob of that type (blob_of).
+  local type
+  type="$(spike Linux key_type core)"
+  key="$type $(blob_of "$type")"
+  spike Linux approved core "$key" >"$dir/kovacs-type.json"
+  holds "kovacs's filled policy with an approver's key of the install's type" linux "$dir/kovacs-type.json" "$dir/kovacs-cases.json"
   # The fill refuses an approver with no key, so no policy names one without.
   run -1 spike Linux approved core ""
   [[ "$output" == *"no public key of the approver hv"* ]] || {
