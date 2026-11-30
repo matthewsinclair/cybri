@@ -31,3 +31,17 @@ cybri_binary_next() {
 cybri_policy_next() {
   print -r -- $cybri_policy$cybri_temp_suffix
 }
+
+# cybri_last_line_open <file>: true if the file's last line has no newline
+# at its end. An empty file has no last line, so it gives false. The last
+# byte comes by an assignment, and a tail that fails stops the script, also
+# when a caller tests this helper in a condition, where err_exit does not
+# act. $(...) drops a newline at the end, so the last byte reads as empty
+# when it is a newline. The install ends such a line, after it records the
+# file's sha256, and the remove takes that newline away again.
+cybri_last_line_open() {
+  local last=
+  [[ -s $1 ]] || return 1
+  last=$(tail -c 1 -- $1) || die "tail cannot read $1"
+  [[ -n $last ]]
+}

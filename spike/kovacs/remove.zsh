@@ -192,7 +192,7 @@ fi
 keys_old= planned=
 plan_keys() {
   local keys=$cybri_authorized_keys record=$cybri_keys_record
-  local line count rc before matched after digest end last trim
+  local line count rc before matched after digest last trim
   local -a size mode trimmed
   if [[ ! -e $keys && ! -L $keys ]]; then
     say "there is no $keys, so there is no line to take out"
@@ -242,9 +242,7 @@ plan_keys() {
       say "keep the newline that the install put at the end of the file's last line: the file changed after the install"
     fi
   fi
-  end=
-  [[ ! -s $keys ]] || end=$(tail -c 1 -- $keys)
-  if [[ -z $trim && -n $end ]] && (( size[1] )); then
+  if [[ -z $trim ]] && cybri_last_line_open $keys && (( size[1] )); then
     last=$(tail -n 1 -- $keys)
     rc=0
     print -r -- "$last" | cybri_grep -qxF -f $record || rc=$?

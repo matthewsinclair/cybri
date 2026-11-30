@@ -1240,7 +1240,7 @@ add_plant install.zsh '      not_reserved "the approver in $cybri_keys_record" "
 add_red 30 reserved_refused "NOT  the second form passes with a record that names the approver local"
 add_plant install.zsh '    not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
 add_red 31 reserved_refused "NOT  the second form passes with a record that names the identity local"
-add_plant install.zsh '  [[ -z $last_byte ]] ||' '  true ||'
+add_plant install.zsh '  ! cybri_last_line_open $cybri_authorized_keys ||' '  true ||'
 add_red 32 newline_refused "NOT  the second form passes with a last line that has no newline"
 add_plant install.zsh "  [[ \$1 =~ '^[^=]+=.' ]]" "  [[ \$1 =~ '^[^=]*=.' ]]"
 add_red 33 option_equals "NOT  --key=<name>=<file> gets the usage"
@@ -1340,6 +1340,9 @@ add_plant remove.zsh 'if [[ -f $cybri_temps_record ]]; then' 'if false; then'
 add_red 75 temps_record "NOT  the remove passes with a record that names a file in another dir"
 add_plant remove.zsh '    [[ (${place:h} == $cybri_bin_dir || ${place:h} == $cybri_config_dir) && $place == *$cybri_temp_suffix ]] ||' '    true ||'
 add_red 76 temps_record "NOT  the remove passes with a record that names a file in another dir"
+# The test that the last line of a file has no newline (Ic0fe1ff).
+add_plant helpers.zsh '  [[ -n $last ]]' '  false'
+add_red 77 newline_refused "NOT  the install records the newline that it adds"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

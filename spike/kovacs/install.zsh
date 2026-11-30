@@ -654,13 +654,11 @@ WantedBy=default.target"
 # second check of the file. If the file's last line has no newline, the
 # install first records the file's sha256, and then ends that line. So the
 # remove can take the newline away again when the file is that file with
-# the newline. The last byte comes by an assignment, so that a tail that
-# fails stops the install.
+# the newline (cybri_last_line_open, helpers.zsh).
 put_key_lines() {
-  local line last_byte=
+  local line
   cybri_check_keys_file
-  [[ ! -s $cybri_authorized_keys ]] || last_byte=$(tail -c 1 -- $cybri_authorized_keys)
-  if [[ -n $last_byte ]]; then
+  if cybri_last_line_open $cybri_authorized_keys; then
     say "end the last line of $cybri_authorized_keys, after its sha256 is in $cybri_newline_record"
     (( ${#dry} )) || {
       cybri_digest $cybri_authorized_keys >$cybri_newline_record
@@ -680,13 +678,10 @@ put_key_lines() {
 # the last line of authorized_keys has no newline and the record of the
 # newline that the first form added is there: a second record would take
 # the place of the first, and the remove would then keep a newline that the
-# file did not have before the install. The last byte comes by an
-# assignment, so that a tail that fails stops the install.
+# file did not have before the install.
 check_newline() {
-  local last_byte=
   [[ -e $cybri_newline_record ]] || return 0
-  [[ ! -s $cybri_authorized_keys ]] || last_byte=$(tail -c 1 -- $cybri_authorized_keys)
-  [[ -z $last_byte ]] ||
+  ! cybri_last_line_open $cybri_authorized_keys ||
     die "the last line of $cybri_authorized_keys has no newline, and $cybri_newline_record holds the newline that the install added: end that line by hand, as the install left it"
 }
 
