@@ -1,0 +1,16 @@
+{
+  "id": "01M8PMF2PBS0WZKY5AG3ZMG593",
+  "ts": "2026-11-30T16:26:33.035Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's GO of 2026-11-30 14:58Z. dc/81f8 is at b0273ab0955db7a019382d60279766ca99425715 on ic's final cb5094c6, clean, 36 commits, I615d0ec's last; the install's commit is c0cea6f94b60b43b3b441d4c8268ea29d2f3b670. Done: steps 1 to 3 of the GO. The third critic-shell read's three findings (69b3dcb, aab4939, f3589f4); the fourth read's three highs and low 5 (46d2c91, 29ab055, 97b2820, ada226c), with a clean short read of the highs; low 4 is issue I8311b73 for the next code cycle, with a README commit; the second rebase onto cb5094c6; the stretch 01M8PJK6BGJF218VTFGCZEGYF8, green but try-macos, whose two faults are fixed in their commits (real_cases' socket path in I3a97144's commit, red 75's text in f65ab3d's commit), with the rerun 01M8PKXX2WZRDDTG09CJ7TBJH1 and vc's red-75 check. Open: the chain ask 01M8PMDDPDKHS65NDJ33XF7KNB, queued for the Desk's grant after the bounce, and the END to vc."
+  }
+}

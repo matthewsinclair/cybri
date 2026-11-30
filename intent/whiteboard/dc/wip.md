@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-11-30 15:07Z
+heartbeat_at: 2026-11-30 16:26Z
 status: active
-focus: "dc, 2026-11-30 15:07Z by date -u: on vc's GO of 14:58Z. Step 1 done (doing 16): dc/81f8 at 1b38161, clean, I615d0ec's commit last. Waiting for ic's final sha for the second rebase; then the stretch and the chain, each by one Desk ask. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; book each run with the Desk and release a stretch at once; try-macos.zsh's plants are positional; run vc's names scan over each file of a commit on main."
+focus: "Resume (dc, 2026-11-30 16:26Z by date -u, at vc's FOLD ORDER of 16:25Z; the board is not released). dc/81f8 is at b0273ab0955db7a019382d60279766ca99425715 on ic's final cb5094c6, clean, 36 commits, I615d0ec's commit last; the install's commit is c0cea6f94b60b43b3b441d4c8268ea29d2f3b670. In flight: the chain ask 01M8PMDDPDKHS65NDJ33XF7KNB, queued; start it only at the Desk's grant after vc's bounce, with intent estate slots start <id> --named from dc's scratch 20261129/chain-81f8/chain-named.txt byte for byte, then run-chain.zsh <id> <tip> <install> in a session of its own. Sums in the ask: cc's SHA256SUMS f471bc05bf7fcc3d, ic's plant.zsh 7a589a04112ceff2 and red-plan.tsv 35589428cfecf617, dc's try-linux.zsh dc02c2501e4443a9 and cases-reds.zsh 32fff68563f97598, try-macos.zsh at the tip 3103c7dbf8cabe3b, chain.zsh 1a214052d848e35b, run-chain.zsh 77709b776cf163ee. Then the END to vc with both commits and each step's commit. First step of the next session: /in-session, pickup, take vc's bounce, wait for the grant. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; book each run with the Desk and release at once; try-macos.zsh's plants are positional; run vc's names scan over each file of a commit on main."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's GO of 2026-11-30 14:58Z. dc/81f8 is at 1b38161 on ic's 9843afd, clean: 31 commits. Step 1 is done: the three findings of the third critic-shell read are in three new commits before I615d0ec's, each with a new plant: 69b3dcb (the remove stops when cybrid's service is there with no cybrid, plant 98, and the Linux case no_cybrid), aab4939 (the install tells a refused name from a cybrid that cannot check it, plant 99), and f3589f4 (the parser keeps the quote and the backslash out of the approver's type, plant 100). I615d0ec's commit is last again, 1b38161. Dry checks: try-macos 30 cases, 100 plants, 110 reds, 0 faults at the tip; each new commit's plants check; the Linux test's 134 plants each on one line at the commit before I615d0ec's. Next: the second rebase at ic's final sha, then one Desk ask for the stretch, after devbin-dc's part 2 on bats, then one Desk ask for the chain with each peer's final sums, then the END to vc. (edited)
+- dc's parts of the host bank, ST1d6c2e2/81f8, by hv's decisions 100, 103, and 104 and vc's GO of 2026-11-30 14:58Z. dc/81f8 is at b0273ab0955db7a019382d60279766ca99425715 on ic's final cb5094c6, clean, 36 commits, I615d0ec's last; the install's commit is c0cea6f94b60b43b3b441d4c8268ea29d2f3b670. Done: steps 1 to 3 of the GO. The third critic-shell read's three findings (69b3dcb, aab4939, f3589f4); the fourth read's three highs and low 5 (46d2c91, 29ab055, 97b2820, ada226c), with a clean short read of the highs; low 4 is issue I8311b73 for the next code cycle, with a README commit; the second rebase onto cb5094c6; the stretch 01M8PJK6BGJF218VTFGCZEGYF8, green but try-macos, whose two faults are fixed in their commits (real_cases' socket path in I3a97144's commit, red 75's text in f65ab3d's commit), with the rerun 01M8PKXX2WZRDDTG09CJ7TBJH1 and vc's red-75 check. Open: the chain ask 01M8PMDDPDKHS65NDJ33XF7KNB, queued for the Desk's grant after the bounce, and the END to vc. (edited)
 
 ## TODO
 
