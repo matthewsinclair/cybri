@@ -38,10 +38,10 @@ pub struct Workspace {
 }
 
 /// The key of a work's workspace on the wire.
-pub(crate) const WORKSPACE: &str = "workspace";
+pub const WORKSPACE: &str = "workspace";
 
 /// The key of a workspace's revision on the wire.
-pub(crate) const REV: &str = "rev";
+pub const REV: &str = "rev";
 
 /// What one job does: its steps, in order, in one workspace.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

@@ -20,7 +20,7 @@ use crate::model::ids::{
   HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
 };
 use crate::model::state::JobState;
-use crate::model::work::{REV, Seconds, SentError, WORKSPACE, Work};
+use crate::model::work::{self, REV, Seconds, SentError, WORKSPACE, Work};
 use crate::wire::wire_names::wire_names;
 use crate::wire::{Budget, Shown, Untrusted};
 
@@ -211,7 +211,68 @@ fn work_at(sent: &Value, rev: &Rev) -> Result<Work, RevisionsError> {
   Ok(Work::read_sent(&at)?)
 }
 
-/// Why a submit that names several revisions for one work sends nothing.
+/// The work of a submit that names no list of revisions, as
+/// [`Work::read_sent`] reads it. Its workspace must name its own revision,
+/// because [`submit_work_schema`] does not require one: a submit with a list
+/// leaves it out, and [`submits_at`] reads that work.
+pub fn work_at_its_rev(sent: &Value) -> Result<Work, RevisionsError> {
+  let unnamed = sent
+    .get(WORKSPACE)
+    .and_then(Value::as_object)
+    .is_some_and(|workspace| !workspace.contains_key(REV));
+  if unnamed {
+    return Err(RevisionsError::RevUnnamed);
+  }
+  Ok(Work::read_sent(sent)?)
+}
+
+/// The schema of the work of a submit, which can name a list of revisions:
+/// the work's schema with `lenses` ([`work::schema`]), in which the
+/// workspace's revision is not required, because a submit with a list
+/// leaves it out. [`work_at_its_rev`] refuses a work with neither.
+pub fn submit_work_schema(lenses: &[LensName]) -> Result<Value, SchemaMissing> {
+  let mut schema = work::schema(lenses);
+  let pointer = format!("/properties/{WORKSPACE}/required");
+  let required = schema
+    .pointer_mut(&pointer)
+    .and_then(Value::as_array_mut)
+    .ok_or_else(|| SchemaMissing {
+      pointer: pointer.clone(),
+    })?;
+  required.retain(|key| key.as_str() != Some(REV));
+  Ok(schema)
+}
+
+/// The schema of a submit's list of revisions: 1 to [`MOST_REVISIONS`]
+/// distinct commits, each in the shape of the work's own revision.
+pub fn revisions_schema() -> Result<Value, SchemaMissing> {
+  let pointer = format!("/properties/{WORKSPACE}/properties/{REV}");
+  let rev = work::schema(&LensName::ALL)
+    .pointer(&pointer)
+    .cloned()
+    .ok_or_else(|| SchemaMissing {
+      pointer: pointer.clone(),
+    })?;
+  Ok(serde_json::json!({
+    "type": "array",
+    "items": rev,
+    "minItems": 1,
+    "maxItems": MOST_REVISIONS,
+    "uniqueItems": true,
+  }))
+}
+
+/// The work's schema has nothing at a place that the model names, so the
+/// schema of a submit's work or of its revisions cannot be made.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("the work's schema has nothing at {pointer}")]
+pub struct SchemaMissing {
+  /// The JSON pointer that found nothing.
+  pub pointer: String,
+}
+
+/// Why the work of a submit, at its own revision or at each revision of a
+/// list, sends nothing.
 #[derive(Debug, thiserror::Error)]
 pub enum RevisionsError {
   /// The list names no revision.
@@ -245,8 +306,13 @@ pub enum RevisionsError {
     "the work names its own revision, and the submit names a list of revisions: give the revisions in one place"
   )]
   RevNamed,
-  /// The work, with a revision of the list in it, is not one that a client
-  /// can send.
+  /// The submit names no list of revisions, and its work names no revision
+  /// of its own.
+  #[error(
+    "the work names no revision, and the submit names no list of revisions: give the revision in one of the two places"
+  )]
+  RevUnnamed,
+  /// The work, with its revision in it, is not one that a client can send.
   #[error(transparent)]
   Sent(#[from] SentError),
 }
@@ -668,6 +734,50 @@ mod tests {
 
   fn request() -> RequestId {
     RequestId::parse("w1").unwrap()
+  }
+
+  // AT-81f8306a.157: the model gives the schema of a submit's work and of
+  // its list of revisions (Iea70af1). The work's schema less the
+  // workspace's revision in its required keys, and nothing else changed, and
+  // a list of distinct revisions, each in the shape of the work's own.
+  #[test]
+  fn a_submit_s_work_needs_no_revision_and_each_listed_revision_has_the_work_s_shape() {
+    let work = work::schema(&LensName::ALL);
+    let submit = submit_work_schema(&LensName::ALL).unwrap();
+    let required = &work["properties"][WORKSPACE]["required"];
+    assert!(required.as_array().unwrap().contains(&json!(REV)));
+    let left: Vec<Value> = required
+      .as_array()
+      .unwrap()
+      .iter()
+      .filter(|key| key.as_str() != Some(REV))
+      .cloned()
+      .collect();
+    assert_eq!(submit["properties"][WORKSPACE]["required"], json!(left));
+    let mut back = submit.clone();
+    back["properties"][WORKSPACE]["required"] = required.clone();
+    assert_eq!(back, work);
+    let revisions = revisions_schema().unwrap();
+    assert_eq!(
+      revisions["items"],
+      work["properties"][WORKSPACE]["properties"][REV]
+    );
+    assert_eq!(revisions["maxItems"], json!(MOST_REVISIONS));
+    assert_eq!(revisions["uniqueItems"], json!(true));
+  }
+
+  // AT-81f8306a.158: a submit with no list of revisions needs a work that
+  // names its own revision (Iea70af1), and reads a work that does.
+  #[test]
+  fn a_submit_with_no_list_needs_a_work_that_names_its_revision() {
+    let refused = work_at_its_rev(&sent_work());
+    assert!(
+      matches!(&refused, Err(RevisionsError::RevUnnamed)),
+      "{refused:?}"
+    );
+    let mut sent = sent_work();
+    sent["workspace"]["rev"] = json!(nth_rev(0).as_str());
+    assert_eq!(work_at_its_rev(&sent).unwrap().workspace.rev, nth_rev(0));
   }
 
   // AT-6afed86c.4
