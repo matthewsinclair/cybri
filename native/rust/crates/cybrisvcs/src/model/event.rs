@@ -189,11 +189,13 @@ wire_names! {
   /// A stream of a task's output. [`Stream::ALL`] holds the two in the
   /// order in which a result shows the streams of a failure that has no
   /// lens: stderr, then stdout.
-  #[derive(PartialOrd, Ord)]
+  #[derive(PartialOrd, Ord, Default)]
   pub enum Stream {
     /// Standard error.
     Stderr => "stderr",
-    /// Standard output.
+    /// Standard output. It is the default: a `logs` call that names no
+    /// stream shows stdout.
+    #[default]
     Stdout => "stdout",
   }
 }

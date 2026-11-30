@@ -425,7 +425,7 @@ pub struct LogsOf {
   /// The stream whose log the answer shows. With none, it is stdout. A
   /// task's two streams have no common order of lines, so one answer shows
   /// one stream.
-  #[serde(default = "stdout")]
+  #[serde(default)]
   pub stream: Stream,
   /// The lens that the answer shows the log through. It reads the stream
   /// named. With none, the answer shows the lines as they came.
@@ -462,11 +462,6 @@ impl Window {
   pub fn is_tail(&self) -> bool {
     *self == Window::Tail
   }
-}
-
-/// The stream of a `logs` call that names none.
-fn stdout() -> Stream {
-  Stream::Stdout
 }
 
 /// The result of `logs`.

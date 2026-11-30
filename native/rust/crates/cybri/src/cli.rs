@@ -55,7 +55,7 @@ use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
   ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE, JobNow, JobRef, JobView, LogsOf, Submit,
-  Submitted, Wait, grant_text,
+  Submitted, Until, Wait, Window, grant_text,
 };
 use cybrisvcs::model::config::Config;
 use cybrisvcs::model::event::WorkDigest;
@@ -70,7 +70,7 @@ use cybrisvcs::wire::socket::{SocketPathError, socket_path};
 use cybrisvcs::wire::{Budget, Method, Reach};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 /// How cybri is used.
 pub const USAGE: &str = "\
@@ -1122,71 +1122,56 @@ fn submit(args: &[OsString]) -> Result<Verb, UsageError> {
 
 /// `wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]`.
 /// The budget is that of the end, which the client makes, so it is not a
-/// param of the method.
+/// param of the method. With no `--until`, the wait ends when each job has
+/// ended.
 fn wait(args: &[OsString]) -> Result<Verb, UsageError> {
   let words = Words::read(Method::Wait, args, &["--bound", "--until", "--budget"])?;
-  let jobs = words.some("a job")?;
-  let bound = words
-    .number("--bound")?
-    .ok_or_else(|| words.missing("--bound"))?;
-  let mut params = Map::new();
-  params.insert("jobs".to_owned(), Value::from(jobs.to_vec()));
-  params.insert(
-    "until".to_owned(),
-    Value::from(words.text("--until")?.unwrap_or("all")),
-  );
-  params.insert("bound_s".to_owned(), Value::from(bound));
-  let wait = wire(words.verb, Value::Object(params))?;
-  let budget = words
-    .number("--budget")?
-    .map(|bytes| wire(words.verb, Value::from(bytes)))
-    .transpose()?;
+  let jobs = words
+    .some("a job")?
+    .iter()
+    .map(|job| wire(words.verb, Value::from(*job)))
+    .collect::<Result<Vec<JobId>, UsageError>>()?;
+  let bound = number_of(&words, "--bound")?.ok_or_else(|| words.missing("--bound"))?;
+  let until = text_of(&words, "--until")?.unwrap_or(Until::All);
+  let wait = checked(words.verb, &Wait { jobs, until, bound })?;
+  let budget = number_of(&words, "--budget")?;
   Ok(Verb::Wait { wait, budget })
 }
 
 /// `status <job> [--budget <bytes>]`, and the same for `result`.
 fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
   let words = Words::read(method, args, &["--budget"])?;
-  let mut params = Map::new();
-  params.insert("job".to_owned(), Value::from(words.one("a job")?));
-  budget(&words, &mut params)?;
-  wire(words.verb, Value::Object(params))
+  let job = wire(words.verb, Value::from(words.one("a job")?))?;
+  let budget = number_of(&words, "--budget")?.unwrap_or_default();
+  checked(words.verb, &JobView { job, budget })
 }
 
 /// `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>]
 /// [--from end|start] [--lines <count>] [--budget <bytes>]`. The window and
 /// its budget are the client's words, which fatline's window puts in the
-/// call, so they are not params of the method here.
+/// call, so the params here hold the wire's defaults for them.
 fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   let takes = [
     "--task", "--stream", "--lens", "--from", "--lines", "--budget",
   ];
   let words = Words::read(Method::Logs, args, &takes)?;
-  let mut params = Map::new();
-  params.insert("job".to_owned(), Value::from(words.one("a job")?));
-  params.insert("task".to_owned(), Value::from(words.needed("--task")?));
-  for (flag, field) in [("--stream", "stream"), ("--lens", "lens")] {
-    if let Some(value) = words.text(flag)? {
-      params.insert(field.to_owned(), Value::from(value));
-    }
-  }
-  let logs = wire(words.verb, Value::Object(params))?;
-  let mut asked = Map::new();
-  if let Some(side) = words.text("--from")? {
-    asked.insert("from".to_owned(), Value::from(side));
-  }
-  if let Some(count) = words.number("--lines")? {
-    asked.insert("lines".to_owned(), Value::from(count));
-  }
-  let window = wire(words.verb, Value::Object(asked))?;
-  let budget = words
-    .number("--budget")?
-    .map(|bytes| wire(words.verb, Value::from(bytes)))
-    .transpose()?;
+  let logs = LogsOf {
+    job: wire(words.verb, Value::from(words.one("a job")?))?,
+    task: wire(words.verb, Value::from(words.needed("--task")?))?,
+    stream: text_of(&words, "--stream")?.unwrap_or_default(),
+    lens: text_of(&words, "--lens")?,
+    window: Window::default(),
+    lines: None,
+    budget: Budget::default(),
+  };
+  let window = Asked {
+    from: text_of(&words, "--from")?.unwrap_or_default(),
+    lines: number_of(&words, "--lines")?,
+  };
   Ok(Verb::Logs {
-    logs,
+    logs: checked(words.verb, &logs)?,
     window,
-    budget,
+    budget: number_of(&words, "--budget")?,
   })
 }
 
@@ -1205,9 +1190,8 @@ fn grant(args: &[OsString]) -> Result<Verb, UsageError> {
 /// `cancel <job>`.
 fn cancel(args: &[OsString]) -> Result<JobRef, UsageError> {
   let words = Words::read(Method::Cancel, args, &[])?;
-  let mut params = Map::new();
-  params.insert("job".to_owned(), Value::from(words.one("a job")?));
-  wire(words.verb, Value::Object(params))
+  let job = wire(words.verb, Value::from(words.one("a job")?))?;
+  checked(words.verb, &JobRef { job })
 }
 
 /// `send <repo> <rev> --clone <dir>`.
@@ -1227,12 +1211,42 @@ fn send_verb(args: &[OsString]) -> Result<Verb, UsageError> {
   })
 }
 
-/// Puts the value of `--budget` in the params, if it came.
-fn budget(words: &Words<'_>, params: &mut Map<String, Value>) -> Result<(), UsageError> {
-  if let Some(bytes) = words.number("--budget")? {
-    params.insert("budget".to_owned(), Value::from(bytes));
-  }
-  Ok(())
+/// The value of the flag `flag`, read from its text as the wire reads a
+/// value of its type, if it came.
+fn text_of<T: DeserializeOwned>(
+  words: &Words<'_>,
+  flag: &'static str,
+) -> Result<Option<T>, UsageError> {
+  words
+    .text(flag)?
+    .map(|text| wire(words.verb, Value::from(text)))
+    .transpose()
+}
+
+/// The value of the flag `flag`, read from its whole number as the wire
+/// reads a value of its type, if it came.
+fn number_of<T: DeserializeOwned>(
+  words: &Words<'_>,
+  flag: &'static str,
+) -> Result<Option<T>, UsageError> {
+  words
+    .number(flag)?
+    .map(|number| wire(words.verb, Value::from(number)))
+    .transpose()
+}
+
+/// `params`, which the command line built in their own type, checked as the
+/// wire reads them: written, and read again, so each rule of the type's own
+/// read holds, eg a wait that names at least one job.
+fn checked<T: Serialize + DeserializeOwned>(
+  verb: &'static str,
+  params: &T,
+) -> Result<T, UsageError> {
+  let value = serde_json::to_value(params).map_err(|error| UsageError::Params {
+    verb,
+    why: error.to_string(),
+  })?;
+  wire(verb, value)
 }
 
 #[cfg(test)]

@@ -696,7 +696,8 @@ impl Server {
 
   /// Waits at most `left` seconds, and gives the end of each job that has
   /// ended, through fatline's end, within the budget that the arguments
-  /// name. With none, the budget is the default for the wait's jobs.
+  /// name. With none, the budget is the default for the wait's jobs. A
+  /// wait whose bound is over [`WAIT_CAP_S`] is refused.
   fn wait(
     &self,
     endpoint: &Endpoint,
@@ -706,6 +707,11 @@ impl Server {
   ) -> Result<Value, Failure> {
     let budget = budget_of(&mut arguments)?;
     let wait: Wait = serde_json::from_value(checked(Params::Wait, arguments)?).map_err(unfit)?;
+    if wait.bound.0 > WAIT_CAP_S {
+      return Err(Failure::Failed(format!(
+        "cybri_wait takes a bound_s of at most {WAIT_CAP_S} s: wait again for a longer job"
+      )));
+    }
     let wait = Wait {
       bound: Seconds(wait.bound.0.min(left)),
       ..wait
@@ -968,20 +974,9 @@ fn budget_of(arguments: &mut Map<String, Value>) -> Result<Option<Budget>, Failu
 }
 
 /// The params of a method, read from a tool's arguments into the method's
-/// own shape, and written again. A wait over [`WAIT_CAP_S`] is refused. A
-/// submit's work is read first as the model reads a work that a client
-/// sends.
+/// own shape, and written again. A submit's work is read first as the model
+/// reads a work that a client sends.
 fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failure> {
-  if params == Params::Wait
-    && arguments
-      .get("bound_s")
-      .and_then(Value::as_u64)
-      .is_some_and(|bound| bound > WAIT_CAP_S)
-  {
-    return Err(Failure::Failed(format!(
-      "cybri_wait takes a bound_s of at most {WAIT_CAP_S} s: wait again for a longer job"
-    )));
-  }
   if params == Params::Submit {
     let work = arguments.get("work").cloned().unwrap_or(Value::Null);
     // A submit with no revisions must name its work's revision. The schema
