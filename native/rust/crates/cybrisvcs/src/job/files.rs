@@ -132,15 +132,9 @@ pub enum SpecError {
     /// The path.
     path: PathBuf,
   },
-  /// The name of a variable is not a name that a shell can use.
-  #[error("{name:?} is not the name of a variable")]
-  BadName {
-    /// The name.
-    name: String,
-  },
-  /// The environment sets TMPDIR, which cymgr sets for each task.
-  #[error("the environment sets {TMPDIR}, which cymgr sets for each task")]
-  SetsTmpdir,
+  /// A variable that a task gets breaks [`check_task_vars`]'s rule.
+  #[error(transparent)]
+  Var(#[from] VarError),
   /// A value holds a NUL byte, which no argument of a process can hold.
   #[error("the {what} holds a NUL byte")]
   Nul {
@@ -149,16 +143,72 @@ pub enum SpecError {
   },
 }
 
+/// Why a variable that a task gets is refused.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum VarError {
+  /// The name is not one that a shell can use.
+  #[error("{name:?} is not the name of a variable")]
+  BadName {
+    /// The name.
+    name: String,
+  },
+  /// The name is TMPDIR, which cymgr sets for each task.
+  #[error("{TMPDIR} is set by cymgr for each task, so no other part can set it")]
+  Tmpdir,
+  /// A secret's variable is one that the task's environment sets too.
+  #[error("secret {secret} is carried in {name}, which the task's environment sets too")]
+  SetByEnv {
+    /// The variable.
+    name: String,
+    /// The secret.
+    secret: SecretName,
+  },
+}
+
+/// The rule of one variable that a task gets, from its environment or from
+/// a secret: a name that a shell can use, and not TMPDIR, which cymgr sets
+/// for each task.
+pub fn check_var(name: &str) -> Result<(), VarError> {
+  if !is_name(name) {
+    return Err(VarError::BadName {
+      name: name.to_owned(),
+    });
+  }
+  if name == TMPDIR {
+    return Err(VarError::Tmpdir);
+  }
+  Ok(())
+}
+
+/// The one rule of the variables that a task gets, from its environment
+/// `env` and from `secrets`, its verb's variables that carry secrets: each
+/// name keeps [`check_var`]'s rule, and no secret's variable is one that the
+/// environment sets. cymgr checks each spec with it, and the host each verb
+/// of its policy.
+pub fn check_task_vars(
+  env: &BTreeMap<String, String>,
+  secrets: &BTreeMap<String, SecretName>,
+) -> Result<(), VarError> {
+  for name in env.keys().chain(secrets.keys()) {
+    check_var(name)?;
+  }
+  match secrets.iter().find(|(name, _)| env.contains_key(*name)) {
+    Some((name, secret)) => Err(VarError::SetByEnv {
+      name: name.clone(),
+      secret: secret.clone(),
+    }),
+    None => Ok(()),
+  }
+}
+
 impl JobSpec {
   /// Checks the parts of the spec that the work does not check.
   pub fn check(&self) -> Result<(), SpecError> {
     absolute("workspace", &self.workspace)?;
     if let Some(secrets) = &self.secrets {
       absolute("secrets directory", &secrets.dir)?;
-      for name in secrets.verbs.values().flat_map(BTreeMap::keys) {
-        if !is_name(name) || name == TMPDIR {
-          return Err(SpecError::BadName { name: name.clone() });
-        }
+      for carried in secrets.verbs.values() {
+        check_task_vars(&self.env, carried)?;
       }
     }
     check_programs(&self.launcher, &self.surface, &self.env)
@@ -206,10 +256,10 @@ impl JobSpec {
 
 /// Checks the programs and the environment that each task of a job gets, so
 /// that the launcher can read its arguments: the launcher's path is
-/// absolute, the surface's path has no `=`, each variable has a name that a
-/// shell can use and is not [`TMPDIR`], and no text has a NUL. The host's
-/// policy is checked with it too, so a policy that no job could run with is
-/// refused at its read.
+/// absolute, the surface's path has no `=`, each variable keeps
+/// [`check_var`]'s rule, and no text has a NUL. The host's policy is checked
+/// with it too, so a policy that no job could run with is refused at its
+/// read.
 pub fn check_programs(
   launcher: &Program,
   surface: &Program,
@@ -221,13 +271,8 @@ pub fn check_programs(
       path: surface.path.clone(),
     });
   }
-  for (name, value) in env {
-    if !is_name(name) {
-      return Err(SpecError::BadName { name: name.clone() });
-    }
-    if name == TMPDIR {
-      return Err(SpecError::SetsTmpdir);
-    }
+  check_task_vars(env, &BTreeMap::new())?;
+  for value in env.values() {
     no_nul("value of a variable", value)?;
   }
   for (what, program) in [("launcher", launcher), ("verb surface", surface)] {
@@ -653,22 +698,63 @@ mod tests {
       bad.env.insert(name.to_owned(), "x".to_owned());
       assert_eq!(
         bad.check(),
-        Err(SpecError::BadName {
+        Err(SpecError::Var(VarError::BadName {
           name: name.to_owned()
-        }),
+        })),
         "{name:?}"
       );
     }
 
     let mut tmpdir = spec();
     tmpdir.env.insert(TMPDIR.to_owned(), "/tmp".to_owned());
-    assert_eq!(tmpdir.check(), Err(SpecError::SetsTmpdir));
+    assert_eq!(tmpdir.check(), Err(SpecError::Var(VarError::Tmpdir)));
 
     let mut nul = spec();
     nul.env.insert("X".to_owned(), "a\0b".to_owned());
     assert!(matches!(nul.check(), Err(SpecError::Nul { .. })));
 
     assert_eq!(spec().check(), Ok(()));
+  }
+
+  /// The spec with the verb of its one step carrying the secret `token` in
+  /// the variable `name`.
+  fn with_secret(name: &str) -> JobSpec {
+    let verb = VerbName::parse("test bats").unwrap();
+    let carried = BTreeMap::from([(name.to_owned(), SecretName::parse("token").unwrap())]);
+    JobSpec {
+      secrets: Some(JobSecrets {
+        dir: PathBuf::from("/state/secrets"),
+        verbs: BTreeMap::from([(verb, carried)]),
+      }),
+      ..spec()
+    }
+  }
+
+  // AT-81f8306a.169: a secret's variable keeps the one rule of a task's
+  // variables, check_task_vars, as the environment's do (I1902712): a name
+  // that a shell can use, not TMPDIR, and not one that the environment sets.
+  #[test]
+  fn a_secret_s_variable_keeps_the_rule_of_each_variable_of_a_task() {
+    assert_eq!(with_secret("TOKEN").check(), Ok(()));
+    assert_eq!(
+      with_secret("A B").check(),
+      Err(SpecError::Var(VarError::BadName {
+        name: "A B".to_owned()
+      }))
+    );
+    assert_eq!(
+      with_secret(TMPDIR).check(),
+      Err(SpecError::Var(VarError::Tmpdir))
+    );
+    let mut clash = with_secret("TOKEN");
+    clash.env.insert("TOKEN".to_owned(), "x".to_owned());
+    assert_eq!(
+      clash.check(),
+      Err(SpecError::Var(VarError::SetByEnv {
+        name: "TOKEN".to_owned(),
+        secret: SecretName::parse("token").unwrap(),
+      }))
+    );
   }
 
   #[test]

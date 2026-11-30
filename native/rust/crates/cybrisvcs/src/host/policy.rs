@@ -28,7 +28,7 @@ use crate::host::approval::{Approver, ApproverKey, KeyError};
 use crate::host::launch::JobsRunIn;
 use crate::host::view::{About, ToolsError};
 use crate::host::workspace::Repos;
-use crate::job::files::{Program, SpecError, TMPDIR, check_programs, is_name};
+use crate::job::files::{Program, SpecError, VarError, check_programs, check_task_vars, check_var};
 use crate::job::machine::Rules;
 use crate::model::calls::{Caller, LOCAL};
 use crate::model::config::{Config, ProjectConfig, VerbConfig};
@@ -203,16 +203,17 @@ pub enum PolicyError {
     /// The secret.
     secret: SecretName,
   },
-  /// A secret's variable is not a name that a shell can use, or it is
-  /// `TMPDIR`, which the host sets for each task.
-  #[error(
-    "secret {secret}'s variable {env:?} is not a name that a shell can use, or it is {TMPDIR}"
-  )]
+  /// A secret's variable breaks the rule of each variable of a task
+  /// ([`check_var`]).
+  #[error("secret {secret}'s variable {env:?}: {source}")]
   SecretEnv {
     /// The secret.
     secret: SecretName,
     /// The variable.
     env: String,
+    /// The rule that it breaks.
+    #[source]
+    source: VarError,
   },
   /// Two secrets have the same variable.
   #[error("secrets {first} and {second} have the same variable {env}")]
@@ -224,19 +225,19 @@ pub enum PolicyError {
     /// The variable.
     env: String,
   },
-  /// A verb's secret has a variable that its project's environment sets too.
-  #[error(
-    "verb {verb} of project {repo} gets secret {secret} in {env}, which the project's environment sets too"
-  )]
-  SecretEnvInProject {
+  /// The variables that a task of a verb gets, from its project's
+  /// environment and from its secrets, break the one rule of a task's
+  /// variables ([`check_task_vars`]), eg a secret's variable that the
+  /// project's environment sets too.
+  #[error("verb {verb} of project {repo}: {source}")]
+  VerbVars {
     /// The project.
     repo: RepoName,
     /// The verb.
     verb: VerbName,
-    /// The secret.
-    secret: SecretName,
-    /// The variable.
-    env: String,
+    /// The rule that they break.
+    #[source]
+    source: VarError,
   },
   /// A verb gets secrets, and the launcher cannot take them, because its
   /// last word does not name cywkr ([`Program::takes_secrets`]).
@@ -356,17 +357,16 @@ impl Policy {
     }
   }
 
-  /// Each secret's variable is a name that a shell can use, is not
-  /// `TMPDIR`, and is not the variable of another secret.
+  /// Each secret's variable keeps the rule of each variable of a task
+  /// ([`check_var`]), and is not the variable of another secret.
   fn check_secrets(&self) -> Result<(), PolicyError> {
     let mut seen: BTreeMap<&str, &SecretName> = BTreeMap::new();
     for (secret, Secret { env }) in &self.secrets {
-      if !is_name(env) || env == TMPDIR {
-        return Err(PolicyError::SecretEnv {
-          secret: secret.clone(),
-          env: env.clone(),
-        });
-      }
+      check_var(env).map_err(|source| PolicyError::SecretEnv {
+        secret: secret.clone(),
+        env: env.clone(),
+        source,
+      })?;
       if let Some(first) = seen.insert(env, secret) {
         return Err(PolicyError::SecretEnvTwice {
           first: first.clone(),
@@ -396,9 +396,9 @@ impl Policy {
   }
 
   /// A verb's lens is tap or none, each of its secrets is a secret of the
-  /// policy whose variable the project's environment does not set, the
-  /// launcher can take a verb's secrets, and its arguments have a shape that
-  /// an argument can fit.
+  /// policy, the variables that its task gets keep the one rule of a task's
+  /// variables ([`check_task_vars`]), the launcher can take a verb's
+  /// secrets, and its arguments have a shape that an argument can fit.
   fn check_verb(
     &self,
     repo: &RepoName,
@@ -419,6 +419,7 @@ impl Policy {
         verb: verb.clone(),
       });
     }
+    let mut carried = BTreeMap::new();
     for secret in &spec.secrets {
       let Some(Secret { env }) = self.secrets.get(secret) else {
         return Err(PolicyError::VerbSecret {
@@ -427,15 +428,13 @@ impl Policy {
           secret: secret.clone(),
         });
       };
-      if project.env.contains_key(env) {
-        return Err(PolicyError::SecretEnvInProject {
-          repo: repo.clone(),
-          verb: verb.clone(),
-          secret: secret.clone(),
-          env: env.clone(),
-        });
-      }
+      carried.insert(env.clone(), secret.clone());
     }
+    check_task_vars(&project.env, &carried).map_err(|source| PolicyError::VerbVars {
+      repo: repo.clone(),
+      verb: verb.clone(),
+      source,
+    })?;
     spec.args.check().map_err(|source| PolicyError::VerbArgs {
       repo: repo.clone(),
       verb: verb.clone(),

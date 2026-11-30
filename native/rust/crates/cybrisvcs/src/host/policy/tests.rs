@@ -3,6 +3,7 @@ use serde_json::{Value, json};
 use super::*;
 use crate::host::approval::tests::key_line;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
+use crate::job::files::TMPDIR;
 use crate::model::grant::EffectClass;
 use crate::model::ids::Rev;
 use crate::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape};
@@ -1157,10 +1158,17 @@ fn each_secret_is_one_of_the_policy_and_has_a_variable_of_its_own() {
     PolicyError::SecretEnvTwice { .. }
   ));
   let clash = with(&["projects", "devbin", "env", "REGISTRY_TOKEN"], json!("x"));
-  assert!(matches!(
+  assert_eq!(
     policy_error(&clash),
-    PolicyError::SecretEnvInProject { .. }
-  ));
+    PolicyError::VerbVars {
+      repo: RepoName::parse("devbin").unwrap(),
+      verb: VerbName::parse("release").unwrap(),
+      source: VarError::SetByEnv {
+        name: "REGISTRY_TOKEN".to_owned(),
+        secret: SecretName::parse("token").unwrap(),
+      },
+    }
+  );
 }
 
 // AT-81f8306a.167: a verb gets secrets only through a launcher that ends
