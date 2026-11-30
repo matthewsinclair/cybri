@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T10:50:42Z:v1.2: ic - export.zsh makes the last two copies of the mark, and checks each"
+verblock: "2026-11-30T11:27:49Z:v1.3: ic - a master on another box stops export.zsh's construction"
 ---
 
 # Cybri brand pack
@@ -167,4 +167,4 @@ To change a drawing, edit its SVG file and run the script again. The script give
 - Do not edit a file that the script makes from a master. The next run writes it again.
 - The box, the title, and the ground of each file that the script makes from a master are in `export.zsh`. The place of the master in each file is there too. A new shape can need a new box or a new place.
 - The drawn small marks are in colour only. The script makes their other colourways, and changes only their two colours.
-- The Geometry table, and the guides and points of the construction drawing, give the measures of the mark for their reader. When they and the master differ, the master wins: change them to follow it.
+- The Geometry table, and the guides and points of the construction drawing, give the measures of the mark for their reader. When they and the master differ, the master wins: change them to follow it. The guides are drawn on the construction's box in `export.zsh`, so a master on another box stops the script until the box and the guides follow it.

@@ -20,8 +20,19 @@
 # its --check fails when a copy is not what its master gives.
 # AT-81f8306a.289, for If396de7: each SVG file that it makes holds what its
 # master gives, the construction drawing and the mark of preview.html too.
-# AT-81f8306a.290, for If396de7: a changed master fails the check, which
-# names each copy that the change leaves old, and writes nothing.
+# AT-81f8306a.290, for If396de7: a changed master, the mark or the wordmark,
+# fails the check, which names each copy that the change leaves old, and
+# writes nothing. The test finds the copies of a master in the tree, as each
+# file that holds the master's first path data, and not from a list.
+# AT-81f8306a.291, for If396de7: the check stops with status 3, names
+# preview.html, and writes nothing, when the page does not hold one begin
+# marker comment and, after it, one end marker comment round its mark.
+# AT-81f8306a.292, for If396de7: the check names a copy that is not there,
+# and writes nothing. AT-81f8306a.293, for If396de7: the check stops with
+# status 3, names the copy, and writes nothing, when cmp cannot read a copy.
+# AT-81f8306a.294, for If396de7: the check stops with status 3, names the
+# master mark, and writes nothing, when the master mark is on a box that the
+# guides of the construction are not drawn on.
 #
 # Each check of the pages first shows that its pattern finds its form where
 # that form is, so a check that reads nothing cannot pass. The tests read
@@ -51,6 +62,54 @@ unlike() {
   printf '%s\n' "$2" | grep -v -E -e "$1" || [ $? -eq 1 ]
 }
 
+# copy_tree <root>: a copy of design/ under <root>. It holds each file that
+# export.zsh reads or checks, and each other file that could hold a copy of a
+# master.
+copy_tree() {
+  mkdir -p "$1"
+  cp -R "$ROOT/design" "$1/"
+}
+
+# copies <root> <master>: each file under <root>/design that holds the first
+# path data of the master, but the master itself, by its name from <root>,
+# one to a line and sorted. It fails when the master has no path data, or
+# when grep finds no file or cannot read the tree.
+copies() {
+  local root="$1" master="$2" key=' d="' quote='"' text data files file
+  text="$(cat "$master")"
+  case "$text" in
+    *"$key"*) ;;
+    *) return 1 ;;
+  esac
+  data="${text#*"$key"}"
+  data="${data%%"$quote"*}"
+  [ -n "$data" ] || return 1
+  files="$(grep -r -l -F -e "$data" -- "$root/design")" || return 1
+  while IFS= read -r file; do
+    if [ "$file" != "$master" ]; then
+      printf '%s\n' "${file#"$root/"}"
+    fi
+  done <<<"$files" | LC_ALL=C sort
+}
+
+# named <output>: each name that the check's message gives, one to a line and
+# sorted. It fails when the output is not that message alone.
+named() {
+  local head='export: each of these files is not what its master gives: '
+  local tail='. Run zsh design/brand/export.zsh to write them.'
+  local nl=$'\n' names
+  case "$1" in
+    "$head"*"$tail") ;;
+    *) return 1 ;;
+  esac
+  names="${1#"$head"}"
+  names="${names%"$tail"}"
+  case "$names" in
+    *"$nl"*) return 1 ;;
+  esac
+  printf '%s\n' "${names//, /$nl}" | LC_ALL=C sort
+}
+
 @test "tokens.css is what tokens.zsh writes from tokens.json (AT-81f8306a.283)" {
   run zsh "$SYSTEM/tokens.zsh" --check
   [ "$status" -eq 0 ]
@@ -65,8 +124,8 @@ unlike() {
   changed="$(jq -r '"+  --s1: \(.space["1"])px;"' "$copy/tokens.json")"
   run zsh "$copy/tokens.zsh" --check
   [ "$status" -eq 1 ]
-  [[ "$output" == *"is not what"* ]]
-  [[ "$output" == *"$changed"* ]]
+  [[ "$output" == *"is not what"* ]] || false
+  [[ "$output" == *"$changed"* ]] || false
   cmp -s "$SYSTEM/tokens.css" "$copy/tokens.css"
 }
 
@@ -121,21 +180,112 @@ unlike() {
 }
 
 @test "export.zsh --check fails, names each copy that a changed master leaves old, and writes nothing (AT-81f8306a.290)" {
-  local copy="$BATS_TEST_TMPDIR/root" master text
-  mkdir -p "$copy/design/brand" "$copy/design/system"
-  cp -R "$ROOT/design/brand/export.zsh" "$ROOT/design/brand/svg" "$ROOT/design/brand/web" "$copy/design/brand/"
-  cp -R "$ROOT/design/images" "$copy/design/"
-  cp "$ROOT/design/system/preview.html" "$copy/design/system/"
-  # The master's path starts with a move, so one more move before it
-  # changes the master and each copy of it, whatever its shape.
-  master="$copy/design/brand/svg/mark/mark-colour.svg"
-  text="$(cat "$master")"
-  [[ "$text" == *' d="M'* ]]
-  printf '%s\n' "${text/' d="M'/' d="M1 1M'}" >"$master"
+  local name copy master text expected from=' d="M' to=' d="M1 1M'
+  for name in mark wordmark; do
+    copy="$BATS_TEST_TMPDIR/$name/root"
+    copy_tree "$copy"
+    master="$copy/design/brand/svg/$name/$name-colour.svg"
+    expected="$(copies "$copy" "$master")"
+    echo "the copies of the $name master: $expected"
+    [ -n "$expected" ]
+    # The master's path starts with a move, so one more move before it
+    # changes the master and each copy of it, whatever its shape.
+    text="$(cat "$master")"
+    [[ "$text" == *"$from"* ]] || false
+    printf '%s\n' "${text/"$from"/$to}" >"$master"
+    cp -R "$copy/design" "$BATS_TEST_TMPDIR/$name/before"
+    run zsh "$copy/design/brand/export.zsh" --check
+    echo "the check: $output"
+    [ "$status" -eq 1 ]
+    [ "$(named "$output")" = "$expected" ]
+    diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/$name/before"
+  done
+}
+
+@test "export.zsh --check stops with status 3, names preview.html, and writes nothing, when the page does not hold one begin marker and one end marker after it (AT-81f8306a.291)" {
+  local copy="$BATS_TEST_TMPDIR/root" nl=$'\n' markers begin end page text bad
+  copy_tree "$copy"
+  page="$copy/design/system/preview.html"
+  # The two marker comments are those of export.zsh, the begin marker first,
+  # and the page holds them round its mark.
+  markers="$(grep -o -E -e '<!--[^>]*-->' -- "$copy/design/brand/export.zsh")"
+  echo "the markers: $markers"
+  begin="${markers%%"$nl"*}"
+  end="${markers#*"$nl"}"
+  [ -n "$begin" ]
+  [ "$end" != "$markers" ]
+  [[ "$end" != *"$nl"* ]] || false
+  text="$(cat "$page")"
+  [[ "$text" == *"$begin"*"$end"* ]] || false
+  # Two pairs, an end before the begin, no end, a second end, no marker, and
+  # a second begin.
+  for bad in "$text$text" "$end$text" "${text/"$end"/}" "$text$end" "" "$begin$text"; do
+    printf '%s\n' "$bad" >"$page"
+    rm -rf "${BATS_TEST_TMPDIR:?}/before"
+    cp -R "$copy/design" "$BATS_TEST_TMPDIR/before"
+    run zsh "$copy/design/brand/export.zsh" --check
+    echo "the check: $output"
+    [ "$status" -eq 3 ]
+    [[ "$output" == "export: design/system/preview.html "* ]] || false
+    [[ "$output" != *"$nl"* ]] || false
+    diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/before"
+  done
+}
+
+@test "export.zsh --check names a copy that is not there, and writes nothing (AT-81f8306a.292)" {
+  local copy="$BATS_TEST_TMPDIR/root" gone
+  copy_tree "$copy"
+  gone="$(copies "$copy" "$copy/design/brand/svg/mark/mark-colour.svg" | head -n 1)"
+  echo "the copy that is not there: $gone"
+  [ -n "$gone" ]
+  rm -- "$copy/$gone"
   cp -R "$copy/design" "$BATS_TEST_TMPDIR/before"
   run zsh "$copy/design/brand/export.zsh" --check
+  echo "the check: $output"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"design/brand/svg/story/mark-construction.svg"* ]]
-  [[ "$output" == *"design/system/preview.html"* ]]
+  [ "$(named "$output")" = "$gone" ]
+  diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/before"
+}
+
+@test "export.zsh --check stops with status 3, names the copy, and writes nothing, when cmp cannot read a copy (AT-81f8306a.293)" {
+  local copy="$BATS_TEST_TMPDIR/root" nl=$'\n' blocked
+  copy_tree "$copy"
+  blocked="$(copies "$copy" "$copy/design/brand/svg/mark/mark-colour.svg" | head -n 1)"
+  echo "the copy that cmp cannot read: $blocked"
+  [ -n "$blocked" ]
+  # cmp cannot read a directory, for root too.
+  rm -- "$copy/$blocked"
+  mkdir -- "$copy/$blocked"
+  cp -R "$copy/design" "$BATS_TEST_TMPDIR/before"
+  run zsh "$copy/design/brand/export.zsh" --check
+  echo "the check: $output"
+  [ "$status" -eq 3 ]
+  # cmp writes a line of its own too, so the test finds the script's line.
+  case "$nl$output" in
+    *"${nl}export: cmp cannot read $blocked: status "*) ;;
+    *) false ;;
+  esac
+  diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/before"
+}
+
+@test "export.zsh --check stops with status 3, names the master mark, and writes nothing, when the master mark is on a box that the guides of the construction are not drawn on (AT-81f8306a.294)" {
+  local copy="$BATS_TEST_TMPDIR/root" nl=$'\n' master key=' viewBox="' quote='"' text box other
+  copy_tree "$copy"
+  master="$copy/design/brand/svg/mark/mark-colour.svg"
+  text="$(cat "$master")"
+  [[ "$text" == *"$key"* ]] || false
+  box="${text#*"$key"}"
+  box="${box%%"$quote"*}"
+  # The box is one unit higher.
+  other="${box% *} $((${box##* } + 1))"
+  echo "the box: $box; the other box: $other"
+  printf '%s\n' "${text/"$key$box$quote"/$key$other$quote}" >"$master"
+  grep -q -F -e "$key$other$quote" "$master"
+  cp -R "$copy/design" "$BATS_TEST_TMPDIR/before"
+  run zsh "$copy/design/brand/export.zsh" --check
+  echo "the check: $output"
+  [ "$status" -eq 3 ]
+  [[ "$output" == "export: "*"${master#"$copy/"}"* ]] || false
+  [[ "$output" != *"$nl"* ]] || false
   diff -r -q "$copy/design" "$BATS_TEST_TMPDIR/before"
 }
