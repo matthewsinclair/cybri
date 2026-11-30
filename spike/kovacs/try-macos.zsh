@@ -61,31 +61,26 @@ for dir in $gnubin; do
 done
 
 # The temp root is in this checkout's tmp/, and not in TMPDIR, which other
-# sessions of the account can share. The traps take the root away when the
-# test ends, and stop each process that the test started and that still
-# runs, by the pid files in pids/: EXIT at the top level, ZERR when a command
-# that fails ends the test in a function, and the signals HUP, INT, and
-# TERM. The cleanup acts only in the test's own process, and not in a
-# subshell, where each case runs. macOS's chmod reads a -- after its mode as
-# a file, so this chmod has no --.
-main_pid=$sysparams[pid]
+# sessions of the account can share. The traps of traps.zsh take the root
+# away when the test ends, also on a signal, and stop each process that the
+# test started and that still runs, by the pid files in pids/. The cleanup
+# acts only in the test's own process, and not in a subshell, where each
+# case runs. macOS's chmod reads a -- after its mode as a file, so this
+# chmod has no --.
 mkdir -p $checkout/tmp
 root=$(mktemp -d "$checkout/tmp/try-macos.XXXXXXXX")
 pids=$root/pids
 mkdir -p $pids
 clean_root() {
   local file
-  (( sysparams[pid] == main_pid )) || return 0
   for file in $pids/*(N); do
     kill ${file:t} 2>/dev/null || true # it can have ended already
   done
   chmod -R u+w "${root:?}" 2>/dev/null || true # a dir with no write bit
   rm -rf -- "${root:?}"
 }
-trap clean_root EXIT ZERR
-trap 'clean_root; exit 129' HUP
-trap 'clean_root; exit 130' INT
-trap 'clean_root; exit 143' TERM
+cybri_cleanup=clean_root
+source $here/traps.zsh
 print -r -- "try-macos: the temp root is $root"
 
 # The keys of the test, made here in the temp root, so that no key's text is

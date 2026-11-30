@@ -101,21 +101,15 @@ zparseopts -D -F -- -dry-run=dry || usage
 
 # The remove's temp files have fixed names beside authorized_keys. So a
 # remove that stops leaves no more than these two, and the next remove takes
-# them away first. The traps take them away when the remove ends: EXIT at
-# the top level, ZERR when a command that fails ends the remove in a
-# function (zsh runs no EXIT trap then), and the signals HUP, INT, and TERM.
-# The cleanup acts only in the remove's own process, not in a subshell.
+# them away first. The traps of traps.zsh take them away when the remove
+# ends, also on a signal, in the remove's own process alone.
 keys_new=$cybri_authorized_keys.cybri-new
 keys_trim=$cybri_authorized_keys.cybri-trim
-remove_pid=$sysparams[pid]
 clean_up() {
-  (( sysparams[pid] == remove_pid )) || return 0
   rm -f -- $keys_new $keys_trim
 }
-trap clean_up EXIT ZERR
-trap 'clean_up; exit 129' HUP
-trap 'clean_up; exit 130' INT
-trap 'clean_up; exit 143' TERM
+cybri_cleanup=clean_up
+source $here/traps.zsh
 
 # Each place must be under the account's home, so that no remove reaches out
 # of it.
