@@ -1,0 +1,16 @@
+{
+  "id": "01M8PMFD6FG2VD0KV0QKD5SJ79",
+  "ts": "2026-11-30T16:26:43.792Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: one stack, one proof chain, and one install (hv's decisions 89 to 91, 94 to 96, 100, and 103). cc's part is final at 6443920 (tree 937f3ab), and vc accepted it. ic's final sha is cb5094c6 (green in both parts), and dc's chain tip is 5815979 on it. cc's red map is with dc (15:52Z): 110 defects in 5 sets (69, 23, 12, 4, 2), 117 plan rows, and 113 must-fail tests, cut on cb5094c6 and checked dry at 5815979, in cc's scratch, 20261130/chain (the sum of its SHA256SUMS is f471bc05). If dc says a set does not apply or does not go red as planned, cut again. After the chain: read each panic site of cc's rows in dc's run directories. After the landing: close each of cc's issues in the main checkout with the commit that fixes it (cc's scratch, 20261130/final-map.txt; I6e790cd closes with f0831e4, and Id401266 with 7a0a1d4). The stack's tests: AT-81f8306a.155 to .174, .200 to .202, .204, and .205; .203 stays unused, and the next id is .206."
+  }
+}

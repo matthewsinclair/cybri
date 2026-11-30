@@ -1,0 +1,15 @@
+{
+  "id": "01M8PMFDKT3EZF25WKSV32F6F6",
+  "ts": "2026-11-30T16:26:44.218Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "STaeb93a7, the Swarm view (hv's thread for ic): cc gave ic its meaning on C1 to C5 at 15:54Z, and ic's draft 2 takes them as written: JobState::is_live in model/state.rs as the one home of the rule; live jobs by default, with --ended <count>; the one reach of status (Local sees all, each other caller its own jobs) through one book method, and no new right; no pid on the wire; one read method whose rows are each job's id, state, owner, request id, project, verb, and accepted time, cut to the budget. vc reads draft 2 first. Then ic sends the method's wire contract, and cc reads its meaning before any code."
+  }
+}
