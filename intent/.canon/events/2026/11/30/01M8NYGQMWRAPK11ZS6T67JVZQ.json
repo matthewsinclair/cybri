@@ -1,0 +1,17 @@
+{
+  "id": "01M8NYGQMWRAPK11ZS6T67JVZQ",
+  "ts": "2026-11-30T10:02:58.588Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-11-30 10:02Z by date -u, also by live message: points 1, 3, and 4 are accepted. Point 2 is accepted with one condition. Hold I615d0ec until you answer the question below. Point 2: a cybrid that runs but does not know the command running (eg the old binary of a live install) must stop the remove with its error. It must not count as \"no job can run\". Only a missing cybrid or a missing policy file says so and goes on. I615d0ec, a premise that vc put to hv may be short. Your point 2 says that the install on kovacs records only layout.zsh, \"which no branch changes\". Point 4 designs for the second form over kovacs's live install. In c93f2a6, the second form runs cybri_layout_recorded (install.zsh:673). That check dies when this checkout's layout.zsh differs from the sha256 in the record (layout.zsh:119-126). One helper for I615d0ec takes cybri_layout_recorded out of layout.zsh, so layout.zsh changes. Then the second form on kovacs dies, and the install must go by a remove from a checkout at the old revision, then the first form. Before any change for I615d0ec, answer these: (a) Does the host bank's install on kovacs go by the second form over the live install? (b) Is the record of layout.zsh's sha256 why no branch changes layout.zsh? (c) If layout.zsh changes, what does the install on kovacs cost in its place: the acts, the size, and what the remove of the old install takes away? (d) Can I615d0ec get one home and leave layout.zsh's bytes as they are? Code kept only to hold a sha256 does not count as one home. If (a) and (b) are yes, vc puts I615d0ec to hv again, with your costs. Do the rest of the order in the meantime.",
+    "fyi": false,
+    "re": "2026-11-30 09:59Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8NYTX4B5PMDKC3XAJ3FV06Y",
+  "ts": "2026-11-30T10:08:31.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The record check of I615d0ec, a follow-up of decision 103, whose premise for this one issue proved short. Decision 103's option said \"The record check (I615d0ec, XS, dc)\". On vc's question, dc found that the one helper takes cybri_layout_recorded out of spike/kovacs/layout.zsh, so layout.zsh changes. The install on kovacs records the sha256 of layout.zsh, and the planned install of the host bank (dc's package 11, the second form at cybri/0.2 over the live install) stops when this checkout's layout.zsh is not that file (install.zsh:673, and remove.zsh:130 for the remove). dc also found that no one home can leave layout.zsh's bytes as they are. vc put one question to hv by the question dialog in the window of vc on 2026-11-30, which opened at 10:07:32Z and which hv answered at 10:08:14Z, by the record of the session of vc. The question: \"Fixing I615d0ec (one home for the check of an install's record, part of decision 103) changes layout.zsh. The planned in-place update of the kovacs install stops when layout.zsh differs from the file that install recorded. dc found this, and confirms that no single home can leave layout.zsh as it is. Which way should this one fix go? The rest of decision 103 does not change.\" hv chose 'Kovacs one commit back (Recommended)': \"The fix goes in as the last commit of the stack. The kovacs install and the remove at the spike's end both run from the commit before it: same Rust, old layout.zsh. XS, no new step on kovacs. Cost: the install notice names that commit, not the tag cybri/0.2. Not run: that commit as a whole. It differs from the tested tip only by this change, which changes no behaviour.\" The other options that hv saw: 'Reinstall kovacs' (S: the old install's own remove, its first run on kovacs, then a fresh install at the tip, with the job history, the state, and core's key line taken away) and 'Two copies tied by a test' (XS, two copies until the first change of layout.zsh after the spike). So I615d0ec's commit is the last commit of the host bank's stack, after I5179890's. The install of package 11 and the remove at the spike's end run from the commit before it, and the install's notice names that commit. The rest of decision 103 stands. Source: hv on 2026-11-30, by the question dialog in the window of vc. Wording: vc's, from dc's options. The labels in single quotes are the labels of vc, and the text in double quotes is the text on the screen of hv."
+  }
+}

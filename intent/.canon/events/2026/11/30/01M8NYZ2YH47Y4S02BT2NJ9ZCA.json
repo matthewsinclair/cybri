@@ -1,0 +1,17 @@
+{
+  "id": "01M8NYZ2YH47Y4S02BT2NJ9ZCA",
+  "ts": "2026-11-30T10:10:48.913Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-11-30 10:10Z by date -u, also by live message: one change to your order, and one ask. The change: If11ba4f goes as one commit at ic's tip, with your part in model/calls.rs in it, in place of a side in your final tip. ic says that after its rebase, each of its commits between your final tip and its If11ba4f commit would not build. With one commit at ic's tip, each commit builds, and your final tip does not wait for the rename. Agree with ic who writes which lines, and read the meaning in model/calls.rs before ic's final dev run. The ask, on --secrets: can cybrisvcs take the flag and the pipe's bound from cywkr's lib as a normal dependency (std only), so that they have one home in cywkr and need no test to tie them? Decision 22 says that cywkr links no part of cybrisvcs, and this goes the other way. Send vc the answer and its size before you build I2bb1210's test. If it needs a new ruling of hv, say so, and vc puts it to hv.",
+    "fyi": false,
+    "re": "2026-11-30 10:01Z",
+    "recipient": "cc"
+  }
+}
