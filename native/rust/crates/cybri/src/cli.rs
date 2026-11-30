@@ -942,7 +942,8 @@ fn answered<R: Serialize>(result: &R, exit: Exit) -> Result<Report, ClientError>
   })
 }
 
-/// Reads the work of a submit from its source.
+/// Reads the work of a submit from its source, as a host reads a work that a
+/// client sends: [`Work::read_sent`], which the MCP server calls too.
 fn read_work(source: &Source, input: &mut dyn Read) -> Result<Work, UsageError> {
   let (from, bytes) = match source {
     Source::Stdin => {
@@ -959,7 +960,8 @@ fn read_work(source: &Source, input: &mut dyn Read) -> Result<Work, UsageError> 
     why,
   };
   let bytes = bytes.map_err(|error| unread(error.to_string()))?;
-  serde_json::from_slice(&bytes).map_err(|error| unread(error.to_string()))
+  let sent: Value = serde_json::from_slice(&bytes).map_err(|error| unread(error.to_string()))?;
+  Work::read_sent(&sent).map_err(|error| unread(error.to_string()))
 }
 
 /// An argument as text.
