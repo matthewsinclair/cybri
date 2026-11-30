@@ -9,23 +9,31 @@ use std::os::unix::fs::PermissionsExt;
 use testkit::dir::TestDir;
 
 use super::*;
-use crate::fatline::testing::{make_key, verifies};
-use crate::model::calls::GRANT_NAMESPACE;
+use crate::fatline::testing::{job, make_key, verifies, work};
+use crate::model::calls::{GRANT_NAMESPACE, grant_text};
+use crate::model::event::WorkDigest;
+use crate::model::ids::HostName;
 
 /// The acceptance test AT-81f8306a.65, for AC-81f8306a.31: the signature that
 /// sign gives verifies against the key's public half, over its text and in
-/// its namespace, and over no other text and in no other namespace.
+/// its namespace, and over no other text and in no other namespace. The text
+/// and the namespace come from the model. The check is the test's own, by
+/// ssh-keygen: see [`verifies`].
 #[test]
 fn a_signature_verifies_over_its_text_in_its_namespace_alone() {
   let dir = TestDir::new("sign-verify");
   let key = dir.path().join("approver.key");
   let public = make_key(&key);
-  let text = b"cybri-grant/1\nkovacs\nj1\n00\n";
-  let signature = sign(Path::new(SSH_KEYGEN), &key, GRANT_NAMESPACE, text).unwrap();
-  assert!(verifies(dir.path(), &public, GRANT_NAMESPACE, text, &signature));
-  let other = b"cybri-grant/1\nanother\nj1\n00\n";
-  assert!(!verifies(dir.path(), &public, GRANT_NAMESPACE, other, &signature));
-  assert!(!verifies(dir.path(), &public, "file", text, &signature));
+  let digest = WorkDigest::of(&work()).unwrap();
+  let text = grant_text(&HostName::parse("kovacs").unwrap(), &job(), &digest);
+  let signature = sign(Path::new(SSH_KEYGEN), &key, GRANT_NAMESPACE, text.as_bytes()).unwrap();
+  let check = |namespace: &str, text: &str| {
+    verifies(dir.path(), &public, namespace, text.as_bytes(), &signature)
+  };
+  assert!(check(GRANT_NAMESPACE, &text));
+  let other = grant_text(&HostName::parse("another").unwrap(), &job(), &digest);
+  assert!(!check(GRANT_NAMESPACE, &other));
+  assert!(!check("file", &text));
 }
 
 /// The acceptance test AT-81f8306a.66, for AC-81f8306a.31: a key that

@@ -822,6 +822,11 @@ pub fn make_key(key: &Path) -> String {
 /// Whether ssh-keygen verifies `signature` of `text` in `namespace` against
 /// the public key of `line`, as [`make_key`] gives it. Its two files go in
 /// `dir`.
+///
+/// It is the tests' own check, and not a second home of the host's check,
+/// host::approval::check: a check that a test owns is its expected value, so
+/// a fault in the host's check cannot hide in it. The end-to-end tests
+/// AT-81f8306a.122 and .123 reach the host's check itself.
 pub fn verifies(dir: &Path, line: &str, namespace: &str, text: &[u8], signature: &str) -> bool {
   let allowed = dir.join("allowed_signers");
   fs::write(&allowed, format!("signer {line}\n")).unwrap();
