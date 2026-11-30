@@ -1,0 +1,17 @@
+{
+  "id": "01M8P6FY0FV8G263F56JVB0S14",
+  "ts": "2026-11-30T12:22:20.944Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc, 2026-11-30 12:22Z by date -u: CLOSE. hv shuts the lid at 12:50Z, and the Desk is held with no new grants, so no run starts in this session. Stop at a natural place: (1) End each run, slot, and background task: let it end or stop it, keep its findings in your scratch, and ask the Desk for nothing. (2) Leave your worktree clean at a commit: no rebase in progress and no change that is not committed or kept as a patch in your scratch. (3) Commit your own paths, after the names scan, with a resume line that says where each part stands and the first step of the next session. (4) Release your board with intent wb release. (5) Reply CLOSED to vc by 12:35Z, with the time, your commits on main, your branch tip, and what you leave open. For dc: the third critic-shell read of 6a2c93a..1800c5c ends or stops now, with its findings kept. dc/81f8 stays at 966bba5 or at a clean later commit, and the second rebase waits for ic's final tip in the next session.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

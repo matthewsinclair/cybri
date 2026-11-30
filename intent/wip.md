@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T02:27:48Z:v0.54: vc - the push of main on hv's word (decision 99)"
+verblock: "2026-11-30T12:25:20Z:v0.55: vc - the close of 2026-11-30, at the Desk's CLOSE"
 ---
 
 # Work In Progress
@@ -10,14 +10,14 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, has its code complete and green by each builder's run (hv's decisions 89 to 91 and 94 to 96). Next: the Highlander fixes for the stack, one proof chain, the landing, then one install on kovacs on hv's go.**
+**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). cc's part is final and green. Next: ic's final run, dc's final stretch and its one proof chain, the landing, then one install on kovacs on hv's go.**
 
 - The package has 33 criteria (AC-81f8306a.1 to .33): 31 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
-- The stack: cc's code on cc/81f8 (460d405, 681 tests passed); ic's 20 commits on it, tip 29e501f on ic/81f8 (724 passed at e1692dd, then one doc-only commit); dc's three commits on dc/81f8, to move onto ic's tip. The stack's base is adf644a, and it shares no path with main since then.
-- On 2026-11-29 hv set three tasks for the day's end (decision 98): docs in sync with the code, a Highlander review of the code, and a lean of the docs and boards. Each seat records one issue for each Highlander finding, and the fixes go into the stack before its one proof chain (decision 90).
-- Next day: the Highlander fixes, the stack moved onto main's tip (devbin 0.1.37 at bc13f2b), dc's one proof chain with each seat's planted defects, and the landing. cc's doc commit B for the stack's design.md and threat-model.md lands after the stack.
-- The day's issues: 99 open (cc 45, ic 34, dc 20), with 2 high. hv chooses at the next session start which of them go into the stack before its one proof chain (vc's todo 48 holds the recommendation).
-- On 2026-11-30 hv chose two exact allow lines in the push scan's names file and the push of main (decision 99). The two lines take out the scan's matches of its email pattern on two OpenSSH key type names in dc's issue I5179890, which are not addresses.
+- cc/81f8 is final at 6443920: 37 commits on fa57f0c, one for each of cc's issues (I6e790cd has two). fmt, test (701 passed), and clippy were green on its third try, and check doc was green on the final tree.
+- ic/81f8 is at 662f4566, on 6443920: the rebase is done, with Ibc4e1cc's and If70c182's sides. Next: If11ba4f at the tip (its first part is a patch in ic's scratch), the red map, and ic's final run (cargo, heavy, and bats). That run is the next Cybri ask to the Desk.
+- dc/81f8 is at 4881409, on ic's 9843afd, with I615d0ec's commit last. Next: three findings of dc's third critic read, each in a new commit before I615d0ec's; the second rebase onto ic's final tip; the checks of its cases on cc's code; one stretch of dev runs; and the one proof chain.
+- hv's decisions of 2026-11-30: one home for each Highlander copy that the stack kept (103); I615d0ec's commit last, and package 11 and the remove at the spike's end from the commit before it (104); TASK_COLUMNS stays tied by AT-81f8306a.147 (105); the tool words of three MCP tools go to the next cycle as Id5e5e97 (106).
+- After the chain: vc lands the stack and makes the test rows and the criterion edits from its ledger. Then vc picks the doc commits B of cc (5970152) and of ic, which ic rebases onto cc's B.
 - hv sees only the windows on rhadamanth. While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83).
 
 No run of Cybri goes on kovacs without a new notice to kovacs-sysadm and a go of hv. What the sysadmins of kovacs and of gyges need from hv goes through the Desk (hv's decisions 52 and 84).
