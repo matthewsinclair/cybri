@@ -191,11 +191,9 @@ impl Answer for Facade {
   }
 
   fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {
-    // serve routes approvals to the approver alone; this is its second line.
-    if !matches!(caller, Caller::Approver(_)) {
-      return Err(Refusal::NotApprover {});
-    }
-    let jobs = self.host.parked_jobs().map_err(Refusal::internal)?;
+    // serve routes approvals to the approver alone; the host checks the
+    // caller again, as it does for a grant.
+    let jobs = self.host.approvals(caller)?;
     view::approvals(jobs).map_err(Refusal::internal)
   }
 

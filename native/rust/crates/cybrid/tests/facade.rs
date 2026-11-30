@@ -1328,12 +1328,6 @@ fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
   ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
 }
 
-/// The facade over a host whose `true` verb publishes, so that a run of it
-/// waits for the human's grant.
-fn publishing_facade(state: &StateDir) -> Fallible<Facade> {
-  approving_facade(state, None)
-}
-
 /// The facade over a host whose `true` verb publishes, with `approver` to
 /// grant its runs.
 fn approving_facade(state: &StateDir, approver: Option<Approver>) -> Fallible<Facade> {
@@ -1375,7 +1369,8 @@ fn publishing() -> Fallible<Job> {
 fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
   let dir = TestDir::new("facade-park");
   let state = state_in(&dir).unwrap();
-  let facade = publishing_facade(&state).unwrap();
+  let (_, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
 
   let submitted = facade
     .submit(
@@ -1429,7 +1424,8 @@ fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
 fn a_parked_job_stays_parked_across_a_restart() {
   let dir = TestDir::new("facade-park-restart");
   let state = state_in(&dir).unwrap();
-  let before = publishing_facade(&state).unwrap();
+  let (_, hv) = approver_key(dir.path(), "hv").unwrap();
+  let before = approving_facade(&state, Some(hv.clone())).unwrap();
   let job = before
     .submit(
       &Caller::Local,
@@ -1439,7 +1435,7 @@ fn a_parked_job_stays_parked_across_a_restart() {
     .job;
   drop(before);
 
-  let after = publishing_facade(&state).unwrap();
+  let after = approving_facade(&state, Some(hv)).unwrap();
 
   let status = after
     .status(&Caller::Local, view(&job, Budget::DEFAULT))
@@ -1458,7 +1454,8 @@ fn a_parked_job_stays_parked_across_a_restart() {
 fn approvals_list_shows_the_approver_each_parked_job_and_its_commands() {
   let dir = TestDir::new("facade-approvals");
   let state = state_in(&dir).unwrap();
-  let facade = publishing_facade(&state).unwrap();
+  let (_, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
   let work = publishing().unwrap();
   let local = facade
     .submit(&Caller::Local, submit_of("r1", &work).unwrap())
@@ -1749,7 +1746,8 @@ fn publishing_steps(steps: usize) -> Fallible<Job> {
 fn a_work_too_large_for_the_list_to_show_is_refused_at_submit() {
   let dir = TestDir::new("facade-park-large");
   let state = state_in(&dir).unwrap();
-  let facade = publishing_facade(&state).unwrap();
+  let (_, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
   // A row holds each argument twice, in its work and in its tasks.
   let step_bytes = usize::try_from(ARG_TEXT_MOST * ARGS_MOST).unwrap();
   let half = usize::try_from(Budget::MAX.bytes()).unwrap() / step_bytes / 2;
@@ -1829,4 +1827,31 @@ fn a_job_s_bound_is_its_work_s_own_bound_when_that_is_shorter_than_the_policy_s(
     jobs.push(id);
   }
   ended(&facade, &Caller::Local, &jobs).unwrap();
+}
+
+// AT-81f8306a.172: approvals.list and approvals.grant make one check of the
+// caller, the policy's approver alone (I164a6f4): an approver whose
+// identity is not the policy's gets not_approver from each of them.
+#[test]
+fn the_list_and_the_grant_refuse_an_approver_that_the_policy_does_not_name() {
+  let dir = TestDir::new("facade-other-approver");
+  let state = state_in(&dir).unwrap();
+  let (_, hv) = approver_key(dir.path(), "hv").unwrap();
+  let facade = approving_facade(&state, Some(hv)).unwrap();
+  let other = Caller::Approver(IdentityName::parse("other").unwrap());
+
+  assert_eq!(
+    kind(facade.approvals_list(&other)),
+    Some(ErrorKind::NotApprover)
+  );
+  let grant = ApprovalGrant {
+    job: JobId::parse("j1").unwrap(),
+    digest: WorkDigest(Sha256::of(b"work")),
+    signature: String::new(),
+  };
+  assert_eq!(
+    kind(facade.approvals_grant(&other, grant)),
+    Some(ErrorKind::NotApprover)
+  );
+  assert!(facade.approvals_list(&approver().unwrap()).is_ok());
 }

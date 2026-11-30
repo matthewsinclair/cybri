@@ -402,11 +402,23 @@ impl Host {
     }
   }
 
+  /// Each parked job, as `approvals.list` shows it, for the policy's
+  /// approver alone: each other caller gets `not_approver`, by the one check
+  /// of the approver, [`Policy::approver_for`], which a grant makes too.
+  pub(crate) fn approvals(&self, caller: &Caller) -> Result<Vec<ParkedJob>, Refusal> {
+    self
+      .shared
+      .policy
+      .approver_for(caller)
+      .ok_or(Refusal::NotApprover {})?;
+    self.parked_jobs().map_err(Refusal::internal)
+  }
+
   /// Each parked job, as the approver's `approvals.list` shows it, in the
   /// order in which it parked. A job that no grant can run as the list would
   /// show it, as [`parked_row`] says, is not listed, and cybrid's log names
   /// it.
-  pub(crate) fn parked_jobs(&self) -> Result<Vec<ParkedJob>, HostError> {
+  fn parked_jobs(&self) -> Result<Vec<ParkedJob>, HostError> {
     let shared = &self.shared;
     let ids = shared.book().parked();
     let mut jobs = Vec::with_capacity(ids.len());
