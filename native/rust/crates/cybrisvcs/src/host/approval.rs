@@ -19,8 +19,11 @@ use ::base64::engine::general_purpose::STANDARD;
 use crate::model::calls::GRANT_NAMESPACE;
 use crate::model::ids::IdentityName;
 
-/// The program that checks a grant's signature.
-const SSH_KEYGEN: &str = "/usr/bin/ssh-keygen";
+/// The program that checks a grant's signature: the system's ssh-keygen, by
+/// its fixed path on Linux and on macOS. The host runs it with an empty
+/// environment, so no PATH chooses it. The approver's client signs with the
+/// ssh-keygen that the human's PATH finds, which is a setting of its own.
+const SSH_KEYGEN_PATH: &str = "/usr/bin/ssh-keygen";
 
 /// The types of public key that the policy can give the approver.
 pub const KEY_TYPES: &[&str] = &[
@@ -155,7 +158,7 @@ pub fn check(approver: &Approver, text: &str, signature: &str, dir: &Path) -> io
     &approver.key.signer(&approver.identity),
   )?;
   let given = Scratch::new(dir.join(format!("{name}.sig")), signature)?;
-  let mut child = Command::new(SSH_KEYGEN)
+  let mut child = Command::new(SSH_KEYGEN_PATH)
     .args(["-Y", "verify", "-n", GRANT_NAMESPACE])
     .args(["-I", approver.identity.as_str()])
     .arg("-f")
