@@ -1313,18 +1313,20 @@ case_remove_old_cybrid() {
 # run: the remove says so, asks cybrid nothing, and takes away each place.
 # The agent's plist with no policy file is a state that a person made after
 # cybrid served the install, and a job of it can still run: the remove stops
-# before any change. AT-81f8306a.182.
+# before any change. The case boots the agent out by hand first, so that the
+# plist alone stops the remove, and not the agent (case remove_no_cybrid).
+# AT-81f8306a.182.
 case_remove_no_policy() {
   new_home no_policy
   snapshot before
   must "the install passes on macOS" install_core
-  rm -- $home/.config/cybri/policy.json
+  rm -- $home/.config/cybri/policy.json $stub/launchd
   snapshot no_policy
   refused "the remove passes with no policy file and the agent's plist" script remove
   must "it says that cybrid served the install" \
     out_has "is not there, but $home/.local/share/cybri/cybrid.plist is: cybrid served the install"
   must "it changes nothing" eval 'same_listing no_policy && same_keys no_policy'
-  rm -- $home/.local/share/cybri/cybrid.plist $stub/launchd
+  rm -- $home/.local/share/cybri/cybrid.plist
   must "the remove passes with no policy file and no plist" script remove
   must "it says that no job of the install can run" out_has "no job of the install can run"
   refused "it asks cybrid for the jobs that run" log_has "cybrid running"
