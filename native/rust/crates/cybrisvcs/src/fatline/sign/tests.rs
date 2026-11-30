@@ -2,6 +2,7 @@
 //! each test: what sign gives verifies with ssh-keygen against the key's
 //! public half, over its text and in its namespace.
 
+use std::ffi::OsStr;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
@@ -52,4 +53,19 @@ fn the_signer_takes_no_agent_and_no_askpass() {
   fs::set_permissions(&fake, fs::Permissions::from_mode(0o755)).unwrap();
   let seen = sign(&fake, &dir.path().join("key"), NAMESPACE, b"text\n").unwrap();
   assert_eq!(seen, "askpass=never agent=none\n");
+}
+
+/// The acceptance test AT-81f8306a.145, for I8c8ed1c: the signer's
+/// ssh-keygen runs with the variable of an ssh agent taken out of its
+/// environment, and with no askpass.
+#[test]
+fn the_signer_runs_with_no_agent_and_no_askpass_in_its_environment() {
+  let signer = command(Path::new(SSH_KEYGEN), Path::new("approver.key"), NAMESPACE);
+  let envs: Vec<(&OsStr, Option<&OsStr>)> = signer.get_envs().collect();
+  let (asking, never) = NO_ASKPASS;
+  assert!(envs.contains(&(OsStr::new(NO_AGENT), None)), "{envs:?}");
+  assert!(
+    envs.contains(&(OsStr::new(asking), Some(OsStr::new(never)))),
+    "{envs:?}"
+  );
 }

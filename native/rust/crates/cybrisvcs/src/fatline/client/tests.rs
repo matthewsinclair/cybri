@@ -797,3 +797,25 @@ fn the_approver_s_ssh_takes_no_askpass() {
     "the client gave {error}"
   );
 }
+
+/// The acceptance test AT-81f8306a.144, for I8c8ed1c: each ssh that an
+/// endpoint starts, an agent's and the approver's, runs with the variable of
+/// an ssh agent taken out of its environment.
+#[test]
+fn each_ssh_of_an_endpoint_runs_with_no_agent_in_its_environment() {
+  let dir = TestDir::new("ssh-no-agent");
+  let ssh = fake_ssh(dir.path(), "exit 1");
+  let Endpoint::Ssh(asking) = Endpoint::Ssh(ssh.clone()).for_approver() else {
+    panic!("an ssh endpoint stays an ssh endpoint");
+  };
+  let removed: Vec<bool> = [&ssh, &asking]
+    .iter()
+    .map(|each| {
+      each
+        .command()
+        .get_envs()
+        .any(|env| env == (std::ffi::OsStr::new(NO_AGENT), None))
+    })
+    .collect();
+  assert_eq!(removed, [true, true]);
+}

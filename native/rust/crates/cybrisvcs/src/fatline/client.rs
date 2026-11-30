@@ -62,6 +62,13 @@ pub const APPROVER_HELLO_WAIT: Duration = Duration::from_secs(120);
 /// the terminal for a key's passphrase.
 pub const NO_ASKPASS: (&str, &str) = ("SSH_ASKPASS_REQUIRE", "never");
 
+/// The variable that names the socket of an ssh agent. Each OpenSSH program
+/// that fatline starts, ssh and ssh-keygen, runs with it taken out of its
+/// environment, so neither takes a key from an agent: each uses the one key
+/// file that it names. ssh also takes `-o IdentityAgent=none` from
+/// [`Ssh::args`], so no config of its own names an agent either.
+pub const NO_AGENT: &str = "SSH_AUTH_SOCK";
+
 /// The most that the client waits for an answer after `hello`, beyond the
 /// call's own bound. A call with no bound of its own, eg `status` or a chunk
 /// of a send, has this margin alone, so it holds the host's slowest answer
@@ -222,6 +229,20 @@ impl Ssh {
     Ok(())
   }
 
+  /// The command that starts ssh for this endpoint: its program, its
+  /// arguments, and its environment, with no stdin and no stdout yet. It
+  /// takes [`NO_AGENT`] out of the environment. An ssh that may ask for its
+  /// key's passphrase gets [`NO_ASKPASS`], so it asks the human at the
+  /// terminal, never an askpass program.
+  pub(crate) fn command(&self) -> Command {
+    let mut command = Command::new(&self.program);
+    command
+      .args(self.args())
+      .env_remove(NO_AGENT)
+      .envs(self.asks_passphrase.then_some(NO_ASKPASS));
+    command
+  }
+
   /// Starts ssh, says `hello` through it as `peer`, and waits at most
   /// `wait` for the answer. Each line of the session goes to `trace`, when
   /// there is one.
@@ -236,11 +257,9 @@ impl Ssh {
     let input = OwnedFd::from(theirs.try_clone().map_err(ClientError::Stream)?);
     // The command is a temporary, so it drops its copies of the child's
     // ends of the pair as soon as ssh starts. Then the client reads the end
-    // of its stream when ssh exits. An ssh that may ask for the key's
-    // passphrase asks the human at the terminal, never an askpass program.
-    let mut child = Command::new(&self.program)
-      .args(self.args())
-      .envs(self.asks_passphrase.then_some(NO_ASKPASS))
+    // of its stream when ssh exits.
+    let mut child = self
+      .command()
       .stdin(Stdio::from(input))
       .stdout(Stdio::from(OwnedFd::from(theirs)))
       .spawn()

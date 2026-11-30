@@ -8,7 +8,7 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 
-use crate::fatline::client::NO_ASKPASS;
+use crate::fatline::client::{NO_AGENT, NO_ASKPASS};
 
 /// The program that signs: ssh-keygen, which the system's `PATH` finds.
 pub const SSH_KEYGEN: &str = "ssh-keygen";
@@ -41,17 +41,27 @@ pub enum SignError {
   Unreadable,
 }
 
+/// The command that has `program`, ssh-keygen, sign in `namespace` with the
+/// private key at `key`: its arguments and its environment, with no stdio
+/// yet. It takes [`NO_AGENT`] out of the environment, and sets
+/// [`NO_ASKPASS`].
+fn command(program: &Path, key: &Path, namespace: &str) -> Command {
+  let mut command = Command::new(program);
+  command
+    .args(["-q", "-Y", "sign", "-n", namespace, "-f"])
+    .arg(key)
+    .env_remove(NO_AGENT)
+    .envs([NO_ASKPASS]);
+  command
+}
+
 /// Has `program`, ssh-keygen, sign `text` in `namespace` with the private key
 /// at `key`, and gives the signature as ssh-keygen writes it. As the ssh
 /// transport, the signer takes no agent, and it takes no askpass: it signs
 /// with the key file at `key` alone, and asks the human at the terminal for a
 /// key's touch, or for the passphrase of an encrypted key.
 pub fn sign(program: &Path, key: &Path, namespace: &str, text: &[u8]) -> Result<String, SignError> {
-  let mut child = Command::new(program)
-    .args(["-q", "-Y", "sign", "-n", namespace, "-f"])
-    .arg(key)
-    .env_remove("SSH_AUTH_SOCK")
-    .envs([NO_ASKPASS])
+  let mut child = command(program, key, namespace)
     .stdin(Stdio::piped())
     .stdout(Stdio::piped())
     .spawn()
