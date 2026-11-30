@@ -33,9 +33,8 @@ thiserror = "2"
 
 # testkit holds the test helpers that the crates' tests share. The tests of
 # the command line drive cybri's library against this binary, and read its
-# lines of JSON. The tests of the bridge serve the fake of the facade, which
-# the feature testing makes public; a dev-dependency's feature stays out of
-# the binary.
+# lines of JSON. The feature testing opens the helpers of cybrisvcs that the
+# tests take; a dev-dependency's feature stays out of the binary.
 [dev-dependencies]
 cybri = { path = "../cybri" }
 cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }

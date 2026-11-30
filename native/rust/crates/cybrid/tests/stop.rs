@@ -22,6 +22,7 @@ use std::slice;
 
 use cybrisvcs::fatline::client::{Client, ClientError};
 use cybrisvcs::fatline::lines::{Received, read_message};
+use cybrisvcs::fatline::testing::client_peer;
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::model::calls::Wait;
 use cybrisvcs::model::event::EventKind;
@@ -36,16 +37,14 @@ use cybrisvcs::wire::line::encode_line;
 use cybrisvcs::wire::method::Method;
 
 use crate::support::calls::{result, submit};
-use crate::support::{
-  Daemon, Fallible, Gate, Home, PATIENCE, client, holding, peer, until, wait_all,
-};
+use crate::support::{Daemon, Fallible, Gate, Home, PATIENCE, client, holding, until, wait_all};
 
 /// A connection to the home's cybrid, after its `hello`, on which the test
 /// writes its own lines and reads each answer. A read waits at most the
 /// tests' patience, so a cybrid that sends no line fails the test.
 fn greeted(home: &Home) -> Fallible<UnixStream> {
   let stream = UnixStream::connect(&home.socket)?;
-  let said_hello = Client::over(stream.try_clone()?, &peer())?;
+  let said_hello = Client::over(stream.try_clone()?, &client_peer())?;
   drop(said_hello);
   stream.set_read_timeout(Some(PATIENCE))?;
   Ok(stream)

@@ -35,14 +35,16 @@ use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint};
+use cybrisvcs::fatline::testing::client_peer;
 use cybrisvcs::host::devbin::Pin;
 use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::view::About;
+use cybrisvcs::host::workspace::{commit_staged, git_text};
 use cybrisvcs::host::{Config, Grant, Host, LaneLimits, Policy, Project, Rights, Workspaces};
 use cybrisvcs::job::files::{JobDir, Program};
 use cybrisvcs::job::machine::Rules;
-use cybrisvcs::model::calls::{Caller, Submit, Until, Wait};
+use cybrisvcs::model::calls::{Caller, Submit, Until, Wait, Waited};
 use cybrisvcs::model::event::{EventKind, Millis, Stream};
 use cybrisvcs::model::grant::{Ceiling, EffectClass};
 use cybrisvcs::model::ids::{
@@ -51,10 +53,10 @@ use cybrisvcs::model::ids::{
 };
 use cybrisvcs::model::lens::LensName;
 use cybrisvcs::model::refusal::Refusal;
+use cybrisvcs::model::state::JobState;
 use cybrisvcs::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape, VerbSpec};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::{Does, OnFail, Run, Seconds, Step, Work, Workspace};
-use cybrisvcs::wire::hello::Peer;
 use cybrisvcs::wire::socket::socket_path;
 use testkit::dir::TestDir;
 
@@ -87,13 +89,22 @@ pub(crate) const VERBS: [&str; 6] = ["false", "ls", "printf", "seq", "sh", "true
 /// lens.
 pub(crate) const TAP_VERB: &str = "printf";
 
-/// What a held task runs: it opens the gate first, then says `held`, then
-/// reads the gate to its end. So once its log says `held`, the task holds
-/// the gate open, and it reads its end of file when the test drops the gate.
-const HOLD: &str = r#"exec 3<"$1"; echo held; exec cat <&3"#;
+/// The script of a held task, whose gate is `gate`, eg `$1`: it opens the
+/// gate first, then runs `say`, then reads the gate to its end. So once its
+/// log shows what `say` printed, the task holds the gate open, and it reads
+/// its end of file when the test drops the gate. Each held task of the
+/// tests runs it.
+pub(crate) fn hold_script(gate: &str, say: &str) -> String {
+  format!(r#"exec 3<"{gate}"; {say}; exec cat <&3"#)
+}
 
 /// The line that a held task writes once it holds the gate.
 pub(crate) const HELD: &str = "held";
+
+/// What a held task says once it holds its gate: [`HELD`].
+fn say_held() -> String {
+  format!("echo {HELD}")
+}
 
 /// What a helper gives: its value, or the error that a test unwraps.
 pub(crate) type Fallible<T> = Result<T, Box<dyn Error>>;
@@ -111,9 +122,10 @@ impl Job {
   /// exits with 0, and whose second task exits with 1. A test waits for
   /// the first task with [`holding`] before it lets the gate go.
   pub(crate) fn held(gate: &Gate) -> Result<Self, IdError> {
+    let hold = hold_script("$1", &say_held());
     Ok(Self {
       steps: vec![
-        step("sh", &["-c", HOLD, "sh", gate.path()])?,
+        step("sh", &["-c", &hold, "sh", gate.path()])?,
         step("false", &[])?,
       ],
       codes: vec![0, 1],
@@ -256,27 +268,50 @@ pub(crate) fn about() -> Fallible<About> {
   )?)
 }
 
-/// Opens a host on the state directory.
+/// Opens a host with the test policy on the state directory.
 pub(crate) fn open(
+  state: &StateDir,
+  workspaces: impl Workspaces + 'static,
+  launcher: impl Launcher + 'static,
+) -> Fallible<Host> {
+  open_with(policy()?, state, workspaces, launcher)
+}
+
+/// Opens a host with `policy` on the state directory: the one way in which
+/// the tests open a host.
+pub(crate) fn open_with(
+  policy: Policy,
   state: &StateDir,
   workspaces: impl Workspaces + 'static,
   launcher: impl Launcher + 'static,
 ) -> Fallible<Host> {
   Ok(Host::open(Config {
     state: state.clone(),
-    policy: policy()?,
+    policy,
     launcher: Box::new(launcher),
     workspaces: Box::new(workspaces),
   })?)
 }
 
-/// Opens the facade over a host on the state directory.
+/// Opens the facade over a host with `policy` on the state directory.
+pub(crate) fn facade_with(
+  policy: Policy,
+  state: &StateDir,
+  workspaces: impl Workspaces + 'static,
+  launcher: impl Launcher + 'static,
+) -> Fallible<Facade> {
+  let host = open_with(policy, state, workspaces, launcher)?;
+  Ok(Facade::new(host, about()?))
+}
+
+/// Opens the facade over a host with the test policy on the state
+/// directory.
 pub(crate) fn facade(
   state: &StateDir,
   workspaces: impl Workspaces + 'static,
   launcher: impl Launcher + 'static,
 ) -> Fallible<Facade> {
-  Ok(Facade::new(open(state, workspaces, launcher)?, about()?))
+  facade_with(policy()?, state, workspaces, launcher)
 }
 
 /// The work of a job of the test project, with its steps.
@@ -317,9 +352,36 @@ pub(crate) fn wait_all(jobs: &[JobId]) -> Wait {
 
 /// Waits until each of the jobs has ended on the host.
 pub(crate) fn ended(host: &Host, jobs: &[JobId]) -> Result<(), Refusal> {
-  let waited = host.wait(&Caller::Local, &wait_all(jobs))?;
-  assert!(!waited.bound_passed, "{waited:?}");
+  each_ended(&host.wait(&Caller::Local, &wait_all(jobs))?);
   Ok(())
+}
+
+/// Checks that a wait for each of its jobs saw each one end: its bound did
+/// not pass, and each job stands ended. Each wait of the tests for jobs'
+/// ends checks its answer here, through the host, the facade, or a client.
+pub(crate) fn each_ended(waited: &Waited) {
+  assert!(!waited.bound_passed, "{waited:?}");
+  assert!(
+    waited.jobs.iter().all(|now| now.state == JobState::Ended),
+    "{waited:?}"
+  );
+}
+
+/// Asks `ready` every [`POLL`] until it gives a value, and gives that
+/// value, or `None` once the tests' [`PATIENCE`] ends first: the one wait of
+/// the tests for a state that comes in time. The caller says what did not
+/// come.
+pub(crate) fn in_time<T>(mut ready: impl FnMut() -> Fallible<Option<T>>) -> Fallible<Option<T>> {
+  let deadline = Instant::now() + PATIENCE;
+  loop {
+    if let Some(value) = ready()? {
+      return Ok(Some(value));
+    }
+    if Instant::now() > deadline {
+      return Ok(None);
+    }
+    thread::sleep(POLL);
+  }
 }
 
 /// The kinds of the job's comlog entries, in order. A job with no record is
@@ -337,18 +399,12 @@ pub(crate) fn until(
   job: &JobId,
   wanted: impl Fn(&EventKind) -> bool,
 ) -> Fallible<()> {
-  let deadline = Instant::now() + PATIENCE;
-  loop {
+  let came = in_time(|| Ok(kinds(state, job)?.iter().any(&wanted).then_some(())))?;
+  if came.is_none() {
     let now = kinds(state, job)?;
-    if now.iter().any(&wanted) {
-      return Ok(());
-    }
-    assert!(
-      Instant::now() < deadline,
-      "job {job} has no such entry: {now:?}"
-    );
-    thread::sleep(POLL);
+    return Err(format!("job {job} has no such entry: {now:?}").into());
   }
+  Ok(())
 }
 
 /// Waits until the first task of a [`Job::held`] holds its gate: its stdout
@@ -358,21 +414,17 @@ pub(crate) fn holding(state: &StateDir, job: &JobId) -> Fallible<()> {
     .job(job)
     .task(TaskPath::Step { step: 0 })
     .log(Stream::Stdout);
-  let deadline = Instant::now() + PATIENCE;
-  loop {
-    match fs::read_to_string(&log) {
-      Ok(text) if text.lines().any(|line| line == HELD) => return Ok(()),
-      Ok(_) => {}
-      Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-      Err(error) => return Err(error.into()),
-    }
-    assert!(
-      Instant::now() < deadline,
-      "the first task of job {job} does not hold its gate: {:?}",
-      kinds(state, job)
-    );
-    thread::sleep(POLL);
+  let held = in_time(|| match fs::read_to_string(&log) {
+    Ok(text) => Ok(text.lines().any(|line| line == HELD).then_some(())),
+    Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+    Err(error) => Err(error.into()),
+  })?;
+  if held.is_none() {
+    let now = kinds(state, job)?;
+    let why = format!("the first task of job {job} does not hold its gate: {now:?}");
+    return Err(why.into());
   }
+  Ok(())
 }
 
 /// A FIFO that a job's task reads, so that the task runs until the test
@@ -543,42 +595,11 @@ impl Launcher for HeldSession {
   }
 }
 
-/// Runs git in `dir` with no config of the user's or the system's, and
-/// gives its stdout without its last newline. A commit needs a name and an
-/// email, and no config file gives them here.
-pub(crate) fn git(dir: &Path, args: &[&str]) -> Fallible<String> {
-  let output = Command::new("git")
-    .env_clear()
-    .env("PATH", "/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin")
-    .env("HOME", dir)
-    .env("GIT_CONFIG_NOSYSTEM", "1")
-    .current_dir(dir)
-    .args([
-      "-c",
-      "user.name=cybri",
-      "-c",
-      "user.email=cybri@example.com",
-    ])
-    .args(args)
-    .output()?;
-  if !output.status.success() {
-    return Err(
-      format!(
-        "git {args:?} in {}: {}",
-        dir.display(),
-        String::from_utf8_lossy(&output.stderr)
-      )
-      .into(),
-    );
-  }
-  Ok(String::from_utf8(output.stdout)?.trim_end().to_owned())
-}
-
 /// A clone of the home's repository, at `name` in the home's directory.
 pub(crate) fn clone_of(home: &Home, name: &str) -> Fallible<PathBuf> {
   let dir = home.dir.path();
   let repo = dir.join("repo").display().to_string();
-  git(dir, &["clone", "--quiet", &repo, name])?;
+  git_text(dir, &["clone", "--quiet", &repo, name])?;
   Ok(dir.join(name))
 }
 
@@ -586,9 +607,8 @@ pub(crate) fn clone_of(home: &Home, name: &str) -> Fallible<PathBuf> {
 /// gives the commit.
 pub(crate) fn commit_file(repository: &Path, name: &str, bytes: &[u8]) -> Fallible<Rev> {
   fs::write(repository.join(name), bytes)?;
-  git(repository, &["add", name])?;
-  git(repository, &["commit", "--quiet", "-m", name])?;
-  Ok(Rev::parse(&git(repository, &["rev-parse", "HEAD"])?)?)
+  git_text(repository, &["add", name])?;
+  Ok(commit_staged(repository, name)?)
 }
 
 /// The home of a host whose policy keeps a floor of free space that no
@@ -617,16 +637,21 @@ fn verb_entry(lens: &str) -> String {
 }
 
 /// The verb surface of the test project of a [`Home`]. Each verb is one
-/// word: `pass` and `fail` print TAP, and `hold` reads a FIFO until the
-/// test opens it.
-const SURFACE: &str = "#!/bin/sh
+/// word: `pass` and `fail` print TAP, and `hold` is a held task whose gate
+/// is the FIFO that it names ([`hold_script`]).
+fn surface_script() -> String {
+  let hold = hold_script("$2", &say_held());
+  format!(
+    "#!/bin/sh
 case \"$1\" in
   pass) printf '1..1\\nok 1 - it passes\\n' ;;
   fail) printf '1..1\\nnot ok 1 - it fails\\n# why it fails\\n' ;;
-  hold) exec 3<\"$2\"; echo held; exec cat <&3 ;;
+  hold) {hold} ;;
   *) echo \"no verb $1\" >&2; exit 2 ;;
 esac
-";
+"
+  )
+}
 
 /// A cybrid's home: its policy file, its state directory, its socket, and
 /// the project's repository at its one commit.
@@ -646,12 +671,11 @@ impl Home {
     let repo = dir.path().join("repo");
     fs::create_dir_all(repo.join("bin"))?;
     let surface = repo.join("bin").join("surface");
-    fs::write(&surface, SURFACE)?;
+    fs::write(&surface, surface_script())?;
     fs::set_permissions(&surface, fs::Permissions::from_mode(0o755))?;
-    git(&repo, &["init", "-q"])?;
-    git(&repo, &["add", "bin/surface"])?;
-    git(&repo, &["commit", "-q", "-m", "the surface"])?;
-    let rev = Rev::parse(&git(&repo, &["rev-parse", "HEAD"])?)?;
+    git_text(&repo, &["init", "-q"])?;
+    git_text(&repo, &["add", "bin/surface"])?;
+    let rev = commit_staged(&repo, "the surface")?;
 
     let state_dir = dir.path().join("state");
     let xdg = dir.path().join("x");
@@ -764,15 +788,17 @@ impl Daemon {
     let out = File::create(&log)?;
     let child = command.stdout(out.try_clone()?).stderr(out).spawn()?;
     let mut daemon = Self { child, log };
-    let deadline = Instant::now() + PATIENCE;
-    while UnixStream::connect(&home.socket).is_err() {
-      if let Some(status) = daemon.child.try_wait()? {
-        return Err(format!("cybrid exited with {status}: {}", daemon.said()?).into());
+    let listening = in_time(|| {
+      if UnixStream::connect(&home.socket).is_ok() {
+        return Ok(Some(()));
       }
-      if Instant::now() > deadline {
-        return Err(format!("cybrid did not listen: {}", daemon.said()?).into());
+      match daemon.child.try_wait()? {
+        Some(status) => Err(format!("cybrid exited with {status}: {}", daemon.said()?).into()),
+        None => Ok(None),
       }
-      thread::sleep(POLL);
+    })?;
+    if listening.is_none() {
+      return Err(format!("cybrid did not listen: {}", daemon.said()?).into());
     }
     Ok(daemon)
   }
@@ -808,15 +834,9 @@ impl Daemon {
   /// Waits until cybrid exits, within the tests' patience, and gives its
   /// exit status.
   pub(crate) fn exited(&mut self) -> Fallible<ExitStatus> {
-    let deadline = Instant::now() + PATIENCE;
-    loop {
-      if let Some(status) = self.child.try_wait()? {
-        return Ok(status);
-      }
-      if Instant::now() > deadline {
-        return Err(format!("cybrid did not exit: {}", self.said()?).into());
-      }
-      thread::sleep(POLL);
+    match in_time(|| Ok(self.child.try_wait()?))? {
+      Some(status) => Ok(status),
+      None => Err(format!("cybrid did not exit: {}", self.said()?).into()),
     }
   }
 }
@@ -829,17 +849,10 @@ impl Drop for Daemon {
   }
 }
 
-/// The program that a test's client names in its `hello`.
-pub(crate) fn peer() -> Peer {
-  Peer {
-    name: "cybrid-tests".to_owned(),
-    version: "0".to_owned(),
-  }
-}
-
-/// A client of the home's cybrid.
+/// A client of the home's cybrid, which names fatline's test peer in its
+/// `hello`.
 pub(crate) fn client(home: &Home) -> Result<Client, ClientError> {
-  Client::connect(&Endpoint::Socket(home.socket.clone()), &peer())
+  Client::connect(&Endpoint::Socket(home.socket.clone()), &client_peer())
 }
 
 /// The calls of a cybrid in its daemon mode through a client, which the

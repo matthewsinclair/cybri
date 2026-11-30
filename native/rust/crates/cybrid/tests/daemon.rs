@@ -20,11 +20,10 @@ use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::slice;
-use std::thread;
-use std::time::Instant;
 
 use cybrisvcs::fatline::client::{Client, ClientError};
 use cybrisvcs::host::registry::StateDir;
+use cybrisvcs::host::workspace::{commit_staged, git_text};
 use cybrisvcs::model::calls::{Cancelled, JobRef, JobView, LogView, LogsOf, Wait, Waited};
 use cybrisvcs::model::event::Stream;
 use cybrisvcs::model::facts::Facts;
@@ -41,7 +40,7 @@ use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE};
 
 use crate::support::calls::{result, submit};
 use crate::support::{
-  Daemon, Fallible, Gate, HELD, HOST, Home, PATIENCE, POLL, REPO, client, git, wait_all,
+  Daemon, Fallible, Gate, HELD, HOST, Home, REPO, client, clone_of, each_ended, in_time, wait_all,
 };
 
 /// The lines that the TAP lens gives of the failure of `fail`.
@@ -51,7 +50,7 @@ const FAILURE: [&str; 2] = ["not ok 1 - it fails", "# why it fails"];
 fn ended(client: &mut Client, jobs: &[JobId]) -> Fallible<()> {
   let wait: Wait = wait_all(jobs);
   let waited: Waited = client.call(Method::Wait, &wait)?;
-  assert!(!waited.bound_passed, "{waited:?}");
+  each_ended(&waited);
   Ok(())
 }
 
@@ -82,8 +81,7 @@ fn holding(client: &mut Client, job: &JobId) -> Fallible<()> {
     lines: None,
     budget: Budget::DEFAULT,
   };
-  let deadline = Instant::now() + PATIENCE;
-  loop {
+  let held = in_time(|| {
     let now = status(client, job)?;
     let runs = now
       .tasks
@@ -92,14 +90,15 @@ fn holding(client: &mut Client, job: &JobId) -> Fallible<()> {
       .is_some_and(|task| task.state == TaskState::Running);
     let view: LogView = client.call(Method::Logs, &logs)?;
     if runs && view.lines.items().iter().any(|line| line.as_str() == HELD) {
-      return Ok(());
+      return Ok(Some(()));
     }
-    assert!(
-      Instant::now() < deadline,
-      "the job does not hold its gate: {now:?}"
-    );
-    thread::sleep(POLL);
+    Ok(None)
+  })?;
+  if held.is_none() {
+    let now = status(client, job)?;
+    return Err(format!("the job does not hold its gate: {now:?}").into());
   }
+  Ok(())
 }
 
 #[test]
@@ -251,17 +250,15 @@ const MOVED: &str = "ok 1 - it passes at the new commit";
 /// it, as git makes it, with the home's commit as its base.
 fn new_commit(home: &Home) -> Fallible<(Rev, Vec<u8>)> {
   let dir = home.dir.path();
-  let repo = dir.join("repo").display().to_string();
-  git(dir, &["clone", "-q", &repo, "clone"])?;
-  let clone = dir.join("clone");
+  let clone = clone_of(home, "clone")?;
   let surface = clone.join("bin").join("surface");
   let text = fs::read_to_string(&surface)?.replace("ok 1 - it passes", MOVED);
   fs::write(&surface, text)?;
-  git(&clone, &["commit", "-q", "-a", "-m", "a new line for pass"])?;
-  let rev = Rev::parse(&git(&clone, &["rev-parse", "HEAD"])?)?;
+  git_text(&clone, &["add", "--update"])?;
+  let rev = commit_staged(&clone, "a new line for pass")?;
   let bundle = dir.join("new.bundle").display().to_string();
   let range = format!("{}..HEAD", home.rev);
-  git(&clone, &["bundle", "create", "-q", &bundle, &range])?;
+  git_text(&clone, &["bundle", "create", "-q", &bundle, &range])?;
   Ok((rev, fs::read(&bundle)?))
 }
 

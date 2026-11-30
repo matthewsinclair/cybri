@@ -7,6 +7,7 @@ use std::os::unix::fs::{PermissionsExt, symlink};
 use std::path::Path;
 
 use super::*;
+use crate::host::workspace::commit_staged;
 use crate::job::testdir::{TestDir, git_ok};
 
 /// The files of a small devbin: its entry and two of its own files.
@@ -41,8 +42,7 @@ fn write(root: &Path, files: &[(&str, &[u8])]) {
 /// Commits the whole work tree at `root`, and gives the commit.
 fn commit_all(root: &Path) -> Rev {
   git_ok(root, &["add", "--all"]);
-  git_ok(root, &["commit", "--quiet", "--message", "files"]);
-  Rev::parse(&git_ok(root, &["rev-parse", "HEAD"])).unwrap()
+  commit_staged(root, "files").unwrap()
 }
 
 // AT-81f8306a.37: the pin's digest is that of the manifest's file lines

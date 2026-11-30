@@ -8,7 +8,7 @@ use std::process::{self, Command};
 use cybrisvcs::host::launch::{CYMGR, JOB_MODE};
 use cybrisvcs::job::files::JobDir;
 
-const CYBRID: &str = env!("CARGO_BIN_EXE_cybrid");
+use crate::support::CYBRID;
 
 #[test]
 fn cybrid_with_no_mode_says_how_it_is_used() {

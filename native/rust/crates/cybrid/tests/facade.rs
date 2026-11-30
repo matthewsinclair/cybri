@@ -26,8 +26,6 @@ use std::process::{Command, Stdio};
 use std::slice;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
-use std::time::{Duration, Instant};
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
@@ -35,8 +33,8 @@ use cybrisvcs::host::approval::{Approver, ApproverKey};
 use cybrisvcs::host::launch::Session;
 use cybrisvcs::host::policy::HostOs;
 use cybrisvcs::host::registry::{StateDir, write_spec};
-use cybrisvcs::host::workspace::Repos;
-use cybrisvcs::host::{Config, Host, Secret, VERSION, devbin};
+use cybrisvcs::host::workspace::{Repos, commit_staged, git_text};
+use cybrisvcs::host::{Secret, VERSION, devbin};
 use cybrisvcs::job::files::Program;
 use cybrisvcs::job::secrets;
 use cybrisvcs::lens::seal;
@@ -65,8 +63,8 @@ use testkit::dir::TestDir;
 
 use crate::support::{
   AGENT, ARG_TEXT_MOST, ARGS_MOST, CYBRID, Counted, Empty, Fallible, Gate, HOST, HeldMake,
-  HeldSession, Hold, Job, LANE, PATIENCE, REPO, TAP_VERB, about, facade, git, holding, kinds,
-  policy, seen_by, step, submit_of, wait_all, work,
+  HeldSession, Hold, Job, LANE, REPO, TAP_VERB, about, each_ended, facade, facade_with,
+  hold_script, holding, in_time, kinds, policy, seen_by, step, submit_of, wait_all, work,
 };
 
 /// TAP with one test that passes and one that fails, with a diagnostic.
@@ -114,11 +112,7 @@ fn kind<T>(answer: Result<T, Refusal>) -> Option<ErrorKind> {
 /// Waits as the caller until each of the jobs has ended.
 fn ended(facade: &dyn Answer, caller: &Caller, jobs: &[JobId]) -> Result<Waited, Refusal> {
   let waited = facade.wait(caller, wait_all(jobs))?;
-  assert!(!waited.bound_passed, "{waited:?}");
-  assert!(
-    waited.jobs.iter().all(|now| now.state == JobState::Ended),
-    "{waited:?}"
-  );
+  each_ended(&waited);
   Ok(waited)
 }
 
@@ -311,11 +305,10 @@ fn the_host_s_repositories_refuse_a_project_they_do_not_hold_and_a_revision_they
   let dir = TestDir::new("facade-repos");
   let repo = dir.path().join("repo");
   fs::create_dir(&repo).unwrap();
-  git(&repo, &["init", "-q"]).unwrap();
+  git_text(&repo, &["init", "-q"]).unwrap();
   fs::write(repo.join("README"), "a file\n").unwrap();
-  git(&repo, &["add", "README"]).unwrap();
-  git(&repo, &["commit", "-q", "-m", "a commit"]).unwrap();
-  let head = Rev::parse(&git(&repo, &["rev-parse", "HEAD"]).unwrap()).unwrap();
+  git_text(&repo, &["add", "README"]).unwrap();
+  let head = commit_staged(&repo, "a commit").unwrap();
   let held = Repos::new(BTreeMap::from([(RepoName::parse(REPO).unwrap(), repo)]));
   let state = state_in(&dir).unwrap();
   let facade = facade(&state, held, Session::new(CYBRID)).unwrap();
@@ -830,9 +823,8 @@ printf '{prefix}{version} {{"verdict":"green","exit":0,"gate":"TEST","counts":{{
 
 /// Commits the whole work tree of the repository at `repo`.
 fn commit_all(repo: &Path) -> Fallible<Rev> {
-  git(repo, &["add", "--all"])?;
-  git(repo, &["commit", "-q", "-m", "devbin"])?;
-  Ok(Rev::parse(&git(repo, &["rev-parse", "HEAD"])?)?)
+  git_text(repo, &["add", "--all"])?;
+  Ok(commit_staged(repo, "devbin")?)
 }
 
 /// The facade over a host with `repo` as the test project's repository,
@@ -847,13 +839,7 @@ fn devbin_facade(state: &StateDir, repo: &Path, manifests: BTreeSet<Sha256>) -> 
     };
   }
   let repos = Repos::new(BTreeMap::from([(RepoName::parse(REPO)?, repo.to_owned())]));
-  let host = Host::open(Config {
-    state: state.clone(),
-    policy,
-    launcher: Box::new(Session::new(CYBRID)),
-    workspaces: Box::new(repos),
-  })?;
-  Ok(Facade::new(host, about()?))
+  facade_with(policy, state, repos, Session::new(CYBRID))
 }
 
 // AT-81f8306a.39: on a host whose policy accepts the devbin of a revision, a
@@ -867,7 +853,7 @@ fn a_revision_whose_devbin_the_policy_accepts_runs_through_the_seal_lens() {
   let dir = TestDir::new("facade-devbin");
   let repo = dir.path().join("repo");
   fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
-  git(&repo, &["init", "-q"]).unwrap();
+  git_text(&repo, &["init", "-q"]).unwrap();
   let entry = repo.join("bin/devbin");
   let sealing = sealing();
   fs::write(&entry, &sealing).unwrap();
@@ -974,7 +960,7 @@ fn a_failed_seal_task_shows_the_lines_of_its_kept_errors_files() {
   let dir = TestDir::new("facade-errors");
   let repo = dir.path().join("repo");
   fs::create_dir_all(repo.join("bin/.devbin")).unwrap();
-  git(&repo, &["init", "-q"]).unwrap();
+  git_text(&repo, &["init", "-q"]).unwrap();
   let entry = repo.join("bin/devbin");
   let failing = failing();
   fs::write(&entry, &failing).unwrap();
@@ -1175,13 +1161,7 @@ fn secret_facade(state: &StateDir, value: &str, mode: u32) -> Fallible<Facade> {
   let file = secrets::file_of(&state.secrets(), &api);
   fs::write(&file, format!("{value}\n"))?;
   fs::set_permissions(&file, Permissions::from_mode(mode))?;
-  let host = Host::open(Config {
-    state: state.clone(),
-    policy,
-    launcher: Box::new(Session::new(CYBRID)),
-    workspaces: Box::new(Empty),
-  })?;
-  Ok(Facade::new(host, about()?))
+  facade_with(policy, state, Empty, Session::new(CYBRID))
 }
 
 // AT-81f8306a.97: a task of a verb that names a secret gets its value in the
@@ -1324,9 +1304,9 @@ fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
   let gate = Gate::new(dir.path()).unwrap();
   // The task holds the gate before it prints, so the test can let it go as
   // soon as the value shows.
-  let script = "exec 3< \"$1\"; printf '%s\\n' \"$CYBRI_TEST_KEY\"; cat <&3";
+  let script = hold_script("$1", r#"printf '%s\n' "$CYBRI_TEST_KEY""#);
   let job = Job {
-    steps: vec![step("sh", &["-c", script, "sh", gate.path()]).unwrap()],
+    steps: vec![step("sh", &["-c", &script, "sh", gate.path()]).unwrap()],
     codes: Vec::new(),
     verdict: Verdict::Pass,
   };
@@ -1334,17 +1314,12 @@ fn the_logs_of_a_running_task_with_a_secret_show_no_value() {
     .submit(&Caller::Local, submit_of("r1", &job).unwrap())
     .unwrap()
     .job;
-  let deadline = Instant::now() + PATIENCE;
-  let shown = loop {
-    let view = facade
-      .logs(&Caller::Local, default_logs(&id, None))
-      .unwrap();
-    if view.lines.total() > 0 {
-      break texts(&view.lines);
-    }
-    assert!(Instant::now() < deadline, "the task printed nothing");
-    thread::sleep(Duration::from_millis(10));
-  };
+  let shown = in_time(|| {
+    let view = facade.logs(&Caller::Local, default_logs(&id, None))?;
+    Ok((view.lines.total() > 0).then(|| texts(&view.lines)))
+  })
+  .unwrap()
+  .expect("the task printed nothing");
   assert_eq!(shown, ["[secret api]"]);
   gate.open();
   ended(&facade, &Caller::Local, slice::from_ref(&id)).unwrap();
@@ -1361,13 +1336,7 @@ fn approving_facade(state: &StateDir, approver: Option<Approver>) -> Fallible<Fa
       spec.class = EffectClass::Publish;
     }
   }
-  let host = Host::open(Config {
-    state: state.clone(),
-    policy,
-    launcher: Box::new(Session::new(CYBRID)),
-    workspaces: Box::new(Empty),
-  })?;
-  Ok(Facade::new(host, about()?))
+  facade_with(policy, state, Empty, Session::new(CYBRID))
 }
 
 /// The approver, as admission names it.
@@ -1418,19 +1387,7 @@ fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
     .cancel(&Caller::Local, JobRef { job: job.clone() })
     .unwrap();
   assert_eq!(cancelled.state, JobState::Ended);
-  let status = facade
-    .status(&Caller::Local, view(&job, Budget::DEFAULT))
-    .unwrap();
-  let ends: Vec<Option<TaskEnd>> = status
-    .tasks
-    .items()
-    .iter()
-    .map(|task| task.end.clone())
-    .collect();
-  let not_run = Some(TaskEnd::NotRun {
-    why: NotRun::JobCancelled,
-  });
-  assert_eq!(ends, [not_run]);
+  assert_eq!(task_ends(&facade, &job).unwrap(), [not_run()]);
   assert!(
     facade
       .approvals_list(&approver().unwrap())

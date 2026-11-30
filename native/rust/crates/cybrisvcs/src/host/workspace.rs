@@ -416,5 +416,32 @@ fn git_failed(what: &'static str, output: &Output) -> WorkspaceError {
   }
 }
 
+/// Runs git with `args` in the repository at `dir`, as the host runs it,
+/// and gives its stdout without its last newline: the one git of the tests'
+/// repositories, in this crate and in cybrid's. Another crate's tests have
+/// it through the feature `testing`, which only a dev-dependency turns on.
+#[cfg(any(test, feature = "testing"))]
+pub fn git_text(dir: &Path, args: &[&str]) -> Result<String, WorkspaceError> {
+  let stdout = git_in(dir, args, "do what a test asks")?;
+  let text = String::from_utf8(stdout).map_err(|error| WorkspaceError::Io {
+    what: "read a test's git output as text",
+    source: io::Error::new(io::ErrorKind::InvalidData, error),
+  })?;
+  Ok(text.trim_end().to_owned())
+}
+
+/// Commits what is staged in the repository at `repo` with `message`, and
+/// gives the commit: the one commit step of the tests' repositories, in
+/// this crate and in cybrid's.
+#[cfg(any(test, feature = "testing"))]
+pub fn commit_staged(repo: &Path, message: &str) -> Result<Rev, WorkspaceError> {
+  git_text(repo, &["commit", "--quiet", "--message", message])?;
+  let head = git_text(repo, &["rev-parse", "HEAD"])?;
+  Rev::parse(&head).map_err(|error| WorkspaceError::Io {
+    what: "read the id of a test's commit",
+    source: io::Error::new(io::ErrorKind::InvalidData, error),
+  })
+}
+
 #[cfg(test)]
 mod tests;

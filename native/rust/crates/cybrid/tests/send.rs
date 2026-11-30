@@ -19,12 +19,13 @@ use std::time::SystemTime;
 
 use cybrisvcs::fatline::client::{Client, ClientError};
 use cybrisvcs::fatline::send::{SEND_REF, SendError, Sent, SentBundle, send_in};
+use cybrisvcs::host::workspace::git_text;
 use cybrisvcs::model::ids::{RepoName, Rev, Sha256};
 use cybrisvcs::model::tree::{Held, MAX_CHUNK_BYTES, TreeHave};
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::method::Method;
 
-use crate::support::{Daemon, Fallible, Home, REPO, client, clone_of, commit_file, full_home, git};
+use crate::support::{Daemon, Fallible, Home, REPO, client, clone_of, commit_file, full_home};
 
 /// `len` bytes that do not compress: a chain of SHA-256 digests.
 fn noise(len: usize) -> Vec<u8> {
@@ -47,7 +48,7 @@ fn size_of(bytes: &[u8]) -> Fallible<u64> {
 fn new_repository(home: &Home, name: &str) -> Fallible<PathBuf> {
   let path = home.dir.path().join(name);
   fs::create_dir(&path)?;
-  git(&path, &["init", "--quiet"])?;
+  git_text(&path, &["init", "--quiet"])?;
   Ok(path)
 }
 
@@ -187,7 +188,7 @@ fn a_revision_that_names_no_commit_of_the_repository_is_the_callers_error() {
   let repo = RepoName::parse(REPO).unwrap();
   // A full id that names no object, and the id of the commit's tree.
   let nothing = Rev::parse(&"0".repeat(home.rev.as_str().len())).unwrap();
-  let tree = Rev::parse(&git(&clone, &["rev-parse", "HEAD^{tree}"]).unwrap()).unwrap();
+  let tree = Rev::parse(&git_text(&clone, &["rev-parse", "HEAD^{tree}"]).unwrap()).unwrap();
 
   for rev in [nothing, tree] {
     match send_in(&mut client, &repo, &rev, &clone, &scratch) {
@@ -225,14 +226,14 @@ fn a_send_leaves_the_clients_repository_as_it_was() {
   let tip = commit_file(&clone, "a-file", b"a line\n").unwrap();
   let scratch = scratch(&home).unwrap();
   let git_dir = clone.join(".git");
-  let refs = git(&clone, &["for-each-ref"]).unwrap();
+  let refs = git_text(&clone, &["for-each-ref"]).unwrap();
   let files = files_of(&git_dir).unwrap();
   let _daemon = Daemon::start(&home, "cybrid.log").unwrap();
   let mut client = client(&home).unwrap();
   let repo = RepoName::parse(REPO).unwrap();
 
   went(send_in(&mut client, &repo, &tip, &clone, &scratch).unwrap()).unwrap();
-  assert_eq!(git(&clone, &["for-each-ref"]).unwrap(), refs);
+  assert_eq!(git_text(&clone, &["for-each-ref"]).unwrap(), refs);
   assert!(!refs.contains(SEND_REF), "{refs}");
   assert_eq!(
     files_of(&git_dir).unwrap(),

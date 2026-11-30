@@ -10,7 +10,7 @@ pub use testkit::dir::TestDir;
 
 use crate::host::registry::Record;
 use crate::host::view::About;
-use crate::host::workspace::git;
+use crate::host::workspace::{commit_staged, git_text};
 use crate::job::comlog::Entry;
 use crate::job::files::{JobSpec, Program};
 use crate::job::machine::Rules;
@@ -77,21 +77,13 @@ pub fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
   }
 }
 
-/// Runs git in `dir` as the host runs it, and gives its stdout without its
-/// last newline. A commit takes the fixed identity that the host gives each
-/// git command.
+/// Runs git in `dir` by [`git_text`], as the host runs it, and gives its
+/// stdout without its last newline. A commit takes the fixed identity that
+/// the host gives each git command. A failure fails the test at the line
+/// that calls this.
+#[track_caller]
 pub fn git_ok(dir: &Path, args: &[&str]) -> String {
-  let output = git(dir).unwrap().args(args).output().unwrap();
-  assert!(
-    output.status.success(),
-    "git {args:?} in {}: {}",
-    dir.display(),
-    String::from_utf8_lossy(&output.stderr)
-  );
-  String::from_utf8(output.stdout)
-    .unwrap()
-    .trim_end()
-    .to_owned()
+  git_text(dir, args).unwrap()
 }
 
 /// Adds the file `name` to the repository at `repo`, commits it, and gives
@@ -99,8 +91,7 @@ pub fn git_ok(dir: &Path, args: &[&str]) -> String {
 pub fn commit(repo: &Path, name: &str) -> Rev {
   fs::write(repo.join(name), format!("{name}\n")).unwrap();
   git_ok(repo, &["add", name]);
-  git_ok(repo, &["commit", "--quiet", "--message", name]);
-  Rev::parse(&git_ok(repo, &["rev-parse", "HEAD"])).unwrap()
+  commit_staged(repo, name).unwrap()
 }
 
 /// The time of each entry of a [`record`].
