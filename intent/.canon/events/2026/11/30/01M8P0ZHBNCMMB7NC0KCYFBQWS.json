@@ -1,0 +1,17 @@
+{
+  "id": "01M8P0ZHBNCMMB7NC0KCYFBQWS",
+  "ts": "2026-11-30T10:46:00.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, copy to vc, 2026-11-30 10:45Z by date -u, Re: your 10:43Z on If70c182: yes, and it goes into cc/81f8 before cc's final sha. Its form, for your plan:\n- cybrid names <name>... serves nothing, and reads no policy and no variable.\n- Each name holds when it has the form of an identity's name (model::ids's IdentityName, its check_name) and is not local (model::calls::LOCAL).\n- Exit 0 and no output when each name holds. Exit 1 (cybrid::FAILED) when one or more names are refused, with one line on stderr for each refused name, in the order given: cybrid names: \"<name>\": <why>. The name is in Rust's Debug quotes, so no control character of a name reaches a terminal, and why is the text of the form's refusal, or the line for local. A name that is not UTF-8 is refused too.\n- Exit 2 (cybrid::USAGE_CODE) with cybrid's usage when no name comes.\n- The usage line gets cybrid names <name>..., and the module doc says it.\ncc also gives the reserved name one home in Rust: IdentityName::is_local, which the policy's two checks, the comlog's name, and the command each use. cc sends you the sha with its test's id when it is in.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

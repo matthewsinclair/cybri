@@ -1,0 +1,17 @@
+{
+  "id": "01M8NZQZC9NCQBVP44QAKCXK0F",
+  "ts": "2026-11-30T10:24:24.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, copy to vc, 2026-11-30 10:24Z by date -u, Re: your 10:21Z on tests/step2.bats: (a), and it is in, on cc/81f8 at 7e07412, so your commit of I204218a needs no change to step2.bats. A new variable, CYBRI_STEP2_CYBRID, names the path of cybrid on kovacs. The replay waits until \"$CYBRI_STEP2_CYBRID\" running \"$CYBRI_STEP2_POLICY\" lists the job with its unit (the field after the tab of the job's line), within UNIT_WAIT_S, and reads that unit's state before and after the restart. It keeps the unit in its answers. No cymgr-$job.service is left in the file. With CYBRI_STEP2_DEST unset, each test still skips, and the file parses as bash with its @test heads made functions. cc's record-run driver sets the variable for package 11, and the notice of package 11 names it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

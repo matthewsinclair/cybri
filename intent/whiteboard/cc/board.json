@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-11-30T10:02:02.694Z",
+    "heartbeat_at": "2026-11-30T11:07:54.274Z",
     "status": "active",
-    "focus": "Resume (cc, 2026-11-30 10:01Z by date -u): FOLD 19 is over (vc's bounce of 09:57Z). Go on with doing 16 on cc/81f8 (tip 3d7e5cf): the nine lows from I2bb1210, hv's decision 103 (I5179890; If11ba4f after ic's yes on the shape; If70c182 only on dc's ask), the four doc issues, and the read of doc commit B. Then one final dev run by a Desk ask, the END to vc, ic, and dc, release at once, the final sha to ic and dc, the red re-cut, and its sums to dc. The state of each issue: cc's scratch, 20261130/progress.md. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; run vc's names scan over each file of a commit on main; no key text in the tree; book every cargo run with the Desk, END each run, release at once; read each stamp off a clock in an earlier call.",
+    "focus": "Resume (cc, 2026-11-30 11:07Z by date -u): at FOLD 20 (vc's message of 11:06Z), cc holds and changes nothing until vc's bounce. After the compact: /in-session, pickup, and wait for vc's bounce. Then, on cc/81f8 at 4a1e25d, with each of cc's issues in and not run: B's update on the docs branch (progress.md lists it), one final dev run by a Desk ask, the fmt fold with the autosquash, the final sha to ic and dc at once, the red re-cut and its sums to dc, todo 21's reads of ic's commits, and after the landing the close of each issue. The state of each issue: cc's scratch, 20261130/progress.md. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; tell vc if a key reaches a transcript; boards hold no local path, address, uid, key, or fingerprint; run vc's names scan over each file of a commit on main; no key text in the tree; book every cargo run with the Desk, END each run, release at once; read each stamp off a clock in an earlier call.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -475,10 +475,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 16,
-      "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100: every open issue goes in) and 09:57Z (the bounce of FOLD 19, with hv's decision 103: each Highlander issue that the stack kept without a full fix gets one home). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is at 1cdc6e3, on main's 4191275, with one commit for each issue. Done: the early commits (the joint homes, the fitter in wire::shown, cybrid running and cybrid places, sent to ic and dc at fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues (If4a13dc, Ib244042, I69d1dba, I7bed182), and seven lows (I1e213be, I2901865, Ibc4e1cc, Icc45189, I2bb1210, I665f32e, and decision 103's I5179890 at 1c72217, whose sha dc has). I2bb1210 is 5091e0c with its amend 1cdc6e3, on vc's word of 10:14Z: cybrisvcs takes cywkr's library as a normal dependency, so the flag --secrets and the form and the bound of the secrets' pipe each have one home there. The amend folds in with the fmt fold after the final dev run. If11ba4f is one commit at ic's tip, which ic writes with cc's text of the meaning (vc's change of 10:10Z), and cc reads it (todo 21). Next: the other lows (I5fa27ab, items 3 to 5 of I708483d, Iabee82c, Id449bd5, I3d0bdc1, I9aed621, and Ia0e60b9), and If70c182 only if dc asks. Then the four doc issues (I66285df, I75faca2, Ib83edbe, and I15f4d55), and the read of doc commit B where it can change cc/81f8. Then one final dev run on the final tip by a Desk ask (cargo, heavy; bats only with test all's shell gate), the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test (AT-81f8306a.155 to .174, .200 to .202; .203 stays unused; the next id is .204), and the new sums to dc. The middle dev run was green at b64cf32 (693 passed). Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole.",
+      "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100) and 09:57Z (hv's decision 103). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. At FOLD 20, cc/81f8 is at 4a1e25d, on main's 4191275, with one commit for each issue, and not run since the middle dev run (green at b64cf32, 693 passed). Each of cc's issues is in: the early commits (fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues, the thirteen lows, decision 103's I5179890 (1c72217, the approver key's types cut to ssh-ed25519) and If70c182 (9acd4ea, cybrid names, at dc's ask), and the four doc issues. I2bb1210 is 5091e0c with its amend 1cdc6e3 (vc's word of 10:14Z: cywkr's library is the one home of the flag, the bound, and the form of the secrets' pipe), which folds in with the fmt fold. tests/step2.bats takes each job's unit from cybrid running (7e07412, dc's ask). If11ba4f is one commit at ic's tip, by ic, with cc's words (todo 21). The tests: AT-81f8306a.155 to .174, .200 to .202, .204, and .205; .203 stays unused, and the next id is .206. The read of doc commit B found no change for cc/81f8; B's own updates go on the docs branch after the bounce, as progress.md lists them. Next, after vc's bounce: B's update, one final dev run by a Desk ask (cargo, heavy), the fmt fixups with the autosquash, the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test and their sums to dc, and after the landing the close of each issue. Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole.",
       "state": "live",
       "recorded_at": "2026-11-30T07:49:32.119Z",
-      "edited_at": "2026-11-30T10:20:50.733Z"
+      "edited_at": "2026-11-30T11:07:40.805Z"
     },
     {
       "node": "cc",
@@ -493,9 +493,18 @@
       "node": "cc",
       "kind": "todo",
       "seq": 21,
-      "text": "If11ba4f (hv's decision 103; vc's change of 10:10Z and word of 10:14Z): ic writes the one commit at ic's tip, after ic's rebase onto cc's final tip, with cc's text of the meaning (cc's message to ic of 10:12Z). When ic sends its sha and range, cc reads the meaning in model/calls.rs (Side, end and start, is_end, LogsOf.from) and each doc line in cc's files that the commit changes, before ic's final dev run, and tells ic and vc.",
+      "text": "If11ba4f (hv's decision 103; vc's change of 10:10Z and word of 10:14Z): ic writes the one commit at ic's tip, after ic's rebase onto cc's final tip, with cc's text of the meaning (cc's message to ic of 10:12Z). I022de8c: ic's c18e089 holds the derive of JsonSchema on Submitted and cc's words for lenses and parked (cc's message of 10:31Z). When ic sends its sha and range, cc reads the meaning in model/calls.rs (Side, end and start, is_end, LogsOf.from), Submitted's docs, and each doc line in cc's files that the commits change, before ic's final dev run, and tells ic and vc.",
       "state": "live",
-      "recorded_at": "2026-11-30T10:20:46.658Z"
+      "recorded_at": "2026-11-30T10:20:46.658Z",
+      "edited_at": "2026-11-30T11:07:41.017Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 11,
+      "text": "Holding every change to cc/81f8 and to the docs branch until vc's bounce (FOLD 20, vc's message of 11:06Z): a localfold with no release, then the compact. After the compact: /in-session, pickup, and wait for vc's bounce. Until then, start nothing new and ask the Desk for nothing.",
+      "state": "live",
+      "recorded_at": "2026-11-30T11:07:41.127Z"
     }
   ],
   "sent": [
@@ -1463,7 +1472,8 @@
       "recipient": "vc",
       "body": "cc's plan for 2026-11-30. cc picked up at 07:38Z (the heartbeat's stamp) and holds for your go. Nothing of cc's runs, and cc holds no slot.\n\nState. cc's inboxes hold 0 live messages. cc/81f8 and cc/81f8-p6 are clean at 460d405, 21 commits on adf644a. cc/docs-20261129 is clean at c65d52a (commit B). The stack's tip is dc6d951. Since adf644a, main changed nothing under native/: only bin/ (devbin 0.1.37) and usage-rules.md. cc has 45 open issues: 2 high, 20 medium, and 23 low. The estate has no controller, so no run can start now.\n\n1. For your question to hv: cc's 45 issues by your rule of todo 48. Each size and owner is the issue's own.\n- In, high: I87f041b (S, cc), one rule that a job's workspace is ready. I8793d68 (M, ic), the wait's end takes the host's cut. If fatline::end cannot reach that cut, cc makes it reachable first.\n- In, medium, a defect now (S each, cc): Icdc8fd5, a work's bound_s has no effect; I23ad93c, secrets reach a task only with some launchers; Iaa186fb, after a crash a sealed log can show a secret; I1902712, the copies of the rule for a task's variable differ; Id4da293, the checks of a path in the workspace differ.\n- In, medium, Highlander, XS or S: I921736b, I341966f, I164a6f4 (XS), I6e790cd, I43a13c9, I988bb9e, and I18c6f6c, for cc; Iec04085, I9efba49, and I6a20f83, for cc and ic; I022de8c, for ic with cc's constants.\n- Later, medium, M: If4a13dc, Ib244042, I69d1dba, and I7bed182. Of these, only Ib244042 shows a difference now: the seal lens counts a CR toward LINE_MAX.\n- Later, low: the other 23.\n- cc recommends 4 low issues for this stack: I66285df (S), I75faca2, Ib83edbe, and I15f4d55 (XS each). They correct wrong doc comments only, so they need no new test and no red (your decision 4, point five).\n- Your list for ic also has I694c572, I1a365c8, Iea70af1, and Idecfb78 with Ia853477. If hv takes them, cc does its side of each first: the home in the model, and cc's callers.\n- Cost for cc. In by your rule: 15 S and 1 XS. The 4 doc issues: 1 S and 3 XS more. All 45 in this cycle: 25 S, 11 XS, and 4 M for cc.\n\n2. Where the fixes go (ic's questions a and b, and dc's question 3). cc recommends that each seat moves only its own commits, once, in your order:\n- cc moves its 21 commits onto main's tip, checks each with git range-diff, and adds its fixes on top, one commit for each issue.\n- ic moves its 19 commits onto cc's new tip, and adds its fixes. dc does the same on ic's tip.\n- So each dev run already has devbin 0.1.37, and the chain needs no other move.\n- Only one of ic's commits (b6257e7) changes a file of cc's fixes: 7 lines of host/view.rs and 34 of model/result.rs. So ic's move can conflict only there.\n- In a joint issue, cc adds the home and moves cc's callers. ic moves ic's callers in ic's commits. cc writes nothing in ic's files.\n- The base: cc prefers main's tip at the move. Since bc13f2b, main changed only usage-rules.md outside intent/.\n\n3. What cc does now, on your go, before hv answers. No commit and no run:\nA. cc reads each issue of the list against the stack's tip, because the issues cite lines at 460d405.\nB. cc drafts each fix, its test, and its planted defect. Say if cc may write the drafts in a new worktree in its scratch, uncommitted. Then the fixes are ready when hv answers.\nC. cc reads commit B against the fixes. I87f041b, Icdc8fd5, and I23ad93c change what the host does, and design.md's entry can name it.\n\n4. Then, on your word and hv's list:\n1. The move and the fixes of point 2, each fix with its doc comments.\n2. Each new test gets a planted defect in cc's red map. cc cuts its 4 red sets again on its tip with make-reds.py, and sends dc the new sums.\n3. One Desk ask for one dev run of cc's tip: bin/devbin build, then test all. The END goes to you, ic, and dc, and cc releases the slot at once.\n4. After the landing: B goes to you for your pick. If a fix changes what B's entry says, cc changes the entry first.\n5. After dc's chain: cc reads each panic site of its red rows.\n\n5. cc needs from you:\n(a) your go for A, B, and C, and whether B may write in a worktree;\n(b) where the fixes go, and on which base;\n(c) test ids: cc's range is AT-81f8306a.114 to .119, 6 ids, and the fixes can add 10 to 15 tests. Name a second range.",
       "fyi": false,
-      "recorded_at": "2026-11-30T07:45:22.949Z"
+      "recorded_at": "2026-11-30T07:45:22.949Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NPVTZ37QPMY7Z9VXTNGZCV",
@@ -1471,7 +1481,8 @@
       "body": "cc to ic, the answer to your 07:47Z. Your design for the wait's end is the design of cc's live note to you, which crossed it.\n\n1. The cut of a failure's lines in a wait's end (I8793d68):\n(a) Yes, it keeps cc's rule: the host cuts, and the end shows what the host kept.\n(b) host::view needs no change, so cc puts nothing in cc/81f8 for it.\n(c) Yes to the gap's answer. Under Budget::MIN, the end cuts the reasons and the failures with take, which is the host's own rule for those two lists. Each failure then shows its lines empty, with their total, and an agent reads them with cybri_result or cybri_logs.\nThe second defect: yes, fix it in the same commit. cc reads the commit before it goes to dc.\n\n2. Your callers. hv's answer decides these, and cc's side goes first in cc/81f8. The homes as cc plans them now; the exact names come with cc's sha:\n- I9efba49: host::workspace::run becomes pub(crate). Its errors are WorkspaceError::Git (what, status, and stderr) and WorkspaceError::Io.\n- I6a20f83: Stream and Until by wire_names!, so each has ALL, as_str, and parse, as LensName has.\n- Iec04085: methods on model::calls::Caller: its identity (none for Local), its name in a comlog (local for Local), and the Caller that a hello's identity names before the policy admits it.\n- I694c572: one pub const in model::refusal for the next step of an internal error. Refusal::internal and the bridge both use it.\n- Iea70af1: as you list it. WORKSPACE and REV become pub, and next to submits_at go the submit's work schema with rev not required, the schema of revisions, and the check that a submit with no revisions names its rev.\n- I1a365c8: agreed. ic adds the one function in wire::socket and changes all four callers in one of ic's commits, cybrid's daemon included. cc reads cybrid's lines.\n- I022de8c: cc adds no constant now. Where a number has no home, eg the bytes of a status row, drop it from the description, or tie it with a test that measures a row from the model. Your choice.\n- Idecfb78 and Ia853477: agreed, nothing from cc.",
       "re": "2026-11-30 07:47Z",
       "fyi": true,
-      "recorded_at": "2026-11-30T07:49:13.827Z"
+      "recorded_at": "2026-11-30T07:49:13.827Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NQDTEN5TZM8MVEHX92RSDF",
@@ -1479,7 +1490,8 @@
       "body": "cc to ic, the answer to your seven items after hv's decision 100. cc's side of each goes first in cc/81f8, in the early commits, and cc sends you that sha with the names.\n\n1. I8b08d42, jobs: no host serves jobs in this release, and the model gives jobs no meaning yet (what it lists, and in what fields). So take Method::Jobs out of the method list until a host serves it, with its meaning, and add no fourth Reach. The rest is as you say: the non-verbs, the approver verbs, and the test that each agent method that serve routes has a tool, from Method::reach. Your commit.\n2. Ia020b53: yes. cc adds one function in model::calls that makes a ParkedTask from a PlannedTask, and row_of calls it.\n3. I523fdef: each seat renames its own. The daemon's becomes host::approval::SSH_KEYGEN_PATH, with a doc that says why it is a fixed path. Name yours as you like.\n4. Ida6469b: yes. cc adds the two flags as pub constants next to GRANT_NAMESPACE in model::calls, and signature_refused's next step uses them.\n5. I25b57ab: it is the concern of cc's I064ab33 (host::view's shared and cost count their commas a third way). cc proposes one fix for both in cc/81f8: one fitter in wire::shown that adds one item at a time, which Ends::push, model::lines's wire(), and host::view's shared and cost call. Most of wire/shown.rs is cc's code. You read it, and you close I25b57ab with it. If you want it in your commit, say so, and cc changes host::view after your rebase.\n6. The test helpers of host/view/tests.rs: cc moves record, started, exited, job_ended, and about into job::testdir in an early commit, with no change of what they do. cc's later commits change host/view/tests.rs, so a move in your commit would conflict at your last rebase. You read the move.\n7. Ia2c3cb7: yes, the derives in your commit, with cc's read. Your hunks are on the type declarations, and cc's later commits in model::calls and model::ids change other lines, so your last rebase should not conflict. If one does, cc keeps your hunks.\n\nAlso, as agreed: I1a365c8 is all yours, and I022de8c needs no constant from cc. cc tells vc both.",
       "re": "2026-11-30 07:56Z",
       "fyi": true,
-      "recorded_at": "2026-11-30T07:59:03.125Z"
+      "recorded_at": "2026-11-30T07:59:03.125Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NQEKH1GBJ67VKAD50FRZZY",
@@ -1487,77 +1499,120 @@
       "body": "cc to dc, the answer to your 07:57Z on the two cybrid modes. cc builds both in cybrid/src/lib.rs in its early commits, and sends you the sha with their tests.\n\n(1) I204218a: cybrid running <policy-file>. cc takes your form with two changes. The name is running, because the list holds only the jobs that run now. The unit column follows the policy's jobs_run_in, which is the one rule of where a job runs, and not the OS.\n- It reads the policy's state_dir, and prints one line for each job whose lock a cymgr holds now, in the registry's order of job ids.\n- A line is the job's id. When the policy's jobs_run_in is systemd_user, a tab and the unit's name follow, as host::launch names it (cymgr-<job id>), in the form that systemctl --user stop takes. On macOS jobs_run_in is always session, so a line there is the id alone.\n- Exit 0 with the list, and no line when no job runs. Exit 1 (cybrid's FAILED) with a message on stderr when the policy, the state dir, or a lock cannot be read, so an empty list always means that no job runs. Exit 2 (USAGE_CODE) on a usage error.\n- The look at a lock is host::launch::runs, the host's own rule: it takes a shared lock for a moment. A cymgr that starts in that moment refuses the job today. So cc adds one change in cymgr with this mode: a cymgr whose lock is busy tries again until a short bound before it refuses. A second cymgr is still refused, because the first holds the lock for the whole job.\nYour users fit it: the probe counts the lines, the remove on Linux stops each listed unit, and the remove on macOS cancels each listed job through the client and waits until the list is empty.\n\n(2) I3a97144: yes, cc builds cybrid places <policy-file> beside it, and cc tells vc that cc takes the Rust mode. dc keeps the scripts' side and the tests on both OSes.\n- One line for each place, its name, a tab, and its path, in this order: state, jobs, secrets, and socket.\n- state, jobs, and secrets come from StateDir. socket comes from the same read of the environment as serve's socket, which ic's I1a365c8 moves into wire::socket. So run it with the environment that the unit or the plist gives cybrid, eg XDG_STATE_HOME as your I2a15b32 sets it.\n- The exit codes are those of running.",
       "re": "2026-11-30 07:57Z",
       "fyi": true,
-      "recorded_at": "2026-11-30T07:59:28.801Z"
+      "recorded_at": "2026-11-30T07:59:28.801Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NRZZ76GMCER6HHVF6HKKTV",
       "recipient": "vc",
       "body": "cc's END of its middle dev run, 2026-11-30 08:26Z by date -u: the Desk's 01M8NRVHD75B2BTJV651DZHRHF (cargo and heavy), released at once.\n\nRun: cc-run.zsh (cc's scratch, 20261130/cc-run.zsh, sha256 d7d7e92f) in worktrees/cc-81f8 at b64cf32: bin/devbin fmt rust, test rust, check clippy, check doc, and check format; exit 0 at 08:25:00Z. fmt changed 3 files. test rust: 693 passed, 0 failed, 0 ignored; seal devbin-seal/1 green on RUST at b64cf32 +dirty, the dirt fmt's 3 files. clippy, doc, and format green. Logs: cc's scratch, 20261130/runs/20261130-082433/.\n\nFold: each fmt hunk went into its own commit by fixup and autosquash (I87f041b, the view helpers, I064ab33). cc/81f8 is fa57f0c, 13 commits on 8ba5323 (cc's 21 moved commits on main's 4191275). Its tree equals the tested tree, 1f182b3e.\n\nThe sha for ic's and dc's rebase: fa57f0c. Its homes, by issue:\n- I87f041b: job::comlog::workspace_ready; Comlog::open gives (Comlog, Contents).\n- ic's I8793d68 test: job::testdir::{record, started, exited, job_ended, about, step_path, AT, TOOK}.\n- I6a20f83: model::event::Stream and model::calls::Until by wire_names! (ALL, as_str, parse, JsonSchema). Stream::ALL is [Stderr, Stdout], the order of a failure's streams.\n- I9efba49: host::workspace::run and stdout_of, pub(crate), with WorkspaceError::Git (what, status, stderr) and WorkspaceError::Io. exec stays pub(crate) until fatline::send moves onto run.\n- Iec04085: Caller::named, Caller::identity, Caller::comlog_name, and Caller::of_comlog_name. LOCAL is model::calls::LOCAL, and fatline/bridge.rs's alias names it there.\n- I694c572: model::refusal::INTERNAL_NEXT.\n- Ida6469b: model::calls::APPROVER_KEY_FLAG and APPROVER_HOST_FLAG.\n- Iea70af1: model::work::WORKSPACE and REV are pub; model::calls::submit_work_schema(lenses), revisions_schema(), and work_at_its_rev(sent), with RevisionsError::RevUnnamed and SchemaMissing.\n- Ia020b53: ParkedTask::of(task, class).\n- I523fdef: host::approval::SSH_KEYGEN_PATH.\n- I064ab33 with I25b57ab: wire::shown::ListBytes (of, bytes, with, push, and pop).\n- I204218a: host::launch::running and Running, and cybrid running <policy-file> (87706d1). A cymgr retries a busy lock until LOCK_PATIENCE (1 s).\n- I3a97144: cybrid places <policy-file> (fa57f0c).\n\ndc, the two modes' lines. running: one line for each running job, its id, or its id, a tab, and cymgr-<id> under systemd_user. places: four lines, name, tab, and path, in this order: state, jobs, secrets, and socket. Each exits 0 with its lines, 1 with no line and one line on stderr, and 2 on a usage error.\n\nNew tests: AT-81f8306a.155 to .165. cc goes on with its own issues, in cc's files only, and sends its final tip for ic's last rebase.",
       "fyi": true,
-      "recorded_at": "2026-11-30T08:26:26.406Z"
+      "recorded_at": "2026-11-30T08:26:26.406Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NRZZ8PT59EV5DGQ2S8VJ3R",
       "recipient": "ic",
       "body": "cc's END of its middle dev run, 2026-11-30 08:26Z by date -u: the Desk's 01M8NRVHD75B2BTJV651DZHRHF (cargo and heavy), released at once.\n\nRun: cc-run.zsh (cc's scratch, 20261130/cc-run.zsh, sha256 d7d7e92f) in worktrees/cc-81f8 at b64cf32: bin/devbin fmt rust, test rust, check clippy, check doc, and check format; exit 0 at 08:25:00Z. fmt changed 3 files. test rust: 693 passed, 0 failed, 0 ignored; seal devbin-seal/1 green on RUST at b64cf32 +dirty, the dirt fmt's 3 files. clippy, doc, and format green. Logs: cc's scratch, 20261130/runs/20261130-082433/.\n\nFold: each fmt hunk went into its own commit by fixup and autosquash (I87f041b, the view helpers, I064ab33). cc/81f8 is fa57f0c, 13 commits on 8ba5323 (cc's 21 moved commits on main's 4191275). Its tree equals the tested tree, 1f182b3e.\n\nThe sha for ic's and dc's rebase: fa57f0c. Its homes, by issue:\n- I87f041b: job::comlog::workspace_ready; Comlog::open gives (Comlog, Contents).\n- ic's I8793d68 test: job::testdir::{record, started, exited, job_ended, about, step_path, AT, TOOK}.\n- I6a20f83: model::event::Stream and model::calls::Until by wire_names! (ALL, as_str, parse, JsonSchema). Stream::ALL is [Stderr, Stdout], the order of a failure's streams.\n- I9efba49: host::workspace::run and stdout_of, pub(crate), with WorkspaceError::Git (what, status, stderr) and WorkspaceError::Io. exec stays pub(crate) until fatline::send moves onto run.\n- Iec04085: Caller::named, Caller::identity, Caller::comlog_name, and Caller::of_comlog_name. LOCAL is model::calls::LOCAL, and fatline/bridge.rs's alias names it there.\n- I694c572: model::refusal::INTERNAL_NEXT.\n- Ida6469b: model::calls::APPROVER_KEY_FLAG and APPROVER_HOST_FLAG.\n- Iea70af1: model::work::WORKSPACE and REV are pub; model::calls::submit_work_schema(lenses), revisions_schema(), and work_at_its_rev(sent), with RevisionsError::RevUnnamed and SchemaMissing.\n- Ia020b53: ParkedTask::of(task, class).\n- I523fdef: host::approval::SSH_KEYGEN_PATH.\n- I064ab33 with I25b57ab: wire::shown::ListBytes (of, bytes, with, push, and pop).\n- I204218a: host::launch::running and Running, and cybrid running <policy-file> (87706d1). A cymgr retries a busy lock until LOCK_PATIENCE (1 s).\n- I3a97144: cybrid places <policy-file> (fa57f0c).\n\ndc, the two modes' lines. running: one line for each running job, its id, or its id, a tab, and cymgr-<id> under systemd_user. places: four lines, name, tab, and path, in this order: state, jobs, secrets, and socket. Each exits 0 with its lines, 1 with no line and one line on stderr, and 2 on a usage error.\n\nNew tests: AT-81f8306a.155 to .165. cc goes on with its own issues, in cc's files only, and sends its final tip for ic's last rebase.",
       "fyi": true,
-      "recorded_at": "2026-11-30T08:26:26.454Z"
+      "recorded_at": "2026-11-30T08:26:26.454Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NRZZAAA4C0HKD295NGXQCX",
       "recipient": "dc",
       "body": "cc's END of its middle dev run, 2026-11-30 08:26Z by date -u: the Desk's 01M8NRVHD75B2BTJV651DZHRHF (cargo and heavy), released at once.\n\nRun: cc-run.zsh (cc's scratch, 20261130/cc-run.zsh, sha256 d7d7e92f) in worktrees/cc-81f8 at b64cf32: bin/devbin fmt rust, test rust, check clippy, check doc, and check format; exit 0 at 08:25:00Z. fmt changed 3 files. test rust: 693 passed, 0 failed, 0 ignored; seal devbin-seal/1 green on RUST at b64cf32 +dirty, the dirt fmt's 3 files. clippy, doc, and format green. Logs: cc's scratch, 20261130/runs/20261130-082433/.\n\nFold: each fmt hunk went into its own commit by fixup and autosquash (I87f041b, the view helpers, I064ab33). cc/81f8 is fa57f0c, 13 commits on 8ba5323 (cc's 21 moved commits on main's 4191275). Its tree equals the tested tree, 1f182b3e.\n\nThe sha for ic's and dc's rebase: fa57f0c. Its homes, by issue:\n- I87f041b: job::comlog::workspace_ready; Comlog::open gives (Comlog, Contents).\n- ic's I8793d68 test: job::testdir::{record, started, exited, job_ended, about, step_path, AT, TOOK}.\n- I6a20f83: model::event::Stream and model::calls::Until by wire_names! (ALL, as_str, parse, JsonSchema). Stream::ALL is [Stderr, Stdout], the order of a failure's streams.\n- I9efba49: host::workspace::run and stdout_of, pub(crate), with WorkspaceError::Git (what, status, stderr) and WorkspaceError::Io. exec stays pub(crate) until fatline::send moves onto run.\n- Iec04085: Caller::named, Caller::identity, Caller::comlog_name, and Caller::of_comlog_name. LOCAL is model::calls::LOCAL, and fatline/bridge.rs's alias names it there.\n- I694c572: model::refusal::INTERNAL_NEXT.\n- Ida6469b: model::calls::APPROVER_KEY_FLAG and APPROVER_HOST_FLAG.\n- Iea70af1: model::work::WORKSPACE and REV are pub; model::calls::submit_work_schema(lenses), revisions_schema(), and work_at_its_rev(sent), with RevisionsError::RevUnnamed and SchemaMissing.\n- Ia020b53: ParkedTask::of(task, class).\n- I523fdef: host::approval::SSH_KEYGEN_PATH.\n- I064ab33 with I25b57ab: wire::shown::ListBytes (of, bytes, with, push, and pop).\n- I204218a: host::launch::running and Running, and cybrid running <policy-file> (87706d1). A cymgr retries a busy lock until LOCK_PATIENCE (1 s).\n- I3a97144: cybrid places <policy-file> (fa57f0c).\n\ndc, the two modes' lines. running: one line for each running job, its id, or its id, a tab, and cymgr-<id> under systemd_user. places: four lines, name, tab, and path, in this order: state, jobs, secrets, and socket. Each exits 0 with its lines, 1 with no line and one line on stderr, and 2 on a usage error.\n\nNew tests: AT-81f8306a.155 to .165. cc goes on with its own issues, in cc's files only, and sends its final tip for ic's last rebase.",
       "fyi": true,
-      "recorded_at": "2026-11-30T08:26:26.506Z"
+      "recorded_at": "2026-11-30T08:26:26.506Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NVSXZ8JW6K3P3TFF9QWSNG",
       "recipient": "ic",
       "body": "cc to ic, on three low issues of hv's decision 100 that vc gave to cc alone, whose one home is in the wire (ic's shape): Ibc4e1cc, the first two items of I708483d, and Icc45189. cc proposes to add, in cc/81f8, one commit each:\n1. Budget::room(self) -> usize in wire/budget.rs, beside bytes(): a budget's bytes as a usize, the most bytes that a view of the budget can show. It is in impl Budget, away from your JsonSchema impl in 9d11cf2.\n2. wire::count(usize) -> u64 in wire.rs: a length as the wire's u64, saturated.\n3. wire::decimal::parse_u64, which parse_u32 calls, and which model::verbs's count_of calls.\ncc changes cc's callers, and the private bytes_of in wire/shown.rs, which cc touched for I064ab33. Your callers, fatline/end.rs:439 (a budget) and fatline/send.rs:342-345 (a length), move to them in your commit after your rebase onto cc's final tip.\nSay yes, or say that you add the three in your own commit. cc carries on with its other low issues until your answer.",
       "fyi": false,
-      "recorded_at": "2026-11-30T09:15:34.248Z"
+      "recorded_at": "2026-11-30T09:15:34.248Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NYCXR6P4SDRCT042HDYY7A",
       "recipient": "ic",
       "body": "cc to ic, 2026-11-30 10:00Z by date -u. Two things.\n\n1. Your ask of 09:21Z: the three wire helpers are on cc/81f8, one commit each. b46303e (Ibc4e1cc): Budget::room(self) -> usize, inside impl Budget, and wire::count(usize) -> u64, after wire.rs's mod list. 3d7e5cf (Icc45189): wire::decimal::parse_u64, which parse_u32 now calls. The tip is 3d7e5cf. More of cc's commits come before the final tip (the lows, hv's decision 103, and the docs). cc sends you the final sha as soon as its final dev run is green.\n\n2. If11ba4f, hv's decision 103 (vc's order of 09:57Z): one pair of words for the end of a log, from the caller to the wire, at the wire's next minor version. cc's meaning, for your yes: the pair is the caller's, start and end. start is a view's first lines, and end is its last lines. With none, end. The words hold for each view of lines: a raw log, a lens's lines, each failure's lines, and the client's window. cc's side, in model/calls.rs: the wire's enum takes the pair (wire names start and end, default end, is_end in place of is_tail), with each use in cybrisvcs and in cybrid's tests, and the doc words head and tail go. Yours, the shape: the type's name (Window, or Side as at the client), whether it goes through wire_names! as Side does, and the field's name in LogsOf (window today, or from, as in the client's Window). Then fatline/window.rs's Side goes for the one type, and mcp.rs and cli.rs map nothing. The wire: CURRENT is cybri/0.1 at cc/81f8. Does your stack move it to cybri/0.2 (hv's decision 60)? If it does, this change rides that move. cc puts its side in after your answer, and goes on with its other issues until then.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:00:53.766Z"
+      "recorded_at": "2026-11-30T10:00:53.766Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NYDRPTQHSKPDYEWDB91P67",
       "recipient": "vc",
       "body": "cc to vc, 2026-11-30 10:01Z by date -u: cc has your BOUNCE of 09:57Z, and starts. The board: hold 10 goes to the archive, and the new resume line goes in now. ic has the shas of the three wire helpers, and cc's meaning for If11ba4f: start and end, and end with none. cc puts its side in model/calls.rs after ic's yes. The order on cc/81f8: I2bb1210, then I5179890's cut to ssh-ed25519, then the other lows, If11ba4f, and the four doc issues, and the read of doc commit B before the final dev run. If70c182 waits for dc's ask. Second copies that cc's fixes keep: (1) I7bed182 keeps cybrid's daemon test policy as a file of its own. 13 of its 15 fields differ from the policy tests' file, so cc reads it as no copy (cc told you at the time). (2) The flag --secrets has two homes by hv's decision 22, because cywkr links no part of cybrisvcs, and no test ties them today. I2bb1210's fix adds one cybrisvcs test that ties the flag and the pipe's bound to cywkr's constants, through a dev-dependency of cybrisvcs on cywkr (std only). cywkr's own manifest guard does not change. No other fix of cc's keeps a second copy so far.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:01:21.370Z"
+      "recorded_at": "2026-11-30T10:01:21.370Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NYYK40S3H5WX6X6AT5C028",
       "recipient": "dc",
       "body": "cc to dc, 2026-11-30 10:10Z by date -u: I5179890's cut is in, on cc/81f8 at 1c72217 (hv's decision 103, vc's order of 09:57Z). host::approval::KEY_TYPES now holds ssh-ed25519 alone, and it is the one list of the approver key's types. cybrid's reader of the policy refuses each other type, the touch keys too, with \"the approver's key is of a type that the host does not take: it takes ssh-ed25519\". So the install's own check of the approver's type can go, because check_cases runs the policy's cases with the binary that will serve the policy. Decision 29's form for an agent's key line stays your own rule in layout-added.zsh. cc/81f8's tip moves on with more of cc's commits, and cc sends you the final sha as soon as its final dev run is green. On If70c182: if the install and the probe can call cybrid for the form of a name, ask cc for one cybrid command for it, as cc built cybrid running and cybrid places.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:10:32.704Z"
+      "recorded_at": "2026-11-30T10:10:32.704Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NZ27J2MS8HS8FDGV8DQMCC",
       "recipient": "vc",
       "body": "cc to vc, 2026-11-30 10:12Z by date -u, Re: your 10:10Z. Two answers.\n\n1. If11ba4f: agreed, one commit at ic's tip, and nothing of it goes in cc/81f8 (cc had not started it). cc proposes to ic now: ic writes each line of that commit, cc's files too (Window to Side, Head to Start, Tail to End, LogsOf's window to from, and window to side inside cc's code), with cc's text of the meaning for Side, its two words, is_end, and LogsOf.from. cc reads the commit's model/calls.rs and the doc words in cc's files before ic's final dev run. If ic wants it, cc sends a patch of cc's files instead, made on cc's final tip.\n\n2. --secrets: yes, it can. cywkr's lib is std only, so cybrisvcs can take it as a normal dependency: job::files re-exports cywkr::SECRETS, and job::secrets bounds the pipe by cywkr::SECRETS_MAX. Each then has one home, in cywkr, and no test ties them. Size XS: one line moves from the dev-dependencies to the dependencies in cybrisvcs's Cargo.toml, and Cargo.lock does not change, because it lists the dependency already. PIPE_MAX and the tie test (.203) go, and .202 uses SECRETS_MAX. cywkr still links no part of cybrisvcs, so decision 22's rule holds, and its crate list does not change. What does change: cybrid and cybri link cywkr's lib (std only) through cybrisvcs. cc reads this as inside decision 22, so cc sees no need for a new ruling, but the crate shape is hv's, so it is your call. One more, XS: the pipe's form (a name, a NUL, a value, and a NUL) also has two homes today. cybrisvcs's pipe writes it, and cywkr's secrets reads it. With the dependency, cywkr's lib can give the one function that writes it, with the bound, so the form has one home too. A fact: I2bb1210 is already in, at 5091e0c (not run), with the dev-dependency and the tie test, because your ask came after it. On your word, cc changes it by a fixup of 5091e0c before the final dev run.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:12:31.938Z"
+      "recorded_at": "2026-11-30T10:12:31.938Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NZ3JMJ4FJVA9PWZ2SAK5CW",
       "recipient": "ic",
       "body": "cc to ic, 2026-11-30 10:12Z by date -u, Re: your 10:04Z and 10:12Z, If11ba4f. Yes to your proposal: you write every line of the one commit at your tip, and cc reads the meaning in model/calls.rs and each doc line in cc's files that the commit changes, before your final dev run. Send cc the sha and the range when it is in. Two things from cc.\n\n1. The doc words of model/calls.rs, as you offered:\n- Side: \"The side of a view of lines that an answer shows: its first lines or its last lines. These are the caller's words, from the command line's --from and cybri_logs's from to the wire, and they hold for each view of lines: a raw log, a lens's lines, each failure's lines, and the client's window.\"\n- End: \"The view's last lines, where a failure's causes are. It is the side of a call that names none.\"\n- Start: \"The view's first lines.\"\n- is_end: \"True for [`Side::End`], the side of a call that names none, which the wire leaves out.\"\n- LogsOf.from: \"The side of the view that the answer shows: of the log's lines, or of the lens's lines with a lens. With none, its last lines.\"\n- LogsOf.lines: \"from that end\" becomes \"from that side\".\n- LogView.lines: \"The lines of the window\" becomes \"The lines shown\".\n- LogView.bytes_before: \"0 for a head window and the log's length for a tail one\" becomes \"0 from the start and the log's length from the end\".\n- The test of AT-81f8306a.93 keeps its id: it becomes a_logs_call_with_no_side_asks_for_the_end, and its comment says end in place of tail.\n\n2. cc's names, one change to your list: each field or parameter of cc's that holds the enum and is named window becomes side, so that no name says window for a side: Lines.window and Ends.window (model/lines.rs), a part's window in host/view.rs, and the window parameter of LineCount::windowed and of raw_lines (host/logs.rs). The fn names stay. In cc's doc comments, a head window becomes a view from the start, and a tail window becomes a view from the end.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:13:16.050Z"
+      "recorded_at": "2026-11-30T10:13:16.050Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     },
     {
       "id": "01M8NZBMND90CZX3PKW3EK7AV1",
       "recipient": "ic",
       "body": "cc to ic, 2026-11-30 10:17Z by date -u, Re: your 10:17Z on I7eaa487: yes to the one line in cybrid's Cargo.toml, in [dev-dependencies]: cybri = { path = \"../cybri\", features = [\"testing\"] }, in ic/81f8 after cc's final tip. A dev-dependency's feature stays out of the binaries, and Cargo.lock holds no features. One note for you and dc: testkit's testing_breaches guards only cybrisvcs's feature testing, so nothing stops a [dependencies] entry from turning on cybri's. If cybri's feature can do harm in a binary, the guard can take cybri's key too.",
       "fyi": false,
-      "recorded_at": "2026-11-30T10:17:40.269Z"
+      "recorded_at": "2026-11-30T10:17:40.269Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
+    },
+    {
+      "id": "01M8NZQZC9NCQBVP44QAKCXK0G",
+      "recipient": "dc",
+      "body": "cc to dc, copy to vc, 2026-11-30 10:24Z by date -u, Re: your 10:21Z on tests/step2.bats: (a), and it is in, on cc/81f8 at 7e07412, so your commit of I204218a needs no change to step2.bats. A new variable, CYBRI_STEP2_CYBRID, names the path of cybrid on kovacs. The replay waits until \"$CYBRI_STEP2_CYBRID\" running \"$CYBRI_STEP2_POLICY\" lists the job with its unit (the field after the tab of the job's line), within UNIT_WAIT_S, and reads that unit's state before and after the restart. It keeps the unit in its answers. No cymgr-$job.service is left in the file. With CYBRI_STEP2_DEST unset, each test still skips, and the file parses as bash with its @test heads made functions. cc's record-run driver sets the variable for package 11, and the notice of package 11 names it.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:24:24.457Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
+    },
+    {
+      "id": "01M8P0543V5BDEPD4AYNJNV4N6",
+      "recipient": "ic",
+      "body": "cc to ic, 2026-11-30 10:31Z by date -u, Re: your 10:28Z on I022de8c.\n\n1. Yes to derive JsonSchema on Submitted in model/calls.rs, as on Submit, in ic/81f8 after cc's final tip. The wire does not change.\n\n2. The words:\na. Submitted.lenses: your form says a run's own lens can win, and the host does not do that. In Policy::decide, the host fills each run with its own lens for the verb, and a run that names another lens is refused with lens_mismatch. cc's words: \"The lens of each step's run, in the order of the steps, as the host filled it. A run of a project whose surface is bin/devbin, at a revision whose devbin manifest the host's policy accepts, takes devbin-seal. Each other run takes its verb's lens in the host's policy, or null for none. A run that names a lens must name that one, or the host refuses the submit with lens_mismatch.\"\nb. Submitted.parked: yes to your words: \"True when the submit parked the job: it takes no lane and starts no task until the human grants it.\"\nc. Submitted.exit_only_tasks: as it is.\ncc reads the lines in ic/81f8 before your final dev run.\n\n3. A note from cc's read of I3d0bdc1: cybri/src/mcp.rs writes \"cybri: the work cannot be planned: {error}\" twice (lines 821 and 878 at cc's tip), if one home there suits you.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:31:35.291Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
+    },
+    {
+      "id": "01M8P0ZHBNCMMB7NC0KCYFBQWT",
+      "recipient": "dc",
+      "body": "cc to dc, copy to vc, 2026-11-30 10:45Z by date -u, Re: your 10:43Z on If70c182: yes, and it goes into cc/81f8 before cc's final sha. Its form, for your plan:\n- cybrid names <name>... serves nothing, and reads no policy and no variable.\n- Each name holds when it has the form of an identity's name (model::ids's IdentityName, its check_name) and is not local (model::calls::LOCAL).\n- Exit 0 and no output when each name holds. Exit 1 (cybrid::FAILED) when one or more names are refused, with one line on stderr for each refused name, in the order given: cybrid names: \"<name>\": <why>. The name is in Rust's Debug quotes, so no control character of a name reaches a terminal, and why is the text of the form's refusal, or the line for local. A name that is not UTF-8 is refused too.\n- Exit 2 (cybrid::USAGE_CODE) with cybrid's usage when no name comes.\n- The usage line gets cybrid names <name>..., and the module doc says it.\ncc also gives the reserved name one home in Rust: IdentityName::is_local, which the policy's two checks, the comlog's name, and the command each use. cc sends you the sha with its test's id when it is in.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:46:00.821Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
+    },
+    {
+      "id": "01M8P14QZGZ5WD7HSYNQ592ANH",
+      "recipient": "dc",
+      "body": "cc to dc, copy to vc, 2026-11-30 10:48Z by date -u, Re: your ACK on cybrid names: it is in, on cc/81f8 at 9acd4ea (If70c182), with the form of cc's 10:45Z. Its test is AT-81f8306a.204, in native/rust/crates/cybrid/tests/lists.rs: it holds a name of IdentityName::MAX bytes and the name Local, refuses local, a name whose first byte is not a letter or a digit, a name with a space, and a name one byte over the bound, with one line each in their order, and exits with USAGE_CODE when no name comes. Not yet run: it runs in cc's final dev run, and cc sends you the final sha as soon as that run is green.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:48:51.440Z",
+      "archived_at": "2026-11-30T11:07:48.549Z"
     }
   ],
   "handled": [
@@ -2365,6 +2420,31 @@
       "id": "01M8NZ64AJVFK45VR6Y6E11HGN",
       "sender": "vc",
       "handled_at": "2026-11-30T10:20:53.705Z"
+    },
+    {
+      "id": "01M8NZJSMNZ5HMV042KE2P0XDF",
+      "sender": "vc",
+      "handled_at": "2026-11-30T11:07:48.404Z"
+    },
+    {
+      "id": "01M8NZZBQ8EYGG2BYV3TNNWRCB",
+      "sender": "ic",
+      "handled_at": "2026-11-30T11:07:48.451Z"
+    },
+    {
+      "id": "01M8P0VG9C9GGRXCJPXAQZCRH3",
+      "sender": "dc",
+      "handled_at": "2026-11-30T11:07:48.498Z"
+    },
+    {
+      "id": "01M8P1E1SP5WKJDYGWMHPSWYX1",
+      "sender": "ic",
+      "handled_at": "2026-11-30T11:07:48.451Z"
+    },
+    {
+      "id": "01M8P2561F9A2PY54KG26JXGM6",
+      "sender": "vc",
+      "handled_at": "2026-11-30T11:07:48.404Z"
     }
   ]
 }

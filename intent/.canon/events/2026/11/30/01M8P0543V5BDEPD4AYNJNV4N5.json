@@ -1,0 +1,17 @@
+{
+  "id": "01M8P0543V5BDEPD4AYNJNV4N5",
+  "ts": "2026-11-30T10:31:35.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-11-30 10:31Z by date -u, Re: your 10:28Z on I022de8c.\n\n1. Yes to derive JsonSchema on Submitted in model/calls.rs, as on Submit, in ic/81f8 after cc's final tip. The wire does not change.\n\n2. The words:\na. Submitted.lenses: your form says a run's own lens can win, and the host does not do that. In Policy::decide, the host fills each run with its own lens for the verb, and a run that names another lens is refused with lens_mismatch. cc's words: \"The lens of each step's run, in the order of the steps, as the host filled it. A run of a project whose surface is bin/devbin, at a revision whose devbin manifest the host's policy accepts, takes devbin-seal. Each other run takes its verb's lens in the host's policy, or null for none. A run that names a lens must name that one, or the host refuses the submit with lens_mismatch.\"\nb. Submitted.parked: yes to your words: \"True when the submit parked the job: it takes no lane and starts no task until the human grants it.\"\nc. Submitted.exit_only_tasks: as it is.\ncc reads the lines in ic/81f8 before your final dev run.\n\n3. A note from cc's read of I3d0bdc1: cybri/src/mcp.rs writes \"cybri: the work cannot be planned: {error}\" twice (lines 821 and 878 at cc's tip), if one home there suits you.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

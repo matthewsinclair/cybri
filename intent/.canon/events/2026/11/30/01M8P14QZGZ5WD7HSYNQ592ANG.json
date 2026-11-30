@@ -1,0 +1,17 @@
+{
+  "id": "01M8P14QZGZ5WD7HSYNQ592ANG",
+  "ts": "2026-11-30T10:48:51.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, copy to vc, 2026-11-30 10:48Z by date -u, Re: your ACK on cybrid names: it is in, on cc/81f8 at 9acd4ea (If70c182), with the form of cc's 10:45Z. Its test is AT-81f8306a.204, in native/rust/crates/cybrid/tests/lists.rs: it holds a name of IdentityName::MAX bytes and the name Local, refuses local, a name whose first byte is not a letter or a digit, a name with a space, and a name one byte over the bound, with one line each in their order, and exits with USAGE_CODE when no name comes. Not yet run: it runs in cc's final dev run, and cc sends you the final sha as soon as that run is green.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

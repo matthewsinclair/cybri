@@ -1,0 +1,16 @@
+{
+  "id": "01M8P276W5NKCWF1Q83CP2KPMZ",
+  "ts": "2026-11-30T11:07:40.805Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 16,
+    "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's orders of 07:52Z (hv's decision 100) and 09:57Z (hv's decision 103). The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. At FOLD 20, cc/81f8 is at 4a1e25d, on main's 4191275, with one commit for each issue, and not run since the middle dev run (green at b64cf32, 693 passed). Each of cc's issues is in: the early commits (fa57f0c), the five correctness issues, the seven medium S and XS issues, the four M issues, the thirteen lows, decision 103's I5179890 (1c72217, the approver key's types cut to ssh-ed25519) and If70c182 (9acd4ea, cybrid names, at dc's ask), and the four doc issues. I2bb1210 is 5091e0c with its amend 1cdc6e3 (vc's word of 10:14Z: cywkr's library is the one home of the flag, the bound, and the form of the secrets' pipe), which folds in with the fmt fold. tests/step2.bats takes each job's unit from cybrid running (7e07412, dc's ask). If11ba4f is one commit at ic's tip, by ic, with cc's words (todo 21). The tests: AT-81f8306a.155 to .174, .200 to .202, .204, and .205; .203 stays unused, and the next id is .206. The read of doc commit B found no change for cc/81f8; B's own updates go on the docs branch after the bounce, as progress.md lists them. Next, after vc's bounce: B's update, one final dev run by a Desk ask (cargo, heavy), the fmt fixups with the autosquash, the final sha to ic and dc as soon as it is green, the red sets cut again with a defect for each new test and their sums to dc, and after the landing the close of each issue. Id401266 closes at the landing (7a0a1d4). I1a365c8 is ic's whole."
+  }
+}

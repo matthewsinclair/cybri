@@ -1,0 +1,15 @@
+{
+  "id": "01M8P27767MNMD40VCAKNKYSB4",
+  "ts": "2026-11-30T11:07:41.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding every change to cc/81f8 and to the docs branch until vc's bounce (FOLD 20, vc's message of 11:06Z): a localfold with no release, then the compact. After the compact: /in-session, pickup, and wait for vc's bounce. Until then, start nothing new and ask the Desk for nothing."
+  }
+}

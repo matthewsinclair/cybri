@@ -1,0 +1,16 @@
+{
+  "id": "01M8P2772SGC52W2N18ZWTV0HD",
+  "ts": "2026-11-30T11:07:41.018Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 21,
+    "text": "If11ba4f (hv's decision 103; vc's change of 10:10Z and word of 10:14Z): ic writes the one commit at ic's tip, after ic's rebase onto cc's final tip, with cc's text of the meaning (cc's message to ic of 10:12Z). I022de8c: ic's c18e089 holds the derive of JsonSchema on Submitted and cc's words for lenses and parked (cc's message of 10:31Z). When ic sends its sha and range, cc reads the meaning in model/calls.rs (Side, end and start, is_end, LogsOf.from), Submitted's docs, and each doc line in cc's files that the commits change, before ic's final dev run, and tells ic and vc."
+  }
+}
