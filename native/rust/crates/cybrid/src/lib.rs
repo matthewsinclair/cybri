@@ -78,9 +78,23 @@ use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, soc
 use signal_hook::consts::{SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
-/// How cybrid is used.
-pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file> | cybrid running <policy-file> | cybrid places <policy-file>
-  cases, running, and places serve nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
+/// How cybrid is used. The names of the options, of the systems, and of the
+/// way that needs Linux come from their one homes.
+pub fn usage() -> String {
+  let identity = bridge::IDENTITY;
+  let systems = systems("|");
+  let units = JobsRunIn::SystemdUser.as_str();
+  let linux = HostOs::Linux.as_str();
+  format!(
+    "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge {identity} <name> | cybrid cases [{OS_OPTION} {systems}] <policy-file> <cases-file> | cybrid running <policy-file> | cybrid places <policy-file>
+  cases, running, and places serve nothing. {OS_OPTION} changes only the read's check of the host's system: {units} needs {linux}."
+  )
+}
+
+/// The names of the systems that `--os` takes, with `between` between two.
+fn systems(between: &str) -> String {
+  HostOs::ALL.map(HostOs::as_str).join(between)
+}
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
@@ -173,13 +187,13 @@ pub enum UsageError {
   #[error("the places mode takes one policy file, and {0} arguments came")]
   PlacesArgs(usize),
   /// `--os` came with no system after it.
-  #[error("--os takes linux or macos, and no system came")]
+  #[error("{} takes {}, and no system came", OS_OPTION, systems(" or "))]
   OsMissing,
   /// `--os` names a system that cybrid does not know.
-  #[error("--os takes linux or macos, and {0:?} came")]
+  #[error("{OS_OPTION} takes {systems}, and {0:?} came", systems = systems(" or "))]
   OsUnknown(OsString),
   /// `--os` came twice.
-  #[error("--os comes at most once")]
+  #[error("{} comes at most once", OS_OPTION)]
   OsTwice,
 }
 
@@ -364,7 +378,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
   match parse(args) {
     Ok(mode) => run(&mode),
     Err(error) => {
-      eprintln!("cybrid: {error}\n{USAGE}");
+      eprintln!("cybrid: {error}\n{}", usage());
       ExitCode::from(USAGE_CODE)
     }
   }

@@ -16,7 +16,7 @@ fn cybrid_with_no_mode_says_how_it_is_used() {
 
   assert_eq!(out.status.code(), Some(i32::from(cybrid::USAGE_CODE)));
   let stderr = String::from_utf8(out.stderr).unwrap();
-  assert!(stderr.contains(cybrid::USAGE), "{stderr}");
+  assert!(stderr.contains(&cybrid::usage()), "{stderr}");
 }
 
 #[test]

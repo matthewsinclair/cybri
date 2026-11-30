@@ -142,7 +142,7 @@ pub enum Why {
   SealCountUnread {
     /// The gate, or null when its line names none.
     gate: Option<GateName>,
-    /// The null fields, in the order passed, failed, skipped.
+    /// The null fields, in the order of [`SealField`].
     fields: BTreeSet<SealField>,
   },
   /// The host could not read a line with the prefix of a seal line.
@@ -150,9 +150,10 @@ pub enum Why {
   SealLineUnread {
     /// How many lines.
     lines: u64,
-    /// The version tokens of those lines, first seen, at most 4.
+    /// The version tokens of those lines, first seen, at most
+    /// [`VERSIONS_MAX`](crate::model::seal::VERSIONS_MAX).
     versions: Vec<String>,
-    /// Why, in the order bound, json, set, version, close.
+    /// Why, in the order of [`UnreadCause`].
     causes: BTreeSet<UnreadCause>,
   },
   /// The task's stdout has no seal line that the host takes, and none that

@@ -14,8 +14,8 @@ wire_names! {
   pub enum LensName {
     /// TAP, the Test Anything Protocol, which bats writes.
     Tap => "tap",
-    /// devbin's seal lines, `devbin| seal: devbin-seal/1 {...}`: the verdict
-    /// and the counts of each gate that devbin ran (`crate::model::seal`).
+    /// devbin's seal lines: the verdict and the counts of each gate that
+    /// devbin ran (`crate::model::seal` says the form of a line).
     DevbinSeal => "devbin-seal",
   }
 }

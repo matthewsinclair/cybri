@@ -27,8 +27,10 @@ impl Serialize for Timestamp {
   fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
     let text = rfc3339::format(self.unix_ms).ok_or_else(|| {
       <S::Error as serde::ser::Error>::custom(format!(
-        "{} ms is outside the years 0000 to 9999, which a time on the wire can hold",
-        self.unix_ms
+        "{} ms is outside the years {:04} to {:04}, which a time on the wire can hold",
+        self.unix_ms,
+        rfc3339::YEARS.start(),
+        rfc3339::YEARS.end()
       ))
     })?;
     serializer.serialize_str(&text)

@@ -1,5 +1,8 @@
-//! What the seal lens reads of a task's stdout: devbin's seal lines,
-//! `devbin| seal: devbin-seal/1 {...}`, one for each gate that devbin ran.
+//! What the seal lens reads of a task's stdout: devbin's seal lines, one for
+//! each gate that devbin ran. A seal line is the lens's
+//! [`PREFIX`](crate::lens::seal::PREFIX), a version token, and a JSON
+//! object, and the lens reads the version
+//! [`VERSION`](crate::lens::seal::VERSION).
 //!
 //! The reader is `lens::seal`. This module holds what it read: the comlog
 //! keeps it with the task's end, the fold makes the task's reasons from it
@@ -98,17 +101,18 @@ pub const ERRORS_MAX: u64 = 1024 * 1024;
 impl SealGate {
   /// The gate's counts as a test lens's counts, when each of its fields is
   /// set: passed tests are ok, failed are not ok, skipped are skipped, and
-  /// the plan is their sum. So the fold's one rule of counts reads them.
+  /// the plan is the tests that they saw ([`TestCounts::seen`]). So the
+  /// fold's one rule of counts reads them.
   pub fn test_counts(&self) -> Option<TestCounts> {
     let counts = self.counts.as_ref()?;
-    let (ok, not_ok, skipped) = (counts.passed?, counts.failed?, counts.skipped?);
-    Some(TestCounts {
-      planned: Some(ok.saturating_add(not_ok).saturating_add(skipped)),
-      ok,
-      not_ok,
-      skipped,
+    let mut tests = TestCounts {
+      ok: counts.passed?,
+      not_ok: counts.failed?,
+      skipped: counts.skipped?,
       ..TestCounts::default()
-    })
+    };
+    tests.planned = Some(tests.seen());
+    Some(tests)
   }
 }
 
@@ -140,7 +144,7 @@ pub struct SealCounts {
 }
 
 impl SealCounts {
-  /// The fields that are null, in the order passed, failed, skipped.
+  /// The fields that are null, in the order of [`SealField`].
   pub fn null_fields(&self) -> BTreeSet<SealField> {
     [
       (self.passed, SealField::Passed),
@@ -194,9 +198,10 @@ pub enum SealMark {
 pub struct Unread {
   /// How many lines, at least 1.
   pub lines: u64,
-  /// The version tokens of the form `devbin-seal/<digits>` that those
-  /// lines gave, in the order first seen, at most [`VERSIONS_MAX`]. No other
-  /// text of an unread line reaches the answer.
+  /// The version tokens, the stem of the lens's
+  /// [`VERSION`](crate::lens::seal::VERSION) and digits, that those lines
+  /// gave, in the order first seen, at most [`VERSIONS_MAX`]. No other text
+  /// of an unread line reaches the answer.
   pub versions: Vec<String>,
   /// Why the host could not read them, in the order of [`UnreadCause`].
   pub causes: BTreeSet<UnreadCause>,
@@ -209,16 +214,19 @@ pub const VERSIONS_MAX: usize = 4;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum UnreadCause {
-  /// The line, with its LF, is over 512 bytes, or the host would take it
-  /// past the [`GATES_MAX`] gates of a row. A CR before the LF is not a
-  /// part of the line ([`crate::model::lines::Splitter`]).
+  /// The line, with its LF, is over the lens's
+  /// [`LINE_MAX`](crate::lens::seal::LINE_MAX) bytes, or the host would
+  /// take it past the [`GATES_MAX`] gates of a row. A CR before the LF is
+  /// not a part of the line ([`crate::model::lines::Splitter`]).
   Bound,
-  /// The token after the prefix is not of the form `devbin-seal/<digits>`,
-  /// or the rest is not one strict JSON object.
+  /// The token after the prefix is not a version token, the stem of the
+  /// lens's [`VERSION`](crate::lens::seal::VERSION) and digits, or the rest
+  /// is not one strict JSON object.
   Json,
   /// A field is missing, or a value is outside its set.
   Set,
-  /// The line names a version other than `devbin-seal/1`.
+  /// The line names a version other than the lens's
+  /// [`VERSION`](crate::lens::seal::VERSION).
   Version,
   /// The line's commit at the open is the job's revision, and its commit at
   /// the close is not.

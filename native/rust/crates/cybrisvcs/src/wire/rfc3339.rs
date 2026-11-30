@@ -3,12 +3,17 @@
 //! it sorts as text. A time has no other text form, so each instant has one
 //! text.
 //!
-//! The form holds the years 0000 to 9999. A time outside them is never
+//! The form holds the years of `YEARS`. A time outside them is never
 //! written, and no text reads as one. Unix time has no leap second, so
 //! `:60` is refused.
 
+use std::ops::RangeInclusive;
+
 /// A time in its one text form.
 pub const EXAMPLE: &str = "2026-11-27T16:54:29.552Z";
+
+/// The years that the form holds: four digits each.
+pub(crate) const YEARS: RangeInclusive<i64> = 0..=9999;
 
 const MS_PER_SECOND: i64 = 1000;
 const MS_PER_MINUTE: i64 = 60 * MS_PER_SECOND;
@@ -16,10 +21,10 @@ const MS_PER_HOUR: i64 = 60 * MS_PER_MINUTE;
 const MS_PER_DAY: i64 = 24 * MS_PER_HOUR;
 
 /// The text of a time, given as milliseconds since 1970-01-01 00:00:00 UTC.
-/// `None` when its year is outside 0000 to 9999.
+/// `None` when its year is outside [`YEARS`].
 pub(crate) fn format(unix_ms: i64) -> Option<String> {
   let (year, month, day) = civil_from_days(unix_ms.div_euclid(MS_PER_DAY));
-  if !(0..=9999).contains(&year) {
+  if !YEARS.contains(&year) {
     return None;
   }
   let in_day = unix_ms.rem_euclid(MS_PER_DAY);

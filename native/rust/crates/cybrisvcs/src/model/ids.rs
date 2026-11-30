@@ -38,7 +38,10 @@ pub enum IdError {
   )]
   NotFullRev,
   /// A verb has too many words, or a space that is not between two words.
-  #[error("a verb is 1 to 4 words, with one space between two words")]
+  #[error(
+    "a verb is 1 to {} words, with one space between two words",
+    VerbName::MAX_WORDS
+  )]
   BadVerb,
   /// A task path is not a step index, or a step index and an item index.
   #[error("a task path is a step index, or a step index and an item index joined by a dot")]
@@ -321,6 +324,8 @@ impl VerbName {
   pub const MAX_WORDS: usize = 4;
   /// The most bytes in one word.
   pub const MAX_WORD: usize = 32;
+  /// The text between two words: one space.
+  const BETWEEN: &str = " ";
 
   /// Checks `s` and makes the verb.
   ///
@@ -331,7 +336,7 @@ impl VerbName {
     if s.is_empty() {
       return Err(IdError::Empty);
     }
-    let words: Vec<&str> = s.split(' ').collect();
+    let words: Vec<&str> = s.split(Self::BETWEEN).collect();
     if words.len() > Self::MAX_WORDS {
       return Err(IdError::BadVerb);
     }
@@ -340,7 +345,7 @@ impl VerbName {
     for word in words {
       check_word(word, at)?;
       owned.push(word.to_owned());
-      at += word.len() + 1;
+      at += word.len() + Self::BETWEEN.len();
     }
     Ok(Self(owned))
   }
@@ -361,13 +366,13 @@ impl TryFrom<String> for VerbName {
 
 impl From<VerbName> for String {
   fn from(verb: VerbName) -> String {
-    verb.0.join(" ")
+    verb.to_string()
   }
 }
 
 impl fmt::Display for VerbName {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    f.write_str(&self.0.join(" "))
+    f.write_str(&self.0.join(Self::BETWEEN))
   }
 }
 

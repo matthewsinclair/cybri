@@ -8,21 +8,11 @@
 //! and the commit at its close are the job's revision. It ignores a line
 //! that it can read whose commit at the open is another commit or
 //! `unknown`: a child gate, eg a devbin that a test runs in a fixture. Each
-//! other line with the prefix is unread, with one cause ([`UnreadCause`]):
-//!
-//! - bound: the line with its LF is over [`LINE_MAX`] bytes, or the lens
-//!   would take it past the [`GATES_MAX`] gates of a row. A CR before the
-//!   LF is not a part of the line, by the one rule of a line
-//!   ([`crate::model::lines::Splitter`]);
-//! - json: the token after the prefix is not `devbin-seal/<digits>`, or the
-//!   rest is not one strict JSON object;
-//! - set: a field is missing, or a value is outside its set;
-//! - version: the token names another version;
-//! - close: the commit at the open is the job's revision, and the commit
-//!   at the close is not.
+//! other line with the prefix is unread, with one cause, which
+//! [`UnreadCause`] lists in its order, each with its rule.
 //!
 //! The lens ignores a field that it does not know, because devbin can add
-//! one within `devbin-seal/1`. It reads, and decides nothing: the fold makes
+//! one within [`VERSION`]. It reads, and decides nothing: the fold makes
 //! the task's reasons from what it read ([`crate::model::verdict`]). A seal
 //! line is the project's own report (devbin-cc's F4): a tool that writes to
 //! the same stdout can print a line with the prefix, so the host takes a
@@ -83,7 +73,7 @@ enum Kind {
   /// The lens can read it, and its commit at the open is another commit.
   Ignored,
   /// The lens cannot read it, for this cause, with its version token, if
-  /// the token is of the form `devbin-seal/<digits>`.
+  /// the token is one ([`is_version`]).
   Unread(UnreadCause, Option<String>),
 }
 
@@ -234,10 +224,12 @@ fn classify(text: &str, len: usize, rev: &str) -> Kind {
   }
 }
 
-/// True for a version token: `devbin-seal/` and decimal digits.
+/// True for a version token: the stem of [`VERSION`], its text before its
+/// digits, and decimal digits.
 fn is_version(token: &str) -> bool {
+  let stem = VERSION.trim_end_matches(|c: char| c.is_ascii_digit());
   token
-    .strip_prefix("devbin-seal/")
+    .strip_prefix(stem)
     .is_some_and(|digits| !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()))
 }
 
@@ -311,8 +303,9 @@ fn count(value: &Value) -> Option<Option<u64>> {
   }
 }
 
-/// [`DIGITS_TOP`] as a float, for a count that JSON reads as one.
-const DIGITS_FLOAT: f64 = 999_999_999_999_999.0;
+/// [`DIGITS_TOP`] as a float, for a count that JSON reads as one. It is
+/// under 2^53, so the float holds it whole.
+const DIGITS_FLOAT: f64 = DIGITS_TOP as f64;
 
 /// A commit as a seal line gives it: `unknown`, or a full commit id, by
 /// [`Rev`]'s one rule, with ` +dirty` or ` +unreadable` after it, or none.
