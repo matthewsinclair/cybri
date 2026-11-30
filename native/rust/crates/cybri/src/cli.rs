@@ -54,8 +54,8 @@ use cybrisvcs::fatline::sign::{SIGNER, SignError, sign};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::model::calls::{
-  ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE, JobNow, JobRef, JobView, LogsOf, Submit,
-  Submitted, Until, Wait, Window, grant_text,
+  APPROVER_HOST_FLAG, APPROVER_KEY_FLAG, ApprovalGrant, Approvals, Cancelled, GRANT_NAMESPACE,
+  JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Until, Wait, Window, grant_text,
 };
 use cybrisvcs::model::config::Config;
 use cybrisvcs::model::event::WorkDigest;
@@ -96,8 +96,10 @@ const SOCKET: &str = "--socket";
 /// verb, with [`KEY`] and [`KNOWN_HOSTS`].
 const SSH: &str = "--ssh";
 
-/// The flag that names the agent's private key, for [`SSH`].
-const KEY: &str = "--key";
+/// The flag that names the private key for [`SSH`]: the agent's key, or the
+/// approver's for the approvals. The host's next step for a refused
+/// signature names this flag, so it is the model's [`APPROVER_KEY_FLAG`].
+const KEY: &str = APPROVER_KEY_FLAG;
 
 /// The flag that names the known hosts file that holds the host's key, for
 /// [`SSH`].
@@ -1179,11 +1181,15 @@ fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
 /// its work's digest, and the host's name in its policy, which the signature
 /// covers. The client signs this name, and never one that a host gives.
 fn grant(args: &[OsString]) -> Result<Verb, UsageError> {
-  let words = Words::read(Method::ApprovalsGrant, args, &["--digest", "--host"])?;
+  let words = Words::read(
+    Method::ApprovalsGrant,
+    args,
+    &["--digest", APPROVER_HOST_FLAG],
+  )?;
   Ok(Verb::ApprovalsGrant {
     job: wire(words.verb, Value::from(words.one("a job")?))?,
     digest: wire(words.verb, Value::from(words.needed("--digest")?))?,
-    host: wire(words.verb, Value::from(words.needed("--host")?))?,
+    host: wire(words.verb, Value::from(words.needed(APPROVER_HOST_FLAG)?))?,
   })
 }
 
