@@ -47,22 +47,57 @@ cybri_last_line_open() {
   [[ -n $last ]]
 }
 
+# cybri_can_serve: true if this bin dir's cybrid and the install's policy
+# file are there, so that cybrid can serve the install.
+cybri_can_serve() {
+  [[ -x $cybri_bin_dir/cybrid && -f $cybri_policy ]]
+}
+
 # cybri_running_jobs: the jobs of the install that a cymgr runs now, one line
 # each, by cybrid's own rule (cybrid running, host::launch::running): the
 # job's id, and with the jobs in units of the user's systemd, as on kovacs, a
 # tab and the job's unit, in the form that systemctl --user stop takes.
-# cybrid reads each job's lock in the state dir of the install's policy. With
-# no cybrid or no policy file in the install's places, cybrid never served
-# the install, so no job of it runs: the list is empty, and a line on stderr
-# says why. When cybrid fails, the script stops with cybrid's words, eg
-# from a cybrid that does not know the mode, as an older install's binary.
+# cybri_read_jobs reads this form. cybrid reads each job's lock in the state
+# dir of the install's policy. The first form writes cybrid, then the
+# policy, then cybrid's unit file (on macOS, the agent's plist), and the
+# remove takes the unit file away before the policy. So with no cybrid or no
+# policy file, cybrid never served the install, and no job of it runs: the
+# list is empty, and a line on stderr says why. A unit file with no policy
+# file is not such a state: a person took the policy away after cybrid
+# served the install, and a job of it can still run, so the script stops.
+# When cybrid fails, the script stops with cybrid's words, eg from a cybrid
+# that does not know the mode, as an older install's binary.
 cybri_running_jobs() {
-  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then
+  [[ -f $cybri_policy || ! ( -e $cybri_unit_file || -L $cybri_unit_file ) ]] ||
+    die "$cybri_policy is not there, but $cybri_unit_file is: cybrid served the install, and with no policy it cannot list a job of it that still runs"
+  if ! cybri_can_serve; then
     say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, so cybrid never served the install" >&2
     return 0
   fi
   $cybri_bin_dir/cybrid running $cybri_policy ||
     die "cybrid running cannot list the jobs that run (exit $?): cybrid's words are above"
+}
+
+# The jobs that run, by id, each with its unit, or with an empty unit when
+# cybrid names none, as on macOS. cybri_read_jobs fills it.
+typeset -gA cybri_jobs
+
+# cybri_read_jobs: reads the list of cybri_running_jobs into cybri_jobs. It
+# is the one reader of the list's form. It gives 1, with cybri_jobs empty,
+# when cybri_running_jobs stops, whose words are then on stderr. It acts by
+# its own tests, so that a caller can test it in a condition, where err_exit
+# does not act.
+cybri_read_jobs() {
+  local text line
+  cybri_jobs=()
+  text=$(cybri_running_jobs) || return 1
+  for line in ${(f)text}; do
+    if [[ $line == ?*$'\t'?* ]]; then
+      cybri_jobs[${line%%$'\t'*}]=${line#*$'\t'}
+    else
+      cybri_jobs[$line]=
+    fi
+  done
 }
 
 # The install's places by cybrid's own rules, by name: state, jobs, secrets,

@@ -367,16 +367,20 @@ if [[ -f $cybri_keys_record ]]; then
   done
 fi
 
-# The jobs that run, by cybrid's own rule (cybri_running_jobs, helpers.zsh):
-# each one's id, and on Linux its unit. A cybrid that cannot answer gives
-# NOT, and an empty list.
-job_lines=
+# The jobs that run, by cybrid's own rule (cybri_read_jobs, helpers.zsh):
+# each one's id, and on Linux its unit. With no cybrid or no policy file,
+# cybrid cannot answer: that gives NOT, as a cybrid that cannot answer does,
+# and an empty list.
 list_jobs() {
-  job_lines=$(cybri_running_jobs)
+  cybri_can_serve || return 1
+  cybri_read_jobs
 }
 check "cybrid lists the jobs that run" list_jobs
-jobs=(${(f)job_lines})
-say "jobs that run: ${#jobs}${jobs:+: ${(j:, :)${(@)jobs//$'\t'/ }}}"
+shown=()
+for job in ${(ok)cybri_jobs}; do
+  shown+=("$job${cybri_jobs[$job]:+ ${cybri_jobs[$job]}}")
+done
+say "jobs that run: ${#shown}${shown:+: ${(j:, :)shown}}"
 
 say "$(( checks - failed )) of $checks checks hold"
 (( failed == 0 ))

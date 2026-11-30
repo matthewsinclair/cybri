@@ -34,10 +34,13 @@
 #     line, and the new file is the file of that time with the newline, the
 #     remove takes the newline away again;
 #   - cybrid must answer the query of the jobs that run (cybrid running on
-#     the install's policy, helpers.zsh). A cybrid that cannot answer, eg an
-#     older install's binary that does not know the mode, stops the remove.
-#     With no cybrid or no policy file, cybrid never served the install, so
-#     no job of it can run, and the remove goes on.
+#     the install's policy, helpers.zsh), and on Linux name the unit of
+#     each job. A cybrid that cannot answer, eg an older install's binary
+#     that does not know the mode, stops the remove. With no cybrid or no
+#     policy file, cybrid never served the install, so no job of it can run,
+#     and the remove goes on. But cybrid's unit file, on macOS the agent's
+#     plist, with no policy file stops the remove: a person took the policy
+#     away after cybrid served the install, and a job of it can still run.
 # Then, in this order, it:
 #   1. stops and disables cybrid's user unit, removes its file and the link
 #      to it in default.target.wants that enable made, and reloads the user
@@ -46,8 +49,9 @@
 #      it stops the unit only if the unit is active;
 #   2. stops the unit of each job that cybrid running lists, so that each
 #      process of each job ends. cybrid stopped in step 1, so no job starts
-#      after the list. A job that still runs after the stops stops the
-#      remove;
+#      after the list. A stop that fails, eg of a unit whose job ended after
+#      the list, does not stop the remove, but a job that still runs after
+#      the stops does;
 #   3. puts the new authorized_keys in place of the old one, by a rename, if
 #      the old file did not change after the check. If the new file is the
 #      old one, byte for byte, the old file stays as it is;
@@ -275,24 +279,35 @@ plan_keys() {
 }
 plan_keys
 
+# On Linux, step 2 stops the unit of each job that runs, so each job that
+# cybrid lists must have a unit.
+check_job_units() {
+  local job
+  for job in ${(k)cybri_jobs}; do
+    [[ -n ${cybri_jobs[$job]} ]] ||
+      die "cybrid running gives the job $job no unit, so the remove cannot stop it"
+  done
+}
+
 # The last check: cybrid answers the query of the jobs that run
-# (helpers.zsh). A cybrid that cannot answer stops the remove here, while
-# nothing has changed, and not after step 1 has stopped cybrid. Each step
-# below reads the list again when it needs it.
-cybri_running_jobs >/dev/null
+# (cybri_read_jobs, helpers.zsh), and on Linux it names each job's unit. A
+# cybrid that cannot answer, or a job with no unit, stops the remove here,
+# while nothing has changed, and not after step 1 has stopped cybrid. Each
+# step below reads the list again when it needs it.
+cybri_read_jobs || die "the remove cannot list the jobs that run, so it changes nothing"
+[[ -n $cybri_macos ]] || check_job_units
 
 # On macOS, step 1: each job that runs ends through the client, while cybrid
 # still answers. A cancel that the client cannot give is no stop here: the
 # wait after it stops the remove if the job still runs.
 end_jobs() {
   local job
-  local -a jobs
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  if (( ! ${#jobs} )); then
+  cybri_read_jobs
+  if (( ! ${#cybri_jobs} )); then
     say "no job runs"
     return 0
   fi
-  for job in $jobs; do
+  for job in ${(ok)cybri_jobs}; do
     run cybri_client cancel $job ||
       say "the client cannot cancel the job $job: the remove waits for it to end"
   done
@@ -303,13 +318,12 @@ end_jobs() {
 # runs then.
 wait_jobs() {
   local deadline=$(( SECONDS + 60 ))
-  local -a jobs
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  while (( ${#jobs} )); do
+  cybri_read_jobs
+  while (( ${#cybri_jobs} )); do
     (( SECONDS < deadline )) ||
-      die "these jobs still run 60 s after their cancel, so cybrid's agent stays: ${(j:, :)jobs}"
+      die "these jobs still run 60 s after their cancel, so cybrid's agent stays: ${(j:, :)${(ok)cybri_jobs}}"
     sleep 1
-    jobs=(${(f)"$(cybri_running_jobs)"})
+    cybri_read_jobs
   done
   say "no job runs now"
 }
@@ -321,35 +335,37 @@ wait_jobs() {
 # after the first read and still runs stops the remove.
 boot_out() {
   local pid=
-  local -a jobs
   if cybri_agent_loaded; then
     pid=$(cybri_agent_pid)
     run launchctl bootout $cybri_agent
   fi
   (( ! ${#dry} )) || return 0
   [[ -z $pid ]] || cybri_wait_gone $pid "cybrid"
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  (( ! ${#jobs} )) || die "these jobs run after the bootout, so the remove stops: ${(j:, :)jobs}"
+  cybri_read_jobs
+  (( ! ${#cybri_jobs} )) || die "these jobs run after the bootout, so the remove stops: ${(j:, :)${(ok)cybri_jobs}}"
 }
 
 # On Linux, step 2: the unit of each job that runs stops, with the job's
-# cymgr in it. cybrid stopped in step 1, so no job starts after the list,
-# and a job that still runs after the stops stops the remove.
+# cymgr in it. cybrid stopped in step 1, so no job starts after the list. A
+# stop that fails, eg of a unit whose job ended after the list, so that
+# systemd has no such unit, does not stop the remove: the list after the
+# stops decides, and a job that still runs then stops the remove.
 stop_job_units() {
-  local line
-  local -a jobs
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  if (( ! ${#jobs} )); then
+  local job unit
+  cybri_read_jobs
+  if (( ! ${#cybri_jobs} )); then
     say "no job runs"
     return 0
   fi
-  for line in $jobs; do
-    [[ $line == ?*$'\t'?* ]] || die "cybrid running gives the job $line no unit, so the remove cannot stop it"
-    run systemctl --user stop -- ${line#*$'\t'}
+  check_job_units
+  for job in ${(ok)cybri_jobs}; do
+    unit=${cybri_jobs[$job]}
+    run systemctl --user stop -- $unit ||
+      say "systemctl cannot stop the unit $unit of the job $job: the list after the stops decides"
   done
   (( ! ${#dry} )) || return 0
-  jobs=(${(f)"$(cybri_running_jobs)"})
-  (( ! ${#jobs} )) || die "these jobs still run after their units stopped: ${(j:, :)${(@)jobs%%$'\t'*}}"
+  cybri_read_jobs
+  (( ! ${#cybri_jobs} )) || die "these jobs still run after their units stopped: ${(j:, :)${(ok)cybri_jobs}}"
   say "no job runs now"
 }
 

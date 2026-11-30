@@ -625,6 +625,9 @@ case_probe() {
   refused "the probe passes when core's grant is not the install's" script probe
   must "it says NOT for the policy" out_has "NOT  the policy is the install's fill of this checkout's template"
   must "it shows the line of the policy that differs" out_has "the policy differs from the fill: >"
+  rm -- $home/.local/bin/cybrid
+  refused "the probe passes with no cybrid in the bin dir" script probe
+  must "it says NOT for the list of the jobs, which it cannot ask for" out_has "NOT  cybrid lists the jobs that run"
 }
 
 # AT-81f8306a.180 for the jobs that run, which the remove takes from cybrid
@@ -1247,16 +1250,24 @@ case_remove_old_cybrid() {
   must "it changes nothing" unchanged installed
 }
 
-# With no policy file, eg after an install that stopped before it wrote the
-# policy, cybrid never served the install, so no job of it can run: the
-# remove says so, asks cybrid nothing, and takes away each place.
-# AT-81f8306a.182.
+# With no policy file and no plist, eg after an install that stopped before
+# it wrote the policy, cybrid never served the install, so no job of it can
+# run: the remove says so, asks cybrid nothing, and takes away each place.
+# The agent's plist with no policy file is a state that a person made after
+# cybrid served the install, and a job of it can still run: the remove stops
+# before any change. AT-81f8306a.182.
 case_remove_no_policy() {
   new_home no_policy
   snapshot before
   must "the install passes on macOS" install_core
   rm -- $home/.config/cybri/policy.json
-  must "the remove passes with no policy file" script remove
+  snapshot no_policy
+  refused "the remove passes with no policy file and the agent's plist" script remove
+  must "it says that cybrid served the install" \
+    out_has "is not there, but $home/.local/share/cybri/cybrid.plist is: cybrid served the install"
+  must "it changes nothing" eval 'same_listing no_policy && same_keys no_policy'
+  rm -- $home/.local/share/cybri/cybrid.plist
+  must "the remove passes with no policy file and no plist" script remove
   must "it says that no job of the install can run" out_has "no job of the install can run"
   refused "it asks cybrid for the jobs that run" log_has "cybrid running"
   must "no place of the install is left" same_listing before
@@ -1584,15 +1595,15 @@ add_plant remove.zsh '  recorded=(${(f)"$(<$cybri_temps_record)"})' '  recorded=
 add_red 82 temps_record "NOT  the remove passes with a record that it cannot read"
 
 # The jobs that run come from cybrid running (I204218a, helpers.zsh).
-add_plant helpers.zsh '  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then' '  if true; then'
+add_plant helpers.zsh '  if ! cybri_can_serve; then' '  if true; then'
 add_red 83 remove "NOT  the remove asks cybrid for the jobs that run, on the install's policy"
 add_plant helpers.zsh '    die "cybrid running cannot list' '    true || die "cybrid running cannot list'
 add_red 84 remove_old_cybrid "NOT  the remove passes with a cybrid that cannot list the jobs that run"
 add_red 84 probe "NOT  the probe passes when cybrid cannot list the jobs that run"
-add_plant probe.zsh '  job_lines=$(cybri_running_jobs)' '  job_lines='
+add_plant probe.zsh '  cybri_read_jobs' '  cybri_jobs=()'
 add_red 85 probe "NOT  the probe names the job that runs, from cybrid running"
-add_plant helpers.zsh '  if [[ ! -x $cybri_bin_dir/cybrid || ! -f $cybri_policy ]]; then' '  if [[ ! -x $cybri_bin_dir/cybrid ]]; then'
-add_red 86 remove_no_policy "NOT  the remove passes with no policy file"
+add_plant helpers.zsh '  [[ -x $cybri_bin_dir/cybrid && -f $cybri_policy ]]' '  [[ -x $cybri_bin_dir/cybrid ]]'
+add_red 86 remove_no_policy "NOT  the remove passes with no policy file and no plist"
 
 # The secrets' directory comes from cybrid places (I3a97144, helpers.zsh).
 add_plant probe.zsh 'is in the data dir, which the remove takes away" secrets_in_data_dir' 'is in the data dir, which the remove takes away" true'
@@ -1610,6 +1621,14 @@ add_plant helpers.zsh '  XDG_STATE_HOME=${cybri_socket_dir:h} $cybri_bin_dir/cyb
 add_red 91 socket_outside "NOT  its client asks for facts with that XDG_STATE_HOME, and no --socket"
 add_plant install.zsh 'state_home=${cybri_socket_dir:h} env socket' 'state_home= env socket'
 add_red 92 socket_outside "NOT  it asks cybrid for the places in the agent's XDG_STATE_HOME"
+
+# The fixes of the second critic-shell read of the jobs that run (I204218a):
+# the agent's plist with no policy file stops the remove, and the probe says
+# NOT for a list that it cannot ask for.
+add_plant helpers.zsh '  [[ -f $cybri_policy || ! ( -e $cybri_unit_file || -L $cybri_unit_file ) ]] ||' '  true ||'
+add_red 93 remove_no_policy "NOT  the remove passes with no policy file and the agent's plist"
+add_plant probe.zsh '  cybri_can_serve || return 1' '  true || return 1'
+add_red 94 probe "NOT  it says NOT for the list of the jobs, which it cannot ask for"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do
