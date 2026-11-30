@@ -49,6 +49,16 @@ check() {
   fi
 }
 
+# lacks <grep args>...: true if grep finds no line, eg lacks -F -- <text>
+# <file>. A grep that cannot read the file gives false, so that its check
+# gives NOT. It is the probe's form of layout.zsh's cybri_holds, which stops
+# the script where this one gives NOT.
+lacks() {
+  local rc=0
+  cybri_grep -q "$@" || rc=$?
+  (( rc == 1 ))
+}
+
 # True if the binary is a file, runs, and is the one in the record.
 recorded() {
   local bin=$cybri_bin_dir/$1 line
@@ -60,9 +70,7 @@ recorded() {
 # True if cybrid's unit file names no KillMode, so that it keeps the
 # default.
 default_kill_mode() {
-  local rc=0
-  cybri_grep -q '^KillMode=' -- $cybri_unit_file || rc=$?
-  (( rc == 1 ))
+  lacks '^KillMode=' -- $cybri_unit_file
 }
 
 # True if the KillMode in force for cybrid's unit, with each drop-in, is
@@ -114,10 +122,7 @@ mirror_refs() {
 
 # True if the record of the key lines holds a line, and no empty line.
 key_lines_recorded() {
-  local rc=0
-  [[ -s $cybri_keys_record ]] || return 1
-  cybri_grep -qx '' -- $cybri_keys_record || rc=$?
-  (( rc == 1 ))
+  [[ -s $cybri_keys_record ]] && lacks -x '' -- $cybri_keys_record
 }
 
 # True if the entry of the gates' links dir is a link with the name of a
@@ -193,9 +198,7 @@ plist_args() {
 # True if the policy names no jobs_run_in, so that each job's cymgr runs in
 # a session of its own, the only way on macOS.
 no_jobs_run_in() {
-  local rc=0
-  cybri_grep -qF -- '"jobs_run_in"' $cybri_policy || rc=$?
-  (( rc == 1 ))
+  lacks -F -- '"jobs_run_in"' $cybri_policy
 }
 
 # True if the key line is in authorized_keys, and no other line there holds
