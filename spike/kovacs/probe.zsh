@@ -207,20 +207,13 @@ one_line() {
   (( count == 1 ))
 }
 
-# True if the key line has a from option with one IPv4 address, an ed25519
-# key, and a name after the comment's mark $2, each in its form of
-# layout-added.zsh, and if it is the line that layout.zsh makes of them:
-# restrict, from, and the forced command of the bridge for that name, by the
-# bin dir's absolute path. The mark is cybri for an identity's line, and the
-# approver's mark for the approver's line, which layout-added.zsh makes.
+# True if the key line is a key line of the install's form, of the kind $2:
+# identity, or approver for the approver's line (cybri_line_parts,
+# layout-added.zsh).
 right_form() {
-  local line=$1 mark=$2
-  [[ $line =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) ${mark}:(${cybri_name_form})\$" ]] || return 1
-  if [[ $mark == $cybri_approver_mark ]]; then
-    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]
-  else
-    [[ $line == "$(cybri_key_line $match[1] $match[5] $match[3] $match[4])" ]]
-  fi
+  local text
+  text=$(cybri_line_parts "$1") || return 1
+  [[ ${text%% *} == $2 ]]
 }
 
 # True if the policy names the approver $1 with the public key of its line $2
@@ -370,14 +363,14 @@ if [[ -f $cybri_keys_record ]]; then
       say "key line of the approver $name: $(cybri_masked $line)"
       check "the key line of the approver $name is in authorized_keys, and no other line holds its key" one_line "$line"
       check "the key line of the approver $name has restrict, from, and the bridge's forced command" \
-        right_form "$line" $cybri_approver_mark
+        right_form "$line" approver
       check "the policy names the approver $name, with the public key of its line" \
         policy_names_approver "$name" "$line"
       continue
     fi
     say "key line of $name: $(cybri_masked $line)"
     check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
-    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line" cybri
+    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line" identity
     check "the policy gives the identity $name the install's grant (cybri_identity_grant)" \
       cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy
   done

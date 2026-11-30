@@ -350,16 +350,20 @@ read_names() {
 }
 
 # The address of the record's key lines, from the from option of each line:
-# one IPv4 address, the same in each line. The second form gives it to a new
-# approver's line, so that the form needs no --from.
+# one IPv4 address, the same in each line. Each line must be a key line of
+# the install's form (cybri_line_parts, layout-added.zsh). The second form
+# gives the address to a new approver's line, so that the form needs no
+# --from.
 record_address() {
-  local text line address=
+  local text line address= parts
+  local -a part
   text=$(<$cybri_keys_record)
   for line in "${(@f)text}"; do
-    [[ $line =~ "^restrict,from=\"(${cybri_address_form})\"," ]] ||
-      die "a line of $cybri_keys_record has no from option with one address: $(cybri_masked $line)"
-    [[ -z $address || $address == $match[1] ]] || die "the lines of $cybri_keys_record name more than one address"
-    address=$match[1]
+    parts=$(cybri_line_parts "$line") ||
+      die "a line of $cybri_keys_record is not a key line of the install's form: $(cybri_masked $line)"
+    part=(${(s: :)parts})
+    [[ -z $address || $address == $part[2] ]] || die "the lines of $cybri_keys_record name more than one address"
+    address=$part[2]
   done
   print -r -- $address
 }

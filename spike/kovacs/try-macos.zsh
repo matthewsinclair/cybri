@@ -937,7 +937,7 @@ case_record_refused() {
   print -r -- "restrict,command=\"$home/.local/bin/cybrid bridge --identity other\" $(pub_of $root/hv2.pub) cybri:other" >>$record
   refused "the second form passes with a record line that has no from option" \
     script install --policy --approver hv=$root/hv.pub
-  must "it says why" out_has "has no from option with one address"
+  must "it says why" out_has "is not a key line of the install's form"
   must "it changes nothing" unchanged installed
   cp $dir/key-lines.before $record
   print -r -- "${$(key_line other $root/hv2.pub cybri)/10.0.0.1/10.0.0.2}" >>$record
@@ -1244,7 +1244,7 @@ add_red 34 approver_first "NOT  authorized_keys holds the approver's exact line"
 add_plant layout-added.zsh '    text=${text//@APPROVER@/$(cybri_approver_entry $approver $key)}' '    text=${text//@APPROVER@/null}'
 add_red 35 approver_first "NOT  the policy names the approver hv"
 add_red 35 approver_second "NOT  the policy names the approver hv"
-add_plant probe.zsh '    [[ $line == "$(cybri_approver_line $match[1] $match[5] $match[3] $match[4])" ]]' '    false'
+add_plant layout-added.zsh '    line=$(cybri_approver_line $address $name $type $key)' '    line=$(cybri_key_line $address $name $type $key)'
 add_red 36 approver_first "probe: NOT  the key line of the approver hv has restrict, from, and the bridge's forced command"
 add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  false'
 add_red 37 approver_first "probe: NOT  the policy names the approver hv"
@@ -1266,9 +1266,9 @@ add_red 44 approver_first "NOT  the first form passes with an approver of an ide
 add_red 44 record_refused "NOT  the second form passes with an approver of an identity's name"
 add_plant install.zsh '  (( ! ${seen[(Ie)$key]} )) || die "the key of $file is an identity'"'"'s key too"' '  true'
 add_red 45 approver_first "NOT  the first form passes with an approver of an identity's key"
-add_plant install.zsh '      die "a line of $cybri_keys_record has no from option with one address: $(cybri_masked $line)"' '      true'
+add_plant install.zsh '      die "a line of $cybri_keys_record is not a key line of the install'\''s form: $(cybri_masked $line)"' '      continue'
 add_red 46 record_refused "NOT  the second form passes with a record line that has no from option"
-add_plant install.zsh '    [[ -z $address || $address == $match[1] ]] || die "the lines of $cybri_keys_record name more than one address"' '    true'
+add_plant install.zsh '    [[ -z $address || $address == $part[2] ]] || die "the lines of $cybri_keys_record name more than one address"' '    true'
 add_red 47 record_refused "NOT  the second form passes with record lines of two addresses"
 add_plant install.zsh '      [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"' '      true'
 add_red 48 record_refused "NOT  the second form passes with a record of two approvers' lines"
@@ -1338,6 +1338,9 @@ add_red 76 temps_record "NOT  the remove passes with a record that names a file 
 # The test that the last line of a file has no newline (Ic0fe1ff).
 add_plant helpers.zsh '  [[ -n $last ]]' '  false'
 add_red 77 newline_refused "NOT  the install records the newline that it adds"
+# The one parser of a key line, and the identity's mark (Ie3ad352).
+add_plant layout-added.zsh 'cybri_identity_mark=cybri' 'cybri_identity_mark=cybri-agent'
+add_red 78 probe "probe: NOT  the key line of core has restrict, from, and the bridge's forced command"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

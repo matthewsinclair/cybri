@@ -54,9 +54,9 @@ cybri_secrets_dir_fault() {
 # the policy's reader takes for the approver's key have their home in Rust,
 # host::approval's KEY_TYPES, so this type must be one of them, which
 # tests/cases.bats checks. A touch key for the approver needs a later change
-# here and in KEY_TYPES (hv's decision 95). probe.zsh's right_form takes the
-# parts after the address by the index of their group, so the address form
-# must keep its one group, and the other forms must have none.
+# here and in KEY_TYPES (hv's decision 95). cybri_line_parts takes the parts
+# after the address by the index of their group, so the address form must
+# keep its one group, and the other forms must have none.
 cybri_address_form='[0-9]{1,3}(\.[0-9]{1,3}){3}'
 cybri_key_form='[A-Za-z0-9+/]+={0,2}'
 cybri_name_form='[A-Za-z0-9][A-Za-z0-9._-]{0,63}'
@@ -70,12 +70,17 @@ cybri_key_type=ssh-ed25519
 # by the bridge's identity.
 cybri_approver_mark=cybri-approver
 
+# The mark of an identity's key line, which ends in cybri:<name>. layout.zsh's
+# cybri_key_line writes it, and each install records that file, so the
+# literal stays there too.
+cybri_identity_mark=cybri
+
 # cybri_approver_line <address> <name> <type> <key>: the approver's key
 # line, which is cybri_key_line's line with the approver's comment.
 cybri_approver_line() {
   local line
   line=$(cybri_key_line $1 $2 $3 $4)
-  print -r -- "${line% cybri:$2} $cybri_approver_mark:$2"
+  print -r -- "${line% $cybri_identity_mark:$2} $cybri_approver_mark:$2"
 }
 
 # cybri_line_kind <line>: the kind and the name of a line of the record of
@@ -87,8 +92,33 @@ cybri_line_kind() {
   if [[ $1 == *" $cybri_approver_mark:"* ]]; then
     print -r -- "approver ${1##* $cybri_approver_mark:}"
   else
-    print -r -- "identity ${1##* cybri:}"
+    print -r -- "identity ${1##* $cybri_identity_mark:}"
   fi
+}
+
+# cybri_line_parts <line>: the parts of a key line of the install's form, as
+# one line, "<kind> <address> <name> <type> <key>": kind is identity for a
+# line that ends in the identity's mark, and approver for a line that ends in
+# the approver's mark. The line must be the one that cybri_key_line, or
+# cybri_approver_line for the approver, makes of its parts, byte for byte:
+# restrict, from with one IPv4 address, the bridge's forced command for the
+# name by the bin dir's absolute path, a key of the install's type in
+# base64, and the mark with the name. It gives 1, and prints nothing, for
+# each other line. It is the one parser of a key line: the probe's
+# right_form, the install's record_address, and cybri_line_key call it.
+cybri_line_parts() {
+  local address type key mark name kind line
+  [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):(${cybri_name_form})\$" ]] || return 1
+  address=$match[1] type=$match[3] key=$match[4] mark=$match[5] name=$match[6]
+  if [[ $mark == $cybri_approver_mark ]]; then
+    kind=approver
+    line=$(cybri_approver_line $address $name $type $key)
+  else
+    kind=identity
+    line=$(cybri_key_line $address $name $type $key)
+  fi
+  [[ $1 == $line ]] || return 1
+  print -r -- "$kind $address $name $type $key"
 }
 
 # cybri_identity_grant <name>: the identity's entry in the policy's
@@ -108,10 +138,15 @@ cybri_approver_entry() {
 }
 
 # cybri_line_key <line>: the public key of the approver's line of the record
-# of the key lines, "<type> <base64>", or 1 when the line holds none.
+# of the key lines, "<type> <base64>", or 1 when the line is not an
+# approver's line of the install's form (cybri_line_parts).
 cybri_line_key() {
-  [[ $1 =~ " (${cybri_key_type}) (${cybri_key_form}) ${cybri_approver_mark}:[^ ]*\$" ]] || return 1
-  print -r -- "$match[1] $match[2]"
+  local text
+  local -a parts
+  text=$(cybri_line_parts "$1") || return 1
+  parts=(${(s: :)text})
+  [[ $parts[1] == approver ]] || return 1
+  print -r -- "$parts[4] $parts[5]"
 }
 
 # cybri_fill_policy <approver> <approver key> <name>...: the policy from its
