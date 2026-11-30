@@ -58,7 +58,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use serde::{Deserialize, Serialize};
 
 use crate::fatline::client::{Client, ClientError};
-use crate::host::workspace;
+use crate::host::workspace::{self, WorkspaceError};
 use crate::model::ids::{RepoName, Rev, Sha256};
 use crate::model::tree::{Held, MAX_CHUNK_BYTES, Receipt, TreeHave, TreePut};
 use crate::wire::error::{ErrorKind, ErrorObject};
@@ -367,7 +367,10 @@ fn check_commit(repository: &Path, rev: &Rev) -> Result<(), SendError> {
       repository: repository.to_owned(),
       rev: rev.clone(),
     }),
-    _ => Err(failed(WHAT, &output)),
+    // Any other exit is a failure of git, in host::workspace's one form.
+    _ => workspace::stdout_of(WHAT, output)
+      .map(drop)
+      .map_err(|error| local(WHAT, &error)),
   }
 }
 
@@ -494,40 +497,26 @@ fn object_format(repository: &Path) -> Result<String, SendError> {
 
 /// A git command in `dir`, from the one home of git in cybrisvcs.
 fn git(dir: &Path, what: &'static str) -> Result<Command, SendError> {
-  workspace::git(dir).map_err(|error| SendError::Local {
-    what,
-    why: error.to_string(),
-  })
+  workspace::git(dir).map_err(|error| local(what, &error))
 }
 
 /// Runs a git command to its end, and gives its exit and what it wrote.
 fn exec(command: &mut Command, what: &'static str) -> Result<Output, SendError> {
-  workspace::exec(command, what).map_err(|error| SendError::Local {
-    what,
-    why: error.to_string(),
-  })
+  workspace::exec(command, what).map_err(|error| local(what, &error))
 }
 
-/// Runs a git command, and gives what it wrote on stdout. A git that exits
-/// with an error gives its words on stderr.
+/// Runs a git command, and gives what it wrote on stdout, by the host's one
+/// rule, host::workspace::run: a git that exits with an error is an error
+/// with its words on stderr.
 fn run(command: &mut Command, what: &'static str) -> Result<Vec<u8>, SendError> {
-  let output = exec(command, what)?;
-  if output.status.success() {
-    Ok(output.stdout)
-  } else {
-    Err(failed(what, &output))
-  }
+  workspace::run(command, what).map_err(|error| local(what, &error))
 }
 
-/// The error of a git that exited with an error.
-fn failed(what: &'static str, output: &Output) -> SendError {
+/// A failure of git on the client's side, in host::workspace's words.
+fn local(what: &'static str, error: &WorkspaceError) -> SendError {
   SendError::Local {
     what,
-    why: format!(
-      "git exited with {}: {}",
-      output.status,
-      String::from_utf8_lossy(&output.stderr).trim_end()
-    ),
+    why: error.to_string(),
   }
 }
 
