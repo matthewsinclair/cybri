@@ -1,0 +1,15 @@
+{
+  "id": "01M8PJRK4Z414ZTWM5FWJSEKEY",
+  "ts": "2026-11-30T15:56:47.647Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method, with cc) has its slot in the next code cycle, after ST1d6c2e2/81f8 lands, by vc's word. Its design (draft 2) and its criteria AC-0.1 to AC-0.8 are on main as 8eed6e2b. The remote reach (a right for the approver to see each job of a remote host) is with hv through vc, and until hv rules, the design stands as written. No code before that slot."
+  }
+}
