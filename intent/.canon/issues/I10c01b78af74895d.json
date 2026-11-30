@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I10c01b78af74895d",
   "origin": "01M8ME5BRZCYE5AWZXFSG9NDPV",
-  "realised": true,
   "slug": "doc-fatline-testing-s-sent-names-a-rule-of-the-r",
   "title": "Doc: fatline::testing's sent() names a rule of the read of a work that is gone",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's doc sync for hv's decision 98, at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nfatline/testing.rs:131-133, the doc of sent(), says that a client sends a work with the lens key of each run, and null for a run with no lens, as the model reads a work that a client sends. model/work.rs:277-281 (Work::read_sent) is now serde's plain read of a work, and the host fills each run's lens, so the model no longer asks for that key.\n\nFix: the doc says what sent() gives today, and why a test still sends the key, if it does. Size: XS, a doc comment, in the stack before its one proof chain.\n"
+  "body": "Found in ic's doc sync for hv's decision 98, at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nfatline/testing.rs:131-133, the doc of sent(), says that a client sends a work with the lens key of each run, and null for a run with no lens, as the model reads a work that a client sends. model/work.rs:277-281 (Work::read_sent) is now serde's plain read of a work, and the host fills each run's lens, so the model no longer asks for that key.\n\nFix: the doc says what sent() gives today, and why a test still sends the key, if it does. Size: XS, a doc comment, in the stack before its one proof chain.\n\nResolution: Fixed by 233ad778ca117f12ab303a99e13960a97ed63645 on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f)."
 }

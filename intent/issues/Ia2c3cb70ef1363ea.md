@@ -1,9 +1,10 @@
 ---
 issue: Ia2c3cb7
 title: Highlander: the shapes of the tool params in cybri mcp's schemas
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One home: the params' types. Each tool's schema comes from its params' types, as
 The closed sets of until and stream, which Until and Stream are to own through wire::wire_names! and their ALL, are cc's I6a20f83 (XS, in the stack before its one proof chain). This issue is the rest of the finding (vc, 2026-11-29).
 
 Size: M. It comes to vc for hv.
+
+Resolution: Fixed by 9157a2e42c0b47ce59f7109ea59974d1b54ae337 on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).
 
 ---
 

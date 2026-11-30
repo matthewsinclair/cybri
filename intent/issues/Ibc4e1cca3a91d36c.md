@@ -1,9 +1,10 @@
 ---
 issue: Ibc4e1cc
 title: Highlander: a budget's bytes and a length as numbers
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,10 @@ Homes: a budget to usize at wire/shown.rs:260-263, facade.rs:247-250, host/view.
 One home: Budget in wire/budget.rs (eg Budget::len) and one count helper in the wire.
 
 Size: XS, in the stack before its one proof chain, with cc for cc's files.
+
+Resolution: Fixed by d58cd1be3c2e9ecd0b4740f667e850c94121401a on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).
+
+Resolution: Fixed by ca133feae320c410db0ce9c0db5c6b304a41e81c on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f.
 
 ---
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ie9fdcf3d2c86b18e",
   "origin": "01M8ME5BCN7ZND3M9TSAJA8010",
-  "realised": true,
   "slug": "highlander-the-read-bound-of-a-test-s-connection",
   "title": "Highlander: the read bound of a test's connection",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: the read bound of a connection that serve takes in a test.\n\nHomes: fatline/client/tests.rs:56-61 and cybri/src/cli/tests.rs:83-88 (the same connected()), cybri/src/mcp/tests.rs:101-104, and fatline/serve/tests.rs:117-118. fatline/testing.rs:53-55 says that REPLY_WAIT stops a silent host from hanging the suite.\n\nOne home: Connector::stream() in fatline/testing.rs, which sets REPLY_WAIT itself.\n\nSize: XS, in the stack before its one proof chain.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: the read bound of a connection that serve takes in a test.\n\nHomes: fatline/client/tests.rs:56-61 and cybri/src/cli/tests.rs:83-88 (the same connected()), cybri/src/mcp/tests.rs:101-104, and fatline/serve/tests.rs:117-118. fatline/testing.rs:53-55 says that REPLY_WAIT stops a silent host from hanging the suite.\n\nOne home: Connector::stream() in fatline/testing.rs, which sets REPLY_WAIT itself.\n\nSize: XS, in the stack before its one proof chain.\n\nResolution: Fixed by f242d9749dd077ae4fc4003e18e47c1e3bc8ee7b on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f)."
 }

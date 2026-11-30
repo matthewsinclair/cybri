@@ -1,9 +1,10 @@
 ---
 issue: I8c8ed1c
 title: Highlander: no ssh agent for ssh and ssh-keygen
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ Homes: fatline/client.rs:181 (ssh's -o IdentityAgent=none) and fatline/sign.rs:5
 One home: fatline/client.rs, next to NO_ASKPASS, eg a NO_AGENT variable that each command removes from its environment. ssh keeps IdentityAgent=none as well. The two ways can stay on purpose, and then the one home names both.
 
 Size: XS, in the stack before its one proof chain.
+
+Resolution: Fixed by a23403b9c6c818a9a1167ea0088630ea7245ffe7 on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).
 
 ---
 

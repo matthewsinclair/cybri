@@ -1,9 +1,10 @@
 ---
 issue: I523fdef
 title: Highlander: one name, SSH_KEYGEN, with two values
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ Homes: fatline/sign.rs:14 (SSH_KEYGEN is ssh-keygen, which PATH finds on the hum
 One home: the two constants get their own names, and each says why.
 
 Size: XS, in the stack before its one proof chain, with cc.
+
+Resolution: Fixed by f11f5259c08affa2078de029169af9970988f9a0 on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).
 
 ---
 

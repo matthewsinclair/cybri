@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ibc4e1cca3a91d36c",
   "origin": "01M8ME5B23EBY5JQYEN5J924WG",
-  "realised": true,
   "slug": "highlander-a-budget-s-bytes-and-a-length-as-numb",
   "title": "Highlander: a budget's bytes and a length as numbers",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the bytes of a budget as a usize, and a length as the wire's u64.\n\nHomes: a budget to usize at wire/shown.rs:260-263, facade.rs:247-250, host/view.rs:129, and fatline/end.rs:439; a length to u64 at fatline/send.rs:342-345, host/view.rs:626-628, job/comlog.rs:265, job/seal.rs:73, and host/mirror.rs:624.\n\nOne home: Budget in wire/budget.rs (eg Budget::len) and one count helper in the wire.\n\nSize: XS, in the stack before its one proof chain, with cc for cc's files.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/.\n\nConcern: the bytes of a budget as a usize, and a length as the wire's u64.\n\nHomes: a budget to usize at wire/shown.rs:260-263, facade.rs:247-250, host/view.rs:129, and fatline/end.rs:439; a length to u64 at fatline/send.rs:342-345, host/view.rs:626-628, job/comlog.rs:265, job/seal.rs:73, and host/mirror.rs:624.\n\nOne home: Budget in wire/budget.rs (eg Budget::len) and one count helper in the wire.\n\nSize: XS, in the stack before its one proof chain, with cc for cc's files.\n\nResolution: Fixed by d58cd1be3c2e9ecd0b4740f667e850c94121401a on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).\n\nResolution: Fixed by ca133feae320c410db0ce9c0db5c6b304a41e81c on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f."
 }

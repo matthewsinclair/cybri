@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I706d0235086e7f5c",
   "origin": "01M8ME5B81G0PBQFD62D2MH4NY",
-  "realised": true,
   "slug": "highlander-the-scripted-host-of-the-client-s-tes",
   "title": "Highlander: the scripted host of the client's tests",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: a scripted host that answers hello from served() and then reads lines.\n\nHomes: fatline/client/tests.rs:63-166 (Step, scripted, line, hello_ok, requests, methods) and cybri/src/mcp/tests.rs:1152-1158 (answer_line) with :1167-1211.\n\nOne home: fatline/testing.rs, which cybri's tests reach through the feature testing.\n\nSize: S, in the stack before its one proof chain.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98 (critic-rust with Highlander as its focus, and ic's own read), at e1692dd, the code of ic/81f8's tip 29e501f. Paths are under native/rust/crates/. This is test code.\n\nConcern: a scripted host that answers hello from served() and then reads lines.\n\nHomes: fatline/client/tests.rs:63-166 (Step, scripted, line, hello_ok, requests, methods) and cybri/src/mcp/tests.rs:1152-1158 (answer_line) with :1167-1211.\n\nOne home: fatline/testing.rs, which cybri's tests reach through the feature testing.\n\nSize: S, in the stack before its one proof chain.\n\nResolution: Fixed by 88a75448fbd87e9da2763738e0549c64d95e105c on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f)."
 }

@@ -1,9 +1,10 @@
 ---
 issue: Ie9fdcf3
 title: Highlander: the read bound of a test's connection
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ Homes: fatline/client/tests.rs:56-61 and cybri/src/cli/tests.rs:83-88 (the same 
 One home: Connector::stream() in fatline/testing.rs, which sets REPLY_WAIT itself.
 
 Size: XS, in the stack before its one proof chain.
+
+Resolution: Fixed by f242d9749dd077ae4fc4003e18e47c1e3bc8ee7b on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f).
 
 ---
 

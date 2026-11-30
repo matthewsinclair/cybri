@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Iaedc3c94326f56cb",
   "origin": "01M8ME5BMA0KCFVH3HZ6HVYNGQ",
-  "realised": true,
   "slug": "highlander-the-values-of-the-design-tokens",
   "title": "Highlander: the values of the design tokens",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "Found in ic's Highlander review for hv's decision 98, at 29e501f (ic/81f8, which holds main's code below the stack).\n\nConcern: the values of the design system's tokens: colour, type, space, radius, and sizes.\n\nHomes: design/system/tokens.json, the source, and design/system/tokens.css, which is written by hand from it. design/system/README.md:18 says that a change to a value goes into both files.\n\nOne home: tokens.json. A zsh script with jq writes tokens.css from it, as design/brand/export.zsh writes the brand's PNG files, and README.md says so.\n\nSize: S, for ic. It is outside the Rust stack, so it can land on its own. No test reads these files.\n"
+  "body": "Found in ic's Highlander review for hv's decision 98, at 29e501f (ic/81f8, which holds main's code below the stack).\n\nConcern: the values of the design system's tokens: colour, type, space, radius, and sizes.\n\nHomes: design/system/tokens.json, the source, and design/system/tokens.css, which is written by hand from it. design/system/README.md:18 says that a change to a value goes into both files.\n\nOne home: tokens.json. A zsh script with jq writes tokens.css from it, as design/brand/export.zsh writes the brand's PNG files, and README.md says so.\n\nSize: S, for ic. It is outside the Rust stack, so it can land on its own. No test reads these files.\n\nResolution: Fixed by b0680c5b6069133d43843f6a817009372f66f99d on main, in the landing of ST1d6c2e2/81f8 (main at ebcd618f)."
 }
