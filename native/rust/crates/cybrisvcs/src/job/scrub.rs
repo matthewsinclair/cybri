@@ -15,13 +15,13 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
-use std::fs::{self, File};
 use std::io::{self, BufWriter, Write};
 use std::path::Path;
 
 use base64::Engine;
 use base64::engine::general_purpose::{STANDARD_NO_PAD, URL_SAFE_NO_PAD};
 
+use crate::job::run::replace_durably;
 use crate::job::seal::for_each_chunk;
 use crate::job::secrets::VALUE_MIN;
 use crate::model::ids::SecretName;
@@ -119,22 +119,24 @@ impl Scrubber {
     Ok(())
   }
 
-  /// Writes the file at `path` again with each form taken out: a new file
-  /// beside it, which then takes its name, so no read finds part of it.
+  /// Writes the file at `path` again with each form taken out, by
+  /// `replace_durably`: a new file beside it, which then takes its name, so
+  /// no read finds part of it, and a crash leaves the old file or the new one
+  /// whole, never the old one with the new one's seal.
   pub fn rewrite(&self, path: &Path) -> io::Result<()> {
     let mut name = path.as_os_str().to_owned();
     name.push(".scrubbed");
-    let part = Path::new(&name);
-    let mut into = BufWriter::new(File::create(part)?);
-    let mut written = Ok(());
-    self.read(path, Last::Whole, |piece| {
-      if written.is_ok() {
-        written = into.write_all(piece);
-      }
-    })?;
-    written?;
-    into.flush()?;
-    fs::rename(part, path)
+    replace_durably(path, Path::new(&name), |file| {
+      let mut into = BufWriter::new(file);
+      let mut written = Ok(());
+      self.read(path, Last::Whole, |piece| {
+        if written.is_ok() {
+          written = into.write_all(piece);
+        }
+      })?;
+      written?;
+      into.flush()
+    })
   }
 
   /// The bytes of a whole text, scrubbed.

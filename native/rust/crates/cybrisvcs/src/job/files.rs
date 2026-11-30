@@ -16,7 +16,7 @@
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
-use std::io;
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -31,7 +31,7 @@ use crate::model::work::{PlannedTask, Work};
 use crate::model::{LensName, TestCounts};
 
 use crate::job::machine::Rules;
-use crate::job::run::write_durably;
+use crate::job::run::replace_durably;
 use crate::job::scrub::{Scrubber, chunks};
 
 /// The name of the variable that cymgr sets to each task's own temporary
@@ -415,10 +415,10 @@ impl JobDir {
     }
   }
 
-  /// Writes the job's cancel file whole, by a rename, so that cymgr never
-  /// reads a part of it. It returns when the file is on disk. Each write
-  /// has a part file of its own, so two writes at one time each rename a
-  /// whole file, and the cancel file is always one of them.
+  /// Writes the job's cancel file whole, by `replace_durably`, so that
+  /// cymgr never reads a part of it. It returns when the file is on disk.
+  /// Each write has a part file of its own, so two writes at one time each
+  /// rename a whole file, and the cancel file is always one of them.
   pub fn write_cancel(&self, ask: &CancelAsk) -> Result<(), CancelError> {
     static WRITES: AtomicU64 = AtomicU64::new(0);
     let path = self.cancel();
@@ -428,9 +428,7 @@ impl JobDir {
       .join(format!("cancel.{}.{write}.part", std::process::id()));
     let written = serde_json::to_vec(ask)
       .map_err(io::Error::other)
-      .and_then(|bytes| write_durably(&part, &bytes))
-      .and_then(|()| fs::rename(&part, &path))
-      .and_then(|()| fs::File::open(&self.root)?.sync_all());
+      .and_then(|bytes| replace_durably(&path, &part, |file| file.write_all(&bytes)));
     written.map_err(|source| CancelError::Write { path, source })
   }
 }

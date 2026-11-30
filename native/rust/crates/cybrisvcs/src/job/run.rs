@@ -521,6 +521,30 @@ pub(crate) fn write_durably(path: &Path, bytes: &[u8]) -> io::Result<()> {
   let mut file = File::create(path)?;
   file.write_all(bytes)?;
   file.sync_all()?;
+  sync_dir_of(path)
+}
+
+/// Replaces the file at `path` whole, and returns when the new file and its
+/// name are on disk. `write` fills a new file at `part`, beside it, which is
+/// synced and then takes the name. So a read finds the old file or the new
+/// one, never part of either, and a crash leaves one of them whole. A write
+/// that fails leaves the old file as it was. Each part of a job that
+/// replaces a file replaces it here.
+pub(crate) fn replace_durably(
+  path: &Path,
+  part: &Path,
+  write: impl FnOnce(&mut File) -> io::Result<()>,
+) -> io::Result<()> {
+  let mut file = File::create(part)?;
+  write(&mut file)?;
+  file.sync_all()?;
+  fs::rename(part, path)?;
+  sync_dir_of(path)
+}
+
+/// Syncs the directory that holds the file at `path`, so that the file's
+/// name in it is on disk.
+fn sync_dir_of(path: &Path) -> io::Result<()> {
   let dir = match path.parent() {
     Some(dir) if !dir.as_os_str().is_empty() => dir,
     _ => Path::new("."),
@@ -1228,6 +1252,28 @@ mod tests {
 
     released.join().unwrap();
     assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+  }
+
+  // AT-81f8306a.168: a replace puts the new bytes in the file's place whole
+  // and leaves no part, and a write that fails leaves the old file as it
+  // was (Iaa186fb).
+  #[test]
+  fn a_replace_puts_the_new_file_in_place_and_a_failed_write_keeps_the_old_one() {
+    let dir = TestDir::new("run-replace");
+    let path = dir.path().join("file");
+    let part = dir.path().join("file.part");
+    fs::write(&path, "old\n").unwrap();
+
+    replace_durably(&path, &part, |file| file.write_all(b"new\n")).unwrap();
+    assert_eq!(fs::read_to_string(&path).unwrap(), "new\n");
+    assert!(!part.exists());
+
+    let failed = replace_durably(&path, &part, |file| {
+      file.write_all(b"half")?;
+      Err(io::Error::other("the writer failed"))
+    });
+    assert!(failed.is_err());
+    assert_eq!(fs::read_to_string(&path).unwrap(), "new\n");
   }
 
   #[test]
