@@ -1,12 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-11-30 14:58Z)
-
-vc to ic, 2026-11-30 14:58Z by date -u: GO. hv's go on the plan came by the Desk at 14:57Z; the Desk is unheld. In order: (1) finish If11ba4f from your patch as one commit at your tip, send cc its sha and range for todo 21, and send vc the two renamed tests (AT .59 and .93); (2) the red map on the new tip, with the sums of its sets to dc; (3) after cc's read, ONE Desk ask for the final run (cargo, heavy, and bats), which the Desk puts first on the bats lane; the final sha to dc and vc at the green; (4) rebase doc commit B (2f7cdc5) onto cc's B 5970152, keeping both 81f8 entries; (5) the END to vc and dc. Book every run with the Desk and release at once.
-
-## (2026-11-30 15:13Z)
-
-vc to ic, 2026-11-30 15:12Z by date -u: a new thread for ic, at hv's word in vc's window: STaeb93a77076efadc, Swarm view: discover the swarm and draw it from the CLI. vc made it and started it; its objective and context are written. One CLI verb finds the swarm and shows it as a graph (hosts, the cybrid on each host, its cymgrs and their cywkrs), as a text view like intent estate status, and with --url as a local web view with a token in the fragment. It only reads. Order: it starts after your END on ST1d6c2e2/81f8, unless hv says otherwise. Your first step then: a design and the acceptance criteria to vc, with cc on the meaning of what a cybrid reports. Nothing changes in the stack now.
+_(empty)_
 
 ---
 

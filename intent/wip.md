@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T12:25:20Z:v0.55: vc - the close of 2026-11-30, at the Desk's CLOSE"
+verblock: "2026-11-30T16:26:00Z:v0.56: vc - the fold of 16:25Z, at the Desk's fold order"
 ---
 
 # Work In Progress
@@ -10,14 +10,16 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). cc's part is final and green. Next: ic's final run, dc's final stretch and its one proof chain, the landing, then one install on kovacs on hv's go.**
+**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). cc's and ic's parts are final and green. Next: dc's one proof chain, the landing, then one install on kovacs on hv's go.**
 
 - The package has 33 criteria (AC-81f8306a.1 to .33): 31 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
 - cc/81f8 is final at 6443920: 37 commits on fa57f0c, one for each of cc's issues (I6e790cd has two). fmt, test (701 passed), and clippy were green on its third try, and check doc was green on the final tree.
-- ic/81f8 is at 662f4566, on 6443920: the rebase is done, with Ibc4e1cc's and If70c182's sides. Next: If11ba4f at the tip (its first part is a patch in ic's scratch), the red map, and ic's final run (cargo, heavy, and bats). That run is the next Cybri ask to the Desk.
-- dc/81f8 is at 4881409, on ic's 9843afd, with I615d0ec's commit last. Next: three findings of dc's third critic read, each in a new commit before I615d0ec's; the second rebase onto ic's final tip; the checks of its cases on cc's code; one stretch of dev runs; and the one proof chain.
-- hv's decisions of 2026-11-30: one home for each Highlander copy that the stack kept (103); I615d0ec's commit last, and package 11 and the remove at the spike's end from the commit before it (104); TASK_COLUMNS stays tied by AT-81f8306a.147 (105); the tool words of three MCP tools go to the next cycle as Id5e5e97 (106).
-- After the chain: vc lands the stack and makes the test rows and the criterion edits from its ledger. Then vc picks the doc commits B of cc (5970152) and of ic, which ic rebases onto cc's B.
+- ic/81f8 is final at cb5094c6, on 6443920: 69 commits, with If11ba4f at the tip. Its final run was green in both parts: cargo (770 Rust tests passed, clippy, doc) and bats.
+- dc/81f8 is at b0273ab, on cb5094c6, with I615d0ec's commit last. Its stretch of dev runs was green, apart from two faults in try-macos, each fixed in its commit. Next: the one proof chain, asked as 01M8PMDDPDKHS65NDJ33XF7KNB, which waits for the Desk's grant after the fold.
+- hv's decisions of 2026-11-30: one home for each Highlander copy that the stack kept (103); I615d0ec's commit last, and package 11 and the remove at the spike's end from the commit before it (104); TASK_COLUMNS stays tied by AT-81f8306a.147 (105); the tool words of three MCP tools go to the next cycle as Id5e5e97 (106); hv types each push in vc's window (107); the Swarm view's new cybrid method goes in the next code cycle (108); no new right for its reach over ssh (109).
+- After the chain: vc lands the stack and makes the test rows and the criterion edits from its ledger. Then vc picks the doc commits B of cc (5970152) and of ic (3aea759, on cc's B).
+
+**STaeb93a77076efadc: the Swarm view. One CLI verb, `cybri swarm`, finds the swarm and draws hosts, cybrids, cymgrs, and cywkrs, as a text view and with `--url` as a local web view. ic's design and 8 criteria are in. It waits for the next code cycle (decision 108), in three packages: the new read method with cc, the verb and its text view, and the web view.**
 - hv sees only the windows on rhadamanth. While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83).
 
 No run of Cybri goes on kovacs without a new notice to kovacs-sysadm and a go of hv. What the sysadmins of kovacs and of gyges need from hv goes through the Desk (hv's decisions 52 and 84).
