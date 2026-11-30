@@ -1,0 +1,15 @@
+{
+  "id": "01M8NW4GEXCY2X5T68M1KAV835",
+  "ts": "2026-11-30T09:21:20.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding every commit on main until vc gives its word (FOLD 19, vc's message of 09:19Z): vc asks hv whether main goes back to 6c52b0a by git reset --mixed, or takes an allow line. If main goes back, cc's next board commit also holds the 15 paths of 20432cf (git show --name-only --format= 20432cf), with the fold's paths. After hv compacts cc's window: /in-session, pickup, and change nothing until the Desk's bounce. Commits on cc/81f8 wait for the bounce too."
+  }
+}

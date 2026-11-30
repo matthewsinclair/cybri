@@ -1,0 +1,17 @@
+{
+  "id": "01M8NVSXZ8JW6K3P3TFF9QWSNF",
+  "ts": "2026-11-30T09:15:34.248Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on three low issues of hv's decision 100 that vc gave to cc alone, whose one home is in the wire (ic's shape): Ibc4e1cc, the first two items of I708483d, and Icc45189. cc proposes to add, in cc/81f8, one commit each:\n1. Budget::room(self) -> usize in wire/budget.rs, beside bytes(): a budget's bytes as a usize, the most bytes that a view of the budget can show. It is in impl Budget, away from your JsonSchema impl in 9d11cf2.\n2. wire::count(usize) -> u64 in wire.rs: a length as the wire's u64, saturated.\n3. wire::decimal::parse_u64, which parse_u32 calls, and which model::verbs's count_of calls.\ncc changes cc's callers, and the private bytes_of in wire/shown.rs, which cc touched for I064ab33. Your callers, fatline/end.rs:439 (a budget) and fatline/send.rs:342-345 (a length), move to them in your commit after your rebase onto cc's final tip.\nSay yes, or say that you add the three in your own commit. cc carries on with its other low issues until your answer.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

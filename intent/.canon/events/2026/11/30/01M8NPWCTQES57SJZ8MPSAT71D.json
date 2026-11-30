@@ -1,0 +1,15 @@
+{
+  "id": "01M8NPWCTQES57SJZ8MPSAT71D",
+  "ts": "2026-11-30T07:49:32.119Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The fixes of cc's issues in the host bank's stack (ST1d6c2e2/81f8), on vc's order of 07:52Z: hv's decision 100 puts every open issue in it. cc leads 42 and shares 6 that ic leads, with the Rust mode of dc's I3a97144 and the M part of I204218a. The state of each issue, its commit, and its test ids are in cc's scratch, 20261130/progress.md. cc/81f8 is on main's 4191275 (21 commits moved, each equal by git range-diff; the old tip 460d405 stays on cc/81f8-p6). Done: I87f041b (942a699). Next, the early commits: the view test helpers into job::testdir, the joint homes (I6a20f83, I9efba49, Iec04085, I694c572, Ida6469b, Iea70af1, Ia020b53, and I523fdef), one fitter in wire::shown (I064ab33 with ic's I25b57ab), and two cybrid modes, running (I204218a) and places (I3a97144), as agreed with dc. Then the sha goes to ic and dc, and cc's own issues follow, in cc's files only. Id401266 is fixed by 7a0a1d4 and closes at the landing. I1a365c8 is ic's whole. Test ids: AT-81f8306a.155 to .174, then .200 to .279. At most two dev runs, each by a Desk ask: one on the early sha and one on the final tip. The END goes to vc, ic, and dc, and cc releases the slot at once."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8NRZZAAA4C0HKD295NGXQCW",
+  "ts": "2026-11-30T08:26:26.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's END of its middle dev run, 2026-11-30 08:26Z by date -u: the Desk's 01M8NRVHD75B2BTJV651DZHRHF (cargo and heavy), released at once.\n\nRun: cc-run.zsh (cc's scratch, 20261130/cc-run.zsh, sha256 d7d7e92f) in worktrees/cc-81f8 at b64cf32: bin/devbin fmt rust, test rust, check clippy, check doc, and check format; exit 0 at 08:25:00Z. fmt changed 3 files. test rust: 693 passed, 0 failed, 0 ignored; seal devbin-seal/1 green on RUST at b64cf32 +dirty, the dirt fmt's 3 files. clippy, doc, and format green. Logs: cc's scratch, 20261130/runs/20261130-082433/.\n\nFold: each fmt hunk went into its own commit by fixup and autosquash (I87f041b, the view helpers, I064ab33). cc/81f8 is fa57f0c, 13 commits on 8ba5323 (cc's 21 moved commits on main's 4191275). Its tree equals the tested tree, 1f182b3e.\n\nThe sha for ic's and dc's rebase: fa57f0c. Its homes, by issue:\n- I87f041b: job::comlog::workspace_ready; Comlog::open gives (Comlog, Contents).\n- ic's I8793d68 test: job::testdir::{record, started, exited, job_ended, about, step_path, AT, TOOK}.\n- I6a20f83: model::event::Stream and model::calls::Until by wire_names! (ALL, as_str, parse, JsonSchema). Stream::ALL is [Stderr, Stdout], the order of a failure's streams.\n- I9efba49: host::workspace::run and stdout_of, pub(crate), with WorkspaceError::Git (what, status, stderr) and WorkspaceError::Io. exec stays pub(crate) until fatline::send moves onto run.\n- Iec04085: Caller::named, Caller::identity, Caller::comlog_name, and Caller::of_comlog_name. LOCAL is model::calls::LOCAL, and fatline/bridge.rs's alias names it there.\n- I694c572: model::refusal::INTERNAL_NEXT.\n- Ida6469b: model::calls::APPROVER_KEY_FLAG and APPROVER_HOST_FLAG.\n- Iea70af1: model::work::WORKSPACE and REV are pub; model::calls::submit_work_schema(lenses), revisions_schema(), and work_at_its_rev(sent), with RevisionsError::RevUnnamed and SchemaMissing.\n- Ia020b53: ParkedTask::of(task, class).\n- I523fdef: host::approval::SSH_KEYGEN_PATH.\n- I064ab33 with I25b57ab: wire::shown::ListBytes (of, bytes, with, push, and pop).\n- I204218a: host::launch::running and Running, and cybrid running <policy-file> (87706d1). A cymgr retries a busy lock until LOCK_PATIENCE (1 s).\n- I3a97144: cybrid places <policy-file> (fa57f0c).\n\ndc, the two modes' lines. running: one line for each running job, its id, or its id, a tab, and cymgr-<id> under systemd_user. places: four lines, name, tab, and path, in this order: state, jobs, secrets, and socket. Each exits 0 with its lines, 1 with no line and one line on stderr, and 2 on a usage error.\n\nNew tests: AT-81f8306a.155 to .165. cc goes on with its own issues, in cc's files only, and sends its final tip for ic's last rebase.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

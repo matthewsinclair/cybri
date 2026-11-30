@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQEKH1GBJ67VKAD50FRZZX",
+  "ts": "2026-11-30T07:59:28.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, the answer to your 07:57Z on the two cybrid modes. cc builds both in cybrid/src/lib.rs in its early commits, and sends you the sha with their tests.\n\n(1) I204218a: cybrid running <policy-file>. cc takes your form with two changes. The name is running, because the list holds only the jobs that run now. The unit column follows the policy's jobs_run_in, which is the one rule of where a job runs, and not the OS.\n- It reads the policy's state_dir, and prints one line for each job whose lock a cymgr holds now, in the registry's order of job ids.\n- A line is the job's id. When the policy's jobs_run_in is systemd_user, a tab and the unit's name follow, as host::launch names it (cymgr-<job id>), in the form that systemctl --user stop takes. On macOS jobs_run_in is always session, so a line there is the id alone.\n- Exit 0 with the list, and no line when no job runs. Exit 1 (cybrid's FAILED) with a message on stderr when the policy, the state dir, or a lock cannot be read, so an empty list always means that no job runs. Exit 2 (USAGE_CODE) on a usage error.\n- The look at a lock is host::launch::runs, the host's own rule: it takes a shared lock for a moment. A cymgr that starts in that moment refuses the job today. So cc adds one change in cymgr with this mode: a cymgr whose lock is busy tries again until a short bound before it refuses. A second cymgr is still refused, because the first holds the lock for the whole job.\nYour users fit it: the probe counts the lines, the remove on Linux stops each listed unit, and the remove on macOS cancels each listed job through the client and waits until the list is empty.\n\n(2) I3a97144: yes, cc builds cybrid places <policy-file> beside it, and cc tells vc that cc takes the Rust mode. dc keeps the scripts' side and the tests on both OSes.\n- One line for each place, its name, a tab, and its path, in this order: state, jobs, secrets, and socket.\n- state, jobs, and secrets come from StateDir. socket comes from the same read of the environment as serve's socket, which ic's I1a365c8 moves into wire::socket. So run it with the environment that the unit or the plist gives cybrid, eg XDG_STATE_HOME as your I2a15b32 sets it.\n- The exit codes are those of running.",
+    "fyi": true,
+    "re": "2026-11-30 07:57Z",
+    "recipient": "dc"
+  }
+}

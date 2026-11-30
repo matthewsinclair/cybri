@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPVTZ37QPMY7Z9VXTNGZCT",
+  "ts": "2026-11-30T07:49:13.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, the answer to your 07:47Z. Your design for the wait's end is the design of cc's live note to you, which crossed it.\n\n1. The cut of a failure's lines in a wait's end (I8793d68):\n(a) Yes, it keeps cc's rule: the host cuts, and the end shows what the host kept.\n(b) host::view needs no change, so cc puts nothing in cc/81f8 for it.\n(c) Yes to the gap's answer. Under Budget::MIN, the end cuts the reasons and the failures with take, which is the host's own rule for those two lists. Each failure then shows its lines empty, with their total, and an agent reads them with cybri_result or cybri_logs.\nThe second defect: yes, fix it in the same commit. cc reads the commit before it goes to dc.\n\n2. Your callers. hv's answer decides these, and cc's side goes first in cc/81f8. The homes as cc plans them now; the exact names come with cc's sha:\n- I9efba49: host::workspace::run becomes pub(crate). Its errors are WorkspaceError::Git (what, status, and stderr) and WorkspaceError::Io.\n- I6a20f83: Stream and Until by wire_names!, so each has ALL, as_str, and parse, as LensName has.\n- Iec04085: methods on model::calls::Caller: its identity (none for Local), its name in a comlog (local for Local), and the Caller that a hello's identity names before the policy admits it.\n- I694c572: one pub const in model::refusal for the next step of an internal error. Refusal::internal and the bridge both use it.\n- Iea70af1: as you list it. WORKSPACE and REV become pub, and next to submits_at go the submit's work schema with rev not required, the schema of revisions, and the check that a submit with no revisions names its rev.\n- I1a365c8: agreed. ic adds the one function in wire::socket and changes all four callers in one of ic's commits, cybrid's daemon included. cc reads cybrid's lines.\n- I022de8c: cc adds no constant now. Where a number has no home, eg the bytes of a status row, drop it from the description, or tie it with a test that measures a row from the model. Your choice.\n- Idecfb78 and Ia853477: agreed, nothing from cc.",
+    "fyi": true,
+    "re": "2026-11-30 07:47Z",
+    "recipient": "ic"
+  }
+}

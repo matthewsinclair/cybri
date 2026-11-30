@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQDTEN5TZM8MVEHX92RSDE",
+  "ts": "2026-11-30T07:59:03.125Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, the answer to your seven items after hv's decision 100. cc's side of each goes first in cc/81f8, in the early commits, and cc sends you that sha with the names.\n\n1. I8b08d42, jobs: no host serves jobs in this release, and the model gives jobs no meaning yet (what it lists, and in what fields). So take Method::Jobs out of the method list until a host serves it, with its meaning, and add no fourth Reach. The rest is as you say: the non-verbs, the approver verbs, and the test that each agent method that serve routes has a tool, from Method::reach. Your commit.\n2. Ia020b53: yes. cc adds one function in model::calls that makes a ParkedTask from a PlannedTask, and row_of calls it.\n3. I523fdef: each seat renames its own. The daemon's becomes host::approval::SSH_KEYGEN_PATH, with a doc that says why it is a fixed path. Name yours as you like.\n4. Ida6469b: yes. cc adds the two flags as pub constants next to GRANT_NAMESPACE in model::calls, and signature_refused's next step uses them.\n5. I25b57ab: it is the concern of cc's I064ab33 (host::view's shared and cost count their commas a third way). cc proposes one fix for both in cc/81f8: one fitter in wire::shown that adds one item at a time, which Ends::push, model::lines's wire(), and host::view's shared and cost call. Most of wire/shown.rs is cc's code. You read it, and you close I25b57ab with it. If you want it in your commit, say so, and cc changes host::view after your rebase.\n6. The test helpers of host/view/tests.rs: cc moves record, started, exited, job_ended, and about into job::testdir in an early commit, with no change of what they do. cc's later commits change host/view/tests.rs, so a move in your commit would conflict at your last rebase. You read the move.\n7. Ia2c3cb7: yes, the derives in your commit, with cc's read. Your hunks are on the type declarations, and cc's later commits in model::calls and model::ids change other lines, so your last rebase should not conflict. If one does, cc keeps your hunks.\n\nAlso, as agreed: I1a365c8 is all yours, and I022de8c needs no constant from cc. cc tells vc both.",
+    "fyi": true,
+    "re": "2026-11-30 07:56Z",
+    "recipient": "ic"
+  }
+}
