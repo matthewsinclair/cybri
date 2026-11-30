@@ -72,6 +72,7 @@ use std::time::Duration;
 
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::bridge::{self, BridgeError};
+use cybrisvcs::fatline::client::socket_path_from_env;
 use cybrisvcs::fatline::serve::{self, ServeError, Stop};
 use cybrisvcs::host::cases::{Cases, CasesError, Checked, LineError, report};
 use cybrisvcs::host::launch::{self, JobsRunIn, Launcher, RunningError, Session, UserUnit};
@@ -84,7 +85,7 @@ use cybrisvcs::job::run::{LockError, own_session, run_dir, take_lock};
 use cybrisvcs::model::calls::LOCAL;
 use cybrisvcs::model::ids::IdentityName;
 use cybrisvcs::wire::hello::Peer;
-use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError, socket_path};
+use cybrisvcs::wire::socket::{SOCKET_DIR_MODE, SOCKET_MODE, SocketPathError};
 use signal_hook::consts::{SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
@@ -546,7 +547,7 @@ fn print_places(policy_file: &Path, out: &mut impl Write) -> Result<(), ListErro
     ("state", state.root().to_owned()),
     ("jobs", state.jobs()),
     ("secrets", state.secrets()),
-    ("socket", socket_from_env()?),
+    ("socket", socket_path_from_env()?),
   ];
   for (name, path) in places {
     let text = path
@@ -559,15 +560,6 @@ fn print_places(policy_file: &Path, out: &mut impl Write) -> Result<(), ListErro
     writeln!(out, "{name}\t{text}").map_err(ListError::Write)?;
   }
   out.flush().map_err(ListError::Write)
-}
-
-/// The path of cybrid's socket, from the environment, as serve listens on
-/// it and as cybrid places prints it.
-fn socket_from_env() -> Result<PathBuf, SocketPathError> {
-  socket_path(
-    env::var_os("XDG_STATE_HOME").as_deref(),
-    env::var_os("HOME").as_deref(),
-  )
 }
 
 /// cybrid cases: reads the policy file as serve reads it on a host of `os`,
@@ -618,7 +610,7 @@ fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
   let file = policy::read(policy_file)?;
   let state = StateDir::new(&file.state_dir);
   let held = hold(&state)?;
-  let socket = socket_from_env()?;
+  let socket = socket_path_from_env()?;
   // cybrid catches the signals before its socket takes a connection, so
   // each signal that comes once a client can connect stops it in order.
   let mut signals = Signals::new([SIGTERM, SIGINT]).map_err(DaemonError::Signals)?;

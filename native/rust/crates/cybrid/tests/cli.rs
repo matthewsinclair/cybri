@@ -53,6 +53,7 @@ use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::wire::envelope::Id;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::line::decode_line;
+use cybrisvcs::wire::socket::socket_path;
 use cybrisvcs::wire::{Message, Method};
 use serde_json::{Map, Value, json};
 
@@ -70,7 +71,7 @@ fn cybri(home: &Home, words: &[&str], input: &[u8]) -> Fallible<Report> {
   ];
   args.extend(words.iter().map(OsString::from));
   let command = parse(&args)?;
-  let endpoint = endpoint(&command, None, None)?;
+  let endpoint = endpoint(&command, socket_path(None, None))?;
   let trace = trace(&command)?;
   Ok(run(
     &command,
@@ -356,7 +357,7 @@ fn a_verb_with_an_ssh_endpoint_goes_through_the_ssh_endpoint_of_fatlines_client(
     ..fake.clone()
   };
   assert_eq!(
-    endpoint(&command, None, None).unwrap(),
+    endpoint(&command, socket_path(None, None)).unwrap(),
     Endpoint::Ssh(named)
   );
   let report = run(

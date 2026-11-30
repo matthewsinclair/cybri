@@ -25,6 +25,7 @@
 //! [`SERVER_ALIVE_COUNT_MAX`], so ssh ends a session whose link broke with
 //! no close message, and the client reads the end of its stream.
 
+use std::env;
 use std::ffi::OsString;
 use std::io::{self, BufReader};
 use std::os::fd::OwnedFd;
@@ -46,6 +47,7 @@ use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::{Hello, HelloOk, Peer};
 use crate::wire::line::{DecodeError, EncodeError};
 use crate::wire::method::Method;
+use crate::wire::socket::{HOME_VAR, STATE_HOME_VAR, SocketPathError, socket_path};
 use crate::wire::version::CURRENT;
 
 /// The longest that the client waits for the host's answer to `hello`. A
@@ -96,7 +98,7 @@ const REAP_WAIT: Duration = Duration::from_secs(2);
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Endpoint {
   /// The socket of the cybrid on this host, at this path. The path comes
-  /// from [`socket_path`](crate::wire::socket::socket_path), as cybrid's
+  /// from [`socket_path`], as cybrid's
   /// does.
   Socket(PathBuf),
   /// A cybrid on another host, through ssh.
@@ -739,6 +741,17 @@ impl Connection {
 /// A value in JSON, for the params of a call.
 fn json<T: Serialize>(value: &T) -> Result<Value, ClientError> {
   serde_json::to_value(value).map_err(|error| ClientError::Encode(EncodeError::Json(error)))
+}
+
+/// The path of cybrid's socket from this process's own environment: the
+/// [`socket_path`] of [`STATE_HOME_VAR`] and [`HOME_VAR`]. cybrid, cybri's
+/// command line, and its MCP server each call it. It is fatline's, because
+/// wire does no I/O.
+pub fn socket_path_from_env() -> Result<PathBuf, SocketPathError> {
+  socket_path(
+    env::var_os(STATE_HOME_VAR).as_deref(),
+    env::var_os(HOME_VAR).as_deref(),
+  )
 }
 
 #[cfg(test)]

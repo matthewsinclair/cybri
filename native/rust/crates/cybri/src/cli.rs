@@ -39,14 +39,13 @@
 //! [`trace`](cybrisvcs::fatline::trace).
 
 use std::collections::BTreeMap;
-use std::env;
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh, socket_path_from_env};
 use cybrisvcs::fatline::end::{EndError, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::parked::{self, ParkedError};
 use cybrisvcs::fatline::send::{SendError, send};
@@ -66,7 +65,7 @@ use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
 use cybrisvcs::wire::error::ErrorKind;
 use cybrisvcs::wire::hello::Peer;
-use cybrisvcs::wire::socket::{SocketPathError, socket_path};
+use cybrisvcs::wire::socket::SocketPathError;
 use cybrisvcs::wire::{Budget, Method, Reach};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -626,12 +625,11 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
 
 /// The endpoint of a command: the cybrid on another host that it names
 /// with `--ssh`, through the system's ssh, or the socket that it names, or
-/// else the socket that cybrid listens on, from the state directory or the
-/// home directory.
+/// else `socket`, the path of the socket that cybrid listens on, which
+/// cybri reads from its environment with [`socket_path_from_env`].
 pub fn endpoint(
   command: &Command,
-  xdg_state_home: Option<&OsStr>,
-  home: Option<&OsStr>,
+  socket: Result<PathBuf, SocketPathError>,
 ) -> Result<Endpoint, UsageError> {
   if let Some(remote) = &command.ssh {
     return Ok(Endpoint::Ssh(Ssh::new(
@@ -642,9 +640,7 @@ pub fn endpoint(
   }
   match &command.socket {
     Some(path) => Ok(Endpoint::Socket(path.clone())),
-    None => socket_path(xdg_state_home, home)
-      .map(Endpoint::Socket)
-      .map_err(UsageError::Socket),
+    None => socket.map(Endpoint::Socket).map_err(UsageError::Socket),
   }
 }
 
@@ -734,9 +730,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
 /// The endpoint of a command, with the environment's state directory and
 /// home directory, and its trace.
 fn opened(command: &Command) -> Result<(Endpoint, Option<Trace>), UsageError> {
-  let state = env::var_os("XDG_STATE_HOME");
-  let home = env::var_os("HOME");
-  let endpoint = endpoint(command, state.as_deref(), home.as_deref())?;
+  let endpoint = endpoint(command, socket_path_from_env())?;
   Ok((endpoint, trace(command)?))
 }
 

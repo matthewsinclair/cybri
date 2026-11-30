@@ -34,7 +34,7 @@ use crate::wire::error::{ErrorKind, ErrorObject};
 use crate::wire::hello::Hello;
 use crate::wire::line::{DecodeError, decode_line, encode_line, error_line};
 use crate::wire::method::Method;
-use crate::wire::socket::{SocketPathError, socket_path};
+use crate::wire::socket::{HOME_VAR, STATE_HOME_VAR, SocketPathError, socket_path};
 
 /// The flag that names the identity of the forced command.
 pub const IDENTITY: &str = "--identity";
@@ -115,8 +115,8 @@ impl Env {
   pub fn read() -> Env {
     Env {
       original_command: std::env::var_os("SSH_ORIGINAL_COMMAND"),
-      xdg_state_home: std::env::var_os("XDG_STATE_HOME"),
-      home: std::env::var_os("HOME"),
+      xdg_state_home: std::env::var_os(STATE_HOME_VAR),
+      home: std::env::var_os(HOME_VAR),
     }
   }
 }

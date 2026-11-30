@@ -34,6 +34,7 @@ use cybrisvcs::model::ids::Sha256;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::wire::Budget;
 use cybrisvcs::wire::error::ErrorObject;
+use cybrisvcs::wire::socket::socket_path;
 use serde_json::json;
 
 use super::*;
@@ -614,7 +615,7 @@ fn no_cybrid_at_the_socket_is_its_own_exit() {
     .join(format!("cybri-no-cybrid-{}", std::process::id()))
     .join("cybrid.sock");
   let command = parse(&args(&["--socket", path.to_str().unwrap(), "facts"])).unwrap();
-  let endpoint = endpoint(&command, None, None).unwrap();
+  let endpoint = endpoint(&command, socket_path(None, None)).unwrap();
   assert_eq!(endpoint, Endpoint::Socket(path.clone()));
   let connect = |endpoint: &Endpoint| Client::connect(endpoint, &peer());
   let report = run(&command, &endpoint, connect, &mut &b""[..]);
@@ -643,11 +644,11 @@ fn with_no_socket_named_the_endpoint_is_the_path_that_cybrid_listens_on() {
   let command = parse(&args(&["facts"])).unwrap();
   let state = OsStr::new("/state");
   assert_eq!(
-    endpoint(&command, Some(state), None),
+    endpoint(&command, socket_path(Some(state), None)),
     Ok(Endpoint::Socket(socket_path(Some(state), None).unwrap()))
   );
   assert_eq!(
-    endpoint(&command, None, None),
+    endpoint(&command, socket_path(None, None)),
     Err(UsageError::Socket(SocketPathError::NoHome))
   );
 }
@@ -741,7 +742,7 @@ fn ssh_names_a_cybrid_on_another_host_with_its_key_and_its_known_hosts_in_any_or
     assert_eq!(command.ssh.as_ref(), Some(&remote), "{words:?}");
     assert_eq!(command.socket, None, "{words:?}");
     assert_eq!(
-      endpoint(&command, None, None),
+      endpoint(&command, socket_path(None, None)),
       Ok(Endpoint::Ssh(Ssh::new(
         "agent@host",
         &remote.key,

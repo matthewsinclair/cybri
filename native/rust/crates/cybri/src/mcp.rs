@@ -46,7 +46,6 @@
 //! call started. So the API call after them keeps the prompt cache.
 
 use std::collections::BTreeMap;
-use std::env;
 use std::ffi::OsString;
 use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, Write};
@@ -55,7 +54,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh, socket_path_from_env};
 use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
@@ -69,7 +68,6 @@ use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
-use cybrisvcs::wire::socket::socket_path;
 use cybrisvcs::wire::unique;
 use cybrisvcs::wire::{Budget, Method};
 use serde::de::DeserializeOwned;
@@ -497,10 +495,7 @@ impl Server {
     let mut server = match &options.hosts {
       Some(path) => read_list(path)?,
       None => {
-        let state = env::var_os("XDG_STATE_HOME");
-        let home = env::var_os("HOME");
-        let path = socket_path(state.as_deref(), home.as_deref())
-          .map_err(|error| StartError::Socket(error.to_string()))?;
+        let path = socket_path_from_env().map_err(|error| StartError::Socket(error.to_string()))?;
         Server::new(
           BTreeMap::from([(LOCAL.to_owned(), Endpoint::Socket(path))]),
           BTreeMap::new(),

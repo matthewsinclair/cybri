@@ -1,8 +1,17 @@
 //! Where cybrid listens. cybrid and fatline both take the socket's path from
-//! the one function here, so they always agree.
+//! the one function here, so they always agree. Each binary that reads its
+//! own environment for the path calls fatline's `socket_path_from_env`,
+//! because wire does no I/O.
 
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
+
+/// The variable of the environment that names the state home, which
+/// [`socket_path`] reads first.
+pub const STATE_HOME_VAR: &str = "XDG_STATE_HOME";
+/// The variable of the environment that names the home directory, which
+/// [`socket_path`] reads when the state home gives no absolute path.
+pub const HOME_VAR: &str = "HOME";
 
 /// The directory, under the state home, that holds the socket.
 pub const SOCKET_DIR: &str = "cybri";
