@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-11-30T17:59:09.044Z",
+    "heartbeat_at": "2026-11-30T18:16:50.575Z",
     "status": "active",
     "focus": "Resume (cc, 2026-11-30 17:59Z by date -u): folded at vc's FOLD ORDER of 17:57Z; cc holds and changes nothing until vc's bounce. Where each part stands: cc/81f8 is final at 6443920, and vc accepted it; doc commit B is 5970152 on cc/docs-20261129, which vc picks at the landing; ic's new final is ea688a01; dc's tip is ac84495b on it, and the whole chain 01M8PSCJ runs on ac84495b. cc's red map (cc's scratch, 20261130/chain): the sum of SHA256SUMS stands at d46b2f5c, dc holds it, and all 5 sets compile in every crate with the plant in, s1 at ac84495b too (todo 20). The Swarm view (todo 22) waits for ic's wire contract. No run, slot, or background task is open; each worktree is clean at a commit; cc-reds is detached at ac84495b. First step at the bounce: pickup, take vc's go, then answer dc if a set does not go red as planned; after the chain, read the panic sites of cc's rows; after the landing, close each issue with its commit (20261130/final-map.txt). Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, uid, key, or fingerprint; run vc's names scan over each file of a commit on main; no key text in the tree; book every cargo run with the Desk; read each stamp off a clock in an earlier call.",
     "claims": [],

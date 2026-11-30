@@ -1,9 +1,10 @@
 ---
 issue: Iabee82c
 title: Highlander: what a caller may use, and its refusals
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -24,6 +25,8 @@ Size S, for cc.
 ## Source
 
 cc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.
+
+Resolution: Fixed by 05fdb845071004c870a0fcdcc6f7f083c98116d7 on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f.
 
 ---
 

@@ -1,9 +1,10 @@
 ---
 issue: Icdc8fd5
 title: Code against doc: a work's own bound_s has no effect
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -30,6 +31,8 @@ Size S, for cc.
 ## Source
 
 cc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.
+
+Resolution: Fixed by 48811cfcf4c8b9f09a60df7644c7e249d3168186 on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f.
 
 ---
 

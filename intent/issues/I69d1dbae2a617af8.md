@@ -1,9 +1,10 @@
 ---
 issue: I69d1dba
 title: Highlander: the facade holds rules that are the host's
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -29,6 +30,8 @@ Size M, for cc.
 ## Source
 
 cc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.
+
+Resolution: Fixed by 899322802c017e5a51e301e22a7a120a7f982555 on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f.
 
 ---
 

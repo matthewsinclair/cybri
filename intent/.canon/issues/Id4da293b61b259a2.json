@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Id4da293b61b259a2",
   "origin": "01M8ME2GPPXZEJNYJEWTNKHS3D",
-  "realised": true,
   "slug": "highlander-a-plain-relative-path-in-the-workspac",
   "title": "Highlander: a plain relative path in the workspace",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThree checks of a path in a workspace allow different parts.\n\n- `model::verbs::is_file` for a file argument (`cybrisvcs/src/model/verbs.rs:364-373`);\n- `job::errors::names` for an `.errors` path (`job/errors.rs:84-95`);\n- `host::policy::in_workspace` for a surface (`host/policy.rs:1214-1225`), which accepts `.` parts and `a//b`.\n\nEach decides what the host opens or runs in a workspace.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nOne function in `model` that the verbs and the job call. `in_workspace` calls it too, or its doc says why a program's path differs.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+  "body": "## What is broken\n\nThree checks of a path in a workspace allow different parts.\n\n- `model::verbs::is_file` for a file argument (`cybrisvcs/src/model/verbs.rs:364-373`);\n- `job::errors::names` for an `.errors` path (`job/errors.rs:84-95`);\n- `host::policy::in_workspace` for a surface (`host/policy.rs:1214-1225`), which accepts `.` parts and `a//b`.\n\nEach decides what the host opens or runs in a workspace.\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\nOne function in `model` that the verbs and the job call. `in_workspace` calls it too, or its doc says why a program's path differs.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n\nResolution: Fixed by ab735946f01921fc7779f6bf6da9615e6252dcfe on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f."
 }

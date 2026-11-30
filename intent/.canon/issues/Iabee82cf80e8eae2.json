@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Iabee82cf80e8eae2",
   "origin": "01M8ME2HB9W70NTKK15ABZVZYA",
-  "realised": true,
   "slug": "highlander-what-a-caller-may-use-and-its-refusal",
   "title": "Highlander: what a caller may use, and its refusals",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe policy works out a caller's rights and refusals in several places. `config` has its own match (`cybrisvcs/src/host/policy.rs:474-494`) beside `rights` (`:695-701`) and `reach` (`:549-572`). `not_allowed` with `Widening::Repo` is built three times (`host/policy.rs:551`, `:631`, and `host/mirror.rs:640`), and `identity_unknown` three times (`host/policy.rs:459`, `:481`, `:559`). `decide` checks the verb again after `place` (`:597`, `:633`). The mirror reads the rights again (`host/mirror.rs:636-641`).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`Policy::rights`, which returns `reach`'s refusal, and `config`, which lists projects through `reach`.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n"
+  "body": "## What is broken\n\nThe policy works out a caller's rights and refusals in several places. `config` has its own match (`cybrisvcs/src/host/policy.rs:474-494`) beside `rights` (`:695-701`) and `reach` (`:549-572`). `not_allowed` with `Widening::Repo` is built three times (`host/policy.rs:551`, `:631`, and `host/mirror.rs:640`), and `identity_unknown` three times (`host/policy.rs:459`, `:481`, `:559`). `decide` checks the verb again after `place` (`:597`, `:633`). The mirror reads the rights again (`host/mirror.rs:636-641`).\n\nPaths are under `native/rust/crates/`, at cc/81f8 460d405 unless another commit is named.\n\n## The one home\n\n`Policy::rights`, which returns `reach`'s refusal, and `config`, which lists projects through `reach`.\n\n## Size and owner\n\nSize S, for cc.\n\n## Source\n\ncc's review for hv's decision 98, on 2026-11-29: critic-rust with Highlander as its focus, five reads in all, and cc's own read of each cited line. The fix goes into the host bank's stack (ST1d6c2e2/81f8) before its one proof chain (decision 90), unless vc and hv rule otherwise.\n\nResolution: Fixed by 05fdb845071004c870a0fcdcc6f7f083c98116d7 on main, in the stack of ST1d6c2e2/81f8 that landed at ebcd618f."
 }
