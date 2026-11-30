@@ -19,6 +19,8 @@ pub mod method;
 pub mod rfc3339;
 pub mod shown;
 pub mod socket;
+#[cfg(any(test, feature = "testing"))]
+pub mod testing;
 pub mod unique;
 pub mod untrusted;
 pub mod version;

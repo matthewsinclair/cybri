@@ -145,7 +145,8 @@ pub(crate) fn check_line_len(body_len: usize) -> Result<(), usize> {
 mod tests {
   use super::*;
   use crate::wire::envelope::{Id, Notification, Request, Response};
-  use crate::wire::hello::{Hello, Peer, answer, hello_required};
+  use crate::wire::hello::{Hello, answer, hello_required};
+  use crate::wire::testing::{client_peer, host_peer};
   use crate::wire::version::{CURRENT, ProtoVersion};
 
   /// Each fixture's name is written once: it gives the constant's bytes,
@@ -174,20 +175,6 @@ mod tests {
 
   fn text(bytes: &[u8]) -> &str {
     std::str::from_utf8(bytes).unwrap()
-  }
-
-  fn client() -> Peer {
-    Peer {
-      name: "cybri".to_owned(),
-      version: "0.1.0".to_owned(),
-    }
-  }
-
-  fn host() -> Peer {
-    Peer {
-      name: "cybrid".to_owned(),
-      version: "0.1.0".to_owned(),
-    }
   }
 
   const SERVED: [Method; 11] = [
@@ -236,7 +223,7 @@ mod tests {
   fn the_typed_shapes_make_the_fixtures_and_read_them_back() {
     let hello = Hello {
       proto: CURRENT,
-      peer: client(),
+      peer: client_peer(),
       identity: None,
     };
     let request = Request::new(Id::Num(1), Method::Hello, &hello).unwrap();
@@ -246,7 +233,7 @@ mod tests {
       other => panic!("hello.request decoded as {other:?}"),
     }
 
-    let ok = answer(CURRENT, &host(), &SERVED, &hello).unwrap();
+    let ok = answer(CURRENT, &host_peer(), &SERVED, &hello).unwrap();
     let response = Response::ok(Id::Num(1), &ok).unwrap();
     assert_eq!(line(Message::Response(response)), text(HELLO_RESPONSE));
 
@@ -262,10 +249,10 @@ mod tests {
         major: CURRENT.major,
         minor: CURRENT.minor + 1,
       },
-      peer: client(),
+      peer: client_peer(),
       identity: None,
     };
-    let error = answer(CURRENT, &host(), &SERVED, &newer).unwrap_err();
+    let error = answer(CURRENT, &host_peer(), &SERVED, &newer).unwrap_err();
     let response = Response::error(Some(Id::Num(1)), error);
     assert_eq!(line(Message::Response(response)), text(ERROR_PROTO_VERSION));
 

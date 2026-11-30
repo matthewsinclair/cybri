@@ -105,24 +105,18 @@ pub fn hello_required(method: &str) -> ErrorObject {
 #[cfg(test)]
 mod tests {
   use super::*;
+  use crate::wire::testing::{client_peer, host_peer};
   use crate::wire::version::CURRENT;
-
-  fn peer(name: &str) -> Peer {
-    Peer {
-      name: name.to_owned(),
-      version: "0.1.0".to_owned(),
-    }
-  }
 
   #[test]
   fn the_same_version_gets_the_methods_served() {
     let served = [Method::Hello, Method::Facts];
     let hello = Hello {
       proto: CURRENT,
-      peer: peer("cybri"),
+      peer: client_peer(),
       identity: None,
     };
-    let ok = answer(CURRENT, &peer("cybrid"), &served, &hello).unwrap();
+    let ok = answer(CURRENT, &host_peer(), &served, &hello).unwrap();
     let names: Vec<&str> = served.iter().map(|method| method.as_str()).collect();
     assert_eq!(ok.methods, names);
     assert_eq!(ok.proto, CURRENT);
@@ -132,7 +126,7 @@ mod tests {
   fn hello_at(proto: ProtoVersion) -> Hello {
     Hello {
       proto,
-      peer: peer("cybri"),
+      peer: client_peer(),
       identity: None,
     }
   }
@@ -164,7 +158,7 @@ mod tests {
       },
     ];
     for other in others {
-      let refused = answer(CURRENT, &peer("cybrid"), &[], &hello_at(other));
+      let refused = answer(CURRENT, &host_peer(), &[], &hello_at(other));
       match refused {
         Err(error) => assert_eq!(error.kind(), ErrorKind::ProtoVersion, "{other}"),
         Ok(ok) => panic!("a peer of {other} got {ok:?}"),
@@ -179,7 +173,7 @@ mod tests {
       major: CURRENT.major + 1,
       minor: 0,
     };
-    let error = answer(CURRENT, &peer("cybrid"), &[], &hello_at(other)).unwrap_err();
+    let error = answer(CURRENT, &host_peer(), &[], &hello_at(other)).unwrap_err();
     (other, error)
   }
 
@@ -216,7 +210,7 @@ mod tests {
   fn an_identity_goes_on_the_wire_only_when_one_is_named() {
     let mut hello = Hello {
       proto: CURRENT,
-      peer: peer("cybri"),
+      peer: client_peer(),
       identity: None,
     };
     let without = serde_json::to_value(&hello).unwrap();

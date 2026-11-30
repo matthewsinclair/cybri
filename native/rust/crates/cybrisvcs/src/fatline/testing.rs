@@ -48,10 +48,13 @@ use crate::model::verbs::ArgsShape;
 use crate::model::verdict::{Reason, Tally, Verdict, Why};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::budget::Budget;
-use crate::wire::hello::Peer;
 use crate::wire::method::Method;
 use crate::wire::shown::{self, Shown};
 use crate::wire::untrusted::Untrusted;
+
+// The peers of a test come from the wire's own test helpers, so the tests
+// of the wire need nothing of fatline.
+pub use crate::wire::testing::{client_peer, host_peer};
 
 /// The longest time that a test's client waits for a line from the host. A
 /// host that sends no line fails its test, and does not hang the suite.
@@ -77,22 +80,6 @@ impl Write for Kept {
 
   fn flush(&mut self) -> io::Result<()> {
     Ok(())
-  }
-}
-
-/// The program that a test's client names in its `hello`.
-pub fn client_peer() -> Peer {
-  Peer {
-    name: "cybri".to_owned(),
-    version: "0.1.0".to_owned(),
-  }
-}
-
-/// The program that a test's host names in its answer to `hello`.
-pub fn host_peer() -> Peer {
-  Peer {
-    name: "cybrid".to_owned(),
-    version: "0.1.0".to_owned(),
   }
 }
 
