@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-27T17:08:20Z:v1.0: ic - The brand pack, from the accepted brand canvas"
+verblock: "2026-11-30T08:19:34Z:v1.1: ic - export.zsh makes each copy of the mark and wordmark from a master"
 ---
 
 # Cybri brand pack
@@ -142,7 +142,16 @@ Copy `web/` to the site root, and put the lines of `web/head.html` in `<head>`:
 
 ## Making the files
 
-The SVG files in `svg/` are drawn by hand, and they are the only source. `export.zsh` makes every file in `png/`, and every file in `web/` but `head.html` and `site.webmanifest`. It needs `rsvg-convert` (librsvg) and `magick` (ImageMagick 7). It uses no Python. From the root of the repository:
+The master mark, `svg/mark/mark-colour.svg`, and the master wordmark, `svg/wordmark/wordmark-colour.svg`, are drawn by hand. They are the only files that hold the shapes of the mark and the wordmark. The drawn small marks, the drawn 16 and 32 px icons, and the story drawings are also drawn by hand.
+
+`export.zsh` makes these SVG files from the two masters:
+
+- the other colourways of the mark and the wordmark
+- each lockup in `svg/lockup/`
+- the 512 px icons in `svg/icon/`
+- `cybri-logo.svg` and `cybri-mark.svg` in `design/images/`
+
+Then it makes every file in `png/`, and every file in `web/` but `head.html` and `site.webmanifest`. It needs `rsvg-convert` (librsvg) and `magick` (ImageMagick 7). It uses no Python. From the root of the repository:
 
 ```sh
 zsh design/brand/export.zsh
@@ -150,5 +159,8 @@ zsh design/brand/export.zsh
 
 To change a drawing, edit its SVG file and run the script again. The script gives the same bytes on each run, so only a changed drawing changes its files.
 
+- To change the shape of the mark or the wordmark, edit its master. The script then makes each colourway, lockup, and 512 px icon again, and the two files in `design/images/`.
+- Do not edit a file that the script makes from a master. The next run writes it again.
+- The box, the title, and the ground of each file that the script makes from a master are in `export.zsh`. The place of the master in each file is there too. A new shape can need a new box or a new place.
 - The drawn small marks are in colour only. The script makes their other colourways, and changes only their two colours.
-- The mark and the wordmark are in more than one SVG file: each colourway, each lockup, and each icon. A change to their shape goes into each of those files.
+- Two other files draw the master mark by hand: `svg/story/mark-construction.svg` draws it on its grid with its guide lines, and `design/system/preview.html` draws it in the colours of the page's theme. A change to the mark's shape goes into these two files too, and into the Geometry table.
