@@ -514,6 +514,15 @@ pub struct ApprovalGrant {
 /// The namespace of a grant's SSH signature.
 pub const GRANT_NAMESPACE: &str = "cybri-grant";
 
+/// The flag of the approver's client that names the approver's private key.
+/// A refused signature's next step names it.
+pub const APPROVER_KEY_FLAG: &str = "--key";
+
+/// The flag of the approver's client that names the host, as the host's
+/// policy names it, in the text that a grant signs. A refused signature's
+/// next step names it.
+pub const APPROVER_HOST_FLAG: &str = "--host";
+
 /// The text that a grant's signature covers: the name and version of its form,
 /// the host's name in its policy, the job, and the digest of the job's work,
 /// each on a line of its own. The approver's client signs the host's name that

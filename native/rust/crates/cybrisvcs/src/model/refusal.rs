@@ -10,6 +10,7 @@
 use serde::Serialize;
 
 use crate::model::LensName;
+use crate::model::calls::{APPROVER_HOST_FLAG, APPROVER_KEY_FLAG};
 use crate::model::grant::Widenings;
 use crate::model::ids::{
   IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
@@ -337,11 +338,10 @@ impl Refusal {
         "call {} for the jobs that wait for a grant",
         Method::ApprovalsList.as_str()
       ),
-      Refusal::SignatureRefused { .. } => {
-        "grant again with the approver's --key, and with --host as the name of this host in its \
-         policy"
-          .to_owned()
-      }
+      Refusal::SignatureRefused { .. } => format!(
+        "grant again with the approver's {APPROVER_KEY_FLAG}, and with {APPROVER_HOST_FLAG} as \
+         the name of this host in its policy"
+      ),
       Refusal::TransfersBusy { .. } => {
         "finish an open transfer, or wait until an idle one goes, then send the first chunk again"
           .to_owned()
