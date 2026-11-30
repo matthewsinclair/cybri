@@ -57,7 +57,7 @@ use cybrisvcs::model::calls::{
   JobNow, JobRef, JobView, LogsOf, Submit, Submitted, Until, Wait, Window, grant_text,
 };
 use cybrisvcs::model::config::Config;
-use cybrisvcs::model::event::WorkDigest;
+use cybrisvcs::model::event::{Stream, WorkDigest};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{HostName, JobId, RepoName, RequestId, Rev};
 use cybrisvcs::model::result::{JobResult, JobStatus};
@@ -71,21 +71,33 @@ use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
-/// How cybri is used.
-pub const USAGE: &str = "\
+/// How cybri is used. The names of a wait's until and of a log's stream come
+/// from their types.
+pub fn usage() -> String {
+  format!(
+    "\
 usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <file>] [--trace <file>] <verb>
   facts
   config
   submit --request <id> --work <file, or - for stdin>
-  wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]
+  wait <job>... --bound <seconds> [--until {until}] [--budget <bytes>]
   status <job> [--budget <bytes>]
   result <job> [--budget <bytes>]
-  logs <job> --task <path> [--stream stdout|stderr] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
+  logs <job> --task <path> [--stream {stream}] [--lens <name>] [--from end|start] [--lines <count>] [--budget <bytes>]
   cancel <job>
   approvals.list
   approvals.grant <job> --digest <sha256> --host <name>
   send <repo> <rev> --clone <dir>
-       cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]";
+       cybri mcp [--hosts <file>] [--trace <file>] [--calls <file>]",
+    until = choices(&Until::ALL.map(Until::as_str)),
+    stream = choices(&Stream::ALL.map(Stream::as_str))
+  )
+}
+
+/// The names of a closed set as a usage line gives them, eg `any|all`.
+fn choices(names: &[&str]) -> String {
+  names.join("|")
+}
 
 /// The flag that names the socket of the cybrid. It comes before the verb.
 const SOCKET: &str = "--socket";
@@ -389,7 +401,7 @@ impl Report {
     Report {
       exit: Exit::Usage,
       out: None,
-      err: Some(format!("{}\n{USAGE}\n", words(error))),
+      err: Some(format!("{}\n{}\n", words(error), usage())),
     }
   }
 
@@ -1119,10 +1131,10 @@ fn submit(args: &[OsString]) -> Result<Verb, UsageError> {
   Ok(Verb::Submit { request, work })
 }
 
-/// `wait <job>... --bound <seconds> [--until any|all] [--budget <bytes>]`.
-/// The budget is that of the end, which the client makes, so it is not a
-/// param of the method. With no `--until`, the wait ends when each job has
-/// ended.
+/// `wait <job>... --bound <seconds> [--until <until>] [--budget <bytes>]`,
+/// with a name of [`Until`] as `<until>`. The budget is that of the end,
+/// which the client makes, so it is not a param of the method. With no
+/// `--until`, the wait ends when each job has ended.
 fn wait(args: &[OsString]) -> Result<Verb, UsageError> {
   let words = Words::read(Method::Wait, args, &["--bound", "--until", "--budget"])?;
   let jobs = words
@@ -1145,10 +1157,11 @@ fn job_view(method: Method, args: &[OsString]) -> Result<JobView, UsageError> {
   checked(words.verb, &JobView { job, budget })
 }
 
-/// `logs <job> --task <path> [--stream stdout|stderr] [--lens <name>]
-/// [--from end|start] [--lines <count>] [--budget <bytes>]`. The window and
-/// its budget are the client's words, which fatline's window puts in the
-/// call, so the params here hold the wire's defaults for them.
+/// `logs <job> --task <path> [--stream <stream>] [--lens <name>]
+/// [--from end|start] [--lines <count>] [--budget <bytes>]`, with a name of
+/// [`Stream`] as `<stream>`. The window and its budget are the client's
+/// words, which fatline's window puts in the call, so the params here hold
+/// the wire's defaults for them.
 fn logs(args: &[OsString]) -> Result<Verb, UsageError> {
   let takes = [
     "--task", "--stream", "--lens", "--from", "--lines", "--budget",

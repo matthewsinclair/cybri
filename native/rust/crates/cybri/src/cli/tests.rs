@@ -473,7 +473,7 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
   assert_eq!(report.out, None);
   let err = report.err.unwrap();
   assert!(
-    err.starts_with(&format!("cybri: {error}\n")) && err.contains(USAGE),
+    err.starts_with(&format!("cybri: {error}\n")) && err.contains(&usage()),
     "{err}"
   );
 }
@@ -966,4 +966,41 @@ fn each_method_is_a_verb_but_the_methods_that_only_the_client_reaches() {
     .map(|method| (method.as_str(), method.reach() == Reach::Client))
     .collect();
   assert_eq!(refused, want);
+}
+
+/// The names that the usage gives for `flag`, eg `any` and `all` for
+/// `--until`.
+fn usage_choices(flag: &str) -> Vec<String> {
+  let text = usage();
+  let open = format!("[{flag} ");
+  let start = text.find(&open).unwrap() + open.len();
+  let end = start + text[start..].find(']').unwrap();
+  text[start..end].split('|').map(str::to_owned).collect()
+}
+
+/// The acceptance test AT-81f8306a.280, for I6a20f83: the usage gives the
+/// names of a wait's until and of a log's stream from their types, and the
+/// command line takes each name that the usage gives.
+#[test]
+fn the_usage_gives_each_until_and_stream_of_their_types_and_each_is_taken() {
+  let untils = usage_choices("--until");
+  assert_eq!(untils, Until::ALL.map(Until::as_str));
+  for until in &untils {
+    let words = ["wait", "j1", "--bound", "1", "--until", until.as_str()];
+    let command = parse(&args(&words)).unwrap();
+    let Verb::Wait { wait, .. } = &command.verb else {
+      panic!("wait parsed as {:?}", command.verb);
+    };
+    assert_eq!(wait.until.as_str(), until);
+  }
+  let streams = usage_choices("--stream");
+  assert_eq!(streams, Stream::ALL.map(Stream::as_str));
+  for stream in &streams {
+    let words = ["logs", "j1", "--task", "1", "--stream", stream.as_str()];
+    let command = parse(&args(&words)).unwrap();
+    let Verb::Logs { logs, .. } = &command.verb else {
+      panic!("logs parsed as {:?}", command.verb);
+    };
+    assert_eq!(logs.stream.as_str(), stream);
+  }
 }
