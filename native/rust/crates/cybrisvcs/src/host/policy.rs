@@ -833,18 +833,25 @@ pub enum FileError {
   #[error(transparent)]
   Policy(#[from] PolicyError),
   /// `jobs_run_in` names a way that cybrid does not know.
-  #[error("jobs_run_in is {value}, and it takes session or systemd_user")]
+  #[error(
+    "jobs_run_in is {value}, and it takes {}",
+    JobsRunIn::ALL.map(JobsRunIn::as_str).join(" or ")
+  )]
   JobsRunIn {
     /// The field's value.
     value: String,
   },
   /// `jobs_run_in` is systemd_user on a host that is not Linux.
-  #[error("jobs_run_in is systemd_user, and only a Linux host has systemd's user units")]
+  #[error(
+    "jobs_run_in is {}, and only a Linux host has systemd's user units",
+    JobsRunIn::SystemdUser.as_str()
+  )]
   NotLinux,
   /// A lane has a memory limit, and the host's jobs do not run in
   /// systemd's user units, which apply it.
   #[error(
-    "lanes.{lane}.memory_max_bytes is not null, and only a host whose jobs run in systemd's user units (jobs_run_in systemd_user) can apply it"
+    "lanes.{lane}.memory_max_bytes is not null, and only a host whose jobs run in systemd's user units (jobs_run_in {}) can apply it",
+    JobsRunIn::SystemdUser.as_str()
   )]
   MemoryLimit {
     /// The lane.
@@ -1183,13 +1190,14 @@ pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
 /// default way when the field is not there. `linux` says if this host is
 /// Linux, because only Linux has systemd's user units.
 fn jobs_run_in(value: Option<&str>, linux: bool) -> Result<JobsRunIn, FileError> {
-  match value {
-    None => Ok(JobsRunIn::default()),
-    Some("session") => Ok(JobsRunIn::Session),
-    Some("systemd_user") if linux => Ok(JobsRunIn::SystemdUser),
-    Some("systemd_user") => Err(FileError::NotLinux),
-    Some(other) => Err(FileError::JobsRunIn {
-      value: other.to_string(),
+  let Some(value) = value else {
+    return Ok(JobsRunIn::default());
+  };
+  match JobsRunIn::parse(value) {
+    Some(JobsRunIn::SystemdUser) if !linux => Err(FileError::NotLinux),
+    Some(way) => Ok(way),
+    None => Err(FileError::JobsRunIn {
+      value: value.to_string(),
     }),
   }
 }

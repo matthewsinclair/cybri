@@ -65,6 +65,24 @@ pub enum JobsRunIn {
   SystemdUser,
 }
 
+impl JobsRunIn {
+  /// Each way, in the order of its name.
+  pub const ALL: [JobsRunIn; 2] = [JobsRunIn::Session, JobsRunIn::SystemdUser];
+
+  /// The way's name, as the policy file's `jobs_run_in` gives it.
+  pub const fn as_str(self) -> &'static str {
+    match self {
+      JobsRunIn::Session => "session",
+      JobsRunIn::SystemdUser => "systemd_user",
+    }
+  }
+
+  /// The way that `name` names, as the policy file gives it.
+  pub fn parse(name: &str) -> Option<JobsRunIn> {
+    JobsRunIn::ALL.into_iter().find(|way| way.as_str() == name)
+  }
+}
+
 /// Starts each job's cymgr. cybrid gives its host one launcher.
 pub trait Launcher: Send + Sync {
   /// Starts cymgr for the job in `dir`, as `cybrid job <dir>`, and gives
