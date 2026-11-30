@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-11-30 14:58Z
+heartbeat_at: 2026-11-30 16:26Z
 status: active
-focus: "ic, 2026-11-30 12:30Z by date -u: booted at hv's word, and holding for vc's instructions. ic/81f8 is at 662f4566, clean, on cc's final sha 6443920, with the rebase, Ibc4e1cc's side, and If70c182's side in. At vc's go, the first step: apply ic's patch of If11ba4f (ic's scratch, stack-1130/if11ba4f-wip-on-662f4566.patch) and finish it, as doing 20 says. Then the red map, the final run, doc commit B, and the END."
+focus: "Resume (ic, written at 2026-11-30 16:26Z by date -u, at vc's FOLD ORDER of 16:25Z; localfold, the board stays active). ST1d6c2e2/81f8: ic's END is accepted; ic's final sha is cb5094c6 on ic/81f8 (69 commits on cc's 6443920, green in its cargo part and its bats part), doc commit B is 3aea759e on ic/docs-20261129, and dc and cc have the sha. It waits for dc's chain and vc's landing; after the landing, close each issue with its last commit and delete the ic/81f8-pre-* branches. STaeb93a7 (the Swarm view): design and AC-0.1 to AC-0.8 on main (8eed6e2b), held until package 1's slot in the next code cycle (hv's decisions 108 and 109). No run, slot, or task is in flight. First step at the bounce: /in-session, pickup, then take vc's word."
 claims: []
 ---
 
