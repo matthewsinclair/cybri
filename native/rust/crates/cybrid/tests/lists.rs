@@ -1,8 +1,9 @@
-//! The acceptance tests AT-81f8306a.163 and .164: the mode of cybrid that
-//! prints a list for the scripts that probe and remove a host (I204218a).
-//! cybrid running prints each job that a cymgr runs now, by its lock. It
-//! exits with 0 and its lines, and with FAILED, no line, and one line on
-//! stderr when it cannot give each line.
+//! The acceptance tests AT-81f8306a.163 to .165: the two modes of cybrid
+//! that print a list for the scripts that install, probe, and remove a host
+//! (I204218a and I3a97144). cybrid running prints each job that a cymgr
+//! runs now, by its lock, and cybrid places prints the places of an
+//! install. Each exits with 0 and its lines, and with FAILED, no line, and
+//! one line on stderr when it cannot give each line.
 
 use std::fs::{self, File};
 use std::process::{Command, Output, Stdio};
@@ -87,5 +88,30 @@ fn cybrid_running_that_cannot_read_the_jobs_prints_no_line_and_fails() -> Fallib
   let stderr = String::from_utf8(running.stderr)?;
   assert!(stderr.starts_with("cybrid running: "), "{stderr}");
   assert_eq!(stderr.lines().count(), 1, "{stderr}");
+  Ok(())
+}
+
+// AT-81f8306a.165: cybrid places prints the four places of an install, one
+// line each, its name, a tab, and its path: the state directory, its jobs,
+// its secrets, and the socket that serve listens on in this environment.
+// It exits with 0.
+#[test]
+fn cybrid_places_prints_the_state_its_jobs_its_secrets_and_the_socket() -> Fallible<()> {
+  let home = Home::new("cybrid-places")?;
+  let state = StateDir::new(&home.state_dir);
+
+  let places = listed(&home, "places")?;
+
+  assert_eq!(places.status.code(), Some(0), "{places:?}");
+  let want = [
+    ("state", home.state_dir.clone()),
+    ("jobs", state.jobs()),
+    ("secrets", state.secrets()),
+    ("socket", home.socket.clone()),
+  ]
+  .map(|(name, path)| format!("{name}\t{}\n", path.display()))
+  .concat();
+  assert_eq!(stdout(&places)?, want);
+  assert!(places.stderr.is_empty(), "{places:?}");
   Ok(())
 }

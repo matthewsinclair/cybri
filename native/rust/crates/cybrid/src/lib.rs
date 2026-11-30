@@ -37,12 +37,15 @@
 //!   directory that a cymgr runs now, by their locks, one line each: the
 //!   job's id, and a tab and the job's unit when the policy's
 //!   `jobs_run_in` is systemd_user. It serves nothing.
+//! - `cybrid places <policy file>` prints the places of an install, one
+//!   line each: its name, a tab, and its path, for the state directory, its
+//!   jobs, its secrets, and the socket. It serves nothing.
 //!
-//! The scripts that probe and remove a host read the last mode, so that
-//! they take each running job from Rust's own rules. It exits with 0 and
-//! its lines, and with [`FAILED`], and one line on stderr, when it cannot
-//! give each line, so that a list with no line always means that there is
-//! none.
+//! The scripts that install, probe, and remove a host read the last two
+//! modes, so that they take each place and each running job from Rust's
+//! own rules. Each of the two exits with 0 and its lines, and with
+//! [`FAILED`], and one line on stderr, when it cannot give each line, so
+//! that a list with no line always means that there is none.
 //!
 //! cybrid owns its socket: its path, its modes, and its listener.
 
@@ -75,8 +78,8 @@ use signal_hook::consts::{SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
 /// How cybrid is used.
-pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file> | cybrid running <policy-file>
-  cases and running serve nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
+pub const USAGE: &str = "usage: cybrid serve <policy-file> | cybrid job <job-dir> | cybrid bridge --identity <name> | cybrid cases [--os linux|macos] <policy-file> <cases-file> | cybrid running <policy-file> | cybrid places <policy-file>
+  cases, running, and places serve nothing. --os changes only the read's check of the host's system: systemd_user needs linux.";
 
 /// The exit code when cybrid's arguments ask for no mode that it has.
 pub const USAGE_CODE: u8 = 2;
@@ -136,6 +139,11 @@ pub enum Mode {
     /// The policy file.
     policy: PathBuf,
   },
+  /// Print the places of an install, with no serve.
+  Places {
+    /// The policy file.
+    policy: PathBuf,
+  },
 }
 
 /// Why cybrid's arguments ask for no mode that it has.
@@ -163,6 +171,10 @@ pub enum UsageError {
   /// came.
   #[error("the running mode takes one policy file, and {0} arguments came")]
   RunningArgs(usize),
+  /// The places mode takes one argument, the policy file, and this many
+  /// came.
+  #[error("the places mode takes one policy file, and {0} arguments came")]
+  PlacesArgs(usize),
   /// `--os` came with no system after it.
   #[error("--os takes linux or macos, and no system came")]
   OsMissing,
@@ -206,7 +218,7 @@ pub enum CasesRunError {
   Write(#[source] io::Error),
 }
 
-/// Why cybrid running printed no list.
+/// Why cybrid running or cybrid places printed no list.
 #[derive(Debug, thiserror::Error)]
 pub enum ListError {
   /// The policy file cannot be read, or it is not a policy.
@@ -215,6 +227,18 @@ pub enum ListError {
   /// The jobs that run cannot be found.
   #[error(transparent)]
   Running(#[from] RunningError),
+  /// The environment gives no path for the socket.
+  #[error(transparent)]
+  Socket(#[from] SocketPathError),
+  /// A place's path cannot go on one line of text: it is not UTF-8, or it
+  /// holds a tab or a newline.
+  #[error("the path of the place {name} cannot go on one line: {}", .path.display())]
+  Path {
+    /// The place.
+    name: &'static str,
+    /// Its path.
+    path: PathBuf,
+  },
   /// The lines could not be written.
   #[error("cannot write the lines: {0}")]
   Write(#[source] io::Error),
@@ -290,6 +314,14 @@ pub fn parse(args: &[OsString]) -> Result<Mode, UsageError> {
         policy: PathBuf::from(policy),
       }),
       _ => Err(UsageError::RunningArgs(rest.len())),
+    };
+  }
+  if mode == "places" {
+    return match rest {
+      [policy] => Ok(Mode::Places {
+        policy: PathBuf::from(policy),
+      }),
+      _ => Err(UsageError::PlacesArgs(rest.len())),
     };
   }
   if mode != "job" {
@@ -396,6 +428,10 @@ pub fn run(mode: &Mode) -> ExitCode {
       "cybrid running",
       print_running(policy, &mut io::stdout().lock()),
     ),
+    Mode::Places { policy } => listed(
+      "cybrid places",
+      print_places(policy, &mut io::stdout().lock()),
+    ),
   }
 }
 
@@ -425,6 +461,41 @@ fn print_running(policy_file: &Path, out: &mut impl Write) -> Result<(), ListErr
     .map_err(ListError::Write)?;
   }
   out.flush().map_err(ListError::Write)
+}
+
+/// cybrid places: reads the policy file as serve reads it, and writes to
+/// `out` one line for each place of the install: its name, a tab, and its
+/// path. The places come in this order: the state directory, its jobs, its
+/// secrets, and the socket that serve listens on, from this environment.
+fn print_places(policy_file: &Path, out: &mut impl Write) -> Result<(), ListError> {
+  let file = policy::read(policy_file)?;
+  let state = StateDir::new(&file.state_dir);
+  let places = [
+    ("state", state.root().to_owned()),
+    ("jobs", state.jobs()),
+    ("secrets", state.secrets()),
+    ("socket", socket_from_env()?),
+  ];
+  for (name, path) in places {
+    let text = path
+      .to_str()
+      .filter(|text| !text.contains(['\t', '\n']))
+      .ok_or_else(|| ListError::Path {
+        name,
+        path: path.clone(),
+      })?;
+    writeln!(out, "{name}\t{text}").map_err(ListError::Write)?;
+  }
+  out.flush().map_err(ListError::Write)
+}
+
+/// The path of cybrid's socket, from the environment, as serve listens on
+/// it and as cybrid places prints it.
+fn socket_from_env() -> Result<PathBuf, SocketPathError> {
+  socket_path(
+    env::var_os("XDG_STATE_HOME").as_deref(),
+    env::var_os("HOME").as_deref(),
+  )
 }
 
 /// cybrid cases: reads the policy file as serve reads it on a host of `os`,
@@ -475,10 +546,7 @@ fn one_line(text: &str) -> String {
 fn daemon(policy_file: &Path) -> Result<(), DaemonError> {
   let file = policy::read(policy_file)?;
   let held = hold(&file.state_dir)?;
-  let socket = socket_path(
-    env::var_os("XDG_STATE_HOME").as_deref(),
-    env::var_os("HOME").as_deref(),
-  )?;
+  let socket = socket_from_env()?;
   // cybrid catches the signals before its socket takes a connection, so
   // each signal that comes once a client can connect stops it in order.
   let mut signals = Signals::new([SIGTERM, SIGINT]).map_err(DaemonError::Signals)?;
@@ -835,6 +903,7 @@ mod tests {
       ("job", UsageError::JobArgs as fn(usize) -> UsageError),
       ("serve", UsageError::ServeArgs),
       ("running", UsageError::RunningArgs),
+      ("places", UsageError::PlacesArgs),
     ] {
       let none = [mode];
       assert_eq!(parse(&args(&none)), Err(error(none.len() - 1)));
