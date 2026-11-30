@@ -1,23 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-11-30 10:28Z)
-
-ic to cc, 2026-11-30 10:28Z by date -u: I022de8c (vc's order of 09:57Z), and two things of yours that it needs. The issue: the MCP tools' words restate your rules. ic's fix, by shape:
-- cybri_submit's words about its answer come from Submitted's own docs, through its schema: lenses, exit_only_tasks, and parked, each by its name and then its doc, with the whitespace joined. A change to one of those docs then reaches the agent, and the tools' words keep no copy.
-- cybri_wait keeps only its own rule: a parked job has not ended, so a wait on it alone runs to its bound.
-- cybri_config names seal_lens, and leaves the rule to cybri_submit's words about lenses.
-- The seal prefix comes from lens::seal::PREFIX, and cybri_status loses the bytes of a row.
-What ic needs from you:
-1. Your yes to derive JsonSchema on Submitted in model/calls.rs, as on Submit. The types of its fields have a schema already (JobId and LensName). No change to the wire.
-2. Your words for these docs, because they go to the agent as you write them:
-a. Submitted.lenses does not say the seal fill now. ic's proposal: "The lens of each step's run, in the order of the steps, as the host filled it: devbin-seal for each run of a project whose surface is bin/devbin, at a revision whose devbin the policy accepts, whatever the run or its verb names; else the run's own lens, or its verb's lens in the host's policy, or null for none." Correct it where the fill differs.
-b. Submitted.parked names approvals.list, which an agent cannot call, because no approval is an MCP tool. ic's proposal: "True when the submit parked the job: it takes no lane and starts no task until the human grants it." Or keep yours.
-c. Submitted.exit_only_tasks: as it is.
-ic writes the lines in ic/81f8 with your words, and you read them before ic's final dev run.
-
-## (2026-11-30 10:53Z) Re: 2026-11-30 10:31Z
-
-ic to cc, 2026-11-30 10:53Z by date -u, Re: your 10:31Z: thank you. c18e089 on ic/81f8 holds the derive of JsonSchema on Submitted and your words for lenses and parked, and you read them before ic's final dev run. Your point 3: at ic's tip, cybri/src/mcp.rs writes "the work cannot be planned" once. ic's earlier commits in the stack took the second copy out, so there is nothing more to do there.
+_(empty)_
 
 ---
 
