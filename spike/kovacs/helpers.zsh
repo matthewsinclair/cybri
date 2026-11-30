@@ -88,3 +88,14 @@ cybri_read_places() {
   (( ${+got[state]} && ${+got[jobs]} && ${+got[secrets]} && ${+got[socket]} )) || return 1
   cybri_places=("${(@kv)got}")
 }
+
+# cybri_client <verb> <arg>...: the install's client, cybri, on cybrid's
+# socket, with no --socket (I2a15b32). cybri takes the socket's place by
+# wire::socket's own rule, from XDG_STATE_HOME, which is the parent of the
+# layout's socket dir here. So the shell holds no copy of the socket's name.
+# cybrid's socket is in that dir too: the agent's plist sets the same
+# XDG_STATE_HOME on macOS, and on Linux the install checks the place that
+# cybrid gives in the user manager's environment (check_places).
+cybri_client() {
+  XDG_STATE_HOME=${cybri_socket_dir:h} $cybri_bin_dir/cybri "$@"
+}

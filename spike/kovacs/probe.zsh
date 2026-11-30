@@ -317,7 +317,7 @@ if [[ -n $cybri_macos ]]; then
   check "the agent's XDG_STATE_HOME is ${cybri_socket_dir:h}" plist_is EnvironmentVariables.XDG_STATE_HOME ${cybri_socket_dir:h}
   check "the agent's service is in the account's user domain of launchd" cybri_agent_loaded
   check "launchd says that the agent's process runs" cybri_agent_running
-  check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
+  check "cybrid answers facts on its socket" cybri_client facts
   say "cybrid's agent: $(agent_line)"
 else
   check "cybrid's unit file is at $cybri_unit_file" test -f $cybri_unit_file
@@ -327,7 +327,7 @@ else
   check "cybrid's unit runs with KillMode control-group, the default" kill_mode_in_force
   check "cybrid's unit is enabled" systemctl --user is-enabled --quiet $cybri_unit
   check "cybrid's unit is active" systemctl --user is-active --quiet $cybri_unit
-  check "cybrid answers facts on its socket" $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock facts
+  check "cybrid answers facts on its socket" cybri_client facts
   say "cybrid's unit is $(systemctl --user show --property=MainPID --property=ActiveEnterTimestamp --value $cybri_unit | tr '\n' ' ')"
 fi
 

@@ -193,7 +193,7 @@ task_path() {
 
 # replay: one cybrid, one job for each run, and the answers kept in ANSWERS.
 replay() {
-  local bin="${CYBRI_STEP1_BIN:-}" repo tool run short rev full job rc deadline one path
+  local bin="${CYBRI_STEP1_BIN:-}" repo tool run short rev full job rc deadline one path xdg
   local job_bound=0 i=0
   local -a job_ids=()
   [ -n "$bin" ] || {
@@ -228,16 +228,18 @@ replay() {
   # directory of its own.
   short="$(mktemp -d /tmp/cybri-step1.XXXXXX)"
   printf '%s\n' "$short" >"$BATS_FILE_TMPDIR/short"
-  SOCK="$short/xdg/cybri/cybrid.sock"
+  # cybrid and cybri each take the socket's place from XDG_STATE_HOME, by
+  # wire::socket's one rule, so the test names no socket.
+  xdg="$short/xdg"
   path="$(task_path)"
   # The policy's fields, and why each one is so, are in step1-policy.bash.
   step1_policy "$short/state" "$bin/cywkr" "$repo" "$path" "$HOME" "$job_bound" \
     "$(tools_json)" >"$ANSWERS/policy.json"
-  XDG_STATE_HOME="$short/xdg" "$bin/cybrid" serve "$ANSWERS/policy.json" \
+  XDG_STATE_HOME="$xdg" "$bin/cybrid" serve "$ANSWERS/policy.json" \
     >"$ANSWERS/cybrid.out" 2>"$ANSWERS/cybrid.err" 3>&- &
   printf '%s\n' "$!" >"$BATS_FILE_TMPDIR/cybrid.pid"
   deadline=$(($(date +%s) + 30))
-  until "$bin/cybri" --socket "$SOCK" facts >"$ANSWERS/facts.json" 2>"$ANSWERS/facts.err"; do
+  until XDG_STATE_HOME="$xdg" "$bin/cybri" facts >"$ANSWERS/facts.json" 2>"$ANSWERS/facts.err"; do
     [ "$(date +%s)" -lt "$deadline" ] || {
       printf 'cybrid did not answer facts within 30 s: %s\n' "$(tail -n 3 "$ANSWERS/cybrid.err")" >&2
       return 1
@@ -246,7 +248,7 @@ replay() {
   done
   for run in "${RUNS[@]}"; do
     rc=0
-    "$bin/cybri" --socket "$SOCK" submit --request "step1-$run" --work "$ANSWERS/$run.work.json" \
+    XDG_STATE_HOME="$xdg" "$bin/cybri" submit --request "step1-$run" --work "$ANSWERS/$run.work.json" \
       >"$ANSWERS/$run.submit.json" || rc=$?
     [ "$rc" -eq 0 ] || {
       printf 'cybri submit exited %s for %s\n' "$rc" "$run" >&2
@@ -261,7 +263,7 @@ replay() {
   for job in "${job_ids[@]}"; do
     while :; do
       rc=0
-      "$bin/cybri" --socket "$SOCK" wait "$job" --bound 60 >"$ANSWERS/wait.json" || rc=$?
+      XDG_STATE_HOME="$xdg" "$bin/cybri" wait "$job" --bound 60 >"$ANSWERS/wait.json" || rc=$?
       [ "$rc" -ne 0 ] || break
       [ "$rc" -eq "$WAIT_BOUND_EXIT" ] && [ "$(date +%s)" -lt "$deadline" ] || {
         printf 'cybri wait exited %s for job %s\n' "$rc" "$job" >&2
@@ -273,10 +275,10 @@ replay() {
     job="${job_ids[$i]}"
     i=$((i + 1))
     rc=0
-    "$bin/cybri" --socket "$SOCK" result "$job" --budget "$BUDGET" >"$ANSWERS/$run.result.json" || rc=$?
+    XDG_STATE_HOME="$xdg" "$bin/cybri" result "$job" --budget "$BUDGET" >"$ANSWERS/$run.result.json" || rc=$?
     printf '%s\n' "$rc" >"$ANSWERS/$run.result.exit"
     rc=0
-    "$bin/cybri" --socket "$SOCK" status "$job" --budget "$BUDGET" >"$ANSWERS/$run.status.json" || rc=$?
+    XDG_STATE_HOME="$xdg" "$bin/cybri" status "$job" --budget "$BUDGET" >"$ANSWERS/$run.status.json" || rc=$?
     [ "$rc" -eq 0 ] || {
       printf 'cybri status exited %s for job %s\n' "$rc" "$job" >&2
       return 1

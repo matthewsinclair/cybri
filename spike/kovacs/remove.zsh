@@ -293,7 +293,7 @@ end_jobs() {
     return 0
   fi
   for job in $jobs; do
-    run $cybri_bin_dir/cybri --socket $cybri_socket_dir/cybrid.sock cancel $job ||
+    run cybri_client cancel $job ||
       say "the client cannot cancel the job $job: the remove waits for it to end"
   done
   (( ${#dry} )) || wait_jobs

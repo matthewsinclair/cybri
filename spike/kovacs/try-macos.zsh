@@ -180,21 +180,22 @@ esac
 exit 0' >$stubs/launchctl
 chmod 0755 $stubs/*
 
-# The build of three stubs. cybri writes each call to the log. It answers
-# facts, unless the stub dir holds facts-fails, and takes a cancel, while
-# the stub launchctl holds the agent. Its cancel of a job ends the process
-# that holds the job's lock 2 s later, unless the stub dir holds
-# cancel-keeps.
+# The build of three stubs. cybri writes each call to the log, with the
+# XDG_STATE_HOME that it gets, from which the real cybri takes the socket's
+# place when no --socket comes. It answers facts, unless the stub dir holds
+# facts-fails, and takes a cancel, while the stub launchctl holds the
+# agent. Its cancel of a job ends the process that holds the job's lock 2 s
+# later, unless the stub dir holds cancel-keeps.
 print -r -- '#!/bin/sh
-printf "%s\n" "cybri $*" >>"$STUB_DIR/log"
+printf "%s\n" "cybri XDG_STATE_HOME=${XDG_STATE_HOME:-} $*" >>"$STUB_DIR/log"
 [ -e "$STUB_DIR/launchd" ] || exit 4
-case "$3" in
+case "$1" in
   facts)
     [ ! -e "$STUB_DIR/facts-fails" ] || exit 4
     ;;
   cancel)
-    if [ -e "$STUB_DIR/holder.$4" ] && [ ! -e "$STUB_DIR/cancel-keeps" ]; then
-      holder=$(cat "$STUB_DIR/holder.$4")
+    if [ -e "$STUB_DIR/holder.$2" ] && [ ! -e "$STUB_DIR/cancel-keeps" ]; then
+      holder=$(cat "$STUB_DIR/holder.$2")
       (sleep 2; kill "$holder" 2>/dev/null) >/dev/null 2>&1 </dev/null &
     fi
     ;;
@@ -212,8 +213,9 @@ exit 0' >$root/build/cybri
 # know the mode, eg an older install's binary. It answers places as cybrid
 # does: the policy's state dir, its jobs, its secrets, and the socket by
 # wire::socket's rule from XDG_STATE_HOME and HOME, and writes the call to
-# the log. The file places-secrets in the stub dir gives another place for
-# the secrets, and places-fails gives exit 1.
+# the log with its XDG_STATE_HOME. The files places-secrets and
+# places-socket in the stub dir give another place for the secrets or the
+# socket, and places-fails gives exit 1.
 cases_line="1 of 1 cases hold, read for macos"
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -250,7 +252,7 @@ case "${1:-}" in
     done
     ;;
   places)
-    printf "%s\n" "cybrid places $2" >>"$STUB_DIR/log"
+    printf "%s\n" "cybrid places XDG_STATE_HOME=${XDG_STATE_HOME:-} $2" >>"$STUB_DIR/log"
     if [ -e "$STUB_DIR/places-fails" ]; then
       echo "cybrid places: the stub cannot read the policy file $2" >&2
       exit 1
@@ -266,6 +268,7 @@ case "${1:-}" in
       /*) socket=$XDG_STATE_HOME/cybri/cybrid.sock ;;
       *) socket=$HOME/.local/state/cybri/cybrid.sock ;;
     esac
+    [ ! -f "$STUB_DIR/places-socket" ] || socket=$(cat "$STUB_DIR/places-socket")
     printf "state\t%s\njobs\t%s\nsecrets\t%s\nsocket\t%s\n" "$state" "$state/jobs" "$secrets" "$socket"
     ;;
 esac
@@ -636,8 +639,8 @@ case_remove() {
   must "the remove passes" script remove
   must "the remove asks cybrid for the jobs that run, on the install's policy" \
     log_has "cybrid running $home/.config/cybri/policy.json"
-  must "the remove cancels the job through the client" \
-    log_has "cybri --socket $home/.local/state/cybri/cybrid.sock cancel j-1"
+  must "the remove cancels the job through the client, with the layout's XDG_STATE_HOME and no --socket" \
+    log_has "cybri XDG_STATE_HOME=$home/.local/state cancel j-1"
   must "the cancel comes before the bootout" log_before "cancel j-1" "launchctl bootout"
   refused "a process holds a job's lock at the bootout" log_has "bootout while a job runs"
   must "the process of the job is gone" holder_gone j-1
@@ -763,22 +766,27 @@ real_fresh() {
 }
 
 # The real build's cybrid reads gyges's filled policy, and its facts give
-# the host gyges and the lane bats with a capacity of 4.
+# the host gyges and the lane bats with a capacity of 4. The real cybrid
+# places gives the socket's place for an XDG_STATE_HOME, and the real cybri
+# finds the socket by the same XDG_STATE_HOME, with no --socket.
 case_real_policy() {
-  local state sock pid deadline facts=
+  local state places sock pid deadline facts=
   new_home real
   must "this checkout has a release build of cybrid and cybri (bin/devbin build)" test -x $real/cybrid -a -x $real/cybri
   must "that build is the build of the sources as they are" real_fresh cybrid cybri
   must "the install passes on macOS" install_core
   state=$(mktemp -d "$root/s.XXXX")
-  sock=$state/cybri/cybrid.sock
+  must "the real cybrid gives the install's places for gyges's policy" \
+    eval 'places=$(HOME=$home XDG_STATE_HOME=$state $real/cybrid places $home/.config/cybri/policy.json)'
+  sock=${${(M)${(f)places}:#socket$'\t'*}#socket$'\t'}
+  must "the real cybrid places the socket in the XDG_STATE_HOME that it gets" eval '[[ $sock == $state/?* ]]'
   must "the socket's path is under macOS's limit of 104 bytes" test ${#sock} -lt 104
   HOME=$home XDG_STATE_HOME=$state PATH=$script_path \
     $real/cybrid serve $home/.config/cybri/policy.json >$dir/cybrid.log 2>&1 </dev/null &
   pid=$!
   : >$pids/$pid
   deadline=$(( SECONDS + 15 ))
-  until facts=$($real/cybri --socket $sock facts 2>/dev/null); do
+  until facts=$(HOME=$home XDG_STATE_HOME=$state $real/cybri facts 2>/dev/null); do
     if (( SECONDS >= deadline )) || ! kill -0 $pid 2>/dev/null; then
       out=$dir/cybrid.log
       must "the real cybrid answers facts on gyges's policy" false
@@ -1278,7 +1286,7 @@ case_secrets_outside() {
   must "it changes nothing then too" same_listing before
   rm -- $stub/places-fails
   must "the install passes with cybrid's own places" install_core
-  must "it asks cybrid for the install's places, on the filled policy" log_has "cybrid places /dev/stdin"
+  must "it asks cybrid for the install's places, on the filled policy" log_has "cybrid places XDG_STATE_HOME=$home/.local/state /dev/stdin"
   must "it makes the secrets' directory where cybrid places it" secrets_made
   print -r -- $home/.cybri-secrets >$stub/places-secrets
   refused "the probe passes when cybrid places the secrets' directory outside the data dir" script probe
@@ -1289,6 +1297,34 @@ case_secrets_outside() {
   must "it says NOT for cybrid's places" out_has "NOT  cybrid gives the install's places for its policy"
 }
 
+# The install takes the socket's place from cybrid places (I2a15b32), in
+# the environment of cybrid's service: on macOS the XDG_STATE_HOME that the
+# agent's plist sets, the layout's. The remove takes the socket dir away
+# whole, so the install refuses a socket that cybrid would put outside it,
+# before any change. The scripts' client, cybri, gets the same
+# XDG_STATE_HOME, and no --socket, so the shell holds no copy of the
+# socket's name. AT-81f8306a.184.
+case_socket_outside() {
+  local facts_line asked
+  new_home socket_outside
+  snapshot before
+  print -r -- $home/elsewhere/cybri/cybrid.sock >$stub/places-socket
+  refused "the install passes when cybrid would put its socket outside the socket dir" install_core
+  must "it says why" \
+    out_has "would put its socket at $home/elsewhere/cybri/cybrid.sock, which is not in $home/.local/state/cybri"
+  must "it changes nothing" same_listing before
+  rm -- $stub/places-socket
+  must "the install passes with cybrid's own socket" install_core
+  must "it asks cybrid for the places in the agent's XDG_STATE_HOME" \
+    log_has "cybrid places XDG_STATE_HOME=$home/.local/state /dev/stdin"
+  facts_line="cybri XDG_STATE_HOME=$home/.local/state facts"
+  must "its client asks for facts with that XDG_STATE_HOME, and no --socket" log_has $facts_line
+  asked=$(grep -c -F -- $facts_line $stub/log)
+  must "the probe passes" script probe
+  must "the probe's client asks for facts the same way" eval \
+    '(( $(grep -c -F -- $facts_line $stub/log) > asked ))'
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
@@ -1296,6 +1332,7 @@ all_cases=(
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
   copied_writer remove_old_cybrid remove_no_policy secrets_outside
+  socket_outside
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1564,6 +1601,15 @@ add_plant install.zsh '  fi || die "$serving places gives no list' '  fi || : "$
 add_red 88 secrets_outside "NOT  it says that cybrid gives no list of the install's places"
 add_plant probe.zsh 'for its policy" cybri_read_places' 'for its policy" true; cybri_read_places'
 add_red 89 secrets_outside "NOT  it says NOT for cybrid's places"
+
+# The socket's place comes from cybrid places, and the client finds it by
+# XDG_STATE_HOME, with no --socket (I2a15b32).
+add_plant install.zsh '  [[ ${${socket:h}:a} == ${cybri_socket_dir:a} ]] ||' '  true ||'
+add_red 90 socket_outside "NOT  the install passes when cybrid would put its socket outside the socket dir"
+add_plant helpers.zsh '  XDG_STATE_HOME=${cybri_socket_dir:h} $cybri_bin_dir/cybri "$@"' '  $cybri_bin_dir/cybri "$@"'
+add_red 91 socket_outside "NOT  its client asks for facts with that XDG_STATE_HOME, and no --socket"
+add_plant install.zsh 'state_home=${cybri_socket_dir:h} env socket' 'state_home= env socket'
+add_red 92 socket_outside "NOT  it asks cybrid for the places in the agent's XDG_STATE_HOME"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

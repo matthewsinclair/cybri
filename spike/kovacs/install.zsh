@@ -17,14 +17,15 @@
 # The first form refuses to start if one of the install's places is there
 # already (layout.zsh), so that each place that remove.zsh takes away is the
 # install's own. It also refuses an authorized_keys that is not one plain
-# file of this user's own, and a user manager that sets XDG_STATE_HOME to
-# another place than the layout's. Its last checks run the cases of the
-# policy (check_cases, package 12) with the build's cybrid on the filled
-# policy, and stop on a miss, and then read the install's places from the
-# same cybrid (check_places, cybrid places): the secrets' directory must be
-# in the data dir, which the remove takes away. It makes each check before
-# its first change, and it writes each record before the thing that the
-# record names, so that a stop part way leaves nothing that the remove
+# file of this user's own. Its last checks run the cases of the policy
+# (check_cases, package 12) with the build's cybrid on the filled policy,
+# and stop on a miss, and then read the install's places from the same
+# cybrid in the environment of cybrid's service (check_places, cybrid
+# places). The remove takes the data dir and the socket dir away whole, so
+# the secrets' directory must be in the one, and the socket in the other,
+# eg not where a user manager's XDG_STATE_HOME would put it. It makes each
+# check before its first change, and it writes each record before the thing
+# that the record names, so that a stop part way leaves nothing that the remove
 # cannot find: so the name of each temp file, from which a new binary or a
 # new policy goes into its place by a rename, goes into the record of the
 # temp files first (helpers.zsh). Then it puts these in place, in this
@@ -171,19 +172,6 @@ check_free() {
     die "the account's user domain of launchd holds the service $cybri_unit already"
   fi
   cybri_check_keys_file
-}
-
-# Refuses a user manager that sets XDG_STATE_HOME to a place other than the
-# layout's, because cybrid then makes its socket in that place. On macOS the
-# agent's plist sets XDG_STATE_HOME to the layout's, so there is nothing to
-# check.
-check_state_home() {
-  local env state_home
-  [[ -z $cybri_macos ]] || return 0
-  env=$(systemctl --user show-environment)
-  state_home=${${(M)${(f)env}:#XDG_STATE_HOME=*}#XDG_STATE_HOME=}
-  [[ -z $state_home || $state_home == ${cybri_socket_dir:h} ]] ||
-    die "the user manager sets XDG_STATE_HOME=$state_home, so cybrid's socket would not be in $cybri_socket_dir"
 }
 
 # Refuses a list of the gates' tools that names a tool that the gates must
@@ -435,20 +423,32 @@ put_task_dirs() {
 # Reads the install's places from the cybrid that will serve, on the policy
 # that it will serve (cybri_read_places, helpers.zsh), before any change:
 # the filled policy on stdin, or with --binaries alone the policy in place.
-# The remove takes the data dir away whole, so the secrets' directory that
-# cybrid places must be in it. A secrets' directory that is there must be as
-# cybrid's read of a value needs (check_secrets_dir). It changes nothing.
+# cybrid gives the socket's place in the environment of its service: on
+# Linux the user manager's XDG_STATE_HOME, as systemctl gives it, and on
+# macOS the one that the agent's plist sets, the layout's. The remove takes
+# the data dir and the socket dir away whole, so the secrets' directory must
+# be in the one, and the socket in the other. A secrets' directory that is
+# there must be as cybrid's read of a value needs (check_secrets_dir). It
+# changes nothing.
 secrets_dir=
 check_places() {
-  local serving=$1
+  local serving=$1 setter="the agent's plist" state_home=${cybri_socket_dir:h} env socket
+  if [[ -z $cybri_macos ]]; then
+    setter="the user manager's environment"
+    env=$(systemctl --user show-environment)
+    state_home=${${(M)${(f)env}:#XDG_STATE_HOME=*}#XDG_STATE_HOME=}
+  fi
   if [[ -n $policy_text ]]; then
-    cybri_read_places $serving /dev/stdin <<<$policy_text
+    XDG_STATE_HOME=$state_home cybri_read_places $serving /dev/stdin <<<$policy_text
   else
-    cybri_read_places $serving $cybri_policy
+    XDG_STATE_HOME=$state_home cybri_read_places $serving $cybri_policy
   fi || die "$serving places gives no list of the install's places: cybrid's words are above"
   secrets_dir=$cybri_places[secrets]
   cybri_in_data_dir $secrets_dir ||
     die "cybrid places the secrets' directory at $secrets_dir, which is not in the data dir $cybri_data_dir, so the remove would leave it"
+  socket=$cybri_places[socket]
+  [[ ${${socket:h}:a} == ${cybri_socket_dir:a} ]] ||
+    die "cybrid would put its socket at $socket, which is not in $cybri_socket_dir, so the remove would leave it: XDG_STATE_HOME is '$state_home' in $setter"
   check_secrets_dir
 }
 
@@ -548,21 +548,23 @@ service_lines() {
   fi
 }
 
-# Waits up to 30 s until cybrid answers facts on its socket. If cybrid's
-# service is not there in that time, it shows cybri's own answer and the
-# service's last lines, and stops the install. A failure of those reads is
-# no stop here, because the stop comes next with its own words.
+# Waits up to 30 s until cybrid answers facts on its socket, through the
+# install's client (cybri_client, helpers.zsh). If cybrid's service is not
+# there in that time, it shows cybri's own answer and the service's last
+# lines, and stops the install. A failure of those reads is no stop here,
+# because the stop comes next with its own words. The socket's place in the
+# last line is the one that cybrid gave (check_places).
 check_active() {
-  local socket=$cybri_socket_dir/cybrid.sock deadline=$(( SECONDS + 30 ))
-  until $cybri_bin_dir/cybri --socket $socket facts >/dev/null 2>&1; do
+  local deadline=$(( SECONDS + 30 ))
+  until cybri_client facts >/dev/null 2>&1; do
     if (( SECONDS >= deadline )) || ! service_active; then
-      $cybri_bin_dir/cybri --socket $socket facts >&2 || true
+      cybri_client facts >&2 || true
       service_lines >&2
       die "cybrid's $service_word does not answer facts: cybri's answer and the $service_word's last lines are above${cybri_macos:+. The agent stays in the user domain, where launchd starts cybrid again, until remove.zsh takes it away}"
     fi
     sleep 1
   done
-  say "cybrid's $service_word is active, and cybrid answers facts on $socket"
+  say "cybrid's $service_word is active, and cybrid answers facts on $cybri_places[socket]"
 }
 
 # Writes the agent's plist, checks that plutil reads it, and bootstraps it
@@ -697,7 +699,6 @@ if (( ${#binaries} || ${#policy} )); then
     die "no record of the install's layout-macos.zsh at $cybri_macos_record"
   [[ -z $cybri_macos ]] || cybri_agent_loaded ||
     die "the service $cybri_unit is not in the account's user domain of launchd, eg after a restart of the host: run the remove, and then the first form"
-  check_state_home
   rev= new=() policy_text= done_words=()
   # The binary that will serve: this checkout's build with --binaries, else
   # the binary in the bin dir. It checks the new policy's cases, and it
@@ -725,7 +726,6 @@ fi
 address=${from[-1]}
 [[ $address =~ "^${cybri_address_form}\$" ]] || die "--from takes one IPv4 address"
 check_free
-check_state_home
 check_build
 check_task_tools
 rev=$(revision)
