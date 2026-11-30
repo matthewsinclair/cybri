@@ -1,0 +1,16 @@
+{
+  "id": "01M8P26Q8TEXNA0BWWKT7TWBMH",
+  "ts": "2026-11-30T11:07:24.826Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's orders of 2026-11-30 07:52Z, 09:57Z, 10:10Z, 10:16Z, and 10:53Z; todo 45 of vc). State at 2026-11-30 11:06Z by date -u, at FOLD 20: branch ic/81f8 in ic's scratch (worktrees/ic-81f8) is at 82a5cc8 on cc's fa57f0c, clean. After the bounce of 09:57Z it took 94dfd43 (I7eaa487, one home), c18e089 (I022de8c; AT-81f8306a.286 to .288), 258abdf (I7fc8c44; AT .283 to .285), and 82a5cc8 (If396de7, one home; AT .289 and .290). vc accepted the four at 10:53Z, with no fold of the second commits. I008b712 keeps its test tie (hv's decision 105). Id5e5e97, the words of three tools by an output schema, is for the next code cycle (hv's decision 106). The red map in ic's scratch (host-bank/plant.zsh and red-plan.tsv) is up to date for 82a5cc8: 7 sets, 1 to 5 Rust (test rust), 6 and 7 bats (test shell). Each set passes dry, and dc's driver passed its step-0 checks on it. It is not final. Next, after vc's bounce, in this order: (0) Fix the findings of a critic-shell read of 82a5cc8, which came in at the fold: 1 critical (AT .290 checks 2 of the 17 names), 2 warnings, and 4 recommendations, in ic's scratch (stack-1130/critic-82a5cc8.md); size S, before the rebase. (1) On cc's final sha, which cc sends when its final dev run is green: rebase ic/81f8 onto it once, with bb7628b dropped, and range-diff. cc and ic both changed 11 files since fa57f0c, mostly cc's model and wire files, and Cargo.lock in two hunks apart. (2) If11ba4f as one commit at ic's tip, by the plan in ic's scratch (stack-1130/plan-If11ba4f.md), with cc's words (stack-1130/cc-words-If11ba4f.txt). cc reads model/calls.rs before the final run. (3) Ibc4e1cc's side: fatline::send's byte_count goes for wire::count (cc's b46303e). (4) The red map again on the new tip: .137's plant and set 2's sides-swapped move with If11ba4f. Then send dc the final sums. (5) The final dev run through the Desk: cargo and heavy, plus bats; fmt with no change, and test, clippy, doc, and format green; the END to vc and dc; release at once. (6) After the landing: close each issue in the main checkout with its last commit, and I25b57ab with cc's fix; then doc commit B (stack-1130/docs-b-todo.md); then delete the branch ic/81f8-pre-fa57. Before each commit on main, run vc's names scan over each file that the commit holds."
+  }
+}
