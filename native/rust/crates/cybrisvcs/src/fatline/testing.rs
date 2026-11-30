@@ -119,9 +119,12 @@ pub fn work() -> Work {
   }
 }
 
-/// A work as a client sends it: its JSON, with the lens key of each run,
-/// and null for a run with no lens, as the model reads a work that a client
-/// sends. serde writes no lens key for a run with no lens.
+/// A work as a client may send it: its JSON, with the lens key of each run,
+/// and null for a run with no lens. serde writes no lens key for a run with
+/// no lens, and `Work::read_sent` takes a run that leaves the key out as a
+/// run with no lens, as a host does, so a client need not send the key. The
+/// tests that send this work show that the edge of a request also takes a
+/// run whose lens is null, as an agent may write it.
 pub fn sent(work: &Work) -> Value {
   let mut value = serde_json::to_value(work).unwrap();
   for step in value["steps"].as_array_mut().unwrap() {
