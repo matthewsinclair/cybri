@@ -746,8 +746,8 @@ case_approver_first() {
   must "the policy names the approver hv" policy_is .approver.identity hv
   must "the policy names the identity core alone" policy_is '.identities | keys | join(",")' core
   must "the probe passes" script probe
-  must "the probe checks the approver's line" \
-    out_has "ok   the key line of the approver hv has restrict, from, and the bridge's forced command"
+  must "the probe reads the record, with the approver's line" \
+    out_has "ok   the install reads the record of the key lines, by its rules of a valid record"
   must "the probe checks that the policy names the approver" \
     out_has "ok   the policy names the approver hv, with the public key of its line"
   must "the remove passes" script remove
@@ -823,7 +823,7 @@ case_approver_key() {
   perl -pi -e 's/ ssh-ed25519 \S+ (cybri-approver:hv)$/ $1/' $home/.config/cybri/key-lines
   snapshot_all no_key
   refused "the second form passes with an approver's line that holds no key" script install --policy
-  must "it says that the line holds no key" out_has "holds no approver's key"
+  must "it says that the line is not of the install's form" out_has "is not a key line of the install's form"
   must "it changes nothing then" unchanged no_key
   cp $dir/key-lines.ok $home/.config/cybri/key-lines
   must "the remove passes" script remove
@@ -914,14 +914,16 @@ case_option_equals() {
 
 # The second form refuses, before any change, a record of the key lines or a
 # host state that the host's policy cannot take: an approver of an
-# identity's name, a record line with no from option, record lines of two
-# addresses, a record of two approvers' lines, a record whose approver is an
-# identity too, and a secrets' directory with group or other bits. Each
-# refusal changes nothing. The probe says NOT for a record of two approvers'
-# lines. Each line of the record that a step adds goes after core's line:
-# zsh keeps $match after a failed =~, so with plant 46 the read of the
-# record's address finds core's address there, and the form passes.
-# AT-81f8306a.77 (AC-81f8306a.30).
+# identity's name, a record line that is not a key line of the install's
+# form, record lines of two addresses, a record of two approvers' lines, a
+# record that names an identity twice, a record of the approver's line
+# alone, a record whose approver is an identity too, and a secrets'
+# directory with group or other bits. Each refusal changes nothing. The
+# install and the probe read the record by the same rules (I8bbf8ba), so the
+# probe says NOT for each such record too, with the fault: before, it passed
+# core's line twice, the approver's line alone, and lines of two addresses.
+# AT-81f8306a.77 (AC-81f8306a.30), and AT-81f8306a.177 for the probe's read
+# of the record by the install's rules.
 case_record_refused() {
   local record secrets
   new_home record_refused
@@ -939,31 +941,52 @@ case_record_refused() {
     script install --policy --approver hv=$root/hv.pub
   must "it says why" out_has "is not a key line of the install's form"
   must "it changes nothing" unchanged installed
+  refused "the probe passes with a record line that has no from option" script probe
+  must "it says NOT for the record, with the fault" \
+    out_has "the record's fault: a line of $record is not a key line of the install's form"
   cp $dir/key-lines.before $record
   print -r -- "${$(key_line other $root/hv2.pub cybri)/10.0.0.1/10.0.0.2}" >>$record
-  refused "the second form passes with record lines of two addresses" \
-    script install --policy --approver hv=$root/hv.pub
+  refused "the second form passes with record lines of two addresses" script install --policy
   must "it says why" out_has "name more than one address"
   must "it changes nothing" unchanged installed
+  refused "the probe passes with record lines of two addresses" script probe
+  must "it says NOT for the record, with the fault" out_has "the record's fault: the lines of $record name more than one address"
   cp $dir/key-lines.before $record
   print -rl -- "$(key_line hv $root/hv.pub cybri-approver)" "$(key_line hv2 $root/hv2.pub cybri-approver)" >>$record
   refused "the second form passes with a record of two approvers' lines" script install --policy
   must "it says why" out_has "holds the line of a second approver, hv2"
   must "it changes nothing" unchanged installed
   refused "the probe passes with a record of two approvers' lines" script probe
-  must "it says NOT for the count of approvers" \
-    out_has "NOT  the record holds the key line of one approver at most"
+  must "it says NOT for the record" \
+    out_has "NOT  the install reads the record of the key lines, by its rules of a valid record"
+  cp $dir/key-lines.before $record
+  print -r -- "$(key_line core $root/core.pub cybri)" >>$record
+  refused "the second form passes with a record that names core twice" script install --policy
+  must "it says why" out_has "the identity core comes twice in $record"
+  must "it changes nothing" unchanged installed
+  refused "the probe passes with a record that names core twice" script probe
+  must "it says NOT for the record, with the fault" out_has "the record's fault: the identity core comes twice in $record"
+  print -r -- "$(key_line hv $root/hv.pub cybri-approver)" >$record
+  refused "the second form passes with a record of the approver's line alone" script install --policy
+  must "it says why" out_has "no identity's name in $record"
+  must "it changes nothing" unchanged installed
+  refused "the probe passes with a record of the approver's line alone" script probe
+  must "it says NOT for the record, with the fault" out_has "the record's fault: no identity's name in $record"
   cp $dir/key-lines.before $record
   print -r -- "$(key_line core $root/hv.pub cybri-approver)" >>$record
   refused "the second form passes with a record whose approver is an identity too" script install --policy
   must "it says why" out_has "the approver core in $record is an identity's name too"
   must "it changes nothing" unchanged installed
+  # A record whose fill differs from the installed policy, so that a write of
+  # the policy before the check of the secrets' directory shows (plant 54).
   cp $dir/key-lines.before $record
+  print -r -- "$(key_line other $root/hv2.pub cybri)" >>$record
   must "the case gives the secrets' directory group bits" chmod 0750 $secrets
   refused "the second form passes with a secrets' directory at 0750" script install --policy
   must "it says why" out_has "has group or other bits"
   must "it changes nothing" unchanged installed
   must "the case takes the group bits away again" chmod 0700 $secrets
+  cp $dir/key-lines.before $record
   must "the second form passes with the install's record and directory" script install --policy
 }
 
@@ -1231,7 +1254,7 @@ add_plant install.zsh '    not_reserved "the identity" "$name"' '    true'
 add_red 28 reserved_refused "NOT  the first form passes with the identity local"
 add_plant install.zsh '  not_reserved "the approver" "$approver_name"' '  true'
 add_red 29 reserved_refused "NOT  the first form passes with the approver local"
-add_plant install.zsh '      not_reserved "the approver in $cybri_keys_record" "$name"' '      true'
+add_plant install.zsh '  [[ -z $cybri_record_approver ]] || not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"' '  true'
 add_red 30 reserved_refused "NOT  the second form passes with a record that names the approver local"
 add_plant install.zsh '    not_reserved "an identity in $cybri_keys_record" "$name"' '    true'
 add_red 31 reserved_refused "NOT  the second form passes with a record that names the identity local"
@@ -1245,14 +1268,14 @@ add_plant layout-added.zsh '    text=${text//@APPROVER@/$(cybri_approver_entry $
 add_red 35 approver_first "NOT  the policy names the approver hv"
 add_red 35 approver_second "NOT  the policy names the approver hv"
 add_plant layout-added.zsh '    line=$(cybri_approver_line $address $name $type $key)' '    line=$(cybri_key_line $address $name $type $key)'
-add_red 36 approver_first "probe: NOT  the key line of the approver hv has restrict, from, and the bridge's forced command"
+add_red 36 approver_first "probe: NOT  the install reads the record of the key lines, by its rules of a valid record"
 add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  false'
 add_red 37 approver_first "probe: NOT  the policy names the approver hv"
-add_plant install.zsh '    address=$(record_address) || exit 1' '    address=10.0.0.2'
+add_plant install.zsh '    address=$cybri_record_address' '    address=10.0.0.2'
 add_red 38 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
 add_plant install.zsh '    [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"' '    true'
 add_red 39 approver_second "NOT  the second form passes with a second approver"
-add_plant install.zsh '      approver_name=$name' '      approver_name='
+add_plant install.zsh 'approver_name=$cybri_record_approver ' 'approver_name= '
 add_red 40 approver_second "NOT  the policy still names the approver hv, after --policy alone"
 add_plant install.zsh '  (( ${#lines} )) || return 0' '  return 0'
 add_red 41 approver_second "NOT  it appends the approver's line, with the address of the record's lines"
@@ -1266,15 +1289,16 @@ add_red 44 approver_first "NOT  the first form passes with an approver of an ide
 add_red 44 record_refused "NOT  the second form passes with an approver of an identity's name"
 add_plant install.zsh '  (( ! ${seen[(Ie)$key]} )) || die "the key of $file is an identity'"'"'s key too"' '  true'
 add_red 45 approver_first "NOT  the first form passes with an approver of an identity's key"
-add_plant install.zsh '      die "a line of $cybri_keys_record is not a key line of the install'\''s form: $(cybri_masked $line)"' '      continue'
+add_plant layout-added.zsh '    parts=$(cybri_line_parts "$line") || die "a line of $record is not a key line of the install'\''s form: $(cybri_masked $line)"' '    parts=$(cybri_line_parts "$line") || continue'
 add_red 46 record_refused "NOT  the second form passes with a record line that has no from option"
-add_plant install.zsh '    [[ -z $address || $address == $part[2] ]] || die "the lines of $cybri_keys_record name more than one address"' '    true'
+add_red 46 approver_key "NOT  the second form passes with an approver's line that holds no key"
+add_plant layout-added.zsh '    [[ -z $cybri_record_address || $cybri_record_address == $part[2] ]] || die "the lines of $record name more than one address"' '    true'
 add_red 47 record_refused "NOT  the second form passes with record lines of two addresses"
-add_plant install.zsh '      [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"' '      true'
+add_plant layout-added.zsh '      [[ -z $cybri_record_approver ]] || die "$record holds the line of a second approver, $part[3]"' '      true'
 add_red 48 record_refused "NOT  the second form passes with a record of two approvers' lines"
-add_plant probe.zsh 'check "the record holds the key line of one approver at most" test $approvers -le 1' 'check "the record holds the key line of one approver at most" true'
-add_red 49 record_refused "NOT  it says NOT for the count of approvers"
-add_plant install.zsh '  [[ -z $approver_name ]] || (( ! ${names[(Ie)$approver_name]} )) ||' '  true ||'
+add_plant probe.zsh 'record_fault=$(cybri_read_key_record 2>&1) && return 0' 'return 0'
+add_red 49 record_refused "NOT  it says NOT for the record, with the fault"
+add_plant layout-added.zsh '  [[ -z $cybri_record_approver ]] || (( ! ${cybri_record_names[(Ie)$cybri_record_approver]} )) ||' '  true ||'
 add_red 50 record_refused "NOT  the second form passes with a record whose approver is an identity too"
 add_plant install.zsh '  [[ -z $fault ]] || die $fault' '  true'
 add_red 51 record_refused "NOT  the second form passes with a secrets' directory at 0750"
@@ -1313,14 +1337,14 @@ add_red 65 cases_refused "NOT  it checks the policy that it writes"
 # The approver's public key in the policy (hv's decision 94).
 add_plant install.zsh '  approver_key=$pair' '  approver_key="$cybri_key_type ${seen[1]}"'
 add_red 66 approver_key "NOT  the policy holds the approver's public key"
-add_plant install.zsh '      approver_key=$(cybri_line_key "$line") ||' '      approver_key=$cybri_key_type ||'
+add_plant layout-added.zsh '      cybri_record_approver_key="$part[4] $part[5]"' '      cybri_record_approver_key=$part[4]'
 add_red 67 approver_key "NOT  the policy still holds the approver's public key, after --policy alone"
 add_plant probe.zsh '  cybri_grep -qF -- "\"approver\": $(cybri_approver_entry "$1" "$key")" $cybri_policy' '  cybri_grep -qF -- "\"approver\": {\"identity\": \"$1\"" $cybri_policy'
 add_red 68 approver_key "NOT  the probe passes when the policy's approver key is not the one of its line"
 add_plant install.zsh '    read_approver $address' '    read_approver $address; approver_key=${approver_key%% *}'
 add_red 69 approver_key "NOT  the policy holds the approver's public key, from the second form"
-add_plant install.zsh '        die "a line of $cybri_keys_record holds no approver'\''s key: $(cybri_masked $line)"' '        true'
-add_red 70 approver_key "NOT  it says that the line holds no key"
+add_plant layout-added.zsh '  (( ${#cybri_record_names} )) || die "no identity'\''s name in $record"' '  true'
+add_red 70 record_refused "NOT  the second form passes with a record of the approver's line alone"
 add_plant install.zsh '  print -r -- "$type $key" | ssh-keygen -l -f - >/dev/null 2>&1 || die "ssh-keygen cannot read the key in $file"' '  true'
 add_red 71 approver_key "NOT  the first form passes with a cut public key"
 add_plant install.zsh '  (( ${#file_lines} <= 1 )) || die "$file holds more than one line: give the file of one public key"' '  true'
@@ -1340,7 +1364,7 @@ add_plant helpers.zsh '  [[ -n $last ]]' '  false'
 add_red 77 newline_refused "NOT  the install records the newline that it adds"
 # The one parser of a key line, and the identity's mark (Ie3ad352).
 add_plant layout-added.zsh 'cybri_identity_mark=cybri' 'cybri_identity_mark=cybri-agent'
-add_red 78 probe "probe: NOT  the key line of core has restrict, from, and the bridge's forced command"
+add_red 78 probe "probe: NOT  the install reads the record of the key lines, by its rules of a valid record"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

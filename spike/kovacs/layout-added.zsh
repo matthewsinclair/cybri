@@ -83,19 +83,6 @@ cybri_approver_line() {
   print -r -- "${line% $cybri_identity_mark:$2} $cybri_approver_mark:$2"
 }
 
-# cybri_line_kind <line>: the kind and the name of a line of the record of
-# the key lines, as one line, "<kind> <name>": approver and the name after
-# the approver's comment, for a line that holds " cybri-approver:", or
-# identity and the name after the line's last " cybri:", for each other
-# line. The name can break the rule of a name, so each caller checks it.
-cybri_line_kind() {
-  if [[ $1 == *" $cybri_approver_mark:"* ]]; then
-    print -r -- "approver ${1##* $cybri_approver_mark:}"
-  else
-    print -r -- "identity ${1##* $cybri_identity_mark:}"
-  fi
-}
-
 # cybri_line_parts <line>: the parts of a key line of the install's form, as
 # one line, "<kind> <address> <name> <type> <key>": kind is identity for a
 # line that ends in the identity's mark, and approver for a line that ends in
@@ -104,8 +91,9 @@ cybri_line_kind() {
 # restrict, from with one IPv4 address, the bridge's forced command for the
 # name by the bin dir's absolute path, a key of the install's type in
 # base64, and the mark with the name. It gives 1, and prints nothing, for
-# each other line. It is the one parser of a key line: the probe's
-# right_form, the install's record_address, and cybri_line_key call it.
+# each other line. It is the one parser of a key line: the reader of the
+# record (cybri_read_key_record), cybri_line_key, and the probe's report of
+# each line call it.
 cybri_line_parts() {
   local address type key mark name kind line
   [[ $1 =~ "^restrict,from=\"(${cybri_address_form})\",command=\"[^\"]*\" (${cybri_key_type}) (${cybri_key_form}) (${cybri_identity_mark}|${cybri_approver_mark}):(${cybri_name_form})\$" ]] || return 1
@@ -147,6 +135,46 @@ cybri_line_key() {
   parts=(${(s: :)text})
   [[ $parts[1] == approver ]] || return 1
   print -r -- "$parts[4] $parts[5]"
+}
+
+# cybri_read_key_record: reads the record of the key lines by the one set of
+# rules of a valid record, and sets cybri_record_names, each identity's name
+# in the record's order, cybri_record_approver and cybri_record_approver_key,
+# the approver's name and public key ("<type> <base64>"), or empty with no
+# approver's line, and cybri_record_address, the one address of the lines.
+# It stops the script with the fault for a record that it cannot read or
+# that has no line, an empty line, a line that is not a key line of the
+# install's form (cybri_line_parts), lines of more than one address, a
+# second approver's line, an identity's name that comes twice, no
+# identity's line, and an approver that is an identity too. grep finds an
+# empty line, because a read by $(<file) drops the empty lines at the
+# file's end. The install's second form reads the record with it, and the
+# probe runs it in a subshell, as one check. remove.zsh keeps its own read,
+# because it takes lines out by their exact text.
+cybri_read_key_record() {
+  local record=$cybri_keys_record text line parts
+  local -a part
+  cybri_record_names=() cybri_record_approver= cybri_record_approver_key= cybri_record_address=
+  [[ -s $record ]] || die "no line in $record: run the first form first"
+  ! cybri_holds -x '' -- $record || die "$record has an empty line"
+  text=$(<$record)
+  for line in "${(@f)text}"; do
+    parts=$(cybri_line_parts "$line") || die "a line of $record is not a key line of the install's form: $(cybri_masked $line)"
+    part=(${(s: :)parts})
+    [[ -z $cybri_record_address || $cybri_record_address == $part[2] ]] || die "the lines of $record name more than one address"
+    cybri_record_address=$part[2]
+    if [[ $part[1] == approver ]]; then
+      [[ -z $cybri_record_approver ]] || die "$record holds the line of a second approver, $part[3]"
+      cybri_record_approver=$part[3]
+      cybri_record_approver_key="$part[4] $part[5]"
+    else
+      (( ! ${cybri_record_names[(Ie)$part[3]]} )) || die "the identity $part[3] comes twice in $record"
+      cybri_record_names+=($part[3])
+    fi
+  done
+  (( ${#cybri_record_names} )) || die "no identity's name in $record"
+  [[ -z $cybri_record_approver ]] || (( ! ${cybri_record_names[(Ie)$cybri_record_approver]} )) ||
+    die "the approver $cybri_record_approver in $record is an identity's name too"
 }
 
 # cybri_fill_policy <approver> <approver key> <name>...: the policy from its

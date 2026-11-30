@@ -9,8 +9,11 @@
 # refs of a mirror and the units of jobs, is a line of the report and not a
 # check. A grep that cannot read its file gives NOT. A key line shows its
 # address as <address>. Other lines name places in the account's home, so a
-# public record takes only the probe's count of checks. The policy must name
-# the approver of the record with the public key of its line, or no approver
+# public record takes only the probe's count of checks. The record of the
+# key lines must be one that the install reads by its rules of a valid
+# record (cybri_read_key_record, layout-added.zsh), so the probe and the
+# install's second form take the same records. The policy must name the
+# approver of the record with the public key of its line, or no approver
 # when the record has none.
 #
 # On macOS, eg gyges (ST1d6c2e2/977d), the probe reads the task's HOME of
@@ -117,11 +120,6 @@ mirror_refs() {
   print -r -- "${#refs}, and main is $main"
 }
 
-# True if the record of the key lines holds a line, and no empty line.
-key_lines_recorded() {
-  [[ -s $cybri_keys_record ]] && lacks -x '' -- $cybri_keys_record
-}
-
 # True if the entry of the gates' links dir is a link with the name of a
 # tool of gates_tools, to a file that is there and runs with devbin's PATH
 # (gates_runs), by an absolute path outside the install's data dir, where
@@ -207,13 +205,17 @@ one_line() {
   (( count == 1 ))
 }
 
-# True if the key line is a key line of the install's form, of the kind $2:
-# identity, or approver for the approver's line (cybri_line_parts,
-# layout-added.zsh).
-right_form() {
-  local text
-  text=$(cybri_line_parts "$1") || return 1
-  [[ ${text%% *} == $2 ]]
+# True if the install reads the record of the key lines by its rules of a
+# valid record (cybri_read_key_record, layout-added.zsh): a line or more,
+# no empty line, each line of the install's form with one address, one
+# approver at most, each identity once and one at least, and no approver
+# that is an identity too. The read runs in the subshell of $(...), so that
+# its stop ends only the subshell, and it keeps the fault in record_fault,
+# which the report shows after the check.
+record_fault=
+record_reads() {
+  record_fault=$(cybri_read_key_record 2>&1) && return 0
+  return 1
 }
 
 # True if the policy names the approver $1 with the public key of its line $2
@@ -352,29 +354,30 @@ fi
 
 check "the record of the key lines is at $cybri_keys_record" test -f $cybri_keys_record
 if [[ -f $cybri_keys_record ]]; then
-  check "the record of the key lines holds a line, and no empty line" key_lines_recorded
+  check "the install reads the record of the key lines, by its rules of a valid record" record_reads
+  [[ -z $record_fault ]] || say "the record's fault: ${record_fault#$who: }"
   approvers=0
   for line in "${(@f)$(<$cybri_keys_record)}"; do
     [[ -n $line ]] || continue
-    kind=$(cybri_line_kind "$line")
-    name=${kind#* }
-    if [[ $kind == approver\ * ]]; then
+    if ! parts=$(cybri_line_parts "$line"); then
+      say "a line of the record that is not a key line of the install's form: $(cybri_masked $line)"
+      continue
+    fi
+    part=(${(s: :)parts})
+    name=$part[3]
+    if [[ $part[1] == approver ]]; then
       approvers=$(( approvers + 1 ))
       say "key line of the approver $name: $(cybri_masked $line)"
       check "the key line of the approver $name is in authorized_keys, and no other line holds its key" one_line "$line"
-      check "the key line of the approver $name has restrict, from, and the bridge's forced command" \
-        right_form "$line" approver
       check "the policy names the approver $name, with the public key of its line" \
         policy_names_approver "$name" "$line"
       continue
     fi
     say "key line of $name: $(cybri_masked $line)"
     check "the key line of $name is in authorized_keys, and no other line holds its key" one_line "$line"
-    check "the key line of $name has restrict, from, and the bridge's forced command" right_form "$line" identity
     check "the policy gives the identity $name the install's grant (cybri_identity_grant)" \
       cybri_grep -qF -- "$(cybri_identity_grant "$name")" $cybri_policy
   done
-  check "the record holds the key line of one approver at most" test $approvers -le 1
   (( approvers )) || check "the policy names no approver" cybri_grep -qF -- '"approver": null' $cybri_policy
 fi
 

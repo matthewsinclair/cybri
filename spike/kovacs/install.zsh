@@ -310,62 +310,19 @@ read_approver() {
   lines+=("$(cybri_approver_line $1 $approver_name ${pair%% *} $key)")
 }
 
-# The identities' names, from the record of the key lines: the comment
-# cybri:<name> at the end of each line. A line that ends in the approver's
-# comment, cybri-approver:<name>, gives the approver's name instead
-# (cybri_line_kind, layout-added.zsh), and its public key (cybri_line_key),
-# and the record holds one such line at most. It refuses a record that it
-# cannot read, an empty line, a name that breaks the rule, the host's
-# reserved name, a name that comes twice, an approver's line with no key, an
-# approver that is an identity too, and a record with no identity. grep
-# finds an empty line, as in the remove's check of the record, because a
-# read by $(<file) drops the empty lines at the file's end.
+# The identities' names, the approver's name, and the approver's public key,
+# from the record of the key lines, by the one set of rules of a valid
+# record (cybri_read_key_record, layout-added.zsh, which also sets the one
+# address of the lines). The host's reserved name is refused too
+# (not_reserved).
 read_names() {
-  local text line kind name
-  [[ -s $cybri_keys_record ]] || die "no line in $cybri_keys_record: run the first form first"
-  ! cybri_holds -x '' -- $cybri_keys_record || die "$cybri_keys_record has an empty line"
-  text=$(<$cybri_keys_record)
-  for line in "${(@f)text}"; do
-    kind=$(cybri_line_kind "$line")
-    name=${kind#* }
-    if [[ $kind == approver\ * ]]; then
-      identity_name "$name" ||
-        die "a line of $cybri_keys_record ends in no approver's name: $(cybri_masked $line)"
-      not_reserved "the approver in $cybri_keys_record" "$name"
-      [[ -z $approver_name ]] || die "$cybri_keys_record holds the line of a second approver, $name"
-      approver_name=$name
-      approver_key=$(cybri_line_key "$line") ||
-        die "a line of $cybri_keys_record holds no approver's key: $(cybri_masked $line)"
-      continue
-    fi
-    identity_name "$name" ||
-      die "a line of $cybri_keys_record ends in no identity's name: $(cybri_masked $line)"
+  local name
+  cybri_read_key_record
+  for name in $cybri_record_names; do
     not_reserved "an identity in $cybri_keys_record" "$name"
-    (( ! ${names[(Ie)$name]} )) || die "the identity $name comes twice in $cybri_keys_record"
-    names+=($name)
   done
-  (( ${#names} )) || die "no identity's name in $cybri_keys_record"
-  [[ -z $approver_name ]] || (( ! ${names[(Ie)$approver_name]} )) ||
-    die "the approver $approver_name in $cybri_keys_record is an identity's name too"
-}
-
-# The address of the record's key lines, from the from option of each line:
-# one IPv4 address, the same in each line. Each line must be a key line of
-# the install's form (cybri_line_parts, layout-added.zsh). The second form
-# gives the address to a new approver's line, so that the form needs no
-# --from.
-record_address() {
-  local text line address= parts
-  local -a part
-  text=$(<$cybri_keys_record)
-  for line in "${(@f)text}"; do
-    parts=$(cybri_line_parts "$line") ||
-      die "a line of $cybri_keys_record is not a key line of the install's form: $(cybri_masked $line)"
-    part=(${(s: :)parts})
-    [[ -z $address || $address == $part[2] ]] || die "the lines of $cybri_keys_record name more than one address"
-    address=$part[2]
-  done
-  print -r -- $address
+  [[ -z $cybri_record_approver ]] || not_reserved "the approver in $cybri_keys_record" "$cybri_record_approver"
+  names=($cybri_record_names) approver_name=$cybri_record_approver approver_key=$cybri_record_approver_key
 }
 
 # note_temp <file>: records the name of a temp file (helpers.zsh) in the
@@ -712,7 +669,7 @@ check_policy() {
     [[ -z $approver_name ]] || die "$cybri_keys_record holds the approver $approver_name already"
     cybri_check_keys_file
     check_newline
-    address=$(record_address) || exit 1
+    address=$cybri_record_address
     read_approver $address
   fi
   policy_text=$(cybri_fill_policy "$approver_name" "$approver_key" $names)
