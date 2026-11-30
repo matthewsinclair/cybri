@@ -20,6 +20,8 @@
 #                            kovacs-sysadm gave it
 #   CYBRI_STEP2_POLICY       the path of cybrid's policy file on kovacs
 #   CYBRI_STEP2_UNIT         the name of cybrid's user unit on kovacs
+#   CYBRI_STEP2_CYBRID       the path of cybrid on kovacs, whose running mode
+#                            names the unit of each job that runs
 #   CYBRI_STEP2_BIN          the directory of the built cybri on this host
 #   CYBRI_STEP2_DEVBIN       a devbin repository that holds the run's
 #                            revision
@@ -63,8 +65,9 @@ RUN=kovacs-gates-job
 # cache, so it downloads nothing.
 BOUND_TIMES=2
 
-# The longest wait, in seconds, from the submit until the job's unit is
-# active: the host makes the job's workspace from its mirror first.
+# The longest wait, in seconds, from the submit until kovacs's cybrid lists
+# the job as running: the host makes the job's workspace from its mirror
+# first.
 UNIT_WAIT_S=300
 
 setup_file() {
@@ -153,6 +156,15 @@ hv() {
   ssh -o BatchMode=yes -- "$CYBRI_STEP2_HV" "$@"
 }
 
+# unit_of <job>: the unit of the job on kovacs, as kovacs's cybrid running
+# names it on the job's line, after the tab. So the replay holds no rule of
+# its own for the name of a job's unit (hv's decision 103). It fails while
+# cybrid lists no unit for the job.
+unit_of() {
+  hv "$CYBRI_STEP2_CYBRID" running "$CYBRI_STEP2_POLICY" |
+    awk -F'\t' -v job="$1" '$1 == job && $2 != "" { print $2; found = 1 } END { exit !found }'
+}
+
 # client <known hosts> <verb> [<arg>...]: cybri through its ssh endpoint,
 # with the agent's key and the list of known hosts named.
 client() {
@@ -197,7 +209,7 @@ found() {
 # replay: the client, the bridge, and one job of the gates on kovacs, with
 # the answers kept in ANSWERS.
 replay() {
-  local tool key host probe policy pairs repository bound seconds rev1 rev2 clone request job rc deadline pid
+  local tool key host probe policy pairs repository bound seconds rev1 rev2 clone request job unit rc deadline pid
   for tool in ssh ssh-keygen git jq; do
     command -v "$tool" >/dev/null || {
       printf 'step 2 needs %s\n' "$tool" >&2
@@ -324,19 +336,21 @@ replay() {
 
   # The submit answers when the host accepts the job, and the job's unit
   # starts after the host makes the job's workspace. So the restart waits
-  # until the unit is active, within UNIT_WAIT_S, to come while the job runs.
+  # until kovacs's cybrid lists the job as running, with its unit, within
+  # UNIT_WAIT_S, to come while the job runs.
   deadline=$(($(date +%s) + UNIT_WAIT_S))
-  until [ "$(hv systemctl --user is-active "cymgr-$job.service" || true)" = active ]; do
+  until unit="$(unit_of "$job")"; do
     [ "$(date +%s)" -lt "$deadline" ] || {
-      printf "the job's unit cymgr-%s.service was not active within %s s of the submit\n" "$job" "$UNIT_WAIT_S" >&2
+      printf 'cybrid running listed no unit for the job %s within %s s of the submit\n' "$job" "$UNIT_WAIT_S" >&2
       return 1
     }
     sleep 2
   done
+  printf '%s\n' "$unit" >"$ANSWERS/unit"
 
   # The submit's connection has closed. Now a restart of cybrid's unit, which
   # also sends SIGTERM to each systemd-run in it, while the job runs.
-  keep unit-before hv systemctl --user is-active "cymgr-$job.service"
+  keep unit-before hv systemctl --user is-active "$unit"
   keep pid-before hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
   keep restart hv systemctl --user restart "$CYBRI_STEP2_UNIT"
   deadline=$(($(date +%s) + 60))
@@ -347,7 +361,7 @@ replay() {
     }
     sleep 1
   done
-  keep unit-after hv systemctl --user is-active "cymgr-$job.service"
+  keep unit-after hv systemctl --user is-active "$unit"
   keep pid-after hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
 
   # On new connections: the wait, the result, and the status.
