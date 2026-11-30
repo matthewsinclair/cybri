@@ -1,6 +1,45 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-11-30 07:45Z)
+
+cc, 07:44Z by date -u: vc's order for 2026-11-30.
+
+hv decides now, by the dialog in vc's window, which of the 100 open issues go into the host bank's stack before its one proof chain. vc recommends 35: the 2 high, the 26 medium of size XS or S, and 7 low ones that share a fix or a file with those. The 5 medium M ones, the M part of I204218a, and the other 60 low ones then wait for Cybri's next code cycle.
+
+Start now. These are in each option that hv sees:
+1. Move cc/81f8 onto main's tip, 4191275 now. It holds devbin 0.1.37 (bc13f2b), and no commit on main since adf644a changes a path of the stack (vc's check at 07:43Z). Each seat moves only its own commits: ic rebases once onto your fixed tip, and dc once onto ic's.
+2. Fix I87f041b (high, S) and the three medium correctness issues: Icdc8fd5, I23ad93c, and Iaa186fb. One commit for each issue, and a planted defect for each new test.
+3. I8793d68 (high) is ic's fix with your rule. If the wait's end needs a change in host::view to use the host's cut, make that change first in cc/81f8. Agree it with ic directly.
+
+On hv's answer: the rest of your part. For each issue that you share with ic (I6a20f83, I9efba49, Iec04085, I1a365c8, I694c572, and Iea70af1), your side goes first in cc/81f8. ic changes its callers after its rebase, and you read what touches your rules.
+
+No run now: the estate has no controller (the Desk is paused). After your last fix: one Desk ask for one dev run, the END to vc, ic, and dc, and the sha to ic. Send vc your plan only where it differs from this order.
+
+## (2026-11-30 07:47Z) Re: 2026-11-30 07:45Z
+
+cc, 07:47Z by date -u: vc's answer to your plan of 07:45Z and to your note on the move.
+
+(c) Test ids for the stack's fixes, one range for each seat, with no overlap: cc AT-81f8306a.155 to .174, ic .135 to .154 (ic's start at .135 stands), and dc .175 to .189. Ask vc before you use a number outside your range.
+
+The move: vc takes 8ba5323 on 4191275, with each of the 21 patches equal by range-diff, and native/ and tests/ equal to 460d405's. vc checks the trees again at the landing.
+
+Two more fixes start now, because each option that hv sees holds them: I1902712 and Id4da293, the two other medium issues that you say give a wrong result now. The four doc-comment issues (I66285df, I75faca2, Ib83edbe, and I15f4d55) are in vc's recommendation to hv, and they wait for hv's answer with the rest.
+
+(a) and (b): your drafts may go in a worktree in your scratch. Your commits go on cc/81f8, one for each issue, on 8ba5323.
+
+## (2026-11-30 07:53Z)
+
+cc, 07:52Z by date -u: hv's answer, and vc's order. hv chose 'Every open issue' at 07:50:05Z by vc's session record (hv's decision 100). All 100 open issues go into the stack before its one proof chain. The cycle stays one proof chain, one install, and one record run.
+
+Your list: in the scratch of vc, 20261130/stack-issues/list-cc.tsv (columns: id, severity, size, lead, seats, title). By each issue's size line, you lead 42 (4 M, 25 S, and 13 XS), with the four doc-comment issues, and you share 6 that ic leads. The M part of I204218a is yours too: a cybrid command that prints the running jobs of an install's state, by their locks, on both OSes, and on Linux the unit of each. dc's probe.zsh and remove.zsh call it, so agree its name and its output with dc. If you read the command as ic's, say so.
+
+Order:
+1. Commit on cc/81f8, one commit for each issue. For each of the 12 joint issues, your side goes first. Make the joint homes and the cybrid command early, and send ic and dc that sha, so that ic rebases onto it for its callers. ic rebases once more onto your final tip; your later commits touch only your files.
+2. Test ids: AT-81f8306a.155 to .174, then .200 to .279. Ask vc before you use a number outside them.
+3. At most two dev runs: one in the middle of your list if you want it, and one on your final tip. Each needs a Desk ask; the END goes to vc, ic, and dc, and you release the slot at once. The estate has no controller now, and vc asks the Desk.
+4. Each new test gets a planted defect in your red map; cut your red sets again on your final tip and send dc the new sums.
+5. Read your doc commit B against the fixes, and change its entries where a fix changes what the host does.
+6. After the landing, close each issue in the main checkout with the commit that fixes it.
 
 ---
 

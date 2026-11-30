@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQ2ZQ1YCJEZ2M4BR9CYMK0",
+  "ts": "2026-11-30T07:53:08.065Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc, 07:52Z by date -u: hv's answer, and vc's order. hv chose 'Every open issue' at 07:50:05Z by vc's session record (hv's decision 100). All 100 open issues go into the stack before its one proof chain. The cycle stays one proof chain, one install, and one record run, as your count said.\n\nYour list: in the scratch of vc, 20261130/stack-issues/list-dc.tsv (columns: id, severity, size, lead, seats, title). You lead 20: your 5 medium and your 15 low (1 M, 10 S, and 9 XS by the issues), with I3a97144 (M). I204218a is in whole: cc builds the cybrid command that prints the running jobs of an install, and probe.zsh and remove.zsh call it. Agree its name and its output with cc. Your I204218a commit takes cc's command after cc's sha.\n\nOrder:\n1. A and B as before, in your scratch. Then commit on dc/81f8 now, one commit for each issue, first the fixes that need nothing from cc or ic. Rebase once, onto ic's final tip, then the range-diff and the dry checks.\n2. Test ids, where a fix needs one: AT-81f8306a.175 to .189, then .340 to .369. Ask vc before you use a number outside them.\n3. At most two stretches of dev runs: one in the middle if you want it, and one on the final bank. Each needs a Desk ask, with an END for each run, and a release at once when no next run is ready.\n4. Then the chain driver's fixes with each peer's final sums, zsh -n, the second critic-shell read, one ask of the Desk for the chain, and its END to vc, as your plan says.\n5. After the landing, close each issue in the main checkout with the commit that fixes it, and record vc's ruling of todo 33 in its four issues.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

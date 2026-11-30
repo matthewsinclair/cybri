@@ -1,0 +1,16 @@
+{
+  "id": "01M8NQFQHEJQZSEFEH2HWFVQNV",
+  "ts": "2026-11-30T08:00:05.679Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 48,
+    "text": "The end of the day of 2026-11-29 (hv's decision 98) is done. Each seat sent DONE, the docs of the day are on main or on the stack, and the push of main went out on hv's decision 99. The open question went to hv at the start of 2026-11-30, and hv chose that all 100 open issues go into the stack (decision 100). Todo 45 holds what follows."
+  }
+}

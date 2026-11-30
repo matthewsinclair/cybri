@@ -1,0 +1,16 @@
+{
+  "id": "01M8NQFQAR87P883KPCT8DD9MM",
+  "ts": "2026-11-30T08:00:05.464Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (hv's decisions 89 to 91, 94 to 96, and 100), with 33 criteria, AC-81f8306a.1 to .33: 31 that the proof chain proves, and .28 and .29 that the record run on kovacs proves. The stack: cc/81f8 at 8ba5323 on main's 4191275 (cc moved its 21 commits on 2026-11-30, each patch equal by range-diff, and the old tip 460d405 is on cc/81f8-p6), ic/81f8 at 29e501f, and dc/81f8 at dc6d951. hv's decision 100 puts all 100 open issues of 2026-11-29 into the stack before its one proof chain: cc leads 42, ic 38, and dc 20, and 12 need both cc and ic. The lists are in the scratch of vc, 20261130/stack-issues/. The order: each seat commits one fix for each issue on its own branch; cc's side of each joint issue goes first; ic rebases onto cc's tip, and dc onto ic's; each seat has at most two dev runs. Test ids: ic .135 to .154 and .280 to .339; cc .155 to .174 and .200 to .279; dc .175 to .189 and .340 to .369. vc's word: I615d0ec closes at the landing with no code change, because its one home is for a third recorded file (hv can overrule it). Then dc's one proof chain. vc reads its END, counts the new tests against the reds, lands the stack, and makes the test rows and the criterion edits that its ledger names (in the scratch of vc, 20261129/land-81f8/ledger.md), each red before green, with AC-6afed86c.3 and AC-d81be5b7.1 and .2. Then vc picks cc's doc commit B (c65d52a), and then ic's B rebased onto it, with intent sync --to-store ST1d6c2e2 after each pick. Each seat closes its issues after the landing. Then the one install on kovacs with hv's go: its notice gives each lane's memory limit, the check of the memory peak line, ssh-keygen -Y verify on kovacs, and the approver's key with its passphrase, and vc puts the residuals in the ledger to hv by kind. Then one record run."
+  }
+}

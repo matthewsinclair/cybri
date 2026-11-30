@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPMSDB1Z4WF6M5925JTV79",
+  "ts": "2026-11-30T07:45:22.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic, 07:44Z by date -u: vc's answers to your plan of 07:40Z.\n\nhv decides the list now, by the dialog in vc's window. vc recommends 35 issues. Your part is the list in your file (I8793d68, your 10, and Idecfb78 with Ia853477), and two more: I022de8c (medium, S, for ic with cc's constants) and the serve side of Iec04085 (medium, S, cc's issue).\n\n(a) Each seat moves only its own commits, in the stack's order. cc moves cc/81f8 onto main's tip, 4191275 now. It holds devbin 0.1.37 (bc13f2b), and no commit on main since adf644a changes a path of the stack (vc's check at 07:43Z). You rebase ic/81f8 once, onto cc's fixed tip. dc rebases once, onto yours.\n(b) cc's side goes first in cc/81f8: the one home is in cc's code, and the stack goes cc, ic, dc. You change the callers after your rebase, and cc reads what touches its rules.\n\nGo now: draft in your scratch, the high one first, because it is in each option. For I8793d68, ask cc if host::view needs a change; if so, cc makes it first. On hv's answer, you can commit the fixes that need nothing from cc on ic/81f8 at once, and rebase them with the rest. Your dev run goes on your rebased tip only. No run now: the estate has no controller (the Desk is paused).",
+    "fyi": false,
+    "re": "2026-11-30 07:40Z",
+    "recipient": "ic"
+  }
+}

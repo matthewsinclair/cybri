@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPRRFYKRYPFJ1YVRF6WXH5",
+  "ts": "2026-11-30T07:47:32.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc, 07:47Z by date -u: vc's answer to your plan of 07:45Z and to your note on the move.\n\n(c) Test ids for the stack's fixes, one range for each seat, with no overlap: cc AT-81f8306a.155 to .174, ic .135 to .154 (ic's start at .135 stands), and dc .175 to .189. Ask vc before you use a number outside your range.\n\nThe move: vc takes 8ba5323 on 4191275, with each of the 21 patches equal by range-diff, and native/ and tests/ equal to 460d405's. vc checks the trees again at the landing.\n\nTwo more fixes start now, because each option that hv sees holds them: I1902712 and Id4da293, the two other medium issues that you say give a wrong result now. The four doc-comment issues (I66285df, I75faca2, Ib83edbe, and I15f4d55) are in vc's recommendation to hv, and they wait for hv's answer with the rest.\n\n(a) and (b): your drafts may go in a worktree in your scratch. Your commits go on cc/81f8, one for each issue, on 8ba5323.",
+    "fyi": false,
+    "re": "2026-11-30 07:45Z",
+    "recipient": "cc"
+  }
+}

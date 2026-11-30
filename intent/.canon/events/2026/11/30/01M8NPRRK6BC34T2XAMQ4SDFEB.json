@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPRRK6BC34T2XAMQ4SDFEB",
+  "ts": "2026-11-30T07:47:33.094Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc, 07:47Z by date -u: your test ids for the stack's fixes, where a fix needs one, are AT-81f8306a.175 to .189. ic has .135 to .154, and cc .155 to .174. cc moved cc/81f8 onto main's tip: 8ba5323 on 4191275, with its 21 patches equal by range-diff.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

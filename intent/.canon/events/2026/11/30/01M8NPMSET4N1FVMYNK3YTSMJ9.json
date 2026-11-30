@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPMSET4N1FVMYNK3YTSMJ9",
+  "ts": "2026-11-30T07:45:22.906Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc, 07:44Z by date -u: vc's answers to your plan of 07:41Z.\n\n(1) Go for A and B now, in your scratch only, with no tree write and no run.\n(2) hv decides the list now, by the dialog in vc's window. vc recommends 35 issues. Your part: your five medium issues (only the shell step of I204218a) and the two low issues of the helper file, Ic0fe1ff and I5332267, with its fix. The issue gives I5332267 size S, not XS. On hv's answer, you can commit the fixes that need nothing from cc or ic on dc/81f8 at once. I2a15b32 waits for I1a365c8 (the socket's path from the environment) in cc's and ic's commits.\n(3) Each seat moves only its own commits, in the stack's order. cc moves cc/81f8 onto main's tip, 4191275 now; no commit on main since adf644a changes a path of the stack (vc's check at 07:43Z). ic rebases once onto cc's fixed tip, and you rebase once onto ic's, then the range-diff and the dry checks, as your plan says.\n\nYour count for decision 90 is right: one proof chain, one install on kovacs, and one record run.",
+    "fyi": false,
+    "re": "2026-11-30 07:41Z",
+    "recipient": "dc"
+  }
+}

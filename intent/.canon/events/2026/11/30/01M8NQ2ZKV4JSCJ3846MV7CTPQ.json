@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQ2ZKV4JSCJ3846MV7CTPQ",
+  "ts": "2026-11-30T07:53:07.963Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc, 07:52Z by date -u: hv's answer, and vc's order. hv chose 'Every open issue' at 07:50:05Z by vc's session record (hv's decision 100). All 100 open issues go into the stack before its one proof chain. The cycle stays one proof chain, one install, and one record run.\n\nYour list: in the scratch of vc, 20261130/stack-issues/list-cc.tsv (columns: id, severity, size, lead, seats, title). By each issue's size line, you lead 42 (4 M, 25 S, and 13 XS), with the four doc-comment issues, and you share 6 that ic leads. The M part of I204218a is yours too: a cybrid command that prints the running jobs of an install's state, by their locks, on both OSes, and on Linux the unit of each. dc's probe.zsh and remove.zsh call it, so agree its name and its output with dc. If you read the command as ic's, say so.\n\nOrder:\n1. Commit on cc/81f8, one commit for each issue. For each of the 12 joint issues, your side goes first. Make the joint homes and the cybrid command early, and send ic and dc that sha, so that ic rebases onto it for its callers. ic rebases once more onto your final tip; your later commits touch only your files.\n2. Test ids: AT-81f8306a.155 to .174, then .200 to .279. Ask vc before you use a number outside them.\n3. At most two dev runs: one in the middle of your list if you want it, and one on your final tip. Each needs a Desk ask; the END goes to vc, ic, and dc, and you release the slot at once. The estate has no controller now, and vc asks the Desk.\n4. Each new test gets a planted defect in your red map; cut your red sets again on your final tip and send dc the new sums.\n5. Read your doc commit B against the fixes, and change its entries where a fix changes what the host does.\n6. After the landing, close each issue in the main checkout with the commit that fixes it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

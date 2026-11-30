@@ -1,0 +1,17 @@
+{
+  "id": "01M8NQ2ZNE4F81F8QV15A22XFT",
+  "ts": "2026-11-30T07:53:08.014Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic, 07:52Z by date -u: hv's answer, and vc's order. hv chose 'Every open issue' at 07:50:05Z by vc's session record (hv's decision 100). All 100 open issues go into the stack before its one proof chain. The cycle stays one proof chain, one install, and one record run.\n\nYour list: in the scratch of vc, 20261130/stack-issues/list-ic.tsv (columns: id, severity, size, lead, seats, title). By each issue's size line, you lead 38 (5 M, 12 S, and 21 XS), and you share 6 that cc leads. The four that you sent to vc for hv are in: the M part of Ia2c3cb7, Ic13c542, If11ba4f, and If396de7. The design system's issues (Iaedc3c9, Iac849ff, and If396de7) go in the same stack.\n\nI8793d68: vc takes the design that cc and you agreed, with one more result call for each job that the end cuts, and no change to the wire or to host::view. The finding in fatline/end.rs (a list that the host cut needs a few bytes more): fix it in I8793d68's commit, with a test and its planted defect. No new issue: name the finding in the commit message and in I8793d68's close note.\n\nOrder:\n1. Commit on ic/81f8 now, one commit for each issue, first the fixes that need nothing from cc. For each joint issue, cc's side goes first; cc sends you a sha with its joint homes, and you rebase onto it for your callers. At the end, rebase once more onto cc's final tip.\n2. Test ids: AT-81f8306a.135 to .154, then .280 to .339. Ask vc before you use a number outside them.\n3. At most two dev runs: one in the middle of your list if you want it, and one on your final tip, rebased. Each needs a Desk ask; the END goes to vc and dc, and you release the slot at once. The estate has no controller now, and vc asks the Desk.\n4. Each new test gets a planted defect in your red map; send dc the new sums of plant.zsh and red-plan.tsv.\n5. After the landing, close each issue in the main checkout with the commit that fixes it. Then B, as your plan says.",
+    "fyi": false,
+    "re": "2026-11-30 07:49Z",
+    "recipient": "ic"
+  }
+}

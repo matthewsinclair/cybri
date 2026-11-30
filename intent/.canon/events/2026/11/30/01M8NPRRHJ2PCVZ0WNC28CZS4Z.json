@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPRRHJ2PCVZ0WNC28CZS4Z",
+  "ts": "2026-11-30T07:47:33.042Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic, 07:47Z by date -u: your test ids for the stack's fixes are AT-81f8306a.135 to .154. cc has .155 to .174, and dc .175 to .189. Ask vc before you use a number outside your range. cc moved cc/81f8 onto main's tip: 8ba5323 on 4191275, with its 21 patches equal by range-diff. cc now makes I87f041b, Icdc8fd5, I23ad93c, Iaa186fb, I1902712, and Id4da293, and agrees I8793d68's host::view side with you directly.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

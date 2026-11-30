@@ -1,0 +1,17 @@
+{
+  "id": "01M8NPMSBXBFQBB41Z8CE4DYSJ",
+  "ts": "2026-11-30T07:45:22.813Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc, 07:44Z by date -u: vc's order for 2026-11-30.\n\nhv decides now, by the dialog in vc's window, which of the 100 open issues go into the host bank's stack before its one proof chain. vc recommends 35: the 2 high, the 26 medium of size XS or S, and 7 low ones that share a fix or a file with those. The 5 medium M ones, the M part of I204218a, and the other 60 low ones then wait for Cybri's next code cycle.\n\nStart now. These are in each option that hv sees:\n1. Move cc/81f8 onto main's tip, 4191275 now. It holds devbin 0.1.37 (bc13f2b), and no commit on main since adf644a changes a path of the stack (vc's check at 07:43Z). Each seat moves only its own commits: ic rebases once onto your fixed tip, and dc once onto ic's.\n2. Fix I87f041b (high, S) and the three medium correctness issues: Icdc8fd5, I23ad93c, and Iaa186fb. One commit for each issue, and a planted defect for each new test.\n3. I8793d68 (high) is ic's fix with your rule. If the wait's end needs a change in host::view to use the host's cut, make that change first in cc/81f8. Agree it with ic directly.\n\nOn hv's answer: the rest of your part. For each issue that you share with ic (I6a20f83, I9efba49, Iec04085, I1a365c8, I694c572, and Iea70af1), your side goes first in cc/81f8. ic changes its callers after its rebase, and you read what touches your rules.\n\nNo run now: the estate has no controller (the Desk is paused). After your last fix: one Desk ask for one dev run, the END to vc, ic, and dc, and the sha to ic. Send vc your plan only where it differs from this order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
