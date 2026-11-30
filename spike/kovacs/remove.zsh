@@ -37,10 +37,14 @@
 #     the install's policy, helpers.zsh), and on Linux name the unit of
 #     each job. A cybrid that cannot answer, eg an older install's binary
 #     that does not know the mode, stops the remove. With no cybrid or no
-#     policy file, cybrid never served the install, so no job of it can run,
-#     and the remove goes on. But cybrid's unit file, on macOS the agent's
-#     plist, with no policy file stops the remove: a person took the policy
-#     away after cybrid served the install, and a job of it can still run.
+#     policy file, and no service of cybrid, no job of the install can run,
+#     and the remove goes on. Two states stop the remove, because a job of
+#     the install can still run in each, and the remove cannot ask cybrid
+#     for it: cybrid's unit file, on macOS the agent's plist, with no policy
+#     file, from a person who took the policy away after cybrid served the
+#     install; and cybrid's service, on Linux its unit file and on macOS the
+#     agent in the user domain, with no cybrid or no policy file, eg from a
+#     person who took cybrid away.
 # Then, in this order, it:
 #   1. stops and disables cybrid's user unit, removes its file and the link
 #      to it in default.target.wants that enable made, and reloads the user

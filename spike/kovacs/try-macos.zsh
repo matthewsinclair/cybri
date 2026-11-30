@@ -1303,11 +1303,30 @@ case_remove_no_policy() {
   must "it says that cybrid served the install" \
     out_has "is not there, but $home/.local/share/cybri/cybrid.plist is: cybrid served the install"
   must "it changes nothing" eval 'same_listing no_policy && same_keys no_policy'
-  rm -- $home/.local/share/cybri/cybrid.plist
+  rm -- $home/.local/share/cybri/cybrid.plist $stub/launchd
   must "the remove passes with no policy file and no plist" script remove
   must "it says that no job of the install can run" out_has "no job of the install can run"
   refused "it asks cybrid for the jobs that run" log_has "cybrid running"
   must "no place of the install is left" same_listing before
+}
+
+# With no cybrid, eg after a person took it away, while the agent is in the
+# account's user domain, a job of the install can still run, and the remove
+# cannot ask cybrid for it: the remove stops before any change, and does not
+# take the data dir away under the job. AT-81f8306a.182.
+case_remove_no_cybrid() {
+  new_home no_cybrid
+  must "the install passes on macOS" install_core
+  must "a job runs" start_job j-8
+  rm -- $home/.local/bin/cybrid
+  snapshot_all no_cybrid
+  refused "the remove passes with no cybrid while the agent is in the user domain" script remove
+  must "it says that cybrid's service is there" \
+    out_has "$home/.local/bin/cybrid or $home/.config/cybri/policy.json is not there, but cybrid's service is"
+  refused "the remove cancels the job" log_has "cancel j-8"
+  must "the agent stays in the user domain" agent_held
+  must "the job still runs" eval "! holder_gone j-8"
+  must "it changes nothing" unchanged no_cybrid
 }
 
 # The install takes the secrets' directory from cybrid places (I3a97144), on
@@ -1379,8 +1398,8 @@ all_cases=(
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
-  copied_writer remove_old_cybrid remove_no_policy secrets_outside
-  socket_outside
+  copied_writer remove_old_cybrid remove_no_policy remove_no_cybrid
+  secrets_outside socket_outside
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1679,6 +1698,10 @@ add_plant install.zsh '  approver_key=$pair' '  [[ ${pair%% *} == $cybri_key_typ
 add_red 96 real_cases "NOT  cybrid's reader refuses the type of the key"
 add_plant install.zsh '    [[ ${pair%% *} == $cybri_key_type ]] || die "$file holds no ed25519 public key"' '    true'
 add_red 97 approver_key "NOT  the first form passes with an identity's key that is not ed25519"
+# The remove stops with no cybrid while cybrid's service is there (the
+# third critic-shell read of I204218a's fix, its medium 3).
+add_plant helpers.zsh '    ! cybri_service_there ||' '    true ||'
+add_red 98 remove_no_cybrid "NOT  the remove passes with no cybrid while the agent is in the user domain"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

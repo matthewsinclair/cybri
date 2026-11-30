@@ -53,6 +53,20 @@ cybri_can_serve() {
   [[ -x $cybri_bin_dir/cybrid && -f $cybri_policy ]]
 }
 
+# cybri_service_there: true if cybrid's service is there. On Linux, that is
+# cybrid's unit file, which the remove takes away in step 1, before it takes
+# cybrid away in step 4. On macOS, that is the agent in the account's user
+# domain of launchd (cybri_agent_loaded, layout-macos.zsh), which the remove
+# boots out in step 2. The agent's plist is no such sign, because it stays
+# until step 5.
+cybri_service_there() {
+  if [[ -n $cybri_macos ]]; then
+    cybri_agent_loaded
+  else
+    [[ -e $cybri_unit_file || -L $cybri_unit_file ]]
+  fi
+}
+
 # cybri_running_jobs: the jobs of the install that a cymgr runs now, one line
 # each, by cybrid's own rule (cybrid running, host::launch::running): the
 # job's id, and with the jobs in units of the user's systemd, as on kovacs, a
@@ -61,17 +75,21 @@ cybri_can_serve() {
 # dir of the install's policy. The first form writes cybrid, then the
 # policy, then cybrid's unit file (on macOS, the agent's plist), and the
 # remove takes the unit file away before the policy. So with no cybrid or no
-# policy file, cybrid never served the install, and no job of it runs: the
-# list is empty, and a line on stderr says why. A unit file with no policy
-# file is not such a state: a person took the policy away after cybrid
-# served the install, and a job of it can still run, so the script stops.
-# When cybrid fails, the script stops with cybrid's words, eg from a cybrid
-# that does not know the mode, as an older install's binary.
+# policy file, and no service of cybrid (cybri_service_there), no job of the
+# install runs: the list is empty, and a line on stderr says why. Two states
+# stop the script, because a job of the install can still run in each, and
+# the script cannot ask cybrid for it: a unit file with no policy file, from
+# a person who took the policy away after cybrid served the install, and a
+# service of cybrid with no cybrid or no policy file, eg from a person who
+# took cybrid away. When cybrid fails, the script stops with cybrid's words,
+# eg from a cybrid that does not know the mode, as an older install's binary.
 cybri_running_jobs() {
   [[ -f $cybri_policy || ! ( -e $cybri_unit_file || -L $cybri_unit_file ) ]] ||
     die "$cybri_policy is not there, but $cybri_unit_file is: cybrid served the install, and with no policy it cannot list a job of it that still runs"
   if ! cybri_can_serve; then
-    say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, so cybrid never served the install" >&2
+    ! cybri_service_there ||
+      die "$cybri_bin_dir/cybrid or $cybri_policy is not there, but cybrid's service is: a job of the install can still run, and the script cannot ask cybrid for it"
+    say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, and cybrid's service is not there" >&2
     return 0
   fi
   $cybri_bin_dir/cybrid running $cybri_policy ||
