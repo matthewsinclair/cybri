@@ -20,7 +20,7 @@ use crate::model::ids::{
   HostName, IdError, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, TaskPath, VerbName,
 };
 use crate::model::state::JobState;
-use crate::model::work::{self, REV, Seconds, SentError, WORKSPACE, Work};
+use crate::model::work::{self, PlannedTask, REV, Seconds, SentError, WORKSPACE, Work};
 use crate::wire::wire_names::wire_names;
 use crate::wire::{Budget, Shown, Untrusted};
 
@@ -557,6 +557,22 @@ pub struct ParkedTask {
   pub class: EffectClass,
   /// The arguments, as the task gets them.
   pub args: Vec<String>,
+}
+
+impl ParkedTask {
+  /// The row of a planned task in a parked job, with `class`, the verb's
+  /// effect class in the host's policy. Each other field comes from the
+  /// task. So the host makes each row here, and a client that checks a row
+  /// makes it again from the work that the list shows, with the row's own
+  /// class, and compares the two whole.
+  pub fn of(task: &PlannedTask<'_>, class: EffectClass) -> ParkedTask {
+    ParkedTask {
+      path: task.path,
+      verb: task.verb.clone(),
+      class,
+      args: task.args.clone(),
+    }
+  }
 }
 
 /// The params of `approvals.grant`: the parked job, the digest of its work as

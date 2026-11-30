@@ -1027,14 +1027,7 @@ fn row_of(
   let tasks = work
     .plan()?
     .iter()
-    .map(|task| {
-      Some(ParkedTask {
-        path: task.path,
-        verb: task.verb.clone(),
-        class: project.verbs.get(task.verb)?.class,
-        args: task.args.clone(),
-      })
-    })
+    .map(|task| Some(ParkedTask::of(task, project.verbs.get(task.verb)?.class)))
     .collect::<Option<Vec<_>>>();
   Ok(tasks.map(|tasks| ParkedJob {
     job,
