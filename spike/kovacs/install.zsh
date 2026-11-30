@@ -96,9 +96,9 @@
 # The second form refuses an agent that is not in the user domain, eg after
 # a restart of the host, before its first change. It restarts the agent
 # with launchctl kickstart, and waits until the old cybrid has gone before
-# it reads facts. A build that
-# another host made, eg rhadamanth's for gyges, comes with the record
-# copied-build.sha256 beside the binaries (check_copied).
+# it reads facts. A build that another host made, eg rhadamanth's for
+# gyges, comes with the record copied-build.sha256 beside the binaries
+# (cybri_check_copied, layout-added.zsh).
 emulate -R zsh
 setopt err_exit pipe_fail no_unset
 
@@ -107,7 +107,7 @@ here=${0:A:h}
 source $here/load.zsh
 checkout=${here:h:h}
 build=$checkout/native/rust/target/release
-copied_build=$build/copied-build.sha256
+copied_build=$build/$cybri_copied_name
 
 usage() {
   print -r -- "usage: install.zsh [--dry-run] --from <address> --key <name>=<public key file>... [--approver <name>=<public key file>]" >&2
@@ -127,38 +127,14 @@ clean_checkout() {
   [[ -z $state ]] || die "the checkout $checkout is not clean"
 }
 
-# Refuses a build that another host made, if it is not a build of this
-# checkout's Rust tree. Its dep-info files name the other host's paths, so
-# the copy comes with a record of its own beside the binaries,
-# copied-build.sha256: a line "tree <id>" with the id of the native/rust
-# tree that the build read, and a line "<sha256>  <name>" for each binary.
-# This checkout's native/rust must be that tree, and each binary must have
-# its sha256 in the record.
-check_copied() {
-  local text name line tree
-  local -a lines trees
-  text=$(<$copied_build)
-  lines=(${(f)text})
-  trees=(${${(M)lines:#tree *}#tree })
-  (( ${#trees} == 1 )) && [[ $trees[1] =~ '^[0-9a-f]{40}$' ]] ||
-    die "$copied_build names no tree, or more than one"
-  tree=$(git -C $checkout rev-parse HEAD:native/rust)
-  [[ $tree == $trees[1] ]] ||
-    die "this checkout's native/rust is $tree, not the tree $trees[1] that the copied build read"
-  for name in $cybri_binaries; do
-    line=$(cybri_record_line $build/$name $name)
-    (( ${lines[(Ie)$line]} )) || die "$build/$name is not the binary in $copied_build"
-  done
-}
-
 # The revision of this checkout. The checkout must be clean, and each binary
-# must be its build: by cargo's dep-info files, or, for a copied build, by
-# its record.
+# must be its build: by cargo's dep-info files, or, for a build that another
+# host made, by its record (cybri_check_copied, layout-added.zsh).
 revision() {
   local name
   clean_checkout
   if [[ -e $copied_build ]]; then
-    check_copied
+    cybri_check_copied $build $checkout
   else
     for name in $cybri_binaries; do
       cybri_check_fresh $build $name

@@ -224,6 +224,62 @@ cybri_fill_cases() {
   print -r -- $text
 }
 
+# The record of a build that another host made, eg rhadamanth's for gyges,
+# beside the binaries in its release dir: the line "tree <id>", with the id
+# of the native/rust tree that the build read, and one line for each binary,
+# its sha256, two spaces, and its name (cybri_record_line). The binaries'
+# dep-info files name the other host's paths, so the install checks a copied
+# build by this record (cybri_check_copied).
+cybri_copied_name=copied-build.sha256
+
+# cybri_copied_record <release dir> [<tree>]: writes the record of the build
+# in the release dir, for the tree given, or for the native/rust tree of the
+# checkout that holds the release dir. With no tree given, it refuses a
+# checkout whose native/rust differs from its HEAD, and a binary that is not
+# the build of the sources as they are (cybri_check_fresh), so that the tree
+# that it records is the tree that the build read. On rhadamanth, the person
+# who copies a build to another host runs it in that build's checkout, and
+# try-macos.zsh writes the records of its fake checkouts with it, for a tree
+# that it gives.
+cybri_copied_record() {
+  local release=$1 tree=${2-} checkout=${1:h:h:h:h} name text state
+  if [[ -z $tree ]]; then
+    state=$(git -C $checkout status --porcelain -- native/rust)
+    [[ -z $state ]] ||
+      die "the native/rust of $checkout differs from its HEAD, so the build would not be the tree that the record names"
+    for name in $cybri_binaries; do
+      cybri_check_fresh $release $name
+    done
+    tree=$(git -C $checkout rev-parse HEAD:native/rust)
+  fi
+  text="tree $tree"
+  for name in $cybri_binaries; do
+    text+=$'\n'"$(cybri_record_line $release/$name $name)"
+  done
+  print -r -- $text >$release/$cybri_copied_name
+}
+
+# cybri_check_copied <release dir> <checkout>: refuses a copied build that
+# is not a build of the checkout's Rust tree: the record must name one tree,
+# which must be the checkout's native/rust, and each binary of the release
+# dir must have its sha256 in the record.
+cybri_check_copied() {
+  local release=$1 checkout=$2 record=$1/$cybri_copied_name text name line tree
+  local -a lines trees
+  text=$(<$record)
+  lines=(${(f)text})
+  trees=(${${(M)lines:#tree *}#tree })
+  (( ${#trees} == 1 )) && [[ $trees[1] =~ '^[0-9a-f]{40}$' ]] ||
+    die "$record names no tree, or more than one"
+  tree=$(git -C $checkout rev-parse HEAD:native/rust)
+  [[ $tree == $trees[1] ]] ||
+    die "this checkout's native/rust is $tree, not the tree $trees[1] that the copied build read"
+  for name in $cybri_binaries; do
+    line=$(cybri_record_line $release/$name $name)
+    (( ${lines[(Ie)$line]} )) || die "$release/$name is not the binary in $record"
+  done
+}
+
 # cybri_check_fresh <build dir> <name>: refuses the built binary <name> of
 # the build dir if it is not the build of the sources as they are: cargo's
 # dep-info file beside it must list each source file that the build read,

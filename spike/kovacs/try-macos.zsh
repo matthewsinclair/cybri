@@ -241,19 +241,30 @@ plant() {
   rm $file.before
 }
 
+# scripts_call <scripts dir> <function> <argument>...: runs one function of
+# the layout files of the scripts dir (load.zsh), as a script of the dir runs
+# it: under zsh -f, with the scripts' options, and with who and here set.
+scripts_call() {
+  zsh -f -c '
+    emulate -R zsh
+    setopt err_exit pipe_fail no_unset
+    who=try-macos here=$1
+    source $here/load.zsh
+    shift
+    "$@"
+  ' zsh "$@"
+}
+
 # copied_record <checkout> [<tree>]: writes the copied build's record of
-# the fake checkout: the id of its native/rust tree, or the tree given, and
-# each stub binary's sha256.
+# the fake checkout by the writer of the scripts under test
+# (cybri_copied_record, layout-added.zsh), for the id of its native/rust
+# tree, or the tree given, with each stub binary's sha256. The stubs have no
+# dep-info files, so the writer gets the tree. So a plant that makes the
+# writer and the reader disagree fails the install.
 copied_record() {
-  local release=$1/native/rust/target/release tree=${2-} name sum
-  local -a lines
+  local tree=${2-}
   [[ -n $tree ]] || tree=$(git -C $1 rev-parse HEAD:native/rust)
-  lines=("tree $tree")
-  for name in cybri cybrid cywkr; do
-    sum=$(sha256sum -- $release/$name | cut -d ' ' -f 1)
-    lines+=("$sum  $name")
-  done
-  print -rl -- $lines >$release/copied-build.sha256
+  scripts_call $scripts cybri_copied_record $1/native/rust/target/release $tree
 }
 
 # make_checkout <scripts dir> <dir>: a clean checkout of the scripts and of
@@ -684,13 +695,7 @@ case_agent_silent() {
 real_fresh() {
   local name
   for name in "$@"; do
-    zsh -f -c '
-      emulate -R zsh
-      setopt err_exit pipe_fail no_unset
-      who=try-macos here=$1
-      source $here/load.zsh
-      cybri_check_fresh $2 $3
-    ' zsh $here $real $name || return 1
+    scripts_call $here cybri_check_fresh $real $name || return 1
   done
 }
 
@@ -1121,12 +1126,35 @@ case_temps_record() {
   must "no place of the install is left" same_listing before
 }
 
+# writer_on <release dir>: the copied build's record writer of the scripts
+# under test, with no tree given, with its output in writer.out.
+writer_on() {
+  scripts_call $scripts cybri_copied_record $1 >$dir/writer.out 2>&1
+}
+
+# The writer of the copied build's record (cybri_copied_record), with no
+# tree given, records its checkout's tree only for a build of that tree: it
+# refuses a binary with no dep-info file to check it by, and a checkout
+# whose native/rust differs from its HEAD. AT-81f8306a.179.
+case_copied_writer() {
+  local release
+  new_home copied_writer
+  release=$fake/native/rust/target/release
+  refused "the writer passes for a build with no dep-info files" writer_on $release
+  must "it says that the build has no dep-info file" \
+    grep -qF -- "no $release/cybri.d beside the build of cybri" $dir/writer.out
+  print -r -- "// changed" >>$fake/native/rust/crates/cybri/src/lib.rs
+  refused "the writer passes for a checkout whose native/rust differs from HEAD" writer_on $release
+  must "it says that native/rust differs from HEAD" grep -qF -- "differs from its HEAD" $dir/writer.out
+}
+
 all_cases=(
   install probe remove remove_job_stays serve_stays macos_record_refused
   second_form second_form_waits second_form_not_loaded copied_refused
   copied_tree_refused loaded_refused agent_silent real_policy
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
+  copied_writer
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1198,7 +1226,7 @@ add_plant layout-macos.zsh '[[ $cybri_os == Darwin ]] || return 0' '[[ $cybri_os
 add_red 3 install "systemctl --user show-environment"
 add_plant layout-macos.zsh 'cybri_unit_file=$cybri_data_dir/cybrid.plist' 'cybri_unit_file=$HOME/Library/LaunchAgents/cybrid.plist'
 add_red 4 install "NOT  the agent's plist is in the install's data dir"
-add_plant install.zsh '    check_copied' '    : check_copied'
+add_plant install.zsh '    cybri_check_copied $build $checkout' '    : cybri_check_copied $build $checkout'
 add_red 5 copied_refused "NOT  the install passes with a binary that is not the copied build's"
 add_plant install.zsh '    run launchctl kickstart -k $cybri_agent' '    run systemctl --user restart $cybri_unit'
 add_red 6 second_form "systemctl --user restart"
@@ -1219,7 +1247,7 @@ add_red 12 loaded_refused "NOT  the install says that the user domain holds the 
 add_plant policy-gyges.json.in '  "lanes": {"bats": {"jobs_at_once": 4, "memory_max_bytes": null}},' '  "lanes": {"bats": {"jobs_at_once": 3, "memory_max_bytes": null}},'
 add_red 13 real_policy "NOT  the facts give the lane bats a capacity of 4"
 add_red 13 install "NOT  the policy's lane bats takes 4 jobs at once"
-add_plant install.zsh '  [[ $tree == $trees[1] ]] ||' '  true ||'
+add_plant layout-added.zsh '  [[ $tree == $trees[1] ]] ||' '  true ||'
 add_red 14 copied_tree_refused "NOT  the install passes with a record of another tree"
 add_plant remove.zsh '    cybri_macos_recorded ||' '    true ||'
 add_red 15 macos_record_refused "NOT  the remove passes with a layout-macos.zsh that is not the install's"
@@ -1365,6 +1393,13 @@ add_red 77 newline_refused "NOT  the install records the newline that it adds"
 # The one parser of a key line, and the identity's mark (Ie3ad352).
 add_plant layout-added.zsh 'cybri_identity_mark=cybri' 'cybri_identity_mark=cybri-agent'
 add_red 78 probe "probe: NOT  the install reads the record of the key lines, by its rules of a valid record"
+# The writer of the copied build's record, beside its reader (I63cfff2).
+add_plant layout-added.zsh '  text="tree $tree"' '  text="tree  $tree"'
+add_red 79 install "names no tree, or more than one"
+add_plant layout-added.zsh '    [[ -z $state ]] ||' '    true ||'
+add_red 80 copied_writer "NOT  it says that native/rust differs from HEAD"
+add_plant layout-added.zsh '      cybri_check_fresh $release $name' '      :'
+add_red 81 copied_writer "NOT  the writer passes for a build with no dep-info files"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do
