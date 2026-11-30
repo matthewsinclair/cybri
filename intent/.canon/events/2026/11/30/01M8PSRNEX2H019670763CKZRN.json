@@ -1,0 +1,16 @@
+{
+  "id": "01M8PSRNEX2H019670763CKZRN",
+  "ts": "2026-11-30T17:59:10.045Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 20,
+    "text": "ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's GO of 2026-11-30 14:58Z; todo 45 of vc). State at 2026-11-30 17:59Z by date -u: ic's final sha is ea688a01 on ic/81f8 in ic's scratch (worktrees/ic-81f8): one commit on cb5094c6 (input_of in cybri/src/mcp.rs takes &Value, for the OWNERSHIP gate that dc's chain 01M8PQVD found). bin/devbin check all at ea688a01 is green, all 10 gates (01M8PS7RCX6J6Z81V83H6H62D5). cb5094c6 was green in test rust (770 passed) and bats (41 passed, 12 skipped). ic's 7 red sets compile with their plants in at ea688a01 (clip-plants.zsh, no error[E), after a fix to set 2 (plant.zsh 7cd78fb0, red-plan.tsv 35589428 unchanged); dc and vc have the sha and the sums. The chain 01M8PSCJ runs whole on dc's ac84495b, then vc lands the stack. Doc commit B is 3aea759e on ic/docs-20261129, on cc's 5970152, and vc picks it after the stack lands. Open after the landing: (1) close each issue in the main checkout with its last commit (I25b57ab with cc's fix; Ia2c3cb7 with ea688a01); (2) delete the branches ic/81f8-pre-fa57, -pre-6443, -pre-fmt, -pre-turn, -pre-sock, and -pre-doc. Before each commit on main, run vc's names scan over each file that the commit holds."
+  }
+}
