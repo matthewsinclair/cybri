@@ -41,6 +41,9 @@ bats_require_minimum_version 1.5.0
 # The replay's policy has one writer, step1_policy, which cases.bats checks.
 load step1-policy
 
+# The helpers that the two replay tests share: cybri's exit codes and holds.
+load replay
+
 # The budget of each result and status, in bytes: room for every task of a
 # run, so that no list leaves an item out.
 BUDGET=262144
@@ -143,18 +146,6 @@ verdict_of() {
   else
     printf 'pass\n'
   fi
-}
-
-# The exit code of cybri result for a verdict, as ic's contract gives it.
-exit_of() {
-  case "$1" in
-    pass) printf '0\n' ;;
-    fail) printf '6\n' ;;
-    *)
-      printf 'no exit code for the verdict %s\n' "$1" >&2
-      return 1
-      ;;
-  esac
 }
 
 # work_of <run> <rev>: the run's work, as one object of JSON. Each call is a
@@ -281,7 +272,7 @@ replay() {
       rc=0
       "$bin/cybri" --socket "$SOCK" wait "$job" --bound 60 >"$ANSWERS/wait.json" || rc=$?
       [ "$rc" -ne 0 ] || break
-      [ "$rc" -eq 5 ] && [ "$(date +%s)" -lt "$deadline" ] || {
+      [ "$rc" -eq "$WAIT_BOUND_EXIT" ] && [ "$(date +%s)" -lt "$deadline" ] || {
         printf 'cybri wait exited %s for job %s\n' "$rc" "$job" >&2
         return 1
       }
@@ -305,18 +296,6 @@ replay() {
   wait "$(cat "$BATS_FILE_TMPDIR/cybrid.pid")" || rc=$?
   printf '%s\n' "$rc" >"$ANSWERS/cybrid.exit"
   rm -f -- "$BATS_FILE_TMPDIR/cybrid.pid"
-}
-
-# holds <file> <jq test> [<jq argument>...]: the test holds for the JSON in
-# the file, or the test fails and shows the start of the file.
-holds() {
-  local file="$1" test="$2"
-  shift 2
-  jq -e "$@" "$test" "$file" >/dev/null || {
-    printf 'not true of %s: %s\n' "$file" "$test" >&2
-    jq -c . "$file" | cut -c 1-2000 >&2
-    return 1
-  }
 }
 
 @test "each run's job ends with the verdict that its calls give: fail when one call fails, else pass" {

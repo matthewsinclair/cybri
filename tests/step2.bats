@@ -48,6 +48,9 @@
 
 bats_require_minimum_version 1.5.0
 
+# The helpers that the two replay tests share: cybri's exit codes and holds.
+load replay
+
 # The budget of each result and status, in bytes: room for each reason of the
 # job's one task, so that no list leaves an item out.
 BUDGET=262144
@@ -135,20 +138,6 @@ field() {
   awk -F'\t' -v name="$1" -v run="$RUN" '
     NR == 1 { for (i = 1; i <= NF; i++) col[$i] = i; next }
     $col["run"] == run { print $col[name] }' "$GATES"
-}
-
-# The exit code of cybri result for a verdict, as ic's contract gives it.
-exit_of() {
-  case "$1" in
-    pass) printf '0\n' ;;
-    fail) printf '6\n' ;;
-    incomplete) printf '7\n' ;;
-    error) printf '8\n' ;;
-    *)
-      printf 'no exit code for the verdict %s\n' "$1" >&2
-      return 1
-      ;;
-  esac
 }
 
 # hv <command>...: a command on kovacs through hv's own ssh.
@@ -370,7 +359,7 @@ replay() {
     rc=0
     client "$ANSWERS/known-good" wait "$job" --bound 60 >"$ANSWERS/wait.json" 2>"$ANSWERS/wait.err" || rc=$?
     [ "$rc" -ne 0 ] || break
-    [ "$rc" -eq 5 ] && [ "$(date +%s)" -lt "$deadline" ] || {
+    [ "$rc" -eq "$WAIT_BOUND_EXIT" ] && [ "$(date +%s)" -lt "$deadline" ] || {
       printf 'cybri wait exited %s for job %s\n' "$rc" "$job" >&2
       return 1
     }
@@ -381,18 +370,6 @@ replay() {
   keep send-held client "$ANSWERS/known-good" send devbin "$rev2" --clone "$clone"
   pid="$(cat "$ANSWERS/pid-after.out")"
   printf '%s\n' "$pid" >"$ANSWERS/cybrid.pid"
-}
-
-# holds <file> <jq test> [<jq argument>...]: the test holds for the JSON in
-# the file, or the test fails and shows the start of the file.
-holds() {
-  local file="$1" test="$2"
-  shift 2
-  jq -e "$@" "$test" "$file" >/dev/null || {
-    printf 'not true of %s: %s\n' "$file" "$test" >&2
-    jq -c . "$file" | cut -c 1-2000 >&2
-    return 1
-  }
 }
 
 # exited <name> <code>: the kept command <name> exited with <code>.
