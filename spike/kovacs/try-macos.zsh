@@ -692,10 +692,7 @@ real_fresh() {
       emulate -R zsh
       setopt err_exit pipe_fail no_unset
       who=try-macos here=$1
-      source $here/layout.zsh
-      source $here/gates.zsh
-      source $here/layout-macos.zsh
-      source $here/layout-added.zsh
+      source $here/load.zsh
       cybri_check_fresh $2 $3
     ' zsh $here $real $name || return 1
   done
@@ -1294,6 +1291,9 @@ add_plant install.zsh '  print -r -- "$type $key" | ssh-keygen -l -f - >/dev/nul
 add_red 71 approver_key "NOT  the first form passes with a cut public key"
 add_plant install.zsh '  (( ${#file_lines} <= 1 )) || die "$file holds more than one line: give the file of one public key"' '  true'
 add_red 72 approver_key "NOT  the first form passes with a public key file of two keys"
+# The loader of the layout files (I1856652).
+add_plant load.zsh 'source $here/layout-macos.zsh' 'true'
+add_red 73 install "cybri_macos: parameter not set"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do

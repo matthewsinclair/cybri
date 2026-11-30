@@ -5,9 +5,8 @@
 # install.zsh and remove.zsh each refuse a checkout whose layout.zsh is not
 # the install's, so a place or a helper that comes after an install is here
 # and not there. This file is only sourced: its first line names zsh so
-# that tools read it as zsh. install.zsh and probe.zsh source it after
-# layout.zsh, gates.zsh, and layout-macos.zsh, which its fills read, and
-# tests/cases.bats and try-macos.zsh do the same for their checks.
+# that tools read it as zsh. load.zsh sources it, after the files that its
+# fills read.
 #
 # remove.zsh does not source this file. So each place here must be in the
 # data dir, which the remove takes away whole, or be a line of the record of

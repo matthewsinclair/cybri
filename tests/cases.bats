@@ -54,10 +54,7 @@ spike() {
     emulate -R zsh
     setopt err_exit pipe_fail no_unset
     who=cases.bats here=$1
-    source $here/layout.zsh
-    source $here/gates.zsh
-    source $here/layout-macos.zsh
-    source $here/layout-added.zsh
+    source $here/load.zsh
     case $2 in
       policy) cybri_fill_policy "" "" $3 ;;
       approved) cybri_fill_policy hv "$4" $3 ;;

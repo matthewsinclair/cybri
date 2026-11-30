@@ -25,10 +25,7 @@ setopt err_exit pipe_fail no_unset
 
 who=probe
 here=${0:A:h}
-source $here/layout.zsh
-source $here/gates.zsh
-source $here/layout-macos.zsh
-source $here/layout-added.zsh
+source $here/load.zsh
 
 (( $# == 0 )) || {
   print -r -- "usage: probe.zsh" >&2

@@ -101,10 +101,7 @@ setopt err_exit pipe_fail no_unset
 
 who=install
 here=${0:A:h}
-source $here/layout.zsh
-source $here/gates.zsh
-source $here/layout-macos.zsh
-source $here/layout-added.zsh
+source $here/load.zsh
 checkout=${here:h:h}
 build=$checkout/native/rust/target/release
 copied_build=$build/copied-build.sha256
