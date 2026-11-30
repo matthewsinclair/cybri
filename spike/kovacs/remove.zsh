@@ -3,11 +3,12 @@
 # kovacs, and nothing else (ST1d6c2e2/530a, hv's decision 16). README.md,
 # beside it, records what else the spike puts on kovacs, and how each part
 # goes. Run it on kovacs at the spike's end, from a checkout of the Cybri
-# tree at the last revision on main that changes spike/kovacs/, which has
-# each fix of the remove. That checkout's layout.zsh must be the install's,
-# by the sha256 in the install's record, or the remove stops. If a later
-# revision changes layout.zsh, use a checkout at the revision in the
-# binaries' record, as the remove's stop message says.
+# tree whose layout.zsh is the install's, by the sha256 in the install's
+# record, or the remove stops: the revision in the binaries' record, as the
+# remove's stop message says. For the install of the host bank on kovacs,
+# that is the commit before I615d0ec's, which has each fix of the remove
+# but the one helper of the check of a recorded file, with layout.zsh as
+# the install recorded it (hv's decision 104).
 #
 # Usage: remove.zsh [--dry-run]
 #
@@ -142,10 +143,10 @@ done
 
 # The install's layout. The install writes the record of its layout before
 # each record but the one of the directories that it made.
-if cybri_layout_recorded; then
+if cybri_file_recorded $here/layout.zsh $cybri_layout_record; then
   say "this checkout's layout.zsh is the install's"
   if [[ -n $cybri_macos ]]; then
-    cybri_macos_recorded ||
+    cybri_file_recorded $here/layout-macos.zsh $cybri_macos_record ||
       die "there is no record of the install's layout-macos.zsh at $cybri_macos_record, but the record of its layout is there"
     say "this checkout's layout-macos.zsh is the install's"
   fi

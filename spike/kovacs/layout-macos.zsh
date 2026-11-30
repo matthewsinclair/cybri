@@ -48,17 +48,6 @@ cybri_projects=(devbin)
 # The record of this file's sha256, beside the record of layout.zsh's.
 cybri_macos_record=$cybri_config_dir/layout-macos.sha256
 
-# True if the install's record of this file's sha256 is there. The script
-# stops if the record names another file, as cybri_layout_recorded does for
-# layout.zsh, whose form this copies because layout.zsh cannot change.
-cybri_macos_recorded() {
-  local digest
-  [[ -f $cybri_macos_record ]] || return 1
-  digest=$(cybri_digest $here/layout-macos.zsh)
-  [[ "$(<$cybri_macos_record)" == $digest ]] ||
-    die "this checkout's layout-macos.zsh is not the install's: use a checkout at the revision in $cybri_binaries_record"
-}
-
 # True if the agent's service is in the account's user domain, and false if
 # launchctl says that the domain has no such service, with its exit 113.
 # Any other answer of launchctl stops the script, with launchctl's words.

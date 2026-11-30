@@ -711,8 +711,9 @@ if (( ${#binaries} || ${#policy} )); then
   (( ${#from} == 0 && ${#keys} == 0 )) || usage
   (( ! ${#approver} || ${#policy} )) || usage
   [[ -f $cybri_binaries_record ]] || die "no record at $cybri_binaries_record: run the first form first"
-  cybri_layout_recorded || die "no record of the install's layout at $cybri_layout_record"
-  [[ -z $cybri_macos ]] || cybri_macos_recorded ||
+  cybri_file_recorded $here/layout.zsh $cybri_layout_record ||
+    die "no record of the install's layout at $cybri_layout_record"
+  [[ -z $cybri_macos ]] || cybri_file_recorded $here/layout-macos.zsh $cybri_macos_record ||
     die "no record of the install's layout-macos.zsh at $cybri_macos_record"
   [[ -z $cybri_macos ]] || cybri_agent_loaded ||
     die "the service $cybri_unit is not in the account's user domain of launchd, eg after a restart of the host: run the remove, and then the first form"

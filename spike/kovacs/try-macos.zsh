@@ -1519,7 +1519,7 @@ add_red 13 real_policy "NOT  the facts give the lane bats a capacity of 4"
 add_red 13 install "NOT  the policy's lane bats takes 4 jobs at once"
 add_plant layout-added.zsh '  [[ $tree == $trees[1] ]] ||' '  true ||'
 add_red 14 copied_tree_refused "NOT  the install passes with a record of another tree"
-add_plant remove.zsh '    cybri_macos_recorded ||' '    true ||'
+add_plant remove.zsh '    cybri_file_recorded $here/layout-macos.zsh $cybri_macos_record ||' '    true ||'
 add_red 15 macos_record_refused "NOT  the remove passes with a layout-macos.zsh that is not the install's"
 add_plant install.zsh '      service_lines >&2' '      : service_lines >&2'
 add_red 16 agent_silent "NOT  the install shows launchctl's print of the agent"

@@ -113,17 +113,6 @@ cybri_record_line() {
   print -r -- "$digest  $2"
 }
 
-# True if the install's record of the sha256 of this file is there. The
-# script stops if the record names another layout.zsh, because with it the
-# script could miss a place, or take away a place that is not the install's.
-cybri_layout_recorded() {
-  local digest
-  [[ -f $cybri_layout_record ]] || return 1
-  digest=$(cybri_digest $here/layout.zsh)
-  [[ "$(<$cybri_layout_record)" == $digest ]] ||
-    die "this checkout's layout.zsh is not the install's: use a checkout at the revision in $cybri_binaries_record"
-}
-
 # grep in the C locale, with each file read as text, so that no byte of
 # authorized_keys or of a record, eg a NUL byte or a byte that is not UTF-8,
 # makes grep take the file as binary and drop its lines.

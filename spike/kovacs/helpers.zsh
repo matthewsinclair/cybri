@@ -165,3 +165,17 @@ cybri_names_hold() {
 cybri_client() {
   XDG_STATE_HOME=${cybri_socket_dir:h} $cybri_bin_dir/cybri "$@"
 }
+
+# cybri_file_recorded <file> <record>: true if the install's record of the
+# file's sha256 is there, and false if it is not (I615d0ec). The script
+# stops if the record names another file, because with it the script could
+# miss a place, or take away a place that is not the install's: a checkout
+# at the revision in the binaries' record is then the one to use. Each
+# install records layout.zsh, and on macOS layout-macos.zsh too.
+cybri_file_recorded() {
+  local digest
+  [[ -f $2 ]] || return 1
+  digest=$(cybri_digest $1) || die "cannot read the sha256 of $1"
+  [[ "$(<$2)" == $digest ]] ||
+    die "this checkout's ${1:t} is not the install's: use a checkout at the revision in $cybri_binaries_record"
+}
