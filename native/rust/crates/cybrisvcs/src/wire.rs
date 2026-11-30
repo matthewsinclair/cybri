@@ -17,6 +17,7 @@ pub mod hello;
 pub mod line;
 pub mod method;
 pub mod rfc3339;
+pub mod schema;
 pub mod shown;
 pub mod socket;
 #[cfg(any(test, feature = "testing"))]

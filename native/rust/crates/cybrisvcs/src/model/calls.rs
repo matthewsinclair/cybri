@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 use std::num::NonZeroU64;
 use std::path::PathBuf;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
@@ -99,7 +100,7 @@ impl Caller {
 }
 
 /// The params of `submit`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Submit {
   /// The caller's own id for this submit. The host keeps one job for each
@@ -336,13 +337,14 @@ wire_names! {
 }
 
 /// The params of `wait`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Wait {
   /// The jobs: at least one, each of them the caller's own. A wait that
   /// names no job is refused at its shape. A wait that names a job that the
   /// caller does not have is refused with `job_unknown`, and waits for none.
   #[serde(deserialize_with = "at_least_one")]
+  #[schemars(length(min = 1))]
   pub jobs: Vec<JobId>,
   /// The condition that ends the wait. A job that waits for an approval
   /// has not ended.
@@ -393,7 +395,7 @@ pub struct JobNow {
 }
 
 /// The params of `cancel`: one job.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct JobRef {
   /// The job.
@@ -402,7 +404,7 @@ pub struct JobRef {
 
 /// The params of `status` and `result`: one job, and the budget of the
 /// answer.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct JobView {
   /// The job.
@@ -414,7 +416,7 @@ pub struct JobView {
 }
 
 /// The params of `logs`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LogsOf {
   /// The job.
@@ -446,7 +448,7 @@ pub struct LogsOf {
 }
 
 /// The end of a view of lines that an answer shows.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Window {
   /// Its first lines.

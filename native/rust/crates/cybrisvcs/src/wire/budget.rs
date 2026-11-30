@@ -1,5 +1,8 @@
 //! A budget: the most bytes a result may take on the wire.
 
+use std::borrow::Cow;
+
+use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Serialize};
 
 use crate::wire::line::MAX_LINE_BYTES;
@@ -59,6 +62,23 @@ impl Budget {
 impl Default for Budget {
   fn default() -> Self {
     Budget::DEFAULT
+  }
+}
+
+// A budget's schema gives its range and its default, so an agent asks for
+// no budget that a host refuses.
+impl JsonSchema for Budget {
+  fn schema_name() -> Cow<'static, str> {
+    Cow::Borrowed("Budget")
+  }
+
+  fn json_schema(_: &mut SchemaGenerator) -> Schema {
+    json_schema!({
+      "type": "integer",
+      "minimum": Budget::MIN.0,
+      "maximum": Budget::MAX.0,
+      "default": Budget::DEFAULT.0
+    })
   }
 }
 

@@ -49,7 +49,6 @@ use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, BufRead, Write};
-use std::num::NonZeroU64;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
@@ -58,7 +57,7 @@ use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh, socket_path
 use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
-use cybrisvcs::fatline::window::{Asked, Side, default_window_budget, logs_window};
+use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::model::calls::{
   JobRef, JobView, LogsOf, REQUEST_ROOM_WITH_REVISION, REVISION_MARK, REVISION_SUFFIX_HEX,
@@ -68,6 +67,7 @@ use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
+use cybrisvcs::wire::schema::shape_of;
 use cybrisvcs::wire::unique;
 use cybrisvcs::wire::{Budget, Method};
 use serde::de::DeserializeOwned;
@@ -148,14 +148,14 @@ enum Params {
 }
 
 /// A tool: its name, the method that it calls, the shape of the method's
-/// params, its description, and its arguments less `host`, as JSON Schema.
+/// params, its description, and how to make its input, its arguments less
+/// `host`.
 struct Tool {
   name: &'static str,
   method: Method,
   params: Params,
   description: &'static str,
-  properties: fn() -> Result<Value, SchemaMissing>,
-  required: &'static [&'static str],
+  input: fn() -> Result<Input, InputMissing>,
 }
 
 /// Each tool, in the order of the list that hv read, with cybri_config after
@@ -166,144 +166,238 @@ static TOOLS: [Tool; 8] = [
     method: Method::Facts,
     params: Params::None,
     description: "The host's facts: its system, cores, memory, load, disks, lanes, and tool versions.",
-    properties: || Ok(json!({})),
-    required: &[],
+    input: || Ok(Input::default()),
   },
   Tool {
     name: "cybri_config",
     method: Method::Config,
     params: Params::None,
     description: "The policy in effect for you on the host: your ceiling, the names of your secrets, the host's lanes, and each project that your grant holds. For each verb of a project it gives its class, whether a run of it waits for the human's approval, its lens, the names of its secrets, and the shape of its arguments. A project with seal_lens true takes the lens devbin-seal for each run, at a revision whose devbin the policy accepts, whatever its verbs' lenses. Read it before a submit, to name a verb and its arguments as the host takes them. It names each secret, and never gives a value.",
-    properties: || Ok(json!({})),
-    required: &[],
+    input: || Ok(Input::default()),
   },
   Tool {
     name: "cybri_submit",
     method: Method::Submit,
     params: Params::Submit,
     description: "Submits a work: a project at a commit, and its steps. Write one verb on each item of a list as one each step, not as a run step for each item. The same request id gives the same job, so a retry is safe. The host fills the lens of each run that leaves it out, and the answer's lenses give each step's lens. For a devbin project, at a revision whose devbin the host's policy accepts, each run takes the lens devbin-seal, which reads devbin's own counts, so leave the lens out. The answer's exit_only_tasks is how many tasks end on their exit code alone, because their run has no test lens. For each of them, exit 0 is a pass, also when tests were skipped. A job whose verb waits for the human's approval parks: the answer says parked, and the job takes no lane and starts no task until the human grants it. To run one work at several commits on this host, name them in revisions and leave workspace.rev out of the work: the tool submits one job for each, in the list's order. The answer's jobs then give each revision's job with its lenses and exit_only_tasks, or its refusal, and a refusal does not stop the others. A row that says failed may or may not have a job on the host, and each row after it says not_sent: call again with the same arguments to finish the list, because each request id gives the same job.",
-    properties: || {
-      let mut revisions = revisions_schema()?;
-      if let Some(map) = revisions.as_object_mut() {
-        map.insert(
-          "description".to_owned(),
-          json!(
-            "Commits at which to run the one work on this host, one job for each, in this order. With them, leave workspace.rev out of the work."
-          ),
-        );
-      }
-      Ok(json!({
-        "request": {
-          "type": "string",
-          "maxLength": RequestId::MAX,
-          "description": format!(
-            "An id that you choose for this submit. With revisions, it has at most {REQUEST_ROOM_WITH_REVISION} bytes, because each job's request id adds \"{REVISION_MARK}\" and the first {REVISION_SUFFIX_HEX} hex digits of its revision."
-          )
-        },
-        "work": submit_work_schema(&HostLenses::reads())?,
-        "revisions": revisions
-      }))
-    },
-    required: &["request", "work"],
+    input: submit_input,
   },
   Tool {
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
     description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended: it waits for the human's grant, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
-    properties: || {
-      Ok(json!({
-        "jobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "until": { "type": "string", "enum": ["any", "all"] },
-        "bound_s": { "type": "integer", "minimum": 0, "maximum": WAIT_CAP_S },
-        "budget": wait_budget_schema()
-      }))
-    },
-    required: &["jobs", "until", "bound_s"],
+    input: wait_input,
   },
   Tool {
     name: "cybri_status",
     method: Method::Status,
     params: Params::View,
     description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and a task takes up to about 180, and a seal about 50 more and 110 for each gate.",
-    properties: || Ok(json!({ "job": { "type": "string" }, "budget": budget_schema() })),
-    required: &["job"],
+    input: view_input,
   },
   Tool {
     name: "cybri_result",
     method: Method::Result,
     params: Params::View,
     description: "A job's verdict and what it rests on: counts, and the first failures that fit the budget in bytes.",
-    properties: || Ok(json!({ "job": { "type": "string" }, "budget": budget_schema() })),
-    required: &["job"],
+    input: view_input,
   },
   Tool {
     name: "cybri_logs",
     method: Method::Logs,
     params: Params::Logs,
     description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side. The answer's lines give shown, total, and items, and first_line is the number of its first line, from 1, so call again with from or lines for other lines. With no lens, bytes_before is the bytes of the log before its first line.",
-    properties: || {
-      Ok(json!({
-        "job": { "type": "string" },
-        "task": { "type": "string" },
-        "stream": { "type": "string", "enum": ["stdout", "stderr"] },
-        "lens": lens_schema(),
-        "from": side_schema(),
-        "lines": {
-          "type": "integer",
-          "minimum": NonZeroU64::MIN.get(),
-          "description": "The most lines from that side. The budget can show fewer."
-        },
-        "budget": logs_budget_schema()
-      }))
-    },
-    required: &["job", "task"],
+    input: logs_input,
   },
   Tool {
     name: "cybri_cancel",
     method: Method::Cancel,
     params: Params::Job,
     description: "Cancels a job, and gives its state after the cancel is on disk.",
-    properties: || Ok(json!({ "job": { "type": "string" } })),
-    required: &["job"],
+    input: || input_of(shape_of::<JobRef>()),
   },
 ];
 
-/// The schema of a view's budget: the bytes that its answer may take, from
-/// the smallest budget that a host takes to the largest, and the budget of
-/// a call that gives none.
-fn budget_schema() -> Value {
-  json!({
-    "type": "integer",
-    "minimum": Budget::MIN.bytes(),
-    "maximum": Budget::MAX.bytes(),
-    "default": Budget::DEFAULT.bytes(),
-    "description": "The most bytes that the answer takes."
+/// Why a tool's input cannot be made. Each is a defect of this build, and
+/// tools/list gives it as an internal error.
+#[derive(Debug, thiserror::Error)]
+enum InputMissing {
+  /// The schema of a submit's work or of its revisions has nothing where
+  /// the tool looks.
+  #[error(transparent)]
+  Work(#[from] SchemaMissing),
+  /// The shape of a tool's params has nothing at this JSON pointer.
+  #[error("the shape of the tool's params has nothing at {0}")]
+  Shape(String),
+}
+
+/// A tool's arguments less `host`: the schema of each, and the names of the
+/// ones that it requires.
+#[derive(Debug, Default)]
+struct Input {
+  properties: Map<String, Value>,
+  required: Vec<Value>,
+}
+
+impl Input {
+  /// The schema of the argument `name`, which the input has.
+  fn schema(&mut self, name: &str) -> Result<&mut Map<String, Value>, InputMissing> {
+    self
+      .properties
+      .get_mut(name)
+      .and_then(Value::as_object_mut)
+      .ok_or_else(|| InputMissing::Shape(format!("/properties/{name}")))
+  }
+
+  /// Puts `value` at `key` of the schema of the argument `name`.
+  fn set(&mut self, name: &str, key: &str, value: Value) -> Result<(), InputMissing> {
+    self.schema(name)?.insert(key.to_owned(), value);
+    Ok(())
+  }
+
+  /// Puts `schema` in the place of the schema of the argument `name`.
+  fn replace(&mut self, name: &str, schema: Value) -> Result<(), InputMissing> {
+    self.schema(name)?;
+    self.add(name, schema);
+    Ok(())
+  }
+
+  /// Adds the argument `name` with `schema`, in the place of one of that
+  /// name. The input requires it only if its required names have it.
+  fn add(&mut self, name: &str, schema: Value) {
+    self.properties.insert(name.to_owned(), schema);
+  }
+
+  /// Takes the argument `name` out of the input.
+  fn without(&mut self, name: &str) -> Result<(), InputMissing> {
+    self.schema(name)?;
+    self.properties.remove(name);
+    self.required.retain(|kept| kept.as_str() != Some(name));
+    Ok(())
+  }
+
+  /// Adds each argument of `other`, and the ones that it requires.
+  fn extend(&mut self, other: Input) {
+    self.properties.extend(other.properties);
+    self.required.extend(other.required);
+  }
+}
+
+/// The input of a tool whose arguments are the params of one type, from
+/// `shape`, the type's shape ([`shape_of`]): each field with its closed set
+/// or its bound, and the fields that the type requires.
+fn input_of(shape: Value) -> Result<Input, InputMissing> {
+  let properties = shape
+    .get("properties")
+    .and_then(Value::as_object)
+    .cloned()
+    .ok_or_else(|| InputMissing::Shape("/properties".to_owned()))?;
+  let required = shape
+    .get("required")
+    .and_then(Value::as_array)
+    .cloned()
+    .unwrap_or_default();
+  Ok(Input {
+    properties,
+    required,
   })
+}
+
+/// The words of the schema of a budget.
+const BUDGET_WORDS: &str = "The most bytes that the answer takes.";
+
+/// cybri_submit's input: the params of `submit`, whose request has the room
+/// that its revisions leave, and whose work is the model's schema of a
+/// submit's work, with the lenses that a host reads, and the list of
+/// revisions.
+fn submit_input() -> Result<Input, InputMissing> {
+  let mut input = input_of(shape_of::<Submit>())?;
+  input.set("request", "maxLength", json!(RequestId::MAX))?;
+  input.set(
+    "request",
+    "description",
+    json!(format!(
+      "An id that you choose for this submit. With revisions, it has at most {REQUEST_ROOM_WITH_REVISION} bytes, because each job's request id adds \"{REVISION_MARK}\" and the first {REVISION_SUFFIX_HEX} hex digits of its revision."
+    )),
+  )?;
+  input.replace("work", submit_work_schema(&HostLenses::reads())?)?;
+  let mut revisions = revisions_schema()?;
+  if let Some(map) = revisions.as_object_mut() {
+    map.insert(
+      "description".to_owned(),
+      json!(
+        "Commits at which to run the one work on this host, one job for each, in this order. With them, leave workspace.rev out of the work."
+      ),
+    );
+  }
+  input.add(REVISIONS, revisions);
+  Ok(input)
+}
+
+/// cybri_wait's input: the params of `wait`, whose bound is at most
+/// [`WAIT_CAP_S`], and the budget of the end.
+fn wait_input() -> Result<Input, InputMissing> {
+  let mut input = input_of(shape_of::<Wait>())?;
+  input.set("bound_s", "maximum", json!(WAIT_CAP_S))?;
+  input.add("budget", wait_budget_schema());
+  Ok(input)
+}
+
+/// The input of cybri_status and cybri_result: the params of a view, whose
+/// budget's schema gives its range and its default.
+fn view_input() -> Result<Input, InputMissing> {
+  let mut input = input_of(shape_of::<JobView>())?;
+  input.set("budget", "description", json!(BUDGET_WORDS))?;
+  Ok(input)
+}
+
+/// cybri_logs's input: the params of `logs` less the window and its budget,
+/// which fatline's window puts in the call, the window as cybri's caller
+/// asks for it ([`Asked`]), and the budget of the window. Its lens is one of
+/// the lenses that a host reads.
+fn logs_input() -> Result<Input, InputMissing> {
+  let mut input = input_of(shape_of::<LogsOf>())?;
+  for client in ["window", "lines", "budget"] {
+    input.without(client)?;
+  }
+  input.replace("lens", lens_schema())?;
+  input.extend(input_of(shape_of::<Asked>())?);
+  input.set(
+    "from",
+    "description",
+    json!(
+      "The side of the log that the lines start from: end gives its last lines, and start its first."
+    ),
+  )?;
+  input.set(
+    "lines",
+    "description",
+    json!("The most lines from that side. The budget can show fewer."),
+  )?;
+  input.add("budget", logs_budget_schema());
+  Ok(input)
+}
+
+/// The schema of a budget, from its type: the range of a budget that a
+/// host takes, and the budget of a call that gives none.
+fn budget_schema() -> Value {
+  let mut schema = shape_of::<Budget>();
+  if let Some(map) = schema.as_object_mut() {
+    map.insert("description".to_owned(), json!(BUDGET_WORDS));
+  }
+  schema
 }
 
 /// The schema of cybri_logs's budget: from the smallest budget that a host
 /// takes to [`LOGS_MOST_BYTES`], and the budget of a window that gives none.
 fn logs_budget_schema() -> Value {
-  json!({
-    "type": "integer",
-    "minimum": Budget::MIN.bytes(),
-    "maximum": LOGS_MOST_BYTES,
-    "default": default_window_budget().bytes(),
-    "description": "The most bytes that the answer takes."
-  })
-}
-
-/// The schema of a window's side: one of the sides that fatline's window
-/// names, by their names on the wire, and the side of a window that gives
-/// none.
-fn side_schema() -> Value {
-  json!({
-    "type": "string",
-    "enum": Side::ALL.map(Side::as_str),
-    "default": Side::default().as_str(),
-    "description": "The side of the log that the lines start from: end gives its last lines, and start its first."
-  })
+  let mut schema = budget_schema();
+  if let Some(map) = schema.as_object_mut() {
+    map.insert("maximum".to_owned(), json!(LOGS_MOST_BYTES));
+    map.insert("default".to_owned(), json!(default_window_budget().bytes()));
+  }
+  schema
 }
 
 /// The schema of a wait's budget: the range of a view's budget, and the
@@ -542,29 +636,26 @@ impl Server {
 
   /// Each tool, with its schema. `host` is a name of the list, and it is
   /// needed when the list has more than one host.
-  fn tools(&self) -> Result<Vec<Value>, SchemaMissing> {
+  fn tools(&self) -> Result<Vec<Value>, InputMissing> {
     let names: Vec<&String> = self.hosts.keys().collect();
     TOOLS
       .iter()
       .map(|tool| {
-        let mut properties = (tool.properties)()?;
-        if let Some(map) = properties.as_object_mut() {
-          map.insert(
-            "host".to_owned(),
-            json!({ "type": "string", "enum": names, "description": "The host, by its name in the host list." }),
-          );
-        }
-        let mut required: Vec<&str> = tool.required.to_vec();
+        let mut input = (tool.input)()?;
+        input.add(
+          "host",
+          json!({ "type": "string", "enum": names, "description": "The host, by its name in the host list." }),
+        );
         if names.len() > 1 {
-          required.insert(0, "host");
+          input.required.insert(0, json!("host"));
         }
         Ok(json!({
           "name": tool.name,
           "description": tool.description,
           "inputSchema": {
             "type": "object",
-            "properties": properties,
-            "required": required,
+            "properties": input.properties,
+            "required": input.required,
             "additionalProperties": false
           }
         }))

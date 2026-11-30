@@ -423,7 +423,8 @@ fn cybri_logs_takes_from_end_by_default_lines_from_one_and_a_budget_up_to_its_mo
   assert_eq!(from["enum"], json!(["end", "start"]), "{from}");
   assert_eq!(from["default"], json!("end"), "{from}");
   let lines = &properties["lines"];
-  assert_eq!(lines["type"], json!("integer"), "{lines}");
+  let asked = &shape_of::<Asked>()["properties"]["lines"];
+  assert_eq!(lines["type"], asked["type"], "{lines}");
   assert_eq!(lines["minimum"], json!(1), "{lines}");
   let budget = &properties["budget"];
   assert_eq!(budget["type"], json!("integer"), "{budget}");
@@ -1288,4 +1289,35 @@ fn cybri_mcp_reads_its_flags_by_the_command_line_s_rule() {
     matches!(read(&["serve"]), Err(UsageError::Unknown { .. })),
     "a word was taken"
   );
+}
+
+/// The acceptance test AT-81f8306a.154, for Ia2c3cb7: each tool's arguments
+/// come from its params' own type: the names, the closed sets, and the
+/// required names of the type's schema, so a rename in the model reaches
+/// the tool. A tool adds only `host`, and a wait its budget.
+#[test]
+fn each_tool_s_arguments_come_from_its_params_own_type() {
+  let names = |schema: &Value| -> BTreeSet<String> {
+    schema["properties"]
+      .as_object()
+      .unwrap()
+      .keys()
+      .filter(|name| *name != "host")
+      .cloned()
+      .collect()
+  };
+  let cancel = input_schema("cybri_cancel");
+  assert_eq!(names(&cancel), names(&shape_of::<JobRef>()));
+  let status = input_schema("cybri_status");
+  assert_eq!(names(&status), names(&shape_of::<JobView>()));
+  let wait = input_schema("cybri_wait");
+  let model = shape_of::<Wait>();
+  let mut args = names(&model);
+  args.insert("budget".to_owned());
+  assert_eq!(names(&wait), args);
+  assert_eq!(
+    wait["properties"]["until"]["enum"],
+    model["properties"]["until"]["enum"]
+  );
+  assert_eq!(wait["required"], model["required"]);
 }

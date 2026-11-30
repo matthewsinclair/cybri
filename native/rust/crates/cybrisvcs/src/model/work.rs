@@ -6,13 +6,13 @@
 //! item.
 
 use schemars::JsonSchema;
-use schemars::generate::SchemaSettings;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::model::LensName;
 use crate::model::ids::{LaneName, RepoName, Rev, TaskPath, VerbName};
 use crate::wire::count;
+use crate::wire::schema::schema_of;
 
 /// A length of time in whole seconds.
 #[derive(
@@ -309,14 +309,7 @@ fn with_item(args: &[String], item: &str) -> Vec<String> {
 /// that the host reads, and the schema offers only those as a run's lens. A
 /// run can leave its lens out, as a host and [`Work::read_sent`] read it.
 pub fn schema(lenses: &[LensName]) -> Value {
-  let mut schema = SchemaSettings::draft2020_12()
-    .with(|settings| {
-      settings.inline_subschemas = true;
-      settings.meta_schema = None;
-    })
-    .into_generator()
-    .into_root_schema_for::<Work>()
-    .to_value();
+  let mut schema = schema_of::<Work>();
   let every = names(&LensName::ALL);
   offer(&mut schema, &every, &names(lenses));
   schema

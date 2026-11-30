@@ -5,10 +5,11 @@
 //! Each `parse` checks a value and refuses it with an [`IdError`]. It never
 //! changes a value to make it fit.
 
+use std::borrow::Cow;
 use std::cmp::Ordering;
 use std::fmt;
 
-use schemars::JsonSchema;
+use schemars::{JsonSchema, Schema, SchemaGenerator};
 use serde::{Deserialize, Serialize};
 
 /// Why the host refuses a name or an id.
@@ -516,6 +517,18 @@ impl Ord for TaskPath {
 impl PartialOrd for TaskPath {
   fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
     Some(self.cmp(other))
+  }
+}
+
+// On the wire a task's path is a string, as its serde says, so its schema
+// is a string's.
+impl JsonSchema for TaskPath {
+  fn schema_name() -> Cow<'static, str> {
+    Cow::Borrowed("TaskPath")
+  }
+
+  fn json_schema(generator: &mut SchemaGenerator) -> Schema {
+    String::json_schema(generator)
   }
 }
 

@@ -11,6 +11,7 @@
 
 use std::num::NonZeroU64;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::fatline::client::{Client, ClientError};
@@ -60,7 +61,7 @@ impl Side {
 
 /// A window as cybri's caller asks for it: its side, and how many lines
 /// from that side at most.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Asked {
   /// The side of the log that the window starts from. With none, the end.
