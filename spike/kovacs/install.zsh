@@ -371,18 +371,27 @@ put_binary() {
   run mv -f -- $next $cybri_bin_dir/$name
 }
 
+# binaries_record <rev>: the text of the record of this checkout's build:
+# the line "revision <rev>", and then one cybri_record_line for each binary.
+# The first form writes it, and the second form's check sets new from it. A
+# caller reads it by a plain assignment, so that err_exit stops the install
+# when a digest fails: a || after the assignment would turn err_exit off in
+# it, and the record would get a line with no digest.
+binaries_record() {
+  local name
+  print -r -- "revision $1"
+  for name in $cybri_binaries; do
+    cybri_record_line $build/$name $name
+  done
+}
+
 # Writes the record of the revision and of each binary's sha256, from the
 # build, and then puts each binary in place.
 put_binaries() {
-  local rev=$1 name line
-  local -a record
-  record=("revision $rev")
-  for name in $cybri_binaries; do
-    line=$(cybri_record_line $build/$name $name)
-    record+=($line)
-  done
+  local name text
+  text=$(binaries_record $1)
   say "write $cybri_binaries_record"
-  (( ${#dry} )) || print -rl -- $record >$cybri_binaries_record
+  (( ${#dry} )) || print -r -- $text >$cybri_binaries_record
   for name in $cybri_binaries; do
     put_binary $name
   done
@@ -665,18 +674,15 @@ check_newline() {
 # The second form's checks, which change nothing: check_binaries sets rev
 # and the new record, and check_policy sets names and the filled policy.
 check_binaries() {
-  local name line
+  local name line text
   check_build
   rev=$(revision)
   for name in $cybri_binaries; do
     line=$(cybri_record_line $cybri_bin_dir/$name $name)
     cybri_holds -xF -- "$line" $cybri_binaries_record || die "$cybri_bin_dir/$name is not the binary in the record"
   done
-  new=("revision $rev")
-  for name in $cybri_binaries; do
-    line=$(cybri_record_line $build/$name $name)
-    new+=($line)
-  done
+  text=$(binaries_record $rev)
+  new=(${(f)text})
 }
 check_policy() {
   local address serving=$cybri_bin_dir/cybrid
