@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.6",
+  "text": "The words for states and the column names have one home each. A test finds each one in its home.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

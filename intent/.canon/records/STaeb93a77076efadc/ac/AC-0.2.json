@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.2",
+  "text": "With a host list of N hosts, the view has a row for each host. A host that does not answer has a row with its reason, and the other hosts' rows are whole.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

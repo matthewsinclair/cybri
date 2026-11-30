@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.4",
+  "text": "The new method gives exactly the jobs that `status` lets the caller see, each with the state that `status` gives for it: a local caller sees each job, and an agent identity only its own. It is cut to its budget, and gives the total count.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

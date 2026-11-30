@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.1",
+  "text": "`cybri swarm` with no host list shows the local cybrid, each live job (by `JobState::is_live`), and each task of each live job, in the text view. Each count in the header equals the count of its rows. With `--ended N`, it also shows at most N of the most recent ended jobs of each host.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

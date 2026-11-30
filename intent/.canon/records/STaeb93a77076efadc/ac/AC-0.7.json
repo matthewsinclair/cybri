@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.7",
+  "text": "The command line's usage and the tools note name the verb, and `cybri swarm` takes no flag that it does not use.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

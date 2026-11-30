@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.5",
+  "text": "`--url` serves only on loopback, refuses a request without the token or with a wrong one, and gives the same graph as the text view's data.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
