@@ -128,10 +128,10 @@ impl Answer for Facade {
     for (task, lens) in view::failures(&record).map_err(Refusal::internal)? {
       let began = started.contains(&task);
       let scrubber = live_scrubber(&record, task, began)?;
-      // A failure with no lens shows the last lines of each stream.
+      // A failure with no lens shows the last lines of each stream, in the
+      // order of Stream::ALL.
       let Some(lens) = lens else {
-        let logs =
-          [Stream::Stderr, Stream::Stdout].map(|stream| self.host.log(&record.id, task, stream));
+        let logs = Stream::ALL.map(|stream| self.host.log(&record.id, task, stream));
         lines.insert(task, tails(&logs, began, asked.budget, scrubber.as_ref())?);
         continue;
       };

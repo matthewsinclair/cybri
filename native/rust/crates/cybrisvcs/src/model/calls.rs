@@ -21,6 +21,7 @@ use crate::model::ids::{
 };
 use crate::model::state::JobState;
 use crate::model::work::{REV, Seconds, SentError, WORKSPACE, Work};
+use crate::wire::wire_names::wire_names;
 use crate::wire::{Budget, Shown, Untrusted};
 
 /// Who calls on one connection. `hello` fixes it, and it does not change
@@ -207,14 +208,14 @@ pub enum RevisionsError {
   Sent(#[from] SentError),
 }
 
-/// The condition that ends a `wait` before its bound passes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Until {
-  /// One of the jobs has ended.
-  Any,
-  /// Each of the jobs has ended.
-  All,
+wire_names! {
+  /// The condition that ends a `wait` before its bound passes.
+  pub enum Until {
+    /// One of the jobs has ended.
+    Any => "any",
+    /// Each of the jobs has ended.
+    All => "all",
+  }
 }
 
 /// The params of `wait`.

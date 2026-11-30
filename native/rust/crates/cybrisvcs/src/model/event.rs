@@ -13,6 +13,7 @@ use crate::model::verdict::Verdict;
 use crate::model::work::Work;
 use crate::wire::line::{EncodeError, canonical};
 use crate::wire::rfc3339;
+use crate::wire::wire_names::wire_names;
 
 /// A time by the host's clock, to the millisecond. On the wire it has one
 /// text form, RFC 3339 in UTC: see [`crate::wire::rfc3339`].
@@ -173,14 +174,17 @@ pub enum EventKind {
   },
 }
 
-/// A stream of a task's output.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Stream {
-  /// Standard output.
-  Stdout,
-  /// Standard error.
-  Stderr,
+wire_names! {
+  /// A stream of a task's output. [`Stream::ALL`] holds the two in the
+  /// order in which a result shows the streams of a failure that has no
+  /// lens: stderr, then stdout.
+  #[derive(PartialOrd, Ord)]
+  pub enum Stream {
+    /// Standard error.
+    Stderr => "stderr",
+    /// Standard output.
+    Stdout => "stdout",
+  }
 }
 
 /// The seal on one stream of one task's raw output.
