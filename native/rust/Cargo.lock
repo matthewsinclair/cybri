@@ -54,6 +54,7 @@ dependencies = [
  "cybrisvcs",
  "serde",
  "serde_json",
+ "testkit",
  "thiserror",
 ]
 

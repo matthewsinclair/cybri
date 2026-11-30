@@ -28,6 +28,9 @@ thiserror = "2"
 # The tests of the verbs run against the fake of the facade. A
 # dev-dependency's feature stays out of the binary.
 cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
+# testkit holds the test helpers that the crates' tests share, eg a test's
+# own directory, which it removes at its end.
+testkit = { path = "../testkit" }
 
 [lints.rust]
 unsafe_code = "forbid"

@@ -36,6 +36,7 @@ use cybrisvcs::wire::Budget;
 use cybrisvcs::wire::error::ErrorObject;
 use cybrisvcs::wire::socket::socket_path;
 use serde_json::json;
+use testkit::dir::TestDir;
 
 use super::*;
 
@@ -47,16 +48,6 @@ fn args(words: &[&str]) -> Vec<OsString> {
 /// An endpoint whose path no test connects to.
 fn nowhere() -> Endpoint {
   Endpoint::Socket(PathBuf::from("/nowhere/cybrid.sock"))
-}
-
-/// A new directory for the test named, in the system's temporary directory.
-fn test_dir(name: &str) -> PathBuf {
-  let dir = std::env::temp_dir().join(format!("cybri-{name}-{}", std::process::id()));
-  if dir.exists() {
-    fs::remove_dir_all(&dir).unwrap();
-  }
-  fs::create_dir_all(&dir).unwrap();
-  dir
 }
 
 /// Runs cybri with these words against serve with `fake`, as with `--ssh`
@@ -552,8 +543,8 @@ fn approvals_list_shows_nothing_of_a_list_that_is_not_that_of_its_works() {
 /// --key, in the grant's namespace, and sends that signature with the grant.
 #[test]
 fn a_grant_signs_the_named_host_the_job_and_the_digest_with_the_key() {
-  let dir = test_dir("grant-sign");
-  let key = dir.join("approver.key");
+  let dir = TestDir::new("grant-sign");
+  let key = dir.path().join("approver.key");
   let public = make_key(&key);
   let fake = Fake::approving_local();
   let parked = parked_job(work());
@@ -569,7 +560,7 @@ fn a_grant_signs_the_named_host_the_job_and_the_digest_with_the_key() {
   assert_eq!((sent.job, sent.digest), (job(), digest));
   let text = grant_text(&HostName::parse("h1").unwrap(), &job(), &digest);
   assert!(verifies(
-    &dir,
+    dir.path(),
     &public,
     GRANT_NAMESPACE,
     text.as_bytes(),
