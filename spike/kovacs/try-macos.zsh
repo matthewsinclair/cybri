@@ -1672,7 +1672,7 @@ add_plant remove.zsh '  recorded=(${(f)"$(<$cybri_temps_record)"})' '  recorded=
 add_red 82 temps_record "NOT  the remove passes with a record that it cannot read"
 
 # The jobs that run come from cybrid running (I204218a, helpers.zsh).
-add_plant helpers.zsh '  if ! cybri_can_serve; then' '  if true; then'
+add_plant helpers.zsh '  $cybri_bin_dir/cybrid running $cybri_policy ||' '  true ||'
 add_red 83 remove "NOT  the remove asks cybrid for the jobs that run, on the install's policy"
 add_plant helpers.zsh '    die "cybrid running cannot list' '    true || die "cybrid running cannot list'
 add_red 84 remove_old_cybrid "NOT  the remove passes with a cybrid that cannot list the jobs that run"
