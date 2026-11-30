@@ -27,9 +27,7 @@
 use std::os::unix::net::UnixStream;
 
 use cybrisvcs::fatline::end::{Read, default_budget, end};
-use cybrisvcs::fatline::testing::{
-  Connector, Fake, REPLY_WAIT, job, make_key, parked_job, serving, verifies, work,
-};
+use cybrisvcs::fatline::testing::{Fake, job, make_key, parked_job, serving, verifies, work};
 use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::calls::Waited;
 use cybrisvcs::model::ids::Sha256;
@@ -73,18 +71,11 @@ fn against_with_key(fake: &Fake, words: &[&str], key: &Path) -> Report {
   });
   let mut report = None;
   serving(fake, 1, |connector| {
-    let connect = |_: &Endpoint| Client::over(connected(connector), &peer());
+    let connect = |_: &Endpoint| Client::over(connector.stream(), &peer());
     report = Some(run(&command, &endpoint, connect, &mut &b""[..]));
   })
   .assert_clean();
   report.unwrap()
-}
-
-/// A connection that serve takes, with the client's wait bounded.
-fn connected(connector: &Connector) -> UnixStream {
-  let stream = connector.stream();
-  stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  stream
 }
 
 /// Runs cybri with these arguments against serve with `fake`, with `input`
@@ -93,7 +84,7 @@ fn against(fake: &Fake, words: &[&str], input: &[u8]) -> Report {
   let command = parse(&args(words)).unwrap();
   let mut report = None;
   serving(fake, 1, |connector| {
-    let connect = |_: &Endpoint| Client::over(connected(connector), &peer());
+    let connect = |_: &Endpoint| Client::over(connector.stream(), &peer());
     report = Some(run(&command, &nowhere(), connect, &mut &input[..]));
   })
   .assert_clean();

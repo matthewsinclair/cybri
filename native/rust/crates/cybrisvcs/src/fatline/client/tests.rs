@@ -41,7 +41,7 @@ use crate::fatline::end::{WaitEndError, wait_end};
 use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Connector, Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
+  Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
 };
 use crate::model::calls::{Caller, JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
@@ -52,13 +52,6 @@ use crate::wire::Budget;
 use crate::wire::envelope::Response;
 use crate::wire::line::{MAX_LINE_BYTES, decode_line, encode_line};
 use crate::wire::version::ProtoVersion;
-
-/// A connection that serve takes, with the client's wait bounded.
-fn connected(connector: &Connector) -> UnixStream {
-  let stream = connector.stream();
-  stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  stream
-}
 
 /// One step of a scripted host.
 enum Step {
@@ -169,7 +162,7 @@ fn methods(lines: &[Vec<u8>]) -> Vec<String> {
 fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve() {
   let fake = Fake::default();
   serving(&fake, 1, |connector| {
-    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    let mut client = Client::over(connector.stream(), &client_peer()).unwrap();
     let names: Vec<&str> = served(&fake, &Caller::Local)
       .into_iter()
       .map(Method::as_str)
@@ -225,7 +218,7 @@ fn a_refusal_reaches_the_client_with_its_kind_and_its_detail() {
   let want = Refusal::JobUnknown { job: job() };
   fake.refuse(Some(want.clone()));
   serving(&fake, 1, |connector| {
-    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    let mut client = Client::over(connector.stream(), &client_peer()).unwrap();
     match client.call::<_, Value>(Method::Cancel, &JobRef { job: job() }) {
       Err(ClientError::Refused(error)) => {
         assert_eq!(error.kind(), want.kind());
@@ -251,7 +244,7 @@ fn a_method_that_the_hello_does_not_name_is_refused_and_not_sent() {
     "serve answers each method, so this test refuses none"
   );
   serving(&fake, 1, |connector| {
-    let mut client = Client::over(connected(connector), &client_peer()).unwrap();
+    let mut client = Client::over(connector.stream(), &client_peer()).unwrap();
     for method in unserved {
       assert!(
         matches!(

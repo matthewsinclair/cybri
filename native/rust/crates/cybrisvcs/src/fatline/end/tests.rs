@@ -13,7 +13,7 @@
 use std::collections::BTreeMap;
 
 use super::*;
-use crate::fatline::testing::{Fake, REPLY_WAIT, client_peer, cut_result, serving};
+use crate::fatline::testing::{Fake, client_peer, cut_result, serving};
 use crate::host::view;
 use crate::job::testdir::{TestDir, about, exited, job_ended, record, started, step_path};
 use crate::model::calls::{JobNow, Until, Window};
@@ -862,9 +862,7 @@ fn a_wait_reads_the_result_again_at_the_share_of_a_job_whose_failure_needs_more(
   let within = budget(2 * bytes_of(Budget::MIN));
   let mut answer = None;
   serving(&fake, 1, |connector| {
-    let stream = connector.stream();
-    stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-    let mut client = Client::over(stream, &client_peer()).unwrap();
+    let mut client = Client::over(connector.stream(), &client_peer()).unwrap();
     answer = Some(wait_end(&mut client, &wait, within).unwrap());
   })
   .assert_clean();

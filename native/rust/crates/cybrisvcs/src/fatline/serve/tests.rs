@@ -22,7 +22,9 @@
 //! Each test serves a fake of [`Answer`] on a thread of its own, and gives
 //! it connections made with [`UnixStream::pair`]. At its end each test
 //! closes its connections, and serve then returns, so no thread of serve
-//! outlives the test. A client waits at most [`REPLY_WAIT`] for a line.
+//! outlives the test. A client waits at most
+//! [`REPLY_WAIT`](crate::fatline::testing::REPLY_WAIT) for a line, as each
+//! connection of the connector does.
 
 use std::net::Shutdown;
 
@@ -31,7 +33,7 @@ use serde_json::json;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Call, Connector, Fake, REPLY_WAIT, agent, client_peer, host_peer, job, serving, work,
+  Call, Connector, Fake, agent, client_peer, host_peer, job, serving, work,
 };
 use crate::model::LensName;
 use crate::model::calls::{ApprovalGrant, Until};
@@ -115,7 +117,6 @@ struct Client {
 
 impl Client {
   fn new(stream: UnixStream) -> Client {
-    stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
     let reader = BufReader::new(stream.try_clone().unwrap());
     Client {
       stream,

@@ -98,11 +98,7 @@ fn server_of(names: &[&str]) -> Server {
 fn ask(server: &mut Server, fake: &Fake, request: &Value) -> Option<Value> {
   let mut answer = None;
   serving(fake, 4, |connector| {
-    let connect = |_: &Endpoint, _: Option<Trace>| {
-      let stream = connector.stream();
-      stream.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-      Client::over(stream, &peer())
-    };
+    let connect = |_: &Endpoint, _: Option<Trace>| Client::over(connector.stream(), &peer());
     answer = server.answer(&request.to_string(), &connect);
   })
   .assert_clean();

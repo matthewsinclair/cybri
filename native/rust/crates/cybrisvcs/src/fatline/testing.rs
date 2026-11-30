@@ -606,9 +606,11 @@ pub struct Connector {
 }
 
 impl Connector {
-  /// A new connection, which serve takes. It gives the client's end.
+  /// A new connection, which serve takes. It gives the client's end, whose
+  /// reads wait at most [`REPLY_WAIT`].
   pub fn stream(&self) -> UnixStream {
     let (ours, theirs) = UnixStream::pair().unwrap();
+    ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
     self.sender.send(Ok(theirs)).unwrap();
     ours
   }
