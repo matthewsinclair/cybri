@@ -56,14 +56,12 @@
 
 use std::cell::RefCell;
 use std::collections::{BTreeSet, VecDeque};
-use std::io::BufReader;
-use std::os::unix::net::UnixStream;
-use std::thread;
 
 use cybrisvcs::fatline::end::{Read, default_budget, end};
-use cybrisvcs::fatline::lines::{LineRead, read_line};
 use cybrisvcs::fatline::serve::served;
-use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, agent, host_peer, job, sent, serving, work};
+use cybrisvcs::fatline::testing::{
+  Fake, Turn, agent, answer_line, hello_ok, job, methods_of, scripted, sent, serving, work,
+};
 use cybrisvcs::fatline::window::DEFAULT_WINDOW_BYTES;
 use cybrisvcs::model::LensName;
 use cybrisvcs::model::calls::{Caller, MOST_REVISIONS, Submitted, Waited, request_at};
@@ -71,10 +69,6 @@ use cybrisvcs::model::ids::Rev;
 use cybrisvcs::model::refusal::Refusal;
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
-use cybrisvcs::wire::envelope::{Id, Message, Response};
-use cybrisvcs::wire::hello::HelloOk;
-use cybrisvcs::wire::line::{decode_line, encode_line};
-use cybrisvcs::wire::version::CURRENT;
 use cybrisvcs::wire::{Budget, Reach};
 
 use super::*;
@@ -1160,14 +1154,6 @@ fn a_refusal_of_one_revision_is_its_row_and_the_revisions_after_it_still_go() {
   );
 }
 
-/// One response line with `result` for the request of `id`.
-fn answer_line<T: Serialize>(id: u64, result: &T) -> Vec<u8> {
-  encode_line(&Message::Response(
-    Response::ok(Id::Num(id), result).unwrap(),
-  ))
-  .unwrap()
-}
-
 /// A part of AT-6afed86c.3: a failure of the link stops the list. The
 /// revision whose submit got no answer has a row that says failed, with the
 /// client's words, and each revision after it has a row that says not_sent,
@@ -1177,49 +1163,17 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
   let revisions = [rev_of('1'), rev_of('2'), rev_of('3')];
   // A host that answers hello and the first submit, then reads the second
   // submit and closes the stream with no answer.
-  let (ours, theirs) = UnixStream::pair().unwrap();
-  ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  theirs.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  let host = thread::spawn(move || {
-    let mut reader = BufReader::new(theirs.try_clone().unwrap());
-    let mut writer = theirs;
-    let hello = HelloOk {
-      proto: CURRENT,
-      peer: host_peer(),
-      methods: served(&Fake::default(), &Caller::Local)
-        .into_iter()
-        .map(|method| method.as_str().to_owned())
-        .collect(),
-    };
-    // The method of each line that the host reads, in order.
-    let method_of = |line: &[u8]| match decode_line(line).unwrap() {
-      Message::Request(request) => request.method().to_owned(),
-      other => panic!("the host read {other:?}, and a request was due"),
-    };
-    let mut read = Vec::new();
-    for answer in [
-      answer_line(1, &hello),
-      answer_line(
-        2,
-        &Submitted {
-          job: job(),
-          lenses: vec![None],
-          exit_only_tasks: 1,
-          parked: false,
-        },
-      ),
-    ] {
-      let LineRead::Line(line) = read_line(&mut reader).unwrap() else {
-        panic!("the host read no line, and a line was due");
-      };
-      read.push(method_of(&line));
-      writer.write_all(&answer).unwrap();
-    }
-    if let Ok(LineRead::Line(line)) = read_line(&mut reader) {
-      read.push(method_of(&line));
-    }
-    read
-  });
+  let submitted = Submitted {
+    job: job(),
+    lenses: vec![None],
+    exit_only_tasks: 1,
+    parked: false,
+  };
+  let (ours, host) = scripted(vec![
+    Turn::Answer(hello_ok()),
+    Turn::Answer(answer_line(2, &submitted)),
+    Turn::ReadThenClose,
+  ]);
   let stream = RefCell::new(Some(ours));
   let connect = |_: &Endpoint, _: Option<Trace>| {
     let stream = stream.borrow_mut().take().ok_or(ClientError::Closed)?;
@@ -1254,7 +1208,7 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
     .unwrap();
   let mut want = vec![Method::Hello.as_str().to_owned()];
   want.extend((0..=failed_at).map(|_| Method::Submit.as_str().to_owned()));
-  assert_eq!(host.join().unwrap(), want);
+  assert_eq!(methods_of(&host.join().unwrap()), want);
 }
 
 /// The acceptance test AT-81f8306a.151, for I345d11e: a host list that names

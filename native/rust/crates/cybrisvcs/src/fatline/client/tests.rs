@@ -30,7 +30,6 @@
 //! ANSWER_MARGIN, so that each one ends in seconds.
 
 use std::fs;
-use std::thread;
 use std::time::{Duration, Instant};
 
 use serde_json::json;
@@ -38,10 +37,10 @@ use testkit::dir::TestDir;
 
 use super::*;
 use crate::fatline::end::{WaitEndError, wait_end};
-use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Fake, Kept, REPLY_WAIT, client_peer, fake_ssh, host_peer, job, serving, work,
+  Fake, Kept, REPLY_WAIT, Turn, client_peer, fake_ssh, hello_ok, host_peer, job, methods_of,
+  requests, response_line, scripted, serving, work,
 };
 use crate::model::calls::{Caller, JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
@@ -52,111 +51,6 @@ use crate::wire::Budget;
 use crate::wire::envelope::Response;
 use crate::wire::line::{MAX_LINE_BYTES, decode_line, encode_line};
 use crate::wire::version::ProtoVersion;
-
-/// One step of a scripted host.
-enum Step {
-  /// Read the client's next line, then write this line.
-  Answer(Vec<u8>),
-  /// Write this line, and read nothing.
-  Say(Vec<u8>),
-  /// Read the client's next line, then close the stream.
-  ReadThenClose,
-  /// Read the client's next line, wait this long, then write this line.
-  AnswerAfter(Duration, Vec<u8>),
-  /// Read the client's next line, then give no answer and keep the stream
-  /// open for this long, and take each other line that comes in that time.
-  ReadThenListen(Duration),
-}
-
-/// A host that runs the script on a thread of its own, and then closes its
-/// stream. It gives the client's end of the stream, and a handle whose join
-/// gives each line that the host read.
-fn scripted(script: Vec<Step>) -> (UnixStream, thread::JoinHandle<Vec<Vec<u8>>>) {
-  let (ours, theirs) = UnixStream::pair().unwrap();
-  ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  theirs.set_read_timeout(Some(REPLY_WAIT)).unwrap();
-  let host = thread::spawn(move || {
-    let mut reader = BufReader::new(theirs.try_clone().unwrap());
-    let mut writer = theirs;
-    let mut read = Vec::new();
-    for step in script {
-      match step {
-        Step::Say(line) => write_line(&mut writer, &line).unwrap(),
-        Step::Answer(line) => match read_line(&mut reader).unwrap() {
-          LineRead::Line(got) => {
-            read.push(got);
-            write_line(&mut writer, &line).unwrap();
-          }
-          other => panic!("the host read {other:?}, and a line was due"),
-        },
-        Step::ReadThenClose => {
-          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
-            read.push(got);
-          }
-          break;
-        }
-        Step::AnswerAfter(delay, line) => match read_line(&mut reader).unwrap() {
-          LineRead::Line(got) => {
-            read.push(got);
-            thread::sleep(delay);
-            write_line(&mut writer, &line).unwrap();
-          }
-          other => panic!("the host read {other:?}, and a line was due"),
-        },
-        Step::ReadThenListen(listen) => {
-          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
-            read.push(got);
-          }
-          // The read ends with an error when the listen passes.
-          reader.get_ref().set_read_timeout(Some(listen)).unwrap();
-          while let Ok(LineRead::Line(got)) = read_line(&mut reader) {
-            read.push(got);
-          }
-          break;
-        }
-      }
-    }
-    read
-  });
-  (ours, host)
-}
-
-/// A response on one line.
-fn line(response: Response) -> Vec<u8> {
-  encode_line(&Message::Response(response)).unwrap()
-}
-
-/// The host's answer to hello, as serve gives it on a host with no mirror.
-fn hello_ok() -> Vec<u8> {
-  let ok = HelloOk {
-    proto: CURRENT,
-    peer: host_peer(),
-    methods: served(&Fake::default(), &Caller::Local)
-      .into_iter()
-      .map(|method| method.as_str().to_owned())
-      .collect(),
-  };
-  line(Response::ok(Id::Num(1), &ok).unwrap())
-}
-
-/// Each request that a scripted host read, in order.
-fn requests(lines: &[Vec<u8>]) -> Vec<Request> {
-  lines
-    .iter()
-    .map(|line| match decode_line(line).unwrap() {
-      Message::Request(request) => request,
-      other => panic!("the host read {other:?}, and a request was due"),
-    })
-    .collect()
-}
-
-/// The method of each request that a scripted host read, in order.
-fn methods(lines: &[Vec<u8>]) -> Vec<String> {
-  requests(lines)
-    .iter()
-    .map(|request| request.method().to_owned())
-    .collect()
-}
 
 #[test]
 fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve() {
@@ -188,9 +82,9 @@ fn the_client_says_hello_first_and_then_makes_one_call_at_a_time_through_serve()
 
 #[test]
 fn a_traced_client_writes_each_line_of_its_session_to_the_trace_as_it_went_on_the_stream() {
-  let facts = line(Response::ok(Id::Num(2), &json!({ "host": "h" })).unwrap());
+  let facts = response_line(Response::ok(Id::Num(2), &json!({ "host": "h" })).unwrap());
   let answers = [hello_ok(), facts];
-  let (stream, host) = scripted(answers.iter().cloned().map(Step::Answer).collect());
+  let (stream, host) = scripted(answers.iter().cloned().map(Turn::Answer).collect());
   let kept = Kept::default();
   let trace = Some(Trace::to(kept.clone()));
   let mut client = Client::greet(stream, &client_peer(), None, trace).unwrap();
@@ -275,31 +169,31 @@ fn a_host_that_speaks_another_version_is_a_version_error() {
     format!("this host speaks {newer}"),
     format!("connect with a client that speaks {newer}"),
   );
-  let reply = line(Response::error(Some(Id::Num(1)), error));
-  let (stream, host) = scripted(vec![Step::Answer(reply)]);
+  let reply = response_line(Response::error(Some(Id::Num(1)), error));
+  let (stream, host) = scripted(vec![Turn::Answer(reply)]);
   assert!(matches!(
     Client::over(stream, &client_peer()),
     Err(ClientError::Version(object)) if object.kind() == ErrorKind::ProtoVersion
   ));
-  assert_eq!(methods(&host.join().unwrap()), ["hello"]);
+  assert_eq!(methods_of(&host.join().unwrap()), ["hello"]);
 }
 
 #[test]
 fn a_stream_that_closes_before_the_answer_is_closed() {
-  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::ReadThenClose]);
+  let (stream, host) = scripted(vec![Turn::Answer(hello_ok()), Turn::ReadThenClose]);
   let mut client = Client::over(stream, &client_peer()).unwrap();
   assert!(matches!(
     client.call_bare::<Value>(Method::Facts),
     Err(ClientError::Closed)
   ));
-  assert_eq!(methods(&host.join().unwrap()), ["hello", "facts"]);
+  assert_eq!(methods_of(&host.join().unwrap()), ["hello", "facts"]);
 }
 
 #[test]
 fn an_answer_for_another_id_is_other_id() {
   let other = Id::Num(u64::MAX);
-  let reply = line(Response::ok(other.clone(), &json!({})).unwrap());
-  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(reply)]);
+  let reply = response_line(Response::ok(other.clone(), &json!({})).unwrap());
+  let (stream, host) = scripted(vec![Turn::Answer(hello_ok()), Turn::Answer(reply)]);
   let mut client = Client::over(stream, &client_peer()).unwrap();
   let outcome = client.call_bare::<Value>(Method::Facts);
   let read = requests(&host.join().unwrap());
@@ -316,7 +210,7 @@ fn an_answer_for_another_id_is_other_id() {
 fn a_line_over_the_limit_from_the_host_is_unreadable_and_a_call_over_it_sends_nothing() {
   let mut over = vec![b' '; MAX_LINE_BYTES];
   over.push(b'\n');
-  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(over)]);
+  let (stream, host) = scripted(vec![Turn::Answer(hello_ok()), Turn::Answer(over)]);
   let mut client = Client::over(stream, &client_peer()).unwrap();
   let big = json!({ "pad": "x".repeat(MAX_LINE_BYTES) });
   assert!(matches!(
@@ -328,7 +222,7 @@ fn a_line_over_the_limit_from_the_host_is_unreadable_and_a_call_over_it_sends_no
     other => panic!("a line over the limit was due, and the call gave {other:?}"),
   }
   assert_eq!(
-    methods(&host.join().unwrap()),
+    methods_of(&host.join().unwrap()),
     ["hello", "facts"],
     "the call over the limit was sent"
   );
@@ -341,7 +235,7 @@ fn a_connection_that_the_host_refuses_at_once_is_refused_with_its_kind() {
     "the host has as many connections open as its policy allows",
     "connect again later",
   );
-  let (stream, host) = scripted(vec![Step::Say(line(Response::error(None, busy)))]);
+  let (stream, host) = scripted(vec![Turn::Say(response_line(Response::error(None, busy)))]);
   assert!(matches!(
     Client::over(stream, &client_peer()),
     Err(ClientError::Refused(object)) if object.kind() == ErrorKind::Busy
@@ -352,7 +246,7 @@ fn a_connection_that_the_host_refuses_at_once_is_refused_with_its_kind() {
 #[test]
 fn a_host_that_sends_a_request_in_place_of_an_answer_is_not_a_response() {
   let request = encode_line(&Message::Request(Request::bare(Id::Num(1), Method::Facts))).unwrap();
-  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::Answer(request)]);
+  let (stream, host) = scripted(vec![Turn::Answer(hello_ok()), Turn::Answer(request)]);
   let mut client = Client::over(stream, &client_peer()).unwrap();
   assert!(matches!(
     client.call_bare::<Value>(Method::Facts),
@@ -671,8 +565,11 @@ fn a_call_whose_answer_comes_after_the_margin_but_within_its_bound_and_the_margi
   let late = TEST_MARGIN + (TEST_BOUND / 2);
   let answer = json!({ "jobs": [], "bound_passed": true });
   let (stream, host) = scripted(vec![
-    Step::Answer(hello_ok()),
-    Step::AnswerAfter(late, line(Response::ok(Id::Num(2), &answer).unwrap())),
+    Turn::Answer(hello_ok()),
+    Turn::AnswerAfter(
+      late,
+      response_line(Response::ok(Id::Num(2), &answer).unwrap()),
+    ),
   ]);
   let mut client = Client::over(stream, &client_peer())
     .unwrap()
@@ -681,7 +578,7 @@ fn a_call_whose_answer_comes_after_the_margin_but_within_its_bound_and_the_margi
     .call_bounded(Method::Wait, &test_wait(), TEST_BOUND)
     .unwrap();
   assert_eq!(got, answer);
-  assert_eq!(methods(&host.join().unwrap()), ["hello", "wait"]);
+  assert_eq!(methods_of(&host.join().unwrap()), ["hello", "wait"]);
 }
 
 /// AT-f40ef29e.1: a call that gets no answer ends with no answer within its
@@ -690,7 +587,7 @@ fn a_call_whose_answer_comes_after_the_margin_but_within_its_bound_and_the_margi
 #[test]
 fn a_call_that_gets_no_answer_sends_nothing_more_so_its_job_goes_on() {
   let listen = TEST_BOUND + TEST_MARGIN + SLACK;
-  let (stream, host) = scripted(vec![Step::Answer(hello_ok()), Step::ReadThenListen(listen)]);
+  let (stream, host) = scripted(vec![Turn::Answer(hello_ok()), Turn::ReadThenListen(listen)]);
   let mut client = Client::over(stream, &client_peer())
     .unwrap()
     .with_answer_margin(TEST_MARGIN);
@@ -711,7 +608,7 @@ fn a_call_that_gets_no_answer_sends_nothing_more_so_its_job_goes_on() {
   // sent after the error would reach the host.
   let read = host.join().unwrap();
   drop(client);
-  assert_eq!(methods(&read), ["hello", "wait"]);
+  assert_eq!(methods_of(&read), ["hello", "wait"]);
 }
 
 /// The ssh of the approver's verbs, to a host.

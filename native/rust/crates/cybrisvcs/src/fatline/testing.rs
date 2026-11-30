@@ -6,13 +6,13 @@
 //! through the feature `testing`, which only a dev-dependency turns on, so
 //! no binary links it.
 
-// The fake fails as a test does, by unwrap. So this module alone allows the
-// lint that the crate denies.
-#![allow(clippy::unwrap_used)]
+// The fake and the scripted host fail as a test does, by unwrap and panic. So
+// this module alone allows the lints that the crate denies.
+#![allow(clippy::unwrap_used, clippy::panic)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::io::{self, Write};
+use std::io::{self, BufReader, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::panic::{self, AssertUnwindSafe};
@@ -27,7 +27,8 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::fatline::client::Ssh;
-use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve};
+use crate::fatline::lines::{LineRead, read_line, write_line};
+use crate::fatline::serve::{Answer, Config, Mirror, ServeError, serve, served};
 use crate::model::calls::{
   ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, ParkedJob,
   ParkedTask, Submit, Submitted, Surface, Wait, Waited,
@@ -48,9 +49,13 @@ use crate::model::verbs::ArgsShape;
 use crate::model::verdict::{Reason, Tally, Verdict, Why};
 use crate::model::work::{Does, OnFail, Run, Step, Work, Workspace};
 use crate::wire::budget::Budget;
+use crate::wire::envelope::{Id, Message, Request, Response};
+use crate::wire::hello::HelloOk;
+use crate::wire::line::{decode_line, encode_line};
 use crate::wire::method::Method;
 use crate::wire::shown::{self, Shown};
 use crate::wire::untrusted::Untrusted;
+use crate::wire::version::CURRENT;
 
 // The peers of a test come from the wire's own test helpers, so the tests
 // of the wire need nothing of fatline.
@@ -836,4 +841,115 @@ pub fn verifies(dir: &Path, line: &str, namespace: &str, text: &[u8], signature:
     .unwrap();
   child.stdin.take().unwrap().write_all(text).unwrap();
   child.wait().unwrap().success()
+}
+
+/// One turn of a scripted host: a test's host that speaks lines on a
+/// stream by a script, with no serve and no facade.
+pub enum Turn {
+  /// Read the client's next line, then write this line.
+  Answer(Vec<u8>),
+  /// Write this line, and read nothing.
+  Say(Vec<u8>),
+  /// Read the client's next line, then close the stream.
+  ReadThenClose,
+  /// Read the client's next line, wait this long, then write this line.
+  AnswerAfter(Duration, Vec<u8>),
+  /// Read the client's next line, then give no answer and keep the stream
+  /// open for this long, and take each other line that comes in that time.
+  ReadThenListen(Duration),
+}
+
+/// A host that runs the script on a thread of its own, and then closes its
+/// stream. It gives the client's end of the stream, and a handle whose join
+/// gives each line that the host read.
+pub fn scripted(script: Vec<Turn>) -> (UnixStream, thread::JoinHandle<Vec<Vec<u8>>>) {
+  let (ours, theirs) = UnixStream::pair().unwrap();
+  ours.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  theirs.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  let host = thread::spawn(move || {
+    let mut reader = BufReader::new(theirs.try_clone().unwrap());
+    let mut writer = theirs;
+    let mut read = Vec::new();
+    for step in script {
+      match step {
+        Turn::Say(line) => write_line(&mut writer, &line).unwrap(),
+        Turn::Answer(line) => match read_line(&mut reader).unwrap() {
+          LineRead::Line(got) => {
+            read.push(got);
+            write_line(&mut writer, &line).unwrap();
+          }
+          other => panic!("the host read {other:?}, and a line was due"),
+        },
+        Turn::ReadThenClose => {
+          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
+            read.push(got);
+          }
+          break;
+        }
+        Turn::AnswerAfter(delay, line) => match read_line(&mut reader).unwrap() {
+          LineRead::Line(got) => {
+            read.push(got);
+            thread::sleep(delay);
+            write_line(&mut writer, &line).unwrap();
+          }
+          other => panic!("the host read {other:?}, and a line was due"),
+        },
+        Turn::ReadThenListen(listen) => {
+          if let LineRead::Line(got) = read_line(&mut reader).unwrap() {
+            read.push(got);
+          }
+          // The read ends with an error when the listen passes.
+          reader.get_ref().set_read_timeout(Some(listen)).unwrap();
+          while let Ok(LineRead::Line(got)) = read_line(&mut reader) {
+            read.push(got);
+          }
+          break;
+        }
+      }
+    }
+    read
+  });
+  (ours, host)
+}
+
+/// A response on one line.
+pub fn response_line(response: Response) -> Vec<u8> {
+  encode_line(&Message::Response(response)).unwrap()
+}
+
+/// One response line with `result`, for the request of `id`.
+pub fn answer_line<T: Serialize>(id: u64, result: &T) -> Vec<u8> {
+  response_line(Response::ok(Id::Num(id), result).unwrap())
+}
+
+/// The host's answer to hello, as serve gives it on a host with no mirror.
+pub fn hello_ok() -> Vec<u8> {
+  let ok = HelloOk {
+    proto: CURRENT,
+    peer: host_peer(),
+    methods: served(&Fake::default(), &Caller::Local)
+      .into_iter()
+      .map(|method| method.as_str().to_owned())
+      .collect(),
+  };
+  answer_line(1, &ok)
+}
+
+/// Each request that a scripted host read, in order.
+pub fn requests(lines: &[Vec<u8>]) -> Vec<Request> {
+  lines
+    .iter()
+    .map(|line| match decode_line(line).unwrap() {
+      Message::Request(request) => request,
+      other => panic!("the host read {other:?}, and a request was due"),
+    })
+    .collect()
+}
+
+/// The method of each request that a scripted host read, in order.
+pub fn methods_of(lines: &[Vec<u8>]) -> Vec<String> {
+  requests(lines)
+    .iter()
+    .map(|request| request.method().to_owned())
+    .collect()
 }
