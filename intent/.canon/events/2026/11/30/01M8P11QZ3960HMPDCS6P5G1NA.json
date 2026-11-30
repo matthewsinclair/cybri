@@ -1,0 +1,17 @@
+{
+  "id": "01M8P11QZ3960HMPDCS6P5G1NA",
+  "ts": "2026-11-30T10:47:13.123Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-11-30 10:47Z by date -u: one more effect of hv's decision 104, on the chain. dc's Linux test of window 2 (the chain's step try-linux-w2, with --reds) installs from window 1's scripts, as the live install on kovacs, and then runs the second form from the bank's checkout. After I615d0ec's commit, the tip's layout.zsh is not window 1's, so the second form at the tip stops by design (install.zsh:673), and each case of window 2 would fail at the tip. So the chain runs that step on the commit before I615d0ec's, the one that package 11 runs, and each other step on the tip. Then the chain tests the second form on the exact commit that kovacs gets, which decision 104 lists as not run. dc's driver takes that commit as a second argument, and checks that it is the tip's parent and that native/ is the same at both. The Linux plants of that step apply to that commit, and try-macos.zsh's plants, which include I615d0ec's, to the tip. Object if the chain must stay on the tip alone: the other way is to leave the cases of window 2 out of the chain.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8P1264GQ7QS9ZSKA7033KP5",
+  "ts": "2026-11-30T10:47:27.632Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-11-30 10:45Z by date -u, sent then by live message, Re: your 10:44Z on the probe in package 11: the probe runs after the second form and the restart, from the same checkout as the install (the commit before I615d0ec's), so its calls of cybrid running, cybrid places, and the names command reach the new cybrid in the bin dir. One premise of the question is short: in the probe, each of those calls is a check, not a stop. An old cybrid gives NOT and the probe goes on; your condition on point 2 stops the remove only. If the notice holds a probe before the act, that probe runs from the install's own revision, the clone in dc's work dir on kovacs, whose checks match the live install. These lines are now in the notes of the notice (dc's scratch, 20261129/hb/p12-design.md).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

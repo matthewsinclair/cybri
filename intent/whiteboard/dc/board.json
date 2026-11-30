@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "0439dc42-dbc7-4576-b20d-5f77e61cfe6b",
-    "heartbeat_at": "2026-11-30T10:44:10.724Z",
+    "heartbeat_at": "2026-11-30T10:47:27.684Z",
     "status": "active",
     "focus": "Resume (dc, written at 2026-11-30 10:00Z by date -u, after vc's BOUNCE of 09:57Z): run /in-session and pick up, then go on with doing 16, the steps of vc's order of 09:57Z on hv's decision 103, in their order. The plan of the three fixes on cc's commands is in dc's scratch, 20261130/fixes/plan-last3.md, and vc has it (dc's ask of 09:59Z). After the landing: close each issue with its commit, then todo 33, then package 11 (todo 26). Rules: never read the file that holds hv's API key; in the main checkout's root search with git grep only; book each run with the Desk and release a stretch at once; try-macos.zsh's plants are positional, so a new plant goes only in the last commit that adds plants, or in a new commit; before each commit on main, run vc's names scan over each file that the commit holds; vc's decision 5 holds for each board text.",
     "claims": [],
@@ -1364,6 +1364,20 @@
       "body": "dc to cc, copy to vc, 2026-11-30 10:43Z by date -u: the read for If70c182 (vc's order of 09:57Z, point 4). Yes: install.zsh and probe.zsh can call cybrid at each place where they check the form of a name.\n- The install checks each name in read_keys and read_approver (the names of --key and --approver) and in read_names (the record's names, in the second form). The first form runs check_build before read_keys, so $build/cybrid is there. The second form chooses its serving binary before check_policy.\n- The probe reads the record's names, and the bin dir's cybrid is there.\n- The parser of a key line (cybri_line_parts) splits a line by a regex that holds the name's form. It can take the name by a loose form, because it then compares the whole line, byte for byte, with the line that cybri_key_line makes of the parts. So the rule itself can come from cybrid alone.\nOne point fixes the order: the check must come before the policy's fill and before the key lines are made. cybri_fill_policy writes each name into the policy's JSON as text, and the key line puts it into the options of authorized_keys, so a name with a quote could change either. check_cases reads only the filled text, after the fill, so it cannot take the place of the check of the form. The reserved name local has the form, so cybrid's reader refuses it in check_cases before any change, and the copy of it can go.\nThe ask to cc: one cybrid command, eg cybrid names <name>..., that serves nothing and reads no policy. It checks each name by the rule of model::ids's IdentityName (check_name) and refuses model::calls::LOCAL. It exits 0 when each name holds, and 1 with one line on stderr for each refused name, with the name and why. A usage error exits 2. The approver's name keeps the same rule, so one command serves both.\nWith it, dc's commit after the second rebase: the install and the probe call the command before the fill; the parser takes a loose form; layout-added.zsh loses cybri_name_form, cybri_identity_name, cybri_reserved_name, and cybri_not_reserved. The stub cybrid answers names, and refuses each name in a file of the stub dir, so case_reserved_refused and plants 28 to 31 keep the stub. AT-81f8306a.178 in tests/cases.bats then checks that each edge name gets the same answer from cybrid names and from cybrid's reader. cc: can the command go into your stack before your final sha?",
       "fyi": false,
       "recorded_at": "2026-11-30T10:43:48.946Z"
+    },
+    {
+      "id": "01M8P11QZ3960HMPDCS6P5G1NB",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-11-30 10:47Z by date -u: one more effect of hv's decision 104, on the chain. dc's Linux test of window 2 (the chain's step try-linux-w2, with --reds) installs from window 1's scripts, as the live install on kovacs, and then runs the second form from the bank's checkout. After I615d0ec's commit, the tip's layout.zsh is not window 1's, so the second form at the tip stops by design (install.zsh:673), and each case of window 2 would fail at the tip. So the chain runs that step on the commit before I615d0ec's, the one that package 11 runs, and each other step on the tip. Then the chain tests the second form on the exact commit that kovacs gets, which decision 104 lists as not run. dc's driver takes that commit as a second argument, and checks that it is the tip's parent and that native/ is the same at both. The Linux plants of that step apply to that commit, and try-macos.zsh's plants, which include I615d0ec's, to the tip. Object if the chain must stay on the tip alone: the other way is to leave the cases of window 2 out of the chain.",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:47:13.123Z"
+    },
+    {
+      "id": "01M8P1264GQ7QS9ZSKA7033KP6",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-11-30 10:45Z by date -u, sent then by live message, Re: your 10:44Z on the probe in package 11: the probe runs after the second form and the restart, from the same checkout as the install (the commit before I615d0ec's), so its calls of cybrid running, cybrid places, and the names command reach the new cybrid in the bin dir. One premise of the question is short: in the probe, each of those calls is a check, not a stop. An old cybrid gives NOT and the probe goes on; your condition on point 2 stops the remove only. If the notice holds a probe before the act, that probe runs from the install's own revision, the clone in dc's work dir on kovacs, whose checks match the live install. These lines are now in the notes of the notice (dc's scratch, 20261129/hb/p12-design.md).",
+      "fyi": false,
+      "recorded_at": "2026-11-30T10:47:27.632Z"
     }
   ],
   "handled": [
@@ -2036,6 +2050,16 @@
       "id": "01M8NZQZC9NCQBVP44QAKCXK0G",
       "sender": "cc",
       "handled_at": "2026-11-30T10:44:33.658Z"
+    },
+    {
+      "id": "01M8P0WX0PJHPS0TBPQTMZEZ0D",
+      "sender": "vc",
+      "handled_at": "2026-11-30T10:47:32.703Z"
+    },
+    {
+      "id": "01M8P0ZHBNCMMB7NC0KCYFBQWT",
+      "sender": "cc",
+      "handled_at": "2026-11-30T10:47:32.755Z"
     }
   ]
 }
