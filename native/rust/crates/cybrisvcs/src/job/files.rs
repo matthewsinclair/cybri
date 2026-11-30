@@ -77,10 +77,17 @@ pub struct JobSecrets {
   pub verbs: BTreeMap<VerbName, BTreeMap<String, SecretName>>,
 }
 
-/// The launcher's first argument for a task that gets secrets: cywkr then
-/// reads their variables from its stdin. cywkr defines it too, because it
-/// links no part of this library (hv's decision 22).
+/// cywkr's first argument for a task that gets secrets: cywkr then reads
+/// their variables from its stdin. cymgr puts it right after the launcher's
+/// own words, and cywkr reads it only as its first argument, so a task gets
+/// secrets only through a launcher that ends with cywkr
+/// ([`Program::takes_secrets`]). cywkr defines it too, because it links no
+/// part of this library (hv's decision 22).
 pub const SECRETS: &str = "--secrets";
+
+/// The file name of cywkr, the program that gives a task its environment
+/// and its secrets.
+pub const CYWKR: &str = "cywkr";
 
 /// A program and its first arguments.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -91,6 +98,20 @@ pub struct Program {
   /// The arguments that come first, before the ones that cymgr adds.
   #[serde(default)]
   pub args: Vec<String>,
+}
+
+impl Program {
+  /// True if [`SECRETS`] after this launcher's own words reaches cywkr as
+  /// its first argument: the launcher's last word, its last argument or its
+  /// path when it has none, names cywkr. So cywkr alone can take secrets,
+  /// and so can a wrapper whose last argument is cywkr's path.
+  pub fn takes_secrets(&self) -> bool {
+    let last = self
+      .args
+      .last()
+      .map_or(self.path.as_path(), |arg| Path::new(arg.as_str()));
+    last.file_name().is_some_and(|name| name == CYWKR)
+  }
 }
 
 /// Why cymgr refuses a job's spec.

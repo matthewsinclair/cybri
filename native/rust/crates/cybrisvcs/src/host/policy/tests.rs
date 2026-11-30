@@ -1163,6 +1163,35 @@ fn each_secret_is_one_of_the_policy_and_has_a_variable_of_its_own() {
   ));
 }
 
+// AT-81f8306a.167: a verb gets secrets only through a launcher that ends
+// with cywkr, so that --secrets reaches cywkr as its first argument
+// (I23ad93c). cywkr alone and a wrapper whose last argument is cywkr take
+// them, and the policy refuses each other launcher.
+#[test]
+fn a_verb_s_secrets_need_a_launcher_that_ends_with_cywkr() {
+  for (path, args) in [
+    ("/opt/cybri/bin/cywkr", json!([])),
+    ("/usr/bin/env", json!(["-i", "/opt/cybri/bin/cywkr"])),
+  ] {
+    let file = with(&["launcher"], json!({"path": path, "args": args}));
+    assert!(parse(&file).is_ok(), "{path} {args}");
+  }
+  for (path, args) in [
+    ("/usr/bin/env", json!(["-i"])),
+    ("/opt/cybri/bin/cywkr", json!(["--verbose"])),
+  ] {
+    let file = with(&["launcher"], json!({"path": path, "args": args}));
+    assert_eq!(
+      policy_error(&file),
+      PolicyError::SecretsLauncher {
+        repo: RepoName::parse("devbin").unwrap(),
+        verb: VerbName::parse("release").unwrap(),
+      },
+      "{path} {args}"
+    );
+  }
+}
+
 // AT-81f8306a.8: the policy gives a verb the lens tap or null, and refuses
 // each other lens (C1).
 #[test]

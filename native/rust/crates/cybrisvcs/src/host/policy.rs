@@ -238,6 +238,17 @@ pub enum PolicyError {
     /// The variable.
     env: String,
   },
+  /// A verb gets secrets, and the launcher cannot take them, because its
+  /// last word does not name cywkr ([`Program::takes_secrets`]).
+  #[error(
+    "verb {verb} of project {repo} gets secrets, and only a launcher that ends with cywkr can take them"
+  )]
+  SecretsLauncher {
+    /// The project.
+    repo: RepoName,
+    /// The verb.
+    verb: VerbName,
+  },
   /// A verb's lens is one that the host fills itself, or one that the
   /// policy cannot give.
   #[error(
@@ -385,8 +396,9 @@ impl Policy {
   }
 
   /// A verb's lens is tap or none, each of its secrets is a secret of the
-  /// policy whose variable the project's environment does not set, and its
-  /// arguments have a shape that an argument can fit.
+  /// policy whose variable the project's environment does not set, the
+  /// launcher can take a verb's secrets, and its arguments have a shape that
+  /// an argument can fit.
   fn check_verb(
     &self,
     repo: &RepoName,
@@ -399,6 +411,12 @@ impl Policy {
         repo: repo.clone(),
         verb: verb.clone(),
         lens,
+      });
+    }
+    if !spec.secrets.is_empty() && !self.launcher.takes_secrets() {
+      return Err(PolicyError::SecretsLauncher {
+        repo: repo.clone(),
+        verb: verb.clone(),
       });
     }
     for secret in &spec.secrets {
