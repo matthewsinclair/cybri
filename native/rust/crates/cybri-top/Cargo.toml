@@ -1,0 +1,38 @@
+[package]
+name = "cybri-top"
+description = "The view of the swarm: each host's cybrid, jobs, and tasks, with what they use."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+# The workspace manifest says why (IN-RS-TEST-003).
+autotests = false
+
+# The library carries the docs. The binary of the same name sets doc = false,
+# so that cargo doc writes no second page over the library's.
+# It is a thin main, so it sets test = false: the workspace manifest says why.
+[[bin]]
+name = "cybri-top"
+path = "src/main.rs"
+doc = false
+test = false
+
+[dependencies]
+cybrisvcs = { path = "../cybrisvcs" }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[dev-dependencies]
+# The tests of the view run against the fake of the facade. A
+# dev-dependency's feature stays out of the binary.
+cybrisvcs = { path = "../cybrisvcs", features = ["testing"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

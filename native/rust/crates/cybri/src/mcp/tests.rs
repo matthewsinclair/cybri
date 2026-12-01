@@ -57,6 +57,7 @@
 use std::cell::RefCell;
 use std::collections::{BTreeSet, VecDeque};
 
+use cybrisvcs::fatline::client::Ssh;
 use cybrisvcs::fatline::end::{Read, default_budget, end};
 use cybrisvcs::fatline::serve::served;
 use cybrisvcs::fatline::testing::{
@@ -1217,7 +1218,7 @@ fn a_failure_of_the_link_stops_the_list_with_a_failed_row_and_not_sent_rows_afte
 fn a_host_list_that_names_a_host_or_a_clone_twice_is_refused() {
   let host = r#"{ "socket": "/run/cybri/a.sock" }"#;
   let once = format!(r#"{{ "hosts": {{ "h1": {host} }}, "clones": {{ "devbin": "/src/a" }} }}"#);
-  assert!(serde_json::from_str::<ListShape>(&once).is_ok(), "{once}");
+  assert!(hosts::parse(once.as_bytes()).is_ok(), "{once}");
   let twice = [
     format!(r#"{{ "hosts": {{ "h1": {host}, "h1": {host} }} }}"#),
     format!(
@@ -1227,7 +1228,7 @@ fn a_host_list_that_names_a_host_or_a_clone_twice_is_refused() {
   assert!(
     twice
       .iter()
-      .all(|text| serde_json::from_str::<ListShape>(text).is_err()),
+      .all(|text| hosts::parse(text.as_bytes()).is_err()),
     "{twice:?}"
   );
 }
@@ -1244,19 +1245,20 @@ fn a_host_list_s_ssh_host_is_fatline_s_ssh_and_names_no_program() {
     "known_hosts": "/keys/known_hosts"
   });
   let text = json!({ "hosts": { "h1": { "ssh": ssh } } });
-  let list: ListShape = serde_json::from_value(text).unwrap();
+  let list = hosts::parse(text.to_string().as_bytes()).unwrap();
   let want = Ssh::new(
     "agent@host",
     Path::new("/keys/agent"),
     Path::new("/keys/known_hosts"),
   );
   assert!(
-    matches!(list.hosts.get("h1"), Some(HostShape::Ssh(read)) if *read == want),
+    matches!(list.hosts.get("h1"), Some(Endpoint::Ssh(read)) if *read == want),
     "{list:?}"
   );
   let mut named = ssh.clone();
   named["program"] = json!("/bin/sh");
-  let refused = serde_json::from_value::<ListShape>(json!({ "hosts": { "h1": { "ssh": named } } }));
+  let refused = json!({ "hosts": { "h1": { "ssh": named } } });
+  let refused = hosts::parse(refused.to_string().as_bytes());
   assert!(refused.is_err(), "{refused:?}");
 }
 

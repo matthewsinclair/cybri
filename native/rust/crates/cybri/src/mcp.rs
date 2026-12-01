@@ -53,8 +53,9 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh, socket_path_from_env};
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, socket_path_from_env};
 use cybrisvcs::fatline::end::{WaitEnd, WaitEndError, default_budget, wait_end};
+use cybrisvcs::fatline::hosts;
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
@@ -72,10 +73,9 @@ use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
 use cybrisvcs::wire::schema::{schema_of, shape_of};
-use cybrisvcs::wire::unique;
 use cybrisvcs::wire::{Budget, Method};
+use serde::Serialize;
 use serde::de::DeserializeOwned;
-use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
 use crate::cli::{Exit, MCP, TRACE, UsageError, Words, append, connect, peer, words};
@@ -670,26 +670,6 @@ impl Options {
       calls: given.path(CALLS),
     })
   }
-}
-
-/// The host list, as the human writes it.
-#[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ListShape {
-  // A file that a person writes refuses a host or a clone named twice, so
-  // it loses no entry.
-  #[serde(deserialize_with = "unique::map")]
-  hosts: BTreeMap<String, HostShape>,
-  #[serde(default, deserialize_with = "unique::map")]
-  clones: BTreeMap<RepoName, PathBuf>,
-}
-
-/// A host of the list: a socket, or a cybrid through ssh.
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
-enum HostShape {
-  Socket(PathBuf),
-  Ssh(Ssh),
 }
 
 /// Why the server cannot start.
@@ -1301,28 +1281,11 @@ fn failure(id: &Value, kind: ErrorKind, message: &str) -> Value {
 
 /// The server of a host list file.
 fn read_list(path: &Path) -> Result<Server, StartError> {
-  let unread = |why: String| StartError::Hosts {
+  let list = hosts::read(path).map_err(|error| StartError::Hosts {
     path: path.to_path_buf(),
-    why,
-  };
-  let bytes = fs::read(path).map_err(|error| unread(error.to_string()))?;
-  let list: ListShape =
-    serde_json::from_slice(&bytes).map_err(|error| unread(error.to_string()))?;
-  if list.hosts.is_empty() {
-    return Err(unread("it names no host".to_owned()));
-  }
-  let hosts = list
-    .hosts
-    .into_iter()
-    .map(|(name, host)| {
-      let endpoint = match host {
-        HostShape::Socket(path) => Endpoint::Socket(path),
-        HostShape::Ssh(ssh) => Endpoint::Ssh(ssh),
-      };
-      (name, endpoint)
-    })
-    .collect();
-  Ok(Server::new(hosts, list.clones))
+    why: error.to_string(),
+  })?;
+  Ok(Server::new(list.hosts, list.clones))
 }
 
 /// A file of the server's own, opened to append by the command line's

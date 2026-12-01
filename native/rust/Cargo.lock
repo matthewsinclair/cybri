@@ -59,6 +59,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cybri-top"
+version = "0.1.0"
+dependencies = [
+ "cybrisvcs",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "cybrid"
 version = "0.1.0"
 dependencies = [

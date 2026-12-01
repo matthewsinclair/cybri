@@ -338,8 +338,9 @@ impl Clock {
   }
 }
 
-/// The time now, for an entry of the comlog.
-pub(crate) fn wall_clock() -> Timestamp {
+/// The time now, for an entry of the comlog, and for a client's sample,
+/// eg cybri-top's.
+pub fn wall_clock() -> Timestamp {
   let unix_ms = match SystemTime::now().duration_since(UNIX_EPOCH) {
     Ok(since) => i64::try_from(since.as_millis()).unwrap_or(i64::MAX),
     Err(before) => i64::try_from(before.duration().as_millis()).map_or(i64::MIN, |ms| -ms),

@@ -20,6 +20,11 @@
 //! - [`parked`]: the client's check of the parked jobs that
 //!   `approvals.list` shows, against their works.
 //! - [`sign`]: the approver's signature of a grant, made with ssh-keygen.
+//! - [`hosts`]: the host list that a person writes, which cybri mcp and
+//!   cybri-top read: each host's name and endpoint, and each project's
+//!   clone.
+//! - [`swarm`]: the graph of cybri-top, the view of the swarm, and its
+//!   render, as pure functions.
 //! - `testing`, for tests only: a fake of the facade, and serve on a thread
 //!   of its own. Another crate's tests have it through the feature
 //!   `testing`.
@@ -31,11 +36,13 @@
 pub mod bridge;
 pub mod client;
 pub mod end;
+pub mod hosts;
 pub mod lines;
 pub mod parked;
 pub mod send;
 pub mod serve;
 pub mod sign;
+pub mod swarm;
 pub mod trace;
 pub mod window;
 

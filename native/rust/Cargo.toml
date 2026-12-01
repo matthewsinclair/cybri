@@ -3,6 +3,7 @@ resolver = "3"
 # Each member is named. testkit's sweep fails when the list and crates/ differ.
 members = [
   "crates/cybri",
+  "crates/cybri-top",
   "crates/cybrid",
   "crates/cybrisvcs",
   "crates/cywkr",

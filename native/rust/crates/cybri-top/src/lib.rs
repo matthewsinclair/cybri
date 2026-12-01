@@ -1,0 +1,374 @@
+//! cybri-top: the view of the swarm (STaeb93a7, hv's decision 117). It
+//! shows each host of a list, its cybrid, each live job, and each task of a
+//! live job, with what each uses, as `top` does for one machine.
+//!
+//! It is a thin coordinator: it parses its flags ([`parse`]), reads the host
+//! list, calls each host's cybrid on a connection of its own at the same
+//! time ([`sample`]), and prints what fatline's swarm makes of the answers
+//! (`cybrisvcs::fatline::swarm`). It writes nothing on any host: it calls
+//! `hello`, `facts`, and `jobs`, which only read.
+
+use std::ffi::{OsStr, OsString};
+use std::fmt::Display;
+use std::path::PathBuf;
+use std::process::ExitCode;
+use std::str::FromStr;
+use std::thread::{self, ScopedJoinHandle};
+use std::time::Duration;
+
+use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, socket_path_from_env};
+use cybrisvcs::fatline::hosts;
+use cybrisvcs::fatline::swarm::{self, Fault, HostNode, Reached, SCHEMA, Shape, Swarm};
+use cybrisvcs::job::run::wall_clock;
+use cybrisvcs::model::facts::Facts;
+use cybrisvcs::model::jobs::{Jobs, JobsOf};
+use cybrisvcs::wire::hello::Peer;
+use cybrisvcs::wire::{Budget, Method};
+
+/// The program's name, which it gives in its hello.
+pub const NAME: &str = "cybri-top";
+
+/// The flag that names the host list.
+pub const HOSTS: &str = "--hosts";
+/// The flag that asks for at most this many ended jobs of each host.
+pub const ENDED: &str = "--ended";
+/// The flag that gives a row for each task and each job's own cymgr.
+pub const WIDE: &str = "--wide";
+/// The flag that names the budget of each host's answer.
+pub const BUDGET: &str = "--budget";
+/// The flag that asks for the CPU values.
+pub const CPU: &str = "--cpu";
+/// The flag that names the seconds between two samples.
+pub const INTERVAL: &str = "--interval";
+/// The flag that prints JSON in the place of the text view.
+pub const JSON: &str = "--json";
+
+/// The flags that take a value.
+const VALUED: [&str; 4] = [HOSTS, ENDED, BUDGET, INTERVAL];
+
+/// The flags that take none.
+const SWITCHES: [&str; 3] = [WIDE, CPU, JSON];
+
+/// The seconds between two samples when `--interval` names none.
+pub const INTERVAL_DEFAULT_S: u64 = 2;
+
+/// The fewest seconds that `--interval` takes.
+pub const INTERVAL_MIN_S: u64 = 1;
+
+/// The most seconds that `--interval` takes.
+pub const INTERVAL_MAX_S: u64 = 60;
+
+/// The name of the host when no list is named: the local cybrid.
+pub const LOCAL: &str = "local";
+
+/// The exit of a run whose arguments are refused.
+const USAGE_EXIT: u8 = 2;
+
+/// The exit of a run that could not read its host list.
+const LIST_EXIT: u8 = 1;
+
+/// A host's fault when the thread that read it stopped.
+const STOPPED: &str = "the read of the host stopped";
+
+/// How cybri-top is used, with each flag from its one home.
+pub fn usage() -> String {
+  format!(
+    "usage: {NAME} [{HOSTS} <file>] [{ENDED} <count>] [{WIDE}] [{BUDGET} <bytes>] [{CPU}] [{INTERVAL} <seconds>] [{JSON}]\n"
+  )
+}
+
+/// What the arguments ask for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Options {
+  /// The host list, or none for the local cybrid.
+  pub hosts: Option<PathBuf>,
+  /// The params of each host's `jobs`.
+  pub jobs: JobsOf,
+  /// The shape of the text view.
+  pub shape: Shape,
+  /// The seconds between two samples, with `--cpu`.
+  pub interval_s: u64,
+  /// JSON in the place of the text view.
+  pub json: bool,
+}
+
+/// Why the arguments are refused.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum UsageError {
+  /// An argument that is no flag of cybri-top.
+  #[error("{0} is not an argument of {NAME}")]
+  Unknown(String),
+  /// A flag that came twice.
+  #[error("{0} comes twice")]
+  Twice(&'static str),
+  /// A flag with no value after it.
+  #[error("{0} needs a value")]
+  NoValue(&'static str),
+  /// A value that the flag does not take.
+  #[error("{flag} does not take {value}: {why}")]
+  Value {
+    /// The flag.
+    flag: &'static str,
+    /// The value.
+    value: String,
+    /// Why.
+    why: String,
+  },
+  /// `--interval` with nothing that samples twice.
+  #[error("{INTERVAL} needs {CPU}: with no CPU, {NAME} takes one sample")]
+  IntervalUnused,
+}
+
+/// Reads cybri-top's arguments, without `argv[0]`. Each flag comes at most
+/// once, and `--interval` comes only with `--cpu`, so cybri-top takes no
+/// flag that it does not use.
+pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
+  let mut valued: Vec<(&'static str, String)> = Vec::new();
+  let mut switches: Vec<&'static str> = Vec::new();
+  let mut args = args.iter();
+  while let Some(arg) = args.next() {
+    let arg = text(arg)?;
+    if let Some(flag) = VALUED.into_iter().find(|flag| *flag == arg) {
+      if valued.iter().any(|(given, _)| *given == flag) {
+        return Err(UsageError::Twice(flag));
+      }
+      let value = args.next().ok_or(UsageError::NoValue(flag))?;
+      valued.push((flag, text(value)?));
+    } else if let Some(flag) = SWITCHES.into_iter().find(|flag| *flag == arg) {
+      if switches.contains(&flag) {
+        return Err(UsageError::Twice(flag));
+      }
+      switches.push(flag);
+    } else {
+      return Err(UsageError::Unknown(arg));
+    }
+  }
+  let value = |flag: &str| value_of(&valued, flag);
+  let cpu = switches.contains(&CPU);
+  if value(INTERVAL).is_some() && !cpu {
+    return Err(UsageError::IntervalUnused);
+  }
+  let interval_s = match value(INTERVAL) {
+    Some(given) => interval(given)?,
+    None => INTERVAL_DEFAULT_S,
+  };
+  Ok(Options {
+    hosts: value(HOSTS).map(PathBuf::from),
+    jobs: JobsOf {
+      ended: number(ENDED, value(ENDED))?.unwrap_or_default(),
+      cpu,
+      budget: budget(value(BUDGET))?,
+    },
+    shape: Shape {
+      wide: switches.contains(&WIDE),
+      cpu,
+    },
+    interval_s,
+    json: switches.contains(&JSON),
+  })
+}
+
+/// The value that came with `flag`, if it came.
+fn value_of<'a>(valued: &'a [(&'static str, String)], flag: &str) -> Option<&'a str> {
+  let found = valued.iter().find(|(given, _)| *given == flag);
+  found.map(|(_, value)| value.as_str())
+}
+
+/// An argument as text.
+fn text(arg: &OsStr) -> Result<String, UsageError> {
+  arg
+    .to_str()
+    .map(str::to_owned)
+    .ok_or_else(|| UsageError::Unknown(arg.to_string_lossy().into_owned()))
+}
+
+/// A whole number, as `flag` takes it.
+fn number<T: FromStr>(flag: &'static str, given: Option<&str>) -> Result<Option<T>, UsageError>
+where
+  T::Err: Display,
+{
+  given
+    .map(|given| {
+      given.parse().map_err(|error: T::Err| UsageError::Value {
+        flag,
+        value: given.to_owned(),
+        why: error.to_string(),
+      })
+    })
+    .transpose()
+}
+
+/// The budget of `--budget`, which the wire's own rule checks, or the
+/// default.
+fn budget(given: Option<&str>) -> Result<Budget, UsageError> {
+  let Some(bytes) = number::<u32>(BUDGET, given)? else {
+    return Ok(Budget::default());
+  };
+  Budget::new(bytes).map_err(|error| UsageError::Value {
+    flag: BUDGET,
+    value: bytes.to_string(),
+    why: error.to_string(),
+  })
+}
+
+/// The seconds of `--interval`, from [`INTERVAL_MIN_S`] to
+/// [`INTERVAL_MAX_S`].
+fn interval(given: &str) -> Result<u64, UsageError> {
+  let seconds = number::<u64>(INTERVAL, Some(given))?.unwrap_or(INTERVAL_DEFAULT_S);
+  if (INTERVAL_MIN_S..=INTERVAL_MAX_S).contains(&seconds) {
+    Ok(seconds)
+  } else {
+    Err(UsageError::Value {
+      flag: INTERVAL,
+      value: given.to_owned(),
+      why: format!("it takes {INTERVAL_MIN_S} to {INTERVAL_MAX_S} seconds"),
+    })
+  }
+}
+
+/// cybri-top's peer in its hello.
+pub fn peer() -> Peer {
+  Peer {
+    name: NAME.to_owned(),
+    version: env!("CARGO_PKG_VERSION").to_owned(),
+  }
+}
+
+/// Reads one sample of each host, each on a connection of its own, at the
+/// same time, in the order of `hosts`. A host that cannot be reached, or
+/// that refuses, is a node with its fault, and the other hosts' nodes are
+/// whole.
+pub fn sample(
+  hosts: &[(String, Endpoint)],
+  asked: &JobsOf,
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+) -> Vec<HostNode> {
+  thread::scope(|scope| {
+    let reads: Vec<_> = hosts
+      .iter()
+      .map(|(name, endpoint)| {
+        scope.spawn(move || swarm::node(name, read(endpoint, asked, connect)))
+      })
+      .collect();
+    reads
+      .into_iter()
+      .zip(hosts)
+      .map(|(read, (name, _))| joined_node(read, name))
+      .collect()
+  })
+}
+
+/// The node of a host's read, or its fault when its thread stopped.
+fn joined_node(read: ScopedJoinHandle<'_, HostNode>, name: &str) -> HostNode {
+  match read.join() {
+    Ok(node) => node,
+    Err(_) => swarm::node(name, Err(Fault::Failed(STOPPED.to_owned()))),
+  }
+}
+
+/// Reads one host: its hello, its facts, and its jobs when its hello names
+/// them.
+fn read(
+  endpoint: &Endpoint,
+  asked: &JobsOf,
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+) -> Result<Reached, Fault> {
+  let mut client = connect(endpoint).map_err(|error| Fault::of(&error))?;
+  let hello = client.host().clone();
+  let facts: Result<Facts, Fault> = client
+    .call_bare(Method::Facts)
+    .map_err(|error| Fault::of(&error));
+  let served = hello
+    .methods
+    .iter()
+    .any(|name| name == Method::Jobs.as_str());
+  let jobs = served.then(|| {
+    let jobs: Result<Jobs, ClientError> = client.call(Method::Jobs, asked);
+    jobs.map_err(|error| Fault::of(&error))
+  });
+  Ok(Reached { hello, facts, jobs })
+}
+
+/// The swarm: one sample, or with `--cpu` two samples, the interval apart,
+/// with the CPU percent of the second from both.
+pub fn swarm(
+  options: &Options,
+  hosts: &[(String, Endpoint)],
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+  wait: &dyn Fn(Duration),
+) -> Swarm {
+  let take = || Swarm {
+    schema: SCHEMA,
+    at: wall_clock(),
+    interval_s: options.shape.cpu.then_some(options.interval_s),
+    hosts: sample(hosts, &options.jobs, connect),
+  };
+  let first = take();
+  if !options.shape.cpu {
+    return first;
+  }
+  wait(Duration::from_secs(options.interval_s));
+  let mut second = take();
+  swarm::rates(&first, &mut second);
+  second
+}
+
+/// What cybri-top prints of a swarm: its JSON on one line, or the text
+/// view.
+pub fn printed(swarm: &Swarm, options: &Options) -> Result<String, serde_json::Error> {
+  if options.json {
+    Ok(serde_json::to_string(swarm)? + "\n")
+  } else {
+    Ok(swarm::text(&swarm::table(swarm, options.shape)))
+  }
+}
+
+/// The hosts that the options name: each host of the list, or the local
+/// cybrid.
+fn hosts_of(options: &Options) -> Result<Vec<(String, Endpoint)>, String> {
+  match &options.hosts {
+    Some(path) => {
+      let list = hosts::read(path)
+        .map_err(|error| format!("cannot read the host list {}: {error}", path.display()))?;
+      Ok(list.hosts.into_iter().collect())
+    }
+    None => {
+      let socket = socket_path_from_env()
+        .map_err(|error| format!("cannot find the local cybrid's socket: {error}"))?;
+      Ok(vec![(LOCAL.to_owned(), Endpoint::Socket(socket))])
+    }
+  }
+}
+
+/// Runs cybri-top: parses the arguments, reads the swarm, and prints it.
+pub fn main(args: &[OsString]) -> ExitCode {
+  let options = match parse(args) {
+    Ok(options) => options,
+    Err(error) => {
+      eprint!("{NAME}: {error}\n{}", usage());
+      return ExitCode::from(USAGE_EXIT);
+    }
+  };
+  let hosts = match hosts_of(&options) {
+    Ok(hosts) => hosts,
+    Err(words) => {
+      eprintln!("{NAME}: {words}");
+      return ExitCode::from(LIST_EXIT);
+    }
+  };
+  let connect = |endpoint: &Endpoint| Client::connect(endpoint, &peer());
+  let swarm = swarm(&options, &hosts, &connect, &thread::sleep);
+  match printed(&swarm, &options) {
+    Ok(text) => {
+      print!("{text}");
+      ExitCode::SUCCESS
+    }
+    Err(error) => {
+      eprintln!("{NAME}: cannot write the swarm as JSON: {error}");
+      ExitCode::FAILURE
+    }
+  }
+}
+
+#[cfg(test)]
+mod tests;

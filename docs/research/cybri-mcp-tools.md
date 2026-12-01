@@ -66,3 +66,15 @@ A Claude cannot send a bundle's chunks: that is binary data, and many calls. The
 ## What a5eb's criteria then claim
 
 AC-a5eb5e67.1 stays as it is: one Claude runs steps 1 and 2 through the tools, with no script. A test of the server drives each tool through the fake of the facade, as the command line's tests do, and checks the arguments, the answer, and a refusal as a tool error.
+
+## cybri-top
+
+`cybri-top` is the view of the swarm (STaeb93a7, hv's decision 117), a binary of its own beside `cybri`. It is no MCP tool: a person runs it. It reads the same host list as `cybri mcp --hosts`, through one reader in `cybrisvcs`, and calls `hello`, `facts`, and `jobs` on each host, which only read.
+
+- `--hosts <file>`: the host list. With none, the local cybrid.
+- `--ended <count>`: at most this many of each host's most recent ended jobs too.
+- `--wide`: a row for each task, and for each job's own cymgr.
+- `--budget <bytes>`: the budget of each host's answer to `jobs`.
+- `--cpu`: the CPU values, from two samples an interval apart. With none, one sample and no CPU value.
+- `--interval <seconds>`: the time between the two samples, from 1 to 60, 2 by default. It needs `--cpu`.
+- `--json`: one JSON document, `cybri.swarm/1`, in the place of the text view.
