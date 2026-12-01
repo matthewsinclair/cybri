@@ -1,0 +1,15 @@
+{
+  "id": "01M8SC6S6W0055EVX6EFSHKG0K",
+  "ts": "2026-12-01T17:59:55.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Ie2e0e7c (hv's decision 132, from hv's try of cybri-top --live): a host's fault fills the JOB column and pushes the later columns off a narrow screen. Next code cycle, with 081d. Options: the fault on its own line under the row, or cut to the JOB column's width; the JSON does not change."
+  }
+}

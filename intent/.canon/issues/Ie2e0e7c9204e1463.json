@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie2e0e7c9204e1463",
+  "origin": "01M8SC69H4TAAXYQW9J0P13537",
+  "realised": true,
+  "slug": "cybri-top-a-host-s-fault-fills-the-job-column-an",
+  "title": "cybri-top: a host's fault fills the JOB column and pushes the later columns off a narrow screen",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is wrong\n\nIn the Swarm view of `cybri-top` (STaeb93a7), the row of a host that cannot be reached, or that refuses, puts the fault's words in the JOB column, eg \"unreachable: ...\". These words are long, so the JOB column becomes as wide as them. The columns STATE, TASKS, CPU%, MEM, and AGE move far to the right, and they have nothing under them on that row. On a narrow terminal, their headers can fall off the right edge of the screen and of the text view.\n\nhv found it in the try of `cybri-top --live` on rhadamanth, before the cut of the code cycle of decision 122 (hv's decision 132). The stack lands as it is at chain 5's END. This issue is for the next code cycle, with 081d.\n\n## Where\n\n`cybrisvcs::fatline::swarm::host_rows` sets `Column::Job` to `fault.words()` for a host with a fault. `swarm::text` gives each column the width of its widest cell.\n\n## Options to weigh\n\n1. Put the fault on its own line under the host's row, outside the columns. The row keeps only HOST and CYBRID. The columns keep their widths. `fitted` must then count the fault's line as a line of the frame.\n2. Cut the fault's words to the JOB column's width, from the widest JOB cell of the other rows or a fixed bound, with a mark that the words are cut. The JSON keeps the full words.\n\nIn each option the JSON of `--json` and `--live --json` does not change. Only the text view changes. cc is authoritative on what the fault means, and ic on how the view shows it.\n\n## Done when\n\nOn a terminal of 80 columns, a swarm with an unreachable host shows each column's header, and the tests of the view cover a host with a fault beside a host with jobs.\n"
+}

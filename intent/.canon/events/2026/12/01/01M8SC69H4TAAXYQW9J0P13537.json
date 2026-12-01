@@ -1,0 +1,15 @@
+{
+  "id": "01M8SC69H4TAAXYQW9J0P13537",
+  "ts": "2026-12-01T17:59:39.813Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie2e0e7c9204e1463"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "cybri-top: a host's fault fills the JOB column and pushes the later columns off a narrow screen"
+  }
+}
