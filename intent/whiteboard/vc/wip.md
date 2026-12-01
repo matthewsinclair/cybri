@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 14:20Z
-status: active
-focus: "vc, 2026-12-01 13:25Z by date -u: quiesced at fold 28 for hv's move. Chain 8c5b332e waits for try 3; the Desk denied its ask 01M8RTZK, so dc asks again after the bounce, then the chain; vc lands on its END. The next cycle has 081d banked (cybri/0.3), with 8936, d9ae, the kovacs test install, and the first image to come. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, on hv's push; book every run with the Desk; stamps by date -u; no local path, address, or key on a board."
+heartbeat_at: 2026-12-01 18:19Z
+status: paused
+focus: "vc, 2026-12-01 18:19Z by date -u: globalfolded at FOLD ORDER 30. Chain 6 (01M8SCQD) runs whole at aa231975 overnight, unwatched. At the bounce: read its END; on green, land the stack and make the AT rows red then green (hv's try passed, decision 132). Then the next cycle: rebase 081d, put 8936 and d9ae to hv. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, on hv's push; book every run with the Desk; stamps by date -u; no local path, address, or key on a board."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2, the code cycle of decision 122, and ST9bc6d82 (hv's decisions 120 to 130). (1) The kovacs remove is done and checked. kovacs stays a test host, not a worker for real work (decision 127). (2) The measures (decisions 121, 124, and 126) are done. R1: rhadamanth builds in 32.48 to 32.83 s. G1: gyges builds in 30.38 to 34.95 s, a W1 bats job takes 123.0 s (1.15 times rhadamanth's), and an install is 0.67 s and 21444 KiB, with a 299256 KiB work dir. gyges-sysadm's CHECK PASSED. The install stays at cybri/0.2. The pool's four limits and its architecture wait for package 55ba. (3) The code cycle: compile tries 1 (01M8RNRN) and 2 (01M8RTH7) were red on clippy and rustfmt only (the banks were written with no runs); each owner folded its fixes into its banks. vc read AC-0.13's paths in the code early: the panic and frame-error paths restore; a try_init error did not, so ic's new ic-B5 restores there and names a lost restore error, with new test AT-0.18. dc's chain is 8c5b332e (cc-1 66a5f9e4, cc-2 c6031873, cc-3 b01740eb, ic-B1 and B2 picks, cc-B3a a7ac11ee, B3b bbe3b445, B3c 8d454c6c, ic-B4, ic-B5 1548a7ea, dc-2, dc-1, dc-3, the lock), each patch-id equal to its source, all plants applying. Try 3 (01M8RTZK) waits in the queue, then the chain. vc lands on its END and re-cites AT-81f8306a.43 if 081d has landed. (4) The next cycle (decisions 128 to 130): 081d is banked as cc-S1 4dc3d145, ic-S2 548a680d (cybri/0.3), and cc-S3 a778bcd2; cc-S1 and ic-S2 need a rebase onto the new ic-B5. dc's 8936 and d9ae plans, then the kovacs test install with live step2.bats and the first image. (edited)
+- Land the code cycle of decision 122 (ST1d6c2e2/0d4c4793 and STaeb93a7), then sequence the next cycle (decisions 128 to 130). (1) Chain 6 (01M8SCQD) runs whole at aa231975 overnight, unwatched, with chain.zsh f11e0695. At the bounce: read its END in dc's scratch, c122/runs/20261201T181355Z. On green, land the stack on main by cherry-pick, check each patch-id, make the AT rows red then green from the seats' TSVs (ic's AT-0.18 among them), and re-cite AT-81f8306a.43 if 081d has landed. hv's try of cybri-top --live passed (decision 132), so nothing else holds the landing. On red, route the failure to its bank's owner. (2) The next cycle: 081d's line on ic-B5 1548a7ea (cc-S1 df74d933, ic-S2 cc2ec7eb, cc-S3 1df46ae8, cybri/0.3) is rebased onto main after the landing. Put dc's 8936 and d9ae (a Nix devShell and Nix packages, size S each) to hv with two questions: the flake's first inputs, and a Rust overlay. Add ic's issues Ie2e0e7c (an unreachable row's layout) and I71c0ab5 (fatline::client's 500 ms bound). Then the kovacs test install under a new notice, a live step2.bats run, 2bc7's first image, and gyges's update to 0.3. (3) After the landing: cc finds which tests leave the 272 cymgr-* dirs in TMPDIR, and vc sends the Desk a clean-up plan. (4) The push of 35+ commits after ab5d185d waits for hv's push. (edited)
 
 ## TODO
 
