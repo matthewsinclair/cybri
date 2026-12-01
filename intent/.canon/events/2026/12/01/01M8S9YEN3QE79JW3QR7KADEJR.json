@@ -1,0 +1,15 @@
+{
+  "id": "01M8S9YEN3QE79JW3QR7KADEJR",
+  "ts": "2026-12-01T17:20:25.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Chain 5 and hv's try of cybri-top --live run side by side (hv directive 1 applied to this cycle). vc put one question to hv by the question dialog in vc's window on 2026-12-01, answered by 17:20Z by vc's clock. The question: \"Your new rule says you try a UI change from a local build before the final run. This cycle's UI change is cybri-top --live, the live terminal screen. Chain 5 is the cycle's final proof run, and it waits for its slot behind Intent's 3.6.1 run (about 25 min of rhadamanth to itself). ic is writing the steps for your try. Should chain 5 wait for your try?\" hv chose 'Run both (Recommended)': \"dc books chain 5 now, and you try --live from dc's local build while it waits or runs. If you find a miss, ic fixes it, and the chain runs once more (about 25 min). If you find none, the stack lands at the chain's END with no delay. I land nothing before your word on the try.\" The other option: 'Hold chain 5' (only the compile trial now, chain 5 after hv's word). So dc books chain 5 after a green compile try, ic writes the try recipe, and vc lands nothing before hv's word on the try. Source: hv on 2026-12-01, by the question dialog in vc's window. Wording: vc's; the labels in single quotes are vc's, and the text in double quotes is the text on hv's screen."
+  }
+}

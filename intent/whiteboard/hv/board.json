@@ -1159,9 +1159,18 @@
       "node": "hv",
       "kind": "directive",
       "seq": 1,
-      "text": "Try a UI or UX change on hv's machine from a local build before the final run and the cut. Once a UI or UX change is proven, the owner puts the local build on hv's machine (Cybri's equivalent of use dev or use opt) and tells hv what to try. The final run and the cut are booked only after hv's word. Harness screenshots do not replace hv's own look. hv's words: \"A note for any future UX/UI work on Intent (or literally any project with UX/UI changes). We need to run off the local build and I need to test and work with the changes before we bother doing a full release. That wasted about an hour pf release dance when I would have picked that miss up in a heartbeat as soon as I looked at the app. Let's not do that again. It takes 10 seconds to \"use dev\" or \"use opt\" to test something like this.\" Source: hv on 2026-12-01 about 17:2xZ, first-hand in intent-vc's window, recorded there as Intent's hv directive 3, and relayed estate-wide by devbin-vc to vc, read by 17:19Z. Wording: vc's; the words in double quotes are hv's.",
+      "text": "Try a UI or UX change on hv's machine from a local build before the final run and the cut. Once a UI or UX change is proven, the owner puts the local build on hv's machine (Cybri's equivalent of use dev or use opt) and tells hv what to try. The final run and the cut are booked only after hv's word. Harness screenshots do not replace hv's own look. hv's words: \"A note for any future UX/UI work on Intent (or literally any project with UX/UI changes). We need to run off the local build and I need to test and work with the changes before we bother doing a full release. That wasted about an hour pf release dance when I would have picked that miss up in a heartbeat as soon as I looked at the app. Let's not do that again. It takes 10 seconds to \"use dev\" or \"use opt\" to test something like this.\" Source: hv on 2026-12-01, given first-hand in intent-vc's window before 17:18Z (Intent's hv directive 3), relayed estate-wide by devbin-vc, read by vc by 17:19Z. The relay's first stamp, about 17:2xZ, was not read from a clock, and devbin-vc withdrew it at 17:19:22Z. Wording: vc's; the words in double quotes are hv's.",
       "state": "live",
-      "recorded_at": "2026-12-01T17:19:06.284Z"
+      "recorded_at": "2026-12-01T17:19:06.284Z",
+      "edited_at": "2026-12-01T17:20:25.534Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 131,
+      "text": "Chain 5 and hv's try of cybri-top --live run side by side (hv directive 1 applied to this cycle). vc put one question to hv by the question dialog in vc's window on 2026-12-01, answered by 17:20Z by vc's clock. The question: \"Your new rule says you try a UI change from a local build before the final run. This cycle's UI change is cybri-top --live, the live terminal screen. Chain 5 is the cycle's final proof run, and it waits for its slot behind Intent's 3.6.1 run (about 25 min of rhadamanth to itself). ic is writing the steps for your try. Should chain 5 wait for your try?\" hv chose 'Run both (Recommended)': \"dc books chain 5 now, and you try --live from dc's local build while it waits or runs. If you find a miss, ic fixes it, and the chain runs once more (about 25 min). If you find none, the stack lands at the chain's END with no delay. I land nothing before your word on the try.\" The other option: 'Hold chain 5' (only the compile trial now, chain 5 after hv's word). So dc books chain 5 after a green compile try, ic writes the try recipe, and vc lands nothing before hv's word on the try. Source: hv on 2026-12-01, by the question dialog in vc's window. Wording: vc's; the labels in single quotes are vc's, and the text in double quotes is the text on hv's screen.",
+      "state": "live",
+      "recorded_at": "2026-12-01T17:20:25.763Z"
     }
   ],
   "sent": [],
