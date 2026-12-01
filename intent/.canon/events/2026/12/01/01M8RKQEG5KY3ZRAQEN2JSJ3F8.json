@@ -1,0 +1,15 @@
+{
+  "id": "01M8RKQEG5KY3ZRAQEN2JSJ3F8",
+  "ts": "2026-12-01T10:52:07.557Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "G1 on gyges (ST9bc6d82's measures, decision 124): hv's go, typed in gyges-sysadm's session and relayed by devbin-vc at 10:52Z: 'yes and go'. 'yes' confirms devbin-vc as the relay; 'go' covers the install of the identity core and its one key line in authorized_keys, as notice 0f49ee5a says, for this act only. Its remove needs its own notice and hv's word."
+  }
+}

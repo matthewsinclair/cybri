@@ -1114,6 +1114,14 @@
       "text": "The Linux-only fixes of the code cycle (decision 122), with no Linux host after the kovacs remove. hv's answer in vc's window: 'Fix, test with stubs (Recommended)': cc's Ic9bb1eb and Ie336160 and dc's I893cef9 and I8311b73 go in the stack, each proved on rhadamanth with stubs for systemd and kovacs. step2.bats stays and has no live host until Cybri has a Linux host again. cc's oom-kill-after-restart test in step2 is left out.",
       "state": "live",
       "recorded_at": "2026-12-01T09:57:52.821Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 126,
+      "text": "G1 on gyges (ST9bc6d82's measures, decision 124): hv's go, typed in gyges-sysadm's session and relayed by devbin-vc at 10:52Z: 'yes and go'. 'yes' confirms devbin-vc as the relay; 'go' covers the install of the identity core and its one key line in authorized_keys, as notice 0f49ee5a says, for this act only. Its remove needs its own notice and hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-01T10:52:07.557Z"
     }
   ],
   "sent": [],
