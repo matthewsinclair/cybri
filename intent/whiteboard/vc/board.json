@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "60618034-0510-4132-87d6-1531bcefde73",
-    "heartbeat_at": "2026-12-01T09:48:23.081Z",
+    "heartbeat_at": "2026-12-01T11:55:12.417Z",
     "status": "active",
-    "focus": "vc, 2026-12-01 09:48Z by date -u: fold 26 bounced (devbin-vc, 09:47Z). Next: dc's kovacs remove (decision 120, ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J), granted by the Desk at devbin pc0138's END; dc sends START and END to the Desk for kovacs-sysadm. Go or stop on the spike waits for hv. Main is 87a838e9, 4 board commits not pushed; no push until hv types it. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; an allow line only after hv's word in vc's window; scan each board text against the names file before a commit; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only.",
+    "focus": "vc, 2026-12-01 11:54Z by date -u: folded at FOLD ORDER 27. This cycle's corrected stack waits for dc's compile try (01M8RNRN) and then the chain; vc lands on its END. The next cycle has 081d banked (cybri/0.3, decision 130), with 8936, d9ae, the kovacs test install, and the first image to come. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; an allow line only after hv's word in vc's window; scan each board text against the names file before a commit; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2 and the code cycle (hv's decisions 80 and 120 to 125). (1) The kovacs remove is done and checked (09:58Z). (2) The measures for ST9bc6d82: R1 is done (3 release builds on rhadamanth, 32.48 to 32.83 s). G1's notice (0f49ee5a) is with gyges-sysadm, which ACKs only after hv's own go and the relay address in its session. Then dc asks G1's slot. (3) The code cycle: all 13 banks are picked on dc/chain, with the lock 4857d4b1 on top (80 new crate versions, none moved, ratatui on crossterm alone). The chain is asked as 01M8RKM1 (alone, about 90 min, 37 red sets, test all, and check all with licences), behind two other projects' runs in the Desk's queue. vc lands on its END and reads AC-0.13's I/O-error and panic paths in the code.",
+      "text": "Sequence the build spike ST1d6c2e2, the code cycle of decision 122, and ST9bc6d82 (hv's decisions 120 to 130). (1) The kovacs remove is done and checked. kovacs stays a test host, not a worker for real work (decision 127). (2) The measures (decisions 121, 124, and 126) are done. R1: rhadamanth builds in 32.48 to 32.83 s. G1: gyges builds in 30.38 to 34.95 s, a W1 bats job takes 123.0 s (1.15 times rhadamanth's), and an install is 0.67 s and 21444 KiB, with a 299256 KiB work dir. gyges-sysadm's CHECK PASSED. The install stays at cybri/0.2. The pool's four limits and its architecture wait for package 55ba. (3) The code cycle: the first chain stopped at its first compile, in cc-B3b (seen clash) and ic-B2 (Timestamp's schema). Both are fixed: ic-B2 ca033d7f, cc-B3a to B3c 5d234b15, 0ab49dc2, and afce4d5d, ic-B4 824c1dbc, and ic-B5 9baa68b3. dc's compile try (01M8RNRN) waits in the queue, then the chain. vc lands on its END, re-cites AT-81f8306a.43 (renamed for 0.3), and reads AC-0.13's I/O-error and panic paths in the code. (4) The next cycle (decisions 128 to 130): 081d is banked as cc-S1 4dc3d145, ic-S2 548a680d (cybri/0.3), and cc-S3 a778bcd2. dc's 8936 and d9ae plans, then the kovacs test install with live step2.bats and the first image.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-12-01T10:51:23.070Z"
+      "edited_at": "2026-12-01T11:55:12.152Z"
     },
     {
       "node": "vc",

@@ -1,0 +1,16 @@
+{
+  "id": "01M8RQAYCR499BZBV5D3JDWV4R",
+  "ts": "2026-12-01T11:55:12.153Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2, the code cycle of decision 122, and ST9bc6d82 (hv's decisions 120 to 130). (1) The kovacs remove is done and checked. kovacs stays a test host, not a worker for real work (decision 127). (2) The measures (decisions 121, 124, and 126) are done. R1: rhadamanth builds in 32.48 to 32.83 s. G1: gyges builds in 30.38 to 34.95 s, a W1 bats job takes 123.0 s (1.15 times rhadamanth's), and an install is 0.67 s and 21444 KiB, with a 299256 KiB work dir. gyges-sysadm's CHECK PASSED. The install stays at cybri/0.2. The pool's four limits and its architecture wait for package 55ba. (3) The code cycle: the first chain stopped at its first compile, in cc-B3b (seen clash) and ic-B2 (Timestamp's schema). Both are fixed: ic-B2 ca033d7f, cc-B3a to B3c 5d234b15, 0ab49dc2, and afce4d5d, ic-B4 824c1dbc, and ic-B5 9baa68b3. dc's compile try (01M8RNRN) waits in the queue, then the chain. vc lands on its END, re-cites AT-81f8306a.43 (renamed for 0.3), and reads AC-0.13's I/O-error and panic paths in the code. (4) The next cycle (decisions 128 to 130): 081d is banked as cc-S1 4dc3d145, ic-S2 548a680d (cybri/0.3), and cc-S3 a778bcd2. dc's 8936 and d9ae plans, then the kovacs test install with live step2.bats and the first image."
+  }
+}

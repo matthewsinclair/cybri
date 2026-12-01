@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-01T09:49:00Z:v0.63: vc - bounce of fold 26, go on the spike, code cycle starts"
+verblock: "2026-12-01T11:55:00Z:v0.64: vc - fold 27, code cycle in chain, swarm next cycle"
 ---
 
 # Work In Progress
@@ -10,21 +10,23 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Package 81f8 is done (303a266c) and pushed (ab5d185d): the record run on kovacs is accepted (decisions 118 and 119). Next: the spike's remove on kovacs (decision 120), first in the Desk's queue. hv ruled go on the spike (decision 121): dc measures speed on gyges and the cost of each host's install, and then hv chooses the pool's limits and architecture (ST9bc6d82).**
+**ST1d6c2e2/0d4c4793 and STaeb93a7: the code cycle of decision 122. All 13 banks are in, with the fixes after the first chain stopped at its first compile (cc-B3b's seen clash, ic-B2's Timestamp schema). dc's compile try (01M8RNRN) waits in the Desk's queue, then the chain. vc lands on its END.**
 
-- The record run passed step2.bats 7 of 7, and its counts equal row kovacs-gates-job. The peak came from the journal (7.3G); the highest anon was 6.71 GiB, with no OOM kill. The gates lane stays at 8 GiB.
-- hv's try of the approver's key: approvals.list is empty, and the client refuses a grant of a job that is not parked, with nothing signed.
-- Open for the next code cycle: Ic9bb1eb (a cybrid restart loses a job's end and memory peak), I893cef9 (step2.bats checks its names before the submit), and the residuals of decision 112.
-- The spike's remove on kovacs (dc's todo 34): kovacs-sysadm ACKed notice 7072dab7, and ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued. After it, Cybri runs nothing on kovacs, which shares rhadamanth's hardware; gyges stays as the separate machine.
-- Before a go on the pool (ST9bc6d82), measure two points: speed on gyges against rhadamanth (kovacs ran 1333 s against the row's 1111 s), and the cost of each host's install.
+- The stack, in order: cc-1 66a5f9e4, cc-2 d1058d2e, cc-3 7ef58aa4, ic-B1 f38fdf8b, ic-B2 ca033d7f, cc-B3a 5d234b15, cc-B3b 0ab49dc2, cc-B3c afce4d5d, ic-B4 824c1dbc, ic-B5 9baa68b3, then dc-2, dc-1, and dc-3, and the lock commit (80 new crate versions, none moved, ratatui on crossterm alone).
+- At the landing: re-cite AT-81f8306a.43 if 081d has landed (its test is renamed for cybri/0.3), and read AC-0.13's I/O-error and panic paths in the code.
+- The Linux-only fixes land with stubs; their live proof on kovacs is in the next cycle (decision 129).
+- The kovacs remove is done and checked. kovacs stays a test host for Linux builds and tests, not a worker for real work (decision 127).
 
-**STaeb93a77076efadc: the Swarm view, as the binary `cybri-top` (decision 117). ic's design and 13 criteria are in, with hv's points of 2026-12-01 (decisions 114, 116, and 117). The next code cycle starts now (decision 122): ic builds it with Id5e5e97; cc has Ic9bb1eb and Ie336160; dc has I893cef9 and I8311b73. One stack, one booked proof chain, one release.**
+**ST9bc6d82: the Agentic Build Swarm. hv said go (decision 121). The measures are done: gyges builds Cybri as fast as rhadamanth (30.38 to 34.95 s against 32.48 to 32.83 s), and a bats job takes 1.15 times rhadamanth's time. The install on gyges stays at cybri/0.2 (decision 126).**
+
+- The next cycle (decision 128): 081d is banked (cc-S1 4dc3d145, ic-S2 548a680d, cc-S3 a778bcd2), with the bump to cybri/0.3 (decision 130). dc plans 8936 and d9ae.
+- With it: a kovacs test install under a new notice, a live step2.bats run, and the first image (2bc7) on kovacs, if kovacs can run a nested guest at a useful speed. The gyges install needs an update act to 0.3.
+- The pool's four limits and its architecture wait for package 55ba, with live prices. A Mac that builds Cybri needs libclang (vc's todo 49).
 
 ## Upcoming Work
 
 - The live proof of the seal lens on a real project, which waits for devbin's own release 0.1.37 (devbin's work, not Cybri's).
 - For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm; the lens records with declared filters, and the client's follow mode (decision 30).
-- ST9bc6d82, Agentic Build Swarm: hv said go (decision 121). No package starts before hv sets the pool's four limits and chooses its architecture from the prices, after dc's two measures.
 
 ## Rules
 
