@@ -1,0 +1,16 @@
+{
+  "id": "01M8SD6YG17TQFKGH8G7YP2ZCJ",
+  "ts": "2026-12-01T18:17:29.857Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "Banks waiting for dc's chain 6 (overnight). Code cycle of hv's decision 122, cc/top on d6fbbc87: cc-1 aebb3584 (Ie336160), cc-2 c9849b9a (Ic9bb1eb part 2, with holding() that waits for TaskStarted), cc-3 872f805b (Ic9bb1eb part 1), ic's 5f17062e and 1a8d91ab, cc-B3a 0d970bd2, cc-B3b 1ac7b2fa, cc-B3c 26dcc881 (AC-0.9's tests). Plants: c122/plants, 20 sets, SHA256SUMS 627874a5. Next cycle, 081d (ST9bc6d82): cc/frame-b5 on ic-B5 1548a7ea holds S1 df74d933 (ic's copy), ic-S2 cc2ec7eb, and cc-S3 1df46ae8; plants in soe-plants (sets 21 to 23). On chain 6's END: fix any red in cc's banks; close Ie336160 and Ic9bb1eb when vc lands them."
+  }
+}

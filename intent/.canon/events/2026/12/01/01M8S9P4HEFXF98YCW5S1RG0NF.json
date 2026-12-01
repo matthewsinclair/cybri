@@ -1,0 +1,15 @@
+{
+  "id": "01M8S9P4HEFXF98YCW5S1RG0NF",
+  "ts": "2026-12-01T17:15:53.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After this cycle's chain lands (vc's word of 2026-12-01): find which tests leave the cymgr-* dirs in TMPDIR (272 from many runs; eg a test like AT-0.60 before the Cancels guard in cc-B3c 4f3db01b). File one issue if a test still leaks one. Do not remove the dirs before that."
+  }
+}

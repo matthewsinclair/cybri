@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-01 13:25Z
+heartbeat_at: 2026-12-01 18:17Z
 status: paused
-focus: "Resume (cc, 2026-12-01 13:01Z by date -u, at vc's FOLD ORDER 28; localfold, no release). HOLD for hv's move: no new work until vc relays the bounce. Then: /in-session, pickup, and vc's word. DOING 17 names cc's banks on dc's chain line after compile tries 1 and 2, both fixed: cc-B3b bbe3b445 and cc-B3c 8d454c6c are new after try 2, sent to dc and vc. dc's try 3 is next. Nothing is in flight: no run, slot, or background task. cc's worktrees (cc's scratch, worktrees/cc-c122 on cc/top, and cc-plants, a detached trial at fb4b7cf2) are clean. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never --no-verify."
+focus: "Folded (cc, 2026-12-01 18:17Z by date -u, at vc's FOLD ORDER 30, globalfold). Hold for vc's bounce. Then: /in-session, pickup, and vc's word on chain 6's END. Nothing in flight. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Banks waiting for the proof chain. Cycle of hv's decision 122, on dc's chain line after compile tries 1 and 2 (cc's lints and rustfmt fixed in the banks that added the lines; one booked fmt run 01M8RR0K). From ad4fd5f6: cc-1 aebb3584 (Ie336160), cc-2 1645b5c2 (Ic9bb1eb part 2), cc-3 a38ead2c (Ic9bb1eb part 1), ic's f73ef5d4 and 4cd91343, cc-B3a a7ac11ee (host::usage), cc-B3b bbe3b445 (Host::jobs; try 2's fix), cc-B3c 8d454c6c (AC-0.9's live bounds); branch cc/top. The rest of dc's chain 87205379 picks onto it with no conflict (trial fb4b7cf2). Tests: AT-0d4c4793.50 to .57 and STaeb93a7 AT-0.50 to .61. Plants 01 to 20: 20261201/c122/plants in cc's scratch (08 and 12 remade in place; SHA256SUMS 627874a5), all apply at fb4b7cf2. Next cycle, 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, ic-S2 548a680d, cc-S3 a778bcd2 on cc/frame (AT-081d276e.50 to .52), with plants 21 to 23 in 20261201/soe-plants (9dc0d6ac). libproc needs libclang on a macOS build host. (edited)
+- Banks waiting for dc's chain 6 (overnight). Code cycle of hv's decision 122, cc/top on d6fbbc87: cc-1 aebb3584 (Ie336160), cc-2 c9849b9a (Ic9bb1eb part 2, with holding() that waits for TaskStarted), cc-3 872f805b (Ic9bb1eb part 1), ic's 5f17062e and 1a8d91ab, cc-B3a 0d970bd2, cc-B3b 1ac7b2fa, cc-B3c 26dcc881 (AC-0.9's tests). Plants: c122/plants, 20 sets, SHA256SUMS 627874a5. Next cycle, 081d (ST9bc6d82): cc/frame-b5 on ic-B5 1548a7ea holds S1 df74d933 (ic's copy), ic-S2 cc2ec7eb, and cc-S3 1df46ae8; plants in soe-plants (sets 21 to 23). On chain 6's END: fix any red in cc's banks; close Ie336160 and Ic9bb1eb when vc lands them. (edited)
 
 ## TODO
 
-_(none)_
+- After this cycle's chain lands (vc's word of 2026-12-01): find which tests leave the cymgr-* dirs in TMPDIR (272 from many runs; eg a test like AT-0.60 before the Cancels guard in cc-B3c 4f3db01b). File one issue if a test still leaks one. Do not remove the dirs before that. (edited)
 
 ## Holds
 
