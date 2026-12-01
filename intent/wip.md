@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-01T09:26:00Z:v0.62: vc - fold 26, kovacs remove queued"
+verblock: "2026-12-01T09:49:00Z:v0.63: vc - bounce of fold 26, go on the spike, code cycle starts"
 ---
 
 # Work In Progress
@@ -10,7 +10,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. Package 81f8 is done (303a266c) and pushed (ab5d185d): the record run on kovacs is accepted (decisions 118 and 119). Next: the spike's remove on kovacs (decision 120), granted first after fold 26's bounce; then go or stop on the spike, which hv has not yet ruled.**
+**ST1d6c2e2: the build spike. Package 81f8 is done (303a266c) and pushed (ab5d185d): the record run on kovacs is accepted (decisions 118 and 119). Next: the spike's remove on kovacs (decision 120), first in the Desk's queue. hv ruled go on the spike (decision 121): dc measures speed on gyges and the cost of each host's install, and then hv chooses the pool's limits and architecture (ST9bc6d82).**
 
 - The record run passed step2.bats 7 of 7, and its counts equal row kovacs-gates-job. The peak came from the journal (7.3G); the highest anon was 6.71 GiB, with no OOM kill. The gates lane stays at 8 GiB.
 - hv's try of the approver's key: approvals.list is empty, and the client refuses a grant of a job that is not parked, with nothing signed.
@@ -18,14 +18,13 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 - The spike's remove on kovacs (dc's todo 34): kovacs-sysadm ACKed notice 7072dab7, and ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued. After it, Cybri runs nothing on kovacs, which shares rhadamanth's hardware; gyges stays as the separate machine.
 - Before a go on the pool (ST9bc6d82), measure two points: speed on gyges against rhadamanth (kovacs ran 1333 s against the row's 1111 s), and the cost of each host's install.
 
-**STaeb93a77076efadc: the Swarm view, as the binary `cybri-top` (decision 117). ic's design and 13 criteria are in, with hv's points of 2026-12-01 (decisions 114, 116, and 117). It waits for the next code cycle (decision 108).**
+**STaeb93a77076efadc: the Swarm view, as the binary `cybri-top` (decision 117). ic's design and 13 criteria are in, with hv's points of 2026-12-01 (decisions 114, 116, and 117). The next code cycle starts now (decision 122): ic builds it with Id5e5e97; cc has Ic9bb1eb and Ie336160; dc has I893cef9 and I8311b73. One stack, one booked proof chain, one release.**
 
 ## Upcoming Work
 
 - The live proof of the seal lens on a real project, which waits for devbin's own release 0.1.37 (devbin's work, not Cybri's).
 - For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm; the lens records with declared filters, and the client's follow mode (decision 30).
-- The next code cycle: the Swarm view as cybri-top (decision 117), Id5e5e97 (the tool words of three MCP tools), I8311b73, Ie336160, I893cef9, and Ic9bb1eb.
-- ST9bc6d82, Agentic Build Swarm: no package starts before hv's go. For its pool, hv sets the four limits and chooses the architecture from the prices.
+- ST9bc6d82, Agentic Build Swarm: hv said go (decision 121). No package starts before hv sets the pool's four limits and chooses its architecture from the prices, after dc's two measures.
 
 ## Rules
 

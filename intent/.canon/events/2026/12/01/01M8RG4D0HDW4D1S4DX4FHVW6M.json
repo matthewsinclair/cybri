@@ -1,0 +1,15 @@
+{
+  "id": "01M8RG4D0HDW4D1S4DX4FHVW6M",
+  "ts": "2026-12-01T09:49:17.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Go on the build spike (ST1d6c2e2), to the Agentic Build Swarm (ST9bc6d82). hv's answer in vc's window, after fold 26's bounce, to vc's question of go, stop, or not yet: 'Go (Recommended)': vc records the go; dc measures build speed on gyges against rhadamanth and the cost of each host's install, each run booked with the Desk; then vc brings hv the pool's four limits and its architecture with prices. No package of ST9bc6d82 starts before hv's choice of those. The kovacs remove (decision 120) runs first. A run on gyges needs a notice to gyges-sysadm through the Desk (decisions 52 and 84)."
+  }
+}
