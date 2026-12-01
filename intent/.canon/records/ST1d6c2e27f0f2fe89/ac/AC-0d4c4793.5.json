@@ -1,0 +1,8 @@
+{
+  "id": "AC-0d4c4793.5",
+  "text": "I8311b73: with no cybrid, or with neither cybrid nor its service's sign, the remove tests each job's lock as cybrid does and stops, naming the job, if a cymgr holds it. On Linux, an active cybrid.service or its link in default.target.wants also counts as the service's sign. Proved by try-macos.zsh cases on rhadamanth (hv's decision 125).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

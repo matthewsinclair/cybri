@@ -1,0 +1,8 @@
+{
+  "id": "AC-0d4c4793.1",
+  "text": "Id5e5e97: the words of cybri_wait, cybri_status, and cybri_logs say only what each tool does. Each answer's fields are told by the schema docs of its answer type, at any depth, as for cybri_submit (I022de8c). The model's doc text and serde forms do not change.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

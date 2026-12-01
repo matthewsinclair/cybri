@@ -1,0 +1,8 @@
+{
+  "id": "AC-0d4c4793.3",
+  "text": "Ic9bb1eb: a job that a restarted cybrid takes back by Resume::Watch reads its unit's end as a first start does: a unit that systemd killed at its memory limit ends at the memory limit, not as lost, and a failed unit is reset on both paths. cymgr writes the job's memory peak from its own cgroup to the file memory_peak in the job's directory, so a restart of cybrid does not lose it. Proved on rhadamanth with stubs for systemd (hv's decision 125).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

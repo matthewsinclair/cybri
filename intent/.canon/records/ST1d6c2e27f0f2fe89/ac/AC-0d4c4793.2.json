@@ -1,0 +1,8 @@
+{
+  "id": "AC-0d4c4793.2",
+  "text": "Ie336160: the Launcher takes the job's id, so a job's systemd unit is cymgr-<job id>, made from the id and not from the job's directory. The two lines that cybrid logs at a job's start take the host's form, cybrid: job <id>: ...",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
