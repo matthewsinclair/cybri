@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 08:59Z
+heartbeat_at: 2026-12-01 09:26Z
 status: active
-focus: "dc, 2026-12-01 08:58Z by date -u: package 11 has its END (archived todo 26), with the install, the record rerun, and hv's try. Next: todo 34, the spike's remove, a later act with its own notice. Keep dc/81f8 until vc's word. Issues: I893cef9 (step2.bats checks its names before the submit, next code cycle), I8311b73, Ie336160. No run, slot, or ask is open."
+focus: "dc, 2026-12-01 09:26Z by date -u, held at vc's FOLD ORDER 26 (no wb release): one item, todo 34, the spike's remove on kovacs. Its ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued with kovacs-sysadm's ACK and goes first after the bounce; launch only on the grant. No run, slot start, or background task is open. Issues: I893cef9, I8311b73, Ie336160 (next code cycle). Rules: never read the file that holds hv's API key; git grep only in the root; boards hold no local path, address, or key; names scan before each commit; book every run with the Desk; stamps by date -u."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- The spike's remove on kovacs, a later act with its own notice (vc, 2026-12-01): remove.zsh from ce946526, then the work dir and core's private key, as spike/kovacs/README.md says. It takes kovacs-sysadm's ACK of a new notice, the Desk's grant (heavy, alone), and hv's go through vc. Keep p11-record.zsh d898c5e2 in dc's scratch for any later record run. Keep the branch dc/81f8 until vc says it can go.
+- The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). State at vc's FOLD ORDER 26, 2026-12-01 09:26Z by date -u: the notice 7072dab7 is with kovacs-sysadm, who ACKed it, and the ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued, heavy and alone on every lane, about 10 min, bound 900 s. The Desk grants it first after the bounce; do not launch before then. At the grant: slots start with the ask's set (dc's scratch, 20261201/p34/p34-named.txt), launch p34-run.zsh (bd3d5da2) by setsid, and send vc the START and END. The wrapper runs (A) p34.zsh (f088faeb) on kovacs: the checks of issue I8311b73 (cybrid, its policy, and its unit in place, no job), the dry run, remove.zsh at ce946526 (168f86fa), and a read that nothing is left. Then (B), only after (A)'s done line, it takes away ~/work/cybri-dc. The crates, the Homebrew gems, the journal lines, and ~/work stay. core's private key on rhadamanth stays, because gyges stays. The END also records kovacs-sysadm's read of 2 sshd logins by the approver's key (08:58:17Z and 08:58:36Z), from hv's try. Keep p11-record.zsh d898c5e2 for any later record run. Keep the branch dc/81f8: 66 tracked files name it, and it alone holds 3a9f7179. (edited)
 
 ## Holds
 
