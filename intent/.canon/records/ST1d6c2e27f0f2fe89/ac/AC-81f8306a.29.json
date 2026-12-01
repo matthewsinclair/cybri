@@ -3,6 +3,7 @@
   "text": "The record run on kovacs gives the counts and the verdict of the last record run, and its report gives the job unit's MemoryPeak.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Record run record-20261201T082251Z on kovacs (hv's decisions 115 and 118): step2.bats 7 of 7, 0 skipped; job 1796113380194-1 counts planned 3315, ok 3214, not ok 0, skipped 101, todo 0, verdict incomplete for the skips, equal to row kovacs-gates-job; the job unit's peak from the user journal: 'Consumed 1h 14min 14.177s CPU time over 22min 12.690s wall clock time, 7.3G memory peak', with no Failed line; highest anon 7209041920 bytes and oom_kill 0 in 266 reads. cymgr.log has no summary, because the test restarts cybrid during the job (an issue holds that defect)."
   }
 }

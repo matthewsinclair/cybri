@@ -1046,9 +1046,18 @@
       "node": "hv",
       "kind": "decision",
       "seq": 117,
-      "text": "The Swarm view (STaeb93a7) becomes a fourth shipped binary, cybri-top, and libproc stays with its macOS build cost. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:00Z by date -u, and in ic's window: \"Ok, that's what VC asked me to. Please sycn with VC and then go with those recs.\" The wording is vc's. One: cybri-top is a thin coordinator over cybrisvcs, standalone, with no cybri top dispatch in this cut. ratatui and crossterm go in cybri-top only, so cybri (the MCP server) does not carry them, and cybri-top checks at its start that it comes from the same release as cybrisvcs's wire version. The pattern: user-facing commands start with cybri, and internal parts are cy*. This changes decision 22 from three shipped binaries (cybri, cybrid, cywkr) to four. Two: decision 116's libproc stays in cybrid, and each Mac that builds Cybri needs libclang for its build script's bindgen, with about 15 build crates on macOS only.",
+      "text": "The Swarm view (STaeb93a7) becomes a fourth shipped binary, cybri-top, and libproc stays with its macOS build cost. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:00Z by date -u, and in ic's window: \"Ok, that's what VC asked me to. Please sycn with VC and then go with those recs.\" The wording is vc's. One: cybri-top is a thin coordinator over cybrisvcs, standalone, with no cybri top dispatch in this cut. ratatui and crossterm go in cybri-top only, so cybri (the MCP server) does not carry them. The pattern: user-facing commands start with cybri, and internal parts are cy*. This changes decision 22 from three shipped binaries (cybri, cybrid, cywkr) to four. Two: decision 116's libproc stays in cybrid, and each Mac that builds Cybri needs libclang for its build script's bindgen, with about 15 build crates on macOS only. Correction, written before 08:02:41Z by date -u: ic's recommendation that cybri-top check at its start that it comes from the same release as cybrisvcs is withdrawn by ic, because cybri-top links its own cybrisvcs and cannot differ from it; a cybrid of another build is read by its hello (AC-0.8).",
       "state": "live",
-      "recorded_at": "2026-12-01T08:00:24.173Z"
+      "recorded_at": "2026-12-01T08:00:24.173Z",
+      "edited_at": "2026-12-01T08:02:49.127Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 118,
+      "text": "Package 11's record run is accepted, and the gates lane stays at 8 GiB. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:47Z by date -u; the wording is vc's. The rerun record-20261201T082251Z passed step2.bats 7 of 7 with 0 skipped, and job 1796113380194-1's counts equal row kovacs-gates-job (planned 3315, ok 3214, not ok 0, skipped 101), with verdict incomplete for the skips, as test 7 requires. dc's driver exited 3 only because it read the peak from cymgr.log: the test's restart of cybrid stops the systemd-run that writes the summary, so the line never comes. hv accepted the run with the peak from the user journal: 7.3G, no failed line, so no OOM kill. The highest anon was 6.71 GiB of 8 GiB, with oom_kill 0 in 266 reads. 8 GiB stays (decision 112); a later kill, or anon above 7.5 GiB, comes back to hv. The run took 1333 s against the row's 1111 s. dc's driver reads the journal for any later run (p11-record.zsh d898c5e2).",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:47:33.238Z"
     }
   ],
   "sent": [],

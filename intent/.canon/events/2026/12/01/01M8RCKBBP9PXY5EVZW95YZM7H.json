@@ -1,0 +1,15 @@
+{
+  "id": "01M8RCKBBP9PXY5EVZW95YZM7H",
+  "ts": "2026-12-01T08:47:33.238Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Package 11's record run is accepted, and the gates lane stays at 8 GiB. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:47Z by date -u; the wording is vc's. The rerun record-20261201T082251Z passed step2.bats 7 of 7 with 0 skipped, and job 1796113380194-1's counts equal row kovacs-gates-job (planned 3315, ok 3214, not ok 0, skipped 101), with verdict incomplete for the skips, as test 7 requires. dc's driver exited 3 only because it read the peak from cymgr.log: the test's restart of cybrid stops the systemd-run that writes the summary, so the line never comes. hv accepted the run with the peak from the user journal: 7.3G, no failed line, so no OOM kill. The highest anon was 6.71 GiB of 8 GiB, with oom_kill 0 in 266 reads. 8 GiB stays (decision 112); a later kill, or anon above 7.5 GiB, comes back to hv. The run took 1333 s against the row's 1111 s. dc's driver reads the journal for any later run (p11-record.zsh d898c5e2)."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8RCKBEQ708HZ6592H3RDFPZ",
+  "ts": "2026-12-01T08:47:33.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-81f8306a.28"
+  },
+  "payload": {
+    "evidence": "Package 11 on kovacs (hv's decisions 112 and 118): install of ce946526 at 07:37Z (dc's runs-20261201T073650Z), facts give cybri/0.2 in the facts call's hello (the cybrid field is the crate version 0.1.0) and lanes gates 8589934592 and proof 2147483648; the watch of record-20261201T082251Z found one task process of job 1796113380194-1 holding CARGO_NET_OFFLINE=true, RUSTUP_AUTO_INSTALL=0, RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu, under MemoryMax=8589934592."
+  }
+}

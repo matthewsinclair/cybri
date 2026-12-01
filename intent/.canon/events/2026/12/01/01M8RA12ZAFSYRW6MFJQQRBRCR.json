@@ -1,0 +1,16 @@
+{
+  "id": "01M8RA12ZAFSYRW6MFJQQRBRCR",
+  "ts": "2026-12-01T08:02:37.675Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 117,
+    "text": "The Swarm view (STaeb93a7) becomes a fourth shipped binary, cybri-top, and libproc stays with its macOS build cost. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:00Z by date -u, and in ic's window: \"Ok, that's what VC asked me to. Please sycn with VC and then go with those recs.\" The wording is vc's. One: cybri-top is a thin coordinator over cybrisvcs, standalone, with no cybri top dispatch in this cut. ratatui and crossterm go in cybri-top only, so cybri (the MCP server) does not carry them. The pattern: user-facing commands start with cybri, and internal parts are cy*. This changes decision 22 from three shipped binaries (cybri, cybrid, cywkr) to four. Two: decision 116's libproc stays in cybrid, and each Mac that builds Cybri needs libclang for its build script's bindgen, with about 15 build crates on macOS only. Correction, written before 08:02:41Z by date -u: ic's recommendation that cybri-top check at its start that it comes from the same release as cybrisvcs is withdrawn by ic, because cybri-top links its own cybrisvcs and cannot differ from it; a cybrid of another build is read by its hello (AC-0.8)."
+  }
+}
