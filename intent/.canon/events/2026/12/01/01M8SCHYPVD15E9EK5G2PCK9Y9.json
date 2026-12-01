@@ -1,0 +1,15 @@
+{
+  "id": "01M8SCHYPVD15E9EK5G2PCK9Y9",
+  "ts": "2026-12-01T18:06:01.947Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I71c0ab5: two ssh endpoint tests of fatline::client fail when the fake ssh does not write within SHORT_WAIT (500 ms) under the red sets' load (red-cc-14 and red-cc-04). Next code cycle, with 081d. The askpass test takes REPLY_WAIT; the reads test is split, with a fake that the test can wait for."
+  }
+}

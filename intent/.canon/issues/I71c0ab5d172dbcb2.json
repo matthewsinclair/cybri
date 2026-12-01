@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I71c0ab5d172dbcb2",
+  "origin": "01M8SCHVNFBBYASHTTR1Y5HGSE",
+  "realised": true,
+  "slug": "cybrisvcs-two-ssh-endpoint-tests-of-fatline-clie",
+  "title": "cybrisvcs: two ssh endpoint tests of fatline::client fail when a fake ssh does not write within the 500 ms SHORT_WAIT under load",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is wrong\n\nTwo tests of the ssh endpoint in `cybrisvcs/src/fatline/client/tests.rs` can fail when the machine is under load. Each failed once in the red sets of the code cycle of decision 122, which run in parallel: red-cc-14 (2026-12-01 14:36Z) and red-cc-04 (2026-12-01 16:51Z). Each passed in the other sets and in the proof.\n\n- `a_peer_that_only_reads_gets_the_hello_and_no_more_and_the_client_ends_within_its_bound` fails at its `fs::read_to_string(&args)`, with NotFound.\n- `the_approver_s_ssh_takes_no_askpass` fails at its `fs::read_to_string(&seen)`, with NotFound.\n\n## Why\n\nBoth tests call `failure()`, which is `Client::connect_within(.., SHORT_WAIT)`, with `SHORT_WAIT` at 500 ms. The fake ssh of each is a `/bin/sh` script from `testing::fake_ssh`, and its first line writes a file: ssh's arguments, or the value of `SSH_ASKPASS_REQUIRE`. Under load, the sh can fail to start and write within 500 ms. The client then ends the session, the file is not there, and the read fails. cc found this by reading the code, and ic checked it.\n\n## What fixes it\n\n- **The askpass test measures no time.** Its fake exits at once with status 1, and the test wants `NoBridge`. So it can take the long bound `REPLY_WAIT` (30 s) in place of `SHORT_WAIT`. In a normal run it takes no more time, because the client ends when the fake exits.\n- **The reads test measures the bound:** `took >= SHORT_WAIT && took < REPLY_WAIT`. So it cannot simply take a long bound. The options:\n  1. Split it into two tests. One keeps `SHORT_WAIT` and checks only `NoAnswer` and the time. The other uses a fake that the test can wait for, and checks the arguments and that the peer got the hello and no more.\n  2. Give this test its own bound, long enough under load and still well under `REPLY_WAIT`, eg 5 s. Each run then takes that long, and it is still a bound that a slow machine can pass.\n\nic recommends the askpass fix and option 1.\n\n## Where it goes\n\nThe next code cycle, with 081d. The stack of decision 122 does not change for it. The tests are in ic's remit: the transport of the client.\n\n## Done when\n\nNeither test depends on a `/bin/sh` starting within 500 ms. The red sets and the proof pass with no failure of these two tests.\n"
+}

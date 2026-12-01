@@ -20,6 +20,7 @@ claims: []
 
 - After the landings: remove ic's worktrees ic-d5e5, ic-jobs, and ic-soe once their banks are on main, by the fold checks. Close Id5e5e97 with the landing. In STaeb93a7's design.md, strike the stale line of package 1, 'A view of kovacs needs a later install of kovacs: vc puts that to hv' (after decision 120 Cybri runs nothing on kovacs), in ic's next doc commit. AC-0.13's pty test is dc's dc-3: answer dc's questions on it.
 - Ie2e0e7c (hv's decision 132, from hv's try of cybri-top --live): a host's fault fills the JOB column and pushes the later columns off a narrow screen. Next code cycle, with 081d. Options: the fault on its own line under the row, or cut to the JOB column's width; the JSON does not change.
+- I71c0ab5: two ssh endpoint tests of fatline::client fail when the fake ssh does not write within SHORT_WAIT (500 ms) under the red sets' load (red-cc-14 and red-cc-04). Next code cycle, with 081d. The askpass test takes REPLY_WAIT; the reads test is split, with a fake that the test can wait for.
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8SCHVNFBBYASHTTR1Y5HGSE",
+  "ts": "2026-12-01T18:05:58.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I71c0ab5d172dbcb2"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "cybrisvcs: two ssh endpoint tests of fatline::client fail when a fake ssh does not write within the 500 ms SHORT_WAIT under load"
+  }
+}

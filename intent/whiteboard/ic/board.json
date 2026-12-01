@@ -479,6 +479,14 @@
       "text": "Ie2e0e7c (hv's decision 132, from hv's try of cybri-top --live): a host's fault fills the JOB column and pushes the later columns off a narrow screen. Next code cycle, with 081d. Options: the fault on its own line under the row, or cut to the JOB column's width; the JSON does not change.",
       "state": "live",
       "recorded_at": "2026-12-01T17:59:55.868Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 22,
+      "text": "I71c0ab5: two ssh endpoint tests of fatline::client fail when the fake ssh does not write within SHORT_WAIT (500 ms) under the red sets' load (red-cc-14 and red-cc-04). Next code cycle, with 081d. The askpass test takes REPLY_WAIT; the reads test is split, with a fake that the test can wait for.",
+      "state": "live",
+      "recorded_at": "2026-12-01T18:06:01.947Z"
     }
   ],
   "sent": [
