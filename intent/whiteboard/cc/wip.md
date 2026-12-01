@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-01 08:49Z
+heartbeat_at: 2026-12-01 11:55Z
 status: active
-focus: "Resume (cc, 2026-12-01 08:49Z by date -u, after vc's bounce; hold for builds until the next code cycle). 81f8 is done (303a266c), and package 11's rerun is accepted (decision 118). cc filed Ic9bb1eb for the next code cycle: a cybrid restart during a systemd_user job loses the job's memory peak and its unit's result. cc's meaning for the Swarm view (todo 22) is draft 4 in cc's scratch (swarm-use), taken by ic's design draft 3 on main. Nothing is in flight: no run, slot, worktree, or background task. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call."
+focus: "Resume (cc, 2026-12-01 11:55Z by date -u, after vc's bounce of FOLD ORDER 27). Every bank of cc's is named in DOING 17, with its plants. No run yet: the Desk holds. Next: the proof chain of this cycle and of 081d, as vc orders it, and answers to ic and vc. Nothing is in flight: no run, slot, or background task. cc's worktrees (cc's scratch, worktrees/cc-c122 and cc-plants) are clean. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never --no-verify."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Banks waiting for the proof chain (no run yet; the Desk holds). Cycle of hv's decision 122, branch cc/c122 on ad4fd5f6: cc-1 66a5f9e4 (Ie336160, the unit named from the job's id), cc-2 d1058d2e (Ic9bb1eb part 2, the unit's end after a restart), cc-3 7ef58aa4 (Ic9bb1eb part 1, memory_peak, and cymgr's pid). Branch cc/top on ic-B2 ca033d7f: cc-B3a 5d234b15 (host::usage), cc-B3b 0ab49dc2 (Host::jobs, with the fix of the clash with Book::seen: Book::jobs_of), and cc-B3c afce4d5d (AC-0.9's live bounds). ic's B4 824c1dbc and B5 9baa68b3 stand on afce4d5d. Tests: AT-0d4c4793.50 to .57, and STaeb93a7 AT-0.50 to .61. cc's 20 plants are in cc's scratch (20261201/c122/plants, SHA256SUMS 31dc601f). 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, on 9baa68b3 (Policy::soe, JobSpec::soe, AT-081d276e.50 and .51), ic-S2 548a680d on it, and cc-S3 a778bcd2 on cc/frame, on 548a680d (AT-081d276e.52, the smallest budget holds a result with its SOE version). Plants 21 to 23 are in cc's scratch (20261201/soe-plants, SHA256SUMS 9dc0d6ac). libproc needs libclang on a macOS build host.
 
 ## TODO
 
-- STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). ic's design draft 3 is on main (0cb56ce3, then 33bcb493 for the Mach ticks). It takes cc's meaning of 2026-12-01, draft 4 in cc's scratch (swarm-use), whose sha256 is with vc. The meaning: CPU as cpu_ns and the sample's at_ns, with a percentage from two samples in the view. Memory: Pss on Linux, the footprint on macOS. A job with a cgroup gives memory_bytes (anon + shmem) and charged_bytes (memory.current) beside limit_bytes. The cymgr row has own and job pairs. A row with no sample gives no value, never 0. Reach: Local sees all; an Agent sees the host, cybrid, and its own jobs; the Approver sees none (hv's decision 114). AC-0.9's bounds are derived (N <= m2 - m1 <= N + m1, with m1 < N checked first). Before cymgr's code: cymgr writes a pid file, and macOS ticks convert in u128. Next: answer ic's questions; the code starts at package 1's slot. (edited)
+_(none)_
 
 ## Holds
 

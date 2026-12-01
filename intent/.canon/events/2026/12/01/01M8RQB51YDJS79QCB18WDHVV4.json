@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQB51YDJS79QCB18WDHVV4",
+  "ts": "2026-12-01T11:55:18.974Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Banks waiting for the proof chain (no run yet; the Desk holds). Cycle of hv's decision 122, branch cc/c122 on ad4fd5f6: cc-1 66a5f9e4 (Ie336160, the unit named from the job's id), cc-2 d1058d2e (Ic9bb1eb part 2, the unit's end after a restart), cc-3 7ef58aa4 (Ic9bb1eb part 1, memory_peak, and cymgr's pid). Branch cc/top on ic-B2 ca033d7f: cc-B3a 5d234b15 (host::usage), cc-B3b 0ab49dc2 (Host::jobs, with the fix of the clash with Book::seen: Book::jobs_of), and cc-B3c afce4d5d (AC-0.9's live bounds). ic's B4 824c1dbc and B5 9baa68b3 stand on afce4d5d. Tests: AT-0d4c4793.50 to .57, and STaeb93a7 AT-0.50 to .61. cc's 20 plants are in cc's scratch (20261201/c122/plants, SHA256SUMS 31dc601f). 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, on 9baa68b3 (Policy::soe, JobSpec::soe, AT-081d276e.50 and .51), ic-S2 548a680d on it, and cc-S3 a778bcd2 on cc/frame, on 548a680d (AT-081d276e.52, the smallest budget holds a result with its SOE version). Plants 21 to 23 are in cc's scratch (20261201/soe-plants, SHA256SUMS 9dc0d6ac). libproc needs libclang on a macOS build host."
+  }
+}
