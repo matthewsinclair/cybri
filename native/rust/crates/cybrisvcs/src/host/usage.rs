@@ -445,6 +445,43 @@ fn linux_group(proc: &Path, pgid: u32) -> io::Result<Vec<u32>> {
   Ok(pids)
 }
 
+/// The pid in the file at `path`, eg a task's or a cymgr's `pid` in its
+/// job's directory. Nothing for a file that is not there or not a pid.
+pub fn pid_in(path: &Path) -> Option<u32> {
+  fs::read_to_string(path).ok()?.trim().parse().ok()
+}
+
+/// What a job with no cgroup uses: the sum of `parts`, its cymgr's own
+/// sample and each running task's group, from the same samples as their
+/// rows, so the job's values equal the sum of its rows'. A part with no
+/// value adds nothing. `groups_only` is true: a child that left its task's
+/// group is not counted. The answer has no limit: the job's lane gives it.
+pub fn job_sum(parts: &[&ProcUse]) -> JobUse {
+  let at_ns = parts
+    .iter()
+    .map(|part| part.at_ns)
+    .max()
+    .unwrap_or_else(now_ns);
+  let sum = |value: fn(&ProcUse) -> Option<u64>| {
+    let values: Vec<u64> = parts.iter().filter_map(|part| value(part)).collect();
+    (!values.is_empty()).then(|| {
+      values
+        .iter()
+        .fold(0_u64, |total, &each| total.saturating_add(each))
+    })
+  };
+  let memory_bytes = sum(|part| part.memory_bytes);
+  JobUse {
+    at_ns,
+    cpu_ns: sum(|part| part.cpu_ns),
+    memory_bytes,
+    charged_bytes: None,
+    limit_bytes: None,
+    groups_only: true,
+    unread: memory_bytes.is_none().then_some(Unread::Gone),
+  }
+}
+
 /// What the job's unit, whose cgroup is at `unit`, uses now. The limit is
 /// not in it, and `groups_only` is false.
 fn read_unit(unit: &Path, cpu: bool) -> JobUse {

@@ -67,6 +67,15 @@ struct Job {
   cancel: Option<IdentityName>,
 }
 
+impl Job {
+  /// True if the caller can see the job: the host's own user sees each
+  /// job, and an agent only the jobs that it submitted. The one home of
+  /// that rule.
+  fn seen_by(&self, caller: &Caller) -> bool {
+    *caller == Caller::Local || self.owner == *caller
+  }
+}
+
 #[derive(Debug, Default)]
 struct Lane {
   queue: VecDeque<JobId>,
@@ -175,7 +184,18 @@ impl Book {
   /// sees each job. An agent sees only the jobs that it submitted.
   pub fn state(&self, caller: &Caller, job: &JobId) -> Option<JobState> {
     let held = self.jobs.get(job)?;
-    (*caller == Caller::Local || held.owner == *caller).then_some(held.state)
+    held.seen_by(caller).then_some(held.state)
+  }
+
+  /// Each job that the caller can see, with its state, in the order of
+  /// their ids: the reach of [`Book::state`], for `jobs`.
+  pub fn jobs_of(&self, caller: &Caller) -> Vec<(JobId, JobState)> {
+    self
+      .jobs
+      .iter()
+      .filter(|(_, held)| held.seen_by(caller))
+      .map(|(job, held)| (job.clone(), held.state))
+      .collect()
   }
 
   /// The job waits for the human's grant: it is in no lane, and no thread

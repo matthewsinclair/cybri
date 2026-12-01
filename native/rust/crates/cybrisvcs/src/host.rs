@@ -64,6 +64,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::error::Error;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::process;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
@@ -75,6 +76,7 @@ use crate::host::devbin::Pin;
 use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs};
 use crate::host::registry::{Record, RecordError, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, asked_by, resume};
+use crate::host::usage::{Usage, job_sum, pid_in};
 use crate::host::workspace::{Repos, WorkspaceError};
 use crate::job::comlog::{self, Comlog, ComlogError, Entry};
 use crate::job::files::{CancelAsk, CancelError, JobDir, JobSecrets, JobSpec, Program};
@@ -89,8 +91,9 @@ use crate::model::facts::Lane;
 use crate::model::ids::{
   HostName, IdentityName, JobId, LaneName, SecretName, Sha256, TaskPath, VerbName,
 };
+use crate::model::jobs::{JobRow, JobTask, Jobs, JobsOf};
 use crate::model::refusal::Refusal;
-use crate::model::state::{JobState, TaskEnd};
+use crate::model::state::{JobState, TaskEnd, TaskState};
 use crate::model::verdict::{Outcome, fold, outcome_once_ended};
 use crate::model::work::{PlannedTask, Work, WorkError, Workspace};
 use crate::wire::line::EncodeError;
@@ -246,6 +249,7 @@ struct Shared {
   policy: Policy,
   launcher: Box<dyn Launcher>,
   workspaces: Box<dyn Workspaces>,
+  usage: Usage,
   book: Mutex<Book>,
   changed: Condvar,
   stopped: AtomicBool,
@@ -261,6 +265,7 @@ impl Host {
       policy: config.policy,
       launcher: config.launcher,
       workspaces: config.workspaces,
+      usage: Usage::this(),
       book: Mutex::new(Book::default()),
       changed: Condvar::new(),
       stopped: AtomicBool::new(false),
@@ -588,6 +593,31 @@ impl Host {
     Ok((state, record))
   }
 
+  /// The answer of `jobs` for the caller: what the host and cybrid use, and
+  /// each job that the caller can see, by the reach of `status`
+  /// ([`Book::jobs_of`]), with what it and its tasks use, cut to the budget.
+  /// The live jobs come first, in the order of their ids, then at most
+  /// `asked.ended` of the newest ended jobs. Each value is read now, and a
+  /// CPU value only when `asked.cpu` is true.
+  pub fn jobs(&self, caller: &Caller, asked: &JobsOf) -> Result<Jobs, Refusal> {
+    let (live, ended): (Vec<_>, Vec<_>) = self
+      .shared
+      .book()
+      .jobs_of(caller)
+      .into_iter()
+      .partition(|(_, state)| state.is_live());
+    let newest = usize::try_from(asked.ended).unwrap_or(usize::MAX);
+    let usage = &self.shared.usage;
+    let host = usage.host(asked.cpu);
+    let cybrid = usage.process(process::id(), asked.cpu);
+    let mut rows = Vec::new();
+    for (job, _) in live.into_iter().chain(ended.into_iter().rev().take(newest)) {
+      let (state, record) = self.job(caller, &job)?;
+      rows.push(self.shared.job_row(&record, state, asked.cpu)?);
+    }
+    view::jobs(wall_clock(), host, cybrid, rows, asked.budget).map_err(Refusal::internal)
+  }
+
   /// The path of one stream of a task's log. The caller checks first that
   /// it can see the job, as [`Host::job`] does.
   fn log(&self, job: &JobId, task: TaskPath, stream: Stream) -> PathBuf {
@@ -745,6 +775,67 @@ impl Shared {
       dir: dir.root().to_owned(),
       source,
     })
+  }
+
+  /// The row of `jobs` for the job of `record`, which stands at `state`.
+  /// An ended job gives no use and no task. A live job gives each task, as
+  /// `status` gives it. While a cymgr runs the job, the row also gives what
+  /// the cymgr alone uses (`own`, by the pid file that cymgr writes), what
+  /// each running task's process group uses, and what the whole job uses:
+  /// its unit's cgroup when it has one, and otherwise the sum of `own` and
+  /// each running task's group, from the same samples. The job's limit is
+  /// its lane's.
+  fn job_row(&self, record: &Record, state: JobState, cpu: bool) -> Result<JobRow, Refusal> {
+    let took = record.accepted().map_err(Refusal::internal)?;
+    let mut row = JobRow {
+      job: record.id.clone(),
+      state,
+      identity: Caller::of_comlog_name(took.identity).identity().cloned(),
+      request: took.request,
+      repo: record.spec.work.workspace.repo.clone(),
+      accepted: took.at,
+      usage: None,
+      own: None,
+      tasks: Vec::new(),
+    };
+    if !state.is_live() {
+      return Ok(row);
+    }
+    let dir = self.state.job(&record.id);
+    let running = self.cymgr_runs(&dir).map_err(Refusal::internal)?;
+    let plan = record.plan().map_err(Refusal::internal)?;
+    for task in view::tasks(record).map_err(Refusal::internal)? {
+      let verb = plan
+        .iter()
+        .find(|planned| planned.path == task.task)
+        .map(|planned| planned.verb.clone())
+        .ok_or_else(|| Refusal::internal(format_args!("task {} has no plan", task.task)))?;
+      let usage = (running && task.state == TaskState::Running)
+        .then(|| pid_in(&dir.task(task.task).pid()))
+        .flatten()
+        .map(|pgid| self.usage.group(pgid, cpu));
+      row.tasks.push(JobTask {
+        task: task.task,
+        verb,
+        state: task.state,
+        end: task.end,
+        took: task.took,
+        usage,
+      });
+    }
+    if !running {
+      return Ok(row);
+    }
+    let cymgr = pid_in(&dir.pid());
+    row.own = cymgr.map(|pid| self.usage.process(pid, cpu));
+    let unit = cymgr.and_then(|pid| self.usage.unit(&record.id, pid, cpu));
+    let mut whole = unit.unwrap_or_else(|| {
+      let tasks = row.tasks.iter().filter_map(|task| task.usage.as_ref());
+      job_sum(&row.own.iter().chain(tasks).collect::<Vec<_>>())
+    });
+    whole.limit_bytes = memory_max(&self.policy, &record.entries);
+    row.usage = Some(whole);
+    Ok(row)
   }
 
   /// Takes each job that has room in its lane, records its lane, and starts

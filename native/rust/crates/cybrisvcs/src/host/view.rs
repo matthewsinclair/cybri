@@ -17,8 +17,9 @@ use crate::host::registry::{Record, RecordError};
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::comlog;
 use crate::model::calls::{Approvals, LogView, ParkedJob, Side};
-use crate::model::event::EventKind;
+use crate::model::event::{EventKind, Timestamp};
 use crate::model::ids::{HostName, TaskPath, VerbName};
+use crate::model::jobs::{HostUse, JobRow, Jobs, ProcUse};
 use crate::model::lens::LensName;
 pub use crate::model::lines::Lines;
 use crate::model::lines::{Ends, Split, Splitter};
@@ -229,6 +230,28 @@ pub fn status(record: &Record, state: JobState, budget: Budget) -> Result<JobSta
   let mut free = free(&view, budget)?;
   view.tasks = take(tasks, total, &mut free)?;
   view.lenses = take(lenses, steps, &mut free)?;
+  Ok(view)
+}
+
+/// The answer of `jobs`, taken at `at`: what the host and cybrid use, and
+/// the first of `rows` that fit the budget. A row goes whole, with its
+/// tasks, or not at all, and the answer says how many rows it has.
+pub fn jobs(
+  at: Timestamp,
+  host: HostUse,
+  cybrid: ProcUse,
+  rows: Vec<JobRow>,
+  budget: Budget,
+) -> Result<Jobs, ViewError> {
+  let total = count(rows.len());
+  let mut view = Jobs {
+    at,
+    host,
+    cybrid,
+    jobs: Shown::cut(Vec::new(), total)?,
+  };
+  let mut free = free(&view, budget)?;
+  view.jobs = take(rows, total, &mut free)?;
   Ok(view)
 }
 

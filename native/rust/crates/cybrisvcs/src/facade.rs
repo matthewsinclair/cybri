@@ -124,10 +124,8 @@ impl Answer for Facade {
     Ok(Cancelled { state })
   }
 
-  // cc's bank B3 gives the host's reads. Until it lands, the method is
-  // routed and refuses each call.
-  fn jobs(&self, _: &Caller, _: JobsOf) -> Result<Jobs, Refusal> {
-    Err(Refusal::internal("this build of cybrid does not read its jobs' use"))
+  fn jobs(&self, caller: &Caller, asked: JobsOf) -> Result<Jobs, Refusal> {
+    self.host.jobs(caller, &asked)
   }
 
   fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {

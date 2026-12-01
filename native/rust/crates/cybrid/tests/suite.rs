@@ -17,6 +17,8 @@ mod daemon;
 mod facade;
 #[path = "job.rs"]
 mod job;
+#[path = "jobs.rs"]
+mod jobs;
 #[path = "lists.rs"]
 mod lists;
 #[path = "mcp.rs"]
