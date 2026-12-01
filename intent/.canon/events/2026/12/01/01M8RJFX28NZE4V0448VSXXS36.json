@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJFX28NZE4V0448VSXXS36",
+  "ts": "2026-12-01T10:30:31.752Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 16,
+    "text": "Decision 121 and 124, the two measures for ST9bc6d82 (dc, 2026-12-01 10:30Z by date -u). R1 done: 3 release builds of Cybri at ad4fd5f6 on rhadamanth (M4 Max, 16 cores), 32.83 s, 32.48 s, 32.70 s, 43 crates each, vendored offline; slot 01M8RH1AP59GY9G0GMY8A2XPZK, 10:11:59Z to 10:13:42Z. G1's notice 0f49ee5a is with gyges-sysadm through the Desk: received, not yet ACKed. Its conditions are hv's go on gyges in gyges-sysadm's own session and the text of g1-remote.zsh, which devbin-vc sent. gyges's host key matches hv's known_hosts. Released when vc relays the ACK; then dc asks G1's slot, and its driver waits for the grant. The install stays on gyges. A read of libclang on gyges goes to the pool's later act (vc's list)."
+  }
+}

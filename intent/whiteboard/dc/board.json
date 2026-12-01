@@ -663,27 +663,29 @@
       "node": "dc",
       "kind": "todo",
       "seq": 34,
-      "text": "The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). END, dc, 2026-12-01 09:57Z by date -u: done, exit 0. Slot 01M8RE3GSJ5YPWW9Y2GV26SJ6J, granted 09:57:09Z by devbin-vc, run 09:57:19Z to 09:57:20Z, released by the wrapper at the END. Sums as in notice 7072dab7, which kovacs-sysadm ACKed: wrapper bd3d5da2, driver f088faeb, remove.zsh 168f86fa at ce946526. (A) The checks of I8311b73 held: cybrid answered facts, its policy and unit were in place, and no job ran. The dry run, then the remove, ended with their lines. The read after found no binary, no config, data, or socket dir, and no unit file or link. cybrid.service is not-found, and no unit runs. authorized_keys has 1 line, its 3 less the 2 of the record, with no bridge line. (B) ~/work/cybri-dc is gone, and ~/work keeps only its files from before the spike. Stays as noticed: the 20 crates, the 10 Homebrew gems, the journal lines, and ~/work. Install cost for ST9bc6d82, from the records only (vc's option 1): 30 s wall for the install, of which 27.73 s was a release build of 44 crates from the cache; no bytes. kovacs-sysadm's FYI: sshd accepted the approver's key at 08:58:17Z and 08:58:36Z, which fits hv's try. START and END went to devbin-vc for kovacs-sysadm, with a copy to vc. kovacs-sysadm's check that nothing is left is asked for.",
+      "text": "The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). END, dc, 2026-12-01 09:57Z by date -u: done, exit 0. Slot 01M8RE3GSJ5YPWW9Y2GV26SJ6J, granted 09:57:09Z by devbin-vc, run 09:57:19Z to 09:57:20Z, released by the wrapper at the END. Sums as in notice 7072dab7, which kovacs-sysadm ACKed: wrapper bd3d5da2, driver f088faeb, remove.zsh 168f86fa at ce946526. (A) The checks of I8311b73 held: cybrid answered facts, its policy and unit were in place, and no job ran. The dry run, then the remove, ended with their lines. The read after found no binary, no config, data, or socket dir, and no unit file or link. cybrid.service is not-found, and no unit runs. authorized_keys has 1 line, its 3 less the 2 of the record, with no bridge line. (B) ~/work/cybri-dc is gone, and ~/work keeps only its files from before the spike. Stays as noticed: the 20 crates, the 10 Homebrew gems, the journal lines, and ~/work. Install cost for ST9bc6d82, from the records only (vc's option 1): 30 s wall for the install, of which 27.73 s was a release build of 44 crates from the cache; no bytes. kovacs-sysadm's FYI: sshd accepted the approver's key at 08:58:17Z and 08:58:36Z, which fits hv's try. START and END went to devbin-vc for kovacs-sysadm, with a copy to vc. kovacs-sysadm's check passed at 09:58:06Z by date -u (relayed by devbin-vc and vc): nothing of the spike is left, cybrid.service is not-found, and the 1 line of authorized_keys has the sha256 of the pre-remove line 1.",
       "state": "archived",
       "archived_at": "2026-12-01T09:57:58.174Z",
       "recorded_at": "2026-12-01T08:59:19.526Z",
-      "edited_at": "2026-12-01T09:57:58.057Z"
+      "edited_at": "2026-12-01T09:59:01.294Z"
     },
     {
       "node": "dc",
       "kind": "hold",
       "seq": 16,
-      "text": "Decision 121, the two measures for ST9bc6d82: build speed on gyges against rhadamanth, and the cost of each host's install. dc's plan (09:53Z by date -u): R1 on rhadamanth, then G1 on gyges, with a fresh install on gyges that stays. Released when vc relays hv's word on the plan; then dc writes the drivers and gyges-sysadm's notice, which goes through the Desk. Nothing on gyges before that notice's ACK and the Desk's grant.",
+      "text": "Decision 121 and 124, the two measures for ST9bc6d82 (dc, 2026-12-01 10:30Z by date -u). R1 done: 3 release builds of Cybri at ad4fd5f6 on rhadamanth (M4 Max, 16 cores), 32.83 s, 32.48 s, 32.70 s, 43 crates each, vendored offline; slot 01M8RH1AP59GY9G0GMY8A2XPZK, 10:11:59Z to 10:13:42Z. G1's notice 0f49ee5a is with gyges-sysadm through the Desk: received, not yet ACKed. Its conditions are hv's go on gyges in gyges-sysadm's own session and the text of g1-remote.zsh, which devbin-vc sent. gyges's host key matches hv's known_hosts. Released when vc relays the ACK; then dc asks G1's slot, and its driver waits for the grant. The install stays on gyges. A read of libclang on gyges goes to the pool's later act (vc's list).",
       "state": "live",
-      "recorded_at": "2026-12-01T09:58:05.704Z"
+      "recorded_at": "2026-12-01T09:58:05.704Z",
+      "edited_at": "2026-12-01T10:30:31.752Z"
     },
     {
       "node": "dc",
       "kind": "hold",
       "seq": 17,
-      "text": "Decision 122, dc's part of the next code cycle: bank 2, I8311b73 (with no cybrid, the remove reads each job's lock by lsof), then bank 1, I893cef9 (step2.bats checks each name of its head before the submit, and cancels the job on a later failure). Released when vc sends the team's stack order and relays hv's word on the Linux premise (no live Linux host after the kovacs remove). One booked proof chain for the stack.",
+      "text": "Decision 122, dc's part of the code cycle (dc, 2026-12-01 10:30Z by date -u). Banked on branch dc/c122, on ad4fd5f6: dc-2 8e9b7369 (I8311b73, AT-0d4c4793.100 and .101, try-macos plants 101 to 107) and dc-1 5d8bdf1a (I893cef9, AT-0d4c4793.102 to .104, tests/replay-guard.bats). Two tries in light slots: try-macos 32 of 32 both times; try 2's one shell failure was a fault in the test's match, now fixed. critic-shell's findings are fixed in the banks. Released when the stack's last bank (ic-B5) is banked and ic gives the lock's change. Then dc writes Cargo.lock by script (libproc, bindgen, clang-sys, and cexpr need a fetch, with vc's word) and runs one booked chain over the picks: test all, check all, the red runs, and critic-shell. vc wants a TSV of the ATs at the chain's END.",
       "state": "live",
-      "recorded_at": "2026-12-01T09:58:05.754Z"
+      "recorded_at": "2026-12-01T09:58:05.754Z",
+      "edited_at": "2026-12-01T10:30:32.365Z"
     }
   ],
   "sent": [

@@ -1,0 +1,16 @@
+{
+  "id": "01M8RGP6XERR6D3SR5Z44W4VDN",
+  "ts": "2026-12-01T09:59:01.294Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 34,
+    "text": "The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). END, dc, 2026-12-01 09:57Z by date -u: done, exit 0. Slot 01M8RE3GSJ5YPWW9Y2GV26SJ6J, granted 09:57:09Z by devbin-vc, run 09:57:19Z to 09:57:20Z, released by the wrapper at the END. Sums as in notice 7072dab7, which kovacs-sysadm ACKed: wrapper bd3d5da2, driver f088faeb, remove.zsh 168f86fa at ce946526. (A) The checks of I8311b73 held: cybrid answered facts, its policy and unit were in place, and no job ran. The dry run, then the remove, ended with their lines. The read after found no binary, no config, data, or socket dir, and no unit file or link. cybrid.service is not-found, and no unit runs. authorized_keys has 1 line, its 3 less the 2 of the record, with no bridge line. (B) ~/work/cybri-dc is gone, and ~/work keeps only its files from before the spike. Stays as noticed: the 20 crates, the 10 Homebrew gems, the journal lines, and ~/work. Install cost for ST9bc6d82, from the records only (vc's option 1): 30 s wall for the install, of which 27.73 s was a release build of 44 crates from the cache; no bytes. kovacs-sysadm's FYI: sshd accepted the approver's key at 08:58:17Z and 08:58:36Z, which fits hv's try. START and END went to devbin-vc for kovacs-sysadm, with a copy to vc. kovacs-sysadm's check passed at 09:58:06Z by date -u (relayed by devbin-vc and vc): nothing of the spike is left, cybrid.service is not-found, and the 1 line of authorized_keys has the sha256 of the pre-remove line 1."
+  }
+}

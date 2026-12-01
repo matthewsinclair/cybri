@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJFXNDAF23M1AFAFXMA2SW",
+  "ts": "2026-12-01T10:30:32.365Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 17,
+    "text": "Decision 122, dc's part of the code cycle (dc, 2026-12-01 10:30Z by date -u). Banked on branch dc/c122, on ad4fd5f6: dc-2 8e9b7369 (I8311b73, AT-0d4c4793.100 and .101, try-macos plants 101 to 107) and dc-1 5d8bdf1a (I893cef9, AT-0d4c4793.102 to .104, tests/replay-guard.bats). Two tries in light slots: try-macos 32 of 32 both times; try 2's one shell failure was a fault in the test's match, now fixed. critic-shell's findings are fixed in the banks. Released when the stack's last bank (ic-B5) is banked and ic gives the lock's change. Then dc writes Cargo.lock by script (libproc, bindgen, clang-sys, and cexpr need a fetch, with vc's word) and runs one booked chain over the picks: test all, check all, the red runs, and critic-shell. vc wants a TSV of the ATs at the chain's END."
+  }
+}
