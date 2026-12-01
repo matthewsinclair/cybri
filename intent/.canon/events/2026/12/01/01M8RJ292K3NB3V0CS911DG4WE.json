@@ -1,0 +1,14 @@
+{
+  "id": "01M8RJ292K3NB3V0CS911DG4WE",
+  "ts": "2026-12-01T10:23:05.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.9"
+  },
+  "payload": {
+    "text": "Use values, by cc's bounds, with no fraction chosen by hand: each bound comes from the test child's design, the window W (at2 - at1), or the clock's tick, which the test reads with sysconf. With `--cpu`, a spinner task gives 0 < delta(cpu_ns) <= W x 1 core + one tick, a sleeper gives delta(cpu_ns) <= one tick, the spinner's delta is more than the sleeper's, and `cpu_ns` never goes down. A child that touches N bytes from /dev/urandom (N a named constant, the only value written by hand) gives, in its cywkr row's `memory_bytes`, first m1 < N, then N <= m2 - m1 <= N + m1. Where the job has a cgroup, the job's `memory_bytes` <= `charged_bytes`, and a job with no cgroup gives no `charged_bytes`. A spinning grandchild in the task's group counts in the cywkr row, with the same CPU bounds. `limit_bytes` equals the lane's limit in the test's policy, read from that policy, and a lane with no limit gives none. The host's `total_bytes` equals the memory in `facts`, `used_bytes` <= `total_bytes`, on Linux, `busy_ns` <= `total_ns`, and delta(`total_ns`) <= W x cores + cores x one tick, with cores from `facts`. On macOS, the host row gives no CPU counter: it says \"not served\", and gives the load average in its place (decision 116). A row whose process ended between the list and the read gives no value and its reason, never 0. The cymgr row's `own` pair is cymgr's process alone, found by the pid file that cymgr writes in the job's directory: its `processes` is 1, its `memory_bytes` is more than 0, and with `--cpu` its `cpu_ns` never goes down. In a job with no cgroup, `groups_only` is true, and the job's `memory_bytes`, and with `--cpu` its `cpu_ns`, equal the sum of `own`'s and each running task row's, from the same sample. A row with no value adds nothing to the sum."
+  }
+}
