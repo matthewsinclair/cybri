@@ -1,0 +1,15 @@
+{
+  "id": "01M8RNV7YNBGBX2REGBZAG56K6",
+  "ts": "2026-12-01T11:29:09.077Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "081d's protocol: bump to cybri/0.3 (it follows decision 89's cybri/0.2). hv's answer in vc's window: 'Bump to cybri/0.3 (Recommended)'. facts always gives the SOE version (soe, a Rev or null), and each job's record and result keep it. While the major is 0 the minors must match, so an older client or host refuses at hello with its next step. The gyges install at 0.2 (decision 126) needs an update act with its own notice before a newer client uses it, and the next cycle's kovacs test install is at 0.3. cc and ic, S + S. ic's options B, C, and E (no bump) were not taken."
+  }
+}

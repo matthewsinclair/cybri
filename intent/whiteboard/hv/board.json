@@ -1146,6 +1146,14 @@
       "text": "The live Linux proof of this cycle's Linux-only fixes (cc's Ic9bb1eb and Ie336160, dc's I893cef9 and I8311b73), after hv's clarification in decision 127. It corrects decision 125, whose premise of no Linux host was false. hv's answer in vc's window: 'Next cycle on kovacs (Recommended)'. This cycle lands on its chain with stubs. The next cycle takes a test install on kovacs, under a new notice to kovacs-sysadm, and a live step2.bats run that includes cc's oom-kill-after-restart case, beside the first worker image of ST9bc6d82 on kovacs. One notice and one install serve both.",
       "state": "live",
       "recorded_at": "2026-12-01T11:23:08.967Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 130,
+      "text": "081d's protocol: bump to cybri/0.3 (it follows decision 89's cybri/0.2). hv's answer in vc's window: 'Bump to cybri/0.3 (Recommended)'. facts always gives the SOE version (soe, a Rev or null), and each job's record and result keep it. While the major is 0 the minors must match, so an older client or host refuses at hello with its next step. The gyges install at 0.2 (decision 126) needs an update act with its own notice before a newer client uses it, and the next cycle's kovacs test install is at 0.3. cc and ic, S + S. ic's options B, C, and E (no bump) were not taken.",
+      "state": "live",
+      "recorded_at": "2026-12-01T11:29:09.077Z"
     }
   ],
   "sent": [],
