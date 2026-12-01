@@ -1,0 +1,16 @@
+{
+  "id": "01M8RV5CDN88SVV086XZMM1JNM",
+  "ts": "2026-12-01T13:02:04.213Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "The code cycle of hv's decision 122: dc's banks and the stack's one proof chain (dc, at vc's FOLD ORDER 28, 2026-12-01 13:01Z by date -u).\n- dc's banks, on dc/c122 at ad4fd5f6: dc-2 52405018 (I8311b73, AT-0d4c4793.100 and .101), dc-1 c82130d9 (I893cef9, AT-0d4c4793.102 to .104), dc-3 0f079cfb (AC-0.13, tests/top-live.bats, AT-0.100 to .104).\n- The chain branch dc/chain is 8c5b332e, on main's d6fbbc87, in vc's order: cc-1 aebb3584, cc-2 1645b5c2, cc-3 a38ead2c, ic-B1 f73ef5d4, ic-B2 4cd91343, cc-B3a a7ac11ee, cc-B3b bbe3b445, cc-B3c 8d454c6c, ic-B4 c44dcaf0, ic-B5 b8cc789a, dc-2 6aac0321, dc-1 c50795c3, dc-3 5ef99065, the lock 8c5b332e. Each pick has its source's patch-id. Old tips are kept as dc/chain-aa6c7c78, -7a555a1a, -87205379.\n- Compile tries: 1 (01M8RNRN, aa6c7c78) red: 3 lints and fmt in 16 files. 2 (01M8RTH7, 87205379) red: 1 lint (cc-B3b) and 1 fmt hunk (ic-B5). cybrisvcs is clean of lints. cc and ic fixed both. Try 3's ask 01M8RTZK628TRDRA38513AKMW4 at 8c5b332e is queued under the fold 28 hold; its driver was stopped by SIGKILL so the ask stays. At the bounce, dc launches compile-try.zsh (fa82ba11) again on the same ask.\n- The sums: chain.zsh 2b241087 cites cc/SHA256SUMS 627874a5, ic/plant.zsh 2f7c97d6, ic/red-plan.tsv 5512ee04, and dc/SHA256SUMS a26bd78e (d12 remade on ic's new screen() line). run-chain.zsh 92ca298e. All three plant sets check at 8c5b332e. The chain's named set is written for 8c5b332e.\n- On a green try 3, dc asks the chain and sends vc the plan for 8936 and d9ae. On a red one, dc sends the errors to the owners and to vc, rebuilds, and asks the next try.\n- The red maps for the next chain (081d, cybri/0.3, decision 130): cc 9dc0d6ac, ic c604c5fc (ic-S2 548a680d, cc-S1 4dc3d145, cc-S3 a778bcd2).\n- At the chain's END: the AT TSV (dc's at-rows-dc.tsv recomputed at the tip, with ic's a53faf8b and cc's), and critic-shell on the zsh at the tip.\n- Next cycle (hv's decision 128): 8936 (a devShell in native/nix/flake.nix and a measure inside it) and d9ae (cybri, cybrid, and cywkr as Nix packages). No host has Nix; dc proposes kovacs under the next notice (decision 129)."
+  }
+}
