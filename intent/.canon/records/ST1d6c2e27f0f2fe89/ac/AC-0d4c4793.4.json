@@ -1,6 +1,6 @@
 {
   "id": "AC-0d4c4793.4",
-  "text": "I893cef9: setup_file of tests/step2.bats checks every CYBRI_STEP2_ name of the file's head that it needs, derived from the head, before any call to a host, and fails and names each one with no value. A replay that fails after its submit cancels the job before setup_file returns. Proved on rhadamanth with a stub cybri (hv's decision 125).",
+  "text": "I893cef9: setup_file of tests/step2.bats checks every CYBRI_STEP2_ name of the file's head that it needs, derived from the head, before any call to a host, and fails and names each one with no value. A replay that fails after its submit has its job cancelled before the file's run ends (teardown_file, which bats runs after a failed setup_file too). Proved on rhadamanth with a stub cybri (hv's decision 125).",
   "kind": "test",
   "state": {
     "is": "computed"

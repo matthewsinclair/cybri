@@ -1,0 +1,14 @@
+{
+  "id": "01M8RHHSV808WMPT1DGVK04F27",
+  "ts": "2026-12-01T10:14:05.417Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0d4c4793.4"
+  },
+  "payload": {
+    "text": "I893cef9: setup_file of tests/step2.bats checks every CYBRI_STEP2_ name of the file's head that it needs, derived from the head, before any call to a host, and fails and names each one with no value. A replay that fails after its submit has its job cancelled before the file's run ends (teardown_file, which bats runs after a failed setup_file too). Proved on rhadamanth with a stub cybri (hv's decision 125)."
+  }
+}
