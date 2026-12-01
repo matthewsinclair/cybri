@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-01T13:01:00Z:v0.65: vc - fold 28, code cycle at compile try 3, hold for hv's move"
+verblock: "2026-12-01T13:25:00Z:v0.66: vc - quiesced at fold 28 for hv's move; try 3 to be asked again"
 ---
 
 # Work In Progress
@@ -10,7 +10,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2/0d4c4793 and STaeb93a7: the code cycle of decision 122. Compile tries 1 and 2 were red on clippy and rustfmt only; the owners folded each fix into its bank. dc's chain is 8c5b332e, and try 3 (01M8RTZK) waits in the Desk's queue, then the chain. vc lands on its END.**
+**ST1d6c2e2/0d4c4793 and STaeb93a7: the code cycle of decision 122. Compile tries 1 and 2 were red on clippy and rustfmt only; the owners folded each fix into its bank. dc's chain is 8c5b332e. The Desk denied try 3's ask (01M8RTZK) at the quiesce for hv's move, so dc asks again after the bounce, then runs try 3 and the chain. vc lands on its END.**
 
 - The stack, in order: cc-1 66a5f9e4, cc-2 c6031873, cc-3 b01740eb, ic-B1 and ic-B2 (picked onto cc-3), cc-B3a a7ac11ee, cc-B3b bbe3b445, cc-B3c 8d454c6c, ic-B4, ic-B5 1548a7ea, then dc-2, dc-1, and dc-3, and the lock commit (80 new crate versions, none moved, ratatui on crossterm alone). Each pick's patch-id equals its source.
 - AC-0.13's I/O-error and panic paths are read in the code: a try_init error did not restore, so ic's new ic-B5 restores there, with new test AT-0.18. At the landing: re-cite AT-81f8306a.43 if 081d has landed (its test is renamed for cybri/0.3).

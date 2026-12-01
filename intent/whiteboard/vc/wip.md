@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 11:57Z
-status: active
-focus: "vc, 2026-12-01 11:54Z by date -u: folded at FOLD ORDER 27. This cycle's corrected stack waits for dc's compile try (01M8RNRN) and then the chain; vc lands on its END. The next cycle has 081d banked (cybri/0.3, decision 130), with 8936, d9ae, the kovacs test install, and the first image to come. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; an allow line only after hv's word in vc's window; scan each board text against the names file before a commit; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only."
+heartbeat_at: 2026-12-01 13:26Z
+status: paused
+focus: "vc, 2026-12-01 13:25Z by date -u: quiesced at fold 28 for hv's move. Chain 8c5b332e waits for try 3; the Desk denied its ask 01M8RTZK, so dc asks again after the bounce, then the chain; vc lands on its END. The next cycle has 081d banked (cybri/0.3), with 8936, d9ae, the kovacs test install, and the first image to come. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, on hv's push; book every run with the Desk; stamps by date -u; no local path, address, or key on a board."
 claims: []
 ---
 
