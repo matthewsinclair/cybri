@@ -1,0 +1,15 @@
+{
+  "id": "01M8RJ8CS2FFDV0X88MQX96JNG",
+  "ts": "2026-12-01T10:26:25.698Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For hv's choice of the pool's architecture (ST9bc6d82, after G1): a Mac that builds Cybri after cc-B3a needs libclang (Xcode's command line tools), because libproc builds its bindings with bindgen. G1's read of gyges does not check it, so the pool's later act reads xcode-select -p and libclang on each Mac, and the price of each architecture names it."
+  }
+}

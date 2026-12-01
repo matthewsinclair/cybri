@@ -1,6 +1,6 @@
 {
   "id": "AC-0.13",
-  "text": "`--live` on a terminal draws on the alternate screen and, after `q`, Ctrl-C, SIGTERM, or a failure, leaves the terminal in the mode that it had before (by a pty test). Without a terminal, `--live` with no `--json` is a refusal with its next step.",
+  "text": "`--live` on a terminal draws on the alternate screen and, after `q`, Ctrl-C as a key, SIGTERM, or SIGINT, leaves the terminal in the mode that it had before and exits 0 (by a pty test: termios equal before and after, and the alternate screen and the cursor restored). After an error of the terminal's I/O, the one way that --live fails, it takes the same restore, then writes one line on stderr and exits 1; and a panic restores by ratatui's hook. These two are read in the code at the landing, not run: no pty test can cause the I/O error, because closing the pty's master sends SIGHUP first, and SIGHUP and SIGKILL leave no terminal to restore. Without a terminal, `--live` with no `--json` is a refusal with its next step.",
   "kind": "test",
   "state": {
     "is": "computed"

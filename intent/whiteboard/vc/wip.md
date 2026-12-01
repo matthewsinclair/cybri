@@ -19,6 +19,7 @@ claims: []
 
 - From hv's six ideas of 2026-11-28 (decisions 30, 31, and 36; the note docs/research/agent-contract-logs-and-views.md), two things are left for vc: (1) a proposal to hv of where the lens records with declared filters and the client's follow mode land (the spike's thread, the swarm's thread, or a new one), with no package before hv's go; (2) signed submits come up again with the proof records, after a go. (edited)
 - The research note on FleetLayer, docs/research/fleetlayer-deepdive.md (6e10551): insights 2, 4, 9, and 11 wait with the swarm for a later round of hv, and the others are built or in the host bank (decisions 69 and 89 to 91). Its part for Ccusage is with ccusage-vc, for review by that Team (decision 87). Questions on the note from that Team come to vc. (edited)
+- For hv's choice of the pool's architecture (ST9bc6d82, after G1): a Mac that builds Cybri after cc-B3a needs libclang (Xcode's command line tools), because libproc builds its bindings with bindgen. G1's read of gyges does not check it, so the pool's later act reads xcode-select -p and libclang on each Mac, and the price of each architecture names it.
 
 ## Holds
 
