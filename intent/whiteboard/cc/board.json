@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-12-01T11:55:28.247Z",
+    "heartbeat_at": "2026-12-01T13:01:41.332Z",
     "status": "active",
-    "focus": "Resume (cc, 2026-12-01 11:55Z by date -u, after vc's bounce of FOLD ORDER 27). Every bank of cc's is named in DOING 17, with its plants. No run yet: the Desk holds. Next: the proof chain of this cycle and of 081d, as vc orders it, and answers to ic and vc. Nothing is in flight: no run, slot, or background task. cc's worktrees (cc's scratch, worktrees/cc-c122 and cc-plants) are clean. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never --no-verify.",
+    "focus": "Resume (cc, 2026-12-01 13:01Z by date -u, at vc's FOLD ORDER 28; localfold, no release). HOLD for hv's move: no new work until vc relays the bounce. Then: /in-session, pickup, and vc's word. DOING 17 names cc's banks on dc's chain line after compile tries 1 and 2, both fixed: cc-B3b bbe3b445 and cc-B3c 8d454c6c are new after try 2, sent to dc and vc. dc's try 3 is next. Nothing is in flight: no run, slot, or background task. cc's worktrees (cc's scratch, worktrees/cc-c122 on cc/top, and cc-plants, a detached trial at fb4b7cf2) are clean. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -527,9 +527,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 17,
-      "text": "Banks waiting for the proof chain (no run yet; the Desk holds). Cycle of hv's decision 122, branch cc/c122 on ad4fd5f6: cc-1 66a5f9e4 (Ie336160, the unit named from the job's id), cc-2 d1058d2e (Ic9bb1eb part 2, the unit's end after a restart), cc-3 7ef58aa4 (Ic9bb1eb part 1, memory_peak, and cymgr's pid). Branch cc/top on ic-B2 ca033d7f: cc-B3a 5d234b15 (host::usage), cc-B3b 0ab49dc2 (Host::jobs, with the fix of the clash with Book::seen: Book::jobs_of), and cc-B3c afce4d5d (AC-0.9's live bounds). ic's B4 824c1dbc and B5 9baa68b3 stand on afce4d5d. Tests: AT-0d4c4793.50 to .57, and STaeb93a7 AT-0.50 to .61. cc's 20 plants are in cc's scratch (20261201/c122/plants, SHA256SUMS 31dc601f). 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, on 9baa68b3 (Policy::soe, JobSpec::soe, AT-081d276e.50 and .51), ic-S2 548a680d on it, and cc-S3 a778bcd2 on cc/frame, on 548a680d (AT-081d276e.52, the smallest budget holds a result with its SOE version). Plants 21 to 23 are in cc's scratch (20261201/soe-plants, SHA256SUMS 9dc0d6ac). libproc needs libclang on a macOS build host.",
+      "text": "Banks waiting for the proof chain. Cycle of hv's decision 122, on dc's chain line after compile tries 1 and 2 (cc's lints and rustfmt fixed in the banks that added the lines; one booked fmt run 01M8RR0K). From ad4fd5f6: cc-1 aebb3584 (Ie336160), cc-2 1645b5c2 (Ic9bb1eb part 2), cc-3 a38ead2c (Ic9bb1eb part 1), ic's f73ef5d4 and 4cd91343, cc-B3a a7ac11ee (host::usage), cc-B3b bbe3b445 (Host::jobs; try 2's fix), cc-B3c 8d454c6c (AC-0.9's live bounds); branch cc/top. The rest of dc's chain 87205379 picks onto it with no conflict (trial fb4b7cf2). Tests: AT-0d4c4793.50 to .57 and STaeb93a7 AT-0.50 to .61. Plants 01 to 20: 20261201/c122/plants in cc's scratch (08 and 12 remade in place; SHA256SUMS 627874a5), all apply at fb4b7cf2. Next cycle, 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, ic-S2 548a680d, cc-S3 a778bcd2 on cc/frame (AT-081d276e.50 to .52), with plants 21 to 23 in 20261201/soe-plants (9dc0d6ac). libproc needs libclang on a macOS build host.",
       "state": "live",
-      "recorded_at": "2026-12-01T11:55:18.974Z"
+      "recorded_at": "2026-12-01T11:55:18.974Z",
+      "edited_at": "2026-12-01T12:58:32.926Z"
     }
   ],
   "sent": [

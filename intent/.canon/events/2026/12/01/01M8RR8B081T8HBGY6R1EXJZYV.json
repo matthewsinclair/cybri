@@ -1,0 +1,16 @@
+{
+  "id": "01M8RR8B081T8HBGY6R1EXJZYV",
+  "ts": "2026-12-01T12:11:15.336Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "Banks waiting for the proof chain. Cycle of hv's decision 122, on dc's chain line after compile tries 1 and 2 (cc's lints and rustfmt fixed in the banks that added the lines; one booked fmt run 01M8RR0K). From ad4fd5f6: cc-1 aebb3584 (Ie336160), cc-2 1645b5c2 (Ic9bb1eb part 2), cc-3 a38ead2c (Ic9bb1eb part 1), ic's f73ef5d4 and 4cd91343, cc-B3a a7ac11ee (host::usage), cc-B3b bbe3b445 (Host::jobs; try 2's fix), cc-B3c 8d454c6c (AC-0.9's live bounds); branch cc/top. The rest of dc's chain 87205379 picks onto it with no conflict (trial fb4b7cf2). Tests: AT-0d4c4793.50 to .57 and STaeb93a7 AT-0.50 to .61. Plants 01 to 20: 20261201/c122/plants in cc's scratch (08 and 12 remade in place; SHA256SUMS 627874a5), all apply at fb4b7cf2. Next cycle, 081d (decisions 128 and 130, cybri/0.3): cc-S1 4dc3d145 on cc/soe, ic-S2 548a680d, cc-S3 a778bcd2 on cc/frame (AT-081d276e.50 to .52), with plants 21 to 23 in 20261201/soe-plants (9dc0d6ac). libproc needs libclang on a macOS build host."
+  }
+}
