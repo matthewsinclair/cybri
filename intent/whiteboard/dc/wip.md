@@ -3,8 +3,8 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 03:41Z
-status: active
+heartbeat_at: 2026-12-01 03:42Z
+status: paused
 focus: "Resume (dc, 2026-12-01 03:40Z by date -u, at vc's FOLD ORDER of 03:40Z; the board is not released). The host bank ST1d6c2e2/81f8 is on main: vc landed dc's ac84495b as ebcd618f, and the install's commit on main is ce946526. dc's 20 issue closes are in c9582107 (I8311b73 stays open for the next code cycle), and dc's 22 AT rows are in b0e5ca49. The worktrees dc-81f8 and dc-81f8-trial2 are removed; keep the branches dc/81f8 and dc/81f8-pre-ea68 until the install's END. No run, slot, ask, or background task is open. The push waits for hv's word on the allow lines, and package 11 (todo 26) waits for hv's go after the push, through vc. First step at the bounce: /in-session, pickup, take vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, or key; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; in zsh, join with (pj:\t:)."
 claims: []
 ---
