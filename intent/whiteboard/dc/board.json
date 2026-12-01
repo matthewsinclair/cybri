@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "0439dc42-dbc7-4576-b20d-5f77e61cfe6b",
-    "heartbeat_at": "2026-12-01T09:26:54.305Z",
+    "heartbeat_at": "2026-12-01T09:58:12.338Z",
     "status": "active",
-    "focus": "dc, 2026-12-01 09:26Z by date -u, held at vc's FOLD ORDER 26 (no wb release): one item, todo 34, the spike's remove on kovacs. Its ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued with kovacs-sysadm's ACK and goes first after the bounce; launch only on the grant. No run, slot start, or background task is open. Issues: I893cef9, I8311b73, Ie336160 (next code cycle). Rules: never read the file that holds hv's API key; git grep only in the root; boards hold no local path, address, or key; names scan before each commit; book every run with the Desk; stamps by date -u.",
+    "focus": "dc, 2026-12-01 09:58Z by date -u: the kovacs remove is done (todo 34 archived). Two holds: decision 121's measures, held for hv's word through vc; and decision 122's two banks, held for vc's stack order. Rules: boards hold no local path, address, or key; names scan before each commit; book every run with the Desk; stamps by date -u.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -663,10 +663,27 @@
       "node": "dc",
       "kind": "todo",
       "seq": 34,
-      "text": "The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). State at vc's FOLD ORDER 26, 2026-12-01 09:26Z by date -u: the notice 7072dab7 is with kovacs-sysadm, who ACKed it, and the ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued, heavy and alone on every lane, about 10 min, bound 900 s. The Desk grants it first after the bounce; do not launch before then. At the grant: slots start with the ask's set (dc's scratch, 20261201/p34/p34-named.txt), launch p34-run.zsh (bd3d5da2) by setsid, and send vc the START and END. The wrapper runs (A) p34.zsh (f088faeb) on kovacs: the checks of issue I8311b73 (cybrid, its policy, and its unit in place, no job), the dry run, remove.zsh at ce946526 (168f86fa), and a read that nothing is left. Then (B), only after (A)'s done line, it takes away ~/work/cybri-dc. The crates, the Homebrew gems, the journal lines, and ~/work stay. core's private key on rhadamanth stays, because gyges stays. The END also records kovacs-sysadm's read of 2 sshd logins by the approver's key (08:58:17Z and 08:58:36Z), from hv's try. Keep p11-record.zsh d898c5e2 for any later record run. Keep the branch dc/81f8: 66 tracked files name it, and it alone holds 3a9f7179.",
-      "state": "live",
+      "text": "The spike's remove on kovacs (hv's decision 120; Cybri runs nothing on kovacs after it, and gyges stays). END, dc, 2026-12-01 09:57Z by date -u: done, exit 0. Slot 01M8RE3GSJ5YPWW9Y2GV26SJ6J, granted 09:57:09Z by devbin-vc, run 09:57:19Z to 09:57:20Z, released by the wrapper at the END. Sums as in notice 7072dab7, which kovacs-sysadm ACKed: wrapper bd3d5da2, driver f088faeb, remove.zsh 168f86fa at ce946526. (A) The checks of I8311b73 held: cybrid answered facts, its policy and unit were in place, and no job ran. The dry run, then the remove, ended with their lines. The read after found no binary, no config, data, or socket dir, and no unit file or link. cybrid.service is not-found, and no unit runs. authorized_keys has 1 line, its 3 less the 2 of the record, with no bridge line. (B) ~/work/cybri-dc is gone, and ~/work keeps only its files from before the spike. Stays as noticed: the 20 crates, the 10 Homebrew gems, the journal lines, and ~/work. Install cost for ST9bc6d82, from the records only (vc's option 1): 30 s wall for the install, of which 27.73 s was a release build of 44 crates from the cache; no bytes. kovacs-sysadm's FYI: sshd accepted the approver's key at 08:58:17Z and 08:58:36Z, which fits hv's try. START and END went to devbin-vc for kovacs-sysadm, with a copy to vc. kovacs-sysadm's check that nothing is left is asked for.",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:57:58.174Z",
       "recorded_at": "2026-12-01T08:59:19.526Z",
-      "edited_at": "2026-12-01T09:26:40.547Z"
+      "edited_at": "2026-12-01T09:57:58.057Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 16,
+      "text": "Decision 121, the two measures for ST9bc6d82: build speed on gyges against rhadamanth, and the cost of each host's install. dc's plan (09:53Z by date -u): R1 on rhadamanth, then G1 on gyges, with a fresh install on gyges that stays. Released when vc relays hv's word on the plan; then dc writes the drivers and gyges-sysadm's notice, which goes through the Desk. Nothing on gyges before that notice's ACK and the Desk's grant.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:58:05.704Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 17,
+      "text": "Decision 122, dc's part of the next code cycle: bank 2, I8311b73 (with no cybrid, the remove reads each job's lock by lsof), then bank 1, I893cef9 (step2.bats checks each name of its head before the submit, and cancels the job on a later failure). Released when vc sends the team's stack order and relays hv's word on the Linux premise (no live Linux host after the kovacs remove). One booked proof chain for the stack.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:58:05.754Z"
     }
   ],
   "sent": [

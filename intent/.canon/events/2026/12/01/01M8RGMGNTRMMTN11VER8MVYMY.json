@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGMGNTRMMTN11VER8MVYMY",
+  "ts": "2026-12-01T09:58:05.754Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Decision 122, dc's part of the next code cycle: bank 2, I8311b73 (with no cybrid, the remove reads each job's lock by lsof), then bank 1, I893cef9 (step2.bats checks each name of its head before the submit, and cancels the job on a later failure). Released when vc sends the team's stack order and relays hv's word on the Linux premise (no live Linux host after the kovacs remove). One booked proof chain for the stack."
+  }
+}

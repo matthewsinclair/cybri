@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGMGM897V0CPPGWXXTW2D1",
+  "ts": "2026-12-01T09:58:05.704Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Decision 121, the two measures for ST9bc6d82: build speed on gyges against rhadamanth, and the cost of each host's install. dc's plan (09:53Z by date -u): R1 on rhadamanth, then G1 on gyges, with a fresh install on gyges that stays. Released when vc relays hv's word on the plan; then dc writes the drivers and gyges-sysadm's notice, which goes through the Desk. Nothing on gyges before that notice's ACK and the Desk's grant."
+  }
+}
