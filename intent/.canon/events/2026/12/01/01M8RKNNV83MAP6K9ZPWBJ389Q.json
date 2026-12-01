@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKNNV83MAP6K9ZPWBJ389Q",
+  "ts": "2026-12-01T10:51:09.544Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 and the code cycle (hv's decisions 80 and 120 to 125). (1) The kovacs remove is done and checked (09:58Z). (2) The measures for ST9bc6d82: R1 is done (3 release builds on rhadamanth, 32.48 to 32.83 s). G1's notice (0f49ee5a) is with gyges-sysadm, which ACKs only after hv's own go and the relay address in its session. Then dc asks G1's slot. (3) The code cycle: all 13 banks are picked on dc/chain, with the lock 4857d4b1 on top (80 new crate versions, none moved, ratatui on crossterm alone). The chain is asked as 01M8RKM1 (alone, about 90 min, 37 red sets, test all, and check all with licences), behind two other projects' runs in the Desk's queue. vc lands on its END and reads AC-0.13's I/O-error and panic paths in the code."
+  }
+}

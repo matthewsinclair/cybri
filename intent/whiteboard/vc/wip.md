@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2 and the next code cycle (hv's decisions 80 and 120 to 125). (1) The kovacs remove is done: dc's END 09:57:26Z, exit 0; kovacs-sysadm's CHECK PASSED 09:58:06Z, nothing of Cybri left. (2) The measures for ST9bc6d82 (decisions 121 and 124): dc writes R1 (rhadamanth) and G1 (gyges) and the notice to gyges-sysadm; vc sends the notice to the Desk; then vc brings hv the pool's four limits and its architecture with prices. (3) The code cycle (decisions 122, 123, and 125): vc's stack order of 09:58Z, cc-1, cc-2, cc-3, ic-B1, ic-B2, cc-B3, ic-B4, ic-B5, dc-2, dc-1, then dc's one proof chain; vc lands on its END. (edited)
+- Sequence the build spike ST1d6c2e2 and the code cycle (hv's decisions 80 and 120 to 125). (1) The kovacs remove is done and checked (09:58Z). (2) The measures for ST9bc6d82: R1 is done (3 release builds on rhadamanth, 32.48 to 32.83 s). G1's notice (0f49ee5a) is with gyges-sysadm, which ACKs only after hv's own go and the relay address in its session. Then dc asks G1's slot. (3) The code cycle: all 13 banks are picked on dc/chain, with the lock 4857d4b1 on top (80 new crate versions, none moved, ratatui on crossterm alone). The chain is asked as 01M8RKM1 (alone, about 90 min, 37 red sets, test all, and check all with licences), behind two other projects' runs in the Desk's queue. vc lands on its END and reads AC-0.13's I/O-error and panic paths in the code. (edited)
 
 ## TODO
 
