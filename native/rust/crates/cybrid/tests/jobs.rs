@@ -2,19 +2,27 @@
 //! order, what a live job's row says it uses, and the budget's cut. The
 //! helpers that the host's tests share are in `support`.
 
+use std::fs;
+use std::process::Command;
+use std::thread;
+use std::time::Duration;
+
 use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::serve::Answer;
 use cybrisvcs::host::launch::Session;
 use cybrisvcs::host::registry::StateDir;
-use cybrisvcs::model::calls::Caller;
-use cybrisvcs::model::ids::{IdentityName, JobId};
-use cybrisvcs::model::jobs::{JobRow, Jobs, JobsOf, ProcUse};
+use cybrisvcs::host::system::{cores, figures};
+use cybrisvcs::model::calls::{Caller, JobRef, Submit};
+use cybrisvcs::model::ids::{IdentityName, JobId, RequestId, VerbName};
+use cybrisvcs::model::jobs::{HostCpu, HostUse, JobRow, Jobs, JobsOf, ProcUse, Unread};
 use cybrisvcs::model::state::{JobState, TaskState};
+use cybrisvcs::model::work::{Does, Each, ITEM, OnFail, Run, Step};
 use cybrisvcs::wire::budget::Budget;
 use testkit::dir::TestDir;
 
 use crate::support::{
-  AGENT, CYBRID, Empty, Fallible, Gate, Job, each_ended, facade, holding, submit_of, wait_all,
+  AGENT, CYBRID, Empty, Fallible, Gate, HELD, Job, each_ended, facade, holding, in_time, step,
+  submit_of, wait_all, work,
 };
 
 /// The jobs that `caller` sees, with at most `ended` ended jobs, CPU when
@@ -43,6 +51,32 @@ fn submit(facade: &Facade, caller: &Caller, request: &str, job: &Job) -> Fallibl
 /// Waits as `caller` until each of the jobs has ended.
 fn ended(facade: &Facade, caller: &Caller, jobs: &[JobId]) -> Fallible<()> {
   each_ended(&facade.wait(caller, wait_all(jobs))?);
+  Ok(())
+}
+
+/// A job that the test cancels when this drops, so a test that fails
+/// leaves no task that runs, and its directory goes after the job's end.
+struct Cancels<'a> {
+  facade: &'a Facade,
+  job: JobId,
+}
+
+impl Drop for Cancels<'_> {
+  fn drop(&mut self) {
+    if let Err(error) = stop(self.facade, &self.job) {
+      eprintln!("cannot end job {}: {error}", self.job);
+    }
+  }
+}
+
+/// Cancels the job as the host's own user, and waits for its end. It
+/// checks nothing that panics, so a drop can call it while a test unwinds.
+fn stop(facade: &Facade, job: &JobId) -> Fallible<()> {
+  facade.cancel(&Caller::Local, JobRef { job: job.clone() })?;
+  let waited = facade.wait(&Caller::Local, wait_all(std::slice::from_ref(job)))?;
+  if waited.bound_passed {
+    return Err(format!("job {job} did not end").into());
+  }
   Ok(())
 }
 
@@ -120,6 +154,10 @@ fn a_running_job_s_row_gives_its_tasks_its_cymgr_and_the_sum_of_their_use() {
   let gate = Gate::new(dir.path()).unwrap();
   let held = Job::held(&gate).unwrap();
   let id = submit(&facade, &Caller::Local, "r1", &held).unwrap();
+  let _cancels = Cancels {
+    facade: &facade,
+    job: id.clone(),
+  };
   holding(&state, &id).unwrap();
 
   for cpu in [false, true] {
@@ -184,4 +222,231 @@ fn jobs_cuts_whole_rows_to_its_budget_and_says_how_many_there_are() {
   let whole = jobs(&facade, &Caller::Local, all, false, Budget::MAX).unwrap();
   let shown = usize::try_from(cut.jobs.shown()).unwrap();
   assert_eq!(cut.jobs.items(), &whole.jobs.items()[..shown]);
+}
+
+/// The bytes that the N-byte task touches. It is under 32 MiB, Linux's most
+/// bytes for one read of /dev/urandom, so one block of dd is whole, with
+/// BSD's dd too, which has no fullblock. It is the only value of AC-0.9's
+/// tests that is written by hand.
+const N: u64 = 16 << 20;
+
+/// How long the tasks run between a test's two samples.
+const WINDOW: Duration = Duration::from_millis(500);
+
+/// The nanoseconds in a second.
+const NS_PER_S: u64 = 1_000_000_000;
+
+/// The nanoseconds of one tick of the clock that counts a process's CPU
+/// time, from `getconf CLK_TCK`.
+fn tick_ns() -> Fallible<u64> {
+  let output = Command::new("getconf").arg("CLK_TCK").output()?;
+  let per_s: u64 = String::from_utf8(output.stdout)?.trim().parse()?;
+  Ok(NS_PER_S / per_s)
+}
+
+/// Submits `steps` as the host's own user, with the request id `request`.
+fn submit_steps(facade: &Facade, request: &str, steps: Vec<Step>) -> Fallible<JobId> {
+  let submit = Submit {
+    request: RequestId::parse(request)?,
+    work: work(steps)?,
+  };
+  Ok(facade.submit(&Caller::Local, submit)?.job)
+}
+
+/// A step that runs `script` for sh once for each of `items`, all at once,
+/// with the item as `$1` and the gate's path as `$2`.
+fn each(script: &str, items: &[&str], gate: &Gate) -> Fallible<Step> {
+  Ok(Step {
+    does: Does::Each(Each {
+      items: items.iter().map(|item| (*item).to_owned()).collect(),
+      at_once: u32::try_from(items.len())?,
+      run: Run {
+        verb: VerbName::parse("sh")?,
+        args: ["-c", script, "sh", ITEM, gate.path()]
+          .map(str::to_owned)
+          .into(),
+        bound: None,
+        lens: None,
+      },
+    }),
+    on_fail: OnFail::Go,
+  })
+}
+
+/// The row of the job `job`, with CPU.
+fn row_of(facade: &Facade, job: &JobId) -> Fallible<JobRow> {
+  let seen = jobs(facade, &Caller::Local, 0, true, Budget::MAX)?;
+  let found = seen
+    .jobs
+    .items()
+    .iter()
+    .find(|row| row.job == *job)
+    .cloned();
+  found.ok_or_else(|| format!("no row of job {job}").into())
+}
+
+/// The use of the task at `at` in the row.
+fn task_use(row: &JobRow, at: usize) -> Fallible<&ProcUse> {
+  let task = row.tasks.get(at).ok_or("no such task")?;
+  task
+    .usage
+    .as_ref()
+    .ok_or_else(|| format!("task {} gives no use", task.task).into())
+}
+
+/// The row of the job `job` once each of its tasks runs and gives its use.
+fn all_running(facade: &Facade, job: &JobId) -> Fallible<JobRow> {
+  let found = in_time(|| {
+    let row = row_of(facade, job)?;
+    let runs = |at: usize| task_use(&row, at).is_ok_and(|used| used.processes.is_some());
+    Ok((!row.tasks.is_empty() && (0..row.tasks.len()).all(runs)).then_some(row.clone()))
+  })?;
+  found.ok_or_else(|| format!("the tasks of job {job} do not all run").into())
+}
+
+/// The rise of a CPU counter from `first` to `second`, and the time
+/// between the two samples, W. A counter that goes down is an error.
+fn rise(first: &ProcUse, second: &ProcUse) -> Fallible<(u64, u64)> {
+  let (Some(before), Some(after)) = (first.cpu_ns, second.cpu_ns) else {
+    return Err(format!("no CPU time: {first:?} {second:?}").into());
+  };
+  let delta = after.checked_sub(before).ok_or("cpu_ns went down")?;
+  Ok((delta, second.at_ns.saturating_sub(first.at_ns)))
+}
+
+// AT-0.59 (STaeb93a7, AC-0.9): two tasks run at once. In the spinner, a
+// grandchild in the task's process group spins, so it counts in the task's
+// row. Over the window W between two samples, the spinner's CPU time rises
+// by more than 0 and at most W on one core and one tick. The sleeper's
+// rises by at most one tick, and less than the spinner's. No counter goes
+// down. Each bound comes from W and the clock's tick alone.
+#[test]
+fn a_spinning_group_and_a_sleeping_task_give_cpu_time_within_cc_s_bounds() {
+  let dir = TestDir::new("jobs-cpu");
+  let state = StateDir::new(dir.path().join("state"));
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let gate = Gate::new(dir.path()).unwrap();
+  let script = concat!(
+    r#"exec 3<"$2"; if [ "$1" = spin ]; then ( while :; do :; done ) & fi; "#,
+    "exec cat <&3",
+  );
+  let step = each(script, &["spin", "sleep"], &gate).unwrap();
+  let id = submit_steps(&facade, "r1", vec![step]).unwrap();
+  let first = all_running(&facade, &id).unwrap();
+  thread::sleep(WINDOW);
+  let second = row_of(&facade, &id).unwrap();
+  let tick = tick_ns().unwrap();
+
+  let at = |row: &JobRow, task| task_use(row, task).unwrap().clone();
+  let (spin, w) = rise(&at(&first, 0), &at(&second, 0)).unwrap();
+  let (sleep, _) = rise(&at(&first, 1), &at(&second, 1)).unwrap();
+  assert!(spin > 0, "the spinner used no CPU time");
+  assert!(spin <= w + tick, "{spin} ns in a window of {w} ns");
+  assert!(sleep <= tick, "the sleeper used {sleep} ns");
+  assert!(spin > sleep, "{spin} ns against {sleep} ns");
+
+  stop(&facade, &id).unwrap();
+}
+
+// AT-0.60 (STaeb93a7, AC-0.9): a task's row gives the bytes in RAM of its
+// process group. The task's sh first holds its gate (m1), then runs dd,
+// which reads N bytes of /dev/urandom into its block and holds them while
+// it waits to write them to a FIFO that the test never reads (m2). Then
+// m1 < N, and N <= m2 - m1 <= N + m1. The upper bound holds while dd's own
+// bytes, less its block, are no more than sh's, which m1 counts: so m1 is
+// the margin, and no fraction of N is chosen.
+#[test]
+fn a_task_that_touches_n_bytes_grows_its_row_by_n_bytes_within_cc_s_bounds() {
+  let dir = TestDir::new("jobs-memory");
+  let state = StateDir::new(dir.path().join("state"));
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let gate = Gate::new(dir.path()).unwrap();
+  let sink_dir = dir.path().join("sink");
+  fs::create_dir(&sink_dir).unwrap();
+  let sink = Gate::new(&sink_dir).unwrap();
+  let script = format!(
+    r#"exec 3<"$1"; echo {HELD}; read -r _ <&3 || :; dd if=/dev/urandom of="$2" bs="$3" count=1"#
+  );
+  let n = N.to_string();
+  let args = [
+    "-c",
+    script.as_str(),
+    "sh",
+    gate.path(),
+    sink.path(),
+    n.as_str(),
+  ];
+  let id = submit_steps(&facade, "r1", vec![step("sh", &args).unwrap()]).unwrap();
+  let _cancels = Cancels {
+    facade: &facade,
+    job: id.clone(),
+  };
+  holding(&state, &id).unwrap();
+
+  let bytes = |row: &JobRow| task_use(row, 0).ok().and_then(|used| used.memory_bytes);
+  let m1 = bytes(&row_of(&facade, &id).unwrap()).unwrap();
+  assert!(m1 < N, "m1 is {m1} bytes");
+  gate.open();
+  let grown = in_time(|| {
+    let m2 = bytes(&row_of(&facade, &id)?);
+    Ok(m2.filter(|m2| m2.saturating_sub(m1) >= N))
+  })
+  .unwrap();
+  let m2 = grown
+    .ok_or_else(|| format!("the task did not grow by {N} bytes from {m1}"))
+    .unwrap();
+  assert!(m2 - m1 <= N + m1, "m1 {m1}, m2 {m2}");
+
+  stop(&facade, &id).unwrap();
+  drop(sink);
+}
+
+// AT-0.61 (STaeb93a7, AC-0.9): the host's row gives the memory that facts
+// gives as its total, and its memory in use, at most the total. On macOS,
+// the host's CPU is not served: it gives no counter, and says so. On
+// Linux, its busy time is at most its total, and its total rises by at
+// most W on each core and one tick on each core.
+#[test]
+fn the_host_s_row_gives_facts_memory_and_its_cpu_within_cc_s_bounds() {
+  let dir = TestDir::new("jobs-host");
+  let state = StateDir::new(dir.path().join("state"));
+  let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
+  let sample =
+    || -> Fallible<HostUse> { Ok(jobs(&facade, &Caller::Local, 0, true, Budget::MAX)?.host) };
+  let first = sample().unwrap();
+  thread::sleep(WINDOW);
+  let second = sample().unwrap();
+  let total = figures().unwrap().memory_bytes;
+
+  for host in [&first, &second] {
+    let memory = &host.memory;
+    assert_eq!(memory.total_bytes, Some(total), "{host:?}");
+    assert!(
+      memory.used_bytes.is_some_and(|used| used <= total),
+      "{host:?}"
+    );
+  }
+  if cfg!(target_os = "macos") {
+    let not_served = HostCpu {
+      busy_ns: None,
+      total_ns: None,
+      unread: Some(Unread::NotServed),
+    };
+    assert_eq!(second.cpu, Some(not_served));
+    return;
+  }
+  let counters = |host: &HostUse| {
+    let cpu = host.cpu.as_ref()?;
+    cpu.busy_ns.zip(cpu.total_ns)
+  };
+  let (busy1, total1) = counters(&first).unwrap();
+  let (busy2, total2) = counters(&second).unwrap();
+  assert!(busy1 <= total1 && busy2 <= total2);
+  let w = second.at_ns - first.at_ns;
+  let on = u64::from(cores().unwrap());
+  let tick = tick_ns().unwrap();
+  assert!(
+    total2 - total1 <= w * on + on * tick,
+    "{first:?} {second:?}"
+  );
 }
