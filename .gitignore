@@ -25,3 +25,6 @@ target/
 # Ignore secrets here 
 .env
 config/.env
+
+# Finder's view settings on macOS: per-machine, never committed.
+intent/**/.DS_Store
