@@ -1,0 +1,15 @@
+{
+  "id": "01M8R4ED8FTN6J2NCRDTMVMFM6",
+  "ts": "2026-12-01T06:25:02.735Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's try of the approver's key at package 11 is a list alone. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:24Z by date -u; the wording is vc's. dc's notice showed that decision 112's premise of one approval is false: kovacs's policy parks no job, because each verb is read or build, at or below core's ceiling, so a grant has no job. hv makes the approver's key on rhadamanth, the install puts its public key in the policy, and after the record run hv tries approvals.list, which must be empty, and one grant, which the host must refuse with no job. A real grant waits for a later policy with a verb that parks. The build fetches 8 new crates from crates.io into the account's cargo cache on kovacs, as in decision 51."
+  }
+}

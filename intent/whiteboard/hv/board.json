@@ -1009,6 +1009,46 @@
       "text": "Go for package 11 of ST1d6c2e2, the one install on kovacs from ce946526, then one record run for AC-81f8306a.28 and .29. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:16Z by date -u; the wording is vc's. The memory limits are cc's: 8 GiB for each lane gate and 2 GiB for each of the two jobs of the lane proof. dc and vc first send kovacs-sysadm a new notice through the Desk. It gives the limits, a check that systemd on kovacs reports each job's memory peak, a check of ssh-keygen -Y verify on kovacs, and the approver's key step. The run takes each lane of rhadamanth. hv then tries one list and one approval. hv took the open gaps as they are: no real memory kill tested on kovacs, insight 7's result item not built, a verb's class, surface, and lane are the host's word with no digest, the touch key in a later change, and I8311b73.",
       "state": "live",
       "recorded_at": "2026-12-01T06:16:28.827Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 113,
+      "text": "hv's try of the approver's key at package 11 is a list alone. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:24Z by date -u; the wording is vc's. dc's notice showed that decision 112's premise of one approval is false: kovacs's policy parks no job, because each verb is read or build, at or below core's ceiling, so a grant has no job. hv makes the approver's key on rhadamanth, the install puts its public key in the policy, and after the record run hv tries approvals.list, which must be empty, and one grant, which the host must refuse with no job. A real grant waits for a later policy with a verb that parks. The build fetches 8 new crates from crates.io into the account's cargo cache on kovacs, as in decision 51.",
+      "state": "live",
+      "recorded_at": "2026-12-01T06:25:02.735Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 114,
+      "text": "Three rulings on the Swarm view (STaeb93a7), on ic's draft 3. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:48Z by date -u; hv also gave H1 to ic in ic's window: \"definitely use ratatui etc. ratatui is great.\" The wording is vc's. H1: --live draws with ratatui and its crossterm backend. H2: hv's own option: \"dont calc cpu unless --cpu is provided, so without --cpu thevcall has no delay, with that param, theres a sampling delay\". So a snapshot and --json give no CPU and return at once, and with --cpu the verb takes two samples one interval apart and gives CPU %. The approver: the approver identity sees no resource rows, and its reach stays hello and the approvals (cc's default). H3, the macOS reads, goes back to hv, because its option (a) changed after hv chose it: mach2 needs unsafe code too.",
+      "state": "live",
+      "recorded_at": "2026-12-01T07:48:23.058Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 115,
+      "text": "The rerun of package 11's record run (ST1d6c2e2). hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:50Z by date -u; the wording is vc's. The first record run (B) failed in setup_file: dc's p11.env lacked CYBRI_STEP2_CYBRID, and dc's stop_job missed the job, which ran 2 min 42 s past the slot until dc cancelled it (issue I893cef9 holds the test's fix). hv chose cc's advice: rerun (B) alone with the gates lane at 8 GiB, and sample the job's memory.stat (anon, file) and memory.events (oom_kill) while it runs. If oom_kill > 0, or anon nears 8 GiB, vc brings hv 10 GiB as a decision, with its cost: 10 + 2 x 2 GiB leaves about 1.1 GiB of kovacs's 15.1 GiB.",
+      "state": "live",
+      "recorded_at": "2026-12-01T07:50:42.538Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 116,
+      "text": "The Swarm view's reads on macOS (STaeb93a7, H3 put again). hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:50Z by date -u; the wording is vc's. hv first chose small wrapper crates (decision 114's round); cc then found that mach2 needs unsafe code, so vc put H3 again. hv chose: each process's CPU and memory from the libproc crate, if ic finds its API safe, and the host's memory from /usr/bin/vm_stat by absolute path. On macOS the host row gives the load average in place of CPU %, marked not served. Cybri keeps no unsafe code. vc's reading of decision 114 for ic's V4: --live follows the --cpu rule, so it shows CPU only with --cpu; hv can change that.",
+      "state": "live",
+      "recorded_at": "2026-12-01T07:50:42.598Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 117,
+      "text": "The Swarm view (STaeb93a7) becomes a fourth shipped binary, cybri-top, and libproc stays with its macOS build cost. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:00Z by date -u, and in ic's window: \"Ok, that's what VC asked me to. Please sycn with VC and then go with those recs.\" The wording is vc's. One: cybri-top is a thin coordinator over cybrisvcs, standalone, with no cybri top dispatch in this cut. ratatui and crossterm go in cybri-top only, so cybri (the MCP server) does not carry them, and cybri-top checks at its start that it comes from the same release as cybrisvcs's wire version. The pattern: user-facing commands start with cybri, and internal parts are cy*. This changes decision 22 from three shipped binaries (cybri, cybrid, cywkr) to four. Two: decision 116's libproc stays in cybrid, and each Mac that builds Cybri needs libclang for its build script's bindgen, with about 15 build crates on macOS only.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:00:24.173Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,15 @@
+{
+  "id": "01M8R9B8N6VF6MGS2HXXDMAJF2",
+  "ts": "2026-12-01T07:50:42.598Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The Swarm view's reads on macOS (STaeb93a7, H3 put again). hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:50Z by date -u; the wording is vc's. hv first chose small wrapper crates (decision 114's round); cc then found that mach2 needs unsafe code, so vc put H3 again. hv chose: each process's CPU and memory from the libproc crate, if ic finds its API safe, and the host's memory from /usr/bin/vm_stat by absolute path. On macOS the host row gives the load average in place of CPU %, marked not served. Cybri keeps no unsafe code. vc's reading of decision 114 for ic's V4: --live follows the --cpu rule, so it shows CPU only with --cpu; hv can change that."
+  }
+}

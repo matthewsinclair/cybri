@@ -1,0 +1,15 @@
+{
+  "id": "01M8R970CJ7R28VSNDFFC3ZKZG",
+  "ts": "2026-12-01T07:48:23.058Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Three rulings on the Swarm view (STaeb93a7), on ic's draft 3. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:48Z by date -u; hv also gave H1 to ic in ic's window: \"definitely use ratatui etc. ratatui is great.\" The wording is vc's. H1: --live draws with ratatui and its crossterm backend. H2: hv's own option: \"dont calc cpu unless --cpu is provided, so without --cpu thevcall has no delay, with that param, theres a sampling delay\". So a snapshot and --json give no CPU and return at once, and with --cpu the verb takes two samples one interval apart and gives CPU %. The approver: the approver identity sees no resource rows, and its reach stays hello and the approvals (cc's default). H3, the macOS reads, goes back to hv, because its option (a) changed after hv chose it: mach2 needs unsafe code too."
+  }
+}

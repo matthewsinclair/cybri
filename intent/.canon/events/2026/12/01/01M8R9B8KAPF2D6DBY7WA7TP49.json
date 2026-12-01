@@ -1,0 +1,15 @@
+{
+  "id": "01M8R9B8KAPF2D6DBY7WA7TP49",
+  "ts": "2026-12-01T07:50:42.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The rerun of package 11's record run (ST1d6c2e2). hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 07:50Z by date -u; the wording is vc's. The first record run (B) failed in setup_file: dc's p11.env lacked CYBRI_STEP2_CYBRID, and dc's stop_job missed the job, which ran 2 min 42 s past the slot until dc cancelled it (issue I893cef9 holds the test's fix). hv chose cc's advice: rerun (B) alone with the gates lane at 8 GiB, and sample the job's memory.stat (anon, file) and memory.events (oom_kill) while it runs. If oom_kill > 0, or anon nears 8 GiB, vc brings hv 10 GiB as a decision, with its cost: 10 + 2 x 2 GiB leaves about 1.1 GiB of kovacs's 15.1 GiB."
+  }
+}
