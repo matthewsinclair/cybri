@@ -48,14 +48,14 @@ The rest of this draft gives the reasons and the options.
   - Today: a task can do this on kovacs, as it could on gyges until G7. It has the files of hv's account and the whole network.
   - What closes it: another user or a sandbox for files, and a network rule in each grant (no network, or a list of hosts).
 - T5. A task leaves its process group, eg by `setsid`, and outlives its job.
-  - Today: on macOS, cymgr's kill of the group does not reach it. rhadamanth runs macOS, and so did gyges, the second worker of the test on two workers. On Linux, each job runs in a transient systemd unit of its own, and a stop of the unit kills its whole cgroup (cc's choice for step 2).
+  - Today: on macOS, cymgr's kill of the group does not reach it. rhadamanth runs macOS, and so did gyges, the second worker of the test on two workers. On a Linux host whose policy sets `jobs_run_in` to `systemd_user`, as kovacs's does, each job runs in a transient systemd unit of its own, and a stop of the unit kills its whole cgroup (cc's choice for step 2). The default, `session`, gives no unit.
   - What closes it: the unit on Linux. On macOS, a user of its own for the tasks, whose processes cybrid can find and kill.
 - T6. A set-user-ID program in a task's group does not get cymgr's signals (EPERM), so it outlives the task.
   - Today: this can happen.
   - What closes it: a sandbox that does not let a task gain privileges (on Linux, `no_new_privs`).
 - T7. A task uses up the host: the disk, the memory, the processes, or the CPU.
-  - Today: a task has a bound in time. On Linux, a lane of the policy can also have a memory limit: each job's unit gets MemoryMax at its lane's limit, which kovacs's systemd applies to a user unit (kovacs-sysadm's read of 2026-11-29), and a task that the limit ends gets the reason `memory_limit`.
-  - What closes it: the unit's limits on Linux (MemoryMax, TasksMax, CPUQuota), resource limits that cywkr sets on both systems, and the disk check at admission (`disk_low`).
+  - Today: a task has a bound in time. On such a host, a lane of the policy can also have a memory limit: each job's unit gets MemoryMax at its lane's limit, which kovacs's systemd applies to a user unit (kovacs-sysadm's read of 2026-11-29), and a task that the limit ends gets the reason `memory_limit`.
+  - What closes it: the unit's limits on Linux (MemoryMax, TasksMax, CPUQuota), resource limits that cywkr sets on both systems, and a disk check at admission, which is not built (today `disk_low` guards only the first chunk of a send).
 - T8. A task's output carries instructions to the Core (prompt injection), or control sequences.
   - Today: text from a run is marked `Untrusted`, and its control and invisible characters are removed. A verdict rests on counts and exit codes, not on text.
   - What closes it: the Core treats `Untrusted` text as data. A wait or a result shows counts first, and then the lines of each failure, cut to a budget and marked as untrusted text: the lines that its lens gives, or the last lines of its stderr and stdout when its run has no lens. So a result can carry the end of a raw log, and more of a raw log reaches the model only when the agent asks for it with logs.
