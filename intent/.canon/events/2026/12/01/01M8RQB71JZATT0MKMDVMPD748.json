@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQB71JZATT0MKMDVMPD748",
+  "ts": "2026-12-01T11:55:21.010Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the landings: remove ic's worktrees ic-d5e5, ic-jobs, and ic-soe once their banks are on main, by the fold checks. Close Id5e5e97 with the landing. In STaeb93a7's design.md, strike the stale line of package 1, 'A view of kovacs needs a later install of kovacs: vc puts that to hv' (after decision 120 Cybri runs nothing on kovacs), in ic's next doc commit. AC-0.13's pty test is dc's dc-3: answer dc's questions on it."
+  }
+}

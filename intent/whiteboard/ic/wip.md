@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-01 09:27Z
+heartbeat_at: 2026-12-01 11:55Z
 status: active
-focus: "Resume (ic, written at 2026-12-01 09:27Z by date -u, at vc's FOLD ORDER 26; localfold, the board stays active). The Swarm view (STaeb93a7) design and criteria AC-0.1 to AC-0.13 are on main as b0306926: the binary cybri-top (decision 117), libproc on macOS only (decision 116), CPU only with --cpu (decision 114). Open: hold 6, no code until package 1's slot in the next code cycle (decision 108); issue Id5e5e97 (output schemas for three MCP tools), for the next code cycle (decision 106). ic has no branch, worktree, run, slot, ask, or background task. ic's scratch keeps the measure's harness and stage (cc55, cc55-end12, cc55-live, cc55-tools, spike, tw) and swarm (with libproc-check). First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call."
+focus: "Resume (ic, written at 2026-12-01 11:55Z by date -u, at vc's FOLD ORDER 27; localfold, the board stays active). Code cycle of decision 122: ic's banks f38fdf8b, ca033d7f, 824c1dbc, and 9baa68b3 wait for dc's chain, with the red map c342cc38 (DOING 1). 081d at cybri/0.3: ic-S2 548a680d with its red map c604c5fc (DOING 2). Both maps are in ic's scratch (swarm/chain, soe/chain). Branches: ic/d5e5, ic/jobs, and ic/soe, each in ic's scratch worktrees. No run, slot, ask, or background task. At the chain's END, send vc the AT TSV. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call, never write one from memory."
 claims: []
 ---
 
@@ -13,15 +13,16 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Code cycle of decision 122 (2026-12-01): ic's banks are done and wait for dc's chain, in this stack order: ic-B1 f38fdf8b (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 ca033d7f (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (afce4d5d), ic-B4 824c1dbc (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 9baa68b3 (--live, ratatui with the crossterm feature alone; AT-0.14 to .16). The red map is in ic's scratch (swarm/chain): plant.zsh c342cc38, red-plan.tsv eb18dbc3, at-rows-ic.tsv a4b6f074, with 22 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it.
+- ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 548a680d on cc-S1 4dc3d145 is banked. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 a778bcd2, which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust. It waits for its chain.
 
 ## TODO
 
-_(none)_
+- After the landings: remove ic's worktrees ic-d5e5, ic-jobs, and ic-soe once their banks are on main, by the fold checks. Close Id5e5e97 with the landing. In STaeb93a7's design.md, strike the stale line of package 1, 'A view of kovacs needs a later install of kovacs: vc puts that to hv' (after decision 120 Cybri runs nothing on kovacs), in ic's next doc commit. AC-0.13's pty test is dc's dc-3: answer dc's questions on it.
 
 ## Holds
 
-- STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method and facts' use, with cc) has its slot in the next code cycle (hv's decision 108). Its design (the binary cybri-top, decisions 114, 116, and 117) and its criteria AC-0.1 to AC-0.13 are on main as b0306926. No code before that slot. (edited)
+_(none)_
 
 ## Watch-outs
 

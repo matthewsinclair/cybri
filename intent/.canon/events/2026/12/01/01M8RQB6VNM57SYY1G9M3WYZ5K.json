@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQB6VNM57SYY1G9M3WYZ5K",
+  "ts": "2026-12-01T11:55:20.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Code cycle of decision 122 (2026-12-01): ic's banks are done and wait for dc's chain, in this stack order: ic-B1 f38fdf8b (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 ca033d7f (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (afce4d5d), ic-B4 824c1dbc (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 9baa68b3 (--live, ratatui with the crossterm feature alone; AT-0.14 to .16). The red map is in ic's scratch (swarm/chain): plant.zsh c342cc38, red-plan.tsv eb18dbc3, at-rows-ic.tsv a4b6f074, with 22 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it."
+  }
+}
