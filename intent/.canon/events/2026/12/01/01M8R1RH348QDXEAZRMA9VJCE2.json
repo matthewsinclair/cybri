@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1RH348QDXEAZRMA9VJCE2",
+  "ts": "2026-12-01T05:38:08.612Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 22,
+    "text": "STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). cc's meaning, which ic's draft 2 takes: JobState::is_live (model/state.rs) is the one rule; live jobs by default, --ended <count> for more; status's reach (Local sees all, each other caller its own) through one book method, no new right; no pid on the wire; one read method with each job's id, state, owner, request id, project, verb, and accepted time, cut to the budget. Next: when ic sends the method's wire contract, cc reads its meaning before any code."
+  }
+}

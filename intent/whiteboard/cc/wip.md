@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-01 03:42Z
-status: paused
-focus: "Resume (cc, 2026-12-01 03:41Z by date -u, at vc's FOLD ORDER of 03:40Z; the board is not released). The host bank ST1d6c2e2/81f8 is on main as ebcd618f, not pushed. cc's closes are done: 6716e824 (37 issues) and 94ddb87b (13 joint issues). vc has cc's AT rows file (ed30f916). The push waits for hv's word on 5 allow lines, and the sync of 100 issue views waits for after the push. Nothing is in flight: no run, slot, ask, or background task, and the worktree cc-reds is clean. First step at the bounce: /in-session, pickup, then vc's word; then read the panic sites of cc's rows (todo 20), and doc commit B 5970152 (todo 7). Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call."
+heartbeat_at: 2026-12-01 05:42Z
+status: active
+focus: "Resume (cc, 2026-12-01 05:42Z by date -u, at vc's FOLD ORDER 25; the board is not released). The host bank ST1d6c2e2/81f8 is on main (ebcd618f), not pushed; cc's closes and AT rows are with vc. cc's docs agree with main (5c5d11de). cc has no open issue. Worktrees, branches, and the keep ref of cc are gone; scratch keeps notes and run logs only. The board holds todo 22 alone (the Swarm view's wire contract, from ic). Nothing is in flight. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call."
 claims: []
 ---
 
@@ -17,9 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST1d6c2e2 design.md section 20 (cc and ic own it): as each of cc's units lands, add its entry, with intent sync --to-store and the record in the same commit. cc's entry for the host bank (81f8) is commit B of cc/docs-20261129 (5970152), which vc picks after the stack. ic rebases its own B onto 5970152 and keeps both 81f8 entries. ic writes the entries of ic's units. (edited)
-- The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: LANDED on main as ebcd618f (177 picks of dc's ac84495b, patch ids equal), not pushed. The proof chain 01M8PSCJ was green on ac84495b, with all 12 red sets as planned. cc closed its 37 issues (6716e824) and, at vc's word, 13 joint issues that cc made (94ddb87b); each close names the commit on main that fixes the issue, by patch id. cc sent vc its AT rows file (cc's scratch, 20261130/cc-at-rows.tsv, ed30f916): 103 tests of 88 ids, with the AC each covers and its red set; vc maps the issue-fix tests to AC-81f8306a.34 and makes the rows. The push waits for hv's word on 5 allow lines (ssh key type names that the scan reads as addresses). After the push, vc puts to hv the tree-wide intent sync that removes 100 views of closed issues; 11 views are stale (5 at OPEN with a CLOSED record: I1856652, I2a15b32, I3a97144, I5179890, I5332267). Still open for cc: read each panic site of cc's rows in dc's run directory (runs/20261130T175310Z). The stack's tests end at AT-81f8306a.205; .203 is unused, and the next id is .206. (edited)
-- STaeb93a7, the Swarm view (hv's thread for ic): cc gave ic its meaning on C1 to C5 at 15:54Z, and ic's draft 2 takes them as written: JobState::is_live in model/state.rs as the one home of the rule; live jobs by default, with --ended <count>; the one reach of status (Local sees all, each other caller its own jobs) through one book method, and no new right; no pid on the wire; one read method whose rows are each job's id, state, owner, request id, project, verb, and accepted time, cut to the budget. vc reads draft 2 first. Then ic sends the method's wire contract, and cc reads its meaning before any code.
+- STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). cc's meaning, which ic's draft 2 takes: JobState::is_live (model/state.rs) is the one rule; live jobs by default, --ended <count> for more; status's reach (Local sees all, each other caller its own) through one book method, no new right; no pid on the wire; one read method with each job's id, state, owner, request id, project, verb, and accepted time, cut to the budget. Next: when ic sends the method's wire contract, cc reads its meaning before any code. (edited)
 
 ## Holds
 
@@ -27,8 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-- vc's rules: (1) Commit every path that a verb printed, in one commit: a board.json with its wip.md, and an attachment's file with its record after intent sync --to-store. (2) A test-backed criterion needs an acceptance test row, with its literal id (eg AT-55cd5c82.1) as a comment in the cited test file before the proof run; vc records its red and its green at the landing. (3) The Oxford comma holds in doc comments and in commit messages. (edited)
-- vc's rule for reds, from 7d44's landing: each new test of the cited test file fails in at least one red, and each checked property (eg a directory's mode) has a defect that breaks it. Map each new test to a defect before the reds. Defects planted together can hide each other, so read where each test failed, and plant a hidden one again alone.
+_(none)_
 
 ## Decisions
 
