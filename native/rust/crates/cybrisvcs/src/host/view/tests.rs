@@ -413,7 +413,8 @@ fn a_log_view_fits_its_budget_and_counts_every_line() {
 
 /// The largest frame of each answer that takes a budget: each id at its
 /// MAX, each number at its largest, each list empty with the largest total,
-/// and the tools at the policy's cap.
+/// each revision, the SOE version's too, at its longest form, and the
+/// tools at the policy's cap.
 fn largest_frames() -> [usize; 3] {
   let name = |len: usize| "a".repeat(len);
   let job = JobId::parse(&name(JobId::MAX)).unwrap();
@@ -460,11 +461,11 @@ fn largest_frames() -> [usize; 3] {
     inputs: Inputs {
       host: HostName::parse(&name(HostName::MAX)).unwrap(),
       repo: RepoName::parse(&name(RepoName::MAX)).unwrap(),
-      rev: Rev::parse(&"a".repeat(64)).unwrap(),
+      rev: Rev::parse(&name(Rev::SHA256_HEX)).unwrap(),
       work: WorkDigest(Sha256::of(b"work")),
       cybrid: crate::host::VERSION.to_owned(),
       tools,
-      soe: Some(Rev::parse(&"a".repeat(64)).unwrap()),
+      soe: Some(Rev::parse(&name(Rev::SHA256_HEX)).unwrap()),
     },
     times: Times {
       accepted: AT,
@@ -486,6 +487,11 @@ fn largest_frames() -> [usize; 3] {
   ]
 }
 
+// AT-081d276e.52: the largest frame of each answer, with a result's
+// inputs at their largest, its SOE version as SHA-256 included, fits the
+// smallest budget, which is the power of two that holds it. So the SOE
+// version in a result never makes a result at the smallest budget refused
+// (ST9bc6d82/081d).
 #[test]
 fn the_smallest_budget_is_the_power_of_two_that_holds_the_largest_frame_of_each_answer() {
   let frames = largest_frames();
