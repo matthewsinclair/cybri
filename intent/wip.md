@@ -1,5 +1,5 @@
 ---
-verblock: "2026-11-30T18:14:00Z:v0.57: vc - the fold of 17:57Z, at the Desk's fold order"
+verblock: "2026-12-01T03:41:00Z:v0.58: vc - the fold of 03:40Z, at the Desk's fold order"
 ---
 
 # Work In Progress
@@ -10,7 +10,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). The one proof chain is green on dc's tip ac84495b. Next: the landing, then one install on kovacs on hv's go.**
+**ST1d6c2e2: the build spike. The host bank of step 5, the package ST1d6c2e2/81f8, is one stack that holds every open issue of 2026-11-29 (hv's decisions 100 to 106). The stack is landed on main as ebcd618f, and main is 94ddb87b, not pushed. Next: the push, then one install on kovacs on hv's go.**
 
 - The package has 33 criteria (AC-81f8306a.1 to .33): 31 that the proof chain proves, and 2 that the record run on kovacs proves after the install.
 - cc/81f8 is final at 6443920: 37 commits on fa57f0c, one for each of cc's issues (I6e790cd has two). fmt, test (701 passed), and clippy were green on its third try, and check doc was green on the final tree.
@@ -18,7 +18,8 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 - dc/81f8 is at ac84495b, on ea688a01: 36 commits, with I615d0ec's commit last. The install's commit is 3a9f7179, the tip's parent.
 - The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green, one whole run: dc's steps, all 12 red sets as planned, test all, and check all with its 10 gates. Earlier grants stopped at step 0 on faults in dc's driver, and at red plants of cc and ic that did not compile; each was fixed, and all 12 plants were compiled before the last run.
 - hv's decisions of 2026-11-30: one home for each Highlander copy that the stack kept (103); I615d0ec's commit last, and package 11 and the remove at the spike's end from the commit before it (104); TASK_COLUMNS stays tied by AT-81f8306a.147 (105); the tool words of three MCP tools go to the next cycle as Id5e5e97 (106); hv types each push in vc's window (107); the Swarm view's new cybrid method goes in the next code cycle (108); no new right for its reach over ssh (109).
-- After the chain: vc lands the stack and makes the test rows and the criterion edits from its ledger. Then vc picks the doc commits B of cc (5970152) and of ic (3aea759, on cc's B).
+- The landing: ac84495b is on main as ebcd618f (177 cherry-picks, every patch id equal), and the install's commit on main is ce946526. The doc commits B of cc and ic are on main (92aa1065, e5f54279), and each seat closed its issues (I8311b73 stays open). vc's rows b0e5ca49 hold 189 new test rows, each red then green, and a new criterion AC-81f8306a.34 for decision 100. 32 of the 34 criteria are satisfied; .28 and .29 wait for the record run.
+- The push: the scan found 10 findings, each an OpenSSH key type name that the email pattern reads as an address. hv chose to allow them (option a, through the Desk); vc adds the 5 allow lines after hv's word in vc's window, runs the scan again, and hv types the push. After the push: the tree-wide sync of closed issues' views, then package 11.
 
 **STaeb93a77076efadc: the Swarm view. One CLI verb, `cybri swarm`, finds the swarm and draws hosts, cybrids, cymgrs, and cywkrs, as a text view and with `--url` as a local web view. ic's design and 8 criteria are in. It waits for the next code cycle (decision 108), in three packages: the new read method with cc, the verb and its text view, and the web view.**
 - hv sees only the windows on rhadamanth. While hv is away, devbin-vc wears the pen and the Desk (hv's decisions 65 and 83).
@@ -44,7 +45,6 @@ Each run of cargo or bats needs a slot from the Desk. A seat releases a stretch 
 ## Notes
 
 - Step 2's proof job on kovacs reads as incomplete: 101 of its 3,315 tests skip there, and a skip is never a pass. kovacs-sysadm's upkeep of 2026-11-28 moved Rust and cargo-deny after the recorded run, so a new replay of step 2 first needs a new recorded run.
-- Issue Id401266 (the TAP lens reads a skipped bats test with a `#` in its name as a pass) closes with the host bank's landing: its fix is in package 4.
 - With a passphrase on the approver's key, hv types it 3 times to list the parked jobs and then approve one: once for each ssh connection and once for the signature. The two commands need a terminal.
 - No run has measured an interactive session: by ic's read of claude's code, it puts an MCP call in the background after 2 minutes. Each measure ran headless.
 - For the pool's package of ST9bc6d82, hv sets its four limits and chooses its architecture from the prices.

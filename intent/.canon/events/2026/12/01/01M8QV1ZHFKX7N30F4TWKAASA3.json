@@ -1,0 +1,16 @@
+{
+  "id": "01M8QV1ZHFKX7N30F4TWKAASA3",
+  "ts": "2026-12-01T03:40:58.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8, is LANDED on main, not pushed. ac84495b (proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 green) is on main as ebcd618f: 177 cherry-picks onto 0fe01d1c, every patch id equal, the tree equal outside intent/ and main's research doc. The install's commit on main is ce946526 (the same tree as 3a9f7179). Then: doc commits B of cc (92aa1065) and ic (e5f54279), with intent sync --to-store ST1d6c2e2 after each; the closes of ic (4aa2aafc), dc (c9582107), and cc (6716e824, 94ddb87b); vc's rows b0e5ca49: 189 new AT rows, each red then green; new AC-81f8306a.34 for hv's decision 100 (vc's word, which hv can overrule); AC-6afed86c.3, AC-d81be5b7.1 and .2 reworded; AC-1c95694d.1 withdrawn (decision 89). 32 of the package's 34 criteria are satisfied; .28 and .29 wait for the record run. Main is 94ddb87b. Next: (1) push-scanned --check on 94ddb87b found 10 findings, all the email pattern on the OpenSSH key types sk-ssh-ed25519@openssh.com and sk-ecdsa-sha2-nistp256@openssh.com. hv chose option (a) through the Desk at 02:28Z on 2026-12-01; vc asked hv to type \"a: allow\" in vc's window (decision 99's form). Then vc adds the 5 lines of vc's scratch 20261130/land81/proposed-allow.txt (fd1682b3) to the names file, runs --check, sends the sha to the Desk, and hv types the push (decision 107). (2) After the push: put to hv the tree-wide intent sync, which removes 100 views of closed issues (11 views lag their records now; doctor exits 0). (3) Q2 to hv: the go for package 11, the one install on kovacs from ce946526, each lane's memory limit, and the residuals by kind (I8311b73 among them). Then one record run. dc keeps dc/81f8 and dc/81f8-pre-ea68 until the install's END. The ledger: vc's scratch, 20261129/land-81f8/ledger.md."
+  }
+}
