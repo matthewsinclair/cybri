@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGM3YDFS10EBC7DSJ27AR4",
+  "ts": "2026-12-01T09:57:52.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "cybri-top's new host method jobs reaches an agent, which sees its own jobs, so it is also an MCP tool, cybri_jobs. hv's answer in vc's window to ic's point A or B: 'Add cybri_jobs (Recommended)': the rule that each method an agent reaches is an MCP tool stays; every Claude's context takes one more short tool description; ic adds it in its bank B2, size XS."
+  }
+}

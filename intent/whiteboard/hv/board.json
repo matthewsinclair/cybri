@@ -1090,6 +1090,30 @@
       "text": "The next code cycle starts now. hv's answer in vc's window, after fold 26's bounce: 'Start now (Recommended)': vc hands each seat its part of cybri-top (decision 117, STaeb93a7) and issues Id5e5e97, I8311b73, Ie336160, I893cef9, and Ic9bb1eb. The seats build with no runs, then bank one stack, prove it in one booked chain, and release once (decisions 61 and 90). This releases decision 108's hold of the Swarm view. The Desk allows the cycle as non-heavy work, with booked runs only.",
       "state": "live",
       "recorded_at": "2026-12-01T09:49:18.049Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 123,
+      "text": "cybri-top's new host method jobs reaches an agent, which sees its own jobs, so it is also an MCP tool, cybri_jobs. hv's answer in vc's window to ic's point A or B: 'Add cybri_jobs (Recommended)': the rule that each method an agent reaches is an MCP tool stays; every Claude's context takes one more short tool description; ic adds it in its bank B2, size XS.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:57:52.717Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 124,
+      "text": "The two measures for ST9bc6d82 (decision 121), dc's plan as vc put it to hv: 'Approve as planned (Recommended)'. R1 on rhadamanth (about 20 min): three timed release builds of one revision from vendored crates. G1 on gyges (about 40 min): three timed builds of the same revision, an install of the identity core by install.zsh, probe, facts, and one devbin test bats job through Cybri. The install stays on gyges after G1, with its one restricted line in authorized_keys; its remove is a later act with its own notice. gyges builds with Homebrew's cargo, rhadamanth with rustup's, a caveat of the number. kovacs's install cost comes from the records, with no bytes (vc's option 1 to dc). Each act needs the Desk's slot; G1 needs gyges-sysadm's ACK of dc's notice first.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:57:52.773Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 125,
+      "text": "The Linux-only fixes of the code cycle (decision 122), with no Linux host after the kovacs remove. hv's answer in vc's window: 'Fix, test with stubs (Recommended)': cc's Ic9bb1eb and Ie336160 and dc's I893cef9 and I8311b73 go in the stack, each proved on rhadamanth with stubs for systemd and kovacs. step2.bats stays and has no live host until Cybri has a Linux host again. cc's oom-kill-after-restart test in step2 is left out.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:57:52.821Z"
     }
   ],
   "sent": [],

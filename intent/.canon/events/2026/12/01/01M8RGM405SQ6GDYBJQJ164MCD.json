@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGM405SQ6GDYBJQJ164MCD",
+  "ts": "2026-12-01T09:57:52.773Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The two measures for ST9bc6d82 (decision 121), dc's plan as vc put it to hv: 'Approve as planned (Recommended)'. R1 on rhadamanth (about 20 min): three timed release builds of one revision from vendored crates. G1 on gyges (about 40 min): three timed builds of the same revision, an install of the identity core by install.zsh, probe, facts, and one devbin test bats job through Cybri. The install stays on gyges after G1, with its one restricted line in authorized_keys; its remove is a later act with its own notice. gyges builds with Homebrew's cargo, rhadamanth with rustup's, a caveat of the number. kovacs's install cost comes from the records, with no bytes (vc's option 1 to dc). Each act needs the Desk's slot; G1 needs gyges-sysadm's ACK of dc's notice first."
+  }
+}

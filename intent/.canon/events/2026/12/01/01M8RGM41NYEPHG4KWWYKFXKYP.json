@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGM41NYEPHG4KWWYKFXKYP",
+  "ts": "2026-12-01T09:57:52.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The Linux-only fixes of the code cycle (decision 122), with no Linux host after the kovacs remove. hv's answer in vc's window: 'Fix, test with stubs (Recommended)': cc's Ic9bb1eb and Ie336160 and dc's I893cef9 and I8311b73 go in the stack, each proved on rhadamanth with stubs for systemd and kovacs. step2.bats stays and has no live host until Cybri has a Linux host again. cc's oom-kill-after-restart test in step2 is left out."
+  }
+}

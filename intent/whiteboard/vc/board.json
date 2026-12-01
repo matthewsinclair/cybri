@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Sequence the build spike ST1d6c2e2 and the next code cycle (hv's decisions 80, 121, and 122). (1) The spike's remove on kovacs (decision 120): kovacs-sysadm ACKed notice 7072dab7; dc's ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is first in the Desk's queue, granted at devbin pc0138's END; dc sends START and END to the Desk, with a copy to vc. (2) Go on the spike (decision 121): dc plans the two measures (build speed on gyges against rhadamanth, the cost of each host's install), with a notice to gyges-sysadm through the Desk; then vc brings hv ST9bc6d82's four limits and its architecture with prices. (3) The code cycle (decision 122): ic has cybri-top (STaeb93a7) and Id5e5e97; cc has Ic9bb1eb and Ie336160; dc has I893cef9 and I8311b73. Each seat sends a plan; vc orders one stack, one booked proof chain, one release.",
+      "text": "Sequence the build spike ST1d6c2e2 and the next code cycle (hv's decisions 80 and 120 to 125). (1) The kovacs remove is done: dc's END 09:57:26Z, exit 0; kovacs-sysadm's CHECK PASSED 09:58:06Z, nothing of Cybri left. (2) The measures for ST9bc6d82 (decisions 121 and 124): dc writes R1 (rhadamanth) and G1 (gyges) and the notice to gyges-sysadm; vc sends the notice to the Desk; then vc brings hv the pool's four limits and its architecture with prices. (3) The code cycle (decisions 122, 123, and 125): vc's stack order of 09:58Z, cc-1, cc-2, cc-3, ic-B1, ic-B2, cc-B3, ic-B4, ic-B5, dc-2, dc-1, then dc's one proof chain; vc lands on its END.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-12-01T09:49:51.035Z"
+      "edited_at": "2026-12-01T09:58:55.735Z"
     },
     {
       "node": "vc",
