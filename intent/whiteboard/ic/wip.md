@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-01 11:55Z
+heartbeat_at: 2026-12-01 13:01Z
 status: active
-focus: "Resume (ic, written at 2026-12-01 11:55Z by date -u, at vc's FOLD ORDER 27; localfold, the board stays active). Code cycle of decision 122: ic's banks f38fdf8b, ca033d7f, 824c1dbc, and 9baa68b3 wait for dc's chain, with the red map c342cc38 (DOING 1). 081d at cybri/0.3: ic-S2 548a680d with its red map c604c5fc (DOING 2). Both maps are in ic's scratch (swarm/chain, soe/chain). Branches: ic/d5e5, ic/jobs, and ic/soe, each in ic's scratch worktrees. No run, slot, ask, or background task. At the chain's END, send vc the AT TSV. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call, never write one from memory."
+focus: "ic, 2026-12-01 13:01Z by date -u, held at vc's FOLD ORDER 28 (no wb release), for hv's move: DOING 21 names ic's re-banked code cycle (B1 f063a2f8, B2 5b83a565, B4 9f941a38, B5 1548a7ea) waiting for try 3, and DOING 22 names 081d's ic-S2 548a680d. No run, slot, or background task is open. Next, after vc's bounce: try 3's END, fix any red of ic's, then the chain and the AT TSV to vc. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Code cycle of decision 122 (2026-12-01): ic's banks are done and wait for dc's chain, in this stack order: ic-B1 f38fdf8b (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 ca033d7f (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (afce4d5d), ic-B4 824c1dbc (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 9baa68b3 (--live, ratatui with the crossterm feature alone; AT-0.14 to .16). The red map is in ic's scratch (swarm/chain): plant.zsh c342cc38, red-plan.tsv eb18dbc3, at-rows-ic.tsv a4b6f074, with 22 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it.
+- Code cycle of decision 122 (2026-12-01): ic's banks are re-banked for dc's red tries 1 and 2 (fmt, a useless vec, and vc's AC-0.13 finding) and wait for try 3, in this stack order: cc-2 c6031873, cc-3 b01740eb, ic-B1 f063a2f8 (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 5b83a565 (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (cc's newest), ic-B4 9f941a38 (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 1548a7ea (--live; a failed start restores the terminal and no restore error is lost; AT-0.14 to .16 and .18). Try 3 waits for cc's fix to jobs.rs; dc rebuilds the chain then. Clippy has not reached cybri-top yet. The red map is in ic's scratch (swarm/chain): plant.zsh 2f7c97d6, red-plan.tsv 5512ee04, at-rows-ic.tsv a53faf8b, with 23 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it. (edited)
 - ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 548a680d on cc-S1 4dc3d145 is banked. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 a778bcd2, which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust. It waits for its chain.
 
 ## TODO

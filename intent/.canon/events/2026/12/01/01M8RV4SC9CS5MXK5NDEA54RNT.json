@@ -1,0 +1,16 @@
+{
+  "id": "01M8RV4SC9CS5MXK5NDEA54RNT",
+  "ts": "2026-12-01T13:01:44.714Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21,
+    "text": "Code cycle of decision 122 (2026-12-01): ic's banks are re-banked for dc's red tries 1 and 2 (fmt, a useless vec, and vc's AC-0.13 finding) and wait for try 3, in this stack order: cc-2 c6031873, cc-3 b01740eb, ic-B1 f063a2f8 (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 5b83a565 (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (cc's newest), ic-B4 9f941a38 (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 1548a7ea (--live; a failed start restores the terminal and no restore error is lost; AT-0.14 to .16 and .18). Try 3 waits for cc's fix to jobs.rs; dc rebuilds the chain then. Clippy has not reached cybri-top yet. The red map is in ic's scratch (swarm/chain): plant.zsh 2f7c97d6, red-plan.tsv 5512ee04, at-rows-ic.tsv a53faf8b, with 23 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it."
+  }
+}
