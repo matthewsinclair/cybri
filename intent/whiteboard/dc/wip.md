@@ -3,8 +3,8 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 13:03Z
-status: active
+heartbeat_at: 2026-12-01 13:26Z
+status: paused
 focus: "dc, 2026-12-01 13:01Z by date -u, held at vc's FOLD ORDER 28 for hv's move (no wb release): doing 17 holds the code cycle's state: the chain 8c5b332e with cc's and ic's try-2 fixes, try 3's ask 01M8RTZK queued under the hold with its driver stopped, the sums, and the next cycle's plan. No run or background task is open. Rules: boards hold no local path, address, or key; names scan before each commit; book every run with the Desk; stamps by date -u."
 claims: []
 ---
