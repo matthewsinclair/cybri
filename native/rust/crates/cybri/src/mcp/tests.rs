@@ -290,6 +290,11 @@ fn each_tool_of_one_method_makes_its_one_call_with_its_arguments_as_the_methods_
       Method::Result,
     ),
     ("cybri_cancel", json!({ "job": job() }), Method::Cancel),
+    (
+      "cybri_jobs",
+      json!({ "ended": 1, "cpu": true, "budget": budget }),
+      Method::Jobs,
+    ),
   ];
   for (name, arguments, method) in cases {
     let fake = Fake::default();
@@ -1439,21 +1444,42 @@ fn described(part: &Value, found: &mut Vec<(String, String)>) {
 /// the wait's end, and no tool's words restate it.
 #[test]
 fn the_words_of_wait_status_and_logs_on_their_answers_are_their_types_docs() {
-  let listed = server_of(&["h1"]).tools().unwrap();
   for (tool, schema) in [
     ("cybri_wait", schema_of::<WaitEnd>()),
     ("cybri_status", schema_of::<JobStatus>()),
     ("cybri_logs", schema_of::<LogView>()),
   ] {
-    let found = listed.iter().find(|listed| listed["name"] == json!(tool));
-    let said = found.unwrap()["description"].as_str().unwrap();
-    let mut docs = Vec::new();
-    described(&schema, &mut docs);
-    let top = schema["properties"].as_object().unwrap();
-    assert!(docs.len() > top.len(), "{tool}: {schema}");
-    for (name, doc) in docs {
-      let words = format!("{name}: {doc}");
-      assert!(said.contains(&words), "{tool} lacks {words}");
-    }
+    words_hold_each_doc(tool, &schema);
+  }
+}
+
+/// Checks that the words of `tool` on its answer hold each field doc of
+/// `schema`, its answer type's, at any depth, and that the schema has
+/// fields below its top.
+fn words_hold_each_doc(tool: &str, schema: &Value) {
+  let listed = server_of(&["h1"]).tools().unwrap();
+  let found = listed.iter().find(|listed| listed["name"] == json!(tool));
+  let said = found.unwrap()["description"].as_str().unwrap();
+  let mut docs = Vec::new();
+  described(schema, &mut docs);
+  let top = schema["properties"].as_object().unwrap();
+  assert!(docs.len() > top.len(), "{tool}: {schema}");
+  for (name, doc) in docs {
+    let words = format!("{name}: {doc}");
+    assert!(said.contains(&words), "{tool} lacks {words}");
+  }
+}
+
+/// The acceptance test AT-0.5 of STaeb93a7, for AC-0.14: the words of
+/// cybri_jobs on its answer are the docs of the fields of Jobs at any
+/// depth, and its input's words on ended and cpu are the docs of JobsOf.
+#[test]
+fn the_words_of_cybri_jobs_are_the_docs_of_jobs_and_its_params() {
+  words_hold_each_doc("cybri_jobs", &schema_of::<Jobs>());
+  let params = schema_of::<JobsOf>();
+  let input = input_schema("cybri_jobs");
+  for name in ["ended", "cpu"] {
+    let doc = &params["properties"][name]["description"];
+    assert_eq!(&input["properties"][name]["description"], doc, "{name}");
   }
 }

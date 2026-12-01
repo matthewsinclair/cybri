@@ -60,6 +60,7 @@ use cybrisvcs::model::config::Config;
 use cybrisvcs::model::event::{Stream, WorkDigest};
 use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{HostName, JobId, RepoName, RequestId, Rev};
+use cybrisvcs::model::jobs::{Jobs, JobsOf};
 use cybrisvcs::model::result::{JobResult, JobStatus};
 use cybrisvcs::model::verdict::Verdict;
 use cybrisvcs::model::work::Work;
@@ -86,6 +87,7 @@ usage: cybri [--socket <path> | --ssh <destination> --key <file> --known-hosts <
   result <job> [--budget <bytes>]
   logs <job> --task <path> [--stream {stream}] [--lens <name>] [--from {from}] [--lines <count>] [--budget <bytes>]
   cancel <job>
+  jobs [--ended <count>] [--cpu true|false] [--budget <bytes>]
   approvals.list
   approvals.grant <job> --digest <sha256> --host <name>
   send <repo> <rev> --clone <dir>
@@ -235,6 +237,8 @@ pub enum Verb {
   },
   /// `cancel`.
   Cancel(JobRef),
+  /// `jobs`.
+  Jobs(JobsOf),
   /// `approvals.list`: the parked jobs, which the command line shows only
   /// when each is that of its work. Only the approver's key reaches it, over
   /// `--ssh`.
@@ -277,6 +281,7 @@ impl Verb {
       Verb::Result(_) => Method::Result,
       Verb::Logs { .. } => Method::Logs,
       Verb::Cancel(_) => Method::Cancel,
+      Verb::Jobs(_) => Method::Jobs,
       Verb::ApprovalsList => Method::ApprovalsList,
       Verb::ApprovalsGrant { .. } => Method::ApprovalsGrant,
       Verb::Send { .. } => return None,
@@ -610,6 +615,7 @@ fn verb_of(name: &str, args: &[OsString]) -> Result<Verb, UsageError> {
     Method::Result => Verb::Result(job_view(method, args)?),
     Method::Logs => logs(args)?,
     Method::Cancel => Verb::Cancel(cancel(args)?),
+    Method::Jobs => Verb::Jobs(jobs(args)?),
     Method::ApprovalsList => {
       Words::read(method, args, &[])?.none()?;
       Verb::ApprovalsList
@@ -771,6 +777,7 @@ enum Call<'c> {
     budget: Option<Budget>,
   },
   Cancel(&'c JobRef),
+  Jobs(&'c JobsOf),
   ApprovalsList,
   ApprovalsGrant {
     job: &'c JobId,
@@ -810,6 +817,7 @@ impl<'c> Call<'c> {
         budget: *budget,
       },
       Verb::Cancel(job) => Call::Cancel(job),
+      Verb::Jobs(asked) => Call::Jobs(asked),
       Verb::ApprovalsList => Call::ApprovalsList,
       Verb::ApprovalsGrant { job, digest, host } => Call::ApprovalsGrant { job, digest, host },
       Verb::Send { repo, rev, clone } => Call::Send {
@@ -870,6 +878,10 @@ impl<'c> Call<'c> {
       Call::Cancel(job) => {
         let cancelled: Cancelled = client.call(Method::Cancel, job)?;
         answered(&cancelled, Exit::Answered)
+      }
+      Call::Jobs(asked) => {
+        let jobs: Jobs = client.call(Method::Jobs, asked)?;
+        answered(&jobs, Exit::Answered)
       }
       Call::ApprovalsList => {
         let approvals: Approvals = client.call_bare(Method::ApprovalsList)?;
@@ -1212,6 +1224,27 @@ fn cancel(args: &[OsString]) -> Result<JobRef, UsageError> {
   let words = Words::read(Method::Cancel, args, &[])?;
   let job = wire(words.verb, Value::from(words.one("a job")?))?;
   checked(words.verb, &JobRef { job })
+}
+
+/// `jobs [--ended <count>] [--cpu true|false] [--budget <bytes>]`. The
+/// value of `--cpu` is read as JSON, so the wire's own read of a boolean
+/// refuses any other word.
+fn jobs(args: &[OsString]) -> Result<JobsOf, UsageError> {
+  let words = Words::read(Method::Jobs, args, &["--ended", "--cpu", "--budget"])?;
+  words.none()?;
+  let cpu = match words.text("--cpu")? {
+    Some(text) => {
+      let value = serde_json::from_str(text).unwrap_or_else(|_| Value::from(text));
+      wire(words.verb, value)?
+    }
+    None => false,
+  };
+  let asked = JobsOf {
+    ended: number_of(&words, "--ended")?.unwrap_or_default(),
+    cpu,
+    budget: number_of(&words, "--budget")?.unwrap_or_default(),
+  };
+  checked(words.verb, &asked)
 }
 
 /// `send <repo> <rev> --clone <dir>`.

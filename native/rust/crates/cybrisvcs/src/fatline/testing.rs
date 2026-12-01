@@ -40,8 +40,9 @@ use crate::model::event::{Timestamp, WorkDigest};
 use crate::model::facts::Facts;
 use crate::model::grant::{Ceiling, EffectClass};
 use crate::model::ids::{
-  HostName, IdentityName, JobId, LaneName, RepoName, Rev, Sha256, TaskPath, VerbName,
+  HostName, IdentityName, JobId, LaneName, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
 };
+use crate::model::jobs::{HostMemory, HostUse, JobRow, Jobs, JobsOf, ProcUse, UsedSource};
 use crate::model::lens::LensName;
 use crate::model::refusal::Refusal;
 use crate::model::result::{Failure, Inputs, JobResult, JobStatus, Times};
@@ -569,6 +570,42 @@ impl Answer for Fake {
       state: JobState::Ended,
     };
     self.answer(Method::Cancel, caller, &cancel, cancelled)
+  }
+
+  fn jobs(&self, caller: &Caller, asked: JobsOf) -> Result<Jobs, Refusal> {
+    let usage = ProcUse {
+      at_ns: 0,
+      cpu_ns: None,
+      memory_bytes: Some(0),
+      processes: Some(1),
+      unread: None,
+    };
+    let jobs = Jobs {
+      at: Timestamp { unix_ms: 0 },
+      host: HostUse {
+        at_ns: 0,
+        memory: HostMemory {
+          total_bytes: Some(0),
+          used_bytes: Some(0),
+          used_source: Some(UsedSource::LinuxMeminfo),
+          unread: None,
+        },
+        cpu: None,
+      },
+      cybrid: usage,
+      jobs: Shown::all(vec![JobRow {
+        job: job(),
+        state: JobState::Queued,
+        identity: None,
+        request: RequestId::parse("r1").unwrap(),
+        repo: RepoName::parse("devbin").unwrap(),
+        accepted: Timestamp { unix_ms: 0 },
+        usage: None,
+        own: None,
+        tasks: Vec::new(),
+      }]),
+    };
+    self.answer(Method::Jobs, caller, &asked, jobs)
   }
 
   fn mirror(&self) -> Option<&dyn Mirror> {

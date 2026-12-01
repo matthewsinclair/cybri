@@ -3,7 +3,9 @@
 //! A job that waits for the human's grant is parked by its `Accepted` event,
 //! and its `Granted` event lets it take its lane.
 
-use schemars::JsonSchema;
+use std::borrow::Cow;
+
+use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::model::TestCounts;
@@ -22,6 +24,22 @@ use crate::wire::wire_names::wire_names;
 pub struct Timestamp {
   /// Milliseconds since 1970-01-01 00:00:00 UTC.
   pub unix_ms: i64,
+}
+
+// The schema of a time is its form on the wire: RFC 3339 text, with the
+// type's own words. serde's form is not the derive's, so it is by hand.
+impl JsonSchema for Timestamp {
+  fn schema_name() -> Cow<'static, str> {
+    Cow::Borrowed("Timestamp")
+  }
+
+  fn json_schema(_: &mut SchemaGenerator) -> Schema {
+    json_schema!({
+      "type": "string",
+      "format": "date-time",
+      "description": "A time by the host's clock, to the millisecond, as RFC 3339 text in UTC."
+    })
+  }
 }
 
 impl Serialize for Timestamp {
@@ -279,5 +297,19 @@ mod tests {
   fn a_time_that_the_form_cannot_hold_is_never_written() {
     let far = Timestamp { unix_ms: i64::MAX };
     assert!(serde_json::to_string(&far).is_err());
+  }
+
+  /// The acceptance test AT-0.17 of STaeb93a7, for AC-0.6: a time's schema
+  /// is the text that the wire carries, RFC 3339 with the format date-time,
+  /// and that text reads back as the same time.
+  #[test]
+  fn a_time_s_schema_is_the_text_that_the_wire_carries() {
+    let schema = crate::wire::schema::schema_of::<Timestamp>();
+    let time = Timestamp { unix_ms: 0 };
+    let wire = serde_json::to_value(time).unwrap();
+    assert!(wire.is_string(), "{wire}");
+    assert_eq!(schema["type"], "string");
+    assert_eq!(schema["format"], "date-time");
+    assert_eq!(serde_json::from_value::<Timestamp>(wire).unwrap(), time);
   }
 }

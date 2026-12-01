@@ -122,6 +122,7 @@ fn a_client_over_the_socket_reaches_each_call_of_a_cybrid_in_its_daemon_mode() {
     Method::Result,
     Method::Logs,
     Method::Cancel,
+    Method::Jobs,
   ] {
     assert!(
       client

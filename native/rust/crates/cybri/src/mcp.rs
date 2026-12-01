@@ -66,6 +66,7 @@ use cybrisvcs::model::calls::{
   work_at_its_rev,
 };
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
+use cybrisvcs::model::jobs::{Jobs, JobsOf};
 use cybrisvcs::model::result::JobStatus;
 use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
@@ -147,6 +148,8 @@ enum Params {
   Logs,
   /// [`JobRef`].
   Job,
+  /// [`JobsOf`].
+  Jobs,
 }
 
 /// A tool: its name, the method that it calls, the shape of the method's
@@ -164,7 +167,7 @@ struct Tool {
 
 /// Each tool, in the order of the list that hv read, with cybri_config after
 /// cybri_facts, because an agent reads both before its first submit.
-static TOOLS: [Tool; 8] = [
+static TOOLS: [Tool; 9] = [
   Tool {
     name: "cybri_facts",
     method: Method::Facts,
@@ -228,6 +231,14 @@ static TOOLS: [Tool; 8] = [
     description: "Cancels a job, and gives its state after the cancel is on disk.",
     answer: None,
     input: || input_of(&shape_of::<JobRef>()),
+  },
+  Tool {
+    name: "cybri_jobs",
+    method: Method::Jobs,
+    params: Params::Jobs,
+    description: "The jobs that you may see on the host, with what they, the host, and cybrid use, cut to the budget in bytes.",
+    answer: Some(jobs_answer),
+    input: jobs_input,
   },
 ];
 
@@ -359,6 +370,22 @@ fn wait_input() -> Result<Input, InputMissing> {
   Ok(input)
 }
 
+/// cybri_jobs's input: the params of `jobs`, with the docs of `ended` and
+/// `cpu` from [`JobsOf`], their one home, and the words on a budget.
+fn jobs_input() -> Result<Input, InputMissing> {
+  let mut input = input_of(&shape_of::<JobsOf>())?;
+  let docs = schema_of::<JobsOf>();
+  for name in ["ended", "cpu"] {
+    let doc = &docs["properties"][name]["description"];
+    if !doc.is_string() {
+      return Err(InputMissing::Doc(format!("/properties/{name}/description")));
+    }
+    input.set(name, "description", doc.clone())?;
+  }
+  input.set("budget", "description", json!(BUDGET_WORDS))?;
+  Ok(input)
+}
+
 /// The input of cybri_status and cybri_result: the params of a view, whose
 /// budget's schema gives its range and its default.
 fn view_input() -> Result<Input, InputMissing> {
@@ -483,6 +510,12 @@ fn status_answer() -> Result<String, InputMissing> {
 /// (Id5e5e97).
 fn logs_answer() -> Result<String, InputMissing> {
   answer_words(&schema_of::<LogView>())
+}
+
+/// cybri_jobs's words on its answer: each field of [`Jobs`] at any depth,
+/// so what each value measures has one home, the model's docs.
+fn jobs_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<Jobs>())
 }
 
 /// The words on an answer from its type's schema: each property at any
@@ -1223,6 +1256,7 @@ fn checked(params: Params, arguments: Map<String, Value>) -> Result<Value, Failu
     Params::View => fit::<JobView>(arguments),
     Params::Logs => fit::<LogsOf>(arguments),
     Params::Job => fit::<JobRef>(arguments),
+    Params::Jobs => fit::<JobsOf>(arguments),
   };
   fitted.map_err(unfit)
 }

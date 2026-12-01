@@ -354,6 +354,20 @@ fn cancel_makes_its_one_call_with_its_job() {
   makes_its_one_call(&["cancel", "j1"], b"", expected);
 }
 
+/// The acceptance test AT-0.4 of STaeb93a7, for AC-0.14: cybri's verb jobs
+/// makes the one call of jobs, with its flags as the method's params, and
+/// gives the host's answer.
+#[test]
+fn jobs_makes_its_one_call_with_its_flags_as_params() {
+  let expected = Expected {
+    method: Method::Jobs,
+    params: json!({ "ended": 2, "cpu": true, "budget": 4096 }),
+    exit: Exit::Answered,
+  };
+  let words = ["jobs", "--ended", "2", "--cpu", "true", "--budget", "4096"];
+  makes_its_one_call(&words, b"", expected);
+}
+
 #[test]
 fn result_exits_by_the_verdict_and_wait_by_its_bound() {
   let verdicts = [
@@ -455,6 +469,9 @@ fn arguments_that_ask_for_no_call_are_a_usage_error() {
     &["logs", "j1", "--task", "1", "--budget", "1"],
     &["cancel"],
     &["cancel", "j1", "--now", "yes"],
+    &["jobs", "j1"],
+    &["jobs", "--cpu", "yes"],
+    &["jobs", "--ended", "-1"],
     &["approvals.list", "j1"],
     &["approvals.grant"],
     &["approvals.grant", "j1"],

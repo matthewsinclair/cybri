@@ -34,6 +34,7 @@ pub mod event;
 pub mod facts;
 pub mod grant;
 pub mod ids;
+pub mod jobs;
 pub mod lens;
 pub mod lines;
 pub mod paths;

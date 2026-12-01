@@ -26,6 +26,14 @@ pub enum JobState {
   Ended,
 }
 
+impl JobState {
+  /// True for each state but ended: the job is parked, queued, preparing,
+  /// or running. It is the one home of that rule.
+  pub fn is_live(self) -> bool {
+    self != JobState::Ended
+  }
+}
+
 /// Where a task stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]

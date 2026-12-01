@@ -67,6 +67,7 @@ use crate::model::calls::{
 };
 use crate::model::facts::Facts;
 use crate::model::ids::{IdError, IdentityName};
+use crate::model::jobs::{Jobs, JobsOf};
 use crate::model::refusal::Refusal;
 use crate::model::result::{JobResult, JobStatus};
 use crate::model::tree::{Held, Receipt, TreeHave, TreePut};
@@ -121,6 +122,11 @@ pub trait Answer: Sync {
   /// cancel of a queued job takes it from the queue, and each of its tasks
   /// ends as not run.
   fn cancel(&self, caller: &Caller, cancel: JobRef) -> Result<Cancelled, Refusal>;
+
+  /// `jobs`: the jobs that the caller may see, as `status` lets it see
+  /// them, with what each job and each task of a live job uses, and what
+  /// the host and cybrid use, within the budget.
+  fn jobs(&self, caller: &Caller, jobs: JobsOf) -> Result<Jobs, Refusal>;
 
   /// `approvals.list`: each job that waits for the human's grant, for the
   /// approver alone.
@@ -548,6 +554,9 @@ fn route_on(answer: &dyn Answer, method: Method) -> Option<Route<'_>> {
     }
     Method::Cancel => {
       Route::Call(|answer, caller, request| call(request, |cancel| answer.cancel(caller, cancel)))
+    }
+    Method::Jobs => {
+      Route::Call(|answer, caller, request| call(request, |jobs| answer.jobs(caller, jobs)))
     }
     Method::TreeHave => Route::Tree(answer.mirror()?, |mirror, caller, request| {
       call(request, |have| mirror.have(caller, have))

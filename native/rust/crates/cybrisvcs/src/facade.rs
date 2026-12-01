@@ -28,6 +28,7 @@ use crate::model::calls::{
 };
 use crate::model::config::Config;
 use crate::model::facts::Facts;
+use crate::model::jobs::{Jobs, JobsOf};
 use crate::model::refusal::Refusal;
 use crate::model::result::{JobResult, JobStatus};
 
@@ -121,6 +122,12 @@ impl Answer for Facade {
   fn cancel(&self, caller: &Caller, asked: JobRef) -> Result<Cancelled, Refusal> {
     let state = self.host.cancel(caller, &asked.job)?;
     Ok(Cancelled { state })
+  }
+
+  // cc's bank B3 gives the host's reads. Until it lands, the method is
+  // routed and refuses each call.
+  fn jobs(&self, _: &Caller, _: JobsOf) -> Result<Jobs, Refusal> {
+    Err(Refusal::internal("this build of cybrid does not read its jobs' use"))
   }
 
   fn approvals_list(&self, caller: &Caller) -> Result<Approvals, Refusal> {

@@ -29,6 +29,9 @@ wire_names! {
     Logs => "logs",
     /// Kill a job's whole process group.
     Cancel => "cancel",
+    /// The jobs that the caller may see, with what they, the host, and
+    /// cybrid use.
+    Jobs => "jobs",
     /// Which of these revisions does the host hold?
     TreeHave => "tree.have",
     /// One chunk of a git bundle.
@@ -62,7 +65,8 @@ impl Method {
       | Method::Status
       | Method::Result
       | Method::Logs
-      | Method::Cancel => Reach::Agent,
+      | Method::Cancel
+      | Method::Jobs => Reach::Agent,
       Method::Hello | Method::TreeHave | Method::TreePut => Reach::Client,
       Method::ApprovalsList | Method::ApprovalsGrant => Reach::Human,
     }

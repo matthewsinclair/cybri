@@ -40,6 +40,7 @@ use crate::model::calls::{ApprovalGrant, Until};
 use crate::model::event::{Stream, WorkDigest};
 use crate::model::grant::{Widening, Widenings};
 use crate::model::ids::{RequestId, Rev, Sha256, TaskPath};
+use crate::model::jobs::JobsOf;
 use crate::model::refusal;
 use crate::model::tree::{MAX_CHUNK_BYTES, one_of_each_why};
 use crate::model::work::Seconds;
@@ -76,6 +77,7 @@ fn params_of(method: Method) -> Option<Value> {
       budget: Budget::DEFAULT,
     }),
     Method::Cancel => serde_json::to_value(JobRef { job: job() }),
+    Method::Jobs => serde_json::to_value(JobsOf::default()),
     Method::TreeHave => serde_json::to_value(TreeHave {
       repo: work().workspace.repo,
       revs: vec![work().workspace.rev],
