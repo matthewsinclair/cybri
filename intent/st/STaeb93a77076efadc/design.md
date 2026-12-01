@@ -47,16 +47,16 @@ One set of data, the swarm, has three outputs (hv's points 1 and 4): the text sn
 
 ## Discovery: how `cybri-top` finds each part
 
-| Level  | Where it comes from                                                                                                                                                                                                                                                                                    |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| host   | The host list (`--hosts`), or the local socket. `cybri-top` does not scan a network.                                                                                                                                                                                                                   |
-| cybrid | One connection to each host, by the endpoint that the list names: the socket, or ssh through the forced command `cybrid bridge`. `hello` gives the host's version and the methods that it serves for the caller. `facts` gives the system, its load, its lanes, and (new) the host's and cybrid's use. |
-| cymgr  | One for each job. The new read method lists the host's jobs that the caller may see, with each job's state and (new) its cymgr's use (cc's C1, C3, C5).                                                                                                                                                |
-| cywkr  | One for each task. The new method gives each live job's tasks too, with each task's state, exit, time, and use. So one sample is two calls on each host, `facts` and the new method, and no `status` for each job.                                                                                     |
+| Level  | Where it comes from                                                                                                                                                                                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| host   | The host list (`--hosts`), or the local socket. `cybri-top` does not scan a network.                                                                                                                                                                                                                                     |
+| cybrid | One connection to each host, by the endpoint that the list names: the socket, or ssh through the forced command `cybrid bridge`. `hello` gives the host's version and the methods that it serves for the caller. `facts` gives the system, its load, and its lanes. The method `jobs` gives the host's and cybrid's use. |
+| cymgr  | One for each job. The method `jobs` lists the host's jobs that the caller may see, with each job's state and its cymgr's use (cc's C1, C3, C5).                                                                                                                                                                          |
+| cywkr  | One for each task. The new method gives each live job's tasks too, with each task's state, exit, time, and use. So one sample is two calls on each host, `facts` and the new method, and no `status` for each job.                                                                                                       |
 
 Each host is read on a connection of its own, at the same time, with the client's own bound. `--live` keeps each connection open between samples, and opens it again after a failure, at the next sample. A host that does not answer, or that refuses, is a row with its reason (No Silent Errors). It never stops the view of the other hosts.
 
-A cybrid that does not serve the new method (an older install, whose `hello` does not name it) shows its jobs as "not served", never as an empty list. Its host and cybrid rows are whole: hello and facts still answer. A cybrid whose `facts` has no use values shows "-" in those columns, with "not served" in the JSON.
+A cybrid that does not serve `jobs` (an older install, whose `hello` does not name it) shows its jobs, its host's use, and its cybrid's use as "not served", never as an empty list or 0: "-" in the text, and "not served" in the JSON. Its host and cybrid rows from `hello` and `facts` are whole.
 
 ## Use: the CPU and the memory (hv's point 2; cc's meaning)
 
@@ -97,7 +97,7 @@ Reach (AC-0.4's scope, cc's meaning):
 swarm  (time of the sample, the interval)
   host  (name, endpoint, reachable or the reason; cores, load, CPU %, memory used / in all)
     cybrid  (version, lanes, jobs live / ended; CPU %, memory)
-      cymgr  (job id, state, owner, request, project, verb, accepted, age; CPU %, memory)
+      cymgr  (job id, state, identity, request, project, accepted, age; CPU %, memory)
         cywkr  (task path, state, exit, time; CPU %, memory, processes)
 ```
 
@@ -140,14 +140,17 @@ gyges       -        unreachable: ssh exit 255 (Connection refused)
 
 ## What changes in the wire (needs cc and ic)
 
-One new read method, eg `jobs`, and new fields in `facts`. Their meaning is cc's, and their shape and transport are ic's, so their contract needs both before code.
+One new read method, `jobs`, with the MCP tool `cybri_jobs` and cybri's verb `jobs` (hv's decision 123). Its meaning is cc's, and its shape and transport are ic's, so its contract needs both before code. Its types are in `model::jobs`, whose docs are the one home of each field's meaning.
 
-- `jobs` rows: each job's id, state, owner's name, request id, project, verb, accepted time, and its cymgr's use, in job id order, cut to the budget, with the total count. For each live job, its tasks: path, state, exit, time, and use. Live jobs only, unless the call asks for the most recent ended jobs by a count. An ended job has no use values.
+- `facts` does not change. Its shape denies a field that it does not know, so a use field there would make a client of an older build refuse a newer host's facts (cc's ruling of 2026-12-01). The use values come with `jobs`.
+- `jobs` gives `at`, `host` (the host's memory, and its CPU counters with `cpu`), `cybrid` (cybrid's own use), and `jobs`, cut to the budget with the total count.
+- `jobs` rows: each job's id, state, `identity` (null for the host's own user, as in `ParkedJob`), request id, project, accepted time, `usage` (the whole job), and `own` (cymgr alone), in job id order. For each live job, its tasks: path, verb, state, end, time, and use. A work can have steps of several verbs, so the verb is on each task. Live jobs only, unless the call asks for the most recent ended jobs by a count, newest first, with the budget as the only limit. An ended job has no use values and no tasks.
+- A value that the host did not read is absent, never 0, and `unread` says why: `gone`, `not_served`, or `fault` with the host's own words, which hold no path and no text from a job.
 - Live is each `model::state::JobState` but ended (parked, queued, preparing, running), by one rule, `JobState::is_live`, in model/state.rs.
 - Reach: exactly the jobs that `status` lets the caller see, through one book method that applies host/admission.rs's rule. It adds no right.
-- `facts` gains `use`: the host's CPU counters (`busy_ns`, `total_ns`) on Linux only and memory (`total_bytes`, `used_bytes`, `used_source`), and cybrid's `cpu_ns` and `memory_bytes`, with `at_ns`, the monotonic time of the sample. A client of an older build reads `facts` as before.
-- Each of them takes `cpu`, true or false. With false, the host reads no CPU counter, and the answer has no CPU field (decision 114).
-- Both read the book, each job's record, and the system, and write nothing.
+- The host's use: its CPU counters (`busy_ns`, `total_ns`) on Linux only, and its memory (`total_bytes`, `used_bytes`, `used_source`). cybrid's use: its `cpu_ns`, `memory_bytes`, and `processes`. Each sample has `at_ns`, the host's monotonic time of the sample.
+- `jobs` takes `cpu`, true or false, and `ended`, a count. With `cpu` false, the host reads no CPU counter, and the answer has no CPU field (decision 114).
+- It reads the book, each job's record, and the system, and writes nothing.
 
 ## The web view, later (hv's points 3 and 5)
 
@@ -157,12 +160,12 @@ It waits for packages 1 to 3. It then is one static page, built into the binary,
 
 Size L for packages 1 to 3, and S for package 4.
 
-1. The new read method and `facts`' use values, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97. A view of kovacs needs a later install of kovacs: vc puts that to hv.
+1. The method `jobs` with its use values, its verb, and its tool, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97. A view of kovacs needs a later install of kovacs: vc puts that to hv.
 2. The binary `cybri-top`, a new crate of the workspace, with the host list's reader moved into `cybrisvcs`: the snapshot and `--json`, with the graph, the rates, and the text. It works on a local cybrid first.
 3. `--live`: the full-screen view and the JSON Lines stream.
 4. The web view (`--url`), after hv's word on packages 1 to 3.
 
-## Acceptance criteria (AC-0.1 to AC-0.13)
+## Acceptance criteria (AC-0.1 to AC-0.14)
 
 Kept, with their words changed only where the cut changed:
 
@@ -173,7 +176,7 @@ Kept, with their words changed only where the cut changed:
 - AC-0.5 Package 4: `--url` serves only on loopback, refuses a request without the token or with a wrong one, and draws the same graph as the JSON of the same sample. (Moved after packages 1 to 3, and its source is the JSON.)
 - AC-0.6 The words for states, the column names, and the JSON's field names have one home each. The JSON's names include each value's name with its unit (`cpu_ns`, `at_ns`, `memory_bytes`, `charged_bytes`, `limit_bytes`, `busy_ns`, `total_ns`, `total_bytes`, `used_bytes`, `used_source`, `cpu_pct`). A test finds each one in its home. (Added: the JSON's names.)
 - AC-0.7 `cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117). (Added: the flags and the split.)
-- AC-0.8 A cybrid whose `hello` does not name the new method shows its jobs as "not served", and its host and cybrid rows are whole. A cybrid whose `facts` has no use values shows them as not served, and the rest of its rows are whole. (Added: the older facts.)
+- AC-0.8 A cybrid whose `hello` does not name the method jobs shows its jobs, its host's use, and its cybrid's use as "not served", and its host and cybrid rows from `hello` and `facts` are whole. `facts` does not change (cc's ruling of 2026-12-01: Facts denies unknown fields, so a client of an older build would refuse a use field there).
 
 New:
 
@@ -183,6 +186,7 @@ New:
 - AC-0.11 `--json` prints one document that a JSON parser reads, with `schema`, and its counts equal the text view's for the same sample (one graph, two renders).
 - AC-0.12 `--live --json --interval K` prints one whole document on each line, about K seconds apart, and exits 0 when its reader closes the pipe or at SIGINT, with no part line. With `--cpu`, each document from the second on gives `cpu_pct`.
 - AC-0.13 `--live` on a terminal draws on the alternate screen and, after `q`, Ctrl-C, SIGTERM, or a failure, leaves the terminal in the mode that it had before (by a pty test). Without a terminal, `--live` with no `--json` is a refusal with its next step.
+- AC-0.14 cybri_jobs is the MCP tool of the method jobs, for an agent (hv's decision 123): its arguments are the method's params less the budget's default, its answer is the host's answer as it came, and its words on its answer come from the docs of the answer's type. cybri's verb jobs gives the same answer.
 
 ## hv's answers (through vc)
 
