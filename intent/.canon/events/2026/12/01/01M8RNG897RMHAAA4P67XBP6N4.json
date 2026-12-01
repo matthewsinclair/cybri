@@ -1,0 +1,15 @@
+{
+  "id": "01M8RNG897RMHAAA4P67XBP6N4",
+  "ts": "2026-12-01T11:23:08.967Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The live Linux proof of this cycle's Linux-only fixes (cc's Ic9bb1eb and Ie336160, dc's I893cef9 and I8311b73), after hv's clarification in decision 127. It corrects decision 125, whose premise of no Linux host was false. hv's answer in vc's window: 'Next cycle on kovacs (Recommended)'. This cycle lands on its chain with stubs. The next cycle takes a test install on kovacs, under a new notice to kovacs-sysadm, and a live step2.bats run that includes cc's oom-kill-after-restart case, beside the first worker image of ST9bc6d82 on kovacs. One notice and one install serve both."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8RMKC516CJ7X4BR43A5JRHE",
+  "ts": "2026-12-01T11:07:22.657Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "kovacs's role, hv's clarification of decision 120 in vc's window: 'We already have a Ubuntu VM on rhad: that's kovacs. So if we need to do _testing_ here on kovacs for compiling and running tests, then sure. What I meant about not using kovacs was that it doesn't make sense to use kovacs as an actual resource for Cybri running prod work because it would just take up resource from rhad.' So kovacs stays a test host for Cybri's Linux builds and tests, each run with a notice to kovacs-sysadm and a Desk slot that holds rhadamanth's lanes. It is not a worker for real work. vc had read decision 120 as no Cybri runs on kovacs at all, which made the premise of decision 125 (no Linux host) false."
+  }
+}

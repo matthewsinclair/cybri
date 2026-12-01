@@ -1,0 +1,15 @@
+{
+  "id": "01M8RMKC79D5FNB90ZRNS4SD1Y",
+  "ts": "2026-12-01T11:07:22.730Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "ST9bc6d82's first three packages start now as the next code cycle, as light work while this cycle's chain waits: 8936 (devShells for the first repositories) and d9ae (cybri, cybrid, and cywkr as Nix packages) for dc, and 081d (the SOE version in facts and each job's record) for cc and ic. hv's answer in vc's window: 'Start them now (Recommended)'. They go through one stack and one booked chain."
+  }
+}
