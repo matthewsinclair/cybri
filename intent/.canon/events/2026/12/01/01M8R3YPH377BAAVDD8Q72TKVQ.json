@@ -1,0 +1,15 @@
+{
+  "id": "01M8R3YPH377BAAVDD8Q72TKVQ",
+  "ts": "2026-12-01T06:16:27.939Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The allow lines and the push of 150c22c1. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:09Z by date -u (decision 99's form); the wording is vc's. One: allow the 5 lines that the names scan read as addresses, which are OpenSSH key type names in host/approval.rs, its tests.rs, and the old body of issue I5179890 (vc's scratch, 20261130/land81/proposed-allow.txt, fd1682b3). Two: the scan then found 4 more lines with the same names, in vc's landing record (board, wip.md view, event) and in issue I5179890's body as dc changed it at fold 25. hv allowed them too (proposed-allow-2.txt, 289641ee). Three: hv typed \"push\" in vc's window, read by 06:13Z by date -u. vc ran push-scanned with no --check, the scan was clean, and 150c22c1 is main on local and upstream. Executed."
+  }
+}

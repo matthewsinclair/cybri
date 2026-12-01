@@ -1,0 +1,16 @@
+{
+  "id": "01M8R3Z3YBZP9AT2TAZKET90BK",
+  "ts": "2026-12-01T06:16:41.675Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "Package 11 of ST1d6c2e2, on hv's go (decision 112): main is pushed at 150c22c1 (decision 110), and the views of closed work are removed (decision 111). Next: dc drafts the notice to kovacs-sysadm with cc's limits (8 GiB for each lane gate, 2 GiB for each lane-proof job), the check of each job's memory peak, the check of ssh-keygen -Y verify, and the approver's key step; vc reads it and sends it through the Desk. After the sysadm's ack and the Desk's grant of each lane, dc runs the install and then the record run; hv tries one list and one approval. AC-81f8306a.28 and .29 wait for the record run."
+  }
+}

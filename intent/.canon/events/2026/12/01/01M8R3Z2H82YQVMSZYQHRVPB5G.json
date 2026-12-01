@@ -1,0 +1,16 @@
+{
+  "id": "01M8R3Z2H82YQVMSZYQHRVPB5G",
+  "ts": "2026-12-01T06:16:40.232Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): (1) package 11, one install on kovacs from ce946526, then one record run, on hv's go (decision 112, todo 45); (2) the next release of devbin, on hv's word; (3) the remove on kovacs at the spike's end (AC-0.7)."
+  }
+}

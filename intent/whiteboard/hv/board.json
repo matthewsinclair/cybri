@@ -985,6 +985,30 @@
       "text": "The Swarm view's reach over ssh: no new right now. hv ruled on 2026-11-30, answered in vc's question dialog in vc's window, read by 16:12Z by date -u; the wording is vc's option, which hv chose: \"No new right now (Recommended). The design stands as written: remote hosts show the connecting identity's jobs. A right can come later as its own issue, with cc's design of who holds it.\" The new method's reach is status's (host/admission.rs): the local cybrid shows each job, and a remote host the jobs of the identity that the host list connects as.",
       "state": "live",
       "recorded_at": "2026-11-30T16:12:19.343Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 110,
+      "text": "The allow lines and the push of 150c22c1. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:09Z by date -u (decision 99's form); the wording is vc's. One: allow the 5 lines that the names scan read as addresses, which are OpenSSH key type names in host/approval.rs, its tests.rs, and the old body of issue I5179890 (vc's scratch, 20261130/land81/proposed-allow.txt, fd1682b3). Two: the scan then found 4 more lines with the same names, in vc's landing record (board, wip.md view, event) and in issue I5179890's body as dc changed it at fold 25. hv allowed them too (proposed-allow-2.txt, 289641ee). Three: hv typed \"push\" in vc's window, read by 06:13Z by date -u. vc ran push-scanned with no --check, the scan was clean, and 150c22c1 is main on local and upstream. Executed.",
+      "state": "live",
+      "recorded_at": "2026-12-01T06:16:27.939Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 111,
+      "text": "Remove the views of closed work from the tree. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:16Z by date -u; the wording is vc's. vc ran intent sync --apply on plan ff9036e2: it removed 98 tracked views (97 closed issues and closed thread ST282e1's info.md) and changed no record. intent issues show still prints each closed issue. Executed with vc's commit of the removal.",
+      "state": "live",
+      "recorded_at": "2026-12-01T06:16:28.401Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 112,
+      "text": "Go for package 11 of ST1d6c2e2, the one install on kovacs from ce946526, then one record run for AC-81f8306a.28 and .29. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:16Z by date -u; the wording is vc's. The memory limits are cc's: 8 GiB for each lane gate and 2 GiB for each of the two jobs of the lane proof. dc and vc first send kovacs-sysadm a new notice through the Desk. It gives the limits, a check that systemd on kovacs reports each job's memory peak, a check of ssh-keygen -Y verify on kovacs, and the approver's key step. The run takes each lane of rhadamanth. hv then tries one list and one approval. hv took the open gaps as they are: no real memory kill tested on kovacs, insight 7's result item not built, a verb's class, surface, and lane are the host's word with no digest, the touch key in a later change, and I8311b73.",
+      "state": "live",
+      "recorded_at": "2026-12-01T06:16:28.827Z"
     }
   ],
   "sent": [],

@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-01T05:40:00Z:v0.59: vc - fold 25, DOING and TODO only"
+verblock: "2026-12-01T06:16:00Z:v0.60: vc - main pushed, package 11 on hv's go"
 ---
 
 # Work In Progress
@@ -10,12 +10,11 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5 (ST1d6c2e2/81f8) is landed on main and is not pushed. Next: the push, then one install on kovacs on hv's go, then one record run.**
+**ST1d6c2e2: the build spike. The host bank of step 5 (ST1d6c2e2/81f8) is on main and pushed (150c22c1, decision 110). Next: package 11, one install on kovacs on hv's go (decision 112), then one record run.**
 
-- The push: hv chose to allow the 5 lines that the scan reads as addresses (OpenSSH key type names). vc adds them after hv's word in vc's window, runs push-scanned --check, and hv types the push.
-- After the push: the tree-wide sync of the views of closed issues, on hv's word.
-- The install: package 11 from ce946526, with a new notice to kovacs-sysadm and hv's go. The notice gives each lane's memory limit (cc proposes 8 GiB for the lane gates and 2 GiB for each of the two jobs of the lane proof), a check that systemd on kovacs gives the memory peak, a check of `ssh-keygen -Y verify` on kovacs, and the approver's key with its passphrase. hv tries one list and one approval.
-- With the install, vc puts the residuals to hv by kind: no real memory kill on kovacs; insight 7's result item is not built; a verb's class, the surface, and the lane are the host's word, which no digest covers; a touch key needs a later change; I8311b73.
+- The notice: dc drafts it and vc sends it to kovacs-sysadm through the Desk. It gives each lane's memory limit (8 GiB for each lane gate and 2 GiB for each of the two jobs of the lane proof), a check that systemd on kovacs gives the memory peak, a check of `ssh-keygen -Y verify` on kovacs, and the approver's key with its passphrase.
+- The install: package 11 from ce946526, after the sysadm's ack and the Desk's grant of each lane of rhadamanth. hv tries one list and one approval.
+- hv took the residuals as they are (decision 112): no real memory kill on kovacs; insight 7's result item is not built; a verb's class, the surface, and the lane are the host's word, which no digest covers; a touch key needs a later change; I8311b73.
 - The record run on kovacs proves AC-81f8306a.28 and .29: no test result changes, and each job unit's memory peak is read. A new replay of step 2 needs a new recorded run first.
 
 **STaeb93a77076efadc: the Swarm view (`cybri swarm`). ic's design and 8 criteria are in. It waits for the next code cycle (decision 108).**

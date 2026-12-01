@@ -1,0 +1,15 @@
+{
+  "id": "01M8R3YPZHF43HCMQH8W8BB26A",
+  "ts": "2026-12-01T06:16:28.401Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Remove the views of closed work from the tree. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:16Z by date -u; the wording is vc's. vc ran intent sync --apply on plan ff9036e2: it removed 98 tracked views (97 closed issues and closed thread ST282e1's info.md) and changed no record. intent issues show still prints each closed issue. Executed with vc's commit of the removal."
+  }
+}

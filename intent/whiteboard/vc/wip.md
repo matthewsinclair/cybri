@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 05:34Z
+heartbeat_at: 2026-12-01 05:44Z
 status: active
 focus: "vc, 2026-12-01 03:41Z by date -u: folded at the Desk's fold order of 03:40Z (hv's estate-wide bank, fold, and hold). The host bank ST1d6c2e2/81f8 is LANDED on main (ebcd618f, the picks of dc's ac84495b), with the doc commits B, the seats' closes, and vc's rows b0e5ca49; main is 94ddb87b, not pushed. The push waits for hv's 'a: allow' in vc's window: then vc adds the 5 lines of 20261130/land81/proposed-allow.txt (fd1682b3) to the names file, runs push-scanned --check, sends the sha to the Desk, and hv types the push. After it: the tree-wide sync of closed issues' views, then Q2 (package 11's install on kovacs from ce946526). Todo 45 and the ledger (vc's scratch, 20261129/land-81f8/ledger.md) hold the rest. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; an allow line only after hv's word in vc's window; scan each board text against the names file before a commit; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only."
 claims: []
@@ -13,12 +13,12 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): (1) the push of main, typed by hv after the allow lines and push-scanned --check (todo 45); (2) one install on kovacs from ce946526, then one record run, each with a new notice to kovacs-sysadm and hv's go; (3) the next release of devbin, on hv's word; (4) the remove on kovacs at the spike's end (AC-0.7). (edited)
+- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): (1) package 11, one install on kovacs from ce946526, then one record run, on hv's go (decision 112, todo 45); (2) the next release of devbin, on hv's word; (3) the remove on kovacs at the spike's end (AC-0.7). (edited)
 
 ## TODO
 
 - From hv's six ideas of 2026-11-28 (decisions 30, 31, and 36; the note docs/research/agent-contract-logs-and-views.md), two things are left for vc: (1) a proposal to hv of where the lens records with declared filters and the client's follow mode land (the spike's thread, the swarm's thread, or a new one), with no package before hv's go; (2) signed submits come up again with the proof records, after a go. (edited)
-- The push of main. The host bank ST1d6c2e2/81f8 is landed (ebcd618f) with its rows, closes, and doc commits; main is not pushed. hv chose option (a) through the Desk on 2026-12-01: when hv types "a: allow" in vc's window, vc adds the 5 lines of vc's scratch 20261130/land81/proposed-allow.txt (fd1682b3) to the names file, runs push-scanned --check, sends the sha to the Desk, and hv types the push (decision 107). Then: (1) put to hv the tree-wide intent sync that removes the views of closed issues (11 views lag their records; doctor exits 0); (2) Q2 to hv: the go for package 11 (the install on kovacs from ce946526), each lane's memory limit, and the residuals by kind, I8311b73 among them. AC-81f8306a.28 and .29 wait for the record run. (edited)
+- Package 11 of ST1d6c2e2, on hv's go (decision 112): main is pushed at 150c22c1 (decision 110), and the views of closed work are removed (decision 111). Next: dc drafts the notice to kovacs-sysadm with cc's limits (8 GiB for each lane gate, 2 GiB for each lane-proof job), the check of each job's memory peak, the check of ssh-keygen -Y verify, and the approver's key step; vc reads it and sends it through the Desk. After the sysadm's ack and the Desk's grant of each lane, dc runs the install and then the record run; hv tries one list and one approval. AC-81f8306a.28 and .29 wait for the record run. (edited)
 - The research note on FleetLayer, docs/research/fleetlayer-deepdive.md (6e10551): insights 2, 4, 9, and 11 wait with the swarm for a later round of hv, and the others are built or in the host bank (decisions 69 and 89 to 91). Its part for Ccusage is with ccusage-vc, for review by that Team (decision 87). Questions on the note from that Team come to vc. (edited)
 
 ## Holds

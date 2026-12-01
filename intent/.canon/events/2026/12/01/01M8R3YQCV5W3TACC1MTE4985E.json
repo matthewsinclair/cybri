@@ -1,0 +1,15 @@
+{
+  "id": "01M8R3YQCV5W3TACC1MTE4985E",
+  "ts": "2026-12-01T06:16:28.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Go for package 11 of ST1d6c2e2, the one install on kovacs from ce946526, then one record run for AC-81f8306a.28 and .29. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 06:16Z by date -u; the wording is vc's. The memory limits are cc's: 8 GiB for each lane gate and 2 GiB for each of the two jobs of the lane proof. dc and vc first send kovacs-sysadm a new notice through the Desk. It gives the limits, a check that systemd on kovacs reports each job's memory peak, a check of ssh-keygen -Y verify on kovacs, and the approver's key step. The run takes each lane of rhadamanth. hv then tries one list and one approval. hv took the open gaps as they are: no real memory kill tested on kovacs, insight 7's result item not built, a verb's class, surface, and lane are the host's word with no digest, the touch key in a later change, and I8311b73."
+  }
+}
