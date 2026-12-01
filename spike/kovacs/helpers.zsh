@@ -6,7 +6,8 @@
 # recorded files, by vc's ruling of 2026-11-29 on the issues Iceea221,
 # I204218a, Ic0fe1ff, and I5332267. So this file holds no place that the
 # remove takes away whole: only the names of the install's temp files, with
-# their record, and helpers, eg the query of the jobs that run. load.zsh
+# their record, the name of the link that enables cybrid's unit on Linux
+# (cybri_unit_wants), and helpers, eg the query of the jobs that run. load.zsh
 # sources it for the install, the probe, and the tests. This file is only
 # sourced: its first line names zsh so that tools read it as zsh.
 
@@ -53,18 +54,88 @@ cybri_can_serve() {
   [[ -x $cybri_bin_dir/cybrid && -f $cybri_policy ]]
 }
 
+# On Linux, the link to cybrid's unit that systemctl --user enable makes.
+cybri_unit_wants=${cybri_unit_file:h}/default.target.wants/$cybri_unit
+
+# cybri_unit_placed: true if cybrid's unit file or its link in
+# default.target.wants is there, on Linux. The remove's step 1 and
+# cybri_service_there both read it.
+cybri_unit_placed() {
+  [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $cybri_unit_wants || -L $cybri_unit_wants ]]
+}
+
+# cybri_unit_active: true if the user manager says that cybrid's unit is
+# active, and false if it says that it is not (systemctl's exit 3), on
+# Linux. Any other answer, eg a user manager that systemctl cannot reach,
+# stops the script with systemctl's words, because the script cannot then
+# tell whether cybrid runs.
+cybri_unit_active() {
+  local rc=0 words
+  words=$(systemctl --user is-active --quiet $cybri_unit 2>&1) || rc=$?
+  (( rc != 0 )) || return 0
+  (( rc != 3 )) || return 1
+  die "systemctl cannot tell whether $cybri_unit is active (exit $rc): $words"
+}
+
 # cybri_service_there: true if cybrid's service is there. On Linux, that is
 # cybrid's unit file, which the remove takes away in step 1, before it takes
-# cybrid away in step 4. On macOS, that is the agent in the account's user
-# domain of launchd (cybri_agent_loaded, layout-macos.zsh), which the remove
-# boots out in step 2. The agent's plist is no such sign, because it stays
-# until step 5.
+# cybrid away in step 4, or the unit's link in default.target.wants, or the
+# unit active in the user manager (I8311b73): a person can take the unit
+# file away by hand and leave the other two. On macOS, that is the agent in
+# the account's user domain of launchd (cybri_agent_loaded,
+# layout-macos.zsh), which the remove boots out in step 2. The agent's plist
+# is no such sign, because it stays until step 5.
 cybri_service_there() {
   if [[ -n $cybri_macos ]]; then
     cybri_agent_loaded
   else
-    [[ -e $cybri_unit_file || -L $cybri_unit_file ]]
+    cybri_unit_placed || cybri_unit_active
   fi
+}
+
+# cybri_lock_held <lock file>: true if a process holds the lock, by cybrid's
+# own rule (host::launch::runs): a shared flock that would block means that a
+# cymgr holds the job's lock, so a cymgr runs the job. The look takes the
+# shared lock for a moment and lets it go. A lock file that is not there is
+# not held. perl gives flock(2) on Linux and macOS, as Rust's File locks do.
+# perl's exit: 0 held, 1 not held, 10 the file cannot be opened, 11 a flock
+# error that is not EWOULDBLOCK, each of the last two with the error on
+# stderr. 10 and 11 are not exits that perl gives for its own faults. The
+# script stops on 10, on 11, and on any other exit, eg perl's own failure,
+# with perl's words.
+cybri_lock_held() {
+  local rc=0 words
+  words=$(perl -MFcntl=:flock -e '
+    open(my $f, "<", $ARGV[0]) or do { exit 1 if $!{ENOENT}; print STDERR "$!\n"; exit 10 };
+    flock($f, LOCK_SH | LOCK_NB) and exit 1;
+    exit 0 if $!{EWOULDBLOCK};
+    print STDERR "$!\n";
+    exit 11;
+  ' -- $1 2>&1) || rc=$?
+  (( rc != 10 )) || die "perl cannot open the lock $1: $words"
+  (( rc != 11 )) || die "perl cannot take a shared flock on the lock $1: $words"
+  (( rc < 2 )) || die "perl cannot read the lock $1 (exit $rc): $words"
+  return $rc
+}
+
+# cybri_held_jobs: the id of each job under the layout's state dir whose lock
+# a process holds (cybri_lock_held), one line each. It needs no cybrid and no
+# policy, so the remove reads the jobs with it when cybrid cannot answer. It
+# stops if the data dir, the state dir, or the jobs dir is there but cannot
+# be read or searched, or if a job's dir cannot be searched, because a glob
+# or a test there would then see no lock and read as no job.
+cybri_held_jobs() {
+  local jobs=$cybri_state_dir/jobs dir
+  for dir in $cybri_data_dir $cybri_state_dir $jobs; do
+    [[ -e $dir || -L $dir ]] || return 0
+    [[ -r $dir && -x $dir ]] || die "the script cannot read $dir"
+  done
+  for dir in $jobs/*(DN/); do
+    [[ -x $dir ]] || die "the script cannot search the job's dir $dir"
+    if cybri_lock_held $dir/lock; then
+      print -r -- ${dir:t}
+    fi
+  done
 }
 
 # cybri_running_jobs: the jobs of the install that a cymgr runs now, one line
@@ -74,22 +145,29 @@ cybri_service_there() {
 # cybri_read_jobs reads this form. cybrid reads each job's lock in the state
 # dir of the install's policy. The first form writes cybrid, then the
 # policy, then cybrid's unit file (on macOS, the agent's plist), and the
-# remove takes the unit file away before the policy. So with no cybrid or no
-# policy file, and no service of cybrid (cybri_service_there), no job of the
-# install runs: the list is empty, and a line on stderr says why. Two states
-# stop the script, because a job of the install can still run in each, and
-# the script cannot ask cybrid for it: a unit file with no policy file, from
-# a person who took the policy away after cybrid served the install, and a
+# remove takes the unit file away before the policy. Three states stop the
+# script, because a job of the install can still run in each, and the
+# script cannot ask cybrid for it: a unit file with no policy file, from a
+# person who took the policy away after cybrid served the install; a
 # service of cybrid with no cybrid or no policy file, eg from a person who
-# took cybrid away. When cybrid fails, the script stops with cybrid's words,
-# eg from a cybrid that does not know the mode, as an older install's binary.
+# took cybrid away; and, with no cybrid or no policy file and no service, a
+# job's lock that a process holds (cybri_held_jobs, I8311b73), eg from a
+# person who took both cybrid and its service away while a job ran. With
+# none of the three, no job of the install runs: the list is empty, and a
+# line on stderr says why. When cybrid fails, the script stops with
+# cybrid's words, eg from a cybrid that does not know the mode, as an older
+# install's binary.
 cybri_running_jobs() {
+  local held
   [[ -f $cybri_policy || ! ( -e $cybri_unit_file || -L $cybri_unit_file ) ]] ||
     die "$cybri_policy is not there, but $cybri_unit_file is: cybrid served the install, and with no policy it cannot list a job of it that still runs"
   if ! cybri_can_serve; then
     ! cybri_service_there ||
       die "$cybri_bin_dir/cybrid or $cybri_policy is not there, but cybrid's service is: a job of the install can still run, and the script cannot ask cybrid for it. Put back the install's cybrid and policy file, or end each job and cybrid's service by hand, then run the script again"
-    say "no job of the install can run: $cybri_bin_dir/cybrid or $cybri_policy is not there, and cybrid's service is not there" >&2
+    held=$(cybri_held_jobs) || die "the script cannot read the locks of the jobs in $cybri_state_dir/jobs, so it cannot tell whether a job of the install still runs"
+    [[ -z $held ]] ||
+      die "$cybri_bin_dir/cybrid or $cybri_policy is not there, and cybrid's service is not there, but a process holds the lock of the jobs ${(j:, :)${(f)held}} in $cybri_state_dir/jobs: a job of the install still runs. End each job's processes by hand, then run the script again"
+    say "no job of the install runs: $cybri_bin_dir/cybrid or $cybri_policy is not there, cybrid's service is not there, and no process holds a job's lock in $cybri_state_dir/jobs" >&2
     return 0
   fi
   $cybri_bin_dir/cybrid running $cybri_policy ||

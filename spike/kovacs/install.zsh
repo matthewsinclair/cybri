@@ -548,7 +548,7 @@ service_active() {
   if [[ -n $cybri_macos ]]; then
     cybri_agent_loaded
   else
-    systemctl --user is-active --quiet $cybri_unit
+    cybri_unit_active
   fi
 }
 

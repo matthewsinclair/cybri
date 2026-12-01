@@ -37,15 +37,17 @@
 #   - cybrid must answer the query of the jobs that run (cybrid running on
 #     the install's policy, helpers.zsh), and on Linux name the unit of
 #     each job. A cybrid that cannot answer, eg an older install's binary
-#     that does not know the mode, stops the remove. With no cybrid or no
-#     policy file, and no service of cybrid, no job of the install can run,
-#     and the remove goes on. Two states stop the remove, because a job of
-#     the install can still run in each, and the remove cannot ask cybrid
-#     for it: cybrid's unit file, on macOS the agent's plist, with no policy
-#     file, from a person who took the policy away after cybrid served the
-#     install; and cybrid's service, on Linux its unit file and on macOS the
-#     agent in the user domain, with no cybrid or no policy file, eg from a
-#     person who took cybrid away.
+#     that does not know the mode, stops the remove. Three states stop the
+#     remove, because a job of the install can still run in each, and the
+#     remove cannot ask cybrid for it: cybrid's unit file, on macOS the
+#     agent's plist, with no policy file, from a person who took the policy
+#     away after cybrid served the install; cybrid's service, on Linux its
+#     unit file, its link in default.target.wants, or the unit active in the
+#     user manager, and on macOS the agent in the user domain, with no
+#     cybrid or no policy file, eg from a person who took cybrid away; and,
+#     with no cybrid or no policy file and no service, a job's lock in the
+#     state dir that a process holds, as cybrid reads it (I8311b73). With
+#     none of the three, no job of the install runs, and the remove goes on.
 # Then, in this order, it:
 #   1. stops and disables cybrid's user unit, removes its file and the link
 #      to it in default.target.wants that enable made, and reloads the user
@@ -383,11 +385,11 @@ else
   # systemctl --user enable made. With no unit file, the step does not use
   # systemctl's disable: it takes the link away itself, and it stops the
   # unit if the unit is active.
-  wants=${cybri_unit_file:h}/default.target.wants/$cybri_unit
-  if [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $wants || -L $wants ]]; then
+  wants=$cybri_unit_wants
+  if cybri_unit_placed; then
     if [[ -e $cybri_unit_file ]]; then
       run systemctl --user disable --now $cybri_unit
-    elif systemctl --user is-active --quiet $cybri_unit; then
+    elif cybri_unit_active; then
       run systemctl --user stop $cybri_unit
     fi
     run rm -f -- $wants $cybri_unit_file

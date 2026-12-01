@@ -16,10 +16,10 @@
 # answers the install's cases and the query of the jobs that run. A fake
 # cybrid is a process whose pid the stub launchctl gives, and which a
 # bootout or a kickstart ends 4 s later, as launchd does. A job that runs is
-# a process named cymgr that holds the job's lock open, and the stub dir
+# a process named cymgr that holds a flock on the job's lock, and the stub dir
 # holds its pid, by which the stub cybrid lists it. The GNU tools of the scripts
 # come first on their PATH, from Homebrew's gnubin dirs, as on gyges.
-# plutil, lsof, ps, git, ssh-keygen, and id are the Mac's own. Two cases also
+# plutil, perl, ps, git, ssh-keygen, and id are the Mac's own. Two cases also
 # run this checkout's own release build, which bin/devbin build makes:
 # real_policy runs cybrid and cybri on gyges's filled policy, and real_cases
 # runs the first form's dry run with the three binaries. Each fails if a
@@ -82,7 +82,7 @@ clean_root() {
   for file in $pids/*(N); do
     kill ${file:t} 2>/dev/null || true # it can have ended already
   done
-  chmod -R u+w "${root:?}" "${short:?}" 2>/dev/null || true # a dir with no write bit
+  chmod -R u+rwX "${root:?}" "${short:?}" 2>/dev/null || true # a dir with no write, read, or search bit
   rm -rf -- "${root:?}" "${short:?}"
 }
 cybri_cleanup=clean_root
@@ -114,6 +114,30 @@ for tool in systemctl journalctl; do
 printf '%s\n' \"$tool \$*\" >>\"\$STUB_DIR/log\"
 exit 1" >$stubs/$tool
 done
+# The Linux case's stubs (case linux_service_signs), first on its PATH:
+# uname says Linux, as the stub above says Darwin, and
+# systemctl writes each call to the log. While the stub dir holds
+# unit-error it fails with exit 1 and words on stderr, as systemctl does when
+# it cannot reach the user manager. Else it says that cybrid's unit is
+# active, with exit 0, while the stub dir holds unit-active, and exit 3, as
+# systemctl --user is-active does for a unit that is not active.
+stubs_linux=$root/stubs-linux
+mkdir -p $stubs_linux
+print -r -- '#!/bin/sh
+printf "%s\n" "systemctl $*" >>"$STUB_DIR/log"
+if [ -e "$STUB_DIR/unit-error" ]; then
+  echo "Failed to connect to bus: No medium found" >&2
+  exit 1
+fi
+[ "$*" = "--user is-active --quiet cybrid.service" ] && [ -e "$STUB_DIR/unit-active" ] && exit 0
+exit 3' >$stubs_linux/systemctl
+print -r -- '#!/bin/sh
+case "${1:-}" in
+  -s | "") echo Linux ;;
+  *) exec /usr/bin/uname "$@" ;;
+esac' >$stubs_linux/uname
+chmod 0755 $stubs_linux/uname
+chmod 0755 $stubs_linux/systemctl
 # launchctl writes each call to the log. Its state is the file launchd in
 # the stub dir, which holds the plist's path while the agent is in the user
 # domain, and the file serve-pid, which holds the pid of the fake cybrid.
@@ -147,7 +171,7 @@ case "$1" in
     [ -e "$state" ] || exit 113
     for lock in "$HOME"/.local/share/cybri/state/jobs/*/lock; do
       [ -e "$lock" ] || continue
-      if lsof -w -t -- "$lock" >/dev/null 2>&1; then
+      if perl -MFcntl=:flock -e "open(my \$f, q(<), \$ARGV[0]) or exit 1; exit(flock(\$f, LOCK_SH | LOCK_NB) ? 1 : 0)" -- "$lock"; then
         printf "%s\n" "bootout while a job runs: $lock" >>"$STUB_DIR/log"
       fi
     done
@@ -399,6 +423,25 @@ install_hv() {
   script install --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/hv.pub
 }
 
+# linux_call <function> <arg>...: runs one function of the fake checkout's
+# layout files as on Linux, as the case's account, as scripts_call does: the
+# Linux stubs come first on the PATH, and their uname says Linux, so
+# load.zsh sources each file in its order and layout-macos.zsh takes no
+# macOS branch. Its output goes to the case's dir, as script's does.
+linux_call() {
+  steps=$(( steps + 1 ))
+  out=$dir/$steps.linux.out
+  HOME=$home STUB_DIR=$stub PATH=$stubs_linux:$script_path LC_ALL=en_GB.UTF-8 zsh -f -c '
+    emulate -R zsh
+    setopt err_exit pipe_fail no_unset
+    who=try-macos here=$1
+    source $here/load.zsh
+    [[ -z $cybri_macos ]] || { print -r -- "linux_call: the layout took the macOS branch" >&2; exit 2 }
+    shift
+    "$@"
+  ' zsh $fake/spike/kovacs "$@" >$out 2>&1 </dev/null
+}
+
 # pub_of <public key file>: the type and the base64 of the key, which the
 # install writes into the policy for an approver (hv's decision 94).
 pub_of() {
@@ -536,25 +579,51 @@ gone() {
   rm -f -- $pids/$1
 }
 
+# lock_taken <lock file>: true if a process holds an exclusive flock on the
+# file, so that a shared flock would block. It is the case's own look, by
+# flock(2) as cymgr takes the lock, apart from the scripts' helper.
+lock_taken() {
+  perl -MFcntl=:flock -e '
+    open(my $f, "<", $ARGV[0]) or exit 1;
+    exit(flock($f, LOCK_SH | LOCK_NB) ? 1 : 0);
+  ' -- $1
+}
+
 # start_job <id>: a job that runs, as cybrid's state shows it: a process
-# named cymgr that holds the job's lock open. The stub cybri's cancel ends
+# named cymgr that holds an exclusive flock on the job's lock, as cymgr does
+# (job::run). perl takes the flock on a file that it keeps open through the
+# exec, and the exec names the process cymgr. The stub cybri's cancel ends
 # it.
 start_job() {
   local jobdir=$home/.local/share/cybri/state/jobs/$1 pid deadline
   mkdir -p $jobdir
   : >$jobdir/lock
-  zsh -fc 'exec 3>>$1; exec -a cymgr sleep 90' zsh $jobdir/lock </dev/null >/dev/null 2>&1 &
+  perl -MFcntl=:flock -e '
+    $^F = 255;
+    open(my $f, ">>", $ARGV[0]) or die "open: $!";
+    flock($f, LOCK_EX) or die "flock: $!";
+    exec { "sleep" } "cymgr", "90";
+  ' -- $jobdir/lock </dev/null >/dev/null 2>&1 &
   pid=$!
   : >$pids/$pid
   print -r -- $pid >$stub/holder.$1
   deadline=$(( SECONDS + 5 ))
-  until lsof -w -t -- $jobdir/lock >/dev/null 2>&1; do
+  until lock_taken $jobdir/lock; do
     (( SECONDS < deadline )) || return 1
     sleep 0.1
   done
 }
 holder_gone() {
   gone "$(<$stub/holder.$1)"
+}
+# end_job <id>: ends the job's process by hand, and waits until it is gone.
+end_job() {
+  local deadline=$(( SECONDS + 5 ))
+  kill "$(<$stub/holder.$1)" 2>/dev/null || true # it can have ended already
+  until holder_gone $1; do
+    (( SECONDS < deadline )) || return 1
+    sleep 0.1
+  done
 }
 
 # start_serve: a fake cybrid of the agent, whose pid the stub launchctl
@@ -647,8 +716,10 @@ case_probe() {
   refused "the probe passes when core's grant is not the install's" script probe
   must "it says NOT for the policy" out_has "NOT  the policy is the install's fill of this checkout's template"
   must "it shows the line of the policy that differs" out_has "the policy differs from the fill: >"
-  # With the agent out of the user domain too, so that no stop of
-  # cybri_running_jobs hides a probe that asks a missing cybrid (plant 94).
+  # With the job ended and the agent out of the user domain too, so that no
+  # stop of cybri_running_jobs (a held lock, or the service) hides a probe
+  # that asks a missing cybrid (plant 94).
+  must "the job ends" end_job j-5
   rm -- $home/.local/bin/cybrid $stub/launchd
   refused "the probe passes with no cybrid in the bin dir" script probe
   must "it says NOT for the list of the jobs, which it cannot ask for" out_has "NOT  cybrid lists the jobs that run"
@@ -1330,7 +1401,7 @@ case_remove_no_policy() {
   must "it changes nothing" eval 'same_listing no_policy && same_keys no_policy'
   rm -- $home/.local/share/cybri/cybrid.plist
   must "the remove passes with no policy file and no plist" script remove
-  must "it says that no job of the install can run" out_has "no job of the install can run"
+  must "it says that no job of the install runs" out_has "no job of the install runs"
   refused "it asks cybrid for the jobs that run" log_has "cybrid running"
   must "no place of the install is left" same_listing before
 }
@@ -1338,20 +1409,98 @@ case_remove_no_policy() {
 # With no cybrid, eg after a person took it away, while the agent is in the
 # account's user domain, a job of the install can still run, and the remove
 # cannot ask cybrid for it: the remove stops before any change, and does not
-# take the data dir away under the job. AT-81f8306a.182.
+# take the data dir away under the job. The case first holds no job's lock,
+# so that the stop is the service's alone and not the lock's (I8311b73), and
+# then starts a job. AT-81f8306a.182.
 case_remove_no_cybrid() {
   new_home no_cybrid
   must "the install passes on macOS" install_core
-  must "a job runs" start_job j-8
   rm -- $home/.local/bin/cybrid
   snapshot_all no_cybrid
   refused "the remove passes with no cybrid while the agent is in the user domain" script remove
   must "it says that cybrid's service is there" \
     out_has "$home/.local/bin/cybrid or $home/.config/cybri/policy.json is not there, but cybrid's service is"
-  refused "the remove cancels the job" log_has "cancel j-8"
   must "the agent stays in the user domain" agent_held
-  must "the job still runs" eval "! holder_gone j-8"
   must "it changes nothing" unchanged no_cybrid
+  must "a job runs" start_job j-8
+  snapshot_all no_cybrid_job
+  refused "the remove passes with a job running, no cybrid, and the agent loaded" script remove
+  refused "the remove cancels the job" log_has "cancel j-8"
+  must "the agent stays in the user domain then too" agent_held
+  must "the job still runs" eval "! holder_gone j-8"
+  must "it changes nothing then" unchanged no_cybrid_job
+}
+
+# With no cybrid and no agent, eg after a person took both away while a job
+# ran, the remove cannot ask cybrid for the jobs that run. It reads each
+# job's lock as cybrid does (I8311b73), and stops before any change while a
+# process holds one, or while it cannot read one or the jobs dir. When the job's process
+# has ended, the remove goes on. AT-0d4c4793.100.
+case_remove_held_lock() {
+  new_home held_lock
+  snapshot before
+  must "the install passes on macOS" install_core
+  must "a job runs" start_job j-9
+  rm -- $home/.local/bin/cybrid $stub/launchd
+  snapshot_all held_lock
+  refused "the remove passes with no cybrid and no agent while a job's lock is held" script remove
+  must "it names the job whose lock is held" \
+    out_has "a process holds the lock of the jobs j-9 in $home/.local/share/cybri/state/jobs"
+  must "the job still runs" eval "! holder_gone j-9"
+  must "it changes nothing" unchanged held_lock
+  must "the job's process ends" end_job j-9
+  mkdir -p $home/.local/share/cybri/state/jobs/j-10
+  : >$home/.local/share/cybri/state/jobs/j-10/lock
+  chmod 000 $home/.local/share/cybri/state/jobs/j-10/lock
+  snapshot_all unreadable_lock
+  refused "the remove passes with a job's lock that it cannot read" script remove
+  must "it says that it cannot read the lock" \
+    out_has "perl cannot open the lock $home/.local/share/cybri/state/jobs/j-10/lock"
+  must "it changes nothing then" unchanged unreadable_lock
+  chmod 0600 $home/.local/share/cybri/state/jobs/j-10/lock
+  chmod u-rx $home/.local/share/cybri/state/jobs
+  refused "the remove passes with a jobs dir that it cannot read" script remove
+  must "it says that it cannot read the jobs dir" \
+    out_has "the script cannot read $home/.local/share/cybri/state/jobs"
+  chmod u+rx $home/.local/share/cybri/state/jobs
+  must "it changes nothing then either" unchanged unreadable_lock
+  must "the remove passes when no process holds a job's lock" script remove
+  must "it says that no process holds a job's lock" out_has "no process holds a job's lock"
+  must "no place of the install is left" same_listing before
+}
+
+# On Linux, cybrid's unit file, its link in default.target.wants, and the
+# unit active in the user manager each count as cybrid's service (I8311b73).
+# A systemctl that cannot tell whether the unit is active stops the check.
+# With none of the signs and no cybrid, a job's lock that a process holds
+# stops the query of the jobs, through its reader cybri_read_jobs, as the
+# remove reads it. The case runs the layout files as on Linux (linux_call),
+# with the Linux stubs. AT-0d4c4793.101.
+case_linux_service_signs() {
+  new_home linux_signs
+  local units=$home/.config/systemd/user
+  refused "with no sign, there is a service" linux_call cybri_service_there
+  must "it asks the user manager" log_has "systemctl --user is-active --quiet cybrid.service"
+  must "it says nothing" eval '[[ ! -s $out ]]'
+  mkdir -p $units/default.target.wants
+  ln -s $units/cybrid.service $units/default.target.wants/cybrid.service
+  must "the link in default.target.wants is a sign of the service" linux_call cybri_service_there
+  rm -- $units/default.target.wants/cybrid.service
+  : >$stub/unit-active
+  must "the unit active in the user manager is a sign of the service" linux_call cybri_service_there
+  rm -- $stub/unit-active
+  : >$stub/unit-error
+  refused "the check passes when systemctl cannot reach the user manager" linux_call cybri_service_there
+  must "it says that systemctl cannot tell, with systemctl's words" \
+    out_has "systemctl cannot tell whether cybrid.service is active (exit 1): Failed to connect to bus"
+  rm -- $stub/unit-error
+  must "a job runs" start_job j-11
+  refused "the query of the jobs passes with no cybrid and no service while a job's lock is held" \
+    linux_call cybri_read_jobs
+  must "it names the job whose lock is held" out_has "a process holds the lock of the jobs j-11"
+  must "the job's process ends" end_job j-11
+  must "the query of the jobs passes when no process holds a job's lock" linux_call cybri_read_jobs
+  must "it says that no process holds a job's lock" out_has "no process holds a job's lock"
 }
 
 # The install takes the secrets' directory from cybrid places (I3a97144), on
@@ -1424,7 +1573,7 @@ all_cases=(
   approver_first approver_second approver_key reserved_refused newline_refused
   option_equals record_refused cases_refused real_cases temps_record
   copied_writer remove_old_cybrid remove_no_policy remove_no_cybrid
-  secrets_outside socket_outside
+  secrets_outside socket_outside remove_held_lock linux_service_signs
 )
 
 # The case functions are the one home of the cases, and all_cases keeps
@@ -1735,6 +1884,27 @@ add_red 99 reserved_refused "NOT  it says that cybrid cannot check the name"
 # (the third critic-shell read, its low 5).
 add_plant layout-added.zsh "cybri_type_form='[^[:space:]\"\\\\]+'" "cybri_type_form='[^[:space:]]+'"
 add_red 100 record_refused "NOT  the second form passes with an approver's type that holds a quote and a backslash"
+# With no cybrid and no service, the remove reads each job's lock as cybrid
+# does (I8311b73, helpers.zsh), and on Linux the unit's link and the unit
+# active in the user manager are signs of cybrid's service.
+add_plant helpers.zsh '    [[ -z $held ]] ||' '    true ||'
+add_red 101 remove_held_lock "NOT  the remove passes with no cybrid and no agent while a job's lock is held"
+add_red 101 linux_service_signs "NOT  the query of the jobs passes with no cybrid and no service while a job's lock is held"
+add_plant helpers.zsh '  (( rc != 10 )) || die "perl cannot open the lock $1: $words"' '  (( rc != 10 )) || return 1'
+add_red 102 remove_held_lock "NOT  the remove passes with a job's lock that it cannot read"
+add_plant helpers.zsh '  [[ -e $cybri_unit_file || -L $cybri_unit_file || -e $cybri_unit_wants || -L $cybri_unit_wants ]]' '  [[ -e $cybri_unit_file || -L $cybri_unit_file ]]'
+add_red 103 linux_service_signs "NOT  the link in default.target.wants is a sign of the service"
+add_plant helpers.zsh '    cybri_unit_placed || cybri_unit_active' '    cybri_unit_placed'
+add_red 104 linux_service_signs "NOT  it asks the user manager"
+# The guards of the jobs' locks and of systemctl's answer (the critic-shell
+# read of dc-2): a failed read of the locks, a jobs dir that cannot be read,
+# and a systemctl that cannot tell each stop the script.
+add_plant helpers.zsh '    held=$(cybri_held_jobs) || die' '    held=$(cybri_held_jobs) || true; : die'
+add_red 105 remove_held_lock "NOT  the remove passes with a job's lock that it cannot read"
+add_plant helpers.zsh '    [[ -r $dir && -x $dir ]] || die "the script cannot read $dir"' '    true || die "the script cannot read $dir"'
+add_red 106 remove_held_lock "NOT  it says that it cannot read the jobs dir"
+add_plant helpers.zsh '  die "systemctl cannot tell whether $cybri_unit is active' '  return 1; die "systemctl cannot tell whether $cybri_unit is active'
+add_red 107 linux_service_signs "NOT  it says that systemctl cannot tell, with systemctl's words"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do
