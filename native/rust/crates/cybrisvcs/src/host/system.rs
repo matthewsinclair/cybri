@@ -71,22 +71,38 @@ pub fn cores() -> Result<u32, SystemError> {
 /// The memory and the load, as the system gives them now.
 #[cfg(target_os = "macos")]
 pub fn figures() -> Result<Figures, SystemError> {
-  let output = Command::new(SYSCTL)
+  let text = sysctl(&["hw.memsize", "vm.loadavg"])?;
+  sysctl_figures(&text).ok_or_else(|| form("sysctl's figures", &text))
+}
+
+/// The values of the sysctl variables `names`, one on each line, by
+/// `sysctl -n` at its absolute path and with no environment.
+#[cfg(target_os = "macos")]
+pub fn sysctl(names: &[&str]) -> Result<String, SystemError> {
+  let args: Vec<&str> = ["-n"].into_iter().chain(names.iter().copied()).collect();
+  run_bare("sysctl", SYSCTL, &args)
+}
+
+/// The output of the program at `path`, which `what` names, with `args`
+/// and no environment. A program that exits with an error gives its
+/// stderr.
+#[cfg(target_os = "macos")]
+pub fn run_bare(what: &'static str, path: &str, args: &[&str]) -> Result<String, SystemError> {
+  let output = Command::new(path)
     .env_clear()
-    .args(["-n", "hw.memsize", "vm.loadavg"])
+    .args(args)
     .output()
-    .map_err(read("sysctl"))?;
-  let text = String::from_utf8_lossy(&output.stdout);
+    .map_err(read(what))?;
   if !output.status.success() {
     return Err(SystemError::Failed {
-      what: "sysctl",
+      what,
       status: output.status.to_string(),
       stderr: String::from_utf8_lossy(&output.stderr)
         .trim_end()
         .to_owned(),
     });
   }
-  sysctl_figures(&text).ok_or_else(|| form("sysctl's figures", &text))
+  Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
 /// The memory and the load, as the system gives them now.
@@ -167,7 +183,16 @@ pub fn sysctl_figures(text: &str) -> Option<Figures> {
 
 /// The memory from `/proc/meminfo`: its `MemTotal` line, which gives kB.
 pub fn meminfo_bytes(text: &str) -> Option<u64> {
-  let line = text.lines().find(|line| line.starts_with("MemTotal:"))?;
+  meminfo_field(text, "MemTotal")
+}
+
+/// The bytes on the line `key` of `/proc/meminfo`, which gives kB.
+pub fn meminfo_field(text: &str, key: &str) -> Option<u64> {
+  let line = text.lines().find(|line| {
+    line
+      .strip_prefix(key)
+      .is_some_and(|rest| rest.starts_with(':'))
+  })?;
   let mut words = line.split_whitespace().skip(1);
   let kib: u64 = words.next()?.parse().ok()?;
   match words.next()? {

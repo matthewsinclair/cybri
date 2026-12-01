@@ -54,6 +54,7 @@ pub mod policy;
 pub mod registry;
 pub mod restart;
 pub mod system;
+pub mod usage;
 pub mod view;
 pub mod workspace;
 

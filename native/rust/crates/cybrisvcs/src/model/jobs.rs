@@ -63,8 +63,9 @@ pub struct HostUse {
   pub at_ns: u64,
   /// The host's memory.
   pub memory: HostMemory,
-  /// The host's CPU time, when the call asked for CPU. A macOS host gives
-  /// none, and says that it is not served: its load is in `facts`.
+  /// The host's CPU time, when the call asked for CPU, and none when it did
+  /// not. A macOS host that is asked gives no counter, with `unread`
+  /// not_served: its load is in `facts`.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub cpu: Option<HostCpu>,
 }
@@ -120,8 +121,10 @@ pub struct HostCpu {
 pub struct ProcUse {
   /// The host's monotonic time of the sample, in nanoseconds.
   pub at_ns: u64,
-  /// The user and system CPU time that the processes used since each
-  /// started, in nanoseconds, when the call asked for CPU.
+  /// The user and system CPU time that the processes alive at the sample
+  /// used since each started, in nanoseconds, when the call asked for CPU.
+  /// The time of a process that ended is not in it, so a group's sum can
+  /// go down when a member ends.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub cpu_ns: Option<u64>,
   /// The bytes in RAM that the processes use now: Pss on Linux, so a page

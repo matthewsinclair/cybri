@@ -15,7 +15,7 @@ base64 = { version = "0.22", default-features = false, features = ["alloc"] }
 # and cywkr: the flag --secrets, and the form and the bound of the pipe of a
 # task's secrets. cywkr links no part of this library (hv's decision 22).
 cywkr = { path = "../cywkr" }
-rustix = { version = "1.1.6", features = ["fs", "process"] }
+rustix = { version = "1.1.6", features = ["fs", "param", "process", "time"] }
 # The JSON Schema of a work, from its types, for the client's tools (hv's
 # decision 55).
 schemars = "1"
@@ -23,6 +23,13 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = { version = "0.11", default-features = false }
 thiserror = "2"
+
+# The use of each process on macOS: its CPU time, its footprint, and the
+# processes of a group, for jobs (STaeb93a7). It builds its bindings with
+# bindgen, so a macOS build host needs libclang (Xcode's command line
+# tools).
+[target.'cfg(target_os = "macos")'.dependencies]
+libproc = "0.15.0"
 
 # testkit holds the test helpers that the crates' tests share.
 [dev-dependencies]

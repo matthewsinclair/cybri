@@ -22,7 +22,7 @@ use crate::job::run::write_durably;
 use crate::model::ids::JobId;
 
 /// Where the host mounts cgroup v2.
-const CGROUP_ROOT: &str = "/sys/fs/cgroup";
+pub const CGROUP_ROOT: &str = "/sys/fs/cgroup";
 
 /// The cgroups of this process.
 const OWN_CGROUPS: &str = "/proc/self/cgroup";
@@ -31,15 +31,22 @@ const OWN_CGROUPS: &str = "/proc/self/cgroup";
 /// cgroup used.
 const PEAK: &str = "memory.peak";
 
-/// The `memory.peak` file of the job `job`'s unit, under `root`, from
-/// `cgroups`, the text of `/proc/self/cgroup`: the cgroup on its line for
-/// cgroup v2, `0::<path>`. Nothing when that cgroup is not the job's unit,
-/// `cymgr-<job id>.service`, or when the text has no line for cgroup v2.
-pub fn peak_file(cgroups: &str, root: &Path, job: &JobId) -> Option<PathBuf> {
+/// The directory of the job `job`'s unit under `root`, where cgroup v2 is
+/// mounted, from `cgroups`, the text of a process's `cgroup` file in
+/// `/proc`: the cgroup on its line for cgroup v2, `0::<path>`. Nothing when
+/// that cgroup is not the job's unit, `cymgr-<job id>.service`, or when the
+/// text has no line for cgroup v2. The one rule by which cymgr and the host
+/// find a job's unit.
+pub fn unit_cgroup(cgroups: &str, root: &Path, job: &JobId) -> Option<PathBuf> {
   let cgroup = cgroups.lines().find_map(|line| line.strip_prefix("0::"))?;
   let unit = format!("{}.service", unit_name(job));
   let own = Path::new(cgroup).file_name()? == OsStr::new(&unit);
-  own.then(|| root.join(cgroup.trim_start_matches('/')).join(PEAK))
+  own.then(|| root.join(cgroup.trim_start_matches('/')))
+}
+
+/// The `memory.peak` file of the job `job`'s unit ([`unit_cgroup`]).
+pub fn peak_file(cgroups: &str, root: &Path, job: &JobId) -> Option<PathBuf> {
+  Some(unit_cgroup(cgroups, root, job)?.join(PEAK))
 }
 
 /// The bytes in `text`, the text of a `memory.peak` file. Nothing for text
