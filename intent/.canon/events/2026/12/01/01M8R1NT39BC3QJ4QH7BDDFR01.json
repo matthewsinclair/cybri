@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1NT39BC3QJ4QH7BDDFR01",
+  "ts": "2026-12-01T05:36:39.529Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 26,
+    "text": "Package 11, the host bank's one install on kovacs, with its record run (hv's decisions 89 to 91, 94 to 96, and 104; AC-81f8306a.28 and .29). Run install.zsh --binaries --policy from ce946526f6d4a64499413cdfbeff5669a5afb5fb on main. Then restart cybrid's unit once, and do one record run that shows that no test result changes. The notice names ce946526 in place of the tag cybri/0.2, because I615d0ec's commit changes the recorded layout.zsh. Notes: dc's scratch, 20261129/hb/p12-design.md. Gates: the push (it waits for hv's word on the allow lines), then the notice, kovacs-sysadm's ACK, the Desk's grant, and hv's go through vc. Keep the branch dc/81f8 (it holds 3a9f7179, the install's commit before the landing) until the install's END. The spike's end after it is in spike/kovacs/README.md: the remove from ce946526, then the work dir and core's private key."
+  }
+}

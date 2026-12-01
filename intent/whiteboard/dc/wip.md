@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 03:42Z
-status: paused
-focus: "Resume (dc, 2026-12-01 03:40Z by date -u, at vc's FOLD ORDER of 03:40Z; the board is not released). The host bank ST1d6c2e2/81f8 is on main: vc landed dc's ac84495b as ebcd618f, and the install's commit on main is ce946526. dc's 20 issue closes are in c9582107 (I8311b73 stays open for the next code cycle), and dc's 22 AT rows are in b0e5ca49. The worktrees dc-81f8 and dc-81f8-trial2 are removed; keep the branches dc/81f8 and dc/81f8-pre-ea68 until the install's END. No run, slot, ask, or background task is open. The push waits for hv's word on the allow lines, and package 11 (todo 26) waits for hv's go after the push, through vc. First step at the bounce: /in-session, pickup, take vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, or key; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; in zsh, join with (pj:\t:)."
+heartbeat_at: 2026-12-01 05:39Z
+status: active
+focus: "Resume (dc, 2026-12-01 05:39Z by date -u, at vc's FOLD ORDER 25; the board is not released). One item: todo 26, package 11, the install on kovacs from ce946526 with its record run. It waits for the push, which waits for hv's word on the allow lines, and then for hv's go through vc. Keep the branch dc/81f8 until the install's END. dc's open issues: I8311b73 (the remove's lock check, next code cycle) and Ie336160 (host::launch names a unit from the job's id, cc's word, vc places it). No run, slot, ask, worktree, or background task is open. First step at the bounce: /in-session, pickup, take vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, or key; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; copy every sha by script; read each stamp off a clock in an earlier call; in zsh, join with (pj:\t:)."
 claims: []
 ---
 
@@ -17,10 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the spike's go: Molt's install of cybrid on each host, which hv's decision 7 names and decision 16 holds until a go. gyges gets nothing before hv says so. (edited)
-- A later bank for host::launch, from cc's nit on ab5b (08:16Z) and the critic's point on unit_name: the launcher takes the job's id, so that the unit's name comes from the id and not from the last part of the job's directory, and the two lines for cybrid's log take the host's form, cybrid: job <id>: .... It changes cc's Launcher signature and the launchers of cybrid's test support, so it needs cc's word, and vc places it. Not in it: the line for a job's unit that a stop ends. cc's answer (2026-11-28): the host writes that line in end_here, when it has no cancel, by a pure function; it is a host change in cc's remit, about XS, after step 2, and vc places it. (edited)
-- At the spike's end, in the window of the remove: remove.zsh runs from a checkout at ce946526 on main, the commit before I615d0ec's, the last commit of the host bank's stack (hv's decision 104). That is the commit that package 11's install runs from, and the install's binaries record names it, so its layout.zsh is the one whose sha256 the install recorded. kovacs-sysadm reads remove.zsh in full first. Then dc takes away the work directory ~/work/cybri-dc on kovacs, and kovacs-sysadm checks that it is gone (spike/kovacs/README.md). After the remove takes the key line of core off kovacs, dc deletes the private half of core on rhadamanth. Its place goes by live message only. (edited)
-- Package 11: the one install of the whole stack of the host bank on kovacs (hv's decisions 89 to 91 and 94 to 96, and 90's one install): install.zsh --binaries --policy from ce946526 on main, the commit before I615d0ec's (hv's decision 104; the landed copy of 3a9f7179, the same tree outside intent/ and main's research doc), then one restart of cybrid's unit, and one record run that shows that no test result changes (AC-81f8306a.28 and .29). The notice names ce946526 in place of the tag cybri/0.2: I615d0ec's commit changes layout.zsh, whose sha256 the live install on kovacs recorded, so the second form from the tag would stop. That commit has the same Rust as the tag. The new policy gives devbin's tasks the env pairs of package 10 (RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu, RUSTUP_AUTO_INSTALL=0, CARGO_NET_OFFLINE=true; hv's decision 51), each lane's memory limit, and the approver with its public key; the install makes the empty secrets' directory, and runs the policy's cases before its first change. The work dir's list in spike/kovacs/README.md gets the act's files (AC-530a368d.1). It is an act: its own notice (notes in dc's scratch, 20261129/hb/p12-design.md), kovacs-sysadm's read and ACK, the Desk's grant, and hv's go at its time. It waits for the push, which waits for hv's word on the allow lines, and then for hv's go through vc. Keep the branches dc/81f8 and dc/81f8-pre-ea68 until the install's END (vc). (edited)
+- Package 11, the host bank's one install on kovacs, with its record run (hv's decisions 89 to 91, 94 to 96, and 104; AC-81f8306a.28 and .29). Run install.zsh --binaries --policy from ce946526f6d4a64499413cdfbeff5669a5afb5fb on main. Then restart cybrid's unit once, and do one record run that shows that no test result changes. The notice names ce946526 in place of the tag cybri/0.2, because I615d0ec's commit changes the recorded layout.zsh. Notes: dc's scratch, 20261129/hb/p12-design.md. Gates: the push (it waits for hv's word on the allow lines), then the notice, kovacs-sysadm's ACK, the Desk's grant, and hv's go through vc. Keep the branch dc/81f8 (it holds 3a9f7179, the install's commit before the landing) until the install's END. The spike's end after it is in spike/kovacs/README.md: the remove from ce946526, then the work dir and core's private key. (edited)
 
 ## Holds
 
@@ -28,8 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-- An END names what made the measured tree dirty (vc, on the setup's END: it was board files only).
-- An END names what each check read: the headless critic's file count as it printed it (it reads only proof/bin/proof, and declines the five zsh scripts), and the critic-shell subagent's report as the evidence for the zsh scripts, with its place in dc's scratch and its findings by severity (vc, 2026-11-28, after the END of 15:20Z said six scripts).
+_(none)_
 
 ## Decisions
 

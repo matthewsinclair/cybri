@@ -25,7 +25,7 @@ Size: XS with the new file, S with the record.
 
 Lines are at dc6d951 on dc/81f8, the tip of the stack of the host bank (ST1d6c2e2/81f8). Found on 2026-11-29 by the Highlander review of dc's shell files for hv's decision 98: a critic-shell read, which dc checked, and dc's own read of the Rust side.
 
-Resolution: Fixed on main by 6e2e111f 62e4fda8 (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches. This applies vc's ruling of 2026-11-29 on dc's proposal: remove.zsh may source helpers from the checkout (the cleanup traps, the newline test, and the job query), and the install's record names its temp files, so that a newer remove finds an older install's files.
+Resolution: Fixed on main by 6e2e111fb2a6b6564fc07bfafddba551fdc5a58d 62e4fda86eb945988d00cd90f7068702aa42a489 (ST1d6c2e2/81f8, the host bank, which vc landed with ebcd618f24efb6a0e6aeb4fae320a0d78316a87c at its tip). The proof chain 01M8PSCJQJ281VSCKB8YYNSFM2 is green on the same patches. This applies vc's ruling of 2026-11-29 on dc's proposal: remove.zsh may source helpers from the checkout (the cleanup traps, the newline test, and the job query), and the install's record names its temp files, so that a newer remove finds an older install's files.
 
 ---
 

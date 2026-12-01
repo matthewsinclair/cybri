@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie3361602bafe6ee1",
+  "origin": "01M8R1NHY2NEPSPVDANV2Q0SME",
+  "realised": true,
+  "slug": "host-launch-names-a-job-s-unit-from-its-director",
+  "title": "host::launch names a job's unit from its directory, not from the job's id",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "host::launch names a job's systemd unit from the last part of the job's directory. The job's id is the right source. From cc's nit on ST1d6c2e2/ab5b (2026-11-28 08:16Z) and the critic's point on unit_name, kept on dc's board until now.\n\nThe change: the launcher takes the job's id, so that the unit's name, cymgr-<job id>, comes from the id. The two lines that cybrid logs for a job's start take the host's form, `cybrid: job <id>: ...`.\n\nIt changes cc's Launcher signature and the launchers of cybrid's test support, so it needs cc's word, and vc places it in a later bank. Size: XS.\n\nNot in it: the line for a job's unit that a stop ends. cc's answer (2026-11-28): the host writes that line in end_here, when it has no cancel, by a pure function. That is a host change in cc's remit, after step 2, and vc places it.\n"
+}

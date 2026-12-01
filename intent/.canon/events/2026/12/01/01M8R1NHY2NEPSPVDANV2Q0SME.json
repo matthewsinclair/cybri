@@ -1,0 +1,15 @@
+{
+  "id": "01M8R1NHY2NEPSPVDANV2Q0SME",
+  "ts": "2026-12-01T05:36:31.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie3361602bafe6ee1"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "host::launch names a job's unit from its directory, not from the job's id"
+  }
+}
