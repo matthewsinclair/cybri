@@ -1,0 +1,16 @@
+{
+  "id": "01M8RM5JF6YNX2QCGDZXAJY9GE",
+  "ts": "2026-12-01T10:59:50.375Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 17,
+    "text": "Decision 122, dc's part of the code cycle (dc, 2026-12-01 10:59Z by date -u). dc's banks on dc/c122 at ad4fd5f6: dc-2 52405018 (I8311b73; critic-shell's second read fixed), dc-1 c82130d9 (I893cef9), dc-3 0f079cfb (AC-0.13, tests/top-live.bats). The chain branch dc/chain is 64c5e92c: 13 banks on main's d6fbbc87, then the lock commit (80 new package versions, ratatui on crossterm alone, vc's yes). Each pick keeps its bank's patch-id. The chain's ask 01M8RM3CG0RR4JG12600QBFTBJ (heavy, alone, about 90 min) waits in the Desk's queue, and its wrapper waits for the grant. Released at the chain's END: then dc sends vc the END with each gate's commit, the AT TSV, and critic-shell's read of the zsh."
+  }
+}
