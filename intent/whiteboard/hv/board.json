@@ -1066,6 +1066,14 @@
       "text": "hv's try of the approver's key: the client's refusal is enough. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:50Z by date -u; the wording is vc's. Decision 113's premise that the host refuses the grant is false: the client calls approvals.list before it signs, and refuses a job that is not in the list (parked::grantable), so nothing is signed and no grant reaches the host. hv's try is approvals.list, which must be empty, and one grant of the ended job 1796113380194-1, which the client must refuse with nothing signed. The host's not_parked refusal and the signature's verify on kovacs stay untried there; the host bank's tests cover them. A real grant waits for a later policy with a verb that parks.",
       "state": "live",
       "recorded_at": "2026-12-01T08:50:35.961Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 120,
+      "text": "Remove the spike from kovacs, and run nothing of Cybri there after it. hv wrote in vc's window, read by 09:10Z by date -u: \"Sure. If by this you mean 'remove the spike'. We wouldn't use cybri to run things on kovacs as that's bascially robbing peter to pay paul. Kovacs is a vm on rhad and so just competes with it for headroom. Gyges, on the other hand, is a different physical machine.\" The wording around the quote is vc's. dc's todo 34 runs the remove from ce946526, with a new notice to kovacs-sysadm and the Desk's grant. gyges stays as the separate machine. Go or stop on the spike is not yet ruled.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:10:40.253Z"
     }
   ],
   "sent": [],

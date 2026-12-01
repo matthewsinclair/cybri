@@ -1,0 +1,16 @@
+{
+  "id": "01M8RDXP301CG47BRK6XAB6H6P",
+  "ts": "2026-12-01T09:10:40.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): package 81f8 is done (303a266c) and pushed (ab5d185d). Next: (1) the spike's remove on kovacs (hv's decision 120, dc's todo 34): kovacs-sysadm ACKed notice 7072dab7, and dc's ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued, granted first after fold 26's bounce; (2) go or stop on the spike, which hv has not yet ruled; with a go, ST9bc6d82's open choices go to hv (the pool's four limits, and its architecture from the prices), with the two points to measure first: speed on gyges against rhadamanth, and the cost of each host's install."
+  }
+}

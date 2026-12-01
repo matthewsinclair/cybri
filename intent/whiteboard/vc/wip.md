@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 05:44Z
+heartbeat_at: 2026-12-01 09:26Z
 status: active
 focus: "vc, 2026-12-01 03:41Z by date -u: folded at the Desk's fold order of 03:40Z (hv's estate-wide bank, fold, and hold). The host bank ST1d6c2e2/81f8 is LANDED on main (ebcd618f, the picks of dc's ac84495b), with the doc commits B, the seats' closes, and vc's rows b0e5ca49; main is 94ddb87b, not pushed. The push waits for hv's 'a: allow' in vc's window: then vc adds the 5 lines of 20261130/land81/proposed-allow.txt (fd1682b3) to the names file, runs push-scanned --check, sends the sha to the Desk, and hv types the push. After it: the tree-wide sync of closed issues' views, then Q2 (package 11's install on kovacs from ce946526). Todo 45 and the ledger (vc's scratch, 20261129/land-81f8/ledger.md) hold the rest. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, typed by hv; an allow line only after hv's word in vc's window; scan each board text against the names file before a commit; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call; never read, print, or search config/.env or .env, and search the checkout's root with git grep only."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): package 81f8 is done (303a266c), with package 11's install and record run on kovacs accepted (decisions 118 and 119). Next: (1) the push of main's commits since 150c22c1, on hv's word; (2) the next release of devbin, on hv's word; (3) the spike's remove on kovacs, a later act with its own notice (dc's todo 34), and go or stop on the spike with the results. (edited)
+- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): package 81f8 is done (303a266c) and pushed (ab5d185d). Next: (1) the spike's remove on kovacs (hv's decision 120, dc's todo 34): kovacs-sysadm ACKed notice 7072dab7, and dc's ask 01M8RE3GSJ5YPWW9Y2GV26SJ6J is queued, granted first after fold 26's bounce; (2) go or stop on the spike, which hv has not yet ruled; with a go, ST9bc6d82's open choices go to hv (the pool's four limits, and its architecture from the prices), with the two points to measure first: speed on gyges against rhadamanth, and the cost of each host's install. (edited)
 
 ## TODO
 

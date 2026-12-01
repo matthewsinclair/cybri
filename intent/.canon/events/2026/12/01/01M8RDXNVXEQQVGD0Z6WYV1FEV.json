@@ -1,0 +1,15 @@
+{
+  "id": "01M8RDXNVXEQQVGD0Z6WYV1FEV",
+  "ts": "2026-12-01T09:10:40.253Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Remove the spike from kovacs, and run nothing of Cybri there after it. hv wrote in vc's window, read by 09:10Z by date -u: \"Sure. If by this you mean 'remove the spike'. We wouldn't use cybri to run things on kovacs as that's bascially robbing peter to pay paul. Kovacs is a vm on rhad and so just competes with it for headroom. Gyges, on the other hand, is a different physical machine.\" The wording around the quote is vc's. dc's todo 34 runs the remove from ce946526, with a new notice to kovacs-sysadm and the Desk's grant. gyges stays as the separate machine. Go or stop on the spike is not yet ruled."
+  }
+}
