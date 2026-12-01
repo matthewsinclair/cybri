@@ -89,7 +89,7 @@ use crate::model::calls::{
 use crate::model::event::{EventKind, Millis, Stream, Timestamp, WorkDigest};
 use crate::model::facts::Lane;
 use crate::model::ids::{
-  HostName, IdentityName, JobId, LaneName, SecretName, Sha256, TaskPath, VerbName,
+  HostName, IdentityName, JobId, LaneName, Rev, SecretName, Sha256, TaskPath, VerbName,
 };
 use crate::model::jobs::{JobRow, JobTask, Jobs, JobsOf};
 use crate::model::refusal::Refusal;
@@ -629,6 +629,11 @@ impl Host {
   /// caller checks first that it can see the job, as [`Host::job`] does.
   fn errors_file(&self, job: &JobId, task: TaskPath, gate: usize) -> PathBuf {
     self.shared.state.job(job).task(task).errors_file(gate)
+  }
+
+  /// The SOE version that the host's policy declares, or none.
+  pub fn soe(&self) -> Option<Rev> {
+    self.shared.policy.soe.clone()
   }
 
   /// The host's state directory.

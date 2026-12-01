@@ -464,6 +464,7 @@ fn largest_frames() -> [usize; 3] {
       work: WorkDigest(Sha256::of(b"work")),
       cybrid: crate::host::VERSION.to_owned(),
       tools,
+      soe: Some(Rev::parse(&"a".repeat(64)).unwrap()),
     },
     times: Times {
       accepted: AT,

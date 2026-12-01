@@ -66,6 +66,7 @@ use cybrisvcs::model::calls::{
   SchemaMissing, Submit, Submitted, Wait, revisions_schema, submit_work_schema, submits_at,
   work_at_its_rev,
 };
+use cybrisvcs::model::facts::Facts;
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
 use cybrisvcs::model::jobs::{Jobs, JobsOf};
 use cybrisvcs::model::result::JobStatus;
@@ -172,8 +173,8 @@ static TOOLS: [Tool; 9] = [
     name: "cybri_facts",
     method: Method::Facts,
     params: Params::None,
-    description: "The host's facts: its system, cores, memory, load, disks, lanes, and tool versions.",
-    answer: None,
+    description: "The host's facts, as the host read them at the call.",
+    answer: Some(facts_answer),
     input: || Ok(Input::default()),
   },
   Tool {
@@ -489,6 +490,13 @@ fn lens_schema() -> Value {
 /// model's docs.
 fn submit_answer() -> Result<String, InputMissing> {
   answer_words(&schema_of::<Submitted>())
+}
+
+/// cybri_facts's words on its answer: each field of [`Facts`] at any
+/// depth, so what each fact is, the SOE version among them, has one home,
+/// the model's docs (ST9bc6d82/081d).
+fn facts_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<Facts>())
 }
 
 /// cybri_wait's words on its answer: each field of [`WaitEnd`] at any depth,

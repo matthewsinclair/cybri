@@ -87,6 +87,7 @@ impl Answer for Facade {
       tools: self.about.tools.clone(),
       lenses: HostLenses::reads(),
       cybrid: self.about.cybrid.clone(),
+      soe: self.host.soe(),
     })
   }
 

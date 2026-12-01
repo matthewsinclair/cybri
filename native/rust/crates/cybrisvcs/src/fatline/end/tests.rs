@@ -176,6 +176,7 @@ impl Job {
         work: WorkDigest(Sha256::of(b"work")),
         cybrid: "0.1.0".to_owned(),
         tools: std::collections::BTreeMap::new(),
+        soe: None,
       },
       times: Times {
         accepted: Timestamp { unix_ms: 0 },

@@ -42,6 +42,7 @@ fn facts() -> Facts {
     tools: BTreeMap::new(),
     lenses: Vec::new(),
     cybrid: "0.1.0".to_owned(),
+    soe: None,
   }
 }
 

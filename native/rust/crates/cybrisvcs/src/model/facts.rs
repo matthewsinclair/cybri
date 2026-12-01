@@ -2,14 +2,15 @@
 
 use std::collections::BTreeMap;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::model::event::Timestamp;
-use crate::model::ids::{HostName, LaneName};
+use crate::model::ids::{HostName, LaneName, Rev};
 use crate::model::lens::LensName;
 
 /// What `facts` returns: the host at one time.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Facts {
   /// The host.
@@ -37,10 +38,14 @@ pub struct Facts {
   pub lenses: Vec<LensName>,
   /// The version of cybrid.
   pub cybrid: String,
+  /// The SOE version of the host: the git revision of the flake that built
+  /// its image, as the host's policy declares it, or null when the host
+  /// declares none.
+  pub soe: Option<Rev>,
 }
 
 /// One disk that holds the host's stores.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Disk {
   /// Where it is mounted.
@@ -52,7 +57,7 @@ pub struct Disk {
 }
 
 /// One lane of the host.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Lane {
   /// The lane.
@@ -65,3 +70,6 @@ pub struct Lane {
   /// How many jobs it holds now.
   pub in_use: u32,
 }
+
+#[cfg(test)]
+mod tests;

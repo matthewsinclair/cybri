@@ -406,6 +406,7 @@ pub fn result(
       work,
       cybrid: about.cybrid.clone(),
       tools: about.tools.clone(),
+      soe: record.spec.soe.clone(),
     },
     times: times(record)?,
   };

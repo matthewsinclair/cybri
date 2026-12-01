@@ -402,6 +402,7 @@ impl Answer for Fake {
       tools: BTreeMap::new(),
       lenses: Vec::new(),
       cybrid: "0.1.0".to_owned(),
+      soe: None,
     };
     self.answer(Method::Facts, caller, &Value::Null, facts)
   }
@@ -534,6 +535,7 @@ impl Answer for Fake {
         work: WorkDigest(Sha256::of(b"work")),
         cybrid: "0.1.0".to_owned(),
         tools: BTreeMap::new(),
+        soe: None,
       },
       times: Times {
         accepted: Timestamp { unix_ms: 0 },

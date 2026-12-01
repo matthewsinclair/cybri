@@ -80,6 +80,9 @@ pub struct Inputs {
   pub cybrid: String,
   /// The version of each tool that the job used, by the tool's name.
   pub tools: BTreeMap<String, String>,
+  /// The SOE version that the host declared when it accepted the job, from
+  /// the job's record, or null when it declared none.
+  pub soe: Option<Rev>,
 }
 
 /// When a job was accepted, admitted, ready, started, and ended, by the

@@ -1485,3 +1485,17 @@ fn the_words_of_cybri_jobs_are_the_docs_of_jobs_and_its_params() {
     assert_eq!(&input["properties"][name]["description"], doc, "{name}");
   }
 }
+
+/// The acceptance test AT-081d276e.2 of ST9bc6d82, for AC-081d276e.1: the
+/// words of cybri_facts on its answer are the docs of the fields of Facts at
+/// any depth, the SOE version among them, so what a fact is has one home.
+#[test]
+fn the_words_of_cybri_facts_are_the_docs_of_facts() {
+  words_hold_each_doc("cybri_facts", &schema_of::<Facts>());
+  let said = server_of(&["h1"]).tools().unwrap();
+  let facts = said
+    .iter()
+    .find(|tool| tool["name"] == json!("cybri_facts"));
+  let words = facts.unwrap()["description"].as_str().unwrap();
+  assert!(words.contains("soe: "), "{words}");
+}
