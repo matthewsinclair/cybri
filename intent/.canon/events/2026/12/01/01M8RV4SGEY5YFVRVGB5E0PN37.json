@@ -1,0 +1,16 @@
+{
+  "id": "01M8RV4SGEY5YFVRVGB5E0PN37",
+  "ts": "2026-12-01T13:01:44.847Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2, the code cycle of decision 122, and ST9bc6d82 (hv's decisions 120 to 130). (1) The kovacs remove is done and checked. kovacs stays a test host, not a worker for real work (decision 127). (2) The measures (decisions 121, 124, and 126) are done. R1: rhadamanth builds in 32.48 to 32.83 s. G1: gyges builds in 30.38 to 34.95 s, a W1 bats job takes 123.0 s (1.15 times rhadamanth's), and an install is 0.67 s and 21444 KiB, with a 299256 KiB work dir. gyges-sysadm's CHECK PASSED. The install stays at cybri/0.2. The pool's four limits and its architecture wait for package 55ba. (3) The code cycle: compile tries 1 (01M8RNRN) and 2 (01M8RTH7) were red on clippy and rustfmt only (the banks were written with no runs); each owner folded its fixes into its banks. vc read AC-0.13's paths in the code early: the panic and frame-error paths restore; a try_init error did not, so ic's new ic-B5 restores there and names a lost restore error, with new test AT-0.18. dc's chain is 8c5b332e (cc-1 66a5f9e4, cc-2 c6031873, cc-3 b01740eb, ic-B1 and B2 picks, cc-B3a a7ac11ee, B3b bbe3b445, B3c 8d454c6c, ic-B4, ic-B5 1548a7ea, dc-2, dc-1, dc-3, the lock), each patch-id equal to its source, all plants applying. Try 3 (01M8RTZK) waits in the queue, then the chain. vc lands on its END and re-cites AT-81f8306a.43 if 081d has landed. (4) The next cycle (decisions 128 to 130): 081d is banked as cc-S1 4dc3d145, ic-S2 548a680d (cybri/0.3), and cc-S3 a778bcd2; cc-S1 and ic-S2 need a rebase onto the new ic-B5. dc's 8936 and d9ae plans, then the kovacs test install with live step2.bats and the first image."
+  }
+}
