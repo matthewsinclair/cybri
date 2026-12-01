@@ -1401,3 +1401,59 @@ fn the_note_on_the_tools_gives_the_numbers_that_the_code_takes() {
     assert!(note.contains(&said), "the note does not say: {said}");
   }
 }
+
+/// A doc with each run of white space as one space, as the words give it.
+fn spaced(doc: &str) -> String {
+  doc.split_whitespace().collect::<Vec<&str>>().join(" ")
+}
+
+/// Each field's name and doc in a schema, at any depth: each property that
+/// has a description, and each value of a list of values by its title.
+fn described(part: &Value, found: &mut Vec<(String, String)>) {
+  match part {
+    Value::Object(fields) => {
+      let named = fields.get("properties").and_then(Value::as_object);
+      for (name, field) in named.into_iter().flatten() {
+        if let Some(doc) = field["description"].as_str() {
+          found.push((name.clone(), spaced(doc)));
+        }
+      }
+      let values = fields.get("prefixItems").and_then(Value::as_array);
+      for value in values.into_iter().flatten() {
+        let title = value["title"].as_str();
+        if let Some((name, doc)) = title.zip(value["description"].as_str()) {
+          found.push((name.to_owned(), spaced(doc)));
+        }
+      }
+      fields.values().for_each(|field| described(field, found));
+    }
+    Value::Array(parts) => parts.iter().for_each(|part| described(part, found)),
+    _ => {}
+  }
+}
+
+/// The acceptance test AT-0d4c4793.1, for AC-0d4c4793.1 (Id5e5e97):
+/// the words of cybri_wait, cybri_status, and cybri_logs on
+/// their answers are the docs of their answer types' fields at any depth,
+/// so the meaning of each field has one home, the docs of the model and of
+/// the wait's end, and no tool's words restate it.
+#[test]
+fn the_words_of_wait_status_and_logs_on_their_answers_are_their_types_docs() {
+  let listed = server_of(&["h1"]).tools().unwrap();
+  for (tool, schema) in [
+    ("cybri_wait", schema_of::<WaitEnd>()),
+    ("cybri_status", schema_of::<JobStatus>()),
+    ("cybri_logs", schema_of::<LogView>()),
+  ] {
+    let found = listed.iter().find(|listed| listed["name"] == json!(tool));
+    let said = found.unwrap()["description"].as_str().unwrap();
+    let mut docs = Vec::new();
+    described(&schema, &mut docs);
+    let top = schema["properties"].as_object().unwrap();
+    assert!(docs.len() > top.len(), "{tool}: {schema}");
+    for (name, doc) in docs {
+      let words = format!("{name}: {doc}");
+      assert!(said.contains(&words), "{tool} lacks {words}");
+    }
+  }
+}

@@ -5,6 +5,9 @@
 //! bytes that are still free ([`take`]). So an answer never takes more than
 //! its budget, and each list says what it left out.
 
+use std::borrow::Cow;
+
+use schemars::{JsonSchema, Schema, SchemaGenerator};
 use serde::ser::SerializeStruct;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -109,12 +112,29 @@ impl<T: Serialize> Serialize for Shown<T> {
   }
 }
 
-#[derive(Deserialize)]
+/// A list on the wire: its first items that fit the budget, and the length
+/// of the whole list. Its schema is the schema of a [`Shown`], so the
+/// words on a field of a tool's answer come from one home.
+#[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 struct WireShown<T> {
+  /// How many items are shown.
   shown: u64,
+  /// How many items the whole list has. When it is more than shown, the
+  /// rest were left out to fit the budget.
   total: u64,
+  /// The items shown, from the front of the list.
   items: Vec<T>,
+}
+
+impl<T: JsonSchema> JsonSchema for Shown<T> {
+  fn schema_name() -> Cow<'static, str> {
+    WireShown::<T>::schema_name()
+  }
+
+  fn json_schema(generator: &mut SchemaGenerator) -> Schema {
+    WireShown::<T>::json_schema(generator)
+  }
 }
 
 impl<'de, T: Deserialize<'de>> Deserialize<'de> for Shown<T> {
@@ -489,5 +509,23 @@ mod tests {
     assert_eq!(ListBytes::of(&sizes), list);
     list.pop(sizes[2]);
     assert_eq!(list.bytes(), json(2));
+  }
+
+  /// The acceptance test AT-0d4c4793.4, for AC-0d4c4793.1 (Id5e5e97):
+  /// a list's schema names the fields that its wire form has, in
+  /// the same order, each with a description, so a tool's words on a list
+  /// say what the wire gives.
+  #[test]
+  fn a_list_s_schema_names_the_fields_of_its_wire_form_in_order() {
+    let wire = serde_json::to_value(Shown::cut(vec![1u64], 2).unwrap()).unwrap();
+    let schema = crate::wire::schema::schema_of::<Shown<u64>>();
+    let fields = schema["properties"].as_object().unwrap();
+    let named: Vec<&String> = fields.keys().collect();
+    let given: Vec<&String> = wire.as_object().unwrap().keys().collect();
+    assert_eq!(named, given);
+    for (name, field) in fields {
+      let doc = field["description"].as_str().unwrap_or_default();
+      assert!(!doc.is_empty(), "{name} has no description");
+    }
   }
 }

@@ -954,3 +954,36 @@ fn each_task_column_is_a_field_of_a_task_s_status_or_counts_as_serde_writes_it()
   let row = serde_json::to_value(TaskRow::of(&status)).unwrap();
   assert_eq!(row, serde_json::Value::Array(model));
 }
+
+/// The acceptance test AT-0d4c4793.2, for AC-0d4c4793.1 (Id5e5e97):
+/// a task row's schema is the list that is on the wire. It has
+/// one value for each name of TASK_COLUMNS, in its order, each titled by its
+/// name and described by the doc of its field, so the words of a tool on a
+/// row come from those docs.
+#[test]
+fn a_row_s_schema_is_its_list_on_the_wire_with_each_value_titled_by_its_column() {
+  let schema = crate::wire::schema::schema_of::<TaskRow>();
+  assert_eq!(schema["type"], serde_json::json!("array"), "{schema}");
+  let values = schema["prefixItems"].as_array().unwrap();
+  let titles: Vec<&str> = values
+    .iter()
+    .map(|value| value["title"].as_str().unwrap())
+    .collect();
+  assert_eq!(titles, TASK_COLUMNS);
+  for value in values {
+    let doc = value["description"].as_str().unwrap_or_default();
+    assert!(!doc.is_empty(), "{value} has no description");
+  }
+  assert_eq!(schema["minItems"], serde_json::json!(TASK_COLUMNS.len()));
+  assert_eq!(schema["maxItems"], serde_json::json!(TASK_COLUMNS.len()));
+  assert!(schema.get("properties").is_none(), "{schema}");
+}
+
+/// The acceptance test AT-0d4c4793.3, for AC-0d4c4793.1 (Id5e5e97):
+/// the schema of the task columns gives the names that the wire
+/// gives.
+#[test]
+fn the_columns_schema_gives_the_names_on_the_wire() {
+  let schema = crate::wire::schema::schema_of::<TaskColumns>();
+  assert_eq!(schema["const"], serde_json::to_value(TaskColumns).unwrap());
+}

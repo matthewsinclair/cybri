@@ -485,7 +485,7 @@ impl Side {
 }
 
 /// The result of `logs`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LogView {
   /// The lines shown, in their order, cut to the budget, with the count of

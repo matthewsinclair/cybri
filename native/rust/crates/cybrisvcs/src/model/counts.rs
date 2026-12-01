@@ -5,13 +5,14 @@
 
 use std::ops::Add;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// The counts of a test lens for one task.
 ///
 /// Each count comes from the runner's own output, read while the run goes.
 /// No count comes from the work.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TestCounts {
   /// The number of tests that the runner said it would run, eg from TAP's

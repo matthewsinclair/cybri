@@ -46,10 +46,13 @@
 //! text, and the mark counts in the budget. The end does not repeat the work,
 //! the host's tools, or the job's times: a result gives them.
 
+use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::time::Duration;
 
+use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde_json::{Map, Value};
 
 use crate::fatline::client::{Client, ClientError};
 use crate::model::TestCounts;
@@ -72,7 +75,7 @@ pub const TASK_COLUMNS: [&str; 8] = [
 
 /// What a wait gives at the client: where each job of the wait stands, and
 /// the end of each one that has ended.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct WaitEnd {
   /// The name of each value of a task row, in order. It is there when the
@@ -86,7 +89,7 @@ pub struct WaitEnd {
 }
 
 /// One job of a wait: where it stands, and how it ended once it has ended.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct JobEnd {
   /// The job.
@@ -100,7 +103,7 @@ pub struct JobEnd {
 
 /// How one job ended: what the host's result and status give, cut to the
 /// wait's budget.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct End {
   /// The verdict, as the host's result gives it.
@@ -130,6 +133,21 @@ impl Serialize for TaskColumns {
   }
 }
 
+// The schema of the names: a list of strings that is always TASK_COLUMNS.
+impl JsonSchema for TaskColumns {
+  fn schema_name() -> Cow<'static, str> {
+    Cow::Borrowed("TaskColumns")
+  }
+
+  fn json_schema(_: &mut SchemaGenerator) -> Schema {
+    json_schema!({
+      "type": "array",
+      "items": { "type": "string" },
+      "const": TASK_COLUMNS
+    })
+  }
+}
+
 impl<'de> Deserialize<'de> for TaskColumns {
   fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
     let names = Vec::<String>::deserialize(deserializer)?;
@@ -145,13 +163,15 @@ impl<'de> Deserialize<'de> for TaskColumns {
 
 /// One task of an ended job. On the wire it is a list of its values, in the
 /// order of [`TASK_COLUMNS`].
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, JsonSchema)]
+#[schemars(transform = row_schema)]
 pub struct TaskRow {
   /// The task.
   pub task: TaskPath,
   /// How it ended.
   pub end: Option<TaskEnd>,
   /// How long it ran. On the wire it is in milliseconds.
+  #[schemars(rename = "took_ms")]
   pub took: Option<Millis>,
   /// The tests that its runner planned. It is null for a task with no
   /// counts, and for a task whose output gave no plan.
@@ -164,6 +184,36 @@ pub struct TaskRow {
   pub skipped: Option<u64>,
   /// The tests marked todo, or null for a task with no counts.
   pub todo: Option<u64>,
+}
+
+/// Makes the schema of a task row's fields the schema of the list that is on
+/// the wire: one item for each name of [`TASK_COLUMNS`], in its order, with
+/// the name as the item's title and the field's doc as its description. A
+/// name with no field gets an empty item, and the test of the row's schema
+/// fails on it.
+fn row_schema(schema: &mut Schema) {
+  let mut fields = match schema.remove("properties") {
+    Some(Value::Object(fields)) => fields,
+    _ => Map::new(),
+  };
+  let items: Vec<Value> = TASK_COLUMNS
+    .iter()
+    .map(|name| {
+      let mut item = fields
+        .remove(*name)
+        .unwrap_or_else(|| Value::Object(Map::new()));
+      if let Some(item) = item.as_object_mut() {
+        item.insert("title".to_owned(), Value::from(*name));
+      }
+      item
+    })
+    .collect();
+  schema.remove("required");
+  schema.remove("additionalProperties");
+  schema.insert("type".to_owned(), Value::from("array"));
+  schema.insert("minItems".to_owned(), Value::from(items.len()));
+  schema.insert("maxItems".to_owned(), Value::from(items.len()));
+  schema.insert("prefixItems".to_owned(), Value::from(items));
 }
 
 /// The values of a task row, in the order of [`TASK_COLUMNS`].

@@ -9,6 +9,7 @@
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::model::TestCounts;
@@ -19,7 +20,7 @@ use crate::model::work::PlannedTask;
 
 /// The judgement on a task or a job. It answers one question: does this run
 /// prove that the work is good?
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Verdict {
   /// Yes. Every planned task ran and exited with 0. Each test lens saw its
@@ -52,7 +53,7 @@ impl Verdict {
 }
 
 /// One fact that stops a pass.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Reason {
   /// The task that the fact is about.
@@ -63,7 +64,7 @@ pub struct Reason {
 
 /// The facts that stop a pass. Each one gives one verdict: see
 /// [`Why::verdict`].
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Why {
   /// The process exited with a code that is not 0. A fail.
@@ -404,7 +405,7 @@ fn count_reasons(counts: &TestCounts) -> Vec<Why> {
 }
 
 /// The planned tasks of a job, counted by their own verdicts.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Tally {
   /// Every planned task.

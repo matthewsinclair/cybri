@@ -45,7 +45,7 @@
 //! batch waits at most [`WAIT_CAP_S`] less the time since the batch's first
 //! call started. So the API call after them keeps the prompt cache.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, BufRead, Write};
@@ -54,18 +54,19 @@ use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh, socket_path_from_env};
-use cybrisvcs::fatline::end::{WaitEndError, default_budget, wait_end};
+use cybrisvcs::fatline::end::{WaitEnd, WaitEndError, default_budget, wait_end};
 use cybrisvcs::fatline::send::{SendError, send};
 use cybrisvcs::fatline::trace::Trace;
 use cybrisvcs::fatline::window::{Asked, default_window_budget, logs_window};
 use cybrisvcs::job::files::HostLenses;
 use cybrisvcs::lens::seal;
 use cybrisvcs::model::calls::{
-  JobRef, JobView, LogsOf, REQUEST_ROOM_WITH_REVISION, REVISION_MARK, REVISION_SUFFIX_HEX,
+  JobRef, JobView, LogView, LogsOf, REQUEST_ROOM_WITH_REVISION, REVISION_MARK, REVISION_SUFFIX_HEX,
   SchemaMissing, Submit, Submitted, Wait, revisions_schema, submit_work_schema, submits_at,
   work_at_its_rev,
 };
 use cybrisvcs::model::ids::{RepoName, RequestId, Rev};
+use cybrisvcs::model::result::JobStatus;
 use cybrisvcs::model::work::Seconds;
 use cybrisvcs::wire::envelope::JSONRPC;
 use cybrisvcs::wire::error::{ErrorKind, ErrorObject};
@@ -192,16 +193,16 @@ static TOOLS: [Tool; 8] = [
     name: "cybri_wait",
     method: Method::Wait,
     params: Params::Wait,
-    description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended, so a wait on it alone runs to its bound. The answer holds the end of each job that has ended: its verdict, its tally, and its test counts, then its reasons and its failures with their lines, then a row for each task, whose values task_columns names. A row with null in each count is a task with no counts. A row with a null planned and numbers in the other counts is a task whose output gave no plan. The answer is cut to the budget in bytes, and each list says what it left out, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
-    answer: None,
+    description: "Waits until any or all of the jobs end, or until the bound passes. A parked job has not ended, so a wait on it alone runs to its bound. The answer is cut to the budget in bytes, so call cybri_status or cybri_result only for what it left out. Wait once in each call, and wait again for a longer job. The tool calls of one message share the cap of the bound, so a wait after other calls of the same message waits only for the time that is left.",
+    answer: Some(wait_answer),
     input: wait_input,
   },
   Tool {
     name: "cybri_status",
     method: Method::Status,
     params: Params::View,
-    description: "Each task of a job and where it stands: its state, its end, its time, and the counts of its tests once the task has ended. A task on lens devbin-seal then also gives its seal: each gate's verdict, exit, and counts, and errors_file when the gate's line names an .errors file, which says kept or why the host did not keep it; how many seal lines it ignored; and the marks dirty and unreadable. The answer is cut to the budget in bytes, and each list says what it left out.",
-    answer: None,
+    description: "Each task of a job and where it stands, cut to the budget in bytes.",
+    answer: Some(status_answer),
     input: view_input,
   },
   Tool {
@@ -216,8 +217,8 @@ static TOOLS: [Tool; 8] = [
     name: "cybri_logs",
     method: Method::Logs,
     params: Params::Logs,
-    description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side. The answer's lines give shown, total, and items, and first_line is the number of its first line, from 1, so call again with from or lines for other lines. With no lens, bytes_before is the bytes of the log before its first line.",
-    answer: None,
+    description: "Lines of one stream of a task, through a lens, cut to the budget in bytes. By default they are the log's last lines that fit, because a failure's causes are at the end of its log. from start gives the first lines, and lines gives at most that many lines from that side. Call again with from or lines for other lines.",
+    answer: Some(logs_answer),
     input: logs_input,
   },
   Tool {
@@ -463,23 +464,153 @@ fn submit_answer() -> Result<String, InputMissing> {
   answer_words(&schema_of::<Submitted>())
 }
 
-/// The words on an answer from its type's schema: each property by its name
-/// and then its description, in the order of the type's fields, with the
-/// line breaks of the doc as spaces.
+/// cybri_wait's words on its answer: each field of [`WaitEnd`] at any depth,
+/// so the parts of a job's end and the meaning of a task row's values have
+/// one home, the docs of the end and of the model (Id5e5e97).
+fn wait_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<WaitEnd>())
+}
+
+/// cybri_status's words on its answer: each field of [`JobStatus`] at any
+/// depth, so a task's state, end, counts, and seal have one home, the
+/// model's docs (Id5e5e97).
+fn status_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<JobStatus>())
+}
+
+/// cybri_logs's words on its answer: each field of [`LogView`] at any
+/// depth, so the window's fields have one home, the model's docs
+/// (Id5e5e97).
+fn logs_answer() -> Result<String, InputMissing> {
+  answer_words(&schema_of::<LogView>())
+}
+
+/// The words on an answer from its type's schema: each property at any
+/// depth by its path and then its description, in the order of the type's
+/// fields, with the line breaks of the doc as spaces. The path of a field
+/// inside a list or an option is the path of the list or the option, eg
+/// `tasks.items.seal`, and a value of a list that is on the wire as a list
+/// of values is named by its title. A property whose name and description
+/// were already given is not given again, so the fields of each list and
+/// the mark of each untrusted text are said once.
 fn answer_words(schema: &Value) -> Result<String, InputMissing> {
   let properties = schema["properties"]
     .as_object()
     .ok_or_else(|| InputMissing::Doc("/properties".to_owned()))?;
-  let mut words = vec!["The answer's fields:".to_owned()];
-  for (name, property) in properties {
-    let at = format!("/properties/{name}/description");
-    let doc = property["description"]
-      .as_str()
-      .ok_or(InputMissing::Doc(at))?;
-    let doc: Vec<&str> = doc.split_whitespace().collect();
-    words.push(format!("{name}: {}", doc.join(" ")));
+  let mut words = AnswerWords {
+    said: BTreeSet::new(),
+    words: vec!["The answer's fields:".to_owned()],
+  };
+  words.fields("", "", properties)?;
+  Ok(words.words.join(" "))
+}
+
+/// The words of [`answer_words`] as it walks the schema: each name and
+/// description already given, and the words in their order.
+struct AnswerWords {
+  said: BTreeSet<(String, String)>,
+  words: Vec<String>,
+}
+
+impl AnswerWords {
+  /// Gives each property of `fields`, under `path`, whose JSON pointer in
+  /// the schema is under `at`.
+  fn fields(
+    &mut self,
+    path: &str,
+    at: &str,
+    fields: &Map<String, Value>,
+  ) -> Result<(), InputMissing> {
+    for (name, field) in fields {
+      self.field(
+        &joined(path, name),
+        &format!("{at}/properties/{name}"),
+        field,
+        None,
+      )?;
+    }
+    Ok(())
   }
-  Ok(words.join(" "))
+
+  /// Gives one field, by its own description, or else by `doc`, the
+  /// description of the variant of an enum that holds it as its one
+  /// property. Then gives what it holds.
+  fn field(
+    &mut self,
+    path: &str,
+    at: &str,
+    field: &Value,
+    doc: Option<&str>,
+  ) -> Result<(), InputMissing> {
+    let doc = field["description"]
+      .as_str()
+      .or(doc)
+      .ok_or_else(|| InputMissing::Doc(format!("{at}/description")))?;
+    let doc = doc.split_whitespace().collect::<Vec<&str>>().join(" ");
+    let name = path.rsplit('.').next().unwrap_or(path).to_owned();
+    if self.said.insert((name, doc.clone())) {
+      self.words.push(format!("{path}: {doc}"));
+    }
+    self.held(path, at, field)
+  }
+
+  /// Gives what a part of the schema holds: the properties of an object,
+  /// the items of a list, each value of a list of values by its title, and
+  /// each choice of an option or an enum.
+  fn held(&mut self, path: &str, at: &str, part: &Value) -> Result<(), InputMissing> {
+    if let Some(fields) = part["properties"].as_object() {
+      self.fields(path, at, fields)?;
+    }
+    if part["items"].is_object() {
+      self.held(path, &format!("{at}/items"), &part["items"])?;
+    }
+    if let Some(values) = part["prefixItems"].as_array() {
+      for (place, value) in values.iter().enumerate() {
+        let at = format!("{at}/prefixItems/{place}");
+        let title = value["title"]
+          .as_str()
+          .ok_or_else(|| InputMissing::Doc(format!("{at}/title")))?;
+        self.field(&joined(path, title), &at, value, None)?;
+      }
+    }
+    for key in ["anyOf", "oneOf"] {
+      for (place, choice) in part[key].as_array().into_iter().flatten().enumerate() {
+        self.choice(path, &format!("{at}/{key}/{place}"), choice)?;
+      }
+    }
+    Ok(())
+  }
+
+  /// Gives one choice of an option or an enum. A variant of an enum that
+  /// holds data is an object with the variant's name as its one property,
+  /// and the variant's doc is the object's description, so the property
+  /// takes that doc.
+  fn choice(&mut self, path: &str, at: &str, choice: &Value) -> Result<(), InputMissing> {
+    let doc = choice["description"].as_str();
+    match (doc, choice["properties"].as_object()) {
+      (Some(doc), Some(fields)) if fields.len() == 1 => {
+        for (name, field) in fields {
+          self.field(
+            &joined(path, name),
+            &format!("{at}/properties/{name}"),
+            field,
+            Some(doc),
+          )?;
+        }
+        Ok(())
+      }
+      _ => self.held(path, at, choice),
+    }
+  }
+}
+
+/// `name` under `path`, with a dot between them, or `name` alone at the top.
+fn joined(path: &str, name: &str) -> String {
+  if path.is_empty() {
+    name.to_owned()
+  } else {
+    format!("{path}.{name}")
+  }
 }
 
 /// What `cybri mcp`'s arguments name.

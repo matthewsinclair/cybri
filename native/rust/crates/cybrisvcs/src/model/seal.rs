@@ -12,6 +12,7 @@
 use std::collections::BTreeSet;
 use std::fmt;
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::model::TestCounts;
@@ -37,7 +38,7 @@ pub struct SealRead {
 pub const GATES_MAX: usize = 32;
 
 /// A task's seal lines, as its row in a status shows them.
-#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SealRow {
   /// Each gate whose line the host took, in the order of the lines, at
@@ -54,7 +55,7 @@ pub struct SealRow {
 }
 
 /// One gate, by the seal line that the host took.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SealGate {
   /// The gate's suffix, eg `SHELL`, or null when the line has none.
@@ -76,7 +77,7 @@ pub struct SealGate {
 /// What became of the `.errors` file that a seal line names. The host keeps
 /// a copy of the file that it opens, because the workspace goes at the
 /// job's end. No word here changes a verdict.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ErrorsFile {
   /// The host keeps a copy of it in the task's directory.
@@ -132,7 +133,7 @@ impl SealRow {
 
 /// A gate's counts on its seal line: each one, or null when devbin could
 /// not read it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SealCounts {
   /// Tests that passed.
@@ -159,7 +160,9 @@ impl SealCounts {
 }
 
 /// A field of a gate's counts.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum SealField {
   /// `passed`.
@@ -171,7 +174,7 @@ pub enum SealField {
 }
 
 /// A gate's verdict on its seal line.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum SealVerdict {
   /// The gate passed, after devbin's promotion of an empty run.
@@ -183,7 +186,9 @@ pub enum SealVerdict {
 }
 
 /// A mark of a commit on a seal line.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum SealMark {
   /// ` +dirty`: the tree had changes that were not committed.
@@ -211,7 +216,9 @@ pub struct Unread {
 pub const VERSIONS_MAX: usize = 4;
 
 /// Why the host could not read a line with the prefix of a seal line.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum UnreadCause {
   /// The line, with its LF, is over the lens's
@@ -236,7 +243,9 @@ pub enum UnreadCause {
 /// The name of a gate: devbin's suffix of the gate's files, eg `RUST` or
 /// `SHELL`. It is 1 to [`GateName::MAX`] bytes of ASCII capitals, digits,
 /// `_`, or `-`, so no other text of a task's output reaches the wire.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(try_from = "String", into = "String")]
 pub struct GateName(String);
 

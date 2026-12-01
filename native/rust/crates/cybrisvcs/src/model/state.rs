@@ -1,11 +1,12 @@
 //! States: where a job and a task stand, and how a task ended.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::wire::Untrusted;
 
 /// Where a job stands.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum JobState {
   /// The host has accepted the job, and it waits for the human's grant
@@ -26,7 +27,7 @@ pub enum JobState {
 }
 
 /// Where a task stands.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum TaskState {
   /// It has not started.
@@ -41,7 +42,7 @@ pub enum TaskState {
 ///
 /// This is a fact that the host records, never a judgement. The fold makes
 /// the verdict from it: see [`crate::model::verdict`].
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum TaskEnd {
   /// The process exited by itself, with this code.
@@ -82,7 +83,7 @@ pub enum TaskEnd {
 }
 
 /// Why a task did not start.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum NotRun {
   /// An earlier step did not pass, and it said to stop.
@@ -97,7 +98,9 @@ pub enum NotRun {
 }
 
 /// What the host could not do.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum HostFault {
   /// It could not make the workspace.
