@@ -1,0 +1,16 @@
+{
+  "id": "01M8SD8DTM4ZEYHFEFPGMNFJXZ",
+  "ts": "2026-12-01T18:18:18.325Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 22,
+    "text": "ST9bc6d82/081d (cybri/0.3), next code cycle: ic-S2 cc2ec7eb on cc-S1 df74d933, on ic-B5 1548a7ea, with cc-S3 1df46ae8 on top. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, 3 sets, all test rust. It waits for its chain."
+  }
+}

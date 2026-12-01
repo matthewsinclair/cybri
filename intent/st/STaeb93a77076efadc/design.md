@@ -54,7 +54,7 @@ One set of data, the swarm, has three outputs (hv's points 1 and 4): the text sn
 | cymgr  | One for each job. The method `jobs` lists the host's jobs that the caller may see, with each job's state and its cymgr's use (cc's C1, C3, C5).                                                                                                                                                                          |
 | cywkr  | One for each task. The new method gives each live job's tasks too, with each task's state, exit, time, and use. So one sample is two calls on each host, `facts` and the new method, and no `status` for each job.                                                                                                       |
 
-Each host is read on a connection of its own, at the same time, with the client's own bound. `--live` keeps each connection open between samples, and opens it again after a failure, at the next sample. A host that does not answer, or that refuses, is a row with its reason (No Silent Errors). It never stops the view of the other hosts.
+Each host is read on a connection of its own, at the same time, with the client's own bound. Each sample opens a new connection to each host, so `--live` tries a host that failed again at the next sample. A host that does not answer, or that refuses, is a row with its reason (No Silent Errors). It never stops the view of the other hosts.
 
 A cybrid that does not serve `jobs` (an older install, whose `hello` does not name it) shows its jobs, its host's use, and its cybrid's use as "not served", never as an empty list or 0: "-" in the text, and "not served" in the JSON. Its host and cybrid rows from `hello` and `facts` are whole.
 
@@ -128,8 +128,8 @@ gyges       -        unreachable: ssh exit 255 (Connection refused)
 
 - Keys: `q` and Ctrl-C end it. No other key changes anything in this cut.
 - It fits the table to the terminal's size, and draws again when the size changes (SIGWINCH). When the rows do not fit, the last line says "shown X of Y rows".
-- On each way out (a key, a signal, an error), it leaves raw mode and the alternate screen, so the terminal is as it was. A failure prints after the terminal is back.
-- How it draws: `ratatui`, with its `crossterm` backend (hv's word on H1, 2026-12-01, to ic). Its table widget draws the text view's rows, so the snapshot's text and each live frame come from one render of the graph to rows. The terminal is restored by `ratatui`'s own restore on each way out.
+- On each way out (a key, a signal, an error), it leaves raw mode and the alternate screen, so the terminal is as it was. A start that fails part way restores the terminal too. A failure prints after the terminal is back. When the restore also fails, the error names both failures.
+- How it draws: `ratatui`, with its `crossterm` backend (hv's word on H1, 2026-12-01, to ic). Each frame is a `Paragraph` of the text view's lines, cut to the terminal's height, so the snapshot's text and each live frame come from one render of the graph. The terminal is restored by `ratatui`'s own restore on each way out.
 
 ## The JSON
 
@@ -160,7 +160,7 @@ It waits for packages 1 to 3. It then is one static page, built into the binary,
 
 Size L for packages 1 to 3, and S for package 4.
 
-1. The method `jobs` with its use values, its verb, and its tool, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97. A view of kovacs needs a later install of kovacs: vc puts that to hv.
+1. The method `jobs` with its use values, its verb, and its tool, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97.
 2. The binary `cybri-top`, a new crate of the workspace, with the host list's reader moved into `cybrisvcs`: the snapshot and `--json`, with the graph, the rates, and the text. It works on a local cybrid first.
 3. `--live`: the full-screen view and the JSON Lines stream.
 4. The web view (`--url`), after hv's word on packages 1 to 3.

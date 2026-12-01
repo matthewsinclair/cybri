@@ -1,0 +1,16 @@
+{
+  "id": "01M8SD8E2AVH99TG6VVJ5QA3D8",
+  "ts": "2026-12-01T18:18:18.570Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "After decision 122's stack lands: close Id5e5e97; remove worktrees ic-d5e5 and ic-jobs by the fold checks (ic-soe stays for 081d); retire branch ic/d5e5 (f38fdf8b, the B1 before the fmt fold). Answer any question of dc's on its pty test of AC-0.13."
+  }
+}

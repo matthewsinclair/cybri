@@ -1,0 +1,16 @@
+{
+  "id": "01M8SD8DHSZPZFSMZBSYVKZ0RQ",
+  "ts": "2026-12-01T18:18:18.041Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21,
+    "text": "Code cycle of decision 122: ic's banks are in dc's chain and land as they are (hv's decision 132): ic-B1 f063a2f8 (Id5e5e97), ic-B2 5b83a565 (the method jobs), ic-B4 9f941a38 (cybri-top: snapshot, --cpu, --json), ic-B5 1548a7ea (--live, AT-0.18). At the chain's END: send vc the AT TSV, at-rows-ic.tsv in ic's scratch (swarm/chain). Red map sums: plant.zsh 2f7c97d6, red-plan.tsv 5512ee04, at-rows-ic.tsv a53faf8b."
+  }
+}
