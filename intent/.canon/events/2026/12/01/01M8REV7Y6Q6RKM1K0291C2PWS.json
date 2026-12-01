@@ -1,0 +1,16 @@
+{
+  "id": "01M8REV7Y6Q6RKM1K0291C2PWS",
+  "ts": "2026-12-01T09:26:49.031Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 22,
+    "text": "STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). ic's design draft 3 is on main (0cb56ce3, then 33bcb493 for the Mach ticks). It takes cc's meaning of 2026-12-01, draft 4 in cc's scratch (swarm-use), whose sha256 is with vc. The meaning: CPU as cpu_ns and the sample's at_ns, with a percentage from two samples in the view. Memory: Pss on Linux, the footprint on macOS. A job with a cgroup gives memory_bytes (anon + shmem) and charged_bytes (memory.current) beside limit_bytes. The cymgr row has own and job pairs. A row with no sample gives no value, never 0. Reach: Local sees all; an Agent sees the host, cybrid, and its own jobs; the Approver sees none (hv's decision 114). AC-0.9's bounds are derived (N <= m2 - m1 <= N + m1, with m1 < N checked first). Before cymgr's code: cymgr writes a pid file, and macOS ticks convert in u128. Next: answer ic's questions; the code starts at package 1's slot."
+  }
+}
