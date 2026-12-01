@@ -1,0 +1,15 @@
+{
+  "id": "01M8RCRXSSKSGMZZH5XD7BK6VQ",
+  "ts": "2026-12-01T08:50:35.961Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's try of the approver's key: the client's refusal is enough. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:50Z by date -u; the wording is vc's. Decision 113's premise that the host refuses the grant is false: the client calls approvals.list before it signs, and refuses a job that is not in the list (parked::grantable), so nothing is signed and no grant reaches the host. hv's try is approvals.list, which must be empty, and one grant of the ended job 1796113380194-1, which the client must refuse with nothing signed. The host's not_parked refusal and the signature's verify on kovacs stay untried there; the host bank's tests cover them. A real grant waits for a later policy with a verb that parks."
+  }
+}

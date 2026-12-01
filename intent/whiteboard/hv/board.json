@@ -1058,6 +1058,14 @@
       "text": "Package 11's record run is accepted, and the gates lane stays at 8 GiB. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:47Z by date -u; the wording is vc's. The rerun record-20261201T082251Z passed step2.bats 7 of 7 with 0 skipped, and job 1796113380194-1's counts equal row kovacs-gates-job (planned 3315, ok 3214, not ok 0, skipped 101), with verdict incomplete for the skips, as test 7 requires. dc's driver exited 3 only because it read the peak from cymgr.log: the test's restart of cybrid stops the systemd-run that writes the summary, so the line never comes. hv accepted the run with the peak from the user journal: 7.3G, no failed line, so no OOM kill. The highest anon was 6.71 GiB of 8 GiB, with oom_kill 0 in 266 reads. 8 GiB stays (decision 112); a later kill, or anon above 7.5 GiB, comes back to hv. The run took 1333 s against the row's 1111 s. dc's driver reads the journal for any later run (p11-record.zsh d898c5e2).",
       "state": "live",
       "recorded_at": "2026-12-01T08:47:33.238Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 119,
+      "text": "hv's try of the approver's key: the client's refusal is enough. hv ruled on 2026-12-01 in vc's question dialog in vc's window, read by 08:50Z by date -u; the wording is vc's. Decision 113's premise that the host refuses the grant is false: the client calls approvals.list before it signs, and refuses a job that is not in the list (parked::grantable), so nothing is signed and no grant reaches the host. hv's try is approvals.list, which must be empty, and one grant of the ended job 1796113380194-1, which the client must refuse with nothing signed. The host's not_parked refusal and the signature's verify on kovacs stay untried there; the host bank's tests cover them. A real grant waits for a later policy with a verb that parks.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:50:35.961Z"
     }
   ],
   "sent": [],

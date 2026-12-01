@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): (1) package 11, one install on kovacs from ce946526, then one record run, on hv's go (decision 112, todo 45); (2) the next release of devbin, on hv's word; (3) the remove on kovacs at the spike's end (AC-0.7). (edited)
+- Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): package 81f8 is done (303a266c), with package 11's install and record run on kovacs accepted (decisions 118 and 119). Next: (1) the push of main's commits since 150c22c1, on hv's word; (2) the next release of devbin, on hv's word; (3) the spike's remove on kovacs, a later act with its own notice (dc's todo 34), and go or stop on the spike with the results. (edited)
 
 ## TODO
 
 - From hv's six ideas of 2026-11-28 (decisions 30, 31, and 36; the note docs/research/agent-contract-logs-and-views.md), two things are left for vc: (1) a proposal to hv of where the lens records with declared filters and the client's follow mode land (the spike's thread, the swarm's thread, or a new one), with no package before hv's go; (2) signed submits come up again with the proof records, after a go. (edited)
-- Package 11 of ST1d6c2e2, on hv's go (decision 112): main is pushed at 150c22c1 (decision 110), and the views of closed work are removed (decision 111). Next: dc drafts the notice to kovacs-sysadm with cc's limits (8 GiB for each lane gate, 2 GiB for each lane-proof job), the check of each job's memory peak, the check of ssh-keygen -Y verify, and the approver's key step; vc reads it and sends it through the Desk. After the sysadm's ack and the Desk's grant of each lane, dc runs the install and then the record run; hv tries one list and one approval. AC-81f8306a.28 and .29 wait for the record run. (edited)
 - The research note on FleetLayer, docs/research/fleetlayer-deepdive.md (6e10551): insights 2, 4, 9, and 11 wait with the swarm for a later round of hv, and the others are built or in the host bank (decisions 69 and 89 to 91). Its part for Ccusage is with ccusage-vc, for review by that Team (decision 87). Questions on the note from that Team come to vc. (edited)
 
 ## Holds

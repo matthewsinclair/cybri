@@ -1,0 +1,16 @@
+{
+  "id": "01M8RDAR60YER5BXTP94N7V8ZR",
+  "ts": "2026-12-01T09:00:20.032Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): package 81f8 is done (303a266c), with package 11's install and record run on kovacs accepted (decisions 118 and 119). Next: (1) the push of main's commits since 150c22c1, on hv's word; (2) the next release of devbin, on hv's word; (3) the spike's remove on kovacs, a later act with its own notice (dc's todo 34), and go or stop on the spike with the results."
+  }
+}

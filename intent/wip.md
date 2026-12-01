@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-01T06:16:00Z:v0.60: vc - main pushed, package 11 on hv's go"
+verblock: "2026-12-01T09:00:00Z:v0.61: vc - 81f8 done, package 11 accepted"
 ---
 
 # Work In Progress
@@ -10,14 +10,14 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST1d6c2e2: the build spike. The host bank of step 5 (ST1d6c2e2/81f8) is on main and pushed (150c22c1, decision 110). Next: package 11, one install on kovacs on hv's go (decision 112), then one record run.**
+**ST1d6c2e2: the build spike. Package 81f8 is done (303a266c): kovacs runs ce946526 with the approver hv, and the record run is accepted (decisions 118 and 119). Next: the push of main since 150c22c1, on hv's word; then go or stop on the spike.**
 
-- The notice: dc drafts it and vc sends it to kovacs-sysadm through the Desk. It gives each lane's memory limit (8 GiB for each lane gate and 2 GiB for each of the two jobs of the lane proof), a check that systemd on kovacs gives the memory peak, a check of `ssh-keygen -Y verify` on kovacs, and the approver's key with its passphrase.
-- The install: package 11 from ce946526, after the sysadm's ack and the Desk's grant of each lane of rhadamanth. hv tries one list and one approval.
-- hv took the residuals as they are (decision 112): no real memory kill on kovacs; insight 7's result item is not built; a verb's class, the surface, and the lane are the host's word, which no digest covers; a touch key needs a later change; I8311b73.
-- The record run on kovacs proves AC-81f8306a.28 and .29: no test result changes, and each job unit's memory peak is read. A new replay of step 2 needs a new recorded run first.
+- The record run passed step2.bats 7 of 7, and its counts equal row kovacs-gates-job. The peak came from the journal (7.3G); the highest anon was 6.71 GiB, with no OOM kill. The gates lane stays at 8 GiB.
+- hv's try of the approver's key: approvals.list is empty, and the client refuses a grant of a job that is not parked, with nothing signed.
+- Open for the next code cycle: Ic9bb1eb (a cybrid restart loses a job's end and memory peak), I893cef9 (step2.bats checks its names before the submit), and the residuals of decision 112.
+- The spike's remove on kovacs is a later act with its own notice (dc's todo 34).
 
-**STaeb93a77076efadc: the Swarm view (`cybri swarm`). ic's design and 8 criteria are in. It waits for the next code cycle (decision 108).**
+**STaeb93a77076efadc: the Swarm view, as the binary `cybri-top` (decision 117). ic's design and 13 criteria are in, with hv's points of 2026-12-01 (decisions 114, 116, and 117). It waits for the next code cycle (decision 108).**
 
 ## Upcoming Work
 
