@@ -822,7 +822,7 @@ impl Shared {
     let memory_max = memory_max(&self.policy, &record.entries);
     let ended = self
       .launcher
-      .start(&dir, memory_max)?
+      .start(job, &dir, memory_max)?
       .wait()
       .map_err(|source| HostError::Cymgr {
         dir: dir.root().to_owned(),

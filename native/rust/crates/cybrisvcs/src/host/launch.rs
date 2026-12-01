@@ -45,12 +45,6 @@ pub enum LaunchError {
     #[source]
     source: io::Error,
   },
-  /// The job's directory has no last part that can name the job's unit.
-  #[error("the job's directory {dir} has no last part that can name its unit")]
-  NoUnit {
-    /// The job's directory.
-    dir: PathBuf,
-  },
 }
 
 /// How cybrid starts each job's cymgr: the policy file's `jobs_run_in`.
@@ -85,12 +79,18 @@ impl JobsRunIn {
 
 /// Starts each job's cymgr. cybrid gives its host one launcher.
 pub trait Launcher: Send + Sync {
-  /// Starts cymgr for the job in `dir`, as `cybrid job <dir>`, and gives
-  /// back what the host waits on. `memory_max` is the most bytes of memory
-  /// that the job can use, its lane's limit, or `None` for no limit. The
-  /// doc of each launcher says how cymgr gets its name, how far the start
-  /// has gone when it returns, and how it applies the limit.
-  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError>;
+  /// Starts cymgr for the job `job`, whose directory is `dir`, as `cybrid
+  /// job <dir>`, and gives back what the host waits on. `memory_max` is the
+  /// most bytes of memory that the job can use, its lane's limit, or `None`
+  /// for no limit. The doc of each launcher says how cymgr gets its name,
+  /// how far the start has gone when it returns, and how it applies the
+  /// limit.
+  fn start(
+    &self,
+    job: &JobId,
+    dir: &JobDir,
+    memory_max: Option<u64>,
+  ) -> Result<Box<dyn Started>, LaunchError>;
 }
 
 /// A cymgr that a launcher started.
@@ -134,13 +134,18 @@ impl Session {
 }
 
 impl Launcher for Session {
-  fn start(&self, dir: &JobDir, _: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
+  fn start(
+    &self,
+    job: &JobId,
+    dir: &JobDir,
+    _: Option<u64>,
+  ) -> Result<Box<dyn Started>, LaunchError> {
     let mut command = Command::new(&self.cybrid);
     command.arg0(CYMGR).arg(JOB_MODE).arg(dir.root());
     let cymgr = spawn_logged(dir, &mut command, "start cymgr")?;
     Ok(Box::new(SessionChild {
       cymgr,
-      dir: dir.clone(),
+      job: job.clone(),
     }))
   }
 }
@@ -170,16 +175,17 @@ fn spawn_logged(
     .map_err(failed(what))
 }
 
-/// The line for cybrid's log when `what`, the process that a launcher waits
-/// for, ended with `status`. Nothing for a success: cymgr gives it when its
-/// job ran to its end, whatever the verdict.
-fn fault(what: &str, status: ExitStatus) -> Option<String> {
-  (!status.success()).then(|| format!("cybrid: {what} ended with {status}"))
+/// The line for cybrid's log, in the host's form for a job, when `what`,
+/// the process that a launcher waits for to run the job `job`, ended with
+/// `status`. Nothing for a success: cymgr gives it when its job ran to its
+/// end, whatever the verdict.
+fn fault(job: &JobId, what: &str, status: ExitStatus) -> Option<String> {
+  (!status.success()).then(|| format!("cybrid: job {job}: {what} ended with {status}"))
 }
 
 /// Puts the line of [`fault`] in cybrid's log, if there is one.
-fn log_fault(what: &str, status: ExitStatus) {
-  if let Some(line) = fault(what, status) {
+fn log_fault(job: &JobId, what: &str, status: ExitStatus) {
+  if let Some(line) = fault(job, what, status) {
     eprintln!("{line}");
   }
 }
@@ -187,17 +193,14 @@ fn log_fault(what: &str, status: ExitStatus) {
 /// A cymgr that [`Session`] started: a child of this process.
 struct SessionChild {
   cymgr: Child,
-  dir: JobDir,
+  job: JobId,
 }
 
 impl Started for SessionChild {
   fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
-    let SessionChild { mut cymgr, dir } = *self;
+    let SessionChild { mut cymgr, job } = *self;
     let status = cymgr.wait()?;
-    log_fault(
-      &format!("cymgr of the job in {}", dir.root().display()),
-      status,
-    );
+    log_fault(&job, CYMGR, status);
     Ok(UnitEnd::Ended)
   }
 }
@@ -237,12 +240,11 @@ impl UserUnit {
   }
 }
 
-/// The name of the unit of the job in `dir`, `cymgr-<job id>`, from the
-/// last part of the job's directory. Nothing for a directory with no last
-/// part that is text.
-fn unit_name(dir: &JobDir) -> Option<String> {
-  let id = dir.root().file_name()?.to_str()?;
-  Some(format!("{CYMGR}-{id}"))
+/// The name of the unit of the job `job`, `cymgr-<job id>`. Each byte that
+/// a job's id can hold ([`check_name`](crate::model::ids::check_name)) can
+/// be in a unit's name.
+fn unit_name(job: &JobId) -> String {
+  format!("{CYMGR}-{job}")
 }
 
 /// The arguments of systemd-run for the job in `dir`, in the unit `unit`:
@@ -324,15 +326,19 @@ fn failed_unit(unit: &str) -> UnitEnd {
 }
 
 impl Launcher for UserUnit {
-  fn start(&self, dir: &JobDir, memory_max: Option<u64>) -> Result<Box<dyn Started>, LaunchError> {
-    let unit = unit_name(dir).ok_or_else(|| LaunchError::NoUnit {
-      dir: dir.root().to_owned(),
-    })?;
+  fn start(
+    &self,
+    job: &JobId,
+    dir: &JobDir,
+    memory_max: Option<u64>,
+  ) -> Result<Box<dyn Started>, LaunchError> {
+    let unit = unit_name(job);
     let mut command = Command::new("systemd-run");
     command.args(unit_command(&self.cybrid, dir, &unit, memory_max));
     let systemd_run = spawn_logged(dir, &mut command, "start systemd-run")?;
     Ok(Box::new(UnitJob {
       systemd_run,
+      job: job.clone(),
       unit,
       dir: dir.clone(),
     }))
@@ -340,9 +346,10 @@ impl Launcher for UserUnit {
 }
 
 /// A job that [`UserUnit`] started: the systemd-run that waits for the job's
-/// unit, and the unit's name.
+/// unit, the job, and the unit's name.
 struct UnitJob {
   systemd_run: Child,
+  job: JobId,
   unit: String,
   dir: JobDir,
 }
@@ -361,11 +368,12 @@ impl Started for UnitJob {
   fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
     let UnitJob {
       mut systemd_run,
+      job,
       unit,
       dir,
     } = *self;
     let status = systemd_run.wait()?;
-    log_fault(&format!("systemd-run for the unit {unit}"), status);
+    log_fault(&job, &format!("systemd-run for the unit {unit}"), status);
     let end = if status.success() {
       UnitEnd::Ended
     } else {
@@ -454,7 +462,7 @@ pub fn running(state: &StateDir, run_in: JobsRunIn) -> Result<Vec<Running>, Runn
     if held {
       let unit = match run_in {
         JobsRunIn::Session => None,
-        JobsRunIn::SystemdUser => unit_name(&dir),
+        JobsRunIn::SystemdUser => Some(unit_name(&job)),
       };
       found.push(Running { job, unit });
     }
@@ -520,8 +528,8 @@ mod tests {
     assert_eq!(
       running(&state, JobsRunIn::SystemdUser).unwrap(),
       [
-        ran(&first, unit_name(&first_dir)),
-        ran(&third, unit_name(&third_dir)),
+        ran(&first, Some(unit_name(&first))),
+        ran(&third, Some(unit_name(&third))),
       ]
     );
 
@@ -557,10 +565,13 @@ mod tests {
     assert!(!runs(&job).unwrap());
   }
 
+  // AT-0d4c4793.50: a job's unit is named from the job's id, cymgr-<job id>,
+  // and runs cybrid job by its own path with no shell (Ie336160).
   #[test]
   fn a_job_s_unit_is_named_for_the_job_and_runs_cybrid_job_by_its_own_path_with_no_shell() {
-    let job = StateDir::new("/var/cybri/state").job(&JobId::parse("1764300000000-1").unwrap());
-    let unit = unit_name(&job).unwrap();
+    let id = JobId::parse("1764300000000-1").unwrap();
+    let job = StateDir::new("/var/cybri/state").job(&id);
+    let unit = unit_name(&id);
     assert_eq!(unit, format!("{CYMGR}-1764300000000-1"));
     let named = format!("--unit={unit}");
     let mut want: Vec<OsString> = [
@@ -589,8 +600,9 @@ mod tests {
   // the launcher's own (C26).
   #[test]
   fn a_job_s_unit_gets_memory_max_at_its_limit_and_oom_kill_reads_as_the_limit() {
-    let job = StateDir::new("/var/cybri/state").job(&JobId::parse("1764300000000-1").unwrap());
-    let unit = unit_name(&job).unwrap();
+    let id = JobId::parse("1764300000000-1").unwrap();
+    let job = StateDir::new("/var/cybri/state").job(&id);
+    let unit = unit_name(&id);
     let cybrid = Path::new("/opt/cybri/bin/cybrid");
     let limit = 8 * (1_u64 << 30);
     let limited = unit_command(cybrid, &job, &unit, Some(limit));
@@ -624,11 +636,6 @@ mod tests {
   }
 
   #[test]
-  fn a_job_directory_with_no_last_part_has_no_unit() {
-    assert_eq!(unit_name(&JobDir::new("/")), None);
-  }
-
-  #[test]
   fn a_job_in_a_unit_is_waited_for_until_systemd_run_exits_and_then_until_no_cymgr_holds_the_lock()
   {
     let dir = TestDir::new("launch-unit");
@@ -641,6 +648,7 @@ mod tests {
     let input = systemd_run.stdin.take().unwrap();
     let started: Box<dyn Started> = Box::new(UnitJob {
       systemd_run,
+      job: JobId::parse("launch-unit").unwrap(),
       unit: "cymgr-launch-unit".to_owned(),
       dir: job.clone(),
     });
@@ -665,17 +673,18 @@ mod tests {
     waiter.join().unwrap();
   }
 
+  // AT-0d4c4793.51: the process that a launcher waits for gives a line for
+  // cybrid's log only when it fails, in the host's form for a job,
+  // "cybrid: job <id>: ..." (Ie336160).
   #[test]
   fn the_process_that_a_launcher_waits_for_gives_a_line_for_cybrid_s_log_only_when_it_fails() {
-    assert_eq!(
-      fault("cymgr of the job in /j", ExitStatus::from_raw(0)),
-      None
-    );
+    let job = JobId::parse("j1").unwrap();
+    assert_eq!(fault(&job, CYMGR, ExitStatus::from_raw(0)), None);
     // The wait status of a process that exits with 1.
     let failed = ExitStatus::from_raw(1 << 8);
     assert_eq!(
-      fault("systemd-run for the unit cymgr-1", failed).as_deref(),
-      Some("cybrid: systemd-run for the unit cymgr-1 ended with exit status: 1")
+      fault(&job, "systemd-run for the unit cymgr-j1", failed).as_deref(),
+      Some("cybrid: job j1: systemd-run for the unit cymgr-j1 ended with exit status: 1")
     );
   }
 }
