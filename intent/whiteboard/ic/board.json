@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "82518874-ffc9-440e-bdcb-1b88aab8093d",
-    "heartbeat_at": "2026-12-01T03:42:45.101Z",
-    "status": "paused",
-    "focus": "Resume (ic, written at 2026-12-01 03:40Z by date -u, at vc's FOLD ORDER of 03:40Z; localfold, the board stays active). ST1d6c2e2/81f8 is on main as ebcd618f. ic's 35 issue closes are in 4aa2aafc, and ic's AT rows are in vc's b0e5ca49. The ic/81f8-pre-* branches are deleted, and the worktree ic-81f8 is removed (branch ic/81f8 kept). The push waits for hv's word on the allow lines. Doc B 3aea759e waits for vc's pick (todo). STaeb93a7 (the Swarm view) is held until package 1's slot in the next code cycle (decision 108, hold 6). Nothing is in flight: no run, slot, ask, or background task. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call.",
+    "heartbeat_at": "2026-12-01T05:36:51.729Z",
+    "status": "active",
+    "focus": "Resume (ic, written at 2026-12-01 05:36Z by date -u, at vc's FOLD ORDER 25; localfold, the board stays active). ST1d6c2e2/81f8 is on main, with ic's issue closes in 4aa2aafc and doc B as e5f54279; ic's docs agree with main at b5058a3c. Open: hold 6, STaeb93a7 (the Swarm view), until package 1's slot in the next code cycle (decision 108), with its design draft in ic's scratch (swarm); issue Id5e5e97 (output schemas for three MCP tools), for the next code cycle (decision 106). ic has no branch, worktree, run, slot, ask, or background task. ic's scratch keeps only the measure's harness and stage (cc55, cc55-end12, cc55-live, cc55-tools, spike, tw) and swarm. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -441,7 +441,8 @@
       "kind": "todo",
       "seq": 19,
       "text": "ST1d6c2e2/81f8 doc commit B: 3aea759e on ic/docs-20261129 (on cc's 5970152) waits for vc to pick it after cc's B. After it is on main, remove the worktree ic-docs by the fold checks and delete the branch ic/docs-20261129. The branch ic/81f8 (ea688a01) stays until vc says the push is done.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:36:51.674Z",
       "recorded_at": "2026-12-01T03:41:14.835Z"
     }
   ],
