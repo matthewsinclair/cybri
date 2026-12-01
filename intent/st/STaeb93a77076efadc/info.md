@@ -31,6 +31,20 @@ Owners: ic builds the verb and its views (interface). cc rules on the meaning of
 
 Sequence: ic starts after its END on ST1d6c2e2/81f8, unless hv says otherwise. ic proposes the design and the acceptance criteria first. Each cargo or bats run is booked with the Desk.
 
+hv added five points on 2026-12-01, in vc's window, read by 07:39Z by date -u. hv's words, with hv's numbers:
+
+> 1. I think we should be inspired by the unix `top` command here. Running `cybri swarm` shows a point-in-time snapshot view. Running `cybri swarm --live` shows that same viwe but in a live, full-screen TUI, just like `top`.
+> 2. I think we also need to show some both process (ie cymgr/cywkr/cybrid) CPU, memory, etc consumption as well as host data for the same values.
+> 3. We can hold off on the web view of this until we've done 1, 2, and 4.
+> 4. `cybri swarm --json` should just emit the data as structured json, and `cybri swarm --live [--interval K] --json` would emit the data as a K-second stream of json outputs.
+> 5. Once we have 4, then 3 is pretty easy as it can just be some very simple HTML/CSS/JSS that listens for the json output and renders it, kinda like what we did for 'intent estate status'
+
+What they change in ic's design of 2026-11-30, as vc reads them:
+
+- The verb has three outputs of one set of data: the text snapshot (`cybri swarm`), a live full-screen view (`--live`, like `top`), and JSON (`--json`, and with `--live`, one JSON document every K seconds by `--interval K`).
+- The data adds resource use: CPU and memory, at least, for each cybrid, cymgr, and cywkr, and the same values for each host. cc rules on what each value means and where the host reads it.
+- The web view (`--url`, criterion AC-0.5) moves after points 1, 2, and 4. It becomes a thin page that reads the JSON stream and draws it.
+
 ## Work Packages
 
 Each work package is a record of its own: `intent wp list STaeb93a7` lists them, and `intent wp show STaeb93a7/<id>` shows one. A realised package's cover is `WP/<id>/info.md` beside this file. This cover carries the thread's own fields only.
