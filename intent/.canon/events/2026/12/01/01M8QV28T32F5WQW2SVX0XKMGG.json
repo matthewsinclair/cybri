@@ -1,0 +1,16 @@
+{
+  "id": "01M8QV28T32F5WQW2SVX0XKMGG",
+  "ts": "2026-12-01T03:41:07.779Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 25,
+    "text": "At the spike's end, in the window of the remove: remove.zsh runs from a checkout at ce946526 on main, the commit before I615d0ec's, the last commit of the host bank's stack (hv's decision 104). That is the commit that package 11's install runs from, and the install's binaries record names it, so its layout.zsh is the one whose sha256 the install recorded. kovacs-sysadm reads remove.zsh in full first. Then dc takes away the work directory ~/work/cybri-dc on kovacs, and kovacs-sysadm checks that it is gone (spike/kovacs/README.md). After the remove takes the key line of core off kovacs, dc deletes the private half of core on rhadamanth. Its place goes by live message only."
+  }
+}
