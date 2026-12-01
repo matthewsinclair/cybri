@@ -2,7 +2,7 @@
 wp_id: WP-81f8
 title: The host bank of step 5 at cybri/0.2: the seal lens, the host's fill of each run's lens, step 5's own parts, and the waiting units, in one stack with one install on kovacs
 scope: XL
-status: Not Started
+status: WIP
 ---
 
 # WP-81f8: The host bank of step 5 at cybri/0.2: the seal lens, the host's fill of each run's lens, step 5's own parts, and the waiting units, in one stack with one install on kovacs

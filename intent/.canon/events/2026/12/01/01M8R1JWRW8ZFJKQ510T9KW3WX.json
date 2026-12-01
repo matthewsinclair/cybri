@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1JWRW8ZFJKQ510T9KW3WX",
+  "ts": "2026-12-01T05:35:03.964Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 45,
+    "text": "The push of main. The host bank ST1d6c2e2/81f8 is landed (ebcd618f) with its rows, closes, and doc commits; main is not pushed. hv chose option (a) through the Desk on 2026-12-01: when hv types \"a: allow\" in vc's window, vc adds the 5 lines of vc's scratch 20261130/land81/proposed-allow.txt (fd1682b3) to the names file, runs push-scanned --check, sends the sha to the Desk, and hv types the push (decision 107). Then: (1) put to hv the tree-wide intent sync that removes the views of closed issues (11 views lag their records; doctor exits 0); (2) Q2 to hv: the go for package 11 (the install on kovacs from ce946526), each lane's memory limit, and the residuals by kind, I8311b73 among them. AC-81f8306a.28 and .29 wait for the record run."
+  }
+}

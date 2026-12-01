@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1JWGSRDDMYE2WXP3TXMKA",
+  "ts": "2026-12-01T05:35:03.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the build spike ST1d6c2e2 to its end (hv's decision 80): (1) the push of main, typed by hv after the allow lines and push-scanned --check (todo 45); (2) one install on kovacs from ce946526, then one record run, each with a new notice to kovacs-sysadm and hv's go; (3) the next release of devbin, on hv's word; (4) the remove on kovacs at the spike's end (AC-0.7)."
+  }
+}
