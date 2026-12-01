@@ -71,7 +71,7 @@ use std::time::{Duration, Instant};
 use crate::host::admission::{Asked, Book, Launch, Seen};
 use crate::host::approval::Checked;
 use crate::host::devbin::Pin;
-use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs, wait_gone};
+use crate::host::launch::{LaunchError, Launcher, UnitEnd, runs};
 use crate::host::registry::{Record, RecordError, RegistryError, StateDir, write_spec};
 use crate::host::restart::{Resume, asked_by, resume};
 use crate::host::workspace::{Repos, WorkspaceError};
@@ -799,7 +799,9 @@ impl Shared {
     }
   }
 
-  /// Takes the job from `from` until no cymgr runs it.
+  /// Takes the job from `from` until no cymgr runs it. A job whose cymgr an
+  /// earlier host started is watched through the launcher, so its end at
+  /// the limit of memory is read as after a start (Ic9bb1eb).
   fn to_end(&self, job: &JobId, from: Resume) -> Result<(), HostError> {
     let dir = self.state.job(job);
     if from == Resume::Prepare {
@@ -808,26 +810,21 @@ impl Shared {
     if self.stopped() {
       return Ok(());
     }
-    if from == Resume::Watch {
-      return wait_gone(&dir).map_err(|source| HostError::Cymgr {
-        dir: dir.root().to_owned(),
-        source,
-      });
-    }
-    let launch = self.book().launch(job);
-    let record = self.read(job)?;
-    if let Launch::Cancelled(by) = launch {
-      return self.end_here(&dir, &record, Some(by));
-    }
-    let memory_max = memory_max(&self.policy, &record.entries);
-    let ended = self
-      .launcher
-      .start(job, &dir, memory_max)?
-      .wait()
-      .map_err(|source| HostError::Cymgr {
-        dir: dir.root().to_owned(),
-        source,
-      })?;
+    let started = if from == Resume::Watch {
+      self.launcher.watch(job, &dir)
+    } else {
+      let launch = self.book().launch(job);
+      let record = self.read(job)?;
+      if let Launch::Cancelled(by) = launch {
+        return self.end_here(&dir, &record, Some(by));
+      }
+      let memory_max = memory_max(&self.policy, &record.entries);
+      self.launcher.start(job, &dir, memory_max)?
+    };
+    let ended = started.wait().map_err(|source| HostError::Cymgr {
+      dir: dir.root().to_owned(),
+      source,
+    })?;
     if ended == UnitEnd::MemoryLimit {
       let record = self.read(job)?;
       let (mut log, _) = Comlog::open(&dir.comlog())?;

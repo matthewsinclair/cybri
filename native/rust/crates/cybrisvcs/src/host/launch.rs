@@ -18,6 +18,8 @@ use std::io;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use crate::host::registry::{RegistryError, StateDir};
 use crate::job::files::JobDir;
@@ -91,6 +93,12 @@ pub trait Launcher: Send + Sync {
     dir: &JobDir,
     memory_max: Option<u64>,
   ) -> Result<Box<dyn Started>, LaunchError>;
+
+  /// Gives back what a host waits on for the job `job`, whose directory is
+  /// `dir`, when a cymgr that an earlier host started runs it, eg after a
+  /// restart. The wait reads how the job ended as the wait after a start
+  /// does, so a job's end does not depend on the host that started it.
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started>;
 }
 
 /// A cymgr that a launcher started.
@@ -147,6 +155,25 @@ impl Launcher for Session {
       cymgr,
       job: job.clone(),
     }))
+  }
+
+  /// Waits until no cymgr holds the job's lock. A session has no fact of
+  /// its own on how the job ended.
+  fn watch(&self, _: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Box::new(Watched { dir: dir.clone() })
+  }
+}
+
+/// A job whose cymgr an earlier host started in a session: the job's
+/// directory, whose lock the wait reads.
+struct Watched {
+  dir: JobDir,
+}
+
+impl Started for Watched {
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
+    wait_gone(&self.dir)?;
+    Ok(UnitEnd::Ended)
   }
 }
 
@@ -256,7 +283,7 @@ fn unit_name(job: &JobId) -> String {
 /// result and its memory peak, which a record run reads. No lens reads
 /// cymgr's log: each task has logs of its own. The unit is not collected
 /// when it fails: it stays until the launcher has read its result
-/// ([`failed_unit`]).
+/// ([`unit_end_of`]).
 fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>) -> Vec<OsString> {
   let mut args = vec![
     OsString::from("--user"),
@@ -277,52 +304,122 @@ fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>
   args
 }
 
-/// How a unit ended, by systemd's `Result` of it: `oom-kill` is the end at
-/// the job's limit of memory, and each other result is no fact of the
-/// launcher's own.
-fn unit_end(result: &str) -> UnitEnd {
-  if result.trim() == "oom-kill" {
-    UnitEnd::MemoryLimit
-  } else {
-    UnitEnd::Ended
+/// The program that asks the user's systemd about a unit, and resets it.
+const SYSTEMCTL: &str = "systemctl";
+
+/// How long a host waits for a job's unit to settle after its cymgr has
+/// gone. systemd sets the unit's result when each process of the unit has
+/// ended, a moment after cymgr lets its lock go.
+const UNIT_SETTLE: Duration = Duration::from_secs(10);
+
+/// How often the host asks systemd about a unit that has not settled.
+const UNIT_POLL: Duration = Duration::from_millis(100);
+
+/// What systemd says of a job's unit after its cymgr has gone.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct UnitState {
+  /// How the job's process tree ended.
+  end: UnitEnd,
+  /// True for a failed unit, which stays loaded until it is reset.
+  failed: bool,
+}
+
+/// What `show`, systemd's lines `ActiveState=<state>` and `Result=<result>`
+/// for a unit, says of the unit. Nothing while the unit has not settled:
+/// it is active, or on its way in or out. A failed unit ended by its
+/// result: `oom-kill` is the end at the job's limit of memory, and each
+/// other result is no fact of the launcher's own. An inactive unit ended
+/// with no fact of the launcher's own: systemd unloads a unit that ended
+/// with success, and it gives a unit that it does not know as inactive.
+fn unit_state(show: &str) -> Option<UnitState> {
+  let value = |key: &str| {
+    show
+      .lines()
+      .find_map(|line| line.strip_prefix(key)?.strip_prefix('='))
+      .map(str::trim)
+  };
+  match value("ActiveState")? {
+    "failed" => Some(UnitState {
+      end: if value("Result") == Some("oom-kill") {
+        UnitEnd::MemoryLimit
+      } else {
+        UnitEnd::Ended
+      },
+      failed: true,
+    }),
+    "inactive" => Some(UnitState {
+      end: UnitEnd::Ended,
+      failed: false,
+    }),
+    _ => None,
   }
 }
 
-/// How the unit `unit`, which failed, ended: its result, as systemd keeps
-/// it for a failed unit. A result that the launcher cannot read puts a line
-/// in cybrid's log, and the job's tasks with no end are then lost. Then the
-/// launcher resets the failed unit, so that systemd unloads it.
-fn failed_unit(unit: &str) -> UnitEnd {
-  let mut show = Command::new("systemctl");
-  show
-    .args(["--user", "show", "--property=Result", "--value", unit])
-    .stdin(Stdio::null());
-  let end = match show.output() {
-    Ok(output) if output.status.success() => unit_end(&String::from_utf8_lossy(&output.stdout)),
-    Ok(output) => {
+/// How the unit `unit` of the job `job` ended, when its cymgr has gone:
+/// what systemd says of it through `systemctl` ([`unit_state`]), asked
+/// every [`UNIT_POLL`] until it settles, for at most [`UNIT_SETTLE`]. Then
+/// the launcher resets a failed unit, so that systemd unloads it. An answer that the launcher
+/// cannot read, or a unit that does not settle, puts a line in cybrid's
+/// log, and the job's tasks with no end are then lost. The wait after a
+/// start and the wait after a restart both read a unit's end here.
+fn unit_end_of(systemctl: &Path, job: &JobId, unit: &str) -> UnitEnd {
+  let deadline = Instant::now() + UNIT_SETTLE;
+  let state = loop {
+    match show_unit(systemctl, unit) {
+      Ok(show) => {
+        if let Some(state) = unit_state(&show) {
+          break state;
+        }
+      }
+      Err(why) => {
+        eprintln!("cybrid: job {job}: cannot read the end of the unit {unit}: {why}");
+        return UnitEnd::Ended;
+      }
+    }
+    if Instant::now() >= deadline {
       eprintln!(
-        "cybrid: cannot read the result of the unit {unit}: systemctl ended with {}",
-        output.status
+        "cybrid: job {job}: the unit {unit} did not settle within {} s after its cymgr went",
+        UNIT_SETTLE.as_secs()
       );
-      UnitEnd::Ended
+      return UnitEnd::Ended;
     }
-    Err(error) => {
-      eprintln!("cybrid: cannot read the result of the unit {unit}: {error}");
-      UnitEnd::Ended
-    }
+    thread::sleep(UNIT_POLL);
   };
-  let mut reset = Command::new("systemctl");
-  reset
-    .args(["--user", "reset-failed", unit])
-    .stdin(Stdio::null());
-  match reset.status() {
-    Ok(status) if status.success() => {}
-    Ok(status) => {
-      eprintln!("cybrid: cannot reset the failed unit {unit}: systemctl ended with {status}")
-    }
-    Err(error) => eprintln!("cybrid: cannot reset the failed unit {unit}: {error}"),
+  if state.failed {
+    reset_unit(systemctl, job, unit);
   }
-  end
+  state.end
+}
+
+/// systemd's lines for the `ActiveState` and the `Result` of the unit
+/// `unit`, or why the launcher cannot read them.
+fn show_unit(systemctl: &Path, unit: &str) -> io::Result<String> {
+  let output = Command::new(systemctl)
+    .args(["--user", "show", "--property=ActiveState,Result", unit])
+    .stdin(Stdio::null())
+    .output()?;
+  if output.status.success() {
+    Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+  } else {
+    let ended = format!("systemctl ended with {}", output.status);
+    Err(io::Error::other(ended))
+  }
+}
+
+/// Resets the failed unit `unit` of the job `job`, so that systemd unloads
+/// it. A reset that fails puts a line in cybrid's log.
+fn reset_unit(systemctl: &Path, job: &JobId, unit: &str) {
+  let reset = Command::new(systemctl)
+    .args(["--user", "reset-failed", unit])
+    .stdin(Stdio::null())
+    .status();
+  match reset {
+    Ok(status) if status.success() => {}
+    Ok(status) => eprintln!(
+      "cybrid: job {job}: cannot reset the failed unit {unit}: systemctl ended with {status}"
+    ),
+    Err(error) => eprintln!("cybrid: job {job}: cannot reset the failed unit {unit}: {error}"),
+  }
 }
 
 impl Launcher for UserUnit {
@@ -343,6 +440,16 @@ impl Launcher for UserUnit {
       dir: dir.clone(),
     }))
   }
+
+  /// Waits until no cymgr holds the job's lock, then asks systemd how the
+  /// job's unit ended, as the wait after a start does.
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Box::new(WatchedUnit {
+      job: job.clone(),
+      unit: unit_name(job),
+      dir: dir.clone(),
+    })
+  }
 }
 
 /// A job that [`UserUnit`] started: the systemd-run that waits for the job's
@@ -355,16 +462,16 @@ struct UnitJob {
 }
 
 impl Started for UnitJob {
-  /// Waits until systemd-run has exited, then until no cymgr holds the job's
-  /// lock. The wait does not look at the lock before: the unit starts before
-  /// its cymgr takes the lock, and a look at the lock in that time can stop
-  /// the cymgr ([`runs`]). A status of systemd-run that is not success puts
-  /// a line in cybrid's log, eg when systemd refused the unit, when the
-  /// unit's program did not start, or when cymgr failed. Then the launcher
-  /// reads the unit's result ([`failed_unit`]), which says if the job ended
-  /// at its limit of memory. One limit: if systemd-run loses its link to
-  /// systemd in the unit's first moments, before cymgr takes the lock, the
-  /// wait ends while cymgr starts.
+  /// Waits until systemd-run has exited, then as a watch does
+  /// ([`WatchedUnit`]): until no cymgr holds the job's lock, then for the
+  /// unit's end. The wait does not look at the lock before: the unit starts
+  /// before its cymgr takes the lock, and a look at the lock in that time
+  /// can stop the cymgr ([`runs`]). A status of systemd-run that is not
+  /// success puts a line in cybrid's log, eg when systemd refused the unit,
+  /// when the unit's program did not start, or when cymgr failed. One
+  /// limit: if systemd-run loses its link to systemd in the unit's first
+  /// moments, before cymgr takes the lock, the wait ends while cymgr
+  /// starts.
   fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
     let UnitJob {
       mut systemd_run,
@@ -374,13 +481,25 @@ impl Started for UnitJob {
     } = *self;
     let status = systemd_run.wait()?;
     log_fault(&job, &format!("systemd-run for the unit {unit}"), status);
-    let end = if status.success() {
-      UnitEnd::Ended
-    } else {
-      failed_unit(&unit)
-    };
-    wait_gone(&dir)?;
-    Ok(end)
+    Box::new(WatchedUnit { job, unit, dir }).wait()
+  }
+}
+
+/// A job in a unit: the job, its unit's name, and its directory, whose lock
+/// the wait reads.
+struct WatchedUnit {
+  job: JobId,
+  unit: String,
+  dir: JobDir,
+}
+
+impl Started for WatchedUnit {
+  /// Waits until no cymgr holds the job's lock, then reads how the unit
+  /// ended ([`unit_end_of`]), which says if the job ended at its limit of
+  /// memory.
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
+    wait_gone(&self.dir)?;
+    Ok(unit_end_of(Path::new(SYSTEMCTL), &self.job, &self.unit))
   }
 }
 
@@ -472,10 +591,10 @@ pub fn running(state: &StateDir, run_in: JobsRunIn) -> Result<Vec<Running>, Runn
 
 #[cfg(test)]
 mod tests {
+  use std::fs;
+  use std::os::unix::fs::PermissionsExt;
   use std::os::unix::process::ExitStatusExt;
   use std::sync::mpsc;
-  use std::thread;
-  use std::time::Duration;
 
   use super::*;
   use crate::job::testdir::TestDir;
@@ -485,6 +604,67 @@ mod tests {
   /// waits. A wait that ends at once ends well inside it, so a planted
   /// defect shows.
   const STILL: Duration = Duration::from_millis(500);
+
+  /// A stub of systemctl in `dir`, which puts each call's arguments on a
+  /// line of its own in [`calls`]. It answers the first `unsettled` asks
+  /// with a unit on its way out, then each ask with `answer`, in the form
+  /// of printf. With no answer, each ask exits with 1. A reset exits with 0.
+  fn stub_systemctl(dir: &Path, unsettled: usize, answer: Option<&str>) -> PathBuf {
+    let program = dir.join("systemctl");
+    let log = dir.join("calls");
+    let settled = match answer {
+      Some(answer) => format!("printf '{answer}'"),
+      None => "exit 1".to_owned(),
+    };
+    let script = format!(
+      "#!/bin/sh\nprintf '%s\\n' \"$*\" >> '{}'\n[ \"$2\" = show ] || exit 0\n\
+       if [ \"$(grep -c ' show ' '{}')\" -le {unsettled} ]; then\n\
+       printf 'ActiveState=deactivating\\nResult=success\\n'\nelse\n{settled}\nfi\n",
+      log.display(),
+      log.display()
+    );
+    fs::write(&program, script).unwrap();
+    fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+    program
+  }
+
+  /// Each call that the stub of [`stub_systemctl`] in `dir` took, in order.
+  fn calls(dir: &Path) -> Vec<String> {
+    let text = fs::read_to_string(dir.join("calls")).unwrap();
+    text.lines().map(str::to_owned).collect()
+  }
+
+  // AT-0d4c4793.53: a unit's end is asked of systemd until the unit
+  // settles, and a failed unit is then reset, so that systemd unloads it.
+  // A unit that ended with success is not reset. An answer that cannot be
+  // read gives no fact of the launcher's own, and resets nothing
+  // (Ic9bb1eb).
+  #[test]
+  fn a_unit_is_asked_about_until_it_settles_and_only_a_failed_unit_is_reset() {
+    let job = JobId::parse("j1").unwrap();
+    let unit = unit_name(&job);
+    let show = format!("--user show --property=ActiveState,Result {unit}");
+    let unsettled = 2;
+
+    let dir = TestDir::new("launch-settle-limit");
+    let failed = Some(r"ActiveState=failed\nResult=oom-kill\n");
+    let systemctl = stub_systemctl(dir.path(), unsettled, failed);
+    assert_eq!(unit_end_of(&systemctl, &job, &unit), UnitEnd::MemoryLimit);
+    let mut want = vec![show.clone(); unsettled + 1];
+    want.push(format!("--user reset-failed {unit}"));
+    assert_eq!(calls(dir.path()), want);
+
+    let dir = TestDir::new("launch-settle-gone");
+    let gone = Some(r"ActiveState=inactive\nResult=success\n");
+    let systemctl = stub_systemctl(dir.path(), 0, gone);
+    assert_eq!(unit_end_of(&systemctl, &job, &unit), UnitEnd::Ended);
+    assert_eq!(calls(dir.path()), std::slice::from_ref(&show));
+
+    let dir = TestDir::new("launch-settle-unread");
+    let systemctl = stub_systemctl(dir.path(), 0, None);
+    assert_eq!(unit_end_of(&systemctl, &job, &unit), UnitEnd::Ended);
+    assert_eq!(calls(dir.path()), [show]);
+  }
 
   /// Holds the job's lock, as a cymgr does while it runs, until a send on
   /// the sender that it gives back.
@@ -629,10 +809,48 @@ mod tests {
       "systemd-run puts its summary, with the memory peak, in cymgr's log"
     );
 
-    assert_eq!(unit_end("oom-kill\n"), UnitEnd::MemoryLimit);
+    let failed = |result: &str| unit_state(&format!("ActiveState=failed\nResult={result}\n"));
+    let at_limit = UnitState {
+      end: UnitEnd::MemoryLimit,
+      failed: true,
+    };
+    assert_eq!(failed("oom-kill"), Some(at_limit));
     for other in ["exit-code", "signal", "timeout", "success", ""] {
-      assert_eq!(unit_end(other), UnitEnd::Ended, "{other:?}");
+      let ended = UnitState {
+        end: UnitEnd::Ended,
+        failed: true,
+      };
+      assert_eq!(failed(other), Some(ended), "{other:?}");
     }
+  }
+
+  // AT-0d4c4793.52: a unit's end comes from systemd's ActiveState and
+  // Result, in either order. A failed unit is reset. An inactive unit,
+  // which is also systemd's answer for a unit that ended with success and
+  // was unloaded, ended with no fact of the launcher's own. A unit that has
+  // not settled, or an answer with no ActiveState, has no end yet, so the
+  // host asks again (Ic9bb1eb).
+  #[test]
+  fn a_unit_s_end_is_read_from_its_state_and_result_and_only_a_settled_unit_has_one() {
+    let at_limit = Some(UnitState {
+      end: UnitEnd::MemoryLimit,
+      failed: true,
+    });
+    assert_eq!(
+      unit_state("Result=oom-kill\nActiveState=failed\n"),
+      at_limit
+    );
+    let gone = Some(UnitState {
+      end: UnitEnd::Ended,
+      failed: false,
+    });
+    assert_eq!(unit_state("ActiveState=inactive\nResult=success\n"), gone);
+    for unsettled in ["active", "activating", "deactivating", "reloading"] {
+      let show = format!("ActiveState={unsettled}\nResult=success\n");
+      assert_eq!(unit_state(&show), None, "{unsettled}");
+    }
+    assert_eq!(unit_state("Result=oom-kill\n"), None);
+    assert_eq!(unit_state(""), None);
   }
 
   #[test]

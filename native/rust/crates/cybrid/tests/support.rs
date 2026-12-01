@@ -37,7 +37,7 @@ use cybrisvcs::facade::Facade;
 use cybrisvcs::fatline::client::{Client, ClientError, Endpoint, Ssh};
 use cybrisvcs::fatline::testing::{client_peer, fake_ssh};
 use cybrisvcs::host::devbin::Pin;
-use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started};
+use cybrisvcs::host::launch::{LaunchError, Launcher, Session, Started, UnitEnd};
 use cybrisvcs::host::registry::StateDir;
 use cybrisvcs::host::view::About;
 use cybrisvcs::host::workspace::{commit_staged, git_text};
@@ -423,16 +423,21 @@ pub(crate) fn until(
 }
 
 /// Waits until the first task of a [`Job::held`] holds its gate: its stdout
-/// says [`HELD`].
+/// says [`HELD`], and the job's comlog says that the task started. cymgr
+/// records the start after it starts the task, so the task can say
+/// [`HELD`] first. Once the comlog has the start, each answer that reads
+/// it gives the task as running, and the task's pid file is on disk.
 pub(crate) fn holding(state: &StateDir, job: &JobId) -> Fallible<()> {
-  let log = state
-    .job(job)
-    .task(TaskPath::Step { step: 0 })
-    .log(Stream::Stdout);
-  let held = in_time(|| match fs::read_to_string(&log) {
-    Ok(text) => Ok(text.lines().any(|line| line == HELD).then_some(())),
-    Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
-    Err(error) => Err(error.into()),
+  let first = TaskPath::Step { step: 0 };
+  let log = state.job(job).task(first).log(Stream::Stdout);
+  let started = EventKind::TaskStarted { task: first };
+  let held = in_time(|| {
+    let says = match fs::read_to_string(&log) {
+      Ok(text) => text.lines().any(|line| line == HELD),
+      Err(error) if error.kind() == io::ErrorKind::NotFound => false,
+      Err(error) => return Err(error.into()),
+    };
+    Ok((says && kinds(state, job)?.contains(&started)).then_some(()))
   })?;
   if held.is_none() {
     let now = kinds(state, job)?;
@@ -594,6 +599,10 @@ impl Launcher for HeldStart {
       source: io::Error::other("the test let the start go"),
     })
   }
+
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Session::new(CYBRID).watch(job, dir)
+  }
 }
 
 /// cybrid's own launcher, which counts each start.
@@ -608,6 +617,10 @@ impl Launcher for Counted {
   ) -> Result<Box<dyn Started>, LaunchError> {
     self.0.fetch_add(1, Ordering::SeqCst);
     Session::new(CYBRID).start(job, dir, memory_max)
+  }
+
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Session::new(CYBRID).watch(job, dir)
   }
 }
 
@@ -624,6 +637,74 @@ impl Launcher for HeldSession {
   ) -> Result<Box<dyn Started>, LaunchError> {
     self.0.wait();
     Session::new(CYBRID).start(job, dir, memory_max)
+  }
+
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Session::new(CYBRID).watch(job, dir)
+  }
+}
+
+/// cybrid's own launcher, whose watch ends the job as systemd does at the
+/// job's limit of memory: it kills the job's cymgr, then the process group
+/// of the job's first task, and says that the job reached its limit. The
+/// first task's parent is the cymgr, because cywkr execs the step.
+pub(crate) struct AtLimit;
+
+impl Launcher for AtLimit {
+  fn start(
+    &self,
+    job: &JobId,
+    dir: &JobDir,
+    memory_max: Option<u64>,
+  ) -> Result<Box<dyn Started>, LaunchError> {
+    Session::new(CYBRID).start(job, dir, memory_max)
+  }
+
+  fn watch(&self, job: &JobId, dir: &JobDir) -> Box<dyn Started> {
+    Box::new(KilledAtLimit {
+      watched: Session::new(CYBRID).watch(job, dir),
+      pid: dir.task(TaskPath::Step { step: 0 }).pid(),
+    })
+  }
+}
+
+/// The watch of [`AtLimit`]: the session's own watch, and the pid file of
+/// the job's first task.
+struct KilledAtLimit {
+  watched: Box<dyn Started>,
+  pid: PathBuf,
+}
+
+impl Started for KilledAtLimit {
+  fn wait(self: Box<Self>) -> io::Result<UnitEnd> {
+    let task = fs::read_to_string(&self.pid)?;
+    let task = task.trim();
+    let parent = Command::new("ps")
+      .args(["-o", "ppid=", "-p", task])
+      .output()?;
+    let cymgr = String::from_utf8_lossy(&parent.stdout).trim().to_owned();
+    if !parent.status.success() || cymgr.is_empty() {
+      return Err(io::Error::other(format!("no parent of the task {task}")));
+    }
+    send_signal("KILL", &cymgr)?;
+    send_signal("KILL", &format!("-{task}"))?;
+    self.watched.wait()?;
+    Ok(UnitEnd::MemoryLimit)
+  }
+}
+
+/// Sends the signal, by its name for kill, eg `KILL`, to `target`: a pid,
+/// or a process group as `-<pgid>`.
+pub(crate) fn send_signal(signal: &str, target: &str) -> io::Result<()> {
+  let sent = Command::new("/bin/kill")
+    .args(["-s", signal, "--", target])
+    .status()?;
+  if sent.success() {
+    Ok(())
+  } else {
+    Err(io::Error::other(format!(
+      "kill -s {signal} -- {target}: {sent}"
+    )))
   }
 }
 
@@ -853,14 +934,7 @@ impl Daemon {
   /// group that cybrid leads, as launchd does at a stop and a terminal does
   /// at ctrl-c. cybrid must have started by [`Daemon::start_leader`].
   pub(crate) fn signal_group(&self, signal: &str) -> Fallible<()> {
-    let group = format!("-{}", self.child.id());
-    let sent = Command::new("/bin/kill")
-      .args(["-s", signal, "--", &group])
-      .status()?;
-    if !sent.success() {
-      return Err(format!("kill -s {signal} -- {group}: {sent}").into());
-    }
-    Ok(())
+    Ok(send_signal(signal, &format!("-{}", self.child.id()))?)
   }
 
   /// Waits until cybrid exits, within the tests' patience, and gives its

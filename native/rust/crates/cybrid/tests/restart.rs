@@ -17,8 +17,8 @@ use cybrisvcs::model::verdict::Verdict;
 use testkit::dir::TestDir;
 
 use crate::support::{
-  CYBRID, Empty, Fallible, Gate, HeldMake, HeldStart, Hold, Job, LANE, ended, holding, kinds, open,
-  submit, until,
+  AtLimit, CYBRID, Empty, Fallible, Gate, HeldMake, HeldStart, Hold, Job, LANE, ended, holding,
+  kinds, open, submit, until,
 };
 
 #[test]
@@ -42,6 +42,33 @@ fn a_job_whose_cymgr_runs_across_a_restart_is_watched_to_its_end() {
 
   ended(&second, slice::from_ref(&id)).unwrap();
   assert_ran(&state, &id, &job).unwrap();
+}
+
+// AT-0d4c4793.54: a job whose cymgr runs across a restart, and whose unit
+// then ends at its limit of memory, ends each started task at the limit, as
+// after a start, and not as lost. The verdict is incomplete (Ic9bb1eb).
+#[test]
+fn a_job_that_reaches_its_limit_of_memory_after_a_restart_ends_at_the_limit() {
+  let dir = TestDir::new("restart-limit");
+  let state = StateDir::new(dir.path().join("state"));
+  let gate = Gate::new(dir.path()).unwrap();
+  let job = Job::held(&gate).unwrap();
+  let first = open(&state, Empty, Session::new(CYBRID)).unwrap();
+  let id = submit(&first, "r1", &job).unwrap();
+  holding(&state, &id).unwrap();
+
+  drop(first);
+  let second = open(&state, Empty, AtLimit).unwrap();
+  ended(&second, slice::from_ref(&id)).unwrap();
+
+  let kinds = kinds(&state, &id).unwrap();
+  let first_task = TaskPath::Step { step: 0 };
+  assert_eq!(
+    task_ends(&kinds),
+    [(first_task, TaskEnd::MemoryLimit)],
+    "{kinds:?}"
+  );
+  assert_eq!(verdicts(&kinds), [Verdict::Incomplete], "{kinds:?}");
 }
 
 #[test]
@@ -164,27 +191,34 @@ fn assert_ran(state: &StateDir, id: &JobId, job: &Job) -> Fallible<()> {
     .collect();
   assert_eq!(started, tasks, "{kinds:?}");
 
-  let ends: Vec<(TaskPath, TaskEnd)> = kinds
-    .iter()
-    .filter_map(|kind| match kind {
-      EventKind::TaskEnded { task, end, .. } => Some((*task, end.clone())),
-      _ => None,
-    })
-    .collect();
   let want: Vec<(TaskPath, TaskEnd)> = tasks
     .iter()
     .zip(&job.codes)
     .map(|(task, &code)| (*task, TaskEnd::Exited { code }))
     .collect();
-  assert_eq!(ends, want, "{kinds:?}");
+  assert_eq!(task_ends(&kinds), want, "{kinds:?}");
+  assert_eq!(verdicts(&kinds), [job.verdict], "{kinds:?}");
+  Ok(())
+}
 
-  let verdicts: Vec<Verdict> = kinds
+/// Each task's end in the comlog's events `kinds`, in their order.
+fn task_ends(kinds: &[EventKind]) -> Vec<(TaskPath, TaskEnd)> {
+  kinds
+    .iter()
+    .filter_map(|kind| match kind {
+      EventKind::TaskEnded { task, end, .. } => Some((*task, end.clone())),
+      _ => None,
+    })
+    .collect()
+}
+
+/// Each verdict in the comlog's events `kinds`, in their order.
+fn verdicts(kinds: &[EventKind]) -> Vec<Verdict> {
+  kinds
     .iter()
     .filter_map(|kind| match kind {
       EventKind::JobEnded { verdict } => Some(*verdict),
       _ => None,
     })
-    .collect();
-  assert_eq!(verdicts, [job.verdict], "{kinds:?}");
-  Ok(())
+    .collect()
 }
