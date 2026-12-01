@@ -25,7 +25,7 @@ _(none)_
 
 ## Standing directives
 
-_(none)_
+- Try a UI or UX change on hv's machine from a local build before the final run and the cut. Once a UI or UX change is proven, the owner puts the local build on hv's machine (Cybri's equivalent of use dev or use opt) and tells hv what to try. The final run and the cut are booked only after hv's word. Harness screenshots do not replace hv's own look. hv's words: "A note for any future UX/UI work on Intent (or literally any project with UX/UI changes). We need to run off the local build and I need to test and work with the changes before we bother doing a full release. That wasted about an hour pf release dance when I would have picked that miss up in a heartbeat as soon as I looked at the app. Let's not do that again. It takes 10 seconds to "use dev" or "use opt" to test something like this." Source: hv on 2026-12-01 about 17:2xZ, first-hand in intent-vc's window, recorded there as Intent's hv directive 3, and relayed estate-wide by devbin-vc to vc, read by 17:19Z. Wording: vc's; the words in double quotes are hv's.
 
 ## Watch-outs
 
