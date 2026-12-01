@@ -20,7 +20,17 @@ test = false
 
 [dependencies]
 cybrisvcs = { path = "../cybrisvcs" }
+# The live view: ratatui draws it, with its crossterm backend, and only
+# cybri-top links them, so cybri, on each agent's path, does not (hv's
+# decision 117). It takes the crossterm backend alone, with no default
+# feature, so no other backend (termwiz, termina, termion) and none of the
+# other widgets, macros, or the layout cache come in. The live frame draws
+# one Paragraph, which ratatui-widgets has with no feature.
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+# SIGINT and SIGTERM end a live run between two samples, with no unsafe
+# code. crossterm already depends on it.
+signal-hook = "0.3.18"
 thiserror = "2"
 
 [dev-dependencies]

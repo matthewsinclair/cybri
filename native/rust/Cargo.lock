@@ -63,7 +63,9 @@ name = "cybri-top"
 version = "0.1.0"
 dependencies = [
  "cybrisvcs",
+ "ratatui",
  "serde_json",
+ "signal-hook",
  "thiserror",
 ]
 

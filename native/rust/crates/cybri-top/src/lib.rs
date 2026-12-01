@@ -6,13 +6,17 @@
 //! list, calls each host's cybrid on a connection of its own at the same
 //! time ([`sample`]), and prints what fatline's swarm makes of the answers
 //! (`cybrisvcs::fatline::swarm`). It writes nothing on any host: it calls
-//! `hello`, `facts`, and `jobs`, which only read.
+//! `hello`, `facts`, and `jobs`, which only read. With `--live`, it reads
+//! and prints again each interval ([`live`]).
 
 use std::ffi::{OsStr, OsString};
 use std::fmt::Display;
+use std::io::{self, IsTerminal};
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::str::FromStr;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::thread::{self, ScopedJoinHandle};
 use std::time::Duration;
 
@@ -42,12 +46,15 @@ pub const CPU: &str = "--cpu";
 pub const INTERVAL: &str = "--interval";
 /// The flag that prints JSON in the place of the text view.
 pub const JSON: &str = "--json";
+/// The flag that reads and prints again each interval, until it is
+/// stopped.
+pub const LIVE: &str = "--live";
 
 /// The flags that take a value.
 const VALUED: [&str; 4] = [HOSTS, ENDED, BUDGET, INTERVAL];
 
 /// The flags that take none.
-const SWITCHES: [&str; 3] = [WIDE, CPU, JSON];
+const SWITCHES: [&str; 4] = [WIDE, CPU, JSON, LIVE];
 
 /// The seconds between two samples when `--interval` names none.
 pub const INTERVAL_DEFAULT_S: u64 = 2;
@@ -73,7 +80,7 @@ const STOPPED: &str = "the read of the host stopped";
 /// How cybri-top is used, with each flag from its one home.
 pub fn usage() -> String {
   format!(
-    "usage: {NAME} [{HOSTS} <file>] [{ENDED} <count>] [{WIDE}] [{BUDGET} <bytes>] [{CPU}] [{INTERVAL} <seconds>] [{JSON}]\n"
+    "usage: {NAME} [{HOSTS} <file>] [{ENDED} <count>] [{WIDE}] [{BUDGET} <bytes>] [{CPU}] [{INTERVAL} <seconds>] [{JSON}] [{LIVE}]\n"
   )
 }
 
@@ -86,10 +93,12 @@ pub struct Options {
   pub jobs: JobsOf,
   /// The shape of the text view.
   pub shape: Shape,
-  /// The seconds between two samples, with `--cpu`.
+  /// The seconds between two samples, with `--cpu` or `--live`.
   pub interval_s: u64,
   /// JSON in the place of the text view.
   pub json: bool,
+  /// A sample each interval, until it is stopped.
+  pub live: bool,
 }
 
 /// Why the arguments are refused.
@@ -115,13 +124,16 @@ pub enum UsageError {
     why: String,
   },
   /// `--interval` with nothing that samples twice.
-  #[error("{INTERVAL} needs {CPU}: with no CPU, {NAME} takes one sample")]
+  #[error("{INTERVAL} needs {CPU} or {LIVE}: with neither, {NAME} takes one sample")]
   IntervalUnused,
+  /// `--live` with no `--json`, and no terminal on stdout.
+  #[error("{LIVE} needs a terminal: add {JSON} for one JSON document a line, or drop {LIVE}")]
+  NoTerminal,
 }
 
 /// Reads cybri-top's arguments, without `argv[0]`. Each flag comes at most
-/// once, and `--interval` comes only with `--cpu`, so cybri-top takes no
-/// flag that it does not use.
+/// once, and `--interval` comes only with `--cpu` or `--live`, so cybri-top
+/// takes no flag that it does not use.
 pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
   let mut valued: Vec<(&'static str, String)> = Vec::new();
   let mut switches: Vec<&'static str> = Vec::new();
@@ -145,7 +157,8 @@ pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
   }
   let value = |flag: &str| value_of(&valued, flag);
   let cpu = switches.contains(&CPU);
-  if value(INTERVAL).is_some() && !cpu {
+  let live = switches.contains(&LIVE);
+  if value(INTERVAL).is_some() && !cpu && !live {
     return Err(UsageError::IntervalUnused);
   }
   let interval_s = match value(INTERVAL) {
@@ -165,6 +178,7 @@ pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
     },
     interval_s,
     json: switches.contains(&JSON),
+    live,
   })
 }
 
@@ -289,6 +303,22 @@ fn read(
   Ok(Reached { hello, facts, jobs })
 }
 
+/// One sample of the swarm, with its interval when it is one of two or
+/// more.
+pub fn take(
+  options: &Options,
+  hosts: &[(String, Endpoint)],
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+) -> Swarm {
+  let repeats = options.shape.cpu || options.live;
+  Swarm {
+    schema: SCHEMA,
+    at: wall_clock(),
+    interval_s: repeats.then_some(options.interval_s),
+    hosts: sample(hosts, &options.jobs, connect),
+  }
+}
+
 /// The swarm: one sample, or with `--cpu` two samples, the interval apart,
 /// with the CPU percent of the second from both.
 pub fn swarm(
@@ -297,18 +327,13 @@ pub fn swarm(
   connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
   wait: &dyn Fn(Duration),
 ) -> Swarm {
-  let take = || Swarm {
-    schema: SCHEMA,
-    at: wall_clock(),
-    interval_s: options.shape.cpu.then_some(options.interval_s),
-    hosts: sample(hosts, &options.jobs, connect),
-  };
-  let first = take();
+  let sampled = || take(options, hosts, connect);
+  let first = sampled();
   if !options.shape.cpu {
     return first;
   }
   wait(Duration::from_secs(options.interval_s));
-  let mut second = take();
+  let mut second = sampled();
   swarm::rates(&first, &mut second);
   second
 }
@@ -321,6 +346,14 @@ pub fn printed(swarm: &Swarm, options: &Options) -> Result<String, serde_json::E
   } else {
     Ok(swarm::text(&swarm::table(swarm, options.shape)))
   }
+}
+
+/// Refuses `--live` with no `--json` when stdout is no terminal.
+pub fn live_check(options: &Options, terminal: bool) -> Result<(), UsageError> {
+  if options.live && !options.json && !terminal {
+    return Err(UsageError::NoTerminal);
+  }
+  Ok(())
 }
 
 /// The hosts that the options name: each host of the list, or the local
@@ -342,7 +375,11 @@ fn hosts_of(options: &Options) -> Result<Vec<(String, Endpoint)>, String> {
 
 /// Runs cybri-top: parses the arguments, reads the swarm, and prints it.
 pub fn main(args: &[OsString]) -> ExitCode {
-  let options = match parse(args) {
+  let parsed = parse(args).and_then(|options| {
+    live_check(&options, io::stdout().is_terminal())?;
+    Ok(options)
+  });
+  let options = match parsed {
     Ok(options) => options,
     Err(error) => {
       eprint!("{NAME}: {error}\n{}", usage());
@@ -357,6 +394,9 @@ pub fn main(args: &[OsString]) -> ExitCode {
     }
   };
   let connect = |endpoint: &Endpoint| Client::connect(endpoint, &peer());
+  if options.live {
+    return live_main(&options, &hosts, &connect);
+  }
   let swarm = swarm(&options, &hosts, &connect, &thread::sleep);
   match printed(&swarm, &options) {
     Ok(text) => {
@@ -369,6 +409,34 @@ pub fn main(args: &[OsString]) -> ExitCode {
     }
   }
 }
+
+/// Runs `--live` until a key, a signal, or a closed pipe stops it.
+fn live_main(
+  options: &Options,
+  hosts: &[(String, Endpoint)],
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+) -> ExitCode {
+  let stop = Arc::new(AtomicBool::new(false));
+  if let Err(error) = live::on_signals(&stop) {
+    eprintln!("{NAME}: cannot take SIGINT and SIGTERM: {error}");
+    return ExitCode::FAILURE;
+  }
+  let ran = if options.json {
+    let wait = |interval: Duration| live::waited(&stop, interval);
+    live::stream(options, hosts, connect, &mut io::stdout().lock(), &wait)
+  } else {
+    live::screen(options, hosts, connect, &stop)
+  };
+  match ran {
+    Ok(()) => ExitCode::SUCCESS,
+    Err(error) => {
+      eprintln!("{NAME}: {error}");
+      ExitCode::FAILURE
+    }
+  }
+}
+
+pub mod live;
 
 #[cfg(test)]
 mod tests;

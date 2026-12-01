@@ -40,7 +40,7 @@ fn the_usage_names_each_flag_and_a_flag_that_is_not_used_is_refused() {
   let refused = [
     vec![INTERVAL, given.as_str()],
     vec![CPU, CPU],
-    vec!["--live"],
+    vec!["--url"],
     vec![CPU, INTERVAL, "0"],
     vec![HOSTS],
   ];
