@@ -1,6 +1,6 @@
 {
   "id": "AC-0.10",
-  "text": "CPU only with `--cpu` (decision 114): with no `--cpu`, the snapshot, `--json`, and `--live` give no CPU value, the host reads no CPU counter, and the snapshot and `--json` take one sample, with no wait of an interval. With `--cpu`, the percent comes from two samples, by one pure function, and a test of that function gives the right percent for given counters, a counter that goes back (a process that restarted) as no value, and a first sample as no value.",
+  "text": "CPU only with `--cpu` (decision 114): with no `--cpu`, the snapshot, `--json`, and `--live` give no CPU value, the host reads no CPU counter, and the snapshot and `--json` take one sample, with no wait of an interval. With `--cpu`, the percent comes from two samples, by one pure function, and a test of that function gives the right percent for given counters, a counter that goes back (a process that restarted) as no value, and a first sample as no value. The conversion of macOS CPU ticks to `cpu_ns` is one pure function, and its test takes a tick count past `u64::MAX` / 1e9, derived from `u64::MAX`, for a timebase of 24000000 and of 1000000000, and gives the exact value with no overflow.",
   "kind": "test",
   "state": {
     "is": "computed"

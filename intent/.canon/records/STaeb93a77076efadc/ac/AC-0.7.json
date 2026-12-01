@@ -1,6 +1,6 @@
 {
   "id": "AC-0.7",
-  "text": "The command line's usage and the tools note name the verb and each of its flags, and `cybri swarm` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal.",
+  "text": "`cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117).",
   "kind": "test",
   "state": {
     "is": "computed"

@@ -6,11 +6,22 @@ Draft 3, by ic, accepted by vc on 2026-12-01, on hv's five points of 2026-12-01 
 
 hv sees the whole swarm with one command, as `top` shows one machine: each host, the cybrid on each host, the cymgr of each job, and the cywkr of each task, with its state and what it uses of the CPU and the memory. The command only reads. It changes no job, and writes nothing on a host.
 
-## The verb
+## The binary: `cybri-top`
+
+The view is its own binary, `cybri-top`, beside `cybri`, `cybrid`, and `cywkr`. This is hv's decision 117 (2026-12-01, in ic's window and in vc's dialog, read by 08:00Z), which took ic's recommendations: split, name it `cybri-top`, and keep it standalone. It changes hv's decision 22 from three shipped binaries to four.
+
+- Why: `ratatui` and `crossterm` serve only this view. `cybri` is the MCP server on each agent's path, so it links neither. The view only reads, so it is apart from the operational verbs of `cybri`.
+- The name: commands that a person runs start with `cybri`, and the parts that only cybrid starts (`cymgr`, `cywkr`) start with `cy`. `top` is hv's model for the view.
+- Standalone: `cybri` does not start `cybri-top`, and runs no `cybri-*` program from the PATH.
+- Thin: the graph, the rates, the renders, the host list's reader, and the fatline client are in `cybrisvcs`. `cybri-top` only parses its flags, calls the library, and prints (Thin Coordinator).
+- Versions: `cybri-top` links `cybrisvcs` into itself, so it cannot differ from its own library. A host's cybrid of another build is read by its `hello`, as AC-0.8 says. `cybri-top` and `cybri` never talk to each other, so a difference between them does no harm.
+- `libproc` is in cybrid, on the host, and not in `cybri-top`. In the same round, hv kept `libproc` and accepted libclang and its build crates in the macOS build only (decision 117).
+
+## The flags and the outputs
 
 ```sh
-cybri swarm [--hosts <file>] [--ended <count>] [--wide] [--budget <bytes>]
-            [--cpu] [--live] [--interval <seconds>] [--json]
+cybri-top [--hosts <file>] [--ended <count>] [--wide] [--budget <bytes>]
+          [--cpu] [--live] [--interval <seconds>] [--json]
 ```
 
 One set of data, the swarm, has three outputs (hv's points 1 and 4): the text snapshot, the live view, and JSON. `--cpu` adds the CPU values to each:
@@ -24,21 +35,21 @@ One set of data, the swarm, has three outputs (hv's points 1 and 4): the text sn
 | `--live --json` | One JSON document each interval, one on each line (JSON Lines), until Ctrl-C or a closed pipe. |
 
 - With no `--hosts`, the swarm is the local cybrid, at the socket that `fatline::client::socket_path_from_env` gives.
-- With `--hosts <file>`, the swarm is each host that the file names. It is the same file, in the same form, that `cybri mcp --hosts` reads. The reader of that file moves out of `mcp.rs` to one home that both verbs call (Highlander).
+- With `--hosts <file>`, the swarm is each host that the file names. It is the same file, in the same form, that `cybri mcp --hosts` reads. The reader of that file moves out of `mcp.rs` to one home in `cybrisvcs` that both binaries call (Highlander).
 - The view shows live jobs only. `--ended <count>` also shows each host's most recent ended jobs, at most that many (cc's C2).
 - `--wide` gives one line for each task under its job. `--live` takes it too.
 - `--cpu` gives the CPU values (hv's decision 114, on H2). With no `--cpu`, no output has a CPU value, and the host reads no CPU counter. The snapshot and `--json` then take one sample and return at once.
-- `--interval <seconds>` is the time between two samples: default 2, at least 1, at most 60. It is a refusal with neither `--cpu` nor `--live`, so the verb takes no flag that it does not use.
+- `--interval <seconds>` is the time between two samples: default 2, at least 1, at most 60. It is a refusal with neither `--cpu` nor `--live`, so `cybri-top` takes no flag that it does not use.
 - `--live` follows the same rule as the other outputs: it shows CPU only with `--cpu`. With `--cpu`, its first frame shows "-" for CPU, and each later frame the percent since the frame before. This is vc's answer to V4.
-- `--live` without `--json` needs a terminal on stdout. Without one, the verb refuses, and the next step names `--json` or the snapshot.
-- `--budget` is the budget of each answer from a host, as the other verbs take it.
+- `--live` without `--json` needs a terminal on stdout. Without one, `cybri-top` refuses, and the next step names `--json` or the snapshot.
+- `--budget` is the budget of each answer from a host, as `cybri`'s verbs take it.
 - `--url` is out of this cut. The web view comes after points 1, 2, and 4 (hv's point 3): see "The web view, later".
 
-## Discovery: how the verb finds each part
+## Discovery: how `cybri-top` finds each part
 
 | Level  | Where it comes from                                                                                                                                                                                                                                                                                    |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| host   | The host list (`--hosts`), or the local socket. The verb does not scan a network.                                                                                                                                                                                                                      |
+| host   | The host list (`--hosts`), or the local socket. `cybri-top` does not scan a network.                                                                                                                                                                                                                   |
 | cybrid | One connection to each host, by the endpoint that the list names: the socket, or ssh through the forced command `cybrid bridge`. `hello` gives the host's version and the methods that it serves for the caller. `facts` gives the system, its load, its lanes, and (new) the host's and cybrid's use. |
 | cymgr  | One for each job. The new read method lists the host's jobs that the caller may see, with each job's state and (new) its cymgr's use (cc's C1, C3, C5).                                                                                                                                                |
 | cywkr  | One for each task. The new method gives each live job's tasks too, with each task's state, exit, time, and use. So one sample is two calls on each host, `facts` and the new method, and no `status` for each job.                                                                                     |
@@ -90,7 +101,7 @@ swarm  (time of the sample, the interval)
         cywkr  (task path, state, exit, time; CPU %, memory, processes)
 ```
 
-One pure function makes the graph from the answers (`fatline::swarm`, PFIC). A second pure function makes the rates from two graphs. A third renders the graph as text, for the snapshot and for each frame of `--live`. The JSON is the graph's own serde form, so the text and the JSON cannot differ. The verb only coordinates: it reads the list, calls each host, keeps the last sample, and prints.
+One pure function makes the graph from the answers (`fatline::swarm`, PFIC). A second pure function makes the rates from two graphs. A third renders the graph as text, for the snapshot and for each frame of `--live`. The JSON is the graph's own serde form, so the text and the JSON cannot differ. `cybri-top` only coordinates: it reads the list, calls each host, keeps the last sample, and prints.
 
 ## The text view
 
@@ -113,7 +124,7 @@ gyges       -        unreachable: ssh exit 255 (Connection refused)
 
 ## The live view
 
-`cybri swarm --live` draws the text view on the terminal's alternate screen, in raw mode, and draws it again at each sample, as `top` does.
+`cybri-top --live` draws the text view on the terminal's alternate screen, in raw mode, and draws it again at each sample, as `top` does.
 
 - Keys: `q` and Ctrl-C end it. No other key changes anything in this cut.
 - It fits the table to the terminal's size, and draws again when the size changes (SIGWINCH). When the rows do not fit, the last line says "shown X of Y rows".
@@ -140,14 +151,14 @@ One new read method, eg `jobs`, and new fields in `facts`. Their meaning is cc's
 
 ## The web view, later (hv's points 3 and 5)
 
-It waits for packages 1 to 3. It then is one static page, built into the binary, with no script from a CDN, that reads the JSON Lines of `--live --json` and draws the graph, as `intent estate status --url` does. `cybri swarm --url` serves it on loopback alone, with a token in the URL's fragment. Its criterion is AC-0.5 in its new form, and it is package 4.
+It waits for packages 1 to 3. It then is one static page, built into the binary, with no script from a CDN, that reads the JSON Lines of `--live --json` and draws the graph, as `intent estate status --url` does. `cybri-top --url` serves it on loopback alone, with a token in the URL's fragment. Its criterion is AC-0.5 in its new form, and it is package 4.
 
 ## Packages (replaces V2 and V3)
 
 Size L for packages 1 to 3, and S for package 4.
 
 1. The new read method and `facts`' use values, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97. A view of kovacs needs a later install of kovacs: vc puts that to hv.
-2. The verb: the snapshot and `--json`, with the graph, the rates, and the text. It works on a local cybrid first.
+2. The binary `cybri-top`, a new crate of the workspace, with the host list's reader moved into `cybrisvcs`: the snapshot and `--json`, with the graph, the rates, and the text. It works on a local cybrid first.
 3. `--live`: the full-screen view and the JSON Lines stream.
 4. The web view (`--url`), after hv's word on packages 1 to 3.
 
@@ -155,19 +166,20 @@ Size L for packages 1 to 3, and S for package 4.
 
 Kept, with their words changed only where the cut changed:
 
-- AC-0.1 `cybri swarm` with no host list shows the local cybrid, each live job (by `JobState::is_live`), and each task of each live job, in the text view. Each count in the header equals the count of its rows. With `--ended N`, it also shows at most N of the most recent ended jobs of each host. (No change.)
+- AC-0.1 `cybri-top` with no host list shows the local cybrid, each live job (by `JobState::is_live`), and each task of each live job, in the text view. Each count in the header equals the count of its rows. With `--ended N`, it also shows at most N of the most recent ended jobs of each host. (No change.)
 - AC-0.2 With a host list of N hosts, the view has a row for each host. A host that does not answer has a row with its reason, and the other hosts' rows are whole. With `--live`, a host that stops answering shows its reason at the next sample, and its row comes back when it answers again. (Added: the live case.)
-- AC-0.3 The verb changes nothing on any host: after a snapshot, and after a `--live` run of at least three samples, each host's whole data directory is the same, byte for byte, with its registry, each job directory and comlog, the mirror, and each other file in it. (Added: the live run.)
+- AC-0.3 `cybri-top` changes nothing on any host: after a snapshot, and after a `--live` run of at least three samples, each host's whole data directory is the same, byte for byte, with its registry, each job directory and comlog, the mirror, and each other file in it. (Added: the live run.)
 - AC-0.4 The new method gives exactly the jobs that `status` lets the caller see, each with the state that `status` gives for it: a local caller sees each job, and an agent identity only its own. The use values of a job and its tasks have the same reach as the job. It is cut to its budget, and gives the total count. An agent identity sees the host's and cybrid's values, and the approver none. (Added: the reach of the use values, by cc's meaning.)
 - AC-0.5 Package 4: `--url` serves only on loopback, refuses a request without the token or with a wrong one, and draws the same graph as the JSON of the same sample. (Moved after packages 1 to 3, and its source is the JSON.)
 - AC-0.6 The words for states, the column names, and the JSON's field names have one home each. The JSON's names include each value's name with its unit (`cpu_ns`, `at_ns`, `memory_bytes`, `charged_bytes`, `limit_bytes`, `busy_ns`, `total_ns`, `total_bytes`, `used_bytes`, `used_source`, `cpu_pct`). A test finds each one in its home. (Added: the JSON's names.)
-- AC-0.7 The command line's usage and the tools note name the verb and each of its flags, and `cybri swarm` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal. (Added: the flags.)
+- AC-0.7 `cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117). (Added: the flags and the split.)
 - AC-0.8 A cybrid whose `hello` does not name the new method shows its jobs as "not served", and its host and cybrid rows are whole. A cybrid whose `facts` has no use values shows them as not served, and the rest of its rows are whole. (Added: the older facts.)
 
 New:
 
 - AC-0.9 Use values, by cc's bounds, with no fraction chosen by hand: each bound comes from the test child's design, the window W (at2 - at1), or the clock's tick, which the test reads with sysconf. With `--cpu`, a spinner task gives 0 < delta(cpu_ns) <= W x 1 core + one tick, a sleeper gives delta(cpu_ns) <= one tick, the spinner's delta is more than the sleeper's, and `cpu_ns` never goes down. A child that touches N bytes from /dev/urandom (N a named constant, the only value written by hand) gives, in its cywkr row's `memory_bytes`, first m1 < N, then N <= m2 - m1 <= N + m1. Where the job has a cgroup, the job's `memory_bytes` <= `charged_bytes`, and a job with no cgroup gives no `charged_bytes`. A spinning grandchild in the task's group counts in the cywkr row, with the same CPU bounds. `limit_bytes` equals the lane's limit in the test's policy, read from that policy, and a lane with no limit gives none. The host's `total_bytes` equals the memory in `facts`, `used_bytes` <= `total_bytes`, on Linux, `busy_ns` <= `total_ns`, and delta(`total_ns`) <= W x cores + cores x one tick, with cores from `facts`. On macOS, the host row gives no CPU counter: it says "not served", and gives the load average in its place (decision 116). A row whose process ended between the list and the read gives no value and its reason, never 0.
-- AC-0.10 CPU only with `--cpu` (decision 114): with no `--cpu`, the snapshot, `--json`, and `--live` give no CPU value, the host reads no CPU counter, and the snapshot and `--json` take one sample, with no wait of an interval. With `--cpu`, the percent comes from two samples, by one pure function, and a test of that function gives the right percent for given counters, a counter that goes back (a process that restarted) as no value, and a first sample as no value.
+- AC-0.10 CPU only with `--cpu` (decision 114): with no `--cpu`, the snapshot, `--json`, and `--live` give no CPU value, the host reads no CPU counter, and the snapshot and `--json` take one sample, with no wait of an interval. With `--cpu`, the percent comes from two samples, by one pure function, and a test of that function gives the right percent for given counters, a counter that goes back (a process that restarted) as no value, and a first sample as no value. The conversion of macOS CPU ticks to `cpu_ns` is one pure function, and its test takes a tick count past `u64::MAX` / 1e9, derived from `u64::MAX`, for a timebase of 24000000 and of 1000000000, and gives the exact value with no overflow.
+
 - AC-0.11 `--json` prints one document that a JSON parser reads, with `schema`, and its counts equal the text view's for the same sample (one graph, two renders).
 - AC-0.12 `--live --json --interval K` prints one whole document on each line, about K seconds apart, and exits 0 when its reader closes the pipe or at SIGINT, with no part line. With `--cpu`, each document from the second on gives `cpu_pct`.
 - AC-0.13 `--live` on a terminal draws on the alternate screen and, after `q`, Ctrl-C, SIGTERM, or a failure, leaves the terminal in the mode that it had before (by a pty test). Without a terminal, `--live` with no `--json` is a refusal with its next step.
