@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 05:39Z
+heartbeat_at: 2026-12-01 08:59Z
 status: active
-focus: "Resume (dc, 2026-12-01 05:39Z by date -u, at vc's FOLD ORDER 25; the board is not released). One item: todo 26, package 11, the install on kovacs from ce946526 with its record run. It waits for the push, which waits for hv's word on the allow lines, and then for hv's go through vc. Keep the branch dc/81f8 until the install's END. dc's open issues: I8311b73 (the remove's lock check, next code cycle) and Ie336160 (host::launch names a unit from the job's id, cc's word, vc places it). No run, slot, ask, worktree, or background task is open. First step at the bounce: /in-session, pickup, take vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, or key; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; copy every sha by script; read each stamp off a clock in an earlier call; in zsh, join with (pj:\t:)."
+focus: "dc, 2026-12-01 08:58Z by date -u: package 11 has its END (archived todo 26), with the install, the record rerun, and hv's try. Next: todo 34, the spike's remove, a later act with its own notice. Keep dc/81f8 until vc's word. Issues: I893cef9 (step2.bats checks its names before the submit, next code cycle), I8311b73, Ie336160. No run, slot, or ask is open."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Package 11, the host bank's one install on kovacs, with its record run (hv's decisions 89 to 91, 94 to 96, and 104; AC-81f8306a.28 and .29). Run install.zsh --binaries --policy from ce946526f6d4a64499413cdfbeff5669a5afb5fb on main. Then restart cybrid's unit once, and do one record run that shows that no test result changes. The notice names ce946526 in place of the tag cybri/0.2, because I615d0ec's commit changes the recorded layout.zsh. Notes: dc's scratch, 20261129/hb/p12-design.md. Gates: the push (it waits for hv's word on the allow lines), then the notice, kovacs-sysadm's ACK, the Desk's grant, and hv's go through vc. Keep the branch dc/81f8 (it holds 3a9f7179, the install's commit before the landing) until the install's END. The spike's end after it is in spike/kovacs/README.md: the remove from ce946526, then the work dir and core's private key. (edited)
+- The spike's remove on kovacs, a later act with its own notice (vc, 2026-12-01): remove.zsh from ce946526, then the work dir and core's private key, as spike/kovacs/README.md says. It takes kovacs-sysadm's ACK of a new notice, the Desk's grant (heavy, alone), and hv's go through vc. Keep p11-record.zsh d898c5e2 in dc's scratch for any later record run. Keep the branch dc/81f8 until vc says it can go.
 
 ## Holds
 

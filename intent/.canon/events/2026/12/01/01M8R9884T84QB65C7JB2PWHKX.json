@@ -1,0 +1,15 @@
+{
+  "id": "01M8R9884T84QB65C7JB2PWHKX",
+  "ts": "2026-12-01T07:49:03.771Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I893cef98bcb46c7c"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "step2.bats submits a real job when a name of its head has no value"
+  }
+}

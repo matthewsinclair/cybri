@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "0439dc42-dbc7-4576-b20d-5f77e61cfe6b",
-    "heartbeat_at": "2026-12-01T05:39:22.646Z",
+    "heartbeat_at": "2026-12-01T08:59:25.789Z",
     "status": "active",
-    "focus": "Resume (dc, 2026-12-01 05:39Z by date -u, at vc's FOLD ORDER 25; the board is not released). One item: todo 26, package 11, the install on kovacs from ce946526 with its record run. It waits for the push, which waits for hv's word on the allow lines, and then for hv's go through vc. Keep the branch dc/81f8 until the install's END. dc's open issues: I8311b73 (the remove's lock check, next code cycle) and Ie336160 (host::launch names a unit from the job's id, cc's word, vc places it). No run, slot, ask, worktree, or background task is open. First step at the bounce: /in-session, pickup, take vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; boards hold no local path, address, or key; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; copy every sha by script; read each stamp off a clock in an earlier call; in zsh, join with (pj:\\t:).",
+    "focus": "dc, 2026-12-01 08:58Z by date -u: package 11 has its END (archived todo 26), with the install, the record rerun, and hv's try. Next: todo 34, the spike's remove, a later act with its own notice. Keep dc/81f8 until vc's word. Issues: I893cef9 (step2.bats checks its names before the submit, next code cycle), I8311b73, Ie336160. No run, slot, or ask is open.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -519,10 +519,11 @@
       "node": "dc",
       "kind": "todo",
       "seq": 26,
-      "text": "Package 11, the host bank's one install on kovacs, with its record run (hv's decisions 89 to 91, 94 to 96, and 104; AC-81f8306a.28 and .29). Run install.zsh --binaries --policy from ce946526f6d4a64499413cdfbeff5669a5afb5fb on main. Then restart cybrid's unit once, and do one record run that shows that no test result changes. The notice names ce946526 in place of the tag cybri/0.2, because I615d0ec's commit changes the recorded layout.zsh. Notes: dc's scratch, 20261129/hb/p12-design.md. Gates: the push (it waits for hv's word on the allow lines), then the notice, kovacs-sysadm's ACK, the Desk's grant, and hv's go through vc. Keep the branch dc/81f8 (it holds 3a9f7179, the install's commit before the landing) until the install's END. The spike's end after it is in spike/kovacs/README.md: the remove from ce946526, then the work dir and core's private key.",
-      "state": "live",
+      "text": "END of package 11 (dc, 2026-12-01 08:58Z by date -u): the host bank's install on kovacs from ce946526f6d4a64499413cdfbeff5669a5afb5fb, its record run, and hv's try of the approver's key. hv's decisions 112, 113, 118, and 119. AC-81f8306a.28 and .29 are satisfied by vc, and package 81f8 is done (303a266c).\n\n(A) The install: slot 01M8R87P4G2FE4JBKSDQQB6NE2, 07:36:50Z to 07:37:20Z, exit 0. A full release build of 44 crates in 27.73 s, with no download: the 8 new crates were in kovacs's cargo cache from 2026-10-15, and the act added nothing to it. In cargo's newer layout the binaries in target/release are hard links into target/release/build/<crate>/<hash>/out/. install.zsh --binaries --policy --approver hv ended with its done line, with one restart of cybrid's unit. Facts: cybrid 0.1.0, lane gates 1 at 8589934592, lane proof 2 at 2147483648, the hello's protocol cybri/0.2. The record names ce946526, and each binary is the build's by cmp. authorized_keys keeps its 2 lines and has the approver's one new line. The secrets dir is empty at mode 0700. probe: 45 of 45 checks hold.\n\n(B), first run, record-20261201T073650Z: exit 3, 07:37:20Z to 07:43:04Z. dc's env file did not set CYBRI_STEP2_CYBRID (added by da4df7a0), so setup_file submitted job 1796110684442-1 and then failed its poll for the unit for 300 s. dc's stop_job read the answers only where setup_file keeps them after a pass, so it did not cancel. The wrapper released the slot at 07:43:04Z while the job ran. dc found the unit and cancelled the job through the client at 07:45:46Z (verdict incomplete, task 0 \"cancelled\"). From 07:43:04Z to 07:45:46Z the job ran with no slot: a break of \"alone\" on rhadamanth and kovacs. Fixes: the driver takes the names from the test file's head at the revision and finds the answers in the bats temp dir. The test's own gap is issue I893cef9, for the next code cycle.\n\n(B), the rerun, record-20261201T082251Z, slot 01M8R9H5A53F5K0TKV4KS68P3R, with memory samples (hv's ruling, 07:50Z): 08:22:51Z to 08:45:14Z. bats 7 of 7 ok, 0 skipped. Job 1796113380194-1 against row kovacs-gates-job: planned 3315 (3303 + 12), ok 3214, not ok 0, skipped 101, todo 0; verdict incomplete, its one reason the 101 skips; 1332.7 s against the row's 1111 s. The job's unit had MemoryMax=8589934592, and one of its processes holds the three pairs CARGO_NET_OFFLINE=true, RUSTUP_AUTO_INSTALL=0, and RUSTUP_TOOLCHAIN=stable-aarch64-unknown-linux-gnu. 266 reads: oom_kill 0 at the last read; the highest anon 7209041920 (6.71 GiB). The journal: \"Consumed 1h 14min 14.177s CPU time over 22min 12.690s wall clock time, 7.3G memory peak.\", with no \"Failed with result\" line. The driver exited 3 only on its cymgr.log checks: test 6 restarts cybrid's unit, which ends the systemd-run that waits on the job, so cymgr.log never gets the summary. p11-record.zsh d898c5e2 reads the journal in its place, for a later run. hv accepted the rerun as the record and kept 8 GiB (decision 118). No cymgr unit was left on kovacs.\n\nhv's try (decision 113; decision 119: the client's refusal is enough), typed by hv. approvals.list: {\"jobs\":{\"shown\":0,\"total\":0,\"items\":[]}}, stderr empty. approvals.grant 1796113380194-1 with a zero digest: stdout empty, stderr \"cybri: the host's list shows no parked job 1796113380194-1, so nothing is signed\". The client reads the list before it signs, so the host never got the grant. No passphrase prompt showed; vc has asked hv whether ssh used hv's agent.\n\nNext: the spike's remove is a later act, with its own notice (todo 34).",
+      "state": "archived",
+      "archived_at": "2026-12-01T08:59:19.476Z",
       "recorded_at": "2026-11-28T16:14:11.854Z",
-      "edited_at": "2026-12-01T05:36:47.436Z"
+      "edited_at": "2026-12-01T08:59:25.666Z"
     },
     {
       "node": "dc",
@@ -657,6 +658,14 @@
       "state": "archived",
       "archived_at": "2026-12-01T03:41:07.301Z",
       "recorded_at": "2026-11-29T20:12:35.461Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 34,
+      "text": "The spike's remove on kovacs, a later act with its own notice (vc, 2026-12-01): remove.zsh from ce946526, then the work dir and core's private key, as spike/kovacs/README.md says. It takes kovacs-sysadm's ACK of a new notice, the Desk's grant (heavy, alone), and hv's go through vc. Keep p11-record.zsh d898c5e2 in dc's scratch for any later record run. Keep the branch dc/81f8 until vc says it can go.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:59:19.526Z"
     }
   ],
   "sent": [

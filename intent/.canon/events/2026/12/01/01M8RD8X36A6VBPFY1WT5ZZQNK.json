@@ -1,0 +1,15 @@
+{
+  "id": "01M8RD8X36A6VBPFY1WT5ZZQNK",
+  "ts": "2026-12-01T08:59:19.526Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The spike's remove on kovacs, a later act with its own notice (vc, 2026-12-01): remove.zsh from ce946526, then the work dir and core's private key, as spike/kovacs/README.md says. It takes kovacs-sysadm's ACK of a new notice, the Desk's grant (heavy, alone), and hv's go through vc. Keep p11-record.zsh d898c5e2 in dc's scratch for any later record run. Keep the branch dc/81f8 until vc says it can go."
+  }
+}
