@@ -1,0 +1,12 @@
+{
+  "id": "01M8SD7P2B48R8XM9N1A2A96KV",
+  "ts": "2026-12-01T18:17:53.995Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.release",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {}
+}
