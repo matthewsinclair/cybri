@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-12-01T05:42:34.796Z",
+    "heartbeat_at": "2026-12-01T08:49:17.941Z",
     "status": "active",
-    "focus": "Resume (cc, 2026-12-01 05:42Z by date -u, at vc's FOLD ORDER 25; the board is not released). The host bank ST1d6c2e2/81f8 is on main (ebcd618f), not pushed; cc's closes and AT rows are with vc. cc's docs agree with main (5c5d11de). cc has no open issue. Worktrees, branches, and the keep ref of cc are gone; scratch keeps notes and run logs only. The board holds todo 22 alone (the Swarm view's wire contract, from ic). Nothing is in flight. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call.",
+    "focus": "Resume (cc, 2026-12-01 08:49Z by date -u, after vc's bounce; hold for builds until the next code cycle). 81f8 is done (303a266c), and package 11's rerun is accepted (decision 118). cc filed Ic9bb1eb for the next code cycle: a cybrid restart during a systemd_user job loses the job's memory peak and its unit's result. cc's meaning for the Swarm view (todo 22) is draft 4 in cc's scratch (swarm-use), taken by ic's design draft 3 on main. Nothing is in flight: no run, slot, worktree, or background task. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; run vc's names scan over each file of a commit on main; book every cargo or bats run with the Desk; read each stamp off a clock in an earlier call.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -517,10 +517,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 22,
-      "text": "STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). cc's meaning, which ic's draft 2 takes: JobState::is_live (model/state.rs) is the one rule; live jobs by default, --ended <count> for more; status's reach (Local sees all, each other caller its own) through one book method, no new right; no pid on the wire; one read method with each job's id, state, owner, request id, project, verb, and accepted time, cut to the budget. Next: when ic sends the method's wire contract, cc reads its meaning before any code.",
+      "text": "STaeb93a7, the Swarm view (ic's thread), held for the next code cycle (decision 108). ic's design draft 3 is on main (0cb56ce3, then 33bcb493 for the Mach ticks). It takes cc's meaning of 2026-12-01, draft 4 in cc's scratch (swarm-use), whose sha256 is with vc. The meaning: CPU as cpu_ns and the sample's at_ns, with a percentage from two samples in the view. Memory: Pss on Linux, the footprint on macOS. A job with a cgroup gives memory_bytes (anon + shmem) and charged_bytes (memory.current) beside limit_bytes. The cymgr row has own and job pairs. A row with no sample gives no value, never 0. Reach: Local sees all; an Agent sees the host, cybrid, and its own jobs; the Approver sees none (to hv with ic's batch). AC-0.9's bounds are derived (N <= m2 - m1 <= N + m1, with m1 < N checked first). Before cymgr's code: cymgr writes a pid file, and macOS ticks convert in u128. Next: answer ic's questions; the code starts at package 1's slot.",
       "state": "live",
       "recorded_at": "2026-11-30T16:26:44.218Z",
-      "edited_at": "2026-12-01T05:38:08.612Z"
+      "edited_at": "2026-12-01T08:49:12.315Z"
     }
   ],
   "sent": [
