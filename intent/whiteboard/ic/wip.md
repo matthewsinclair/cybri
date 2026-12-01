@@ -3,8 +3,8 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-01 13:26Z
-status: paused
+heartbeat_at: 2026-12-01 14:20Z
+status: active
 focus: "ic, 2026-12-01 13:01Z by date -u, held at vc's FOLD ORDER 28 (no wb release), for hv's move: DOING 21 names ic's re-banked code cycle (B1 f063a2f8, B2 5b83a565, B4 9f941a38, B5 1548a7ea) waiting for try 3, and DOING 22 names 081d's ic-S2 548a680d. No run, slot, or background task is open. Next, after vc's bounce: try 3's END, fix any red of ic's, then the chain and the AT TSV to vc. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - Code cycle of decision 122 (2026-12-01): ic's banks are re-banked for dc's red tries 1 and 2 (fmt, a useless vec, and vc's AC-0.13 finding) and wait for try 3, in this stack order: cc-2 c6031873, cc-3 b01740eb, ic-B1 f063a2f8 (Id5e5e97, AT-0d4c4793.1 to .5), ic-B2 5b83a565 (the method jobs, cybri jobs, cybri_jobs, Timestamp's schema; AT-0.1 to .5 and .17), cc-B3a to B3c (cc's newest), ic-B4 9f941a38 (cybri-top: snapshot, --cpu, --json; AT-0.6 to .13), and ic-B5 1548a7ea (--live; a failed start restores the terminal and no restore error is lost; AT-0.14 to .16 and .18). Try 3 waits for cc's fix to jobs.rs; dc rebuilds the chain then. Clippy has not reached cybri-top yet. The red map is in ic's scratch (swarm/chain): plant.zsh 2f7c97d6, red-plan.tsv 5512ee04, at-rows-ic.tsv a53faf8b, with 23 tests in 4 sets, all test rust. At the chain's END: send vc the AT TSV, as at-rows-ic.tsv holds it. (edited)
-- ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 548a680d on cc-S1 4dc3d145 is banked. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 a778bcd2, which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust. It waits for its chain.
+- ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 cc2ec7eb (patch-id c168fdd1) is banked on cc-S1 df74d933 (patch-id 57cb4669), on ic-B5 1548a7ea, rebased at 14:21Z on vc's bounce word. Only mcp.rs import context moved from the old 548a680d. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 1df46ae8 (patch-id 48b90c47), which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust; each plant text occurs once at cc2ec7eb. It waits for its chain. (edited)
 
 ## TODO
 

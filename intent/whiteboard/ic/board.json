@@ -5,8 +5,8 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "82518874-ffc9-440e-bdcb-1b88aab8093d",
-    "heartbeat_at": "2026-12-01T13:26:01.466Z",
-    "status": "paused",
+    "heartbeat_at": "2026-12-01T14:20:28.501Z",
+    "status": "active",
     "focus": "ic, 2026-12-01 13:01Z by date -u, held at vc's FOLD ORDER 28 (no wb release), for hv's move: DOING 21 names ic's re-banked code cycle (B1 f063a2f8, B2 5b83a565, B4 9f941a38, B5 1548a7ea) waiting for try 3, and DOING 22 names 081d's ic-S2 548a680d. No run, slot, or background task is open. Next, after vc's bounce: try 3's END, fix any red of ic's, then the chain and the AT TSV to vc. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
@@ -459,9 +459,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 22,
-      "text": "ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 548a680d on cc-S1 4dc3d145 is banked. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 a778bcd2, which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust. It waits for its chain.",
+      "text": "ST9bc6d82/081d (hv's decisions 128 and 130, cybri/0.3): ic-S2 cc2ec7eb (patch-id c168fdd1) is banked on cc-S1 df74d933 (patch-id 57cb4669), on ic-B5 1548a7ea, rebased at 14:21Z on vc's bounce word. Only mcp.rs import context moved from the old 548a680d. It puts Facts.soe and Inputs.soe on the wire, always written with null for none, bumps CURRENT to cybri/0.3 with the hello fixtures, and gives cybri_facts its words from Facts' docs. Tests: AT-081d276e.1 to .3. AT-81f8306a.43's test is renamed this_build_speaks_cybri_0_3, and vc re-cites it. cc-S3 1df46ae8 (patch-id 48b90c47), which is test-only, stands on it. The red map is in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, with 3 sets, all test rust; each plant text occurs once at cc2ec7eb. It waits for its chain.",
       "state": "live",
-      "recorded_at": "2026-12-01T11:55:20.915Z"
+      "recorded_at": "2026-12-01T11:55:20.915Z",
+      "edited_at": "2026-12-01T14:22:02.065Z"
     },
     {
       "node": "ic",
