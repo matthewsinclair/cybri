@@ -1,0 +1,15 @@
+{
+  "id": "01M8QV2FPKNTH8HMR5K61Z5PPM",
+  "ts": "2026-12-01T03:41:14.835Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST1d6c2e2/81f8 doc commit B: 3aea759e on ic/docs-20261129 (on cc's 5970152) waits for vc to pick it after cc's B. After it is on main, remove the worktree ic-docs by the fold checks and delete the branch ic/docs-20261129. The branch ic/81f8 (ea688a01) stays until vc says the push is done."
+  }
+}

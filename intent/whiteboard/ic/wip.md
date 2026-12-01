@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-11-30 17:59Z
+heartbeat_at: 2026-12-01 03:41Z
 status: active
-focus: "Resume (ic, written at 2026-11-30 17:59Z by date -u, at vc's FOLD ORDER of 17:57Z; localfold, the board stays active). ST1d6c2e2/81f8: ic's final sha is ea688a01 on ic/81f8 (one commit on cb5094c6: input_of takes &Value), and bin/devbin check all is green there, all 10 gates. ic's 7 red sets compile with their plants in (plant.zsh 7cd78fb0, red-plan.tsv 35589428). dc and vc have the sha and the sums. The chain 01M8PSCJ runs whole on dc's ac84495b, and then vc lands the stack. Doc commit B is 3aea759e on ic/docs-20261129. After the landing: close each issue with its last commit (I25b57ab with cc's fix), and delete the ic/81f8-pre-* branches. STaeb93a7 (the Swarm view) is held until package 1's slot in the next code cycle (decision 108). Nothing is in flight: no run, slot, ask, or background task. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call."
+focus: "Resume (ic, written at 2026-12-01 03:40Z by date -u, at vc's FOLD ORDER of 03:40Z; localfold, the board stays active). ST1d6c2e2/81f8 is on main as ebcd618f. ic's 35 issue closes are in 4aa2aafc, and ic's AT rows are in vc's b0e5ca49. The ic/81f8-pre-* branches are deleted, and the worktree ic-81f8 is removed (branch ic/81f8 kept). The push waits for hv's word on the allow lines. Doc B 3aea759e waits for vc's pick (todo). STaeb93a7 (the Swarm view) is held until package 1's slot in the next code cycle (decision 108, hold 6). Nothing is in flight: no run, slot, ask, or background task. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- ST1d6c2e2/81f8, ic's parts of the host bank: hv's decisions 100, 103, 105, and 106 (vc's GO of 2026-11-30 14:58Z; todo 45 of vc). State at 2026-11-30 17:59Z by date -u: ic's final sha is ea688a01 on ic/81f8 in ic's scratch (worktrees/ic-81f8): one commit on cb5094c6 (input_of in cybri/src/mcp.rs takes &Value, for the OWNERSHIP gate that dc's chain 01M8PQVD found). bin/devbin check all at ea688a01 is green, all 10 gates (01M8PS7RCX6J6Z81V83H6H62D5). cb5094c6 was green in test rust (770 passed) and bats (41 passed, 12 skipped). ic's 7 red sets compile with their plants in at ea688a01 (clip-plants.zsh, no error[E), after a fix to set 2 (plant.zsh 7cd78fb0, red-plan.tsv 35589428 unchanged); dc and vc have the sha and the sums. The chain 01M8PSCJ runs whole on dc's ac84495b, then vc lands the stack. Doc commit B is 3aea759e on ic/docs-20261129, on cc's 5970152, and vc picks it after the stack lands. Open after the landing: (1) close each issue in the main checkout with its last commit (I25b57ab with cc's fix; Ia2c3cb7 with ea688a01); (2) delete the branches ic/81f8-pre-fa57, -pre-6443, -pre-fmt, -pre-turn, -pre-sock, and -pre-doc. Before each commit on main, run vc's names scan over each file that the commit holds. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- ST1d6c2e2/81f8 doc commit B: 3aea759e on ic/docs-20261129 (on cc's 5970152) waits for vc to pick it after cc's B. After it is on main, remove the worktree ic-docs by the fold checks and delete the branch ic/docs-20261129. The branch ic/81f8 (ea688a01) stays until vc says the push is done.
 
 ## Holds
 
