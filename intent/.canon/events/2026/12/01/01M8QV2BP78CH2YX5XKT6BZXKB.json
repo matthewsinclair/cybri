@@ -1,0 +1,16 @@
+{
+  "id": "01M8QV2BP78CH2YX5XKT6BZXKB",
+  "ts": "2026-12-01T03:41:10.727Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "The host bank of step 5, ST1d6c2e2/81f8 (81f8306a, XL), vc's todo 45: LANDED on main as ebcd618f (177 picks of dc's ac84495b, patch ids equal), not pushed. The proof chain 01M8PSCJ was green on ac84495b, with all 12 red sets as planned. cc closed its 37 issues (6716e824) and, at vc's word, 13 joint issues that cc made (94ddb87b); each close names the commit on main that fixes the issue, by patch id. cc sent vc its AT rows file (cc's scratch, 20261130/cc-at-rows.tsv, ed30f916): 103 tests of 88 ids, with the AC each covers and its red set; vc maps the issue-fix tests to AC-81f8306a.34 and makes the rows. The push waits for hv's word on 5 allow lines (ssh key type names that the scan reads as addresses). After the push, vc puts to hv the tree-wide intent sync that removes 100 views of closed issues; 11 views are stale (5 at OPEN with a CLOSED record: I1856652, I2a15b32, I3a97144, I5179890, I5332267). Still open for cc: read each panic site of cc's rows in dc's run directory (runs/20261130T175310Z). The stack's tests end at AT-81f8306a.205; .203 is unused, and the next id is .206."
+  }
+}
