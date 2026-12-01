@@ -10,6 +10,11 @@
 //! - `lock`: the lock that cymgr holds while it runs the job
 //!   ([`JobDir::lock`]).
 //! - `cymgr.log`: cymgr's own output, eg why it could not run the job.
+//! - `pid`: cymgr's pid, which cymgr writes when it has taken the lock
+//!   ([`JobDir::pid`]).
+//! - `memory_peak`: the most bytes of memory that the job's unit used,
+//!   which cymgr writes at its end when the job runs in a unit of its own
+//!   ([`crate::job::peak`]).
 //! - `cancel`: a [`CancelAsk`], which cybrid writes whole to cancel the job,
 //!   through a `cancel.<pid>.<n>.part` file beside it that takes its name.
 //! - `tasks/<task>/`, one for each task that started: `stdout`, `stderr`,
@@ -40,6 +45,18 @@ use crate::model::{LensName, TestCounts};
 use crate::job::machine::Rules;
 use crate::job::run::replace_durably;
 use crate::job::scrub::{Scrubber, chunks};
+
+/// cymgr's name: its `argv[0]` in a session, and the stem of its unit's
+/// name, `cymgr-<job id>` ([`unit_name`]).
+pub const CYMGR: &str = "cymgr";
+
+/// The name of the transient unit of the user's systemd that runs the job
+/// `job`, `cymgr-<job id>`, when jobs run in such units. Each byte that a
+/// job's id can hold ([`check_name`](crate::model::ids::check_name)) can be
+/// in a unit's name.
+pub fn unit_name(job: &JobId) -> String {
+  format!("{CYMGR}-{job}")
+}
 
 /// The name of the variable that cymgr sets to each task's own temporary
 /// directory.
@@ -380,6 +397,20 @@ impl JobDir {
   /// cymgr's own output, eg why it could not run the job.
   pub fn cymgr_log(&self) -> PathBuf {
     self.root.join("cymgr.log")
+  }
+
+  /// cymgr's pid, which cymgr writes when it has taken the job's lock. The
+  /// pid is cymgr's only while a cymgr holds the lock: a reader looks at
+  /// the lock first.
+  pub fn pid(&self) -> PathBuf {
+    self.root.join("pid")
+  }
+
+  /// The most bytes of memory that the job's unit used, in decimal, which
+  /// cymgr writes at its end when the job runs in a unit of its own
+  /// ([`crate::job::peak`]).
+  pub fn memory_peak(&self) -> PathBuf {
+    self.root.join("memory_peak")
   }
 
   /// The directory of one task.

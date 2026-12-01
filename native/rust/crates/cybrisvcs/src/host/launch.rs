@@ -22,16 +22,12 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use crate::host::registry::{RegistryError, StateDir};
-use crate::job::files::JobDir;
+use crate::job::files::{CYMGR, JobDir, unit_name};
 use crate::model::ids::JobId;
 
 /// The mode of cybrid that runs one job as its cymgr: `cybrid job <dir>`.
 /// Each launcher starts it, and cybrid's parse reads it.
 pub const JOB_MODE: &str = "job";
-
-/// cymgr's name: its `argv[0]` in a session ([`Session`]), and the stem of
-/// its unit's name, `cymgr-<job id>` ([`UserUnit`]).
-pub const CYMGR: &str = "cymgr";
 
 /// Why a cymgr did not start.
 #[derive(Debug, thiserror::Error)]
@@ -265,13 +261,6 @@ impl UserUnit {
       cybrid: cybrid.into(),
     }
   }
-}
-
-/// The name of the unit of the job `job`, `cymgr-<job id>`. Each byte that
-/// a job's id can hold ([`check_name`](crate::model::ids::check_name)) can
-/// be in a unit's name.
-fn unit_name(job: &JobId) -> String {
-  format!("{CYMGR}-{job}")
 }
 
 /// The arguments of systemd-run for the job in `dir`, in the unit `unit`:

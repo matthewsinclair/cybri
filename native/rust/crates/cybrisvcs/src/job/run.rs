@@ -21,7 +21,7 @@ use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, Write};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
+use std::process::{self, Child, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -44,6 +44,7 @@ use crate::job::files::{
   CancelError, HostLenses, JobDir, JobSpec, Lens, LensRead, SpecError, TaskDir,
 };
 use crate::job::machine::{Action, ExitStatus, Input, Kept, Machine, MachineError};
+use crate::job::peak;
 use crate::job::scrub::Scrubber;
 use crate::job::seal::seal_file;
 use crate::job::secrets::{self, SecretError};
@@ -175,6 +176,11 @@ pub fn own_session() -> Result<(), Errno> {
 /// After it reads the spec, it takes the job's lock, and holds it until it
 /// returns. So a host can see if a cymgr still runs the job, after a
 /// restart too. Then it refuses a comlog that shows that the job ran before.
+/// Then it writes its pid in the job's directory ([`JobDir::pid`]). At the
+/// job's end, while it still holds the lock, it writes the memory peak of
+/// the job's unit, when the job runs in a unit of its own ([`peak`]). A pid
+/// or a peak that it cannot write puts a line in cymgr's log, and the job
+/// runs on.
 pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   let path = dir.spec();
   let text = fs::read(&path).map_err(|source| RunError::ReadSpec {
@@ -192,7 +198,13 @@ pub fn run_dir(dir: &JobDir) -> Result<Folded, RunError> {
   if comlog::began(&before) || comlog::verdict(&before).is_some() {
     return Err(RunError::RanBefore { path: dir.comlog() });
   }
-  run(dir, &spec, &HostLenses)
+  let pid = dir.pid();
+  if let Err(error) = write_durably(&pid, process::id().to_string().as_bytes()) {
+    eprintln!("cymgr: cannot write its pid {}: {error}", pid.display());
+  }
+  let ran = run(dir, &spec, &HostLenses);
+  peak::record_peak(dir, &spec.job);
+  ran
 }
 
 /// Why a process cannot take a lock ([`take_lock`]).
@@ -1206,8 +1218,11 @@ mod tests {
     assert!(!job.task(FIRST).pid().exists(), "a task started");
   }
 
+  // AT-0.50 (STaeb93a7, AC-0.9): cymgr writes its own pid in the job's
+  // directory when it has taken the job's lock, so a reader of the job's
+  // use finds cymgr.
   #[test]
-  fn a_job_runs_from_the_spec_in_its_directory() {
+  fn a_job_runs_from_the_spec_in_its_directory_and_cymgr_writes_its_pid() {
     let dir = TestDir::new("run-dir");
     let spec = spec(&dir, vec![step("true", &[], None)]);
     let job = job_dir(&dir);
@@ -1216,6 +1231,8 @@ mod tests {
     let folded = run_dir(&job).unwrap();
 
     assert_eq!(folded.verdict, Verdict::Pass, "{:?}", task_ends(&job));
+    let pid = fs::read_to_string(job.pid()).unwrap();
+    assert_eq!(pid, process::id().to_string());
   }
 
   #[test]

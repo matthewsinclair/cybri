@@ -14,6 +14,7 @@
 //!   cymgr writes.
 //! - [`comlog`] reads and writes the job's events.
 //! - [`seal`] seals a log.
+//! - [`peak`] reads the memory peak of a job's unit at cymgr's end.
 //! - [`run`] is the coordinator. It feeds the machine and does what the
 //!   machine says.
 
@@ -21,6 +22,7 @@ pub mod comlog;
 pub mod errors;
 pub mod files;
 pub mod machine;
+pub mod peak;
 pub mod run;
 pub mod scrub;
 pub mod seal;

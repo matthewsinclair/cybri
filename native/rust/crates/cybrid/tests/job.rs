@@ -5,8 +5,8 @@ use std::env;
 use std::os::unix::process::CommandExt;
 use std::process::{self, Command};
 
-use cybrisvcs::host::launch::{CYMGR, JOB_MODE};
-use cybrisvcs::job::files::JobDir;
+use cybrisvcs::host::launch::JOB_MODE;
+use cybrisvcs::job::files::{CYMGR, JobDir};
 
 use crate::support::CYBRID;
 
