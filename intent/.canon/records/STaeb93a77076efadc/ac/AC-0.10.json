@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.10",
+  "text": "CPU only with `--cpu` (decision 114): with no `--cpu`, the snapshot, `--json`, and `--live` give no CPU value, the host reads no CPU counter, and the snapshot and `--json` take one sample, with no wait of an interval. With `--cpu`, the percent comes from two samples, by one pure function, and a test of that function gives the right percent for given counters, a counter that goes back (a process that restarted) as no value, and a first sample as no value.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

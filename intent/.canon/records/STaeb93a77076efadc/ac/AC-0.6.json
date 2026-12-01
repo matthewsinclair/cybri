@@ -1,6 +1,6 @@
 {
   "id": "AC-0.6",
-  "text": "The words for states and the column names have one home each. A test finds each one in its home.",
+  "text": "The words for states, the column names, and the JSON's field names have one home each. The JSON's names include each value's name with its unit (`cpu_ns`, `at_ns`, `memory_bytes`, `charged_bytes`, `limit_bytes`, `busy_ns`, `total_ns`, `total_bytes`, `used_bytes`, `used_source`, `cpu_pct`). A test finds each one in its home.",
   "kind": "test",
   "state": {
     "is": "computed"

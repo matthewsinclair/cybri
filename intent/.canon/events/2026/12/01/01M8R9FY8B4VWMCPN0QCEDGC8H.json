@@ -1,0 +1,14 @@
+{
+  "id": "01M8R9FY8B4VWMCPN0QCEDGC8H",
+  "ts": "2026-12-01T07:53:15.788Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.8"
+  },
+  "payload": {
+    "text": "A cybrid whose `hello` does not name the new method shows its jobs as \"not served\", and its host and cybrid rows are whole. A cybrid whose `facts` has no use values shows them as not served, and the rest of its rows are whole."
+  }
+}

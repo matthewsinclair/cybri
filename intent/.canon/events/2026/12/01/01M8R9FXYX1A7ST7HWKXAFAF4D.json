@@ -1,0 +1,14 @@
+{
+  "id": "01M8R9FXYX1A7ST7HWKXAFAF4D",
+  "ts": "2026-12-01T07:53:15.486Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.3"
+  },
+  "payload": {
+    "text": "The verb changes nothing on any host: after a snapshot, and after a `--live` run of at least three samples, each host's whole data directory is the same, byte for byte, with its registry, each job directory and comlog, the mirror, and each other file in it."
+  }
+}

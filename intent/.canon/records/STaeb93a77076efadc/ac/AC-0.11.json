@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.11",
+  "text": "`--json` prints one document that a JSON parser reads, with `schema`, and its counts equal the text view's for the same sample (one graph, two renders).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

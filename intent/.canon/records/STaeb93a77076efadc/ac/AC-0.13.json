@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.13",
+  "text": "`--live` on a terminal draws on the alternate screen and, after `q`, Ctrl-C, SIGTERM, or a failure, leaves the terminal in the mode that it had before (by a pty test). Without a terminal, `--live` with no `--json` is a refusal with its next step.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8R9FY0Q6HKANCZV8DP57482",
+  "ts": "2026-12-01T07:53:15.544Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.4"
+  },
+  "payload": {
+    "text": "The new method gives exactly the jobs that `status` lets the caller see, each with the state that `status` gives for it: a local caller sees each job, and an agent identity only its own. The use values of a job and its tasks have the same reach as the job. It is cut to its budget, and gives the total count. An agent identity sees the host's and cybrid's values, and the approver none."
+  }
+}

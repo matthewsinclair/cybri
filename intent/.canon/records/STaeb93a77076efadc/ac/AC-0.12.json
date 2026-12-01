@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.12",
+  "text": "`--live --json --interval K` prints one whole document on each line, about K seconds apart, and exits 0 when its reader closes the pipe or at SIGINT, with no part line. With `--cpu`, each document from the second on gives `cpu_pct`.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

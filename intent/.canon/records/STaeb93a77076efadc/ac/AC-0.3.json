@@ -1,6 +1,6 @@
 {
   "id": "AC-0.3",
-  "text": "The verb changes nothing on any host: after a view, each host's whole data directory is the same, byte for byte, with its registry, each job directory and comlog, the mirror, and each other file in it.",
+  "text": "The verb changes nothing on any host: after a snapshot, and after a `--live` run of at least three samples, each host's whole data directory is the same, byte for byte, with its registry, each job directory and comlog, the mirror, and each other file in it.",
   "kind": "test",
   "state": {
     "is": "computed"

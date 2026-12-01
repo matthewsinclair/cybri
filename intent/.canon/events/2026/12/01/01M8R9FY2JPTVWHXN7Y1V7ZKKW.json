@@ -1,0 +1,14 @@
+{
+  "id": "01M8R9FY2JPTVWHXN7Y1V7ZKKW",
+  "ts": "2026-12-01T07:53:15.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.5"
+  },
+  "payload": {
+    "text": "`--url` serves only on loopback, refuses a request without the token or with a wrong one, and draws the same graph as the JSON of the same sample."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "AC-0.8",
-  "text": "A cybrid whose `hello` does not name the new method shows its jobs as \"not served\", and its host and cybrid rows are whole.",
+  "text": "A cybrid whose `hello` does not name the new method shows its jobs as \"not served\", and its host and cybrid rows are whole. A cybrid whose `facts` has no use values shows them as not served, and the rest of its rows are whole.",
   "kind": "test",
   "state": {
     "is": "computed"

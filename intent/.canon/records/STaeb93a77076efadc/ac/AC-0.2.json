@@ -1,6 +1,6 @@
 {
   "id": "AC-0.2",
-  "text": "With a host list of N hosts, the view has a row for each host. A host that does not answer has a row with its reason, and the other hosts' rows are whole.",
+  "text": "With a host list of N hosts, the view has a row for each host. A host that does not answer has a row with its reason, and the other hosts' rows are whole. With `--live`, a host that stops answering shows its reason at the next sample, and its row comes back when it answers again.",
   "kind": "test",
   "state": {
     "is": "computed"
