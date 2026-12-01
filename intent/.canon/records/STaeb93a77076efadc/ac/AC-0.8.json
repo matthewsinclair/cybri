@@ -1,6 +1,6 @@
 {
   "id": "AC-0.8",
-  "text": "A cybrid whose `hello` does not name the new method shows its jobs as \"not served\", and its host and cybrid rows are whole. A cybrid whose `facts` has no use values shows them as not served, and the rest of its rows are whole.",
+  "text": "A cybrid whose `hello` does not name the method jobs shows its jobs, its host's use, and its cybrid's use as \"not served\", and its host and cybrid rows from `hello` and `facts` are whole. `facts` does not change (cc's ruling of 2026-12-01: Facts denies unknown fields, so a client of an older build would refuse a use field there).",
   "kind": "test",
   "state": {
     "is": "computed"

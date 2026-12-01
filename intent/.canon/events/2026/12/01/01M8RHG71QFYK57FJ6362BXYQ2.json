@@ -1,0 +1,14 @@
+{
+  "id": "01M8RHG71QFYK57FJ6362BXYQ2",
+  "ts": "2026-12-01T10:13:13.399Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.8"
+  },
+  "payload": {
+    "text": "A cybrid whose `hello` does not name the method jobs shows its jobs, its host's use, and its cybrid's use as \"not served\", and its host and cybrid rows from `hello` and `facts` are whole. `facts` does not change (cc's ruling of 2026-12-01: Facts denies unknown fields, so a client of an older build would refuse a use field there)."
+  }
+}

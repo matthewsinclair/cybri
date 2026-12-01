@@ -1,0 +1,8 @@
+{
+  "id": "AC-0.14",
+  "text": "cybri_jobs is the MCP tool of the method jobs, for an agent (hv's decision 123): its arguments are the method's params less the budget's default, its answer is the host's answer as it came, and its words on its answer come from the docs of the answer's type. cybri's verb jobs gives the same answer.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
