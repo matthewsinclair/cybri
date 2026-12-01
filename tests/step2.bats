@@ -27,6 +27,12 @@
 #                            revision
 # With CYBRI_STEP2_DEST unset, each test skips with the reason. A skip is
 # never a pass: the proof's log shows that these tests ran, with 0 skipped.
+# With CYBRI_STEP2_DEST set, setup_file stops before any call to kovacs if
+# a variable of the list above has no value, and names each one
+# (unset_head_names, replay.bash). A replay that fails after its submit
+# cancels the job through the client in teardown_file (cancel_unfinished,
+# replay.bash), so that no job runs on with no test that waits for it
+# (I893cef9).
 #
 # setup_file replays once, and keeps each answer in ANSWERS. CYBRI_STEP2_KEEP
 # names a directory that the answers are copied to. CYBRI_STEP2_ANSWERS
@@ -75,6 +81,7 @@ BOUND_TIMES=2
 UNIT_WAIT_S=300
 
 setup_file() {
+  local missing
   set -o pipefail
   ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
   export GATES="$ROOT/fixtures/devbin-0.1.36/GATES.tsv"
@@ -103,9 +110,16 @@ setup_file() {
     export STEP2_SKIP="step 2 replays nothing: set CYBRI_STEP2_DEST and the other variables of the file's head"
     return 0
   fi
+  missing="$(unset_head_names "$BATS_TEST_FILENAME" CYBRI_STEP2_)" || return 1
+  [ -z "$missing" ] || {
+    printf 'step 2 replays nothing: these variables of the file'\''s head have no value: %s\n' "$(printf '%s\n' "$missing" | paste -s -d , - | sed 's/,/, /g')" >&2
+    return 1
+  }
   ANSWERS="$BATS_FILE_TMPDIR/answers"
   mkdir -p "$ANSWERS"
+  : >"$BATS_FILE_TMPDIR/replay-started"
   replay
+  : >"$BATS_FILE_TMPDIR/replay-finished"
   if [ -n "${CYBRI_STEP2_KEEP:-}" ]; then
     mkdir -p "$CYBRI_STEP2_KEEP"
     cp -R "$ANSWERS/." "$CYBRI_STEP2_KEEP/"
@@ -113,13 +127,15 @@ setup_file() {
 }
 
 teardown_file() {
-  local probe
+  local probe rc=0
+  cancel_unfinished "$BATS_FILE_TMPDIR/replay-started" "$BATS_FILE_TMPDIR/replay-finished" || rc=$?
   if [ -f "$BATS_FILE_TMPDIR/probe" ]; then
     probe="$(cat "$BATS_FILE_TMPDIR/probe")"
     # Only the probe's own files, by name, and then its empty directory.
     hv rm -f -- "$probe/a1" "$probe/a2" "$probe/a3" "$probe/b1" "$probe/b2" || true
     hv rmdir -- "$probe" || true
   fi
+  return "$rc"
 }
 
 setup() {
