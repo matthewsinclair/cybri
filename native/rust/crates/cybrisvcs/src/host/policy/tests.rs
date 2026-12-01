@@ -5,7 +5,6 @@ use crate::host::approval::tests::key_line;
 use crate::host::{TOOL_TEXT_MAX, TOOLS_MAX, VERSION};
 use crate::job::files::TMPDIR;
 use crate::model::grant::EffectClass;
-use crate::model::ids::Rev;
 use crate::model::verbs::{ArgType, ArgsShape, OptionName, OptionShape, ValuesShape};
 use crate::model::work::{Does, Each, ITEM, OnFail, Run, Step, Workspace};
 use crate::wire::ErrorKind;
@@ -1363,4 +1362,26 @@ fn the_approver_is_an_identity_and_its_public_key() {
     parse(&with(&["approver"], short)),
     Err(FileError::ApproverKey(KeyError::Words))
   ));
+}
+
+// AT-081d276e.50: the policy's soe is the host's SOE version, a full git
+// revision: SHA-1 or SHA-256 hex. A file that leaves it out declares none.
+// A short id, a branch, or a null is a refusal, so the host never takes a
+// version that can name another tree later (ST9bc6d82/081d).
+#[test]
+fn the_policy_s_soe_is_a_full_revision_or_none_and_never_a_short_id_or_a_null() {
+  assert_eq!(parse(&file().to_string()).unwrap().policy.soe, None);
+  for hex in [Rev::SHA1_HEX, Rev::SHA256_HEX] {
+    let full = "a".repeat(hex);
+    let read = parse(&with(&["soe"], json!(full))).unwrap();
+    assert_eq!(read.policy.soe, Some(Rev::parse(&full).unwrap()));
+  }
+  let short = "a".repeat(Rev::SHA1_HEX / 5);
+  for refused in [json!(short), json!("main"), json!(null)] {
+    let read = parse(&with(&["soe"], refused.clone()));
+    assert!(
+      matches!(read, Err(FileError::Shape(_))),
+      "{refused}: {read:?}"
+    );
+  }
 }

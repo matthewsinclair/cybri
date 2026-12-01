@@ -74,6 +74,7 @@ pub fn spec(dir: &TestDir, steps: Vec<Step>) -> JobSpec {
     },
     env: BTreeMap::from([("PATH".to_owned(), "/usr/bin:/bin".to_owned())]),
     secrets: None,
+    soe: None,
   }
 }
 

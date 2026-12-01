@@ -370,6 +370,7 @@ impl Host {
       surface: project.surface.clone(),
       env: project.env.clone(),
       secrets: job_secrets(&shared.policy, project, &work, shared.state.secrets()),
+      soe: shared.policy.soe.clone(),
       work,
     };
     write_spec(&dir, &spec).map_err(Refusal::internal)?;

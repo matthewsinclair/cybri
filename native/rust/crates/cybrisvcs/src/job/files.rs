@@ -104,6 +104,13 @@ pub struct JobSpec {
   /// left out when none get one.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub secrets: Option<JobSecrets>,
+  /// The SOE version that the host declared when it accepted the job
+  /// ([`Policy::soe`](crate::host::policy::Policy::soe)), or `None` when it
+  /// declared none. A job keeps it across a restart of cybrid onto another
+  /// image. The field is left out when it is none, and a spec that a host
+  /// wrote before the field reads as none.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub soe: Option<Rev>,
 }
 
 /// The secrets that a job's tasks get: where their values are, and for each
@@ -685,6 +692,7 @@ mod tests {
         ("HOME".to_owned(), "/home/cybri".to_owned()),
       ]),
       secrets: None,
+      soe: None,
     }
   }
 

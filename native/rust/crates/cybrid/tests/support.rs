@@ -206,6 +206,7 @@ pub(crate) fn policy() -> Fallible<Policy> {
     secrets: BTreeMap::new(),
     devbin_manifests: BTreeSet::new(),
     min_free_bytes: 0,
+    soe: None,
     projects: BTreeMap::from([(
       repo,
       Project {

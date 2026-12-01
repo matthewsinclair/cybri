@@ -27,6 +27,8 @@ mod mcp;
 mod restart;
 #[path = "send.rs"]
 mod send;
+#[path = "soe.rs"]
+mod soe;
 #[path = "stop.rs"]
 mod stop;
 #[path = "support.rs"]

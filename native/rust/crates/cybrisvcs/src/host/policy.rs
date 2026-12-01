@@ -34,7 +34,9 @@ use crate::model::calls::{Caller, LOCAL};
 use crate::model::config::{Config, ProjectConfig, VerbConfig};
 use crate::model::event::Millis;
 use crate::model::grant::{Ceiling, Widening, Widenings};
-use crate::model::ids::{HostName, IdentityName, LaneName, RepoName, SecretName, Sha256, VerbName};
+use crate::model::ids::{
+  HostName, IdentityName, LaneName, RepoName, Rev, SecretName, Sha256, VerbName,
+};
 use crate::model::lens::LensName;
 use crate::model::paths::plain_parts;
 use crate::model::refusal::Refusal;
@@ -84,6 +86,11 @@ pub struct Policy {
   /// space below it gets `disk_low`. Only that check reads it: a
   /// workspace's make does not. 0 keeps no floor.
   pub min_free_bytes: u64,
+  /// The SOE version of the host: the git revision of the flake that built
+  /// its image, which the image's policy declares, or `None` when the host
+  /// declares none. cybrid never makes one up. Each job that the host
+  /// accepts records it (ST9bc6d82/081d).
+  pub soe: Option<Rev>,
 }
 
 /// What the host's policy gives one agent identity: the projects that it
@@ -890,6 +897,8 @@ struct FileShape {
   projects: BTreeMap<RepoName, ProjectShape>,
   #[serde(default, deserialize_with = "not_null")]
   jobs_run_in: Option<String>,
+  #[serde(default, deserialize_with = "not_null")]
+  soe: Option<Rev>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -1104,9 +1113,14 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 /// - `jobs_run_in`: how cybrid starts each job's cymgr, `session` or
 ///   `systemd_user`, and session if the field is not there. Only a Linux
 ///   host takes systemd_user.
+/// - `soe`: the SOE version of the host, the full git revision of the flake
+///   that built its image ([`Policy::soe`]). The image's module writes it,
+///   and writes none for an image built from a tree with changes that are
+///   not committed. A short id, a branch, or a tag is refused.
 ///
-/// Each field is required, but for `identities`, `jobs_run_in`, and a
-/// program's `args`, and each count is at least 1.
+/// Each field is required, but for `identities`, `jobs_run_in`, `soe`, and
+/// a program's `args`, and each count is at least 1. A field that may be
+/// left out is never null.
 pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
   let file: FileShape = serde_json::from_str(text)?;
   let jobs_run_in = jobs_run_in(file.jobs_run_in.as_deref(), os == HostOs::Linux)?;
@@ -1185,6 +1199,7 @@ pub fn parse_for(text: &str, os: HostOs) -> Result<PolicyFile, FileError> {
     lanes,
     launcher: file.launcher,
     rules,
+    soe: file.soe,
   };
   policy.check()?;
   Ok(PolicyFile {
@@ -1243,8 +1258,8 @@ fn lanes(
 /// null in it. With `#[serde(default)]`, a field that is not there is
 /// `None`. So a null that a person wrote is not read as a field that is not
 /// there.
-fn not_null<'de, D: Deserializer<'de>>(de: D) -> Result<Option<String>, D::Error> {
-  String::deserialize(de).map(Some)
+fn not_null<'de, D: Deserializer<'de>, T: Deserialize<'de>>(de: D) -> Result<Option<T>, D::Error> {
+  T::deserialize(de).map(Some)
 }
 
 /// True for a path of a program in the workspace: a plain relative path
