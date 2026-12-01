@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-01 05:43Z
+heartbeat_at: 2026-12-01 09:27Z
 status: active
-focus: "Resume (ic, written at 2026-12-01 05:36Z by date -u, at vc's FOLD ORDER 25; localfold, the board stays active). ST1d6c2e2/81f8 is on main, with ic's issue closes in 4aa2aafc and doc B as e5f54279; ic's docs agree with main at b5058a3c. Open: hold 6, STaeb93a7 (the Swarm view), until package 1's slot in the next code cycle (decision 108), with its design draft in ic's scratch (swarm); issue Id5e5e97 (output schemas for three MCP tools), for the next code cycle (decision 106). ic has no branch, worktree, run, slot, ask, or background task. ic's scratch keeps only the measure's harness and stage (cc55, cc55-end12, cc55-live, cc55-tools, spike, tw) and swarm. First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call."
+focus: "Resume (ic, written at 2026-12-01 09:27Z by date -u, at vc's FOLD ORDER 26; localfold, the board stays active). The Swarm view (STaeb93a7) design and criteria AC-0.1 to AC-0.13 are on main as b0306926: the binary cybri-top (decision 117), libproc on macOS only (decision 116), CPU only with --cpu (decision 114). Open: hold 6, no code until package 1's slot in the next code cycle (decision 108); issue Id5e5e97 (output schemas for three MCP tools), for the next code cycle (decision 106). ic has no branch, worktree, run, slot, ask, or background task. ic's scratch keeps the measure's harness and stage (cc55, cc55-end12, cc55-live, cc55-tools, spike, tw) and swarm (with libproc-check). First step at the bounce: /in-session, pickup, then vc's word. Rules: never read the file that holds hv's API key; git grep only in the main checkout's root; no local path, address, or key on a board; book every cargo or bats run with the Desk; a final run is check all; run vc's names scan over each file of a commit on main; read each stamp off a clock in an earlier call."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method, with cc) has its slot in the next code cycle, after ST1d6c2e2/81f8 lands (hv's decision 108). Its design (draft 2) and its criteria AC-0.1 to AC-0.8 are on main as 8eed6e2b. hv's decision 109: no new right for the reach over ssh now, so the design stands as written. No code before that slot. (edited)
+- STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method and facts' use, with cc) has its slot in the next code cycle (hv's decision 108). Its design (the binary cybri-top, decisions 114, 116, and 117) and its criteria AC-0.1 to AC-0.13 are on main as b0306926. No code before that slot. (edited)
 
 ## Watch-outs
 

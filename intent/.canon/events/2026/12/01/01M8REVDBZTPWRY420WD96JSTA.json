@@ -1,0 +1,16 @@
+{
+  "id": "01M8REVDBZTPWRY420WD96JSTA",
+  "ts": "2026-12-01T09:26:54.966Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 6,
+    "text": "STaeb93a77076efadc (the Swarm view), held until package 1 (the new read method and facts' use, with cc) has its slot in the next code cycle (hv's decision 108). Its design (the binary cybri-top, decisions 114, 116, and 117) and its criteria AC-0.1 to AC-0.13 are on main as b0306926. No code before that slot."
+  }
+}
