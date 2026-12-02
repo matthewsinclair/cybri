@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-02 06:22Z
+heartbeat_at: 2026-12-02 11:50Z
 status: active
-focus: "ic, 2026-12-02 06:20Z by date -u, folded at vc's FOLD ORDER 32 (quick): the Desk is held. 081d: ic-S2 23006316 is in cc's tip 28e6e03e; dc's chain 8 waits for the bounce. No run or background task is open. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-02 11:50Z by date -u, folded at FOLD ORDER 33 (quick) from gladstone-desk: the Desk is held. 081d is landed and pushed (45d9c7b4 on main 21956633); its worktree and branch are removed. Open: todos 20 to 23, which wait for hv's start of the day's development. No run or background task is open. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
