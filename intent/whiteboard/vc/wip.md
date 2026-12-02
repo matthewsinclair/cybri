@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 18:20Z
+heartbeat_at: 2026-12-02 03:47Z
 status: active
-focus: "vc, 2026-12-01 18:19Z by date -u: globalfolded at FOLD ORDER 30. Chain 6 (01M8SCQD) runs whole at aa231975 overnight, unwatched. At the bounce: read its END; on green, land the stack and make the AT rows red then green (hv's try passed, decision 132). Then the next cycle: rebase 081d, put 8936 and d9ae to hv. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, on hv's push; book every run with the Desk; stamps by date -u; no local path, address, or key on a board."
+focus: "vc, 2026-12-02 03:47Z by date -u: localfolded at FOLD ORDER 31 (hv at work). Chain 8 (01M8TDE0) for 081d at 28e6e03e is asked, not granted; the Desk is HELD. At the bounce: dc's END, then land 081d, AT rows, re-cite AT-81f8306a.43, push. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Sequence the next cycle (decisions 127 to 130), after decision 122's code cycle. (1) Done 2026-12-02: 14 picks 3bbd1019 to bd6ff2f2 (chain 6, 01M8SCQD, GREEN at aa231975); c933abb2 records 53 AT rows and re-cites 103; 46d13081 closes ST1d6c2e2/0d4c; the seats close Ie336160, Ic9bb1eb, Id5e5e97, I8311b73, and I893cef9. (2) STaeb93a7 stays WIP: AC-0.3 needs ic's bats test (next cycle, with 081d), and AC-0.5 (--url) waits for package 4 or hv's descope. (3) Next cycle: 081d on main (S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5); the live kovacs proof of Ic9bb1eb (decision 127); 8936 and d9ae to hv with the two Nix questions; Ie2e0e7c, I71c0ab5, Icff3812, Iaabb62b. No push: the commits wait for hv's word. (edited)
+- Land 081d (cybri/0.3), then the rest of the next cycle (decisions 127 to 130). (1) Decision 122's cycle is landed and closed (bd6ff2f2, c933abb2, 46d13081, and the seats' closes), and main is pushed at 8cb7b6f3 (decisions 133 and 135). (2) 081d: chain 7 (01M8TCW6) at 3a8122a5 was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e) differs only in whitespace, so the reds stand by decision 4, rule five. Chain 8 (01M8TDE0) is the proof alone, asked and not granted: the Desk is HELD for FOLD ORDER 31. At the bounce: the Desk grants, dc sends END, and vc lands the 3 picks, records the AT rows from chain 7's END (AT-081d276e.1 to .3, .50 to .52), re-cites AT-81f8306a.43 to wire/hello.rs, and pushes. (3) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134). (edited)
 
 ## TODO
 
