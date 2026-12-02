@@ -1,9 +1,10 @@
 ---
 issue: Icff3812
 title: Test-code fixes from critic-shell at aa231975: a path split in top-live.bats, two reads with no reason in replay-guard.bats, and two Highlander notes
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-02
+closed: 2026-12-02
 reporter: Matthew Sinclair
 ---
 
@@ -30,6 +31,8 @@ The smaller points, for the same change:
 - tests/top-live.bats:130-131: live() skips when script gets no pty. A proof must require 0 skips for top-live.bats. In chain 6, all 5 of its tests passed, and none was skipped.
 
 Size: XS. Proof: one test shell run and the plants of the changed lines.
+
+Resolution: Landed as 8d2c1e2e (dc's 97a859a9): the test-code fixes from critic-shell's read at aa231975, with a new test of replay-guard.bats for AT-0d4c4793.102. Proof: dc's chain in slot 01M8VBR8, exit 0: try-macos --reds (32 cases, 107 plants), the lock probe's 2 plants, the bats plants guard-unread and pairs-lost red, then test all (RUST 814, SHELL 51 with 12 skipped) and check all green on the clean tip. probe.zsh's unit_active and top-live.bats's Linux branch are proved in the kovacs cycle.
 
 ---
 

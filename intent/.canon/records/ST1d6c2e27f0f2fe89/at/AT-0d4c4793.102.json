@@ -1,10 +1,10 @@
 {
   "id": "AT-0d4c4793.102",
   "kind": "test",
-  "file": "tests/replay-guard.bats:132",
+  "file": "tests/replay-guard.bats:133",
   "covers": [
     "AC-0d4c4793.4"
   ],
   "status": "green",
-  "note": "red: dc:d01 dc:d02 (runs/20261201T181355Z/red-dc-d01 red-dc-d02), chain 6 (01M8SCQD) at aa231975 in dc's scratch; green: chain 6 GREEN, test-clean and test-all of run 20261201T181355Z at aa231975 (SHELL seal green); landed on main by vc 2026-12-02"
+  "note": "red: dc:d01 dc:d02 (runs/20261201T181355Z/red-dc-d01 red-dc-d02), chain 6 (01M8SCQD) at aa231975 in dc's scratch; green: chain 6 GREEN, test-clean and test-all of run 20261201T181355Z at aa231975 (SHELL seal green); landed on main by vc 2026-12-02. Again at Icff3812 (dc's 97a859a9, landed as 8d2c1e2e): red with plants guard-unread (sha256 baca6401) and pairs-lost (sha256 a1141c94), green on the clean tip, in chain slot 01M8VBR8 of dc, 2026-12-02 12:48:54Z to 13:01:16Z."
 }
