@@ -1,13 +1,25 @@
 #!/bin/sh
 # proof: the surface of the project proof, for the spike on kovacs
 # (ST1d6c2e2/530a and ab5b). install.zsh puts this file in one commit of the
-# project's mirror. Each verb holds its task for a set time and then passes,
-# so that a proof can restart cybrid, or stop the job's unit, while the job
-# runs. It has no pipeline, so it sets no pipefail, which dash does not have.
+# project's mirror. Each hold verb holds its task for a set time and then
+# passes, so that a proof can restart cybrid, or stop the job's unit, while
+# the job runs. grow holds its task for grow_hold seconds, so that a proof
+# can restart cybrid first, and then touches grow_bytes at once, more than
+# the proof lane's limit of memory in policy.json.in, so that systemd ends
+# the task at the limit (Ic9bb1eb). It has no pipeline, so it sets no
+# pipefail, which dash does not have.
 set -eu
+# step2.bats reads these two lines, and checks grow_bytes against the lane's
+# limit in the host's policy before its submit.
+grow_hold=120
+grow_bytes=3221225472
 case "$*" in
   "hold short") sleep 30 ;;
   "hold long") sleep 900 ;;
+  "grow")
+    sleep "$grow_hold"
+    exec dd if=/dev/zero of=/dev/null bs="$grow_bytes" count=1
+    ;;
   *)
     printf 'proof: no verb is named %s\n' "$*" >&2
     exit 2

@@ -35,7 +35,8 @@
       "surface": {"path": "bin/proof", "args": []},
       "verbs": {
         "hold short": {"class": "read", "lens": null, "secrets": [], "args": {"options": {}, "values": null}},
-        "hold long": {"class": "read", "lens": null, "secrets": [], "args": {"options": {}, "values": null}}
+        "hold long": {"class": "read", "lens": null, "secrets": [], "args": {"options": {}, "values": null}},
+        "grow": {"class": "read", "lens": null, "secrets": [], "args": {"options": {}, "values": null}}
       },
       "lane": "proof",
       "env": {"PATH": "/usr/bin:/bin"}

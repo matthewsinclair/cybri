@@ -32,7 +32,10 @@
 # (unset_head_names, replay.bash). A replay that fails after its submit
 # cancels the job through the client in teardown_file (cancel_unfinished,
 # replay.bash), so that no job runs on with no test that waits for it
-# (I893cef9).
+# (I893cef9). After the gates' job, a second job, of the verb grow of the
+# project proof, runs through a second restart of cybrid, and systemd ends
+# it at its lane's limit of memory (Ic9bb1eb). It needs no cancel: its
+# bound ends it GROW_SPARE_S after its hold.
 #
 # setup_file replays once, and keeps each answer in ANSWERS. CYBRI_STEP2_KEEP
 # names a directory that the answers are copied to. CYBRI_STEP2_ANSWERS
@@ -79,6 +82,11 @@ BOUND_TIMES=2
 # the job as running: the host makes the job's workspace from its mirror
 # first.
 UNIT_WAIT_S=300
+
+# The seconds of the grow job's bound over its hold: the time that systemd
+# takes to end the task at the limit, with room to spare. A grow job that
+# systemd does not end stops at this bound.
+GROW_SPARE_S=120
 
 setup_file() {
   local missing
@@ -217,7 +225,7 @@ found() {
 # replay: the client, the bridge, and one job of the gates on kovacs, with
 # the answers kept in ANSWERS.
 replay() {
-  local tool key host probe policy pairs repository bound seconds rev1 rev2 clone request job unit rc deadline pid
+  local tool key host probe policy pairs repository bound seconds rev1 rev2 clone request job unit pid
   for tool in ssh ssh-keygen git jq; do
     command -v "$tool" >/dev/null || {
       printf 'step 2 needs %s\n' "$tool" >&2
@@ -338,10 +346,84 @@ replay() {
   }
   job="$(jq -r '.job' "$ANSWERS/submit.out")"
 
-  # The submit answers when the host accepts the job, and the job's unit
-  # starts after the host makes the job's workspace. So the restart waits
-  # until kovacs's cybrid lists the job as running, with its unit, within
-  # UNIT_WAIT_S, to come while the job runs.
+  # The submit's connection has closed. Now a restart of cybrid's unit, which
+  # also sends SIGTERM to each systemd-run in it, while the job runs.
+  unit="$(listed "$job")" || return 1
+  printf '%s\n' "$unit" >"$ANSWERS/unit"
+  restart_during "" "$unit" || return 1
+
+  # On new connections: the wait, the result, and the status.
+  wait_end wait $(($(date +%s) + bound + 120)) "$job" client "$ANSWERS/known-good" || return 1
+  keep result client "$ANSWERS/known-good" result "$job" --budget "$BUDGET"
+  keep status client "$ANSWERS/known-good" status "$job" --budget "$BUDGET"
+  # The host now holds the new commit, so a send carries nothing.
+  keep send-held client "$ANSWERS/known-good" send devbin "$rev2" --clone "$clone"
+  pid="$(cat "$ANSWERS/pid-after.out")"
+  printf '%s\n' "$pid" >"$ANSWERS/cybrid.pid"
+
+  grow "$policy" || return 1
+}
+
+# grow <policy>: Ic9bb1eb's live case (AC-0d4c4793.3). A job of the verb
+# grow of the project proof, which holds its task for grow_hold seconds and
+# then touches grow_bytes, more than the proof lane's limit of memory. A
+# restart of cybrid comes inside the hold, so systemd ends the task at the
+# limit after the restart, and the restarted host reads the unit's end. The
+# agent's grant lacks proof, so the host's own user submits the job, through
+# hv's own ssh and the cybri beside cybrid on kovacs. The job's bound is
+# GROW_SPARE_S over the hold, so a job that systemd does not end stops at
+# its bound, and needs no cancel. The answers' names start with grow-.
+grow() {
+  local policy="$1" proof hold bytes limit cybri rev request job unit
+  proof="$ROOT/spike/kovacs/proof/bin/proof"
+  hold="$(sed -n 's/^grow_hold=\([1-9][0-9]*\)$/\1/p' "$proof")"
+  bytes="$(sed -n 's/^grow_bytes=\([1-9][0-9]*\)$/\1/p' "$proof")"
+  [ -n "$hold" ] && [ -n "$bytes" ] || {
+    printf 'no grow_hold or grow_bytes in %s\n' "$proof" >&2
+    return 1
+  }
+  limit="$(jq -r '.lanes[.projects.proof.lane].memory_max_bytes | numbers' "$policy")"
+  [ -n "$limit" ] && [ "$limit" -lt "$bytes" ] || {
+    printf 'the proof lane'\''s limit of memory in the policy, %s, is not under grow_bytes, %s\n' "${limit:-none}" "$bytes" >&2
+    return 1
+  }
+  jq -e '.projects.proof.verbs | has("grow")' "$policy" >/dev/null || {
+    printf 'the policy on kovacs has no verb grow for the project proof\n' >&2
+    return 1
+  }
+  cybri="${CYBRI_STEP2_CYBRID%/*}/cybri"
+  keep grow-rev hv git --git-dir "$(jq -r '.projects.proof.repository' "$policy")" rev-parse --verify 'main^{commit}'
+  exited grow-rev 0 || return 1
+  rev="$(cat "$ANSWERS/grow-rev.out")"
+  jq -n -c --arg rev "$rev" --argjson bound $((hold + GROW_SPARE_S)) '{
+    workspace: {repo: "proof", rev: $rev},
+    bound_s: $bound,
+    steps: [{does: {run: {verb: "grow", args: [], bound_s: $bound}}}]
+  }' >"$ANSWERS/grow-work.json"
+  request="step2-grow-$(date -u +%Y%m%dT%H%M%SZ)"
+  printf '%s\n' "$request" >"$ANSWERS/grow-request"
+  keep grow-submit hv "$cybri" submit --request "$request" --work - <"$ANSWERS/grow-work.json"
+  exited grow-submit 0 || return 1
+  job="$(jq -r '.job' "$ANSWERS/grow-submit.out")"
+
+  unit="$(listed "$job")" || return 1
+  printf '%s\n' "$unit" >"$ANSWERS/grow-unit"
+  restart_during grow- "$unit" || return 1
+
+  wait_end grow-wait $(($(date +%s) + hold + GROW_SPARE_S + 120)) "$job" hv "$cybri" || return 1
+  keep grow-result hv "$cybri" result "$job" --budget "$BUDGET"
+  # A failed unit that the host reset is unloaded: systemd no longer knows
+  # it. A failed unit that nobody reset stays loaded.
+  keep grow-load hv systemctl --user show -p LoadState --value "$unit"
+}
+
+# listed <job>: the job's unit, once kovacs's cybrid lists the job as
+# running with its unit, within UNIT_WAIT_S. The submit answers when the
+# host accepts the job, and the job's unit starts after the host makes the
+# job's workspace, so a restart that must come while the job runs waits for
+# this first.
+listed() {
+  local job="$1" unit deadline
   deadline=$(($(date +%s) + UNIT_WAIT_S))
   until unit="$(unit_of "$job")"; do
     [ "$(date +%s)" -lt "$deadline" ] || {
@@ -350,42 +432,50 @@ replay() {
     }
     sleep 2
   done
-  printf '%s\n' "$unit" >"$ANSWERS/unit"
+  printf '%s\n' "$unit"
+}
 
-  # The submit's connection has closed. Now a restart of cybrid's unit, which
-  # also sends SIGTERM to each systemd-run in it, while the job runs.
-  keep unit-before hv systemctl --user is-active "$unit"
-  keep pid-before hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
-  keep restart hv systemctl --user restart "$CYBRI_STEP2_UNIT"
+# restart_during <prefix> <unit>: a restart of cybrid's unit while the job's
+# unit runs, and a wait of at most 60 s until cybrid answers facts again. It
+# keeps whether the job's unit is active, and cybrid's main pid, before and
+# after the restart, and the restart, as <prefix>unit-before,
+# <prefix>pid-before, <prefix>restart, <prefix>unit-after, and
+# <prefix>pid-after. The last error of the wait for facts is in
+# <prefix>restart-facts.err.
+restart_during() {
+  local prefix="$1" unit="$2" deadline
+  keep "${prefix}unit-before" hv systemctl --user is-active "$unit"
+  keep "${prefix}pid-before" hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
+  keep "${prefix}restart" hv systemctl --user restart "$CYBRI_STEP2_UNIT"
   deadline=$(($(date +%s) + 60))
-  until client "$ANSWERS/known-good" facts >/dev/null 2>"$ANSWERS/restart-facts.err"; do
+  until client "$ANSWERS/known-good" facts >/dev/null 2>"$ANSWERS/${prefix}restart-facts.err"; do
     [ "$(date +%s)" -lt "$deadline" ] || {
       printf "cybrid did not answer facts within 60 s of its restart; cybri's last error: %s\n" \
-        "$(cat "$ANSWERS/restart-facts.err")" >&2
+        "$(cat "$ANSWERS/${prefix}restart-facts.err")" >&2
       return 1
     }
     sleep 1
   done
-  keep unit-after hv systemctl --user is-active "$unit"
-  keep pid-after hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
+  keep "${prefix}unit-after" hv systemctl --user is-active "$unit"
+  keep "${prefix}pid-after" hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
+}
 
-  # On new connections: the wait, the result, and the status.
-  deadline=$(($(date +%s) + bound + 120))
+# wait_end <name> <deadline> <job> <cybri>...: waits for the job's end, on a
+# new connection each time, through the cybri that the rest of the arguments
+# name, 60 s at a time, until the epoch second <deadline>. It keeps the last
+# wait's answer as <name>.json and its errors as <name>.err.
+wait_end() {
+  local name="$1" deadline="$2" job="$3" rc
+  shift 3
   while :; do
     rc=0
-    client "$ANSWERS/known-good" wait "$job" --bound 60 >"$ANSWERS/wait.json" 2>"$ANSWERS/wait.err" || rc=$?
-    [ "$rc" -ne 0 ] || break
+    "$@" wait "$job" --bound 60 >"$ANSWERS/$name.json" 2>"$ANSWERS/$name.err" || rc=$?
+    [ "$rc" -ne 0 ] || return 0
     [ "$rc" -eq "$WAIT_BOUND_EXIT" ] && [ "$(date +%s)" -lt "$deadline" ] || {
       printf 'cybri wait exited %s for job %s\n' "$rc" "$job" >&2
       return 1
     }
   done
-  keep result client "$ANSWERS/known-good" result "$job" --budget "$BUDGET"
-  keep status client "$ANSWERS/known-good" status "$job" --budget "$BUDGET"
-  # The host now holds the new commit, so a send carries nothing.
-  keep send-held client "$ANSWERS/known-good" send devbin "$rev2" --clone "$clone"
-  pid="$(cat "$ANSWERS/pid-after.out")"
-  printf '%s\n' "$pid" >"$ANSWERS/cybrid.pid"
 }
 
 # exited <name> <code>: the kept command <name> exited with <code>.
@@ -480,4 +570,22 @@ exited() {
   exited result "$(exit_of incomplete)"
   holds "$ANSWERS/result.out" '.reasons.total == 1 and .reasons.items[0].why == {skipped: {count: $skipped}}' \
     --argjson skipped "$(field skipped)"
+}
+
+@test "the grow job's unit ran through a restart of cybrid, so systemd ended it after the restart (Ic9bb1eb, AT-0d4c4793.59)" {
+  exited grow-restart 0
+  [ "$(cat "$ANSWERS/grow-unit-before.out")" = active ]
+  [ "$(cat "$ANSWERS/grow-unit-after.out")" = active ]
+  [ "$(cat "$ANSWERS/grow-pid-before.out")" != "$(cat "$ANSWERS/grow-pid-after.out")" ]
+}
+
+@test "a job that systemd ends at its lane's limit of memory after a restart ends at the memory limit, not lost (Ic9bb1eb, AC-0d4c4793.3, AT-0d4c4793.60)" {
+  exited grow-result "$(exit_of incomplete)"
+  holds "$ANSWERS/grow-result.out" '.state == "ended" and .verdict == "incomplete"'
+  holds "$ANSWERS/grow-result.out" '.reasons.total == 1 and .reasons.items[0].why == "memory_limit"'
+}
+
+@test "the restarted host resets the grow job's failed unit, so systemd unloads it (Ic9bb1eb, AC-0d4c4793.3, AT-0d4c4793.61)" {
+  exited grow-load 0
+  [ "$(cat "$ANSWERS/grow-load.out")" = not-found ]
 }
