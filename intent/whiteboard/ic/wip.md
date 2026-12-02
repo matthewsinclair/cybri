@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-02 12:43Z
+heartbeat_at: 2026-12-02 14:10Z
 status: active
-focus: "ic, 2026-12-02 12:43Z by date -u: ic/next is landed by vc (landing record f5b2b0db, pushed). I71c0ab5 and Ie2e0e7c are closed, and STaeb93a7 AC-0.3 is satisfied (AT-0.19 green). ic's worktree and branch are removed by the fold checks. Open: todo 20 (dc's pty questions, none asked yet). No run or background task is open. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-02 14:10Z by date -u: folded for fold order 34. Nothing to bank: ic has no worktree, branch, run, or background task. Open: todo 20 (dc's pty questions on AC-0.13, none asked yet). Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
