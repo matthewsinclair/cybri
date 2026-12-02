@@ -1,0 +1,15 @@
+{
+  "id": "01M8TDTSH488PR50CEXEV8BTNA",
+  "ts": "2026-12-02T03:47:34.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "081d's proof (ST9bc6d82), chain 8, held by vc's FOLD ORDER 31 (dc, 2026-12-02 03:47Z by date -u).\n- RESUME: chain 8 is asked as 01M8TDE0 and not granted. Its wrapper is stopped. At the bounce, relaunch run-chain8.zsh with the same ask id and tip, by setsid, and send START to vc and the Desk.\n- Tip 28e6e03e on cc/frame-b5: cc-S3 on ic-S2 23006316 on S1 736e6253 on main bd6ff2f2. It is chain 7's tip 3a8122a5 plus two rustfmt wraps, whitespace alone, checked.\n- Chain 8 is the proof alone by vc's decision 4, rule five: build, test all, check all. Step 0 dry-applies the 6 sets as a check, and plants none. Drivers chain8.zsh e1f6a275 and run-chain8.zsh 488b635d, in dc's scratch. Bound 1800 s. Worktree dc-chain7 on branch dc/chain8.\n- Chain 7 (01M8TCW6, at 3a8122a5): each of the 6 red sets (cc 21 to 23, ic 1 to 3) failed as planned, and test-clean and test-all were green. Only check-all's FORMAT seal was red. Its AT rows stand for the landing (vc): AT-081d276e.1, .2, .3, .50, .51, .52, and AT-81f8306a.43 at wire/hello.rs:138.\n- At chain 8's END: send vc the run dir and each seal. After the landing: remove worktree dc-chain7 and branches dc/chain7 and dc/chain8 by the fold rules."
+  }
+}

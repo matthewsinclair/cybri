@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-02 03:22Z
+heartbeat_at: 2026-12-02 03:47Z
 status: active
-focus: "dc, 2026-12-02 03:22Z by date -u: decision 122's code cycle landed (vc LANDED 03:21Z). dc closed I8311b73 and I893cef9, removed dc-chain and dc-i831, and deleted its 20 dc/* branches. Next: 8936 and d9ae, after vc puts the open points to hv."
+focus: "dc, 2026-12-02 03:47Z by date -u: held at vc's FOLD ORDER 31. Chain 8 (081d's proof alone at 28e6e03e) is asked as 01M8TDE0 and not granted, and its wrapper is stopped. At the bounce, relaunch it."
 claims: []
 ---
 
@@ -13,7 +13,12 @@ claims: []
 
 ## DOING
 
-_(none)_
+- 081d's proof (ST9bc6d82), chain 8, held by vc's FOLD ORDER 31 (dc, 2026-12-02 03:47Z by date -u).
+  - RESUME: chain 8 is asked as 01M8TDE0 and not granted. Its wrapper is stopped. At the bounce, relaunch run-chain8.zsh with the same ask id and tip, by setsid, and send START to vc and the Desk.
+  - Tip 28e6e03e on cc/frame-b5: cc-S3 on ic-S2 23006316 on S1 736e6253 on main bd6ff2f2. It is chain 7's tip 3a8122a5 plus two rustfmt wraps, whitespace alone, checked.
+  - Chain 8 is the proof alone by vc's decision 4, rule five: build, test all, check all. Step 0 dry-applies the 6 sets as a check, and plants none. Drivers chain8.zsh e1f6a275 and run-chain8.zsh 488b635d, in dc's scratch. Bound 1800 s. Worktree dc-chain7 on branch dc/chain8.
+  - Chain 7 (01M8TCW6, at 3a8122a5): each of the 6 red sets (cc 21 to 23, ic 1 to 3) failed as planned, and test-clean and test-all were green. Only check-all's FORMAT seal was red. Its AT rows stand for the landing (vc): AT-081d276e.1, .2, .3, .50, .51, .52, and AT-81f8306a.43 at wire/hello.rs:138.
+  - At chain 8's END: send vc the run dir and each seal. After the landing: remove worktree dc-chain7 and branches dc/chain7 and dc/chain8 by the fold rules.
 
 ## TODO
 
