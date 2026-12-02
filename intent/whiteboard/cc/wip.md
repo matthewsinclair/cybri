@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-02 03:17Z
+heartbeat_at: 2026-12-02 03:47Z
 status: active
 focus: "Folded (cc, 2026-12-01 18:17Z by date -u, at vc's FOLD ORDER 30, globalfold). Hold for vc's bounce. Then: /in-session, pickup, and vc's word on chain 6's END. Nothing in flight. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The next cycle's 081d line on main bd6ff2f2 (decision 122's cycle landed 2026-12-02): S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5 on cc/frame-b5 (patch-id 48b90c47f978, as 1df46ae8). cc's soe plant sets 21 to 23 dry-apply. No run until vc books one. (edited)
+- The next cycle's 081d line on main bd6ff2f2: S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e on cc/frame-b5 (patch-id 48b90c47f978). Chain 7 (01M8TCW6) at 3a8122a5 was red on format alone. The two rustfmt wraps are folded into S1 and ic-S2. Sets 21 to 23 dry-apply at 28e6e03e. vc decides the rerun. (edited)
 
 ## TODO
 
