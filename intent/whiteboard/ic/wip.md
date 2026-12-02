@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-02 03:47Z
+heartbeat_at: 2026-12-02 06:20Z
 status: active
-focus: "ic, 2026-12-02 03:47Z by date -u, folded at vc's FOLD ORDER 31 (quick): the Desk is held. 081d on bd6ff2f2: S1 736e6253, ic-S2 23006316; cc rebases cc-S3; dc books chain 8, the proof alone, after the bounce. No run or background task is open. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-02 06:20Z by date -u, folded at vc's FOLD ORDER 32 (quick): the Desk is held. 081d: ic-S2 23006316 is in cc's tip 28e6e03e; dc's chain 8 waits for the bounce. No run or background task is open. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST9bc6d82/081d (cybri/0.3), next code cycle: on main bd6ff2f2 after chain 7 (01M8TCW6) went red on format alone and one autosquash folded in both wraps: S1 736e6253, ic-S2 23006316 on ic/soe; cc rebases cc-S3 onto ic-S2. dc books chain 8, the proof alone, at cc's tip. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b; the sets dry-apply at 23006316. (edited)
+- ST9bc6d82/081d (cybri/0.3), next code cycle: on main bd6ff2f2 after chain 7 (01M8TCW6) went red on format alone and one autosquash folded in both wraps: S1 736e6253, ic-S2 23006316 on ic/soe. cc's rebased tip 28e6e03e holds ic-S2. dc's chain 8 (the proof alone at 28e6e03e, ask 01M8TDE0) waits for the bounce; then vc lands 081d. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b; the sets dry-apply at 23006316. (edited)
 
 ## TODO
 
