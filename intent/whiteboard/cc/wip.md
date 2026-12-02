@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-02 07:44Z
+heartbeat_at: 2026-12-02 11:50Z
 status: active
-focus: "Close-out only (cc, 2026-12-02 07:44Z by date -u). 081d landed: cc-S3 is 3d1fd085 on main, pushed at 21956633 (vc, 07:44Z). cc removed the cc-soe worktree by the fold's checks and deleted cc/frame-b5. Hold at close-out only until hv's next word. Todo 24 (Iaabb62b) waits for vc to place it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "Folded (cc, 2026-12-02 11:50Z by date -u, at FOLD ORDER 33, quick, from gladstone-desk). Hold for the bounce. Scope: close-out only until hv starts the day's development through the Desk. Open: todo 24 (Iaabb62b), which vc places in a cycle. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
