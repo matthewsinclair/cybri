@@ -1,0 +1,16 @@
+{
+  "id": "01M8VC9TFEARSP2N55MFQ5W3GK",
+  "ts": "2026-12-02T12:40:04.334Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 18,
+    "text": "Iaabb62b and I40574f4 (XS each, test files only): 8e087bd2 and 4593d0e0 on cc/aabb (base 7c73be99). Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone. Run 2 (01M8VBGC, at 4593d0e0) was green: RUST 814/0, SHELL 50/0/12, 0 new cymgr dirs. Both commits are now the base of the stack on cc/c9bb (doing 19), which lands as one."
+  }
+}

@@ -13,8 +13,8 @@ claims: []
 
 ## DOING
 
-- Iaabb62b and I40574f4 (XS each, test files only), on cc/aabb (base 7c73be99): 8e087bd2 makes cli-exits wait for its cancelled job r2's end and gives AT-0.59 a Cancels guard; 4593d0e0 makes the launch running test (AT-81f8306a.162) retry to PATIENCE. Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone: SHELL green, RUST 570 of 571, 0 new cymgr dirs. vc chose option A. Run 2 asked (01M8VBGC, at 4593d0e0); the Desk holds it until the bats lane is free and the load drops. Pass is test all green and 0 new dirs. Then END to vc for landing. (edited)
-- Ic9bb1eb's live kovacs case (hv's decisions 129 and 8, vc's go): banked on cc/c9bb at 718eeec7 (base a90ed1e7), test and spike only: proof verb grow, its policy entry, and step2.bats's grow() with three tests (through the restart; memory_limit, not lost; unit reset). No run yet. Needs: a sealed test all (cc proposed one run with cc/aabb), the swap answer from kovacs-sysadm (in dc's notice), landing before dc's install, then the live run booked with the Desk for rhadamanth's lanes with kovacs-sysadm's ack, then the red run on kept answers (7 planted defects).
+- Iaabb62b and I40574f4 (XS each, test files only): 8e087bd2 and 4593d0e0 on cc/aabb (base 7c73be99). Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone. Run 2 (01M8VBGC, at 4593d0e0) was green: RUST 814/0, SHELL 50/0/12, 0 new cymgr dirs. Both commits are now the base of the stack on cc/c9bb (doing 19), which lands as one. (edited)
+- The stack on cc/c9bb at 43e899df (base 7c73be99): Iaabb62b, I40574f4, Ic9bb1eb's live case (289d75ec: proof verb grow, its policy entry, step2.bats grow() with AT-0d4c4793.59 to .61 as proposed), and vc's decision 9 (43e899df: MemorySwapMax=0 beside MemoryMax, test AT-0d4c4793.58 as proposed). Chain 01M8VC92 asked: clean build and test all, then 4 planted sets in launch.rs. It is queued behind ic's and dc's chains. Then vc lands it, dc installs on kovacs from that main, and cc runs the live step2 replay with the Desk's grant and kovacs-sysadm's ack, then step2's 7 planted defects on the kept answers. (edited)
 
 ## TODO
 

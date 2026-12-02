@@ -1,0 +1,16 @@
+{
+  "id": "01M8VC9V04T23D5958PR04W7NF",
+  "ts": "2026-12-02T12:40:04.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "The stack on cc/c9bb at 43e899df (base 7c73be99): Iaabb62b, I40574f4, Ic9bb1eb's live case (289d75ec: proof verb grow, its policy entry, step2.bats grow() with AT-0d4c4793.59 to .61 as proposed), and vc's decision 9 (43e899df: MemorySwapMax=0 beside MemoryMax, test AT-0d4c4793.58 as proposed). Chain 01M8VC92 asked: clean build and test all, then 4 planted sets in launch.rs. It is queued behind ic's and dc's chains. Then vc lands it, dc installs on kovacs from that main, and cc runs the live step2 replay with the Desk's grant and kovacs-sysadm's ack, then step2's 7 planted defects on the kept answers."
+  }
+}
