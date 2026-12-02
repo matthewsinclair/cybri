@@ -332,6 +332,10 @@ fn a_spinning_group_and_a_sleeping_task_give_cpu_time_within_cc_s_bounds() {
   );
   let step = each(script, &["spin", "sleep"], &gate).unwrap();
   let id = submit_steps(&facade, "r1", vec![step]).unwrap();
+  let _cancels = Cancels {
+    facade: &facade,
+    job: id.clone(),
+  };
   let first = all_running(&facade, &id).unwrap();
   thread::sleep(WINDOW);
   let second = row_of(&facade, &id).unwrap();

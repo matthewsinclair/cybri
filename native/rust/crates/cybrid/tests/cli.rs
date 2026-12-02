@@ -256,6 +256,10 @@ fn result_exits_by_the_verdict_and_not_yet_while_the_job_runs_and_a_refusal_exit
   assert_eq!(early.verdict, None);
   let cancelled = cybri(&home, &["cancel", &held], b"").unwrap();
   assert_eq!(cancelled.exit, Exit::Answered, "{cancelled:?}");
+  // cancel returns when the cancel is on disk, and the job ends later, once
+  // the host has made its workspace. The test waits for that end, so no
+  // write in the job's workspace outlives the test's directory.
+  ended(&home, &held).unwrap();
 
   // The host has no job of this id, and refuses the call.
   let unknown = cybri(&home, &["status", "j999999"], b"").unwrap();
