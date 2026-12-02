@@ -1,0 +1,16 @@
+{
+  "id": "01M8TCC01Q79TCF7TW1X9TFRAQ",
+  "ts": "2026-12-02T03:22:01.143Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Sequence the next cycle (decisions 127 to 130), after decision 122's code cycle. (1) Done 2026-12-02: 14 picks 3bbd1019 to bd6ff2f2 (chain 6, 01M8SCQD, GREEN at aa231975); c933abb2 records 53 AT rows and re-cites 103; 46d13081 closes ST1d6c2e2/0d4c; the seats close Ie336160, Ic9bb1eb, Id5e5e97, I8311b73, and I893cef9. (2) STaeb93a7 stays WIP: AC-0.3 needs ic's bats test (next cycle, with 081d), and AC-0.5 (--url) waits for package 4 or hv's descope. (3) Next cycle: 081d on main (S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5); the live kovacs proof of Ic9bb1eb (decision 127); 8936 and d9ae to hv with the two Nix questions; Ie2e0e7c, I71c0ab5, Icff3812, Iaabb62b. No push: the commits wait for hv's word."
+  }
+}

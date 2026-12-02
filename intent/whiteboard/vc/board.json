@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Land the code cycle of decision 122 (ST1d6c2e2/0d4c4793 and STaeb93a7), then sequence the next cycle (decisions 128 to 130). (1) Chain 6 (01M8SCQD) runs whole at aa231975 overnight, unwatched, with chain.zsh f11e0695. At the bounce: read its END in dc's scratch, c122/runs/20261201T181355Z. On green, land the stack on main by cherry-pick, check each patch-id, make the AT rows red then green from the seats' TSVs (ic's AT-0.18 among them), and re-cite AT-81f8306a.43 if 081d has landed. hv's try of cybri-top --live passed (decision 132), so nothing else holds the landing. On red, route the failure to its bank's owner. (2) The next cycle: 081d's line on ic-B5 1548a7ea (cc-S1 df74d933, ic-S2 cc2ec7eb, cc-S3 1df46ae8, cybri/0.3) is rebased onto main after the landing. Put dc's 8936 and d9ae (a Nix devShell and Nix packages, size S each) to hv with two questions: the flake's first inputs, and a Rust overlay. Add ic's issues Ie2e0e7c (an unreachable row's layout) and I71c0ab5 (fatline::client's 500 ms bound). Then the kovacs test install under a new notice, a live step2.bats run, 2bc7's first image, and gyges's update to 0.3. (3) After the landing: cc finds which tests leave the 272 cymgr-* dirs in TMPDIR, and vc sends the Desk a clean-up plan. (4) The push of 35+ commits after ab5d185d waits for hv's push.",
+      "text": "Sequence the next cycle (decisions 127 to 130), after decision 122's code cycle. (1) Done 2026-12-02: 14 picks 3bbd1019 to bd6ff2f2 (chain 6, 01M8SCQD, GREEN at aa231975); c933abb2 records 53 AT rows and re-cites 103; 46d13081 closes ST1d6c2e2/0d4c; the seats close Ie336160, Ic9bb1eb, Id5e5e97, I8311b73, and I893cef9. (2) STaeb93a7 stays WIP: AC-0.3 needs ic's bats test (next cycle, with 081d), and AC-0.5 (--url) waits for package 4 or hv's descope. (3) Next cycle: 081d on main (S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5); the live kovacs proof of Ic9bb1eb (decision 127); 8936 and d9ae to hv with the two Nix questions; Ie2e0e7c, I71c0ab5, Icff3812, Iaabb62b. No push: the commits wait for hv's word.",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-12-01T18:16:51.782Z"
+      "edited_at": "2026-12-02T03:27:52.998Z"
     },
     {
       "node": "vc",
