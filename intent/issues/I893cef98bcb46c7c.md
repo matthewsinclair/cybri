@@ -1,9 +1,10 @@
 ---
 issue: I893cef9
 title: step2.bats submits a real job when a name of its head has no value
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-01
+closed: 2026-12-02
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ The change: before the replay, setup_file checks that each CYBRI_STEP2_ name of 
 A second point for the same change: when the replay fails after the submit, setup_file cancels the job through the client before it returns, so a failed replay leaves no job running.
 
 Size: XS.
+
+Resolution: Fixed on main by afda22bc (dc-1 of hv's decision 122, ST1d6c2e2/0d4c4793). Before the replay, setup_file in tests/step2.bats checks each CYBRI_STEP2_ name of the file's head, less ANSWERS and KEEP, and fails before any call to kovacs with each name that has no value. A replay that fails after its submit cancels its job. AT-0d4c4793.102 to .104 (tests/replay-guard.bats) were red under dc:d01 to dc:d06 and green in proof chain 6 (01M8SCQD) at aa231975, landed by vc at 2026-12-02 03:21Z.
 
 ---
 

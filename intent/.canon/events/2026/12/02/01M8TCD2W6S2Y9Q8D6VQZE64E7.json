@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCD2W6S2Y9Q8D6VQZE64E7",
+  "ts": "2026-12-02T03:22:36.806Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages). They wait until vc puts the open points to hv. Also the critic-shell read of dc's shell files at aa231975 (decision 122, landed): 3 critical in test code, tests/top-live.bats:125 (the Linux branch splits the run.sh path in script's shell) and tests/replay-guard.bats:140 and :219 (read -d '' ... || true with no reason comment), and 9 recommendations. No finding on the zsh lines of 886785e7. The report is in dc's scratch. vc decides if they become an issue for the next cycle."
+  }
+}

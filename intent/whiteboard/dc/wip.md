@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-01 18:17Z
-status: paused
-focus: "dc, 2026-12-01 18:17Z by date -u, folded at vc's FOLD ORDER 30: chain 6 (01M8SCQD) at aa231975 runs unwatched overnight; at the bounce, read its END and send it to vc. Rules: boards hold no local path, address, or key; names scan before each commit; book every run with the Desk; stamps by date -u."
+heartbeat_at: 2026-12-02 03:22Z
+status: active
+focus: "dc, 2026-12-02 03:22Z by date -u: decision 122's code cycle landed (vc LANDED 03:21Z). dc closed I8311b73 and I893cef9, removed dc-chain and dc-i831, and deleted its 20 dc/* branches. Next: 8936 and d9ae, after vc puts the open points to hv."
 claims: []
 ---
 
@@ -13,21 +13,11 @@ claims: []
 
 ## DOING
 
-- The code cycle of hv's decision 122: dc's banks and the stack's one proof chain (dc, at vc's FOLD ORDER 30, 2026-12-01 18:17Z by date -u). (edited)
-  - RESUME: chain 6 at aa231975 runs unwatched. At the bounce, read its END and send it to vc.
-  - Chain 6 is ask 01M8SCQD, started 18:13:55Z: alone, bound 7200 s, chain.zsh f11e0695, run-chain.zsh 92ca298e. Its driver releases the slot at its END.
-  - dc's banks on dc/c122 at ad4fd5f6: dc-2 6f501e38 (I8311b73, AT-0d4c4793.100 and .101), dc-1 2efea429 (I893cef9, AT-0d4c4793.102 to .104), dc-3 8ae9b6af (AC-0.13, tests/top-live.bats, AT-0.100 to .104).
-  - dc/chain aa231975 on main's d6fbbc87: cc's stack to cc-B3c 26dcc881, ic-B4 1595160a, ic-B5 fa98fadf, dc-2 886785e7, dc-1 d6f49d4f, dc-3 468143d1, and the lock aa231975. Each pick has its source's patch-id. Compile try 01M8SCP6 at aa231975 is green.
-  - The sums: cc 627874a5, ic plant 2f7c97d6, ic plan 5512ee04, dc a26bd78e. All 37 sets apply dry at aa231975.
-  - On a green END: send vc the run dir, each set's verdict, check all, and the AT TSV (dc's rows recomputed at the tip, with ic's and cc's). Then run critic-shell on the zsh at the tip. On a red: send vc the cause, its kind, the fix and its bank, and the new sums. Book no run before vc reads it.
-  - hv's try of cybri-top --live (decision 131) uses a copy outside the chain's target. Do not touch it until the landing.
-  - Open with the landing: issues I8311b73 and I893cef9 close when vc lands dc-2 and dc-1.
-  - After the landing: delete the old bank and chain tips of this cycle (dc/c122-* and dc/chain-*), and dc/530a-w2 and dc/977d-chain1. Each holds one commit that main does not hold.
-  - Next cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages). They wait until vc puts the open points to hv.
+_(none)_
 
 ## TODO
 
-_(none)_
+- Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages). They wait until vc puts the open points to hv. Also the critic-shell read of dc's shell files at aa231975 (decision 122, landed): 3 critical in test code, tests/top-live.bats:125 (the Linux branch splits the run.sh path in script's shell) and tests/replay-guard.bats:140 and :219 (read -d '' ... || true with no reason comment), and 9 recommendations. No finding on the zsh lines of 886785e7. The report is in dc's scratch. vc decides if they become an issue for the next cycle.
 
 ## Holds
 
