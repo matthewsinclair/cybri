@@ -1,0 +1,16 @@
+{
+  "id": "01M8VDHHNT69RKGSAB0N0AS16V",
+  "ts": "2026-12-02T13:01:46.042Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "Icff3812 (the critic-shell test-code fixes) is banked as 97a859a9 on dc/icff. Its chain was green in the Desk's slot 01M8VBR8, 12:48Z to 13:01Z: test all RUST 814 and SHELL 51 passed with 0 failed, check all green, try-macos --reds, and 4 plants red as planned. The END is with vc for landing. The Linux-only parts (probe.zsh, top-live.bats's Linux branch) are proved in the kovacs cycle."
+  }
+}

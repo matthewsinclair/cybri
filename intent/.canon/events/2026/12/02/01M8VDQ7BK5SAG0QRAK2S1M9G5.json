@@ -1,0 +1,16 @@
+{
+  "id": "01M8VDQ7BK5SAG0QRAK2S1M9G5",
+  "ts": "2026-12-02T13:04:52.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Next code cycle (hv's decisions 128 and 129, vc decision 8): 8936 (the devShell) and d9ae (the Nix packages), banked untested as 49e37f3d on dc/nix (native/nix: flake.nix on nixos-26.11, measure.zsh, README.md). kovacs: act 1 (Nix 2.34.3) is done. Act 2 (the test install of cybri 0.3, the probe, and a test shell of top-live.bats) waits for cc's grow change on main, vc's sha, and hv's go for the two key lines; dc's notice 2 follows then. Act 4 locks and builds the flake and runs the measure. In the next bank that touches spike/kovacs/try-macos.zsh, re-cite the AT rows that the gate only follows. Size S + S."
+  }
+}

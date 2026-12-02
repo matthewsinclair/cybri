@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Icff3812 (the critic-shell test-code fixes) is built on dc/icff, on main's tip, and is not committed yet. Its proof is one test shell run with plants, in one stack and one chain with 8936 and d9ae (vc's word). The chain holds until hv answers dc's three Nix questions (the build host, the flake's inputs, and the Rust toolchain), or until vc says to run Icff3812 alone. The probe.zsh change runs only on Linux, so its proof waits for the kovacs cycle (decision 129).
+_(none)_
 
 ## TODO
 
-- Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages), after vc puts the open points to hv. Also issue Icff3812: the test-code fixes from the critic-shell read of dc's shell files at aa231975 (tests/top-live.bats:125, tests/replay-guard.bats:140 and :219, two Highlander notes, and the smaller points). Size XS. (edited)
+- Next code cycle (hv's decisions 128 and 129, vc decision 8): 8936 (the devShell) and d9ae (the Nix packages), banked untested as 49e37f3d on dc/nix (native/nix: flake.nix on nixos-26.11, measure.zsh, README.md). kovacs: act 1 (Nix 2.34.3) is done. Act 2 (the test install of cybri 0.3, the probe, and a test shell of top-live.bats) waits for cc's grow change on main, vc's sha, and hv's go for the two key lines; dc's notice 2 follows then. Act 4 locks and builds the flake and runs the measure. In the next bank that touches spike/kovacs/try-macos.zsh, re-cite the AT rows that the gate only follows. Size S + S. (edited)
 
 ## Holds
 
