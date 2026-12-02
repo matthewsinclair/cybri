@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-02T03:47:00Z:v0.69: vc - fold 31, chain 8 for 081d waits"
+verblock: "2026-12-02T06:21:00Z:v0.70: vc - fold 32, chain 8 for 081d asks again at the bounce"
 ---
 
 # Work In Progress
@@ -18,7 +18,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST9bc6d82: the Agentic Build Swarm. The next cycle (decisions 128 to 130).**
 
-- 081d (cybri/0.3): chain 7 (01M8TCW6) was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316) differs only in whitespace. Chain 8 (01M8TDE0), the proof alone, is asked and waits for the bounce. On green, vc lands 081d, records its AT rows, re-cites AT-81f8306a.43, and pushes.
+- 081d (cybri/0.3): chain 7 (01M8TCW6) was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316) differs only in whitespace. Chain 8, the proof alone, has no standing ask: the Desk denied 01M8TDE0 at fold 31, and dc asks again at the bounce of fold 32. On green, vc lands 081d, records its AT rows, re-cites AT-81f8306a.43, and pushes.
 - The live kovacs proof of Ic9bb1eb's fix (decision 127).
 - Issues Icff3812 (dc, test code from critic-shell) and Iaabb62b (cc, two tests leave a cymgr-* dir).
 - dc's 8936 (a Nix devShell) and d9ae (Nix packages), size S each, go to hv with two questions: the flake's first inputs, and a Rust overlay.

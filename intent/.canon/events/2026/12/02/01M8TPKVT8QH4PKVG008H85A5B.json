@@ -1,0 +1,16 @@
+{
+  "id": "01M8TPKVT8QH4PKVG008H85A5B",
+  "ts": "2026-12-02T06:21:04.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "Land 081d (cybri/0.3), then the rest of the next cycle (decisions 127 to 130). (1) Decision 122's cycle is landed and closed (bd6ff2f2, c933abb2, 46d13081, and the seats' closes), and main is pushed at 8cb7b6f3 (decisions 133 and 135). (2) 081d: chain 7 (01M8TCW6) at 3a8122a5 was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e) differs only in whitespace, so the reds stand by decision 4, rule five. Chain 8, the proof alone, has no standing ask: the Desk denied 01M8TDE0 at fold 31. FOLD ORDER 32 holds the Desk from 06:19Z. At the bounce: dc asks again with the same named set, the Desk grants, dc sends END, and vc lands the 3 picks, records the AT rows from chain 7's END (AT-081d276e.1 to .3, .50 to .52), re-cites AT-81f8306a.43 to wire/hello.rs, and pushes. (3) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134)."
+  }
+}

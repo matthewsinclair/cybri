@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "60618034-0510-4132-87d6-1531bcefde73",
-    "heartbeat_at": "2026-12-02T03:47:21.990Z",
+    "heartbeat_at": "2026-12-02T06:21:08.723Z",
     "status": "active",
-    "focus": "vc, 2026-12-02 03:47Z by date -u: localfolded at FOLD ORDER 31 (hv at work). Chain 8 (01M8TDE0) for 081d at 28e6e03e is asked, not granted; the Desk is HELD. At the bounce: dc's END, then land 081d, AT rows, re-cite AT-81f8306a.43, push. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board.",
+    "focus": "vc, 2026-12-02 06:21Z by date -u: localfolded at FOLD ORDER 32 (hv back; estate localfold and compact before today's work). The Desk is HELD. Chain 8 for 081d has no standing ask (01M8TDE0 denied at fold 31); dc asks again at the bounce. Then: dc's END, land 081d, AT rows, re-cite AT-81f8306a.43, push on the Desk's word. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "Land 081d (cybri/0.3), then the rest of the next cycle (decisions 127 to 130). (1) Decision 122's cycle is landed and closed (bd6ff2f2, c933abb2, 46d13081, and the seats' closes), and main is pushed at 8cb7b6f3 (decisions 133 and 135). (2) 081d: chain 7 (01M8TCW6) at 3a8122a5 was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e) differs only in whitespace, so the reds stand by decision 4, rule five. Chain 8 (01M8TDE0) is the proof alone, asked and not granted: the Desk is HELD for FOLD ORDER 31. At the bounce: the Desk grants, dc sends END, and vc lands the 3 picks, records the AT rows from chain 7's END (AT-081d276e.1 to .3, .50 to .52), re-cites AT-81f8306a.43 to wire/hello.rs, and pushes. (3) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134).",
+      "text": "Land 081d (cybri/0.3), then the rest of the next cycle (decisions 127 to 130). (1) Decision 122's cycle is landed and closed (bd6ff2f2, c933abb2, 46d13081, and the seats' closes), and main is pushed at 8cb7b6f3 (decisions 133 and 135). (2) 081d: chain 7 (01M8TCW6) at 3a8122a5 was red on FORMAT alone, and each red set failed as planned. The new tip 28e6e03e (S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e) differs only in whitespace, so the reds stand by decision 4, rule five. Chain 8, the proof alone, has no standing ask: the Desk denied 01M8TDE0 at fold 31. FOLD ORDER 32 holds the Desk from 06:19Z. At the bounce: dc asks again with the same named set, the Desk grants, dc sends END, and vc lands the 3 picks, records the AT rows from chain 7's END (AT-081d276e.1 to .3, .50 to .52), re-cites AT-81f8306a.43 to wire/hello.rs, and pushes. (3) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134).",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-12-02T03:47:21.861Z"
+      "edited_at": "2026-12-02T06:21:04.712Z"
     },
     {
       "node": "vc",
