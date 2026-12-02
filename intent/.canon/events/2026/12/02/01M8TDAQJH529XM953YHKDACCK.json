@@ -1,0 +1,15 @@
+{
+  "id": "01M8TDAQJH529XM953YHKDACCK",
+  "ts": "2026-12-02T03:38:48.273Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The push of 2026-12-02 and its four allow lines (hv decision, 2026-12-02 by 03:38Z, in vc's window, by question dialog). The push scan of the 67 commits after ab5d185d gave 10 findings of the email pattern, and none is a real address: 8 are the systemd unit form user@1000.service in the cgroup tests (job/peak.rs, host/usage/tests.rs), and 2 are the stub agent@kovacs.stub in tests/replay-guard.bats. hv chose \"Allow and push (Recommended)\": vc adds the four allow lines that cover the 10 to the names file, runs push-scanned --check again, and pushes the 67 commits if it is clean. Source: hv in vc's window. Wording: vc's; the words in double quotes are the option hv chose."
+  }
+}

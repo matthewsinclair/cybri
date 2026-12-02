@@ -1,0 +1,15 @@
+{
+  "id": "01M8TDAQM8XJC2346F5HDHGPTY",
+  "ts": "2026-12-02T03:38:48.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "STaeb93a7's AC-0.5 stays open (hv decision, 2026-12-02 by 03:38Z, in vc's window, by question dialog). AC-0.5 is cybri-top --url: the graph on loopback with a token. It is package 4, the web view, which is not built and waits for hv's word on packages 1 to 3. hv chose \"Keep it open (Recommended)\": AC-0.5 stays on STaeb93a7 until package 4 is built, and the thread stays open for AC-0.3 too. Source: hv in vc's window. Wording: vc's; the words in double quotes are the option hv chose."
+  }
+}

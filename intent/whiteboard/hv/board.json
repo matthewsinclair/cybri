@@ -1179,6 +1179,22 @@
       "text": "hv's try of cybri-top --live passes, and the stack lands as it is (hv directive 1 and decision 131). hv ran ic's recipe in a plain terminal on rhadamanth, on dc's frozen copy of the release cybri-top (sha256 c7c360a7, chain 4's clean build at b19c582a, whose cybri-top, cybrisvcs, and lock equal aa2f2a6f's), and sent vc two screenshots and the text of steps 5 and 6. vc then put two questions to hv by the question dialog in vc's window, answered by 17:58Z by vc's clock. One: \"Did q, Ctrl-C and the short-window resize (steps 1, 3 and 4) also work, with your prompt and typing normal after?\" hv chose 'All worked': \"q and Ctrl-C closed the screen cleanly, and the short window showed 'shown N of 12 rows'. I take this as your word on the try's behaviour.\" Two: \"On an unreachable host, the error text fills the JOB column and pushes STATE, TASKS, CPU%, MEM and AGE far right, with nothing under them (your two screenshots). Land as it is, or have ic change the layout first?\" hv chose 'Land as is (Recommended)': \"The stack lands at chain 5's END if all else is green. ic files an issue for the layout of an unreachable row, eg the error in a FAULT line under the row, or cut to the JOB column's width. It goes into the next cycle with 081d. No extra chain.\" The other options were 'Something was off', 'Not tried yet', and 'Fix before landing' (ic changes the layout now, a new try, and chain 5 again). So vc lands the stack at chain 5's END if it is green, and ic files the layout issue for the next cycle. Source: hv on 2026-12-01, by the question dialog in vc's window. Wording: vc's; the labels in single quotes are vc's, and the text in double quotes is the text on hv's screen.",
       "state": "live",
       "recorded_at": "2026-12-01T17:59:02.312Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 133,
+      "text": "The push of 2026-12-02 and its four allow lines (hv decision, 2026-12-02 by 03:38Z, in vc's window, by question dialog). The push scan of the 67 commits after ab5d185d gave 10 findings of the email pattern, and none is a real address: 8 are the systemd unit form user@1000.service in the cgroup tests (job/peak.rs, host/usage/tests.rs), and 2 are the stub agent@kovacs.stub in tests/replay-guard.bats. hv chose \"Allow and push (Recommended)\": vc adds the four allow lines that cover the 10 to the names file, runs push-scanned --check again, and pushes the 67 commits if it is clean. Source: hv in vc's window. Wording: vc's; the words in double quotes are the option hv chose.",
+      "state": "live",
+      "recorded_at": "2026-12-02T03:38:48.273Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 134,
+      "text": "STaeb93a7's AC-0.5 stays open (hv decision, 2026-12-02 by 03:38Z, in vc's window, by question dialog). AC-0.5 is cybri-top --url: the graph on loopback with a token. It is package 4, the web view, which is not built and waits for hv's word on packages 1 to 3. hv chose \"Keep it open (Recommended)\": AC-0.5 stays on STaeb93a7 until package 4 is built, and the thread stays open for AC-0.3 too. Source: hv in vc's window. Wording: vc's; the words in double quotes are the option hv chose.",
+      "state": "live",
+      "recorded_at": "2026-12-02T03:38:48.328Z"
     }
   ],
   "sent": [],
