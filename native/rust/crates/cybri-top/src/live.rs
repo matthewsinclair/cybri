@@ -188,7 +188,8 @@ pub fn quits(key: &KeyEvent) -> bool {
 
 /// The lines of a table's text that fit `height` lines: its header lines
 /// and its columns' line, then the rows that fit. When the rows do not fit,
-/// the last line says "shown X of Y rows".
+/// the last line says "shown X of Y rows", where a note under a row is a row
+/// of the frame too.
 pub fn fitted(table: &Table, height: usize) -> Vec<String> {
   let text = swarm::text(table);
   let lines: Vec<String> = text.lines().map(str::to_owned).collect();
@@ -197,7 +198,7 @@ pub fn fitted(table: &Table, height: usize) -> Vec<String> {
   }
   let fixed = table.header.len() + 1;
   let room = height.saturating_sub(fixed + 1);
-  let total = table.rows.len();
+  let total = lines.len() - fixed;
   let mut shown: Vec<String> = lines.into_iter().take(fixed + room).collect();
   shown.push(format!("shown {room} of {total} rows"));
   shown.truncate(height);

@@ -103,19 +103,23 @@ fn the_live_screen_ends_at_q_or_ctrl_c_and_says_what_a_frame_left_out() {
   assert!(!others.iter().any(quits));
   let header = vec!["SWARM".to_owned()];
   let rows: Vec<Vec<String>> = (0..10).map(|row| vec![row.to_string()]).collect();
+  // A note under a row is a row of the frame too (Ie2e0e7c).
+  let notes = BTreeMap::from([(0, "unreachable: no socket".to_owned())]);
   let table = Table {
     header: header.clone(),
     columns: vec!["HOST"],
     rows: rows.clone(),
+    notes: notes.clone(),
   };
   let room = 3;
   let height = header.len() + 1 + room + 1;
   let lines = fitted(&table, height);
   assert_eq!(lines.len(), height, "{lines:?}");
-  let last = format!("shown {room} of {} rows", rows.len());
+  let framed = rows.len() + notes.len();
+  let last = format!("shown {room} of {framed} rows");
   assert_eq!(lines.last(), Some(&last), "{lines:?}");
   let all = fitted(&table, usize::MAX);
-  assert_eq!(all.len(), header.len() + 1 + rows.len());
+  assert_eq!(all.len(), header.len() + 1 + framed);
   let refused = live_check(&options(&[LIVE]), false);
   assert_eq!(refused, Err(UsageError::NoTerminal));
   assert!(refused.unwrap_err().to_string().contains(JSON));

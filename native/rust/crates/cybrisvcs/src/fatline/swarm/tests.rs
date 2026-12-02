@@ -232,3 +232,59 @@ fn the_header_s_counts_equal_the_rows_of_the_table() {
   let more = table(&swarm, wide).rows.len() - shown.rows.len();
   assert_eq!(more, tasks + owns);
 }
+
+/// The width of the narrow terminal in Ie2e0e7c's test.
+const NARROW_SCREEN: usize = 80;
+
+/// Ie2e0e7c: a host's fault, and a fault of a host's jobs, each go on a line
+/// of their own under the host's row, so the columns keep their widths and
+/// the columns' line fits a narrow screen. The JSON keeps the fault whole.
+#[test]
+fn a_host_s_fault_goes_under_its_row_and_the_columns_fit_a_narrow_screen() {
+  let long = "x".repeat(NARROW_SCREEN);
+  let down = Fault::Failed(long.clone());
+  let jobs_down = Fault::Failed(long);
+  let reached = Reached {
+    hello: hello(&[Method::Facts.as_str(), Method::Jobs.as_str()]),
+    facts: Ok(facts()),
+    jobs: Some(Err(jobs_down.clone())),
+  };
+  let mut swarm = swarm_at(STEP_NS, 0);
+  swarm.hosts.push(node("far", Err(down.clone())));
+  swarm.hosts.push(node("half", Ok(reached)));
+  let shown = table(&swarm, Shape::default());
+  let (host, job) = (Column::Host as usize, Column::Job as usize);
+  let place_of = |name: &str| shown.rows.iter().position(|row| row[host] == name).unwrap();
+  let notes = [
+    (place_of("far"), down.words()),
+    (place_of("half"), format!("jobs {}", jobs_down.words())),
+  ];
+  assert_eq!(shown.notes, BTreeMap::from(notes.clone()));
+  for (place, _) in &notes {
+    assert!(
+      shown.rows[*place][job].is_empty(),
+      "{:?}",
+      shown.rows[*place]
+    );
+  }
+  let printed = text(&shown);
+  let lines: Vec<&str> = printed.lines().collect();
+  let columns = lines[shown.header.len()];
+  assert!(columns.chars().count() <= NARROW_SCREEN, "{columns:?}");
+  for name in &shown.columns {
+    assert!(columns.contains(name), "{columns:?} has no {name}");
+  }
+  for (_, note) in &notes {
+    let under = format!("{NOTE_INDENT}{note}");
+    let at = lines.iter().position(|line| *line == under).unwrap();
+    assert!(
+      lines[at - 1].contains("far") || lines[at - 1].contains("half"),
+      "{lines:?}"
+    );
+  }
+  let json = serde_json::to_value(&swarm).unwrap();
+  assert_eq!(
+    json["hosts"][1]["fault"],
+    serde_json::to_value(&down).unwrap()
+  );
+}

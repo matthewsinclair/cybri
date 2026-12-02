@@ -356,8 +356,8 @@ pub struct Shape {
   pub cpu: bool,
 }
 
-/// The view as one table: its header lines, the names of its columns, and
-/// its rows, each with one cell for each column.
+/// The view as one table: its header lines, the names of its columns, its
+/// rows, each with one cell for each column, and the notes under its rows.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Table {
   /// The header lines, above the table.
@@ -366,6 +366,9 @@ pub struct Table {
   pub columns: Vec<&'static str>,
   /// The rows.
   pub rows: Vec<Vec<String>>,
+  /// A line under a row and outside the columns, by the index of its row: a
+  /// host's fault, whose words are too long for a column (Ie2e0e7c).
+  pub notes: BTreeMap<usize, String>,
 }
 
 /// Renders the swarm as one table, in the order of its hosts and of each
@@ -380,29 +383,39 @@ pub fn table(swarm: &Swarm, shape: Shape) -> Table {
   for host in &swarm.hosts {
     host_rows(host, shape, &mut rows);
   }
+  let notes = rows
+    .iter_mut()
+    .enumerate()
+    .filter_map(|(place, row)| row.note.take().map(|note| (place, note)))
+    .collect();
   let rows = rows.into_iter().map(|row| row.cells(shape)).collect();
   Table {
     header: header(swarm),
     columns,
     rows,
+    notes,
   }
 }
 
-/// One row before it is cut to the shape: a cell for each column.
+/// One row before it is cut to the shape: a cell for each column, and the
+/// note under it, if it has one.
 #[derive(Default)]
-struct Row([String; Column::ALL.len()]);
+struct Row {
+  cells: [String; Column::ALL.len()],
+  note: Option<String>,
+}
 
 impl Row {
   /// Puts `text` in the cell of `column`.
   fn set(&mut self, column: Column, text: String) {
-    self.0[column as usize] = text;
+    self.cells[column as usize] = text;
   }
 
   /// The cells of the columns that a table of `shape` has.
   fn cells(self, shape: Shape) -> Vec<String> {
     Column::ALL
       .into_iter()
-      .zip(self.0)
+      .zip(self.cells)
       .filter(|(column, _)| column.shown(shape))
       .map(|(_, cell)| cell)
       .collect()
@@ -416,7 +429,7 @@ fn host_rows(host: &HostNode, shape: Shape, rows: &mut Vec<Row>) {
   let cybrid = host.cybrid.as_deref().unwrap_or(NO_VALUE);
   row.set(Column::Cybrid, cybrid.to_owned());
   if let Some(fault) = &host.fault {
-    row.set(Column::Job, fault.words());
+    row.note = Some(fault.words());
     rows.push(row);
     return;
   }
@@ -436,7 +449,7 @@ fn host_rows(host: &HostNode, shape: Shape, rows: &mut Vec<Row>) {
       }
     }
     Some(Reading::Failed(fault)) => {
-      row.set(Column::Job, format!("jobs {}", fault.words()));
+      row.note = Some(format!("jobs {}", fault.words()));
       rows.push(row);
     }
     Some(Reading::NotServed) | None => {
@@ -618,8 +631,12 @@ fn host_line(host: &HostNode) -> Option<String> {
   Some(line)
 }
 
+/// The indent of a note under its row.
+const NOTE_INDENT: &str = "  ";
+
 /// Prints a table: its header lines, then its columns and rows, each column
-/// as wide as its widest cell.
+/// as wide as its widest cell, and each note on its own line under its row.
+/// A note gives no column its width.
 pub fn text(table: &Table) -> String {
   let mut widths: Vec<usize> = table.columns.iter().map(|name| name.len()).collect();
   for row in &table.rows {
@@ -637,8 +654,11 @@ pub fn text(table: &Table) -> String {
   };
   let mut lines = table.header.clone();
   lines.push(line(table.columns.clone()));
-  for row in &table.rows {
+  for (place, row) in table.rows.iter().enumerate() {
     lines.push(line(row.iter().map(String::as_str).collect()));
+    if let Some(note) = table.notes.get(&place) {
+      lines.push(format!("{NOTE_INDENT}{note}"));
+    }
   }
   lines.join("\n") + "\n"
 }
