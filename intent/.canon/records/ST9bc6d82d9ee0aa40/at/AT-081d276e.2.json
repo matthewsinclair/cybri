@@ -1,0 +1,10 @@
+{
+  "id": "AT-081d276e.2",
+  "kind": "test",
+  "file": "native/rust/crates/cybri/src/mcp/tests.rs:1489",
+  "covers": [
+    "AC-081d276e.1"
+  ],
+  "status": "green",
+  "note": "Test: the_words_of_cybri_facts_are_the_docs_of_facts. Red: it fails in set ic:1 of chain 7, slot 01M8TCW6HCXK5F7MTP2WKTMV4K (dc's scratch, 20261202/c081d/runs/20261202T033225Z), on 3a8122a5, which differs from the landed tip only in two rustfmt wraps (vc's decision 4, rule five). Green: chain 8, slot 01M8TT8E1KK02ENBKQ01TW6V5F (dc's scratch, 20261202/c081d/runs/20261202T074024Z): test all RUST 814 passed and SHELL 50 passed, 12 skipped, and check all, each seal green on 28e6e03e, landed on main as 3d1fd085."
+}

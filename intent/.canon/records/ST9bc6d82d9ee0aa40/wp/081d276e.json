@@ -3,7 +3,7 @@
   "origin": "01M8F45N82X8QB4P6VR5ZQAAN0",
   "title": "The SOE version in facts and in each job's record",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "Make the SOE version part of the protocol. cybrid reads the version that its image declares and returns it in facts, and each job's record carries it. A host with no SOE says so, and cybrid never makes a version up. The spike's design says that facts and proofs must carry versions, because more hosts mean more drift. The note identifies every run by its source revision, its SOE version, and its task parameters. The change is to the contract, so cc signs what it means and ic signs its shape. It needs the spike's step 1 (facts) and the model and wire unit. Owners: cc and ic.",
   "body": "",
   "preamble": ""

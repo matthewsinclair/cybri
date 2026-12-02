@@ -2,7 +2,7 @@
 wp_id: WP-081d
 title: The SOE version in facts and in each job's record
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-081d: The SOE version in facts and in each job's record

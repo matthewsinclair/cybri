@@ -1,0 +1,16 @@
+{
+  "id": "01M8TVAGEKTGP8T2GHX03J2JGX",
+  "ts": "2026-12-02T07:43:21.043Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The next cycle (decisions 127 to 130), held at close-out only until hv's next word and the new Desk seat. (1) 081d (cybri/0.3) is landed and done, 2026-12-02 07:43Z by date -u: picks cb2264c8, 45d9c7b4, 3d1fd085 (patch-ids equal to S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e). Proof: chain 8, 01M8TT8E1KK02ENBKQ01TW6V5F, green on 28e6e03e. Reds: chain 7, 01M8TCW6HCXK5F7MTP2WKTMV4K, by decision 4, rule five (two rustfmt wraps). AT-081d276e.1 to .3 and .50 to .52 are green, AT-81f8306a.43 is re-cited to wire/hello.rs, and AC-081d276e.1 and .2 are satisfied. (2) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134)."
+  }
+}
