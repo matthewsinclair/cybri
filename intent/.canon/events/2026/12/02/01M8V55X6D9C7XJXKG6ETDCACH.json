@@ -1,0 +1,15 @@
+{
+  "id": "01M8V55X6D9C7XJXKG6ETDCACH",
+  "ts": "2026-12-02T10:35:36.013Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The Desk is gladstone-desk, from 2026-12-02 07:53:28Z. hv gave it the Desk for the whole estate in the Desk's window, and confirmed it in vc's window at 10:35Z: \"Also, gladstone has The Desk\". devbin-vc works on devbin only. Each Cybri seat asks gladstone-desk for each slot with intent estate slots, and sends it START and END. Matters of kovacs and gyges for hv go through gladstone-desk. Source: hv. Wording: vc's. The words in double quotes are hv's."
+  }
+}

@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "60618034-0510-4132-87d6-1531bcefde73",
-    "heartbeat_at": "2026-12-02T06:22:34.452Z",
+    "heartbeat_at": "2026-12-02T10:35:23.437Z",
     "status": "active",
     "focus": "vc, 2026-12-02 06:21Z by date -u: localfolded at FOLD ORDER 32 (hv back; estate localfold and compact before today's work). The Desk is HELD. Chain 8 for 081d has no standing ask (01M8TDE0 denied at fold 31); dc asks again at the bounce. Then: dc's END, land 081d, AT rows, re-cite AT-81f8306a.43, push on the Desk's word. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board.",
     "claims": [],
@@ -659,6 +659,14 @@
       "text": "For hv's choice of the pool's architecture (ST9bc6d82, after G1): a Mac that builds Cybri after cc-B3a needs libclang (Xcode's command line tools), because libproc builds its bindings with bindgen. G1's read of gyges does not check it, so the pool's later act reads xcode-select -p and libclang on each Mac, and the price of each architecture names it.",
       "state": "live",
       "recorded_at": "2026-12-01T10:26:25.698Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 6,
+      "text": "The Desk is gladstone-desk, from 2026-12-02 07:53:28Z. hv gave it the Desk for the whole estate in the Desk's window, and confirmed it in vc's window at 10:35Z: \"Also, gladstone has The Desk\". devbin-vc works on devbin only. Each Cybri seat asks gladstone-desk for each slot with intent estate slots, and sends it START and END. Matters of kovacs and gyges for hv go through gladstone-desk. Source: hv. Wording: vc's. The words in double quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-12-02T10:35:36.013Z"
     }
   ],
   "sent": [
