@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "82518874-ffc9-440e-bdcb-1b88aab8093d",
-    "heartbeat_at": "2026-12-02T14:10:40.065Z",
+    "heartbeat_at": "2026-12-02T18:28:18.572Z",
     "status": "active",
-    "focus": "ic, 2026-12-02 14:10Z by date -u: folded for fold order 34. Nothing to bank: ic has no worktree, branch, run, or background task. Open: todo 20 (dc's pty questions on AC-0.13, none asked yet). Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
+    "focus": "ic, 2026-12-02 18:28Z by date -u: night fold. ic holds for the night: no slot ask, no run, no kovacs act. Nothing to bank: ic has no worktree, branch, run, or background task. Open: todo 20 (dc's pty questions on AC-0.13, none asked yet). Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
