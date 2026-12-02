@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCEH2NHC0R5HGE6JFBJAZA",
+  "ts": "2026-12-02T03:23:24.117Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21
+  }
+}

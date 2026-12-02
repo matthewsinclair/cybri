@@ -1,0 +1,16 @@
+{
+  "id": "01M8TCEHHCC41X2X3PS53DNBXY",
+  "ts": "2026-12-02T03:23:24.588Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 20,
+    "text": "Retire branch ic/d5e5 (f38fdf8b, the B1 before the fmt fold; its fix is on main as 4578adf1): only branch -D removes it, so it waits for vc's word. Answer any question of dc's on its pty test of AC-0.13."
+  }
+}

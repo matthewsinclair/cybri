@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "82518874-ffc9-440e-bdcb-1b88aab8093d",
-    "heartbeat_at": "2026-12-01T18:18:32.847Z",
-    "status": "paused",
-    "focus": "ic, 2026-12-01 18:18Z by date -u, folded at vc's FOLD ORDER 30 (globalfold). Decision 122's banks (B1, B2, B4, B5) land as they are by decision 132; 081d's line waits for the next cycle. No run, slot, or background task is open. Next, after vc's bounce: the AT TSV at the chain's END, then the landing todo. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
+    "heartbeat_at": "2026-12-02T03:23:24.708Z",
+    "status": "active",
+    "focus": "ic, 2026-12-02 03:23Z by date -u: decision 122's stack is on main; Id5e5e97 closed; ic-d5e5 and ic-jobs removed. 081d's line rebased onto bd6ff2f2 (ic-S2 135294ff); no run until vc books one. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -451,7 +451,8 @@
       "kind": "doing",
       "seq": 21,
       "text": "Code cycle of decision 122: ic's banks are in dc's chain and land as they are (hv's decision 132): ic-B1 f063a2f8 (Id5e5e97), ic-B2 5b83a565 (the method jobs), ic-B4 9f941a38 (cybri-top: snapshot, --cpu, --json), ic-B5 1548a7ea (--live, AT-0.18). At the chain's END: send vc the AT TSV, at-rows-ic.tsv in ic's scratch (swarm/chain). Red map sums: plant.zsh 2f7c97d6, red-plan.tsv 5512ee04, at-rows-ic.tsv a53faf8b.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-02T03:23:24.117Z",
       "recorded_at": "2026-12-01T11:55:20.821Z",
       "edited_at": "2026-12-01T18:18:18.041Z"
     },
@@ -459,19 +460,19 @@
       "node": "ic",
       "kind": "doing",
       "seq": 22,
-      "text": "ST9bc6d82/081d (cybri/0.3), next code cycle: ic-S2 cc2ec7eb on cc-S1 df74d933, on ic-B5 1548a7ea, with cc-S3 1df46ae8 on top. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, 3 sets, all test rust. It waits for its chain.",
+      "text": "ST9bc6d82/081d (cybri/0.3), next code cycle: rebased onto main bd6ff2f2 (2026-12-02, cc agreed): S1 948d31de, ic-S2 135294ff on ic/soe, each patch-id as before; cc rebases cc-S3 onto ic-S2. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b, 3 sets, all test rust; the sets dry-apply at 135294ff. No run until vc books one.",
       "state": "live",
       "recorded_at": "2026-12-01T11:55:20.915Z",
-      "edited_at": "2026-12-01T18:18:18.325Z"
+      "edited_at": "2026-12-02T03:23:24.323Z"
     },
     {
       "node": "ic",
       "kind": "todo",
       "seq": 20,
-      "text": "After decision 122's stack lands: close Id5e5e97; remove worktrees ic-d5e5 and ic-jobs by the fold checks (ic-soe stays for 081d); retire branch ic/d5e5 (f38fdf8b, the B1 before the fmt fold). Answer any question of dc's on its pty test of AC-0.13.",
+      "text": "Retire branch ic/d5e5 (f38fdf8b, the B1 before the fmt fold; its fix is on main as 4578adf1): only branch -D removes it, so it waits for vc's word. Answer any question of dc's on its pty test of AC-0.13.",
       "state": "live",
       "recorded_at": "2026-12-01T11:55:21.010Z",
-      "edited_at": "2026-12-01T18:18:18.570Z"
+      "edited_at": "2026-12-02T03:23:24.588Z"
     },
     {
       "node": "ic",
