@@ -1,0 +1,16 @@
+{
+  "id": "01M8TDD2HMZJ4E4T5GBBTDJEK7",
+  "ts": "2026-12-02T03:40:05.044Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 22,
+    "text": "ST9bc6d82/081d (cybri/0.3), next code cycle: on main bd6ff2f2 after chain 7 (01M8TCW6) went red on format alone and one autosquash folded in both wraps: S1 736e6253, ic-S2 23006316 on ic/soe; cc rebases cc-S3 onto ic-S2. dc books chain 8, the proof alone, at cc's tip. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b; the sets dry-apply at 23006316."
+  }
+}
