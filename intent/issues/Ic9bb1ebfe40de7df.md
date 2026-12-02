@@ -1,9 +1,10 @@
 ---
 issue: Ic9bb1eb
 title: A cybrid restart during a systemd_user job loses the job's end: its memory peak and its unit's result
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-01
+closed: 2026-12-02
 reporter: Matthew Sinclair
 ---
 
@@ -28,6 +29,8 @@ Tests:
 - A test of the peak's read on a fixture cgroup file.
 
 Size: S. It changes cc's Launcher and the host's resume. vc places it in the next code cycle.
+
+Resolution: Fixed by 126388d2 (part 2, the unit's end after a restart) and b46299a4 (part 1, cymgr writes the unit's memory peak and its pid) on main, landed by vc on 2026-12-02 in the code cycle of hv's decision 122 (ST1d6c2e2/0d4c4793). Resume::Watch and the live path read the unit's end through one function, and a failed unit is reset on both paths. cymgr writes memory_peak from its own cgroup into the job's directory. AT-0d4c4793.52 to .57 prove AC-0d4c4793.3: red on planted defects and green in proof chain 6 (01M8SCQD at aa231975). They run on rhadamanth with stubs for systemd and fixture cgroup files (hv's decision 125). The live proof, with the case of a job killed at its memory limit after a restart, is a step2.bats run in the next cycle on kovacs (hv's decision 127).
 
 ---
 
