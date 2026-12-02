@@ -2,14 +2,22 @@
 wp_id: WP-0d4c
 title: The code cycle of hv's decision 122: the fixes of Id5e5e97, Ie336160, Ic9bb1eb, I893cef9, and I8311b73
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-0d4c: The code cycle of hv's decision 122: the fixes of Id5e5e97, Ie336160, Ic9bb1eb, I893cef9, and I8311b73
 
 ## Objective
 
-_(not yet written)_
+Fix the five issues that hv's decision 122 put in one code cycle, and prove the fixes in one proof chain.
+
+- Id5e5e97: the answer words of three MCP tools come from their answer types' docs.
+- Ie336160: the host names a job's unit from the job's id.
+- Ic9bb1eb: cymgr records its unit's memory peak and its pid, and the host reads a unit's end after a restart.
+- I893cef9: step 2 checks each variable of its head before a replay, and cancels the job of a replay that fails after its submit.
+- I8311b73: with no cybrid and no service, the remove reads each job's lock.
+
+The cycle landed on main on 2026-12-02 (3bbd1019 to bd6ff2f2), with STaeb93a7's banks. Its proof is chain 6 (01M8SCQD), GREEN at aa231975.
 
 ## Acceptance
 
