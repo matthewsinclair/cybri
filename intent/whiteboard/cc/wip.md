@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Iaabb62b (XS, test files only), banked on cc/aabb at 8e087bd2 (base 7c73be99): cli-exits waits for its cancelled job r2's end; AT-0.59 holds a Cancels guard from its submit. Proof: one booked run (ask 01M8VAZ4), bin/devbin build then test all in the new worktree, with the count of cymgr-* dirs in TMPDIR before and after; pass is test all green and 0 new dirs. Then END to vc for landing.
+- Iaabb62b and I40574f4 (XS each, test files only), on cc/aabb (base 7c73be99): 8e087bd2 makes cli-exits wait for its cancelled job r2's end and gives AT-0.59 a Cancels guard; 4593d0e0 makes the launch running test (AT-81f8306a.162) retry to PATIENCE. Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone: SHELL green, RUST 570 of 571, 0 new cymgr dirs. vc chose option A. Run 2 asked (01M8VBGC, at 4593d0e0); the Desk holds it until the bats lane is free and the load drops. Pass is test all green and 0 new dirs. Then END to vc for landing. (edited)
 
 ## TODO
 
