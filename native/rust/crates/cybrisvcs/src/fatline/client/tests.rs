@@ -267,13 +267,22 @@ fn connect_reports_a_socket_where_no_cybrid_listens() {
   }
 }
 
-/// The wait for an answer to hello in the tests of the ssh endpoint: long
-/// enough for a script to start, and short for a peer that never answers.
+/// The wait for an answer to hello in the test of a peer that never answers.
+/// No test that needs a script to start or to write takes this wait: a
+/// `/bin/sh` under load can take longer than it to start (I71c0ab5).
 const SHORT_WAIT: Duration = Duration::from_millis(500);
 
 /// The failure of a connection through the ssh endpoint, which must fail.
+/// Each script in the place of ssh here ends the session itself, so the
+/// client waits the long bound [`REPLY_WAIT`] for it, and a slow start of
+/// the script changes no answer (I71c0ab5).
 fn failure(ssh: &Ssh) -> ClientError {
-  match Client::connect_within(&Endpoint::Ssh(ssh.clone()), &client_peer(), SHORT_WAIT) {
+  failure_within(ssh, REPLY_WAIT)
+}
+
+/// As [`failure`], with a wait of its own for the answer to hello.
+fn failure_within(ssh: &Ssh, wait: Duration) -> ClientError {
+  match Client::connect_within(&Endpoint::Ssh(ssh.clone()), &client_peer(), wait) {
     Err(error) => error,
     Ok(_) => panic!(
       "the client reached a cybrid through {}",
@@ -334,26 +343,43 @@ fn the_ssh_endpoint_gives_ssh_no_config_the_agent_s_key_alone_a_strict_check_a_k
   );
 }
 
+/// I71c0ab5: a peer that never answers hello ends the client after the wait,
+/// and well within the long bound. It reads nothing of the peer, so a slow
+/// start of the script changes no answer.
 #[test]
-fn a_peer_that_only_reads_gets_the_hello_and_no_more_and_the_client_ends_within_its_bound() {
+fn a_peer_that_never_answers_ends_the_client_within_its_bound() {
+  let dir = TestDir::new("ssh-never-answers");
+  let ssh = fake_ssh(dir.path(), "exec cat > /dev/null");
+  let start = Instant::now();
+  let error = failure_within(&ssh, SHORT_WAIT);
+  let took = start.elapsed();
+  assert!(matches!(error, ClientError::NoAnswer { .. }), "{error}");
+  assert!(
+    took >= SHORT_WAIT && took < REPLY_WAIT,
+    "the client ended after {took:?}"
+  );
+}
+
+/// I71c0ab5: the peer gets ssh's arguments, and the hello as the first line
+/// of the session. The script reads that one line, keeps it, and ends the
+/// session itself, so the test waits for the script and for no clock.
+#[test]
+fn a_peer_that_reads_gets_ssh_s_arguments_and_the_hello_first() {
   let dir = TestDir::new("ssh-reads");
   let args = dir.path().join("args");
   let input = dir.path().join("input");
   let ssh = fake_ssh(
     dir.path(),
     &format!(
-      "printf '%s\\n' \"$@\" > '{}'\nexec cat > '{}'",
+      "printf '%s\\n' \"$@\" > '{}'\nIFS= read -r line\nprintf '%s\\n' \"$line\" > '{}'\nexit 1",
       args.display(),
       input.display()
     ),
   );
-  let start = Instant::now();
   let error = failure(&ssh);
-  let took = start.elapsed();
-  assert!(matches!(error, ClientError::NoAnswer { .. }), "{error}");
   assert!(
-    took >= SHORT_WAIT && took < REPLY_WAIT,
-    "the client ended after {took:?}"
+    matches!(error, ClientError::NoBridge { status: 1, .. }),
+    "the client gave {error}"
   );
   let given: Vec<String> = fs::read_to_string(&args)
     .unwrap()
@@ -370,7 +396,7 @@ fn a_peer_that_only_reads_gets_the_hello_and_no_more_and_the_client_ends_within_
   assert_eq!(
     sent.iter().filter(|byte| **byte == b'\n').count(),
     1,
-    "the peer got more than the hello: {}",
+    "the script kept more than one line: {}",
     String::from_utf8_lossy(&sent)
   );
   let Ok(Message::Request(hello)) = decode_line(sent.strip_suffix(b"\n").unwrap()) else {
