@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-02 07:24Z
+heartbeat_at: 2026-12-02 07:44Z
 status: active
-focus: "Bounced (cc, 2026-12-02 07:24Z by date -u, vc's BOUNCE of fold 32). Scope until hv's next word: close-out only, no new development. Hold: dc runs chain 8 (081d's proof at 28e6e03e on cc/frame-b5), and vc lands on green. Keep cc/frame-b5 as it is until vc confirms the landing. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "Close-out only (cc, 2026-12-02 07:44Z by date -u). 081d landed: cc-S3 is 3d1fd085 on main, pushed at 21956633 (vc, 07:44Z). cc removed the cc-soe worktree by the fold's checks and deleted cc/frame-b5. Hold at close-out only until hv's next word. Todo 24 (Iaabb62b) waits for vc to place it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The next cycle's 081d line on main bd6ff2f2: S1 736e6253, ic-S2 23006316, cc-S3 28e6e03e on cc/frame-b5 (patch-id 48b90c47f978). Chain 7 (01M8TCW6) at 3a8122a5 was red on format alone. The two rustfmt wraps are folded into S1 and ic-S2. Sets 21 to 23 dry-apply at 28e6e03e. vc decides the rerun. (edited)
+_(none)_
 
 ## TODO
 
