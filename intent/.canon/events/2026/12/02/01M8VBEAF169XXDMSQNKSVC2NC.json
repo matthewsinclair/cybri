@@ -1,0 +1,15 @@
+{
+  "id": "01M8VBEAF169XXDMSQNKSVC2NC",
+  "ts": "2026-12-02T12:25:03.201Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Icff3812 (the critic-shell test-code fixes) is built on dc/icff, on main's tip, and is not committed yet. Its proof is one test shell run with plants, in one stack and one chain with 8936 and d9ae (vc's word). The chain holds until hv answers dc's three Nix questions (the build host, the flake's inputs, and the Rust toolchain), or until vc says to run Icff3812 alone. The probe.zsh change runs only on Linux, so its proof waits for the kovacs cycle (decision 129)."
+  }
+}
