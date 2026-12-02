@@ -17,9 +17,10 @@ claims: []
 
 ## TODO
 
-- Retire branch ic/d5e5 (f38fdf8b, the B1 before the fmt fold; its fix is on main as 4578adf1): only branch -D removes it, so it waits for vc's word. Answer any question of dc's on its pty test of AC-0.13. (edited)
+- Answer any question of dc's on its pty test of AC-0.13. (edited)
 - Ie2e0e7c (hv's decision 132, from hv's try of cybri-top --live): a host's fault fills the JOB column and pushes the later columns off a narrow screen. Next code cycle, with 081d. Options: the fault on its own line under the row, or cut to the JOB column's width; the JSON does not change.
 - I71c0ab5: two ssh endpoint tests of fatline::client fail when the fake ssh does not write within SHORT_WAIT (500 ms) under the red sets' load (red-cc-14 and red-cc-04). Next code cycle, with 081d. The askpass test takes REPLY_WAIT; the reads test is split, with a fake that the test can wait for.
+- STaeb93a7 AC-0.3 (cybri-top changes nothing on a host), next code cycle with 081d, vc agreed 2026-12-02: a bats test with a real cybrid in a temp data dir hashes the whole dir, runs a snapshot and --live --json for 3 samples, hashes again, and compares. Size S, ic, with dc for the harness. AC-0.5 stays open until package 4; hv decides on a descope through vc.
 
 ## Holds
 

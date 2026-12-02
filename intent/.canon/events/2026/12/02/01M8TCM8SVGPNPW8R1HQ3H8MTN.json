@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCM8SVGPNPW8R1HQ3H8MTN",
+  "ts": "2026-12-02T03:26:32.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "STaeb93a7 AC-0.3 (cybri-top changes nothing on a host), next code cycle with 081d, vc agreed 2026-12-02: a bats test with a real cybrid in a temp data dir hashes the whole dir, runs a snapshot and --live --json for 3 samples, hashes again, and compares. Size S, ic, with dc for the harness. AC-0.5 stays open until package 4; hv decides on a descope through vc."
+  }
+}
