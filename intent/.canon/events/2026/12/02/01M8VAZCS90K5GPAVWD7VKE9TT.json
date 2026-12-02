@@ -1,0 +1,15 @@
+{
+  "id": "01M8VAZCS90K5GPAVWD7VKE9TT",
+  "ts": "2026-12-02T12:16:54.057Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Iaabb62b (XS, test files only), banked on cc/aabb at 8e087bd2 (base 7c73be99): cli-exits waits for its cancelled job r2's end; AT-0.59 holds a Cancels guard from its submit. Proof: one booked run (ask 01M8VAZ4), bin/devbin build then test all in the new worktree, with the count of cymgr-* dirs in TMPDIR before and after; pass is test all green and 0 new dirs. Then END to vc for landing."
+  }
+}

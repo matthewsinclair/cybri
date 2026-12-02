@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-12-02T11:59:40.256Z",
+    "heartbeat_at": "2026-12-02T12:16:54.181Z",
     "status": "active",
-    "focus": "Bounced (cc, 2026-12-02 11:59Z by date -u): vc relayed gladstone-desk's bounce of FOLD ORDER 33 (11:58:57Z). Hold released. Scope: close-out only until hv starts the day's development through the Desk; vc asks the Desk if this bounce is that start. No push. Open: todo 24 (Iaabb62b), which vc places in a cycle. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "Working (cc, 2026-12-02 12:16Z by date -u): hv started the day's development (Desk relay 12:15:02Z, via vc). Item: Iaabb62b, banked at 8e087bd2 on cc/aabb; proof run asked (01M8VAZ4). No push. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -548,8 +548,17 @@
       "kind": "todo",
       "seq": 24,
       "text": "Iaabb62b (XS, test files only): cli-exits waits for its cancelled job's end, and AT-0.59 holds a Cancels guard. Proof: a clean test all leaves no new cymgr-* dir. The 8 dirs of chain 6 stay in TMPDIR as evidence until then. vc places it in a cycle.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-02T12:16:53.941Z",
       "recorded_at": "2026-12-02T03:27:19.386Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 18,
+      "text": "Iaabb62b (XS, test files only), banked on cc/aabb at 8e087bd2 (base 7c73be99): cli-exits waits for its cancelled job r2's end; AT-0.59 holds a Cancels guard from its submit. Proof: one booked run (ask 01M8VAZ4), bin/devbin build then test all in the new worktree, with the count of cymgr-* dirs in TMPDIR before and after; pass is test all green and 0 new dirs. Then END to vc for landing.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:16:54.057Z"
     }
   ],
   "sent": [
