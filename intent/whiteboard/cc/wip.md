@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-02 14:10Z
+heartbeat_at: 2026-12-02 18:28Z
 status: active
-focus: "Folded (cc, 2026-12-02 14:10Z by date -u, at FOLD ORDER 34, quick, from gladstone-desk). Hold for the bounce. Open: doing 19, Ic9bb1eb's live kovacs proof (act 3), which waits for dc's act 2. Keep the worktree cc-live and the act 3 drafts. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "Night fold (cc, 2026-12-02 18:28Z by date -u, on the Desk's go of 18:27Z via vc). Hold for the night: no slot ask, no run, no kovacs act. Open: doing 19, Ic9bb1eb's live kovacs proof (act 3), which waits for dc's act 2. Keep the worktree cc-live and the act 3 drafts. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
