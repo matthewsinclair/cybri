@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-02 14:10Z
+heartbeat_at: 2026-12-02 18:28Z
 status: active
-focus: "dc, 2026-12-02 12:25Z by date -u: hv started the day's development at 12:15Z, which the Desk relayed. Doing: Icff3812 on dc/icff, built and under a critic-shell read. 8936 and d9ae wait for hv's answers to dc's three Nix questions, which vc puts to hv. One stack and one chain for all three, which hold until then. No push. Slots from gladstone-desk."
+focus: "dc, 2026-12-02 18:28Z by date -u: night fold on vc's order. dc holds for the night: no slot, no run, no kovacs act, no push. Open: todo 35. Notice 2 and act 2 wait for the path of hv's approver public key; act 4 comes after act 2. The worktree dc-nix (49e37f3d, the untested flake) stays. Slots from gladstone-desk."
 claims: []
 ---
 
