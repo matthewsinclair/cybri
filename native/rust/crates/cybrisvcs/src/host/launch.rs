@@ -594,6 +594,13 @@ mod tests {
   /// defect shows.
   const STILL: Duration = Duration::from_millis(500);
 
+  /// How long a test waits for a lock that should be free, as job::run's
+  /// tests do (I40574f4).
+  const PATIENCE: Duration = Duration::from_secs(10);
+
+  /// The time between two tries of a lock that should be free.
+  const POLL: Duration = Duration::from_millis(10);
+
   /// A stub of systemctl in `dir`, which puts each call's arguments on a
   /// line of its own in [`calls`]. It answers the first `unsettled` asks
   /// with a unit on its way out, then each ask with `answer`, in the form
@@ -706,7 +713,24 @@ mod tests {
       release.send(()).unwrap();
       holder.join().unwrap();
     }
-    assert!(running(&state, JobsRunIn::SystemdUser).unwrap().is_empty());
+    // Each test of this binary runs in one process, so a child that another
+    // test forks through std's fork and exec, while a holder holds its lock,
+    // gets a copy of the lock's open file description, and the flock stays
+    // held through that copy until the child's exec closes it (I40574f4). So
+    // the test asks again until PATIENCE passes, and a job that still runs
+    // after it has a holder that does not go.
+    let deadline = Instant::now() + PATIENCE;
+    loop {
+      let left = running(&state, JobsRunIn::SystemdUser).unwrap();
+      if left.is_empty() {
+        break;
+      }
+      assert!(
+        Instant::now() < deadline,
+        "jobs run {PATIENCE:?} after their locks went: {left:?}"
+      );
+      thread::sleep(POLL);
+    }
   }
 
   #[test]
