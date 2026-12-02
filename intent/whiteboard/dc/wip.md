@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages). They wait until vc puts the open points to hv. Also the critic-shell read of dc's shell files at aa231975 (decision 122, landed): 3 critical in test code, tests/top-live.bats:125 (the Linux branch splits the run.sh path in script's shell) and tests/replay-guard.bats:140 and :219 (read -d '' ... || true with no reason comment), and 9 recommendations. No finding on the zsh lines of 886785e7. The report is in dc's scratch. vc decides if they become an issue for the next cycle.
+- Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages), after vc puts the open points to hv. Also issue Icff3812: the test-code fixes from the critic-shell read of dc's shell files at aa231975 (tests/top-live.bats:125, tests/replay-guard.bats:140 and :219, two Highlander notes, and the smaller points). Size XS. (edited)
 
 ## Holds
 

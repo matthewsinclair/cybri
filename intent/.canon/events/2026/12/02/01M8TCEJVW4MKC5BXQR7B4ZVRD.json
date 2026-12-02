@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCEJVW4MKC5BXQR7B4ZVRD",
+  "ts": "2026-12-02T03:23:25.949Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Icff3812b7fa3f9bb"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Test-code fixes from critic-shell at aa231975: a path split in top-live.bats, two reads with no reason in replay-guard.bats, and two Highlander notes"
+  }
+}

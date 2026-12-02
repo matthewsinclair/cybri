@@ -1,0 +1,16 @@
+{
+  "id": "01M8TCER579DZA64TPVYYNRZG5",
+  "ts": "2026-12-02T03:23:31.367Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Next code cycle (hv's decisions 128 and 129): 8936 (a devShell in native/nix/flake.nix) and d9ae (Nix packages), after vc puts the open points to hv. Also issue Icff3812: the test-code fixes from the critic-shell read of dc's shell files at aa231975 (tests/top-live.bats:125, tests/replay-guard.bats:140 and :219, two Highlander notes, and the smaller points). Size XS."
+  }
+}
