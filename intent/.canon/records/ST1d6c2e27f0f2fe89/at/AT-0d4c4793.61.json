@@ -1,0 +1,10 @@
+{
+  "id": "AT-0d4c4793.61",
+  "kind": "test",
+  "file": "tests/step2.bats:588",
+  "covers": [
+    "AC-0d4c4793.3"
+  ],
+  "status": "to-write",
+  "note": "to-write: runs only against the live kovacs install; red from cc's defects D1 to D7 on the kept answers, and green from the live replay, after dc's act 2."
+}

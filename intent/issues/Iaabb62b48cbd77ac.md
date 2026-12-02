@@ -1,9 +1,10 @@
 ---
 issue: Iaabb62b
 title: Two cybrid tests end while their job still writes, so a cymgr-* dir stays in TMPDIR
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-02
+closed: 2026-12-02
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ Two cybrid tests can end while a job of theirs still writes into the test's dire
 Both fixes change test files only. No product code changes. After the fix, a clean test all on rhadamanth leaves no new cymgr-* directory.
 
 Size: XS. Owner: cc. vc places it in a cycle.
+
+Resolution: Landed as f04f43e3 (cc's 783c5de9): two cybrid tests wait for their jobs' end, so no cymgr-* dir stays in TMPDIR. Proof: cc's chain 01M8VDRS at d861340b, test all green (RUST 817, SHELL 52 with 15 skipped) with 0 new cymgr dirs, and check all green (Desk 01M8VE56).
 
 ---
 

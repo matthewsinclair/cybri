@@ -1,0 +1,10 @@
+{
+  "id": "AT-0d4c4793.58",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/host/launch.rs:796",
+  "covers": [
+    "AC-0d4c4793.3"
+  ],
+  "status": "green",
+  "note": "red: cc's chain 01M8VDRS at d861340b (landed as afbef722): plants p1 (NO_SWAP missing), p2 (NO_SWAP twice), p3 (NO_SWAP on every job), and p4 (NO_SWAP after the command) each turned this test red. Green: the same chain's clean test all (RUST 817 passed) and check all at d861340b (Desk 01M8VE56), 2026-12-02."
+}
