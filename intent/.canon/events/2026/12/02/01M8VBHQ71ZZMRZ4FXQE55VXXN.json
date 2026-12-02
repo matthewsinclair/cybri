@@ -1,0 +1,15 @@
+{
+  "id": "01M8VBHQ71ZZMRZ4FXQE55VXXN",
+  "ts": "2026-12-02T12:26:54.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Nix host, inputs, Rust, and Icff3812. hv ruled on dc's questions for 8936 and d9ae (ST9bc6d82) in vc's window at 2026-12-02 12:26Z by date -u, in a question dialog. One: \"kovacs (Recommended)\". dc builds and tests the flake on kovacs. Nix goes on kovacs under a notice to kovacs-sysadm, in the same install as decision 129's test install. The option's premise was that this gives hv's word for kovacs, which also starts the live kovacs proof of Ic9bb1eb. Each kovacs run takes rhadamanth's lanes, with kovacs-sysadm's ack and the Desk's grant. Two: \"nixpkgs stable (Recommended)\". The flake's one input is nixpkgs at its newest stable release branch, with aarch64-linux and x86_64-linux written by hand, and no flake-utils. Three: \"nixpkgs' Rust (Recommended)\". No overlay, as decision 28 says. dc checks on the first build that this Rust builds Cybri, and brings the question back with the version if not. Four: \"Run it alone now (Recommended)\". Icff3812 gets its own booked proof chain now and does not wait for the Nix stack. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answers."
+  }
+}

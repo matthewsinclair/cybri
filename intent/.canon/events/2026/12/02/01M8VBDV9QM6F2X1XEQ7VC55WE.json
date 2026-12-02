@@ -1,0 +1,15 @@
+{
+  "id": "01M8VBDV9QM6F2X1XEQ7VC55WE",
+  "ts": "2026-12-02T12:24:47.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Relayed words, and board-only pushes. hv confirmed two rulings in vc's window at 2026-12-02 12:24Z by date -u, in a question dialog: \"Record both (Recommended)\". One: when gladstone-desk relays hv's words, they count as hv's word. Two (decision B): each vc pushes commits that touch only whiteboard, intent/.canon/, and intent/st/ paths with no new word, through push-scanned after --check. A push of code still needs hv's word. hv also said \"Push now (Recommended)\" for the 6 board commits, and vc pushed main at c66a7bb9. The Desk first relayed the rulings at 08:02Z and 09:09Z. If the permission check refuses a relayed act, vc tells the Desk and hv, and does not work around it. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answers."
+  }
+}

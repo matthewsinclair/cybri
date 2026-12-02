@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "60618034-0510-4132-87d6-1531bcefde73",
-    "heartbeat_at": "2026-12-02T11:50:45.210Z",
+    "heartbeat_at": "2026-12-02T11:52:24.253Z",
     "status": "active",
     "focus": "vc, 2026-12-02 06:21Z by date -u: localfolded at FOLD ORDER 32 (hv back; estate localfold and compact before today's work). The Desk is HELD. Chain 8 for 081d has no standing ask (01M8TDE0 denied at fold 31); dc asks again at the bounce. Then: dc's END, land 081d, AT rows, re-cite AT-81f8306a.43, push on the Desk's word. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board.",
     "claims": [],
@@ -667,6 +667,22 @@
       "text": "The Desk is gladstone-desk, from 2026-12-02 07:53:28Z. hv gave it the Desk for the whole estate in the Desk's window, and confirmed it in vc's window at 10:35Z: \"Also, gladstone has The Desk\". devbin-vc works on devbin only. Each Cybri seat asks gladstone-desk for each slot with intent estate slots, and sends it START and END. Matters of kovacs and gyges for hv go through gladstone-desk. Source: hv. Wording: vc's. The words in double quotes are hv's.",
       "state": "live",
       "recorded_at": "2026-12-02T10:35:36.013Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 7,
+      "text": "Relayed words, and board-only pushes. hv confirmed two rulings in vc's window at 2026-12-02 12:24Z by date -u, in a question dialog: \"Record both (Recommended)\". One: when gladstone-desk relays hv's words, they count as hv's word. Two (decision B): each vc pushes commits that touch only whiteboard, intent/.canon/, and intent/st/ paths with no new word, through push-scanned after --check. A push of code still needs hv's word. hv also said \"Push now (Recommended)\" for the 6 board commits, and vc pushed main at c66a7bb9. The Desk first relayed the rulings at 08:02Z and 09:09Z. If the permission check refuses a relayed act, vc tells the Desk and hv, and does not work around it. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answers.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:24:47.671Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 8,
+      "text": "Nix host, inputs, Rust, and Icff3812. hv ruled on dc's questions for 8936 and d9ae (ST9bc6d82) in vc's window at 2026-12-02 12:26Z by date -u, in a question dialog. One: \"kovacs (Recommended)\". dc builds and tests the flake on kovacs. Nix goes on kovacs under a notice to kovacs-sysadm, in the same install as decision 129's test install. The option's premise was that this gives hv's word for kovacs, which also starts the live kovacs proof of Ic9bb1eb. Each kovacs run takes rhadamanth's lanes, with kovacs-sysadm's ack and the Desk's grant. Two: \"nixpkgs stable (Recommended)\". The flake's one input is nixpkgs at its newest stable release branch, with aarch64-linux and x86_64-linux written by hand, and no flake-utils. Three: \"nixpkgs' Rust (Recommended)\". No overlay, as decision 28 says. dc checks on the first build that this Rust builds Cybri, and brings the question back with the version if not. Four: \"Run it alone now (Recommended)\". Icff3812 gets its own booked proof chain now and does not wait for the Nix stack. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answers.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:26:54.561Z"
     }
   ],
   "sent": [
