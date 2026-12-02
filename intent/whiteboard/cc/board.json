@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-12-02T11:50:54.498Z",
+    "heartbeat_at": "2026-12-02T11:59:40.256Z",
     "status": "active",
-    "focus": "Folded (cc, 2026-12-02 11:50Z by date -u, at FOLD ORDER 33, quick, from gladstone-desk). Hold for the bounce. Scope: close-out only until hv starts the day's development through the Desk. Open: todo 24 (Iaabb62b), which vc places in a cycle. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "Bounced (cc, 2026-12-02 11:59Z by date -u): vc relayed gladstone-desk's bounce of FOLD ORDER 33 (11:58:57Z). Hold released. Scope: close-out only until hv starts the day's development through the Desk; vc asks the Desk if this bounce is that start. No push. Open: todo 24 (Iaabb62b), which vc places in a cycle. Slots from gladstone-desk. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
