@@ -1,0 +1,15 @@
+{
+  "id": "01M8VC1R2RW66FME40BWQMDWF1",
+  "ts": "2026-12-02T12:35:39.736Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "No swap for a job. hv ruled in vc's window at 2026-12-02 12:35Z by date -u, in a question dialog: \"No swap for jobs (Recommended)\". cybrid sets MemorySwapMax=0 beside MemoryMax on each job's unit, so a job's memory limit is a hard limit on every host. The option's premise: a job should never swap. kovacs has a 3.8G swap file (kovacs-sysadm, 12:29:05Z), so without this the oom-kill-after-restart case of Ic9bb1eb's proof could swap and not be killed. cc makes the change (XS), with its own tests, in its stack. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answer."
+  }
+}

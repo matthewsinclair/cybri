@@ -683,6 +683,14 @@
       "text": "Nix host, inputs, Rust, and Icff3812. hv ruled on dc's questions for 8936 and d9ae (ST9bc6d82) in vc's window at 2026-12-02 12:26Z by date -u, in a question dialog. One: \"kovacs (Recommended)\". dc builds and tests the flake on kovacs. Nix goes on kovacs under a notice to kovacs-sysadm, in the same install as decision 129's test install. The option's premise was that this gives hv's word for kovacs, which also starts the live kovacs proof of Ic9bb1eb. Each kovacs run takes rhadamanth's lanes, with kovacs-sysadm's ack and the Desk's grant. Two: \"nixpkgs stable (Recommended)\". The flake's one input is nixpkgs at its newest stable release branch, with aarch64-linux and x86_64-linux written by hand, and no flake-utils. Three: \"nixpkgs' Rust (Recommended)\". No overlay, as decision 28 says. dc checks on the first build that this Rust builds Cybri, and brings the question back with the version if not. Four: \"Run it alone now (Recommended)\". Icff3812 gets its own booked proof chain now and does not wait for the Nix stack. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answers.",
       "state": "live",
       "recorded_at": "2026-12-02T12:26:54.561Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 9,
+      "text": "No swap for a job. hv ruled in vc's window at 2026-12-02 12:35Z by date -u, in a question dialog: \"No swap for jobs (Recommended)\". cybrid sets MemorySwapMax=0 beside MemoryMax on each job's unit, so a job's memory limit is a hard limit on every host. The option's premise: a job should never swap. kovacs has a 3.8G swap file (kovacs-sysadm, 12:29:05Z), so without this the oom-kill-after-restart case of Ic9bb1eb's proof could swap and not be killed. cc makes the change (XS), with its own tests, in its stack. Source: hv, in vc's window. Wording: vc's. The words in quotes are hv's dialog answer.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:35:39.736Z"
     }
   ],
   "sent": [
