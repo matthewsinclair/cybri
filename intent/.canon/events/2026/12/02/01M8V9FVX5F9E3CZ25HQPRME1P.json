@@ -1,0 +1,16 @@
+{
+  "id": "01M8V9FVX5F9E3CZ25HQPRME1P",
+  "ts": "2026-12-02T11:50:56.677Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The next cycle (decisions 127 to 130), held at close-out only until hv starts the day's development through the Desk, gladstone-desk (vc's decision 6). FOLD ORDER 33 (quick) holds the Desk from 11:49Z. (1) 081d (cybri/0.3) is landed and done: picks cb2264c8, 45d9c7b4, 3d1fd085; chain 8 (01M8TT8E1KK02ENBKQ01TW6V5F) green on 28e6e03e; AT-081d276e.1 to .3 and .50 to .52 green; AC-081d276e.1 and .2 satisfied. Main is pushed at 21fcd231. vc's commit 07cbbb04 (decision 6) is on main and not pushed: the permission check refused that push, and it waits for hv's push word in vc's window. (2) Two rulings that gladstone-desk relayed wait for hv's confirmation in vc's window before vc records them: a Desk relay of hv's words is hv's word (08:02Z), and decision B, each vc pushes its board, intent/.canon/, and intent/st/ paths with no word (09:09Z and 10:01Z). The permission check refused both records. (3) hv's \"land it on green\" at 10:35Z named no unit: vc asked which. (4) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134)."
+  }
+}

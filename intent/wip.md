@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-02T07:43:00Z:v0.71: vc - 081d landed at 3d1fd085"
+verblock: "2026-12-02T11:50:00Z:v0.72: vc - fold 33, Desk is gladstone-desk"
 ---
 
 # Work In Progress
@@ -18,7 +18,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 **ST9bc6d82: the Agentic Build Swarm. The next cycle (decisions 128 to 130).**
 
-- 081d (cybri/0.3) is landed and done at 3d1fd085: chain 8 green on 28e6e03e, and its AT rows are green. Close-out only until hv's next word and the new Desk seat.
+- 081d (cybri/0.3) is landed and done at 3d1fd085: chain 8 green on 28e6e03e, and its AT rows are green. Main is pushed at 21fcd231. vc's 07cbbb04 waits for hv's push word. Close-out only until hv starts the day's development through the Desk, gladstone-desk.
 - The live kovacs proof of Ic9bb1eb's fix (decision 127).
 - Issues Icff3812 (dc, test code from critic-shell) and Iaabb62b (cc, two tests leave a cymgr-* dir).
 - dc's 8936 (a Nix devShell) and d9ae (Nix packages), size S each, go to hv with two questions: the flake's first inputs, and a Rust overlay.
