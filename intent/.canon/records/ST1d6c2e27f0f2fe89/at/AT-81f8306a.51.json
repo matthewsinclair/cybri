@@ -1,7 +1,7 @@
 {
   "id": "AT-81f8306a.51",
   "kind": "test",
-  "file": "native/rust/crates/cybri/src/cli/tests.rs:481",
+  "file": "native/rust/crates/cybri/src/cli/tests.rs:498",
   "covers": [
     "AC-81f8306a.17"
   ],

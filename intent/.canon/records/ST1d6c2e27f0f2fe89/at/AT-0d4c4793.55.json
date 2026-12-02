@@ -1,0 +1,10 @@
+{
+  "id": "AT-0d4c4793.55",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/job/peak.rs:117",
+  "covers": [
+    "AC-0d4c4793.3"
+  ],
+  "status": "green",
+  "note": "red: chain 6 (01M8SCQD) at aa231975, cc's set (SHA256SUMS 627874a5) with the plant: job/peak.rs unit_cgroup takes any cgroup v2 path as the job's unit; green: chain 6 (01M8SCQD) GREEN at aa231975 (END 2026-12-01 18:34:05Z): test-clean and test-all seals green, landed on main by vc 2026-12-02"
+}

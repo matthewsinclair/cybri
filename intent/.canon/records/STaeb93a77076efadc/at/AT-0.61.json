@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.61",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/jobs.rs:404",
+  "covers": [
+    "AC-0.9"
+  ],
+  "status": "green",
+  "note": "red: chain 6 (01M8SCQD) at aa231975, cc's set (SHA256SUMS 627874a5) with the plant: host/usage.rs macos_host gives cpu as None when CPU is asked; green: chain 6 (01M8SCQD) GREEN at aa231975 (END 2026-12-01 18:34:05Z): test-clean and test-all seals green, landed on main by vc 2026-12-02"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.10",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/fatline/swarm/tests.rs:121",
+  "covers": [
+    "AC-0.10"
+  ],
+  "status": "green",
+  "note": "red: chain 6 (01M8SCQD) at aa231975, ic's set: red in chain 6 (01M8SCQD), set ic:2 percent-half; green: chain 6 (01M8SCQD) GREEN at aa231975 (END 2026-12-01 18:34:05Z): test-clean and test-all seals green, landed on main by vc 2026-12-02"
+}

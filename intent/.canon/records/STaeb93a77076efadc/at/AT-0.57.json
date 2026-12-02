@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.57",
+  "kind": "test",
+  "file": "native/rust/crates/cybrid/tests/jobs.rs:143",
+  "covers": [
+    "AC-0.9"
+  ],
+  "status": "green",
+  "note": "red: chain 6 (01M8SCQD) at aa231975, cc's set (SHA256SUMS 627874a5) with the plant: host.rs job_row: the job's sum leaves out own; green: chain 6 (01M8SCQD) GREEN at aa231975 (END 2026-12-01 18:34:05Z): test-clean and test-all seals green, landed on main by vc 2026-12-02"
+}

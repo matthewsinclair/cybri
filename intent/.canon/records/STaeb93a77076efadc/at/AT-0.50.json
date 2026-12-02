@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.50",
+  "kind": "test",
+  "file": "native/rust/crates/cybrisvcs/src/job/run.rs:1222",
+  "covers": [
+    "AC-0.9"
+  ],
+  "status": "green",
+  "note": "red: chain 6 (01M8SCQD) at aa231975, cc's set (SHA256SUMS 627874a5) with the plant: job/run.rs run_dir writes no pid file; green: chain 6 (01M8SCQD) GREEN at aa231975 (END 2026-12-01 18:34:05Z): test-clean and test-all seals green, landed on main by vc 2026-12-02"
+}

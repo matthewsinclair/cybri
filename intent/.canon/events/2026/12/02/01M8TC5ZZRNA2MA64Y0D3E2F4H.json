@@ -1,0 +1,14 @@
+{
+  "id": "01M8TC5ZZRNA2MA64Y0D3E2F4H",
+  "ts": "2026-12-02T03:18:44.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "at.put",
+  "subject": {
+    "type": "at",
+    "id": "STaeb93a77076efadc/AT-0.9"
+  },
+  "payload": {
+    "via": "address"
+  }
+}

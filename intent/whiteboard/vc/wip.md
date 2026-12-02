@@ -3,8 +3,8 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-01 18:19Z
-status: paused
+heartbeat_at: 2026-12-01 18:20Z
+status: active
 focus: "vc, 2026-12-01 18:19Z by date -u: globalfolded at FOLD ORDER 30. Chain 6 (01M8SCQD) runs whole at aa231975 overnight, unwatched. At the bounce: read its END; on green, land the stack and make the AT rows red then green (hv's try passed, decision 132). Then the next cycle: rebase 081d, put 8936 and d9ae to hv. Rules: a reset of main needs hv's word each time; push only through push-scanned after --check, on hv's push; book every run with the Desk; stamps by date -u; no local path, address, or key on a board."
 claims: []
 ---
