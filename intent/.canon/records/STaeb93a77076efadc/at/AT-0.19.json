@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.19",
+  "kind": "test",
+  "file": "tests/top-changes-nothing.bats:219",
+  "covers": [
+    "AC-0.3"
+  ],
+  "status": "green",
+  "note": "ic's chain 01M8VC2A966XE5W0M3QWM33MD1, set ic:4 at 07162432: cybrid writes read-by-jobs in its state dir for each jobs call, and the test failed at tests/top-changes-nothing.bats:237 after the snapshot (+file ./read-by-jobs). Green: the same chain's final test all on the clean tip 07162432 (landed as 98a96923): SHELL 51 passed, 0 failed, 12 skipped; RUST 816 passed; check all green."
+}

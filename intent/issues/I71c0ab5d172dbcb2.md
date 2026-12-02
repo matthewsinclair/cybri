@@ -1,9 +1,10 @@
 ---
 issue: I71c0ab5
 title: cybrisvcs: two ssh endpoint tests of fatline::client fail when a fake ssh does not write within the 500 ms SHORT_WAIT under load
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-01
+closed: 2026-12-02
 reporter: Matthew Sinclair
 ---
 
@@ -34,6 +35,8 @@ The next code cycle, with 081d. The stack of decision 122 does not change for it
 ## Done when
 
 Neither test depends on a `/bin/sh` starting within 500 ms. The red sets and the proof pass with no failure of these two tests.
+
+Resolution: Landed as 59556ce0 (ic's 5df7d67b): the askpass test waits REPLY_WAIT, and the reads test is split so no test needs a /bin/sh to start within 500 ms. Proof: ic's chain 01M8VC2A966XE5W0M3QWM33MD1, green at 07162432 (RUST 816 passed). The flake itself cannot be planted; ic:1 showed the new tests fail on their planted defects.
 
 ---
 
