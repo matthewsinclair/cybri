@@ -61,6 +61,14 @@ lacks() {
   (( rc == 1 ))
 }
 
+# unit_active: true if cybrid's unit is active, by cybri_unit_active
+# (helpers.zsh), the one test of it. It runs in a subshell, so that a user
+# manager that systemctl cannot reach gives NOT, and does not stop the probe
+# before its other checks.
+unit_active() {
+  ( cybri_unit_active )
+}
+
 # True if the binary is a file, runs, and is the one in the record.
 recorded() {
   local bin=$cybri_bin_dir/$1 line
@@ -337,7 +345,7 @@ else
   check "cybrid's unit file names no KillMode" default_kill_mode
   check "cybrid's unit runs with KillMode control-group, the default" kill_mode_in_force
   check "cybrid's unit is enabled" systemctl --user is-enabled --quiet $cybri_unit
-  check "cybrid's unit is active" systemctl --user is-active --quiet $cybri_unit
+  check "cybrid's unit is active" unit_active
   check "cybrid answers facts on its socket" cybri_client facts
   say "cybrid's unit is $(systemctl --user show --property=MainPID --property=ActiveEnterTimestamp --value $cybri_unit | tr '\n' ' ')"
 fi

@@ -138,6 +138,15 @@ case "${1:-}" in
 esac' >$stubs_linux/uname
 chmod 0755 $stubs_linux/uname
 chmod 0755 $stubs_linux/systemctl
+# lock-taken <lock file>: exit 0 if a process holds an exclusive flock on
+# the file, so that a shared flock would block, and exit 1 if not, or if
+# perl cannot open the file. It looks by flock(2), as cymgr takes the lock
+# (job::run). It is the one copy of the look: the stub launchctl calls it by
+# TRY_LOCK_TAKEN, and the cases call it by lock_taken.
+lock_probe=$root/lock-taken
+print -r -- '#!/bin/sh
+exec perl -MFcntl=:flock -e "open(my \$f, q(<), \$ARGV[0]) or exit 1; exit(flock(\$f, LOCK_SH | LOCK_NB) ? 1 : 0)" -- "$1"' >$lock_probe
+chmod 0755 $lock_probe
 # launchctl writes each call to the log. Its state is the file launchd in
 # the stub dir, which holds the plist's path while the agent is in the user
 # domain, and the file serve-pid, which holds the pid of the fake cybrid.
@@ -152,6 +161,9 @@ print -r -- '#!/bin/sh
 printf "%s\n" "launchctl $*" >>"$STUB_DIR/log"
 state=$STUB_DIR/launchd
 serve=$STUB_DIR/serve-pid
+# end_later <pid>: launchd ends the old cybrid after launchctl returns, so
+# the stub ends it 4 s later, in the background, and a script must wait for
+# it. The kill can find it ended already.
 end_later() {
   (sleep 4; kill "$1" 2>/dev/null) >/dev/null 2>&1 </dev/null &
 }
@@ -171,7 +183,7 @@ case "$1" in
     [ -e "$state" ] || exit 113
     for lock in "$HOME"/.local/share/cybri/state/jobs/*/lock; do
       [ -e "$lock" ] || continue
-      if perl -MFcntl=:flock -e "open(my \$f, q(<), \$ARGV[0]) or exit 1; exit(flock(\$f, LOCK_SH | LOCK_NB) ? 1 : 0)" -- "$lock"; then
+      if "${TRY_LOCK_TAKEN:?the stub launchctl needs TRY_LOCK_TAKEN}" "$lock"; then
         printf "%s\n" "bootout while a job runs: $lock" >>"$STUB_DIR/log"
       fi
     done
@@ -222,6 +234,9 @@ case "$1" in
   cancel)
     if [ -e "$STUB_DIR/holder.$2" ] && [ ! -e "$STUB_DIR/cancel-keeps" ]; then
       holder=$(cat "$STUB_DIR/holder.$2")
+      # cymgr ends after the cancel returns, so the stub ends the holder 2 s
+      # later, in the background, and a script must wait for it. The kill
+      # can find it ended already.
       (sleep 2; kill "$holder" 2>/dev/null) >/dev/null 2>&1 </dev/null &
     fi
     ;;
@@ -413,7 +428,7 @@ script() {
   shift
   steps=$(( steps + 1 ))
   out=$dir/$steps.$name.out
-  HOME=$home STUB_DIR=$stub TRY_PIDS=$pids PATH=$stubs:$script_path LC_ALL=en_GB.UTF-8 \
+  HOME=$home STUB_DIR=$stub TRY_PIDS=$pids TRY_LOCK_TAKEN=$lock_probe PATH=$stubs:$script_path LC_ALL=en_GB.UTF-8 \
     zsh -f $fake/spike/kovacs/$name.zsh "$@" >$out 2>&1 </dev/null
 }
 install_core() {
@@ -581,12 +596,9 @@ gone() {
 
 # lock_taken <lock file>: true if a process holds an exclusive flock on the
 # file, so that a shared flock would block. It is the case's own look, by
-# flock(2) as cymgr takes the lock, apart from the scripts' helper.
+# lock-taken (above), apart from the scripts' helper.
 lock_taken() {
-  perl -MFcntl=:flock -e '
-    open(my $f, "<", $ARGV[0]) or exit 1;
-    exit(flock($f, LOCK_SH | LOCK_NB) ? 1 : 0);
-  ' -- $1
+  $lock_probe $1
 }
 
 # start_job <id>: a job that runs, as cybrid's state shows it: a process

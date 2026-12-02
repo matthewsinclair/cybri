@@ -131,7 +131,9 @@ teardown_file() {
   cancel_unfinished "$BATS_FILE_TMPDIR/replay-started" "$BATS_FILE_TMPDIR/replay-finished" || rc=$?
   if [ -f "$BATS_FILE_TMPDIR/probe" ]; then
     probe="$(cat "$BATS_FILE_TMPDIR/probe")"
-    # Only the probe's own files, by name, and then its empty directory.
+    # Only the probe's own files, by name, and then its empty directory. The
+    # tidy is the best it can do: a test can fail before it makes a file or
+    # the directory, and a tidy that fails must not hide the replay's result.
     hv rm -f -- "$probe/a1" "$probe/a2" "$probe/a3" "$probe/b1" "$probe/b2" || true
     hv rmdir -- "$probe" || true
   fi
@@ -356,9 +358,10 @@ replay() {
   keep pid-before hv systemctl --user show -p MainPID --value "$CYBRI_STEP2_UNIT"
   keep restart hv systemctl --user restart "$CYBRI_STEP2_UNIT"
   deadline=$(($(date +%s) + 60))
-  until client "$ANSWERS/known-good" facts >/dev/null 2>&1; do
+  until client "$ANSWERS/known-good" facts >/dev/null 2>"$ANSWERS/restart-facts.err"; do
     [ "$(date +%s)" -lt "$deadline" ] || {
-      printf 'cybrid did not answer facts within 60 s of its restart\n' >&2
+      printf "cybrid did not answer facts within 60 s of its restart; cybri's last error: %s\n" \
+        "$(cat "$ANSWERS/restart-facts.err")" >&2
       return 1
     }
     sleep 1

@@ -6,7 +6,8 @@
 # verdict and for a wait that ends at its bound, as ic's contract gives them,
 # and the type of a job's work. It also holds step 2's two guards (I893cef9),
 # which replay-guard.bats tests. This file is only loaded: its first line
-# names bash so that tools read it as bash.
+# names bash so that tools read it as bash. It sets no shell option on
+# purpose: the file that loads it, and bats, own the options.
 
 # exit_of <verdict>: the exit code of cybri result for a verdict, as ic's
 # contract gives it: pass 0, fail 6, incomplete 7, and error 8.
@@ -57,12 +58,15 @@ work_json() {
 # unset_head_names <bats file> <prefix>: each variable that the file's head
 # lists with no value, one in each line. The head lists a variable on a line
 # of the form "#   <prefix><NAME>  <words>". The names come from the head,
-# so a name that the file adds is checked too (I893cef9). It fails if the
-# head lists no name, so that a check over the names never passes on an
-# empty list.
+# so a name that the file adds is checked too (I893cef9). It fails if it
+# cannot read the file, or if the head lists no name, so that a check over
+# the names never passes on an empty list.
 unset_head_names() {
   local names name
-  names="$(sed -n "s/^#   \\($2[A-Z0-9_]*\\) .*/\\1/p" "$1")"
+  names="$(sed -n "s/^#   \\($2[A-Z0-9_]*\\) .*/\\1/p" "$1")" || {
+    printf 'cannot read the head of %s\n' "$1" >&2
+    return 1
+  }
   [ -n "$names" ] || {
     printf 'the head of %s lists no variable %s*\n' "$1" "$2" >&2
     return 1

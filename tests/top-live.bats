@@ -119,10 +119,11 @@ live() {
   # Operation not supported on socket"), so cat gives it the fifo through a
   # pipe. bats writes its TAP lines to fd 3: a test that closes fd 3 loses
   # its own result, and a child that holds it makes bats wait. So the fifo is
-  # on fd 7, and cat and script get no fd 3.
+  # on fd 7, and cat and script get no fd 3. Linux script gives its -c string
+  # to a shell, which splits it again, so the path is in single quotes there.
   case "$(uname -s)" in
     Darwin) cat "$T/keys" 3>&- | script -q -F "$T/typescript" sh "$T/run.sh" >/dev/null 2>"$T/script.err" 3>&- & ;;
-    *) cat "$T/keys" 3>&- | script -q -f -e -c "sh $T/run.sh" "$T/typescript" >/dev/null 2>"$T/script.err" 3>&- & ;;
+    *) cat "$T/keys" 3>&- | script -q -f -e -c "sh '$T/run.sh'" "$T/typescript" >/dev/null 2>"$T/script.err" 3>&- & ;;
   esac
   SCRIPT_PID=$!
   exec 7>"$T/keys"

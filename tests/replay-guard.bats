@@ -16,7 +16,8 @@
 #   of its head has no value, and names it. The test runs step2.bats once
 #   for each variable of the head but CYBRI_STEP2_DEST, whose absence is the
 #   designed skip, with that one unset and each other one set, so a variable
-#   that the head adds is checked too.
+#   that the head adds is checked too. The guard (unset_head_names,
+#   replay.bash) also fails, and says so, when it cannot read the file.
 # - cancel_unfinished (replay.bash) cancels the job of a replay that failed
 #   after its submit, and only then.
 # - step2.bats's teardown_file runs it: a replay that fails at its wait,
@@ -130,14 +131,19 @@ pairs_but() {
 }
 
 @test "step 2 stops before any call to kovacs when a variable of its head has no value, and names it (AT-0d4c4793.102)" {
-  local names name pairs
+  local names name list
+  local -a pairs
   names="$(head_names)"
   [ -n "$names" ]
   # CYBRI_STEP2_DEST unset is the skip of each test, by design, so each run
   # sets it.
   for name in $names; do
     [ "$name" != CYBRI_STEP2_DEST ] || continue
-    IFS=$'\n' read -r -d '' -a pairs < <(pairs_but "$name") || true
+    # Each run gets a value for each variable of the head but one.
+    list="$(pairs_but "$name")"
+    [ -n "$list" ]
+    mapfile -t pairs <<<"$list"
+    [ "${#pairs[@]}" -eq $(($(wc -l <<<"$names") - 1)) ]
     : >"$LOG"
     step2 "${pairs[@]}"
     [ "$status" -ne 0 ] || {
@@ -156,6 +162,13 @@ pairs_but() {
       return 1
     }
   done
+}
+
+@test "the guard of step 2's head says that it cannot read a file, and lists no name (AT-0d4c4793.102)" {
+  run --separate-stderr unset_head_names "$BATS_TEST_TMPDIR/no-such.bats" CYBRI_STEP2_
+  [ "$status" -eq 1 ]
+  [ -z "$output" ]
+  [[ "$stderr" == *"cannot read the head of $BATS_TEST_TMPDIR/no-such.bats"* ]]
 }
 
 @test "a replay that failed after its submit cancels its job, and no other replay does (AT-0d4c4793.103)" {
@@ -215,8 +228,15 @@ pairs_but() {
 }
 
 @test "a replay that fails at its wait, after its submit, ends with its job cancelled (AT-0d4c4793.104)" {
-  local pairs
-  IFS=$'\n' read -r -d '' -a pairs < <(pairs_but none) || true
+  local names list
+  local -a pairs
+  names="$(head_names)"
+  [ -n "$names" ]
+  # The run gets a value for each variable of the head.
+  list="$(pairs_but none)"
+  [ -n "$list" ]
+  mapfile -t pairs <<<"$list"
+  [ "${#pairs[@]}" -eq "$(wc -l <<<"$names")" ]
   step2 "${pairs[@]}"
   [ "$status" -ne 0 ]
   # The replay reached the submit, and failed at the wait.
