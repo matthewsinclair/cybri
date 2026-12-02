@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-02T14:10:00Z:v0.73: vc - fold 34, three landings of the day's cycle"
+verblock: "2026-12-02T18:28:00Z:v0.74: vc - night fold, Cybri holds for hv"
 ---
 
 # Work In Progress
@@ -10,7 +10,7 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: the Agentic Build Swarm. hv started the day's development at 12:15Z (the Desk's relay). Three landings went to main and were pushed: ic's (f5b2b0db), dc's Icff3812 (afa67bb6), and cc's stack (7560d48d).**
+**ST9bc6d82: the Agentic Build Swarm. hv started the day's development at 12:15Z (the Desk's relay). Three landings went to main and were pushed: ic's (f5b2b0db), dc's Icff3812 (afa67bb6), and cc's stack (7560d48d). At the night fold, each open item waits for hv.**
 
 - The live kovacs proof of Ic9bb1eb's fix (decisions 127 and 129). Act 1, Nix 2.34.3 from Ubuntu apt, is done on kovacs (12:45Z). Act 2, dc's test install of cybri 0.3 from main 7560d48d, waits for one thing: the path of hv's approver public key file, which hv gives in vc's window. Then kovacs-sysadm asks hv for the two authorized_keys lines. Act 3 is cc's live step2.bats run, which gives AT-0d4c4793.59 to .61 their red and green and satisfies AC-0d4c4793.3 again.
 - dc's 8936 (a Nix devShell) and d9ae (Nix packages): the flake is on dc/nix (49e37f3d), not tested. Act 4 builds it on kovacs after act 2 (vc decision 8: nixpkgs stable, nixpkgs' Rust, no overlay).
