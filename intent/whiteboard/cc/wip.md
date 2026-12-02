@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- Iaabb62b and I40574f4 (XS each, test files only): 8e087bd2 and 4593d0e0 on cc/aabb (base 7c73be99). Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone. Run 2 (01M8VBGC, at 4593d0e0) was green: RUST 814/0, SHELL 50/0/12, 0 new cymgr dirs. Both commits are now the base of the stack on cc/c9bb (doing 19), which lands as one. (edited)
-- The stack on cc/c9bb at 43e899df (base 7c73be99): Iaabb62b, I40574f4, Ic9bb1eb's live case (289d75ec: proof verb grow, its policy entry, step2.bats grow() with AT-0d4c4793.59 to .61 as proposed), and vc's decision 9 (43e899df: MemorySwapMax=0 beside MemoryMax, test AT-0d4c4793.58 as proposed). Chain 01M8VC92 asked: clean build and test all, then 4 planted sets in launch.rs. It is queued behind ic's and dc's chains. Then vc lands it, dc installs on kovacs from that main, and cc runs the live step2 replay with the Desk's grant and kovacs-sysadm's ack, then step2's 7 planted defects on the kept answers. (edited)
+- Ic9bb1eb's live kovacs proof (hv's decisions 129 and 8). The stack is landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 (MemorySwapMax=0, vc decision 9) is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. cc-c9bb, cc-aabb, the trial, and their branches are removed. Next: dc's act 2 installs on kovacs from 7560d48d; then cc sends its part for act 3, the live step2 replay, booked with the Desk on rhadamanth's lanes with kovacs-sysadm's ack; then D1 to D7 on the kept answers. (edited)
 
 ## TODO
 

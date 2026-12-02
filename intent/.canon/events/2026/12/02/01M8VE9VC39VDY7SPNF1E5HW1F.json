@@ -1,0 +1,16 @@
+{
+  "id": "01M8VE9VC39VDY7SPNF1E5HW1F",
+  "ts": "2026-12-02T13:15:02.403Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 8). The stack is landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 (MemorySwapMax=0, vc decision 9) is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. cc-c9bb, cc-aabb, the trial, and their branches are removed. Next: dc's act 2 installs on kovacs from 7560d48d; then cc sends its part for act 3, the live step2 replay, booked with the Desk on rhadamanth's lanes with kovacs-sysadm's ack; then D1 to D7 on the kept answers."
+  }
+}
