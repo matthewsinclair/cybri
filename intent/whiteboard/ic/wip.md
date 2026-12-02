@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST9bc6d82/081d (cybri/0.3), next code cycle: on main bd6ff2f2 after chain 7 (01M8TCW6) went red on format alone and one autosquash folded in both wraps: S1 736e6253, ic-S2 23006316 on ic/soe. cc's rebased tip 28e6e03e holds ic-S2. dc's chain 8 (the proof alone at 28e6e03e, ask 01M8TDE0) waits for the bounce; then vc lands 081d. Red map in ic's scratch (soe/chain): plant.zsh c604c5fc, red-plan.tsv 39fd1607, at-rows-ic.tsv 89d6779b; the sets dry-apply at 23006316. (edited)
+_(none)_
 
 ## TODO
 
