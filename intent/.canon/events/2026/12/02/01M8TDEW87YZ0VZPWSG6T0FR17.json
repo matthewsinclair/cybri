@@ -1,0 +1,15 @@
+{
+  "id": "01M8TDEW87YZ0VZPWSG6T0FR17",
+  "ts": "2026-12-02T03:41:04.135Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Three more allow lines for the push of 2026-12-02 (hv decision, 2026-12-02 by 03:40Z, in vc's window, by question dialog). The text of decision 133 quoted the two test strings, so the scan found them in 3 more files of afdfa170: its event, hv's board.json, and hv's wip.md. Nothing was pushed. hv chose \"3 more allow lines (Recommended)\": vc added 3 allow lines for decision 133's text, the check was clean, and vc pushed main afdfa170 (68 commits) to local and upstream. From now on, a board text names such a finding by its file and kind, and never quotes it. Source: hv in vc's window. Wording: vc's; the words in double quotes are the option hv chose."
+  }
+}
