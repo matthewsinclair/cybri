@@ -14,6 +14,7 @@ claims: []
 ## DOING
 
 - Iaabb62b and I40574f4 (XS each, test files only), on cc/aabb (base 7c73be99): 8e087bd2 makes cli-exits wait for its cancelled job r2's end and gives AT-0.59 a Cancels guard; 4593d0e0 makes the launch running test (AT-81f8306a.162) retry to PATIENCE. Run 1 (01M8VAZ4, at 8e087bd2) was red by the launch race alone: SHELL green, RUST 570 of 571, 0 new cymgr dirs. vc chose option A. Run 2 asked (01M8VBGC, at 4593d0e0); the Desk holds it until the bats lane is free and the load drops. Pass is test all green and 0 new dirs. Then END to vc for landing. (edited)
+- Ic9bb1eb's live kovacs case (hv's decisions 129 and 8, vc's go): banked on cc/c9bb at 718eeec7 (base a90ed1e7), test and spike only: proof verb grow, its policy entry, and step2.bats's grow() with three tests (through the restart; memory_limit, not lost; unit reset). No run yet. Needs: a sealed test all (cc proposed one run with cc/aabb), the swap answer from kovacs-sysadm (in dc's notice), landing before dc's install, then the live run booked with the Desk for rhadamanth's lanes with kovacs-sysadm's ack, then the red run on kept answers (7 planted defects).
 
 ## TODO
 

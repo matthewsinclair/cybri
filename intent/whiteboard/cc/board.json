@@ -560,6 +560,14 @@
       "state": "live",
       "recorded_at": "2026-12-02T12:16:54.057Z",
       "edited_at": "2026-12-02T12:26:27.030Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 19,
+      "text": "Ic9bb1eb's live kovacs case (hv's decisions 129 and 8, vc's go): banked on cc/c9bb at 718eeec7 (base a90ed1e7), test and spike only: proof verb grow, its policy entry, and step2.bats's grow() with three tests (through the restart; memory_limit, not lost; unit reset). No run yet. Needs: a sealed test all (cc proposed one run with cc/aabb), the swap answer from kovacs-sysadm (in dc's notice), landing before dc's install, then the live run booked with the Desk for rhadamanth's lanes with kovacs-sysadm's ack, then the red run on kept answers (7 planted defects).",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:33:01.129Z"
     }
   ],
   "sent": [
