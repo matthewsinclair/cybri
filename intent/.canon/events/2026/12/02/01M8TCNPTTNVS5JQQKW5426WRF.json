@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCNPTTNVS5JQQKW5426WRF",
+  "ts": "2026-12-02T03:27:19.386Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Iaabb62b (XS, test files only): cli-exits waits for its cancelled job's end, and AT-0.59 holds a Cancels guard. Proof: a clean test all leaves no new cymgr-* dir. The 8 dirs of chain 6 stay in TMPDIR as evidence until then. vc places it in a cycle."
+  }
+}

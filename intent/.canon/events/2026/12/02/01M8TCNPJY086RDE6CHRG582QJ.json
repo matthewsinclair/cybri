@@ -1,0 +1,16 @@
+{
+  "id": "01M8TCNPJY086RDE6CHRG582QJ",
+  "ts": "2026-12-02T03:27:19.135Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "The next cycle's 081d line on main bd6ff2f2 (decision 122's cycle landed 2026-12-02): S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5 on cc/frame-b5 (patch-id 48b90c47f978, as 1df46ae8). cc's soe plant sets 21 to 23 dry-apply. No run until vc books one."
+  }
+}

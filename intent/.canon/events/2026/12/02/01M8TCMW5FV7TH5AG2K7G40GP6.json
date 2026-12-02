@@ -1,0 +1,15 @@
+{
+  "id": "01M8TCMW5FV7TH5AG2K7G40GP6",
+  "ts": "2026-12-02T03:26:52.082Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iaabb62b48cbd77ac"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Two cybrid tests end while their job still writes, so a cymgr-* dir stays in TMPDIR"
+  }
+}

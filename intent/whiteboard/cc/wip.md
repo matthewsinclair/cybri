@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-01 18:17Z
-status: paused
+heartbeat_at: 2026-12-02 03:17Z
+status: active
 focus: "Folded (cc, 2026-12-01 18:17Z by date -u, at vc's FOLD ORDER 30, globalfold). Hold for vc's bounce. Then: /in-session, pickup, and vc's word on chain 6's END. Nothing in flight. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Banks waiting for dc's chain 6 (overnight). Code cycle of hv's decision 122, cc/top on d6fbbc87: cc-1 aebb3584 (Ie336160), cc-2 c9849b9a (Ic9bb1eb part 2, with holding() that waits for TaskStarted), cc-3 872f805b (Ic9bb1eb part 1), ic's 5f17062e and 1a8d91ab, cc-B3a 0d970bd2, cc-B3b 1ac7b2fa, cc-B3c 26dcc881 (AC-0.9's tests). Plants: c122/plants, 20 sets, SHA256SUMS 627874a5. Next cycle, 081d (ST9bc6d82): cc/frame-b5 on ic-B5 1548a7ea holds S1 df74d933 (ic's copy), ic-S2 cc2ec7eb, and cc-S3 1df46ae8; plants in soe-plants (sets 21 to 23). On chain 6's END: fix any red in cc's banks; close Ie336160 and Ic9bb1eb when vc lands them. (edited)
+- The next cycle's 081d line on main bd6ff2f2 (decision 122's cycle landed 2026-12-02): S1 948d31de, ic-S2 135294ff, cc-S3 3a8122a5 on cc/frame-b5 (patch-id 48b90c47f978, as 1df46ae8). cc's soe plant sets 21 to 23 dry-apply. No run until vc books one. (edited)
 
 ## TODO
 
-- After this cycle's chain lands (vc's word of 2026-12-01): find which tests leave the cymgr-* dirs in TMPDIR (272 from many runs; eg a test like AT-0.60 before the Cancels guard in cc-B3c 4f3db01b). File one issue if a test still leaks one. Do not remove the dirs before that. (edited)
+- Iaabb62b (XS, test files only): cli-exits waits for its cancelled job's end, and AT-0.59 holds a Cancels guard. Proof: a clean test all leaves no new cymgr-* dir. The 8 dirs of chain 6 stay in TMPDIR as evidence until then. vc places it in a cycle.
 
 ## Holds
 
