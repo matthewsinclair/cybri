@@ -1,0 +1,16 @@
+{
+  "id": "01M8VHFQ6ZYSGJC5ZVNT1SXQ5E",
+  "ts": "2026-12-02T14:10:40.479Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The day's cycle (decisions 127 to 130), started by hv at 12:15Z through the Desk. FOLD ORDER 34 (quick) holds the Desk from 14:09Z. (1) Landed and pushed: ic's I71c0ab5, Ie2e0e7c, and AC-0.3 (record f5b2b0db, AT-0.19 green); dc's Icff3812 (afa67bb6); cc's Iaabb62b, I40574f4, Ic9bb1eb's live case, and no swap for a job (7560d48d, AT-0d4c4793.58 green, .59 to .61 to-write). Main and both remotes are at bc7bfaf5. (2) kovacs: act 1 (Nix 2.34.3 from Ubuntu apt) is done (12:45Z). Act 2, dc's test install from 7560d48d, waits for the path of hv's approver public key file, which hv gives in vc's window; then kovacs-sysadm asks hv for the two authorized_keys lines in its own window. Act 3 is cc's live step2.bats run (driver ready in cc's scratch, client built). Act 4 is dc's Nix build of the flake (dc/nix 49e37f3d). (3) hv's 'land it on green' of 10:35Z named no unit; vc asked which. (4) ST1d6c2e2's 4 open ACs stay with hv. (5) ic's todo 20 waits for dc's pty questions."
+  }
+}

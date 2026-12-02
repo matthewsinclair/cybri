@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60618034-0510-4132-87d6-1531bcefde73
-heartbeat_at: 2026-12-02 11:52Z
+heartbeat_at: 2026-12-02 14:10Z
 status: active
-focus: "vc, 2026-12-02 06:21Z by date -u: localfolded at FOLD ORDER 32 (hv back; estate localfold and compact before today's work). The Desk is HELD. Chain 8 for 081d has no standing ask (01M8TDE0 denied at fold 31); dc asks again at the bounce. Then: dc's END, land 081d, AT rows, re-cite AT-81f8306a.43, push on the Desk's word. Rules: a reset of main needs hv's word each time; push only through push-scanned; book every run with the Desk; stamps by date -u; never quote a scan finding on a board."
+focus: "vc, 2026-12-02 14:10Z by date -u: localfolded at FOLD ORDER 34 (quick) from gladstone-desk. The Desk is held. Three landings today, pushed; main at bc7bfaf5. kovacs act 2 waits for the path of hv's approver public key. Rules: push only through push-scanned after --check; board-only pushes need no word (decision 7); book every run with the Desk; stamps by date -u; never read the approver's private key; no local path, address, or key on a board."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The next cycle (decisions 127 to 130), held at close-out only until hv starts the day's development through the Desk, gladstone-desk (vc's decision 6). FOLD ORDER 33 (quick) holds the Desk from 11:49Z. (1) 081d (cybri/0.3) is landed and done: picks cb2264c8, 45d9c7b4, 3d1fd085; chain 8 (01M8TT8E1KK02ENBKQ01TW6V5F) green on 28e6e03e; AT-081d276e.1 to .3 and .50 to .52 green; AC-081d276e.1 and .2 satisfied. Main is pushed at 21fcd231. vc's commit 07cbbb04 (decision 6) is on main and not pushed: the permission check refused that push, and it waits for hv's push word in vc's window. (2) Two rulings that gladstone-desk relayed wait for hv's confirmation in vc's window before vc records them: a Desk relay of hv's words is hv's word (08:02Z), and decision B, each vc pushes its board, intent/.canon/, and intent/st/ paths with no word (09:09Z and 10:01Z). The permission check refused both records. (3) hv's "land it on green" at 10:35Z named no unit: vc asked which. (4) Then: AC-0.3's bats test (ic), the live kovacs proof of Ic9bb1eb (decision 127), 8936 and d9ae to hv, and issues Ie2e0e7c, I71c0ab5, Icff3812, and Iaabb62b. AC-0.5 stays open (decision 134). (edited)
+- The day's cycle (decisions 127 to 130), started by hv at 12:15Z through the Desk. FOLD ORDER 34 (quick) holds the Desk from 14:09Z. (1) Landed and pushed: ic's I71c0ab5, Ie2e0e7c, and AC-0.3 (record f5b2b0db, AT-0.19 green); dc's Icff3812 (afa67bb6); cc's Iaabb62b, I40574f4, Ic9bb1eb's live case, and no swap for a job (7560d48d, AT-0d4c4793.58 green, .59 to .61 to-write). Main and both remotes are at bc7bfaf5. (2) kovacs: act 1 (Nix 2.34.3 from Ubuntu apt) is done (12:45Z). Act 2, dc's test install from 7560d48d, waits for the path of hv's approver public key file, which hv gives in vc's window; then kovacs-sysadm asks hv for the two authorized_keys lines in its own window. Act 3 is cc's live step2.bats run (driver ready in cc's scratch, client built). Act 4 is dc's Nix build of the flake (dc/nix 49e37f3d). (3) hv's 'land it on green' of 10:35Z named no unit; vc asked which. (4) ST1d6c2e2's 4 open ACs stay with hv. (5) ic's todo 20 waits for dc's pty questions. (edited)
 
 ## TODO
 
