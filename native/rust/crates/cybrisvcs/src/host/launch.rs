@@ -266,7 +266,8 @@ impl UserUnit {
 /// The arguments of systemd-run for the job in `dir`, in the unit `unit`:
 /// the user's manager, the unit's name, a wait until it ends, systemd-run's
 /// own streams as the unit's, the working directory of cybrid, `MemoryMax`
-/// at the job's limit of memory, if it has one, and the command. So the
+/// at the job's limit of memory and [`NO_SWAP`], if it has one, and the
+/// command. So the
 /// unit's output and its errors go to cymgr's log, with systemd-run's own
 /// lines: the unit's name at the start, and its summary at the end, eg its
 /// result and its memory peak, which a record run reads. No lens reads
@@ -283,6 +284,7 @@ fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>
   ];
   if let Some(bytes) = memory_max {
     args.push(OsString::from(format!("--property=MemoryMax={bytes}")));
+    args.push(OsString::from(NO_SWAP));
   }
   args.extend([
     OsString::from("--"),
@@ -292,6 +294,11 @@ fn unit_command(cybrid: &Path, dir: &JobDir, unit: &str, memory_max: Option<u64>
   ]);
   args
 }
+
+/// The property that stops a job with a limit of memory from using swap, so
+/// that its limit is a hard limit on every host, and systemd ends it at the
+/// limit and does not swap it out (hv's ruling, vc's decision 9).
+const NO_SWAP: &str = "--property=MemorySwapMax=0";
 
 /// The program that asks the user's systemd about a unit, and resets it.
 const SYSTEMCTL: &str = "systemctl";
@@ -786,6 +793,36 @@ mod tests {
     );
   }
 
+  // AT-0d4c4793.58: a job with a limit of memory gets MemorySwapMax=0 on its
+  // unit, once and before the command, so that its limit is a hard limit
+  // and systemd does not swap it out. A job with no limit gets no swap
+  // property (hv's ruling, vc's decision 9).
+  #[test]
+  fn a_job_with_a_limit_of_memory_gets_no_swap_and_a_job_with_no_limit_gets_no_swap_property() {
+    let id = JobId::parse("1764300000000-1").unwrap();
+    let job = StateDir::new("/var/cybri/state").job(&id);
+    let unit = unit_name(&id);
+    let cybrid = Path::new("/opt/cybri/bin/cybrid");
+    let limited = unit_command(cybrid, &job, &unit, Some(1_u64 << 30));
+    let plain = unit_command(cybrid, &job, &unit, None);
+    let swap: Vec<usize> = limited
+      .iter()
+      .enumerate()
+      .filter(|(_, arg)| arg.to_string_lossy().contains("MemorySwapMax"))
+      .map(|(at, _)| at)
+      .collect();
+    let command = limited.iter().position(|arg| arg == "--").unwrap();
+    assert_eq!(swap.len(), 1, "{limited:?}");
+    assert_eq!(limited[swap[0]], NO_SWAP, "{limited:?}");
+    assert!(swap[0] < command, "the property comes before the command");
+    assert!(
+      !plain
+        .iter()
+        .any(|arg| arg.to_string_lossy().contains("MemorySwapMax")),
+      "no limit, no swap property: {plain:?}"
+    );
+  }
+
   // AT-81f8306a.32: a job's unit gets MemoryMax at its lane's limit, before
   // the command, and a job with no limit gets none. systemd-run keeps its
   // summary, with the memory peak, for the record run. The unit's result
@@ -804,9 +841,13 @@ mod tests {
     let at = limited.iter().position(|arg| *arg == property).unwrap();
     let command = limited.iter().position(|arg| arg == "--").unwrap();
     assert!(at < command, "the property comes before the command");
-    let mut without = limited.clone();
-    without.remove(at);
-    assert_eq!(without, plain, "the limit adds one property alone");
+    // The limit adds MemoryMax and, by the test of AT-0d4c4793.58, NO_SWAP.
+    let without: Vec<OsString> = limited
+      .iter()
+      .filter(|arg| **arg != property && *arg != NO_SWAP)
+      .cloned()
+      .collect();
+    assert_eq!(without, plain, "the limit adds its memory properties alone");
     assert!(
       !plain
         .iter()
