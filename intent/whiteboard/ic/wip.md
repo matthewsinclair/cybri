@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 12:43Z
+heartbeat_at: 2026-12-03 13:43Z
 status: active
-focus: "ic, 2026-12-03 12:43Z by date -u: the text sweep is landed and pushed (main 961f5347, hv decision 152), doing 24 is archived, and its worktree is removed. No doing: ic waits for hv's answer on cybri's texts at the try of cc's wider sweep (hold 9). Hold 8 (the older stack's builds) and hold 10 (the text sweep's frozen builds) wait for vc's word. No run, no ask, and no slot of ic. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 13:43Z by date -u: the 11 texts of cybri's mcp.rs are one commit (8eebf0cf, branch ic/mcp-texts, on cc's 931b4917), for hv's answer at the try of cc's wider sweep (hold 9); no run of it was made. Holds 8 and 10 (frozen builds of earlier sweeps) wait for vc's word. No doing, no run, no ask, and no slot of ic."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - Removal of what ic keeps of the stack in its scratch (swarm/url: build/frozen with both builds, chain/runs, chain/dev-runs, chain/devbin-logs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv, sha256 9a8c2557): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The stack landed as 4d135329..b96b6f48. Its chain is 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37 (10:05:39Z to 10:09:13Z by date -u), and the logs hold the seals of that proof and of its 4 reds. ic's worktree is removed; the branch ic/top-url stays. (edited)
-- cybri's texts in cli.rs and mcp.rs that open with an article (12 by vc's count; 11 of them are mcp.rs's answers to tools), as one commit on top of cc's wider sweep. Held until hv answers at the try of that sweep, where vc names them to hv. If hv takes them, they are ic's, and if not, they stay as they are (vc, read by 12:43:26Z by date -u on 2026-12-03). Until cc's sweep and dc's fix are whole, ic has nothing else to do.
+- cybri's 11 texts of mcp.rs that open with an article (all 11 are answers to tools; vc had counted 12, and it is 11, all in mcp.rs). They are ready as commit 8eebf0cf (branch ic/mcp-texts, on cc's 931b4917, patch id 2cefd0efe83991335340596c930a1d6c1c8a8ef9), with the four checks of mcp/tests.rs that read one of them. None is part of a tool's schema or description. The report went to vc by 13:43:05Z by date -u on 2026-12-03. Held until hv answers at the try of cc's wider sweep, where vc names them to hv: on yes, it goes into the cycle's chain (no run of it was made), and on no, ic drops the branch and its worktree. (edited)
 - Removal of the text sweep's frozen builds in ic's scratch (cybri-54b54358 and cybri-top-54b54358, the two that hv tried): held until vc says that they can go. The chain's driver, its run, and devbin's logs of it stay in ic's scratch (vc, 2026-12-03).
 
 ## Watch-outs

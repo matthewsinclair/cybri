@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4",
-    "heartbeat_at": "2026-12-03T12:43:46.218Z",
+    "heartbeat_at": "2026-12-03T13:43:34.477Z",
     "status": "active",
-    "focus": "ic, 2026-12-03 12:43Z by date -u: the text sweep is landed and pushed (main 961f5347, hv decision 152), doing 24 is archived, and its worktree is removed. No doing: ic waits for hv's answer on cybri's texts at the try of cc's wider sweep (hold 9). Hold 8 (the older stack's builds) and hold 10 (the text sweep's frozen builds) wait for vc's word. No run, no ask, and no slot of ic. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
+    "focus": "ic, 2026-12-03 13:43Z by date -u: the 11 texts of cybri's mcp.rs are one commit (8eebf0cf, branch ic/mcp-texts, on cc's 931b4917), for hv's answer at the try of cc's wider sweep (hold 9); no run of it was made. Holds 8 and 10 (frozen builds of earlier sweeps) wait for vc's word. No doing, no run, no ask, and no slot of ic.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -608,9 +608,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 9,
-      "text": "cybri's texts in cli.rs and mcp.rs that open with an article (12 by vc's count; 11 of them are mcp.rs's answers to tools), as one commit on top of cc's wider sweep. Held until hv answers at the try of that sweep, where vc names them to hv. If hv takes them, they are ic's, and if not, they stay as they are (vc, read by 12:43:26Z by date -u on 2026-12-03). Until cc's sweep and dc's fix are whole, ic has nothing else to do.",
+      "text": "cybri's 11 texts of mcp.rs that open with an article (all 11 are answers to tools; vc had counted 12, and it is 11, all in mcp.rs). They are ready as commit 8eebf0cf (branch ic/mcp-texts, on cc's 931b4917, patch id 2cefd0efe83991335340596c930a1d6c1c8a8ef9), with the four checks of mcp/tests.rs that read one of them. None is part of a tool's schema or description. The report went to vc by 13:43:05Z by date -u on 2026-12-03. Held until hv answers at the try of cc's wider sweep, where vc names them to hv: on yes, it goes into the cycle's chain (no run of it was made), and on no, ic drops the branch and its worktree.",
       "state": "live",
-      "recorded_at": "2026-12-03T12:43:38.475Z"
+      "recorded_at": "2026-12-03T12:43:38.475Z",
+      "edited_at": "2026-12-03T13:43:25.456Z"
     },
     {
       "node": "ic",

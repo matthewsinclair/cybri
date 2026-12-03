@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y2AHGGTWK0RDW387G4NW1T",
+  "ts": "2026-12-03T13:43:25.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 9,
+    "text": "cybri's 11 texts of mcp.rs that open with an article (all 11 are answers to tools; vc had counted 12, and it is 11, all in mcp.rs). They are ready as commit 8eebf0cf (branch ic/mcp-texts, on cc's 931b4917, patch id 2cefd0efe83991335340596c930a1d6c1c8a8ef9), with the four checks of mcp/tests.rs that read one of them. None is part of a tool's schema or description. The report went to vc by 13:43:05Z by date -u on 2026-12-03. Held until hv answers at the try of cc's wider sweep, where vc names them to hv: on yes, it goes into the cycle's chain (no run of it was made), and on no, ic drops the branch and its worktree."
+  }
+}
