@@ -1,0 +1,15 @@
+{
+  "id": "01M8XFX42FF0JC31S8D2M8JWP0",
+  "ts": "2026-12-03T08:21:31.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of five records commits, and a wider board-only rule. hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 08:15:02Z and answered at 08:20:14Z by vc's session record: \"Push, and widen (Recommended)\". The words in quotes are hv's dialog answer, and the rest is vc's wording, as the dialog put it to hv. One: vc pushes main's five records commits (02675ca4 to d55331d0, 78 files, no code) to local and upstream now, through push-scanned after --check. Two, from now on: intent/issues and intent/wip.md count as board-only beside whiteboard, intent/.canon, and intent/st, so vc does not ask again for a push of commits that touch only these paths (vc decision 7, decision B). A push of code still needs hv's word. The Desk said \"No push\" at the bounce of fold 36 and again at about 08:16Z; hv's answer is hv's own word after the Desk's bounce, and vc tells the Desk."
+  }
+}

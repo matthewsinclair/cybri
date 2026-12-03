@@ -1,0 +1,17 @@
+{
+  "id": "01M8XFGDW8ZTKZJGTD27YEXJSQ",
+  "ts": "2026-12-03T08:14:35.400Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Bounce of fold 36 is in (the Desk released the hold at 08:10:57Z). One: act 3 stays banked. kovacs-sysadm holds on hv's word, as the Desk reports it at 08:09Z: no START ack, and no reads after END, until hv releases it. Ask for no slot before the Desk says released. Two, now, XS: fatline/client.rs:370 says \"cannot reach the cybrid at\". Make it \"cannot reach cybrid at\" (hv's decision 146), alone in one commit on ic/top-url 37f29490. hv's try shows this text. Send the sha to ic and vc: ic's label sweep goes on it, and ic's light build compiles it. Three, XS, before the one chain, on top of ic's sweep: AT-0.60's upper bound (cybrid/tests/jobs.rs:363). dc's pre-check (dc's scratch, 20261203/kovacs/precheck-act4.md): m1 counts sh's memory alone, the Linux row is Pss, and kovacs's dd is uutils (your read), so dd's own bytes can pass m1 and turn act 4's test all red. Nobody measured it. Make m1 hold dd's own bytes as well, eg dd first holds a small block, and then N bytes more, in one process shape. AC-0.9's words (m1 < N, then N <= m2 - m1 <= N + m1) stay as they are. If your bound needs other words, send them to vc for hv, and do not edit the AC. Give ic the plant that turns it red, for a set of ic's chain. Four: AT-0.61's Linux bound (jobs.rs:414). /proc/stat floors each of its 8 fields, and a late read of it after at_ns uses up the slack of one tick on each core. Judge it by reading. Change only what keeps AC-0.9's words, else tell vc the risk and leave it. Two needs no run. For three, one light dev slot is fine if you need a compile, and the chain is its proof. vc has no BACK of yours yet: say it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

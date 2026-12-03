@@ -1292,6 +1292,22 @@
       "text": "Labels and definite articles in text that a person reads. hv typed this in vc's window at 2026-12-03 07:14:53Z by vc's session record, on the web view of cybri-top (STaeb93a7, package 4; ic's bank ic/top-url 37f29490). The wording is hv's where it is quoted, and vc's elsewhere. Two changes: the page's heading becomes \"Cybri/Swarm\", where the bank says \"The swarm\"; and the JSON section's label becomes \"JSON\", where the bank says \"The JSON document of this sample\". hv's general rule: \"In general, you have a very annoying tendency to write prolix text labels for things that could simply use the noun of the thing being described. And you also maddeningly overuse definite articles (\"the\") when they are almost never necessary.\" vc tells ic to sweep the web view's texts and the new texts of its CLI, and tells the other seats to follow the rule in text that hv or a user reads. hv has not yet said whether steps 3 to 7 of the try passed, or answered the two questions on fonts and on AC-0.7's words.",
       "state": "live",
       "recorded_at": "2026-12-03T07:16:42.763Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 147,
+      "text": "Three rulings on the web view of cybri-top (STaeb93a7, package 4; ic's bank ic/top-url). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 08:15:02Z and answered at 08:20:14Z by vc's session record. The words in quotes are hv's dialog answers, and the rest is vc's wording. Fonts: \"Keep Google's (Recommended)\". The page loads the design system's fonts from Google on each open, as tokens.css imports them, and falls back to system fonts offline. Google sees hv's address and the time of each load, and no project data. No fonts go in the binary. AC-0.7: \"Yes (Recommended)\". AC-0.7's words for the refusal of --interval become \"none of --cpu, --live, and --url\". vc changes them at the landing, and AT-0.28 covers them. Try: \"New build, one pass (Recommended)\". hv does the labels (decision 146) and steps 3 to 7 of the try in one pass on ic's new build, and the landing waits for it.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:21:31.284Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 148,
+      "text": "Push of five records commits, and a wider board-only rule. hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 08:15:02Z and answered at 08:20:14Z by vc's session record: \"Push, and widen (Recommended)\". The words in quotes are hv's dialog answer, and the rest is vc's wording, as the dialog put it to hv. One: vc pushes main's five records commits (02675ca4 to d55331d0, 78 files, no code) to local and upstream now, through push-scanned after --check. Two, from now on: intent/issues and intent/wip.md count as board-only beside whiteboard, intent/.canon, and intent/st, so vc does not ask again for a push of commits that touch only these paths (vc decision 7, decision B). A push of code still needs hv's word. The Desk said \"No push\" at the bounce of fold 36 and again at about 08:16Z; hv's answer is hv's own word after the Desk's bounce, and vc tells the Desk.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:21:31.343Z"
     }
   ],
   "sent": [],
