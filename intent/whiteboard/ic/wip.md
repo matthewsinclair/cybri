@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 10:27Z
+heartbeat_at: 2026-12-03 10:53Z
 status: active
-focus: "ic, 2026-12-03 10:27Z by date -u: folded for fold order 37, and holding for the compact and the bounce; ic changes nothing before it. On main: the stack as 4d135329..b96b6f48, from chain 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37; STaeb93a7 is completed. ic has no run, no ask, no background task, and no worktree. Kept: hold 8. Next: todo 29, the text sweep, on vc's go alone and after act 3's END. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 10:53Z by date -u: the text sweep runs on ic/text-sweep (vc's go of 10:47Z), two commits on main's tip. Next: the dev run of the new test, the frozen build of cybri and cybri-top for hv's try, then cc's I49e8d74 bank, a rebase, and the one chain. Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Text sweep of ic's part (was todo 29), on vc's go read at 10:47Z on 2026-12-03 by date -u. Branch ic/text-sweep from main (code tip b96b6f48): the 7 errors of cybri/src/cli.rs and cybri/src/mcp.rs that vc named (2 cited lines, and the 5 that open with an article by vc's grep), and a newline at Ctrl-C of cybri-top --url with its unit test. No other file. cc's client.rs errors are cc's. Next: rebase on cc's I49e8d74 bank when cc sends it (cc's commits first), then the one chain on the final tip is ic's. Before any booked run but a dev run of new tests: before and after lines and a frozen build of cybri and cybri-top to vc for hv's try. Hold 8 stays.
 
 ## TODO
 
-- Next code cycle, not before act 3's END (vc, 2026-12-03 10:12Z): ic's part of the text sweep in vc's doing 1 (5): cli.rs:335, client.rs's errors that open with an article, cybri/mcp.rs:687, and a newline at Ctrl-C in cybri-top --url. fatline's client is cc's, so cc changes its words, as in d37558ae. Start on vc's go alone. Rule for each set of reds: run it once in the dev slot before the chain, because a compile does not show that a test sees its plant.
+_(none)_
 
 ## Holds
 
