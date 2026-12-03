@@ -165,6 +165,10 @@
             util-linux
             which
             zsh
+            # A CA bundle of the devShell's own: its setup hook sets
+            # SSL_CERT_FILE, so cargo and git reach their hosts over TLS with no
+            # file from the host.
+            cacert
             # The measure.
             time
           ];
