@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "dfd337fc-0dfa-4430-9f84-dcd661df8a92",
-    "heartbeat_at": "2026-12-03T07:20:20.079Z",
+    "heartbeat_at": "2026-12-03T08:43:14.128Z",
     "status": "active",
-    "focus": "cc, 2026-12-03 07:20Z by date -u, fold order 36 (quick): act 3 is banked in doing 19, nothing asked or run; I49e8d74 is filed. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-03 08:43Z by date -u: cc's last commit for the one chain, 8b0489cf, passed ic's dev run, and ic/top-url is 714a3ac9 on it (doing 21). Act 3 is banked until the Desk says that hv released kovacs-sysadm (doing 19): nothing asked or run. dc has cc's names for the remove notice. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -566,10 +566,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 19,
-      "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 145, vc decision 8). Stack landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3, in cc's scratch, not committed: driver (sha256 0135ca8f), wrapper (2aa644cc), step2.env (2772e5df, values by live message only), red driver for D1 to D7, client built at 7560d48d (Desk 01M8VEDP, green), bare devbin clone with 2a8c48c6, worktree cc-live at 7560d48d. Done: dc's act 2; six copies on kovacs (07:00:50Z, equal sums); host key EQUAL against records of 2026-11-28 and 2026-12-01; corrected notice 20261203/act3-notice-2.txt (sha256 7ec0966a); kovacs-sysadm's run ack YES, one run (the Desk's relay). Three reads on kovacs (07:16Z): DefaultOOMPolicy=stop, THP madvise, /usr/bin/dd is uutils's. cc's rule, set before the answers (stop or kill with madvise or never: ask at once), holds, and vc agreed at 07:16:42Z. uutils's dd (0.10.0 and main read; kovacs's version not known) has one 3 GiB buffer and one read, so the unit passes its limit. cc expects test 9 to pass: systemd's SIGTERM comes before cymgr writes dd's end. That order is not measured (I49e8d74). Nothing is asked: fold order 36 holds the Desk from 07:17Z by the Desk's date -u. After the bounce: vc's and the Desk's words first (also hv's answer on what stays on kovacs, if any), then clock, sums, and runs/ (label live1 free), then the ask (act3-ask.txt 231564e7, named set act3-named.txt 4eba4fc8; heavy, alone, every lane, bound 4560 s), wait, start, run by setsid, START and END to the Desk and vc. vc asks for systemd and kernel versions if kovacs-sysadm gives them. Then reds D1 to D7 on kept answers (booked), AT rows .59 to .61, AC-0d4c4793.3 through vc. After act 3, next code cycle: I49e8d74 (OOMPolicy=kill in unit_command, XS) with iflag=fullblock on the proof's dd (vc, 07:09Z). hv's decision 146 (noun labels, few articles) rules text I write from now on, and changes nothing of act 3.",
+      "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 145, vc decision 8). Stack landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3, in cc's scratch, not committed: driver (sha256 0135ca8f), wrapper (2aa644cc), step2.env (2772e5df, values by live message only), red driver for D1 to D7, client built at 7560d48d (Desk 01M8VEDP, green), bare devbin clone with 2a8c48c6, worktree cc-live at 7560d48d. Done: dc's act 2; six copies on kovacs (07:00:50Z, equal sums); host key EQUAL against records of 2026-11-28 and 2026-12-01; corrected notice 20261203/act3-notice-2.txt (sha256 7ec0966a); kovacs-sysadm's run ack YES, one run (the Desk's relay). Three reads on kovacs (07:16Z): DefaultOOMPolicy=stop, THP madvise, /usr/bin/dd is uutils's. cc's rule, set before the answers (stop or kill with madvise or never: ask at once), holds, and vc agreed at 07:16:42Z. uutils's dd (0.10.0 and main read; kovacs's version not known) has one 3 GiB buffer and one read, so the unit passes its limit. cc expects test 9 to pass: systemd's SIGTERM comes before cymgr writes dd's end. That order is not measured (I49e8d74). Banked, by vc's order of 08:14Z after fold 36's bounce: kovacs-sysadm holds on hv's word (the Desk, 08:09Z), with no START ack and no read after END until hv releases it. cc asks for no slot before the Desk says released. Then: vc's and the Desk's words first (also hv's answer on what stays on kovacs, if any), then clock, sums, and runs/ (label live1 free), then the ask (act3-ask.txt 231564e7, named set act3-named.txt 4eba4fc8; heavy, alone, every lane, bound 4560 s), wait, start, run by setsid, START and END to the Desk and vc. vc asks for systemd and kernel versions if kovacs-sysadm gives them. Then reds D1 to D7 on kept answers (booked), AT rows .59 to .61, AC-0d4c4793.3 through vc. dc's one remove notice for acts 2, 3, and 4 (draft, to run after act 4's END) has cc's names (dc's inbox, 08:42Z), and cc's END gives it both job ids, the empty commit's id, the probe dir's path, the free space before and after, and each loaded cymgr-* unit. After act 3, next code cycle: I49e8d74 (OOMPolicy=kill in unit_command, XS) with iflag=fullblock on the proof's dd (vc, 07:09Z). hv's decision 146 (noun labels, few articles) rules text I write from now on, and changes nothing of act 3.",
       "state": "live",
       "recorded_at": "2026-12-02T12:33:01.129Z",
-      "edited_at": "2026-12-03T07:20:08.413Z"
+      "edited_at": "2026-12-03T08:43:10.461Z"
     },
     {
       "node": "cc",
@@ -587,6 +587,14 @@
       "text": "intent at edit --covers replaces the whole set of a row's criteria (vc, 2026-12-03 06:01Z, with hv's decision 142). These 23 AT rows also cover AC-0.2 or AC-0.6 of ST1d6c2e2: AT-0ad18fac.1, AT-d0b96f83.1, AT-5b9ddc6c.1, AT-7d44a91a.1, AT-3f403ab0.1, AT-025d49b7.1 to .5, and AT-81f8306a.14, .18, .24, .26, .29, .31, .35, .97, .100, .102, .105, .106, and .122. When cc re-cites one, cc names its thread criterion again in --covers, or the link drops.",
       "state": "live",
       "recorded_at": "2026-12-03T07:03:45.396Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 21,
+      "text": "AT-0.60, AT-0.61, and AT-0.59 of STaeb93a7 (vc's bounce order of 08:14Z, and vc's yes of 08:37:52Z on AT-0.59). Banked on cc/at060 at 8b0489cf, three commits on ic's 47a9a40c, whose base holds cc's d37558ae (the client's connect error): 5883b062 (AT-0.60's m1 holds dd's own bytes as well), 722972c7 (AT-0.61's samples are the bound's slack apart, and linux_host reads /proc/stat next to the clock), and 8b0489cf (a Linux process sample takes its time next to its counters). AC-0.9's words stay. vc has read and taken the first two. ic's dev run (ic, 08:42Z) passed all three with no change: check clippy, panics, doc, and format, test rust (827 passed, macOS), and ic's red sets compile with cc's plants (bytes-twice in set 3, bytes-low in set 2). ic/top-url is now 714a3ac9 on 8b0489cf, with ic's own files alone after cc's. Left: the one chain (ic's, on vc's word) runs the macOS halves and the reds, and act 4 runs the Linux halves first: nobody measured them. No more code of cc's goes on this stack, unless the chain or hv's try shows a fault (vc, 08:37:52Z). Risk told to vc, by cc's estimate: AT-0.61 on Linux, some tenths of a percent at HZ 1000 and about 2% at HZ 250. Text finds for a later sweep, not in this bank (vc): cybri/src/cli.rs:335, and the errors of fatline/client.rs that have articles.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:43:10.621Z"
     }
   ],
   "sent": [
@@ -1738,6 +1746,14 @@
       "fyi": true,
       "recorded_at": "2026-12-03T07:03:10.783Z",
       "archived_at": "2026-12-03T07:20:19.927Z"
+    },
+    {
+      "id": "01M8XH2R0M6D22JNDD5RT154JN",
+      "recipient": "dc",
+      "body": "cc to dc: names for the one remove notice of acts 2, 3, and 4, by cc's read at 7560d48d (driver, wrapper, tests/step2.bats, tests/replay.bash, host/registry.rs, host/mirror.rs, job/files.rs, spike/kovacs). No run and no call to kovacs was made for this answer. The ids come in cc's END.\n\n1. ~/work/cybri-dc/act3 holds six files: step2-live.zsh, live-wrap.zsh, step2.env, step2.bats, replay.bash, and proof. They are all of it, now and after the run: no call of the run names ~/work, so the run makes nothing there. cc made the dir and has not listed it since 07:00:50Z. So let the remove list the dir first (ls -A), take the six files by name, and then rmdir. A seventh name stops the rmdir.\n\n2. Two jobs, each in ~/.local/share/cybri/state/jobs/<id>/. An id has the form <milliseconds>-<count>.\n   - In the dir: job.json, comlog.jsonl, lock, cymgr.log, pid, and memory_peak. cymgr writes memory_peak at its own end, so the grow job can lack it. cancel is there only if the run cancels the job. workspace/ goes when the job ends.\n   - Logs: tasks/0/stdout and tasks/0/stderr (each job has one task). Beside them: pid, status, tmp/ (the task's TMPDIR), and, for the gates' job, errors.<gate> for each gate whose seal line names an .errors file.\n\n3. Mirror of devbin: ~/.local/share/cybri/repos/devbin.git. Two refs: refs/cybri/held/2a8c48c6b47272bc82dddd38e9ba3628de4aa01c (the whole history) and refs/cybri/held/<the empty commit's id>. The run makes no branch, no tag, and no FETCH_HEAD there. The objects are in the mirror's own objects dir, in a pack or loose.\n   - repos/proof.git: no change. The grow job's workspace is a clone, and it goes at the job's end.\n   - state/transfers: cybrid empties it at each start, and the run restarts cybrid twice after its sends. A run that stops before its first restart can leave empty dirs transfers/core/devbin.\n\n4. Left anywhere else:\n   - /tmp/cybri-step2.XXXXXX, with at most a1, a2, a3, b1, and b2. teardown_file removes the five by name and then the dir. It stays if bats ends before teardown_file, or if that ssh fails, because the tidy's failures are ignored. cc's END gives its exact path, from the kept answer probe.\n   - The gates' job: HOME is ~/.local/share/cybri/gates-home (cargo's home is in it), and the gate cache is ~/.local/share/cybri/cache/devbin-gate. Both are in act 2's data dir, which stays. The run's two preflight calls (cargo --version, intent --version) have the same HOME. cc cannot name the files that the gates write there: cc's read of devbin's gates is partial.\n   - /tmp, by a tool of the gates that does not read TMPDIR: not known by name.\n   - The grow job's task writes no file but its two logs.\n   - systemd: the journal's lines of cybrid.service and of the two units, with the one OOM kill that the notice expects. They go by the journal's own rotation. Test 10 checks that the grow job's unit is unloaded. If the run fails, a failed cymgr-* unit can stay loaded. The END names each one that does.\n   - What the driver reads of all this: df -Pk of ~/.local/share/cybri before and after bats, and the list of cymgr-* units after bats. It lists no dir. So a name in /tmp, in gates-home, or in the cache needs a read after END. kovacs-sysadm gives no read after END before hv releases it (vc's order of the bounce). So a list in the remove's own first step is the other way.\n\n5. Yes: after cc's END the remove can take ~/work/cybri-dc/cybri. Nothing of act 3 reads it, during the run or later. The run uses act 2's install: the policy, cybrid and cybri in ~/.local/bin, and the two mirrors. The red sets D1 to D7 read only the kept answers on rhadamanth. A second live run, if vc orders one, does not read the clone either. Your own call: if the later remove of act 2's install runs remove.zsh from that clone, the clone must stay until then.\n\nIn END: both job ids, the empty commit's full id, the probe dir's path, the free space before and after, and each cymgr-* unit that is still loaded.",
+      "re": "2026-12-03 08:33Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:42:04.180Z"
     }
   ],
   "handled": [
@@ -2615,6 +2631,16 @@
       "id": "01M8XC80G58ED98ZR035K4JBYP",
       "sender": "vc",
       "handled_at": "2026-12-03T07:20:19.756Z"
+    },
+    {
+      "id": "01M8XFGDW8ZTKZJGTD27YEXJSR",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:43:06.613Z"
+    },
+    {
+      "id": "01M8XGK9PP1QPYRPMQ0P0VCAPK",
+      "sender": "dc",
+      "handled_at": "2026-12-03T08:43:06.668Z"
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XH4RWX5J19SJ9M68M1DR9Q",
+  "ts": "2026-12-03T08:43:10.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "AT-0.60, AT-0.61, and AT-0.59 of STaeb93a7 (vc's bounce order of 08:14Z, and vc's yes of 08:37:52Z on AT-0.59). Banked on cc/at060 at 8b0489cf, three commits on ic's 47a9a40c, whose base holds cc's d37558ae (the client's connect error): 5883b062 (AT-0.60's m1 holds dd's own bytes as well), 722972c7 (AT-0.61's samples are the bound's slack apart, and linux_host reads /proc/stat next to the clock), and 8b0489cf (a Linux process sample takes its time next to its counters). AC-0.9's words stay. vc has read and taken the first two. ic's dev run (ic, 08:42Z) passed all three with no change: check clippy, panics, doc, and format, test rust (827 passed, macOS), and ic's red sets compile with cc's plants (bytes-twice in set 3, bytes-low in set 2). ic/top-url is now 714a3ac9 on 8b0489cf, with ic's own files alone after cc's. Left: the one chain (ic's, on vc's word) runs the macOS halves and the reds, and act 4 runs the Linux halves first: nobody measured them. No more code of cc's goes on this stack, unless the chain or hv's try shows a fault (vc, 08:37:52Z). Risk told to vc, by cc's estimate: AT-0.61 on Linux, some tenths of a percent at HZ 1000 and about 2% at HZ 250. Text finds for a later sweep, not in this bank (vc): cybri/src/cli.rs:335, and the errors of fatline/client.rs that have articles."
+  }
+}
