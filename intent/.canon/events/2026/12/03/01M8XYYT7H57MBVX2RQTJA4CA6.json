@@ -1,0 +1,15 @@
+{
+  "id": "01M8XYYT7H57MBVX2RQTJA4CA6",
+  "ts": "2026-12-03T12:44:35.450Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ibbd3a2ec01a27581"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "remove.zsh cannot end when systemctl gives 4 for a unit that is not there"
+  }
+}
