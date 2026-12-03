@@ -1,0 +1,17 @@
+{
+  "id": "01M8XHF716A87ZWCPXXC7A0CQY",
+  "ts": "2026-12-03T08:48:52.774Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc: act 3's records after the END, for form (a). By cc's read at 7560d48d. The END repeats it with the ids.\n\nOn rhadamanth, in the run's dir in cc's scratch:\n- The kept answers: the output, the error, and the exit code of each call of the replay. They hold both jobs' work, submit, wait, and result, the gates' status, both revisions, the units' names, cybrid's pids before and after each restart, and the policy as kovacs had it.\n- The driver's own files: the TAP text, the console, df before and after, and the cymgr-* units after bats.\n- bats's own files, with the clone that made the empty commit. So the commit is not only on kovacs.\nA result holds the verdict, the reasons, the counts, the times, and the lens's lines of the first failed tasks. It holds no log and no comlog, and the replay asks for none.\n\nOnly on kovacs, for each job: job.json, comlog.jsonl, cymgr.log, memory_peak, pid, lock, tasks/0/stdout, tasks/0/stderr, tasks/0/status, tasks/0/errors.<gate>, and tasks/0/tmp/. Also only there: the user journal's lines of cybrid.service and of both units, and the kernel's lines of the OOM kill.\n\nWhat cc's proof needs: AT-0d4c4793.59 to .61 and AC-0d4c4793.3 read only the kept answers, so (a) takes nothing that they need.\n\nWhat cc asks for before (a): a copy of both jobs' dirs without tasks/0/tmp/, and, if kovacs-sysadm's ack covers the read, the journal's lines from START to END. The grow job's comlog.jsonl, cymgr.log, and journal lines are the only record of one order: systemd's SIGTERM against cymgr's write of the task's end (I49e8d74). If a test of the live run fails, they are its evidence as well. Nothing in gates-home, cache/devbin-gate, or the mirror is needed.",
+    "fyi": true,
+    "re": "2026-12-03 08:47Z",
+    "recipient": "dc"
+  }
+}
