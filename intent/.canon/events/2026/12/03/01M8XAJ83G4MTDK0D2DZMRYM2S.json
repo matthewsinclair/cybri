@@ -1,0 +1,15 @@
+{
+  "id": "01M8XAJ83G4MTDK0D2DZMRYM2S",
+  "ts": "2026-12-03T06:48:12.144Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri/Functions is a new steel thread, STbbeccc1, created and not started, and parked. hv asked for it in vc's window on 2026-12-03, typed by 06:45:42Z by vc's session record. The wording is vc's. hv's words: \"create, but not start a new steel thread called Cybri/Functions (cybrif?, anyway, name tbd)\", \"to capture the requirement here which is to allow cyrbrids to run a certain kind of arbitrary, but constrained class of server function\", \"We don't need to capture the answer just yet, but the above discussion is a good starting point\", and \"We can then park this and come back to it later as this is not a P0 or P1 for now\". The name is not decided. Before hv's message, hv asked vc what a cybrid can run and whether it could be a serverless-type architecture, and vc answered in vc's window. The thread's context holds that answer as a starting point, and nine questions for hv when it starts. It is on hold, with hv's reason. Nothing else is started for it."
+  }
+}

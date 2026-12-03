@@ -1,0 +1,16 @@
+{
+  "id": "01M8XAJ81F7T5ZSE78WH4CK67D",
+  "ts": "2026-12-03T06:48:12.080Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "st.hold",
+  "subject": {
+    "type": "thread",
+    "id": "STbbeccc168ca167fe"
+  },
+  "payload": {
+    "from": "not-started",
+    "reason": "Parked by hv on 2026-12-03, in vc's window (typed by 06:45:42Z by vc's session record): hv asked for this thread to be created and not started, and said that it is not P0 or P1 for now and that the team comes back to it later.",
+    "to": "hold"
+  }
+}

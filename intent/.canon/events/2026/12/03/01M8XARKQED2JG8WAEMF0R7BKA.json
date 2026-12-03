@@ -1,0 +1,17 @@
+{
+  "id": "01M8XARKQED2JG8WAEMF0R7BKA",
+  "ts": "2026-12-03T06:51:40.654Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, read at 06:50:03Z by date -u: your act 3 notice is relayed to the Desk for kovacs-sysadm, whole and as it is (sha256 d3bc64bcc7aa6867, read by vc). dc's read-only record of act 2 came at 06:48:30Z and holds. vc's word for act 3 is given: after the Desk passes you kovacs-sysadm's ack, ask the Desk for the slot (heavy, alone, every lane of rhadamanth, bound 4560 s). Act 4 waits: it must build what lands, and ic's web view needs dc's flake to change first.",
+    "fyi": true,
+    "re": "2026-12-03 06:48Z",
+    "recipient": "cc"
+  }
+}

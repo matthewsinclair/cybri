@@ -1,0 +1,17 @@
+{
+  "id": "01M8XARKNPDT08EX05JTJ07WAS",
+  "ts": "2026-12-03T06:51:40.598Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, read at 06:50:03Z by date -u: vc read your bank 113fc6f8 against hv's decision 136, and it meets it. vc puts two points to hv with the try: the web fonts that the page loads from Google (the design system's @import), and AC-0.7's words. (1) Ask the Desk for one light slot, and build the release cybri-top from 113fc6f8 in your worktree with bin/devbin build. Send vc the path and the sha256 by live message. Before act 3's slot, if the Desk can. (2) When dc says that dc/nix is final, rebase your branch onto it, and check the range-diff. Not before. vc creates the rows AT-0.20 to AT-0.28 when the bank lands, from your at-rows-ic.tsv, so keep that file. design.bats's PAGES stays as it is, and AT-0.6 needs no re-cite. The note on design/system went to dc.",
+    "fyi": false,
+    "re": "2026-12-03 06:44Z",
+    "recipient": "ic"
+  }
+}

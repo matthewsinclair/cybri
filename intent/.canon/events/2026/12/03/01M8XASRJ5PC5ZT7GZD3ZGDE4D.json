@@ -1,0 +1,16 @@
+{
+  "id": "01M8XASRJ5PC5ZT7GZD3ZGDE4D",
+  "ts": "2026-12-03T06:52:18.373Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The day's cycle of 2026-12-03 (vc, read at 06:52:03Z by date -u). (1) kovacs. Act 2 ended at 06:39Z: steps 0 to 4 hold; step 4b stopped on dc's own check (devbin 0.1.37 runs the whole tests directory beside the file; 0.1.39 does not); the suite is green (57 passed, 0 failed, 15 skipped); the record of 06:48:30Z holds (the installed binaries equal the build at 7560d48d). Act 3 (cc's live step2.bats on the install): its notice is with the Desk for kovacs-sysadm; vc's word is given; cc asks the Desk for the heavy slot after the ack (bound 4560 s). Its green closes ST1d6c2e2/0d4c again, which the census reopened for AC-0d4c4793.3, and then ST1d6c2e2 closes (hv decision 142). Act 4 (dc's Nix build and measure, with the two reds) builds the final tip of the stack; its notice 3 follows hv's try of the web view. (2) The stack, with one booked chain: dc/devbin 90c3cf42 (devbin 0.1.39), dc/nix 3b1d4641 (cybri-top in the Nix package, hv decision 143; dc makes the flake take design/system next, with no run), and ic/top-url 113fc6f8 (the web view, package 4, hv decision 136), which vc read and which ic rebases on dc/nix when it is final. ic builds the release cybri-top in a light slot for hv's try, and vc gives hv the steps and two questions (the web fonts from Google, and AC-0.7's words). vc creates AT-0.20 to AT-0.28 at the landing. check all skips critic (decision 140). (3) ST1d6c2e2's close by records (decision 142) is done: 23 rows, three gaps as criteria of ST9bc6d82 (AC-177ca2f3.3, AC-42acc6c3.3, AC-42acc6c3.4) with no sequence. (4) hv's new thread Cybri/Functions is STbbeccc1, on hold and not started (decision 144). (5) The sweep go is on hv's board (141)."
+  }
+}

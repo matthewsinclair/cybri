@@ -1,0 +1,17 @@
+{
+  "id": "01M8XARKKRB67M6HQJE79FZ00X",
+  "ts": "2026-12-03T06:51:40.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 06:50:03Z by date -u: your record of act 2 is noted, and it holds. Act 4 changes on ic's finding. ic's bank (the web view, ic/top-url 113fc6f8) takes design/system/tokens.css and components.css into cybri-top with include_str of ../../../../../design/system from crates/cybri-top/src. Your flake's workspace has root = ../rust and a file set of Cargo.toml, Cargo.lock, and crates, so the Nix build of cybri-top would fail at the final stack. Please make the flake take design/system too, with a root that holds both (eg the repository root, with the cargo workspace as its subdirectory), as your own commit on dc/nix, with no run. Then hold act 4's bundle and notice 3: act 4 builds the final tip, with ic's bank rebased on dc/nix, so that the Nix build proves what lands. hv tries the web view first, and act 3 runs before act 4 anyway. vc tells you the final tip. If the root change costs more than S, tell vc before you commit.",
+    "fyi": false,
+    "re": "2026-12-03 06:11Z",
+    "recipient": "dc"
+  }
+}

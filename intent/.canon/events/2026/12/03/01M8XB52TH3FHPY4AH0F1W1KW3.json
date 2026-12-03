@@ -1,0 +1,15 @@
+{
+  "id": "01M8XB52TH3FHPY4AH0F1W1KW3",
+  "ts": "2026-12-03T06:58:29.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Act 3's use of core's bridge on kovacs: go. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 06:57:59Z by vc's session record, with 'Yes, go for act 3 (Recommended)'. The wording is vc's. The question: kovacs-sysadm asked for hv's word on core's use of the bridge before the Desk gives the slot, because its note of 2026-11-28 says that the second window with the bridge needs its own notice and a new go; hv's decision 139 covered the two key lines, each forced to run cybrid bridge. The option that hv chose: vc gives kovacs-sysadm hv's yes with its time, through the Desk, which then gives one heavy slot of about 35 min, alone on every rhadamanth lane; cc runs the test once, with two restarts of cybrid.service on kovacs, two jobs (memory limits 8 GiB, then 2 GiB), one probe directory in /tmp that the test removes, and no change to the install; kovacs had 15.0 GiB free, and cc's driver stops under 10; if it passes, the spike's last criterion is met. The other option was 'Not yet'. Before the slot, cc must compare kovacs's host key with a record from before today, and say which. (ST1d6c2e2/0d4c, AC-0d4c4793.3)"
+  }
+}
