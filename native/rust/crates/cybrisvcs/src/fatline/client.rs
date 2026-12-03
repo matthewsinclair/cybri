@@ -40,7 +40,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::fatline::bridge::REMOTE_COMMAND;
-use crate::fatline::lines::{Received, SendError, read_message, timed_out, write_message};
+use crate::fatline::lines::{
+  Received, SendError, peer_closed, read_message, timed_out, write_message,
+};
 use crate::fatline::trace::{READ, SENT, Tee, Trace};
 use crate::wire::envelope::{Id, Message, Outcome, Request, ResultError};
 use crate::wire::error::{ErrorKind, ErrorObject};
@@ -299,7 +301,7 @@ impl Ssh {
   fn ended(&self, child: &mut Child, error: ClientError) -> ClientError {
     let closed = match &error {
       ClientError::Closed => true,
-      ClientError::Stream(error) => error.kind() == io::ErrorKind::BrokenPipe,
+      ClientError::Stream(error) => peer_closed(error),
       _ => false,
     };
     if !closed {
@@ -739,7 +741,7 @@ impl Connection {
   /// The failure of a write. When the host closed the stream, it may have
   /// said why first, eg busy: then the failure is the host's refusal.
   fn after_failed_write(&mut self, error: io::Error) -> ClientError {
-    if error.kind() != io::ErrorKind::BrokenPipe {
+    if !peer_closed(&error) {
       return ClientError::Stream(error);
     }
     match read_message(&mut self.reader) {

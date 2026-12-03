@@ -39,8 +39,8 @@ use super::*;
 use crate::fatline::end::{WaitEndError, wait_end};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Fake, Kept, REPLY_WAIT, Turn, client_peer, fake_ssh, hello_ok, host_peer, job, methods_of,
-  requests, response_line, scripted, serving, work,
+  Fake, Kept, REPLY_WAIT, Turn, client_peer, close_unread, fake_ssh, hello_ok, host_peer, job,
+  methods_of, requests, resetting, response_line, scripted, serving, work,
 };
 use crate::model::calls::{Caller, JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
@@ -741,4 +741,74 @@ fn each_ssh_of_an_endpoint_runs_with_no_agent_in_its_environment() {
     })
     .collect();
   assert_eq!(removed, [true, true]);
+}
+
+/// I0732fb2: a host that closes with the client's hello unread gives a reset
+/// to the client's read, and the client says that the stream closed.
+#[test]
+fn a_host_that_closes_with_the_hello_unread_is_closed() {
+  let (stream, host) = resetting();
+  let closes = thread::spawn(move || close_unread(host));
+  let error = Client::over(stream, &client_peer()).err();
+  closes.join().unwrap();
+  assert!(matches!(error, Some(ClientError::Closed)), "{error:?}");
+}
+
+/// I0732fb2: a write that fails because the host closed the stream, with a
+/// broken pipe or with a reset, gives what the host said first, eg busy.
+#[test]
+fn a_write_to_a_closed_stream_gives_what_the_host_said_first() {
+  for kind in [io::ErrorKind::BrokenPipe, io::ErrorKind::ConnectionReset] {
+    let busy = ErrorObject::new(ErrorKind::Busy, "host is busy", "connect again later");
+    let said = response_line(Response::error(None, busy.clone()));
+    let (stream, host) = scripted(vec![
+      Turn::Answer(hello_ok()),
+      Turn::Say(said),
+      Turn::ReadThenClose,
+    ]);
+    let mut client = Client::over(stream, &client_peer()).unwrap();
+    match client.connection.after_failed_write(kind.into()) {
+      ClientError::Refused(object) => assert_eq!(object, busy),
+      other => panic!("after {kind:?}, the client gave {other}"),
+    }
+    drop(client);
+    host.join().unwrap();
+  }
+}
+
+/// The failure of a session whose stream failed with an error of `kind`, and
+/// whose ssh exited with `status`. ssh has exited when the session is at its
+/// end, so a slow start of the script changes no answer.
+fn ended(kind: io::ErrorKind, status: i32) -> ClientError {
+  let dir = TestDir::new(&format!("ssh-ended-{kind:?}-{status}"));
+  let ssh = fake_ssh(dir.path(), &format!("exit {status}"));
+  let mut child = ssh
+    .command()
+    .stdin(Stdio::null())
+    .stdout(Stdio::null())
+    .spawn()
+    .unwrap();
+  child.wait().unwrap();
+  ssh.ended(&mut child, ClientError::Stream(kind.into()))
+}
+
+/// I0732fb2: a write that fails because the peer closed the stream, with a
+/// broken pipe or with a reset, gives the status of ssh. Another failure of
+/// the stream stays itself.
+#[test]
+fn a_write_to_a_closed_stream_gives_the_status_of_ssh() {
+  for kind in [io::ErrorKind::BrokenPipe, io::ErrorKind::ConnectionReset] {
+    match ended(kind, 1) {
+      ClientError::NoBridge { status, .. } => assert_eq!(status, 1),
+      other => panic!("after {kind:?} and status 1, the client gave {other}"),
+    }
+    match ended(kind, SSH_FAILED) {
+      ClientError::SshFailed { status, .. } => assert_eq!(status, SSH_FAILED),
+      other => panic!("after {kind:?} and status {SSH_FAILED}, the client gave {other}"),
+    }
+  }
+  match ended(io::ErrorKind::Other, 1) {
+    ClientError::Stream(error) => assert_eq!(error.kind(), io::ErrorKind::Other),
+    other => panic!("after another failure of the stream, the client gave {other}"),
+  }
 }

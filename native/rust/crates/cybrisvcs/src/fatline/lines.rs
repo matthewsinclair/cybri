@@ -27,7 +27,8 @@ pub enum LineRead {
 
 /// Reads one line from the stream. It holds at most the bytes of a line
 /// that the limit lets through, and makes a read again when the stream says
-/// that a read was interrupted.
+/// that a read was interrupted. A read error that says that the peer closed
+/// the stream is the end of the stream.
 pub fn read_line<R: BufRead>(reader: &mut R) -> io::Result<LineRead> {
   let mut line = Vec::new();
   // The bytes of the line so far, its newline not counted.
@@ -36,6 +37,7 @@ pub fn read_line<R: BufRead>(reader: &mut R) -> io::Result<LineRead> {
     let buffer = match reader.fill_buf() {
       Ok(buffer) => buffer,
       Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+      Err(error) if peer_closed(&error) => &[],
       Err(error) => return Err(error),
     };
     if buffer.is_empty() {
@@ -100,6 +102,20 @@ pub(crate) fn timed_out(error: &io::Error) -> bool {
   matches!(
     error.kind(),
     io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+  )
+}
+
+/// True for the error that says that the peer closed the stream. A write to
+/// a closed stream gives `BrokenPipe`. When the peer closed with bytes of
+/// ours unread, Linux gives `ConnectionReset` once, and macOS gives the end
+/// of the stream. [`read_line`] takes such an error as the end, so a closed
+/// stream reads the same on both: the client says that the stream closed,
+/// serve does not report a client that closed, and the bridge does not end
+/// with a failure. The client asks this for a write that failed, too.
+pub(crate) fn peer_closed(error: &io::Error) -> bool {
+  matches!(
+    error.kind(),
+    io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset
   )
 }
 
@@ -341,5 +357,68 @@ mod tests {
       .chain(others.iter().map(|kind| (*kind, false)))
       .collect();
     assert_eq!(kinds, want);
+  }
+
+  /// I0732fb2: the two kinds of error that say that the peer closed the
+  /// stream are that, and each other kind is not, eg a wait that passed.
+  #[test]
+  fn a_peer_closed_the_stream_on_broken_pipe_and_on_connection_reset_alone() {
+    use std::io::ErrorKind;
+    let kinds = [
+      (ErrorKind::BrokenPipe, true),
+      (ErrorKind::ConnectionReset, true),
+      (ErrorKind::ConnectionAborted, false),
+      (ErrorKind::NotConnected, false),
+      (ErrorKind::UnexpectedEof, false),
+      (ErrorKind::Interrupted, false),
+      (ErrorKind::WouldBlock, false),
+      (ErrorKind::TimedOut, false),
+      (ErrorKind::Other, false),
+    ];
+    for (kind, closed) in kinds {
+      assert_eq!(peer_closed(&io::Error::from(kind)), closed, "{kind:?}");
+    }
+  }
+
+  /// The end of a stream that gives one error, and then the end.
+  struct Fails(Option<io::ErrorKind>);
+
+  impl Read for Fails {
+    fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
+      self.0.take().map_or(Ok(0), |kind| Err(kind.into()))
+    }
+  }
+
+  /// I0732fb2: a reset is the end of the stream. The bytes of a line that
+  /// came before it are that line, as at each end. Another error stays an
+  /// error.
+  #[test]
+  fn a_reset_is_the_end_of_the_stream_and_another_error_stays_an_error() {
+    use std::io::ErrorKind;
+    let line = |text: &str| Ok(LineRead::Line(text.as_bytes().to_vec()));
+    let streams = [
+      (
+        "one\n",
+        ErrorKind::ConnectionReset,
+        [line("one"), Ok(LineRead::End), Ok(LineRead::End)],
+      ),
+      (
+        "one\ntw",
+        ErrorKind::ConnectionReset,
+        [line("one"), line("tw"), Ok(LineRead::End)],
+      ),
+      (
+        "one\n",
+        ErrorKind::Other,
+        [line("one"), Err(ErrorKind::Other), Ok(LineRead::End)],
+      ),
+    ];
+    for (text, kind, wants) in streams {
+      let mut stream = BufReader::new(text.as_bytes().chain(Fails(Some(kind))));
+      for want in wants {
+        let read = read_line(&mut stream).map_err(|error| error.kind());
+        assert_eq!(read, want, "{text:?}, then {kind:?}");
+      }
+    }
   }
 }

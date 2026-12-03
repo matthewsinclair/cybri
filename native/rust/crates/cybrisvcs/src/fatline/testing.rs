@@ -13,6 +13,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{self, BufReader, Write};
+use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::os::fd::OwnedFd;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::panic::{self, AssertUnwindSafe};
@@ -649,6 +651,14 @@ impl Connector {
     ours
   }
 
+  /// A new connection, which serve takes, with a client's end that
+  /// [`close_unread`] closes.
+  pub fn resetting(&self) -> TcpStream {
+    let (theirs, ours) = resetting();
+    self.sender.send(Ok(theirs)).unwrap();
+    ours
+  }
+
   /// Gives serve an error in the place of a connection, as a listener that
   /// failed would.
   pub fn fail(&self, error: io::Error) {
@@ -1080,4 +1090,26 @@ pub fn refused(response: Response) -> ErrorObject {
     Err(ResultError::Remote(error)) => error,
     other => panic!("an error was due, and the peer sent {other:?}"),
   }
+}
+
+/// The two ends of a connection, of which the second can close with bytes
+/// unread, by [`close_unread`]. A read of the first then gives the bytes that
+/// came, and then a reset. Linux does so on a Unix stream, and macOS does
+/// not, so both ends are a TCP connection on the loopback, which does so on
+/// both. The first has the type that fatline takes. A read of either end
+/// waits at most [`REPLY_WAIT`].
+pub fn resetting() -> (UnixStream, TcpStream) {
+  let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+  let ours = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+  let (theirs, _) = listener.accept().unwrap();
+  for end in [&ours, &theirs] {
+    end.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  }
+  (UnixStream::from(OwnedFd::from(ours)), theirs)
+}
+
+/// Waits for bytes on the stream, and closes it with them unread.
+pub fn close_unread(stream: TcpStream) {
+  stream.peek(&mut [0]).unwrap();
+  drop(stream);
 }

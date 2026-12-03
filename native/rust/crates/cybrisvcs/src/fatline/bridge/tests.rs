@@ -17,7 +17,7 @@ use testkit::dir::TestDir;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Connector, Fake, Kept, REPLY_WAIT, RawClient, agent, refused, serving,
+  Connector, Fake, Kept, REPLY_WAIT, RawClient, agent, close_unread, refused, resetting, serving,
 };
 use crate::model::calls::Caller;
 use crate::model::ids::Sha256;
@@ -416,4 +416,41 @@ fn an_internal_error_of_the_bridge_gives_the_host_s_next_step() {
     (gone.kind(), gone.next()),
     (ErrorKind::Internal, INTERNAL_NEXT)
   );
+}
+
+/// I0732fb2: a host that says busy and closes with the client's line unread
+/// gives a reset to the bridge's next read of the host. The client gets the
+/// host's words, and the bridge ends with no failure.
+#[test]
+fn a_host_that_closes_with_a_line_unread_ends_the_bridge_with_no_failure() {
+  let (socket, mut host) = resetting();
+  let mut session = Session::open("agent-1", socket);
+  let request = Message::Request(Request::bare(Id::Num(1), Method::Facts));
+  write_message(&mut session.stream, &request).unwrap();
+  let busy = ErrorObject::new(ErrorKind::Busy, "host is busy", "connect again later");
+  let said = Response::error(None, busy);
+  write_message(&mut host, &Message::Response(said.clone())).unwrap();
+  close_unread(host);
+  assert_eq!(session.response(), said);
+  let ended = session.relay.join().unwrap();
+  assert!(ended.is_ok(), "the relay gave {ended:?}");
+}
+
+/// I0732fb2: a client's side that closes with a line of the bridge unread
+/// gives a reset to the bridge's next read of the client. The bridge ends its
+/// writes to the host, with no failure, as at each end of the client's side.
+#[test]
+fn a_client_s_side_that_closes_with_a_line_unread_ends_the_writes_to_the_host() {
+  let (input, client) = resetting();
+  write_line(&mut &input, b"{}\n").unwrap();
+  close_unread(client);
+  let (mut host, socket) = UnixStream::pair().unwrap();
+  host.set_read_timeout(Some(REPLY_WAIT)).unwrap();
+  let up = socket.try_clone().unwrap();
+  let output = Mutex::new(Kept::default());
+  let ended = upstream(&agent("agent-1"), BufReader::new(input), up, &output);
+  assert!(ended.is_ok(), "the bridge's client side gave {ended:?}");
+  // The socket is still open, so the end comes from the end of the writes.
+  assert_eq!(host.read(&mut [0]).unwrap(), 0);
+  drop(socket);
 }

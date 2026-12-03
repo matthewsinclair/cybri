@@ -20,7 +20,7 @@
 //! approval, and its approvals reach the trait with their params.
 //!
 //! Each test serves a fake of [`Answer`] on a thread of its own, and gives
-//! it connections made with [`UnixStream::pair`]. At its end each test
+//! it the connections that the connector makes. At its end each test
 //! closes its connections, and serve then returns, so no thread of serve
 //! outlives the test. A client waits at most
 //! [`REPLY_WAIT`](crate::fatline::testing::REPLY_WAIT) for a line, as each
@@ -906,4 +906,19 @@ fn the_approver_s_approvals_reach_the_trait_with_their_params() {
     .filter(|call| call.method != Method::Hello)
     .collect();
   assert_eq!(calls, want);
+}
+
+/// I0732fb2: a client that closes with its answer unread gives a reset to
+/// serve's next read. That is the end of the connection, so serve reports no
+/// failure.
+#[test]
+fn a_client_that_closes_with_its_answer_unread_is_no_failure_of_serve() {
+  use crate::fatline::testing::close_unread;
+  serving(&Fake::default(), 1, |connector| {
+    let mut client = connector.resetting();
+    let request = Request::bare(Id::Num(1), Method::Facts);
+    write_message(&mut client, &Message::Request(request)).unwrap();
+    close_unread(client);
+  })
+  .assert_clean();
 }
