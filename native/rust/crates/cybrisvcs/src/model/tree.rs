@@ -36,7 +36,7 @@ pub struct TreeHave {
 
 /// Reads the revisions of a `tree.have`, and refuses a list with none.
 fn at_least_one<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<Rev>, D::Error> {
-  non_empty(deserializer, "a tree.have names at least one revision")
+  non_empty(deserializer, "tree.have names at least one revision")
 }
 
 /// The result of `tree.have`.

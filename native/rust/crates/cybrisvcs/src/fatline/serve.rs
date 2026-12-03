@@ -641,7 +641,7 @@ pub(crate) fn refusal_object(refusal: &Refusal) -> ErrorObject {
 fn not_a_name(error: &IdError) -> ErrorObject {
   ErrorObject::new(
     ErrorKind::InvalidParams,
-    format!("the identity that the hello names is not a name: {error}"),
+    format!("identity that hello names is not a name: {error}"),
     "name an identity as the host's policy names it",
   )
 }
@@ -662,7 +662,7 @@ fn hello_again() -> ErrorObject {
 fn not_answered(request: &Request) -> ErrorObject {
   let message = match request.known_method() {
     Some(method) => format!("this host does not answer {}", method.as_str()),
-    None => "the protocol has no method of that name".to_owned(),
+    None => "protocol has no method of that name".to_owned(),
   };
   ErrorObject::new(
     ErrorKind::MethodNotFound,
@@ -679,7 +679,7 @@ fn not_answered(request: &Request) -> ErrorObject {
 fn response_from_client() -> ErrorObject {
   ErrorObject::new(
     ErrorKind::InvalidRequest,
-    "a client sent a response, and the host sends no requests",
+    "client sent a response, and host sends no requests",
     "send the host requests only",
   )
 }
@@ -694,7 +694,7 @@ fn unsendable(error: &EncodeError) -> ErrorObject {
   };
   ErrorObject::new(
     ErrorKind::Internal,
-    format!("the answer could not go on a line: {error}"),
+    format!("answer could not go on a line: {error}"),
     next,
   )
 }
@@ -725,7 +725,7 @@ fn refuse_busy(stream: &UnixStream, config: &Config) -> Result<(), ServeError> {
   let busy = ErrorObject::new(
     ErrorKind::Busy,
     format!(
-      "the host has {} connections open, as many as its policy allows",
+      "host has {} connections open, as many as its policy allows",
       config.max_connections
     ),
     "connect again later",

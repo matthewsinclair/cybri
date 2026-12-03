@@ -450,7 +450,7 @@ impl HostMirror {
     let head = read_head(part).map_err(|error| host(&error))?;
     let Some(header) = bundle_header(&head) else {
       return Err(TakeIn::Refused(BundleError::NotABundle {
-        what: Untrusted::from_text("the bytes do not start with a git bundle's header"),
+        what: Untrusted::from_text("bytes do not start with a git bundle's header"),
       }));
     };
     let mut missing = Vec::new();

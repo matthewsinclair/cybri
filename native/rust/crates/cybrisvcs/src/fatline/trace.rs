@@ -46,7 +46,7 @@ impl Trace {
     let mut sink = self
       .0
       .lock()
-      .map_err(|_| io::Error::other("the trace failed on another thread"))?;
+      .map_err(|_| io::Error::other("trace failed on another thread"))?;
     for piece in bytes.split_inclusive(|byte| *byte == b'\n') {
       let (body, ends) = match piece.strip_suffix(b"\n") {
         Some(body) => (body, true),

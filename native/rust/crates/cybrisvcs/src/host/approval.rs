@@ -141,7 +141,7 @@ pub fn check(approver: &Approver, text: &str, signature: &str, dir: &Path) -> io
   static CHECKS: AtomicU64 = AtomicU64::new(0);
   if signature.len() > SIGNATURE_MAX {
     return Ok(Checked::Bad(
-      "the signature is longer than any that the host takes".to_owned(),
+      "signature is longer than any that host takes".to_owned(),
     ));
   }
   let name = format!(

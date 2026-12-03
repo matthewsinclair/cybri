@@ -109,7 +109,7 @@ impl Request {
     P::deserialize(self.params.as_ref().unwrap_or(&NULL)).map_err(|e| {
       ErrorObject::new(
         ErrorKind::InvalidParams,
-        format!("the params of {} do not fit its shape: {e}", self.method),
+        format!("params of {} do not fit its shape: {e}", self.method),
         format!(
           "send {} the params its shape in cybrisvcs defines",
           self.method

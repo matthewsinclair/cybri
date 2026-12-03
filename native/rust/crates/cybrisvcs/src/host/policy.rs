@@ -286,7 +286,7 @@ pub enum PolicyError {
 /// The name of a caller in an error: the identity, or the host's own user.
 fn caller_name(identity: Option<&IdentityName>) -> String {
   identity.map_or_else(
-    || "the host's own user".to_owned(),
+    || "host's own user".to_owned(),
     |identity| format!("identity {identity}"),
   )
 }
@@ -725,7 +725,7 @@ fn unknown(identity: &IdentityName) -> Refusal {
 /// work's project does not list. place checks each verb of the work, so it
 /// is a fault of the host.
 fn unplaced(verb: &VerbName) -> Refusal {
-  Refusal::internal(format_args!("the placed verb {verb} is not its project's"))
+  Refusal::internal(format_args!("placed verb {verb} is not its project's"))
 }
 
 /// Where the policy puts a work, the lens of each of its steps, and if it

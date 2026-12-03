@@ -747,7 +747,7 @@ fn signal_name(signal: c_int) -> &'static str {
   match signal {
     SIGTERM => "SIGTERM",
     SIGINT => "SIGINT",
-    _ => "a signal",
+    _ => "signal",
   }
 }
 

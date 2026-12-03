@@ -360,7 +360,7 @@ pub struct Wait {
 
 /// Reads the jobs of a wait, and refuses a list with none.
 fn at_least_one<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<JobId>, D::Error> {
-  non_empty(deserializer, "a wait names at least one job")
+  non_empty(deserializer, "wait names at least one job")
 }
 
 /// Reads a list, and refuses a list with no items. `rule` is the error's

@@ -18,7 +18,7 @@ pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<u8>
   let text = String::deserialize(deserializer)?;
   STANDARD
     .decode(text.as_bytes())
-    .map_err(|error| serde::de::Error::custom(format!("the string is not base64: {error}")))
+    .map_err(|error| serde::de::Error::custom(format!("string is not base64: {error}")))
 }
 
 #[cfg(test)]

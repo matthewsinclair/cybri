@@ -344,7 +344,7 @@ impl Host {
         digest,
       )
       .map_err(|why| Refusal::WorkRefused { why })?
-      .ok_or_else(|| Refusal::internal("the policy placed the work, but lacks a verb of it"))?;
+      .ok_or_else(|| Refusal::internal("policy placed work, but lacks a verb of it"))?;
       if !view::listable(row).map_err(Refusal::internal)? {
         return Err(Refusal::WorkRefused {
           why: WorkError::TooLargeToShow,
@@ -1124,7 +1124,7 @@ fn parked_row(
     policy.projects.get(&work.workspace.repo),
     policy.lane_of(work),
   ) else {
-    return Ok(Err("the policy no longer has its project or its lane"));
+    return Ok(Err("policy no longer has its project or its lane"));
   };
   let row = row_of(
     project,
@@ -1141,7 +1141,7 @@ fn parked_row(
       parked_at: took.at,
       ..row
     }),
-    None => Err("the policy no longer has a verb of it"),
+    None => Err("policy no longer has a verb of it"),
   })
 }
 

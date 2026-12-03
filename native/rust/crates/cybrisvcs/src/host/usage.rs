@@ -200,10 +200,7 @@ impl Sum {
       None => (None, None),
       Some(Ok(per_s)) => match ticks_to_ns(self.ticks, per_s) {
         Some(ns) => (Some(ns), None),
-        None => (
-          None,
-          Some(fault("the CPU time does not fit the clock's ticks")),
-        ),
+        None => (None, Some(fault("CPU time does not fit clock's ticks"))),
       },
       Some(Err(why)) => (None, Some(why)),
     };

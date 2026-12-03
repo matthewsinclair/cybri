@@ -155,7 +155,7 @@ impl<'de> Deserialize<'de> for TaskColumns {
       Ok(TaskColumns)
     } else {
       Err(serde::de::Error::custom(format!(
-        "the task columns are {TASK_COLUMNS:?}, not {names:?}"
+        "task columns are {TASK_COLUMNS:?}, not {names:?}"
       )))
     }
   }

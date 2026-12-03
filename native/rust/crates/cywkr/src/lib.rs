@@ -71,12 +71,9 @@ impl fmt::Display for ParseError {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
     match self {
       ParseError::NoProgram => f.write_str("no program follows the pairs"),
-      ParseError::NoName { pair } => write!(f, "the pair {pair:?} has no name"),
-      ParseError::Secrets => f.write_str("the secrets on stdin are not in their form"),
-      ParseError::SecretsLong => write!(
-        f,
-        "the secrets on stdin are longer than {SECRETS_MAX} bytes"
-      ),
+      ParseError::NoName { pair } => write!(f, "pair {pair:?} has no name"),
+      ParseError::Secrets => f.write_str("secrets on stdin are not in their form"),
+      ParseError::SecretsLong => write!(f, "secrets on stdin are longer than {SECRETS_MAX} bytes"),
     }
   }
 }

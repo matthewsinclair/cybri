@@ -289,7 +289,7 @@ fn a_key_that_comes_twice_in_a_map_is_refused() {
   );
   let error = parse(&projects).unwrap_err();
   assert!(
-    error.to_string().contains("the key devbin comes twice"),
+    error.to_string().contains("key devbin comes twice"),
     "{error}"
   );
 }

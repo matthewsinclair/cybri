@@ -72,7 +72,7 @@ where
       match map.entry(key) {
         Entry::Occupied(slot) => {
           return Err(A::Error::custom(format_args!(
-            "the key {} comes twice",
+            "key {} comes twice",
             slot.key()
           )));
         }
@@ -102,9 +102,7 @@ where
     let mut set = BTreeSet::new();
     while let Some(item) = access.next_element::<T>()? {
       if let Some(again) = set.replace(item) {
-        return Err(A::Error::custom(format_args!(
-          "the item {again} comes twice"
-        )));
+        return Err(A::Error::custom(format_args!("item {again} comes twice")));
       }
     }
     Ok(set)
@@ -146,7 +144,7 @@ mod tests {
   fn a_key_that_comes_twice_is_refused_by_its_name() {
     let error = read(r#"{"lanes": {"bats": 1, "bats": 2}, "verbs": []}"#).unwrap_err();
     assert!(
-      error.to_string().contains("the key bats comes twice"),
+      error.to_string().contains("key bats comes twice"),
       "{error}"
     );
   }
@@ -155,7 +153,7 @@ mod tests {
   fn an_item_that_comes_twice_is_refused_by_its_name() {
     let error = read(r#"{"lanes": {}, "verbs": ["test", "test"]}"#).unwrap_err();
     assert!(
-      error.to_string().contains("the item test comes twice"),
+      error.to_string().contains("item test comes twice"),
       "{error}"
     );
   }

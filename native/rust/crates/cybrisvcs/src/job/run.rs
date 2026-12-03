@@ -315,7 +315,7 @@ fn first_input(spec: &JobSpec, entries: &[comlog::Entry]) -> Input {
   }
   Input::WorkspaceFailed {
     detail: Untrusted::from_text(&format!(
-      "the host did not make the workspace {}, and cybrid's log says why",
+      "host did not make workspace {}, and cybrid's log says why",
       spec.workspace.display()
     )),
   }
@@ -534,7 +534,7 @@ fn start(
 /// Writes the secrets on the task's stdin, and closes it.
 fn hand(child: &mut Child, bytes: &[u8]) -> io::Result<()> {
   let Some(mut stdin) = child.stdin.take() else {
-    return Err(io::Error::other("the process has no stdin"));
+    return Err(io::Error::other("process has no stdin"));
   };
   stdin.write_all(bytes)
 }

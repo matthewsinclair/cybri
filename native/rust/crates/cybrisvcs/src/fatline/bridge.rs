@@ -215,7 +215,7 @@ where
     match to_host.join() {
       Ok(result) => result?,
       Err(_) => {
-        return Err(io::Error::other("the bridge's thread for the client's lines failed").into());
+        return Err(io::Error::other("bridge's thread for client's lines failed").into());
       }
     }
   }
@@ -276,7 +276,7 @@ fn with_identity(request: &Request, identity: &IdentityName) -> Result<Vec<u8>, 
   if greeting.identity.is_some() {
     return Err(ErrorObject::new(
       ErrorKind::InvalidParams,
-      "the hello names an identity, and through the bridge the key's forced command names it",
+      "hello names an identity, and through bridge, key's forced command names it",
       "say hello with no identity",
     ));
   }
@@ -285,9 +285,9 @@ fn with_identity(request: &Request, identity: &IdentityName) -> Result<Vec<u8>, 
     ..greeting
   };
   let request = Request::new(request.id().clone(), Method::Hello, &named)
-    .map_err(|error| internal(&format!("the hello does not go on a line: {error}")))?;
+    .map_err(|error| internal(&format!("hello does not go on a line: {error}")))?;
   encode_line(&Message::Request(request))
-    .map_err(|error| internal(&format!("the hello does not go on a line: {error}")))
+    .map_err(|error| internal(&format!("hello does not go on a line: {error}")))
 }
 
 /// Ends the bridge's writes to the host. A host that has ended its side
@@ -332,7 +332,7 @@ fn answer<W: Write>(output: &Mutex<W>, request: &Request, error: ErrorObject) ->
 fn pass<W: Write>(output: &Mutex<W>, line: &[u8]) -> io::Result<()> {
   let mut output = output
     .lock()
-    .map_err(|_| io::Error::other("the bridge's output failed on another thread"))?;
+    .map_err(|_| io::Error::other("bridge's output failed on another thread"))?;
   write_line(&mut *output, line)
 }
 
@@ -341,7 +341,7 @@ fn pass<W: Write>(output: &Mutex<W>, line: &[u8]) -> io::Result<()> {
 fn not_its_command(error: &ArgsError) -> ErrorObject {
   ErrorObject::new(
     ErrorKind::Internal,
-    format!("the key's forced command is not cybrid bridge {IDENTITY} <name>: {error}"),
+    format!("key's forced command is not cybrid bridge {IDENTITY} <name>: {error}"),
     "tell the host's owner: the key's forced command names one identity that the host's policy has",
   )
 }
@@ -350,28 +350,28 @@ fn not_its_command(error: &ArgsError) -> ErrorObject {
 fn not_its_session(error: &SessionError) -> ErrorObject {
   ErrorObject::new(
     ErrorKind::InvalidRequest,
-    format!("the bridge takes only a session whose remote command is {REMOTE_COMMAND}: {error}"),
+    format!("bridge takes only a session whose remote command is {REMOTE_COMMAND}: {error}"),
     format!("connect with the remote command {REMOTE_COMMAND}, as cybri's client does"),
   )
 }
 
 /// The error for a host whose socket has no path.
 fn no_socket_path(error: &SocketPathError) -> ErrorObject {
-  internal(&format!("the host's socket has no path: {error}"))
+  internal(&format!("host's socket has no path: {error}"))
 }
 
 /// The error for a host whose cybrid does not listen at its socket. The
 /// message does not name the path, which is the host's own.
 fn no_cybrid(error: &io::Error) -> ErrorObject {
   internal(&format!(
-    "the host's cybrid does not listen at its socket: {error}"
+    "host's cybrid does not listen at its socket: {error}"
   ))
 }
 
 /// The error for a line from the host that the bridge cannot pass.
 fn host_fault(error: &DecodeError) -> ErrorObject {
   internal(&format!(
-    "the host sent a line that the bridge cannot pass: {error}"
+    "host sent a line that bridge cannot pass: {error}"
   ))
 }
 

@@ -64,7 +64,7 @@ pub enum SystemError {
 /// The cores that jobs can use: the parallelism that the system gives this
 /// process.
 pub fn cores() -> Result<u32, SystemError> {
-  let cores = std::thread::available_parallelism().map_err(read("the cores"))?;
+  let cores = std::thread::available_parallelism().map_err(read("cores"))?;
   Ok(u32::try_from(cores.get()).unwrap_or(u32::MAX))
 }
 
@@ -119,9 +119,9 @@ pub fn figures() -> Result<Figures, SystemError> {
 /// The free space and the size of the disk that holds `path`, and where that
 /// disk is mounted.
 pub fn disk(path: &Path) -> Result<Disk, SystemError> {
-  let path = fs::canonicalize(path).map_err(read("the path of the disk"))?;
+  let path = fs::canonicalize(path).map_err(read("disk path"))?;
   let stat = rustix::fs::statvfs(&path).map_err(|errno| SystemError::Read {
-    what: "the figures of the disk",
+    what: "disk figures",
     source: errno.into(),
   })?;
   Ok(Disk {
@@ -135,7 +135,7 @@ pub fn disk(path: &Path) -> Result<Disk, SystemError> {
 #[cfg(target_os = "macos")]
 fn mount_of(path: &Path) -> Result<String, SystemError> {
   let stat = rustix::fs::statfs(path).map_err(|errno| SystemError::Read {
-    what: "the mount of the disk",
+    what: "disk mount",
     source: errno.into(),
   })?;
   let name: Vec<u8> = stat
@@ -156,7 +156,7 @@ fn mount_of(path: &Path) -> Result<String, SystemError> {
   let device = |at: &Path| {
     fs::metadata(at)
       .map(|meta| meta.dev())
-      .map_err(read("a directory above the disk's path"))
+      .map_err(read("directory above disk path"))
   };
   let own = device(path)?;
   let mut mount = path;

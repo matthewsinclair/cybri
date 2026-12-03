@@ -359,11 +359,11 @@ fn lens_text(lens: Option<LensName>) -> &'static str {
 fn args_why_text(why: ArgsWhy) -> &'static str {
   match why {
     ArgsWhy::OptionUnknown => "it starts with - and is not an option of the verb",
-    ArgsWhy::ValueMissing => "the option takes a value, and no argument comes after it",
-    ArgsWhy::Dash => "the option's value starts with -",
-    ArgsWhy::ValueType => "the value does not fit its type",
-    ArgsWhy::TooManyValues => "the verb takes no more values",
-    ArgsWhy::TooFewValues => "the verb takes more values than came",
+    ArgsWhy::ValueMissing => "option takes a value, and no argument comes after it",
+    ArgsWhy::Dash => "option's value starts with -",
+    ArgsWhy::ValueType => "value does not fit its type",
+    ArgsWhy::TooManyValues => "verb takes no more values",
+    ArgsWhy::TooFewValues => "verb takes more values than came",
   }
 }
 
