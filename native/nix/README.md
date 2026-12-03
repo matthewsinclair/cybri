@@ -30,6 +30,8 @@ nix develop ./native/nix --no-update-lock-file
 
 The devShell holds each program that `bin/devbin`'s verbs and the bats suites call, and a CA bundle, so that cargo and git reach their hosts over TLS.
 
+Nix does not remove what a devShell made in `/tmp`. With Nix 2.34.3 on kovacs, act 4 (2026-12-03) left six directories named `nix-shell.XXXXXX`, each one the `TMPDIR` of one `nix develop`, and two named `nix-develop-<pid>-<number>`. Where `/tmp` is a tmpfs, they take memory until they are removed or the host starts again. Remove them by hand when no `nix develop` runs.
+
 ## Measure a build
 
 On a Linux host, from a new clone at a commit that holds `native/nix/flake.lock`:
