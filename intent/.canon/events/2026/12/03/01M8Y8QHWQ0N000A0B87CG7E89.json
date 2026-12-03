@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y8QHWQ0N000A0B87CG7E89",
+  "ts": "2026-12-03T15:35:23.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Aim of the day, relayed by the Desk (2026-12-03). hv wrote to gladstone-desk, read by it by 15:32Z by date -u, with the names of other projects left out: \"[...] Concentrate on the other projects. Aim to get as much done for release, and then released, as possible.\" The Desk's reading: Cybri is in the focus, what is nearest to a release goes first, and this is an aim and no go for a given push, cut, or deploy. Each such act waits for hv's word on its named tip, except what a decision already covers (for Cybri, decision 148's board-only push and decision 153's one run of act 4). vc's reading for Cybri: it has no tag, no release block in devbin's config, and no installed program on hv's machine, so a release is main pushed to its two remotes. A first versioned cut is hv's own decision, and vc puts it to hv with dc's size. Source: hv in the Desk's window, relayed by gladstone-desk. Wording: vc's. The words in double quotes are hv's, and [...] marks the part that is left out."
+  }
+}

@@ -1348,6 +1348,14 @@
       "text": "Act 4 on kovacs again, one run (dc's Nix build and measure of main's b96b6f48). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 13:07:49Z and answered at 13:14:36Z by vc's session record: \"Go, one run (Recommended)\". The words in double quotes are hv's dialog answer, and the rest is vc's wording, as the dialog put it to hv. Act 4's first run ended exit 1 at its first check, 13:05:18Z to 13:05:19Z, on a fault of dc's own driver (systemd-run expands ${...} in the arguments of its command, which the stub did not do). Nothing was built, and kovacs holds one new folder of notes. Decision 151 covers notice 3 alone, so hv gave a new go: one more run of act 4, with the fixed driver, by plan A (the whole of rhadamanth for about 35 min), after kovacs-sysadm has tried the fixed line by hand and ACKed a new notice. The build and the measure are the same as decision 151 agreed. If it stops again, vc comes back to hv. dc files no ask before the ACK.",
       "state": "live",
       "recorded_at": "2026-12-03T13:14:52.886Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 154,
+      "text": "Aim of the day, relayed by the Desk (2026-12-03). hv wrote to gladstone-desk, read by it by 15:32Z by date -u, with the names of other projects left out: \"[...] Concentrate on the other projects. Aim to get as much done for release, and then released, as possible.\" The Desk's reading: Cybri is in the focus, what is nearest to a release goes first, and this is an aim and no go for a given push, cut, or deploy. Each such act waits for hv's word on its named tip, except what a decision already covers (for Cybri, decision 148's board-only push and decision 153's one run of act 4). vc's reading for Cybri: it has no tag, no release block in devbin's config, and no installed program on hv's machine, so a release is main pushed to its two remotes. A first versioned cut is hv's own decision, and vc puts it to hv with dc's size. Source: hv in the Desk's window, relayed by gladstone-desk. Wording: vc's. The words in double quotes are hv's, and [...] marks the part that is left out.",
+      "state": "live",
+      "recorded_at": "2026-12-03T15:35:23.287Z"
     }
   ],
   "sent": [],
