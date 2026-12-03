@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4",
-    "heartbeat_at": "2026-12-03T10:53:20.979Z",
+    "heartbeat_at": "2026-12-03T11:08:47.058Z",
     "status": "active",
-    "focus": "ic, 2026-12-03 10:53Z by date -u: the text sweep runs on ic/text-sweep (vc's go of 10:47Z), two commits on main's tip. Next: the dev run of the new test, the frozen build of cybri and cybri-top for hv's try, then cc's I49e8d74 bank, a rebase, and the one chain. Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
+    "focus": "ic, 2026-12-03 11:08Z by date -u: the text sweep is at 54b54358 (ic/text-sweep on cc's I49e8d74 bank). The dev run is as planned and the frozen build of cybri and cybri-top waits for hv's try (vc has the paths and the two steps). Then: the one chain on the final tip, ready, in ic's scratch. Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -598,9 +598,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 24,
-      "text": "Text sweep of ic's part (was todo 29), on vc's go read at 10:47Z on 2026-12-03 by date -u. Branch ic/text-sweep from main (code tip b96b6f48): the 7 errors of cybri/src/cli.rs and cybri/src/mcp.rs that vc named (2 cited lines, and the 5 that open with an article by vc's grep), and a newline at Ctrl-C of cybri-top --url with its unit test. No other file. cc's client.rs errors are cc's. Next: rebase on cc's I49e8d74 bank when cc sends it (cc's commits first), then the one chain on the final tip is ic's. Before any booked run but a dev run of new tests: before and after lines and a frozen build of cybri and cybri-top to vc for hv's try. Hold 8 stays.",
+      "text": "Text sweep (was todo 29), on vc's go read at 10:47Z on 2026-12-03 by date -u. ic/text-sweep is rebased on cc's I49e8d74 bank (cc/oom b1e8aae9; cc's three commits, then ic's two) at 54b54358. vc read the diff and took it, with two text changes (cli.rs:335 and :386). The dev run of the new test and its three red sets is as planned (01M8XS59ZX49TKY7Q7ZDC816Q8, 11:03Z to 11:07Z; the test's three asserts are each hit by one set), and the one frozen build of cybri and cybri-top for hv's try is in ic's scratch (cybri-54b54358 sha256 4a99c3da, cybri-top-54b54358 sha256 81a55bf8). Each reachable changed text was read from the frozen cybri, and Ctrl-C of cybri-top --url ends its line on a pty. Open: hv's word on the try (vc has the two steps), then the one chain on the final tip with ic's 3 and cc's 1 red set; its driver and harness (45 checks) are ready. Not in scope: mcp.rs's 11 answers and the wider sweep (hv's question).",
       "state": "live",
-      "recorded_at": "2026-12-03T10:53:20.800Z"
+      "recorded_at": "2026-12-03T10:53:20.800Z",
+      "edited_at": "2026-12-03T11:08:46.805Z"
     }
   ],
   "sent": [

@@ -1,0 +1,16 @@
+{
+  "id": "01M8XSFCAN0HQK7QSCCDT3RXZ9",
+  "ts": "2026-12-03T11:08:46.805Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 24,
+    "text": "Text sweep (was todo 29), on vc's go read at 10:47Z on 2026-12-03 by date -u. ic/text-sweep is rebased on cc's I49e8d74 bank (cc/oom b1e8aae9; cc's three commits, then ic's two) at 54b54358. vc read the diff and took it, with two text changes (cli.rs:335 and :386). The dev run of the new test and its three red sets is as planned (01M8XS59ZX49TKY7Q7ZDC816Q8, 11:03Z to 11:07Z; the test's three asserts are each hit by one set), and the one frozen build of cybri and cybri-top for hv's try is in ic's scratch (cybri-54b54358 sha256 4a99c3da, cybri-top-54b54358 sha256 81a55bf8). Each reachable changed text was read from the frozen cybri, and Ctrl-C of cybri-top --url ends its line on a pty. Open: hv's word on the try (vc has the two steps), then the one chain on the final tip with ic's 3 and cc's 1 red set; its driver and harness (45 checks) are ready. Not in scope: mcp.rs's 11 answers and the wider sweep (hv's question)."
+  }
+}
