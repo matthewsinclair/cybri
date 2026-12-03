@@ -1340,6 +1340,14 @@
       "text": "Text sweep, I49e8d74, and the wider sweep (the stack of cc's and ic's five commits, ic/text-sweep 54b54358 on main's a9f695bd). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 12:06:15Z and answered at 12:07:12Z by vc's session record, after hv ran vc's try script and sent its output (7 errors and Ctrl-C in cybri-top --url, each as planned). The words in double quotes are hv's dialog answers, and the rest is vc's wording, as the dialog put it to hv. One, texts and final run: \"LGTM, run it (Recommended)\". ic runs one proof chain of the five commits, and vc lands it on main when it is green, by reading ic's evidence. Two, the 145 other errors that open with an article (cybrid and cybrisvcs): \"Sweep next cycle\". cc changes all of them in one commit in the next code cycle, with each test that reads one (M), in that cycle's one chain, and hv tries it before the run. Three, push: \"Push at landing (Recommended)\". vc pushes the five code commits and their records to both remotes right after the landing, through push-scanned after --check.",
       "state": "live",
       "recorded_at": "2026-12-03T12:07:32.273Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 153,
+      "text": "Act 4 on kovacs again, one run (dc's Nix build and measure of main's b96b6f48). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 13:07:49Z and answered at 13:14:36Z by vc's session record: \"Go, one run (Recommended)\". The words in double quotes are hv's dialog answer, and the rest is vc's wording, as the dialog put it to hv. Act 4's first run ended exit 1 at its first check, 13:05:18Z to 13:05:19Z, on a fault of dc's own driver (systemd-run expands ${...} in the arguments of its command, which the stub did not do). Nothing was built, and kovacs holds one new folder of notes. Decision 151 covers notice 3 alone, so hv gave a new go: one more run of act 4, with the fixed driver, by plan A (the whole of rhadamanth for about 35 min), after kovacs-sysadm has tried the fixed line by hand and ACKed a new notice. The build and the measure are the same as decision 151 agreed. If it stops again, vc comes back to hv. dc files no ask before the ACK.",
+      "state": "live",
+      "recorded_at": "2026-12-03T13:14:52.886Z"
     }
   ],
   "sent": [],

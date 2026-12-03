@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y0P92PC22Y66NXH7BQEKPZ",
+  "ts": "2026-12-03T13:14:52.886Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Act 4 on kovacs again, one run (dc's Nix build and measure of main's b96b6f48). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 13:07:49Z and answered at 13:14:36Z by vc's session record: \"Go, one run (Recommended)\". The words in double quotes are hv's dialog answer, and the rest is vc's wording, as the dialog put it to hv. Act 4's first run ended exit 1 at its first check, 13:05:18Z to 13:05:19Z, on a fault of dc's own driver (systemd-run expands ${...} in the arguments of its command, which the stub did not do). Nothing was built, and kovacs holds one new folder of notes. Decision 151 covers notice 3 alone, so hv gave a new go: one more run of act 4, with the fixed driver, by plan A (the whole of rhadamanth for about 35 min), after kovacs-sysadm has tried the fixed line by hand and ACKed a new notice. The build and the measure are the same as decision 151 agreed. If it stops again, vc comes back to hv. dc files no ask before the ACK."
+  }
+}
