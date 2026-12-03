@@ -1,9 +1,9 @@
 ---
 st_id: STaeb93a7
 title: Swarm view: discover the swarm and draw it from the CLI
-status: WIP
+status: Completed
 created: 2026-11-30
-completed:
+completed: 2026-12-03
 ---
 
 # STaeb93a7: Swarm view: discover the swarm and draw it from the CLI
