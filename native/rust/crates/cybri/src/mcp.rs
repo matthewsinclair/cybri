@@ -808,7 +808,7 @@ impl Server {
     let id = message.get("id").cloned();
     let Some(method) = message.get("method").and_then(Value::as_str) else {
       let kind = ErrorKind::InvalidRequest;
-      return id.map(|id| failure(&id, kind, "a request names its method"));
+      return id.map(|id| failure(&id, kind, "request names no method"));
     };
     let params = message.get("params").cloned().unwrap_or(Value::Null);
     let id = id?;
@@ -822,7 +822,7 @@ impl Server {
       TOOLS_CALL => self.call(&params, connect),
       _ => Err((
         ErrorKind::MethodNotFound,
-        format!("the server does not serve {method}"),
+        format!("server does not serve {method}"),
       )),
     };
     Some(match outcome {
@@ -872,7 +872,7 @@ impl Server {
     let Some(tool) = TOOLS.iter().find(|tool| tool.name == name) else {
       return Err((
         ErrorKind::InvalidParams,
-        format!("the server has no tool {name:?}"),
+        format!("server has no tool {name:?}"),
       ));
     };
     let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
@@ -920,9 +920,7 @@ impl Server {
     let Value::Object(mut arguments) = arguments else {
       return (
         None,
-        Err(Failure::Failed(
-          "the arguments are not an object".to_owned(),
-        )),
+        Err(Failure::Failed("arguments are not an object".to_owned())),
       );
     };
     let (name, endpoint) = match self.host(arguments.remove("host")) {
@@ -976,7 +974,7 @@ impl Server {
       WaitEndError::End(error) => Failure::Failed(words(error)),
     })?;
     serde_json::to_value(&end)
-      .map_err(|error| Failure::Failed(words(format!("the end cannot be written: {error}"))))
+      .map_err(|error| Failure::Failed(words(format!("end cannot be written: {error}"))))
   }
 
   /// Gives a window of a task's log through fatline's window: the window
@@ -1011,7 +1009,7 @@ impl Server {
     let mut client = self.connection(endpoint, connect)?;
     let view = logs_window(&mut client, &logs, asked, budget).map_err(Failure::of)?;
     serde_json::to_value(&view)
-      .map_err(|error| Failure::Failed(words(format!("the window cannot be written: {error}"))))
+      .map_err(|error| Failure::Failed(words(format!("window cannot be written: {error}"))))
   }
 
   /// A connection to the host at `endpoint`, through `connect`, with the
@@ -1035,7 +1033,7 @@ impl Server {
     match self.hosts.get(&name) {
       Some(endpoint) => Ok((name, endpoint)),
       None => Err(Failure::Failed(format!(
-        "the host list has no host {name:?}: name one of {:?}",
+        "host list has no host {name:?}: name one of {:?}",
         self.hosts.keys().collect::<Vec<_>>()
       ))),
     }
@@ -1076,7 +1074,7 @@ impl Server {
       first
         .work
         .plan()
-        .map_err(|error| Failure::Failed(words(format!("the work cannot be planned: {error}"))))?;
+        .map_err(|error| Failure::Failed(words(format!("work cannot be planned: {error}"))))?;
     }
     let mut client = self.connection(endpoint, connect)?;
     let mut rows = Vec::with_capacity(submits.len());
@@ -1088,7 +1086,7 @@ impl Server {
         continue;
       }
       let params = serde_json::to_value(submit)
-        .map_err(|error| Failure::Failed(words(format!("a submit cannot be written: {error}"))))?;
+        .map_err(|error| Failure::Failed(words(format!("submit cannot be written: {error}"))))?;
       match self.submit(&mut client, &params) {
         Ok(answer) => {
           let mut row = Map::new();
@@ -1150,9 +1148,7 @@ impl Server {
         other => Failure::Failed(words(other)),
       })?;
     let sent = serde_json::to_value(&sent).map_err(|error| {
-      Failure::Failed(words(format!(
-        "the send's result cannot be written: {error}"
-      )))
+      Failure::Failed(words(format!("send's result cannot be written: {error}")))
     })?;
     let mut answer: Value = client.call(Method::Submit, params).map_err(Failure::of)?;
     if let Some(map) = answer.as_object_mut() {
@@ -1212,7 +1208,7 @@ fn failed(error: &ClientError) -> Failure {
 /// The failure of arguments that do not fit a tool, and why: the one form of
 /// that tool error.
 fn unfit(why: impl std::fmt::Display) -> Failure {
-  Failure::Failed(format!("the arguments do not fit: {why}"))
+  Failure::Failed(format!("arguments do not fit: {why}"))
 }
 
 /// The budget that a tool's arguments name, taken out of them, or none when

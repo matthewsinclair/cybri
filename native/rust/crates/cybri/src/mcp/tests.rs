@@ -547,7 +547,7 @@ fn a_wait_s_budget_is_not_a_param_of_the_method_and_one_out_of_range_is_a_tool_e
     let result = tool(&mut server, &fake, "cybri_wait", arguments);
     assert_eq!(result["isError"], json!(true), "{budget}: {result}");
     let text = result["content"][0]["text"].as_str().unwrap();
-    assert!(text.contains("do not fit"), "{text}");
+    assert!(text.starts_with("arguments do not fit: "), "{text}");
     assert!(
       fake.methods().is_empty(),
       "a wait with a budget of {budget} reached a host"
@@ -824,7 +824,7 @@ fn an_argument_that_does_not_fit_is_a_tool_error_and_no_call_goes() {
     );
     let text = result["content"][0]["text"].as_str().unwrap();
     assert!(
-      text.contains("do not fit") || text.contains("no arguments"),
+      text.starts_with("arguments do not fit: ") || text.contains("no arguments"),
       "{text}"
     );
     assert!(
@@ -859,13 +859,13 @@ fn host_defaults_to_the_one_host_and_is_needed_and_checked_with_two() {
   let mut two = server_of(&["h1", "h2"]);
   for (arguments, said) in [
     (json!({}), "host is needed"),
-    (json!({ "host": "h3" }), "has no host"),
+    (json!({ "host": "h3" }), "host list has no host"),
   ] {
     let fake = Fake::default();
     let result = tool(&mut two, &fake, "cybri_facts", arguments);
     assert_eq!(result["isError"], json!(true), "{result}");
     let text = result["content"][0]["text"].as_str().unwrap();
-    assert!(text.contains(said), "{text}");
+    assert!(text.starts_with(said), "{text}");
     assert!(fake.methods().is_empty(), "the call reached a host");
   }
 }
@@ -1098,7 +1098,7 @@ fn a_work_that_cannot_be_planned_at_several_revisions_is_a_tool_error_and_no_cal
   let (result, fake) = submitted(arguments);
   assert_eq!(result["isError"], json!(true), "{result}");
   let text = result["content"][0]["text"].as_str().unwrap();
-  assert!(text.contains("cannot be planned"), "{text}");
+  assert!(text.contains(": work cannot be planned: "), "{text}");
   assert!(fake.methods().is_empty(), "the submit reached a host");
 }
 
