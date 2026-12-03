@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: dfd337fc-0dfa-4430-9f84-dcd661df8a92
-heartbeat_at: 2026-12-03 09:56Z
+heartbeat_at: 2026-12-03 10:07Z
 status: active
 focus: "cc, 2026-12-03 09:55Z by date -u: act 3 is asked (the Desk's 01M8XN55, doing 19) on vc's go, after hv's release of kovacs-sysadm, and the Desk holds it until another project's run ends and every lane is clear. Six sums on kovacs equal the notice's. cc's last commit for the one chain is 8b0489cf, and ic/top-url is 714a3ac9 on it (doing 21). Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
