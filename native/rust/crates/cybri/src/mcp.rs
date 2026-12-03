@@ -252,10 +252,10 @@ enum InputMissing {
   #[error(transparent)]
   Work(#[from] SchemaMissing),
   /// The shape of a tool's params has nothing at this JSON pointer.
-  #[error("the shape of the tool's params has nothing at {0}")]
+  #[error("tool params shape has nothing at {0}")]
   Shape(String),
   /// The schema of a tool's answer has no doc at this JSON pointer.
-  #[error("the schema of the tool's answer has no doc at {0}")]
+  #[error("tool answer schema has no doc at {0}")]
   Doc(String),
 }
 
@@ -684,7 +684,7 @@ impl Options {
 #[derive(Debug, thiserror::Error)]
 pub enum StartError {
   /// The host list cannot be read, or it names no host.
-  #[error("cannot read the host list {}: {why}", .path.display())]
+  #[error("cannot read host list {}: {why}", .path.display())]
   Hosts {
     /// The list.
     path: PathBuf,

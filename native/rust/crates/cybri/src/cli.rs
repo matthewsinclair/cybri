@@ -309,7 +309,7 @@ pub enum UsageError {
   #[error("cybri has no verb {0:?}")]
   UnknownVerb(String),
   /// An argument is not UTF-8 text.
-  #[error("the argument {0:?} is not UTF-8 text")]
+  #[error("argument {0:?} is not UTF-8 text")]
   NotText(OsString),
   /// The verb does not take this argument.
   #[error("{verb} does not take {argument:?}")]
@@ -332,7 +332,7 @@ pub enum UsageError {
     flag: &'static str,
   },
   /// Two flags that each name the cybrid came together.
-  #[error("{one} and {other} each name the cybrid, so give one of them")]
+  #[error("give only one of {one} and {other}")]
   Both {
     /// The first flag.
     one: &'static str,
@@ -364,7 +364,7 @@ pub enum UsageError {
     value: String,
   },
   /// The arguments do not make params that the method takes.
-  #[error("the arguments of {verb} do not fit its params: {why}")]
+  #[error("arguments of {verb} do not fit its params: {why}")]
   Params {
     /// The verb.
     verb: &'static str,
@@ -372,7 +372,7 @@ pub enum UsageError {
     why: String,
   },
   /// The work of a submit cannot be read.
-  #[error("the work cannot be read from {from}: {why}")]
+  #[error("cannot read work from {from}: {why}")]
   Work {
     /// Where the work was to come from.
     from: String,
@@ -383,7 +383,7 @@ pub enum UsageError {
   #[error("no socket is named, and cybrid's path cannot be found: {0}")]
   Socket(SocketPathError),
   /// The file of the trace cannot be opened.
-  #[error("cannot open the trace file {}: {why}", .path.display())]
+  #[error("cannot open trace file {}: {why}", .path.display())]
   TraceFile {
     /// The file.
     path: PathBuf,
