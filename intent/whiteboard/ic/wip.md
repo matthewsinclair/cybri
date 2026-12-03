@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 11:08Z
+heartbeat_at: 2026-12-03 12:09Z
 status: active
-focus: "ic, 2026-12-03 11:08Z by date -u: the text sweep is at 54b54358 (ic/text-sweep on cc's I49e8d74 bank). The dev run is as planned and the frozen build of cybri and cybri-top waits for hv's try (vc has the paths and the two steps). Then: the one chain on the final tip, ready, in ic's scratch. Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 12:09Z by date -u: fold 38, folded and holding. The text sweep (ic/text-sweep at 54b54358) has hv's LGTM (hv decision 152), and its one proof chain goes first after the bounce; no ask of ic is filed, and ic has no run and no slot. First after the bounce: the driver's check for a failed test outside a set's plan, then the ask (doing 24). Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Text sweep (was todo 29), on vc's go read at 10:47Z on 2026-12-03 by date -u. ic/text-sweep is rebased on cc's I49e8d74 bank (cc/oom b1e8aae9; cc's three commits, then ic's two) at 54b54358. vc read the diff and took it, with two text changes (cli.rs:335 and :386). The dev run of the new test and its three red sets is as planned (01M8XS59ZX49TKY7Q7ZDC816Q8, 11:03Z to 11:07Z; the test's three asserts are each hit by one set), and the one frozen build of cybri and cybri-top for hv's try is in ic's scratch (cybri-54b54358 sha256 4a99c3da, cybri-top-54b54358 sha256 81a55bf8). Each reachable changed text was read from the frozen cybri, and Ctrl-C of cybri-top --url ends its line on a pty. Open: hv's word on the try (vc has the two steps), then the one chain on the final tip with ic's 3 and cc's 1 red set; its driver and harness (45 checks) are ready. Not in scope: mcp.rs's 11 answers and the wider sweep (hv's question). (edited)
+- Text sweep (was todo 29). ic/text-sweep is at 54b54358: cc's I49e8d74 bank (cc/oom b1e8aae9, three commits), then ic's two, on main's a9f695bd. vc read the diff and took it. The dev run was as planned (01M8XS59ZX49TKY7Q7ZDC816Q8, 11:03Z to 11:07Z), and hv tried the one frozen build of cybri and cybri-top: LGTM, run it (hv decision 152). vc's order for the chain, and then fold order 38, which takes the ask back until after the bounce, were read by 12:08:29Z by date -u on 2026-12-03. No ask was filed, so there is none to withdraw. After the bounce the chain goes first, before act 4. Before its ask: (1) vc says that a red set is as planned only when its failed tests are the planned ones and no other. ic's driver checks only that each planned test fails, so it gets a check that stops on any other failed test, with a harness case, a new sum, and a new named set. (2) vc's words put the 4 red sets first and then the proof once on the tip; the driver runs the proof first on the clean tip, as in the last chain. vc says which. (3) The ask says that the chain can go before act 4. START and END go to the Desk and to vc. END gives: each set's failed list against its plan (ic's 3, cc's 1), each new test with a red (ic's 1, cc's 2), the counts, the head and the status after, the log paths by live message, and a rows file for the landing if an AT row's line moves (host/launch.rs, fatline/client.rs). vc lands by cherry-pick; a red stops it. Not in this chain: the wider sweep (hv decision 152: cc, one commit, next code cycle). Open with vc: whether mcp.rs's 11 answers to tools are in that sweep's 145. (edited)
 
 ## TODO
 
