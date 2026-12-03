@@ -1,0 +1,16 @@
+{
+  "id": "01M8XP69AXVQFG3BG75FQS8WSQ",
+  "ts": "2026-12-03T10:11:23.101Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The cycle of 2026-12-03 after fold 36 (bounce by the Desk, hold released 08:10:57Z). (1) LANDED: the stack, 18 commits on base 5e7c2fe2 (dc/devbin, dc/nix, ic/top-url with cc's commits), as 4d135329..b96b6f48 on main, by cherry-pick (vc decision 2). Patch ids and messages equal, tree outside intent/ equal to the proved tip 22a28e37. Chain 1 (01M8XN9S) at 714a3ac9: proof green, stopped in red set 2, because AT-0.23's test could not see a lost --wide shape. ic's fix is 22a28e37 (tests only), with set 4 for the same hole in AT-0.24. Chain 2 (01M8XNV2, 10:05:39Z to 10:09:13Z): RUST 827 passed, SHELL 52 passed and 15 skipped, check all 9 of 9, and four red sets that failed as planned; each of the 10 new tests failed in a set. AT-0.20 to AT-0.28 are green, AC-0.5 is satisfied, AC-0.7 has hv decision 147's words, and AT-0.59 to AT-0.61 and AT-0.100 to AT-0.104 are re-cited. STaeb93a7's gate passes, 14 of 14. Push: hv decision 149, through push-scanned. (2) Act 3 (cc's live step2.bats on kovacs, one run): kovacs-sysadm is released and its run ack stands; cc's ask is 01M8XN55 (heavy, alone, every lane, 4560 s, label live1). The Desk grants it after another project's run. A red means a hold and no second run. Its green closes ST1d6c2e2/0d4c (AC-0d4c4793.3), and then ST1d6c2e2 closes. (3) Act 4 (dc's Nix build and measure on kovacs) builds main's landed commit b96b6f48, by its id alone as refs/heads/main. dc's notice 3 goes to vc first, then through the Desk to kovacs-sysadm. Act 4's lock commit, native/nix/flake.lock, stands on it and goes to main as its own landing. AT-d9ae02ee.1 and AT-8936fb24.1 go red and green there. (4) kovacs after act 4: one remove act takes leftovers, install, and both key lines (hv decision 150, dc's form (a)), and dc's act copies act 3's job records first; crates stay. (5) Next code cycle: I49e8d74 (OOMPolicy=kill, XS, with iflag=fullblock on the proof's dd), and a text sweep (cli.rs:335, client.rs's errors that open with an article, cybri/mcp.rs:687, and a newline at Ctrl-C in cybri-top --url). (6) STbbeccc1 Cybri/Functions is on hold (hv decision 144). (7) The Desk is gladstone-desk; each seat asks it for each slot, and START and END go to it and to vc."
+  }
+}

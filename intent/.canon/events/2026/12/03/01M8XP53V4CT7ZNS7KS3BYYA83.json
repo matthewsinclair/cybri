@@ -1,0 +1,14 @@
+{
+  "id": "01M8XP53V4CT7ZNS7KS3BYYA83",
+  "ts": "2026-12-03T10:10:44.709Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STaeb93a77076efadc/AC-0.7"
+  },
+  "payload": {
+    "text": "`cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with none of `--cpu`, `--live`, and `--url` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117)."
+  }
+}

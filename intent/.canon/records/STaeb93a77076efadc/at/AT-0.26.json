@@ -1,0 +1,10 @@
+{
+  "id": "AT-0.26",
+  "kind": "test",
+  "file": "native/rust/crates/cybri-top/src/web/tests.rs:399",
+  "covers": [
+    "AC-0.5"
+  ],
+  "status": "green",
+  "note": "ic's chain 01M8XNV20E4PGYBP00G127DW59 at 22a28e37: red in each of its sets (ic:1 head-bound; ic:2 conns-bound); each set's plants are in ic's plant file. Green: the same chain's test all on the clean tip 22a28e37 (landed as b96b6f48): RUST 827 passed, 0 failed, 0 skipped; SHELL 52 passed, 0 failed, 15 skipped; check all 9 of 9 green."
+}

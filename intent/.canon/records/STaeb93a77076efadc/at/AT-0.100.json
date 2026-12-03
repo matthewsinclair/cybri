@@ -1,7 +1,7 @@
 {
   "id": "AT-0.100",
   "kind": "test",
-  "file": "tests/top-live.bats:169",
+  "file": "tests/top-live.bats:170",
   "covers": [
     "AC-0.13"
   ],
