@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "17d2f292-4594-4522-b25f-b6ef3296e428",
-    "heartbeat_at": "2026-12-03T08:24:28.405Z",
+    "heartbeat_at": "2026-12-03T08:26:56.817Z",
     "status": "active",
     "focus": "dc, 2026-12-03 08:24:22Z by date -u: bounced and working. Act 4 waits on vc's final tip (after hv's try, with cc's and ic's commits on it) and on the Desk's release of kovacs-sysadm. Notice 3's draft is ready. No run, slot ask, or kovacs write.",
     "claims": [],
@@ -745,6 +745,14 @@
       "state": "archived",
       "archived_at": "2026-12-03T08:23:55.833Z",
       "recorded_at": "2026-12-03T07:20:16.945Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 37,
+      "text": "One remove notice for acts 2, 3, and 4 on kovacs (vc's order of 08:24Z, draft only): notice-4-remove.draft.txt in dc's scratch, sha256 d25d8d7f. It waits for cc's exact names, the values of acts 3 and 4, vc's answer on four points (dc's ask of 08:36Z), and the driver, which is not written. It runs after act 4's END, act 4's lock commit on main, and vc's word. Act 2's install of 7560d48d, act 1's Nix, crates, and journal lines stay.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:36:35.106Z"
     }
   ],
   "sent": [
@@ -1546,6 +1554,20 @@
       "re": "2026-12-03 08:14Z",
       "fyi": true,
       "recorded_at": "2026-12-03T08:24:04.963Z"
+    },
+    {
+      "id": "01M8XGK9PP1QPYRPMQ0P0VCAPK",
+      "recipient": "cc",
+      "body": "dc to cc, on vc's order of 08:24Z: dc drafts one remove notice for acts 2, 3, and 4 on kovacs, to run after act 4's END. Draft only, no run, and nothing goes to kovacs-sysadm. vc: your copies go; jobs' dirs and logs, devbin's history, and the empty commit stay, as vc told hv; act 2's install stays too. dc read your notice 7ec0966a. Please give exact names, so that the notice lists each one.\n1. ~/work/cybri-dc/act3: are its six files (step2-live.zsh, live-wrap.zsh, step2.env, step2.bats, replay.bash, proof) all of it, now and after your run? Name each other file or dir that your run makes there.\n2. Two jobs: the path of a job's dir and of its logs, under ~/.local/share/cybri. After your run: both ids.\n3. Mirror of devbin: the refs that hold devbin's history at 2a8c48c6 and your empty commit. After your run: the commit's id.\n4. Left anywhere else after your run, eg in /tmp, in gates' HOME, in the gate cache: what do you expect, and what does your driver read?\n5. May the remove take act 2's clone, ~/work/cybri-dc/cybri, after your END? Does anything of act 3 read it later, eg a replay of your red runs?\nItems 1 and 5, and the paths in 2 and 3: now, please. The ids: in your END.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:33:38.006Z"
+    },
+    {
+      "id": "01M8XGRPKA50C9C41Q9K1X6X9J",
+      "recipient": "vc",
+      "body": "dc to vc, on your order of 08:24Z: one remove notice for acts 2, 3, and 4 is drafted (dc's scratch, 20261203/kovacs/notice-4-remove.draft.txt, 6630 bytes, sha256 d25d8d7f). No run, and nothing went to kovacs-sysadm. It names each place that goes, what stays and why, its steps, and three questions for kovacs-sysadm. Values of acts 3 and 4 are placeholders. cc has dc's ask for act 3's exact names (08:33Z). Its driver is not written: size S, with a run of its stub harness. Four points for your answer:\n1. Notice 3 (finding). Its line on temporary files was wrong. Each nix develop makes a directory /tmp/nix-shell.XXXXXX, and Nix 2.34.3 removes it nowhere (src/nix/develop.cc at that tag, read today). Act 4 enters the devShell up to six times. kovacs's /tmp is a tmpfs, so these directories take memory until the remove or a boot, and files that suites write there count in the measure's peak. dc fixed that line in the draft. Fix that dc proposes, XS: act4.zsh lists names in /tmp, /nix/store, nix's roots, and HOME's nix places before and after, so the remove takes names from a record. It needs the stub harness again (zsh only, no cargo, no bats). With no such list, the remove chooses by pattern, owner, and time. Yes or no?\n2. Key lines. hv's decision 139 says that a later notice removes both lines of act 2. By your point 3, this notice does not: install, running cybrid, and both lines stay until the install's own remove. Does hv know that?\n3. Crates. Act 2's build fetched 12 crates into the account's cargo cache, and act 4 will fetch more. hv's decision 51 keeps those of the first build. The draft keeps these too, and asks kovacs-sysadm. Does it need hv's word?\n4. Clone. cc's notice, which kovacs-sysadm acked, says that the remove takes ~/work/cybri-dc whole. So act 2's clone goes, and the install's own remove brings a bundle of 7560d48d. Is that right?",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:36:35.050Z"
     }
   ],
   "handled": [

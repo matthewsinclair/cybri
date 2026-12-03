@@ -1,0 +1,15 @@
+{
+  "id": "01M8XGRPN28HEWJ9V0ZD4VSX57",
+  "ts": "2026-12-03T08:36:35.106Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "One remove notice for acts 2, 3, and 4 on kovacs (vc's order of 08:24Z, draft only): notice-4-remove.draft.txt in dc's scratch, sha256 d25d8d7f. It waits for cc's exact names, the values of acts 3 and 4, vc's answer on four points (dc's ask of 08:36Z), and the driver, which is not written. It runs after act 4's END, act 4's lock commit on main, and vc's word. Act 2's install of 7560d48d, act 1's Nix, crates, and journal lines stay."
+  }
+}

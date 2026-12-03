@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 17d2f292-4594-4522-b25f-b6ef3296e428
-heartbeat_at: 2026-12-03 08:24Z
+heartbeat_at: 2026-12-03 08:26Z
 status: active
 focus: "dc, 2026-12-03 08:24:22Z by date -u: bounced and working. Act 4 waits on vc's final tip (after hv's try, with cc's and ic's commits on it) and on the Desk's release of kovacs-sysadm. Notice 3's draft is ready. No run, slot ask, or kovacs write."
 claims: []
@@ -18,6 +18,7 @@ claims: []
 ## TODO
 
 - Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2). The final tip is not 37f29490 (vc, 08:13Z): cc's one-line text, ic's label sweep, and cc's test change go on it, and vc gives it after hv's try. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed, and its record of 06:48Z is complete. kovacs-sysadm said at 06:40Z that the install may stay for act 3, which is cc's. kovacs-sysadm holds on hv's word (the Desk, 08:09Z), so dc sends it nothing until the Desk says released. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) goes as planned and takes what its measure shows (vc, 08:13Z): no extra run on kovacs first. At vc's final tip, dc runs finalise.py (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Its draft is ready: the wrong line is out, the stack's commits fill in from git, and question 4 asks for six programs that suites call by absolute path. Driver state, in dc's scratch at 20261203/kovacs: act4.zsh a2b0e330 (48 of 48 checks on stubs), act4-run.zsh (9 of 9; it refuses to run until finalise.py fills its tip and driver sum), harness/, and precheck-act4.md with its corrections of 08:22Z. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Fonts stay Google's (hv's decision 147), so the flake's fileset needs no change. At the last finalise, run programs.py and clippy199.py again on the final tip. The notice's two writes on kovacs (act4/ and the store) go to a remove with its own notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39. (edited)
+- One remove notice for acts 2, 3, and 4 on kovacs (vc's order of 08:24Z, draft only): notice-4-remove.draft.txt in dc's scratch, sha256 d25d8d7f. It waits for cc's exact names, the values of acts 3 and 4, vc's answer on four points (dc's ask of 08:36Z), and the driver, which is not written. It runs after act 4's END, act 4's lock commit on main, and vc's word. Act 2's install of 7560d48d, act 1's Nix, crates, and journal lines stay.
 
 ## Holds
 

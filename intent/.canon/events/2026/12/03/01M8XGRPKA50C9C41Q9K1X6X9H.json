@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGRPKA50C9C41Q9K1X6X9H",
+  "ts": "2026-12-03T08:36:35.050Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, on your order of 08:24Z: one remove notice for acts 2, 3, and 4 is drafted (dc's scratch, 20261203/kovacs/notice-4-remove.draft.txt, 6630 bytes, sha256 d25d8d7f). No run, and nothing went to kovacs-sysadm. It names each place that goes, what stays and why, its steps, and three questions for kovacs-sysadm. Values of acts 3 and 4 are placeholders. cc has dc's ask for act 3's exact names (08:33Z). Its driver is not written: size S, with a run of its stub harness. Four points for your answer:\n1. Notice 3 (finding). Its line on temporary files was wrong. Each nix develop makes a directory /tmp/nix-shell.XXXXXX, and Nix 2.34.3 removes it nowhere (src/nix/develop.cc at that tag, read today). Act 4 enters the devShell up to six times. kovacs's /tmp is a tmpfs, so these directories take memory until the remove or a boot, and files that suites write there count in the measure's peak. dc fixed that line in the draft. Fix that dc proposes, XS: act4.zsh lists names in /tmp, /nix/store, nix's roots, and HOME's nix places before and after, so the remove takes names from a record. It needs the stub harness again (zsh only, no cargo, no bats). With no such list, the remove chooses by pattern, owner, and time. Yes or no?\n2. Key lines. hv's decision 139 says that a later notice removes both lines of act 2. By your point 3, this notice does not: install, running cybrid, and both lines stay until the install's own remove. Does hv know that?\n3. Crates. Act 2's build fetched 12 crates into the account's cargo cache, and act 4 will fetch more. hv's decision 51 keeps those of the first build. The draft keeps these too, and asks kovacs-sysadm. Does it need hv's word?\n4. Clone. cc's notice, which kovacs-sysadm acked, says that the remove takes ~/work/cybri-dc whole. So act 2's clone goes, and the install's own remove brings a bundle of 7560d48d. Is that right?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
