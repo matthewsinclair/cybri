@@ -1,0 +1,15 @@
+{
+  "id": "01M8XWTZ5H25DEE2XPB0MW8ZBD",
+  "ts": "2026-12-03T12:07:32.273Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Text sweep, I49e8d74, and the wider sweep (the stack of cc's and ic's five commits, ic/text-sweep 54b54358 on main's a9f695bd). hv ruled on 2026-12-03 in vc's question dialog in vc's window, asked at 12:06:15Z and answered at 12:07:12Z by vc's session record, after hv ran vc's try script and sent its output (7 errors and Ctrl-C in cybri-top --url, each as planned). The words in double quotes are hv's dialog answers, and the rest is vc's wording, as the dialog put it to hv. One, texts and final run: \"LGTM, run it (Recommended)\". ic runs one proof chain of the five commits, and vc lands it on main when it is green, by reading ic's evidence. Two, the 145 other errors that open with an article (cybrid and cybrisvcs): \"Sweep next cycle\". cc changes all of them in one commit in the next code cycle, with each test that reads one (M), in that cycle's one chain, and hv tries it before the run. Three, push: \"Push at landing (Recommended)\". vc pushes the five code commits and their records to both remotes right after the landing, through push-scanned after --check."
+  }
+}

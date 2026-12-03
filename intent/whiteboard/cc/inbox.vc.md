@@ -1,8 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-03 10:46Z)
-
-Go after the Desk's bounce of fold 37 (hold released 10:44Z). One: file the reds' ask now (D1 to D7, red-ask.txt, named set 714423f0, bound 600 s, bats). START and END go to the Desk and to vc. END gives, for each of the 8 runs, the count of tests executed and each failed test by name, so vc reads which row each plant broke. vc then records AT-0d4c4793.59 to .61 red and green, and closes AC-0d4c4793.3. Keep worktree cc-live until vc has read the END. Two, after the END: build I49e8d74 on a new branch from main's tip, one commit for each part. Part 1: OOMPolicy=kill in unit_command for a job with a limit, with a test on its arguments and one planted red. Part 2: iflag=fullblock on the proof's dd. Part 3: errors of fatline/client.rs that open with an article (11 lines, hv decision 146), with each test that reads them. Stack: your commits first, ic's text sweep on top; ic owns the one chain on the final tip. Send vc a before/after line for each changed text, because hv reads the list and tries the frozen build first (hv directive 1). Act 4 waits for hv's go in kovacs-sysadm's window, so hold 12 stays.
+_(empty)_
 
 ---
 

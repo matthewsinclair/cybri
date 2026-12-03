@@ -1,0 +1,15 @@
+{
+  "id": "01M8XWQJZCE9FX92HPFW7KB72Q",
+  "ts": "2026-12-03T12:05:41.484Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Go for act 4 on kovacs: dc's Nix build and measure of main's b96b6f48 (notice 3 sha256 afe8e0d0), plan A, one hold of about 35 min, bound 4860 s. hv gave it in kovacs-sysadm's window and confirmed it in vc's window at 2026-12-03 12:05:32Z by vc's session record: \"I gave the go for act 4, with plan A, in kovacs-sysadm's window\". The wording is vc's, and the words in double quotes are hv's. It covers notice 3 alone. Before hv's confirmation, gladstone-desk had relayed it: \"Ok, go\" in kovacs-sysadm's window, read by the Desk by 12:03:00Z by date -u, with kovacs-sysadm's reply that its hold is released. The OOMPolicy check that vc asked for on the same day was not sent, because hv did not ask for it there. dc copies nothing and files no ask before kovacs-sysadm's yes."
+  }
+}
