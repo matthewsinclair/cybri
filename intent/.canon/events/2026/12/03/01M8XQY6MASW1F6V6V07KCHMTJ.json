@@ -1,0 +1,16 @@
+{
+  "id": "01M8XQY6MASW1F6V6V07KCHMTJ",
+  "ts": "2026-12-03T10:41:55.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The cycle of 2026-12-03, banked for fold order 37 (the Desk, 10:26Z, on hv's words). The Desk holds the slots: no run, no new work, and no push until the bounce. (1) LANDED: the stack, 18 commits on base 5e7c2fe2 (dc/devbin, dc/nix, ic/top-url with cc's commits), as 4d135329..b96b6f48 on main. Chain 2 (01M8XNV2) is green at 22a28e37: RUST 827 passed, SHELL 52 passed and 15 skipped, check all 9 of 9, four red sets as planned. Pushed to local and upstream at a4be1128 on hv decision 149; the commits after it are board and records only, and unpushed. AT-0.20 to AT-0.28 are green, AC-0.5 is satisfied, AC-0.7 has hv decision 147's words, and STaeb93a7 is done, 14 of 14. The web view reaches hv's installed cybri-top at the next cut, on hv's word. (2) Act 3 is GREEN: cc's live step2.bats on kovacs, one run, 10:14:03Z to 10:40:09Z (01M8XN55, label live1), 10 of 10, 0 skipped. vc read replay.tap (sha256 691695b7) and the kept answers of .59 to .61. kovacs-sysadm's own read after it (10:41Z, through the Desk) agrees: no cymgr unit, no failed unit, and no process left, both job units not-found, the grow unit's kernel OOM kill at 10:40:07Z (CONSTRAINT_MEMCG, one process), and 32 MiB less disk. Left by design: two job dirs, two mirror refs, and the dirs of acts 2 and 3. The console's \"cymgr units left 0\" is not a read (a quoting fault in cc's driver). For AC-0d4c4793.3, AT-0d4c4793.59 to .61 need their reds: cc's D1 to D7, a bats slot after the bounce (red-sets.zsh 445429de, ask and set written, not filed). Then vc records red and green, satisfies AC-0d4c4793.3, and closes 0d4c and ST1d6c2e2. In the same commit, vc cites AT-81f8306a.1 to .5 again, one line up (the gate follows them). (3) Act 4: dc's notice 3 (afe8e0d0), act4.zsh (5772f6d7), its wrapper (61c2b2ee), bundle (2fe1efe5), and set (054900b6) at b96b6f48 are read and taken by vc. After the bounce, on vc's word, dc sends notice 3 whole to the Desk for kovacs-sysadm; the Desk chooses plan A (one hold, vc's preference) or B. The copy to kovacs waits for kovacs-sysadm's yes. In the record: a scope's peak counts tmpfs pages of /tmp. The lock commit (native/nix/flake.lock) is its own landing on main. AT-d9ae02ee.1 and AT-8936fb24.1 go red and green there. (4) The remove after act 4 (hv decision 150, form (a)): dc's remove-acts.zsh 504a5be8 and wrapper 0e833f50 are written, and the harness's second run and a critic-shell read wait for the bounce. Act 3's job records are copied first. (5) Next code cycle: I49e8d74 (OOMPolicy=kill, XS, with iflag=fullblock on the proof's dd), and the text sweep (cli.rs:335, client.rs's errors that open with an article, cybri/mcp.rs:687, a newline at Ctrl-C in cybri-top --url; ic's todo 29 on vc's go). (6) STbbeccc1 Cybri/Functions is on hold (hv decision 144). (7) The Desk is gladstone-desk; each seat asks it for each slot, and START and END go to it and to vc."
+  }
+}

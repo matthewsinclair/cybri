@@ -1,0 +1,104 @@
+{
+  "id": "01M8XQY6R3G2YZAXR2EM3JJDWC",
+  "ts": "2026-12-03T10:41:55.459Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M8X5D1J67ZGEKPFJPH42VQ7M",
+        "to": "dc"
+      },
+      {
+        "id": "01M8X5D1QJGPVCRWRCP6YZYSC9",
+        "to": "cc"
+      },
+      {
+        "id": "01M8X5D1WVG25XMKH1C3SKDHQ7",
+        "to": "ic"
+      },
+      {
+        "id": "01M8X5QQRJAC2FQTRW9CA0JE3P",
+        "to": "ic"
+      },
+      {
+        "id": "01M8X7Y1QZ54PKPKJD4BWSGAQT",
+        "to": "dc"
+      },
+      {
+        "id": "01M8X7Y1SPD65AR95023F6D1DK",
+        "to": "cc"
+      },
+      {
+        "id": "01M8X7Y1VCRMH3FD4QBWHS7H6N",
+        "to": "ic"
+      },
+      {
+        "id": "01M8X9TF819TCYHFVQB42NCPD4",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XARKKRB67M6HQJE79FZ00Y",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XARKNPDT08EX05JTJ07WAT",
+        "to": "ic"
+      },
+      {
+        "id": "01M8XARKQED2JG8WAEMF0R7BKB",
+        "to": "cc"
+      },
+      {
+        "id": "01M8XB7SKBCAB6G5CEWKTVQWME",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XBTAXXT449RDYGVH40BS17",
+        "to": "ic"
+      },
+      {
+        "id": "01M8XBTAZWHNPZDM9QWBBCRWJW",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XBTND2H6Y79RH1JSC49M0A",
+        "to": "cc"
+      },
+      {
+        "id": "01M8XC80CXNJSDHY5534N5GDPD",
+        "to": "ic"
+      },
+      {
+        "id": "01M8XC80G58ED98ZR035K4JBYP",
+        "to": "cc"
+      },
+      {
+        "id": "01M8XC80KD7ZY13RY6PN1TT20Q",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XFGDW8ZTKZJGTD27YEXJSR",
+        "to": "cc"
+      },
+      {
+        "id": "01M8XFGDY685GFPHYDBBN2W665",
+        "to": "ic"
+      },
+      {
+        "id": "01M8XFGDZYZHDCYEQN0DH8TJY2",
+        "to": "dc"
+      },
+      {
+        "id": "01M8XGVJV2B6JK12W9W5HHC1ZX",
+        "to": "dc"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-03T10:13:05Z:v0.76: vc - the web view is landed, act 3 on kovacs is next"
+verblock: "2026-12-03T10:41:58Z:v0.77: vc - fold 37, act 3 is green, act 4 waits for the bounce"
 ---
 
 # Work In Progress
@@ -10,15 +10,16 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: the Agentic Build Swarm. Act 3 on kovacs is next, at the Desk's grant. Act 4 follows it, on main's b96b6f48.**
+**ST9bc6d82: the Agentic Build Swarm. Act 3 on kovacs is green. Act 4 waits for the bounce of fold 37 (2026-12-03 10:26Z, the Desk), on main's b96b6f48.**
 
-- Act 3: cc's live step2.bats on kovacs, one run. hv's go (decision 145) and kovacs-sysadm's run ack are in, and cc's ask is with the Desk. Its green closes ST1d6c2e2/0d4c (AC-0d4c4793.3), and then ST1d6c2e2 closes. A red means a hold and no second run.
-- Act 4: dc's Nix build and measure on kovacs, on b96b6f48. dc makes notice 3 and the bundle, and vc reads the notice before it goes through the Desk to kovacs-sysadm. The lock commit (native/nix/flake.lock) then goes to main as its own landing.
+- Act 4: dc's Nix build and measure on kovacs, on b96b6f48. vc has read and taken dc's notice 3 and driver. After the bounce, dc sends the notice through the Desk to kovacs-sysadm. The lock commit (native/nix/flake.lock) then goes to main as its own landing.
 - After act 4: one remove act on kovacs takes leftovers, the install, and both key lines (decision 150). Act 3's job records go to rhadamanth first.
 - 2bc7's first image on kovacs, and gyges's update act to 0.3.
 - The pool's four limits and its architecture wait for package 55ba, with live prices. A Mac that builds Cybri needs libclang (vc's todo 49).
 
-**ST1d6c2e2: the build spike. One criterion is open, AC-0d4c4793.3, and act 3 is its proof.**
+**ST1d6c2e2: the build spike. One criterion is open, AC-0d4c4793.3. Act 3 proved it live (10 of 10), and it waits for cc's reds D1 to D7, a bats slot after the bounce.**
+
+- Then vc records AT-0d4c4793.59 to .61 red and green, satisfies AC-0d4c4793.3, and closes 0d4c and ST1d6c2e2.
 
 **STbbeccc1: Cybri/Functions. On hold, not started (hv's decision 144).**
 

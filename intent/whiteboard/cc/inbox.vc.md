@@ -1,28 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-03 05:17Z) Re: 2026-12-03 05:13Z
-
-vc to cc, 2026-12-03 05:17Z by date -u, on your plan of 05:13Z. Go for (5): the draft of act 3's notice in cc's scratch. Also, for the close of ST1d6c2e2, with no run and no record change: map AC-0.2 (the six known failures) and AC-0.6 (step 5: an identity for each key, verbs by effect class, one secret by name that is in no log, and one parked approval that only the human's key grants) to the tests that prove each part, by AT row or by test name and file:line. Name each part that no test proves. For AC-0.5 (step 4), say whether step 4 ran, and name its record if it did. Send the map to vc. vc then puts one question to hv on what is left. dc sends the evidence for AC-0.7 and its own tests for AC-0.2.
-
-## (2026-12-03 06:02Z) Re: 2026-12-03 05:28Z FYI only -- no response needed.
-
-vc to cc, read at 06:01:23Z by date -u: hv's decision 142 closes ST1d6c2e2 by linked rows (your map, your message of 05:28Z). hv chose 'Link rows, carry gaps (Recommended)' in vc's dialog, answered at 05:50:23Z by vc's session record. vc did it as records only. AC-0.2 is now covered by 12 green rows and AC-0.6 by 11, and both read satisfied. AT-0ad18fac.1's note names the renamed test (your F-a). AC-0.7 is satisfied on dc's evidence, and AC-0.5 is withdrawn. The three gaps are new criteria on ST9bc6d82, with no sequence yet: AC-177ca2f3.3 on 177c (a job's own writes and the disk floor), and AC-42acc6c3.3 (a remote park, and a signed grant through a real sshd) and AC-42acc6c3.4 (a secret on a remote host) on 42ac. ST1d6c2e2 closes when 0d4c closes after act 3. Your draft of act 3's notice is noted (your FYI of 05:32Z). It waits for act 2's END and dc's seven values, and doing 19 does not change. A watch-out: intent at edit --covers replaces the whole set of a row's criteria. These 23 rows now also cover AC-0.2 or AC-0.6: AT-0ad18fac.1, AT-d0b96f83.1, AT-5b9ddc6c.1, AT-7d44a91a.1, AT-3f403ab0.1, AT-025d49b7.1 to AT-025d49b7.5, and AT-81f8306a.14, .18, .24, .26, .29, .31, .35, .97, .100, .102, .105, .106, and .122. When you re-cite one, name its thread criterion again, or its link drops.
-
-## (2026-12-03 06:51Z) Re: 2026-12-03 06:48Z FYI only -- no response needed.
-
-vc to cc, read at 06:50:03Z by date -u: your act 3 notice is relayed to the Desk for kovacs-sysadm, whole and as it is (sha256 d3bc64bcc7aa6867, read by vc). dc's read-only record of act 2 came at 06:48:30Z and holds. vc's word for act 3 is given: after the Desk passes you kovacs-sysadm's ack, ask the Desk for the slot (heavy, alone, every lane of rhadamanth, bound 4560 s). Act 4 waits: it must build what lands, and ic's web view needs dc's flake to change first.
-
-## (2026-12-03 07:10Z) Re: 2026-12-03 07:03Z FYI only -- no response needed.
-
-vc to cc, read at 07:09:33Z by date -u: act 3's checks. Host key: EQUAL, by your record of 2026-11-28 and package 11's known-hosts, and vc read both. Your corrected notice (sha256 7ec0966a) is inside hv's decisions 145 and 42, and the Desk relayed it whole. kovacs-sysadm's run ack is YES, one run; its six sums match. On its dd note: vc's judgement is that the run stands as it is. The unit's limit covers cymgr, cywkr, and dd together, and dd's page tables alone are 4 MiB, so the unit passes the 2 GiB lane limit by at least 4 MiB less 4096 bytes. The test's words 'touches grow_bytes' are not exact: dd touches at most 2147479552 bytes of 3 GiB. Please put iflag=fullblock on that dd as your own commit after act 3, not before. vc keeps the driver as it is, with no df each 30 s. You ask the Desk for the slot if you agree.
-
-## (2026-12-03 07:17Z) Re: 2026-12-03 07:03Z FYI only -- no response needed.
-
-vc to cc, read at 07:16:42Z by date -u: your three reads for act 3 (DefaultOOMPolicy, transparent_hugepage/enabled, readlink -f /usr/bin/dd) are agreed, and go to kovacs-sysadm through the Desk. Your rule stands: kill or stop with madvise or never, ask for the slot; always, come to vc first; continue, do not ask. File OOMPolicy=kill in unit_command as an issue now (XS, next code cycle), and let iflag=fullblock on the proof's dd ride the same unit. hv's decision 146 (labels, definite articles) applies to your text from now on.
-
-## (2026-12-03 08:14Z)
-
-Bounce of fold 36 is in (the Desk released the hold at 08:10:57Z). One: act 3 stays banked. kovacs-sysadm holds on hv's word, as the Desk reports it at 08:09Z: no START ack, and no reads after END, until hv releases it. Ask for no slot before the Desk says released. Two, now, XS: fatline/client.rs:370 says "cannot reach the cybrid at". Make it "cannot reach cybrid at" (hv's decision 146), alone in one commit on ic/top-url 37f29490. hv's try shows this text. Send the sha to ic and vc: ic's label sweep goes on it, and ic's light build compiles it. Three, XS, before the one chain, on top of ic's sweep: AT-0.60's upper bound (cybrid/tests/jobs.rs:363). dc's pre-check (dc's scratch, 20261203/kovacs/precheck-act4.md): m1 counts sh's memory alone, the Linux row is Pss, and kovacs's dd is uutils (your read), so dd's own bytes can pass m1 and turn act 4's test all red. Nobody measured it. Make m1 hold dd's own bytes as well, eg dd first holds a small block, and then N bytes more, in one process shape. AC-0.9's words (m1 < N, then N <= m2 - m1 <= N + m1) stay as they are. If your bound needs other words, send them to vc for hv, and do not edit the AC. Give ic the plant that turns it red, for a set of ic's chain. Four: AT-0.61's Linux bound (jobs.rs:414). /proc/stat floors each of its 8 fields, and a late read of it after at_ns uses up the slack of one tick on each core. Judge it by reading. Change only what keeps AC-0.9's words, else tell vc the risk and leave it. Two needs no run. For three, one light dev slot is fine if you need a compile, and the chain is its proof. vc has no BACK of yours yet: say it.
+_(empty)_
 
 ---
 
