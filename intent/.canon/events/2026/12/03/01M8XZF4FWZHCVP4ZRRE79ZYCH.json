@@ -1,0 +1,15 @@
+{
+  "id": "01M8XZF4FWZHCVP4ZRRE79ZYCH",
+  "ts": "2026-12-03T12:53:30.237Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Wider text sweep (hv's decision 152, two; vc's orders of 2026-12-03 12:25Z, 12:31Z, and 12:43Z by date -u). cc/sweep at 2b1ce7042ddadb0da2aa0c663ac93d90f0def905 on main's 3d14f8cd, two commits. Commit one 3e0874a8 (patch id 0653b53c): the 145 #[error] texts that opened with an article, and the 6 checks that read changed words, one of them line 1307 of spike/kovacs/try-macos.zsh (dc's yes). Commit two 2b1ce704 (patch id 26684b58): 47 more texts of cybrid, cybrisvcs, and cywkr that are no #[error] attribute, and 3 checks; hv rules at the try if it goes, and cc drops it on a no. cybri's 11 texts of mcp.rs (none in cli.rs) are ic's files and in neither. dc's fix in spike/kovacs stands on commit one (branch dc/unit-active). Rows whose cited line moves at the landing: AT-81f8306a.22 (model/refusal.rs:570 to 567, commit one) and AT-81f8306a.201 (cywkr/src/lib.rs:246 to 243, commit two). No run yet: one dev run is asked (01M8XZCD9XKYXPGJ148SF9E0Q2, lane cargo: format, clippy, doc, test rust, the release build that hv tries). Left: that run; the was and now list in two parts for hv's try, each text with a command where hv can show it, to vc, who writes the one script; hv's try; then the cycle's one chain with cc's commits and dc's fix."
+  }
+}
