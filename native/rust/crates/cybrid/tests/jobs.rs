@@ -21,8 +21,8 @@ use cybrisvcs::wire::budget::Budget;
 use testkit::dir::TestDir;
 
 use crate::support::{
-  AGENT, CYBRID, Empty, Fallible, Gate, HELD, Job, each_ended, facade, holding, in_time, step,
-  submit_of, wait_all, work,
+  AGENT, CYBRID, Empty, Fallible, Gate, HELD, Job, each_ended, facade, holding, in_time, said,
+  step, submit_of, wait_all, work,
 };
 
 /// The jobs that `caller` sees, with at most `ended` ended jobs, CPU when
@@ -225,10 +225,24 @@ fn jobs_cuts_whole_rows_to_its_budget_and_says_how_many_there_are() {
 }
 
 /// The bytes that the N-byte task touches. It is under 32 MiB, Linux's most
-/// bytes for one read of /dev/urandom, so one block of dd is whole, with
-/// BSD's dd too, which has no fullblock. It is the only value of AC-0.9's
-/// tests that is written by hand.
+/// bytes for one read of /dev/urandom, so one read fills a block of dd. It
+/// is the only value of AC-0.9's tests that is written by hand.
 const N: u64 = 16 << 20;
+
+/// What the N-byte task says once it holds its N bytes.
+const FULL: &str = "full";
+
+/// The words that set `dd` to the program that the N-byte task's two dds
+/// run. On Linux, it is a copy of the host's dd at `$4`, which no other
+/// process maps. Pss gives each process that maps a page of a program's
+/// file its part of the page, and uutils's dd is one program with the cat
+/// that other tests' held tasks run. macOS's footprint counts no such page,
+/// and macOS kills a copy of its dd.
+const OWN_DD: &str = if cfg!(target_os = "macos") {
+  "dd=dd"
+} else {
+  r#"dd=$4; cp "$(command -v dd)" "$dd""#
+};
 
 /// How long the tasks run between a test's two samples.
 const WINDOW: Duration = Duration::from_millis(500);
@@ -353,32 +367,48 @@ fn a_spinning_group_and_a_sleeping_task_give_cpu_time_within_cc_s_bounds() {
 }
 
 // AT-0.60 (STaeb93a7, AC-0.9): a task's row gives the bytes in RAM of its
-// process group. The task's sh first holds its gate (m1), then runs dd,
-// which reads N bytes of /dev/urandom into its block and holds them while
-// it waits to write them to a FIFO that the test never reads (m2). Then
-// m1 < N, and N <= m2 - m1 <= N + m1. The upper bound holds while dd's own
-// bytes, less its block, are no more than sh's, which m1 counts: so m1 is
-// the margin, and no fraction of N is chosen.
+// process group. First, a dd fills a FIFO with small blocks, and waits
+// there with its next one (m1). Then a second dd reads N bytes of
+// /dev/urandom into one block, and holds them while it waits to write them
+// to another FIFO (m2). The task takes one byte of each FIFO before it says
+// so, and then that FIFO's dd holds a whole block. m1 < N, and
+// N <= m2 - m1 <= N + m1. The upper bound holds while the second dd's own
+// bytes, less its block, are no more than sh's and the first dd's, which m1
+// counts. The two dds are one program, so m1 is the margin, and no fraction
+// of N is chosen.
 #[test]
 fn a_task_that_touches_n_bytes_grows_its_row_by_n_bytes_within_cc_s_bounds() {
   let dir = TestDir::new("jobs-memory");
   let state = StateDir::new(dir.path().join("state"));
   let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
   let gate = Gate::new(dir.path()).unwrap();
-  let sink_dir = dir.path().join("sink");
-  fs::create_dir(&sink_dir).unwrap();
-  let sink = Gate::new(&sink_dir).unwrap();
+  let fifo = |name: &str| -> Fallible<Gate> {
+    let at = dir.path().join(name);
+    fs::create_dir(&at)?;
+    Ok(Gate::new(&at)?)
+  };
+  let (small, large) = (fifo("small").unwrap(), fifo("large").unwrap());
   let script = format!(
-    r#"exec 3<"$1"; echo {HELD}; read -r _ <&3 || :; dd if=/dev/urandom of="$2" bs="$3" count=1"#
+    concat!(
+      r#"exec 3<"$1"; {own_dd}; "$dd" if=/dev/urandom of="$2" & "#,
+      r#"dd if="$2" of=/dev/null bs=1 count=1; echo {held}; read -r _ <&3 || :; "#,
+      r#""$dd" if=/dev/urandom of="$3" bs={n} count=1 & "#,
+      r#"dd if="$3" of=/dev/null bs=1 count=1; echo {full}; wait"#,
+    ),
+    own_dd = OWN_DD,
+    held = HELD,
+    n = N,
+    full = FULL,
   );
-  let n = N.to_string();
+  let copy = dir.path().join("dd");
   let args = [
     "-c",
     script.as_str(),
     "sh",
     gate.path(),
-    sink.path(),
-    n.as_str(),
+    small.path(),
+    large.path(),
+    copy.to_str().unwrap(),
   ];
   let id = submit_steps(&facade, "r1", vec![step("sh", &args).unwrap()]).unwrap();
   let _cancels = Cancels {
@@ -391,6 +421,7 @@ fn a_task_that_touches_n_bytes_grows_its_row_by_n_bytes_within_cc_s_bounds() {
   let m1 = bytes(&row_of(&facade, &id).unwrap()).unwrap();
   assert!(m1 < N, "m1 is {m1} bytes");
   gate.open();
+  said(&state, &id, FULL).unwrap();
   let grown = in_time(|| {
     let m2 = bytes(&row_of(&facade, &id)?);
     Ok(m2.filter(|m2| m2.saturating_sub(m1) >= N))
@@ -402,7 +433,7 @@ fn a_task_that_touches_n_bytes_grows_its_row_by_n_bytes_within_cc_s_bounds() {
   assert!(m2 - m1 <= N + m1, "m1 {m1}, m2 {m2}");
 
   stop(&facade, &id).unwrap();
-  drop(sink);
+  drop((small, large));
 }
 
 // AT-0.61 (STaeb93a7, AC-0.9): the host's row gives the memory that facts

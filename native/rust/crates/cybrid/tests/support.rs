@@ -423,26 +423,32 @@ pub(crate) fn until(
   Ok(())
 }
 
-/// Waits until the first task of a [`Job::held`] holds its gate: its stdout
-/// says [`HELD`], and the job's comlog says that the task started. cymgr
-/// records the start after it starts the task, so the task can say
-/// [`HELD`] first. Once the comlog has the start, each answer that reads
-/// it gives the task as running, and the task's pid file is on disk.
+/// Waits until the first task of a [`Job::held`] holds its gate: it says
+/// [`HELD`].
 pub(crate) fn holding(state: &StateDir, job: &JobId) -> Fallible<()> {
+  said(state, job, HELD)
+}
+
+/// Waits until the job's first task says `line`: its stdout has the line,
+/// and the job's comlog says that the task started. cymgr records the start
+/// after it starts the task, so the task can say the line first. Once the
+/// comlog has the start, each answer that reads it gives the task as
+/// running, and the task's pid file is on disk.
+pub(crate) fn said(state: &StateDir, job: &JobId, line: &str) -> Fallible<()> {
   let first = TaskPath::Step { step: 0 };
   let log = state.job(job).task(first).log(Stream::Stdout);
   let started = EventKind::TaskStarted { task: first };
-  let held = in_time(|| {
+  let came = in_time(|| {
     let says = match fs::read_to_string(&log) {
-      Ok(text) => text.lines().any(|line| line == HELD),
+      Ok(text) => text.lines().any(|each| each == line),
       Err(error) if error.kind() == io::ErrorKind::NotFound => false,
       Err(error) => return Err(error.into()),
     };
     Ok((says && kinds(state, job)?.contains(&started)).then_some(()))
   })?;
-  if held.is_none() {
+  if came.is_none() {
     let now = kinds(state, job)?;
-    let why = format!("the first task of job {job} does not hold its gate: {now:?}");
+    let why = format!("the first task of job {job} does not say {line}: {now:?}");
     return Err(why.into());
   }
   Ok(())
