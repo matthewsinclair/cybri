@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 10:14Z
+heartbeat_at: 2026-12-03 10:27Z
 status: active
-focus: "ic, 2026-12-03 10:14Z by date -u: the stack is on main (4d135329..b96b6f48), STaeb93a7 is completed, and the worktree ic-top-url is removed by the fold's checks. ic holds for act 3's END and has no new work before it (vc). Next: the text sweep of the next code cycle (todo 29), on vc's go. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 10:27Z by date -u: folded for fold order 37, and holding for the compact and the bounce; ic changes nothing before it. On main: the stack as 4d135329..b96b6f48, from chain 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37; STaeb93a7 is completed. ic has no run, no ask, no background task, and no worktree. Kept: hold 8. Next: todo 29, the text sweep, on vc's go alone and after act 3's END. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Removal of hv's frozen builds and the chains' run dirs in ic's scratch (swarm/url: build/frozen, chain/runs, chain/devbin-logs): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The logs hold the seals of the proof at 22a28e37 and of the reds.
+- Removal of what ic keeps of the stack in its scratch (swarm/url: build/frozen with both builds, chain/runs, chain/dev-runs, chain/devbin-logs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv, sha256 9a8c2557): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The stack landed as 4d135329..b96b6f48. Its chain is 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37 (10:05:39Z to 10:09:13Z by date -u), and the logs hold the seals of that proof and of its 4 reds. ic's worktree is removed; the branch ic/top-url stays. (edited)
 
 ## Watch-outs
 
