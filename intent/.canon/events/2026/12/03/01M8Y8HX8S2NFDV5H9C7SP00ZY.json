@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y8HX8S2NFDV5H9C7SP00ZY",
+  "ts": "2026-12-03T15:32:18.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 12,
+    "text": "Linux halves of AT-0.59, AT-0.60, and AT-0.61 of STaeb93a7 (AC-0.9), and the clock-read change (e41d45ec on main). Held until act 4's END: dc's act 4 runs them on Linux for the first time, and nobody measured them there. A red there starts a fix by cc at once, or as vc says. Act 4's first run (13:05:18Z to 13:05:19Z by date -u on 2026-12-03) ended at its own first check, on a fault of dc's driver, and built nothing, so these rows are not measured yet. hv gave one more run (hv's decision 153); dc's ask (01M8Y388HNJZ8T03FE7W5YSZM9) was withdrawn at fold 39, dc asks again after the bounce, and it starts nothing until kovacs-sysadm is up (vc, after 15:30:23Z on 2026-12-03). Act 4 and cc's chain go in the order in which they are ready. Risk told to vc, by cc's estimate: AT-0.61 some tenths of a percent at HZ 1000 and about 2% at HZ 250; AT-0.59 under 1% on kovacs. Landed by vc on main (4d135329 to b96b6f48, pushed at a4be1128): cc's d37558ae is 995f3d92, 5883b062 is a9ef8637, 722972c7 is e20273c5, and 8b0489cf is e41d45ec. Each patch id is equal (cc's check, 10:12Z). Reds of AT-0.60's two plants failed as planned (vc)."
+  }
+}
