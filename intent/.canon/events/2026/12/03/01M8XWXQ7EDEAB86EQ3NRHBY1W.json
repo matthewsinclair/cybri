@@ -1,0 +1,15 @@
+{
+  "id": "01M8XWXQ7EDEAB86EQ3NRHBY1W",
+  "ts": "2026-12-03T12:09:02.446Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Wider text sweep (hv's decision 152, two, \"Sweep next cycle\"): the 145 errors of cybrid and cybrisvcs that open with an article, by the whole-file search (cli.rs, mcp.rs, and client.rs are done in the stack of doing 22). cc changes all of them in one commit, with each test that reads one (M), in the next code cycle's one chain, and hv tries it before the run. Start only on vc's go, after that stack is on main, so that the commit stands on the landed tip. First step, by vc's word of 2026-12-03: a list in cc's scratch of which of the 145 have a test that reads their words, so that the size is known before the edits. Not begun: fold order 38 came first."
+  }
+}

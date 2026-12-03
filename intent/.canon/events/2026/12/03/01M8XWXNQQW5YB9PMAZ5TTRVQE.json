@@ -1,0 +1,16 @@
+{
+  "id": "01M8XWXNQQW5YB9PMAZ5TTRVQE",
+  "ts": "2026-12-03T12:09:00.919Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 22,
+    "text": "I49e8d74 and the client's error texts: BANKED, with vc and ic. cc/oom at b1e8aae9c7bb918be3c3b94b824ee05ca270272b on main's a9f695bd, three commits: 976f95fa (host::launch: OOMPolicy=kill on the unit of a job with a limit; its test has the issue's id alone, with no AT row, by vc's word; it and AT-0d4c4793.58's test share one helper), a8b67045 (iflag=fullblock on the dd of the proof's grow), and b1e8aae9 (14 error texts of fatline/client.rs, hv's decision 146; amended after the run by vc's word). Dev run 01M8XRVSYPBJM078YSR2V00WE0 at 6e7c0344, 10:58:46Z to 11:00:18Z by date -u on 2026-12-03: format, clippy, and doc exit 0, test rust 828 passed, red set 1 red with the two planned tests alone. The tip differs from 6e7c0344 in two texts. ic's two commits stand on the bank (ic/text-sweep at 54b54358), and ic owns the one chain, with cc's plant (c3cc5a95) and plan (bf9c778f). hv tried the frozen build and ruled (hv's decision 152): one chain of the five commits, vc lands them when it is green, and vc pushes at the landing. Left: ic's chain and vc's landing. Then cc closes I49e8d74 with vc's words (the live run of step2.bats with this property has not been done, and the next kovacs install does it), checks the patch ids of cc's commits on main, and removes worktree cc-oom after its checks. Not measured: no host has run a unit with OOMPolicy=kill, and the check that vc asked for was not sent with act 4 (hv's decision 151)."
+  }
+}
