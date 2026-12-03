@@ -1,0 +1,15 @@
+{
+  "id": "01M8XPC3YJ3P2PGEQEA5Z6X1A8",
+  "ts": "2026-12-03T10:14:34.194Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Next code cycle, not before act 3's END (vc, 2026-12-03 10:12Z): ic's part of the text sweep in vc's doing 1 (5): cli.rs:335, client.rs's errors that open with an article, cybri/mcp.rs:687, and a newline at Ctrl-C in cybri-top --url. fatline's client is cc's, so cc changes its words, as in d37558ae. Start on vc's go alone. Rule for each set of reds: run it once in the dev slot before the chain, because a compile does not show that a test sees its plant."
+  }
+}

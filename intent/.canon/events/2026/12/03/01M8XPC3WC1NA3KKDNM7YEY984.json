@@ -1,0 +1,15 @@
+{
+  "id": "01M8XPC3WC1NA3KKDNM7YEY984",
+  "ts": "2026-12-03T10:14:34.124Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Removal of hv's frozen builds and the chains' run dirs in ic's scratch (swarm/url: build/frozen, chain/runs, chain/devbin-logs): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The logs hold the seals of the proof at 22a28e37 and of the reds."
+  }
+}

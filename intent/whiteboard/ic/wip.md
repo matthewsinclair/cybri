@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 10:10Z
+heartbeat_at: 2026-12-03 10:14Z
 status: active
-focus: "ic, 2026-12-03 10:10Z by date -u: the proof chain is green at 22a28e37 on ic/top-url (01M8XNV20E4PGYBP00G127DW59), after the first one (01M8XN9SSN3YPYEHH0ZZTZJB9J) stopped on a weak test of ic's. vc lands and pushes. Next: todo 28 after the landing. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 10:14Z by date -u: the stack is on main (4d135329..b96b6f48), STaeb93a7 is completed, and the worktree ic-top-url is removed by the fold's checks. ic holds for act 3's END and has no new work before it (vc). Next: the text sweep of the next code cycle (todo 29), on vc's go. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,17 +13,15 @@ claims: []
 
 ## DOING
 
-- STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 22a28e37, and its one proof chain is green: 01M8XNV20E4PGYBP00G127DW59, exit 0, 10:05:39Z to 10:09:13Z by date -u on 2026-12-03, released. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae, ic's label sweep 47a9a40c (hv decision 146), cc's 5883b062, 722972c7, and 8b0489cf, ic's 714a3ac9 (the dev run's two gates), and ic's 22a28e37 (tests only: AT-0.23's sample and AT-0.24's options). The proof at 22a28e37: RUST 827 passed, SHELL 52 passed and 15 skipped (the replays), top-live.bats 5 of 5 with 0 skips, check all 9 of 9. The reds: 4 sets, 11, 10, 5, and 1 tests, each as planned and no other. The first chain, 01M8XN9SSN3YPYEHH0ZZTZJB9J at 714a3ac9, stopped with exit 4 in set 2 with its proof green: AT-0.23 passed under shape-default, because the fake's job shows nothing more with --wide. ic's fault, and fixed on vc's order. hv's try passed on the build of 47a9a40c, by vc's message of 2026-12-03. vc lands and pushes, and creates AT-0.20 to AT-0.28 from at-rows-ic.tsv (sha256 9a8c2557, each line checked at 22a28e37; keep it). Open: the landing. (edited)
+_(none)_
 
 ## TODO
 
-- Answer any question of dc's on its pty test of AC-0.13. (edited)
-- If dc adds a commit to dc/nix after bb17d867 before the landing, rebase ic/top-url (bank 37f29490 to tip 22a28e37, with cc's four commits) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z). The chain would then be of an older tip. (edited)
-- After vc's landing of the stack at 22a28e37: check that main holds it, then remove the worktree ic-top-url by the fold's checks (from outside it), and keep the run dirs, at-rows-ic.tsv, and hv's frozen build in ic's scratch. In act 4, dc's two reds and the install are dc's.
+- Next code cycle, not before act 3's END (vc, 2026-12-03 10:12Z): ic's part of the text sweep in vc's doing 1 (5): cli.rs:335, client.rs's errors that open with an article, cybri/mcp.rs:687, and a newline at Ctrl-C in cybri-top --url. fatline's client is cc's, so cc changes its words, as in d37558ae. Start on vc's go alone. Rule for each set of reds: run it once in the dev slot before the chain, because a compile does not show that a test sees its plant.
 
 ## Holds
 
-_(none)_
+- Removal of hv's frozen builds and the chains' run dirs in ic's scratch (swarm/url: build/frozen, chain/runs, chain/devbin-logs): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The logs hold the seals of the proof at 22a28e37 and of the reds.
 
 ## Watch-outs
 
