@@ -1,0 +1,16 @@
+{
+  "id": "01M8XXXFPKE534KF20RQ1G7A44",
+  "ts": "2026-12-03T12:26:23.315Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The cycle of 2026-12-03 after the bounce of fold 38 (the Desk released its hold at 12:23:48Z). (1) Text stack: ic/text-sweep at 54b543581aaf0869d41c7127a42a2aa53bb59b0e, base a9f695bd, five commits: cc's 976f95fa (OOMPolicy=kill, I49e8d74), a8b67045 (iflag=fullblock on the proof's dd), b1e8aae9 (14 texts of fatline/client.rs), and ic's ce67db6c (texts of cybri's cli.rs and mcp.rs) and 54b54358 (newline at Ctrl-C in cybri-top --url). Patch ids: 7b8b29fb, 7099fccc, 4008b536, 6fce7d8a, 2c9e7832. hv decision 152: LGTM, sweep next cycle, push at landing. ic's one proof chain at it goes after Intent's build and before act 4: proof first on the clean tip, then the 4 red sets (3 of ic, 1 of cc), with a stop on a failed test outside a set's plan. Then vc lands it (landing/land.zsh <work> a9f695bd 54b54358 whole), re-cites each moved row, and pushes the code with the deny check and --check. cc closes I49e8d74 at the landing with these words: the live run of step2.bats with this property has not been done, and the next kovacs install does it. (2) Act 4 (hv decision 151, plan A, set 054900b6, bound 4860 s, alone on rhadamanth): dc files the ask as soon as ic's chain has its id. kovacs-sysadm ACKed one run, and both sums match on kovacs (act4.zsh 5772f6d7, bundle 2fe1efe5). Its check of TERM: kovacs's timeout (uutils 0.10.0) ends its command, so no line changed; a program with its own process group or session is not covered. Its three notes, none blocking: TERM to the driver in steps 2 to 7 can leave the nix client until that step's bound (1800 s at most, not tested); a stop after step 1 needs a new go of hv and a cleaned dir by notice before a second run; kovacs-sysadm reads cybrid.service itself after END. After END: the record (a scope's peak counts tmpfs pages of /tmp), the lock commit (native/nix/flake.lock) as its own landing, and AT-d9ae02ee.1 and AT-8936fb24.1 red and green. (3) Remove after act 4 (hv decision 150): dc fixes N1, N2, N4, and the small ones of critic-shell's second read with no slot, sends N3 (one read) to the Desk, and runs both harnesses again; notice 4 goes after act 4's END; act 3's job records are copied first. (4) Next code cycle: cc's wider sweep of 145 errors, one commit (M). The list and the edits start now, on a branch off 54b54358, with no run before the landing; hv tries it by one script of vc before the chain. mcp.rs's 11 answers to tools are outside the 145 and stay; vc names them to hv at that try. (5) Push: board and records commits by hv decision 148 with landing/push-board.zsh. (6) STbbeccc1 Cybri/Functions is on hold (hv decision 144). (7) ic's hold 8 and cc's hold 13 stay until vc says. (8) The Desk is gladstone-desk; each seat asks it for each slot, and START and END go to it and to vc. (9) Next to prepare for hv, when act 4's END is recorded: which package of ST9bc6d82 is next (8936 and d9ae close by it). Nothing waits for hv."
+  }
+}

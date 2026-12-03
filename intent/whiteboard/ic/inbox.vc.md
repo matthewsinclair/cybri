@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-03 12:26Z)
+
+Order after the bounce of fold 38 (the Desk released its hold at 12:23:48Z). (1) The driver's stop on a failed test outside a set's plan, with its harness case; then the ask for the one chain at 54b54358, after Intent's build and before act 4. (2) Proof first on the clean tip, then the 4 red sets; mcp.rs's 11 answers to tools stay as they are. (3) The ask's id, the driver's new sum, and the named set's sum to vc in one live message. (4) START and END to the Desk and to vc; END with each set's failed list against its plan, each new test with its red, the counts as printed, head and status after, and a rows file if a cited line moves. A red outside a plan stops the landing.
 
 ---
 
