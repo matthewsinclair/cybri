@@ -144,7 +144,7 @@ pub fn after_restore<T>(result: io::Result<T>, restored: io::Result<()>) -> io::
   match (result, restored) {
     (Err(error), Err(restore)) => Err(io::Error::new(
       error.kind(),
-      format!("{error}, and the restore of the terminal failed: {restore}"),
+      format!("{error}; terminal restore failed: {restore}"),
     )),
     (result, restored) => restored.and(result),
   }
@@ -215,9 +215,9 @@ pub fn fitted(table: &Table, height: usize) -> Vec<String> {
   }
   let fixed = table.header.len() + 1;
   let room = height.saturating_sub(fixed + 1);
-  let total = lines.len() - fixed;
+  let total = swarm::quantity(lines.len() - fixed, "row");
   let mut shown: Vec<String> = lines.into_iter().take(fixed + room).collect();
-  shown.push(format!("shown {room} of {total} rows"));
+  shown.push(format!("shown {room} of {total}"));
   shown.truncate(height);
   shown
 }

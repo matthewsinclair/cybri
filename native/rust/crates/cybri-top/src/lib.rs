@@ -79,10 +79,10 @@ const USAGE_EXIT: u8 = 2;
 const LIST_EXIT: u8 = 1;
 
 /// A host's fault when the thread that read it stopped.
-const STOPPED: &str = "the read of the host stopped";
+const STOPPED: &str = "read stopped";
 
 /// What `--url` writes on stderr, under the URL that it prints on stdout.
-const SERVING: &str = "open the URL above in a browser on this computer. Ctrl-C stops the server.";
+const SERVING: &str = "open this URL in a local browser; Ctrl-C stops";
 
 /// How cybri-top is used, with each flag from its one home.
 pub fn usage() -> String {
@@ -134,10 +134,10 @@ pub enum UsageError {
     why: String,
   },
   /// `--interval` with nothing that samples twice.
-  #[error("{INTERVAL} needs {CPU}, {LIVE}, or {URL}: with none of them, {NAME} takes one sample")]
+  #[error("{INTERVAL} needs {CPU}, {LIVE}, or {URL}")]
   IntervalUnused,
   /// `--url` with `--json` or `--live`, which are outputs of their own.
-  #[error("{URL} serves the view to a browser, so it takes neither {JSON} nor {LIVE}")]
+  #[error("{URL} takes neither {JSON} nor {LIVE}")]
   UrlAlone,
   /// `--live` with no `--json`, and no terminal on stdout.
   #[error("{LIVE} needs a terminal: add {JSON} for one JSON document a line, or drop {LIVE}")]
@@ -389,12 +389,12 @@ fn hosts_of(options: &Options) -> Result<Vec<(String, Endpoint)>, String> {
   match &options.hosts {
     Some(path) => {
       let list = hosts::read(path)
-        .map_err(|error| format!("cannot read the host list {}: {error}", path.display()))?;
+        .map_err(|error| format!("cannot read host list {}: {error}", path.display()))?;
       Ok(list.hosts.into_iter().collect())
     }
     None => {
       let socket = socket_path_from_env()
-        .map_err(|error| format!("cannot find the local cybrid's socket: {error}"))?;
+        .map_err(|error| format!("no local cybrid socket: {error}"))?;
       Ok(vec![(LOCAL.to_owned(), Endpoint::Socket(socket))])
     }
   }
@@ -434,7 +434,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
       ExitCode::SUCCESS
     }
     Err(error) => {
-      eprintln!("{NAME}: cannot write the swarm as JSON: {error}");
+      eprintln!("{NAME}: cannot write JSON: {error}");
       ExitCode::FAILURE
     }
   }

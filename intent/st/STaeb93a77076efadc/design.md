@@ -109,7 +109,7 @@ One pure function makes the graph from the answers (`fatline::swarm`, PFIC). A s
 As `intent estate status` does it, and as `top` does: header lines, then one table.
 
 ```
-SWARM  3 hosts (2 reachable)  2 cybrid  4 jobs live  9 tasks running  2026-12-01T08:05Z  every 2s
+SWARM  3 hosts (2 reachable)  4 jobs live  9 tasks running  2026-12-01T08:05Z  every 2s
 HOST        CYBRID   JOB (CYMGR)          STATE     TASKS (CYWKR)        CPU%    MEM     AGE
 rhadamanth  0.2                                                          4.1    61M
                      01M8...-1  devbin    running   3/5 running, 2 done  312.0  2.4G    1m12
@@ -119,6 +119,7 @@ gyges       -        unreachable: ssh exit 255 (Connection refused)
 ```
 
 - The example is with `--cpu`. With no `--cpu`, the view has no CPU% column, and the header has no interval.
+- A count of one has a singular noun: `1 host`, `1 job live`, `1 task running`, `1 core`.
 - The host's own line (cores, load, CPU %, memory used / in all) is one header line under SWARM for each host, as `top` gives the machine's lines above its table.
 - A job's CPU% and MEM are the whole job (the cymgr row), with its limit where one binds it, eg `2.4G/8G`. A job with no cgroup has the mark "groups only". `--wide` adds cymgr's `own` pair (Cybri's overhead for each job) and each task's row under its job.
 - The words for each state come from their home in the model, eg the names of `JobState`, never a second list. Each column name has one home too.
@@ -158,7 +159,7 @@ One new read method, `jobs`, with the MCP tool `cybri_jobs` and cybri's verb `jo
 Package 4 builds it, on hv's decision 136 of 2026-12-03. Its criterion is AC-0.5. `cybri-top --url` prints the URL of one page. It then serves the page and its stream on loopback alone until Ctrl-C or SIGTERM, as `intent estate status --url` does. It takes `--hosts`, `--ended`, `--wide`, `--cpu`, `--interval`, and `--budget` as the other outputs do. The code is in `cybri-top/src/web.rs`, and the page in `cybri-top/src/web/page.html`.
 
 - The stream: `GET /swarm` gives one line each interval from the loop of `--live --json` (`live::lines`). Each line is one JSON object with two keys. `swarm` is the `--live --json` document of the sample, byte for byte. `table` is the text view's table of the same sample, the serde form of `swarm::table`. So the page renders nothing of its own, and the one render stays in Rust (Highlander). vc accepted this form on 2026-12-03.
-- The page: one static page, built into the binary. It holds the design system's `tokens.css` and `components.css`, and it loads no script from elsewhere. It draws each frame's table, with each note on a row under its row, and shows the sample's JSON document in a part that opens. It sets each text with `textContent` alone. It is dark first, and light when the system asks for light. Its one load from elsewhere is the fonts that `tokens.css` names.
+- The page: one static page, built into the binary. Its title and heading are "Cybri/Swarm", and its JSON part is "JSON" (hv's decision 146). It holds the design system's `tokens.css` and `components.css`, and it loads no script from elsewhere. It draws each frame's table, with each note on a row under its row, and shows the sample's JSON in a part that opens. It sets each text with `textContent` alone. It is dark first, and light when the system asks for light. Its one load from elsewhere is the fonts that `tokens.css` names.
 - The token: `TOKEN_BYTES` bytes from `/dev/urandom`, as hex, new at each start. It is in the URL's fragment, which a browser never sends. The page keeps it for its tab in `sessionStorage`, takes it out of the address bar, and sends it in an `Authorization: Bearer` field on the stream's request. The listener compares it in constant time. The page holds no data, so it needs no token.
 - The listener: written by hand over `std::net`, with no new crate, on 127.0.0.1 at a port that the system picks. It takes an HTTP/1.1 GET with no body at two paths, `/` and `/swarm`, and each answer closes its connection. It refuses each other request with its status:
   - 400: a head that is not well formed, or that has a body.

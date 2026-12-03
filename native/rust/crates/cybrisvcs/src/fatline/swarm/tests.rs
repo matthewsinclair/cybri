@@ -217,10 +217,10 @@ fn the_header_s_counts_equal_the_rows_of_the_table() {
   assert_eq!(host_rows, counted.hosts);
   assert_eq!(job_rows, counted.live_jobs);
   let header = &shown.header[0];
-  let said = format!(
-    "{} hosts ({} reachable)  {} jobs live  {} tasks running",
-    counted.hosts, counted.reachable, counted.live_jobs, counted.running_tasks
-  );
+  let (hosts, reachable) = (quantity(counted.hosts, "host"), counted.reachable);
+  let live = quantity(counted.live_jobs, "job");
+  let running = quantity(counted.running_tasks, "task");
+  let said = format!("{hosts} ({reachable} reachable)  {live} live  {running} running");
   assert!(header.contains(&said), "{header}");
   let wide = Shape {
     wide: true,
@@ -287,4 +287,13 @@ fn a_host_s_fault_goes_under_its_row_and_the_columns_fit_a_narrow_screen() {
     json["hosts"][1]["fault"],
     serde_json::to_value(&down).unwrap()
   );
+}
+
+/// A count's noun is plural for each count but one, so the view says
+/// "1 host" and never "1 hosts".
+#[test]
+fn a_count_s_noun_is_plural_for_each_count_but_one() {
+  for (count, words) in [(0, "0 jobs"), (1, "1 job"), (2, "2 jobs")] {
+    assert_eq!(quantity(count, "job"), words);
+  }
 }

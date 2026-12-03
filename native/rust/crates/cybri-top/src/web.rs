@@ -114,6 +114,9 @@ const NOT_ACCEPTED: [ErrorKind; 2] = [ErrorKind::Interrupted, ErrorKind::Connect
 /// The page, with its marks.
 const PAGE: &str = include_str!("web/page.html");
 
+/// The page's title, which is its heading too.
+const TITLE: &str = "Cybri/Swarm";
+
 /// The design system's tokens. The page takes each of its values from them.
 const TOKENS: &str = include_str!("../../../../../design/system/tokens.css");
 
@@ -222,28 +225,28 @@ pub enum Answer {
 pub enum Refusal {
   /// A head that is not a request of HTTP/1.1 with one Host field, at most
   /// one Authorization field, and no body: 400.
-  #[error("{NAME} takes a {METHOD} of {VERSION} with one Host field and no body")]
+  #[error("{VERSION} {METHOD} with one Host, no body")]
   Malformed,
   /// The stream with no token, or with a wrong one: 401.
-  #[error("the stream needs the token in the URL that {NAME} printed")]
+  #[error("wrong or missing token")]
   NoToken,
   /// A path that the listener does not serve: 404.
-  #[error("{NAME} serves {PAGE_PATH} and {STREAM_PATH} alone")]
+  #[error("only {PAGE_PATH} and {STREAM_PATH}")]
   NotFound,
   /// A method that is not GET: 405.
-  #[error("{NAME} takes {METHOD} alone")]
+  #[error("only {METHOD}")]
   NotGet,
   /// A head that did not come in time: 408.
-  #[error("the head of the request did not come in time")]
+  #[error("request head too slow")]
   Slow,
   /// A Host field that does not name this listener: 421.
-  #[error("{NAME} answers a request for its own address alone")]
+  #[error("wrong Host")]
   WrongHost,
   /// A head of more bytes than its bound: 431.
-  #[error("the head of the request is over {HEAD_MOST} bytes")]
+  #[error("request head over {HEAD_MOST} bytes")]
   TooLarge,
   /// A connection over the bound of connections: 503.
-  #[error("{NAME} serves {CONNECTIONS_MOST} connections at one time, at most")]
+  #[error("at most {CONNECTIONS_MOST} connections")]
   Busy,
 }
 
@@ -479,6 +482,7 @@ fn page(nonce: &str) -> String {
   let style = format!("{TOKENS}\n{}", COMPONENTS.replacen(TOKENS_IMPORT, "", 1));
   let marks = [
     ("{{name}}", NAME),
+    ("{{title}}", TITLE),
     ("{{nonce}}", nonce),
     ("{{stream}}", STREAM_PATH),
     ("{{key}}", TOKEN_KEY),
@@ -557,7 +561,7 @@ fn reported(answered: io::Result<()>) {
     return;
   };
   if !LEFT.contains(&error.kind()) && !TIMED_OUT.contains(&error.kind()) {
-    eprintln!("{NAME}: a connection of the web view failed: {error}");
+    eprintln!("{NAME}: web connection: {error}");
   }
 }
 
@@ -609,7 +613,7 @@ pub fn serve(
         });
       if let Err(error) = spawned {
         open.fetch_sub(1, Ordering::SeqCst);
-        eprintln!("{NAME}: cannot start a thread for a connection of the web view: {error}");
+        eprintln!("{NAME}: web thread: {error}");
       }
     }
     Ok(())

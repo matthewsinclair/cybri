@@ -12,7 +12,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{name}}</title>
+    <title>{{title}}</title>
     <link rel="icon" href="data:," />
     <style nonce="{{nonce}}">
 {{style}}
@@ -71,7 +71,7 @@
   <body>
     <main>
       <div class="bar">
-        <h1 class="title">The swarm</h1>
+        <h1 class="title">{{title}}</h1>
         <span id="said" class="label">Connecting</span>
       </div>
       <pre id="header" class="card mono lines"></pre>
@@ -82,7 +82,7 @@
         </table>
       </div>
       <details class="card">
-        <summary class="label">The JSON document of this sample</summary>
+        <summary class="label">JSON</summary>
         <pre id="json" class="log"></pre>
       </details>
     </main>
@@ -93,8 +93,7 @@
         const stream = "{{stream}}";
         const key = "{{key}}";
         const kept = name + " " + key;
-        const printed = "the URL that " + name + " printed";
-        const again = " Start " + name + " again, and open the URL that it prints.";
+        const again = "Restart " + name + " and open its new URL.";
         const byId = (id) => document.getElementById(id);
         const said = (words) => {
           byId("said").textContent = words;
@@ -170,11 +169,11 @@
             cache: "no-store",
           });
           if (answer.status === 401) {
-            said("Refused: the token is not the token of this run. Open " + printed + ".");
+            said("Wrong token. Open " + name + "'s URL.");
             return;
           }
           if (!answer.ok) {
-            said("Refused: " + name + " gave " + answer.status + ".");
+            said("Refused: HTTP " + answer.status + ".");
             return;
           }
           const reader = answer.body.getReader();
@@ -193,16 +192,16 @@
               end = held.indexOf("\n");
             }
           }
-          said("Stopped: " + name + " ended the stream." + again);
+          said("Stopped. " + again);
         };
 
         const given = token();
         if (!given) {
-          said("No token: open " + printed + ", with its #" + key + " part.");
+          said("No token: open " + name + "'s whole URL, with #" + key + ".");
           return;
         }
         read(given).catch((error) => {
-          said("Stopped: " + error.message + "." + again);
+          said("Stopped: " + error.message + ". " + again);
         });
       })();
     </script>

@@ -5,7 +5,7 @@
 use std::cell::Cell;
 use std::path::PathBuf;
 
-use cybrisvcs::fatline::swarm::{Reading, counts};
+use cybrisvcs::fatline::swarm::{Reading, counts, quantity};
 use cybrisvcs::fatline::testing::{Fake, job, serving};
 use serde_json::Value;
 
@@ -77,7 +77,7 @@ fn a_snapshot_shows_each_job_and_its_json_has_the_text_s_counts() {
   assert!(text.contains(&job().to_string()), "{text}");
   assert!(text.contains("queued"), "{text}");
   let counted = counts(&swarm);
-  let header = format!("{} jobs live", counted.live_jobs);
+  let header = format!("{} live", quantity(counted.live_jobs, "job"));
   assert!(text.contains(&header), "{text}");
   let json = Options {
     json: true,

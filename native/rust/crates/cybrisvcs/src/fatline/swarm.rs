@@ -14,6 +14,7 @@
 //! and the JSON cannot differ.
 
 use std::collections::BTreeMap;
+use std::fmt::Display;
 
 use serde::Serialize;
 
@@ -444,9 +445,9 @@ fn host_rows(host: &HostNode, shape: Shape, rows: &mut Vec<Row>) {
         job_rows(host, jobs, job, shape, rows);
       }
       if !jobs.jobs.is_whole() {
-        let (shown, total) = (jobs.jobs.shown(), jobs.jobs.total());
+        let (shown, total) = (jobs.jobs.shown(), quantity(jobs.jobs.total(), "job"));
         let mut more = Row::default();
-        more.set(Column::Job, format!("shown {shown} of {total} jobs"));
+        more.set(Column::Job, format!("shown {shown} of {total}"));
         rows.push(more);
       }
     }
@@ -594,15 +595,22 @@ fn age(to: Timestamp, from: Timestamp) -> String {
   }
 }
 
+/// A count and its noun, eg "1 host" or "3 hosts".
+pub fn quantity<N: Display + PartialEq + From<u8>>(count: N, noun: &str) -> String {
+  let plural = if count == N::from(1) { "" } else { "s" };
+  format!("{count} {noun}{plural}")
+}
+
 /// The header lines: the swarm's counts, then one line for each reachable
 /// host, as top gives the machine's lines above its table.
 fn header(swarm: &Swarm) -> Vec<String> {
   let counts = counts(swarm);
-  let (hosts, reachable) = (counts.hosts, counts.reachable);
-  let (live, running) = (counts.live_jobs, counts.running_tasks);
+  let (hosts, reachable) = (quantity(counts.hosts, "host"), counts.reachable);
+  let live = quantity(counts.live_jobs, "job");
+  let running = quantity(counts.running_tasks, "task");
   let at = word(&swarm.at);
   let mut first = format!(
-    "SWARM  {hosts} hosts ({reachable} reachable)  {live} jobs live  {running} tasks running  {at}"
+    "SWARM  {hosts} ({reachable} reachable)  {live} live  {running} running  {at}"
   );
   if let Some(interval) = swarm.interval_s {
     first.push_str(&format!("  every {interval}s"));
@@ -618,8 +626,8 @@ fn host_line(host: &HostNode) -> Option<String> {
     return None;
   };
   let [one, five, fifteen] = facts.load;
-  let (name, cores) = (&host.name, facts.cores);
-  let mut line = format!("  {name}  {cores} cores  load {one:.2} {five:.2} {fifteen:.2}");
+  let (name, cores) = (&host.name, quantity(facts.cores, "core"));
+  let mut line = format!("  {name}  {cores}  load {one:.2} {five:.2} {fifteen:.2}");
   if let Some(pct) = host.cpu_pct.get(HOST_KEY) {
     line.push_str(&format!("  cpu {pct:.1}%"));
   }
