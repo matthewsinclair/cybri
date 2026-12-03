@@ -48,7 +48,7 @@ pub struct About {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ToolsError {
   /// More tools than [`TOOLS_MAX`].
-  #[error("the policy names {count} tools, and a host names at most {TOOLS_MAX}")]
+  #[error("policy names {count} tools, and a host names at most {TOOLS_MAX}")]
   TooMany {
     /// How many tools the policy names.
     count: usize,
@@ -56,7 +56,7 @@ pub enum ToolsError {
   /// A tool's name or version is empty, is longer than [`TOOL_TEXT_MAX`]
   /// bytes, or has a byte that JSON does not write as itself.
   #[error(
-    "the tool {name:?} has a name or a version that is empty, is longer than {TOOL_TEXT_MAX} bytes, or is not printable ASCII with no quote and no backslash"
+    "tool {name:?} has a name or a version that is empty, is longer than {TOOL_TEXT_MAX} bytes, or is not printable ASCII with no quote and no backslash"
   )]
   BadText {
     /// The tool's name.

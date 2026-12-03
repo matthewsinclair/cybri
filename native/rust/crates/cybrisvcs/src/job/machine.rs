@@ -86,10 +86,10 @@ impl Rules {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum ZeroRule {
   /// The rules give an `at_once` of 0, so no task could start.
-  #[error("the rules give an at_once of 0, so no task could start")]
+  #[error("rules give an at_once of 0, so no task could start")]
   AtOnce,
   /// The rules give a job bound of 0, so each job would end as it begins.
-  #[error("the rules give a job bound of 0, so each job would end as it begins")]
+  #[error("rules give a job bound of 0, so each job would end as it begins")]
   JobBound,
 }
 
@@ -203,13 +203,13 @@ pub enum Action {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum MachineError {
   /// The work cannot run.
-  #[error("the work cannot run: {0}")]
+  #[error("work cannot run: {0}")]
   Work(#[from] WorkError),
   /// A rule is 0, so no job could run.
   #[error(transparent)]
   Zero(#[from] ZeroRule),
   /// An input names a task that the work does not plan.
-  #[error("the work plans no task {task}")]
+  #[error("work plans no task {task}")]
   UnknownTask {
     /// The task.
     task: TaskPath,
@@ -224,10 +224,10 @@ pub enum MachineError {
     input: &'static str,
   },
   /// `Begin` or `WorkspaceFailed` came after the job had begun.
-  #[error("the job had begun already")]
+  #[error("job had begun already")]
   BegunTwice,
   /// An input came after the job ended.
-  #[error("the job has ended")]
+  #[error("job has ended")]
   Finished,
 }
 

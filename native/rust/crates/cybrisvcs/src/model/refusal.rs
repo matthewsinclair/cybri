@@ -34,7 +34,7 @@ pub const INTERNAL_NEXT: &str =
 #[serde(untagged)]
 pub enum Refusal {
   /// The host does not hold the revision for the project.
-  #[error("the host does not hold {rev} of {repo}")]
+  #[error("host does not hold {rev} of {repo}")]
   RevMissing {
     /// The project.
     repo: RepoName,
@@ -42,13 +42,13 @@ pub enum Refusal {
     rev: Rev,
   },
   /// The host's policy has no project of that name.
-  #[error("the host's policy has no project {repo}")]
+  #[error("host's policy has no project {repo}")]
   RepoUnknown {
     /// The project.
     repo: RepoName,
   },
   /// The host's policy has no such verb for the project.
-  #[error("the host's policy has no verb {verb} for {repo}")]
+  #[error("host's policy has no verb {verb} for {repo}")]
   VerbUnknown {
     /// The project.
     repo: RepoName,
@@ -58,7 +58,7 @@ pub enum Refusal {
   /// A run names a lens that is not the one that the host gives its verb.
   /// The host fills each run's lens, so a run can leave it out.
   #[error(
-    "the run of verb {verb} names the lens {}, and the host gives that verb {}",
+    "run of verb {verb} names lens {}, and host gives that verb {}",
     .named.as_str(),
     lens_text(*.lens)
   )]
@@ -73,9 +73,7 @@ pub enum Refusal {
   /// The revision's `bin/.devbin/manifest.sha256` is one that the host's
   /// policy accepts, and files of the revision differ from it, so the host
   /// runs no task of it.
-  #[error(
-    "the revision's devbin differs from its manifest in {files} of its files, the first {file}"
-  )]
+  #[error("revision's devbin differs from its manifest in {files} of its files, first {file}")]
   ManifestMismatch {
     /// The path of the first file that differs, in the manifest's order, or
     /// the whole line when that line is not a file's line or comes after the
@@ -104,7 +102,7 @@ pub enum Refusal {
     why: ArgsWhy,
   },
   /// The work breaks a rule of its form.
-  #[error("the work breaks a rule of its form: {why}")]
+  #[error("work breaks a rule of its form: {why}")]
   WorkRefused {
     /// The rule that the work breaks.
     why: WorkError,
@@ -118,14 +116,14 @@ pub enum Refusal {
     job: JobId,
   },
   /// The grant does not allow the work.
-  #[error("the work asks for more than the grant gives, in {} way(s)", .widenings.0.len())]
+  #[error("work asks for more than its grant gives, in {} way(s)", .widenings.0.len())]
   NotAllowed {
     /// Each way in which the work asks for more than the grant gives.
     widenings: Widenings,
   },
   /// The caller has no job with that id. An agent has only the jobs that it
   /// submitted.
-  #[error("the host has no job {job} for this caller")]
+  #[error("host has no job {job} for this caller")]
   JobUnknown {
     /// The job.
     job: JobId,
@@ -141,7 +139,7 @@ pub enum Refusal {
   /// The host has less free space than its policy needs: a first chunk of
   /// a bundle whose size would take the free space below the policy's floor
   /// gets it.
-  #[error("the host has {free_bytes} bytes free, and its policy needs {need_bytes}")]
+  #[error("host has {free_bytes} bytes free, and its policy needs {need_bytes}")]
   DiskLow {
     /// The free space, in bytes.
     free_bytes: u64,
@@ -149,14 +147,14 @@ pub enum Refusal {
     need_bytes: u64,
   },
   /// The host's policy has no such identity.
-  #[error("the host's policy has no identity {identity}")]
+  #[error("host's policy has no identity {identity}")]
   IdentityUnknown {
     /// The identity.
     identity: IdentityName,
   },
   /// A chunk of a bundle does not start where the host's copy of that
   /// bundle ends. A transfer that the host dropped holds no bytes.
-  #[error("the host holds {received} bytes of bundle {bundle}, and the chunk starts elsewhere")]
+  #[error("host holds {received} bytes of bundle {bundle}, and chunk starts elsewhere")]
   ChunkOutOfOrder {
     /// The bundle.
     bundle: Sha256,
@@ -165,7 +163,7 @@ pub enum Refusal {
     received: u64,
   },
   /// The host does not take the bundle, and keeps none of its bytes.
-  #[error("the host does not take bundle {bundle}: {why}")]
+  #[error("host does not take bundle {bundle}: {why}")]
   BundleRefused {
     /// The bundle.
     bundle: Sha256,
@@ -177,7 +175,7 @@ pub enum Refusal {
   /// on, and the next cybrid on the host finds it. The detail is an empty
   /// object, because the call that the stop ends names all that its caller
   /// needs to call again.
-  #[error("the host stops, so it takes no more calls")]
+  #[error("host stops, so it takes no more calls")]
   HostStopping {},
   /// The caller is not the policy's approver, so it can neither list nor
   /// grant an approval. The detail is an empty object: the caller's own
@@ -186,7 +184,7 @@ pub enum Refusal {
   NotApprover {},
   /// The policy's approver called a method other than hello and the
   /// approvals, which are all that the host serves it.
-  #[error("the approver calls only hello and the approvals, and {} is neither", .method.as_str())]
+  #[error("approver calls only hello and approvals, and {} is neither", .method.as_str())]
   ApprovalsOnly {
     /// The method that the approver called.
     method: Method,
@@ -194,7 +192,7 @@ pub enum Refusal {
   /// A grant names a digest that is not the digest of the parked job's
   /// work. The detail names the job alone, so a wrong digest shows nothing
   /// of the right one.
-  #[error("the grant of job {job} names a digest that is not its work's")]
+  #[error("grant of job {job} names a digest that is not its work's")]
   DigestMismatch {
     /// The job.
     job: JobId,
@@ -209,7 +207,7 @@ pub enum Refusal {
   },
   /// The first chunk of a new transfer comes from a caller that holds as
   /// many open transfers as its rights allow (T8 of the threat model).
-  #[error("the caller holds {open} open transfers, and its rights allow {most} at one time")]
+  #[error("caller holds {open} open transfers, and its rights allow {most} at one time")]
   TransfersBusy {
     /// The caller's open transfers.
     open: u32,
@@ -220,15 +218,14 @@ pub enum Refusal {
   /// host's name, the job, and the digest of its work, in the grant's
   /// namespace. The job stays parked.
   #[error(
-    "the grant's signature does not verify with the approver's key over this host, job {job}, and \
-     its digest"
+    "grant's signature does not verify with approver's key over this host, job {job}, and its digest"
   )]
   SignatureRefused {
     /// The job.
     job: JobId,
   },
   /// The host failed in a way that the call did not cause.
-  #[error("the host failed: {what}")]
+  #[error("host failed: {what}")]
   Internal {
     /// What failed. It never holds a secret's value.
     what: String,

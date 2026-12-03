@@ -169,10 +169,10 @@ pub enum Outcome {
 #[derive(Debug, thiserror::Error)]
 pub enum ResultError {
   /// The host returned an error.
-  #[error("the host returned an error: {}", .0.message())]
+  #[error("host returned an error: {}", .0.message())]
   Remote(ErrorObject),
   /// The result does not fit the shape asked for.
-  #[error("the result does not fit its shape: {0}")]
+  #[error("result does not fit its shape: {0}")]
   Shape(serde_json::Error),
 }
 
@@ -249,28 +249,28 @@ impl<'de> Deserialize<'de> for Message {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum EnvelopeError {
   /// A message with a method also carries a result or an error.
-  #[error("a message with a method cannot carry a result or an error")]
+  #[error("message with a method cannot carry a result or an error")]
   MethodWithOutcome,
   /// A response carries both a result and an error.
-  #[error("a response carries a result or an error, not both")]
+  #[error("response carries a result or an error, not both")]
   BothOutcomes,
   /// A message has no method, no result, and no error.
-  #[error("a message needs a method, a result, or an error")]
+  #[error("message needs a method, a result, or an error")]
   Empty,
   /// A response has no id.
-  #[error("a response needs an id, which is null only when the request could not be read")]
+  #[error("response needs an id, which is null only when request could not be read")]
   ResponseWithoutId,
   /// A response carries params.
-  #[error("a response cannot carry params")]
+  #[error("response cannot carry params")]
   ResponseWithParams,
   /// An id is not a whole number from 0 or a string.
-  #[error("an id must be a whole number from 0, or a string")]
+  #[error("id must be a whole number from 0, or a string")]
   BadId,
   /// The params are not an object.
   #[error("params must be a JSON object")]
   ParamsNotObject,
   /// The result is not an object.
-  #[error("a result must be a JSON object")]
+  #[error("result must be a JSON object")]
   ResultNotObject,
 }
 

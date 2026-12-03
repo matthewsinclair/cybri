@@ -225,7 +225,7 @@ pub enum HostError {
     job: JobId,
   },
   /// The job machine refused a job that the host ends itself.
-  #[error("the job machine cannot end job {job}: {source}")]
+  #[error("job machine cannot end job {job}: {source}")]
   Machine {
     /// The job.
     job: JobId,

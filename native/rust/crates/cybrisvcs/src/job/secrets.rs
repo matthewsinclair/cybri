@@ -44,7 +44,7 @@ pub enum SecretError {
   /// The file is not a regular file of cybrid's own user that no other user
   /// can read.
   #[error(
-    "the file of secret {name} must be a regular file of cybrid's own user that no other user can read"
+    "file of secret {name} must be a regular file of cybrid's own user that no other user can read"
   )]
   Mode {
     /// The secret.
@@ -52,26 +52,26 @@ pub enum SecretError {
   },
   /// The value is too short to keep out of a log.
   #[error(
-    "the value of secret {name} is shorter than {VALUE_MIN} bytes, so the host cannot keep it out of a log"
+    "value of secret {name} is shorter than {VALUE_MIN} bytes, so host cannot keep it out of a log"
   )]
   Short {
     /// The secret.
     name: SecretName,
   },
   /// The value is too long.
-  #[error("the value of secret {name} is longer than {VALUE_MAX} bytes")]
+  #[error("value of secret {name} is longer than {VALUE_MAX} bytes")]
   Long {
     /// The secret.
     name: SecretName,
   },
   /// The value holds a NUL byte, which no variable can hold.
-  #[error("the value of secret {name} holds a NUL byte, which no variable can hold")]
+  #[error("value of secret {name} holds a NUL byte, which no variable can hold")]
   Nul {
     /// The secret.
     name: SecretName,
   },
   /// The task's secrets take more bytes on the pipe than cywkr takes.
-  #[error("the secrets of the task take {bytes} bytes on cywkr's stdin, more than {SECRETS_MAX}")]
+  #[error("task's secrets take {bytes} bytes on cywkr's stdin, more than {SECRETS_MAX}")]
   Total {
     /// The bytes that they take.
     bytes: u64,

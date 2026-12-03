@@ -103,12 +103,12 @@ pub struct Checked<'c> {
 #[derive(Debug, thiserror::Error)]
 pub enum CasesError {
   /// The file is not JSON of the file's shape, or a key is not known.
-  #[error("the file is not a file of cases: {0}")]
+  #[error("file is not a file of cases: {0}")]
   Shape(#[from] serde_json::Error),
   /// A case's name is not one line of printable text of 1 to
   /// [`NAME_MAX`] bytes.
   #[error(
-    "the name of the case at index {at} is not one line of printable text of 1 to {} bytes",
+    "name of case at index {at} is not one line of printable text of 1 to {} bytes",
     NAME_MAX
   )]
   Name {
@@ -122,7 +122,7 @@ pub enum CasesError {
     name: String,
   },
   /// A case's work is not a work as a client sends it.
-  #[error("the work of the case {name} is not a work: {source}")]
+  #[error("work of case {name} is not a work: {source}")]
   Work {
     /// The case's name.
     name: String,
@@ -131,7 +131,7 @@ pub enum CasesError {
     source: SentError,
   },
   /// The file has no case, so it can never pass.
-  #[error("the file has no case")]
+  #[error("file has no case")]
   NoCase,
 }
 

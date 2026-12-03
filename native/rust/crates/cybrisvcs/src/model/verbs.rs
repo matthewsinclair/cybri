@@ -157,7 +157,7 @@ impl fmt::Display for OptionName {
 pub enum ShapeError {
   /// A name of an option breaks the rule of [`OptionName`].
   #[error(
-    "an option's name is one or two -, then an ASCII letter or digit, then ASCII letters, digits, or -, in at most {max} bytes: {name:?} is not"
+    "option's name is one or two -, then an ASCII letter or digit, then ASCII letters, digits, or -, in at most {max} bytes: {name:?} is not"
   )]
   OptionName {
     /// The name.
@@ -166,21 +166,21 @@ pub enum ShapeError {
     max: usize,
   },
   /// A choice holds no value.
-  #[error("a choice holds no value")]
+  #[error("choice holds no value")]
   ChoiceEmpty,
   /// A value of a choice is not one that an argument can hold.
   #[error(
-    "the choice's value {value:?} is not 1 to {CHOICE_MAX} bytes with no hidden character and no - first"
+    "choice's value {value:?} is not 1 to {CHOICE_MAX} bytes with no hidden character and no - first"
   )]
   ChoiceValue {
     /// The value.
     value: String,
   },
   /// A text type allows no byte.
-  #[error("a text type of 0 bytes allows no argument")]
+  #[error("text type of 0 bytes allows no argument")]
   TextZero,
   /// A count's first number is above its second.
-  #[error("a count's range {lo} to {hi} has its first number above its second")]
+  #[error("count's range {lo} to {hi} has its first number above its second")]
   CountRange {
     /// The first number.
     lo: u64,
@@ -189,7 +189,7 @@ pub enum ShapeError {
   },
   /// The values' least count is above their most, or their most is 0.
   #[error(
-    "the values' counts {min} to {max} are not a range with a most of 1 or more: a verb with no values takes null"
+    "values' counts {min} to {max} are not a range with a most of 1 or more: a verb with no values takes null"
   )]
   ValuesRange {
     /// The least count.

@@ -672,7 +672,7 @@ fn a_run_that_names_another_lens_than_its_verb_s_gets_lens_mismatch_with_both_le
   );
   assert_eq!(
     refused.to_string(),
-    "the run of verb release names the lens tap, and the host gives that verb no lens"
+    "run of verb release names lens tap, and host gives that verb no lens"
   );
 
   let unknown = with_lenses(work("devbin", &["release", "clean"], None), &[tap, None]);

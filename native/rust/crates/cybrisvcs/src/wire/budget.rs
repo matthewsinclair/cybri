@@ -19,10 +19,10 @@ pub struct Budget(u32);
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum BudgetError {
   /// Below the smallest budget.
-  #[error("a budget of {0} bytes is below the smallest, {min}", min = Budget::MIN.0)]
+  #[error("budget of {0} bytes is below minimum, {min}", min = Budget::MIN.0)]
   TooSmall(u32),
   /// Above the largest budget.
-  #[error("a budget of {0} bytes is above the largest, {max}", max = Budget::MAX.0)]
+  #[error("budget of {0} bytes is above maximum, {max}", max = Budget::MAX.0)]
   TooLarge(u32),
 }
 

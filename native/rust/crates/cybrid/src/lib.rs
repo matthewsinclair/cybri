@@ -185,26 +185,26 @@ pub enum UsageError {
   UnknownMode(OsString),
   /// The serve mode takes one argument, the policy file, and this many
   /// came.
-  #[error("the serve mode takes one policy file, and {0} arguments came")]
+  #[error("serve takes one policy file, and {0} arguments came")]
   ServeArgs(usize),
   /// The job mode takes one argument, the job's directory, and this many
   /// came.
-  #[error("the job mode takes one job directory, and {0} arguments came")]
+  #[error("job takes one job directory, and {0} arguments came")]
   JobArgs(usize),
   /// The cases mode takes a policy file and a cases file, after its
   /// option, and this many came.
-  #[error("the cases mode takes a policy file and a cases file, and {0} arguments came")]
+  #[error("cases takes a policy file and a cases file, and {0} arguments came")]
   CasesArgs(usize),
   /// The running mode takes one argument, the policy file, and this many
   /// came.
-  #[error("the running mode takes one policy file, and {0} arguments came")]
+  #[error("running takes one policy file, and {0} arguments came")]
   RunningArgs(usize),
   /// The places mode takes one argument, the policy file, and this many
   /// came.
-  #[error("the places mode takes one policy file, and {0} arguments came")]
+  #[error("places takes one policy file, and {0} arguments came")]
   PlacesArgs(usize),
   /// The names mode takes at least one name, and none came.
-  #[error("the names mode takes one name or more, and none came")]
+  #[error("names takes one name or more, and none came")]
   NoNames,
   /// `--os` came with no system after it.
   #[error("{} takes {}, and no system came", OS_OPTION, systems(" or "))]
@@ -233,7 +233,7 @@ pub enum CasesRunError {
     source: io::Error,
   },
   /// The cases file is not a file of cases, or it has no case.
-  #[error("the cases file {}: {source}", .path.display())]
+  #[error("cases file {}: {source}", .path.display())]
   Cases {
     /// The cases file.
     path: PathBuf,
@@ -263,7 +263,7 @@ pub enum ListError {
   Socket(#[from] SocketPathError),
   /// A place's path cannot go on one line of text: it is not UTF-8, or it
   /// holds a tab or a newline.
-  #[error("the path of the place {name} cannot go on one line: {}", .path.display())]
+  #[error("path of place {name} cannot go on one line: {}", .path.display())]
   Path {
     /// The place.
     name: &'static str,
@@ -311,7 +311,7 @@ pub enum DaemonError {
   #[error(transparent)]
   Host(#[from] HostError),
   /// The listener failed, so serve stopped.
-  #[error("the socket's listener failed: {0}")]
+  #[error("socket listener failed: {0}")]
   Listener(#[source] io::Error),
   /// cybrid cannot catch SIGTERM and SIGINT, so it could not stop in order.
   #[error("cannot catch SIGTERM and SIGINT: {0}")]

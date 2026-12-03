@@ -105,7 +105,7 @@ pub struct SentBundle {
 pub enum SendError {
   /// The repository holds no commit with the revision's id, so nothing
   /// went.
-  #[error("the repository at {} holds no commit {rev}, so nothing went", .repository.display())]
+  #[error("repository at {} holds no commit {rev}, so nothing went", .repository.display())]
   NoCommit {
     /// The repository.
     repository: PathBuf,
@@ -129,7 +129,7 @@ pub enum SendError {
   /// hold the bytes to the chunk's end, or it says whole at another chunk
   /// than the last.
   #[error(
-    "the host's answer to the chunk of bundle {bundle} at byte {offset} does not follow it: the chunk ends at byte {end} of {size}, and the answer gives {received} bytes held, whole {whole}"
+    "host's answer to chunk of bundle {bundle} at byte {offset} does not follow it: chunk ends at byte {end} of {size}, and answer gives {received} bytes held, whole {whole}"
   )]
   Receipt {
     /// The bundle.
@@ -147,7 +147,7 @@ pub enum SendError {
   },
   /// The host took the whole bundle, and its `tree.have` then does not
   /// give the commit as held.
-  #[error("the host took the whole bundle {bundle}, and it does not hold {rev}")]
+  #[error("host took whole bundle {bundle}, and does not hold {rev}")]
   NotHeld {
     /// The bundle.
     bundle: Sha256,

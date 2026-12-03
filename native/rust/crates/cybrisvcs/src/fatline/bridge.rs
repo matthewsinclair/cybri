@@ -60,10 +60,10 @@ pub enum ArgsError {
   #[error("{IDENTITY} came twice")]
   Twice,
   /// An argument that the bridge does not take.
-  #[error("the bridge takes no argument {0:?}")]
+  #[error("bridge takes no argument {0:?}")]
   Unknown(String),
   /// An argument is not UTF-8 text.
-  #[error("an argument is not UTF-8 text")]
+  #[error("argument is not UTF-8 text")]
   NotText,
   /// The name is not a name of an identity.
   #[error("{IDENTITY} names no identity: {0}")]
@@ -77,13 +77,13 @@ pub enum ArgsError {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum SessionError {
   /// The session names no remote command.
-  #[error("the session names no remote command")]
+  #[error("session names no remote command")]
   NotSet,
   /// The session names an empty remote command.
-  #[error("the session names an empty remote command")]
+  #[error("session names an empty remote command")]
   Empty,
   /// The session names a remote command that is not `false`.
-  #[error("the session names a remote command that is not {REMOTE_COMMAND}")]
+  #[error("session names a remote command that is not {REMOTE_COMMAND}")]
   Other,
 }
 
@@ -92,10 +92,10 @@ pub enum SessionError {
 pub enum BridgeError {
   /// The bridge refused the session before the relay, and its output has
   /// this error object.
-  #[error("the bridge refused the session: {}", .0.message())]
+  #[error("bridge refused session: {}", .0.message())]
   Refused(ErrorObject),
   /// A stream failed: the client's, the socket's, or the bridge's output.
-  #[error("a stream of the bridge failed: {0}")]
+  #[error("bridge stream failed: {0}")]
   Stream(#[from] io::Error),
 }
 

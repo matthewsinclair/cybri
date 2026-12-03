@@ -278,7 +278,7 @@ pub fn revisions_schema() -> Result<Value, SchemaMissing> {
 /// The work's schema has nothing at a place that the model names, so the
 /// schema of a submit's work or of its revisions cannot be made.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("the work's schema has nothing at {pointer}")]
+#[error("work schema has nothing at {pointer}")]
 pub struct SchemaMissing {
   /// The JSON pointer that found nothing.
   pub pointer: String,
@@ -289,10 +289,10 @@ pub struct SchemaMissing {
 #[derive(Debug, thiserror::Error)]
 pub enum RevisionsError {
   /// The list names no revision.
-  #[error("the list of revisions is empty: name 1 to {most} revisions", most = MOST_REVISIONS)]
+  #[error("list of revisions is empty: name 1 to {most} revisions", most = MOST_REVISIONS)]
   NoRevision,
   /// The list names more revisions than one submit can.
-  #[error("the list names {got} revisions, and one submit names at most {most}")]
+  #[error("list names {got} revisions, and one submit names at most {most}")]
   TooMany {
     /// The most revisions of one submit.
     most: usize,
@@ -300,7 +300,7 @@ pub enum RevisionsError {
     got: usize,
   },
   /// The client's own request id leaves no room for a revision's suffix.
-  #[error("the request id cannot take a revision's suffix: {0}")]
+  #[error("request id cannot take a revision's suffix: {0}")]
   Request(#[from] IdError),
   /// Two revisions of the list share their first hex digits, so their jobs
   /// would have one request id.
@@ -316,13 +316,13 @@ pub enum RevisionsError {
   },
   /// The work names its own revision, and the submit names revisions too.
   #[error(
-    "the work names its own revision, and the submit names a list of revisions: give the revisions in one place"
+    "work names its own revision, and submit names a list of revisions: give revisions in one place"
   )]
   RevNamed,
   /// The submit names no list of revisions, and its work names no revision
   /// of its own.
   #[error(
-    "the work names no revision, and the submit names no list of revisions: give the revision in one of the two places"
+    "work names no revision, and submit names no list of revisions: give revisions in one place"
   )]
   RevUnnamed,
   /// The work, with its revision in it, is not one that a client can send.

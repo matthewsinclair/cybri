@@ -56,18 +56,16 @@ pub struct ApproverKey(String);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum KeyError {
   /// The line holds a control character, eg a newline.
-  #[error("the approver's key is not one line of text")]
+  #[error("approver's key is not one line of text")]
   NotOneLine,
   /// The line is not a type and its base64 with a space between them.
-  #[error(
-    "the approver's key is not a type and its base64, as a public key file's line holds them"
-  )]
+  #[error("approver's key is not a type and its base64, as a public key file's line holds them")]
   Words,
   /// The host takes no key of the type.
-  #[error("the approver's key is of a type that the host does not take: it takes {}", KEY_TYPES.join(", "))]
+  #[error("approver's key is of a type that host does not take: it takes {}", KEY_TYPES.join(", "))]
   Type,
   /// The base64 does not hold a public key of the type.
-  #[error("the approver's key does not hold, in base64, a public key of its type")]
+  #[error("approver's key does not hold, in base64, a public key of its type")]
   Blob,
 }
 

@@ -16,16 +16,16 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum IdError {
   /// The value is empty.
-  #[error("the value is empty")]
+  #[error("value is empty")]
   Empty,
   /// The value is longer than its kind allows.
-  #[error("the value is longer than {max} bytes")]
+  #[error("value is longer than {max} bytes")]
   TooLong {
     /// The most bytes that this kind of value can have.
     max: usize,
   },
   /// A byte is not allowed at its place in this kind of value.
-  #[error("the byte at index {at} is not allowed there")]
+  #[error("byte at index {at} is not allowed there")]
   BadByte {
     /// The index of the first byte that is not allowed.
     at: usize,
@@ -33,22 +33,22 @@ pub enum IdError {
   /// A revision is not a full object id of [`Rev::SHA1_HEX`] or
   /// [`Rev::SHA256_HEX`] lowercase hex digits.
   #[error(
-    "a revision must be a full object id of {sha1} or {sha256} lowercase hex digits",
+    "revision must be a full object id of {sha1} or {sha256} lowercase hex digits",
     sha1 = Rev::SHA1_HEX,
     sha256 = Rev::SHA256_HEX
   )]
   NotFullRev,
   /// A verb has too many words, or a space that is not between two words.
   #[error(
-    "a verb is 1 to {} words, with one space between two words",
+    "verb is 1 to {} words, with one space between two words",
     VerbName::MAX_WORDS
   )]
   BadVerb,
   /// A task path is not a step index, or a step index and an item index.
-  #[error("a task path is a step index, or a step index and an item index joined by a dot")]
+  #[error("task path is a step index, or a step index and an item index joined by a dot")]
   BadTaskPath,
   /// A digest is not 64 lowercase hex digits.
-  #[error("a SHA-256 digest is 64 lowercase hex digits")]
+  #[error("SHA-256 digest is 64 lowercase hex digits")]
   NotSha256,
 }
 

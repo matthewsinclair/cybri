@@ -159,7 +159,7 @@ impl Program {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum SpecError {
   /// A path that must be absolute is not.
-  #[error("the {what} {path} is not an absolute path")]
+  #[error("{what} {path} is not an absolute path")]
   NotAbsolute {
     /// Which path.
     what: &'static str,
@@ -168,7 +168,7 @@ pub enum SpecError {
   },
   /// The verb surface's path has an `=`, so the launcher would read it as
   /// a variable.
-  #[error("the verb surface {path} has an '=', so the launcher would read it as a variable")]
+  #[error("verb surface {path} has an '=', so launcher would read it as a variable")]
   SurfaceHasEquals {
     /// The path.
     path: PathBuf,
@@ -177,7 +177,7 @@ pub enum SpecError {
   #[error(transparent)]
   Var(#[from] VarError),
   /// A value holds a NUL byte, which no argument of a process can hold.
-  #[error("the {what} holds a NUL byte")]
+  #[error("{what} holds a NUL byte")]
   Nul {
     /// Which value.
     what: &'static str,
@@ -492,7 +492,7 @@ pub enum CancelError {
     source: io::Error,
   },
   /// The cancel file is not a cancel.
-  #[error("the cancel file {path} is not a cancel: {source}")]
+  #[error("cancel file {path} is not a cancel: {source}")]
   Parse {
     /// The cancel file.
     path: PathBuf,

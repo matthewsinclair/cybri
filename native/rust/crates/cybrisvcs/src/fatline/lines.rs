@@ -110,7 +110,7 @@ pub enum SendError {
   #[error(transparent)]
   Encode(#[from] EncodeError),
   /// The stream did not take the line.
-  #[error("the stream did not take the line: {0}")]
+  #[error("stream did not take line: {0}")]
   Io(#[from] io::Error),
 }
 

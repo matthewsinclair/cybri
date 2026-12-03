@@ -148,14 +148,14 @@ pub fn remove(at: &Path) -> Result<(), WorkspaceError> {
 pub enum WorkspaceError {
   /// The host holds no repository for the project. On the wire:
   /// `repo_unknown`.
-  #[error("the host holds no repository for the project {repo}")]
+  #[error("host holds no repository for project {repo}")]
   RepoUnknown {
     /// The project.
     repo: RepoName,
   },
   /// The repository does not hold the revision as a commit. On the wire:
   /// `rev_missing`.
-  #[error("the repository of {repo} does not hold {rev} as a commit")]
+  #[error("repository of {repo} does not hold {rev} as a commit")]
   RevMissing {
     /// The project.
     repo: RepoName,
@@ -198,7 +198,7 @@ pub enum WorkspaceError {
   /// A make failed, and the removal of what it made failed too, so
   /// something is still at `at`. The host ends the job's tasks as
   /// `HostFault::Workspace`, and it makes no second workspace at `at`.
-  #[error("a make failed ({make}), and something is still at {at}: {remove}")]
+  #[error("workspace make failed ({make}), and something is still at {at}: {remove}")]
   Unclean {
     /// Where the workspace was to be.
     at: PathBuf,

@@ -24,7 +24,7 @@ pub enum EncodeError {
   #[error("params and results must serialise to JSON objects")]
   NotObject,
   /// The line would be longer than either side takes.
-  #[error("the line would be {len} bytes, and the limit is {MAX_LINE_BYTES}")]
+  #[error("line would be {len} bytes, and limit is {MAX_LINE_BYTES}")]
   TooLong {
     /// The line's length, its newline included.
     len: usize,
@@ -35,22 +35,22 @@ pub enum EncodeError {
 #[derive(Debug, thiserror::Error)]
 pub enum DecodeError {
   /// The line is longer than either side takes.
-  #[error("the line is {len} bytes, and the limit is {MAX_LINE_BYTES}")]
+  #[error("line is {len} bytes, and limit is {MAX_LINE_BYTES}")]
   TooLong {
     /// The line's length, its newline included, whether or not it came.
     len: usize,
   },
   /// The line holds a JSON array, which is a batch.
-  #[error("the line holds a JSON array, which is a batch, and Cybri takes one object on each line")]
+  #[error("line holds a JSON array, which is a batch, and Cybri takes one object on each line")]
   Batch,
   /// The line is not JSON.
-  #[error("the line is not JSON: {0}")]
+  #[error("line is not JSON: {0}")]
   NotJson(serde_json::Error),
   /// The line is JSON, but not in the shape of a message.
-  #[error("the line is not in the shape of a JSON-RPC 2.0 message: {0}")]
+  #[error("line is not a JSON-RPC 2.0 message: {0}")]
   Shape(serde_json::Error),
   /// The line is in the shape of a message, but breaks a rule of the envelope.
-  #[error("the line breaks a rule of the envelope: {0}")]
+  #[error("line breaks an envelope rule: {0}")]
   Envelope(#[from] EnvelopeError),
 }
 

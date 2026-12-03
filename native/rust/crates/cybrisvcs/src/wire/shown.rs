@@ -34,7 +34,7 @@ pub enum ShownError {
     total: u64,
   },
   /// The count on the wire does not match the items it carries.
-  #[error("the wire says {said} are shown, and it carries {carried}")]
+  #[error("wire says {said} are shown, and carries {carried}")]
   CountMismatch {
     /// The count on the wire.
     said: u64,
@@ -169,7 +169,7 @@ pub enum FitError {
     frame: usize,
   },
   /// The answer, with its lists empty, does not fit the budget.
-  #[error("the answer with no items takes {frame} bytes, and the budget is {budget}")]
+  #[error("answer with no items takes {frame} bytes, and budget is {budget}")]
   AnswerNoRoom {
     /// The bytes that the answer takes with its lists empty.
     frame: usize,

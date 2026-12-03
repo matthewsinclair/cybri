@@ -188,7 +188,7 @@ impl PlannedTask<'_> {
 #[serde(rename_all = "snake_case")]
 pub enum WorkError {
   /// The work has no steps.
-  #[error("the work has no steps")]
+  #[error("work has no steps")]
   NoSteps,
   /// A step that runs once for each item has no items.
   #[error("step {step} runs once for each item and has no items")]
@@ -204,11 +204,11 @@ pub enum WorkError {
   },
   /// The work has more steps, or a step has more items, than a task path
   /// can hold.
-  #[error("the work has more steps or items than a task path can hold")]
+  #[error("work has more steps or items than a task path can hold")]
   TooMany,
   /// The work waits for the human's grant, and its row in `approvals.list`
   /// would be larger than an answer, so no one could grant it.
-  #[error("the work waits for a grant, and it is too large for approvals.list to show")]
+  #[error("work waits for a grant, and is too large for approvals.list to show")]
   TooLargeToShow,
 }
 

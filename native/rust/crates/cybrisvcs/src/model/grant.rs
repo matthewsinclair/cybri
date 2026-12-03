@@ -71,7 +71,7 @@ pub enum Widening {
 /// detail of a `not_allowed` error.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
 #[serde(transparent)]
-#[error("the call asks for more than its grant gives in {} way(s): {:?}", .0.len(), .0)]
+#[error("call asks for more than its grant gives in {} way(s): {:?}", .0.len(), .0)]
 pub struct Widenings(pub Vec<Widening>);
 
 #[cfg(test)]

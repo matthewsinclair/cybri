@@ -1304,7 +1304,7 @@ case_real_cases() {
   refused "the first form's dry run passes with an approver's ecdsa key" \
     script install --dry-run --from 10.0.0.1 --key core=$root/core.pub --approver hv=$root/ecdsa.pub
   must "cybrid's reader refuses the type of the key" \
-    out_has "the approver's key is of a type that the host does not take"
+    out_has "approver's key is of a type that host does not take"
   must "that dry run changes nothing too" same_listing before
 }
 

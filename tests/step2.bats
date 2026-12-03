@@ -513,10 +513,10 @@ exited() {
   exited not-granted 1
   grep -q 'not_allowed' "$ANSWERS/not-granted.err"
   exited bridge-other 1
-  holds "$ANSWERS/bridge-other.out" '.error.data.kind == "invalid_request" and (.error.message | contains("the session names a remote command that is not " + $command))' \
+  holds "$ANSWERS/bridge-other.out" '.error.data.kind == "invalid_request" and (.error.message | contains("session names a remote command that is not " + $command))' \
     --arg command "$REMOTE_COMMAND"
   exited bridge-none 1
-  holds "$ANSWERS/bridge-none.out" '.error.data.kind == "invalid_request" and (.error.message | contains("the session names no remote command"))'
+  holds "$ANSWERS/bridge-none.out" '.error.data.kind == "invalid_request" and (.error.message | contains("session names no remote command"))'
   [ ! -s "$ANSWERS/bridge.found" ]
 }
 

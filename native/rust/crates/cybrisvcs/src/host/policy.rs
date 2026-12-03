@@ -161,7 +161,7 @@ pub struct Project {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum PolicyError {
   /// An identity has the name that stands for the host's own user.
-  #[error("the policy has an identity named {LOCAL}, which stands for the host's own user")]
+  #[error("policy has an identity named {LOCAL}, which stands for host's own user")]
   LocalIdentity,
   /// A project's lane is not a lane of the policy.
   #[error("project {repo}'s lane {lane} is not a lane of the policy")]
@@ -180,12 +180,10 @@ pub enum PolicyError {
     repo: RepoName,
   },
   /// The approver has the name that stands for the host's own user.
-  #[error("the policy's approver is named {LOCAL}, which stands for the host's own user")]
+  #[error("policy's approver is named {LOCAL}, which stands for host's own user")]
   LocalApprover,
   /// The approver is also a key of `identities`.
-  #[error(
-    "the approver {identity} is also an identity of the policy: the approver has no projects"
-  )]
+  #[error("approver {identity} is also an identity: an approver has no projects")]
   ApproverIsIdentity {
     /// The identity.
     identity: IdentityName,
@@ -794,7 +792,7 @@ pub enum FileError {
   },
   /// The file is not a policy: it is not JSON, a field is missing or not
   /// known, a value does not fit its field, or a key or an item comes twice.
-  #[error("the policy file is not a policy: {0}")]
+  #[error("policy file is not a policy: {0}")]
   Shape(#[from] serde_json::Error),
   /// The approver's key is not a public key that the host takes.
   #[error("approver.key: {0}")]

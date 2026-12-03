@@ -74,7 +74,7 @@ pub enum RunError {
     source: io::Error,
   },
   /// The job's spec is not a spec.
-  #[error("the job's spec {path} is not a spec: {source}")]
+  #[error("job's spec {path} is not a spec: {source}")]
   ParseSpec {
     /// The spec.
     path: PathBuf,
@@ -83,13 +83,13 @@ pub enum RunError {
     source: serde_json::Error,
   },
   /// cymgr refuses the job's spec.
-  #[error("the job's spec is refused: {0}")]
+  #[error("job's spec is refused: {0}")]
   Spec(#[from] SpecError),
   /// The work cannot run.
-  #[error("the work cannot run: {0}")]
+  #[error("work cannot run: {0}")]
   Work(#[from] WorkError),
   /// The machine refused an input.
-  #[error("the job machine refused an input: {0}")]
+  #[error("job machine refused an input: {0}")]
   Machine(#[from] MachineError),
   /// The comlog failed.
   #[error(transparent)]
@@ -120,13 +120,13 @@ pub enum RunError {
     task: TaskPath,
   },
   /// The machine named a task that the work does not plan.
-  #[error("the job machine named task {task}, which the work does not plan")]
+  #[error("job machine named task {task}, which work does not plan")]
   Unplanned {
     /// The task.
     task: TaskPath,
   },
   /// The machine named a task that has no process.
-  #[error("the job machine named task {task}, which has no process")]
+  #[error("job machine named task {task}, which has no process")]
   NoProcess {
     /// The task.
     task: TaskPath,
@@ -151,7 +151,7 @@ pub enum RunError {
   },
   /// The comlog shows that the job ran before. cymgr runs a job once, so no
   /// task runs twice.
-  #[error("the comlog {path} shows that the job ran before")]
+  #[error("comlog {path} shows that job ran before")]
   RanBefore {
     /// The comlog.
     path: PathBuf,

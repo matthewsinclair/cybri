@@ -17,7 +17,7 @@ use crate::wire::line::EncodeError;
 pub enum ParkedError {
   /// The host's digest of a job is not that of the work that it shows.
   #[error(
-    "the host gives job {job} the digest {}, and the work that it shows has the digest {}: grant nothing on this host",
+    "host gives job {job} digest {}, and its shown work has digest {}: grant nothing on this host",
     .shown.0,
     .computed.0
   )]
@@ -31,7 +31,7 @@ pub enum ParkedError {
   },
   /// A job's repo or rev is not that of the work that the host shows.
   #[error(
-    "the repo and the rev that the host gives job {job} are not those of the work that it shows: grant nothing on this host"
+    "host gives job {job} a repo and rev that are not those of its shown work: grant nothing on this host"
   )]
   Workspace {
     /// The job.
@@ -39,14 +39,14 @@ pub enum ParkedError {
   },
   /// A job's tasks are not those of the work that the host shows.
   #[error(
-    "the tasks that the host gives job {job} are not those of the work that it shows: grant nothing on this host"
+    "host gives job {job} tasks that are not those of its shown work: grant nothing on this host"
   )]
   Tasks {
     /// The job.
     job: JobId,
   },
   /// The work that the host shows cannot be planned.
-  #[error("the work that the host shows for job {job} cannot be planned: {why}")]
+  #[error("work that host shows for job {job} cannot be planned: {why}")]
   Plan {
     /// The job.
     job: JobId,
@@ -54,7 +54,7 @@ pub enum ParkedError {
     why: WorkError,
   },
   /// The work that the host shows cannot be digested.
-  #[error("the work that the host shows for job {job} cannot be digested: {why}")]
+  #[error("work that host shows for job {job} cannot be digested: {why}")]
   Encode {
     /// The job.
     job: JobId,
@@ -62,7 +62,7 @@ pub enum ParkedError {
     why: EncodeError,
   },
   /// The list does not show the job of a grant.
-  #[error("the host's list shows no parked job {job}, so nothing is signed")]
+  #[error("host's list shows no parked job {job}, so nothing is signed")]
   Absent {
     /// The job.
     job: JobId,
@@ -70,7 +70,7 @@ pub enum ParkedError {
   /// The host cut its list before the job of a grant, so the client cannot
   /// read its work.
   #[error(
-    "the host's list is cut at {shown} of {total} parked jobs, and does not show job {job}, so nothing is signed: cancel an older parked job first"
+    "host's list is cut at {shown} of {total} parked jobs, and does not show job {job}, so nothing is signed: cancel an older parked job first"
   )]
   Cut {
     /// The job.
@@ -82,7 +82,7 @@ pub enum ParkedError {
   },
   /// The work of a grant's job does not have the digest that it names.
   #[error(
-    "the work of job {job} has the digest {}, not that of --digest, so nothing is signed",
+    "work of job {job} has digest {}, not that of --digest, so nothing is signed",
     .computed.0
   )]
   Other {

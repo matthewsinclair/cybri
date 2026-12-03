@@ -167,7 +167,7 @@ pub enum ErrorObjectError {
     kind: ErrorKind,
   },
   /// The error names no step to take next.
-  #[error("an error must name the step to take next, and this one names none")]
+  #[error("error must name its next step, and this one names none")]
   NoNextStep,
 }
 

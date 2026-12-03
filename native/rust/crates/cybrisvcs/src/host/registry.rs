@@ -41,7 +41,7 @@ pub enum RegistryError {
     source: IdError,
   },
   /// A job's spec is not a spec.
-  #[error("the job's spec {path} is not a spec: {source}")]
+  #[error("job's spec {path} is not a spec: {source}")]
   Spec {
     /// The spec.
     path: PathBuf,
@@ -54,7 +54,7 @@ pub enum RegistryError {
   Encode(#[source] serde_json::Error),
   /// A job's comlog has an entry, and the job has no spec. The host writes
   /// the spec first, so this job's directory was changed by another hand.
-  #[error("the job in {path} has a comlog, and no spec")]
+  #[error("job in {path} has a comlog, and no spec")]
   NoSpec {
     /// The job's directory.
     path: PathBuf,
@@ -82,7 +82,7 @@ pub struct Record {
 #[derive(Debug, thiserror::Error)]
 pub enum RecordError {
   /// The job's work cannot be planned.
-  #[error("the work of job {job} cannot be planned: {source}")]
+  #[error("work of job {job} cannot be planned: {source}")]
   Plan {
     /// The job.
     job: JobId,
@@ -91,7 +91,7 @@ pub enum RecordError {
     source: WorkError,
   },
   /// The job's comlog does not start with its `Accepted` entry.
-  #[error("the comlog of job {job} does not start with its Accepted entry")]
+  #[error("comlog of job {job} does not start with its Accepted entry")]
   NotAccepted {
     /// The job.
     job: JobId,

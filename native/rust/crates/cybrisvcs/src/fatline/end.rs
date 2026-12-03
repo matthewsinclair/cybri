@@ -297,14 +297,14 @@ pub enum EndError {
     job: JobId,
   },
   /// The host's result of a job that has ended has no verdict.
-  #[error("the host's result of job {job}, which has ended, has no verdict")]
+  #[error("host's result of ended job {job} has no verdict")]
   NoVerdict {
     /// The job.
     job: JobId,
   },
   /// The part of the answer that is never cut does not fit the budget.
   #[error(
-    "the jobs' states, and the verdict, the tally, and the test counts of each ended job, take {frame} bytes with each list empty, and the budget is {budget}: wait with a budget of at least {frame} bytes, or on fewer jobs"
+    "jobs' states, and verdict, tally, and test counts of each ended job, take {frame} bytes with each list empty, and budget is {budget}: wait with a budget of at least {frame} bytes, or on fewer jobs"
   )]
   NoRoom {
     /// The bytes that the part takes.
@@ -322,7 +322,7 @@ pub enum EndError {
   /// Part 2 of a job's end needs more bytes than its room, eg the host's
   /// result at a share takes more than the share.
   #[error(
-    "the reasons, the failures, and their lines of job {job} take {bytes} bytes, and their room is {room}"
+    "reasons, failures, and their lines of job {job} take {bytes} bytes, and their room is {room}"
   )]
   OverRoom {
     /// The job.

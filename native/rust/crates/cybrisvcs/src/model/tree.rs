@@ -129,16 +129,16 @@ impl TryFrom<Chunk> for TreePut {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ChunkError {
   /// The chunk has no bytes.
-  #[error("the chunk has no bytes")]
+  #[error("chunk has no bytes")]
   Empty,
   /// The chunk has more bytes than a chunk can have.
-  #[error("the chunk has {len} bytes, and a chunk has at most {MAX_CHUNK_BYTES}")]
+  #[error("chunk has {len} bytes, and a chunk has at most {MAX_CHUNK_BYTES}")]
   TooLong {
     /// The chunk's length, in bytes.
     len: usize,
   },
   /// The chunk ends past the bundle's size.
-  #[error("the chunk of {len} bytes at {offset} ends past the bundle's size of {size} bytes")]
+  #[error("chunk of {len} bytes at {offset} ends past bundle's size of {size} bytes")]
   PastTheEnd {
     /// Where the chunk starts.
     offset: u64,
@@ -169,7 +169,7 @@ pub struct Receipt {
 #[serde(rename_all = "snake_case")]
 pub enum BundleError {
   /// A chunk's size is not the size that the transfer's first chunk fixed.
-  #[error("the chunk gives a size of {size} bytes, and the first chunk fixed {first}")]
+  #[error("chunk gives a size of {size} bytes, and first chunk fixed {first}")]
   SizeChanged {
     /// The size that the first chunk fixed, in bytes.
     first: u64,
@@ -177,7 +177,7 @@ pub enum BundleError {
     size: u64,
   },
   /// The SHA-256 of the bundle's bytes is not the bundle's name.
-  #[error("the SHA-256 of the bundle's bytes is not the bundle's name")]
+  #[error("SHA-256 of bundle's bytes is not bundle's name")]
   NotItsDigest,
   /// git does not take the bytes as a bundle.
   #[error("git does not take the bytes as a bundle")]
@@ -187,7 +187,7 @@ pub enum BundleError {
   },
   /// The bundle needs commits that the mirror does not hold, so the base of
   /// the bundle is not there.
-  #[error("the bundle needs {} commit(s) that the mirror does not hold", .revs.len())]
+  #[error("bundle needs {} commit(s) that mirror does not hold", .revs.len())]
   MissingBase {
     /// The commits that the bundle needs and the mirror does not hold.
     revs: Vec<Rev>,

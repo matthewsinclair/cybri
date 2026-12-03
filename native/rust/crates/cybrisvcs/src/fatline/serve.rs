@@ -174,14 +174,14 @@ pub struct Config {
 #[derive(Debug, thiserror::Error)]
 pub enum ServeError {
   /// A connection's stream failed, so the connection closed.
-  #[error("a connection's stream failed, so the connection closed: {0}")]
+  #[error("connection's stream failed, so connection closed: {0}")]
   Stream(#[source] io::Error),
   /// No thread could start for a connection, so it closed with no answer.
   #[error("no thread could start for a connection, so it closed with no answer: {0}")]
   Spawn(#[source] io::Error),
   /// An answer could not go on a line, and nor could the error in its
   /// place, so the connection closed.
-  #[error("an answer could not go on a line, so the connection closed: {0}")]
+  #[error("answer could not go on a line, so connection closed: {0}")]
   Encode(#[source] EncodeError),
   /// At the stop, the read side of a connection could not be shut, so the
   /// connection closes only when its client closes it.

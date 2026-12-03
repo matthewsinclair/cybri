@@ -36,7 +36,7 @@ pub enum SocketPathError {
   #[error("HOME is a relative path")]
   RelativeHome,
   /// The path is too long for a socket.
-  #[error("the socket path is {len} bytes, and a socket path can have at most {SOCKET_PATH_MAX}")]
+  #[error("socket path is {len} bytes, and a socket path can have at most {SOCKET_PATH_MAX}")]
   TooLong {
     /// The length of the path, in bytes.
     len: usize,
