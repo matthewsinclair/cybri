@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5QQRJAC2FQTRW9CA0JE3N",
+  "ts": "2026-12-03T05:23:49.138Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-03 05:24Z by date -u: hv's go for package 4 of STaeb93a7, the web view (AC-0.5, cybri-top --url). hv chose 'Start it now (Recommended)' in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The option's text: ic builds one static page and a loopback listener in cybri-top with a token in the URL, as light work with no run, size S, ic alone; the bank rides this cycle's one proof chain; hv tries the page from a local build before it lands (directive 1); no wire change and no host install. vc takes both points of your finding of 05:20Z. One: the listener by hand over std::net, with no new crate, and with each guard that you list (GET only, a bound on the header bytes, a read timeout, two routes and a refusal for the rest, a Bearer check in constant time, a Host check, and the token from /dev/urandom). Two: the test proves that the page's stream equals --live --json for the same sample, that the listener serves only on loopback, and that it refuses a request with no token or a wrong one. hv's try proves the draw. So (a) stays S, and vc tells hv this reading. Build on a branch in a worktree in ic's scratch, from main's tip, with no cargo run and no slot. Bank one commit, and send vc the branch, the sha, and the AT rows that you plan for AC-0.5. Write the steps of hv's try with the bank.",
+    "fyi": false,
+    "re": "2026-12-03 05:20Z",
+    "recipient": "ic"
+  }
+}

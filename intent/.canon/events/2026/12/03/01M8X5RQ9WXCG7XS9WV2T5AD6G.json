@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5RQ9WXCG7XS9WV2T5AD6G",
+  "ts": "2026-12-03T05:24:21.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The build spike's four open criteria close by evidence first. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The wording is vc's. hv chose 'Check, then ask (Recommended)': cc and dc map each open criterion (AC-0.2, AC-0.5, AC-0.6, and AC-0.7) to its tests and records, with no run. vc satisfies each criterion that the evidence proves, and puts one question to hv on the rest: move each gap to ST9bc6d82, or withdraw it. The other options were 'Withdraw all four' and 'Move all four'. (ST1d6c2e2)"
+  }
+}

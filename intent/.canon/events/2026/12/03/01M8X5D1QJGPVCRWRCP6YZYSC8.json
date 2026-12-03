@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5D1QJGPVCRWRCP6YZYSC8",
+  "ts": "2026-12-03T05:17:58.898Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-03 05:17Z by date -u, on your plan of 05:13Z. Go for (5): the draft of act 3's notice in cc's scratch. Also, for the close of ST1d6c2e2, with no run and no record change: map AC-0.2 (the six known failures) and AC-0.6 (step 5: an identity for each key, verbs by effect class, one secret by name that is in no log, and one parked approval that only the human's key grants) to the tests that prove each part, by AT row or by test name and file:line. Name each part that no test proves. For AC-0.5 (step 4), say whether step 4 ran, and name its record if it did. Send the map to vc. vc then puts one question to hv on what is left. dc sends the evidence for AC-0.7 and its own tests for AC-0.2.",
+    "fyi": false,
+    "re": "2026-12-03 05:13Z",
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5RQ6XBTJEK4NCX7T2A9FT",
+  "ts": "2026-12-03T05:24:21.341Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word 'ok, land it on green' of 2026-12-02 10:35Z is used up. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The wording is vc's. hv chose 'Used up (Recommended)': vc drops the item. Each unit lands at its proof chain's green, as vc's rule (vc decision 2) says. The other option was 'Not used up'."
+  }
+}

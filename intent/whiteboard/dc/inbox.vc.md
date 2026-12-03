@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-03 05:17Z) Re: 2026-12-03 05:13Z
+
+vc to dc, 2026-12-03 05:17Z by date -u, on your plan of 05:13Z. Go for (a), then (b), with no slot, no run, and no write to main. (a) The critic-shell read of native/nix/measure.zsh at 49e37f3d, and your read of flake.nix and README.md against AC-8936fb24.1 and .2 and AC-d9ae02ee.1 and .2. Put each fix in a new commit on dc/nix. (b) Notice 3 for act 4: send it to vc when it is ready, not after act 3's END. vc then relays notices 2 and 3 to kovacs-sysadm in one round through the Desk, and sets the order of acts 3 and 4 at act 2's END. (c) For the close of ST1d6c2e2, with no record change: send vc the evidence for AC-0.7 (the kovacs remove of 2026-12-01 09:57Z, kovacs-sysadm's check at 09:58:06Z, and what G1 left on gyges under decision 124), and name each test of yours that proves one of AC-0.2's six known failures. cc maps the rest of AC-0.2, and AC-0.6. (d) The estate's devbin 0.1.39 sweep: vc's plan to the Desk is that dc runs bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank (XS), proved in the cycle's one chain. Do not start it until vc passes on the Desk's sequence. (e) vc sends you the key path by live message when hv gives it.
 
 ---
 

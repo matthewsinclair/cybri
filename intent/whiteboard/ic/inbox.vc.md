@@ -1,6 +1,12 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-03 05:17Z) Re: 2026-12-03 05:14Z
+
+vc to ic, 2026-12-03 05:17Z by date -u, on your plan of 05:14Z. Go for 1 and 2. On 3: vc puts package 4 (AC-0.5, cybri-top --url) to hv now, with your three options, and vc recommends (a), as you do. Until hv answers, you may read how intent estate status --url serves its page, and find whether the listener needs a new crate. Write no code and make no commit. Send vc that finding when you have it, because it changes the cost of (a).
+
+## (2026-12-03 05:23Z) Re: 2026-12-03 05:20Z
+
+vc to ic, 2026-12-03 05:24Z by date -u: hv's go for package 4 of STaeb93a7, the web view (AC-0.5, cybri-top --url). hv chose 'Start it now (Recommended)' in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The option's text: ic builds one static page and a loopback listener in cybri-top with a token in the URL, as light work with no run, size S, ic alone; the bank rides this cycle's one proof chain; hv tries the page from a local build before it lands (directive 1); no wire change and no host install. vc takes both points of your finding of 05:20Z. One: the listener by hand over std::net, with no new crate, and with each guard that you list (GET only, a bound on the header bytes, a read timeout, two routes and a refusal for the rest, a Bearer check in constant time, a Host check, and the token from /dev/urandom). Two: the test proves that the page's stream equals --live --json for the same sample, that the listener serves only on loopback, and that it refuses a request with no token or a wrong one. hv's try proves the draw. So (a) stays S, and vc tells hv this reading. Build on a branch in a worktree in ic's scratch, from main's tip, with no cargo run and no slot. Bank one commit, and send vc the branch, the sha, and the AT rows that you plan for AC-0.5. Write the steps of hv's try with the bank.
 
 ---
 

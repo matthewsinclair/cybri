@@ -2,7 +2,8 @@
 wp_id: WP-0d4c
 title: The code cycle of hv's decision 122: the fixes of Id5e5e97, Ie336160, Ic9bb1eb, I893cef9, and I8311b73
 scope: S
-status: Done
+status: WIP
+status_reason: Census of 2026-12-03: AC-0d4c4793.3 reads unsatisfied, because its live rows AT-0d4c4793.59 to .61 wait for act 3, cc's live step2.bats run on kovacs (hv's decision 129), which is in hand today. vc closes the package again when that run is green and the rows are recorded.
 ---
 
 # WP-0d4c: The code cycle of hv's decision 122: the fixes of Id5e5e97, Ie336160, Ic9bb1eb, I893cef9, and I8311b73

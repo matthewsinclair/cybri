@@ -1,0 +1,16 @@
+{
+  "id": "01M8X5VGWAJZMGKYT5ZSPN6E25",
+  "ts": "2026-12-03T05:25:53.163Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The day's cycle of 2026-12-03, from the Desk's bounce of fold 35 at 05:14Z (vc, 05:25Z by date -u). (1) kovacs: hv gave the approver key path in vc's window at 05:22:57Z, and vc sent it to dc by live message only. dc writes notice 2 (act 2, the test install of cybri 0.3 from 7560d48d) for vc's relay to kovacs-sysadm through the Desk; then kovacs-sysadm's ack, hv's go for the two key lines, and a Desk slot. Act 3 is cc's live step2.bats run (its notice is drafted in cc's scratch); its green closes ST1d6c2e2/0d4c again, which the census reopened for AC-0d4c4793.3. Act 4 is dc's Nix build of the flake; dc sends notice 3 when it is ready, and vc relays it with notice 2 if it can. (2) This cycle's stack, with one booked chain: dc's flake fixes (8936 and d9ae, now WIP), dc's devbin 0.1.39 upgrade bank (the Desk's relay of hv's go, read by 05:20:34Z), and ic's web view (package 4, hv decision 136). (3) ST1d6c2e2's four open criteria (hv decision 138): dc's evidence for AC-0.7 and AC-0.2 came at 05:23Z; cc's map of AC-0.2, AC-0.5, and AC-0.6 is next. Then vc satisfies what the evidence proves and puts one question to hv on the rest. (4) The Desk's relay of hv's sweep go is not on hv's board: the session's permission check refused the record. vc asks hv to confirm it in vc's window."
+  }
+}

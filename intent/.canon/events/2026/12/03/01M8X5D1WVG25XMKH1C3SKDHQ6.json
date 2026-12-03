@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5D1WVG25XMKH1C3SKDHQ6",
+  "ts": "2026-12-03T05:17:59.067Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-03 05:17Z by date -u, on your plan of 05:14Z. Go for 1 and 2. On 3: vc puts package 4 (AC-0.5, cybri-top --url) to hv now, with your three options, and vc recommends (a), as you do. Until hv answers, you may read how intent estate status --url serves its page, and find whether the listener needs a new crate. Write no code and make no commit. Send vc that finding when you have it, because it changes the cost of (a).",
+    "fyi": false,
+    "re": "2026-12-03 05:14Z",
+    "recipient": "ic"
+  }
+}

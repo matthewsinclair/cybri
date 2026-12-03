@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5RB8H8R3W5KGGBV6TSB92",
+  "ts": "2026-12-03T05:24:09.105Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The swarm view's web view (package 4) starts now. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The wording is vc's. hv chose 'Start it now (Recommended)': ic builds one static page and a loopback listener in cybri-top, with a token in the URL, as light work with no run. Size S, ic alone. The bank rides this cycle's one proof chain. hv tries the page from a local build before it lands (directive 1). No wire change and no host install. The other options were 'Wait' and 'Drop the web view'. vc's reading of ic's finding of 05:20Z keeps the size at S: the listener is written by hand over std::net with no new crate, and the test proves that the page's stream equals --live --json, that the listener serves only on loopback, and that it refuses a request with no token or a wrong one. hv's try proves the draw. (STaeb93a7, AC-0.5)"
+  }
+}

@@ -3,7 +3,7 @@
   "origin": "01M8F45N4F6VC0A4WAC7RRGFM1",
   "title": "cybri, cybrid, and cywkr as Nix packages from Cybri's own tree",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "Package the three binaries with Nix from Cybri's own tree: cybri, cybrid, and cywkr, built from the workspace in native/rust with its lock file. The worker image takes cybrid and cywkr from this package, so one flake revision names the daemon's source and the SOE together. The package builds on a Linux host of the worker's architecture, with no emulation. It needs the spike's binaries on main (steps 1 and 2). It also needs hv's rulings on where the flake lives and on the toolchain that the flake's lock file fixes. Owner: dc.",
   "body": "",
   "preamble": ""

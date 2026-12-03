@@ -2,7 +2,7 @@
 wp_id: WP-d9ae
 title: cybri, cybrid, and cywkr as Nix packages from Cybri's own tree
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-d9ae: cybri, cybrid, and cywkr as Nix packages from Cybri's own tree
