@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 12:42Z
+heartbeat_at: 2026-12-03 12:43Z
 status: active
-focus: "ic, 2026-12-03 12:42Z by date -u: the text sweep's one chain is green at 54b54358 (01M8XY5YPHTRQ61V304XQJFE3Y, 12:31:16Z to 12:36:28Z, 4 reds as planned and no test outside a plan). vc landed the five commits (a0eff195 is the last one) and re-cited the moved rows. Left: the removal of ic's worktree and of the frozen builds, when vc says so (doing 24). No run, no ask, and no slot of ic. Hold 8 stays. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 12:43Z by date -u: the text sweep is landed and pushed (main 961f5347, hv decision 152), doing 24 is archived, and its worktree is removed. No doing: ic waits for hv's answer on cybri's texts at the try of cc's wider sweep (hold 9). Hold 8 (the older stack's builds) and hold 10 (the text sweep's frozen builds) wait for vc's word. No run, no ask, and no slot of ic. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Text sweep (was todo 29). The one chain of the five commits at 54b54358 (cc's three, then ic's two) is green: 01M8XY5YPHTRQ61V304XQJFE3Y, exit 0, 12:31:16Z to 12:36:28Z by date -u on 2026-12-03, driver 53366b51. Proof once on the clean tip: test all RUST 829 passed, SHELL 52 passed and 15 skipped (the replays of step 1 and step 2), top-live.bats 0 skips; check all 9 of 9 gates. Reds: ic:1, ic:2, ic:3, and cc:1, in each one the planned tests failed and no other (1, 1, 1, and 2; each failed list equals its plan byte for byte). The driver holds vc's rule: a failed test outside a set's plan is a finding of its set (harness 74 checks, 0 not ok; three mutants of the check fail 8, 6, and 2 of them). The release binaries of the proof's build have the sums of the two that hv tried (cybri 4a99c3da, cybri-top 81a55bf8). END went to the Desk and to vc by 12:41:11Z by date -u. vc landed the five as d0b6eaf8, 6aff6933, 0b4fa5d7, 7822a64d, and a0eff195, with the bank's patch ids. The rows file for the re-cites (sha256 9047979c) went to vc by live message: AT-0d4c4793.58, AT-0.7, AT-0.8, and AT-0.9 moved; 6 rows of the closed spike thread were stale before the stack, and Intent's lint follows them. Left: vc's records and push; then ic removes its worktree by the folding checks, and the frozen builds when vc says so. The wider sweep is cc's (hv decision 152, next code cycle). mcp.rs's 11 answers to tools stay as they are (vc, 12:16Z on 2026-12-03). (edited)
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,8 @@ _(none)_
 ## Holds
 
 - Removal of what ic keeps of the stack in its scratch (swarm/url: build/frozen with both builds, chain/runs, chain/dev-runs, chain/devbin-logs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv, sha256 9a8c2557): held until vc says that hv is done with the build of 47a9a40c (vc, 2026-12-03 10:12Z). The stack landed as 4d135329..b96b6f48. Its chain is 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37 (10:05:39Z to 10:09:13Z by date -u), and the logs hold the seals of that proof and of its 4 reds. ic's worktree is removed; the branch ic/top-url stays. (edited)
+- cybri's texts in cli.rs and mcp.rs that open with an article (12 by vc's count; 11 of them are mcp.rs's answers to tools), as one commit on top of cc's wider sweep. Held until hv answers at the try of that sweep, where vc names them to hv. If hv takes them, they are ic's, and if not, they stay as they are (vc, read by 12:43:26Z by date -u on 2026-12-03). Until cc's sweep and dc's fix are whole, ic has nothing else to do.
+- Removal of the text sweep's frozen builds in ic's scratch (cybri-54b54358 and cybri-top-54b54358, the two that hv tried): held until vc says that they can go. The chain's driver, its run, and devbin's logs of it stay in ic's scratch (vc, 2026-12-03).
 
 ## Watch-outs
 

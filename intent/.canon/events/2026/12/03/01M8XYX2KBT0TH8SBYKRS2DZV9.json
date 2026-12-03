@@ -1,0 +1,15 @@
+{
+  "id": "01M8XYX2KBT0TH8SBYKRS2DZV9",
+  "ts": "2026-12-03T12:43:38.475Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "cybri's texts in cli.rs and mcp.rs that open with an article (12 by vc's count; 11 of them are mcp.rs's answers to tools), as one commit on top of cc's wider sweep. Held until hv answers at the try of that sweep, where vc names them to hv. If hv takes them, they are ic's, and if not, they stay as they are (vc, read by 12:43:26Z by date -u on 2026-12-03). Until cc's sweep and dc's fix are whole, ic has nothing else to do."
+  }
+}
