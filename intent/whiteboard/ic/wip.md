@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 08:30Z
+heartbeat_at: 2026-12-03 10:10Z
 status: active
-focus: "ic, 2026-12-03 08:29Z by date -u: ic/top-url is at 47a9a40c, the label sweep (hv decision 146) on cc's d37558ae, and vc has taken it. The new frozen cybri-top (sha256 cec9f94f) is with hv for one pass of the try (hv decision 147). Next: cc's AT-0.60 commit and its plant, at-rows-ic.tsv again, and the chain's ask, which ic prepares and books only on vc's word (todo 26). Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 10:10Z by date -u: the proof chain is green at 22a28e37 on ic/top-url (01M8XNV20E4PGYBP00G127DW59), after the first one (01M8XN9SSN3YPYEHH0ZZTZJB9J) stopped on a weak test of ic's. vc lands and pushes. Next: todo 28 after the landing. Rules: no local path, address, or key on a board; names scan before each commit, in its own call; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,13 +13,13 @@ claims: []
 
 ## DOING
 
-- STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 714a3ac9. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae ("cannot reach cybrid at"), ic's label sweep 47a9a40c (hv decision 146; vc took its list, and the eight texts added at 08:16Z), cc's 5883b062 (AT-0.60), 722972c7 (AT-0.61), and 8b0489cf (the clock's read), and ic's 714a3ac9 (the dev run's two gates). The build for hv's try is of 47a9a40c: 01M8XG68GMSSN3CJ3M72448JG4, cargo lane, rc 0, END 08:27:21Z by date -u, sha256 cec9f94f439ce58e8b058816e03956f913fa66669adf190ddfa6731caa1ae97e; 714a3ac9 changes cybri-top's layout alone, so the words are the same. The dev run on vc's word: 01M8XGZFKKCVPDQPHP5Q9KZJWY, cargo lane, 08:40:32Z to 08:42:21Z, released: test rust green at 8b0489cf (827 passed), each of the 3 red sets compiles with its plants, check all red in OWNERSHIP and FORMAT at 8b0489cf, and green in 9 gates of 9 at 714a3ac9. hv decision 147: Google's fonts stay, AC-0.7 takes the words "none of --cpu, --live, and --url", and one pass of the try covers the labels and steps 3 to 7. vc creates AT-0.20 to AT-0.28 when the bank lands, from at-rows-ic.tsv (keep it; sha256 fa3a7cec, each line checked at 714a3ac9). Open: hv's try, and todo 27. (edited)
+- STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 22a28e37, and its one proof chain is green: 01M8XNV20E4PGYBP00G127DW59, exit 0, 10:05:39Z to 10:09:13Z by date -u on 2026-12-03, released. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae, ic's label sweep 47a9a40c (hv decision 146), cc's 5883b062, 722972c7, and 8b0489cf, ic's 714a3ac9 (the dev run's two gates), and ic's 22a28e37 (tests only: AT-0.23's sample and AT-0.24's options). The proof at 22a28e37: RUST 827 passed, SHELL 52 passed and 15 skipped (the replays), top-live.bats 5 of 5 with 0 skips, check all 9 of 9. The reds: 4 sets, 11, 10, 5, and 1 tests, each as planned and no other. The first chain, 01M8XN9SSN3YPYEHH0ZZTZJB9J at 714a3ac9, stopped with exit 4 in set 2 with its proof green: AT-0.23 passed under shape-default, because the fake's job shows nothing more with --wide. ic's fault, and fixed on vc's order. hv's try passed on the build of 47a9a40c, by vc's message of 2026-12-03. vc lands and pushes, and creates AT-0.20 to AT-0.28 from at-rows-ic.tsv (sha256 9a8c2557, each line checked at 22a28e37; keep it). Open: the landing. (edited)
 
 ## TODO
 
 - Answer any question of dc's on its pty test of AC-0.13. (edited)
-- If dc adds a commit to dc/nix after bb17d867, rebase ic/top-url (bank 37f29490 to tip 714a3ac9, with cc's four commits) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z). (edited)
-- The stack's one proof chain, at vc's word after hv's try (vc, after ic's question of 08:32Z). It runs the proof once on the clean tip (build, test all with 0 skips in top-live.bats, check all), then ic's 3 red sets (9, 9, and 4 plants; cc's two for AT-0.60 are bytes-low in set 2 and bytes-twice in set 3), and then the end check with no run. No try-macos, because the stack changes no file in spike/ or tests/. dc's two reds stay in act 4. All of it is in ic's scratch, swarm/url/chain: chain.zsh 3c085cf5, run-chain.zsh 8a1f2a2a, and chain-named.txt at 714a3ac9; make-chain.py and make-named.py make them again for a new tip, and harness/harness.zsh proves them with stubs (56 checks). Ask the Desk for cargo, bats, and heavy: about 5 minutes. If hv's try asks for a change, it goes on top first. At the END, send vc at-rows-ic.tsv again.
+- If dc adds a commit to dc/nix after bb17d867 before the landing, rebase ic/top-url (bank 37f29490 to tip 22a28e37, with cc's four commits) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z). The chain would then be of an older tip. (edited)
+- After vc's landing of the stack at 22a28e37: check that main holds it, then remove the worktree ic-top-url by the fold's checks (from outside it), and keep the run dirs, at-rows-ic.tsv, and hv's frozen build in ic's scratch. In act 4, dc's two reds and the install are dc's.
 
 ## Holds
 

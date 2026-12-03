@@ -1,0 +1,15 @@
+{
+  "id": "01M8XP3WBVRNQSEHAWMXVB60H8",
+  "ts": "2026-12-03T10:10:04.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After vc's landing of the stack at 22a28e37: check that main holds it, then remove the worktree ic-top-url by the fold's checks (from outside it), and keep the run dirs, at-rows-ic.tsv, and hv's frozen build in ic's scratch. In act 4, dc's two reds and the install are dc's."
+  }
+}

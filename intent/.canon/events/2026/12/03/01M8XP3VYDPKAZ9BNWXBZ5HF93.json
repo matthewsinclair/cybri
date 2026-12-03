@@ -1,0 +1,16 @@
+{
+  "id": "01M8XP3VYDPKAZ9BNWXBZ5HF93",
+  "ts": "2026-12-03T10:10:03.853Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 22a28e37, and its one proof chain is green: 01M8XNV20E4PGYBP00G127DW59, exit 0, 10:05:39Z to 10:09:13Z by date -u on 2026-12-03, released. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae, ic's label sweep 47a9a40c (hv decision 146), cc's 5883b062, 722972c7, and 8b0489cf, ic's 714a3ac9 (the dev run's two gates), and ic's 22a28e37 (tests only: AT-0.23's sample and AT-0.24's options). The proof at 22a28e37: RUST 827 passed, SHELL 52 passed and 15 skipped (the replays), top-live.bats 5 of 5 with 0 skips, check all 9 of 9. The reds: 4 sets, 11, 10, 5, and 1 tests, each as planned and no other. The first chain, 01M8XN9SSN3YPYEHH0ZZTZJB9J at 714a3ac9, stopped with exit 4 in set 2 with its proof green: AT-0.23 passed under shape-default, because the fake's job shows nothing more with --wide. ic's fault, and fixed on vc's order. hv's try passed on the build of 47a9a40c, by vc's message of 2026-12-03. vc lands and pushes, and creates AT-0.20 to AT-0.28 from at-rows-ic.tsv (sha256 9a8c2557, each line checked at 22a28e37; keep it). Open: the landing."
+  }
+}
