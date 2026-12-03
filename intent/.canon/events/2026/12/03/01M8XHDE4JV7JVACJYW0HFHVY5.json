@@ -1,0 +1,16 @@
+{
+  "id": "01M8XHDE4JV7JVACJYW0HFHVY5",
+  "ts": "2026-12-03T08:47:54.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2). ic/top-url stands on it, and its tip is 714a3ac9 (ic, 08:43Z) with cc's and ic's commits. vc gives the final tip after hv's try. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed, and its record of 06:48Z is complete. kovacs-sysadm said at 06:40Z that the install may stay for act 3, which is cc's. kovacs-sysadm holds on hv's word (the Desk, 08:09Z), so dc sends it nothing until the Desk says released. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) goes as planned and takes what its measure shows (vc, 08:13Z): no extra run on kovacs first. At vc's final tip, dc runs finalise.py (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Its template (374cdbb8) is ready: the wrong lines are out, steps 0 and 9 name the lists, the stack's commits fill in from git, and question 4 asks for six programs that suites call by absolute path. Driver state, in dc's scratch at 20261203/kovacs: act4.zsh 44328077 (72 of 72 checks on stubs; by vc's order of 08:38Z it lists names in /tmp, /nix/store, /nix/var, nix's places in HOME, and cargo's crates before and after, and after a stop too), act4-run.zsh (9 of 9; it refuses to run until finalise.py fills its tip and driver sum), harness/, and precheck-act4.md with its corrections of 08:22Z. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Fonts stay Google's (hv's decision 147), so the flake's fileset needs no change. At the last finalise, run programs.py and clippy199.py again on the final tip. What act 4 leaves on kovacs goes by todo 37's notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39."
+  }
+}
