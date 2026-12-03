@@ -376,20 +376,20 @@ pub enum ClientError {
     error: io::Error,
   },
   /// The host refused the call or the connection, with this error object.
-  #[error("the host refused: {} ({})", .0.message(), .0.kind().as_str())]
+  #[error("host refused: {} ({})", .0.message(), .0.kind().as_str())]
   Refused(ErrorObject),
   /// The host speaks a version that this build cannot talk to.
-  #[error("the host speaks a version that this build cannot talk to: {}", .0.message())]
+  #[error("host speaks a version that this build cannot talk to: {}", .0.message())]
   Version(ErrorObject),
   /// The host's answer to `hello` does not name the method for this
   /// connection's caller, so the client sent nothing.
-  #[error("the host's hello does not name {} for this caller", .0.as_str())]
+  #[error("host's hello does not name {} for this caller", .0.as_str())]
   NotServed(Method),
   /// The stream closed before the host answered.
-  #[error("the stream closed before the host answered")]
+  #[error("stream closed before host answered")]
   Closed,
   /// The host answered another id.
-  #[error("the host answered the id {got:?}, and the call has the id {sent:?}")]
+  #[error("host answered id {got:?}, and call has id {sent:?}")]
   OtherId {
     /// The call's id.
     sent: Id,
@@ -398,23 +398,23 @@ pub enum ClientError {
   },
   /// The host sent a line that the client cannot read: a line over the
   /// limit, or a line that is not a message.
-  #[error("the host sent a line that the client cannot read: {0}")]
+  #[error("host sent a line that client cannot read: {0}")]
   Unreadable(#[source] DecodeError),
   /// The host sent a request or a notification where a response was due.
-  #[error("the host sent a request or a notification, and a response was due")]
+  #[error("host sent a request or a notification, and a response was due")]
   NotResponse,
   /// The call does not go on a line, eg params over the line limit, so the
   /// client sent nothing.
-  #[error("the call does not go on a line, so the client sent nothing: {0}")]
+  #[error("call does not go on a line, so client sent nothing: {0}")]
   Encode(#[source] EncodeError),
   /// The result does not fit its shape.
-  #[error("the result does not fit its shape: {0}")]
+  #[error("result does not fit its shape: {0}")]
   Shape(#[source] serde_json::Error),
   /// The stream failed.
-  #[error("the stream failed: {0}")]
+  #[error("stream failed: {0}")]
   Stream(#[source] io::Error),
   /// The host gave no answer to `hello` within the wait.
-  #[error("the host gave no answer to hello within {waited_ms} ms")]
+  #[error("host gave no answer to hello within {waited_ms} ms")]
   NoAnswer {
     /// The wait, in milliseconds.
     waited_ms: u128,
@@ -424,7 +424,7 @@ pub enum ClientError {
   /// ends the call. It sends nothing more, eg no cancel, so a job of the
   /// call goes on on its host.
   #[error(
-    "the host gave no answer to {} within {waited_ms} ms, so the client takes the link as broken; a job of the call goes on on its host",
+    "host gave no answer to {} within {waited_ms} ms, so client takes link as broken; a job of that call continues on its host",
     .method.as_str()
   )]
   NoAnswerWithin {
@@ -439,7 +439,7 @@ pub enum ClientError {
   /// no forced command on that host, so ssh ran the remote command `false`,
   /// or the key's command did not start.
   #[error(
-    "no cybrid bridge answered on {destination}: the session ended before an answer to hello, with status {status} of ssh, so the agent's key has no forced command on that host, or its command did not start"
+    "no cybrid bridge answered on {destination}: session ended before an answer to hello, with status {status} of ssh, so agent's key has no forced command on that host, or its command did not start"
   )]
   NoBridge {
     /// The destination.
@@ -468,7 +468,7 @@ pub enum ClientError {
   /// A path of the ssh endpoint is not one that ssh takes as it is, so the
   /// client started nothing.
   #[error(
-    "the {what} {} is not a path that ssh takes as it is: it must be absolute, with no white space, %, $, quote, or backslash",
+    "{what} {} is not a path that ssh takes as it is: it must be absolute, with no white space, %, $, quote, or backslash",
     .path.display()
   )]
   SshPath {
