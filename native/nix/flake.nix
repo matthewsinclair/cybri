@@ -2,10 +2,10 @@
 # hv's ruling (decision 28, question 1). README.md beside it says how to use
 # it.
 #
-# - packages: cybri, cybrid, and cywkr, from one build of the workspace in
-#   native/rust with its Cargo.lock (WP-d9ae). The worker image takes cybrid
-#   and cywkr from here, so one revision names the daemon's source and the
-#   SOE.
+# - packages: cybri, cybrid, cywkr, and cybri-top, from one build of the
+#   workspace in native/rust with its Cargo.lock (WP-d9ae). The worker image
+#   takes cybrid and cywkr from here, so one revision names the daemon's
+#   source and the SOE.
 # - checks: the built cybrid serves a policy, and the built cybri gets its
 #   answer to facts (AC-d9ae02ee.1).
 # - devShells: each program that bin/devbin's verbs and the bats suites call
@@ -19,7 +19,7 @@
 # are named from the start, and the first image is aarch64-linux (question
 # 7).
 {
-  description = "Cybri: cybri, cybrid, and cywkr, and the devShell of Cybri's tree";
+  description = "Cybri: cybri, cybrid, cywkr, and cybri-top, and the devShell of Cybri's tree";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
@@ -48,8 +48,8 @@
       # the same value, and devbin doctor checks that the two agree.
       version = lib.trim (builtins.readFile ../../VERSION);
 
-      # binaries <pkgs>: cybri, cybrid, and cywkr, from one build. The suites
-      # run through bin/devbin, so the package's build runs no test.
+      # binaries <pkgs>: cybri, cybrid, cywkr, and cybri-top, from one build.
+      # The suites run through bin/devbin, so the package's build runs no test.
       binaries =
         pkgs:
         pkgs.rustPlatform.buildRustPackage {
@@ -64,6 +64,8 @@
             "cybrid"
             "--package"
             "cywkr"
+            "--package"
+            "cybri-top"
           ];
           doCheck = false;
           meta.mainProgram = "cybri";

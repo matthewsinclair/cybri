@@ -12,7 +12,7 @@ From the root of a clean checkout, at a commit that holds `native/nix/flake.lock
 nix build ./native/nix#cybri --no-update-lock-file --out-link /tmp/cybri-result
 ```
 
-The package holds `bin/cybri`, `bin/cybrid`, and `bin/cywkr`, built from `native/rust` with its `Cargo.lock` (WP-d9ae). The build runs no test. The suites run through `bin/devbin`.
+The package holds `bin/cybri`, `bin/cybrid`, `bin/cywkr`, and `bin/cybri-top`, built from `native/rust` with its `Cargo.lock` (WP-d9ae). The build runs no test. The suites run through `bin/devbin`.
 
 Check that the built cybrid answers facts:
 
