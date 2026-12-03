@@ -65,15 +65,23 @@ cybri_unit_placed() {
 }
 
 # cybri_unit_active: true if the user manager says that cybrid's unit is
-# active, and false if it says that it is not (systemctl's exit 3), on
-# Linux. Any other answer, eg a user manager that systemctl cannot reach,
-# stops the script with systemctl's words, because the script cannot then
-# tell whether cybrid runs.
+# active, and false if it says that it is not, on Linux. That is systemctl's
+# exit 3, and its exit 4 (no such unit) when LoadState says not-found:
+# systemd 259 gives 4 for a unit that is not there (Ibbd3a2e), where 3 is
+# the answer of a unit that is there and not active. Any other answer, eg a
+# user manager that systemctl cannot reach, or exit 4 for a unit that is
+# masked, stops the script with systemctl's words, because the script cannot
+# then tell whether cybrid runs.
 cybri_unit_active() {
-  local rc=0 words
+  local rc=0 load words
   words=$(systemctl --user is-active --quiet $cybri_unit 2>&1) || rc=$?
   (( rc != 0 )) || return 0
   (( rc != 3 )) || return 1
+  if (( rc == 4 )); then
+    load=$(systemctl --user show -P LoadState $cybri_unit 2>&1) || load="no answer: $load"
+    [[ $load != not-found ]] || return 1
+    words="LoadState $load${words:+; $words}"
+  fi
   die "systemctl cannot tell whether $cybri_unit is active (exit $rc): $words"
 }
 

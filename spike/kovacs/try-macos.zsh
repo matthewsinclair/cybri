@@ -118,9 +118,11 @@ done
 # uname says Linux, as the stub above says Darwin, and
 # systemctl writes each call to the log. While the stub dir holds
 # unit-error it fails with exit 1 and words on stderr, as systemctl does when
-# it cannot reach the user manager. Else it says that cybrid's unit is
-# active, with exit 0, while the stub dir holds unit-active, and exit 3, as
-# systemctl --user is-active does for a unit that is not active.
+# it cannot reach the user manager. Else, for is-active, it gives exit 0 while
+# the stub dir holds unit-active, exit 3 while it holds unit-inactive, as for
+# a unit that is not active, and else exit 4, as systemd 259 does for a unit
+# that is not there (Ibbd3a2e). LoadState is loaded while one of those two
+# files is there, and else the word of the file load-state, or not-found.
 stubs_linux=$root/stubs-linux
 mkdir -p $stubs_linux
 print -r -- '#!/bin/sh
@@ -129,7 +131,19 @@ if [ -e "$STUB_DIR/unit-error" ]; then
   echo "Failed to connect to bus: No medium found" >&2
   exit 1
 fi
-[ "$*" = "--user is-active --quiet cybrid.service" ] && [ -e "$STUB_DIR/unit-active" ] && exit 0
+case "$*" in
+  "--user is-active --quiet cybrid.service")
+    [ -e "$STUB_DIR/unit-active" ] && exit 0
+    [ -e "$STUB_DIR/unit-inactive" ] && exit 3
+    exit 4 ;;
+  "--user show -P LoadState cybrid.service")
+    if [ -e "$STUB_DIR/unit-active" ] || [ -e "$STUB_DIR/unit-inactive" ]; then
+      echo loaded
+    else
+      cat "$STUB_DIR/load-state" 2>/dev/null || echo not-found
+    fi
+    exit 0 ;;
+esac
 exit 3' >$stubs_linux/systemctl
 print -r -- '#!/bin/sh
 case "${1:-}" in
@@ -1483,7 +1497,10 @@ case_remove_held_lock() {
 
 # On Linux, cybrid's unit file, its link in default.target.wants, and the
 # unit active in the user manager each count as cybrid's service (I8311b73).
-# A systemctl that cannot tell whether the unit is active stops the check.
+# A unit that is there and not active is no sign, and neither is one that is
+# not there, which systemd 259 gives as exit 4 and the load state not-found
+# (Ibbd3a2e). A systemctl that cannot tell whether the unit is active, eg
+# for exit 4 and another load state, stops the check.
 # With none of the signs and no cybrid, a job's lock that a process holds
 # stops the query of the jobs, through its reader cybri_read_jobs, as the
 # remove reads it. The case runs the layout files as on Linux (linux_call),
@@ -1494,6 +1511,16 @@ case_linux_service_signs() {
   refused "with no sign, there is a service" linux_call cybri_service_there
   must "it asks the user manager" log_has "systemctl --user is-active --quiet cybrid.service"
   must "it says nothing" eval '[[ ! -s $out ]]'
+  must "it asks for the load state" log_has "systemctl --user show -P LoadState cybrid.service"
+  : >$stub/unit-inactive
+  refused "the unit that is there and not active is a sign of the service" linux_call cybri_service_there
+  must "it has no words for that unit" eval '[[ ! -s $out ]]'
+  rm -- $stub/unit-inactive
+  print -r -- masked >$stub/load-state
+  refused "a masked unit, for which systemctl gives exit 4, is a sign of the service" linux_call cybri_service_there
+  must "it says that systemctl cannot tell, with the load state" \
+    out_has "systemctl cannot tell whether cybrid.service is active (exit 4): LoadState masked"
+  rm -- $stub/load-state
   mkdir -p $units/default.target.wants
   ln -s $units/cybrid.service $units/default.target.wants/cybrid.service
   must "the link in default.target.wants is a sign of the service" linux_call cybri_service_there
@@ -1917,6 +1944,12 @@ add_plant helpers.zsh '    [[ -r $dir && -x $dir ]] || die "the script cannot re
 add_red 106 remove_held_lock "NOT  it says that it cannot read the jobs dir"
 add_plant helpers.zsh '  die "systemctl cannot tell whether $cybri_unit is active' '  return 1; die "systemctl cannot tell whether $cybri_unit is active'
 add_red 107 linux_service_signs "NOT  it says that systemctl cannot tell, with systemctl's words"
+# The exit 4 of a unit that is not there (Ibbd3a2e): the test of 3 alone that
+# was there before, and a test that takes each exit 4, whatever the load state.
+add_plant helpers.zsh '  if (( rc == 4 )); then' '  if false; then'
+add_red 108 linux_service_signs "NOT  it says nothing"
+add_plant helpers.zsh '    [[ $load != not-found ]] || return 1' '    return 1'
+add_red 109 linux_service_signs "NOT  it says that systemctl cannot tell, with the load state"
 
 # Each case must have a plant, and each plant a case.
 for name in $all_cases; do
