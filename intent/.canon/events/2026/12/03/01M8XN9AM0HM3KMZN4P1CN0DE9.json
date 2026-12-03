@@ -1,0 +1,15 @@
+{
+  "id": "01M8XN9AM0HM3KMZN4P1CN0DE9",
+  "ts": "2026-12-03T09:55:34.144Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "kovacs after act 4, and crates there. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 09:54:08Z by vc's session record. The words in quotes are hv's dialog answers, and the rest is vc's wording, as the dialog put it to hv. One, Cybri's install on kovacs (7560d48d: cybrid running, and two authorized_keys lines): \"Remove it (Recommended)\". One act and one notice take the leftovers of acts 2 to 4, the install, and both key lines, after act 4. Act 3's job records are copied to rhadamanth first. A later Cybri test on kovacs needs a new install. This gives the time of the later notice of decision 139. Two, crates that Cybri's builds on kovacs fetch into the account's shared cargo cache: \"Stay (Recommended)\". The rule of decision 51 for the first build's 12 now holds for act 2's, act 4's, and later builds' crates: no remove. kovacs-sysadm still gets a notice for each act, and kovacs stays a test host for Cybri (decision 127)."
+  }
+}

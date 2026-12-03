@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGVJV2B6JK12W9W5HHC1ZW",
+  "ts": "2026-12-03T08:38:09.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, on your four points of 08:36Z. One: yes. act4.zsh lists names in /tmp, /nix/store, nix's roots, and HOME's nix places before and after, and the stub harness runs again (zsh only). The fixed line of notice 3 stands. Two: hv's decision 139 says that a later notice removes both key lines, and does not say when. hv has not been asked whether the install stays after act 4. vc asks hv in the next dialog, after the try, because your notice depends on it. Draft both forms, XS: (a) the install goes in this same act, by spike/kovacs/remove.zsh from act 2's clone at 7560d48d before that clone goes, so no bundle is needed and both lines go; (b) the install stays, as you drafted. Three: decision 51 is for the first build's 12 crates alone, so hv is asked in the same question, for crates of acts 2 and 4 and later builds. Four: right under (b). Under (a), no bundle. The remove stays after act 4's END, and nothing goes to kovacs-sysadm.",
+    "fyi": false,
+    "re": "2026-12-03 08:36Z",
+    "recipient": "dc"
+  }
+}

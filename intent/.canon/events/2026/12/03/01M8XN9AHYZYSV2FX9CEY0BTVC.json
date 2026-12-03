@@ -1,0 +1,15 @@
+{
+  "id": "01M8XN9AHYZYSV2FX9CEY0BTVC",
+  "ts": "2026-12-03T09:55:34.078Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's try of the web view passes, and the stack lands and is pushed (hv directive 1; STaeb93a7, package 4; AC-0.5). hv tried ic's frozen build cybri-top-47a9a40c (sha256 cec9f94f) on 2026-12-03. hv typed \"LGTM\" with two screenshots at 09:51:41Z by vc's session record. They show the page, its labels, its JSON section, and an address bar with no token. vc's question dialog then asked about steps 3 to 7, and hv answered at 09:54:08Z: \"All worked\". A third screenshot and a terminal copy, sent after that answer, show step 6: the page's \"Stopped\" line after Ctrl-C. hv then asked \"I think that's everything. What else was there?\", and vc named steps 3, 5, and 7, which vc has not seen, and said that the landing goes on hv's LGTM if hv does not do them. hv's other answer in the same dialog, on the push of code: \"Push at landing (Recommended)\": vc pushes the stack's 17 code commits and the records to local and upstream after the landing, through push-scanned, when --check is clean; a finding stops it and comes back to hv. The words in quotes are hv's, and the rest is vc's wording. The stack's tip is 714a3ac9, and its cybri-top differs from the tried build in layout alone."
+  }
+}
