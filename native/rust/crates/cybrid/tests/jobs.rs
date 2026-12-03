@@ -440,7 +440,10 @@ fn a_task_that_touches_n_bytes_grows_its_row_by_n_bytes_within_cc_s_bounds() {
 // gives as its total, and its memory in use, at most the total. On macOS,
 // the host's CPU is not served: it gives no counter, and says so. On
 // Linux, its busy time is at most its total, and its total rises by at
-// most W on each core and one tick on each core.
+// most W on each core and one tick on each core. Linux counts busy time by
+// whole ticks of the kernel, and idle time by a clock, so the error of its
+// total grows with W. So the wait between the samples is the bound's slack,
+// one tick on each core, and no longer.
 #[test]
 fn the_host_s_row_gives_facts_memory_and_its_cpu_within_cc_s_bounds() {
   let dir = TestDir::new("jobs-host");
@@ -448,8 +451,10 @@ fn the_host_s_row_gives_facts_memory_and_its_cpu_within_cc_s_bounds() {
   let facade = facade(&state, Empty, Session::new(CYBRID)).unwrap();
   let sample =
     || -> Fallible<HostUse> { Ok(jobs(&facade, &Caller::Local, 0, true, Budget::MAX)?.host) };
+  let on = u64::from(cores().unwrap());
+  let slack = on * tick_ns().unwrap();
   let first = sample().unwrap();
-  thread::sleep(WINDOW);
+  thread::sleep(Duration::from_nanos(slack));
   let second = sample().unwrap();
   let total = figures().unwrap().memory_bytes;
 
@@ -478,10 +483,5 @@ fn the_host_s_row_gives_facts_memory_and_its_cpu_within_cc_s_bounds() {
   let (busy2, total2) = counters(&second).unwrap();
   assert!(busy1 <= total1 && busy2 <= total2);
   let w = second.at_ns - first.at_ns;
-  let on = u64::from(cores().unwrap());
-  let tick = tick_ns().unwrap();
-  assert!(
-    total2 - total1 <= w * on + on * tick,
-    "{first:?} {second:?}"
-  );
+  assert!(total2 - total1 <= w * on + slack, "{first:?} {second:?}");
 }

@@ -336,23 +336,11 @@ pub fn vm_stat_used(text: &str) -> Option<u64> {
   used.checked_mul(size)
 }
 
-/// What the host uses on Linux, from `/proc` at `proc`.
+/// What the host uses on Linux, from `/proc` at `proc`. The CPU counters
+/// come first, next to the clock, because a rate needs the time of their
+/// read.
 fn linux_host(proc: &Path, ticks_per_s: u64, cpu: bool) -> HostUse {
   let at_ns = now_ns();
-  let memory = match fs::read_to_string(proc.join("meminfo")) {
-    Ok(text) => {
-      let total = meminfo_bytes(&text);
-      let available = meminfo_field(&text, "MemAvailable");
-      let used = total.zip(available).and_then(|(t, a)| t.checked_sub(a));
-      HostMemory {
-        total_bytes: total,
-        used_bytes: used,
-        used_source: Some(UsedSource::LinuxMeminfo),
-        unread: (total.is_none() || used.is_none()).then(|| fault("/proc/meminfo's form")),
-      }
-    }
-    Err(_) => no_memory(fault("cannot read /proc/meminfo")),
-  };
   let cpu = cpu.then(|| {
     let ticks = fs::read_to_string(proc.join("stat"))
       .ok()
@@ -372,6 +360,20 @@ fn linux_host(proc: &Path, ticks_per_s: u64, cpu: bool) -> HostUse {
       None => no_cpu(fault("cannot read the cpu line of /proc/stat")),
     }
   });
+  let memory = match fs::read_to_string(proc.join("meminfo")) {
+    Ok(text) => {
+      let total = meminfo_bytes(&text);
+      let available = meminfo_field(&text, "MemAvailable");
+      let used = total.zip(available).and_then(|(t, a)| t.checked_sub(a));
+      HostMemory {
+        total_bytes: total,
+        used_bytes: used,
+        used_source: Some(UsedSource::LinuxMeminfo),
+        unread: (total.is_none() || used.is_none()).then(|| fault("/proc/meminfo's form")),
+      }
+    }
+    Err(_) => no_memory(fault("cannot read /proc/meminfo")),
+  };
   HostUse { at_ns, memory, cpu }
 }
 
