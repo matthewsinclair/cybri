@@ -205,7 +205,9 @@ pub fn url(address: SocketAddr, token: &Token) -> String {
 pub fn frame(swarm: &Swarm, shape: Shape) -> serde_json::Result<String> {
   let sample = document(swarm)?;
   let table = serde_json::to_string(&swarm::table(swarm, shape))?;
-  Ok(format!("{{\"{SWARM_KEY}\":{sample},\"{TABLE_KEY}\":{table}}}"))
+  Ok(format!(
+    "{{\"{SWARM_KEY}\":{sample},\"{TABLE_KEY}\":{table}}}"
+  ))
 }
 
 /// What a request gets.

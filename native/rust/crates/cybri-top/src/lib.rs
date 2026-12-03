@@ -393,8 +393,8 @@ fn hosts_of(options: &Options) -> Result<Vec<(String, Endpoint)>, String> {
       Ok(list.hosts.into_iter().collect())
     }
     None => {
-      let socket = socket_path_from_env()
-        .map_err(|error| format!("no local cybrid socket: {error}"))?;
+      let socket =
+        socket_path_from_env().map_err(|error| format!("no local cybrid socket: {error}"))?;
       Ok(vec![(LOCAL.to_owned(), Endpoint::Socket(socket))])
     }
   }

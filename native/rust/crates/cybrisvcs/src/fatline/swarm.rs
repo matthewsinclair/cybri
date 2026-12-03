@@ -596,7 +596,7 @@ fn age(to: Timestamp, from: Timestamp) -> String {
 }
 
 /// A count and its noun, eg "1 host" or "3 hosts".
-pub fn quantity<N: Display + PartialEq + From<u8>>(count: N, noun: &str) -> String {
+pub fn quantity<N: Copy + Display + PartialEq + From<u8>>(count: N, noun: &str) -> String {
   let plural = if count == N::from(1) { "" } else { "s" };
   format!("{count} {noun}{plural}")
 }
@@ -609,9 +609,8 @@ fn header(swarm: &Swarm) -> Vec<String> {
   let live = quantity(counts.live_jobs, "job");
   let running = quantity(counts.running_tasks, "task");
   let at = word(&swarm.at);
-  let mut first = format!(
-    "SWARM  {hosts} ({reachable} reachable)  {live} live  {running} running  {at}"
-  );
+  let mut first =
+    format!("SWARM  {hosts} ({reachable} reachable)  {live} live  {running} running  {at}");
   if let Some(interval) = swarm.interval_s {
     first.push_str(&format!("  every {interval}s"));
   }
