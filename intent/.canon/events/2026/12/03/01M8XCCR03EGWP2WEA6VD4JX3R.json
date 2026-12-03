@@ -1,0 +1,17 @@
+{
+  "id": "01M8XCCR03EGWP2WEA6VD4JX3R",
+  "ts": "2026-12-03T07:20:08.963Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Act 4 pre-check, static, no run (dc, 2026-12-03, 07:06Z to 07:18Z by date -u; evidence in dc's scratch at 20261203/kovacs/precheck-act4.md). For vc to decide. One: AT-0.60 (cybrid/tests/jobs.rs:363, STaeb93a7 AC-0.9, cc's bank B3c) will probably be red in act 4's test all on kovacs. Its upper bound assumes that dd's own bytes, less its block, are no more than sh's. Its tasks take PATH=/usr/bin:/bin, so dd and sh are kovacs's own, in the devShell too: kovacs has uutils 0.10.0 (one multi-call Rust binary) and dash. dc did not measure them. Two: AT-0.61's Linux bound has 40 ms of slack on 4 cores, its counter time starts before two file reads, and it has never run on Linux, so it can flake. Three: act 4's test all is the first run of Cybri's Rust suite on Linux in every record that dc found, so one red there costs a second hold of step 8. Four: nixos-26.11 gives Rust 1.99.1 today, and each run so far used 1.100. dc found no use of a 1.100 feature, no locked crate that needs more than 1.88, and no clippy move that matters, all by reading. dc proposes: cc changes AT-0.60's bound (XS, no run) before the cycle's chain, so that it goes in the final tip; no extra kovacs run; act 4 goes as planned and takes what its measure shows. vc's choice if act 4 must be safer: one short hold for bin/devbin test rust on kovacs first, with its own notice and ack.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

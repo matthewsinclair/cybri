@@ -1,0 +1,16 @@
+{
+  "id": "01M8XCCHV4HHN4GC4XDX0TNKQE",
+  "ts": "2026-12-03T07:20:02.661Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's final tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2), and ic/top-url 37f29490 stands on it, by vc's FYI. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed: cybri, cybrid, cywkr, unit cybrid.service, and two key lines. Act 2's record of 06:48Z is complete: each installed binary equals its build, and cybri facts exits 0. kovacs-sysadm said at 06:40Z that the install may stay for act 3. cc has seven CYBRI_STEP2_ values by live message. Act 3 is cc's: it waits for kovacs-sysadm's ack and the Desk's grant, not for dc. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) waits on vc for its final tip, after hv's try of the web view. Then dc runs finalise.py on that tip (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Driver state, in dc's scratch at 20261203/kovacs: act4.zsh a2b0e330 (48 of 48 checks on stubs), act4-run.zsh (9 of 9), and their harness. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. act4-run.zsh holds a stale tip and an empty driver sum on purpose: it refuses to run until finalise.py fills both. At finalise, take one wrong line out of notice 3 (no suite makes a unit of systemd), and follow hv's decision 146 in new text. The notice's two writes on kovacs (act4/ and the store) go to a remove with its own notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39."
+  }
+}

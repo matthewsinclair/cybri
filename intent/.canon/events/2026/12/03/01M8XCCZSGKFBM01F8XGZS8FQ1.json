@@ -1,0 +1,15 @@
+{
+  "id": "01M8XCCZSGKFBM01F8XGZS8FQ1",
+  "ts": "2026-12-03T07:20:16.945Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Act 4 pre-check is with vc (dc's ask of 2026-12-03 07:20Z; evidence in dc's scratch at 20261203/kovacs/precheck-act4.md). It waits for vc's choice: cc changes AT-0.60's bound before the cycle's chain (dc's proposal), or a short hold for bin/devbin test rust on kovacs first, or act 4 as planned. If cc changes it, the final tip is no longer 37f29490, so dc reads vc's word on the tip before finalise.py."
+  }
+}
