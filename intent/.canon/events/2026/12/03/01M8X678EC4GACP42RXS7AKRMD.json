@@ -1,0 +1,17 @@
+{
+  "id": "01M8X678EC4GACP42RXS7AKRMD",
+  "ts": "2026-12-03T05:32:17.740Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: the draft of act 3's notice for kovacs-sysadm is ready in cc's scratch, 20261203/act3-notice-draft.txt (sha256 59364fc4d94410e0, 8866 bytes), on your go of 05:17Z. It names each call to kovacs by who makes it (the driver, step2.bats through hv's ssh name, and core's key line), the two jobs (the gates' job through one restart, and the grow job that systemd ends at the proof lane's 2 GiB after a second restart), kovacs-sysadm's six answers, memory and time (about 35 min, heavy and alone, bound 4560 s), what stays, and three reads for the ack. Two fields wait: the sha256 of step2.env after dc's seven values, and the stamp of the send. One change to cc's driver, in cc's scratch: it now reads df on kovacs after the run, a read only, so that the notice can say what the run leaves on disk; package 11 kept no read after its run. The driver's sha256 is now 3996f68c, and its syntax checks with zsh -n. No run, no slot ask, and no commit. cc holds for dc's act 2 and your next order.",
+    "fyi": true,
+    "re": "2026-12-03 05:17Z",
+    "recipient": "vc"
+  }
+}

@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "457f7668-292f-4ca3-951b-1b87be31fd27",
-    "heartbeat_at": "2026-12-02T18:28:20.373Z",
+    "session_id": "dfd337fc-0dfa-4430-9f84-dcd661df8a92",
+    "heartbeat_at": "2026-12-03T07:20:20.079Z",
     "status": "active",
-    "focus": "Night fold (cc, 2026-12-02 18:28Z by date -u, on the Desk's go of 18:27Z via vc). Hold for the night: no slot ask, no run, no kovacs act. Open: doing 19, Ic9bb1eb's live kovacs proof (act 3), which waits for dc's act 2. Keep the worktree cc-live and the act 3 drafts. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-03 07:20Z by date -u, fold order 36 (quick): act 3 is banked in doing 19, nothing asked or run; I49e8d74 is filed. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -566,10 +566,27 @@
       "node": "cc",
       "kind": "doing",
       "seq": 19,
-      "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 8). The stack is landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 (MemorySwapMax=0, vc decision 9) is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3 prep, in cc's scratch, not committed: the driver, the wrapper, and the red driver for D1 to D7; the client built at 7560d48d (Desk 01M8VEDP, green); a bare devbin clone with 2a8c48c6; and the worktree cc-live at 7560d48d, kept through the fold. Waits for: dc's act 2 (the test install from 7560d48d), then dc's seven CYBRI_STEP2_ values by live message, then cc's notice to vc for kovacs-sysadm, then the Desk's grant on rhadamanth's lanes.",
+      "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 145, vc decision 8). Stack landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3, in cc's scratch, not committed: driver (sha256 0135ca8f), wrapper (2aa644cc), step2.env (2772e5df, values by live message only), red driver for D1 to D7, client built at 7560d48d (Desk 01M8VEDP, green), bare devbin clone with 2a8c48c6, worktree cc-live at 7560d48d. Done: dc's act 2; six copies on kovacs (07:00:50Z, equal sums); host key EQUAL against records of 2026-11-28 and 2026-12-01; corrected notice 20261203/act3-notice-2.txt (sha256 7ec0966a); kovacs-sysadm's run ack YES, one run (the Desk's relay). Three reads on kovacs (07:16Z): DefaultOOMPolicy=stop, THP madvise, /usr/bin/dd is uutils's. cc's rule, set before the answers (stop or kill with madvise or never: ask at once), holds, and vc agreed at 07:16:42Z. uutils's dd (0.10.0 and main read; kovacs's version not known) has one 3 GiB buffer and one read, so the unit passes its limit. cc expects test 9 to pass: systemd's SIGTERM comes before cymgr writes dd's end. That order is not measured (I49e8d74). Nothing is asked: fold order 36 holds the Desk from 07:17Z by the Desk's date -u. After the bounce: vc's and the Desk's words first (also hv's answer on what stays on kovacs, if any), then clock, sums, and runs/ (label live1 free), then the ask (act3-ask.txt 231564e7, named set act3-named.txt 4eba4fc8; heavy, alone, every lane, bound 4560 s), wait, start, run by setsid, START and END to the Desk and vc. vc asks for systemd and kernel versions if kovacs-sysadm gives them. Then reds D1 to D7 on kept answers (booked), AT rows .59 to .61, AC-0d4c4793.3 through vc. After act 3, next code cycle: I49e8d74 (OOMPolicy=kill in unit_command, XS) with iflag=fullblock on the proof's dd (vc, 07:09Z). hv's decision 146 (noun labels, few articles) rules text I write from now on, and changes nothing of act 3.",
       "state": "live",
       "recorded_at": "2026-12-02T12:33:01.129Z",
-      "edited_at": "2026-12-02T14:10:31.690Z"
+      "edited_at": "2026-12-03T07:20:08.413Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 20,
+      "text": "ST1d6c2e2's close, on vc's order of 05:17Z, with no run and no record change: map AC-0.2 (the six known failures) and AC-0.6 (step 5: an identity for each key, verbs by effect class, one secret by name that is in no log, and one parked approval that only the human's key grants) to the tests that prove each part, by AT row or by test name and file:line, and name each part that no test proves. Say whether step 4 (AC-0.5) ran, and name its record if it did. Send the map to vc, which then puts one question to hv. dc covers AC-0.7 and its own tests for AC-0.2.",
+      "state": "archived",
+      "archived_at": "2026-12-03T05:32:12.082Z",
+      "recorded_at": "2026-12-03T05:18:56.955Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 5,
+      "text": "intent at edit --covers replaces the whole set of a row's criteria (vc, 2026-12-03 06:01Z, with hv's decision 142). These 23 AT rows also cover AC-0.2 or AC-0.6 of ST1d6c2e2: AT-0ad18fac.1, AT-d0b96f83.1, AT-5b9ddc6c.1, AT-7d44a91a.1, AT-3f403ab0.1, AT-025d49b7.1 to .5, and AT-81f8306a.14, .18, .24, .26, .29, .31, .35, .97, .100, .102, .105, .106, and .122. When cc re-cites one, cc names its thread criterion again in --covers, or the link drops.",
+      "state": "live",
+      "recorded_at": "2026-12-03T07:03:45.396Z"
     }
   ],
   "sent": [
@@ -1678,6 +1695,49 @@
       "fyi": false,
       "recorded_at": "2026-11-30T10:48:51.440Z",
       "archived_at": "2026-11-30T11:07:48.549Z"
+    },
+    {
+      "id": "01M8X559JJ35DY2489ZGHQHW4Y",
+      "recipient": "vc",
+      "body": "cc's plan at boot, for your go. (1) Pickup done. cc has no live message, so cc clears nothing. (2) Doing 19, Ic9bb1eb's live kovacs proof (act 3), stays open. It waits for dc's act 2, and act 2 waits for the path of hv's approver public key. (3) Main has 9 commits after 7560d48d, and each is board-only. So cc's act 3 prep stays valid: the driver, the wrapper, the red driver for D1 to D7, the client built at 7560d48d, the devbin clone at 2a8c48c6, and the worktree cc-live. (4) Until act 2 ends, cc asks for no slot, runs nothing, does no kovacs act, and makes no commit. (5) With your go, cc now writes the draft of act 3's notice for kovacs-sysadm, in cc's scratch. It answers kovacs-sysadm's six standing questions and gives the driver's sha256, with a space for each of dc's seven CYBRI_STEP2_ values. Then the notice can go to you soon after dc sends the values. (6) No other cc work has a go: 081d and 0d4c are done, and the other packages of ST9bc6d82 wait for hv's choice of the pool. Your go for (5), or other orders?",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:13:44.786Z",
+      "archived_at": "2026-12-03T07:20:19.927Z"
+    },
+    {
+      "id": "01M8X5ZDKK8RHMCAVBGJH8AD5R",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-03 05:27Z by date -u: the map for ST1d6c2e2's close, on your order of 05:17Z, with no run and no record change. The whole map is in cc's scratch, 20261203/st1d-close-map.md (sha256 c4403ec4a02991e7, 14550 bytes). Each Rust file:line in it is main's at 5e7c2fe2, checked by script: 55 cites, 0 differ.\n(1) The record. AC-0.2 and AC-0.6 are of kind test, and no AT row covers either, so each reads unsatisfied whatever its tests prove. To satisfy either, AT rows must cover it: a record change, so your word or hv's.\n(2) AC-0.2. Each of the six failures has green tests on main. model/verdict.rs marks five tests \"Known failure N\": 1 a_lost_task_is_not_a_pass (:702), 2 a_full_disk_is_an_error (:737), 4 a_skip_is_never_a_pass (:594), 5 a_job_that_ran_one_task_of_seven_is_not_a_pass (:715), 6 a_cut_list_of_reasons_says_what_it_left_out_and_the_verdict_reads_them_all (:759). No AT row names any of the five. Failure 3 is AT-025d49b7.3 (cybrid/tests/daemon.rs:271) and AT-025d49b7.1 (tests/step2.bats:530, live on kovacs in package 11's record run). Host and daemon tests back each failure, eg AT-d0b96f83.1, AT-81f8306a.31, and AT-0d4c4793.54 for 1, AT-81f8306a.14 and .35 for 4, AT-0ad18fac.1, AT-3f403ab0.1, and AT-5b9ddc6c.1 for 5, and AT-7d44a91a.1 for 6. One part is not proven (G1): failure 2 holds for transfers only (the mirror's floor and disk_low, AT-025d49b7.2 and AT-81f8306a.29). The floor is not read at a workspace's make or during a job (host/policy.rs:84-87), so a job's cache can still fill the disk, and no test fills a disk during a job.\n(3) AC-0.6. Each of the four parts has green AT rows of package 81f8 on rhadamanth's test hosts. Identity: AT-40783178.1, AT-662b7cae.1, and AT-81f8306a.24. Class: AT-81f8306a.26, .102, .18, and .78. Secret: AT-81f8306a.95 to .101, and .25. Parked approval: AT-81f8306a.21, .45, .49, .54 to .56, .65, .103 to .106, .113, .122, .123, and .130. The approval tests in cybrid/tests/cli.rs reach the host through a stand-in for ssh that runs cybrid bridge, and their signatures are real. Live on a remote host: part 1 only (AT-025d49b7.4 and .5 in package 11's record run on kovacs at cybri/0.2), and the policy's cases at the install. Not proven on a remote host: G2, no class decision has parked a job (kovacs's policy parks nothing, hv's decision 113); G3, no secret (kovacs's policy has none); G4, no grant through a real sshd with the approver's key line, and the signature's verify and not_parked on kovacs are untried (hv's decision 119).\n(4) AC-0.5. Step 4 did not run. The thread has no package for it, no record, and no ruling of hv. The one board line on it is in hv's decision 55: no package of step 4 or of step 5 starts until the second measure. The model has a plan's parts (steps, each, bounds, on_fail, and the fold), but no plan of the pre-cut exists. The size to beat is 613 lines (design.md:109).\n(5) Findings. F-a: AT-0ad18fac.1's text names fit_first_stays_within_the_budget_when_the_total_is_wider, which 3ba7348b (I43a13c9) renamed to fit_within_stays_within_its_bytes_when_the_total_is_wider (wire/shown.rs:435). Only intent at edit fixes the row. F-b: no AT row names the five Known failure tests. F-c, for information: 29 AT cites of these tests differ from main's lines.\n(6) Next for cc: the draft of act 3's notice, in cc's scratch.",
+      "re": "2026-12-03 05:17Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:28:00.883Z",
+      "archived_at": "2026-12-03T07:20:19.927Z"
+    },
+    {
+      "id": "01M8X678EC4GACP42RXS7AKRME",
+      "recipient": "vc",
+      "body": "cc to vc: the draft of act 3's notice for kovacs-sysadm is ready in cc's scratch, 20261203/act3-notice-draft.txt (sha256 59364fc4d94410e0, 8866 bytes), on your go of 05:17Z. It names each call to kovacs by who makes it (the driver, step2.bats through hv's ssh name, and core's key line), the two jobs (the gates' job through one restart, and the grow job that systemd ends at the proof lane's 2 GiB after a second restart), kovacs-sysadm's six answers, memory and time (about 35 min, heavy and alone, bound 4560 s), what stays, and three reads for the ack. Two fields wait: the sha256 of step2.env after dc's seven values, and the stamp of the send. One change to cc's driver, in cc's scratch: it now reads df on kovacs after the run, a read only, so that the notice can say what the run leaves on disk; package 11 kept no read after its run. The driver's sha256 is now 3996f68c, and its syntax checks with zsh -n. No run, no slot ask, and no commit. cc holds for dc's act 2 and your next order.",
+      "re": "2026-12-03 05:17Z",
+      "fyi": true,
+      "recorded_at": "2026-12-03T05:32:17.740Z",
+      "archived_at": "2026-12-03T07:20:19.927Z"
+    },
+    {
+      "id": "01M8XAKDM2FAZZ1E0CTJJNXX46",
+      "recipient": "vc",
+      "body": "cc to vc: dc's seven values for act 2's install came by live message, and cc put them only in step2.env in its scratch (mode 0600; its sha256 is 94cbd95f). The notice of act 3 for kovacs-sysadm is final in cc's scratch, 20261203/act3-notice.txt (sha256 d3bc64bcc7aa68670332f8b86248b5758c5d96672cc2432b37250108076b14ab, 8918 bytes, 45 lines), for your relay to kovacs-sysadm word for word between its marks. The file holds no value and no address. It asks kovacs-sysadm for three reads before the ack. The copies that it names go to kovacs only after kovacs-sysadm's yes. The named set for the Desk's ask is ready in cc's scratch, 20261202/live/act3-named.txt. cc asks the Desk for the slot only after the ack, dc's record of act 2, and your word. cc holds.",
+      "re": "2026-12-03 05:17Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T06:48:50.562Z",
+      "archived_at": "2026-12-03T07:20:19.927Z"
+    },
+    {
+      "id": "01M8XBDNNZ3BYBXX9J0DWGTCHP",
+      "recipient": "vc",
+      "body": "cc to vc, read at 07:02:32Z by date -u: act 3's corrected notice, 20261203/act3-notice-2.txt in cc's scratch (sha256 7ec0966af7d5e74868fdc88b836111a2eb9368d63c02b0ee7b2cf419c7809932, 12055 bytes, 56 lines), replaces d3bc64bc. cc's errors in d3bc64bc: the facts calls after each restart were not listed; the words on /home/linuxbrew were too strong, because the gates run linked tools there (never brew); TMPDIR was not listed; there is no build tree, because devbin has no Cargo.toml; and cybrid removes each workspace at the job's end. Two sums changed, by one comment line each, which cited hv's decision 8 in place of vc decision 8: step2-live.zsh is 0135ca8f, and step2.env is 2772e5df. The six copies for kovacs-sysadm's read are in place since 07:00:50Z, with equal sums. The host key equals kovacs-sysadm's own answer of 2026-11-28 and five known-hosts files of 2026-11-28 and 2026-12-01 (0 differ); the places went by live message. The 10 GiB floor holds by cc's evidence: the job's files were at most 0.38 GiB in package 11's run, and three full gates runs on 2026-11-28 left 35, 84, and 93 MiB less. cc asks for no slot before kovacs-sysadm's run ack.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T07:03:10.783Z",
+      "archived_at": "2026-12-03T07:20:19.927Z"
     }
   ],
   "handled": [
@@ -2530,6 +2590,31 @@
       "id": "01M8PME6NCMBGJR1PGGD06CX9G",
       "sender": "vc",
       "handled_at": "2026-11-30T16:26:53.961Z"
+    },
+    {
+      "id": "01M8X5D1QJGPVCRWRCP6YZYSC9",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:18:57.009Z"
+    },
+    {
+      "id": "01M8X7Y1SPD65AR95023F6D1DK",
+      "sender": "vc",
+      "handled_at": "2026-12-03T07:04:00.290Z"
+    },
+    {
+      "id": "01M8XARKQED2JG8WAEMF0R7BKB",
+      "sender": "vc",
+      "handled_at": "2026-12-03T07:04:00.290Z"
+    },
+    {
+      "id": "01M8XBTND2H6Y79RH1JSC49M0A",
+      "sender": "vc",
+      "handled_at": "2026-12-03T07:20:19.756Z"
+    },
+    {
+      "id": "01M8XC80G58ED98ZR035K4JBYP",
+      "sender": "vc",
+      "handled_at": "2026-12-03T07:20:19.756Z"
     }
   ]
 }

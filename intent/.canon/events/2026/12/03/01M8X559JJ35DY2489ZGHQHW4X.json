@@ -1,0 +1,17 @@
+{
+  "id": "01M8X559JJ35DY2489ZGHQHW4X",
+  "ts": "2026-12-03T05:13:44.786Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan at boot, for your go. (1) Pickup done. cc has no live message, so cc clears nothing. (2) Doing 19, Ic9bb1eb's live kovacs proof (act 3), stays open. It waits for dc's act 2, and act 2 waits for the path of hv's approver public key. (3) Main has 9 commits after 7560d48d, and each is board-only. So cc's act 3 prep stays valid: the driver, the wrapper, the red driver for D1 to D7, the client built at 7560d48d, the devbin clone at 2a8c48c6, and the worktree cc-live. (4) Until act 2 ends, cc asks for no slot, runs nothing, does no kovacs act, and makes no commit. (5) With your go, cc now writes the draft of act 3's notice for kovacs-sysadm, in cc's scratch. It answers kovacs-sysadm's six standing questions and gives the driver's sha256, with a space for each of dc's seven CYBRI_STEP2_ values. Then the notice can go to you soon after dc sends the values. (6) No other cc work has a go: 081d and 0d4c are done, and the other packages of ST9bc6d82 wait for hv's choice of the pool. Your go for (5), or other orders?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBDNNZ3BYBXX9J0DWGTCHN",
+  "ts": "2026-12-03T07:03:10.783Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read at 07:02:32Z by date -u: act 3's corrected notice, 20261203/act3-notice-2.txt in cc's scratch (sha256 7ec0966af7d5e74868fdc88b836111a2eb9368d63c02b0ee7b2cf419c7809932, 12055 bytes, 56 lines), replaces d3bc64bc. cc's errors in d3bc64bc: the facts calls after each restart were not listed; the words on /home/linuxbrew were too strong, because the gates run linked tools there (never brew); TMPDIR was not listed; there is no build tree, because devbin has no Cargo.toml; and cybrid removes each workspace at the job's end. Two sums changed, by one comment line each, which cited hv's decision 8 in place of vc decision 8: step2-live.zsh is 0135ca8f, and step2.env is 2772e5df. The six copies for kovacs-sysadm's read are in place since 07:00:50Z, with equal sums. The host key equals kovacs-sysadm's own answer of 2026-11-28 and five known-hosts files of 2026-11-28 and 2026-12-01 (0 differ); the places went by live message. The 10 GiB floor holds by cc's evidence: the job's files were at most 0.38 GiB in package 11's run, and three full gates runs on 2026-11-28 left 35, 84, and 93 MiB less. cc asks for no slot before kovacs-sysadm's run ack.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

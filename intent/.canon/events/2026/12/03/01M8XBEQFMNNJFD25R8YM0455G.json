@@ -1,0 +1,15 @@
+{
+  "id": "01M8XBEQFMNNJFD25R8YM0455G",
+  "ts": "2026-12-03T07:03:45.396Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "intent at edit --covers replaces the whole set of a row's criteria (vc, 2026-12-03 06:01Z, with hv's decision 142). These 23 AT rows also cover AC-0.2 or AC-0.6 of ST1d6c2e2: AT-0ad18fac.1, AT-d0b96f83.1, AT-5b9ddc6c.1, AT-7d44a91a.1, AT-3f403ab0.1, AT-025d49b7.1 to .5, and AT-81f8306a.14, .18, .24, .26, .29, .31, .35, .97, .100, .102, .105, .106, and .122. When cc re-cites one, cc names its thread criterion again in --covers, or the link drops."
+  }
+}

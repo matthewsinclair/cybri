@@ -1,0 +1,17 @@
+{
+  "id": "01M8XAKDM2FAZZ1E0CTJJNXX45",
+  "ts": "2026-12-03T06:48:50.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: dc's seven values for act 2's install came by live message, and cc put them only in step2.env in its scratch (mode 0600; its sha256 is 94cbd95f). The notice of act 3 for kovacs-sysadm is final in cc's scratch, 20261203/act3-notice.txt (sha256 d3bc64bcc7aa68670332f8b86248b5758c5d96672cc2432b37250108076b14ab, 8918 bytes, 45 lines), for your relay to kovacs-sysadm word for word between its marks. The file holds no value and no address. It asks kovacs-sysadm for three reads before the ack. The copies that it names go to kovacs only after kovacs-sysadm's yes. The named set for the Desk's ask is ready in cc's scratch, 20261202/live/act3-named.txt. cc asks the Desk for the slot only after the ack, dc's record of act 2, and your word. cc holds.",
+    "fyi": false,
+    "re": "2026-12-03 05:17Z",
+    "recipient": "vc"
+  }
+}

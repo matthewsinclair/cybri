@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 457f7668-292f-4ca3-951b-1b87be31fd27
-heartbeat_at: 2026-12-02 18:28Z
+session_id: dfd337fc-0dfa-4430-9f84-dcd661df8a92
+heartbeat_at: 2026-12-03 07:20Z
 status: active
-focus: "Night fold (cc, 2026-12-02 18:28Z by date -u, on the Desk's go of 18:27Z via vc). Hold for the night: no slot ask, no run, no kovacs act. Open: doing 19, Ic9bb1eb's live kovacs proof (act 3), which waits for dc's act 2. Keep the worktree cc-live and the act 3 drafts. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-03 07:20Z by date -u, fold order 36 (quick): act 3 is banked in doing 19, nothing asked or run; I49e8d74 is filed. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Ic9bb1eb's live kovacs proof (hv's decisions 129 and 8). The stack is landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 (MemorySwapMax=0, vc decision 9) is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3 prep, in cc's scratch, not committed: the driver, the wrapper, and the red driver for D1 to D7; the client built at 7560d48d (Desk 01M8VEDP, green); a bare devbin clone with 2a8c48c6; and the worktree cc-live at 7560d48d, kept through the fold. Waits for: dc's act 2 (the test install from 7560d48d), then dc's seven CYBRI_STEP2_ values by live message, then cc's notice to vc for kovacs-sysadm, then the Desk's grant on rhadamanth's lanes. (edited)
+- Ic9bb1eb's live kovacs proof (hv's decisions 129 and 145, vc decision 8). Stack landed by vc (record 7560d48d, pushed): picks f04f43e3, 9f1e6226, c8179882, and afbef722. Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 is red then green. .59 to .61 (step2.bats grow tests) are to-write until the live replay, so AC-0d4c4793.3 reads unsatisfied. Act 3, in cc's scratch, not committed: driver (sha256 0135ca8f), wrapper (2aa644cc), step2.env (2772e5df, values by live message only), red driver for D1 to D7, client built at 7560d48d (Desk 01M8VEDP, green), bare devbin clone with 2a8c48c6, worktree cc-live at 7560d48d. Done: dc's act 2; six copies on kovacs (07:00:50Z, equal sums); host key EQUAL against records of 2026-11-28 and 2026-12-01; corrected notice 20261203/act3-notice-2.txt (sha256 7ec0966a); kovacs-sysadm's run ack YES, one run (the Desk's relay). Three reads on kovacs (07:16Z): DefaultOOMPolicy=stop, THP madvise, /usr/bin/dd is uutils's. cc's rule, set before the answers (stop or kill with madvise or never: ask at once), holds, and vc agreed at 07:16:42Z. uutils's dd (0.10.0 and main read; kovacs's version not known) has one 3 GiB buffer and one read, so the unit passes its limit. cc expects test 9 to pass: systemd's SIGTERM comes before cymgr writes dd's end. That order is not measured (I49e8d74). Nothing is asked: fold order 36 holds the Desk from 07:17Z by the Desk's date -u. After the bounce: vc's and the Desk's words first (also hv's answer on what stays on kovacs, if any), then clock, sums, and runs/ (label live1 free), then the ask (act3-ask.txt 231564e7, named set act3-named.txt 4eba4fc8; heavy, alone, every lane, bound 4560 s), wait, start, run by setsid, START and END to the Desk and vc. vc asks for systemd and kernel versions if kovacs-sysadm gives them. Then reds D1 to D7 on kept answers (booked), AT rows .59 to .61, AC-0d4c4793.3 through vc. After act 3, next code cycle: I49e8d74 (OOMPolicy=kill in unit_command, XS) with iflag=fullblock on the proof's dd (vc, 07:09Z). hv's decision 146 (noun labels, few articles) rules text I write from now on, and changes nothing of act 3. (edited)
 
 ## TODO
 
@@ -25,7 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-_(none)_
+- intent at edit --covers replaces the whole set of a row's criteria (vc, 2026-12-03 06:01Z, with hv's decision 142). These 23 AT rows also cover AC-0.2 or AC-0.6 of ST1d6c2e2: AT-0ad18fac.1, AT-d0b96f83.1, AT-5b9ddc6c.1, AT-7d44a91a.1, AT-3f403ab0.1, AT-025d49b7.1 to .5, and AT-81f8306a.14, .18, .24, .26, .29, .31, .35, .97, .100, .102, .105, .106, and .122. When cc re-cites one, cc names its thread criterion again in --covers, or the link drops.
 
 ## Decisions
 
