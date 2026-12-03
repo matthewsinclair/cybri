@@ -1,8 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-03 12:26Z)
-
-Order after the bounce of fold 38 (the Desk released its hold at 12:23:48Z). (1) Wider sweep (hv decision 152, two): the list of which of the 145 have a test that reads their words, with counts, to vc; then the edits at once, one commit with each such test, on a branch off 54b54358, rebased onto main after vc's landing. This replaces "only after that stack is on main". (2) No run and no ask before the landing; the cycle's one chain comes after hv's try. (3) For hv's try: each text with its was and now words, and a command for each that hv can show. (4) After the landing: close I49e8d74 with the words of your doing 22, check the patch ids, and remove worktree cc-oom after its checks. (5) Hold 13 stays until the remove on kovacs ends.
+_(empty)_
 
 ---
 
