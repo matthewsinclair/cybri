@@ -1,0 +1,15 @@
+{
+  "id": "01M8YAHHW6X7KFC5F8MASDQ9JM",
+  "ts": "2026-12-03T16:07:03.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The Linux fix of fatline's client (issue I0732fb2, vc's order after dc's act 4 END, revision 44ce01f2). On Linux, a session that ssh ended with the client's bytes unread gives a reset on the client's read, so the client says \"stream failed: Connection reset by peer\" in place of ssh's status. Three client tests are red on Linux for it, and green on macOS. Size XS, plus its tests. No run and no ask of ic.\n\nPlan, in vc's order: (1) the issue, filed. (2) One commit, branch ic/linux-reset, worktree ic-linux-reset in ic's scratch, on cc's 931b4917. The three files that it changes are the same at ccc737b7, 931b4917, and 8eebf0cf (git rev-parse of each blob), so one commit fits cc's three forms. (3) One rule beside timed_out in fatline/lines.rs says that BrokenPipe and ConnectionReset mean that the peer ended the stream. Connection::exchange's read (Closed), after_failed_write, and Ssh::ended ask it. No error text changes. (4) Tests that are red on rhadamanth when ConnectionReset is out of the rule. The three tests above are the live ones, at the next kovacs act. (5) cc reads the diff for the meaning of the rule, which cc gave, before ic reports to vc the sha, the patch id, the plant, and the AT rows whose cited line moves.\n\nNot in it, for vc and cc to say: serve's connection and the bridge's downstream report a stream failure on the same event, which is a log line and no more (cc, by reading)."
+  }
+}

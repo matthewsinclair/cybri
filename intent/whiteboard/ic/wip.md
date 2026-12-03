@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 3c3f2f9e-e948-414b-9f04-ab6bae052c74
-heartbeat_at: 2026-12-03 15:42Z
+heartbeat_at: 2026-12-03 16:07Z
 status: active
-focus: "ic, 2026-12-03: holds, and starts nothing before vc's word. Hold 9 (cybri's 11 texts of mcp.rs, 8eebf0cf) waits for hv's answer at the try of cc's wider sweep, which vc gives as a form. Hold 11 (README.md's new "Status" section, drafted in ic's scratch) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
+focus: "ic, read at 16:07:06Z by date -u on 2026-12-03: the Linux fix of fatline's client (I0732fb2, doing 25) is ic's work, by vc's order, as one commit on cc's 931b4917 (branch ic/linux-reset). No run and no ask: cc reads the diff, then ic reports to vc. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's "Status" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. No slot, waiter, wake, or monitor of ic. No push by ic."
 claims: []
 ---
 
@@ -13,7 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The Linux fix of fatline's client (issue I0732fb2, vc's order after dc's act 4 END, revision 44ce01f2). On Linux, a session that ssh ended with the client's bytes unread gives a reset on the client's read, so the client says "stream failed: Connection reset by peer" in place of ssh's status. Three client tests are red on Linux for it, and green on macOS. Size XS, plus its tests. No run and no ask of ic.
+
+  Plan, in vc's order: (1) the issue, filed. (2) One commit, branch ic/linux-reset, worktree ic-linux-reset in ic's scratch, on cc's 931b4917. The three files that it changes are the same at ccc737b7, 931b4917, and 8eebf0cf (git rev-parse of each blob), so one commit fits cc's three forms. (3) One rule beside timed_out in fatline/lines.rs says that BrokenPipe and ConnectionReset mean that the peer ended the stream. Connection::exchange's read (Closed), after_failed_write, and Ssh::ended ask it. No error text changes. (4) Tests that are red on rhadamanth when ConnectionReset is out of the rule. The three tests above are the live ones, at the next kovacs act. (5) cc reads the diff for the meaning of the rule, which cc gave, before ic reports to vc the sha, the patch id, the plant, and the AT rows whose cited line moves.
+
+  Not in it, for vc and cc to say: serve's connection and the bridge's downstream report a stream failure on the same event, which is a log line and no more (cc, by reading).
 
 ## TODO
 
