@@ -1,0 +1,15 @@
+{
+  "id": "01M8YA7491M5WQV337AS49VVT7",
+  "ts": "2026-12-03T16:01:22.209Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The remove's harness (todo 37, one run of t-remove-run.zsh and then t-remove.zsh in one light slot, set harness-named-7.txt c041c347) waits for vc's word that the values are final: a third, measure-only run of act 4 would change the names lists and the stamps (vc, 2026-12-03 by 16:01Z). No slot is asked before it."
+  }
+}

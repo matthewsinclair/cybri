@@ -1,0 +1,15 @@
+{
+  "id": "01M8YA74ATXDRETA0M10NV2F01",
+  "ts": "2026-12-03T16:01:22.267Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "A third, measure-only run of act 4 (todo 35) waits for hv's go by vc, the fix of fatline's client on main (ic's), a new notice, and kovacs-sysadm's ACK. act4.zsh is not cut down before hv's go (vc, 2026-12-03 by 16:01Z)."
+  }
+}
