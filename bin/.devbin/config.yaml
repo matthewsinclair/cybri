@@ -60,6 +60,15 @@ commands:
         summary: each crate's licence is on the list in native/rust/deny.toml (hv's decision 9)
         run: cargo deny --manifest-path native/rust/Cargo.toml --config native/rust/deny.toml --locked check licenses
         log: true
+      critic:
+        # check all skips devbin's critic gate (hv's ruling of 2026-12-03,
+        # finding 1 of ST9bc6d82's flake bank). The gate first runs intent, and
+        # the devShell has no intent, so check all could not be green there
+        # (AC-8936fb24.1). On a committed tree the gate examines no file.
+        # bin/devbin check critic still runs it by name, and Intent's
+        # pre-commit gate runs the critic on the staged files of each commit.
+        # With no run: line here, devbin keeps its own line for the gate.
+        in_all: false
   fmt:
     options:
       rust:
