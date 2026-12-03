@@ -23,7 +23,8 @@
 # verb, with the columns that `columns` names below: the host, the revision,
 # the host's cores, the verb, its exit, the peak in bytes, the user and system
 # CPU time in microseconds, and the elapsed time in milliseconds. Each verb's
-# output is in <out>/<verb>.out.
+# output is in <out>/<verb>.out. The rows of check all and test all, each with
+# exit 0, are AT-8936fb24.1, for AC-8936fb24.1.
 #
 # Exits: 0 when each verb exits 0 and the tree is as it was before. 1 when a
 # verb fails, or when the verbs change the tree; the record holds each verb

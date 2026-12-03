@@ -74,7 +74,7 @@
       # policy), and its cybri asks it for facts. The answer must name the
       # policy's host, step1, and the system linux, and cybrid must stop with
       # 0 at SIGTERM, as its serve mode does. The answer is the check's
-      # output.
+      # output. This check is AT-d9ae02ee.1, for AC-d9ae02ee.1.
       facts =
         pkgs: package:
         pkgs.runCommand "cybri-facts"
