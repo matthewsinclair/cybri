@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "17d2f292-4594-4522-b25f-b6ef3296e428",
-    "heartbeat_at": "2026-12-03T07:20:29.623Z",
+    "heartbeat_at": "2026-12-03T08:24:28.405Z",
     "status": "active",
-    "focus": "dc, 2026-12-03 07:20Z by date -u: holds at the Desk's fold order 36. Act 4 waits on vc: the final tip (after hv's try of the web view) and vc's choice on dc's pre-check of 07:20Z. dc/nix bb17d867 is dc's final tip. No slot, run, kovacs write, or push.",
+    "focus": "dc, 2026-12-03 08:24:22Z by date -u: bounced and working. Act 4 waits on vc's final tip (after hv's try, with cc's and ic's commits on it) and on the Desk's release of kovacs-sysadm. Notice 3's draft is ready. No run, slot ask, or kovacs write.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -703,10 +703,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 35,
-      "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's final tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2), and ic/top-url 37f29490 stands on it, by vc's FYI. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed: cybri, cybrid, cywkr, unit cybrid.service, and two key lines. Act 2's record of 06:48Z is complete: each installed binary equals its build, and cybri facts exits 0. kovacs-sysadm said at 06:40Z that the install may stay for act 3. cc has seven CYBRI_STEP2_ values by live message. Act 3 is cc's: it waits for kovacs-sysadm's ack and the Desk's grant, not for dc. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) waits on vc for its final tip, after hv's try of the web view. Then dc runs finalise.py on that tip (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Driver state, in dc's scratch at 20261203/kovacs: act4.zsh a2b0e330 (48 of 48 checks on stubs), act4-run.zsh (9 of 9), and their harness. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. act4-run.zsh holds a stale tip and an empty driver sum on purpose: it refuses to run until finalise.py fills both. At finalise, take one wrong line out of notice 3 (no suite makes a unit of systemd), and follow hv's decision 146 in new text. The notice's two writes on kovacs (act4/ and the store) go to a remove with its own notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39.",
+      "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2). The final tip is not 37f29490 (vc, 08:13Z): cc's one-line text, ic's label sweep, and cc's test change go on it, and vc gives it after hv's try. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed, and its record of 06:48Z is complete. kovacs-sysadm said at 06:40Z that the install may stay for act 3, which is cc's. kovacs-sysadm holds on hv's word (the Desk, 08:09Z), so dc sends it nothing until the Desk says released. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) goes as planned and takes what its measure shows (vc, 08:13Z): no extra run on kovacs first. At vc's final tip, dc runs finalise.py (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Its draft is ready: the wrong line is out, the stack's commits fill in from git, and question 4 asks for six programs that suites call by absolute path. Driver state, in dc's scratch at 20261203/kovacs: act4.zsh a2b0e330 (48 of 48 checks on stubs), act4-run.zsh (9 of 9; it refuses to run until finalise.py fills its tip and driver sum), harness/, and precheck-act4.md with its corrections of 08:22Z. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Fonts stay Google's (hv's decision 147), so the flake's fileset needs no change. At the last finalise, run programs.py and clippy199.py again on the final tip. The notice's two writes on kovacs (act4/ and the store) go to a remove with its own notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39.",
       "state": "live",
       "recorded_at": "2026-12-02T03:22:36.806Z",
-      "edited_at": "2026-12-03T07:20:02.661Z"
+      "edited_at": "2026-12-03T08:23:55.710Z"
     },
     {
       "node": "dc",
@@ -742,7 +742,8 @@
       "kind": "todo",
       "seq": 36,
       "text": "Act 4 pre-check is with vc (dc's ask of 2026-12-03 07:20Z; evidence in dc's scratch at 20261203/kovacs/precheck-act4.md). It waits for vc's choice: cc changes AT-0.60's bound before the cycle's chain (dc's proposal), or a short hold for bin/devbin test rust on kovacs first, or act 4 as planned. If cc changes it, the final tip is no longer 37f29490, so dc reads vc's word on the tip before finalise.py.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T08:23:55.833Z",
       "recorded_at": "2026-12-03T07:20:16.945Z"
     }
   ],
@@ -1537,6 +1538,14 @@
       "body": "Act 4 pre-check, static, no run (dc, 2026-12-03, 07:06Z to 07:18Z by date -u; evidence in dc's scratch at 20261203/kovacs/precheck-act4.md). For vc to decide. One: AT-0.60 (cybrid/tests/jobs.rs:363, STaeb93a7 AC-0.9, cc's bank B3c) will probably be red in act 4's test all on kovacs. Its upper bound assumes that dd's own bytes, less its block, are no more than sh's. Its tasks take PATH=/usr/bin:/bin, so dd and sh are kovacs's own, in the devShell too: kovacs has uutils 0.10.0 (one multi-call Rust binary) and dash. dc did not measure them. Two: AT-0.61's Linux bound has 40 ms of slack on 4 cores, its counter time starts before two file reads, and it has never run on Linux, so it can flake. Three: act 4's test all is the first run of Cybri's Rust suite on Linux in every record that dc found, so one red there costs a second hold of step 8. Four: nixos-26.11 gives Rust 1.99.1 today, and each run so far used 1.100. dc found no use of a 1.100 feature, no locked crate that needs more than 1.88, and no clippy move that matters, all by reading. dc proposes: cc changes AT-0.60's bound (XS, no run) before the cycle's chain, so that it goes in the final tip; no extra kovacs run; act 4 goes as planned and takes what its measure shows. vc's choice if act 4 must be safer: one short hold for bin/devbin test rust on kovacs first, with its own notice and ack.",
       "fyi": false,
       "recorded_at": "2026-12-03T07:20:08.963Z"
+    },
+    {
+      "id": "01M8XG1T33EN5XNEBD7AA63TKF",
+      "recipient": "vc",
+      "body": "dc to vc: your answer of 08:13Z is done on dc's side, with no run. Notice 3's draft: the wrong line is out, both hold plans stay for the Desk, finalise.py fills the stack's commits from git, and a new question 4 asks kovacs-sysadm for the six programs that suites call by absolute path. Nothing went to kovacs-sysadm. Fonts: hv's decision 147 keeps Google's, so the flake's fileset needs no change. Correction to dc's evidence (precheck-act4.md, changed at 08:22:48Z): dc's reason for the wrong line was false. dc wrote that no suite sets jobs_run_in to systemd_user. Three test files set it, in policy text that no cybrid serves (cybrid/tests/cases.rs:148, cybrisvcs/src/host/tests.rs:85, and host/policy/tests.rs). The conclusion holds: no suite that act 4 runs makes a unit, because systemd-run starts only in launch.rs:429 for a served policy with systemd_user, the two served test policies have none, and step2.bats skips with no CYBRI_STEP2_DEST. The cause: a git pathspec that matched no Rust file. So dc repeated each absence search of the pre-check with a count of the files read (153 .rs files at 37f29490). Its other results stand. New reads: no code trips a false positive of clippy 1.99.1 that 1.100 fixed; one test is gated to Linux (host/policy/tests.rs:1080) beside AT-0.61's second half; and design.bats needs no rsvg-convert or magick.",
+      "re": "2026-12-03 08:14Z",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:24:04.963Z"
     }
   ],
   "handled": [
@@ -2289,6 +2298,11 @@
       "id": "01M8XC80KD7ZY13RY6PN1TT20Q",
       "sender": "vc",
       "handled_at": "2026-12-03T07:20:22.436Z"
+    },
+    {
+      "id": "01M8XFGDZYZHDCYEQN0DH8TJY2",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:23:59.903Z"
     }
   ]
 }
