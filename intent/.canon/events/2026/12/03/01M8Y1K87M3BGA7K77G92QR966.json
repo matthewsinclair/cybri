@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y1K87M3BGA7K77G92QR966",
+  "ts": "2026-12-03T13:30:42.292Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "Wider text sweep (hv's decision 152, two; vc's orders of 2026-12-03 12:25Z, 12:31Z, 12:43Z, 13:20Z, and 13:22Z by date -u). On main's 3d14f8cd. Commit one 3e0874a8627ad70e553af41105a2202e60efe4a8 (patch id 0653b53c): the 145 #[error] texts that opened with an article, and the 6 checks that read changed words, one of them in spike/kovacs/try-macos.zsh (dc's yes). Commit two 2b1ce7042ddadb0da2aa0c663ac93d90f0def905 (patch id 26684b58): 47 more texts of cybrid, cybrisvcs, and cywkr that are no #[error] attribute, and 3 checks; hv rules at the try if it goes, and cc drops it on a no. cybri's 11 texts of mcp.rs (none in cli.rs) are ic's file and in neither; hv is asked about them in the same round. One dev run at 2b1ce704 is done (01M8XZCD9XKYXPGJ148SF9E0Q2, 12:54:23Z to 12:59:23Z): format, clippy, and doc exit 0, test rust 829 passed and 0 failed, release build exit 0, programs frozen. Its driver said NOT as planned from one name in cc's own list alone. hv's try: cc's one script (sha256 a48685f4) and list (f3e37617), taken by vc, shows 142 of the 192 texts (113 of 145, 29 of 47), each as planned in cc's run; no command shows the other 50, and 133 and 45 are read by no test. vc put it to hv at 13:21Z. Neither file changes before hv has run it. Four of the nine changed checks held on the words before the sweep too, so two commits of test code alone make them fail there: 3a e9fa71e0 (patch id e88efed3, cases.rs, AT-81f8306a.20) and 3b 732145c2 (patch id 85c50ef5, policy/tests.rs AT-81f8306a.3 and wire/unique.rs). 3b goes with commit two. The two checks of tests/step2.bats hold on the old words too, a live replay alone reads them, and they have no red (vc). dc's Ibbd3a2e (patch id 8e6eb6f5) is the last commit of each tip: 931b4917cf86f69a845ba69baa8c7798a256f4f6 with both commits, ccc737b79fd1c1f9fdebd950ad03d44b78d54dc0 with commit one alone (3a there is 35087649). The cycle's one chain is cc's (vc): the proof once (build, test all, check all, try-macos --reds) and two red sets, each test at its own check; its driver and harness are written (117 checks for each kind, 0 not ok), and nothing is asked before hv's answer. Rows whose cited line moves at the landing, which vc re-cites and cc puts in its END's rows file: AT-81f8306a.22 (model/refusal.rs:570 to 567, commit one) and AT-81f8306a.201 (cywkr/src/lib.rs:246 to 243, commit two). Left: hv's answer, the ask, the chain, the END."
+  }
+}
