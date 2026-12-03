@@ -144,7 +144,7 @@ mod tests {
   fn a_key_that_comes_twice_is_refused_by_its_name() {
     let error = read(r#"{"lanes": {"bats": 1, "bats": 2}, "verbs": []}"#).unwrap_err();
     assert!(
-      error.to_string().contains("key bats comes twice"),
+      error.to_string().starts_with("key bats comes twice"),
       "{error}"
     );
   }
@@ -153,7 +153,7 @@ mod tests {
   fn an_item_that_comes_twice_is_refused_by_its_name() {
     let error = read(r#"{"lanes": {}, "verbs": ["test", "test"]}"#).unwrap_err();
     assert!(
-      error.to_string().contains("item test comes twice"),
+      error.to_string().starts_with("item test comes twice"),
       "{error}"
     );
   }
