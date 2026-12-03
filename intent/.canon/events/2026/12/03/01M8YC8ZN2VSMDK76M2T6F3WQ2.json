@@ -1,0 +1,15 @@
+{
+  "id": "01M8YC8ZN2VSMDK76M2T6F3WQ2",
+  "ts": "2026-12-03T16:37:20.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If53a1f61913aa19b"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A host or an ssh that closed early can read as \"Invalid argument\" (macOS) or \"Broken pipe\", in place of what it said or of the end"
+  }
+}

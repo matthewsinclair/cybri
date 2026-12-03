@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 3c3f2f9e-e948-414b-9f04-ab6bae052c74
-heartbeat_at: 2026-12-03 16:07Z
+heartbeat_at: 2026-12-03 16:37Z
 status: active
-focus: "ic, read at 16:07:06Z by date -u on 2026-12-03: the Linux fix of fatline's client (I0732fb2, doing 25) is ic's work, by vc's order, as one commit on cc's 931b4917 (branch ic/linux-reset). No run and no ask: cc reads the diff, then ic reports to vc. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's "Status" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. No slot, waiter, wake, or monitor of ic. No push by ic."
+focus: "ic, read at 16:37:40Z by date -u on 2026-12-03: holds, and starts nothing before vc's word. Hold 12 (R, the Linux fix of fatline, da16291d, accepted by vc) waits for cc's chain and the landing. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's "Status" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. If53a1f6 (todo 30) is for the next code cycle. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
 claims: []
 ---
 
@@ -13,19 +13,11 @@ claims: []
 
 ## DOING
 
-- The Linux fix of fatline (issue I0732fb2, vc's order after dc's act 4 END, revision 44ce01f2). On Linux, a stream whose peer closed with bytes unread gives a reset on the next read, and macOS gives the end. So on Linux a client says "stream failed: Connection reset by peer" in place of ssh's status, and three client tests are red there. Size XS, plus its tests. No run and no ask of ic. (edited)
-
-  Form B, ruled by cc (the rule's meaning is cc's) and accepted by vc with four conditions. One rule, peer_closed, beside timed_out in fatline/lines.rs: BrokenPipe and ConnectionReset. read_line takes such a read error as the end of the stream, and after_failed_write and Ssh::ended ask it for a write. So it also covers serve's end and both reads of the bridge, on Linux alone. No error text changes, and nothing changes on macOS.
-
-  vc's conditions: (1) the commit message names each place that changes on Linux, and says that nothing changes on macOS and no error text changes; (2) each place has a test that fails on rhadamanth when ConnectionReset is out of the rule, or the bank's report says which has none; (3) cc reads the commit before the bank, and the report to vc has cc's yes, the sha, the patch id, and the tests that the plant fails; (4) the issue's text is corrected before the bank, with ic's next board commit (done with this commit).
-
-  Where: one commit, branch ic/linux-reset, worktree ic-linux-reset in ic's scratch, on cc's 931b4917. The files that it changes are the same at ccc737b7, 931b4917, and 8eebf0cf, so one commit fits cc's three tips. cc adds it to its chain as set 3 (cc's doing 23) if hv's form is not given first. Tests: the rule's table, read_line with a scripted reader, the client's read, after_failed_write, Ssh::ended, serve's end, and each read of the bridge. macOS gives no reset on a Unix stream, so four of them take a TCP connection on the loopback as the stream. It gave the reset in 9000 rounds of a Python probe on rhadamanth (3 forms, 3000 rounds each), and no cargo run was made.
-
-  Found while reading, and not in it: on macOS, setsockopt on a Unix stream whose peer closed gives EINVAL (a Python probe on rhadamanth). Client::exchange sets the read's wait after its write, so a host that closes in that window can give "stream failed: Invalid argument" in place of the answer or the end. It is by reading, and no run has shown it.
+_(none)_
 
 ## TODO
 
-_(none)_
+- If53a1f6: a host or an ssh that closed early can read as "Invalid argument" (macOS) or "Broken pipe", in place of what it said or of the end. Three forms, with cc's meaning in the issue: (a) a read's wait that macOS refuses to set after the peer's close (greet, exchange, serve's waits), which is the one that a person would hit; (b) a failed write after which the host said nothing; (c) the bridge's write to a host that closed, beside a busy refusal. S together, XS each in code. For the next code cycle, by vc's word (vc's answer of 2026-12-03 on R's report, point 3), and not in the chain that R is in. Nothing of it is started.
 
 ## Holds
 
@@ -53,6 +45,13 @@ _(none)_
   A command can show 7 of the 11 (811, 825, 875, 924, 1038, 1079, 1215), with the frozen cybri-54b54358 (the build that hv tried, old words) and sweep/mcp-was-probe.zsh in ic's scratch (sha256 731a68a7, zsh mcp-was-probe.zsh <build>; it reads stdin of cybri mcp, with a host list of sockets that do not exist, so nothing connects). It was run: exit 0, 7 was lines. No run shows the now lines, and the inner words of 1079 and 1215 are cc's ("work has no steps", "wait names at least one job"). The other 4 (979, 1014, 1091, 1154) are a JSON write that fails, which no input makes. The edit scripts are sweep/mcp-texts.py and sweep/mcp-texts-keep-lines.py, and the commit's message file is sweep/mcp-texts-msg.txt.
 - Removal of the text sweep's frozen builds in ic's scratch (cybri-54b54358 and cybri-top-54b54358, the two that hv tried): held until vc says that they can go. The chain's driver, its run, and devbin's logs of it stay in ic's scratch (vc, 2026-12-03).
 - README.md's section "A build spike" gets a new text, "Status" (vc's task of 2026-12-03, by reading only: no commit and no change in the tree before hv's answer). The draft is in ic's scratch: readme/status-section.md (sha256 ac2c5a06, 119 words with its heading) and readme/status-facts.md (6e027233, one line for each fact, with its source). vc read both against decision 121, ST1d6c2e2's status, and ST9bc6d82's packages, and found no difference. vc puts it to hv together with the question on a first versioned cut, with dc's size. Held until vc gives hv's answer. Yes: ic writes the section into README.md with the words that hv took, in a commit of its own, when vc says. A change: ic redrafts. No: ic drops it. Facts it rests on: hv's decision 121 for the go of 2026-12-01 (vc: keep it, because decision 80's 2026-11-29 is step 3's own go), ST9bc6d82/42ac for what is not built (sandbox, network rule, account of its own), and cc's two answers, read at main 2ec8a98e, with ic's own read of the cited lines at 4132d1c4.
+- R, the Linux fix of fatline (I0732fb2), is banked and waits for the cycle's chain: da16291d20e1c15ad1f7f7cb3c2305e01a58982b, branch ic/linux-reset, worktree ic-linux-reset in ic's scratch, one commit on cc's 931b4917, patch id 6b8c579eac944a7f9dbd03f38b3284d6126cb9a1. Its files are the same blobs at 931b4917, ccc737b7, and 8eebf0cf. cc read it and gave its yes (form B, the rule in read_line), and vc accepted it for the chain before ic's read of 16:37:15Z on 2026-12-03. No cargo run and no rustfmt were made.
+
+  Held until the chain with R ends and vc lands it. cc makes the three tips and the set 3 rows on this sha; R changes only if cc finds a fault in the harness (vc). If hv's form comes first, the chain goes without R, and R rides the next chain (cc's doing 23).
+
+  Set 3: the plant is lines.rs:118, "io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset" to "io::ErrorKind::BrokenPipe". By reading, 8 tests fail under it on rhadamanth and no other: 2 of fatline::lines, 3 of fatline::client, 1 of fatline::serve, 2 of fatline::bridge. cc has the rows with their check texts.
+
+  After the landing: vc re-cites AT-81f8306a.143 (lines.rs:319 to :335), and ic removes the worktree by the folding checks. I0732fb2 closes when its three Linux tests are green at the next kovacs act, or when vc says so.
 
 ## Watch-outs
 
