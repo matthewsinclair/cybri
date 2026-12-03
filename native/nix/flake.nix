@@ -3,9 +3,9 @@
 # it.
 #
 # - packages: cybri, cybrid, cywkr, and cybri-top, from one build of the
-#   workspace in native/rust with its Cargo.lock (WP-d9ae). The worker image
-#   takes cybrid and cywkr from here, so one revision names the daemon's
-#   source and the SOE.
+#   workspace in native/rust with its Cargo.lock (WP-d9ae), and of design/system,
+#   which cybri-top includes. The worker image takes cybrid and cywkr from here,
+#   so one revision names the daemon's source and the SOE.
 # - checks: the built cybrid serves a policy, and the built cybri gets its
 #   answer to facts (AC-d9ae02ee.1).
 # - devShells: each program that bin/devbin's verbs and the bats suites call
@@ -33,14 +33,17 @@
       ];
       each = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      # The workspace, with only the files that the build reads. A flake in
+      # The source: the cargo workspace, and design/system, which cybri-top's
+      # web view includes at compile time by paths that climb above native/rust.
+      # The root is the repository's, so each file keeps its place. A flake in
       # a git tree sees only tracked files, so target/ never comes in.
       workspace = lib.fileset.toSource {
-        root = ../rust;
+        root = ../..;
         fileset = lib.fileset.unions [
           ../rust/Cargo.toml
           ../rust/Cargo.lock
           ../rust/crates
+          ../../design/system
         ];
       };
 
@@ -56,6 +59,9 @@
           pname = "cybri";
           inherit version;
           src = workspace;
+          # The source's root is the repository's, so cargo runs in native/rust.
+          cargoRoot = "native/rust";
+          buildAndTestSubdir = "native/rust";
           cargoLock.lockFile = ../rust/Cargo.lock;
           cargoBuildFlags = [
             "--package"
