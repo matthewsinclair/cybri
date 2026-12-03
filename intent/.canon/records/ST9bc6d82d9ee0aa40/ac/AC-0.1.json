@@ -3,6 +3,7 @@
   "text": "hv has ruled go on this thread. No work package starts before that ruling.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decisions 121 (2026-12-01, vc's question of go, stop, or not yet: 'Go (Recommended)') and 128 (2026-12-01, the first three packages: 'Start them now (Recommended)'), both on hv's board"
   }
 }

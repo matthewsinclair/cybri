@@ -14,7 +14,7 @@ Give one coding agent a pool of N identical workers that it directs through Cybr
 
 ## Context
 
-hv set this thread on 2026-11-27, in the mediator's window, as a target for Cybri. hv reviewed it on the same day, ruled on each question of its design, and accepted it as the target (hv's decision 28). No work on it is active. No work package starts before hv rules go (AC-0.1).
+hv set this thread on 2026-11-27, in the mediator's window, as a target for Cybri. hv reviewed it on the same day, ruled on each question of its design, and accepted it as the target (hv's decision 28). hv ruled go on 2026-12-01 (hv's decision 121), and that decision lets no package start before hv chooses the pool's limits and its architecture. Decision 128 then started the first three packages: 8936, d9ae, and 081d. The other packages wait for hv's word.
 
 The basis is hv's research note, docs/research/agentic-build-swarm.md. The note gives the hosting choice and its prices, a worker's life cycle, leases, the security points, the Nix image in three layers, and a validation plan of eight steps.
 

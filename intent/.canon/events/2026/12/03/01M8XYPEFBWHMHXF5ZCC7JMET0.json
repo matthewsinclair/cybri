@@ -1,0 +1,14 @@
+{
+  "id": "01M8XYPEFBWHMHXF5ZCC7JMET0",
+  "ts": "2026-12-03T12:40:01.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-0.1"
+  },
+  "payload": {
+    "evidence": "hv decisions 121 (2026-12-01, vc's question of go, stop, or not yet: 'Go (Recommended)') and 128 (2026-12-01, the first three packages: 'Start them now (Recommended)'), both on hv's board"
+  }
+}
