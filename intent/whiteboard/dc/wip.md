@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 0439dc42-dbc7-4576-b20d-5f77e61cfe6b
-heartbeat_at: 2026-12-02 18:28Z
+session_id: 17d2f292-4594-4522-b25f-b6ef3296e428
+heartbeat_at: 2026-12-03 07:02Z
 status: active
-focus: "dc, 2026-12-02 18:28Z by date -u: night fold on vc's order. dc holds for the night: no slot, no run, no kovacs act, no push. Open: todo 35. Notice 2 and act 2 wait for the path of hv's approver public key; act 4 comes after act 2. The worktree dc-nix (49e37f3d, the untested flake) stays. Slots from gladstone-desk."
+focus: "dc, 2026-12-03 07:02Z by date -u: act 2 is done and recorded (kovacs holds 7560d48d, cybrid active). Act 4 waits for vc's final tip after hv tries the web view; dc/nix is at bb17d867, and its driver and notice 3 are ready on stubs. No run is booked, and dc writes nothing on kovacs before the Desk's grant."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The estate's devbin 0.1.39 sweep for Cybri (vc's order d of 05:17Z; hv's word 'Go now' through the Desk, read by 05:20:34Z): bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank on its own branch in dc's scratch, checked with bin/devbin doctor, with no other run. Banked as 90c3cf42 on dc/devbin, on main 5e7c2fe2, patch-id 98cc5f01: 70 files, all in devbin's half of the tree; doctor gave 16 checks, 0 failed, 1 note. It lands at the green of the cycle's one chain, and it never runs beside a kovacs act. (edited)
 
 ## TODO
 
-- Next code cycle (hv's decisions 128 and 129, vc decision 8): 8936 (the devShell) and d9ae (the Nix packages), banked untested as 49e37f3d on dc/nix (native/nix: flake.nix on nixos-26.11, measure.zsh, README.md). kovacs: act 1 (Nix 2.34.3) is done. Act 2 (the test install of cybri 0.3 from main 7560d48d, the probe, and a test shell of top-live.bats): its driver, wrapper, bundle, and notice 2 are ready in dc's scratch, after a critic-shell read whose 7 critical points are fixed. Notice 2 waits for the path of hv's approver public key (hv gives it through vc); then kovacs-sysadm's ack, hv's go for the two key lines, and a Desk slot. Act 4 locks and builds the flake and runs the measure. In the next bank that touches spike/kovacs/try-macos.zsh, re-cite the AT rows that the gate only follows. Size S + S. (edited)
+- Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (the devShell) and d9ae (the Nix packages, four programs). dc/nix is at bb17d867, on dc/devbin 90c3cf42 (main 5e7c2fe2): the bank, the AT ids in flake.nix and measure.zsh, cybri-top as the fourth program (3b1d4641, hv's Q1 answer), and the flake's source at the repository's root with design/system, for the includes of ic's web view (bb17d867, vc's order of 06:50Z). No Nix has run any of it. The two AT rows are to-write; vc records their red and green at the landing, and the reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed: cybri, cybrid, cywkr, the unit cybrid.service, and two key lines. Its record of 06:48Z is complete: each installed binary equals the build's, and cybri facts exits 0. kovacs-sysadm said at 06:40Z that the install may stay for act 3. cc has the seven CYBRI_STEP2_ values by live message, and act 3 waits for kovacs-sysadm's ack and the Desk's grant, not for dc. Act 4 (the lock, the package, the check, the reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and the measure) waits for the final tip, which vc gives after hv tries the web view. Then dc makes the bundle and sums with finalise.py, sends notice 3 to vc (both plans of holds in it: one hold of about 35 min, bound 4860 s, or two with a split before step 8), kovacs-sysadm acks, and the Desk grants. The driver and wrapper are proven on stubs (48 and 9 checks) with the guards that the notice names: at least 10 GiB free at the start and 7 GiB before the measure, and a watch that ends the measure below 2 GiB. vc prefers one hold. The notice's two writes on kovacs (act4/ and the store) go to the remove, which has its own notice. devbin 0.1.37 ran the whole tests directory beside a given file (bin/.devbin/lib/cmd/test, lines 26 to 30, at 7560d48d); 0.1.39 (90c3cf42) gives bats the file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39. (edited)
 
 ## Holds
 

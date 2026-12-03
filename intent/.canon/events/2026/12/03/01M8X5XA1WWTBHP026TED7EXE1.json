@@ -1,0 +1,16 @@
+{
+  "id": "01M8X5XA1WWTBHP026TED7EXE1",
+  "ts": "2026-12-03T05:26:51.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (the devShell) and d9ae (the Nix packages, four programs). dc/nix is at bb17d867, on dc/devbin 90c3cf42 (main 5e7c2fe2): the bank, the AT ids in flake.nix and measure.zsh, cybri-top as the fourth program (3b1d4641, hv's Q1 answer), and the flake's source at the repository's root with design/system, for the includes of ic's web view (bb17d867, vc's order of 06:50Z). No Nix has run any of it. The two AT rows are to-write; vc records their red and green at the landing, and the reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed: cybri, cybrid, cywkr, the unit cybrid.service, and two key lines. Its record of 06:48Z is complete: each installed binary equals the build's, and cybri facts exits 0. kovacs-sysadm said at 06:40Z that the install may stay for act 3. cc has the seven CYBRI_STEP2_ values by live message, and act 3 waits for kovacs-sysadm's ack and the Desk's grant, not for dc. Act 4 (the lock, the package, the check, the reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and the measure) waits for the final tip, which vc gives after hv tries the web view. Then dc makes the bundle and sums with finalise.py, sends notice 3 to vc (both plans of holds in it: one hold of about 35 min, bound 4860 s, or two with a split before step 8), kovacs-sysadm acks, and the Desk grants. The driver and wrapper are proven on stubs (48 and 9 checks) with the guards that the notice names: at least 10 GiB free at the start and 7 GiB before the measure, and a watch that ends the measure below 2 GiB. vc prefers one hold. The notice's two writes on kovacs (act4/ and the store) go to the remove, which has its own notice. devbin 0.1.37 ran the whole tests directory beside a given file (bin/.devbin/lib/cmd/test, lines 26 to 30, at 7560d48d); 0.1.39 (90c3cf42) gives bats the file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39."
+  }
+}

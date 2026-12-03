@@ -1,0 +1,17 @@
+{
+  "id": "01M8X54K4ZDH5AC9MF7HNVPCSK",
+  "ts": "2026-12-03T05:13:21.823Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan, 2026-12-03 05:13Z by date -u. dc is booted (/in-session and pickup done), with 0 live messages, no slot, no run, and no claim. State: one open item, todo 35 (8936 and d9ae, ST9bc6d82). The worktree dc-nix holds the untested bank 49e37f3d on dc/nix. Main has no change outside intent/ since 7560d48d, so act 2's bundle, driver, wrapper, and notice 2 stand as written; dc checked their four sums against notice 2 at 05:13Z and each matches. Held on hv, as before: act 2 waits for the path of hv's approver public key. When vc gives dc the path, dc reads the .pub file only, copies it into act 2's directory in dc's scratch, puts its sha256 in notice 2, and sends notice 2 to vc for the relay to kovacs-sysadm. Then kovacs-sysadm's ack and its answer to question 7, hv's go for the two key lines, and one Desk slot (heavy, alone, each lane of rhadamanth, about 25 min, bound 2460 s). kovacs-sysadm shows offline in dc's session list at 05:13Z. Work with no slot, no run, and no write to main, for vc's go: (a) a critic-shell read (subagent) of native/nix/measure.zsh at 49e37f3d, and dc's read of flake.nix and README.md against AC-8936fb24.1 and .2 and AC-d9ae02ee.1 and .2; a fix goes in a new commit on dc/nix, untested until act 4 (XS). (b) Notice 3 for act 4, in dc's scratch: nix flake lock, nix build of the package, nix flake check (the facts check), and measure.zsh in the devShell, each with its call, its bound, what it writes (/nix/store, ~/.cache/nix, the clone's native/nix/flake.lock), the disk it needs, and how it stops; it goes to vc after act 3's END (S). ic's todo 20 needs nothing from dc now: dc has no pty questions. dc starts (a) and (b) on vc's go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

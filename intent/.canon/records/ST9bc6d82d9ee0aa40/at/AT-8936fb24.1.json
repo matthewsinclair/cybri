@@ -1,0 +1,10 @@
+{
+  "id": "AT-8936fb24.1",
+  "kind": "test",
+  "file": "native/nix/measure.zsh",
+  "covers": [
+    "AC-8936fb24.1"
+  ],
+  "status": "to-write",
+  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is measure.zsh's rows of check all and test all, run on kovacs in act 4: each must exit 0 inside the devShell. The red runs first in act 4, on a throwaway commit whose devShell has no git while kovacs's own PATH has git: bin/devbin test shell tests/push-scanned.bats must fail. vc records the red and the green at the landing, from dc's END."
+}

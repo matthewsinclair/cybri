@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5YB44E45PEYGP6S4PPMQN",
+  "ts": "2026-12-03T05:27:25.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The estate's devbin 0.1.39 sweep for Cybri (vc's order d of 05:17Z; hv's word 'Go now' through the Desk, read by 05:20:34Z): bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank on its own branch in dc's scratch, checked with bin/devbin doctor, with no other run. Banked as 90c3cf42 on dc/devbin, on main 5e7c2fe2, patch-id 98cc5f01: 70 files, all in devbin's half of the tree; doctor gave 16 checks, 0 failed, 1 note. It lands at the green of the cycle's one chain, and it never runs beside a kovacs act."
+  }
+}

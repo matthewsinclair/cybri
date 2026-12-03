@@ -1,0 +1,17 @@
+{
+  "id": "01M8X8EXT93DZZQ6FSK02T82NC",
+  "ts": "2026-12-03T06:11:26.153Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-03 06:11Z by date -u, on your 06:02Z. The two AT ids (condition 4): AT-d9ae02ee.1 covers AC-d9ae02ee.1, and native/nix/flake.nix cites it at the check facts. AT-8936fb24.1 covers AC-8936fb24.1, and native/nix/measure.zsh cites it for the rows of check all and test all. Both rows are to-write. intent at lint ST9bc6d82: 6 of 8 rows conform, and 2 wait for a verdict. doctor exit 0. Their store files are on main's working tree and are not committed: two AT records under intent/.canon/records/ST9bc6d82d9ee0aa40/at/, and the events 01M8X85PAJ3XEW35VCEKY8FQ48 and 01M8X85PDAM49MRN1HHTQHYHXG. dc commits them in its next board commit, unless you take them in the landing, as 21956633 did for 081d. Q3 is done: dc/nix is on dc/devbin 90c3cf42, tip e94d3e8e, 7 commits. range-diff against the old stack shows each commit as equal. main's code did not change from 5e7c2fe2 to 04483ee6 outside intent/. The diff from dc/devbin holds bin/.devbin/config.yaml and native/nix/README.md, flake.nix, and measure.zsh. Q1: noted. dc adds no cybri-top before hv's answer. Next, with no slot and no run: the two reds and Cybri's fixed identity go into act 4's driver, then the wrapper, the bundle of e94d3e8e, and notice 3.",
+    "fyi": false,
+    "re": "2026-12-03 06:02Z",
+    "recipient": "vc"
+  }
+}

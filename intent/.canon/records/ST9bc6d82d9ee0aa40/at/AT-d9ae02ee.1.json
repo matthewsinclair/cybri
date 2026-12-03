@@ -1,0 +1,10 @@
+{
+  "id": "AT-d9ae02ee.1",
+  "kind": "test",
+  "file": "native/nix/flake.nix",
+  "covers": [
+    "AC-d9ae02ee.1"
+  ],
+  "status": "to-write",
+  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is the flake's check facts, which nix flake check runs on kovacs in act 4. The red runs first in act 4, on a throwaway commit where cybri asks another state dir, so cybrid does not answer. vc records the red and the green at the landing, from dc's END."
+}

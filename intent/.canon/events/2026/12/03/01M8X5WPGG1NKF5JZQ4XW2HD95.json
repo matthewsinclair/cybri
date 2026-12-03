@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5WPGG1NKF5JZQ4XW2HD95",
+  "ts": "2026-12-03T05:26:31.696Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-03 05:26Z by date -u: (a), finding 1 on the flake bank (ST9bc6d82, 8936). It needs a ruling before notice 3, because act 4's measure meets it.\n\nWhat is broken: AC-8936fb24.1 says that Cybri's check all and test all run green inside Cybri's devShell with no other program path. check all cannot be green there. devbin's critic gate (check critic, a part of check all) first runs intent critic --languages. The devShell has no intent binary: Intent is not in nixpkgs, and the flake's one input is nixpkgs (vc decision 8, Q2). So the gate stops with exit 127, and check all fails. devbin makes the gate active by the intent/ directory alone, not by the binary (bin/.devbin/lib/builtins, _DEVBIN_BUILTIN_NEEDS). The worker swarm meets the same gap: a job's check all runs in the project's devShell (design, section \"Project layer\").\n\nWhat the gate does today: on a committed tree nothing is staged, so it runs intent critic over no file. dc's chain of 2026-12-02 (Icff3812) printed \"nothing staged -- the critic will examine NO files\". Intent's own pre-commit gate runs the critic on the staged files of each commit, apart from devbin.\n\nOptions:\nA. Keep the critic gate out of check all in Cybri's devbin config: commands.check.options.critic.in_all: false. devbin 0.1.37 reads that key for a built-in gate (lib/resolve, option_in_all), and check all then counts the gate as skipped. Premise: on a committed tree, in a chain or in a worker's job, the gate examines no file. bin/devbin check critic still runs by name, and Intent's pre-commit gate does not change. Cost: XS for dc, one commit (on dc/nix, or in the devbin sweep bank, which changes the same config file). Each check all on rhadamanth stops asking intent to answer. Who: dc. dc recommends A.\nB. Put Intent in the devShell. Premise: Intent's public repository builds under Nix. Cost: a second input or a pinned fetch, which changes hv's answer in vc decision 8, Q2. Intent has no flake yet, and its devShell is its own team's work (decision 28, question 9). S to M for dc, and it waits on Intent's team.\nC. Narrow AC-8936fb24.1 to \"check all but critic\", and measure.zsh runs each other option by name. Cost: an AC change, and a list in measure.zsh that a new gate must join by hand. Who: vc records, dc changes measure.zsh (XS).\nD. Ask devbin's team for a critic gate that passes with no intent binary when nothing is staged. Cost: a devbin release and a re-vendor; it waits on devbin-vc.\n\ndc holds notice 3 until you rule. dc goes on with the rest of (a) (critic-shell on measure.zsh is running) and with the sweep bank (d).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
