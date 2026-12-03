@@ -7,9 +7,10 @@
 use std::io::{BufRead, BufReader, Cursor};
 use std::sync::mpsc;
 
-use cybrisvcs::fatline::swarm::SCHEMA;
+use cybrisvcs::fatline::swarm::{Reading, SCHEMA};
 use cybrisvcs::fatline::testing::{Fake, REPLY_WAIT, serving};
 use cybrisvcs::job::run::wall_clock;
+use cybrisvcs::wire::Shown;
 use serde_json::Value;
 
 use super::*;
@@ -110,6 +111,16 @@ fn empty() -> Swarm {
     at: wall_clock(),
     interval_s: None,
     hosts: Vec::new(),
+  }
+}
+
+/// Gives the job of the fake's host a cymgr of its own, so `--wide` shows a
+/// row that the default table has not. The fake's job has none, and no task.
+fn give_own(swarm: &mut Swarm) {
+  if let Some(Reading::Read(jobs)) = &mut swarm.hosts[0].jobs {
+    let mut rows = jobs.jobs.items().to_vec();
+    rows[0].own = Some(jobs.cybrid.clone());
+    jobs.jobs = Shown::all(rows);
   }
 }
 
@@ -245,7 +256,8 @@ fn a_frame_holds_the_live_json_document_of_its_sample_and_the_text_view_s_table(
     let connect = |_: &Endpoint| Client::over(connector.stream(), &peer());
     sample = Some(take(&options, &named(&[LOCAL]), &connect));
   });
-  let sample = sample.unwrap();
+  let mut sample = sample.unwrap();
+  give_own(&mut sample);
   let line = frame(&sample, options.shape).unwrap();
   assert!(!line.contains('\n'), "{line}");
   let json = document(&sample).unwrap();
@@ -256,8 +268,9 @@ fn a_frame_holds_the_live_json_document_of_its_sample_and_the_text_view_s_table(
   assert_eq!(keys, [SWARM_KEY, TABLE_KEY]);
   assert_eq!(parsed[SWARM_KEY]["schema"], SCHEMA);
   assert_eq!(parsed[SWARM_KEY]["interval_s"], options.interval_s);
-  let table = serde_json::to_value(swarm::table(&sample, options.shape)).unwrap();
-  assert_eq!(parsed[TABLE_KEY], table);
+  let table = swarm::table(&sample, options.shape);
+  assert_ne!(table, swarm::table(&sample, Shape::default()));
+  assert_eq!(parsed[TABLE_KEY], serde_json::to_value(table).unwrap());
 }
 
 /// The acceptance test AT-0.24 of STaeb93a7, for AC-0.5: a run of `--url`
@@ -269,7 +282,7 @@ fn a_frame_holds_the_live_json_document_of_its_sample_and_the_text_view_s_table(
 #[test]
 fn a_run_serves_the_page_and_the_frames_on_loopback_and_ends_at_the_stop() {
   let fake = Fake::default();
-  let options = parse(&args(&[URL])).unwrap();
+  let options = parse(&args(&[URL, CPU])).unwrap();
   let stop = AtomicBool::new(false);
   let (sender, received) = mpsc::channel();
   serving(&fake, 1, |connector| {
