@@ -1,0 +1,16 @@
+{
+  "id": "01M8XGBTXRXZKRRRA3HH6AWKC6",
+  "ts": "2026-12-03T08:29:33.496Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 47a9a40c: the bank 37f29490 on dc/nix bb17d867 (stack: dc/devbin 90c3cf42, dc/nix bb17d867), then cc's d37558ae (\"cannot reach cybrid at\"), then ic's label sweep 47a9a40c (hv decision 146, vc's order of 08:13Z after fold 36's bounce). vc accepted the list of texts whole, and the eight that ic added at 08:16Z (S2 to S4, T1 to T5). Sent to vc at 08:28Z: the sha, the 30 texts before and after (ic's scratch, swarm/url/label-sweep-built.tsv), the tests whose words change (AT-0.7 and AT-0.13 by S1, and none by S2 to S4), and the steps of hv's try with the new words. The build for the try: 01M8XG68GMSSN3CJ3M72448JG4, cargo lane, rc 0, END 08:27:21Z by date -u, sha256 cec9f94f439ce58e8b058816e03956f913fa66669adf190ddfa6731caa1ae97e; its path went to vc and the Desk by live message. hv decision 147: Google's fonts stay, AC-0.7 takes the words \"none of --cpu, --live, and --url\", and one pass of the try covers the labels and steps 3 to 7. vc creates AT-0.20 to AT-0.28 when the bank lands, from at-rows-ic.tsv (keep it). Open: hv's try, and todo 26."
+  }
+}

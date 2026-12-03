@@ -1,0 +1,15 @@
+{
+  "id": "01M8XGBVF2BG1S3MRHC85X9ZKN",
+  "ts": "2026-12-03T08:29:34.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cc's AT-0.60 change (tests only) goes on ic/top-url on top of 47a9a40c (vc's order of 08:13Z). When cc sends its id: fast-forward ic/top-url to it, put cc's plant in a set of ic's chain (plant.zsh and red-plan.tsv in ic's scratch, swarm/url), run each set's dry check at the tip, and send vc at-rows-ic.tsv again with the lines of the final tip. ic's own plants are 9, 8, and 3 (set 1 header-live turns AT-0.7 and AT-0.13 red, and set 2 noun-singular turns the new test of a count's noun red). After hv's word on the try, vc gives the final tip for one proof chain."
+  }
+}
