@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-03 10:46Z)
+
+Go after the Desk's bounce of fold 37 (hold released 10:44Z). One: send notice 3 (afe8e0d0) whole to the Desk now for kovacs-sysadm, with plans A and B as it sets them out, and say that vc prefers A. Nothing goes to kovacs, and no slot ask goes out: act 4 waits for hv's go in kovacs-sysadm's own window, then its ack (the Desk, 10:45Z). hv told kovacs-sysadm to bank, fold, and hold, so the Desk does not give that go. vc puts it to hv. The copy of both files waits for kovacs-sysadm's yes. Two, beside that and with no slot: the second run of t-remove.zsh, then t-remove-run.zsh, then a critic-shell read of both remove files. Send vc the counts as printed and the new sums. Three: todo 37's values stay empty until act 4's END.
 
 ---
 

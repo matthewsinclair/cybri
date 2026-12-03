@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-03T10:41:58Z:v0.77: vc - fold 37, act 3 is green, act 4 waits for the bounce"
+verblock: "2026-12-03T10:52:45Z:v0.78: vc - act 4 waits for hv's go, the next code cycle is in edits"
 ---
 
 # Work In Progress
@@ -10,23 +10,23 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: the Agentic Build Swarm. Act 3 on kovacs is green. Act 4 waits for the bounce of fold 37 (2026-12-03 10:26Z, the Desk), on main's b96b6f48.**
+**ST9bc6d82: the Agentic Build Swarm. Act 4, dc's Nix build and measure on kovacs (main's b96b6f48), waits for hv's go in kovacs-sysadm's window.**
 
-- Act 4: dc's Nix build and measure on kovacs, on b96b6f48. vc has read and taken dc's notice 3 and driver. After the bounce, dc sends the notice through the Desk to kovacs-sysadm. The lock commit (native/nix/flake.lock) then goes to main as its own landing.
+- After the go: kovacs-sysadm's ack, then one Desk slot (plan A, one hold, about 35 min). The lock commit (native/nix/flake.lock) then goes to main as its own landing.
 - After act 4: one remove act on kovacs takes leftovers, the install, and both key lines (decision 150). Act 3's job records go to rhadamanth first.
 - 2bc7's first image on kovacs, and gyges's update act to 0.3.
 - The pool's four limits and its architecture wait for package 55ba, with live prices. A Mac that builds Cybri needs libclang (vc's todo 49).
 
-**ST1d6c2e2: the build spike. One criterion is open, AC-0d4c4793.3. Act 3 proved it live (10 of 10), and it waits for cc's reds D1 to D7, a bats slot after the bounce.**
+**I49e8d74: OOMPolicy=kill on a job's unit, with the text sweep (hv's decision 146). One stack (cc's commits, then ic's) and one proof chain.**
 
-- Then vc records AT-0d4c4793.59 to .61 red and green, satisfies AC-0d4c4793.3, and closes 0d4c and ST1d6c2e2.
+- Before the chain, hv reads the before/after list of each changed text and tries a frozen build (hv directive 1).
 
 **STbbeccc1: Cybri/Functions. On hold, not started (hv's decision 144).**
 
 ## Upcoming Work
 
 - The web view reaches hv's installed cybri-top at the next release cut, on hv's word.
-- The next code cycle: I49e8d74 (OOMPolicy=kill on a job's unit, XS, with iflag=fullblock on the proof's dd), and a text sweep of labels in cybri's CLI and the client's errors (hv's decision 146).
+- For hv's choice: a wider sweep of the 145 other errors in cybrisvcs and cybrid that open with an article.
 - The live proof of the seal lens on a real project, which waits for devbin's own release 0.1.37 (devbin's work, not Cybri's).
 - For hv's next round: insights 2, 4, 9, and 11 of the note on FleetLayer, with the swarm; the lens records with declared filters, and the client's follow mode (decision 30).
 - A push of code needs hv's word. Commits that touch only the whiteboard, intent/.canon, intent/st, intent/issues, and intent/wip.md are pushed with no new word (hv's decision 148).

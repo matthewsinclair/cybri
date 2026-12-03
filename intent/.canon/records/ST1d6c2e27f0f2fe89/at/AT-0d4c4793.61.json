@@ -5,6 +5,6 @@
   "covers": [
     "AC-0d4c4793.3"
   ],
-  "status": "to-write",
-  "note": "to-write: runs only against the live kovacs install; red from cc's defects D1 to D7 on the kept answers, and green from the live replay, after dc's act 2."
+  "status": "green",
+  "note": "red: cc's red run 01M8XRDK17F7KZ3X0K5X9SNPBQ (2026-12-03 10:50:52Z to 10:50:57Z) on act 3's kept answers, with tests/step2.bats at sha256 5496172b: D7 (the unit still loaded) failed this test alone. The clean set passed 10 of 10, and each set executed 10 tests with 0 skipped. Green: act 3, the one live run of tests/step2.bats on kovacs (the Desk's 01M8XN55C0EG9DW12TCD65878D, 2026-12-03 10:14:03Z to 10:40:09Z): 10 of 10, 0 skipped, replay.tap sha256 691695b7."
 }

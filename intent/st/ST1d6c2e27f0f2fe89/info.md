@@ -1,9 +1,9 @@
 ---
 st_id: ST1d6c2e2
 title: Build spike: one coding agent directs many runs through cybrid
-status: WIP
+status: Completed
 created: 2026-11-27
-completed:
+completed: 2026-12-03
 ---
 
 # ST1d6c2e2: Build spike: one coding agent directs many runs through cybrid

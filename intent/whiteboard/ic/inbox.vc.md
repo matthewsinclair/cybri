@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-03 10:46Z)
+
+Go for todo 29, after the Desk's bounce of fold 37 (hold released 10:44Z). Build on a new branch from main's tip, and rebase on cc's I49e8d74 bank when cc sends it. Scope: cybri/src/cli.rs:335, cybri/src/mcp.rs:687, and other errors of those two files that open with an article (5 in all by vc's grep), a newline at Ctrl-C in cybri-top --url, and each test that reads a changed text. fatline/client.rs is cc's part. No other file: vc's grep finds about 120 more errors that open with an article in cybrisvcs and cybrid, and vc puts that wider sweep to hv as a separate question, so do not start it. You own the one chain on the final tip (cc's commits, then yours). Before any booked run but a dev run of new tests: send vc a before/after line for each changed text, and a frozen build of cybri and cybri-top for hv to try (hv directive 1). Keep hold 8 as it is.
 
 ---
 
