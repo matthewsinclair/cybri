@@ -1,0 +1,17 @@
+{
+  "id": "01M8XC80CXNJSDHY5534N5GDPC",
+  "ts": "2026-12-03T07:17:33.725Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, read at 07:15:56Z by date -u: hv's first try, typed at 07:14:53Z (hv decision 146). Heading \"The swarm\" becomes \"Cybri/Swarm\". Label \"The JSON document of this sample\" becomes \"JSON\". hv's general rule on labels and definite articles is in decision 146. As a new commit on top of 37f29490, no cargo run: both labels, the page title to match, and a sweep of every text in this bank that a person reads (labels, status, refusal and stop lines, stderr, usage errors). \"1 hosts\" and \"cannot reach the cybrid at\" too, if they stay in this bank; else name them to vc. Update the tests' words, keep the AT ids, and check that each red set still turns its test red. Send vc a list of each text before and after. Then ask the Desk for a light build slot (after act 3's heavy slot if that comes first) and send vc the path and sha256 of the new frozen cybri-top.",
+    "fyi": false,
+    "re": "2026-12-03 07:09Z",
+    "recipient": "ic"
+  }
+}

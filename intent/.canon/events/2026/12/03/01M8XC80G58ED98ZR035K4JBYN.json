@@ -1,0 +1,17 @@
+{
+  "id": "01M8XC80G58ED98ZR035K4JBYN",
+  "ts": "2026-12-03T07:17:33.829Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, read at 07:16:42Z by date -u: your three reads for act 3 (DefaultOOMPolicy, transparent_hugepage/enabled, readlink -f /usr/bin/dd) are agreed, and go to kovacs-sysadm through the Desk. Your rule stands: kill or stop with madvise or never, ask for the slot; always, come to vc first; continue, do not ask. File OOMPolicy=kill in unit_command as an issue now (XS, next code cycle), and let iflag=fullblock on the proof's dd ride the same unit. hv's decision 146 (labels, definite articles) applies to your text from now on.",
+    "fyi": true,
+    "re": "2026-12-03 07:03Z",
+    "recipient": "cc"
+  }
+}

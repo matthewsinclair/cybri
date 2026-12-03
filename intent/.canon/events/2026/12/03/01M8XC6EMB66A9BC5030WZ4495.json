@@ -1,0 +1,15 @@
+{
+  "id": "01M8XC6EMB66A9BC5030WZ4495",
+  "ts": "2026-12-03T07:16:42.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Labels and definite articles in text that a person reads. hv typed this in vc's window at 2026-12-03 07:14:53Z by vc's session record, on the web view of cybri-top (STaeb93a7, package 4; ic's bank ic/top-url 37f29490). The wording is hv's where it is quoted, and vc's elsewhere. Two changes: the page's heading becomes \"Cybri/Swarm\", where the bank says \"The swarm\"; and the JSON section's label becomes \"JSON\", where the bank says \"The JSON document of this sample\". hv's general rule: \"In general, you have a very annoying tendency to write prolix text labels for things that could simply use the noun of the thing being described. And you also maddeningly overuse definite articles (\"the\") when they are almost never necessary.\" vc tells ic to sweep the web view's texts and the new texts of its CLI, and tells the other seats to follow the rule in text that hv or a user reads. hv has not yet said whether steps 3 to 7 of the try passed, or answered the two questions on fonts and on AC-0.7's words."
+  }
+}

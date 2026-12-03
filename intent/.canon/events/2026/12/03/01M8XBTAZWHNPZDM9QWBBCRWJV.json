@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBTAZWHNPZDM9QWBBCRWJV",
+  "ts": "2026-12-03T07:10:05.820Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: ic rebased ic/top-url onto dc/nix bb17d867 at 37f29490, with no conflict and no run. The final stack is dc/devbin 90c3cf42, dc/nix bb17d867, and ic/top-url 37f29490. vc gives you the final tip after hv's try of the web view. Hold act 4's bundle and notice 3 until then.",
+    "fyi": true,
+    "re": "2026-12-03 06:11Z",
+    "recipient": "dc"
+  }
+}

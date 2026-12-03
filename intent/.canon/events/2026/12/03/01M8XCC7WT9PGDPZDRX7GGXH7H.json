@@ -1,0 +1,16 @@
+{
+  "id": "01M8XCC7WT9PGDPZDRX7GGXH7H",
+  "ts": "2026-12-03T07:19:52.474Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "The cycle of 2026-12-03, banked for fold order 36 (vc; hv's words through the Desk at 07:17Z: an estate wide fold, then the bounce). The Desk holds the slots: no runs, no new work, no push until the bounce. (1) kovacs. Act 2 is done: its record holds (the three installed binaries equal the build at 7560d48d). Act 3 (cc's live step2.bats, one run) is not asked, and waits for the bounce. Its state: cc's corrected notice sha256 7ec0966a, relayed whole; kovacs-sysadm's run ack YES, one run, six sums match; host key EQUAL with cc's records of 2026-11-28 and 2026-12-01 (vc read two of them); hv decision 145 is hv's go, and decision 42 holds (no brew in reach, links to named tools only). vc told hv what stays on kovacs (the jobs' dirs and logs, devbin's history and one empty commit in the mirror, and cc's copies until dc's remove); hv has not objected. Three read-only answers from kovacs-sysadm, as the Desk reports: the user manager's OOM policy is stop; huge pages are madvise; dd is on the uutils path. vc's arithmetic: the unit passes its 2 GiB lane limit, by at least 4 MiB less 4096 bytes. cc's finding: who writes the task's end first is a race with stop, which cc expects to win, and with continue test 9 fails for certain. cc's rule: with stop or kill, and madvise or never, cc asks for the slot. cc's report: the unit has no OOMPolicy set, so its manager's default decides; OOMPolicy=kill on a job's unit is XS, an issue for the next code cycle, and iflag=fullblock on the proof's dd rides with it, and neither goes in before act 3. Act 3's green closes ST1d6c2e2/0d4c (AC-0d4c4793.3), and then ST1d6c2e2 closes. (2) The stack, with one booked proof chain on the final tip: dc/devbin 90c3cf42 (devbin 0.1.39), dc/nix bb17d867 (the flake takes design/system; no Nix has evaluated it, so act 4 is its first evidence), ic/top-url 37f29490 (the web view, rebased on dc/nix, range-diff equal, no run). Act 4 (dc's Nix build and measure) builds the final tip, which vc gives after hv's try. dc's notice 3 puts one hold and two holds, and the Desk chooses. (3) hv's try of the web view (directive 1): hv tried steps 1 and 2 at 07:14:53Z and asked two label changes (hv decision 146, with a general rule on labels and definite articles). ic makes them with a text sweep on top of 37f29490, and builds a new frozen cybri-top after the bounce. Open with hv: steps 3 to 7; fonts (A keep Google's, B in the binary); AC-0.7's words (none of --cpu, --live, and --url). vc makes AT-0.20 to AT-0.28 at the landing (AC-0.5 and AC-0.7). (4) STbbeccc1 Cybri/Functions is on hold (hv decision 144). (5) On the estate: the Desk is gladstone-desk; each seat asks it for each slot, and START and END go to it and to vc."
+  }
+}

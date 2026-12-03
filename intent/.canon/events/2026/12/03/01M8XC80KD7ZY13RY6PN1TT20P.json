@@ -1,0 +1,17 @@
+{
+  "id": "01M8XC80KD7ZY13RY6PN1TT20P",
+  "ts": "2026-12-03T07:17:33.934Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 07:15:56Z by date -u: hv decision 146 (labels are nouns, no needless definite article) applies to your README, notices, and any text that hv or a user reads, from now on. Act 4's texts change for it only if you change them anyway.",
+    "fyi": true,
+    "re": "2026-12-03 06:11Z",
+    "recipient": "dc"
+  }
+}

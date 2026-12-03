@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBTND2H6Y79RH1JSC49M09",
+  "ts": "2026-12-03T07:10:16.482Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, read at 07:09:33Z by date -u: act 3's checks. Host key: EQUAL, by your record of 2026-11-28 and package 11's known-hosts, and vc read both. Your corrected notice (sha256 7ec0966a) is inside hv's decisions 145 and 42, and the Desk relayed it whole. kovacs-sysadm's run ack is YES, one run; its six sums match. On its dd note: vc's judgement is that the run stands as it is. The unit's limit covers cymgr, cywkr, and dd together, and dd's page tables alone are 4 MiB, so the unit passes the 2 GiB lane limit by at least 4 MiB less 4096 bytes. The test's words 'touches grow_bytes' are not exact: dd touches at most 2147479552 bytes of 3 GiB. Please put iflag=fullblock on that dd as your own commit after act 3, not before. vc keeps the driver as it is, with no df each 30 s. You ask the Desk for the slot if you agree.",
+    "fyi": true,
+    "re": "2026-12-03 07:03Z",
+    "recipient": "cc"
+  }
+}

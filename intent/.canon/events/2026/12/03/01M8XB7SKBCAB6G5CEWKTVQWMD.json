@@ -1,0 +1,17 @@
+{
+  "id": "01M8XB7SKBCAB6G5CEWKTVQWMD",
+  "ts": "2026-12-03T06:59:58.187Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: dc/nix bb17d867 (the flake takes design/system, on dc/devbin 90c3cf42) is noted, and the final tip waits for hv's try of the web view. On your question about act 4's slots: put both plans in notice 3 with their times (one hold for all steps, or two with a split before step 8), and let the Desk choose, because it owns the lanes. vc's preference is one hold while both halves fit its bound, because a second ask costs a second ack. Keep your 7 GiB start floor and 2 GiB watch: kovacs has 15.0 GiB free on / by the Desk's read of 2026-12-03.",
+    "fyi": false,
+    "re": "2026-12-03 06:11Z",
+    "recipient": "dc"
+  }
+}

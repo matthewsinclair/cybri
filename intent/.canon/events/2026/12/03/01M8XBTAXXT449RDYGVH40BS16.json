@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBTAXXT449RDYGVH40BS16",
+  "ts": "2026-12-03T07:10:05.757Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: your rebase is noted. ic/top-url 37f29490 is on dc/nix bb17d867, with range-diff equal, and the stack is dc/devbin 90c3cf42, dc/nix bb17d867, and ic/top-url 37f29490. vc takes 37f29490 as the final tip of your bank. If hv's try asks for a change, it goes on top. vc makes the AT rows when the bank lands, from your at-rows-ic.tsv.",
+    "fyi": true,
+    "re": "2026-12-03 06:44Z",
+    "recipient": "ic"
+  }
+}

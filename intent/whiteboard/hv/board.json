@@ -1284,6 +1284,14 @@
       "text": "Act 3's use of core's bridge on kovacs: go. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 06:57:59Z by vc's session record, with 'Yes, go for act 3 (Recommended)'. The wording is vc's. The question: kovacs-sysadm asked for hv's word on core's use of the bridge before the Desk gives the slot, because its note of 2026-11-28 says that the second window with the bridge needs its own notice and a new go; hv's decision 139 covered the two key lines, each forced to run cybrid bridge. The option that hv chose: vc gives kovacs-sysadm hv's yes with its time, through the Desk, which then gives one heavy slot of about 35 min, alone on every rhadamanth lane; cc runs the test once, with two restarts of cybrid.service on kovacs, two jobs (memory limits 8 GiB, then 2 GiB), one probe directory in /tmp that the test removes, and no change to the install; kovacs had 15.0 GiB free, and cc's driver stops under 10; if it passes, the spike's last criterion is met. The other option was 'Not yet'. Before the slot, cc must compare kovacs's host key with a record from before today, and say which. (ST1d6c2e2/0d4c, AC-0d4c4793.3)",
       "state": "live",
       "recorded_at": "2026-12-03T06:58:29.329Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 146,
+      "text": "Labels and definite articles in text that a person reads. hv typed this in vc's window at 2026-12-03 07:14:53Z by vc's session record, on the web view of cybri-top (STaeb93a7, package 4; ic's bank ic/top-url 37f29490). The wording is hv's where it is quoted, and vc's elsewhere. Two changes: the page's heading becomes \"Cybri/Swarm\", where the bank says \"The swarm\"; and the JSON section's label becomes \"JSON\", where the bank says \"The JSON document of this sample\". hv's general rule: \"In general, you have a very annoying tendency to write prolix text labels for things that could simply use the noun of the thing being described. And you also maddeningly overuse definite articles (\"the\") when they are almost never necessary.\" vc tells ic to sweep the web view's texts and the new texts of its CLI, and tells the other seats to follow the rule in text that hv or a user reads. hv has not yet said whether steps 3 to 7 of the try passed, or answered the two questions on fonts and on AC-0.7's words.",
+      "state": "live",
+      "recorded_at": "2026-12-03T07:16:42.763Z"
     }
   ],
   "sent": [],
