@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y4240S7SKHWKEJ08NJKPA3",
+  "ts": "2026-12-03T14:13:46.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Other items of dc, with no slot and no run open. (1) 2bc7 (worker layer, one NixOS module, one real job in a local VM): plan-2bc7.md 4e1fbea2 in dc's scratch (20261203) is the one-page plan that vc has. It goes to hv by vc after act 4's END as it stands, with A for 8936 as dc's recommendation; its one read for kovacs-sysadm stays unsent until then. Nothing of it has started. (2) Issue Ibbd3a2e (cybri_unit_active: exit 4 of systemctl, for a unit that is not there, is not active): dc's commit is last on both of cc's chain tips, dc/unit-active-both 931b4917 (on 732145c2) and dc/unit-active-one ccc737b7 (on 35087649). It waits for hv's try of the wider sweep, cc's chain, and vc's landing; then dc closes Ibbd3a2e and removes its worktree (dc's scratch, worktrees/unit-active, clean at the fold) by the folding checks. (3) Small, after act 4's END, in one commit of its own with a word to ic and vc: the flake.nix and README comment on SSL_CERT_FILE, native/nix/README.md on the nix-shell dirs, and spike/kovacs/README.md on the work directory. (4) kovacs after act 4: cc's hold 12 (Linux halves of AT-0.59 to AT-0.61) and hold 13 (act 3's answers) wait for todo 35's END and todo 37."
+  }
+}
