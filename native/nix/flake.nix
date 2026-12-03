@@ -9,7 +9,7 @@
 # - checks: the built cybrid serves a policy, and the built cybri gets its
 #   answer to facts (AC-d9ae02ee.1).
 # - devShells: each program that bin/devbin's verbs and the bats suites call
-#   (WP-8936), and GNU time for the measure (measure.zsh).
+#   (WP-8936), and a CA bundle. measure.zsh runs each verb in it.
 #
 # The one input is nixpkgs at its newest stable release branch, and the
 # systems are named here by hand (vc decision 8, Q2). The Rust is the one of
@@ -169,8 +169,6 @@
             # SSL_CERT_FILE, so cargo and git reach their hosts over TLS with no
             # file from the host.
             cacert
-            # The measure.
-            time
           ];
         };
       });

@@ -28,15 +28,19 @@ The check starts the built cybrid with a test policy from `tests/step1-policy.ba
 nix develop ./native/nix
 ```
 
-The devShell holds each program that `bin/devbin`'s verbs and the bats suites call, and GNU time.
+The devShell holds each program that `bin/devbin`'s verbs and the bats suites call, and a CA bundle, so that cargo and git reach their hosts over TLS.
 
 ## Measure a build
+
+On a Linux host, from a new clone at a commit that holds `native/nix/flake.lock`:
 
 ```zsh
 zsh native/nix/measure.zsh <out dir>
 ```
 
-It runs `bin/devbin build`, `check all`, and `test all` inside the devShell with no other program path. It records the host, the revision, each verb's exit, its peak memory, its CPU time, and its elapsed time in `<out dir>/record.tsv` (WP-8936). It stops before any verb when the tree has changes that are not committed.
+The out dir must be new, and outside the clone. The script runs `bin/devbin build`, `check all`, and `test all` inside the devShell, each one in a systemd user scope of its own. It records the host, the revision, the host's cores, each verb's exit, its peak memory, its user and system CPU time, and its elapsed time in `<out dir>/record.tsv` (WP-8936). The peak and the CPU time come from the scope's cgroup, as cymgr reads a job's peak, so they count each process of the verb.
+
+It stops before any verb when the tree has changes that are not committed, when `flake.lock` is not committed, or when `native/rust/target` is there, because the build would then not be cold. It needs `nix`, `systemd-run`, `git`, and coreutils on the host, cgroup v2, and the memory controller in the user's scopes. The verbs still read the files under `HOME`, eg `~/.cargo/config.toml`, `~/.gitconfig`, and cargo's registry.
 
 ## Update the lock
 
