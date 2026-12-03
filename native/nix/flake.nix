@@ -71,7 +71,9 @@
 
       # facts <pkgs> <package>: the package's cybrid serves a policy from
       # step1_policy (tests/step1-policy.bash, the one writer of a test
-      # policy), and its cybri asks it for facts. The answer is the check's
+      # policy), and its cybri asks it for facts. The answer must name the
+      # policy's host, step1, and the system linux, and cybrid must stop with
+      # 0 at SIGTERM, as its serve mode does. The answer is the check's
       # output.
       facts =
         pkgs: package:
@@ -102,8 +104,18 @@
               sleep 0.3
             done
             kill "$pid"
-            wait "$pid" || true # cybrid ends at SIGTERM with a status of its own
-            jq -e 'type == "object"' "$TMPDIR/facts.json" >/dev/null
+            stopped=0
+            wait "$pid" || stopped=$?
+            if [ "$stopped" -ne 0 ]; then
+              echo "cybrid exited with $stopped at SIGTERM, not 0" >&2
+              cat "$TMPDIR/cybrid.err" >&2
+              exit 1
+            fi
+            if ! jq -e '.host == "step1" and .os == "linux"' "$TMPDIR/facts.json" >/dev/null; then
+              echo "the facts do not name the host step1 and the system linux" >&2
+              cat "$TMPDIR/facts.json" >&2
+              exit 1
+            fi
             cp "$TMPDIR/facts.json" "$out"
           '';
     in
