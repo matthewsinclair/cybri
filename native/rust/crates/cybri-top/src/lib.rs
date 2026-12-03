@@ -7,7 +7,8 @@
 //! time ([`sample`]), and prints what fatline's swarm makes of the answers
 //! (`cybrisvcs::fatline::swarm`). It writes nothing on any host: it calls
 //! `hello`, `facts`, and `jobs`, which only read. With `--live`, it reads
-//! and prints again each interval ([`live`]).
+//! and prints again each interval ([`live`]). With `--url`, it serves the
+//! view to a browser on loopback alone ([`web`]).
 
 use std::ffi::{OsStr, OsString};
 use std::fmt::Display;
@@ -49,12 +50,15 @@ pub const JSON: &str = "--json";
 /// The flag that reads and prints again each interval, until it is
 /// stopped.
 pub const LIVE: &str = "--live";
+/// The flag that serves the view to a browser, on loopback alone, until it
+/// is stopped.
+pub const URL: &str = "--url";
 
 /// The flags that take a value.
 const VALUED: [&str; 4] = [HOSTS, ENDED, BUDGET, INTERVAL];
 
 /// The flags that take none.
-const SWITCHES: [&str; 4] = [WIDE, CPU, JSON, LIVE];
+const SWITCHES: [&str; 5] = [WIDE, CPU, JSON, LIVE, URL];
 
 /// The seconds between two samples when `--interval` names none.
 pub const INTERVAL_DEFAULT_S: u64 = 2;
@@ -77,10 +81,13 @@ const LIST_EXIT: u8 = 1;
 /// A host's fault when the thread that read it stopped.
 const STOPPED: &str = "the read of the host stopped";
 
+/// What `--url` writes on stderr, under the URL that it prints on stdout.
+const SERVING: &str = "open the URL above in a browser on this computer. Ctrl-C stops the server.";
+
 /// How cybri-top is used, with each flag from its one home.
 pub fn usage() -> String {
   format!(
-    "usage: {NAME} [{HOSTS} <file>] [{ENDED} <count>] [{WIDE}] [{BUDGET} <bytes>] [{CPU}] [{INTERVAL} <seconds>] [{JSON}] [{LIVE}]\n"
+    "usage: {NAME} [{HOSTS} <file>] [{ENDED} <count>] [{WIDE}] [{BUDGET} <bytes>] [{CPU}] [{INTERVAL} <seconds>] [{JSON}] [{LIVE}] [{URL}]\n"
   )
 }
 
@@ -93,12 +100,15 @@ pub struct Options {
   pub jobs: JobsOf,
   /// The shape of the text view.
   pub shape: Shape,
-  /// The seconds between two samples, with `--cpu` or `--live`.
+  /// The seconds between two samples, with `--cpu`, `--live`, or `--url`.
   pub interval_s: u64,
   /// JSON in the place of the text view.
   pub json: bool,
   /// A sample each interval, until it is stopped.
   pub live: bool,
+  /// The view in a browser, with a sample each interval, until it is
+  /// stopped.
+  pub url: bool,
 }
 
 /// Why the arguments are refused.
@@ -124,16 +134,20 @@ pub enum UsageError {
     why: String,
   },
   /// `--interval` with nothing that samples twice.
-  #[error("{INTERVAL} needs {CPU} or {LIVE}: with neither, {NAME} takes one sample")]
+  #[error("{INTERVAL} needs {CPU}, {LIVE}, or {URL}: with none of them, {NAME} takes one sample")]
   IntervalUnused,
+  /// `--url` with `--json` or `--live`, which are outputs of their own.
+  #[error("{URL} serves the view to a browser, so it takes neither {JSON} nor {LIVE}")]
+  UrlAlone,
   /// `--live` with no `--json`, and no terminal on stdout.
   #[error("{LIVE} needs a terminal: add {JSON} for one JSON document a line, or drop {LIVE}")]
   NoTerminal,
 }
 
 /// Reads cybri-top's arguments, without `argv[0]`. Each flag comes at most
-/// once, and `--interval` comes only with `--cpu` or `--live`, so cybri-top
-/// takes no flag that it does not use.
+/// once, `--interval` comes only with `--cpu`, `--live`, or `--url`, and
+/// `--url` comes with neither `--json` nor `--live`, so cybri-top takes no
+/// flag that it does not use.
 pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
   let mut valued: Vec<(&'static str, String)> = Vec::new();
   let mut switches: Vec<&'static str> = Vec::new();
@@ -157,9 +171,14 @@ pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
   }
   let value = |flag: &str| value_of(&valued, flag);
   let cpu = switches.contains(&CPU);
+  let json = switches.contains(&JSON);
   let live = switches.contains(&LIVE);
-  if value(INTERVAL).is_some() && !cpu && !live {
+  let url = switches.contains(&URL);
+  if value(INTERVAL).is_some() && !cpu && !live && !url {
     return Err(UsageError::IntervalUnused);
+  }
+  if url && (json || live) {
+    return Err(UsageError::UrlAlone);
   }
   let interval_s = match value(INTERVAL) {
     Some(given) => interval(given)?,
@@ -177,8 +196,9 @@ pub fn parse(args: &[OsString]) -> Result<Options, UsageError> {
       cpu,
     },
     interval_s,
-    json: switches.contains(&JSON),
+    json,
     live,
+    url,
   })
 }
 
@@ -310,7 +330,7 @@ pub fn take(
   hosts: &[(String, Endpoint)],
   connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
 ) -> Swarm {
-  let repeats = options.shape.cpu || options.live;
+  let repeats = options.shape.cpu || options.live || options.url;
   Swarm {
     schema: SCHEMA,
     at: wall_clock(),
@@ -338,11 +358,18 @@ pub fn swarm(
   second
 }
 
+/// The JSON document of a sample, on one line: the one form of the swarm
+/// that `--json` and `--live --json` print, and that each frame of `--url`
+/// holds.
+pub fn document(swarm: &Swarm) -> serde_json::Result<String> {
+  serde_json::to_string(swarm)
+}
+
 /// What cybri-top prints of a swarm: its JSON on one line, or the text
 /// view.
 pub fn printed(swarm: &Swarm, options: &Options) -> Result<String, serde_json::Error> {
   if options.json {
-    Ok(serde_json::to_string(swarm)? + "\n")
+    Ok(document(swarm)? + "\n")
   } else {
     Ok(swarm::text(&swarm::table(swarm, options.shape)))
   }
@@ -397,6 +424,9 @@ pub fn main(args: &[OsString]) -> ExitCode {
   if options.live {
     return live_main(&options, &hosts, &connect);
   }
+  if options.url {
+    return url_main(&options, &hosts, &connect);
+  }
   let swarm = swarm(&options, &hosts, &connect, &thread::sleep);
   match printed(&swarm, &options) {
     Ok(text) => {
@@ -416,17 +446,53 @@ fn live_main(
   hosts: &[(String, Endpoint)],
   connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
 ) -> ExitCode {
-  let stop = Arc::new(AtomicBool::new(false));
-  if let Err(error) = live::on_signals(&stop) {
-    eprintln!("{NAME}: cannot take SIGINT and SIGTERM: {error}");
-    return ExitCode::FAILURE;
-  }
+  let stop = match signal_stop() {
+    Ok(stop) => stop,
+    Err(exit) => return exit,
+  };
   let ran = if options.json {
     let wait = |interval: Duration| live::waited(&stop, interval);
     live::stream(options, hosts, connect, &mut io::stdout().lock(), &wait)
   } else {
     live::screen(options, hosts, connect, &stop)
   };
+  exit_of(ran)
+}
+
+/// Runs `--url` until SIGINT or SIGTERM: prints the page's URL, with its
+/// token, on stdout, and serves the page and its stream on loopback.
+fn url_main(
+  options: &Options,
+  hosts: &[(String, Endpoint)],
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+) -> ExitCode {
+  let stop = match signal_stop() {
+    Ok(stop) => stop,
+    Err(exit) => return exit,
+  };
+  let announce = |url: &str| {
+    println!("{url}");
+    eprintln!("{NAME}: {SERVING}");
+  };
+  exit_of(web::run(options, hosts, connect, &stop, &announce))
+}
+
+/// A stop that SIGINT and SIGTERM set, or the exit of a run that cannot
+/// take them.
+fn signal_stop() -> Result<Arc<AtomicBool>, ExitCode> {
+  let stop = Arc::new(AtomicBool::new(false));
+  match live::on_signals(&stop) {
+    Ok(()) => Ok(stop),
+    Err(error) => {
+      eprintln!("{NAME}: cannot take SIGINT and SIGTERM: {error}");
+      Err(ExitCode::FAILURE)
+    }
+  }
+}
+
+/// The exit of a run that a signal ends: success, or failure with its error
+/// on stderr.
+fn exit_of(ran: io::Result<()>) -> ExitCode {
   match ran {
     Ok(()) => ExitCode::SUCCESS,
     Err(error) => {
@@ -437,6 +503,7 @@ fn live_main(
 }
 
 pub mod live;
+pub mod web;
 
 #[cfg(test)]
 mod tests;

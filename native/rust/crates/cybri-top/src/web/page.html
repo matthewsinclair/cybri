@@ -1,0 +1,210 @@
+<!doctype html>
+<!--
+  The page of cybri-top --url (STaeb93a7, AC-0.5). cybri-top fills each
+  mark in double braces before it serves the page: the design system's
+  tokens and components, the nonce that lets this page's own script and
+  styles run, and the names that the page shares with web.rs. The page
+  holds no data and no token. It draws the table of each frame of the
+  stream, which is the table that the terminal shows, and it sets each
+  text with textContent alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{name}}</title>
+    <link rel="icon" href="data:," />
+    <style nonce="{{nonce}}">
+{{style}}
+    </style>
+    <style nonce="{{nonce}}">
+      main {
+        box-sizing: border-box;
+        max-width: var(--page-w);
+        margin: 0 auto;
+        padding: var(--s5);
+        display: grid;
+        gap: var(--s4);
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--s3);
+      }
+      h1 {
+        margin: 0;
+      }
+      .lines {
+        margin: 0;
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .wide {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        white-space: nowrap;
+        padding: var(--s1) var(--s3);
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        white-space: pre;
+        padding: var(--s1) var(--s3);
+      }
+      tr.note td {
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+      }
+      details .log {
+        margin-top: var(--s3);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bar">
+        <h1 class="title">The swarm</h1>
+        <span id="said" class="label">Connecting</span>
+      </div>
+      <pre id="header" class="card mono lines"></pre>
+      <div class="card wide">
+        <table class="mono">
+          <thead id="columns"></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <details class="card">
+        <summary class="label">The JSON document of this sample</summary>
+        <pre id="json" class="log"></pre>
+      </details>
+    </main>
+    <script nonce="{{nonce}}">
+      "use strict";
+      (() => {
+        const name = "{{name}}";
+        const stream = "{{stream}}";
+        const key = "{{key}}";
+        const kept = name + " " + key;
+        const printed = "the URL that " + name + " printed";
+        const again = " Start " + name + " again, and open the URL that it prints.";
+        const byId = (id) => document.getElementById(id);
+        const said = (words) => {
+          byId("said").textContent = words;
+        };
+
+        // Dark first, as the design system says, and light when the
+        // system asks for light.
+        const light = window.matchMedia("(prefers-color-scheme: light)");
+        const theme = () => {
+          if (light.matches) {
+            document.documentElement.dataset.theme = "light";
+          } else {
+            delete document.documentElement.dataset.theme;
+          }
+        };
+        theme();
+        light.addEventListener("change", theme);
+
+        // The token comes in the URL's fragment, which the browser never
+        // sends. The page keeps it for this tab, so a reload still has it,
+        // and takes it out of the address bar.
+        const token = () => {
+          const given = new URLSearchParams(location.hash.slice(1)).get(key);
+          if (given) {
+            sessionStorage.setItem(kept, given);
+            history.replaceState(null, "", location.pathname);
+            return given;
+          }
+          return sessionStorage.getItem(kept);
+        };
+
+        // One row of cells, each with its text.
+        const row = (tag, cells) => {
+          const line = document.createElement("tr");
+          for (const text of cells) {
+            const cell = document.createElement(tag);
+            cell.textContent = text;
+            line.append(cell);
+          }
+          return line;
+        };
+
+        // One frame: the terminal's table of the sample, with each note on
+        // a row of its own under its row, and the sample's JSON document.
+        const draw = (frame) => {
+          const table = frame["{{table}}"];
+          byId("header").textContent = table.header.join("\n");
+          const columns = row("th", table.columns);
+          for (const cell of columns.children) {
+            cell.className = "label";
+          }
+          byId("columns").replaceChildren(columns);
+          const rows = [];
+          table.rows.forEach((cells, place) => {
+            rows.push(row("td", cells));
+            const note = table.notes[place];
+            if (note !== undefined) {
+              const line = row("td", [note]);
+              line.className = "note";
+              line.firstChild.colSpan = table.columns.length;
+              rows.push(line);
+            }
+          });
+          byId("rows").replaceChildren(...rows);
+          byId("json").textContent = JSON.stringify(frame["{{swarm}}"], null, 2);
+          said("Live");
+        };
+
+        // The stream: one frame on each line, until the stream ends.
+        const read = async (given) => {
+          const answer = await fetch(stream, {
+            headers: { Authorization: "Bearer " + given },
+            cache: "no-store",
+          });
+          if (answer.status === 401) {
+            said("Refused: the token is not the token of this run. Open " + printed + ".");
+            return;
+          }
+          if (!answer.ok) {
+            said("Refused: " + name + " gave " + answer.status + ".");
+            return;
+          }
+          const reader = answer.body.getReader();
+          const text = new TextDecoder();
+          let held = "";
+          for (;;) {
+            const part = await reader.read();
+            if (part.done) {
+              break;
+            }
+            held += text.decode(part.value, { stream: true });
+            let end = held.indexOf("\n");
+            while (end >= 0) {
+              draw(JSON.parse(held.slice(0, end)));
+              held = held.slice(end + 1);
+              end = held.indexOf("\n");
+            }
+          }
+          said("Stopped: " + name + " ended the stream." + again);
+        };
+
+        const given = token();
+        if (!given) {
+          said("No token: open " + printed + ", with its #" + key + " part.");
+          return;
+        }
+        read(given).catch((error) => {
+          said("Stopped: " + error.message + "." + again);
+        });
+      })();
+    </script>
+  </body>
+</html>

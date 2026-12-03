@@ -76,6 +76,7 @@ AC-a5eb5e67.1 stays as it is: one Claude runs steps 1 and 2 through the tools, w
 - `--wide`: a row for each task, and for each job's own cymgr.
 - `--budget <bytes>`: the budget of each host's answer to `jobs`.
 - `--cpu`: the CPU values, from two samples an interval apart. With none, one sample and no CPU value.
-- `--interval <seconds>`: the time between the two samples, from 1 to 60, 2 by default. It needs `--cpu` or `--live`.
+- `--interval <seconds>`: the time between the two samples, from 1 to 60, 2 by default. It needs `--cpu`, `--live`, or `--url`.
 - `--json`: one JSON document, `cybri.swarm/1`, in the place of the text view.
 - `--live`: a sample each interval, drawn on the terminal's alternate screen until `q` or Ctrl-C, or with `--json` one JSON document a line until the reader closes the pipe or SIGINT. With `--live`, `--interval` is the time between two samples.
+- `--url`: the view in a browser. `cybri-top` prints the page's URL, with a new token in its fragment, and serves the page and its stream on loopback alone until Ctrl-C or SIGTERM. Each line of the stream holds the `--live --json` document of one sample and the text view's table of it, one each interval. It takes neither `--json` nor `--live`.

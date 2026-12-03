@@ -12,13 +12,13 @@ use serde_json::Value;
 use super::*;
 
 /// The arguments as cybri-top takes them.
-fn args(words: &[&str]) -> Vec<OsString> {
+pub(crate) fn args(words: &[&str]) -> Vec<OsString> {
   words.iter().map(OsString::from).collect()
 }
 
 /// The hosts of a test, each at a socket that no test connects to: the
 /// connector of the served fake stands in for each.
-fn named(names: &[&str]) -> Vec<(String, Endpoint)> {
+pub(crate) fn named(names: &[&str]) -> Vec<(String, Endpoint)> {
   let endpoint = |name: &str| Endpoint::Socket(PathBuf::from(format!("/nowhere/{name}.sock")));
   names
     .iter()
@@ -40,7 +40,7 @@ fn the_usage_names_each_flag_and_a_flag_that_is_not_used_is_refused() {
   let refused = [
     vec![INTERVAL, given.as_str()],
     vec![CPU, CPU],
-    vec!["--url"],
+    vec!["--web"],
     vec![CPU, INTERVAL, "0"],
     vec![HOSTS],
   ];

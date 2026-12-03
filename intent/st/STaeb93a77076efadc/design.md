@@ -21,10 +21,10 @@ The view is its own binary, `cybri-top`, beside `cybri`, `cybrid`, and `cywkr`. 
 
 ```sh
 cybri-top [--hosts <file>] [--ended <count>] [--wide] [--budget <bytes>]
-          [--cpu] [--live] [--interval <seconds>] [--json]
+          [--cpu] [--live] [--interval <seconds>] [--json] [--url]
 ```
 
-One set of data, the swarm, has three outputs (hv's points 1 and 4): the text snapshot, the live view, and JSON. `--cpu` adds the CPU values to each:
+One set of data, the swarm, has four outputs (hv's points 1, 3, and 4): the text snapshot, the live view, JSON, and the web view. `--cpu` adds the CPU values to each:
 
 | Flags           | Output                                                                                         |
 | --------------- | ---------------------------------------------------------------------------------------------- |
@@ -33,17 +33,18 @@ One set of data, the swarm, has three outputs (hv's points 1 and 4): the text sn
 | `--live`        | The same view, full screen, drawn again each interval until `q` or Ctrl-C, as `top` does.      |
 | `--json`        | One JSON document of the swarm, then exit.                                                     |
 | `--live --json` | One JSON document each interval, one on each line (JSON Lines), until Ctrl-C or a closed pipe. |
+| `--url`         | A web page of the same view on loopback alone, with a token, drawn each interval until Ctrl-C. |
 
 - With no `--hosts`, the swarm is the local cybrid, at the socket that `fatline::client::socket_path_from_env` gives.
 - With `--hosts <file>`, the swarm is each host that the file names. It is the same file, in the same form, that `cybri mcp --hosts` reads. The reader of that file moves out of `mcp.rs` to one home in `cybrisvcs` that both binaries call (Highlander).
 - The view shows live jobs only. `--ended <count>` also shows each host's most recent ended jobs, at most that many (cc's C2).
 - `--wide` gives one line for each task under its job. `--live` takes it too.
 - `--cpu` gives the CPU values (hv's decision 114, on H2). With no `--cpu`, no output has a CPU value, and the host reads no CPU counter. The snapshot and `--json` then take one sample and return at once.
-- `--interval <seconds>` is the time between two samples: default 2, at least 1, at most 60. It is a refusal with neither `--cpu` nor `--live`, so `cybri-top` takes no flag that it does not use.
+- `--interval <seconds>` is the time between two samples: default 2, at least 1, at most 60. It is a refusal with none of `--cpu`, `--live`, and `--url`, so `cybri-top` takes no flag that it does not use.
 - `--live` follows the same rule as the other outputs: it shows CPU only with `--cpu`. With `--cpu`, its first frame shows "-" for CPU, and each later frame the percent since the frame before. This is vc's answer to V4.
 - `--live` without `--json` needs a terminal on stdout. Without one, `cybri-top` refuses, and the next step names `--json` or the snapshot.
 - `--budget` is the budget of each answer from a host, as `cybri`'s verbs take it.
-- `--url` is out of this cut. The web view comes after points 1, 2, and 4 (hv's point 3): see "The web view, later".
+- `--url` serves the same view to a browser on this computer, on loopback alone (hv's point 3, package 4). It takes neither `--json` nor `--live`, which are outputs of their own: see "The web view".
 
 ## Discovery: how `cybri-top` finds each part
 
@@ -152,9 +153,24 @@ One new read method, `jobs`, with the MCP tool `cybri_jobs` and cybri's verb `jo
 - `jobs` takes `cpu`, true or false, and `ended`, a count. With `cpu` false, the host reads no CPU counter, and the answer has no CPU field (decision 114).
 - It reads the book, each job's record, and the system, and writes nothing.
 
-## The web view, later (hv's points 3 and 5)
+## The web view (hv's points 3 and 5)
 
-It waits for packages 1 to 3. It then is one static page, built into the binary, with no script from a CDN, that reads the JSON Lines of `--live --json` and draws the graph, as `intent estate status --url` does. `cybri-top --url` serves it on loopback alone, with a token in the URL's fragment. Its criterion is AC-0.5 in its new form, and it is package 4.
+Package 4 builds it, on hv's decision 136 of 2026-12-03. Its criterion is AC-0.5. `cybri-top --url` prints the URL of one page. It then serves the page and its stream on loopback alone until Ctrl-C or SIGTERM, as `intent estate status --url` does. It takes `--hosts`, `--ended`, `--wide`, `--cpu`, `--interval`, and `--budget` as the other outputs do. The code is in `cybri-top/src/web.rs`, and the page in `cybri-top/src/web/page.html`.
+
+- The stream: `GET /swarm` gives one line each interval from the loop of `--live --json` (`live::lines`). Each line is one JSON object with two keys. `swarm` is the `--live --json` document of the sample, byte for byte. `table` is the text view's table of the same sample, the serde form of `swarm::table`. So the page renders nothing of its own, and the one render stays in Rust (Highlander). vc accepted this form on 2026-12-03.
+- The page: one static page, built into the binary. It holds the design system's `tokens.css` and `components.css`, and it loads no script from elsewhere. It draws each frame's table, with each note on a row under its row, and shows the sample's JSON document in a part that opens. It sets each text with `textContent` alone. It is dark first, and light when the system asks for light. Its one load from elsewhere is the fonts that `tokens.css` names.
+- The token: `TOKEN_BYTES` bytes from `/dev/urandom`, as hex, new at each start. It is in the URL's fragment, which a browser never sends. The page keeps it for its tab in `sessionStorage`, takes it out of the address bar, and sends it in an `Authorization: Bearer` field on the stream's request. The listener compares it in constant time. The page holds no data, so it needs no token.
+- The listener: written by hand over `std::net`, with no new crate, on 127.0.0.1 at a port that the system picks. It takes an HTTP/1.1 GET with no body at two paths, `/` and `/swarm`, and each answer closes its connection. It refuses each other request with its status:
+  - 400: a head that is not well formed, or that has a body.
+  - 401: the stream with no token or a wrong one.
+  - 404: another path.
+  - 405: another method.
+  - 408: a head that takes longer than `HEAD_WAIT`.
+  - 421: a Host field that is not 127.0.0.1 or localhost at the listener's port, so a site whose name points at loopback gets nothing.
+  - 431: a head over `HEAD_MOST` bytes.
+  - 503: one connection more than `CONNECTIONS_MOST` at one time.
+- The policy: each answer has `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. The page has a Content-Security-Policy with a nonce that is new at each start. Scripts and styles run only with the nonce, fetches go only to the listener, the fonts come only from the hosts that `tokens.css` names, and no site can put the page in a frame. Its `Referrer-Policy` is `no-referrer`.
+- The proof: the tests are in `cybri-top/src/web/tests.rs`, with no new bats file. hv tries the draw from a local build before the bank lands (hv's directive 1).
 
 ## Packages (replaces V2 and V3)
 
@@ -163,7 +179,7 @@ Size L for packages 1 to 3, and S for package 4.
 1. The method `jobs` with its use values, its verb, and its tool, with cc (cybrid changes). In the next code cycle, beside I8311b73 and Id5e5e97.
 2. The binary `cybri-top`, a new crate of the workspace, with the host list's reader moved into `cybrisvcs`: the snapshot and `--json`, with the graph, the rates, and the text. It works on a local cybrid first.
 3. `--live`: the full-screen view and the JSON Lines stream.
-4. The web view (`--url`), after hv's word on packages 1 to 3.
+4. The web view (`--url`), on hv's decision 136.
 
 ## Acceptance criteria (AC-0.1 to AC-0.14)
 
@@ -175,7 +191,7 @@ Kept, with their words changed only where the cut changed:
 - AC-0.4 The new method gives exactly the jobs that `status` lets the caller see, each with the state that `status` gives for it: a local caller sees each job, and an agent identity only its own. The use values of a job and its tasks have the same reach as the job. It is cut to its budget, and gives the total count. An agent identity sees the host's and cybrid's values, and the approver none. (Added: the reach of the use values, by cc's meaning.)
 - AC-0.5 Package 4: `--url` serves only on loopback, refuses a request without the token or with a wrong one, and draws the same graph as the JSON of the same sample. (Moved after packages 1 to 3, and its source is the JSON.)
 - AC-0.6 The words for states, the column names, and the JSON's field names have one home each. The JSON's names include each value's name with its unit (`cpu_ns`, `at_ns`, `memory_bytes`, `charged_bytes`, `limit_bytes`, `busy_ns`, `total_ns`, `total_bytes`, `used_bytes`, `used_source`, `cpu_pct`). A test finds each one in its home. (Added: the JSON's names.)
-- AC-0.7 `cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with neither `--cpu` nor `--live` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117). (Added: the flags and the split.)
+- AC-0.7 `cybri-top`'s usage and the tools note name the binary and each of its flags, and `cybri-top` takes no flag that it does not use: `--interval` with none of `--cpu`, `--live`, and `--url` is a refusal. The normal dependency tree of `cybri` has neither `ratatui` nor `crossterm` (decision 117). (Added: the flags and the split.)
 - AC-0.8 A cybrid whose `hello` does not name the method jobs shows its jobs, its host's use, and its cybrid's use as "not served", and its host and cybrid rows from `hello` and `facts` are whole. `facts` does not change (cc's ruling of 2026-12-01: Facts denies unknown fields, so a client of an older build would refuse a use field there).
 
 New:

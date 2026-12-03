@@ -8,7 +8,7 @@
 //! - [`counts`] counts the graph, for the view's header.
 //! - [`table`] renders the graph as the rows of one table, and [`text`]
 //!   prints the table, so the snapshot and each frame of the live view come
-//!   from one render.
+//!   from one render. The web view draws the same table.
 //!
 //! The graph's own serde form is the JSON of `cybri-top --json`, so the text
 //! and the JSON cannot differ.
@@ -358,7 +358,9 @@ pub struct Shape {
 
 /// The view as one table: its header lines, the names of its columns, its
 /// rows, each with one cell for each column, and the notes under its rows.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Its serde form is what the page of `cybri-top --url` draws, so the page
+/// shows the terminal's table and renders nothing of its own.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Table {
   /// The header lines, above the table.
   pub header: Vec<String>,

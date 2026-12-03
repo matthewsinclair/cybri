@@ -10,6 +10,9 @@
 //! - [`stream`] prints one JSON document on each line, one each interval,
 //!   and ends with no error at SIGINT, at SIGTERM, or when its reader closes
 //!   the pipe. A line is written whole or not at all.
+//! - [`lines`] is the loop of [`stream`], with the line that it writes from
+//!   each sample as an argument. Each stream of `--url` is this loop too,
+//!   with a frame in the place of the document (`crate::web::frame`).
 //!
 //! With `--cpu`, the first sample has no CPU percent, and each later sample
 //! the percent since the sample before.
@@ -27,10 +30,10 @@ use ratatui::crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind, Ke
 use ratatui::widgets::Paragraph;
 use signal_hook::consts::{SIGINT, SIGTERM};
 
-use crate::{Options, take};
+use crate::{Options, document, take};
 
 /// How long a wait looks for a key or a signal before it looks again.
-const POLL_STEP: Duration = Duration::from_millis(100);
+pub(crate) const POLL_STEP: Duration = Duration::from_millis(100);
 
 /// Sets `stop` at SIGINT and at SIGTERM, so a live run ends at the end of
 /// what it is doing, and never part way through a line or a frame.
@@ -72,7 +75,7 @@ fn next(
 
 /// Prints one JSON document on each line, one each interval, to `out`,
 /// until `wait` says that a signal came, or until `out`'s reader has closed
-/// the pipe. Each line goes in one write.
+/// the pipe: [`lines`], with the document of each sample.
 pub fn stream(
   options: &Options,
   hosts: &[(String, Endpoint)],
@@ -80,12 +83,26 @@ pub fn stream(
   out: &mut dyn Write,
   wait: &dyn Fn(Duration) -> bool,
 ) -> io::Result<()> {
+  lines(options, hosts, connect, out, wait, &document)
+}
+
+/// Writes one line each interval to `out`, which `line` makes from each
+/// sample, until `wait` says that a signal came, or until `out`'s reader
+/// has closed the pipe. Each line goes in one write.
+pub fn lines(
+  options: &Options,
+  hosts: &[(String, Endpoint)],
+  connect: &(dyn Fn(&Endpoint) -> Result<Client, ClientError> + Sync),
+  out: &mut dyn Write,
+  wait: &dyn Fn(Duration) -> bool,
+  line: &dyn Fn(&Swarm) -> serde_json::Result<String>,
+) -> io::Result<()> {
   let interval = Duration::from_secs(options.interval_s);
   let mut before: Option<Swarm> = None;
   loop {
     let now = next(options, hosts, connect, before.as_ref());
-    let line = serde_json::to_string(&now).map_err(io::Error::other)? + "\n";
-    match out.write_all(line.as_bytes()).and_then(|()| out.flush()) {
+    let text = line(&now).map_err(io::Error::other)? + "\n";
+    match out.write_all(text.as_bytes()).and_then(|()| out.flush()) {
       Err(error) if error.kind() == ErrorKind::BrokenPipe => return Ok(()),
       written => written?,
     }
