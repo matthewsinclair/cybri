@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrisvcs/src/host/mirror/tests.rs",
   "covers": [
-    "AC-025d49b7.2"
+    "AC-025d49b7.2",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "The mirror's rules, in cybrisvcs's tests: the pure rules of the transfers, and the coordinator over a real git mirror. The file comes with 025d's bank. Red: on 2026-11-28 from 07:24Z to 07:25Z, in the Desk's light stretch 01M8GFVSC7KKCCA1AFNGJHVTQZ, at the bank 148e742, three sets of planted defects, each one bin/devbin test rust. Red A, 13 defects: 20 tests failed. Red B, 9 defects: 9 failed. Red C, 6 defects: 10 failed. Each of the 21 tests of host/mirror/tests.rs failed in at least one set, at the defect that cc's map names, and no test outside the mirror, the policy, and the daemon failed. Among the defects: no floor, a grant that is ignored, one transfer for all identities, a pin that is not named by its id, a bundle's own ref names, no check of the objects, and no quarantine. devbin measured 148e742af770-dirty for each set. The map and the logs are in cc's scratch under 20261128/025d. Green: cc's proof at 148e742, from 07:25:27Z to 07:25:45Z, in the same stretch, on a clean tree: fmt rust, test rust, and check all exit 0. The workspace ran 445 tests with 0 failed and 0 ignored, with the 21 tests of the mirror and the 26 tests of the shape's guard among them. Each of the 12 logs opened and closed at 148e742 with no dirty mark. vc read how the coordinator calls git: each tip is fetched by its id into a quarantine with a check of each object, and is pinned under a name made from its id, and each name in a part file's path passes the model's rule for names. vc landed the bank on main as c4cdc19 on 2026-11-28 at 07:29Z, with the same patch-id and the same native tree."

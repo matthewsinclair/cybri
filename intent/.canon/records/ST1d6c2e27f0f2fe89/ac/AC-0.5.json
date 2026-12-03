@@ -3,6 +3,8 @@
   "text": "Step 4: one plan replaces the scripts of the pre-cut and returns one result, and hv has ruled go or stop on the plan's length against those scripts.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "withdrawn",
+    "reason": "Step 4 never ran: no package, record, or ruling holds it. hv's go on the spike after step 3 (decision 121) moved the work to ST9bc6d82, and hv's decision 142 withdraws this criterion.",
+    "by": "hv (decision 142)"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "id": "AC-177ca2f3.3",
+  "text": "A job's own writes cannot take a host's free space below the policy's floor: the floor is read when a workspace is made and while a job runs, and a test fills a disk during a job. Today the floor guards only transfers (host/policy.rs). Carried from ST1d6c2e2's AC-0.2, gap G1 (hv's decision 142).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

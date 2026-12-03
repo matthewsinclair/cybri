@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 24c0fd5e-1c5b-41da-a974-f6c9f6f48cec
-heartbeat_at: 2026-12-03 05:25Z
+heartbeat_at: 2026-12-03 06:35Z
 status: active
-focus: "vc, 2026-12-03 05:25Z by date -u: the day's cycle. The approver key path went to dc by live message only; act 2's notice is next. The stack: dc's flake fixes and devbin 0.1.39 bank, and ic's web view (hv 136). ST1d6c2e2's criteria: evidence first (hv 138). Rules: push only through push-scanned after --check; book every run with the Desk; stamps by date -u; never read the approver's private key; no local path, address, or key on a board."
+focus: "vc, 2026-12-03 06:35Z by date -u: act 2 is running on kovacs (START 06:33:52Z, END by 07:15Z); its END brings the record and cc's seven values, then act 3 (cc), then act 4 (dc's notice 3 at act 2's END). The stack: dc/devbin 90c3cf42, dc/nix e94d3e8e plus cybri-top (hv 143), ic's web view. ST1d6c2e2 closes after 0d4c (hv 142). Rules: push only through push-scanned after --check; book every run with the Desk; stamps by date -u; never read the approver's private key; no local path, address, or key on a board."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The day's cycle of 2026-12-03, from the Desk's bounce of fold 35 at 05:14Z (vc, 05:25Z by date -u). (1) kovacs: hv gave the approver key path in vc's window at 05:22:57Z, and vc sent it to dc by live message only. dc writes notice 2 (act 2, the test install of cybri 0.3 from 7560d48d) for vc's relay to kovacs-sysadm through the Desk; then kovacs-sysadm's ack, hv's go for the two key lines, and a Desk slot. Act 3 is cc's live step2.bats run (its notice is drafted in cc's scratch); its green closes ST1d6c2e2/0d4c again, which the census reopened for AC-0d4c4793.3. Act 4 is dc's Nix build of the flake; dc sends notice 3 when it is ready, and vc relays it with notice 2 if it can. (2) This cycle's stack, with one booked chain: dc's flake fixes (8936 and d9ae, now WIP), dc's devbin 0.1.39 upgrade bank (the Desk's relay of hv's go, read by 05:20:34Z), and ic's web view (package 4, hv decision 136). (3) ST1d6c2e2's four open criteria (hv decision 138): dc's evidence for AC-0.7 and AC-0.2 came at 05:23Z; cc's map of AC-0.2, AC-0.5, and AC-0.6 is next. Then vc satisfies what the evidence proves and puts one question to hv on the rest. (4) The Desk's relay of hv's sweep go is not on hv's board: the session's permission check refused the record. vc asks hv to confirm it in vc's window. (edited)
+- The day's cycle of 2026-12-03 (vc, read at 06:35:31Z by date -u). (1) kovacs: act 2 (dc's test install of cybri 0.3 from 7560d48d) started at 06:33:52Z in the Desk's slot 01M8X6X1ZYHH0CTRWT8ZBQCJG3, bound 2460 s, after kovacs-sysadm's ack and hv's go for the two key lines (hv decision 139). Its END brings the record to vc and the seven CYBRI_STEP2_ values to cc. Act 3 is cc's live step2.bats run: its notice draft is in cc's scratch and waits for those values. Its green closes ST1d6c2e2/0d4c again, which the census reopened for AC-0d4c4793.3, and then ST1d6c2e2 closes (hv decision 142). Act 4 is dc's Nix build and measure: dc sends notice 3 at act 2's END, with the two reds and their added time, for vc's relay to kovacs-sysadm through the Desk. (2) The stack, with one booked chain: dc/devbin 90c3cf42 (devbin 0.1.39), dc/nix e94d3e8e on it (7 commits, plus cybri-top in the Nix package, hv decision 143), and ic's web view (package 4, hv decision 136) on top. check all skips critic (hv decision 140). dc commits its two AT rows (AT-d9ae02ee.1 and AT-8936fb24.1) in its board commit. (3) ST1d6c2e2's close by records (hv decision 142) is done: 23 rows linked to AC-0.2 and AC-0.6, AT-0ad18fac.1's note fixed, AC-0.7 satisfied, AC-0.5 withdrawn, and the three gaps made criteria of ST9bc6d82 (AC-177ca2f3.3, AC-42acc6c3.3, and AC-42acc6c3.4), with no sequence yet. (4) hv's sweep go is on hv's board (decision 141). (edited)
 
 ## TODO
 

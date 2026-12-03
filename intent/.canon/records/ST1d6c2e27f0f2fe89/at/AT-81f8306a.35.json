@@ -4,7 +4,8 @@
   "file": "native/rust/crates/cybrisvcs/src/model/verdict.rs:902",
   "covers": [
     "AC-81f8306a.6",
-    "AC-81f8306a.7"
+    "AC-81f8306a.7",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "Tests: a_seal_task_passes_only_on_green_gates_with_clean_counts_and_exit_0 (red in cc:s3); each_other_seal_outcome_gives_its_reason_by_name (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."

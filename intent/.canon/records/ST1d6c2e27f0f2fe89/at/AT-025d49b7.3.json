@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrid/tests/daemon.rs",
   "covers": [
-    "AC-025d49b7.3"
+    "AC-025d49b7.3",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "A tree, a submit, and a run through cybrid serve on one host, with a closed connection and a new one, beside the daemon mode's other tests, whose client helpers it shares. The test comes with 025d's bank. Red: on 2026-11-28 from 07:24Z to 07:25Z, in the Desk's light stretch 01M8GFVSC7KKCCA1AFNGJHVTQZ, at the bank 148e742. The test of cybrid's tests/daemon.rs, a revision that a client sends with tree.put runs and its job goes on after the client closes, failed in each of the three sets: in red A at the put's last receipt, in red B at hello's methods, with a serve that has no mirror, and in red C at the first tree.have. devbin measured 148e742af770-dirty for each set. Green: cc's proof at 148e742, from 07:25:27Z to 07:25:45Z, on a clean tree, with 445 tests passed and 0 failed, and that test among them. Each of the 12 logs opened and closed at 148e742 with no dirty mark. vc landed the bank on main as c4cdc19 on 2026-11-28 at 07:29Z, with the same patch-id and the same native tree."

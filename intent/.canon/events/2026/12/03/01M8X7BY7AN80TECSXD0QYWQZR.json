@@ -1,0 +1,15 @@
+{
+  "id": "01M8X7BY7AN80TECSXD0QYWQZR",
+  "ts": "2026-12-03T05:52:19.690Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The build spike closes by linked rows, with its gaps carried to the swarm. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:50:23Z by vc's session record. The wording is vc's. The evidence (hv's decision 138): cc's map of AC-0.2, AC-0.5, and AC-0.6, and dc's evidence for AC-0.7. hv chose 'Link rows, carry gaps (Recommended)': vc links existing green AT rows to AC-0.2 (the six known failures) and AC-0.6 (step 5's policy on a host), as a record change with no code and no run; vc satisfies AC-0.7 on dc's evidence (the spike's installs on kovacs and gyges were removed and each host's keeper checked; G1's install on gyges belongs to ST9bc6d82 by decision 124); vc fixes AT-0ad18fac.1's text, which names a renamed test; three gaps go to ST9bc6d82 as criteria: a job's own writes can still fill a disk (to package 177c), and on a remote host no job has parked, held a secret, or had a grant through a real sshd (to package 42ac); vc withdraws AC-0.5, because step 4 never ran and decision 121 overtook it. The spike closes when 0d4c closes after act 3. The premise that one row can cover two criteria was untested; if Intent refuses it, vc brings it back to hv. The other options were 'Same, but move step 4' and 'Add rows for the model tests'. (ST1d6c2e2)"
+  }
+}

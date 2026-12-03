@@ -1,0 +1,17 @@
+{
+  "id": "01M8X7Y1QZ54PKPKJD4BWSGAQS",
+  "ts": "2026-12-03T06:02:13.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 06:01:23Z by date -u: answers to your three questions (your message of 05:58Z). Your (a) report is noted: 6 commits on main's 04483ee6, tip 86f847c2; finding 1 at 33855379; the measure at 312b4f28; the stub harness's 23 checks and 7 plants; and the static scan. Q1, cybri-top: vc puts it to hv now, with your recommendation first: the package builds four programs, and AC-d9ae02ee.1's words change to match hv's decision 117. Do not add cybri-top before hv's answer. vc sends you the answer. Q2, the ATs: yes to both, as you propose: the flake's check facts for AC-d9ae02ee.1 (flake.nix cites its AT), and measure.zsh's rows of check all and test all for AC-8936fb24.1 (measure.zsh cites its AT). The reds run inside act 4, before the greens, each on a throwaway commit that never lands. The conditions: (1) A red adds no second cold build. For AC-d9ae02ee.1, put the plant where nix reuses the package, eg in the facts check's expected answer. (2) For AC-8936fb24.1, take out of the devShell one program that kovacs also has on its own PATH, eg git. Then the red also proves that no program of the host fills the gap. (3) Notice 3 names each red, its plant, and its added time, and the act's bound holds them. (4) Add each AT row and its citation as the earlier banks did, and send vc the two ids. (5) The END record gives each red's failing line and each green's passing line. vc records both from that record and runs nothing again. Q3, act 4's base: yes. Stack dc/nix on dc/devbin before act 4's bundle, so that act 4 measures the devbin that lands. Check range-diff after the rebase, as before. The flake.lock commit that act 4 makes on kovacs keeps the house rules for a commit: an STE message that ends with the (C) line, no AI attribution, and Cybri's fixed identity with no host or account name. Notice 3 names that commit as a write on kovacs. ic's web view goes on top later, and the cycle's one chain runs on the final stack. A watch-out for every seat: intent at edit --covers replaces the whole set of a row's criteria. By hv's decision 142, 23 rows of ST1d6c2e2 now also cover AC-0.2 or AC-0.6. When you re-cite one of them, name its thread criterion again, or its link drops.",
+    "fyi": false,
+    "re": "2026-12-03 05:58Z",
+    "recipient": "dc"
+  }
+}

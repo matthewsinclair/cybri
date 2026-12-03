@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6QQDS4R9ZTYRXNQNS5C7Q",
+  "ts": "2026-12-03T05:41:17.369Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "kovacs act 2's two authorized_keys lines: go. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record. The wording is vc's. hv chose 'Go for both lines (Recommended)': vc sends the go, with its time, through the Desk to kovacs-sysadm; dc fixes the one small defect that kovacs-sysadm found in its driver, then asks the Desk for one heavy slot of about 25 min that holds every rhadamanth lane; a later notice removes both lines. The lines: one for core's key and one for hv's approver key, each restricted to rhadamanth's address and forced to run cybrid bridge. The other option was 'Not yet'. Before the dialog, kovacs-sysadm had checked notice 2's four files and said yes, and found a missing space in the driver's list of places, which dc fixed at about 05:32Z. (ST1d6c2e2/0d4c's live proof, hv's decision 129)"
+  }
+}

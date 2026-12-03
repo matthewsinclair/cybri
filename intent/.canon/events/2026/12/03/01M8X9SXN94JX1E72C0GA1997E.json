@@ -1,0 +1,15 @@
+{
+  "id": "01M8X9SXN94JX1E72C0GA1997E",
+  "ts": "2026-12-03T06:34:55.017Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri's Nix package builds four programs: cybri, cybrid, cywkr, and cybri-top. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 06:34:42Z by vc's session record, with 'Build four (Recommended)'. The wording is vc's. The question: decision 117 made cybri-top a fourth shipped program, but AC-d9ae02ee.1 (package d9ae of ST9bc6d82) says 'the three binaries'; dc found it. hv's choice: dc adds cybri-top to the Nix package (XS: one --package line and the README's list), vc changes AC-d9ae02ee.1's words from three programs to four, and act 4 builds and checks four, which adds a little build time on kovacs. The other option was 'Keep three', with cybri-top's Nix package later in the swarm view's thread (STaeb93a7)."
+  }
+}

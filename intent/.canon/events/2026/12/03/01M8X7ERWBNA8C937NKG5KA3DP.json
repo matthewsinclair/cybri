@@ -1,0 +1,14 @@
+{
+  "id": "01M8X7ERWBNA8C937NKG5KA3DP",
+  "ts": "2026-12-03T05:53:52.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0.7"
+  },
+  "payload": {
+    "evidence": "kovacs: dc's remove of 2026-12-01 09:57Z (Desk slot 01M8RE3GSJ5YPWW9Y2GV26SJ6J, exit 0), and kovacs-sysadm's read-only check passed at 09:58:06Z: no binary, no unit, and no bridge key line. gyges: dc's G7 of 2026-11-29 (hv's decision 85), and gyges-sysadm's checks at 11:18Z and 11:19:51Z. G1's install on gyges (2026-12-02, cybri/0.2, one core key line) belongs to ST9bc6d82 by hv's decision 124. Ruled by hv's decision 142."
+  }
+}

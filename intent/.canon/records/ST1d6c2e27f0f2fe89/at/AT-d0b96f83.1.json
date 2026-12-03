@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrid/tests/restart.rs",
   "covers": [
-    "AC-d0b96f83.1"
+    "AC-d0b96f83.1",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "The tests of AC-d0b96f83.1 come with d0b9's bank, on cc/d0b9: a host is dropped and a new one opens on the same state directory, with a job at each point where it can stand (queued, its workspace being made, its cymgr being started, its cymgr running, and ended while no host ran). Each new host takes the job to its end, and the comlog has each task's start and exit status once. Red, from cc's END of 2026-11-27, which vc read at the landing. Six planted defects on the bank 21eca22, one at a time, each one line, each under bin/devbin test rust in the Desk's light slot 01M8FBPXV4HJ1N7J7Y434D33TZ, from 20:39Z to 20:52Z. Each of the six logs reads 21eca2259113-dirty, and no defect was missed. A restart that does not queue a waiting job again turned the queue test red. A restart that starts cymgr before the workspace is ready turned the workspace test red. A restart that watches a job whose cymgr never started turned the start test red. A restart that does not read the job's lock turned the watch test and the queue test red. A restart that ends an ended job again turned the test of a job that ends while no host runs red. A cymgr that holds no lock turned the watch test, the queue test, and job::run's lock test red. The driver put the file back after each run, and no process was left. Green: the proof run of 2026-11-27 at 20:52Z on the clean bank, in the same slot. bin/devbin fmt rust made no change, test rust passed 304 tests with 0 failed, the 5 tests of cybrid's restart.rs among them, and each of the 10 options of check all that ran passed. Each of the 12 logs reads 21eca2259113 with no dirty mark, and each errors file is empty. vc landed the bank on main as fe18e07, with the same patch-id and the same native tree."

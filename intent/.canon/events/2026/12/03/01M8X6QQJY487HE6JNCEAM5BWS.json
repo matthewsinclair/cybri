@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6QQJY487HE6JNCEAM5BWS",
+  "ts": "2026-12-03T05:41:17.534Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "devbin's critic gate leaves Cybri's check all. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record. The wording is vc's. The question: dc's Nix devShell must pass devbin's check all with no other program (AC-8936fb24.1), and the critic gate in check all needs Intent's own binary, which nixpkgs does not have; on a committed tree, which every proof run sees, that gate checks no file. hv chose 'Take critic out of all (Recommended)': dc changes one setting in Cybri's devbin config so that check all skips critic (XS); bin/devbin check critic still runs when it is named, and Intent's pre-commit gate does not change; no proof run loses a check. The other options were 'Put Intent in the devShell', 'Narrow the criterion', and 'devbin changes the gate'. (ST9bc6d82/8936)"
+  }
+}

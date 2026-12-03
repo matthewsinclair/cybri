@@ -1,0 +1,14 @@
+{
+  "id": "01M8X7ES1TAYX33RNXMDJJVNWB",
+  "ts": "2026-12-03T05:53:52.701Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST1d6c2e27f0f2fe89/AC-0.5"
+  },
+  "payload": {
+    "reason": "Step 4 never ran: no package, record, or ruling holds it. hv's go on the spike after step 3 (decision 121) moved the work to ST9bc6d82, and hv's decision 142 withdraws this criterion."
+  }
+}

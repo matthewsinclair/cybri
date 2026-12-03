@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrid/tests/facade.rs",
   "covers": [
-    "AC-7d44a91a.1"
+    "AC-7d44a91a.1",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "The facade's tests in cybrid's suite, in process over a host with cybrid's own launcher. The file comes with 7d44's bank. Red: red A, on 2026-11-28 from 06:28Z to 06:29Z, in the Desk's light stretch 01M8G926HV5D8VT6BPWH6FMKZ6, one bin/devbin test rust at the bank f449f2b with 9 planted defects (the diff's sha256 starts 204250e452ed00da). The defects: facts with no lanes, a result with no lens lines, no verb check, status as the host's own user, logs over the budget, a queued cancel with no cancel end, a cancel at the workspace's make with no cancel end, cymgr that begins before it reads the cancel, and cymgr that reads no cancel while it runs. tests/facade.rs went red in 9 of its 12 tests, over all four clauses. cybrid's suite: 10 of 22 failed. cybrisvcs: 5 of 328. devbin measured f449f2b163ea-dirty. Three tests of the file failed in no red: the smallest budget of status and result, the two refusals of the host's repositories, and the cancel of an ended job. vc read their checks, and each one holds a real answer against a fixed value. The planted diff and the logs are in cc's scratch under 20261128/7d44/runs/red-a. Green: cc's proof run at f449f2b, from 06:32:14Z to 06:32:31Z, in the same stretch, on a clean tree. fmt rust, test rust, and check all exit 0. The workspace ran 393 tests with 0 failed and 0 ignored: cybrid's suite 22, and cybrisvcs 328. Each of the 12 logs opened and closed at f449f2b with no dirty mark, and each errors file is empty. vc landed the bank on main as cdabf93 on 2026-11-28 at 06:35Z, with the same patch-id and the same native tree."

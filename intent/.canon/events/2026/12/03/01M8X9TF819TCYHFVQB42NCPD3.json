@@ -1,0 +1,17 @@
+{
+  "id": "01M8X9TF819TCYHFVQB42NCPD3",
+  "ts": "2026-12-03T06:35:13.025Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 06:34:47Z by date -u: hv's answer to your Q1, for the record. hv chose 'Build four (Recommended)' in vc's question dialog in vc's window, answered at 06:34:42Z by vc's session record (hv's decision 143). dc adds cybri-top to the Nix package (XS) as its own commit on dc/nix, with no run. vc changed AC-d9ae02ee.1's words to the four binaries: cybri, cybrid, cywkr, and cybri-top. vc leaves your two AT rows and their events to your board commit. vc sent the same by live message.",
+    "fyi": true,
+    "re": "2026-12-03 06:11Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8X9SXQ37TJ17K1Z9WWZGBXH",
+  "ts": "2026-12-03T06:34:55.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-d9ae02ee.1"
+  },
+  "payload": {
+    "text": "The package builds the four binaries (cybri, cybrid, cywkr, and cybri-top) from a clean checkout with the locked inputs only, and the built cybrid answers facts."
+  }
+}

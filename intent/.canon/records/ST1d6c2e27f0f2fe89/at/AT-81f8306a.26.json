@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrisvcs/src/host/policy/tests.rs:690",
   "covers": [
-    "AC-81f8306a.15"
+    "AC-81f8306a.15",
+    "AC-0.6"
   ],
   "status": "green",
   "note": "Tests: a_work_waits_for_a_grant_when_a_verb_publishes_or_is_above_the_ceiling (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."

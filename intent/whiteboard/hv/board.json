@@ -1228,6 +1228,46 @@
       "text": "The build spike's four open criteria close by evidence first. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:22:17Z by vc's session record. The wording is vc's. hv chose 'Check, then ask (Recommended)': cc and dc map each open criterion (AC-0.2, AC-0.5, AC-0.6, and AC-0.7) to its tests and records, with no run. vc satisfies each criterion that the evidence proves, and puts one question to hv on the rest: move each gap to ST9bc6d82, or withdraw it. The other options were 'Withdraw all four' and 'Move all four'. (ST1d6c2e2)",
       "state": "live",
       "recorded_at": "2026-12-03T05:24:21.436Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 139,
+      "text": "kovacs act 2's two authorized_keys lines: go. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record. The wording is vc's. hv chose 'Go for both lines (Recommended)': vc sends the go, with its time, through the Desk to kovacs-sysadm; dc fixes the one small defect that kovacs-sysadm found in its driver, then asks the Desk for one heavy slot of about 25 min that holds every rhadamanth lane; a later notice removes both lines. The lines: one for core's key and one for hv's approver key, each restricted to rhadamanth's address and forced to run cybrid bridge. The other option was 'Not yet'. Before the dialog, kovacs-sysadm had checked notice 2's four files and said yes, and found a missing space in the driver's list of places, which dc fixed at about 05:32Z. (ST1d6c2e2/0d4c's live proof, hv's decision 129)",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:41:17.369Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 140,
+      "text": "devbin's critic gate leaves Cybri's check all. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record. The wording is vc's. The question: dc's Nix devShell must pass devbin's check all with no other program (AC-8936fb24.1), and the critic gate in check all needs Intent's own binary, which nixpkgs does not have; on a committed tree, which every proof run sees, that gate checks no file. hv chose 'Take critic out of all (Recommended)': dc changes one setting in Cybri's devbin config so that check all skips critic (XS); bin/devbin check critic still runs when it is named, and Intent's pre-commit gate does not change; no proof run loses a check. The other options were 'Put Intent in the devShell', 'Narrow the criterion', and 'devbin changes the gate'. (ST9bc6d82/8936)",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:41:17.534Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 141,
+      "text": "The devbin 0.1.39 sweep in Cybri goes now, and Cybri's bank rides its own booked chain. hv confirmed it on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record, with 'Confirm and record (Recommended)'. The ruling came first in the Desk's question dialog, relayed by gladstone-desk and read by 05:20:34Z: 'Go now (Rec.)', and 'Cybri rides its booked chain.' vc's plan, which the Desk took: dc runs bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank (XS), checks it with bin/devbin doctor, and runs nothing else; the bank is proved in this cycle's one chain and lands at its green, never beside a kovacs act. Cybri has no GitHub workflow and no release block, so the change of the CI trigger to a v* tag and workflow_dispatch does not touch Cybri. devbin-vc's fleet sweep keeps Cybri frozen, so Cybri's copy moves once. Wording: vc's; the words in single quotes are the dialog's labels and the Desk's relay of hv's answer.",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:41:17.727Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 142,
+      "text": "The build spike closes by linked rows, with its gaps carried to the swarm. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 05:50:23Z by vc's session record. The wording is vc's. The evidence (hv's decision 138): cc's map of AC-0.2, AC-0.5, and AC-0.6, and dc's evidence for AC-0.7. hv chose 'Link rows, carry gaps (Recommended)': vc links existing green AT rows to AC-0.2 (the six known failures) and AC-0.6 (step 5's policy on a host), as a record change with no code and no run; vc satisfies AC-0.7 on dc's evidence (the spike's installs on kovacs and gyges were removed and each host's keeper checked; G1's install on gyges belongs to ST9bc6d82 by decision 124); vc fixes AT-0ad18fac.1's text, which names a renamed test; three gaps go to ST9bc6d82 as criteria: a job's own writes can still fill a disk (to package 177c), and on a remote host no job has parked, held a secret, or had a grant through a real sshd (to package 42ac); vc withdraws AC-0.5, because step 4 never ran and decision 121 overtook it. The spike closes when 0d4c closes after act 3. The premise that one row can cover two criteria was untested; if Intent refuses it, vc brings it back to hv. The other options were 'Same, but move step 4' and 'Add rows for the model tests'. (ST1d6c2e2)",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:52:19.690Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 143,
+      "text": "Cybri's Nix package builds four programs: cybri, cybrid, cywkr, and cybri-top. hv ruled on 2026-12-03 in vc's question dialog in vc's window, answered at 06:34:42Z by vc's session record, with 'Build four (Recommended)'. The wording is vc's. The question: decision 117 made cybri-top a fourth shipped program, but AC-d9ae02ee.1 (package d9ae of ST9bc6d82) says 'the three binaries'; dc found it. hv's choice: dc adds cybri-top to the Nix package (XS: one --package line and the README's list), vc changes AC-d9ae02ee.1's words from three programs to four, and act 4 builds and checks four, which adds a little build time on kovacs. The other option was 'Keep three', with cybri-top's Nix package later in the swarm view's thread (STaeb93a7).",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:34:55.017Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,8 @@
+{
+  "id": "AC-42acc6c3.3",
+  "text": "On a remote host, a job whose verb is above its caller's ceiling parks, and only a grant signed with the approver's key, sent through the host's real sshd and its forced command, starts it. The host verifies the signature. Carried from ST1d6c2e2's AC-0.6, gaps G2 and G4 (hv's decisions 113, 119, and 142).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -3,7 +3,8 @@
   "kind": "test",
   "file": "native/rust/crates/cybrisvcs/src/lens/tap/tests.rs:88",
   "covers": [
-    "AC-81f8306a.5"
+    "AC-81f8306a.5",
+    "AC-0.2"
   ],
   "status": "green",
   "note": "Tests: a_directive_is_found_anywhere_on_the_line_and_ends_at_a_word_boundary (red in cc:s1). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."

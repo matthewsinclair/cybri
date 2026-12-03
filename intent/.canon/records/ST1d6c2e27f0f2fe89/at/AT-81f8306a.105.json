@@ -5,7 +5,8 @@
   "covers": [
     "AC-81f8306a.17",
     "AC-81f8306a.31",
-    "AC-81f8306a.32"
+    "AC-81f8306a.32",
+    "AC-0.6"
   ],
   "status": "green",
   "note": "Tests: a_signed_grant_lets_a_parked_job_run_to_its_end (red in cc:s1,cc:s2,cc:s3,cc:s5). Red: each test fails in the sets named, in chain 01M8PSCJQJ281VSCKB8YYNSFM2 (dc's scratch, 20261129/chain-81f8/runs/20261130T175310Z). Green: the chain's test all and check all, each seal green on ac84495b, landed on main as ebcd618f."

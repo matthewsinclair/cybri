@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6QQRZ58G6XB6REV5V6RRK",
+  "ts": "2026-12-03T05:41:17.727Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The devbin 0.1.39 sweep in Cybri goes now, and Cybri's bank rides its own booked chain. hv confirmed it on 2026-12-03 in vc's question dialog in vc's window, answered at 05:40:42Z by vc's session record, with 'Confirm and record (Recommended)'. The ruling came first in the Desk's question dialog, relayed by gladstone-desk and read by 05:20:34Z: 'Go now (Rec.)', and 'Cybri rides its booked chain.' vc's plan, which the Desk took: dc runs bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank (XS), checks it with bin/devbin doctor, and runs nothing else; the bank is proved in this cycle's one chain and lands at its green, never beside a kovacs act. Cybri has no GitHub workflow and no release block, so the change of the CI trigger to a v* tag and workflow_dispatch does not touch Cybri. devbin-vc's fleet sweep keeps Cybri frozen, so Cybri's copy moves once. Wording: vc's; the words in single quotes are the dialog's labels and the Desk's relay of hv's answer."
+  }
+}
