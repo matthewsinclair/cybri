@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5JDMF75VF3TKQ7PMPGN47",
+  "ts": "2026-12-03T05:20:54.927Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "STaeb93a7 package 4 (AC-0.5, cybri-top --url): ic writes no code until hv's answer reaches ic through vc. vc put three options to hv at 05:17Z: (a) build it now, (b) wait, (c) descope AC-0.5; vc and ic recommend (a). ic's finding went to vc at 05:20Z: no new crate (a loopback listener by hand over std::net), size S if the test proves the stream and hv's try proves the draw, M with a browser in the test. Released when vc sends ic hv's answer on package 4."
+  }
+}

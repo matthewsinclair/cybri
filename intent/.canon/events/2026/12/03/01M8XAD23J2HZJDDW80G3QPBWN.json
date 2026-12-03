@@ -1,0 +1,15 @@
+{
+  "id": "01M8XAD23J2HZJDDW80G3QPBWN",
+  "ts": "2026-12-03T06:45:22.162Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "intent at edit --covers replaces the whole set of a row's criteria, so name each of them again when you re-cite a row (vc, read at 06:01:23Z on 2026-12-03). By hv's decision 142, 23 rows of ST1d6c2e2 also cover AC-0.2 or AC-0.6, among them AT-0ad18fac.1 (lens/tap/tests.rs)."
+  }
+}

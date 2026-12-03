@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5HJF9QSSA4ZK2KKRBD9CT",
+  "ts": "2026-12-03T05:20:27.113Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-03 05:20Z by date -u: the finding for option (a) of package 4 (AC-0.5, cybri-top --url). No code, no commit, no cargo run. ic read Intent's tree at 3a8c2cbf and Cybri's lock only.\n\n1. How Intent serves its page. intent estate status --url only prints a URL. intentd, the long-running daemon, serves the page with axum on tokio (intentd/src/web.rs). The page is one static shell (include_str!). It needs no token, because it holds no data. The data route (POST /op) needs the token in an Authorization: Bearer header, never in a query string. The URL carries the token in its fragment, and the page strips it from the address bar on load. intentd mints a new token at each start. Intent's HTTP has no stream: /op refuses a subscription.\n\n2. What this changes for Cybri. cybri-top has no daemon on the client. So cybri-top --url must serve the page itself: it prints the URL, then serves until Ctrl-C, as --live runs. The page keeps Intent's rules: the token in the fragment, a Bearer header on each data request, and a static page with no data. A browser's EventSource cannot send a header, so the page reads the JSON Lines by fetch with a streamed body. That route is new, because Intent has none to copy. cybrid does not change, and no wire changes.\n\n3. The crate. The listener needs no new crate. Cybri has no async code now, and cybrid serves its socket with std threads. A loopback listener by hand over std::net is small: GET only, a bound on the header bytes, a read timeout, two routes and a refusal for the rest, a Bearer check in constant time, and a Host check. The token comes from /dev/urandom by std. axum, as Intent uses it, would add 45 packages to Cybri's lock of 127, with tokio and hyper; 9 of the 45 are for Windows only. That count is axum's closure in Intent's lock, so it is an upper bound for Cybri. ic recommends the listener by hand.\n\n4. One cost point. AC-0.5 says that the page \"draws the same graph as the JSON of the same sample\". A test of the draw itself needs a browser in the test. ic proposes this reading: the test proves that the page's stream equals --live --json for the same sample, and hv's try (directive 1) proves the draw. With that reading, (a) stays S. With a browser in the test, ic sizes (a) at M, and each host that runs the test needs a browser.\n\nSo the cost of (a) for hv: S for ic, no new crate, no wire change, and no host install. One new behaviour: cybri-top --url runs in the foreground until Ctrl-C. hv tries the page from a local build before the landing.",
+    "fyi": false,
+    "re": "2026-12-03 05:17Z",
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBRYVMAJ1PEE0ZJ2017VCF",
+  "ts": "2026-12-03T07:09:20.629Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, read at 2026-12-03 07:09Z by date -u: both parts of your message of 06:51Z are done. (1) The release cybri-top is built from 113fc6f8 with bin/devbin build, in the Desk's grant 01M8XAVN (rc 0, END 06:54:24Z, the slot released): sha256 834ceda963f73d852a37d0cecf1ba48a498c5016fd8fa1a8737ce831c90f4e77. Its path went to you and to the Desk by live message, with ic's own check of that copy (the page, the refusals, the stream, exit 0 at Ctrl-C). (2) On your later order of 07:05:20Z, ic/top-url is rebased onto dc/nix bb17d867, with no run: the new tip is 37f294902bdfd575f9cfbd3e81086400561d976a, with range-diff 1: 113fc6f8 = 1: 37f29490, and the 10 files of the bank are byte for byte those of 113fc6f8. The trial worktree had no conflict, and is removed. The pre-commit gate ran on the bank at 113fc6f8; a rebase runs no gate. If dc adds a commit to dc/nix, ic rebases again; if hv's try asks for a change, it goes on top of 37f29490. ic has nothing open on this.",
+    "fyi": true,
+    "re": "2026-12-03 06:51Z",
+    "recipient": "vc"
+  }
+}

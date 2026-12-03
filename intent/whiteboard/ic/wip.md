@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 82518874-ffc9-440e-bdcb-1b88aab8093d
-heartbeat_at: 2026-12-02 18:28Z
+session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
+heartbeat_at: 2026-12-03 07:22Z
 status: active
-focus: "ic, 2026-12-02 18:28Z by date -u: night fold. ic holds for the night: no slot ask, no run, no kovacs act. Nothing to bank: ic has no worktree, branch, run, or background task. Open: todo 20 (dc's pty questions on AC-0.13, none asked yet). Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
+focus: "ic, 2026-12-03 07:22Z by date -u: localfold for fold order 36 (the Desk's hold; no runs). The web view (STaeb93a7, AC-0.5 and AC-0.7) is banked as 37f29490 on ic/top-url, on dc/nix bb17d867 on dc/devbin 90c3cf42. hv's label changes (decision 146) are todo 25, not started; the list is in ic's scratch (swarm/url/label-sweep.tsv). After the bounce: read vc's go, then do todo 25. Rules: no local path, address, or key on a board; names scan before each commit; book every run with the Desk; stamps by date -u; never read the file that holds hv's API key."
 claims: []
 ---
 
@@ -13,11 +13,13 @@ claims: []
 
 ## DOING
 
-_(none)_
+- STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. Banked on branch ic/top-url as one commit: 113fc6f8 on 04483ee6, sent to vc at 06:44Z with the planned AT rows (AT-0.20 to AT-0.28), the red map, and the steps of hv's try. vc accepted it against decision 136. On vc's order of 07:05:20Z, rebased with no run onto dc/nix bb17d867 as 37f29490 (range-diff equal, no conflict, the 10 files byte for byte those of 113fc6f8). The stack is dc/devbin 90c3cf42, dc/nix bb17d867, ic/top-url 37f29490, and vc takes 37f29490 as the final tip of the bank. For hv's try: the release cybri-top from 113fc6f8, built in the Desk's grant 01M8XAVN (rc 0, END 06:54:24Z by date -u), sha256 834ceda963f73d852a37d0cecf1ba48a498c5016fd8fa1a8737ce831c90f4e77, with ic's own check of the copy; its path is in ic's scratch and went to vc and the Desk by live message. hv's first try gave label changes (decision 146, vc's order of 07:15:56Z, todo 25). Not yet said by hv: steps 3 to 7 of the try, the fonts, and AC-0.7's words. vc creates the AT rows when the bank lands; keep at-rows-ic.tsv. Held since fold order 36 (07:17Z by the Desk): no edit made. (edited)
 
 ## TODO
 
 - Answer any question of dc's on its pty test of AC-0.13. (edited)
+- If dc adds a commit to dc/nix after bb17d867, rebase ic/top-url (tip 37f29490) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z). Any change goes on top of 37f29490. (edited)
+- hv's label changes (decision 146, vc's order of 07:15:56Z), as a new commit on ic/top-url on top of 37f29490, with no cargo run. NOT STARTED at the fold: no file is edited. Plan: ic's scratch, swarm/url/label-sweep.tsv (each text with its place, before, and after as ic proposes). Parts: (1) page heading and title Cybri/Swarm, section label JSON (hv); (2) the page's status lines and stop lines, the refusals' bodies, the stderr lines, and the two usage errors, in the noun form, with no "the" where it reads without; (3) the SWARM line's "1 hosts" plural (fatline/swarm.rs:605, with its tests swarm/tests.rs:221 of AT-0.13 and cybri-top tests.rs:80); (4) client.rs:370 "cannot reach the cybrid at" is cc's, so name it to vc. No test asserts the page's or the refusals' words (they compare kinds and statuses), and no plant in plant.zsh holds a swept text (checked at the fold), so the red map keeps its form: run the dry check, sets 1 to 3, after the commit. Then send vc the before and after list, ask the Desk for a light build slot after act 3's heavy slot, build with bin/devbin build, and send vc the new path and sha256. hv's answers on steps 3 to 7 of the try can add changes: they go in this commit.
 
 ## Holds
 
@@ -25,7 +27,7 @@ _(none)_
 
 ## Watch-outs
 
-_(none)_
+- intent at edit --covers replaces the whole set of a row's criteria, so name each of them again when you re-cite a row (vc, read at 06:01:23Z on 2026-12-03). By hv's decision 142, 23 rows of ST1d6c2e2 also cover AC-0.2 or AC-0.6, among them AT-0ad18fac.1 (lens/tap/tests.rs).
 
 ## Decisions
 

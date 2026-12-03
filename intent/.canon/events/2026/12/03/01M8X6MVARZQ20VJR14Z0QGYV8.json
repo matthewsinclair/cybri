@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6MVARZQ20VJR14Z0QGYV8",
+  "ts": "2026-12-03T05:39:43.064Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. Banked on branch ic/top-url as one commit: 113fc6f8 on 04483ee6, sent to vc at 06:44Z with the planned AT rows (AT-0.20 to AT-0.28), the red map, and the steps of hv's try. vc accepted it against decision 136. On vc's order of 07:05:20Z, rebased with no run onto dc/nix bb17d867 as 37f29490 (range-diff equal, no conflict, the 10 files byte for byte those of 113fc6f8). The stack is dc/devbin 90c3cf42, dc/nix bb17d867, ic/top-url 37f29490, and vc takes 37f29490 as the final tip of the bank. For hv's try: the release cybri-top from 113fc6f8, built in the Desk's grant 01M8XAVN (rc 0, END 06:54:24Z by date -u), sha256 834ceda963f73d852a37d0cecf1ba48a498c5016fd8fa1a8737ce831c90f4e77, with ic's own check of the copy; its path is in ic's scratch and went to vc and the Desk by live message. hv's first try gave label changes (decision 146, vc's order of 07:15:56Z, todo 25). Not yet said by hv: steps 3 to 7 of the try, the fonts, and AC-0.7's words. vc creates the AT rows when the bank lands; keep at-rows-ic.tsv. Held since fold order 36 (07:17Z by the Desk): no edit made."
+  }
+}

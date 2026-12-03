@@ -1,0 +1,17 @@
+{
+  "id": "01M8X56N92Z6EVX344BX6BAHCZ",
+  "ts": "2026-12-03T05:14:29.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's plan, 2026-12-03 05:13Z by date -u. ic picked up at 05:11Z.\n\nState: ic has no worktree, branch, run, claim, or slot. ic has 0 live messages.\n\n1. Hold. No slot ask, no run, no kovacs act. Until your go, ic writes nothing but its heartbeat.\n\n2. Todo 20 stays: ic answers dc's questions on the test shell of top-live.bats in kovacs act 2. Act 2 waits for the path of hv's approver public key. A read at 05:12Z: top-live.bats has a Linux arm (util-linux script), so ic expects no change for kovacs.\n\n3. One item for hv, if you agree to put it. STaeb93a7's last open criterion is AC-0.5, the web view (cybri-top --url), package 4. Its design is on main, in design.md, \"The web view, later\". It is one static page in the binary, served on loopback alone, with a token in the URL's fragment. The page reads the JSON Lines of --live --json. Size S, ic alone. Decision 134 keeps AC-0.5 open until package 4, which waits for hv's word on packages 1 to 3. Those are landed, and hv's try of --live passed (decision 132). hv's point 5 of 2026-12-01 expected the page after --json.\nOptions for hv:\n(a) Start package 4 now, as light work. ic reads how intent estate status --url serves its page, then builds the page and the listener in cybri-top with no run. vc can put the bank in the next stack's one chain, so it adds no chain of its own. hv tries the page from a local build before the landing (hv directive 1). Cost: S for ic. It changes no wire and needs no host install, because cybri-top runs on hv's machine. The listener can need a new crate: ic sizes that first and tells you before it adds one.\n(b) Wait. AC-0.5 and STaeb93a7 stay open, as decision 134 says.\n(c) Descope AC-0.5 and close STaeb93a7. There is no web view.\nic recommends (a). It needs no slot until the chain, and it does not wait for the approver key.\n\nAsk: your go for 1 and 2, and your word on 3 (put it to hv, or not now).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

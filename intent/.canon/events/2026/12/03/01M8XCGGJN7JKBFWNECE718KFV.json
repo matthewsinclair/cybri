@@ -1,0 +1,15 @@
+{
+  "id": "01M8XCGGJN7JKBFWNECE718KFV",
+  "ts": "2026-12-03T07:22:12.437Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "hv's label changes (decision 146, vc's order of 07:15:56Z), as a new commit on ic/top-url on top of 37f29490, with no cargo run. NOT STARTED at the fold: no file is edited. Plan: ic's scratch, swarm/url/label-sweep.tsv (each text with its place, before, and after as ic proposes). Parts: (1) page heading and title Cybri/Swarm, section label JSON (hv); (2) the page's status lines and stop lines, the refusals' bodies, the stderr lines, and the two usage errors, in the noun form, with no \"the\" where it reads without; (3) the SWARM line's \"1 hosts\" plural (fatline/swarm.rs:605, with its tests swarm/tests.rs:221 of AT-0.13 and cybri-top tests.rs:80); (4) client.rs:370 \"cannot reach the cybrid at\" is cc's, so name it to vc. No test asserts the page's or the refusals' words (they compare kinds and statuses), and no plant in plant.zsh holds a swept text (checked at the fold), so the red map keeps its form: run the dry check, sets 1 to 3, after the commit. Then send vc the before and after list, ask the Desk for a light build slot after act 3's heavy slot, build with bin/devbin build, and send vc the new path and sha256. hv's answers on steps 3 to 7 of the try can add changes: they go in this commit."
+  }
+}

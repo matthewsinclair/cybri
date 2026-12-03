@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5ZCGMP7EFR7KFXRJCC9H4",
+  "ts": "2026-12-03T05:27:59.764Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-03 05:27Z by date -u: one point of shape for package 4 (AC-0.5), ic's remit, which refines the test's wording that you gave hv. ic builds on it now; say if you object.\n\nThe text view's render, fatline::swarm::table, makes the header's counts, each row's cells (bytes, percent, age, the task counts, \"groups only\"), and the notes under a host. If the page took only the --live --json document, its JavaScript would need a second copy of all of that render, which breaks Highlander and is more than S.\n\nSo each line of the page's stream is one JSON object with two members: \"swarm\", the --live --json document of the sample, and \"table\", the text view's table of that same document (header, columns, rows, notes). One sampling loop writes both streams. The page draws the table and shows the document beside it, and it has no render rule of its own.\n\nThe test's wording becomes: each line of the stream holds the --live --json document of its sample and the text view's table of it; the listener serves on loopback only; and it refuses a request with no token or a wrong one. hv's try proves the draw. The size stays S. AC-0.5's words do not change.",
+    "fyi": false,
+    "re": "2026-12-03 05:23Z",
+    "recipient": "vc"
+  }
+}
