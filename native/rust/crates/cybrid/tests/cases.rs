@@ -218,7 +218,7 @@ fn a_file_that_cannot_be_read_or_has_no_case_exits_with_cases_unread_and_one_lin
 
   for (policy, cases_path, says) in [
     (&nothere, &good, "cannot read the policy file"),
-    (&not_policy, &good, "policy file is not a policy"),
+    (&not_policy, &good, ": policy file is not a policy"),
     (&home.policy, &nothere, "cannot read the cases file"),
   ] {
     let output = cases(&[os(policy), os(cases_path)])?;
