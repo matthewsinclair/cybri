@@ -1,0 +1,15 @@
+{
+  "id": "01M8XRX8D6TGB782QZ9T3RC0PQ",
+  "ts": "2026-12-03T10:58:52.966Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Kept in cc's scratch: the answers of act 3's live run (label live1, 119 files, digest of their sums 6455dd13) and the dirs of both red runs (red1, red2) of AT-0d4c4793.59 to .61. Held until vc says that they can go (vc, at red2's END). vc has read red2's END and recorded the rows. red2 is the Desk's 01M8XRDK17F7KZ3X0K5X9SNPBQ, 10:50:52Z to 10:50:57Z by date -u on 2026-12-03: 8 runs, 10 tests executed in each, each set D1 to D7 fails its one planned test (console 4d3c97f0, driver 09df7e84). red1 (01M8XR8P6PTME907VZVK5Q9942) stopped on a fault of cc's driver before its first plant, so it holds only the clean set. Worktree cc-live is removed."
+  }
+}
