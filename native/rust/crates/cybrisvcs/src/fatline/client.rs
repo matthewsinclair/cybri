@@ -367,7 +367,7 @@ fn stop(child: &mut Child) {
 #[derive(Debug, thiserror::Error)]
 pub enum ClientError {
   /// The client could not reach the cybrid at the endpoint.
-  #[error("cannot reach the cybrid at {}: {error}", .path.display())]
+  #[error("cannot reach cybrid at {}: {error}", .path.display())]
   Connect {
     /// The socket's path.
     path: PathBuf,
