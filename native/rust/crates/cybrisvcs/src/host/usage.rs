@@ -397,17 +397,18 @@ fn no_cpu(why: Unread) -> HostCpu {
 }
 
 /// What `members` use on Linux, from `/proc` at `proc`, with CPU time when
-/// `ticks_per_s` is there. A process that ends while the host reads it is
-/// not in the sum.
+/// `ticks_per_s` is there. The clock's read comes after the list of the
+/// group, next to the CPU counters, because a rate needs the time of their
+/// read. A process that ends while the host reads it is not in the sum.
 fn linux_processes(proc: &Path, members: Members, ticks_per_s: Option<u64>) -> ProcUse {
-  let at_ns = now_ns();
   let pids = match members {
     Members::One(pid) => vec![pid],
     Members::Group(pgid) => match linux_group(proc, pgid) {
       Ok(pids) => pids,
-      Err(_) => return unread_proc(at_ns, fault("cannot list /proc")),
+      Err(_) => return unread_proc(now_ns(), fault("cannot list /proc")),
     },
   };
+  let at_ns = now_ns();
   let mut sum = Sum::default();
   for pid in pids {
     let dir = proc.join(pid.to_string());
