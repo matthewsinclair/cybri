@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: cfc28a3d-a7a9-4b69-b0c9-a5f471502ef4
-heartbeat_at: 2026-12-03 14:13Z
+session_id: 3c3f2f9e-e948-414b-9f04-ab6bae052c74
+heartbeat_at: 2026-12-03 15:32Z
 status: active
-focus: "ic, 2026-12-03 14:13Z by date -u: FOLDED for fold 39 (quick, the Desk, on hv's word). Hold 9 has the 11 texts of mcp.rs in full (commit 8eebf0cf, branch ic/mcp-texts, was and now, for hv's answer at the try of cc's wider sweep). Holds 8 and 10 wait for vc's word. No doing, no run, no ask, and no slot of ic. No waiter, no wake, and no monitor of ic is set. After the compact this session ends (the Desk types /exit), so the next session starts from this board alone, with intent claude start ic."
+focus: "ic, read at 15:31:45Z by date -u on 2026-12-03: back after fold 39's bounce (the Desk's hold was released at 15:30:23Z by its clock, relayed by vc), and ic's plan is agreed by vc. ic holds and starts nothing before vc's word. Hold 9 (cybri's 11 texts of mcp.rs, 8eebf0cf) waits for hv's answer at the try of cc's wider sweep, which vc gives as a form. Holds 8 and 10 wait for vc's word. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
 claims: []
 ---
 
