@@ -1,0 +1,16 @@
+{
+  "id": "01M8YD1RQWKNFRX2WB9PASBTG3",
+  "ts": "2026-12-03T16:50:52.284Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 12,
+    "text": "R, the Linux fix of fatline (I0732fb2), is banked and waits for the cycle's chain: da16291d20e1c15ad1f7f7cb3c2305e01a58982b, branch ic/linux-reset, worktree ic-linux-reset in ic's scratch, one commit on cc's 931b4917, patch id 6b8c579eac944a7f9dbd03f38b3284d6126cb9a1. Its files are the same blobs at 931b4917, ccc737b7, and 8eebf0cf. cc read it and gave its yes (form B, the rule in read_line), and vc accepted it for the chain before ic's read of 16:37:15Z on 2026-12-03. cc's dev run of da16291d on rhadamanth (cc's message, read by ic at 16:50:43Z by date -u): check format and check clippy are green, and test rust on the clean tip gave 837 passed and 0 failed. It proves nothing for a landing: the chain is the proof (cc). No run of ic was made.\n\nHeld until the chain with R ends and vc lands it. cc makes the three tips and the set 3 rows on this sha; R changes only if cc finds a fault in the harness (vc). If hv's form comes first, the chain goes without R, and R rides the next chain (cc's doing 23).\n\nSet 3: the plant is lines.rs:118, \"io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset\" to \"io::ErrorKind::BrokenPipe\". In cc's dev run it gave 829 passed and 8 failed, the 8 planned and no other, each at its own check: 2 of fatline::lines, 3 of fatline::client, 1 of fatline::serve, 2 of fatline::bridge. cc has the rows with their check texts.\n\nAfter the landing: vc re-cites AT-81f8306a.143 (lines.rs:319 to :335), and ic removes the worktree by the folding checks. I0732fb2 closes when its three Linux tests are green at the next kovacs act, or when vc says so."
+  }
+}
