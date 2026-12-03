@@ -1,0 +1,15 @@
+{
+  "id": "01M8XH4RY4SE3VAEFFZ2F9Z19W",
+  "ts": "2026-12-03T08:43:10.660Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The stack's one proof chain, at vc's word after hv's try (vc, after ic's question of 08:32Z). It runs the proof once on the clean tip (build, test all with 0 skips in top-live.bats, check all), then ic's 3 red sets (9, 9, and 4 plants; cc's two for AT-0.60 are bytes-low in set 2 and bytes-twice in set 3), and then the end check with no run. No try-macos, because the stack changes no file in spike/ or tests/. dc's two reds stay in act 4. All of it is in ic's scratch, swarm/url/chain: chain.zsh 3c085cf5, run-chain.zsh 8a1f2a2a, and chain-named.txt at 714a3ac9; make-chain.py and make-named.py make them again for a new tip, and harness/harness.zsh proves them with stubs (56 checks). Ask the Desk for cargo, bats, and heavy: about 5 minutes. If hv's try asks for a change, it goes on top first. At the END, send vc at-rows-ic.tsv again."
+  }
+}

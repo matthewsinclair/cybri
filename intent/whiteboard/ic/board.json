@@ -515,10 +515,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 23,
-      "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 47a9a40c: the bank 37f29490 on dc/nix bb17d867 (stack: dc/devbin 90c3cf42, dc/nix bb17d867), then cc's d37558ae (\"cannot reach cybrid at\"), then ic's label sweep 47a9a40c (hv decision 146, vc's order of 08:13Z after fold 36's bounce). vc accepted the list of texts whole, and the eight that ic added at 08:16Z (S2 to S4, T1 to T5). Sent to vc at 08:28Z: the sha, the 30 texts before and after (ic's scratch, swarm/url/label-sweep-built.tsv), the tests whose words change (AT-0.7 and AT-0.13 by S1, and none by S2 to S4), and the steps of hv's try with the new words. The build for the try: 01M8XG68GMSSN3CJ3M72448JG4, cargo lane, rc 0, END 08:27:21Z by date -u, sha256 cec9f94f439ce58e8b058816e03956f913fa66669adf190ddfa6731caa1ae97e; its path went to vc and the Desk by live message. hv decision 147: Google's fonts stay, AC-0.7 takes the words \"none of --cpu, --live, and --url\", and one pass of the try covers the labels and steps 3 to 7. vc creates AT-0.20 to AT-0.28 when the bank lands, from at-rows-ic.tsv (keep it). Open: hv's try, and todo 26.",
+      "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 714a3ac9. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae (\"cannot reach cybrid at\"), ic's label sweep 47a9a40c (hv decision 146; vc took its list, and the eight texts added at 08:16Z), cc's 5883b062 (AT-0.60), 722972c7 (AT-0.61), and 8b0489cf (the clock's read), and ic's 714a3ac9 (the dev run's two gates). The build for hv's try is of 47a9a40c: 01M8XG68GMSSN3CJ3M72448JG4, cargo lane, rc 0, END 08:27:21Z by date -u, sha256 cec9f94f439ce58e8b058816e03956f913fa66669adf190ddfa6731caa1ae97e; 714a3ac9 changes cybri-top's layout alone, so the words are the same. The dev run on vc's word: 01M8XGZFKKCVPDQPHP5Q9KZJWY, cargo lane, 08:40:32Z to 08:42:21Z, released: test rust green at 8b0489cf (827 passed), each of the 3 red sets compiles with its plants, check all red in OWNERSHIP and FORMAT at 8b0489cf, and green in 9 gates of 9 at 714a3ac9. hv decision 147: Google's fonts stay, AC-0.7 takes the words \"none of --cpu, --live, and --url\", and one pass of the try covers the labels and steps 3 to 7. vc creates AT-0.20 to AT-0.28 when the bank lands, from at-rows-ic.tsv (keep it; sha256 fa3a7cec, each line checked at 714a3ac9). Open: hv's try, and todo 27.",
       "state": "live",
       "recorded_at": "2026-12-03T05:39:43.064Z",
-      "edited_at": "2026-12-03T08:29:33.496Z"
+      "edited_at": "2026-12-03T08:43:10.189Z"
     },
     {
       "node": "ic",
@@ -532,10 +532,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 24,
-      "text": "If dc adds a commit to dc/nix after bb17d867, rebase ic/top-url (its bank 37f29490, cc's d37558ae, and ic's 47a9a40c) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z). cc's commit for AT-0.60 goes on top of 47a9a40c first (todo 26).",
+      "text": "If dc adds a commit to dc/nix after bb17d867, rebase ic/top-url (bank 37f29490 to tip 714a3ac9, with cc's four commits) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z).",
       "state": "live",
       "recorded_at": "2026-12-03T06:53:42.639Z",
-      "edited_at": "2026-12-03T08:29:33.828Z"
+      "edited_at": "2026-12-03T08:43:10.461Z"
     },
     {
       "node": "ic",
@@ -551,8 +551,17 @@
       "kind": "todo",
       "seq": 26,
       "text": "cc's AT-0.60 change (tests only) goes on ic/top-url on top of 47a9a40c (vc's order of 08:13Z). When cc sends its id: fast-forward ic/top-url to it, put cc's plant in a set of ic's chain (plant.zsh and red-plan.tsv in ic's scratch, swarm/url), run each set's dry check at the tip, and send vc at-rows-ic.tsv again with the lines of the final tip. ic's own plants are 9, 8, and 3 (set 1 header-live turns AT-0.7 and AT-0.13 red, and set 2 noun-singular turns the new test of a count's noun red). After hv's word on the try, vc gives the final tip for one proof chain.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T08:43:10.581Z",
       "recorded_at": "2026-12-03T08:29:34.051Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 27,
+      "text": "The stack's one proof chain, at vc's word after hv's try (vc, after ic's question of 08:32Z). It runs the proof once on the clean tip (build, test all with 0 skips in top-live.bats, check all), then ic's 3 red sets (9, 9, and 4 plants; cc's two for AT-0.60 are bytes-low in set 2 and bytes-twice in set 3), and then the end check with no run. No try-macos, because the stack changes no file in spike/ or tests/. dc's two reds stay in act 4. All of it is in ic's scratch, swarm/url/chain: chain.zsh 3c085cf5, run-chain.zsh 8a1f2a2a, and chain-named.txt at 714a3ac9; make-chain.py and make-named.py make them again for a new tip, and harness/harness.zsh proves them with stubs (56 checks). Ask the Desk for cargo, bats, and heavy: about 5 minutes. If hv's try asks for a change, it goes on top first. At the END, send vc at-rows-ic.tsv again.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:43:10.660Z"
     }
   ],
   "sent": [

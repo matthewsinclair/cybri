@@ -1,0 +1,16 @@
+{
+  "id": "01M8XH4RQXEC3FRWYNE9CG98W9",
+  "ts": "2026-12-03T08:43:10.461Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 24,
+    "text": "If dc adds a commit to dc/nix after bb17d867, rebase ic/top-url (bank 37f29490 to tip 714a3ac9, with cc's four commits) onto it, check the range-diff, and tell vc (vc's order of 07:05:20Z)."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8XH4RFDX2X6C5NZGTJNCDKD",
+  "ts": "2026-12-03T08:43:10.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "STaeb93a7 package 4, the web view (AC-0.5 and AC-0.7, cybri-top --url), on hv's go (decision 136) through vc. The branch is ic/top-url, tip 714a3ac9. The stack: dc/devbin 90c3cf42, dc/nix bb17d867, ic's bank 37f29490, cc's d37558ae (\"cannot reach cybrid at\"), ic's label sweep 47a9a40c (hv decision 146; vc took its list, and the eight texts added at 08:16Z), cc's 5883b062 (AT-0.60), 722972c7 (AT-0.61), and 8b0489cf (the clock's read), and ic's 714a3ac9 (the dev run's two gates). The build for hv's try is of 47a9a40c: 01M8XG68GMSSN3CJ3M72448JG4, cargo lane, rc 0, END 08:27:21Z by date -u, sha256 cec9f94f439ce58e8b058816e03956f913fa66669adf190ddfa6731caa1ae97e; 714a3ac9 changes cybri-top's layout alone, so the words are the same. The dev run on vc's word: 01M8XGZFKKCVPDQPHP5Q9KZJWY, cargo lane, 08:40:32Z to 08:42:21Z, released: test rust green at 8b0489cf (827 passed), each of the 3 red sets compiles with its plants, check all red in OWNERSHIP and FORMAT at 8b0489cf, and green in 9 gates of 9 at 714a3ac9. hv decision 147: Google's fonts stay, AC-0.7 takes the words \"none of --cpu, --live, and --url\", and one pass of the try covers the labels and steps 3 to 7. vc creates AT-0.20 to AT-0.28 when the bank lands, from at-rows-ic.tsv (keep it; sha256 fa3a7cec, each line checked at 714a3ac9). Open: hv's try, and todo 27."
+  }
+}
