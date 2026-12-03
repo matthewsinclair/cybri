@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y944X5VAJZ2V7PREM1D3RX",
+  "ts": "2026-12-03T15:42:15.974Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "README.md's section \"A build spike\" gets a new text, \"Status\" (vc's task of 2026-12-03, by reading only: no commit and no change in the tree before hv's answer). The draft is in ic's scratch: readme/status-section.md (sha256 ac2c5a06, 119 words with its heading) and readme/status-facts.md (6e027233, one line for each fact, with its source). vc read both against decision 121, ST1d6c2e2's status, and ST9bc6d82's packages, and found no difference. vc puts it to hv together with the question on a first versioned cut, with dc's size. Held until vc gives hv's answer. Yes: ic writes the section into README.md with the words that hv took, in a commit of its own, when vc says. A change: ic redrafts. No: ic drops it. Facts it rests on: hv's decision 121 for the go of 2026-12-01 (vc: keep it, because decision 80's 2026-11-29 is step 3's own go), ST9bc6d82/42ac for what is not built (sandbox, network rule, account of its own), and cc's two answers, read at main 2ec8a98e, with ic's own read of the cited lines at 4132d1c4."
+  }
+}

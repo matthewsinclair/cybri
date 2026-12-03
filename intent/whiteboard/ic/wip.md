@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 3c3f2f9e-e948-414b-9f04-ab6bae052c74
-heartbeat_at: 2026-12-03 15:32Z
+heartbeat_at: 2026-12-03 15:42Z
 status: active
-focus: "ic, read at 15:31:45Z by date -u on 2026-12-03: back after fold 39's bounce (the Desk's hold was released at 15:30:23Z by its clock, relayed by vc), and ic's plan is agreed by vc. ic holds and starts nothing before vc's word. Hold 9 (cybri's 11 texts of mcp.rs, 8eebf0cf) waits for hv's answer at the try of cc's wider sweep, which vc gives as a form. Holds 8 and 10 wait for vc's word. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
+focus: "ic, 2026-12-03: holds, and starts nothing before vc's word. Hold 9 (cybri's 11 texts of mcp.rs, 8eebf0cf) waits for hv's answer at the try of cc's wider sweep, which vc gives as a form. Hold 11 (README.md's new "Status" section, drafted in ic's scratch) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
 claims: []
 ---
 
@@ -44,6 +44,7 @@ _(none)_
 
   A command can show 7 of the 11 (811, 825, 875, 924, 1038, 1079, 1215), with the frozen cybri-54b54358 (the build that hv tried, old words) and sweep/mcp-was-probe.zsh in ic's scratch (sha256 731a68a7, zsh mcp-was-probe.zsh <build>; it reads stdin of cybri mcp, with a host list of sockets that do not exist, so nothing connects). It was run: exit 0, 7 was lines. No run shows the now lines, and the inner words of 1079 and 1215 are cc's ("work has no steps", "wait names at least one job"). The other 4 (979, 1014, 1091, 1154) are a JSON write that fails, which no input makes. The edit scripts are sweep/mcp-texts.py and sweep/mcp-texts-keep-lines.py, and the commit's message file is sweep/mcp-texts-msg.txt.
 - Removal of the text sweep's frozen builds in ic's scratch (cybri-54b54358 and cybri-top-54b54358, the two that hv tried): held until vc says that they can go. The chain's driver, its run, and devbin's logs of it stay in ic's scratch (vc, 2026-12-03).
+- README.md's section "A build spike" gets a new text, "Status" (vc's task of 2026-12-03, by reading only: no commit and no change in the tree before hv's answer). The draft is in ic's scratch: readme/status-section.md (sha256 ac2c5a06, 119 words with its heading) and readme/status-facts.md (6e027233, one line for each fact, with its source). vc read both against decision 121, ST1d6c2e2's status, and ST9bc6d82's packages, and found no difference. vc puts it to hv together with the question on a first versioned cut, with dc's size. Held until vc gives hv's answer. Yes: ic writes the section into README.md with the words that hv took, in a commit of its own, when vc says. A change: ic redrafts. No: ic drops it. Facts it rests on: hv's decision 121 for the go of 2026-12-01 (vc: keep it, because decision 80's 2026-11-29 is step 3's own go), ST9bc6d82/42ac for what is not built (sandbox, network rule, account of its own), and cc's two answers, read at main 2ec8a98e, with ic's own read of the cited lines at 4132d1c4.
 
 ## Watch-outs
 
