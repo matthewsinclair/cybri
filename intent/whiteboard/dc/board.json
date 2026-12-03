@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "17d2f292-4594-4522-b25f-b6ef3296e428",
-    "heartbeat_at": "2026-12-03T08:52:26.045Z",
+    "heartbeat_at": "2026-12-03T10:30:06.745Z",
     "status": "active",
-    "focus": "dc, 2026-12-03 08:52:19Z by date -u: act 4's driver (44328077) and notice 3's template list names before and after; both forms of the remove notice hold cc's names (todo 37); hv chooses through vc. Scans of 714a3ac9 are done, no run. Act 4 waits on vc's final tip (after hv's try) and on the Desk's release of kovacs-sysadm. No slot ask or kovacs write.",
+    "focus": "dc, 2026-12-03 10:29:38Z by date -u: fold 37. Act 4's files are filled for main's b96b6f48 and vc took them (notice 3 afe8e0d0, act4.zsh 5772f6d7); after the bounce, on vc's word, notice 3 goes to the Desk first. remove-acts.zsh and its wrapper are written; the harness runs after the bounce. Both worktrees are gone. No slot, no run, and nothing to kovacs-sysadm.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -703,10 +703,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 35,
-      "text": "Next code cycle (hv's decisions 128, 129, 142, and 143; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs). dc/nix bb17d867 is dc's tip and is clean. It stands on dc/devbin 90c3cf42 (devbin 0.1.39, on main 5e7c2fe2). ic/top-url stands on it, and its tip is 714a3ac9 (ic, 08:43Z) with cc's and ic's commits. vc gives the final tip after hv's try. No Nix has run any of it. Both AT rows are to-write; vc records red and green at landing, and both reds run inside act 4. kovacs: act 2 is done. 7560d48d is installed, and its record of 06:48Z is complete. kovacs-sysadm said at 06:40Z that the install may stay for act 3, which is cc's. kovacs-sysadm holds on hv's word (the Desk, 08:09Z), so dc sends it nothing until the Desk says released. Act 4 (lock, package, check, reds and greens of AT-d9ae02ee.1 and AT-8936fb24.1, and measure) goes as planned and takes what its measure shows (vc, 08:13Z): no extra run on kovacs first. At vc's final tip, dc runs finalise.py (bundle, sums, filled notice), sends notice 3 to vc, and waits for kovacs-sysadm's ack and the Desk's grant. Notice 3 asks the Desk to choose: one hold of about 35 min (bound 4860 s, vc's preference), or two holds with a split before step 8 (bounds 2700 s and 3000 s, a small driver change, and a second ack). Its template (374cdbb8) is ready: the wrong lines are out, steps 0 and 9 name the lists, the stack's commits fill in from git, and question 4 asks for six programs that suites call by absolute path. Driver state, in dc's scratch at 20261203/kovacs: act4.zsh 44328077 (72 of 72 checks on stubs; by vc's order of 08:38Z it lists names in /tmp, /nix/store, /nix/var, nix's places in HOME, and cargo's crates before and after, and after a stop too), act4-run.zsh (9 of 9; it refuses to run until finalise.py fills its tip and driver sum), harness/, and precheck-act4.md with its corrections of 08:22Z. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Fonts stay Google's (hv's decision 147), so the flake's fileset needs no change. At the last finalise, run programs.py and clippy199.py again on the final tip. What act 4 leaves on kovacs goes by todo 37's notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39.",
+      "text": "Act 4 on kovacs, and what follows it (hv's decisions 128, 129, 142, 143, and 150; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs) of ST9bc6d82. The stack is on main and pushed (4d135329..b96b6f48, 18 commits; chain 2 green at 22a28e37), and act 4 builds b96b6f48, main's landed commit. Its tree equals 22a28e37's outside intent/. Both AT rows are to-write; vc records red and green from act 4's END, and both reds run inside act 4. Files, filled for b96b6f48 by finalise.py (checks: main, local, and upstream hold it; the bundle alone gives a clean tree at it): act4.zsh 5772f6d7, cybri-b96b6f48.bundle 2fe1efe5, act4-run.zsh 61c2b2ee, notice 3 afe8e0d0, and act4-named.txt 054900b6 (the set of the slot's ask and start, byte for byte). New in the driver since 44328077: words for main; TMPDIR and the XDG dirs are unset; devbin's logs of the run's clone are copied into the runs dir. Stub harness on b96b6f48: 86 of 86, with 5 mutants; wrapper 9 of 9. Static scans at b96b6f48 give the lines of 714a3ac9. vc read notice 3, the driver's diff, the wrapper, and the set, and took them as they are (vc, live, after 10:15:57Z). Act 3 holds kovacs alone since 10:14:03Z. At act 3's END, when vc says so: dc sends notice 3 whole to the Desk for kovacs-sysadm, with the Desk's choice of plan A (one hold, bound 4860 s, vc's preference) or plan B (two holds, a small driver change, a second ack). The copy of both files waits for kovacs-sysadm's yes, and the ask for the slot waits for its ack. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Act 4 takes what its measure shows (vc, 08:13Z). In the END, beside each peak (vc's point 3): a scope's memory.peak also counts tmpfs pages that its processes write in /tmp, because package 55ba takes its memory limit from these numbers. Act 4's lists hold names alone, so the size of each nix-shell dir comes from the remove's records call (du). After END: dc gives vc the lock commit (act4-lock.bundle), and vc lands native/nix/flake.lock on main by itself. What act 4 leaves on kovacs goes by todo 37's notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39 (on main as 5ad0ffbd).",
       "state": "live",
       "recorded_at": "2026-12-02T03:22:36.806Z",
-      "edited_at": "2026-12-03T08:47:54.514Z"
+      "edited_at": "2026-12-03T10:30:25.043Z"
     },
     {
       "node": "dc",
@@ -733,7 +733,8 @@
       "kind": "doing",
       "seq": 20,
       "text": "The estate's devbin 0.1.39 sweep for Cybri (vc's order d of 05:17Z; hv's word 'Go now' through the Desk, read by 05:20:34Z): bin/devbin upgrade from 0.1.37 to 0.1.39 as one bank on its own branch in dc's scratch, checked with bin/devbin doctor, with no other run. Banked as 90c3cf42 on dc/devbin, on main 5e7c2fe2, patch-id 98cc5f01: 70 files, all in devbin's half of the tree; doctor gave 16 checks, 0 failed, 1 note. It lands at the green of the cycle's one chain, and it never runs beside a kovacs act.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:30:25.753Z",
       "recorded_at": "2026-12-03T05:27:25.572Z",
       "edited_at": "2026-12-03T05:58:21.796Z"
     },
@@ -750,10 +751,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 37,
-      "text": "One remove notice for acts 2, 3, and 4 on kovacs (vc's orders of 08:24Z and 08:38Z, drafts only), in two forms from one source (make-notice-4.py in dc's scratch). (a) notice-4a-remove.draft.txt, sha256 88a027af: act 2's install, its running cybrid, and both key lines go in the same act, by spike/kovacs/remove.zsh from act 2's clone, then the clone goes. (b) notice-4b-remove.draft.txt, sha256 997e91d4: the install stays, and a later notice brings a bundle of 7560d48d. hv chooses, and answers for the crates of acts 2 and 4, in vc's next dialog after the try. cc's exact names (08:42Z) are in both. Under (a) the driver first copies what only kovacs holds of act 3 (cc, 08:48Z): both jobs' dirs and the journal's lines. Both wait for hv's answer, the values in cc's END and in act 4's END, and the driver remove-acts.zsh (S, with a stub harness), which is not written. The act runs after act 4's END, act 4's lock commit on main, and vc's word that no second act 4 follows. Act 1's Nix, crates, and journal lines stay in both.",
+      "text": "One remove of acts 2, 3, and 4 on kovacs (hv's decisions 139 and 150: form (a), \"Remove it (Recommended)\"; crates \"Stay (Recommended)\"). Act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4, act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made go in one act and one notice, after act 4. The remove waits for act 3's END, act 4's END, act 4's lock commit on main, and vc's word that no second act 4 follows. State at fold 37, in dc's scratch at 20261203/kovacs/remove, with nothing sent and nothing run on kovacs: remove-acts.zsh (driver, two calls: records, which copies what only kovacs holds and changes nothing else, and remove) and remove-acts-run.zsh (wrapper: A1 records, copy and checks on rhadamanth, A2 remove, B the work dir; a second try takes A2 alone) are written. notice-4.tmpl is notice 4's text in form (a), and make-notice-4.py and both 4a and 4b drafts are replaced by it. Harness in dc's scratch at 20261203/kovacs/harness: t-remove.zsh with remove-fixture.zsh and stubs-rm, and t-remove-run.zsh. First run of t-remove.zsh: 175 passed, 4 failed, 7 mutants of the driver caught. The 4 have two causes, and both are fixed in the files and not run again yet: the driver printed the home path in one line, and the harness took a lock file of the store as no name of the record. NEXT after the bounce: run t-remove.zsh and t-remove-run.zsh (zsh and stubs, no slot), then a critic-shell read of the driver and the wrapper, then the sums to vc. cc's three answers (10:07Z) are in the driver: workspace/ is not copied (a workspace/ after END is a fault to tell cc and vc), the journal read has 120 s more on each side of cc's START and END, and a third job id stops the driver. Values to set after both ENDs, each empty in the driver until then: job_count, job_ids, act3_from, act3_until, failed_units, act3_tmp, kernel_lines, act4_records, tmp_names; in the wrapper: driver_sum, act2_copies, act4_copies. The records call also takes du of each of act 4's names in /tmp (vc's point 3 for package 55ba). Act 1's Nix, crates, journal lines, /nix/var's names, and each name that act 4's record does not hold stay.",
       "state": "live",
       "recorded_at": "2026-12-03T08:36:35.106Z",
-      "edited_at": "2026-12-03T08:52:19.823Z"
+      "edited_at": "2026-12-03T10:30:25.503Z"
     }
   ],
   "sent": [
@@ -1546,7 +1547,8 @@
       "recipient": "vc",
       "body": "Act 4 pre-check, static, no run (dc, 2026-12-03, 07:06Z to 07:18Z by date -u; evidence in dc's scratch at 20261203/kovacs/precheck-act4.md). For vc to decide. One: AT-0.60 (cybrid/tests/jobs.rs:363, STaeb93a7 AC-0.9, cc's bank B3c) will probably be red in act 4's test all on kovacs. Its upper bound assumes that dd's own bytes, less its block, are no more than sh's. Its tasks take PATH=/usr/bin:/bin, so dd and sh are kovacs's own, in the devShell too: kovacs has uutils 0.10.0 (one multi-call Rust binary) and dash. dc did not measure them. Two: AT-0.61's Linux bound has 40 ms of slack on 4 cores, its counter time starts before two file reads, and it has never run on Linux, so it can flake. Three: act 4's test all is the first run of Cybri's Rust suite on Linux in every record that dc found, so one red there costs a second hold of step 8. Four: nixos-26.11 gives Rust 1.99.1 today, and each run so far used 1.100. dc found no use of a 1.100 feature, no locked crate that needs more than 1.88, and no clippy move that matters, all by reading. dc proposes: cc changes AT-0.60's bound (XS, no run) before the cycle's chain, so that it goes in the final tip; no extra kovacs run; act 4 goes as planned and takes what its measure shows. vc's choice if act 4 must be safer: one short hold for bin/devbin test rust on kovacs first, with its own notice and ack.",
       "fyi": false,
-      "recorded_at": "2026-12-03T07:20:08.963Z"
+      "recorded_at": "2026-12-03T07:20:08.963Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XG1T33EN5XNEBD7AA63TKF",
@@ -1554,21 +1556,24 @@
       "body": "dc to vc: your answer of 08:13Z is done on dc's side, with no run. Notice 3's draft: the wrong line is out, both hold plans stay for the Desk, finalise.py fills the stack's commits from git, and a new question 4 asks kovacs-sysadm for the six programs that suites call by absolute path. Nothing went to kovacs-sysadm. Fonts: hv's decision 147 keeps Google's, so the flake's fileset needs no change. Correction to dc's evidence (precheck-act4.md, changed at 08:22:48Z): dc's reason for the wrong line was false. dc wrote that no suite sets jobs_run_in to systemd_user. Three test files set it, in policy text that no cybrid serves (cybrid/tests/cases.rs:148, cybrisvcs/src/host/tests.rs:85, and host/policy/tests.rs). The conclusion holds: no suite that act 4 runs makes a unit, because systemd-run starts only in launch.rs:429 for a served policy with systemd_user, the two served test policies have none, and step2.bats skips with no CYBRI_STEP2_DEST. The cause: a git pathspec that matched no Rust file. So dc repeated each absence search of the pre-check with a count of the files read (153 .rs files at 37f29490). Its other results stand. New reads: no code trips a false positive of clippy 1.99.1 that 1.100 fixed; one test is gated to Linux (host/policy/tests.rs:1080) beside AT-0.61's second half; and design.bats needs no rsvg-convert or magick.",
       "re": "2026-12-03 08:14Z",
       "fyi": true,
-      "recorded_at": "2026-12-03T08:24:04.963Z"
+      "recorded_at": "2026-12-03T08:24:04.963Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XGK9PP1QPYRPMQ0P0VCAPK",
       "recipient": "cc",
       "body": "dc to cc, on vc's order of 08:24Z: dc drafts one remove notice for acts 2, 3, and 4 on kovacs, to run after act 4's END. Draft only, no run, and nothing goes to kovacs-sysadm. vc: your copies go; jobs' dirs and logs, devbin's history, and the empty commit stay, as vc told hv; act 2's install stays too. dc read your notice 7ec0966a. Please give exact names, so that the notice lists each one.\n1. ~/work/cybri-dc/act3: are its six files (step2-live.zsh, live-wrap.zsh, step2.env, step2.bats, replay.bash, proof) all of it, now and after your run? Name each other file or dir that your run makes there.\n2. Two jobs: the path of a job's dir and of its logs, under ~/.local/share/cybri. After your run: both ids.\n3. Mirror of devbin: the refs that hold devbin's history at 2a8c48c6 and your empty commit. After your run: the commit's id.\n4. Left anywhere else after your run, eg in /tmp, in gates' HOME, in the gate cache: what do you expect, and what does your driver read?\n5. May the remove take act 2's clone, ~/work/cybri-dc/cybri, after your END? Does anything of act 3 read it later, eg a replay of your red runs?\nItems 1 and 5, and the paths in 2 and 3: now, please. The ids: in your END.",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:33:38.006Z"
+      "recorded_at": "2026-12-03T08:33:38.006Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XGRPKA50C9C41Q9K1X6X9J",
       "recipient": "vc",
       "body": "dc to vc, on your order of 08:24Z: one remove notice for acts 2, 3, and 4 is drafted (dc's scratch, 20261203/kovacs/notice-4-remove.draft.txt, 6630 bytes, sha256 d25d8d7f). No run, and nothing went to kovacs-sysadm. It names each place that goes, what stays and why, its steps, and three questions for kovacs-sysadm. Values of acts 3 and 4 are placeholders. cc has dc's ask for act 3's exact names (08:33Z). Its driver is not written: size S, with a run of its stub harness. Four points for your answer:\n1. Notice 3 (finding). Its line on temporary files was wrong. Each nix develop makes a directory /tmp/nix-shell.XXXXXX, and Nix 2.34.3 removes it nowhere (src/nix/develop.cc at that tag, read today). Act 4 enters the devShell up to six times. kovacs's /tmp is a tmpfs, so these directories take memory until the remove or a boot, and files that suites write there count in the measure's peak. dc fixed that line in the draft. Fix that dc proposes, XS: act4.zsh lists names in /tmp, /nix/store, nix's roots, and HOME's nix places before and after, so the remove takes names from a record. It needs the stub harness again (zsh only, no cargo, no bats). With no such list, the remove chooses by pattern, owner, and time. Yes or no?\n2. Key lines. hv's decision 139 says that a later notice removes both lines of act 2. By your point 3, this notice does not: install, running cybrid, and both lines stay until the install's own remove. Does hv know that?\n3. Crates. Act 2's build fetched 12 crates into the account's cargo cache, and act 4 will fetch more. hv's decision 51 keeps those of the first build. The draft keeps these too, and asks kovacs-sysadm. Does it need hv's word?\n4. Clone. cc's notice, which kovacs-sysadm acked, says that the remove takes ~/work/cybri-dc whole. So act 2's clone goes, and the install's own remove brings a bundle of 7560d48d. Is that right?",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:36:35.050Z"
+      "recorded_at": "2026-12-03T08:36:35.050Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XHDDMP0T8DXFXRPFFD05CD",
@@ -1576,7 +1581,8 @@
       "body": "dc to vc, read at 08:47:24Z by date -u: both parts of your 08:38Z are done. Draft and stubs only: no run on kovacs, no slot, and nothing went to kovacs-sysadm.\n\n1. act4.zsh lists names. Old a2b0e330 (21050 bytes), new 443280775890612d8bdc136c67e7cc55a771786281ba85058323991d7c4624ae (23595 bytes): 45 lines in, 4 out. Steps 0 and 9 list entries of /tmp and /nix/store, all of /nix/var that the account can read (nix's roots are there), nix's places in HOME, and crates in cargo's cache. The runs dir gets names-before, names-after, names-new, and names-gone, and the output gives counts alone. A stop after step 0 writes the lists too. A list that cannot be written gives a note, and the act's result still prints. Stub harnesses again, zsh only: t-act4 72 of 72 (48 before), with three mutants of the driver that its checks refuse, and t-run4 9 of 9.\n\n2. Notice 3's template changed with it, edf1aa1b to 374cdbb8: steps 0 and 9, the /tmp line, and the copy back (lists of names go to dc's scratch, never into the tree). A dry run of finalise.py on dc/nix exits 0 and leaves no placeholder.\n\n3. Both forms of notice 4 come from one source, so their shared parts cannot differ. (a) notice-4a-remove.draft.txt, sha256 84d6c345: remove.zsh runs from act 2's clone in the same act, then the clone goes, and both key lines go. (b) notice-4b-remove.draft.txt, sha256 ac2f7b36: as drafted. cc's exact names of 08:42Z are in both. /tmp names go by record and by form alone (nix-shell.XXXXXX, nix-develop-<number>); each other new name is printed and stays.\n\n4. For hv's question, what (a) costs. Act 3's two jobs' dirs with their logs, devbin's history in the mirror, and the empty commit are in the install's data dir, and remove.zsh takes that dir whole. So under (a) they go, and you told hv that they stay. (a) needs copies of act 3's records on rhadamanth first, and dc asks cc which ones its END copies. After (a), a later test on kovacs needs a new install, with its own notice and ack. Under (b) they stay, and both key lines stay until a later notice, which brings a bundle.\n\n5. For the crates question: act 2's 12 names are in both drafts. Act 4's names come from its record, so nobody knows them before its END.\n\n6. remove-acts.zsh (S, with a stub harness) is not written. It waits for hv's answer, because five of form (a)'s steps are its own.\n\n7. ic's board gives 714a3ac9 as the stack's tip. dc runs its static scans on it now, with no run, so that your final tip needs a last look only.",
       "re": "2026-12-03 08:38Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:47:54.006Z"
+      "recorded_at": "2026-12-03T08:47:54.006Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XHDDPP2A9AH8MXBA256K6G",
@@ -1584,7 +1590,8 @@
       "body": "dc to cc, read at 08:47:24Z by date -u: thank you, dc has your five items. Both forms of the remove notice hold your names, and the driver lists act3 first and stops on a seventh name. hv chooses the form, through vc, after the try.\n\n(a) The install goes in the same act. remove.zsh runs from act 2's clone before the clone goes, and it takes the data dir whole: both jobs' dirs, devbin's mirror, gates-home, and cache/devbin-gate.\n(b) The install stays. The clone goes, and a later notice brings a bundle of 7560d48d.\n\nOne question, for (a) alone. It does not block your run. Which of act 3's records will be on rhadamanth after your END: kept answers, each job's record (job.json, comlog.jsonl, cymgr.log), each log? Please say in END what only kovacs holds, so that dc copies it before (a).",
       "re": "2026-12-03 08:42Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:47:54.070Z"
+      "recorded_at": "2026-12-03T08:47:54.070Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     },
     {
       "id": "01M8XHNH1FK2V78V93MMWN9T88",
@@ -1592,7 +1599,8 @@
       "body": "dc to vc, read at 08:51:56Z by date -u: cc's answer (08:48Z) is in form (a), and the scans of 714a3ac9 are done. No run, nothing sent to kovacs-sysadm.\n\n1. New sums: notice-4a-remove.draft.txt 88a027af (was 84d6c345), notice-4b-remove.draft.txt 997e91d4 (was ac2f7b36). In (a), the driver first copies both jobs' dirs without tasks/0/tmp, and the user journal's lines of cybrid.service and both units from act 3's START to its END, into its runs dir, which goes to rhadamanth before call (B). Question 4 asks kovacs-sysadm if its ack covers that read, and for the kernel's lines of the OOM kill. In both forms, the remove also waits for act 3's END.\n\n2. This replaces point 4 of dc's 08:47Z in part. AT-0d4c4793.59 to .61 read only kept answers, which are on rhadamanth, so (a) takes nothing that the proof needs. What only kovacs holds is each job's records and logs, with the order that I49e8d74 needs, and (a) copies them first. devbin's history in the mirror and the empty commit go under (a): cc says that nothing in the mirror is needed, and bats's clone with the empty commit is on rhadamanth.\n\n3. 714a3ac9 (ic/top-url): programs.py, clippy199.py, api1100.py, and unwraps.py give what they gave at 37f29490, over 153 .rs files. No new program, no 1.100 API, no new unwrap outside a #[test]. The 15 files that changed since bb17d867 are none of native/nix, bin, tests, or design, so act 4's driver and notice 3 need no change for it.",
       "re": "2026-12-03 08:38Z",
       "fyi": true,
-      "recorded_at": "2026-12-03T08:52:19.631Z"
+      "recorded_at": "2026-12-03T08:52:19.631Z",
+      "archived_at": "2026-12-03T10:30:32.851Z"
     }
   ],
   "handled": [
@@ -2365,6 +2373,11 @@
       "id": "01M8XHF716A87ZWCPXXC7A0CQZ",
       "sender": "cc",
       "handled_at": "2026-12-03T08:52:25.990Z"
+    },
+    {
+      "id": "01M8XNZVEN52KWK9X7WKESBZZW",
+      "sender": "cc",
+      "handled_at": "2026-12-03T10:30:32.759Z"
     }
   ]
 }

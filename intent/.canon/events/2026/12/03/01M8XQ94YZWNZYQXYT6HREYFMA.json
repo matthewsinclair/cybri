@@ -1,0 +1,16 @@
+{
+  "id": "01M8XQ94YZWNZYQXYT6HREYFMA",
+  "ts": "2026-12-03T10:30:25.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 37,
+    "text": "One remove of acts 2, 3, and 4 on kovacs (hv's decisions 139 and 150: form (a), \"Remove it (Recommended)\"; crates \"Stay (Recommended)\"). Act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4, act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made go in one act and one notice, after act 4. The remove waits for act 3's END, act 4's END, act 4's lock commit on main, and vc's word that no second act 4 follows. State at fold 37, in dc's scratch at 20261203/kovacs/remove, with nothing sent and nothing run on kovacs: remove-acts.zsh (driver, two calls: records, which copies what only kovacs holds and changes nothing else, and remove) and remove-acts-run.zsh (wrapper: A1 records, copy and checks on rhadamanth, A2 remove, B the work dir; a second try takes A2 alone) are written. notice-4.tmpl is notice 4's text in form (a), and make-notice-4.py and both 4a and 4b drafts are replaced by it. Harness in dc's scratch at 20261203/kovacs/harness: t-remove.zsh with remove-fixture.zsh and stubs-rm, and t-remove-run.zsh. First run of t-remove.zsh: 175 passed, 4 failed, 7 mutants of the driver caught. The 4 have two causes, and both are fixed in the files and not run again yet: the driver printed the home path in one line, and the harness took a lock file of the store as no name of the record. NEXT after the bounce: run t-remove.zsh and t-remove-run.zsh (zsh and stubs, no slot), then a critic-shell read of the driver and the wrapper, then the sums to vc. cc's three answers (10:07Z) are in the driver: workspace/ is not copied (a workspace/ after END is a fault to tell cc and vc), the journal read has 120 s more on each side of cc's START and END, and a third job id stops the driver. Values to set after both ENDs, each empty in the driver until then: job_count, job_ids, act3_from, act3_until, failed_units, act3_tmp, kernel_lines, act4_records, tmp_names; in the wrapper: driver_sum, act2_copies, act4_copies. The records call also takes du of each of act 4's names in /tmp (vc's point 3 for package 55ba). Act 1's Nix, crates, journal lines, /nix/var's names, and each name that act 4's record does not hold stay."
+  }
+}

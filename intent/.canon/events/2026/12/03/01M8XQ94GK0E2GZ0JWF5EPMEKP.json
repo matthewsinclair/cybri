@@ -1,0 +1,16 @@
+{
+  "id": "01M8XQ94GK0E2GZ0JWF5EPMEKP",
+  "ts": "2026-12-03T10:30:25.043Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 35,
+    "text": "Act 4 on kovacs, and what follows it (hv's decisions 128, 129, 142, 143, and 150; vc decision 8): 8936 (devShell) and d9ae (Nix packages, four programs) of ST9bc6d82. The stack is on main and pushed (4d135329..b96b6f48, 18 commits; chain 2 green at 22a28e37), and act 4 builds b96b6f48, main's landed commit. Its tree equals 22a28e37's outside intent/. Both AT rows are to-write; vc records red and green from act 4's END, and both reds run inside act 4. Files, filled for b96b6f48 by finalise.py (checks: main, local, and upstream hold it; the bundle alone gives a clean tree at it): act4.zsh 5772f6d7, cybri-b96b6f48.bundle 2fe1efe5, act4-run.zsh 61c2b2ee, notice 3 afe8e0d0, and act4-named.txt 054900b6 (the set of the slot's ask and start, byte for byte). New in the driver since 44328077: words for main; TMPDIR and the XDG dirs are unset; devbin's logs of the run's clone are copied into the runs dir. Stub harness on b96b6f48: 86 of 86, with 5 mutants; wrapper 9 of 9. Static scans at b96b6f48 give the lines of 714a3ac9. vc read notice 3, the driver's diff, the wrapper, and the set, and took them as they are (vc, live, after 10:15:57Z). Act 3 holds kovacs alone since 10:14:03Z. At act 3's END, when vc says so: dc sends notice 3 whole to the Desk for kovacs-sysadm, with the Desk's choice of plan A (one hold, bound 4860 s, vc's preference) or plan B (two holds, a small driver change, a second ack). The copy of both files waits for kovacs-sysadm's yes, and the ask for the slot waits for its ack. Guards: 10 GiB free at start, 7 GiB before measure, a watch that ends measure below 2 GiB free, and a trap that ends measure at TERM. Act 4 takes what its measure shows (vc, 08:13Z). In the END, beside each peak (vc's point 3): a scope's memory.peak also counts tmpfs pages that its processes write in /tmp, because package 55ba takes its memory limit from these numbers. Act 4's lists hold names alone, so the size of each nix-shell dir comes from the remove's records call (du). After END: dc gives vc the lock commit (act4-lock.bundle), and vc lands native/nix/flake.lock on main by itself. What act 4 leaves on kovacs goes by todo 37's notice. devbin 0.1.37 ran the whole tests directory beside a given file; 0.1.39 gives bats that file alone, so act 4's red of AT-8936fb24.1 relies on 0.1.39 (on main as 5ad0ffbd)."
+  }
+}
