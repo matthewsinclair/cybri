@@ -1,0 +1,16 @@
+{
+  "id": "01M8XQYPAZDY4MX6V0XC121KAR",
+  "ts": "2026-12-03T10:42:11.423Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 19,
+    "text": "Ic9bb1eb's live kovacs proof (hv's decisions 129 and 145, vc decision 8). Stack landed by vc (record 7560d48d). Iaabb62b and I40574f4 are closed. AT-0d4c4793.58 is red then green. Act 3 is DONE and green: the Desk's 01M8XN55C0EG9DW12TCD65878D, START 2026-12-03T10:14:03Z, END 10:40:09Z by date -u, one run of tests/step2.bats at 7560d48d from rhadamanth (worktree cc-live), label live1, 10 of 10 ok, 0 skipped. Kept answers (cc's scratch; 119 files, digest of their sums 6455dd13): AT-0d4c4793.59: restart exit 0, unit active before and after, cybrid's pid 617581 then 3331922. .60: exit 7, ended, incomplete, one reason of one, task 0 memory_limit, 120691 ms (120 s hold, then 0.7 s). .61: LoadState not-found, exit 0. Gates' job 1796292850381-1 (3315 tests, 3214 ok, 101 skipped, 1435 s) at the empty commit 5d680d78 on 2a8c48c6; grow job 1796294286649-1. Free 15371 MiB before, 15340 after. Probe dir /tmp/cybri-step2.sMx6hQ (removed by the test file, not read). So for I49e8d74, one live run on kovacs under OOMPolicy stop gives memory_limit, as cc expected; the order of the events is in the journal and the job's comlog. One fault of cc's driver: its read of loaded cymgr-* units after bats failed (kovacs's shell expanded the pattern), and it counted an empty file, so the slot's result \"cymgr units left 0\" is no read. No test reads that file. kovacs-sysadm's own read (10:41Z, through the Desk and vc) closes it: list-units of cymgr-* empty, both job units not-found, no failed user unit, no process left, no probe dir left, authorized_keys not written; one kernel OOM kill in the grow unit at 10:40:07Z, of one process; cybrid active, restarted at 10:14:13Z and 10:38:07Z. vc has read and taken the END, replay.tap (691695b7), and the kept answers of .59 to .61. Not in the answers: the memory peak and the journal's end, which dc's form (a) copies (hv's decision 150). dc has END's facts (dc's inbox, 10:41Z). Left, after fold 37's bounce: red runs D1 to D7 on the kept answers (bats slot; red-sets.zsh 445429de, red-wrap.zsh aa168a32; ask and named set written, not filed), then rows .59 to .61 and AC-0d4c4793.3 through vc, when both halves are there. Worktree cc-live stays until the reds are done. Then the next code cycle on vc's go: I49e8d74 (OOMPolicy=kill in unit_command, XS) with iflag=fullblock on the proof's dd (vc, 07:09Z)."
+  }
+}
