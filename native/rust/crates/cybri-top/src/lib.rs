@@ -17,7 +17,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::str::FromStr;
 use std::sync::Arc;
-use std::sync::atomic::AtomicBool;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread::{self, ScopedJoinHandle};
 use std::time::Duration;
 
@@ -459,8 +459,17 @@ fn live_main(
   exit_of(ran)
 }
 
+/// What `--url` writes on stderr at its end. A terminal shows ^C when Ctrl-C
+/// stops the run, and the shell's prompt would follow it on its line, so a
+/// run that a signal stopped ends the line. With no terminal on stderr, or
+/// with no stop, it writes nothing.
+fn after_stop(stopped: bool, terminal: bool) -> &'static str {
+  if stopped && terminal { "\n" } else { "" }
+}
+
 /// Runs `--url` until SIGINT or SIGTERM: prints the page's URL, with its
-/// token, on stdout, and serves the page and its stream on loopback.
+/// token, on stdout, and serves the page and its stream on loopback. At its
+/// end it ends the terminal's line ([`after_stop`]).
 fn url_main(
   options: &Options,
   hosts: &[(String, Endpoint)],
@@ -474,7 +483,10 @@ fn url_main(
     println!("{url}");
     eprintln!("{NAME}: {SERVING}");
   };
-  exit_of(web::run(options, hosts, connect, &stop, &announce))
+  let ran = web::run(options, hosts, connect, &stop, &announce);
+  let stopped = stop.load(Ordering::SeqCst);
+  eprint!("{}", after_stop(stopped, io::stderr().is_terminal()));
+  exit_of(ran)
 }
 
 /// A stop that SIGINT and SIGTERM set, or the exit of a run that cannot

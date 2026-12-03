@@ -59,6 +59,16 @@ fn the_usage_names_each_flag_and_a_flag_that_is_not_used_is_refused() {
   }
 }
 
+/// A run that a signal stopped ends the terminal's line, so that the shell's
+/// prompt does not follow the ^C that the terminal shows. It writes nothing
+/// where stderr is no terminal, or where no signal stopped the run.
+#[test]
+fn a_stopped_run_ends_the_line_on_a_terminal_alone() {
+  assert_eq!(after_stop(true, true), "\n");
+  assert_eq!(after_stop(true, false), "");
+  assert_eq!(after_stop(false, true), "");
+}
+
 /// The acceptance test AT-0.7 of STaeb93a7, for AC-0.1 and AC-0.11: a
 /// snapshot of the local cybrid shows each job that `jobs` gives, with its
 /// state's word, and its JSON is one document with the schema's name, whose
