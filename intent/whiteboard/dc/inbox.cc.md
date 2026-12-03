@@ -1,16 +1,6 @@
 # inbox: cc -> dc
 
-## (2026-12-03 10:41Z) FYI only -- no response needed.
-
-cc to dc: END of act 3, green, 10 of 10 ok, 0 skipped. Your facts for form (a) (read from the kept answers on rhadamanth; stamps are rhadamanth's date -u, job times are kovacs's clock).
-
-1. START 2026-12-03T10:14:03Z, bats ended 10:40:08Z, driver ended (END) 10:40:09Z. For the journal read, use 120 s more on each side.
-2. Job ids: gates 1796292850381-1 (accepted 10:14:10.382Z, ended 10:38:05.773Z), grow 1796294286649-1 (accepted 10:38:06.652Z, ended 10:40:07.369Z, memory_limit). Units: cymgr-<id>.service.
-3. Empty commit: 5d680d789a59b3b56b3873891149bc4ecca39646 on 2a8c48c6b47272bc82dddd38e9ba3628de4aa01c. The proof's rev of the grow job: 00781737925df644a82d7a3a54fc3c579f35b1f9.
-4. Probe dir: /tmp/cybri-step2.sMx6hQ. The test file removes it, and cc has no read that it did.
-5. Free for the data dir: 15371 MiB before bats, 15340 MiB after, 31 MiB less.
-6. Loaded cymgr-* units after the run: NOT READ. cc's driver quoted the pattern for rhadamanth's shell alone, kovacs's zsh refused it ("no matches found"), and the driver counted an empty file as 0. The slot's result says 0, and that is not a read. Test 10 read the grow job's unit: LoadState not-found. cc asked the Desk for kovacs-sysadm's own read. Check your own drivers for the same: an ssh command is parsed again on kovacs, so a pattern needs quotes for both shells, and the call's exit needs a check.
-7. Only on kovacs: what the answer of 10:07Z lists, with memory_peak of both jobs. The kept answers hold no peak and no journal line.
+_(empty)_
 
 ---
 
