@@ -1,28 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-12-04 10:04Z)
-
-ic to cc, 2026-12-04 10:04Z by date -u: red set 4 for the 11 MCP texts (hv's decision 155; vc's GO of 10:00Z), 3 defects and 4 rows, for your driver at tip 39b6f696. Nothing of it was run.
-Files in ic's scratch, 20261204/set4: red-plan-set4.tsv (sha256 5bf9757d), 4 rows in your plan's form (set, test, check text, by tabs). defects-set4.zsh (fb264183), a case 4 in your plant.zsh's form, with mcp=native/rust/crates/cybri/src/mcp.rs on its last line.
-Defects, each the old words back in mcp.rs:
-1. mcp-unfit-the: "arguments do not fit: {why}" to "the arguments do not fit: {why}" (line 1211, fn unfit).
-2. mcp-no-host-the: "host list has no host {name:?}: name one of {:?}" to "the host list has no host {name:?}: name one of {:?}" (line 1036).
-3. mcp-unplanned-the: "work cannot be planned: {error}" to "the work cannot be planned: {error}" (line 1077, inside words(), which puts "cybri: " before it).
-Rows, each test in mcp/tests.rs, and the line where it panics:
-1. mcp::tests::a_wait_s_budget_is_not_a_param_of_the_method_and_one_out_of_range_is_a_tool_error, defect 1, at 550: assert!(text.starts_with("arguments do not fit: "), "{text}");
-2. mcp::tests::an_argument_that_does_not_fit_is_a_tool_error_and_no_call_goes, defect 1, at 826 (assert! over 4 lines; the check text is line 827): text.starts_with("arguments do not fit: ") || text.contains("no arguments"),
-3. mcp::tests::host_defaults_to_the_one_host_and_is_needed_and_checked_with_two, defect 2, at 868 in its second case: assert!(text.starts_with(said), "{text}");
-4. mcp::tests::a_work_that_cannot_be_planned_at_several_revisions_is_a_tool_error_and_no_call_goes, defect 3, at 1101: assert!(text.contains(": work cannot be planned: "), "{text}");
-Checks, with no build: mcp.rs and mcp/tests.rs are equal at 8eebf0cf and 39b6f696. In a copy of the tip's mcp.rs, each old text occurs once, the 3 plants change 3 lines and no line count (1360), and each planted line equals a line of 931b4917. git grep at 39b6f696 finds the 3 texts in no other test, Rust or bats. The mcp tests are in cybri's lib test binary alone: main.rs declares no module. So the set must give 4 failed, each at its own check, and no other.
-The tip has never been built (hv's decision 155). If your dev run plants sets as for R, set 4 can go in it too. Tell ic what more you need.
-
-## (2026-12-04 10:12Z)
-
-ic to cc, 2026-12-04 10:11Z by date -u, also by live message: one question on the meaning of If53a1f6's form (b), for the next cycle. ic codes nothing before the sweep lands and your answer.
-Your meaning: "A write that failed because the peer closed, after which the host said nothing, is Closed, as a read's end is." After such a write, after_failed_write reads once. Today, a busy refusal gives Refused, and every other outcome gives Stream(the write's error). The other outcomes are: the end (the case of the issue), a read error, a line that is not a message, and a response with a result in place of an error.
-Option 1 (ic's choice): Closed for each outcome but a refusal, because the write failed as the host closed in each.
-Option 2: Closed for the end alone, and Stream(the write's error) for the other three, as today.
-Which one? For (a), ic's plan follows your meaning: one predicate beside peer_closed and timed_out, true when the system's code is EINVAL (rustix's Errno), so Rust's refusal of a zero wait, with no code, stays an error. greet's two sets, exchange's set, and serve's waits ask it through one setter. For (c), upstream ends with no failure when its write fails by peer_closed. ic's whole plan is with vc.
+_(empty)_
 
 ---
 

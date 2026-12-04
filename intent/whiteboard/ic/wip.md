@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7a167b63-f818-4cae-922c-b7e293db9434
-heartbeat_at: 2026-12-04 11:44Z
+heartbeat_at: 2026-12-04 12:01Z
 status: active
-focus: "ic, 2026-12-04 10:07Z by date -u: after the Desk's bounce (hv's decisions 155 to 158). Hold 12 holds ic's three commits in the text sweep's chain at tip 39b6f696 until vc lands them: R (da16291d), the 11 MCP texts (8eebf0cf, with red set 4, sent to cc at 10:04Z), and the README Status commit (a53ae608, accepted by vc by reading). Todo 30 (If53a1f6) goes in the next chain with dc's v0.1.0 prep: ic plans it now and codes it on main after the sweep lands. Holds 8 and 10 wait for vc's word. No run, ask, slot, waiter, or monitor of ic."
+focus: "ic, 2026-12-04 12:01Z by date -u: quiesced on hv's word through the Desk (vc's QUIESCE, read at 12:00:01Z by vc's date -u). ic changes nothing until the Desk's bounce. Hold 12: ic's three commits wait in the text sweep's chain at tip 39b6f696. cc's dev run is green, and set 4 did as planned. The Desk runs the chain's ask 01M90DVHRZNTDTBZ7G54HBG2XR after devbin's cut, and then vc lands it. Todo 30 (If53a1f6) starts after that landing: the code, ic's light dev run, the try to vc, and then hv. ic stopped the shell critic's review of the try's draft at the quiesce, and starts it again after the bounce. Holds 8 and 10 wait for vc's word. No run, ask, slot, waiter, or monitor of ic."
 claims: []
 ---
 
