@@ -1,0 +1,15 @@
+{
+  "id": "01M907Y2ENXAK3GR1PVFM2C493",
+  "ts": "2026-12-04T09:59:57.142Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Code push at the text sweep's landing. hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 09:27:58Z and answered at 09:28:21Z by vc's session record: \"Push at landing (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. When the sweep's chain (tip 39b6f696) is green and vc lands it on main, vc pushes main to local and upstream at once, through push-scanned after --check, with no second question. The word is for this landing. Decision 148's board-only rule does not change, and other code still needs hv's word."
+  }
+}

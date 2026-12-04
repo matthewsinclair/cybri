@@ -1,0 +1,15 @@
+{
+  "id": "01M907Y2G4NJB82M1Z498A1TPS",
+  "ts": "2026-12-04T09:59:57.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "v0.1.0 after the next code cycle (decision 90). hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 09:27:58Z and answered at 09:28:21Z by vc's session record: \"After next cycle (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. The text sweep's chain runs now. The next code cycle bundles ic's If53a1f6 (S) and dc's release prep (release config XS, the names file's path from the environment XS, and a CHANGELOG that hv reads, S) in one chain. Then one measure-only run on kovacs at that code, so that v0.1.0 can claim Linux. Then hv's go on the named tip, and dc cuts it in one slot of about 6 min. Runs: 2 chains, 1 kovacs run, 1 cut. The kovacs remove (decision 150) waits for that run. A cut cannot be undone: an annotated tag, a public commit, and a GitHub release page."
+  }
+}

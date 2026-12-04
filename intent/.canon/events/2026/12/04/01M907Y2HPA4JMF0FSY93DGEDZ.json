@@ -1,0 +1,15 @@
+{
+  "id": "01M907Y2HPA4JMF0FSY93DGEDZ",
+  "ts": "2026-12-04T09:59:57.238Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "README's Status section goes in. hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 09:27:58Z and answered at 09:28:21Z by vc's session record: \"Take it (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. ic's Status section (119 words, sha256 ac2c5a06) replaces the README's section 'A build spike'. It lands by reading, as a docs commit with the text sweep's landing, and needs no run. Its words 'it has no release' change in the cut's commit."
+  }
+}
