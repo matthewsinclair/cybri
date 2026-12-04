@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+#
+# devbin: summary = Write a cut's tag into the release words of README.md, as a derived: command of release
+# devbin: group = Ship
+#
+# readme-release -- the release words of README.md in a cut's commit
+# (ST9bc6d82/98da, hv's decision 158). bin/.devbin/help/readme-release.md says
+# what it changes and how it exits.
+#
+# bin/devbin release runs it as a derived: command at a cut's stamp step, with
+# DEVBIN_RELEASE_TARGET_TAG set to the cut's tag. It writes that tag into the
+# one release phrase of README.md, and the cut commits README.md with the
+# stamp. Its stdout is the one line README.md, because the cut reads each line
+# there as a path that the command wrote. Each other line goes to stderr.
+#
+# Exit 0: README.md holds the phrase with the tag, and stdout names it. Exit 1:
+# README.md does not hold the phrase once. Exit 2: it cannot run, eg it has no
+# tag. On exit 1 or 2, README.md does not change.
+#
+set -euo pipefail
+
+# The verdict of the exit to come, set just before each planned exit. The
+# scratch file, once it is made.
+VERDICT=""
+TMP=""
+
+# leave: on each exit, removes the scratch file. An exit that is not 0 and
+# that no verdict planned leaves with 2, so that exit 1 always means that
+# README.md does not hold the phrase once.
+leave() {
+  local rc=$?
+  if [ -n "$TMP" ]; then
+    rm -f -- "$TMP" || printf '%s: cannot remove its scratch file %s\n' "${0##*/}" "$TMP" >&2
+  fi
+  [ "$rc" -ne 0 ] || return 0
+  if [ -z "$VERDICT" ]; then
+    printf '%s: stopped with exit %s before a verdict, and README.md is not changed\n' "${0##*/}" "$rc" >&2
+    exit 2
+  fi
+}
+trap leave EXIT
+
+: "${DEVBIN_NAME:?run me through the devbin dispatcher}" "${DEVBIN_COMMAND:?run me through the devbin dispatcher}"
+: "${DEVBIN_INVOKE:?run me through the devbin dispatcher}" "${PROJECT_ROOT:?run me through the devbin dispatcher}"
+
+# The release phrase: the words before the first release, or the words after
+# one, with its tag. The character after it on its line is not a letter or a
+# digit, so eg "it has no releases" is not the phrase. awk reads each line with
+# a newline added at its end, so a phrase at the end of a line has a character
+# after it too.
+readonly PHRASE_ERE='(it has no release|its newest release is v[0-9]+[.][0-9]+[.][0-9]+)[^[:alnum:]]'
+readonly TAG_ERE='^v[0-9]+[.][0-9]+[.][0-9]+$'
+readonly README_PATH=README.md
+
+usage() {
+  cat <<EOF
+usage: $DEVBIN_INVOKE $DEVBIN_COMMAND
+
+Writes the tag in DEVBIN_RELEASE_TARGET_TAG into the one release phrase of
+README.md, and prints README.md. bin/devbin release runs it as a derived:
+command at a cut's stamp step. $DEVBIN_INVOKE help $DEVBIN_COMMAND says what
+it changes and how it exits.
+EOF
+}
+
+say() { printf '%s %s: %s\n' "$DEVBIN_NAME" "$DEVBIN_COMMAND" "$*" >&2; }
+
+# fault <words>: it cannot run. README.md does not change, and it exits 2.
+fault() {
+  say "$*"
+  VERDICT=fault
+  exit 2
+}
+
+case "$#:${1:-}" in
+  0:) ;;
+  1:-h | 1:--help)
+    usage
+    exit 0
+    ;;
+  *)
+    usage >&2
+    fault "it takes no argument"
+    ;;
+esac
+
+TAG="${DEVBIN_RELEASE_TARGET_TAG:-}"
+[ -n "$TAG" ] || fault "it has no tag: bin/devbin release gives a derived: command its tag in DEVBIN_RELEASE_TARGET_TAG"
+[[ "$TAG" =~ $TAG_ERE ]] || fault "the tag $TAG is not v<major>.<minor>.<patch>"
+README="$PROJECT_ROOT/$README_PATH"
+[ -f "$README" ] && [ -r "$README" ] || fault "cannot read $README_PATH"
+
+# The new text goes to a scratch file beside README.md, with README.md's mode,
+# and a rename puts it in place. So a stop leaves README.md as it was.
+TMP="$(mktemp "$PROJECT_ROOT/.readme-release.XXXXXX")" || fault "cannot make a scratch file beside $README_PATH"
+cp -p -- "$README" "$TMP" || fault "cannot copy $README_PATH to its scratch file"
+count="$(
+  awk -v ere="$PHRASE_ERE" -v phrase="its newest release is $TAG" -v out="$TMP" '
+    {
+      rest = $0 "\n"
+      line = ""
+      while (match(rest, ere)) {
+        n++
+        after = substr(rest, RSTART + RLENGTH - 1, 1)
+        line = line substr(rest, 1, RSTART - 1) phrase after
+        rest = substr(rest, RSTART + RLENGTH)
+      }
+      printf "%s%s", line, rest > out
+    }
+    END { print n + 0 }
+  ' "$README"
+)" || fault "awk failed on $README_PATH"
+
+if [ "$count" != 1 ]; then
+  say "$README_PATH holds the release phrase $count times, and it must hold it once:" \
+    "'it has no release', or 'its newest release is v<major>.<minor>.<patch>'"
+  VERDICT=finding
+  exit 1
+fi
+
+if cmp -s -- "$README" "$TMP"; then
+  say "$README_PATH names $TAG already"
+else
+  mv -f -- "$TMP" "$README" || fault "cannot put the new $README_PATH in place"
+  TMP=""
+  say "$README_PATH: its release phrase now names $TAG"
+fi
+VERDICT=written
+printf '%s\n' "$README_PATH"
