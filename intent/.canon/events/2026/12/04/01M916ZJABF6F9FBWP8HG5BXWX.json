@@ -1,0 +1,15 @@
+{
+  "id": "01M916ZJABF6F9FBWP8HG5BXWX",
+  "ts": "2026-12-04T19:02:32.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Removal of If53a1f6's run files in ic's scratch, 20261204: f53a (the drivers dev.zsh and run-dev.zsh, the runs of 01M90VZB, 01M9135S, and 01M9156Y, devbin's logs from the worktree, plant.zsh, red-plan.tsv, the set lists, and the citation map), try-f53a (hv's try: try.zsh, its harness, and its frozen builds of cybri-top and cybrid), and set4 (2 files, a draft set of the text sweep): held until vc says that they can go."
+  }
+}

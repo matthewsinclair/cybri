@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "952a9cf3-ba03-4eac-8b81-b0490ef15180",
-    "heartbeat_at": "2026-12-04T18:43:48.068Z",
+    "heartbeat_at": "2026-12-04T19:02:37.039Z",
     "status": "active",
-    "focus": "ic, read at 18:43:44Z by date -u: doing 26, If53a1f6: the stretch 01M9156Y is GREEN at 32e9010f on main 7209dc9e (suite, sets 1 to 8 in 3 rounds on the whole suite, format and clippy), and hv's try passes (decision 164). dc and vc have the final sha, its patch id, the diff's sum, and each set's list. Next: dc rebuilds the chain's stack on 32e9010f, which dc owns, then vc's landing; after it, ic removes the worktree ic-f53a by the fold checks. ic holds no slot. Holds 8 and 10: the chain files wait for vc's word. Hold 13: the close of I0732fb2.",
+    "focus": "ic, read at 19:02:33Z by date -u: no doing item. If53a1f6 is landed as c5ea2c65 (main at a83b8b71, pushed) and CLOSED with it as its fix. The worktree ic-f53a is removed by the fold checks (git cherry main 32e9010f: -), with no --force, and its branch kept. Holds 8, 10, and 14: run files in ic's scratch wait for vc's word. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs. ic holds no slot.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -667,7 +667,8 @@
       "kind": "doing",
       "seq": 26,
       "text": "If53a1f6 (hv's decision 157): a host or an ssh that closed early can read as \"Invalid argument\" (macOS) or \"Broken pipe\", in place of what it said or of the end. Bank: 32e9010f959f1247a6c7fa6f5e516625436abe71 on main 7209dc9e (branch ic/f53a, worktree ic-f53a in ic's scratch, patch id 2f08b4b8, 8 files in cybrisvcs/src/fatline, +351 -43). Its earlier forms were ad2120c3 and d8f87f0d.\n\nhv's try PASSES: hv's decision 164, by vc's dialog, answered at 18:39:14Z by vc's session record. The try gave 3 as planned, 0 NOT AS PLANNED, of 3 cases, and nothing was left. vc read 32e9010f against d8f87f0d: outside the two Nix paths it changes test code alone, so the tried programs stand for the bank.\n\nThe proofs:\n- The dev run 01M90VZB, GREEN, at d8f87f0d: the suite, the 11 red sets on the 11 new tests, check format and check clippy, and the frozen programs for the try.\n- The full-suite red run 01M9135S, RED, at ad2120c3, on vc's word (dc's option A). No older test failed in any set, so red-plan.tsv keeps fc1255ec. T4 passed in set 1 and T5 in set 5, with their defect planted. The cause: macOS refuses the set only when the last descriptor of the peer's end closes, and a child that another test forks holds a copy of each descriptor until its exec.\n- The fix, on vc's word (option B): a test helper, fatline::testing::close_peer, shuts the writes of both ends and then drops the peer, so the close is certain whatever copies exist. CloseAt (T4 and T5), T2, T3, T6, T7, and T8 call it. Tests alone change. It is folded into the bank, one commit with one message.\n- The stretch 01M9156YVP19AHJTZ208C8ZJB8 (cargo), GREEN, from 18:32:30Z to 18:40:52Z by the wrapper's date -u, released by the wrapper. (a) The whole suite: 848 passed and 0 failed, and the seal names 32e9010f with no +dirty. (b) Red sets 1 to 8 in 3 rounds on the whole suite: in each round, each set failed each of its planned tests in the test's own body, and no other test. (c) check format and check clippy: green. Sets 9 to 11 keep the verdict of 01M9135S, on vc's word. Driver dev.zsh 205a5a2f and wrapper run-dev.zsh 45be360b, which the Desk read with no finding. No process of the run is left.\n\nSent after the last END, before 18:42:40Z by date -u: to dc and vc, the final sha, its patch id, the sum of its diff against ad2120c3 (70346799), and each set's list (set-lists-32e9010f.txt, e5141242). dc also has the plants (plant.zsh 1f309a41) and the plan (red-plan.tsv fc1255ec), both unchanged, for the chain. vc's stack: main, then ic's commit, then dc's 4 commits.\n\nRows that the bank moves, for vc's re-cite after the landing: the five client/tests.rs rows (AT-81f8306a.130, .131, .133, .134, .144), AT-81f8306a.150 (bridge/tests.rs), and AT-81f8306a.49, .50, .52, and .53 (serve/tests.rs) by 1 line; AT-81f8306a.143 (lines.rs:335 to :362). The map is cites-32e9010f.txt in ic's scratch, 20261204/f53a.\n\nNext: dc's chain, which dc owns, and then vc's landing. After the landing, ic removes the worktree ic-f53a by the fold checks. Its run files wait for vc's word, as those of holds 8 and 10 do. ic holds no slot, and makes no chain ask.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T19:02:31.968Z",
       "recorded_at": "2026-12-04T14:10:35.213Z",
       "edited_at": "2026-12-04T18:42:54.190Z"
     },
@@ -678,6 +679,14 @@
       "text": "The close of I0732fb2 (the Linux fix of fatline, R, on main as 9ddab703) is held until its three Linux tests are green on kovacs, in the measure-only run after the next cycle (hv's decision 157), or until vc says so.",
       "state": "live",
       "recorded_at": "2026-12-04T17:33:00.278Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 14,
+      "text": "Removal of If53a1f6's run files in ic's scratch, 20261204: f53a (the drivers dev.zsh and run-dev.zsh, the runs of 01M90VZB, 01M9135S, and 01M9156Y, devbin's logs from the worktree, plant.zsh, red-plan.tsv, the set lists, and the citation map), try-f53a (hv's try: try.zsh, its harness, and its frozen builds of cybri-top and cybrid), and set4 (2 files, a draft set of the text sweep): held until vc says that they can go.",
+      "state": "live",
+      "recorded_at": "2026-12-04T19:02:32.011Z"
     }
   ],
   "sent": [
