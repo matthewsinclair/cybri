@@ -1,7 +1,7 @@
 {
   "id": "AT-81f8306a.74",
   "kind": "test",
-  "file": "spike/kovacs/try-macos.zsh:1091",
+  "file": "spike/kovacs/try-macos.zsh:1117",
   "covers": [
     "AC-81f8306a.30"
   ],

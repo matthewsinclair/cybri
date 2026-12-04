@@ -5,6 +5,6 @@
   "covers": [
     "AC-8936fb24.1"
   ],
-  "status": "to-write",
-  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is measure.zsh's rows of check all and test all, run on kovacs in act 4: each must exit 0 inside the devShell. The red runs first in act 4, on a throwaway commit whose devShell has no git while kovacs's own PATH has git: bin/devbin test shell tests/push-scanned.bats must fail. vc records the red and the green at the landing, from dc's END."
+  "status": "red",
+  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is measure.zsh's rows of check all and test all, run on kovacs in act 4: each must exit 0 inside the devShell. The red runs first in act 4, on a throwaway commit whose devShell has no git while kovacs's own PATH has git: bin/devbin test shell tests/push-scanned.bats must fail. vc records the red and the green at the landing, from dc's END. Red: dc's act 4 on kovacs, run 2 (the Desk's 01M8Y8H29YCM106FEM2AHPPEHD, 2026-12-03 15:40:33Z to 15:55:32Z, stamp 20261203T154033Z, at b96b6f48): on a throwaway commit with no git in the devShell, while the host has git, bin/devbin test shell tests/push-scanned.bats exited 1 with \"not ok 1 a clean scan pushes main's id to each remote\". No green yet: measure.zsh at 44ce01f2 exited 1, with build and check all at exit 0 and test all at exit 1 (RUST 824 passed and 3 failed in fatline::client::tests, each \"Connection reset by peer (os error 104)\"; SHELL 52 passed, 15 skipped). I0732fb2's fix is on main as 9ddab703. The green needs the measure-only run on kovacs at the next cycle's landed code (hv decision 157). Recorded by vc at the lock's landing (56e01553) from dc's END (dc's scratch, 20261203/kovacs/act4-2-read/END-2-to-vc.txt, sha256 00b48261)."
 }

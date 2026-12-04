@@ -5,6 +5,6 @@
   "covers": [
     "AC-d9ae02ee.1"
   ],
-  "status": "to-write",
-  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is the flake's check facts, which nix flake check runs on kovacs in act 4. The red runs first in act 4, on a throwaway commit where cybri asks another state dir, so cybrid does not answer. vc records the red and the green at the landing, from dc's END."
+  "status": "green",
+  "note": "dc made this row on vc's yes to Q2 (2026-12-03). The test is the flake's check facts, which nix flake check runs on kovacs in act 4. The red runs first in act 4, on a throwaway commit where cybri asks another state dir, so cybrid does not answer. vc records the red and the green at the landing, from dc's END. Red: dc's act 4 on kovacs, run 2 (the Desk's 01M8Y8H29YCM106FEM2AHPPEHD, 2026-12-03 15:40:33Z to 15:55:32Z, stamp 20261203T154033Z, at b96b6f48): on a throwaway commit, nix build of the planted check exited 1 with \"cybri-facts> the facts do not name the host step1 and the system linux\". Recorded by vc at the lock's landing from dc's END (dc's scratch, 20261203/kovacs/act4-2-read/END-2-to-vc.txt, sha256 00b48261). Green: in the same run, nix flake check exited 0 at 44ce01f2 (b96b6f48 with the lock), and the package holds cybri, cybri-top, cybrid, and cywkr. 44ce01f2 landed on main as 56e01553 (patch id 60248065)."
 }
