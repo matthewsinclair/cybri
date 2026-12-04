@@ -1,0 +1,15 @@
+{
+  "id": "01M915NTB2TC3AZEAFGQFP95B1",
+  "ts": "2026-12-04T18:39:43.970Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's try of If53a1f6 passes (hv directive 1). hv ran ic's try.zsh (f5846d6a) in a terminal and pasted its whole output in vc's window at 18:34:26Z by vc's session record. Its last lines: \"3 as planned, 0 NOT AS PLANNED, of 3 cases.\" and \"Nothing is left: no process of this run, and no temp dir.\" Then hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 18:35:18Z and answered at 18:39:14Z by vc's session record: \"Try passes (Recommended)\". The output's lines and hv's dialog answer are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The texts stand as tried: in cybri-top, \"stream failed: Invalid argument (os error 22)\" and \"stream failed: Broken pipe (os error 32)\" become \"jobs unreachable: stream closed before host answered\", and cybrid bridge exits 0 with no stderr where it printed \"bridge stream failed: Broken pipe\" with exit 1. The tried programs were built from ic's d8f87f0d. The bank is now 32e9010f, which changes test code alone. vc gives the word for the next cycle's chain after ic's stretch and dc's rebuild of the stack, and at its green END vc lands it and pushes at once (decision 161)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M915NTFRQDR1J75E93VE6H87",
+  "ts": "2026-12-04T18:39:44.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "A worker of 2bc7 has one account for Cybri (cc's ruling 2, under decision 163). hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 18:35:18Z and answered at 18:39:14Z by vc's session record: \"One account (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. cybrid, its jobs, and the agents' ssh login run as one account on a worker, with a home that root owns, and with no change of Rust. The keys file and the policy stay root's (cc's rulings 3 and 4). dc's plan had assumed two accounts. That a job can act as an agent stays open until 42ac moves the jobs to an account of their own (the threat model's T1). The page: cc's scratch, 20261204/2bc7/rulings.md, 1fea1233."
+  }
+}
