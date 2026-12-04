@@ -1,0 +1,16 @@
+{
+  "id": "01M911SC63AW1GXDEATBBWNV0H",
+  "ts": "2026-12-04T17:31:46.243Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 22,
+    "text": "Plant 107 of try-macos.zsh, for cc's chain of the text sweep (vc's word, read at 15:25:19Z by vc's date -u). Since 931b4917 (Ibbd3a2e), the die in cybri_unit_active also serves exit 4 with a load state that is not not-found. So plant 107 failed case linux_service_signs at the masked check first, and cc's chain 01M90PDX at 39b6f696 was red in its proof. dc's fix, in cc's form B: commit 19914a7f on 39b6f696 (branch dc/plant-107, worktree plant-107), one line of spike/kovacs/try-macos.zsh, patch id b390c264. No line moves. vc chose route (c), read at 15:35:48Z by vc's date -u: cc's chain 2 at 19914a7f proves plant 107 with its own try-macos.zsh --reds. PROVED: chain 2 (the Desk's 01M90V5S) ended at 17:24:47Z by its own clock, with \"the proof and each red as planned, each seal green on 19914a7f1da5c2a69cf06a4714d5d5ff52748d20, and the tree is the tip\". Its try-macos step printed \"each of the 32 cases passed\" and \"each of the 109 plants failed each of the 120 cases that it names, each with its own text\". Plant 107's line: \"plant 107 in helpers.zsh: case linux_service_signs fails, as it must, with: NOT  it says that systemctl cannot tell, with systemctl's words\". DONE: vc landed 19914a7f as 86a4959b (patch id b390c264; vc's word, read before 17:30:06Z by date -u). dc removed worktree plant-107 by the folding checks: nothing staged, unstaged, or untracked (one ignored cache file), and no stash entry. Its base 39b6f696 is not an ancestor of main, because vc landed the sweep under new ids, so dc read git cherry main 19914a7f in its place: each of the 8 commits that main lacks has its patch on main. Branch dc/plant-107 keeps 19914a7f."
+  }
+}
