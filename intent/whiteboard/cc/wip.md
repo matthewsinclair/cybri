@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-04 18:06Z
+heartbeat_at: 2026-12-04 18:40Z
 status: active
-focus: "cc, 2026-12-04 18:06Z by date -u: doing 24, 2bc7's four rulings (hv's decision 163). vc read the page: rulings 1, 3, and 4 are taken as written, and their open points wait for 55ba. Ruling 2 (one account on a worker) goes to hv through vc with cc's answer: the two-account option's gain does not hold before 42ac, so one account is recommended. The page is in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233), and stays there until dc's module work starts after v0.1.0's cut. cc waits for hv's ruling on ruling 2 through vc. Todo 26 is for later, and hold 13 stands. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-04 18:40Z by date -u: doing 24 is done and archived. hv's decision 165 takes ruling 2: one account on a worker for cybrid, its jobs, and the agents' login, with a home that root owns and no change of Rust; rulings 1, 3, and 4 stand. The 2bc7 rulings page waits in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233), for dc's module work after v0.1.0's cut and the kovacs remove: hold 14. cc has no doing item and waits for vc's next brief. Todo 26 is for later, and hold 13 stands. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- 2bc7's four rulings, on one page (hv's decision 163; vc's brief, read by 17:52Z by date -u). Package ST9bc6d82/2bc7 is the worker layer: one NixOS module that runs cybrid, proven by one real job in a local VM (M, not started; AC-2bc7c49e.1 and .2). cc rules on (1) how cybrid starts jobs on a worker, because systemd_user needs a user manager for its account; (2) the accounts: the agents' login account and cybrid's are two on a worker, and the socket must reach across; (3) the keys file: root owns it, no task's account can write it, and the site's facts fill it at start; (4) who writes the worker's policy, the image or the site's facts. For each: the ruling, the reason, what it asks of dc's module and of the image, and what stays open for hv. Inputs: the package's text and criteria, dc's plan (dc's scratch, 20261203/plan-2bc7-2.md, 194c80fd, part 3), and decision 28's rulings four and ten. The page goes in cc's scratch, and cc sends vc its path and sum. No code, no slot, and no commit to main until vc reads the page. The kovacs read, dc's module work, and the act on kovacs wait until after v0.1.0's cut and the kovacs remove. (edited)
-  PAGE: cc's scratch, 20261204/2bc7/rulings.md. vc read it at 0804604b (by 18:05Z): rulings 1, 3, and 4 are taken as written; their open points (3a, 3b, 4a, 4b) wait for 55ba, and the six checks wait for the VM proof. Ruling 2 (one account for cybrid, its jobs, and the agents' login, with a home that is root's) refuses the premise of two accounts, so it goes to hv through vc. vc asked if the two-account option's gain holds. cc's answer at 18:05:58Z by date -u: it does not hold, because a task in cybrid's account keeps each other way to the same powers until 42ac (it can replace the socket, write the state, signal cybrid, and stop another job's unit). So one account is recommended. The page's option paragraph now says this: sha256 1fea1233 (was 0804604b); nothing else changed. The page stays in cc's scratch until dc's module work starts after v0.1.0's cut.
+_(none)_
 
 ## TODO
 
@@ -23,6 +22,7 @@ claims: []
 ## Holds
 
 - Kept in cc's scratch: the answers of act 3's live run (label live1, 119 files, digest of their sums 6455dd13) and the dirs of both red runs (red1, red2) of AT-0d4c4793.59 to .61. Held until the remove on kovacs ends (vc, 2026-12-03 12:25Z), because notice 4 takes act 3's facts from live1. vc has read red2's END and recorded the rows. red2 is the Desk's 01M8XRDK17F7KZ3X0K5X9SNPBQ, 10:50:52Z to 10:50:57Z by date -u on 2026-12-03: 8 runs, 10 tests executed in each, each set D1 to D7 fails its one planned test (console 4d3c97f0, driver 09df7e84). red1 (01M8XR8P6PTME907VZVK5Q9942) stopped on a fault of cc's driver before its first plant, so it holds only the clean set. Worktree cc-live is removed. (edited)
+- The 2bc7 rulings page waits in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233; hv's decisions 163 and 165), for dc's module work. RELEASED WHEN: dc's module work on 2bc7 starts, after v0.1.0's cut and the kovacs remove (decision 163). THEN: cc sends dc the page's place and sum, answers dc's questions on the four rulings, and reads the VM proof's six checks against the page.
 
 ## Watch-outs
 

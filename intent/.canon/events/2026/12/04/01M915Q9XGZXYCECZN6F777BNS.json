@@ -1,0 +1,15 @@
+{
+  "id": "01M915Q9XGZXYCECZN6F777BNS",
+  "ts": "2026-12-04T18:40:32.688Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The 2bc7 rulings page waits in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233; hv's decisions 163 and 165), for dc's module work. RELEASED WHEN: dc's module work on 2bc7 starts, after v0.1.0's cut and the kovacs remove (decision 163). THEN: cc sends dc the page's place and sum, answers dc's questions on the four rulings, and reads the VM proof's six checks against the page."
+  }
+}
