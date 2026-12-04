@@ -1,0 +1,16 @@
+{
+  "id": "01M917NW7ARCK5396TATJGGRRX",
+  "ts": "2026-12-04T19:14:43.050Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21,
+    "text": "v0.1.0 release prep, package ST9bc6d82/98da (hv's decisions 157, 158, and 159). LANDED: the next code cycle's one chain, the Desk's 01M916608ZSZP0SP0G6QQ0FN5K at 6e54fa1f (ic's If53a1f6, then dc's 4 commits, on main's d1a72774), was green at 18:55:18Z by the wrapper's date -u: the proof, and each of the 13 red sets failed each of its planned tests (37 rows) and no other test. vc landed it on main as a83b8b71 at 18:59:10Z by vc's date -u, with each patch id the same, and pushed it to local and upstream (decision 161). dc's 4 commits: push-scanned reads its names file from CYBRI_PUSH_NAMES (AC-98da0a97.2, AT-98da0a97.1); bin/devbin readme-release (AC-98da0a97.4, AT-98da0a97.2); CHANGELOG.md (AC-98da0a97.3); and the release config (AC-98da0a97.1). bin/devbin release check exits 0 at a83b8b71, and the tree is clean after it (harness run 2, the Desk's 01M91791H0R0HF45AFH6DFT48C). vc records AT-98da0a97.1 and .2 from dc's END. dc removed the worktrees dc-chain-v010, dc-release-prep, and dc-release-check by the fold checks (git cherry gives each commit on main); their branches stay. The chain's records are in dc's scratch, 20261204/v010/chain/runs/20261204T184909Z, with end-report-01M91660.txt (a934448b) beside them. Next: hold 19's measure-only run on kovacs, then hv's go on the named tip, then dc's cut in one slot of about 6 min. If the measure-only run does not pass, dc changes the CHANGELOG's Linux line in a docs commit before the cut, and hv sees it again at the cut's go."
+  }
+}

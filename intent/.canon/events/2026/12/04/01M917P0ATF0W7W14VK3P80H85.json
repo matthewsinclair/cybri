@@ -1,0 +1,16 @@
+{
+  "id": "01M917P0ATF0W7W14VK3P80H85",
+  "ts": "2026-12-04T19:14:47.258Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "A third, measure-only run of act 4 on kovacs, at the next code cycle's code, so that v0.1.0 can claim Linux (hv's decision 157; archived hold 20 holds run 2's END). It waits for hv's go, which vc puts to hv, then kovacs-sysadm's ACK of notice 6, then the Desk's heavy grant. The cycle is landed and pushed as main's a83b8b71 (doing 21). The files are in dc's scratch, 20261204/kovacs/act4-measure. Notice 6 is filled, by vc's option A (given after 19:02:55Z by vc's date -u): notice-6.txt ab735f9c, from the draft bd80ce05 by fill-notice-6.zsh, which read each claim again from its source. The tip a83b8b71 is on both remotes, and the lock commit's landing is 56e01553. The bundle cybri-a83b8b71.bundle is 162c5a1f (10108571 bytes, a complete history; git bundle verify passes, and a clone from it passes fsck). act4m.zsh is 7c7d9c1d. The wrapper act4m-run.zsh is e110ed8e: the tested b67fa869 with its 4 DRAFT lines set by set-draft.zsh, and no other change. Harness run 2, in the Desk's light slot 01M91791H0R0HF45AFH6DFT48C from 19:08:13Z to 19:09:11Z by date -u, ran on those files with the DRAFT lines empty, because each case sets its own values: t-act4m 87, t-run4m 30, t-copy4m 40, and t-start4m 35 checks passed, and 0 failed. vc has the sums and the diffs. dc fills the notice's date again if the send is on a later day. The act: the host, the clone, measure.zsh, and the records alone, with no lock, no package, and no red; about 5 to 10 min, bound 30 min, alone on every lane. It goes before the remove of todo 37, because after the remove the devShell is fetched again and the build is cold. The red of AT-8936fb24.1 stands while flake.nix's devShell does not change. After the run, hv's decision 162 applies: AC-8936fb24.2 is narrowed to Cybri's record, and 8936 closes."
+  }
+}
