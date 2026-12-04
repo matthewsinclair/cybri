@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 2ce4b94c-dffe-4beb-bdae-339fc4cf70ba
-heartbeat_at: 2026-12-04 02:54Z
+session_id: ab56f76a-ee2a-4176-901e-bf59a2e40bb3
+heartbeat_at: 2026-12-04 05:08Z
 status: active
-focus: "cc, 2026-12-04 02:54Z by date -u: fold 40 (quick), and the Desk is held. hv's try of the wider text sweep is out since 2026-12-03 13:21Z, and vc has not given hv's answer. The cycle's one chain is ready with R, ic's Linux fix (doing 23): tips da16291d, 833274cc, and 39b6f696, and the driver in 20261203/sweep/chain-r. R's dev run 01M8YCYF was as planned. Next: vc gives hv's form, then cc files the one ask. Hold 13: the kept answers and both red dirs, until the remove on kovacs ends. No run, ask, slot, waiter, wake, monitor, or background task of cc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-04 05:08Z by date -u: booted after hv's start, and holds for hv's instructions (the Desk's bounce of 05:02Z, by vc: no new work, no ask, no push). vc gives hv the try again and one dialog. cc answered vc's question of 05:05Z: if hv takes ic's 11 texts, the chain gets a red set 4 for ic's 4 checks of mcp.rs (XS, about 1 min more), and cc proposes one light dev run first for any form but both, because no cargo run has built the tips one and all. Next, at vc's word after hv's dialog: the chain's ask for hv's form, with R (doing 23). Hold 13 stands. No run, ask, slot, waiter, wake, monitor, or background task of cc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
