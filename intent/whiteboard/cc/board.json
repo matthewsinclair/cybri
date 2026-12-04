@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ab56f76a-ee2a-4176-901e-bf59a2e40bb3",
-    "heartbeat_at": "2026-12-04T11:45:42.503Z",
+    "heartbeat_at": "2026-12-04T12:01:24.087Z",
     "status": "active",
-    "focus": "cc, 2026-12-04 11:45Z by date -u: works the form all (hv's decision 155). The light dev run of tip 39b6f696 (the Desk's 01M908CX, 11:42:19Z to 11:42:59Z) is green on rustup's 1.100.0, as hv ruled at 11:28Z: 837 passed on the clean tip, and red set 4 failed its 4 planned tests and no other. vc read its END. The chain's ask for all is the Desk's 01M90DVHRZNTDTBZ7G54HBG2XR; its waiter waits in a session of its own, and the Desk runs it after devbin's cut. Then START and END to the Desk and vc, and vc lands the stack (doing 23). Hold 13 stands. Open of cc: the ask 01M90DVH, its waiter, and one background wait for its start. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-04 12:01Z by date -u: QUIET for hv's quiesce (vc's order at 12:00Z). From QUIET to the Desk's bounce, cc changes nothing. Form all (hv's decision 155): the light dev run of tip 39b6f696 is green on rustup's 1.100.0 (hv's decision 160). The chain's ask for all is the Desk's 01M90DVHRZNTDTBZ7G54HBG2XR, and the Desk holds it. Its waiter waits in a session of its own, and cc keeps both. After the bounce and the grant: START and END to the Desk and vc, each with cargo --version and rustc --version read in the slot; then vc lands the stack (doing 23). Hold 13 stands. Open of cc: the ask 01M90DVH and its waiter. No WIP outside git: worktree cc-sweep is clean at 39b6f696. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
