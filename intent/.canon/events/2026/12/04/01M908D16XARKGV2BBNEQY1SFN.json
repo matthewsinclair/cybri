@@ -1,0 +1,15 @@
+{
+  "id": "01M908D16XARKGV2BBNEQY1SFN",
+  "ts": "2026-12-04T10:08:07.390Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST9bc6d82d9ee0aa40/98da0a97"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "v0.1.0 release prep: the release config, push-scanned's names path from the environment, a CHANGELOG, and README's release words in the cut's commit"
+  }
+}

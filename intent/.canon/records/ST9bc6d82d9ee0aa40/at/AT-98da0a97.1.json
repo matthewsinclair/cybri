@@ -1,0 +1,10 @@
+{
+  "id": "AT-98da0a97.1",
+  "kind": "test",
+  "file": "tests/push-scanned.bats",
+  "covers": [
+    "AC-98da0a97.2"
+  ],
+  "status": "to-write",
+  "note": "The four tests of CYBRI_PUSH_NAMES at the end of tests/push-scanned.bats, on branch dc/release-prep. Red sets A and B in bin/.devbin/cmd/push-scanned."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-98da0a97.4",
+  "text": "bin/devbin readme-release, a derived: command of the cut, writes the tag that the cut hands it into README.md's one release phrase, and prints README.md, so the cut's commit changes the words 'it has no release' (hv's decision 158). A later cut changes only the tag. It refuses, changes nothing, and exits non-zero when README.md does not hold the phrase exactly once, or when the cut hands it no tag.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

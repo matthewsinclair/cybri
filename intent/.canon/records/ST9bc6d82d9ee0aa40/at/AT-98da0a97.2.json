@@ -1,0 +1,9 @@
+{
+  "id": "AT-98da0a97.2",
+  "kind": "test",
+  "covers": [
+    "AC-98da0a97.4"
+  ],
+  "status": "to-write",
+  "note": "tests/readme-release.bats, a new file on branch dc/release-prep. The row cites it at the landing, when the file is on main."
+}

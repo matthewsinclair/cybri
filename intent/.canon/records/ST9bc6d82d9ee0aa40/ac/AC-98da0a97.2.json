@@ -1,0 +1,8 @@
+{
+  "id": "AC-98da0a97.2",
+  "text": "push-scanned takes its names file from the environment variable CYBRI_PUSH_NAMES when --names is not given, so a release gate, which has no shell, can name the file and the tree does not hold its path. --names wins over the variable, and an empty variable counts as unset. With neither, it exits 2 and pushes nothing. A variable that names no readable file exits 2 and pushes nothing.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

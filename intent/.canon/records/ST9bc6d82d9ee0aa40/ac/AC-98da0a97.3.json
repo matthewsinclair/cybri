@@ -1,0 +1,8 @@
+{
+  "id": "AC-98da0a97.3",
+  "text": "CHANGELOG.md holds one section for 0.1.0, in Keep a Changelog's form, headed '## [0.1.0] - unreleased' until the cut writes its date. The section is the tag's message and the text of the GitHub release. hv read its text, through vc, before the chain's ask.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

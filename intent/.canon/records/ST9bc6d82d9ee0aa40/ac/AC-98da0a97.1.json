@@ -1,0 +1,8 @@
+{
+  "id": "AC-98da0a97.1",
+  "text": "Release config: bin/.devbin/config.yaml enables devbin's release with commands.release.enabled: true, and declares the release block: remotes local and upstream, repo matthewsinclair/cybri, branch main, notes.kind changelog, ci.query -, object local, hv's (C) line as the trailer, release.unread intent/whiteboard and intent/.canon/events, the gates build, check all, test all, and push-scanned --check, and the derived: command bin/devbin readme-release. bin/devbin release check exits 0 on the bank.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

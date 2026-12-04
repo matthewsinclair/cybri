@@ -1,0 +1,15 @@
+{
+  "id": "01M908C0HGQ89FHJ2RMBYHZ9K9",
+  "ts": "2026-12-04T10:07:33.936Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "v0.1.0 release prep, for the next code cycle's one chain with ic's If53a1f6 (hv's decision 157; vc's go, which vc read at 10:00:41Z by date -u). (1) Release config in bin/.devbin/config.yaml (XS): commands.release.enabled, and a release block with the gates build, check all, test all, and push-scanned --check. (2) push-scanned reads its names file from CYBRI_PUSH_NAMES when --names is not given (XS): 4 bats tests at the end of tests/push-scanned.bats, and red sets A and B in bin/.devbin/cmd/push-scanned. (3) CHANGELOG.md with '## [0.1.0] - unreleased' (S), which hv reads through vc. (4) Decision 158's README words in the cut's commit: a derived: handler, readme-release (XS, dc's recommendation), or new words for hv. vc has the question. Worktree: dc's scratch, worktrees/dc-release-prep, branch dc/release-prep, from main 00da7025. After the sweep's landing and ic's README commit, dc rebases onto main and asks one light dev run. No chain ask before vc's word. Then hold 19's run, hv's go on the named tip, and dc's cut in one slot of about 6 min."
+  }
+}

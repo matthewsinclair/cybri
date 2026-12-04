@@ -1,0 +1,10 @@
+{
+  "id": "98da0a97",
+  "origin": "01M908D16XARKGV2BBNEQY1SFN",
+  "title": "v0.1.0 release prep: the release config, push-scanned's names path from the environment, a CHANGELOG, and README's release words in the cut's commit",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "Make Cybri ready for its first versioned cut, v0.1.0. dc cuts it with devbin 0.1.39's release after the next code cycle lands, and after one measure-only run on kovacs at that code (hv's decision 157). This package holds the four changes that ride the next cycle's one chain, with ic's If53a1f6:\n\n1. The release config in bin/.devbin/config.yaml: release enabled, and its block (AC-98da0a97.1).\n2. push-scanned takes its names file from CYBRI_PUSH_NAMES when --names is not given, so the release gate push-scanned --check can find the file, and the tree does not hold its path (AC-98da0a97.2).\n3. CHANGELOG.md with the 0.1.0 section, which hv reads before the chain's ask (AC-98da0a97.3).\n4. bin/devbin readme-release, a derived: command of the cut, so that the cut's commit changes README's words \"it has no release\" to \"its newest release is v0.1.0\" (hv's decision 158; AC-98da0a97.4).\n\nThe cut, its dry run, and the measure-only run on kovacs are outside this package.",
+  "body": "",
+  "preamble": ""
+}
