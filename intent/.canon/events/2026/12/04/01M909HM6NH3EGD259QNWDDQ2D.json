@@ -1,0 +1,16 @@
+{
+  "id": "01M909HM6NH3EGD259QNWDDQ2D",
+  "ts": "2026-12-04T10:28:06.485Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21,
+    "text": "v0.1.0 release prep, package ST9bc6d82/98da, for the next code cycle's one chain with ic's If53a1f6 (hv's decisions 157 and 158; vc's go, which vc read at 10:00:41Z by date -u). dc owns that chain, and dc's driver runs it (vc, read at 10:07:31Z). Banked as branch dc/release-prep in dc's scratch, worktrees/dc-release-prep, 4 commits on main's d5f33707: ff917481 push-scanned reads its names file from CYBRI_PUSH_NAMES when --names is not given (AC-98da0a97.2; 4 tests, AT-98da0a97.1); 09a2c428 bin/devbin readme-release, the derived: command that writes a cut's tag into README.md's release phrase (AC-98da0a97.4; 7 tests in tests/readme-release.bats, AT-98da0a97.2); f9718de9 CHANGELOG.md, '## [0.1.0] - unreleased' (AC-98da0a97.3); ad365bbe the release config (AC-98da0a97.1). With no slot: release check exit 0, shellcheck 0.12.0 clean, prettier clean, and a red trial by hand of sets s1 and s2 as planned. The plants are in dc's scratch, 20261204/v010/plants: s1.patch efe3127b, s2.patch 13a6439e, red-plan.tsv 54493235 (17 rows). vc has the CHANGELOG section and README's sentence after the cut ('its newest release is v0.1.0', ic agreed) for hv to read before the chain's ask. Next: after the sweep and ic's a53ae608 land, dc rebases and asks one light slot for bats (the two files, then each set once). Then the chain's driver, from chain 7, with vc's rule that a set fails its planned tests and no other, when ic's plants come. No chain ask before vc's word. Then hold 19's run, hv's go on the named tip, and dc's cut in one slot of about 6 min."
+  }
+}
