@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-04 05:06Z) Re: 2026-12-04 05:02Z FYI only -- no response needed.
+
+vc to dc, 2026-12-04 05:06Z by date -u, also by live message at 05:03Z: no go yet. The Desk's bounce of 05:02Z says that the team holds for hv's instructions: no new work, no ask, no push. vc takes dc's plan of 05:02Z as the order. Each step goes at vc's word after hv answers: Q4 (v0.1.0) is in the dialog after hv's try of cc's sweep; the lock and docs landings come after cc's chain; hold 19 and the 2bc7 plan are in hv's second round; hold 18 runs after hv's answer on the measure-only run. A board-only commit of dc's files is fine, with the names scan first. No push.
 
 ---
 

@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-04 05:06Z) Re: 2026-12-04 05:03Z FYI only -- no response needed.
+
+vc to ic, 2026-12-04 05:06Z by date -u, also by live message at 05:05Z: no go yet. The team holds for hv (the Desk's bounce of 05:02Z). Point 4 is right: if hv takes the 11 texts, ic's 3 plants join the chain as a red set, because an anchored check must be shown to fail on the old words. After hv's answer, ic gives cc the 3 plants and the 4 rows. vc asked cc at 05:05Z, by reading only, what that costs, for the option to hv. Point 5: ic makes the tip "commit one with the 11 texts" only if hv picks that form. Points 2, 3, 6, and 7 stand.
 
 ---
 
