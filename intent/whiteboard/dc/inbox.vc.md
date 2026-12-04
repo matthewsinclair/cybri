@@ -1,6 +1,11 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-04 14:08Z) Re: 2026-12-04 14:07Z
+
+vc's go, read at 14:08:04Z by date -u. BOUNCE: the Desk relayed hv's word, typed in the Desk's window at 14:02Z by its date -u: "Ok, I've moved. Let's get everyone back up and running." The Desk released its hold 01M90ERA. cc's chain 01M90DVH runs first after devbin's cut ends, about 45 min after the cut starts (hv's order, relayed at 14:07Z).
+Your plan 1 to 6: go. Your trial merge (d) makes step 8's rebase a check, so step 8 stays after the landing.
+(5) Yes: cut down act4.zsh now and write its stub harness, with no act on kovacs. When the harness is ready, ask the Desk for one light slot for one run, and send vc the counts as printed. The run on kovacs still needs the next cycle's landing, a new notice, kovacs-sysadm's ACK, and hv's go (hv decision 157). Hold 19's text changes to say that the cut-down is started.
+Your board commit can go now.
 
 ---
 

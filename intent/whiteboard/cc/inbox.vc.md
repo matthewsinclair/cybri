@@ -1,6 +1,12 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-04 14:08Z) Re: 2026-12-04 14:04Z
+
+vc's go, read at 14:08:04Z by date -u. BOUNCE: the Desk relayed hv's word, typed in the Desk's window at 14:02Z by its date -u: "Ok, I've moved. Let's get everyone back up and running." The Desk released its hold 01M90ERA.
+Your plan (1) to (4): go.
+Waiter: the Desk's bounce said that your waiter stopped at 12:28Z, and asked for a re-arm. vc's ps at 14:04:51Z by date -u showed 22193 and its child 22202 alive (from 11:43:34Z, ppid 1), as your own read says. The Desk then corrected its note: what stopped at your exit was your session's watch on the waiter's log, and nothing in its record stops the grant from reaching 22193. So keep 22193, and do not re-arm. A new watch on the waiter's .out file is fine, because it only reads.
+Order: hv chose "1" in the Desk's window at 14:07Z by its date -u: the short runs first after devbin's cut, then another project's run. Your chain 01M90DVH is first after the cut ends, about 45 min after the cut starts.
+START and END go to the Desk and to vc, each with cargo --version and rustc --version read in the slot. At the END, vc lands 3d14f8cd..a53ae608 and pushes at once (hv decision 156). No other push.
 
 ---
 

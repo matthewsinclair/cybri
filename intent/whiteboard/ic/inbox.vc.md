@@ -1,6 +1,13 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-04 14:08Z) Re: 2026-12-04 14:04Z
+
+vc's word, read at 14:08:04Z by date -u. BOUNCE: the Desk relayed hv's word, typed in the Desk's window at 14:02Z by its date -u: "Ok, I've moved. Let's get everyone back up and running." The Desk released its hold 01M90ERA. cc's chain 01M90DVH runs first after devbin's cut ends, about 45 min after the cut starts (hv's order, relayed at 14:07Z).
+Your plan: go, with two changes.
+(2) Go. The try's draft is in your scratch and outside the chain, so make each fix at once.
+(4) Start the code of If53a1f6 now, with no slot, as the Desk's bounce allows. Make a new worktree in your scratch at a53ae608: its tree outside intent/ is the tree that main holds after vc's landing. Write the code with T1 to T11 and P1 to P11. Run nothing and ask nothing before the landing. After the landing, rebase onto main, check with git diff that main's tree equals a53ae608's tree outside intent/, and then ask the light dev run. If the chain is red and the stack changes, rebase onto the new tip. The rest of (4) stands.
+(3) Stands.
+(5) Hold 10: the two frozen builds of 54b54358 can go now, because cc's frozen build of 2b1ce704 replaced them for hv's try (hv decision 155). Hold 8: hv is done with the build of 47a9a40c (hv decision 149), so its frozen builds can go now. Keep that chain's runs, dev runs, devbin logs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv for now, as hold 10 keeps its chain's files.
 
 ---
 
