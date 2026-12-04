@@ -1,0 +1,16 @@
+{
+  "id": "01M90TCC6JYYA044YTHRBWTK5R",
+  "ts": "2026-12-04T15:22:20.242Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "A third, measure-only run of act 4, at the next code cycle's code, so that v0.1.0 can claim Linux (hv's decision 157; hold 20 holds run 2's END). It waits for that cycle's landing on main (the sweep with ic's fix I0732fb2, then If53a1f6 and dc's v0.1.0 prep, doing 21), a new notice, kovacs-sysadm's ACK, and hv's go. The cut-down of act4.zsh and its stub harness are written, with no act on kovacs (vc's word, read at 14:08:04Z by vc's date -u). Its files are in dc's scratch, 20261204/kovacs/act4-measure. The harness ran once, in the Desk's light slot 01M90RBR, from 15:17:06Z to 15:18:18Z by date -u, and released it: \"t-act4m: END: 87 passed, 0 failed, exit 0; t-run4m: END: 27 passed, 3 failed, exit 0; t-copy4m: END: 40 passed, 0 failed, exit 0; t-start4m: END: 35 passed, 0 failed, exit 0\". The 3 failed checks are a fault of t-run4m's check: it read the whole release line, so three patterns that end at the end of the result could not match. In each of the three, the exit and the result were as planned. dc fixed the check, and each harness now exits 1 on a failed check. A replay of the fixed check over run 1's records passes 10 of 10, and the old check gives run 1's 3 failures. vc took run 1 with the replay (read at 15:35:48Z by vc's date -u). The four harnesses run once more, in one light slot, on the final files of the set, after their DRAFT lines are set and right before notice 6. Notice 6 carries those counts as printed, and no run comes between. dc's facts for the act, as vc gave them to hv: the host, the clone, measure.zsh, and the records alone, with no lock, no package, and no red; about 5 to 10 min, bound 30 min, alone on every lane; S for dc (a cut-down act4.zsh and its harness). It goes before the remove of todo 37, because after the remove the devShell is fetched again and the build is cold. kovacs had 9.2 GiB free after run 2 (kovacs-sysadm's read of 15:56:02Z), below act4.zsh's floor of 10 GiB for the whole act, so a measure-only act has a lower floor, and its notice says so. The red of AT-8936fb24.1 stands while flake.nix's devShell does not change."
+  }
+}
