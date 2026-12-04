@@ -1,0 +1,15 @@
+{
+  "id": "01M912VAW3KQ9MX2XCFKR6SYZR",
+  "ts": "2026-12-04T17:50:19.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "8936 closes on Cybri's record (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 17:37:48Z and answered at 17:49:25Z by vc's session record: \"Cybri's record, then close (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. dc asked (plan-2bc7-2.md, 194c80fd, its option A). After the measure-only run on kovacs, AC-8936fb24.2 is narrowed to Cybri's record, and 8936 closes. A new criterion on package 55ba asks for Intent's and Devbin's records, with their teams as owners. 55ba waits for those teams, or goes on with Cybri's numbers on hv's word. Ruling nine of decision 28 (Cybri, Intent, and Devbin) stands for the swarm."
+  }
+}

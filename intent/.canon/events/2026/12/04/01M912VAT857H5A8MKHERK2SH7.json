@@ -1,0 +1,15 @@
+{
+  "id": "01M912VAT857H5A8MKHERK2SH7",
+  "ts": "2026-12-04T17:50:18.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of dc's two Nix commits now, and of the next code cycle's landing at its landing. hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 17:37:48Z and answered at 17:49:25Z by vc's session record: \"Push now and at landing (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. vc pushes main now, through push-scanned after --check: dc's two Nix commits (the flake's lock 56e01553 and the README note f8810fcc) and the board commits that wait. When the next code cycle's chain (ic's If53a1f6 and dc's v0.1.0 release prep) is green and vc lands it, vc pushes it at once, as decision 156 did for the text sweep, so that notice 6's tip is on both remotes. The cut still waits for hv's go on the named tip. Decision 148's board-only rule does not change, and other code still needs hv's word."
+  }
+}

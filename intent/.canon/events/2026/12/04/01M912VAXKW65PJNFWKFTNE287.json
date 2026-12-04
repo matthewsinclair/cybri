@@ -1,0 +1,15 @@
+{
+  "id": "01M912VAXKW65PJNFWKFTNE287",
+  "ts": "2026-12-04T17:50:19.059Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "2bc7 starts with cc's rulings (ST9bc6d82's worker layer: one NixOS module and one real job in a local VM). hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 17:37:48Z and answered at 17:49:25Z by vc's session record: \"cc's rulings now (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. cc writes its four rulings on one page now, with no slot: how cybrid starts jobs on a worker, the accounts, the keys file, and who writes the worker's policy. The read on kovacs (/dev/kvm), dc's module work, and the act on kovacs wait until after v0.1.0's cut and the kovacs remove, so 2bc7 takes no run and no dc time before the cut."
+  }
+}
