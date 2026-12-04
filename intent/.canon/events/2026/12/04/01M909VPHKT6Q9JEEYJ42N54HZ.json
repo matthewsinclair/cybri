@@ -1,0 +1,15 @@
+{
+  "id": "01M909VPHKT6Q9JEEYJ42N54HZ",
+  "ts": "2026-12-04T10:33:36.563Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "v0.1.0's public text: dc's CHANGELOG section and the README sentence that the cut writes go in as written (decisions 157 and 158; ST9bc6d82/98da). hv ruled in vc's question dialog in vc's window on 2026-12-04, asked at 10:29:06Z and answered at 10:33:23Z by vc's session record: \"Take both (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. The texts are the 0.1.0 section of CHANGELOG.md in dc's commit f9718de9 (sha256 201dcad8), which is also the tag's message and the GitHub release's text, and README's sentence after the cut: 'Cybri is not ready for use, and its newest release is v0.1.0.' Both go into the next cycle's chain. The cut writes its date in place of 'unreleased', and readme-release writes the sentence. The line on Linux holds only if the kovacs measure-only run passes at that code. If it does not, dc changes that line in a docs commit before the cut, and hv sees it again at the cut's go. hv read the texts before ic's try, which stays a step of its own before the chain's ask."
+  }
+}
