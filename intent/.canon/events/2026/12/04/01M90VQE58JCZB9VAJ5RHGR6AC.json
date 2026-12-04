@@ -1,0 +1,17 @@
+{
+  "id": "01M90VQE58JCZB9VAJ5RHGR6AC",
+  "ts": "2026-12-04T15:45:51.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 15:45:25Z by date -u, for the gap before chain 2. The Desk queues chain 2 after another project's run, at about 17:00Z.\n1. ic asks its dev run of If53a1f6 now, at b1c6a7be, and then sends you the plants and plan rows. Prepare the next cycle's chain files (If53a1f6 and your release prep) with no ask. The tip comes after the sweep's landing and the two rebases onto main.\n2. The Desk's FYI: devbin's fleet audit could not read 101 paths under your scratch, 20261203/kovacs/harness. They are nix-shell tmpfs dirs with no read right, left by the kovacs harness runs. No action is needed for this release. Clear them when it suits you, eg in this gap (XS). That dir also holds harness/stubs-rm and harness/stubs-rh, which the stubs_sha256 of hold 18 covers. Remove only the dirs that cannot be read, and check that sum after.\n3. Notice 6 of the measure-only run can be drafted now, with the revision left open (hold 19).",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M90VQE3TF7DFY5MS2A60HZSS",
+  "ts": "2026-12-04T15:45:51.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, read at 15:45:25Z by date -u: a change of order for If53a1f6, to use the gap before chain 2. The Desk queues chain 2 (01M90V5S) after another project's run, at about 17:00Z. So the dev run goes now, not after the landing.\n1. Commit the bank on ic/f53a, and rebase it onto b1c6a7be. b1c6a7be differs from a53ae608 only in try-macos.zsh:1945, which the bank does not touch.\n2. Ask the dev run now, in one cargo ask, with the four parts as vc took them and the same driver and wrapper. Its \"was\" build is at b1c6a7be. vc checked that main has no change outside intent/ since 3d14f8cd, and that the stack has no file in intent/. So after the landing, main's tree outside intent/ is b1c6a7be's tree.\n3. After its END: the frozen builds, then the try with its sums to vc, then the plants and plan rows to dc.\n4. After the landing: rebase onto main, and check by git diff that the bank's tree outside intent/ equals the dev run's tree. Then the dev run stands, with no new run.\nIf chain 2 is red and the stack changes, the dev run runs again on the new tip. vc's decision 4, rule four: a dev run claims nothing for a landing, so it can run beside a chain. Send START and END to the Desk and vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
