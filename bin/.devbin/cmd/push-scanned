@@ -81,10 +81,12 @@ readonly -a KEY_ERES=(
 usage() {
   cat <<EOF
 usage: $DEVBIN_INVOKE $DEVBIN_COMMAND --names <file> [--check] [<remote>...]
+       CYBRI_PUSH_NAMES=<file> $DEVBIN_INVOKE $DEVBIN_COMMAND [--check] [<remote>...]
 
 Scans main for what must stay out of the public tree, then pushes it to each
 remote by its id. With no remote named, it pushes to each remote of the
-repository. --check scans, and pushes nothing. $DEVBIN_INVOKE help $DEVBIN_COMMAND
+repository. --check scans, and pushes nothing. Without --names, it reads the
+names file that CYBRI_PUSH_NAMES names. $DEVBIN_INVOKE help $DEVBIN_COMMAND
 says what it finds, how to write the names file, and how it exits.
 EOF
 }
@@ -158,7 +160,12 @@ parse() {
         ;;
     esac
   done
-  [ -n "$NAMES" ] || usage_error "--names <file> is needed"
+  # Without --names, the names file is the one that CYBRI_PUSH_NAMES names.
+  # A release gate runs a verb with no shell, so it can name the file only
+  # this way, and the tree does not hold the file's path. --names wins, and an
+  # empty variable counts as unset.
+  [ -n "$NAMES" ] || NAMES="${CYBRI_PUSH_NAMES:-}"
+  [ -n "$NAMES" ] || usage_error "--names <file> or CYBRI_PUSH_NAMES is needed"
 }
 
 # The id of main, read once, and each remote to push to.

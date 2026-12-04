@@ -458,3 +458,44 @@ sample_token() {
   [[ "$output" == *"HOME is not a directory below /"* ]]
   [ "$(remote_mains)" = "$BASE $BASE" ]
 }
+
+# AT-98da0a97.1 covers AC-98da0a97.2. Without --names, the names file is the
+# one that CYBRI_PUSH_NAMES names, so a release gate, which has no shell, can
+# name it. --names wins over the variable, and an empty variable counts as
+# unset. Each test sets or unsets the variable itself, so a run whose
+# environment exports it, eg a cut's gates, gives the same answers.
+
+@test "without --names, it reads the names file that CYBRI_PUSH_NAMES names" {
+  commit_file a.txt 'one PLANTEDNAME here'
+  run -1 env CYBRI_PUSH_NAMES="$NAMES" HOME="$PLANT_HOME" USER="$PLANT_USER" "$HANDLER"
+  [[ "$output" == *"a.txt:1: names: one PLANTEDNAME here"* ]]
+  [ "$(remote_mains)" = "$BASE $BASE" ]
+}
+
+@test "--names wins over CYBRI_PUSH_NAMES" {
+  local other="$BATS_TEST_TMPDIR/other-names"
+  printf '%s\n' othername >"$other"
+  commit_file a.txt 'one PLANTEDNAME here'
+  commit_file b.txt 'one OTHERNAME here'
+  run -1 env CYBRI_PUSH_NAMES="$other" HOME="$PLANT_HOME" USER="$PLANT_USER" "$HANDLER" --names "$NAMES"
+  [[ "$output" == *"a.txt:1: names: one PLANTEDNAME here"* ]]
+  [[ "$output" != *"b.txt"* ]]
+  [ "$(remote_mains)" = "$BASE $BASE" ]
+}
+
+@test "a CYBRI_PUSH_NAMES that names no readable file pushes nothing" {
+  commit_file notes.txt 'a clean line'
+  local missing="$BATS_TEST_TMPDIR/no-such-names"
+  run -2 env CYBRI_PUSH_NAMES="$missing" HOME="$PLANT_HOME" USER="$PLANT_USER" "$HANDLER"
+  [[ "$output" == *"cannot read the names file $missing"* ]]
+  [ "$(remote_mains)" = "$BASE $BASE" ]
+}
+
+@test "with no --names, and CYBRI_PUSH_NAMES unset or empty, it exits 2 and pushes nothing" {
+  commit_file notes.txt 'a clean line'
+  run -2 env -u CYBRI_PUSH_NAMES HOME="$PLANT_HOME" USER="$PLANT_USER" "$HANDLER"
+  [[ "$output" == *"--names <file> or CYBRI_PUSH_NAMES is needed"* ]]
+  run -2 env CYBRI_PUSH_NAMES= HOME="$PLANT_HOME" USER="$PLANT_USER" "$HANDLER"
+  [[ "$output" == *"--names <file> or CYBRI_PUSH_NAMES is needed"* ]]
+  [ "$(remote_mains)" = "$BASE $BASE" ]
+}

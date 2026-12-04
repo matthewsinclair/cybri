@@ -6,9 +6,10 @@ Scan main for what must stay out of the public tree, then push it to each remote
 
 ```
 bin/devbin push-scanned --names <file> [--check] [<remote>...]
+CYBRI_PUSH_NAMES=<file> bin/devbin push-scanned [--check] [<remote>...]
 ```
 
-With no remote named, it pushes to each remote of the repository. `--check` scans, and pushes nothing.
+With no remote named, it pushes to each remote of the repository. `--check` scans, and pushes nothing. Without `--names`, it reads the names file that `CYBRI_PUSH_NAMES` names. `--names` wins over the variable, and an empty variable counts as unset. With neither, the command line is wrong: it exits 2, and pushes nothing.
 
 ## What it reads
 
@@ -36,7 +37,7 @@ A finding prints its place, its class, and its line. The line of a key is not sh
 
 ## The names file
 
-The names file stays outside the tree, because the tree must not hold its strings. Each line is one of three kinds:
+The names file stays outside the tree, because the tree must not hold its strings. `--names` gives its path, or `CYBRI_PUSH_NAMES` does. A release gate runs a verb with no shell, so the gate `push-scanned --check` reads the path from the variable, and the tree does not hold the path. Each line is one of three kinds:
 
 | Line                    | What it does                                                     |
 | ----------------------- | ---------------------------------------------------------------- |
