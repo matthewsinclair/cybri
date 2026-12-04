@@ -77,3 +77,46 @@ commands:
   build:
     summary: the workspace's release binaries, from the lock as it stands
     run: cargo build --workspace --release --locked --manifest-path native/rust/Cargo.toml
+  # devbin's release cuts Cybri's versions (ST9bc6d82/98da). The release:
+  # block below says how.
+  release:
+    enabled: true
+
+# How bin/devbin release cuts a version of Cybri (ST9bc6d82/98da). A key that
+# is not here has devbin's default, and bin/.devbin/lib/config.reference.yaml
+# says what each one does.
+release:
+  # The url of local is a path, so devbin cannot read the repository's name
+  # from it, and repo names it.
+  remotes:
+    - local
+    - upstream
+  repo: matthewsinclair/cybri
+  branch: main
+  notes:
+    kind: changelog
+  # The release commit's second paragraph.
+  trailer:
+    - "(C) hello@matthewsinclair.com"
+  # The tree has no workflow, so a cut reads no CI.
+  ci:
+    query: "-"
+  object: local
+  # The cut writes its tag into the release words of README.md, and commits
+  # README.md with the stamp (hv's decision 158).
+  derived:
+    - bin/devbin readme-release
+  # The shell suite of test all runs the release build, so build comes first.
+  # A cut pushes the release commit and its tag with no scan of its own, so
+  # push-scanned --check scans the release commit last. It reads its names
+  # file from CYBRI_PUSH_NAMES, which the person who cuts sets.
+  gates:
+    - build
+    - check all
+    - test all
+    - push-scanned --check
+  # The boards, which other seats write in the shared checkout while a cut
+  # runs. No gate reads them, and the release commit never holds them.
+  unread:
+    - intent/whiteboard
+    - intent/.canon/events
