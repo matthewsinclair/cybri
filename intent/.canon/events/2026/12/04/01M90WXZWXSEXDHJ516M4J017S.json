@@ -1,0 +1,16 @@
+{
+  "id": "01M90WXZWXSEXDHJ516M4J017S",
+  "ts": "2026-12-04T16:06:54.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 21,
+    "text": "v0.1.0 release prep, package ST9bc6d82/98da, for the next code cycle's one chain with ic's If53a1f6 (hv's decisions 157 and 158; vc's go, which vc read at 10:00:41Z by date -u). dc owns that chain, and dc's driver runs it (vc, read at 10:07:31Z). Banked as branch dc/release-prep in dc's scratch, worktrees/dc-release-prep, 4 commits on main's d5f33707: ff917481 push-scanned reads its names file from CYBRI_PUSH_NAMES when --names is not given (AC-98da0a97.2; 4 tests, AT-98da0a97.1); 09a2c428 bin/devbin readme-release, the derived: command that writes a cut's tag into README.md's release phrase (AC-98da0a97.4; 7 tests, AT-98da0a97.2); f9718de9 CHANGELOG.md (AC-98da0a97.3); ad365bbe the release config (AC-98da0a97.1). hv took the CHANGELOG section and README's sentence 'its newest release is v0.1.0' as written (hv's decision 159, answered at 10:33:23Z by vc's session record). If the measure-only run (hold 19) does not pass, dc changes the CHANGELOG's Linux line in a docs commit before the cut, and hv sees it again at the cut's go. The red sets s1 and s2 (17 rows) are in dc's scratch, 20261204/v010/plants. The drivers are in dc's scratch, 20261204/v010/chain: chain.zsh is ic's sweep driver (53366b51: chain 7's functions, one proof before the reds, and vc's rule that a set fails its planned tests and no other), with dc's sets planted by git apply, a refusal when CYBRI_PUSH_NAMES or a DEVBIN_RELEASE_ variable is set, and its notes kept on its console in a trap. dev.zsh is the light dev run. Each passes a stub harness with no slot (138 and 64 checks), and each mutant of its new parts is caught (13 and 15). shellcheck 0.12.0 exits 0 on the two bats files and the two handlers at ad365bbe, by shebang and with -s bash, and it finds a planted SC2086 in a @test body: vc takes that as the evidence until intent-vc has checked Intent's critic (-s bats exits 4, the Desk's finding). ic's plants and rows go into chain.zsh when they come. A trial of the stack by git objects alone (dc's scratch, 20261204/v010/trial-stack.zsh, before 16:06Z by date -u) picks the lock commit 44ce01f2, the docs commit 418264ed, ic's d8f87f0d, and dc's 4 commits onto b1c6a7be with no conflict, and s1 and s2 apply dry to its tip. The two asks' named sets and chain-fill.txt, which names each open value, are drafted in 20261204/v010/chain. Next: after the sweep (with ic's README commit, now b1c6a7be), the lock, and the docs commit land, dc rebases, makes the plants again on the new bank, and asks one light slot for dev.zsh (test shell of the two files, then each set once). When ic's plants and rows come, dc fills chain.zsh. No chain ask before vc's word. Then hold 19's run, hv's go on the named tip, and dc's cut in one slot of about 6 min."
+  }
+}
