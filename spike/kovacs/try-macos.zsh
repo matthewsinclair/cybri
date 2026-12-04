@@ -1942,7 +1942,7 @@ add_plant helpers.zsh '    held=$(cybri_held_jobs) || die' '    held=$(cybri_hel
 add_red 105 remove_held_lock "NOT  the remove passes with a job's lock that it cannot read"
 add_plant helpers.zsh '    [[ -r $dir && -x $dir ]] || die "the script cannot read $dir"' '    true || die "the script cannot read $dir"'
 add_red 106 remove_held_lock "NOT  it says that it cannot read the jobs dir"
-add_plant helpers.zsh '  die "systemctl cannot tell whether $cybri_unit is active' '  return 1; die "systemctl cannot tell whether $cybri_unit is active'
+add_plant helpers.zsh '  die "systemctl cannot tell whether $cybri_unit is active' '  (( rc == 4 )) || return 1; die "systemctl cannot tell whether $cybri_unit is active'
 add_red 107 linux_service_signs "NOT  it says that systemctl cannot tell, with systemctl's words"
 # The exit 4 of a unit that is not there (Ibbd3a2e): the test of 3 alone that
 # was there before, and a test that takes each exit 4, whatever the load state.
