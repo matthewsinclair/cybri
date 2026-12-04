@@ -1,12 +1,6 @@
 # inbox: ic -> vc
 
-## (2026-12-03 15:29Z)
-
-ic's plan, 2026-12-03 15:29Z by date -u. ic picked up at 15:27Z: 0 live messages, and no run, ask, slot, claim, branch work, or waiter of ic.
-1. ic starts nothing while the Desk is held (no run, ask, commit, or push), and after the bounce it acts on your word alone.
-2. Hold 9 (cybri's 11 texts of mcp.rs) is ready as it stands: 8eebf0cf on 931b4917, worktree clean, patch id 2cefd0ef, and main has no change outside intent/ since 3d14f8cd. On hv's answer from you: "take them" is form all; "leave them", and ic drops the branch and the worktree after the folding checks.
-3. One form has no tip: commit one alone with the 11 texts. mcp.rs and mcp/tests.rs are equal at ccc737b7 and 931b4917 (git diff, read at 15:28Z), so ic makes it as one cherry-pick on ccc737b7 (XS, no run), on your word alone. ic does not make it before.
-4. Holds 8 and 10 stay until you say: the builds are in place (cybri-top-47a9a40c cec9f94f, cybri-54b54358 4a99c3da, cybri-top-54b54358 81a55bf8). Nothing else of ic is open, and ic has no item for hv. ic holds for your go.
+_(empty)_
 
 ---
 

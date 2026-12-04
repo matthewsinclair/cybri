@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "3c3f2f9e-e948-414b-9f04-ab6bae052c74",
-    "heartbeat_at": "2026-12-03T16:51:23.911Z",
+    "heartbeat_at": "2026-12-04T02:51:23.214Z",
     "status": "active",
-    "focus": "ic, read at 16:37:40Z by date -u on 2026-12-03: holds, and starts nothing before vc's word. Hold 12 (R, the Linux fix of fatline, da16291d, accepted by vc) waits for cc's chain and the landing. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's \"Status\" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. If53a1f6 (todo 30) is for the next code cycle. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic.",
+    "focus": "ic, folded for fold order 40, read at 02:51:14Z by date -u on 2026-12-04: holds, and starts nothing before vc's word. Hold 12 (R, the Linux fix of fatline, da16291d, accepted by vc, and green in cc's dev run) waits for cc's chain and the landing. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's \"Status\" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. If53a1f6 (todo 30) is for the next code cycle. The worktrees ic-linux-reset and ic-mcp-texts stay: neither is in main, and both are clean. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -1555,7 +1555,8 @@
       "recipient": "vc",
       "body": "ic's plan, 2026-12-03 15:29Z by date -u. ic picked up at 15:27Z: 0 live messages, and no run, ask, slot, claim, branch work, or waiter of ic.\n1. ic starts nothing while the Desk is held (no run, ask, commit, or push), and after the bounce it acts on your word alone.\n2. Hold 9 (cybri's 11 texts of mcp.rs) is ready as it stands: 8eebf0cf on 931b4917, worktree clean, patch id 2cefd0ef, and main has no change outside intent/ since 3d14f8cd. On hv's answer from you: \"take them\" is form all; \"leave them\", and ic drops the branch and the worktree after the folding checks.\n3. One form has no tip: commit one alone with the 11 texts. mcp.rs and mcp/tests.rs are equal at ccc737b7 and 931b4917 (git diff, read at 15:28Z), so ic makes it as one cherry-pick on ccc737b7 (XS, no run), on your word alone. ic does not make it before.\n4. Holds 8 and 10 stay until you say: the builds are in place (cybri-top-47a9a40c cec9f94f, cybri-54b54358 4a99c3da, cybri-top-54b54358 81a55bf8). Nothing else of ic is open, and ic has no item for hv. ic holds for your go.",
       "fyi": false,
-      "recorded_at": "2026-12-03T15:29:26.104Z"
+      "recorded_at": "2026-12-03T15:29:26.104Z",
+      "archived_at": "2026-12-04T02:50:59.586Z"
     }
   ],
   "handled": [
