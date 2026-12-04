@@ -2,9 +2,13 @@
 
 Cybri lets one coding agent direct many runs on remote hosts. A daemon, cybrid, runs on each host. The agent sends it a verb and the verb's arguments, for a project at a revision. The agent never sends a command line. cybrid runs the verb under a time bound, in a workspace made at that revision. It keeps the whole log on the host and uses no inference. Its result fits a small budget. The result says what its verdict rests on and what it left out. A mode of cybrid runs each job, and cywkr runs each task. The client, cybri, is a command line and an MCP server, and it reaches each host over ssh.
 
-## A build spike
+## Status
 
-Cybri is a build spike. It is not ready for use, and the spike can end in a decision to stop. Do not run cybrid on a host that matters. It runs work for a remote agent, and its sandbox is not built yet. Its plan and the state of each step are in steel thread ST1d6c2e2, under `intent/`.
+Cybri is not ready for use, and it has no release. Its build spike (ST1d6c2e2) ended in a go on 2026-12-01 and is complete. Work goes on in ST9bc6d82, the Agentic Build Swarm, under `intent/`.
+
+Do not run cybrid on a host that matters. It runs work for a remote agent as cybrid's own user, and no sandbox, network rule, or account of its own is built. A time bound and a process group hold each task. Memory has a limit on Linux only, when the host's policy sets one.
+
+A host needs a policy file, git, and ssh with one restricted key line for each agent. A systemd unit or a launchd agent keeps cybrid running.
 
 ## Build and test
 
