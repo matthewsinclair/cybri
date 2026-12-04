@@ -41,7 +41,7 @@ use serde_json::Value;
 
 use crate::fatline::bridge::REMOTE_COMMAND;
 use crate::fatline::lines::{
-  Received, SendError, peer_closed, read_message, timed_out, write_message,
+  Received, SendError, peer_closed, read_message, set_read_wait, timed_out, write_message,
 };
 use crate::fatline::trace::{READ, SENT, Tee, Trace};
 use crate::wire::envelope::{Id, Message, Outcome, Request, ResultError};
@@ -563,9 +563,7 @@ impl Client {
   ) -> Result<Client, ClientError> {
     let before = stream.read_timeout().map_err(ClientError::Stream)?;
     if let Some(wait) = wait {
-      stream
-        .set_read_timeout(Some(wait))
-        .map_err(ClientError::Stream)?;
+      set_read_wait(&stream, Some(wait)).map_err(ClientError::Stream)?;
     }
     let from_host = stream.try_clone().map_err(ClientError::Stream)?;
     let mut connection = Connection {
@@ -592,11 +590,7 @@ impl Client {
         other => other,
       })?;
     let host = serde_json::from_value(answer).map_err(ClientError::Shape)?;
-    connection
-      .writer
-      .stream()
-      .set_read_timeout(before)
-      .map_err(ClientError::Stream)?;
+    set_read_wait(connection.writer.stream(), before).map_err(ClientError::Stream)?;
     Ok(Client {
       connection,
       host,
@@ -700,11 +694,7 @@ impl Connection {
       Err(SendError::Io(error)) => return Err(self.after_failed_write(error)),
     }
     if let Some(within) = within {
-      self
-        .writer
-        .stream()
-        .set_read_timeout(Some(within))
-        .map_err(ClientError::Stream)?;
+      set_read_wait(self.writer.stream(), Some(within)).map_err(ClientError::Stream)?;
     }
     let received = read_message(&mut self.reader).map_err(|error| match within {
       Some(within) if timed_out(&error) => ClientError::NoAnswerWithin {
@@ -738,19 +728,31 @@ impl Connection {
       })
   }
 
-  /// The failure of a write. When the host closed the stream, it may have
-  /// said why first, eg busy: then the failure is the host's refusal.
+  /// The failure of a write. When the host closed the stream, the client
+  /// reads one line more, because the host may have said why first, eg busy.
+  /// [`closed_write`] gives the failure from that read.
   fn after_failed_write(&mut self, error: io::Error) -> ClientError {
     if !peer_closed(&error) {
       return ClientError::Stream(error);
     }
-    match read_message(&mut self.reader) {
-      Ok(Received::Message(Message::Response(response))) => match response.into_result::<Value>() {
-        Err(ResultError::Remote(object)) => ClientError::Refused(object),
-        _ => ClientError::Stream(error),
-      },
-      _ => ClientError::Stream(error),
-    }
+    closed_write(error, read_message(&mut self.reader))
+  }
+}
+
+/// The failure of a write to a stream that the host closed, from the one
+/// read after it. The end is [`ClientError::Closed`], and the host's refusal,
+/// eg busy, is [`ClientError::Refused`]. Each other read keeps the write's
+/// error: a read that failed, a line that is not a message, and a message
+/// that is not a refusal.
+fn closed_write(error: io::Error, read: io::Result<Received>) -> ClientError {
+  match read {
+    Ok(Received::End) => ClientError::Closed,
+    Ok(Received::Message(Message::Response(response))) => match response.into_result::<Value>() {
+      Err(ResultError::Remote(object)) => ClientError::Refused(object),
+      Ok(_) | Err(ResultError::Shape(_)) => ClientError::Stream(error),
+    },
+    Ok(Received::Refused(_) | Received::Message(_)) => ClientError::Stream(error),
+    Err(_) => ClientError::Stream(error),
   }
 }
 

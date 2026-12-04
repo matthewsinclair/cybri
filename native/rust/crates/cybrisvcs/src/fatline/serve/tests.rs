@@ -33,7 +33,8 @@ use serde_json::json;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Call, Connector, Fake, RawClient, agent, client_peer, host_peer, job, ok, refused, serving, work,
+  Call, Connector, Fake, RawClient, agent, client_peer, close_peer, host_peer, job, ok, refused,
+  serving, work,
 };
 use crate::model::LensName;
 use crate::model::calls::{ApprovalGrant, Until};
@@ -921,4 +922,25 @@ fn a_client_that_closes_with_its_answer_unread_is_no_failure_of_serve() {
     close_unread(client);
   })
   .assert_clean();
+}
+
+/// If53a1f6: a connection that drains after the stop began, whose client
+/// sent a line and closed, reads the line and the end, and ends with no
+/// failure. macOS refuses to set the wait of a read on a stream whose peer
+/// closed, and such a read does not wait.
+#[test]
+fn a_draining_connection_whose_client_sent_a_line_and_closed_ends_with_no_failure() {
+  use crate::wire::envelope::Notification;
+  let (mut client, theirs) = UnixStream::pair().unwrap();
+  let note = Notification::new(Method::Logs, &json!({})).unwrap();
+  write_message(&mut client, &Message::Notification(note)).unwrap();
+  close_peer(client, &theirs);
+  let stop = Stop::new();
+  stop.begin(&|error: ServeError| panic!("the stop reported {error}"));
+  let config = Config {
+    host: host_peer(),
+    max_connections: 1,
+  };
+  let ended = connection(&stop.watch(theirs), &Fake::default(), &config);
+  assert!(ended.is_ok(), "the connection gave {ended:?}");
 }

@@ -60,7 +60,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::fatline::lines::{Received, read_message, timed_out, write_line};
+use crate::fatline::lines::{Received, read_message, set_read_wait, timed_out, write_line};
 use crate::model::calls::{
   ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
   Submitted, Wait, Waited,
@@ -361,9 +361,10 @@ impl Watched<'_> {
   /// The connection waits for its next line. Before the stop, the stop
   /// holds the connection, so that the stop can shut its read side. After
   /// the stop began, the connection drains: each read waits at most
-  /// [`DRAIN_WAIT`], so it reads only the lines that are on its stream. Its
-  /// writes still block, so each answer goes out whole. Gives whether it
-  /// drains.
+  /// [`DRAIN_WAIT`], so it reads only the lines that are on its stream. A
+  /// stream whose client closed needs no wait, because its reads do not
+  /// wait. Its writes still block, so each answer goes out whole. Gives
+  /// whether it drains.
   fn waits(&self) -> io::Result<bool> {
     let mut watch = self.stop.lock();
     if !watch.begun {
@@ -371,7 +372,7 @@ impl Watched<'_> {
       return Ok(false);
     }
     drop(watch);
-    self.stream.set_read_timeout(Some(DRAIN_WAIT))?;
+    set_read_wait(&self.stream, Some(DRAIN_WAIT))?;
     Ok(true)
   }
 

@@ -5,6 +5,10 @@
 //! starts at the next line, and the stream stays in step.
 
 use std::io::{self, BufRead, Write};
+use std::os::unix::net::UnixStream;
+use std::time::Duration;
+
+use rustix::io::Errno;
 
 use crate::wire::Message;
 use crate::wire::line::{DecodeError, EncodeError, check_line_len, decode_line, encode_line};
@@ -111,12 +115,34 @@ pub(crate) fn timed_out(error: &io::Error) -> bool {
 /// of the stream. [`read_line`] takes such an error as the end, so a closed
 /// stream reads the same on both: the client says that the stream closed,
 /// serve does not report a client that closed, and the bridge does not end
-/// with a failure. The client asks this for a write that failed, too.
+/// with a failure. The client and the bridge ask this for a write that
+/// failed, too.
 pub(crate) fn peer_closed(error: &io::Error) -> bool {
   matches!(
     error.kind(),
     io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset
   )
+}
+
+/// True for macOS's refusal to set the wait of a read on a stream that the
+/// peer closed. macOS refuses it with `EINVAL` once the stream can neither
+/// read nor write, as after the peer's close, also with bytes of the peer
+/// unread. A read of such a stream does not wait: it gives the peer's bytes
+/// and then the end. Linux sets the wait, so on each other system an `EINVAL`
+/// stays an error. Rust refuses a wait of zero with no code of the system, so
+/// that refusal is not this one either.
+pub(crate) fn wait_refused_on_close(error: &io::Error) -> bool {
+  cfg!(target_os = "macos") && Errno::from_io_error(error) == Some(Errno::INVAL)
+}
+
+/// Sets the wait of each read of `stream`. With none, a read waits until a
+/// byte or the end comes. A refusal that [`wait_refused_on_close`] names is
+/// no failure, because a read of such a stream does not wait.
+pub(crate) fn set_read_wait(stream: &UnixStream, wait: Option<Duration>) -> io::Result<()> {
+  match stream.set_read_timeout(wait) {
+    Err(error) if wait_refused_on_close(&error) => Ok(()),
+    set => set,
+  }
 }
 
 /// Why a message did not go on the stream.
@@ -151,6 +177,7 @@ mod tests {
   use serde_json::json;
 
   use super::*;
+  use crate::fatline::testing::{REPLY_WAIT, close_peer};
   use crate::wire::envelope::{Id, Notification, Request};
   use crate::wire::line::MAX_LINE_BYTES;
   use crate::wire::method::Method;
@@ -420,5 +447,42 @@ mod tests {
         assert_eq!(read, want, "{text:?}, then {kind:?}");
       }
     }
+  }
+
+  /// If53a1f6: on macOS, the system's EINVAL is the refusal of a wait on a
+  /// closed stream, and no other code is. On each other system, no code is.
+  /// Rust's own refusal of a wait of zero has no code of the system, so it is
+  /// not that refusal. The red of this test shows on macOS alone.
+  #[test]
+  fn a_wait_is_refused_on_a_closed_stream_by_the_system_s_einval_alone() {
+    let (stream, _peer) = UnixStream::pair().unwrap();
+    let zero = stream.set_read_timeout(Some(Duration::ZERO)).unwrap_err();
+    let errors = [
+      (io::Error::from(Errno::INVAL), cfg!(target_os = "macos")),
+      (zero, false),
+      (io::Error::from(io::ErrorKind::InvalidInput), false),
+      (io::Error::from(Errno::PIPE), false),
+      (io::Error::from(Errno::DOM), false),
+    ];
+    for (error, refused) in errors {
+      assert_eq!(wait_refused_on_close(&error), refused, "{error:?}");
+    }
+  }
+
+  /// If53a1f6: the wait of a read on a stream whose peer closed, with a line
+  /// of the peer unread, is set with no failure, with no bound and with one.
+  /// The reads then give that line and the end. macOS refuses such a wait,
+  /// and Linux sets it.
+  #[test]
+  fn a_wait_on_a_stream_whose_peer_closed_is_set_and_its_reads_end() {
+    let (stream, mut peer) = UnixStream::pair().unwrap();
+    peer.write_all(b"one\n").unwrap();
+    close_peer(peer, &stream);
+    for wait in [None, Some(REPLY_WAIT)] {
+      let set = set_read_wait(&stream, wait);
+      assert!(set.is_ok(), "the wait {wait:?} gave {set:?}");
+    }
+    let want = [LineRead::Line(b"one".to_vec()), LineRead::End];
+    assert_eq!(reads(BufReader::new(&stream)), want);
   }
 }

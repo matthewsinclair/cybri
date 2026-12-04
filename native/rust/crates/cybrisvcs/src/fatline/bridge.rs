@@ -26,7 +26,7 @@ use std::os::unix::net::UnixStream;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-use crate::fatline::lines::{LineRead, read_line, write_line};
+use crate::fatline::lines::{LineRead, peer_closed, read_line, write_line};
 use crate::model::ids::{IdError, IdentityName};
 use crate::model::refusal::INTERNAL_NEXT;
 use crate::wire::envelope::{Message, Request};
@@ -191,7 +191,8 @@ where
 /// ends. Lines from the client go to the socket on a thread of its own, so a
 /// line that the host does not answer, eg a notification, stalls nothing.
 /// When the client's side ends, the bridge ends its writes to the socket,
-/// and the host then ends its side.
+/// and the host then ends its side. When the host closed first, that thread
+/// ends with no failure.
 fn relay<R, W>(
   identity: IdentityName,
   input: R,
@@ -224,7 +225,8 @@ where
 
 /// The lines from the client, to the socket. Each `hello` names the bridge's
 /// identity on its way. A line that the bridge cannot pass gets its error
-/// with no id on the client's output.
+/// with no id on the client's output. A host that closed ends the writes with
+/// no failure: its side's end then ends the bridge, as at each end.
 fn upstream<R: BufRead, W: Write>(
   identity: &IdentityName,
   mut input: R,
@@ -232,21 +234,35 @@ fn upstream<R: BufRead, W: Write>(
   output: &Mutex<W>,
 ) -> io::Result<()> {
   loop {
-    match read_line(&mut input)? {
+    let for_host = match read_line(&mut input)? {
       LineRead::End => return end_writes(&socket),
       LineRead::TooLong { len } => {
-        to_client(output, &DecodeError::TooLong { len }.to_error_object())?
+        to_client(output, &DecodeError::TooLong { len }.to_error_object())?;
+        None
       }
       LineRead::Line(line) => match decode_line(&line) {
-        Err(error) => to_client(output, &error.to_error_object())?,
+        Err(error) => {
+          to_client(output, &error.to_error_object())?;
+          None
+        }
         Ok(Message::Request(request)) if request.known_method() == Some(Method::Hello) => {
           match with_identity(&request, identity) {
-            Ok(hello) => write_line(&mut socket, &hello)?,
-            Err(error) => answer(output, &request, error)?,
+            Ok(hello) => Some(hello),
+            Err(error) => {
+              answer(output, &request, error)?;
+              None
+            }
           }
         }
-        Ok(_) => write_line(&mut socket, &whole(line))?,
+        Ok(_) => Some(whole(line)),
       },
+    };
+    if let Some(line) = for_host {
+      match write_line(&mut socket, &line) {
+        Ok(()) => {}
+        Err(error) if peer_closed(&error) => return Ok(()),
+        Err(error) => return Err(error),
+      }
     }
   }
 }

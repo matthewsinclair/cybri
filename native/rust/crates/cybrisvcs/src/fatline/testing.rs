@@ -13,7 +13,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{self, BufReader, Write};
-use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::net::{Ipv4Addr, Shutdown, TcpListener, TcpStream};
 use std::os::fd::OwnedFd;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
@@ -1112,4 +1112,18 @@ pub fn resetting() -> (UnixStream, TcpStream) {
 pub fn close_unread(stream: TcpStream) {
   stream.peek(&mut [0]).unwrap();
   drop(stream);
+}
+
+/// If53a1f6: closes `peer`, the other end of `ours`, so that `ours` is in
+/// the state that a peer's close gives it. `peer` shuts its writes, `ours`
+/// shuts its own, and `peer` goes. A read of `ours` then gives what `peer`
+/// wrote and then the end, a write to `ours` fails, and macOS refuses to set
+/// the wait of a read on `ours`. A drop of `peer` alone does not make that
+/// state certain: a child that another test forks holds a copy of each
+/// descriptor until its exec, and the socket stays open while a copy does.
+/// A shutdown acts on the socket, and not on one descriptor of it.
+pub fn close_peer(peer: UnixStream, ours: &UnixStream) {
+  peer.shutdown(Shutdown::Write).unwrap();
+  ours.shutdown(Shutdown::Write).unwrap();
+  drop(peer);
 }

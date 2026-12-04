@@ -37,10 +37,11 @@ use testkit::dir::TestDir;
 
 use super::*;
 use crate::fatline::end::{WaitEndError, wait_end};
+use crate::fatline::lines::{LineRead, read_line, write_line};
 use crate::fatline::serve::served;
 use crate::fatline::testing::{
-  Fake, Kept, REPLY_WAIT, Turn, client_peer, close_unread, fake_ssh, hello_ok, host_peer, job,
-  methods_of, requests, resetting, response_line, scripted, serving, work,
+  Fake, Kept, REPLY_WAIT, Turn, client_peer, close_peer, close_unread, fake_ssh, hello_ok,
+  host_peer, job, methods_of, requests, resetting, response_line, scripted, serving, work,
 };
 use crate::model::calls::{Caller, JobRef, Submit, Submitted, Until, Wait};
 use crate::model::facts::Facts;
@@ -811,4 +812,173 @@ fn a_write_to_a_closed_stream_gives_the_status_of_ssh() {
     ClientError::Stream(error) => assert_eq!(error.kind(), io::ErrorKind::Other),
     other => panic!("after another failure of the stream, the client gave {other}"),
   }
+}
+
+/// If53a1f6: a trace sink that keeps nothing. It closes the host, by
+/// [`close_peer`], at the line with `mark` that comes after `passes` such
+/// lines, when that line has gone on the stream or come from it. So a test
+/// closes the host between two steps of the client, with no race.
+struct CloseAt {
+  mark: &'static [u8],
+  passes: usize,
+  host: Option<UnixStream>,
+  client: UnixStream,
+}
+
+impl CloseAt {
+  /// The host's close, once.
+  fn close(&mut self) {
+    if let Some(host) = self.host.take() {
+      close_peer(host, &self.client);
+    }
+  }
+}
+
+impl io::Write for CloseAt {
+  fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+    if bytes == self.mark {
+      if self.passes == 0 {
+        // The host closes here.
+        self.close();
+      }
+      self.passes = self.passes.saturating_sub(1);
+    }
+    Ok(bytes.len())
+  }
+
+  fn flush(&mut self) -> io::Result<()> {
+    Ok(())
+  }
+}
+
+/// If53a1f6: the trace of a client on `client` whose host, on `host`,
+/// closes as [`CloseAt`] says.
+fn closes_at(
+  mark: &'static [u8],
+  passes: usize,
+  host: UnixStream,
+  client: &UnixStream,
+) -> Option<Trace> {
+  let sink = CloseAt {
+    mark,
+    passes,
+    host: Some(host),
+    client: client.try_clone().unwrap(),
+  };
+  Some(Trace::to(sink))
+}
+
+/// If53a1f6: greet with a wait, to a host that said busy and closed before
+/// the client's hello, gives the host's refusal. macOS refuses to set the
+/// wait of a read on a stream whose peer closed, and such a read does not
+/// wait.
+#[test]
+fn greet_with_a_wait_to_a_host_that_said_busy_and_closed_gives_the_refusal() {
+  let (stream, host) = UnixStream::pair().unwrap();
+  let busy = ErrorObject::new(ErrorKind::Busy, "host is busy", "connect again later");
+  let said = response_line(Response::error(None, busy.clone()));
+  write_line(&mut &host, &said).unwrap();
+  close_peer(host, &stream);
+  let greeted = Client::greet(stream, &client_peer(), Some(REPLY_WAIT), None);
+  match greeted {
+    Err(ClientError::Refused(object)) => assert_eq!(object, busy),
+    other => panic!("busy was due, and greet gave {:?}", other.err()),
+  }
+}
+
+/// If53a1f6: greet puts the stream's wait back after the answer to hello,
+/// with no failure when the host closed after its answer. The trace closes
+/// the host when the client has read the answer, before the put-back. macOS
+/// refuses that put-back, so the red of this test shows on macOS alone.
+#[test]
+fn greet_puts_the_wait_back_when_the_host_closed_after_its_answer() {
+  let (stream, host) = UnixStream::pair().unwrap();
+  write_line(&mut &host, &hello_ok()).unwrap();
+  let trace = closes_at(READ, 0, host, &stream);
+  let greeted = Client::greet(stream, &client_peer(), None, trace);
+  assert!(greeted.is_ok(), "greet gave {:?}", greeted.err());
+}
+
+/// If53a1f6: a call to a host that answered it and closed gives the answer.
+/// The call sets its wait after its write, and the trace closes the host
+/// when the call has gone on the stream, so the set meets a closed stream.
+/// macOS refuses that set, so the red of this test shows on macOS alone.
+#[test]
+fn a_call_to_a_host_that_answered_and_closed_gives_the_answer() {
+  let (stream, host) = UnixStream::pair().unwrap();
+  let facts = json!({ "host": "h" });
+  let answer = response_line(Response::ok(Id::Num(2), &facts).unwrap());
+  for line in [hello_ok(), answer] {
+    write_line(&mut &host, &line).unwrap();
+  }
+  let trace = closes_at(SENT, 1, host, &stream);
+  let mut client = Client::greet(stream, &client_peer(), None, trace).unwrap();
+  let got = client.call_bare::<Value>(Method::Facts);
+  assert_eq!(got.map_err(|error| error.to_string()), Ok(facts));
+}
+
+/// If53a1f6: a call whose write fails because the host closed, when the
+/// host said nothing first, is closed: the one read after the write gives
+/// the end. Both systems.
+#[test]
+fn a_call_to_a_host_that_closed_and_said_nothing_is_closed() {
+  let (stream, host) = UnixStream::pair().unwrap();
+  write_line(&mut &host, &hello_ok()).unwrap();
+  let ours = stream.try_clone().unwrap();
+  let mut client = Client::over(stream, &client_peer()).unwrap();
+  // The host reads the hello, so it closes with nothing unread.
+  let hello = read_line(&mut BufReader::new(&host)).unwrap();
+  assert!(matches!(hello, LineRead::Line(_)), "{hello:?}");
+  close_peer(host, &ours);
+  let called = client.call_bare::<Value>(Method::Facts).err();
+  assert!(matches!(called, Some(ClientError::Closed)), "{called:?}");
+}
+
+/// If53a1f6: the error of a write that failed because the host closed.
+fn broken_pipe() -> io::Error {
+  io::ErrorKind::BrokenPipe.into()
+}
+
+/// If53a1f6: whether the client kept the error of the write that failed.
+fn kept_the_write(error: &ClientError) -> bool {
+  matches!(error, ClientError::Stream(kept) if kept.kind() == io::ErrorKind::BrokenPipe)
+}
+
+/// If53a1f6: after a failed write, a read that fails with an error that is
+/// not the end keeps the write's error, eg a read whose wait passed.
+#[test]
+fn a_failed_write_then_a_failed_read_keeps_the_write_s_error() {
+  let error = closed_write(broken_pipe(), Err(io::ErrorKind::WouldBlock.into()));
+  assert!(kept_the_write(&error), "{error:?}");
+}
+
+/// If53a1f6: after a failed write, a line that is not an answer keeps the
+/// write's error: a line that is not JSON, a response whose error names no
+/// next step, which the client reads as a line that it refuses, and a
+/// request.
+#[test]
+fn a_failed_write_then_a_line_that_is_not_an_answer_keeps_the_write_s_error() {
+  let request = encode_line(&Message::Request(Request::bare(Id::Num(1), Method::Facts))).unwrap();
+  let lines: [&[u8]; 3] = [
+    b"{\n",
+    b"{\"jsonrpc\":\"2.0\",\"id\":2,\"error\":{\"code\":-32004,\"message\":\"busy\"}}\n",
+    &request,
+  ];
+  for line in lines {
+    let read = read_message(&mut BufReader::new(line));
+    let error = closed_write(broken_pipe(), read);
+    let shown = String::from_utf8_lossy(line);
+    assert!(kept_the_write(&error), "{shown:?} gave {error:?}");
+  }
+}
+
+/// If53a1f6: after a failed write, an answer with a result keeps the
+/// write's error: the call did not go out whole, so no answer is its
+/// answer.
+#[test]
+fn a_failed_write_then_an_answer_with_a_result_keeps_the_write_s_error() {
+  let answer = response_line(Response::ok(Id::Num(2), &json!({})).unwrap());
+  let read = read_message(&mut BufReader::new(&answer[..]));
+  let error = closed_write(broken_pipe(), read);
+  assert!(kept_the_write(&error), "{error:?}");
 }

@@ -17,7 +17,8 @@ use testkit::dir::TestDir;
 use super::*;
 use crate::fatline::lines::write_message;
 use crate::fatline::testing::{
-  Connector, Fake, Kept, REPLY_WAIT, RawClient, agent, close_unread, refused, resetting, serving,
+  Connector, Fake, Kept, REPLY_WAIT, RawClient, agent, close_peer, close_unread, refused,
+  resetting, serving,
 };
 use crate::model::calls::Caller;
 use crate::model::ids::Sha256;
@@ -453,4 +454,22 @@ fn a_client_s_side_that_closes_with_a_line_unread_ends_the_writes_to_the_host() 
   // The socket is still open, so the end comes from the end of the writes.
   assert_eq!(host.read(&mut [0]).unwrap(), 0);
   drop(socket);
+}
+
+/// If53a1f6: a host that closed before the client's line came ends the
+/// bridge's writes to it with no failure, and the client gets no line from
+/// the bridge. The end of the host's side then ends the bridge, as at each
+/// end. Both systems.
+#[test]
+fn a_line_for_a_host_that_closed_ends_the_writes_with_no_failure() {
+  let (socket, host) = UnixStream::pair().unwrap();
+  close_peer(host, &socket);
+  let request = Message::Request(Request::bare(Id::Num(1), Method::Facts));
+  let mut input = Vec::new();
+  write_message(&mut input, &request).unwrap();
+  let output = Mutex::new(Kept::default());
+  let ended = upstream(&agent("agent-1"), &input[..], socket, &output);
+  assert!(ended.is_ok(), "the bridge's client side gave {ended:?}");
+  let lines = messages(&output.into_inner().unwrap());
+  assert!(lines.is_empty(), "the client got {lines:?}");
 }
