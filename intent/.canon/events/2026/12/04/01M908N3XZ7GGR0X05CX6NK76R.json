@@ -1,0 +1,16 @@
+{
+  "id": "01M908N3XZ7GGR0X05CX6NK76R",
+  "ts": "2026-12-04T10:12:32.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 30,
+    "text": "If53a1f6: a host or an ssh that closed early can read as \"Invalid argument\" (macOS) or \"Broken pipe\", in place of what it said or of the end. Three forms, with cc's meaning in the issue: (a) a read's wait that macOS refuses to set after the peer's close (greet, exchange, serve's waits), which is the one that a person would hit; (b) a failed write after which the host said nothing; (c) the bridge's write to a host that closed, beside a busy refusal. S together, XS each in code. It goes in the next code cycle's one chain, with dc's v0.1.0 prep (hv's decision 157). vc's go of 10:00Z on 2026-12-04 (read at 10:00:41Z by vc's date -u): ic makes the change on main after the sweep lands, and asks a light dev run as usual. ic asks no chain for it before vc says. ic's plan went to vc at 10:11Z by date -u on 2026-12-04, on the board and by live message: the rule and a setter in lines.rs, which greet, exchange, and serve's waits ask (a); Closed after a failed write when the host said no refusal (b); upstream ends with no failure when the host closed (c); 8 tests and 8 plants. A question on (b)'s meaning is with cc: Closed for each outcome but a refusal, or for the end alone. dc owns the next cycle's one chain (vc's message, read at 10:07:31Z by vc's date -u): when the change is ready, ic gives dc its plants and plan rows and sends vc the bank. No code before the sweep lands and cc's answer."
+  }
+}
