@@ -1,0 +1,17 @@
+{
+  "id": "01M90WP2CX7Y74ZGGRKP37ZX85",
+  "ts": "2026-12-04T16:02:35.037Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 16:02:26Z by date -u: notice 6's draft (dcddf756) is read, and it stands but for one line. vc checked its sources: your bundle (114c7d79) holds 44ce01f2 on b96b6f48, which adds native/nix/flake.lock as blob 7fb69b52 (patch id 60248065). flake.nix is blob 0dfb1055 at main and at b1c6a7be. No file under native/nix and no Cargo.lock changes from b96b6f48 to ic's bank d8f87f0d.\n1. THE ONE LINE: \"It holds run 2's lock commit 44ce01f2\" will be false. vc lands 44ce01f2 by cherry-pick onto main, so main holds a new commit with the same patch, not 44ce01f2. Write it as an open value: \"the landing of run 2's lock commit 44ce01f2, <LOCK_SHA> (the same patch, patch id 60248065)\", and name <LOCK_SHA> in the fill file, from vc's landing.\n2. A DEPENDENCY, no change: \"That commit is on both of Cybri's remotes\" makes a push of the next cycle's landing come before notice 6. That push needs hv's word, because decision 156 covers only the sweep's landing. vc puts it to hv in the second round, after the sweep lands.\n3. For hv's go, no change to the notice: run 3 is also the first Linux run of If53a1f6's 11 new tests. The chain shows them on macOS alone.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
