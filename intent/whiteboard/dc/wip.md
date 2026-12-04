@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: b6f260e2-b31b-43cc-ae9d-a76219df02b7
-heartbeat_at: 2026-12-04 10:28Z
+heartbeat_at: 2026-12-04 12:00Z
 status: active
-focus: "dc, 2026-12-04 10:09Z by date -u: doing 21, the v0.1.0 prep (hv's decision 157). vc took dc's plan (vc's read, 10:07:31Z). Package ST9bc6d82/98da has AC-98da0a97.1 to .4 and rows AT-98da0a97.1 and .2. dc owns the next cycle's one chain, with ic's If53a1f6. The changes go in a worktree from main 00da7025, which dc rebases after the sweep's landing and ic's README commit; then one light dev run. No slot, run, or chain ask yet. ic agreed to README's words at the cut: "its newest release is v0.1.0". Holds 18 to 20 and todos 37 and 38 stand, and hold 19's run comes after the next cycle. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "dc, 2026-12-04 12:00Z by date -u: quiesced on hv's word through the Desk (11:59Z); change nothing until the Desk's bounce. Doing 21, the v0.1.0 prep: banked on dc/release-prep ad365bbe; vc took the drivers in dc's scratch, 20261204/v010/chain (chain.zsh f75acbc1, dev.zsh 81c6ed38). On return: after the sweep and ic's a53ae608 land, rebase, make the plants again, fill dev.zsh's sum, and ask the Desk one light slot for dev.zsh; fill ic's dir and sums in chain.zsh when ic's plants come; no chain ask before vc's word."
 claims: []
 ---
 
