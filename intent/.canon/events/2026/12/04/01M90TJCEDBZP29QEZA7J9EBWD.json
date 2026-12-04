@@ -1,0 +1,17 @@
+{
+  "id": "01M90TJCEDBZP29QEZA7J9EBWD",
+  "ts": "2026-12-04T15:25:37.101Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, read at 15:25:19Z by date -u: cc's chain 01M90PDX at 39b6f696 is RED in its proof, before the reds. Plant 107 of try-macos.zsh failed at an earlier check, because dc's Ibbd3a2e commit changed the case. dc makes one fix commit on 39b6f696 (try-macos.zsh only), and cc asks the chain again at that new tip. Your part: when dc sends its sha, rebase your README commit a53ae608 onto dc's commit, so the stack is one line, and send vc and cc the new sha and its patch id (it stays 84b24e79). Your If53a1f6 worktree waits for the landing as before, and then rebases onto main. No other change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

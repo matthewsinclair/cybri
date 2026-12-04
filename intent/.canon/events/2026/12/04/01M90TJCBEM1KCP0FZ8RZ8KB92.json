@@ -1,0 +1,17 @@
+{
+  "id": "01M90TJCBEM1KCP0FZ8RZ8KB92",
+  "ts": "2026-12-04T15:25:37.006Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 15:25:19Z by date -u: cc's chain 01M90PDX at 39b6f696 is RED in its proof, before the reds. Build, test all, and check all were green, and each of try-macos's 32 cases passed. In try-macos.zsh --reds, 108 of the 109 plants did as planned. Plant 107 did not. Plant 107 makes the die in cybri_unit_active (helpers.zsh:85) return 1. Since your Ibbd3a2e commit (931b4917), that one die also serves exit 4 with a load state that is not not-found. The case's masked check (try-macos.zsh:1521, \"with the load state\") comes before the check that plant 107 names (:1533, \"with systemctl's words\"), so plant 107 fails there first.\nYOUR FIX, XS, now: one commit on 39b6f696, try-macos.zsh only, so that plant 107 fails at the check it names. Plant 109 keeps the masked check's red, so its checks keep a red each. You choose the form: eg the unit-error block before the masked block in the case. Name each AT row whose cited line the commit moves (AT-0d4c4793.100 and .101, and AT-81f8306a.180 to .184 cite that file).\nPROOF OF THE FIX: ask the Desk for one light slot for one run of zsh spike/kovacs/try-macos.zsh --reds at the new commit (about 6 min, zsh and stubs, no cargo). It can run while the heavy lanes are busy, before the chain's grant. Send START and END to the Desk and vc, with the last lines as printed.\nThen send vc and cc the commit's full sha and patch id. cc asks the chain again at the new tip. The chain runs whole, because its 4 red sets did not run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

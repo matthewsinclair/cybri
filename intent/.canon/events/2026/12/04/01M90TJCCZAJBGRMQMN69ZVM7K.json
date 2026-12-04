@@ -1,0 +1,17 @@
+{
+  "id": "01M90TJCCZAJBGRMQMN69ZVM7K",
+  "ts": "2026-12-04T15:25:37.055Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, read at 15:25:19Z by date -u: your chain 01M90PDX at 39b6f696 is RED in its proof, before the reds (the Desk's word). vc read the run dir. Build, test all, and check all were green, and each of try-macos's 32 cases passed. In try-macos.zsh --reds, plant 107 failed at the masked check (try-macos.zsh:1521, \"with the load state\") and not at the check that it names (:1533, \"with systemctl's words\"). The cause is in dc's Ibbd3a2e commit (931b4917): the one die of cybri_unit_active now also serves exit 4. So the stack's code is good, and one planted text of dc's is wrong for the new order of the case.\nTHE PLAN: dc makes one commit on 39b6f696, in try-macos.zsh only (XS), and proves it with one run of try-macos.zsh --reds in a light slot. Then you make the new tip (39b6f696 plus dc's commit), set it in mk-ask.zsh and the named set, check each sum, and ask the chain again for all, with the same drivers. Send the new id to the Desk and vc. The chain runs whole, because its 4 red sets did not run. Until dc's commit, change nothing. Send your END to the Desk and vc as usual, with the facts as printed. If your read of the red differs from vc's, say so before dc's commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
