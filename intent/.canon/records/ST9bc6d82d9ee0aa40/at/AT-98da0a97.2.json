@@ -1,9 +1,10 @@
 {
   "id": "AT-98da0a97.2",
   "kind": "test",
+  "file": "tests/readme-release.bats:6",
   "covers": [
     "AC-98da0a97.4"
   ],
-  "status": "to-write",
-  "note": "tests/readme-release.bats, a new file on branch dc/release-prep. The row cites it at the landing, when the file is on main."
+  "status": "green",
+  "note": "tests/readme-release.bats, a new file on branch dc/release-prep. The row cites it at the landing, when the file is on main. Red at the landing, recorded by vc from dc's END: in the Desk's chain 01M91660 at 6e54fa1f, from 18:49:08Z to 18:55:18Z, with each set on the whole suite, set dc:s1 failed the file's 7 tests, and set dc:s2 failed 6 of them, all but the refusal of a bad tag, each set its planned tests and no other (plants a0befc6a and 6c6f9260). Green in the same chain's proof at 6e54fa1f: test all's SHELL seal is green, ok 47 to ok 53. Landed as 02640877 on main a83b8b71."
 }

@@ -1,10 +1,10 @@
 {
   "id": "AT-98da0a97.1",
   "kind": "test",
-  "file": "tests/push-scanned.bats",
+  "file": "tests/push-scanned.bats:462",
   "covers": [
     "AC-98da0a97.2"
   ],
-  "status": "to-write",
-  "note": "The four tests of CYBRI_PUSH_NAMES at the end of tests/push-scanned.bats, on branch dc/release-prep. Red sets A and B in bin/.devbin/cmd/push-scanned."
+  "status": "green",
+  "note": "The four tests of CYBRI_PUSH_NAMES at the end of tests/push-scanned.bats, on branch dc/release-prep. Red sets A and B in bin/.devbin/cmd/push-scanned. Red at the landing, recorded by vc from dc's END: in the Desk's chain 01M91660 at 6e54fa1f, from 18:49:08Z to 18:55:18Z, with each set on the whole suite, set dc:s1 failed the tests at lines 470 and 490, and set dc:s2 the tests at lines 481 and 497, each set its planned tests and no other (plants a0befc6a and 6c6f9260). Green in the same chain's proof at 6e54fa1f: test all's SHELL seal is green, ok 43 to ok 46. Landed as 21d9321d on main a83b8b71."
 }
