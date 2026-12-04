@@ -1,0 +1,15 @@
+{
+  "id": "01M90D1NC2DE6A763VEDRY0BTD",
+  "ts": "2026-12-04T11:29:17.698Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Rust toolchain on rhadamanth: rustup's 1.100.0 stays (route C), relayed by the Desk. hv answered in the Desk's window on 2026-12-04 at 11:28Z by the Desk's date -u, to the Desk's question 'rustup: 1, 2 or 3. I recommend 1, keep route C.': \"1. 1\". The Desk's option 1: 'Keep route C as it is. Builds keep using rustup's 1.100.0, as they have since 27 Nov. Nothing changes, nobody needs to start again.' hv's answer is in double quotes, the Desk's words are in single quotes, and the rest is vc's wording. laksa had found that rhadamanth's cargo and rustc are rustup's 1.100.0, ahead of brew's 1.100.1 on PATH, against hv's no-rustup rule; this ruling keeps them as they are. For Cybri: its builds and chains keep the cargo and rustc that PATH gives. Cybri pins no toolchain, so no Cybri file changes. cc's held dev run of the text sweep (ask 01M908CXM7C88RHP0EJW5Q3D8P) keeps its waiter, and its START and END name the versions."
+  }
+}
