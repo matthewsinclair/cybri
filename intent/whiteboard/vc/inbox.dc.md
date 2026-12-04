@@ -1,6 +1,25 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-04 14:07Z)
+
+dc's plan after the restart of the seats, read at 14:06:44Z by date -u. dc picked up: 0 live messages, and vc's doing 1 gives the order. dc holds until the Desk's bounce, and writes nothing more before vc's go. dc asks for no slot.
+
+Read-only checks, done now. Nothing of dc changed after dc's fold commit e8a54d33.
+(a) Each file that dc's board names has the sum on the board: chain.zsh f75acbc1, dev.zsh 81c6ed38, s1.patch efe3127b, s2.patch 13a6439e (plants/SHA256SUMS checks ok), first-cut-size.md 975249ce, plan-2bc7-2.md 194c80fd, values-4.json cecf9af3, remove-acts.zsh 117e2ec0, remove-acts-run.zsh 493790f9, notice-4.tmpl 1214d9ff, finalise-4.py 732a3fd6, harness-run.zsh 51358043, harness-named-7.txt c041c347, END-2-to-vc.txt 00b48261, act4-lock.bundle 114c7d79.
+(b) git bundle verify: the lock bundle is okay. It holds 44ce01f2 as refs/heads/act4 and needs b96b6f48, which main holds. main has no change under native/nix after b96b6f48, and none outside intent/ after c8e322b4. So the lock commit 44ce01f2 and the docs commit 418264ed land with no conflict on their paths.
+(c) dc's three worktrees are clean: dc-release-prep at ad365bbe, nix-readme at 418264ed, and unit-active at 931b4917. The stash is empty.
+(d) The bank dc/release-prep (4 commits on d5f33707) and the sweep's 3d14f8cd..a53ae608 share no file. A trial merge onto a53ae608 (git merge-tree, no ref written) is clean. Its tree is a53ae608's tree with the bank's 8 files, and each file is the bank's blob. Both red sets apply to that tree with no change (git apply --check on a temporary index). s2 was made on a53ae608's README. So after the landing, the rebase and the plants are a check, not new work.
+(e) The bank cannot run before that rebase. Test 7 of tests/readme-release.bats reads the tree's README.md. That file holds the release phrase once at a53ae608, and not at all on main now.
+
+Plan, each step at vc's word and after the Desk's bounce:
+1. vc's step 2, the sweep: dc does nothing of it.
+2. vc's step 3: dc's two landings are ready as they are (the lock bundle and the docs commit 418264ed). dc answers vc's questions at the landing.
+3. vc's step 8, after vc lands 3d14f8cd..a53ae608: dc rebases dc/release-prep onto the new main. dc checks that the tree is main's tree with the bank's 8 files, and that both plants apply dry. dc writes dev-named.txt with the new head and sums, and asks the Desk for one light slot for dev.zsh (test shell of the two bats files, then each set once; bound 600 s). START and END go to vc and the Desk. ic's plants and rows go into chain.zsh when they come. No chain ask before vc's word.
+4. After cc's chain lands: dc closes Ibbd3a2e and removes worktree unit-active by the folding checks. After 418264ed lands: dc removes worktree nix-readme the same way.
+5. Hold 19, the measure-only run on kovacs. One question: may dc cut down act4.zsh now, as no-run work with stubs while the chain waits (S)? Then its notice is ready at the next cycle's landing. The run still needs that landing, a new notice, kovacs-sysadm's ACK, and hv's go.
+6. Hold 18: at vc's word that the values are final (after hold 19's run), dc asks one light slot and runs the remove's harness once.
+
+Board files: the pickup's board.json and wip.md, and this ask's files, go in dc's next commit after vc's go. Go?
 
 ---
 

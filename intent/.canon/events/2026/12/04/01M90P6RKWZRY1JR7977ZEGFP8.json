@@ -1,0 +1,16 @@
+{
+  "id": "01M90P6RKWZRY1JR7977ZEGFP8",
+  "ts": "2026-12-04T14:09:22.044Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "A third, measure-only run of act 4, at the next code cycle's code, so that v0.1.0 can claim Linux (hv's decision 157; hold 20 holds run 2's END). It waits for that cycle's landing on main (the sweep with ic's fix I0732fb2, then If53a1f6 and dc's v0.1.0 prep, doing 21), a new notice, kovacs-sysadm's ACK, and hv's go. The cut-down is started: vc's word, read at 14:08:04Z by vc's date -u, is to cut down act4.zsh now and write its stub harness, with no act on kovacs. Its files go in dc's scratch, 20261204/kovacs/act4-measure. When the harness is ready, dc asks the Desk for one light slot for one run, and vc gets the counts as printed. dc's facts for it, as vc gave them to hv: the host, the clone, measure.zsh, and the records alone, with no lock, no package, and no red; about 5 to 10 min, bound 30 min, alone on every lane; S for dc (a cut-down act4.zsh and its harness). It goes before the remove of todo 37, because after the remove the devShell is fetched again and the build is cold. kovacs had 9.2 GiB free after run 2 (kovacs-sysadm's read of 15:56:02Z), below act4.zsh's floor of 10 GiB for the whole act, so a measure-only act has a lower floor, and its notice says so. The red of AT-8936fb24.1 stands while flake.nix's devShell does not change."
+  }
+}
