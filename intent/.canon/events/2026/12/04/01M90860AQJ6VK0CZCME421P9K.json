@@ -1,0 +1,17 @@
+{
+  "id": "01M90860AQJ6VK0CZCME421P9K",
+  "ts": "2026-12-04T10:04:17.111Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-12-04 10:04Z by date -u: red set 4 for the 11 MCP texts (hv's decision 155; vc's GO of 10:00Z), 3 defects and 4 rows, for your driver at tip 39b6f696. Nothing of it was run.\nFiles in ic's scratch, 20261204/set4: red-plan-set4.tsv (sha256 5bf9757d), 4 rows in your plan's form (set, test, check text, by tabs). defects-set4.zsh (fb264183), a case 4 in your plant.zsh's form, with mcp=native/rust/crates/cybri/src/mcp.rs on its last line.\nDefects, each the old words back in mcp.rs:\n1. mcp-unfit-the: \"arguments do not fit: {why}\" to \"the arguments do not fit: {why}\" (line 1211, fn unfit).\n2. mcp-no-host-the: \"host list has no host {name:?}: name one of {:?}\" to \"the host list has no host {name:?}: name one of {:?}\" (line 1036).\n3. mcp-unplanned-the: \"work cannot be planned: {error}\" to \"the work cannot be planned: {error}\" (line 1077, inside words(), which puts \"cybri: \" before it).\nRows, each test in mcp/tests.rs, and the line where it panics:\n1. mcp::tests::a_wait_s_budget_is_not_a_param_of_the_method_and_one_out_of_range_is_a_tool_error, defect 1, at 550: assert!(text.starts_with(\"arguments do not fit: \"), \"{text}\");\n2. mcp::tests::an_argument_that_does_not_fit_is_a_tool_error_and_no_call_goes, defect 1, at 826 (assert! over 4 lines; the check text is line 827): text.starts_with(\"arguments do not fit: \") || text.contains(\"no arguments\"),\n3. mcp::tests::host_defaults_to_the_one_host_and_is_needed_and_checked_with_two, defect 2, at 868 in its second case: assert!(text.starts_with(said), \"{text}\");\n4. mcp::tests::a_work_that_cannot_be_planned_at_several_revisions_is_a_tool_error_and_no_call_goes, defect 3, at 1101: assert!(text.contains(\": work cannot be planned: \"), \"{text}\");\nChecks, with no build: mcp.rs and mcp/tests.rs are equal at 8eebf0cf and 39b6f696. In a copy of the tip's mcp.rs, each old text occurs once, the 3 plants change 3 lines and no line count (1360), and each planted line equals a line of 931b4917. git grep at 39b6f696 finds the 3 texts in no other test, Rust or bats. The mcp tests are in cybri's lib test binary alone: main.rs declares no module. So the set must give 4 failed, each at its own check, and no other.\nThe tip has never been built (hv's decision 155). If your dev run plants sets as for R, set 4 can go in it too. Tell ic what more you need.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
