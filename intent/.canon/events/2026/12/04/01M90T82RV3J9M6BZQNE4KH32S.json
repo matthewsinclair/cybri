@@ -1,0 +1,16 @@
+{
+  "id": "01M90T82RV3J9M6BZQNE4KH32S",
+  "ts": "2026-12-04T15:19:59.515Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 26,
+    "text": "If53a1f6 (hv's decision 157): a host or an ssh that closed early can read as \"Invalid argument\" (macOS) or \"Broken pipe\", in place of what it said or of the end. vc's go at the bounce (vc's message, read at 14:08:04Z by vc's date -u on 2026-12-04): ic writes the code now in worktree ic-f53a in ic's scratch, branch ic/f53a, at a53ae608, whose tree outside intent/ is main's tree after vc's landing of the sweep. ic runs nothing and asks nothing before that landing. After it: rebase onto main, check by git diff that main's tree equals a53ae608's tree outside intent/, and then ask one light dev run. If the chain is red and the stack changes, rebase onto the new tip.\n\nWritten, read at 15:19:09Z by date -u (ic's message to vc): the code and T1 to T11 in ic-f53a (7 files in cybrisvcs/src/fatline, +309 -38, not committed), and P1 to P11 in ic's scratch, 20261204/f53a (plant.zsh sha256 24c27220, red-plan.tsv fc1255ec: 11 sets, one defect each, 20 rows). Nothing ran. (a) lines.rs holds the rule, wait_refused_on_close (the system's EINVAL, by rustix's Errno; Rust's refusal of a zero wait stays an error), and set_read_wait, which greet's two sets, exchange's set, and serve's Watched::waits call. (b) cc's option 2, in a pure closed_write: after a failed write, the one read gives Closed at the end alone, a busy refusal stays Refused, and each other read keeps the write's error. A response whose error names no next step does not decode, so it is in T10, with a line that is not JSON and a request. T11 holds the answer with a result. (c) bridge's upstream ends with no failure when the host closed. No wire change, no new crate, and no new error variant. The reds of T2 to T6 show on macOS alone. The bank moves AT-81f8306a.143 (lines.rs:335 to :362) and five client/tests.rs rows by one line. vc re-cites them at the bank's landing from ic's list, and re-cites the five, stale before the stack, after the sweep's push (vc's message, read at 15:19:51Z by date -u). critic-rust reviews the diff, and ic makes each fix at once. Size S.\n\nThen: the light dev run with the plants; frozen cybri-top and cybrid builds of main at the landing (was) and of the bank (now); the try (ic's scratch, 20261204/try-f53a/try.zsh, sha256 1eb0ad45, with the shell critic's 20 fixes; its stub harness passes 15 of 15) takes their commits, sums, and the tests' names; the try goes to vc, and then to hv (directive 1). Then ic gives dc the plants and plan rows for dc's chain (dc owns the next cycle's one chain), and sends vc the bank. No chain ask before vc's word."
+  }
+}
