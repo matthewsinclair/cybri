@@ -1,0 +1,16 @@
+{
+  "id": "01M90P8ZYG8XNP1BMSH6J7VAGT",
+  "ts": "2026-12-04T14:10:35.088Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 10,
+    "text": "Removal of the text sweep's chain files in ic's scratch (sweep: the chain's driver, its run, devbin's logs of it, the dev runs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv): held until vc says that they can go. The two frozen builds that hv tried (cybri-54b54358 and cybri-top-54b54358) went on vc's word at the bounce (vc's message, read at 14:08:04Z by vc's date -u on 2026-12-04), because cc's frozen build of 2b1ce704 replaced them for hv's try (hv's decision 155)."
+  }
+}

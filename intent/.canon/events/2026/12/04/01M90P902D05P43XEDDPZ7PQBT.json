@@ -1,0 +1,15 @@
+{
+  "id": "01M90P902D05P43XEDDPZ7PQBT",
+  "ts": "2026-12-04T14:10:35.213Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "If53a1f6 (hv's decision 157): a host or an ssh that closed early can read as \"Invalid argument\" (macOS) or \"Broken pipe\", in place of what it said or of the end. vc's go at the bounce (vc's message, read at 14:08:04Z by vc's date -u on 2026-12-04): ic writes the code now in worktree ic-f53a in ic's scratch, branch ic/f53a, at a53ae608, whose tree outside intent/ is main's tree after vc's landing of the sweep. ic runs nothing and asks nothing before that landing. After it: rebase onto main, check by git diff that main's tree equals a53ae608's tree outside intent/, and then ask one light dev run. If the chain is red and the stack changes, rebase onto the new tip.\n\nCode, in cybrisvcs/src/fatline, by ic's plan of 10:11Z and 10:16Z by date -u on 2026-12-04, which vc took: (a) lines.rs holds the rule, beside peer_closed and timed_out (the system's EINVAL, by rustix's Errno; Rust's refusal of a zero wait stays an error), and set_read_wait, which greet's two sets, exchange's set, and serve's Watched::waits call. (b) cc's option 2: after a failed write, the one read gives Closed at the end alone. A busy refusal stays Refused. A read error that is not the end, a line that is not a message, and a response with a result or with an error that does not parse stay Stream. (c) bridge's upstream ends with no failure when the host closed. No wire change, no new crate, and no new error variant. Tests T1 to T11 and plants P1 to P11; the reds of T2 to T6 show on macOS alone. Size S.\n\nThen: the light dev run with the plants; frozen cybri-top and cybrid builds of main at the landing (was) and of the bank (now); the try (ic's scratch, 20261204/try-f53a/try.zsh: cases 1 and 2 with cybri-top, case 3 with cybrid bridge) takes their commits, sums, and the tests' names; the try goes to vc, and then to hv (directive 1). Then ic gives dc the plants and plan rows for dc's chain (dc owns the next cycle's one chain), and sends vc the bank. No chain ask before vc's word. The shell critic's review of try.zsh started again at the bounce, and ic makes each fix at once (vc)."
+  }
+}
