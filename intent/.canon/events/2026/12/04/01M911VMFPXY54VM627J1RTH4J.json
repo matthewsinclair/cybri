@@ -1,0 +1,15 @@
+{
+  "id": "01M911VMFPXY54VM627J1RTH4J",
+  "ts": "2026-12-04T17:33:00.278Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The close of I0732fb2 (the Linux fix of fatline, R, on main as 9ddab703) is held until its three Linux tests are green on kovacs, in the measure-only run after the next cycle (hv's decision 157), or until vc says so."
+  }
+}

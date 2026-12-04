@@ -1,0 +1,16 @@
+{
+  "id": "01M911VMANMNV8JC627K94HPCY",
+  "ts": "2026-12-04T17:33:00.117Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 12,
+    "text": "ic's three commits in the text sweep's chain (hv's decisions 155, 156, and 158) were held until cc's chain was green at tip 19914a7f and vc landed them. Released: cc's chain 2 (the Desk's 01M90V5S) is green at 19914a7f, and vc landed 3d14f8cd..b1c6a7be as main's 199eeee5..1fc715d2 and pushed it with main 75fab1c0 at 17:27:50Z by vc's date -u (vc's message, read before 17:29:52Z by date -u). ic's checks, before 17:32:28Z by date -u: on main, 9ddab703 is R (patch id 6b8c579e, from da16291d), 54b70a83 is the 11 MCP texts (2cefd0ef, from 8eebf0cf), and 1fc715d2 is README Status (84b24e79, from b1c6a7be). git range-diff shows each of the stack's 9 commits equal to its copy on main. ic removed the worktrees ic-linux-reset, ic-mcp-texts, and ic-readme-status by the fold checks, with no --force, and kept their branches. Each tree was clean, with its index and work tree equal to HEAD and no untracked file. No stash entry named it, and no process stood in it. vc landed copies, so each worktree's base is not itself on main: their merge base 3d14f8cd is on main, and git cherry shows an equal patch on main for each commit after it. vc re-cites AT-81f8306a.143. The close of I0732fb2 is a hold of its own."
+  }
+}
