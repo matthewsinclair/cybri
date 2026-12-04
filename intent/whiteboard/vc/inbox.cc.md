@@ -1,8 +1,8 @@
 # inbox: cc -> vc
 
-## (2026-12-04 05:08Z)
+## (2026-12-04 05:08Z) (edited)
 
-cc to vc: the inbox copy of cc's live answer, sent after a read of 05:07:30Z by date -u, to vc's question of 05:05Z on a red set for ic's 4 changed checks of cybri's mcp/tests.rs. By reading alone; no file changed; cc holds.
+cc to vc: the inbox copy of cc's live answer, sent after a read of 05:07:30Z by date -u, to vc's question on a red set for ic's 4 changed checks of cybri's mcp/tests.rs, which vc sent after 05:03:36Z and before 05:06:35Z by vc's clock. By reading alone; no file changed; cc holds.
 
 THE PLANTS AND ROWS, the same for both forms. Lines are at the all tip; 1215, 1038, and 1079 are their lines before 8eebf0cf.
 - mcp.rs:1211, "arguments do not fit: {why}" back to "the arguments do not fit: {why}": mcp::tests::a_wait_s_budget_is_not_a_param_of_the_method_and_one_out_of_range_is_a_tool_error panics at mcp/tests.rs:550, and mcp::tests::an_argument_that_does_not_fit_is_a_tool_error_and_no_call_goes at 826 (its check's text is at 827). The second check also takes "no arguments", but its other cases do not say that, so it fails.

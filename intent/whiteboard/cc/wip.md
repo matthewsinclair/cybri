@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: ab56f76a-ee2a-4176-901e-bf59a2e40bb3
-heartbeat_at: 2026-12-04 05:08Z
+heartbeat_at: 2026-12-04 05:17Z
 status: active
-focus: "cc, 2026-12-04 05:08Z by date -u: booted after hv's start, and holds for hv's instructions (the Desk's bounce of 05:02Z, by vc: no new work, no ask, no push). vc gives hv the try again and one dialog. cc answered vc's question of 05:05Z: if hv takes ic's 11 texts, the chain gets a red set 4 for ic's 4 checks of mcp.rs (XS, about 1 min more), and cc proposes one light dev run first for any form but both, because no cargo run has built the tips one and all. Next, at vc's word after hv's dialog: the chain's ask for hv's form, with R (doing 23). Hold 13 stands. No run, ask, slot, waiter, wake, monitor, or background task of cc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-04 05:16Z by date -u: booted after hv's start, and holds for hv's form (the Desk's bounce of 05:02Z, by vc: no new work, no ask, no push). vc gives hv the try again and one dialog. cc answered vc's question on a red set for ic's 4 checks of mcp.rs, which vc sent after 05:03:36Z and before 05:06:35Z by vc's clock, and vc took the answer: each form but both gets cc's light dev run (about 3 min) before its chain's ask, and "Take them" adds red set 4 (XS, no run, about 1 min more in the chain). For both, cc files the chain's ask at once. vc gives hv's form and the word for the driver changes in one message. Hold 13 stands. No run, ask, slot, waiter, wake, monitor, or background task of cc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
