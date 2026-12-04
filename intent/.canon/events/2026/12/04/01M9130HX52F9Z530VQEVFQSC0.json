@@ -1,0 +1,15 @@
+{
+  "id": "01M9130HX52F9Z530VQEVFQSC0",
+  "ts": "2026-12-04T17:53:10.053Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2bc7's four rulings, on one page (hv's decision 163; vc's brief, read by 17:52Z by date -u). Package ST9bc6d82/2bc7 is the worker layer: one NixOS module that runs cybrid, proven by one real job in a local VM (M, not started; AC-2bc7c49e.1 and .2). cc rules on (1) how cybrid starts jobs on a worker, because systemd_user needs a user manager for its account; (2) the accounts: the agents' login account and cybrid's are two on a worker, and the socket must reach across; (3) the keys file: root owns it, no task's account can write it, and the site's facts fill it at start; (4) who writes the worker's policy, the image or the site's facts. For each: the ruling, the reason, what it asks of dc's module and of the image, and what stays open for hv. Inputs: the package's text and criteria, dc's plan (dc's scratch, 20261203/plan-2bc7-2.md, 194c80fd, part 3), and decision 28's rulings four and ten. The page goes in cc's scratch, and cc sends vc its path and sum. No code, no slot, and no commit to main until vc reads the page. The kovacs read, dc's module work, and the act on kovacs wait until after v0.1.0's cut and the kovacs remove.\nPAGE: cc's scratch, 20261204/2bc7/rulings.md. vc read it at 0804604b (by 18:05Z): rulings 1, 3, and 4 are taken as written; their open points (3a, 3b, 4a, 4b) wait for 55ba, and the six checks wait for the VM proof. Ruling 2 (one account for cybrid, its jobs, and the agents' login, with a home that is root's) refuses the premise of two accounts, so it goes to hv through vc. vc asked if the two-account option's gain holds. cc's answer at 18:05:58Z by date -u: it does not hold, because a task in cybrid's account keeps each other way to the same powers until 42ac (it can replace the socket, write the state, signal cybrid, and stop another job's unit). So one account is recommended. The page's option paragraph now says this: sha256 1fea1233 (was 0804604b); nothing else changed. The page stays in cc's scratch until dc's module work starts after v0.1.0's cut."
+  }
+}
