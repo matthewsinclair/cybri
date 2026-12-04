@@ -1,0 +1,16 @@
+{
+  "id": "01M9130VQW23STR8HBKWZBRWB3",
+  "ts": "2026-12-04T17:53:20.124Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc, with no slot and no run open. (1) 2bc7 (worker layer, one NixOS module, one real job in a local VM): plan-2bc7-2.md 194c80fd in dc's scratch (20261203) replaces plan-2bc7.md 4e1fbea2, whose section 4 said that AC-8936fb24.1 closes with act 4's green. hv's decision 163 (vc's dialog, answered at 17:49:25Z): 2bc7 starts now with cc's four rulings, and the kovacs read, dc's module work, and the act on kovacs wait until after the cut and the kovacs remove (todo 37). hv's decision 162 settles 8936 (hold 19). (2) Issue Ibbd3a2e is CLOSED: dc's 931b4917 landed as 30ee773f in the text sweep, and dc removed worktree unit-active by the folding checks, with git cherry in place of the base check. (3) Docs: vc landed dc/nix-readme 418264ed as f8810fcc, pushed with main's 5474d17c (hv's decision 161), and dc removed worktree nix-readme by the folding checks. Not done, and not urgent: the flake.nix and README comment on SSL_CERT_FILE (no source text is found), and spike/kovacs/README.md on the work directory (after the remove). (4) v0.1.0: hv chose \"After next cycle (Recommended)\" (decision 157), and the prep is doing 21. Its page is first-cut-size.md 975249ce (dc's scratch, 20261203). The cut needs hv's go on the named tip. The gyges install at cybri/0.2 and cybri-top on PATH go to hv later, as their own question. (5) kovacs after act 4: cc's hold 12 is met by act 4's END (AT-0.59 to AT-0.61 ok on Linux), and hold 13 (act 3's answers) waits for todo 37."
+  }
+}
