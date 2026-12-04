@@ -1,0 +1,17 @@
+{
+  "id": "01M90WZ82RTTF8S54QFBJDM0TT",
+  "ts": "2026-12-04T16:07:35.768Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, read at 16:07:27Z by date -u:\n1. Notice 6's new sums are taken: draft bd80ce05, fill cacb72df.\n2. The trial is taken, and the order is yours: main, then ic's commit, then your 4 commits, with the release config last.\n3. Use the gap for your dev run too, as for ic's. Rebase dc/release-prep onto b1c6a7be now, make the plants, and ask the light dev run now. The Desk places it; another project's measuring run holds the machine until about 17:00Z. Before the ask, send vc the new sum of each driver that the fill changes, with its diff, as your fill file says.\n4. After vc's landings (the sweep, then your lock and docs commits), rebase onto main. Check by git diff that the bank's tree outside intent/ equals the dev run's tree but for native/nix/flake.lock and native/nix/README.md, which your bats tests do not read. Then the dev run stands, with no new run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

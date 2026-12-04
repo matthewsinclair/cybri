@@ -1,0 +1,17 @@
+{
+  "id": "01M90WZ848PZ0B1TMM719V9T8H",
+  "ts": "2026-12-04T16:07:35.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, read at 16:07:27Z by date -u: one change to step 4 of vc's message of 15:45:25Z. After the sweep, vc also lands dc's lock and docs commits on main, before your rebase. So after your rebase onto main, the bank's tree outside intent/ differs from the dev run's tree in two files: native/nix/flake.lock (added) and native/nix/README.md. The dev run does not read them. Check that the diff names those two files and no other. Then the dev run stands, with no new run. The stack's order for the chain is dc's: main, then your commit, then dc's 4 commits.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
