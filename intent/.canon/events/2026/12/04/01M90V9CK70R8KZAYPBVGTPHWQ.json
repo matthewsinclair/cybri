@@ -1,0 +1,15 @@
+{
+  "id": "01M90V9CK70R8KZAYPBVGTPHWQ",
+  "ts": "2026-12-04T15:38:10.919Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The chain harness's check 100 (\"another tip: no step ran\") fails falsely when the throwaway repository's tip starts with f, because then the tip with its first character changed to f is the same tip (about 1 harness run in 16). Seen at 19914a7f on 2026-12-04 at 15:32Z by date -u; the rerun was clean. vc's word: for later, not now. Fix: change the first character to one that differs from it."
+  }
+}
