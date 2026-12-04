@@ -2,8 +2,8 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 044ef97f-dd43-4e26-aee9-8c94faa9b826
-heartbeat_at: 2026-12-04 02:55Z
+session_id: b6f260e2-b31b-43cc-ae9d-a76219df02b7
+heartbeat_at: 2026-12-04 05:00Z
 status: active
 focus: "dc, 2026-12-04 02:54Z by date -u: FOLD ORDER 40 (quick), folded, with no wb release. Act 4's run 2 is done (todo 35 archived), and hold 20 holds its END: the record for the lock commit's landing (44ce01f2, after cc's stack, with dc's docs commit 418264ed) and for the AT rows. Hold 18 (the remove's harness) waits for vc's word, hold 19 (a third, measure-only run of act 4) for hv's go by vc, and todo 37 (the remove) for both. Todo 38: the 2bc7 plan (194c80fd), the v0.1.0 page (975249ce), and Ibbd3a2e wait for hv or cc's chain. No slot, run, ask, waiter, wake, monitor, or background task of dc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
