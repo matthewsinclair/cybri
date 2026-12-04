@@ -4,8 +4,8 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "session_id": "3c3f2f9e-e948-414b-9f04-ab6bae052c74",
-    "heartbeat_at": "2026-12-04T02:51:23.214Z",
+    "session_id": "7a167b63-f818-4cae-922c-b7e293db9434",
+    "heartbeat_at": "2026-12-04T05:00:22.983Z",
     "status": "active",
     "focus": "ic, folded for fold order 40, read at 02:51:14Z by date -u on 2026-12-04: holds, and starts nothing before vc's word. Hold 12 (R, the Linux fix of fatline, da16291d, accepted by vc, and green in cc's dev run) waits for cc's chain and the landing. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's \"Status\" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. If53a1f6 (todo 30) is for the next code cycle. The worktrees ic-linux-reset and ic-mcp-texts stay: neither is in main, and both are clean. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic.",
     "claims": [],
@@ -1557,6 +1557,13 @@
       "fyi": false,
       "recorded_at": "2026-12-03T15:29:26.104Z",
       "archived_at": "2026-12-04T02:50:59.586Z"
+    },
+    {
+      "id": "01M8ZPZFXGEWFSDFR9MKKBA5T5",
+      "recipient": "vc",
+      "body": "ic's plan, 2026-12-04 05:02Z by date -u. ic booted after hv's start (fold order 40, no bounce). /in-session and the pickup ran at 05:00Z, with 0 live messages. ic has no run, ask, slot, claim, waiter, or background task. ic read hv's directive 1 and decisions 1 to 154, your doing 1, cc's doing 23, and dc's todos 37 and 38 and holds 18 to 20.\nChecks, read only, by 05:02Z: main is 4c17acfb, with no change outside intent/ since 3d14f8cd. Worktree ic-linux-reset is clean at da16291d (patch id 6b8c579e). Worktree ic-mcp-texts is clean at 8eebf0cf (patch id 2cefd0ef). readme/status-section.md is ac2c5a06, and readme/status-facts.md is 6e027233. The frozen builds are in place: cybri-top-47a9a40c cec9f94f, cybri-54b54358 4a99c3da, and cybri-top-54b54358 81a55bf8.\n1. ic starts nothing while the Desk is held: no run, ask, commit, or push. ic acts on your word alone.\n2. Hold 12 (R, da16291d) waits for cc's chain and your landing. After the landing, ic removes worktree ic-linux-reset by the folding checks.\n3. Hold 9 (the 11 texts, 8eebf0cf) waits for hv's answer to Q2 of your dialog. Take them: they ride in form all (39b6f696). Leave them: ic removes branch ic/mcp-texts and its worktree by the folding checks.\n4. A point for you before Q2 goes to hv. cc's chain.zsh (line 57) uses the plan of both for form all, and red-plan-both.tsv (dcaad880) has no row of mcp. So in form all, the 4 checks that ic changed in mcp/tests.rs get no red set. Hold 9 has 3 plants for them, which were not run: the old words back in 1215 (2 tests fail), 1038 (1), and 1079 (1). cc's own changed checks get their reds in sets 1 and 2. If you want the same for ic's, ic gives cc the 3 plants and the 4 rows, and cc says what its driver needs. If not, the END says that the 11 texts have no red. ic does nothing on it before your word.\n5. One form has no tip: commit one with the 11 texts. On your word, ic makes it on ccc737b7: 8eebf0cf picked, then R picked last, as on cc's tips (XS, no run). cc's driver then needs that tip and a plan for it, and point 4 applies to it too.\n6. Hold 11 (the README's \"Status\" section) waits for hv's answer to Q4. Yes: when you say, ic writes it with the words that hv takes, in a commit of its own.\n7. Holds 8 and 10 stay until you say. Todo 30 (If53a1f6) is for the next code cycle.\nic has no item for hv. ic holds for your go.",
+      "fyi": false,
+      "recorded_at": "2026-12-04T05:03:37.904Z"
     }
   ],
   "handled": [

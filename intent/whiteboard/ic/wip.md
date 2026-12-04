@@ -2,8 +2,8 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 3c3f2f9e-e948-414b-9f04-ab6bae052c74
-heartbeat_at: 2026-12-04 02:51Z
+session_id: 7a167b63-f818-4cae-922c-b7e293db9434
+heartbeat_at: 2026-12-04 05:00Z
 status: active
 focus: "ic, folded for fold order 40, read at 02:51:14Z by date -u on 2026-12-04: holds, and starts nothing before vc's word. Hold 12 (R, the Linux fix of fatline, da16291d, accepted by vc, and green in cc's dev run) waits for cc's chain and the landing. Hold 9 (cybri's 11 texts, 8eebf0cf) waits for hv's answer, which vc gives as a form. Hold 11 (README.md's "Status" section) waits for hv's answer through vc. Holds 8 and 10 (frozen builds) wait for vc's word. If53a1f6 (todo 30) is for the next code cycle. The worktrees ic-linux-reset and ic-mcp-texts stay: neither is in main, and both are clean. No doing, run, ask, slot, waiter, wake, or monitor of ic. No push by ic."
 claims: []
