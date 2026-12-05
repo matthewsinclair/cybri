@@ -17,6 +17,8 @@
 #   string. With the image's list of known findings (scan-known.tsv), it
 #   passes each listed file, stops at a finding in any other file or version,
 #   and stops at an entry that no file meets.
+# - the image's git is gitMinimal, in suiteTools and in cybrid's path, so
+#   git's doc output stays out of the image (hv's decision 184).
 # Each plant is made in the test's own temp dir, so the tree holds no text
 # of a secret. The test needs the release build of bin/devbin build, and
 # fails with no build: it never skips.
@@ -332,4 +334,29 @@ entries() {
   run -2 bash "$WORKER/scan.bash" "$T/list" "$(no_known)"
   printf '%s\n' "$T/none" >"$T/list"
   run -2 bash "$WORKER/scan.bash" "$T/list" "$(no_known)"
+}
+
+# nix_list <file> <start pattern>: the elements of the first Nix list that
+# opens (a line that ends in [) after the first line that matches the start
+# pattern, one in each line, with no comment line.
+nix_list() {
+  awk -v start="$2" '
+    !on && $0 ~ start { on = 1; next }
+    on && /\[$/ && !open { open = 1; next }
+    on && open && /^[[:space:]]*\];?$/ { exit }
+    on && open && !/^[[:space:]]*#/ { gsub(/^[[:space:]]+|[[:space:]]+$/, ""); print }
+  ' "$1"
+}
+
+@test "the image's git is gitMinimal, in suiteTools and in cybrid's path, so git's doc output stays out of the image" {
+  local tools path
+  tools="$(nix_list "$ROOT/native/nix/flake.nix" '^ *suiteTools =$')"
+  path="$(nix_list "$ROOT/native/nix/worker.nix" "cybrid starts each job's cymgr with systemd-run")"
+  printf 'suiteTools:\n%s\ncybrid path:\n%s\n' "$tools" "$path"
+  [ "$(grep -c . <<<"$tools")" -gt 1 ]
+  [ "$(grep -c . <<<"$path")" -gt 1 ]
+  grep -qx gitMinimal <<<"$tools"
+  ! grep -qx git <<<"$tools" || false
+  grep -qx pkgs.gitMinimal <<<"$path"
+  ! grep -qx pkgs.git <<<"$path" || false
 }

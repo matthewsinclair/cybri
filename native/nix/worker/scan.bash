@@ -33,9 +33,10 @@
 # the package, the kind, and the reason. A line that starts with # is a
 # comment. A finding is known only when all three match exactly, with no
 # pattern. The scan prints "known: <kind>: <file>" for it. It checks each
-# file for each kind, so one file can give more than one line. A finding that is not known stops the build as
-# before. An entry that no file of the scan meets is a fault (exit 2), so a
-# new version of a listed package stops the build until the list names it.
+# file for each kind, so one file can give more than one line. A finding that
+# is not known stops the build as before. An entry that no file of the scan
+# meets is a fault (exit 2), so a new version of a listed package stops the
+# build until the list names it.
 #
 # It needs perl on PATH. worker.nix gives the image's own.
 set -euo pipefail

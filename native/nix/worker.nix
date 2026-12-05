@@ -273,7 +273,8 @@ in
       # cybrid starts each job's cymgr with systemd-run --user.
       path = [
         config.systemd.package
-        pkgs.git
+        # gitMinimal, as the flake's suiteTools: it has no doc output.
+        pkgs.gitMinimal
         pkgs.coreutils
       ];
       environment = {

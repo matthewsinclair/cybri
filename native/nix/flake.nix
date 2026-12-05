@@ -136,6 +136,9 @@
       # suiteTools <pkgs>: each program that bin/devbin's verbs and the bats
       # suites call. The devShell has them, and so does each task of the
       # worker's VM proof (worker/vm.nix).
+      # git is gitMinimal: the full git's own binary holds the path of its doc
+      # output, so it brings git's docs, and the image scan's findings in them,
+      # into each closure that holds git (AC-2bc7c49e.2, hv's decision 184).
       suiteTools =
         pkgs: with pkgs; [
           bash
@@ -144,7 +147,7 @@
           diffutils
           findutils
           gawk
-          git
+          gitMinimal
           gnugrep
           gnused
           gnutar

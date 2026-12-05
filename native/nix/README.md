@@ -80,6 +80,8 @@ The worker module keeps two things out of the closure that the scan would find. 
 
 `worker/scan-known.tsv`, the module's `scanKnown`, lists the known findings: constants in a package's compiled files, eg a crypto library's self-test key or sshd's dummy hash. Each line has the store name with its version, the path in the package, the kind, and the reason. A finding is known only when all three match exactly. The scan prints a `known:` line for it, and still checks that file for the other kinds. A finding that is not on the list stops the build. So does an entry that no file meets, so a new version of a listed package stops the build until the list names it.
 
+The image's git is `gitMinimal`, in `suiteTools` and in cybrid's path. The full git's own binary holds the path of its doc output, so it brings git's docs into the closure even with the docs off, and the scan finds the example hash in git-cvsserver's doc. `gitMinimal` has no doc output. The devShell takes the same list, so it has `gitMinimal` too.
+
 ### The VM proof
 
 `worker/vm.nix` is the proof's VM: the module with the settings of `worker/vm-settings.json` and the cases of `worker/vm-cases.json`, and a test-only layer that no pool's image takes. That layer gives qemu's VM, the host's port 2222 to the guest's sshd, the site's facts by a read-only share of a host dir, and a reporter unit (`worker/vm-report.bash`) that writes what the proof checks to a second share.
