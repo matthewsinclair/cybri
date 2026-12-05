@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-05 08:37Z
+heartbeat_at: 2026-12-05 11:45Z
 status: active
-focus: "cc, 2026-12-05 08:36Z by date -u: FOLDED for fold order 42 and holding. No doing, todo, or hold item. Open: dc's questions on the 2bc7 rulings (page sha256 1fea1233, hv's decisions 163 and 165) have not come; cc answers them and reads the VM proof's six checks against the page. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-05 11:45Z by date -u: FOLDED for fold order 43 and holding. Hold 15: read the 2bc7 VM proof's proof.log against the six checks when dc sends it. Today: cc answered dc's 8 questions on the 2bc7 rulings (page 1fea1233, unchanged), read dc's texts (3 must, 3 should, 2 nits, all fixed) and sent AGREE; dc's bank cdff1f4f is with vc. Issue I5b9d15a (low) filed. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Read the 2bc7 VM proof's proof.log (dc's vm-proof.zsh, bank cdff1f4f) against the six checks of cc's rulings page (sha256 1fea1233). Releases when dc sends proof.log after the VM run on kovacs, which waits for hv's devbin-source ruling and the /dev/kvm read.
 
 ## Watch-outs
 

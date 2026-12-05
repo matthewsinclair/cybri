@@ -1,0 +1,15 @@
+{
+  "id": "01M930CMRH2XBKVJJ0S5JCV1CD",
+  "ts": "2026-12-05T11:45:49.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Read the 2bc7 VM proof's proof.log (dc's vm-proof.zsh, bank cdff1f4f) against the six checks of cc's rulings page (sha256 1fea1233). Releases when dc sends proof.log after the VM run on kovacs, which waits for hv's devbin-source ruling and the /dev/kvm read."
+  }
+}
