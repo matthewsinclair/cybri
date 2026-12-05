@@ -1,0 +1,15 @@
+{
+  "id": "01M92F20WP5B975RHNMY5CK6CS",
+  "ts": "2026-12-05T06:42:55.510Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The batch of decision 169 is pushed (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 05:43:14Z and answered at 06:08:12Z by vc's session record: \"Push now (Recommended)\". hv's words are in double quotes, and the rest is vc's wording. The batch is ic's fix of I36eb60d (d1ba2c92) and dc's three doc fixes (d3ec3e62), landed on dc's green proof at 3f5c5c84. Executed: vc pushed main e55930b9 to both remotes through push-scanned at 06:08Z."
+  }
+}

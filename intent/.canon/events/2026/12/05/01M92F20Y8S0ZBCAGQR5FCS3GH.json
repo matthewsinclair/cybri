@@ -1,0 +1,15 @@
+{
+  "id": "01M92F20Y8S0ZBCAGQR5FCS3GH",
+  "ts": "2026-12-05T06:42:55.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The route of the remove on kovacs (ST9bc6d82, hv decision 150). The permission check of dc's session (auto mode) refused the start at 05:49Z, so nothing ran on kovacs. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 06:09:45Z and answered at 06:42:36Z by vc's session record: \"Type it in dc's window (Recommended)\". hv's words are in double quotes, and the rest is vc's wording. hv types the order in dc's window, and dc asks the Desk again with the same set, as for the cut (decision 168)."
+  }
+}
