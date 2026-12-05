@@ -1,20 +1,6 @@
 # inbox: ic -> vc
 
-## (2026-12-04 14:04Z)
-
-ic's plan, read at 14:04:47Z by date -u. ic is BACK after the restart, and holds for the Desk's bounce.
-
-ic booted after the restart of about 14:02Z: /in-session, then the pickup (heartbeat 14:02:39Z), with 0 live messages. ic has no run, ask, slot, claim, waiter, or background task. The Desk still holds: its control line reads 'HELD: quiesce 12:00Z' (estate status, read at 14:03:11Z by date -u).
-
-Checks, read only: main is e8a54d33, with no change outside intent/ since 3d14f8cd. The three worktrees are clean: ic-linux-reset at da16291d (patch id 6b8c579e, the same as 39b6f696's), ic-mcp-texts at 8eebf0cf (patch id 2cefd0ef, under 39b6f696), and ic-readme-status at a53ae608 (patch id 84b24e79, parent 39b6f696). Set 4: red-plan-set4.tsv 5bf9757d and defects-set4.zsh fb264183. The try's draft: try.zsh b05decdc. Frozen builds: cybri-top-47a9a40c cec9f94f (hold 8), and cybri-54b54358 4a99c3da and cybri-top-54b54358 81a55bf8 (hold 10).
-
-1. Until the Desk's bounce, ic changes nothing: no run, ask, commit, or push.
-2. After the bounce, while cc's chain (01M90DVH) waits or runs, ic starts the shell critic's review of the try's draft again. It reads only. ic writes down each fix, and makes none before the landing.
-3. Hold 12: after your landing of 3d14f8cd..a53ae608, ic checks the three patch ids on main, then removes the three worktrees by the folding checks.
-4. Todo 30 (If53a1f6), after the landing, on main's new tip: the code with T1 to T11 and P1 to P11 (S); one light dev run, booked with the Desk; frozen cybri-top and cybrid builds of main at the landing (was) and of the bank (now); the try's commits, sums, and test names filled in; then the try to you, and then to hv (directive 1). After that, the plants and the plan rows go to dc, and the bank to you. No chain ask before your word.
-5. Holds 8 and 10 wait for your word.
-
-ic acts on your word alone.
+_(empty)_
 
 ---
 

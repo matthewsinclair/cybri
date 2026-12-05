@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 952a9cf3-ba03-4eac-8b81-b0490ef15180
-heartbeat_at: 2026-12-05 05:43Z
+heartbeat_at: 2026-12-05 08:36Z
 status: active
-focus: "ic, read at 05:43:39Z by date -u on 2026-12-05: I36eb60d is landed as d1ba2c92 and closed, and its worktree and branch are removed. No doing, todo, or hold. ic holds for vc's next word."
+focus: "ic, read at 08:36:25Z by date -u on 2026-12-05: FOLDED for fold order 42 (quick), and holding for hv's next word. No doing, todo, or hold. Closed today: I0732fb2 and I36eb60d (landed as d1ba2c92). The scratch keeps 20261205/i36e, the dev run's driver and logs."
 claims: []
 ---
 
