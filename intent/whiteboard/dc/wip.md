@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 697b7520-38fb-4a7c-9986-b4797819bd64
-heartbeat_at: 2026-12-05 04:31Z
+heartbeat_at: 2026-12-05 05:16Z
 status: active
-focus: "dc, 2026-12-05 04:31Z by date -u: folded on fold order 41, holding. Open: hold 19 (run 3 on kovacs, waits for hv's go after the review of the day's plan), doing 21 (the cut on run 3's green), hold 18 and todo 37 (the remove after run 3), todo 38 (2bc7 and XS docs)."
+focus: "dc, 2026-12-05 05:16Z by date -u: v0.1.0 released (70321912, tag v0.1.0, both remotes). Now: the remove on kovacs (todo 37, hv decision 150, go relayed 05:15:22Z): act 3's job records to rhadamanth, hold 18's harness, notice 4 with run 3's places, through the Desk."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- v0.1.0 release prep, package ST9bc6d82/98da (hv's decisions 157, 158, 159, and 166). On main as a83b8b71, pushed (decision 161): push-scanned's names path from CYBRI_PUSH_NAMES (AC-98da0a97.2), bin/devbin readme-release (AC-98da0a97.4), CHANGELOG.md (AC-98da0a97.3), and the release config (AC-98da0a97.1). bin/devbin release check exits 0 at a83b8b71. The chain's records are in dc's scratch, 20261204/v010/chain. Next, by decision 166: hold 19's measure-only run, then dc's cut on its green, in one slot of about 6 min, on hv's go on the named tip. If the run does not pass, dc changes the CHANGELOG's Linux line in a docs commit before the cut, and hv sees it at the cut's go. Size S. Waits for hv's review of the day's plan, through vc. (edited)
+_(none)_
 
 ## TODO
 

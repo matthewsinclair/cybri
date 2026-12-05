@@ -1,0 +1,8 @@
+{
+  "id": "AC-55bab44b.3",
+  "text": "For Intent and for Devbin, a record gives the peak memory, the CPU time, and the elapsed time of the project's check and test verbs inside the devShell, as Cybri's record does for AC-8936fb24.2. Each record names the host and the revision. Intent's team owns Intent's record, and Devbin's team owns Devbin's (hv's decision 162). 55ba waits for these records, or goes on with Cybri's numbers on hv's word.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
