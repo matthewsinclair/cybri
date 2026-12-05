@@ -1567,6 +1567,14 @@
       "text": "The VM proof run of package 2bc7 on kovacs, by dc's notice 7. vc asked hv in a question dialog at 12:03:06Z by the session record, and hv answered at 12:03:43Z: \"Stub test, then run (Recommended)\". The option: dc first proves its driver vm-run.zsh with stub tools and planted faults on rhadamanth (size S, one booked light slot); then the notice goes to kovacs-sysadm; the run goes after its ACK and the Desk's grant, with no further question to hv; the remove at the end still needs kovacs-sysadm's yes after the copy back. The run: about 50 min, every lane of rhadamanth, bound 8100 s; it writes a work dir, Nix store paths, and the fetcher's caches on kovacs, and fetches from GitHub, cache.nixos.org, and crates.io. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
       "state": "live",
       "recorded_at": "2026-12-05T12:03:50.555Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 181,
+      "text": "A rerun of 2bc7's VM proof on kovacs, by notice 7. Run 1 (slot 01M931ZJBK924ENQQKT32R280A) stopped at 12:14:49Z with exit 2 before any build: the driver's check for heavy builds had no anchor, and matched the small initrd-linux build. Its remove ran at 12:16:36Z, and kovacs is back to its state before run 1. vc asked hv in a question dialog at 12:15:56Z by the session record, and hv answered at 12:18:36Z: \"Rerun after the fix (Recommended)\". The option: dc anchors the pattern, proves the driver with stubs in a light slot (with run 1's real dry run and a mutant of the old driver), and updates notice 7's sums; the new driver goes to kovacs, kovacs-sysadm reads it and ACKs, and the Desk grants a new heavy slot (about 50 min, every lane of rhadamanth), with no further question to hv. The remove still needs kovacs-sysadm's yes. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-05T12:18:43.597Z"
     }
   ],
   "sent": [],
