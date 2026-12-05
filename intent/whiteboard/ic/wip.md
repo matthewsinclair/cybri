@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 952a9cf3-ba03-4eac-8b81-b0490ef15180
-heartbeat_at: 2026-12-05 05:39Z
+heartbeat_at: 2026-12-05 05:43Z
 status: active
-focus: "ic, read at 05:39:42Z by date -u on 2026-12-05: doing 27, I36eb60d, is banked as a733973c and green in dev run 01M92B9S. It is with dc for the stack, the one proof, and the landing ask to vc."
+focus: "ic, read at 05:43:39Z by date -u on 2026-12-05: I36eb60d is landed as d1ba2c92 and closed, and its worktree and branch are removed. No doing, todo, or hold. ic holds for vc's next word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I36eb60d (hv's decision 169, XS): at cybrid's stop on macOS, a waiting connection whose client closed must be no failure. Bank a733973c (patch id 6ac4d6a4) on branch ic/i36e (worktree ic-i36e in ic's scratch, on cab269d4): a new rule fatline::lines::shut_already, asked by end_writes and Stop::begin, and 2 tests. Dev run 01M92B9S, GREEN, 05:37:43Z to 05:39:10Z: test rust 850 passed and 0 failed, check all exit 0, red sets A and B as planned. The branch, head, patch id, and END are with dc. Next: dc stacks it with dc/docs-xs, runs one proof, and sends vc one landing ask. After the landing, ic closes I36eb60d on vc's word and removes the worktree by the fold checks. (edited)
+_(none)_
 
 ## TODO
 
