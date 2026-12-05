@@ -1599,6 +1599,14 @@
       "text": "The fix after the RED of notice 7 run 3 (revision ac0d9526, slot 01M93615976ZD2VXG8D12EHKNC). The image scan went from 60 findings to 2: decision 182's three fixes held, and all 5 known entries were met. The 2 left are the example crypt hash in git's cvsserver HTML docs: git's own binary holds the path of its doc output, so any full git brings git-doc into the image with docs off. Its remove ran at 13:40:36Z, and kovacs is clean. vc asked hv in a question dialog at 13:39:19Z by the session record, and hv answered at 13:45:55Z: \"Fix git-doc, then run 4 (Recommended)\". The option: dc writes one small fix that keeps git's docs out of the image, with no list entry (cc's list is for compiled files only); one proof chain on rhadamanth (size S); vc lands it; a new notice 7 and run 4, which the Desk asks hv once in its window. The form, by dc and cc: gitMinimal (no doc output, no perl, python, or pcre2) in suiteTools, the one list of tools for the image and the devShell, and in worker.nix's cybrid path. cc searched the tracked files of Cybri, Devbin, and Intent and found no use of what gitMinimal drops. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
       "state": "live",
       "recorded_at": "2026-12-05T13:46:06.434Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 185,
+      "text": "The fix after notice 7 run 4 (revision afbe1a57, slot 01M937QTJ4NV2MEZHYDSEABVK6). The image's scan passed on the real image (44212 files, 5 known, 0 findings), and each of the four plants stopped the image's build, so AC-2bc7c49e.2 holds on the real image. The first VM boot then failed: virtiofsd refused a socket path of 109 bytes (Linux allows 107), because vm-proof.zsh gave the VM's runner a TMPDIR under the long out dir and the runner adds a nix-vm.XXXXXXXXXX level. Its remove ran at 14:18:38Z, and kovacs is clean. vc asked hv in a question dialog at 14:19:40Z by the session record, and hv answered at 14:21:49Z: \"Fix, then run 5 (Recommended)\". The option: dc writes a small fix with a test (size S): USE_TMPDIR=1 in boot(), and a check of the longest socket path before the first boot, in worker/sun-path.bash; one booked chain on rhadamanth; vc lands it; a new notice 7, which the Desk asks hv once in its window; run 5 (about 25 to 40 min on kovacs) with its remove at the end as before. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-05T14:21:57.689Z"
     }
   ],
   "sent": [],
