@@ -1,0 +1,16 @@
+{
+  "id": "01M92RJJAF7QM6S7DF6ZJ3AFPE",
+  "ts": "2026-12-05T09:29:14.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169). Banked as cdff1f4f on dc/2bc7, proof chain green (2026-12-05 09:28Z), with vc to land; cc agreed the texts. AC-2bc7c49e.1 and .2 close after native/nix/worker/vm-proof.zsh runs green on a Linux host with nix. That waits for (a) hv's ruling on the devbin source of the VM job (A, B, or C, put to vc), (b) kovacs-sysadm's /dev/kvm read, then (c) one act on kovacs with a notice, an ACK, and hv's go. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut."
+  }
+}
