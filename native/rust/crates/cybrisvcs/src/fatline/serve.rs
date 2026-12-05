@@ -60,7 +60,9 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::fatline::lines::{Received, read_message, set_read_wait, timed_out, write_line};
+use crate::fatline::lines::{
+  Received, read_message, set_read_wait, shut_already, timed_out, write_line,
+};
 use crate::model::calls::{
   ApprovalGrant, Approvals, Caller, Cancelled, JobNow, JobRef, JobView, LogView, LogsOf, Submit,
   Submitted, Wait, Waited,
@@ -303,7 +305,9 @@ impl Stop {
   /// closes. A connection with a call in progress closes when it has given
   /// the call its answer and has answered each line that is then on its
   /// stream. The stop gives `report` each read side that it could not
-  /// shut. A second begin does nothing.
+  /// shut. A connection whose client closed needs no shut, because its
+  /// read gives the end, so its shutdown's error is no failure. A second
+  /// begin does nothing.
   pub fn begin(&self, report: &(dyn Fn(ServeError) + Sync)) {
     let failed: Vec<io::Error> = {
       let mut watch = self.lock();
@@ -315,6 +319,7 @@ impl Stop {
         .waiting
         .values()
         .filter_map(|stream| stream.shutdown(Shutdown::Read).err())
+        .filter(|error| !shut_already(error))
         .collect()
     };
     for error in failed {

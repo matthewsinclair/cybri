@@ -944,3 +944,18 @@ fn a_draining_connection_whose_client_sent_a_line_and_closed_ends_with_no_failur
   let ended = connection(&stop.watch(theirs), &Fake::default(), &config);
   assert!(ended.is_ok(), "the connection gave {ended:?}");
 }
+
+/// I36eb60d: a connection that waits for a line when the stop begins, and
+/// whose client closed, needs no shut, because its read gives the end. So
+/// the stop reports no failure for it. macOS refuses the shut of such a
+/// stream with `NotConnected`.
+#[test]
+fn the_stop_reports_no_failure_for_a_waiting_connection_whose_client_closed() {
+  let (client, theirs) = UnixStream::pair().unwrap();
+  let stop = Stop::new();
+  let watched = stop.watch(theirs);
+  let drains = watched.waits().unwrap();
+  assert!(!drains, "the connection drains before the stop");
+  close_peer(client, watched.stream());
+  stop.begin(&|error: ServeError| panic!("the stop reported {error}"));
+}

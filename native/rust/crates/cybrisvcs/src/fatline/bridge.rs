@@ -26,7 +26,7 @@ use std::os::unix::net::UnixStream;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-use crate::fatline::lines::{LineRead, peer_closed, read_line, write_line};
+use crate::fatline::lines::{LineRead, peer_closed, read_line, shut_already, write_line};
 use crate::model::ids::{IdError, IdentityName};
 use crate::model::refusal::INTERNAL_NEXT;
 use crate::wire::envelope::{Message, Request};
@@ -307,11 +307,11 @@ fn with_identity(request: &Request, identity: &IdentityName) -> Result<Vec<u8>, 
 }
 
 /// Ends the bridge's writes to the host. A host that has ended its side
-/// already needs no end, so the NotConnected that its socket gives then is
-/// no failure.
+/// already needs no end, so the error that its socket gives then (see
+/// `shut_already`) is no failure.
 fn end_writes(socket: &UnixStream) -> io::Result<()> {
   match socket.shutdown(Shutdown::Write) {
-    Err(error) if error.kind() == io::ErrorKind::NotConnected => Ok(()),
+    Err(error) if shut_already(&error) => Ok(()),
     ended => ended,
   }
 }

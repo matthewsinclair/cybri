@@ -124,6 +124,15 @@ pub(crate) fn peer_closed(error: &io::Error) -> bool {
   )
 }
 
+/// True for the error of a shutdown that says that the stream needs none.
+/// macOS gives `NotConnected` to a shutdown of a stream whose peer ended
+/// its side. Such a stream needs no shut: its read gives the end, and its
+/// peer reads no more. The bridge's end of its writes and serve's stop ask
+/// this, so neither takes such a shutdown for a failure.
+pub(crate) fn shut_already(error: &io::Error) -> bool {
+  error.kind() == io::ErrorKind::NotConnected
+}
+
 /// True for macOS's refusal to set the wait of a read on a stream that the
 /// peer closed. macOS refuses it with `EINVAL` once the stream can neither
 /// read nor write, as after the peer's close, also with bytes of the peer
@@ -404,6 +413,23 @@ mod tests {
     ];
     for (kind, closed) in kinds {
       assert_eq!(peer_closed(&io::Error::from(kind)), closed, "{kind:?}");
+    }
+  }
+
+  /// I36eb60d: a shutdown that gives `NotConnected` needs none, and each
+  /// other kind of error is a failure of the shutdown.
+  #[test]
+  fn a_shutdown_needs_none_on_not_connected_alone() {
+    use std::io::ErrorKind;
+    let kinds = [
+      (ErrorKind::NotConnected, true),
+      (ErrorKind::BrokenPipe, false),
+      (ErrorKind::ConnectionReset, false),
+      (ErrorKind::InvalidInput, false),
+      (ErrorKind::Other, false),
+    ];
+    for (kind, needs_none) in kinds {
+      assert_eq!(shut_already(&io::Error::from(kind)), needs_none, "{kind:?}");
     }
   }
 
