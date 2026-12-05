@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a237a796-797b-4fd7-9be8-5c1a887aa344
-heartbeat_at: 2026-12-05 11:45Z
+heartbeat_at: 2026-12-05 17:13Z
 status: active
-focus: "vc, 2026-12-05 11:46Z by date -u: FOLD ORDER 43, holding. 2bc7 landed (65f19451 pushed, 648079cd local); next is notice 7 and hv's go for the VM run on kovacs."
+focus: "vc, 2026-12-05 17:13Z by date -u: FOLD ORDER 44, closed for the day. 2bc7: run 5 on kovacs at 2ee6829c waits for hv's go through the Desk (notice 7, 67414b81)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST9bc6d82 after v0.1.0 (hv decisions 166 to 178, 2026-12-05). Done today: v0.1.0 released at 70321912; the batch landed and pushed; the remove on kovacs done. Package 2bc7, the worker layer: the module, its image scan, and the VM proof driver landed as 65f19451 and pushed (decisions 174, 175); the devbin source landed as 648079cd, NOT pushed (a code push needs hv's word; the VM run takes a bundle and needs no push). devbin's tags cybri/howto-run1 and cybri/howto-run2 are on GitHub (decision 173). kovacs has nested virtualisation (decision 177) and matts is in group kvm (decision 178): /dev/kvm r/w, Nix lists kvm, 13Gi free, 4 cpus. Open: (1) dc fills notice 7 (the vm-proof.zsh run, a bundle of main) and sends it to vc; vc puts the run to hv; kovacs-sysadm ACKs. AC-2bc7c49e.1 and .2 close on that run's green. (2) STbbeccc1 stays on hold (decision 144). (3) cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130). (4) devbin's local refs/keep/cybri/* stay. (5) cc's I5b9d15a (low) after 2bc7. HELD by FOLD ORDER 43 (quick, 11:40Z). (edited)
+- ST9bc6d82 after v0.1.0 (hv decisions 166 to 185, 2026-12-05). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module landed as 65f19451 (pushed); then, all local and NOT pushed (a code push needs hv's word): 648079cd (devbin source), ac0d9526 (nixpkgs source and docs out of the image, a list of 5 known findings, decisions 182 and 183), afbe1a57 (gitMinimal, decision 184), and 2ee6829c (short TMPDIR for the VM's virtiofs sockets and a path check, decision 185). VM proof runs on kovacs by notice 7: run 1 stopped on a driver pattern; run 2 RED, 60 scan findings; run 3 RED, 2 findings (git-doc); run 4 proved AC-2bc7c49e.2 on the real image (0 findings, 5 known, 4 plants stop) and failed at the first boot on a 109-byte socket path. kovacs is clean after each run. Open: (1) run 5 at 2ee6829c: notice 7 sha256 67414b81 is with the Desk; the Desk asks hv once in its window; then kovacs-sysadm's ACK and the grant. AC-2bc7c49e.1 closes on its green, and .2 with cc's hold 15 read. (2) hv's list from the cleanup: Intent's 5 oldest backups (the permission check refused vc's remove), cc's 5 KB bundle of devbin 4c74669c, and git branch -D of dc's landed branches dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, dc/2bc7-sun. (3) the stamp in commit 91959fe4's message reads 12:57Z, and the clock read 12:55Z; it is local, and an amend needs hv's word. (4) STbbeccc1 stays on hold (decision 144). (5) cybri-top needs a host at cybri/0.3 (decision 130). (6) cc's I5b9d15a (low) after 2bc7. HELD by FOLD ORDER 44 (quick, 17:12Z), the close-down for the day. (edited)
 
 ## TODO
 

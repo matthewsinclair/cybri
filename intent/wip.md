@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T11:45:51Z:v0.85: vc - fold 43, 2bc7 landed, the VM run next"
+verblock: "2026-12-05T17:13:19Z:v0.86: vc - fold 44, end of day, 2bc7 run 5 waits for hv's go"
 ---
 
 # Work In Progress
@@ -10,11 +10,12 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: v0.1.0 is released at 70321912 (tag v0.1.0, 2026-12-05). Package 2bc7, the worker layer, is landed. Next: its VM proof on kovacs.**
+**ST9bc6d82: v0.1.0 is released at 70321912 (tag v0.1.0, 2026-12-05). Package 2bc7, the worker layer, is landed. Next: run 5 of its VM proof on kovacs.**
 
-- Package 2bc7 (dc, hv decision 169): the module, its image scan, and the VM proof driver landed as 65f19451 and are pushed (decisions 174 and 175). The devbin source landed as 648079cd, local only. The proof chain on rhadamanth was green, and it does not prove the Nix: rhadamanth has no Nix.
-- The VM proof: kovacs has nested virtualisation (decision 177), and matts is in group kvm (decision 178). dc fills notice 7 (vm-proof.zsh on a bundle of main), vc puts the run to hv, and kovacs-sysadm ACKs. AC-2bc7c49e.1 and .2 close on its green.
-- Cybri has nothing on kovacs: the remove of acts 2 to 4 is done (2026-12-05), and kovacs-sysadm's after-check is clean. Only act 1's Nix and the crates stay there.
+- Package 2bc7 (dc, hv decision 169): the module landed as 65f19451 and is pushed. Then, local only: 648079cd (devbin source), ac0d9526 (nixpkgs source and docs out of the image, and a list of 5 known findings, decisions 182 and 183), afbe1a57 (gitMinimal, decision 184), and 2ee6829c (a short TMPDIR for the VM's sockets and a path check, decision 185). A code push needs hv's word.
+- The VM proof on kovacs, by notice 7: runs 1 to 4 each found a fault, and each was fixed. Run 4 proved AC-2bc7c49e.2 on the real image (0 findings, 5 known, 4 plants stop). Run 5 at 2ee6829c: notice 7 (sha256 67414b81) is with the Desk, which asks hv once; then kovacs-sysadm's ACK and the grant. AC-2bc7c49e.1 closes on its green.
+- kovacs is clean after each run. Only act 1's Nix and its own state stay there.
+- For hv, from the cleanup: Intent's 5 oldest backups, cc's 5 KB bundle of devbin 4c74669c, and git branch -D of dc's five landed 2bc7 branches.
 - After 2bc7: cc's issue I5b9d15a (low), a refusal at admission for a host with no approver.
 
 **STbbeccc1: Cybri/Functions. On hold, not started (hv's decision 144).**

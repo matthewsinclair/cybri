@@ -1,0 +1,16 @@
+{
+  "id": "01M93K45V2R5R5GJZHCGMKRK1B",
+  "ts": "2026-12-05T17:13:14.850Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 185, 2026-12-05). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module landed as 65f19451 (pushed); then, all local and NOT pushed (a code push needs hv's word): 648079cd (devbin source), ac0d9526 (nixpkgs source and docs out of the image, a list of 5 known findings, decisions 182 and 183), afbe1a57 (gitMinimal, decision 184), and 2ee6829c (short TMPDIR for the VM's virtiofs sockets and a path check, decision 185). VM proof runs on kovacs by notice 7: run 1 stopped on a driver pattern; run 2 RED, 60 scan findings; run 3 RED, 2 findings (git-doc); run 4 proved AC-2bc7c49e.2 on the real image (0 findings, 5 known, 4 plants stop) and failed at the first boot on a 109-byte socket path. kovacs is clean after each run. Open: (1) run 5 at 2ee6829c: notice 7 sha256 67414b81 is with the Desk; the Desk asks hv once in its window; then kovacs-sysadm's ACK and the grant. AC-2bc7c49e.1 closes on its green, and .2 with cc's hold 15 read. (2) hv's list from the cleanup: Intent's 5 oldest backups (the permission check refused vc's remove), cc's 5 KB bundle of devbin 4c74669c, and git branch -D of dc's landed branches dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, dc/2bc7-sun. (3) the stamp in commit 91959fe4's message reads 12:57Z, and the clock read 12:55Z; it is local, and an amend needs hv's word. (4) STbbeccc1 stays on hold (decision 144). (5) cybri-top needs a host at cybri/0.3 (decision 130). (6) cc's I5b9d15a (low) after 2bc7. HELD by FOLD ORDER 44 (quick, 17:12Z), the close-down for the day."
+  }
+}
