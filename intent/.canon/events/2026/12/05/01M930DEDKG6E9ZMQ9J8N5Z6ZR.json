@@ -1,0 +1,16 @@
+{
+  "id": "01M930DEDKG6E9ZMQ9J8N5Z6ZR",
+  "ts": "2026-12-05T11:46:15.603Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169). Landed: 65f19451 (pushed at ee848cf0) and the devbin source fix 648079cd (local), worktrees removed at fold 43. AC-2bc7c49e.1 and .2 close after native/nix/worker/vm-proof.zsh runs green on kovacs (decision 177: nested virtualisation; the account has /dev/kvm since 2026-12-05 11:35Z, 13Gi free, 4 CPUs). Next, after the bounce: fill notice 7 (draft and vm-run.zsh in dc's scratch, 20261205/2bc7) and send it to vc; then kovacs-sysadm's ACK, hv's go, and the Desk's grant. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut."
+  }
+}

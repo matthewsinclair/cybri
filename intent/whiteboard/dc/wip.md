@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 697b7520-38fb-4a7c-9986-b4797819bd64
-heartbeat_at: 2026-12-05 09:29Z
+heartbeat_at: 2026-12-05 11:46Z
 status: active
-focus: "dc, 2026-12-05 09:29Z by date -u: 2bc7 banked (cdff1f4f, dc/2bc7), proof chain green, with vc to land. Next: the VM run on a Linux host, after hv's devbin-source ruling and the /dev/kvm read."
+focus: "dc, 2026-12-05 11:46Z by date -u: FOLDED for fold order 43, holding. 2bc7 landed; worktrees removed. Next after the bounce: notice 7 for the VM proof on kovacs."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169). Banked as cdff1f4f on dc/2bc7, proof chain green (2026-12-05 09:28Z), with vc to land; cc agreed the texts. AC-2bc7c49e.1 and .2 close after native/nix/worker/vm-proof.zsh runs green on a Linux host with nix. That waits for (a) hv's ruling on the devbin source of the VM job (A, B, or C, put to vc), (b) kovacs-sysadm's /dev/kvm read, then (c) one act on kovacs with a notice, an ACK, and hv's go. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (edited)
+- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169). Landed: 65f19451 (pushed at ee848cf0) and the devbin source fix 648079cd (local), worktrees removed at fold 43. AC-2bc7c49e.1 and .2 close after native/nix/worker/vm-proof.zsh runs green on kovacs (decision 177: nested virtualisation; the account has /dev/kvm since 2026-12-05 11:35Z, 13Gi free, 4 CPUs). Next, after the bounce: fill notice 7 (draft and vm-run.zsh in dc's scratch, 20261205/2bc7) and send it to vc; then kovacs-sysadm's ACK, hv's go, and the Desk's grant. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (edited)
 
 ## Holds
 
-- Run 3 of act 4 on kovacs, the measure only, at main's a83b8b71, so that v0.1.0 can claim Linux (hv's decisions 157 and 166: run, then cut on green). Releases when hv has reviewed the day's plan and vc gives hv's go. Then kovacs-sysadm's ACK of notice 6, then the Desk's heavy grant (about 5 to 10 min, bound 30 min, alone on every lane). Files in dc's scratch, 20261204/kovacs/act4-measure: notice-6.txt ab735f9c (fill its date again on the day of the send), act4m.zsh 7c7d9c1d, act4m-run.zsh e110ed8e, and cybri-a83b8b71.bundle 162c5a1f. Harness run 2 (the Desk's slot 01M91791H0R0HF45AFH6DFT48C) passed: t-act4m 87, t-run4m 30, t-copy4m 40, and t-start4m 35, 0 failed. After the run: hv's decision 162 narrows AC-8936fb24.2 to Cybri's record and 8936 closes, and issue I0732fb2 can close on the green of test all. Size S. (edited)
+_(none)_
 
 ## Watch-outs
 
