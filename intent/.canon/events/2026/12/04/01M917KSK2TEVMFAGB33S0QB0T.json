@@ -1,0 +1,14 @@
+{
+  "id": "01M917KSK2TEVMFAGB33S0QB0T",
+  "ts": "2026-12-04T19:13:34.818Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-98da0a97.1"
+  },
+  "payload": {
+    "evidence": "vc read bin/.devbin/config.yaml at main a83b8b71 (landed as 21d9321d..a83b8b71) against each clause: commands.release.enabled true; remotes local and upstream; repo matthewsinclair/cybri; branch main; notes.kind changelog; ci.query -; object local; hv's (C) line as the trailer; unread intent/whiteboard and intent/.canon/events; gates build, check all, test all, and push-scanned --check; derived bin/devbin readme-release. dc ran bin/devbin release check at a83b8b71 in the Desk's light slot 01M91791 (2026-12-04, 19:08:13Z to 19:09:11Z): exit 0, and the tree clean after it."
+  }
+}

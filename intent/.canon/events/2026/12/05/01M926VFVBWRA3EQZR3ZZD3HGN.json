@@ -1,0 +1,16 @@
+{
+  "id": "01M926VFVBWRA3EQZR3ZZD3HGN",
+  "ts": "2026-12-05T04:19:32.843Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "v0.1.0 (hv decisions 157, 159, and 166). Main a83b8b71 holds the code, pushed to both remotes; the board commits after it are pushed to ccc5a3b2. HELD by FOLD ORDER 41 until hv reviews the day's plan. (1) The measure-only run on kovacs: dc sends notice 6 (dc's scratch, 20261204/kovacs/act4-measure, sha256 ab735f9c) to kovacs-sysadm. After its ACK and its four reads, dc copies act4m.zsh (7c7d9c1d) and cybri-a83b8b71.bundle (162c5a1f), asks the Desk for one heavy grant, and runs it (5 to 10 min, bound 30 min). Its green gives AT-8936fb24.1 and the Linux green of the three client tests of I0732fb2 (ic's hold 13). Then vc satisfies AC-98da0a97.3 (its text is the one hv read, sha256 201dcad8), and decision 162: AC-8936fb24.2 is narrowed to Cybri's record, 8936 closes, and dc adds a criterion on 55ba. (2) The cut, on green with no second question (decision 166): dc, one slot, about 6 min. No seat commits on main while it runs. If the run is not green as planned, vc asks hv again. (3) The remove on kovacs (hv decision 150), after the run: dc's harness runs once with the final values (one light slot), then notice 4, hv's go, and kovacs-sysadm's ACK. Act 3's job records are copied first. (4) Waiting after the cut: cc's 2bc7 page (rulings.md 1fea1233, decision 165) for dc's module work (cc's hold 14); cc's hold 13 (act 3's answers, until the remove); ic's issue I36eb60d (XS); STbbeccc1 on hold (decision 144); cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130); dc's kovacs dirs and devbin's refs/keep/cybri/howto-run1 and howto-run2 wait for vc's word."
+  }
+}

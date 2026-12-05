@@ -1,0 +1,15 @@
+{
+  "id": "01M926V57J2PT46ZEG2Q336FBS",
+  "ts": "2026-12-05T04:19:21.970Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "v0.1.0: the measure-only run on kovacs, then the cut on green (decision 157). hv ruled in vc's question dialog in vc's window, asked on 2026-12-04 at 19:14:32Z and answered on 2026-12-05 at 03:56:58Z by vc's session record: \"Run, then cut on green (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. dc sends notice 6 (sha256 ab735f9c) to kovacs-sysadm and runs the measure at main a83b8b71 after its ACK and the Desk's grant. If the run ends green with each row as planned, dc cuts v0.1.0 at once on main's tip, whose code is a83b8b71's, with no second question, and no seat commits on main while the cut runs. If the run is not green as planned, vc asks hv again. Held: by hv's word of 04:17Z through the Desk (FOLD ORDER 41), nothing new starts until hv reviews the day's plan, so the run and the cut wait for that review."
+  }
+}
