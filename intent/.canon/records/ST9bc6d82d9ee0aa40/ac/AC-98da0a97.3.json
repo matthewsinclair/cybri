@@ -3,6 +3,7 @@
   "text": "CHANGELOG.md holds one section for 0.1.0, in Keep a Changelog's form, headed '## [0.1.0] - unreleased' until the cut writes its date. The section is the tag's message and the text of the GitHub release. hv read its text, through vc, before the chain's ask.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "v0.1.0 cut by dc at 70321912 (the Desk's 01M929RZ63Q9YN6MJ54JSAJQ5B, END 2026-12-05 05:13:20Z, exit 0). CHANGELOG.md's section is headed '## [0.1.0] - 2026-12-05', and the cut changed only that heading line of it. vc read three texts at 05:14Z: the section's body, the message of the annotated tag v0.1.0 (2f710414), and the body of the GitHub release v0.1.0 (not a draft). With the heading and the edge blank lines left out, each has sha256 a58dec35."
   }
 }

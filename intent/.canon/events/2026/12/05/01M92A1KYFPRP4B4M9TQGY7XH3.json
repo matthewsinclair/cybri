@@ -1,0 +1,15 @@
+{
+  "id": "01M92A1KYFPRP4B4M9TQGY7XH3",
+  "ts": "2026-12-05T05:15:19.375Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The route of the v0.1.0 cut (ST9bc6d82). The permission check of dc's session (auto mode) refused bin/devbin release v0.1.0 --yes at 05:08Z, so nothing ran. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 05:09:05Z and answered at 05:10:23Z by vc's session record: \"Type it in dc's window (Recommended)\". hv then typed in dc's own window, by dc's START: \"Cut v0.1.0 now and push main with the cut.\" dc ran the cut on that line, with no change to its settings. hv's words are in double quotes, and the rest is vc's wording. Executed: v0.1.0 at 70321912, END 05:13:20Z, exit 0."
+  }
+}

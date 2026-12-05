@@ -1452,6 +1452,24 @@
       "text": "v0.1.0: the measure-only run on kovacs, then the cut on green (decision 157). hv ruled in vc's question dialog in vc's window, asked on 2026-12-04 at 19:14:32Z and answered on 2026-12-05 at 03:56:58Z by vc's session record: \"Run, then cut on green (Recommended)\". hv's dialog answer is in double quotes, and the rest is vc's wording, as the dialog put it to hv. dc sends notice 6 (sha256 ab735f9c) to kovacs-sysadm and runs the measure at main a83b8b71 after its ACK and the Desk's grant. If the run ends green with each row as planned, dc cuts v0.1.0 at once on main's tip, whose code is a83b8b71's, with no second question, and no seat commits on main while the cut runs. If the run is not green as planned, vc asks hv again. Held: by hv's word of 04:17Z through the Desk (FOLD ORDER 41), nothing new starts until hv reviews the day's plan, so the run and the cut wait for that review.",
       "state": "live",
       "recorded_at": "2026-12-05T04:19:21.970Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 167,
+      "text": "The v0.1.0 cut's push carries the board-only commits (ST9bc6d82). hv ruled in the Desk's window, and gladstone-desk relayed it at 2026-12-05 05:07:58Z by date -u: \"yes, push main with the cut\". hv's words are in double quotes, and the rest is vc's wording. vc had counted the 7 board-only commits (ccc5a3b2..6afffe88) as part of the cut in decision 166. The Desk had named the board push as not cleared, held the cut, and put the question to hv. Before that, hv confirmed decision 166 by the Desk's relay at 04:57:06Z: \"ok, 166 confirmed, go with cybri first\". Executed: dc's cut pushed main 70321912 and the tag v0.1.0 to both remotes at 05:13Z.",
+      "state": "live",
+      "recorded_at": "2026-12-05T05:15:19.328Z",
+      "edited_at": "2026-12-05T05:15:32.890Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 168,
+      "text": "The route of the v0.1.0 cut (ST9bc6d82). The permission check of dc's session (auto mode) refused bin/devbin release v0.1.0 --yes at 05:08Z, so nothing ran. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 05:09:05Z and answered at 05:10:23Z by vc's session record: \"Type it in dc's window (Recommended)\". hv then typed in dc's own window, by dc's START: \"Cut v0.1.0 now and push main with the cut.\" dc ran the cut on that line, with no change to its settings. hv's words are in double quotes, and the rest is vc's wording. Executed: v0.1.0 at 70321912, END 05:13:20Z, exit 0.",
+      "state": "live",
+      "recorded_at": "2026-12-05T05:15:19.375Z",
+      "edited_at": "2026-12-05T05:15:33.120Z"
     }
   ],
   "sent": [],

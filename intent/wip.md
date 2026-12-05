@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T04:32:04Z:v0.82: vc - fold 41, v0.1.0 waits for hv's review"
+verblock: "2026-12-05T05:15:52Z:v0.83: vc - v0.1.0 released, the remove on kovacs next"
 ---
 
 # Work In Progress
@@ -10,17 +10,16 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: v0.1.0. Main a83b8b71 holds the code (If53a1f6 and the release prep, pushed). hv's decision 166: the measure-only run on kovacs, then the cut on green. Both wait for hv's review of the day's plan (FOLD ORDER 41).**
+**ST9bc6d82: v0.1.0 is released at 70321912 (tag v0.1.0, 2026-12-05, hv decisions 166 to 168). Next: the remove on kovacs.**
 
-- The measure-only run (dc, size S): notice 6 to kovacs-sysadm, its ACK, one heavy Desk grant (5 to 10 min, bound 30 min). Its green gives AT-8936fb24.1 and the Linux green of I0732fb2's tests. Then decision 162 narrows AC-8936fb24.2, package 8936 closes, and I0732fb2 closes.
-- The cut (dc, size S, one slot of about 6 min), at once on green. No seat commits on main while it runs. If the run is not green as planned, vc asks hv again.
-- The remove on kovacs (dc, size M, decision 150): one light harness run, notice 4, hv's go, and kovacs-sysadm's ACK. Act 3's job records go to rhadamanth first.
+- The remove on kovacs (dc, size M, decision 150, hv's go of 2026-12-05): notice 4 through the Desk to kovacs-sysadm, with run 3's places in it, its ACK, and one light harness slot. Act 3's job records go to rhadamanth first.
+- ic closes I0732fb2. dc adds the criterion on 55ba for the records of Intent and Devbin (decision 162).
 
 **STbbeccc1: Cybri/Functions. On hold, not started (hv's decision 144).**
 
 ## Upcoming Work
 
-- After the cut: package 2bc7, the worker layer (dc, size L, with cc's rulings and decision 165); issue I36eb60d (ic, XS); dc's three XS doc items (todo 38).
+- After hv's word on the post-cut work: package 2bc7, the worker layer (dc, size L, with cc's rulings and decision 165); issue I36eb60d (ic, XS); dc's three XS doc items (todo 38).
 - The pool's four limits and its architecture wait for package 55ba, with live prices. A Mac that builds Cybri needs libclang (vc's todo 49).
 - cybri-top on hv's PATH needs a host at cybri/0.3, and gyges is at cybri/0.2 (decision 130).
 - The live run of step2.bats with OOMPolicy=kill: the next kovacs install does it.

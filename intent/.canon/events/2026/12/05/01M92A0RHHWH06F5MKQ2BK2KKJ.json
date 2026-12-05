@@ -1,0 +1,14 @@
+{
+  "id": "01M92A0RHHWH06F5MKQ2BK2KKJ",
+  "ts": "2026-12-05T05:14:51.313Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-8936fb24.2"
+  },
+  "payload": {
+    "text": "For Cybri, a record gives the peak memory, the CPU time, and the elapsed time of its check and test verbs inside the devShell. The record names the host and the revision. hv's decision 162 narrowed this criterion to Cybri's record. A criterion on package 55ba asks for the records of Intent and Devbin."
+  }
+}

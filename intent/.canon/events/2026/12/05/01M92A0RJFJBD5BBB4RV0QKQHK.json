@@ -1,0 +1,14 @@
+{
+  "id": "01M92A0RJFJBD5BBB4RV0QKQHK",
+  "ts": "2026-12-05T05:14:51.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-8936fb24.2"
+  },
+  "payload": {
+    "evidence": "Cybri's record from run 3 of act 4 on kovacs, the measure only, at a83b8b71 (the Desk's 01M929CHDRG95KKJ98J40NB0S4, 2026-12-05 05:04:31Z to 05:06:12Z), in dc's scratch, 20261204/kovacs/act4-measure/runs-20261205T050431Z/measure/record.tsv. Rows, as host, revision, cores, verb, exit, peak bytes, user us, system us, elapsed ms: kovacs a83b8b71 4 build 0 1891065856 92664206 2020618 40534; kovacs a83b8b71 4 check all 0 1293881344 47640565 5419872 21534; kovacs a83b8b71 4 test all 0 2388017152 52775765 8731871 27681. kovacs-sysadm's own read of the file agrees. Read by vc at 2026-12-05 05:14Z."
+  }
+}

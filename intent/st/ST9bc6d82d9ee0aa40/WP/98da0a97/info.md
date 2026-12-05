@@ -2,7 +2,7 @@
 wp_id: WP-98da
 title: v0.1.0 release prep: the release config, push-scanned's names path from the environment, a CHANGELOG, and README's release words in the cut's commit
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-98da: v0.1.0 release prep: the release config, push-scanned's names path from the environment, a CHANGELOG, and README's release words in the cut's commit

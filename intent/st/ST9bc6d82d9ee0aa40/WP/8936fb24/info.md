@@ -2,7 +2,7 @@
 wp_id: WP-8936
 title: Project layer: a pinned devShell for the first repositories, and the measure of a build's peak memory and CPU
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-8936: Project layer: a pinned devShell for the first repositories, and the measure of a build's peak memory and CPU

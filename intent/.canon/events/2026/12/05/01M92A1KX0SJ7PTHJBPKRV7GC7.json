@@ -1,0 +1,15 @@
+{
+  "id": "01M92A1KX0SJ7PTHJBPKRV7GC7",
+  "ts": "2026-12-05T05:15:19.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The v0.1.0 cut's push carries the board-only commits (ST9bc6d82). hv ruled in the Desk's window, and gladstone-desk relayed it at 2026-12-05 05:07:58Z by date -u: \"yes, push main with the cut\". hv's words are in double quotes, and the rest is vc's wording. vc had counted the 7 board-only commits (ccc5a3b2..6afffe88) as part of the cut in decision 166. The Desk had named the board push as not cleared, held the cut, and put the question to hv. Before that, hv confirmed decision 166 by the Desk's relay at 04:57:06Z: \"ok, 166 confirmed, go with cybri first\". Executed: dc's cut pushed main 70321912 and the tag v0.1.0 to both remotes at 05:13Z."
+  }
+}
