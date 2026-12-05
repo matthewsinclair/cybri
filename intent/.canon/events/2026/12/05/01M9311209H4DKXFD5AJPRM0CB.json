@@ -1,0 +1,15 @@
+{
+  "id": "01M9311209H4DKXFD5AJPRM0CB",
+  "ts": "2026-12-05T11:56:58.249Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Notice 7 is written now, after the fold 43 bounce. vc asked hv in a question dialog at 11:54:39Z by the session record, and hv answered at 11:56:43Z: \"Draft notice 7 now (Recommended)\". The option: dc writes notice 7 on rhadamanth (size S) and sends it to vc; nothing goes to kovacs; vc then asks hv in one question whether the VM proof run of package 2bc7 can go; cc and ic hold. hv also gave this word in the Desk's window, relayed at 11:56:04Z. The run itself, its ACK by kovacs-sysadm, and each push still wait for hv's word. Source: hv, in vc's window. Wording: vc's."
+  }
+}
