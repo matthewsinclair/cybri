@@ -1,0 +1,15 @@
+{
+  "id": "01M92SH1YWKP1ED1S58TZ5PG91",
+  "ts": "2026-12-05T09:45:53.885Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The read on kovacs for package 2bc7's VM test (ST9bc6d82, the worker layer). rhadamanth has no Nix, so only a Linux host with Nix and KVM can build the module and run vm-proof.zsh. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 09:08:14Z and answered at 09:45:43Z by vc's session record: \"Read now (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. kovacs-sysadm runs 5 read commands on kovacs, through the Desk: ls -l /dev/kvm, systemd-detect-virt, id -nG, free -h, nix config show system-features. Nothing of Cybri goes on kovacs, and no slot is used. The VM test run is a later decision of hv. If kovacs has no /dev/kvm, the choice of a Parallels setting (with a restart of kovacs) or another host goes to hv."
+  }
+}

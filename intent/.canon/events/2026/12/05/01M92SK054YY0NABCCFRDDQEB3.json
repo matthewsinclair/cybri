@@ -1,0 +1,15 @@
+{
+  "id": "01M92SK054YY0NABCCFRDDQEB3",
+  "ts": "2026-12-05T09:46:57.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The source of the VM job of package 2bc7 (ST9bc6d82, AC-2bc7c49e.1). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 09:46:34Z and answered at 09:46:48Z by vc's session record: \"Push devbin refs (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. devbin-vc pushes devbin's two keep refs, refs/keep/cybri/howto-run1 and howto-run2, to devbin's public GitHub repository, eg as tags cybri/howto-run1 and cybri/howto-run2. No branch of devbin changes. The flake of Cybri fetches run 2's tree by its hash. The other options were a tar fixture of run 2's tree in Cybri, and a proof job of Cybri's own with new words for AC .1."
+  }
+}

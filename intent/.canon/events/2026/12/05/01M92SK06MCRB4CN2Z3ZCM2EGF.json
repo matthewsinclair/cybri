@@ -1,0 +1,15 @@
+{
+  "id": "01M92SK06MCRB4CN2Z3ZCM2EGF",
+  "ts": "2026-12-05T09:46:57.620Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of package 2bc7 at its landing (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 09:46:34Z and answered at 09:46:48Z by vc's session record: \"Push now (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. vc pushes main at 65f19451, where 2bc7 landed as dc's cdff1f4f, after the names scan. dc's proof chain on rhadamanth is green (RUST 850 passed, SHELL 75 passed, 0 failed), and proves the scripts and the tests, not the Nix. The VM run on a Linux host is a later decision of hv, and a fix after it is a new commit."
+  }
+}
