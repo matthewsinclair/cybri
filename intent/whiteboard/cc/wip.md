@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-05 04:20Z
+heartbeat_at: 2026-12-05 05:30Z
 status: active
-focus: "cc, 2026-12-05 04:20Z by date -u: FOLDED for fold order 41 and holding. No doing item. Todo 26 (harness check 100, XS) is for later. Hold 13 keeps act 3's live answers and the red dirs until the remove on kovacs ends. Hold 14 keeps the 2bc7 rulings page (sha256 1fea1233) for dc's module work after v0.1.0's cut. cc filed I36eb60d (low, ic fixes it after the cut). cc's eight landed branches are deleted. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-05 05:30Z by date -u: on hv's decision 169. Hold 14 is released: dc starts 2bc7 from cc's rulings page (sha256 1fea1233), and cc answers dc's questions and reads the VM proof's six checks against the page. Todo 26 is done in cc's scratch, so cc has no commit in the batch of I36eb60d and dc's doc fixes. Hold 13 waits for the remove on kovacs. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -17,12 +17,11 @@ _(none)_
 
 ## TODO
 
-- The chain harness's check 100 ("another tip: no step ran") fails falsely when the throwaway repository's tip starts with f, because then the tip with its first character changed to f is the same tip (about 1 harness run in 16). Seen at 19914a7f on 2026-12-04 at 15:32Z by date -u; the rerun was clean. vc's word: for later, not now. Fix: change the first character to one that differs from it.
+_(none)_
 
 ## Holds
 
 - Kept in cc's scratch: the answers of act 3's live run (label live1, 119 files, digest of their sums 6455dd13) and the dirs of both red runs (red1, red2) of AT-0d4c4793.59 to .61. Held until the remove on kovacs ends (vc, 2026-12-03 12:25Z), because notice 4 takes act 3's facts from live1. vc has read red2's END and recorded the rows. red2 is the Desk's 01M8XRDK17F7KZ3X0K5X9SNPBQ, 10:50:52Z to 10:50:57Z by date -u on 2026-12-03: 8 runs, 10 tests executed in each, each set D1 to D7 fails its one planned test (console 4d3c97f0, driver 09df7e84). red1 (01M8XR8P6PTME907VZVK5Q9942) stopped on a fault of cc's driver before its first plant, so it holds only the clean set. Worktree cc-live is removed. (edited)
-- The 2bc7 rulings page waits in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233; hv's decisions 163 and 165), for dc's module work. RELEASED WHEN: dc's module work on 2bc7 starts, after v0.1.0's cut and the kovacs remove (decision 163). THEN: cc sends dc the page's place and sum, answers dc's questions on the four rulings, and reads the VM proof's six checks against the page.
 
 ## Watch-outs
 
