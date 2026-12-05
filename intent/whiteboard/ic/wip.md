@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 952a9cf3-ba03-4eac-8b81-b0490ef15180
-heartbeat_at: 2026-12-05 04:22Z
+heartbeat_at: 2026-12-05 05:16Z
 status: active
-focus: "ic, read at 04:22:33Z by date -u on 2026-12-05: FOLDED for fold order 41, and holding. No doing or todo item. vc released holds 8 and 10: their files and ic's old scratch dirs are removed, and ic's scratch holds only an empty worktrees dir. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs."
+focus: "ic, read at 05:15:59Z by date -u on 2026-12-05: I0732fb2 is closed on run 3's green on kovacs (vc's word), and hold 13 is archived. No doing, todo, or hold. I36eb60d (low, after the cut) waits for hv's word on the post-cut work."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The close of I0732fb2 (the Linux fix of fatline, R, on main as 9ddab703) is held until its three Linux tests are green on kovacs, in the measure-only run after the next cycle (hv's decision 157), or until vc says so.
+_(none)_
 
 ## Watch-outs
 
