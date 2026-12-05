@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-04 18:44Z
+heartbeat_at: 2026-12-05 04:20Z
 status: active
-focus: "cc, 2026-12-04 18:40Z by date -u: doing 24 is done and archived. hv's decision 165 takes ruling 2: one account on a worker for cybrid, its jobs, and the agents' login, with a home that root owns and no change of Rust; rulings 1, 3, and 4 stand. The 2bc7 rulings page waits in cc's scratch, 20261204/2bc7/rulings.md (sha256 1fea1233), for dc's module work after v0.1.0's cut and the kovacs remove: hold 14. cc has no doing item and waits for vc's next brief. Todo 26 is for later, and hold 13 stands. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-05 04:20Z by date -u: FOLDED for fold order 41 and holding. No doing item. Todo 26 (harness check 100, XS) is for later. Hold 13 keeps act 3's live answers and the red dirs until the remove on kovacs ends. Hold 14 keeps the 2bc7 rulings page (sha256 1fea1233) for dc's module work after v0.1.0's cut. cc filed I36eb60d (low, ic fixes it after the cut). cc's eight landed branches are deleted. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
