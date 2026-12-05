@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "952a9cf3-ba03-4eac-8b81-b0490ef15180",
-    "heartbeat_at": "2026-12-04T19:02:37.039Z",
+    "heartbeat_at": "2026-12-05T04:19:57.468Z",
     "status": "active",
-    "focus": "ic, read at 19:02:33Z by date -u: no doing item. If53a1f6 is landed as c5ea2c65 (main at a83b8b71, pushed) and CLOSED with it as its fix. The worktree ic-f53a is removed by the fold checks (git cherry main 32e9010f: -), with no --force, and its branch kept. Holds 8, 10, and 14: run files in ic's scratch wait for vc's word. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs. ic holds no slot.",
+    "focus": "ic, read at 04:19:51Z by date -u on 2026-12-05: FOLDED for fold order 41, and holding. No doing or todo item. Hold 14 is released by vc and archived: its files are gone. ic's six landed branches are deleted (each patch on main by git cherry), and ic has no worktree. Holds 8 and 10: run files in ic's scratch wait for vc's word. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -685,7 +685,8 @@
       "kind": "hold",
       "seq": 14,
       "text": "Removal of If53a1f6's run files in ic's scratch, 20261204: f53a (the drivers dev.zsh and run-dev.zsh, the runs of 01M90VZB, 01M9135S, and 01M9156Y, devbin's logs from the worktree, plant.zsh, red-plan.tsv, the set lists, and the citation map), try-f53a (hv's try: try.zsh, its harness, and its frozen builds of cybri-top and cybrid), and set4 (2 files, a draft set of the text sweep): held until vc says that they can go.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T04:19:51.530Z",
       "recorded_at": "2026-12-04T19:02:32.011Z"
     }
   ],

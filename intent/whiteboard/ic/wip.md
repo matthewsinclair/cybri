@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 952a9cf3-ba03-4eac-8b81-b0490ef15180
-heartbeat_at: 2026-12-04 19:02Z
+heartbeat_at: 2026-12-05 04:19Z
 status: active
-focus: "ic, read at 19:02:33Z by date -u: no doing item. If53a1f6 is landed as c5ea2c65 (main at a83b8b71, pushed) and CLOSED with it as its fix. The worktree ic-f53a is removed by the fold checks (git cherry main 32e9010f: -), with no --force, and its branch kept. Holds 8, 10, and 14: run files in ic's scratch wait for vc's word. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs. ic holds no slot."
+focus: "ic, read at 04:19:51Z by date -u on 2026-12-05: FOLDED for fold order 41, and holding. No doing or todo item. Hold 14 is released by vc and archived: its files are gone. ic's six landed branches are deleted (each patch on main by git cherry), and ic has no worktree. Holds 8 and 10: run files in ic's scratch wait for vc's word. Hold 13: the close of I0732fb2 waits for the measure-only run on kovacs."
 claims: []
 ---
 
@@ -24,7 +24,6 @@ _(none)_
 - Removal of what ic keeps of the top-url stack in its scratch (swarm/url: chain/runs, chain/dev-runs, chain/devbin-logs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv, sha256 9a8c2557): held until vc says that they can go. Its frozen builds (cybri-top-113fc6f8 and cybri-top-47a9a40c) went on vc's word at the bounce (vc's message, read at 14:08:04Z by vc's date -u on 2026-12-04; hv's decision 149). The stack landed as 4d135329..b96b6f48. Its chain is 01M8XNV20E4PGYBP00G127DW59, green at 22a28e37 (10:05:39Z to 10:09:13Z by date -u on 2026-12-03), and the logs hold the seals of that proof and of its 4 reds. ic's worktree is removed; the branch ic/top-url stays. (edited)
 - Removal of the text sweep's chain files in ic's scratch (sweep: the chain's driver, its run, devbin's logs of it, the dev runs, plant.zsh, red-plan.tsv, and at-rows-ic.tsv): held until vc says that they can go. The two frozen builds that hv tried (cybri-54b54358 and cybri-top-54b54358) went on vc's word at the bounce (vc's message, read at 14:08:04Z by vc's date -u on 2026-12-04), because cc's frozen build of 2b1ce704 replaced them for hv's try (hv's decision 155). (edited)
 - The close of I0732fb2 (the Linux fix of fatline, R, on main as 9ddab703) is held until its three Linux tests are green on kovacs, in the measure-only run after the next cycle (hv's decision 157), or until vc says so.
-- Removal of If53a1f6's run files in ic's scratch, 20261204: f53a (the drivers dev.zsh and run-dev.zsh, the runs of 01M90VZB, 01M9135S, and 01M9156Y, devbin's logs from the worktree, plant.zsh, red-plan.tsv, the set lists, and the citation map), try-f53a (hv's try: try.zsh, its harness, and its frozen builds of cybri-top and cybrid), and set4 (2 files, a draft set of the text sweep): held until vc says that they can go.
 
 ## Watch-outs
 
