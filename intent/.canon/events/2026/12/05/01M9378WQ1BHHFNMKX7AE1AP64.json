@@ -1,0 +1,15 @@
+{
+  "id": "01M9378WQ1BHHFNMKX7AE1AP64",
+  "ts": "2026-12-05T13:46:06.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The fix after the RED of notice 7 run 3 (revision ac0d9526, slot 01M93615976ZD2VXG8D12EHKNC). The image scan went from 60 findings to 2: decision 182's three fixes held, and all 5 known entries were met. The 2 left are the example crypt hash in git's cvsserver HTML docs: git's own binary holds the path of its doc output, so any full git brings git-doc into the image with docs off. Its remove ran at 13:40:36Z, and kovacs is clean. vc asked hv in a question dialog at 13:39:19Z by the session record, and hv answered at 13:45:55Z: \"Fix git-doc, then run 4 (Recommended)\". The option: dc writes one small fix that keeps git's docs out of the image, with no list entry (cc's list is for compiled files only); one proof chain on rhadamanth (size S); vc lands it; a new notice 7 and run 4, which the Desk asks hv once in its window. The form, by dc and cc: gitMinimal (no doc output, no perl, python, or pcre2) in suiteTools, the one list of tools for the image and the devShell, and in worker.nix's cybrid path. cc searched the tracked files of Cybri, Devbin, and Intent and found no use of what gitMinimal drops. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's."
+  }
+}
