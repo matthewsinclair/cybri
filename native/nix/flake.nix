@@ -4,8 +4,9 @@
 #
 # - packages: cybri, cybrid, cywkr, and cybri-top, from one build of the
 #   workspace in native/rust with its Cargo.lock (WP-d9ae), and of design/system,
-#   which cybri-top includes. The worker image takes cybrid and cywkr from here,
-#   so one revision names the daemon's source and the SOE.
+#   which cybri-top includes. No worker image is built yet. The first one
+#   (WP-55ba) is to take cybrid and cywkr from here, so that one revision
+#   names the daemon's source and the SOE.
 # - checks: the built cybrid serves a policy, and the built cybri gets its
 #   answer to facts (AC-d9ae02ee.1).
 # - devShells: each program that bin/devbin's verbs and the bats suites call
@@ -173,9 +174,11 @@
             util-linux
             which
             zsh
-            # A CA bundle of the devShell's own: its setup hook sets
-            # SSL_CERT_FILE, so cargo and git reach their hosts over TLS with no
-            # file from the host.
+            # A CA bundle of the devShell's own, so cargo and git reach their
+            # hosts over TLS. Its setup hook (pkgs/by-name/ca/cacert/setup-hook.sh
+            # at the locked nixpkgs) sets NIX_SSL_CERT_FILE and SSL_CERT_FILE to
+            # this bundle, unless the host's NIX_SSL_CERT_FILE names a file that
+            # can be read. Then both name the host's file.
             cacert
           ];
         };

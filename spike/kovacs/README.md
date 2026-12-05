@@ -30,6 +30,14 @@ The seats put the spike's own work on kovacs by hand, in one directory, `$HOME/w
 - `w2-cc/`: cc's files for window 2's replay of `tests/step2.bats`.
 - `w3-cc/`: the files of window 3 that kovacs-sysadm read, from dc and cc: the bundles `cybri-5b5fca0.bundle` and `devbin-2a8c48c6.bundle`, the drivers, the copies of the spike's files and of `tests/step2.bats`, with the diff of that test since window 2, cc's list of the gates' commands, the notices, and cc's run directory of window 3's record run, `record-<stamp>/`.
 
+The remove of 2026-12-01 took that directory. The seats made it again for acts 2 to 4 of ST9bc6d82. It holds:
+
+- `act2/`: act 2's driver `act2.zsh`, the bundle `cybri-7560d48d.bundle`, the public keys `core.pub` and `approver.pub`, and act 2's runs directory.
+- `cybri/`: act 2's clone at 7560d48d, which the install of act 2 ran from, with its release build in `native/rust/target/` and devbin's logs in `tmp/`.
+- `act3/`: cc's six copies for act 3's replay of `tests/step2.bats`: `step2-live.zsh`, `live-wrap.zsh`, `step2.env`, `step2.bats`, `replay.bash`, and `proof`.
+- `act4/`: act 4's drivers `act4.zsh` and `act4m.zsh`, the bundles `cybri-b96b6f48.bundle` and `cybri-a83b8b71.bundle`, the runs directories `runs-<stamp>/` of its three runs, and two clones: `cybri/` of run 2, and `cybri-<stamp>/` of run 3, each with its build and devbin's logs.
+- `remove/`: the driver of the remove of acts 2 to 4 and its runs directories, when that remove runs.
+
 `remove.zsh` does not take this directory, because the remove runs from the clone in it. After the remove, in the same window, dc takes it away with `rm -rf -- "$HOME/work/cybri-dc"`, and kovacs-sysadm checks that it is gone.
 
 ## Outside the install and the work directory
