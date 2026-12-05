@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-05 11:45Z
+heartbeat_at: 2026-12-05 17:13Z
 status: active
-focus: "cc, 2026-12-05 11:45Z by date -u: FOLDED for fold order 43 and holding. Hold 15: read the 2bc7 VM proof's proof.log against the six checks when dc sends it. Today: cc answered dc's 8 questions on the 2bc7 rulings (page 1fea1233, unchanged), read dc's texts (3 must, 3 should, 2 nits, all fixed) and sent AGREE; dc's bank cdff1f4f is with vc. Issue I5b9d15a (low) filed. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-05 17:13Z by date -u: FOLDED for fold order 44 and holding. Hold 15: run 5's proof.log against the six checks, after hv's go. Today after fold 43: cc's ruling on the image scan's binaries (hv's decision 183, a known-findings list), AGREE on dc's banks ecd60b1a and afbe1a57 (gitMinimal, decision 184), estate cleanup rounds 1 and 2 (scratch 466 MB to 18 MB). Issue I5b9d15a not started. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Read the 2bc7 VM proof's proof.log (dc's vm-proof.zsh, bank cdff1f4f) against the six checks of cc's rulings page (sha256 1fea1233). Releases when dc sends proof.log after the VM run on kovacs, which waits for hv's devbin-source ruling and the /dev/kvm read.
+- Read the 2bc7 VM proof's proof.log against the six checks of cc's rulings page (sha256 1fea1233), and the scan's known lines (5 entries, met in run 4). Releases when dc sends run 5's proof.log; run 5 on kovacs waits for hv's go (2026-12-06). (edited)
 
 ## Watch-outs
 
