@@ -1,0 +1,14 @@
+{
+  "id": "01M927J8H646STC5WVZ4CJ5P6W",
+  "ts": "2026-12-05T04:31:59.014Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST9bc6d82d9ee0aa40/AC-d9ae02ee.2"
+  },
+  "payload": {
+    "evidence": "vc read main c95cd327 on 2026-12-05: the flake is in native/nix (flake.nix, flake.lock), the place of hv's decision 28, and native/nix/README.md has the section 'Build the package' at line 7 (dc's proposal P1 in FOLD ORDER 41)."
+  }
+}

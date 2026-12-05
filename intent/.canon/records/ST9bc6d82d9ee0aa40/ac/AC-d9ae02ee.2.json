@@ -3,6 +3,7 @@
   "text": "The flake is at the place that hv ruled, and the README says how to build the package.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "vc read main c95cd327 on 2026-12-05: the flake is in native/nix (flake.nix, flake.lock), the place of hv's decision 28, and native/nix/README.md has the section 'Build the package' at line 7 (dc's proposal P1 in FOLD ORDER 41)."
   }
 }
