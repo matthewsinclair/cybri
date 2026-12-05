@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a237a796-797b-4fd7-9be8-5c1a887aa344
-heartbeat_at: 2026-12-05 04:33Z
+heartbeat_at: 2026-12-05 09:06Z
 status: active
-focus: "vc, 2026-12-05 after 04:18:25Z by date -u: FOLD ORDER 41 (full). The seats fold; then vc's globalfold and FOLDED to the Desk. v0.1.0's run and cut (decision 166) wait for hv's review of the day's plan."
+focus: "vc, 2026-12-05 09:06Z by date -u: fold 42 done, the Desk's hold released by hv's word. Package 2bc7 (dc) goes on; vc lands it on dc's evidence. Board commits push under decision 148."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST9bc6d82 after v0.1.0 (hv decisions 166 to 171, 2026-12-05). Done today: v0.1.0 released at 70321912 (tag v0.1.0); run 3 on kovacs green; AT-8936fb24.1 green, AC-8936fb24.2 and AC-98da0a97.3 satisfied, packages 8936 and 98da done; I0732fb2 and I36eb60d closed; the batch (d1ba2c92, d3ec3e62) landed and pushed; the remove on kovacs done (06:43Z) with kovacs-sysadm's clean after-check; dc's 20261203 harness dirs and cc's act 3 run dirs deleted. Open: (1) package 2bc7, the worker layer (dc, size L, with cc's rulings, decision 165, hv decision 169): dc sends cc its questions, then writes the module, then dev slots and one proof chain. vc lands it. (2) STbbeccc1 stays on hold (decision 144). cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130). devbin's refs/keep/cybri/howto-run1 and howto-run2 wait for vc's word. HELD by FOLD ORDER 42 (quick, 08:35Z): hv moved to a new network, and the Desk resumes each window. (edited)
+- ST9bc6d82 after v0.1.0 (hv decisions 166 to 171, 2026-12-05). Done today: v0.1.0 released at 70321912 (tag v0.1.0); run 3 on kovacs green; AT-8936fb24.1 green, AC-8936fb24.2 and AC-98da0a97.3 satisfied, packages 8936 and 98da done; I0732fb2 and I36eb60d closed; the batch (d1ba2c92, d3ec3e62) landed and pushed; the remove on kovacs done (06:43Z) with kovacs-sysadm's clean after-check; dc's 20261203 harness dirs and cc's act 3 run dirs deleted. Open: (1) package 2bc7, the worker layer (dc, size L, with cc's rulings, decision 165, hv decision 169): dc sends cc its questions, then writes the module, then dev slots and one proof chain. vc lands it. (2) STbbeccc1 stays on hold (decision 144). cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130). devbin's refs/keep/cybri/howto-run1 and howto-run2 wait for vc's word. Fold 42 done; the Desk released its hold at 09:05:21Z by hv's word, relayed by the Desk at 09:05:43Z: go on with Cybri, and 2bc7 goes on. (edited)
 
 ## TODO
 
