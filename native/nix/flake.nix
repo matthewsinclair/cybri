@@ -187,12 +187,16 @@
           ];
         };
 
-      # scanned <pkgs> <toplevel>: the image, built only when worker/scan.bash
-      # finds no private key, token, password hash, or machine identity in any
-      # path of its closure (AC-2bc7c49e.2). It holds the system and the
-      # scan's output.
+      # scanned <pkgs> <config>: the image of a NixOS config, built only when
+      # worker/scan.bash finds no private key, token, password hash, or machine
+      # identity in any path of its closure (AC-2bc7c49e.2), past the worker
+      # module's known findings (services.cybri-worker.scanKnown). It holds the
+      # system and the scan's output.
       scanned =
-        pkgs: toplevel:
+        pkgs: config:
+        let
+          toplevel = config.system.build.toplevel;
+        in
         pkgs.runCommand "cybri-worker-image"
           {
             nativeBuildInputs = [
@@ -202,7 +206,7 @@
           }
           ''
             set -eu
-            if ! bash ${./worker/scan.bash} ${pkgs.closureInfo { rootPaths = [ toplevel ]; }}/store-paths >scan.txt; then
+            if ! bash ${./worker/scan.bash} ${pkgs.closureInfo { rootPaths = [ toplevel ]; }}/store-paths ${config.services.cybri-worker.scanKnown} >scan.txt; then
               cat scan.txt >&2
               echo "the image holds a secret, so its build stops" >&2
               exit 1
@@ -248,8 +252,7 @@
         pkgs: kind:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          image = scanned pkgs
-            (workerVm system { environment.etc."cybri-plant".source = plant pkgs kind; }).config.system.build.toplevel;
+          image = scanned pkgs (workerVm system { environment.etc."cybri-plant".source = plant pkgs kind; }).config;
           failed = pkgs.testers.testBuildFailure image;
         in
         pkgs.runCommand "cybri-worker-scan-${kind}" { } ''
@@ -276,7 +279,7 @@
           worker-vm = pkgs.runCommand "cybri-worker-vm" { } ''
             mkdir "$out"
             ln -s ${vm.system.build.vm} "$out/vm"
-            ln -s ${scanned pkgs vm.system.build.toplevel} "$out/image"
+            ln -s ${scanned pkgs vm} "$out/image"
             ln -s ${vm.system.build.cybriDevbin} "$out/devbin"
             printf '%s\n' ${vm.networking.hostName} >"$out/name"
           '';

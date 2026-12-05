@@ -4,7 +4,7 @@
 # when it finds a private key, a token, a password hash, or a machine
 # identity. tests/worker.bats runs it with one plant of each kind.
 #
-# usage: scan.bash <list of paths>
+# usage: scan.bash <list of paths> <known findings>
 #
 # The list holds one path in each line, eg the store-paths file of Nix's
 # closureInfo. The scan reads each regular file under each path, and follows
@@ -24,11 +24,24 @@
 #   ssh host key, ssh_host_<type>_key. sshd makes its host keys, and systemd
 #   the machine's id, at the first boot, never in the image.
 #
+# The known findings (cc's ruling on hv's decision 182): a tab-separated
+# file, worker.nix's scanKnown, of the findings in a package's own compiled
+# files, eg a crypto library's self-test key or sshd's dummy hash. A secret of
+# the image enters through a file that the module or the image writes, never
+# through a file whose bytes a package's derivation fixes. Each line has the
+# store name with its version and no hash (eg openssh-10.6p2), the path in
+# the package, the kind, and the reason. A line that starts with # is a
+# comment. A finding is known only when all three match exactly, with no
+# pattern. The scan prints "known: <kind>: <file>" for it. It checks each
+# file for each kind, so one file can give more than one line. A finding that is not known stops the build as
+# before. An entry that no file of the scan meets is a fault (exit 2), so a
+# new version of a listed package stops the build until the list names it.
+#
 # It needs perl on PATH. worker.nix gives the image's own.
 set -euo pipefail
 
-[ "$#" -eq 1 ] || {
-  printf 'usage: scan.bash <list of paths>\n' >&2
+[ "$#" -eq 2 ] || {
+  printf 'usage: scan.bash <list of paths> <known findings>\n' >&2
   exit 2
 }
 
@@ -37,11 +50,31 @@ use strict;
 use warnings;
 use File::Find ();
 
-my ($list) = @ARGV;
+my ($list, $known_file) = @ARGV;
 open(my $fh, "<", $list) or do { print STDERR "scan: cannot read $list: $!\n"; exit 2 };
 my @roots = grep { length } map { chomp; $_ } <$fh>;
 close $fh;
 if (!@roots) { print STDERR "scan: $list names no path\n"; exit 2 }
+
+my $faults = 0;
+# known: "<name>\t<path>\t<kind>" to the number of times that a file met it.
+my %known;
+my @known_order;
+open(my $kh, "<", $known_file) or do { print STDERR "scan: cannot read $known_file: $!\n"; exit 2 };
+while (my $line = <$kh>) {
+  chomp $line;
+  next if $line =~ /\A#/ || $line eq "";
+  my @f = split /\t/, $line, -1;
+  if (@f != 4 || grep { $_ eq "" } @f) {
+    print STDERR "scan: $known_file: a line is not name, path, kind, and reason: $line\n";
+    exit 2;
+  }
+  my $key = join("\t", @f[0 .. 2]);
+  if (exists $known{$key}) { print STDERR "scan: $known_file: a line is there twice: $key\n"; exit 2 }
+  $known{$key} = 0;
+  push @known_order, $key;
+}
+close $kh;
 
 my $b64 = qr{[A-Za-z0-9+/=]{20,}};
 # The dashes are built here, so that this file holds no BEGIN line of a key,
@@ -53,8 +86,26 @@ my @content = (
   ["password hash", qr{\$(?:1|5|6|2[aby]|y|gy|7)\$(?:rounds=[0-9]+\$)?[./A-Za-z0-9]{1,64}\$[./A-Za-z0-9]{22,}}],
 );
 
-my ($files, $findings, $faults) = (0, 0, 0);
-sub finding { my ($kind, $path) = @_; print "finding: $kind: $path\n"; $findings++ }
+my ($files, $findings, $knowns) = (0, 0, 0);
+# The root that the scan is in, and its store name with no hash, or undef
+# when the root is no store path: no finding under it can be known.
+my ($root, $root_name);
+
+# finding <kind> <path>: prints the finding, as known when the list names it.
+sub finding {
+  my ($kind, $path) = @_;
+  if (defined $root_name && substr($path, 0, length($root) + 1) eq "$root/") {
+    my $key = join("\t", $root_name, substr($path, length($root) + 1), $kind);
+    if (exists $known{$key}) {
+      $known{$key}++;
+      $knowns++;
+      print "known: $kind: $path\n";
+      return;
+    }
+  }
+  print "finding: $kind: $path\n";
+  $findings++;
+}
 
 sub one {
   my $path = $File::Find::name;
@@ -69,16 +120,24 @@ sub one {
   $text = "" unless defined $text;
   if ($base eq "machine-id" && $text =~ /\A[0-9a-f]{32}\n?\z/) { finding("machine identity", $path) }
   for my $rule (@content) {
-    if ($text =~ $rule->[1]) { finding($rule->[0], $path); last }
+    finding($rule->[0], $path) if $text =~ $rule->[1];
   }
 }
 
-for my $root (@roots) {
-  if (!-e $root && !-l $root) { print STDERR "scan: $root is not there\n"; $faults++; next }
-  File::Find::find({wanted => \&one, no_chdir => 1, follow => 0}, $root);
+for my $r (@roots) {
+  if (!-e $r && !-l $r) { print STDERR "scan: $r is not there\n"; $faults++; next }
+  $root = $r;
+  my $base = (split m{/}, $r)[-1];
+  $root_name = $base =~ /\A[0-9a-z]{32}-(.+)\z/ ? $1 : undef;
+  File::Find::find({wanted => \&one, no_chdir => 1, follow => 0}, $r);
 }
-print "scan: $files file(s) under ", scalar(@roots), " path(s), $findings finding(s)\n";
+for my $key (@known_order) {
+  next if $known{$key};
+  print "scan: known entry not met: $key\n";
+  $faults++;
+}
+print "scan: $files file(s) under ", scalar(@roots), " path(s), $knowns known, $findings finding(s)\n";
 exit 2 if $faults;
 exit 2 if $files == 0;
 exit($findings ? 1 : 0);
-' "$1"
+' "$1" "$2"

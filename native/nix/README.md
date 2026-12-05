@@ -76,6 +76,10 @@ Each name must be an identity of the image's policy. The facts give no path, opt
 
 `worker/scan.bash` reads each file of the image's closure, and the image's build stops when it finds a private key, a token, a password hash, or a machine identity (AC-2bc7c49e.2). The checks `worker-scan-<kind>` build the proof's image with one plant of each kind, made at the build, and pass only when that build stops with a finding of its kind. `tests/worker.bats` runs the scan, the keys step, and the policy's writer on any host, with no nix.
 
+The worker module keeps two things out of the closure that the scan would find. It turns off the pin of nixpkgs' source in the flake registry and in `NIX_PATH`, because that puts the whole nixpkgs tree, with its test keys, in the closure. It turns off the docs, which bring the NixOS manual and each package's doc output.
+
+`worker/scan-known.tsv`, the module's `scanKnown`, lists the known findings: constants in a package's compiled files, eg a crypto library's self-test key or sshd's dummy hash. Each line has the store name with its version, the path in the package, the kind, and the reason. A finding is known only when all three match exactly. The scan prints a `known:` line for it, and still checks that file for the other kinds. A finding that is not on the list stops the build. So does an entry that no file meets, so a new version of a listed package stops the build until the list names it.
+
 ### The VM proof
 
 `worker/vm.nix` is the proof's VM: the module with the settings of `worker/vm-settings.json` and the cases of `worker/vm-cases.json`, and a test-only layer that no pool's image takes. That layer gives qemu's VM, the host's port 2222 to the guest's sshd, the site's facts by a read-only share of a host dir, and a reporter unit (`worker/vm-report.bash`) that writes what the proof checks to a second share.

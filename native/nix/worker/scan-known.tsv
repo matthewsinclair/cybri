@@ -1,0 +1,9 @@
+# scan-known.tsv: the known findings of the worker image's scan (scan.bash, AC-2bc7c49e.2;
+# cc's ruling on hv's decision 182). Each line: the store name with its version, the path in the
+# package, the kind, and the reason, separated by tabs. Each entry is a constant in a package's
+# compiled file, from the VM proof's run on kovacs at nixpkgs ddb397fd (2026-12-05).
+openssh-10.6p2	libexec/sshd-auth	password hash	sshd's dummy hash for the timing-safe failure path
+openssh-10.6p2	libexec/sshd-session	password hash	sshd's dummy hash for the timing-safe failure path
+nettle-3.10.2	lib/libnettle.so.8.11	password hash	nettle's bcrypt test vector
+libxcrypt-4.5.2	lib/libcrypt.so.2.0.0	password hash	libxcrypt's known-answer vector (bytes not yet seen)
+gnutls-3.8.13	lib/libgnutls.so.30.42.0	private key	gnutls's self-test keys

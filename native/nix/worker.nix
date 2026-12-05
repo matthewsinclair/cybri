@@ -196,6 +196,13 @@ in
       description = "The image's cases file. cybrid cases checks the policy with it at the image's build.";
     };
 
+    scanKnown = lib.mkOption {
+      type = lib.types.path;
+      default = ./worker/scan-known.tsv;
+      defaultText = lib.literalExpression "./worker/scan-known.tsv";
+      description = "The known findings of the image's scan (worker/scan.bash): constants in packages' compiled files, each with the store name and version, the path in the package, the kind, and a reason. A finding not on the list stops the image's build, and so does an entry that the scan does not meet.";
+    };
+
     facts = lib.mkOption {
       type = lib.types.str;
       default = "/run/cybri-site/site.json";
@@ -224,6 +231,17 @@ in
     ];
 
     system.build.cybriPolicy = policy;
+
+    # The image's scan (AC-2bc7c49e.2) reads each path of the closure. A NixOS
+    # that lib.nixosSystem builds from a flake pins nixpkgs' source in the
+    # flake registry and in NIX_PATH (nixos/modules/misc/nixpkgs-flake.nix),
+    # and so puts that whole tree in the closure, its test keys and hashes
+    # with it. The docs put the NixOS manual and each package's doc output in
+    # it. A worker runs no nix command for a person and has no reader of docs,
+    # so it has neither.
+    nixpkgs.flake.setFlakeRegistry = false;
+    nixpkgs.flake.setNixPath = false;
+    documentation.enable = false;
 
     # The account: no password, no sudo, no extra group. Its home is root's
     # and the account cannot write it. sshd needs a login shell to run a

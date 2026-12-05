@@ -14,7 +14,9 @@
 #   that is there, and stops at a seed or a place that is wrong.
 # - scan.bash finds one plant of each kind of secret (AC-2bc7c49e.2), and
 #   passes ssh's own programs, which hold the BEGIN line of a key as a
-#   string.
+#   string. With the image's list of known findings (scan-known.tsv), it
+#   passes each listed file, stops at a finding in any other file or version,
+#   and stops at an entry that no file meets.
 # Each plant is made in the test's own temp dir, so the tree holds no text
 # of a secret. The test needs the release build of bin/devbin build, and
 # fails with no build: it never skips.
@@ -162,10 +164,61 @@ agent_key() {
   [ "$(ls -A "$T/repos")" = notgit.git ]
 }
 
-# scan <dir>: scan.bash over one dir, in run.
+# TAB: the separator of the known findings file.
+TAB=$'\t'
+
+# scan <known findings> <path>...: scan.bash over the paths, with the known
+# findings file, in run.
 scan() {
-  printf '%s\n' "$1" >"$T/list"
-  run bash "$WORKER/scan.bash" "$T/list"
+  local known="$1"
+  shift
+  printf '%s\n' "$@" >"$T/list"
+  run bash "$WORKER/scan.bash" "$T/list" "$known"
+}
+
+# no_known: an empty known findings file, and its path.
+no_known() {
+  : >"$T/no-known.tsv"
+  printf '%s\n' "$T/no-known.tsv"
+}
+
+# dummy_hash: the form of sshd's dummy hash for its timing-safe failure path
+# ($2a$10$ and 53 x), a false positive of the VM proof's run on kovacs. It is
+# built from parts, as the plants are.
+dummy_hash() {
+  printf '$2a$10$%s' "$(printf 'x%.0s' $(seq 53))"
+}
+
+# finding_of <kind> <file>: a file that holds a finding of the kind, made
+# here, so that the tree holds no text of a secret.
+finding_of() {
+  case "$1" in
+    "password hash") printf 'x%sy\n' "$(dummy_hash)" >"$2" ;;
+    "private key")
+      ssh-keygen -q -t rsa -b 2048 -m PEM -N '' -C plant -f "$2"
+      rm "$2.pub"
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+# known_tree <dir>: under <dir>, a fake store path for each package of the
+# image's scan-known.tsv, with a file at each entry's path that holds a
+# finding of the entry's kind. It prints each store path once, sorted.
+known_tree() {
+  local name path kind reason root
+  while IFS=$'\t' read -r name path kind reason; do
+    case "$name" in '#'* | '') continue ;; esac
+    root="$1/00000000000000000000000000000000-$name"
+    mkdir -p "$(dirname "$root/$path")"
+    finding_of "$kind" "$root/$path"
+    printf '%s\n' "$root"
+  done <"$WORKER/scan-known.tsv" | sort -u
+}
+
+# entries: the number of entries of the image's scan-known.tsv.
+entries() {
+  grep -cv -e '^#' -e '^$' "$WORKER/scan-known.tsv"
 }
 
 @test "scan.bash passes a tree with no secret, with ssh's own programs in it" {
@@ -173,13 +226,14 @@ scan() {
   cp "$(command -v ssh)" "$(command -v ssh-keygen)" "$T/clean/bin/"
   grep -q PRIVATE "$T/clean/bin/ssh-keygen"
   printf 'hello\n' >"$T/clean/readme"
-  scan "$T/clean"
+  scan "$(no_known)" "$T/clean"
   [ "$status" -eq 0 ]
-  [ "${lines[${#lines[@]} - 1]}" = "scan: 3 file(s) under 1 path(s), 0 finding(s)" ]
+  [ "${lines[${#lines[@]} - 1]}" = "scan: 3 file(s) under 1 path(s), 0 known, 0 finding(s)" ]
 }
 
-@test "scan.bash finds one plant of each kind, and prints the file, never the text" {
-  local kind dir n=0
+@test "scan.bash finds one plant of each kind with the image's known findings loaded, and prints the file, never the text" {
+  local kind dir n=0 roots
+  roots=($(known_tree "$T/store"))
   mkdir -p "$T/private-key" "$T/pem-key" "$T/token" "$T/password-hash" "$T/machine-id" "$T/host-key"
   ssh-keygen -q -t ed25519 -N '' -C plant -f "$T/private-key/id"
   rm "$T/private-key/id.pub"
@@ -193,19 +247,89 @@ scan() {
   for kind in private-key:"private key" pem-key:"private key" token:token password-hash:"password hash" \
     machine-id:"machine identity" host-key:"machine identity"; do
     dir="${kind%%:*}"
-    scan "$T/$dir"
+    scan "$WORKER/scan-known.tsv" "${roots[@]}" "$T/$dir"
     printf '%s: %s\n' "$dir" "$output"
     [ "$status" -eq 1 ]
     [[ "$output" == *"finding: ${kind#*:}: $T/$dir/"* ]]
-    [[ "$output" != *ZZZZ* && "$output" != *plantsalt* && "$output" != *0123456789abcdef* ]]
+    ! grep -q "^finding: .*$T/store/" <<<"$output" || false
+    [ "$(grep -c '^known: ' <<<"$output")" -eq "$(entries)" ]
+    [[ "$output" != *ZZZZ* && "$output" != *plantsalt* && "$output" != *0123456789abcdef* && "$output" != *xxxxxxxxxx* ]]
     n=$((n + 1))
   done
-  [ "$n" -eq "$(find "$T" -mindepth 1 -maxdepth 1 -type d | wc -l)" ]
+  [ "$n" -eq "$(find "$T" -mindepth 1 -maxdepth 1 -type d ! -name store | wc -l)" ]
+}
+
+@test "scan.bash passes each file of the image's known findings, with a known line for each" {
+  local roots root name path kind reason
+  roots=($(known_tree "$T/store"))
+  scan "$WORKER/scan-known.tsv" "${roots[@]}"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  while IFS=$'\t' read -r name path kind reason; do
+    case "$name" in '#'* | '') continue ;; esac
+    [[ "$output" == *"known: $kind: $T/store/00000000000000000000000000000000-$name/$path"* ]]
+  done <"$WORKER/scan-known.tsv"
+  [ "${lines[${#lines[@]} - 1]}" = "scan: $(entries) file(s) under ${#roots[@]} path(s), $(entries) known, 0 finding(s)" ]
+}
+
+@test "scan.bash stops at a finding in another file of a listed package, or of another kind in a listed file" {
+  local roots ssh_root
+  roots=($(known_tree "$T/store"))
+  ssh_root="$T/store/00000000000000000000000000000000-openssh-10.6p2"
+  grep -q "^openssh-10.6p2${TAB}libexec/sshd-session${TAB}password hash${TAB}" "$WORKER/scan-known.tsv"
+  finding_of "password hash" "$ssh_root/libexec/other"
+  scan "$WORKER/scan-known.tsv" "${roots[@]}"
+  printf '%s\n' "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"finding: password hash: $ssh_root/libexec/other"* ]]
+  rm "$ssh_root/libexec/other"
+  printf 'TOKEN=%s%s%s\n' gh p_ "$(printf 'Z%.0s' $(seq 36))" >>"$ssh_root/libexec/sshd-session"
+  scan "$WORKER/scan-known.tsv" "${roots[@]}"
+  printf '%s\n' "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"known: password hash: $ssh_root/libexec/sshd-session"* ]]
+  [[ "$output" == *"finding: token: $ssh_root/libexec/sshd-session"* ]]
+}
+
+@test "scan.bash stops at a listed path in a package of another version" {
+  local roots other
+  roots=($(known_tree "$T/store"))
+  other="$T/store/00000000000000000000000000000000-openssh-10.7p1"
+  mkdir -p "$other/libexec"
+  finding_of "password hash" "$other/libexec/sshd-session"
+  scan "$WORKER/scan-known.tsv" "${roots[@]}" "$other"
+  printf '%s\n' "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"finding: password hash: $other/libexec/sshd-session"* ]]
+}
+
+@test "scan.bash cannot pass a known entry that no file meets, or a list it cannot read as entries" {
+  local roots kept=() root
+  roots=($(known_tree "$T/store"))
+  for root in "${roots[@]}"; do
+    [[ "$root" == *-nettle-3.10.2 ]] || kept+=("$root")
+  done
+  [ "${#kept[@]}" -eq $((${#roots[@]} - 1)) ]
+  scan "$WORKER/scan-known.tsv" "${kept[@]}"
+  printf '%s\n' "$output"
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"scan: known entry not met: nettle-3.10.2${TAB}lib/libnettle.so.8.11${TAB}password hash"* ]]
+  printf 'openssh-10.6p2\tlibexec/sshd-session\tpassword hash\n' >"$T/three.tsv"
+  scan "$T/three.tsv" "${roots[@]}"
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"a line is not name, path, kind, and reason"* ]]
+  grep -v '^#' "$WORKER/scan-known.tsv" | head -1 >"$T/twice.tsv"
+  grep -v '^#' "$WORKER/scan-known.tsv" | head -1 >>"$T/twice.tsv"
+  scan "$T/twice.tsv" "${roots[@]}"
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"a line is there twice"* ]]
+  printf '%s\n' "${roots[@]}" >"$T/list"
+  run -2 bash "$WORKER/scan.bash" "$T/list"
 }
 
 @test "scan.bash cannot pass an empty list or a path that is not there" {
   : >"$T/list"
-  run -2 bash "$WORKER/scan.bash" "$T/list"
+  run -2 bash "$WORKER/scan.bash" "$T/list" "$(no_known)"
   printf '%s\n' "$T/none" >"$T/list"
-  run -2 bash "$WORKER/scan.bash" "$T/list"
+  run -2 bash "$WORKER/scan.bash" "$T/list" "$(no_known)"
 }
