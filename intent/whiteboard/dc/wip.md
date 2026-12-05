@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 697b7520-38fb-4a7c-9986-b4797819bd64
-heartbeat_at: 2026-12-05 11:46Z
+heartbeat_at: 2026-12-05 17:13Z
 status: active
-focus: "dc, 2026-12-05 11:46Z by date -u: FOLDED for fold order 43, holding. 2bc7 landed; worktrees removed. Next after the bounce: notice 7 for the VM proof on kovacs."
+focus: "dc, 2026-12-05 17:13Z by date -u: FOLDED for fold order 44, holding. 2bc7's socket-path fix on main at 2ee6829c. Run 5 of notice 7 waits for hv's go; its files are ready in dc's scratch."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169). Landed: 65f19451 (pushed at ee848cf0) and the devbin source fix 648079cd (local), worktrees removed at fold 43. AC-2bc7c49e.1 and .2 close after native/nix/worker/vm-proof.zsh runs green on kovacs (decision 177: nested virtualisation; the account has /dev/kvm since 2026-12-05 11:35Z, 13Gi free, 4 CPUs). Next, after the bounce: fill notice 7 (draft and vm-run.zsh in dc's scratch, 20261205/2bc7) and send it to vc; then kovacs-sysadm's ACK, hv's go, and the Desk's grant. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (edited)
+- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 185). On main (local, not pushed): ac0d9526, afbe1a57 (gitMinimal), and 2ee6829c (the VM proof's short TMPDIR and sun-path.bash check). Notice 7 runs 1 to 4 done on kovacs: run 4 passed the image scan (AC-2bc7c49e.2 evidence) and failed the first boot on a 109-byte socket path, fixed by 2ee6829c. AC-2bc7c49e.1 and .2 close after run 5 is green. Run 5 waits for hv's go (vc, fold order 44, 2026-12-05 17:12Z). Ready and kept unchanged in dc's scratch, 20261205/2bc7: notice-7.txt sha256 67414b81, kovacs/cybri-2ee6829c.bundle sha256 2ea056ec, kovacs/vm-run.zsh 93090ac2, kovacs/run5/run-ab.zsh and named.txt. Flow after the go: copy on kovacs-sysadm's yes, its ACK, the heavy slot (tag kovacs, 8100 s), A and B, names-new list, C on its yes, release, END. Branches for hv's delete list: dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, dc/2bc7-sun. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (edited)
 
 ## Holds
 
