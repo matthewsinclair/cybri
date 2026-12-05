@@ -1,0 +1,16 @@
+{
+  "id": "01M927GK9HFKX2K7ZSQ12Q1DK6",
+  "ts": "2026-12-05T04:31:04.497Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "Run 3 of act 4 on kovacs, the measure only, at main's a83b8b71, so that v0.1.0 can claim Linux (hv's decisions 157 and 166: run, then cut on green). Releases when hv has reviewed the day's plan and vc gives hv's go. Then kovacs-sysadm's ACK of notice 6, then the Desk's heavy grant (about 5 to 10 min, bound 30 min, alone on every lane). Files in dc's scratch, 20261204/kovacs/act4-measure: notice-6.txt ab735f9c (fill its date again on the day of the send), act4m.zsh 7c7d9c1d, act4m-run.zsh e110ed8e, and cybri-a83b8b71.bundle 162c5a1f. Harness run 2 (the Desk's slot 01M91791H0R0HF45AFH6DFT48C) passed: t-act4m 87, t-run4m 30, t-copy4m 40, and t-start4m 35, 0 failed. After the run: hv's decision 162 narrows AC-8936fb24.2 to Cybri's record and 8936 closes, and issue I0732fb2 can close on the green of test all. Size S."
+  }
+}

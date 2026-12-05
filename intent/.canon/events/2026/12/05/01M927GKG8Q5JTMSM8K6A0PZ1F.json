@@ -1,0 +1,16 @@
+{
+  "id": "01M927GKG8Q5JTMSM8K6A0PZ1F",
+  "ts": "2026-12-05T04:31:04.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 18,
+    "text": "The remove's harness (todo 37): one light slot, remove/harness-run.zsh 51358043 with the set remove/harness-named-7.txt c041c347, runs t-remove-run.zsh and then t-remove.zsh. Releases on vc's word that act 4's values are final. That word comes after hold 19's run, because run 3 changes the names lists and the stamps. After the END, dc gives the run dirs that it made u+rwx, because devbin's fleet audit cannot read dirs of mode 0. Size S."
+  }
+}

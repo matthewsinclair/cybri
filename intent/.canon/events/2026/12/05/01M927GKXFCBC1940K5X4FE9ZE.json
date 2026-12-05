@@ -1,0 +1,16 @@
+{
+  "id": "01M927GKXFCBC1940K5X4FE9ZE",
+  "ts": "2026-12-05T04:31:05.135Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc, with no slot. (1) 2bc7, the worker layer: one NixOS module and one real job in a local VM (hv's decision 163). Plan: plan-2bc7-2.md 194c80fd in dc's scratch, 20261203. dc's module work, the kovacs read, and the act on kovacs come after the cut and the remove (todo 37). Size L. (2) Docs, XS each. spike/kovacs/README.md lists the work directory by kovacs-sysadm's read of 2026-11-28, and does not name act4/: change it after the remove. The header of native/nix/flake.nix says that the worker image takes cybrid and cywkr from the flake, and no image is built yet: 2bc7 makes it true, or changes the words. Its comment that cacert's setup hook sets SSL_CERT_FILE has no source read yet. (3) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (4) cc's hold 13 (act 3's answers) waits for todo 37."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M927GKQ23GN5BW41KQEJCXBG",
+  "ts": "2026-12-05T04:31:04.930Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 37,
+    "text": "One remove of acts 2, 3, and 4 on kovacs, in one act and one notice (notice 4), by hv's decisions 139 and 150 (form (a); the crates stay). It takes act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4, act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made. Act 1's Nix, the crates, the journal lines, and the other names in /nix/var stay. Files in dc's scratch, 20261203/kovacs/remove, with STATE.md: remove-acts.zsh 117e2ec0 (the driver), remove-acts-run.zsh 493790f9 (the wrapper), notice-4.tmpl 1214d9ff, and finalise-4.py 732a3fd6 with values-4.json cecf9af3 (act 3's END facts; act 4's values are empty). After hold 18's harness: fill act 4's values (act4_end, act4_stamps 20261203T130519Z, 20261203T154033Z, and run 3's, act4_copies, lock_commit, store_words, and tmp_names), run finalise-4.py and the names scan, and send notice 4 through vc and the Desk. A unit that is not there gives exit 4 on kovacs (systemd 259), so a remove.zsh of 7560d48d that is cut after it took cybrid or the policy does not run again, and the rest goes by hand. Size M. Waits for holds 19 and 18, then kovacs-sysadm's ACK, hv's go, and a Desk grant."
+  }
+}
