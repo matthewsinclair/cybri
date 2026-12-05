@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a237a796-797b-4fd7-9be8-5c1a887aa344",
-    "heartbeat_at": "2026-12-05T09:06:21.647Z",
+    "heartbeat_at": "2026-12-05T11:45:49.833Z",
     "status": "active",
-    "focus": "vc, 2026-12-05 09:06Z by date -u: fold 42 done, the Desk's hold released by hv's word. Package 2bc7 (dc) goes on; vc lands it on dc's evidence. Board commits push under decision 148.",
+    "focus": "vc, 2026-12-05 11:46Z by date -u: FOLD ORDER 43, holding. 2bc7 landed (65f19451 pushed, 648079cd local); next is notice 7 and hv's go for the VM run on kovacs.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -17,10 +17,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 1,
-      "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 171, 2026-12-05). Done today: v0.1.0 released at 70321912 (tag v0.1.0); run 3 on kovacs green; AT-8936fb24.1 green, AC-8936fb24.2 and AC-98da0a97.3 satisfied, packages 8936 and 98da done; I0732fb2 and I36eb60d closed; the batch (d1ba2c92, d3ec3e62) landed and pushed; the remove on kovacs done (06:43Z) with kovacs-sysadm's clean after-check; dc's 20261203 harness dirs and cc's act 3 run dirs deleted. Open: (1) package 2bc7, the worker layer (dc, size L, with cc's rulings, decision 165, hv decision 169): dc sends cc its questions, then writes the module, then dev slots and one proof chain. vc lands it. (2) STbbeccc1 stays on hold (decision 144). cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130). devbin's refs/keep/cybri/howto-run1 and howto-run2 wait for vc's word. Fold 42 done; the Desk released its hold at 09:05:21Z by hv's word, relayed by the Desk at 09:05:43Z: go on with Cybri, and 2bc7 goes on.",
+      "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 178, 2026-12-05). Done today: v0.1.0 released at 70321912; the batch landed and pushed; the remove on kovacs done. Package 2bc7, the worker layer: the module, its image scan, and the VM proof driver landed as 65f19451 and pushed (decisions 174, 175); the devbin source landed as 648079cd, NOT pushed (a code push needs hv's word; the VM run takes a bundle and needs no push). devbin's tags cybri/howto-run1 and cybri/howto-run2 are on GitHub (decision 173). kovacs has nested virtualisation (decision 177) and matts is in group kvm (decision 178): /dev/kvm r/w, Nix lists kvm, 13Gi free, 4 cpus. Open: (1) dc fills notice 7 (the vm-proof.zsh run, a bundle of main) and sends it to vc; vc puts the run to hv; kovacs-sysadm ACKs. AC-2bc7c49e.1 and .2 close on that run's green. (2) STbbeccc1 stays on hold (decision 144). (3) cybri-top on hv's PATH needs a host at cybri/0.3 (decision 130). (4) devbin's local refs/keep/cybri/* stay. (5) cc's I5b9d15a (low) after 2bc7. HELD by FOLD ORDER 43 (quick, 11:40Z).",
       "state": "live",
       "recorded_at": "2026-11-27T15:41:06.687Z",
-      "edited_at": "2026-12-05T09:06:42.332Z"
+      "edited_at": "2026-12-05T11:45:49.717Z"
     },
     {
       "node": "vc",

@@ -1,0 +1,15 @@
+{
+  "id": "01M930C6A034B9BEG3MFG1EBYW",
+  "ts": "2026-12-05T11:45:34.528Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The account matts on kovacs joins the group kvm, for package 2bc7's VM proof (ST9bc6d82, decision 177). After the restart with nested virtualisation, kovacs had /dev/kvm (group kvm, mode rw for the group), and matts could not open it (kovacs-sysadm's read, 10:48Z). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 10:48:51Z and answered at 11:45:24Z by vc's session record: \"Add matts to kvm (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. hv also gave the word in kovacs-sysadm's window, and kovacs-sysadm ran usermod -aG kvm matts at 11:35:44Z by the journal. In a new login at 11:36:21Z: matts is in kvm, can read and write /dev/kvm, and Nix's system-features list kvm, with no change to nix.conf or the daemon. The VM run still gets its notice, kovacs-sysadm's ACK, and hv's go. The other option was emulation with no change."
+  }
+}

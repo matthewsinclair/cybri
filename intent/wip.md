@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T08:36:27Z:v0.84: vc - fold 42, the remove done, 2bc7 next"
+verblock: "2026-12-05T11:45:51Z:v0.85: vc - fold 43, 2bc7 landed, the VM run next"
 ---
 
 # Work In Progress
@@ -10,10 +10,12 @@ The live state is on the whiteboard: `intent wb status`, and `intent wb show <se
 
 ## Current Focus
 
-**ST9bc6d82: v0.1.0 is released at 70321912 (tag v0.1.0, 2026-12-05, hv decisions 166 to 168). Next: package 2bc7, the worker layer.**
+**ST9bc6d82: v0.1.0 is released at 70321912 (tag v0.1.0, 2026-12-05). Package 2bc7, the worker layer, is landed. Next: its VM proof on kovacs.**
 
-- Package 2bc7 (dc, size L, hv decision 169): one NixOS module, with cc's rulings (decision 165). dc sends cc its questions, writes the module, then runs dev slots and one proof chain. vc lands it.
+- Package 2bc7 (dc, hv decision 169): the module, its image scan, and the VM proof driver landed as 65f19451 and are pushed (decisions 174 and 175). The devbin source landed as 648079cd, local only. The proof chain on rhadamanth was green, and it does not prove the Nix: rhadamanth has no Nix.
+- The VM proof: kovacs has nested virtualisation (decision 177), and matts is in group kvm (decision 178). dc fills notice 7 (vm-proof.zsh on a bundle of main), vc puts the run to hv, and kovacs-sysadm ACKs. AC-2bc7c49e.1 and .2 close on its green.
 - Cybri has nothing on kovacs: the remove of acts 2 to 4 is done (2026-12-05), and kovacs-sysadm's after-check is clean. Only act 1's Nix and the crates stay there.
+- After 2bc7: cc's issue I5b9d15a (low), a refusal at admission for a host with no approver.
 
 **STbbeccc1: Cybri/Functions. On hold, not started (hv's decision 144).**
 
