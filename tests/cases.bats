@@ -6,7 +6,9 @@
 # AT-81f8306a.78 covers AC-81f8306a.27. Three writers write a policy outside
 # Rust: step1.bats's writer (step1_policy, step1-policy.bash), and
 # install.zsh's fill of kovacs's template and of gyges's (cybri_fill_policy,
-# spike/kovacs/layout-added.zsh). The test runs each writer, and the release
+# spike/kovacs/layout-added.zsh). A fourth, the worker image's writer
+# (native/nix/worker/policy.jq, ST9bc6d82/2bc7), is checked the same way in
+# tests/worker.bats. This test runs each of the three, and the release
 # build's cybrid checks its output with the cases beside it, for the OS of
 # the host that serves it: Linux for kovacs, and macOS for gyges and for
 # step 1, which runs on rhadamanth. It also fills each template with an

@@ -1,0 +1,262 @@
+#!/usr/bin/env zsh
+# vm-proof.zsh: the proof of the worker layer (ST9bc6d82/2bc7) on a Linux
+# host with nix. AC-2bc7c49e.1: in a VM built from the worker module, an
+# agent submits one job through fatline, and the job ends with the counts and
+# the verdict of the spike's step 1 proof (devbin's howto run 2). AC-2bc7c49e.2:
+# the image's build stops at a private key, a token, a password hash, or a
+# machine identity, and the image holds none. With them, the checks of cc's
+# rulings that the rulings marked as general knowledge.
+#
+# usage: zsh native/nix/worker/vm-proof.zsh <out dir>
+#
+# Run it from the root of a clean clone, at a commit that holds the flake's
+# lock. The out dir must be new and outside the clone. The host must have
+# nix with flakes, and no other process on the host's port 2222. A host with
+# /dev/kvm runs the VM at full speed; with none, qemu emulates it, and each
+# bound below still holds, more slowly.
+#
+# Steps, each with PASS or FAIL lines in <out dir>/proof.log:
+#  1. Build the VM. Its build needs the image's scan (AC .2) to pass.
+#  2. Build each of the four planted images, which must fail, each with a
+#     finding of its own kind.
+#  3. Boot the VM with good facts: one agent key of the host, from 10.0.2.2.
+#     Read the reporter's boot.txt before the first ssh login (cc's checks
+#     1, 3, 5, and the keys unit's).
+#  4. As the agent, through fatline: facts, a send of one commit on top of
+#     the seed of devbin's repository, then the one job of howto run 2,
+#     with its counts, tally, and verdict, and the job unit's memory.max
+#     against the lane's limit (check 2, T7, and check 4).
+#  5. Two boots with one bad fact each (check 6): a name that the policy does
+#     not have, and a key whose type is not its own. The keys unit fails with
+#     the plant's own line, there is no keys file and no temporary file, and
+#     sshd does not run.
+# The driver stops each VM at the step's end, and at each exit. Its END line
+# names what it leaves on the host: the out dir, with each VM's disk, and
+# the nix store paths of its builds (each named in builds.txt).
+emulate -L zsh
+setopt err_exit no_unset pipe_fail
+
+die() {
+  print -r -- "vm-proof: $*" >&2
+  exit 2
+}
+
+(( $# == 1 )) || die "usage: vm-proof.zsh <out dir>"
+here=${0:A:h}
+root=${here:h:h:h}
+out=${1:a}
+[[ ! -e $out ]] || die "$out is there already"
+[[ $out != $root/* ]] || die "$out is inside the clone"
+[[ -z $(git -C $root status --porcelain) ]] || die "the clone has changes"
+git -C $root ls-files --error-unmatch native/nix/flake.lock >/dev/null || die "flake.lock is not committed"
+for tool in nix git jq ssh ssh-keygen bash; do
+  (( $+commands[$tool] )) || die "the host has no $tool"
+done
+mkdir -p $out/links
+flake=$root/native/nix
+rev=$(git -C $root rev-parse HEAD)
+system=$(nix eval --raw --impure --expr builtins.currentSystem)
+log=$out/proof.log
+pass=0 fail=0
+vm_pid=""
+
+say() { print -r -- "$*" | tee -a $log }
+check() {
+  # check <name> <command...>: PASS when the command exits 0.
+  local name=$1
+  shift
+  if "$@" >>$out/checks.out 2>&1; then
+    pass=$(( pass + 1 ))
+    say "PASS: $name"
+  else
+    fail=$(( fail + 1 ))
+    say "FAIL: $name"
+  fi
+}
+build() {
+  # build <attribute> <link>: nix build, its log in build.log, its path in
+  # builds.txt. It returns the build's failure itself, because a check runs it
+  # as a condition, where err_exit is off.
+  nix build "$flake#$1" --no-update-lock-file --print-build-logs --out-link $out/links/$2 >>$out/build.log 2>&1 || return 1
+  print -r -- "$1 $(readlink $out/links/$2)" >>$out/builds.txt
+}
+boot_value() { sed -n "s/^$2=//p" $1/report/boot.txt }
+
+stop_vm() {
+  [[ -n $vm_pid ]] || return 0
+  local run=$1 i
+  : >$run/report/stop
+  for i in {1..120}; do
+    kill -0 $vm_pid 2>/dev/null || break
+    sleep 1
+  done
+  if kill -0 $vm_pid 2>/dev/null; then
+    say "vm-proof: the VM did not power off in 120 s, so the driver ends it"
+    kill -TERM $vm_pid 2>/dev/null || true
+    sleep 5
+    kill -KILL $vm_pid 2>/dev/null || true
+  fi
+  vm_pid=""
+}
+current_run=""
+# cleanup: stop the VM that runs, once, and only in the driver's own shell,
+# never in the subshell that starts the VM. err_exit in a function runs no
+# EXIT trap, so ZERR runs it too, and a signal's trap runs it and then exits.
+zmodload zsh/system
+main_pid=$sysparams[pid]
+cleanup() {
+  [[ $sysparams[pid] == $main_pid ]] || return 0
+  [[ -n $current_run ]] || return 0
+  stop_vm $current_run
+  current_run=""
+}
+trap cleanup EXIT ZERR
+trap 'cleanup; exit 130' INT
+trap 'cleanup; exit 143' TERM
+
+# boot <run dir> <site json>: start the VM with these facts, and wait for the
+# reporter's boot.txt.
+boot() {
+  local run=$1 i
+  mkdir -p $run/site $run/report $run/tmp
+  chmod 0700 $run/site
+  cp $2 $run/site/site.json
+  current_run=$run
+  (
+    cd $run
+    NIX_DISK_IMAGE=$run/worker.qcow2 TMPDIR=$run/tmp CYBRI_VM_SITE=$run/site CYBRI_VM_REPORT=$run/report \
+      exec $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
+  ) &
+  vm_pid=$!
+  for i in {1..900}; do
+    [[ ! -e $run/report/boot.txt ]] || return 0
+    kill -0 $vm_pid 2>/dev/null || die "the VM of $run ended before its report (console.txt)"
+    sleep 1
+  done
+  die "no boot report in $run in 900 s"
+}
+
+say "vm-proof: START $(date -u +%Y-%m-%dT%H:%M:%SZ) at $rev on $system"
+
+# 1. The VM, and the image's scan, which its build needs.
+build packages.$system.worker-vm vm
+vm_name=$(sed -n 1p $out/links/vm/name)
+say "$(cat $out/links/vm/image/scan.txt)"
+check "the image's scan finds no secret (AC .2)" grep -q ', 0 finding(s)$' $out/links/vm/image/scan.txt
+
+# 2. One plant of each kind stops the image's build.
+for kind in private-key token password-hash machine-identity; do
+  check "a planted $kind stops the image's build, with its finding" build checks.$system.worker-scan-$kind scan-$kind
+done
+
+# 3. A boot with good facts.
+ssh-keygen -q -t ed25519 -N '' -C cybri:core -f $out/agent-key
+read -r ktype kbody _ <$out/agent-key.pub
+jq -n --arg t $ktype --arg k $kbody '{agents: [{name: "core", type: $t, key: $k, from: "10.0.2.2"}]}' >$out/site-good.json
+run=$out/boot-good
+boot $run $out/site-good.json
+check "1: cybri's user manager runs from boot, with linger" \
+  test "$(boot_value $run linger) $(boot_value $run user_manager)" = "yes active/success"
+check "3: the user manager is given the memory controller" \
+  zsh -c "[[ ' $(boot_value $run controllers) ' == *' memory '* ]]"
+check "5: the home is root's, mode 555, and cybri can write no file of a bash login" \
+  test "$(boot_value $run home) $(boot_value $run home_owner) $(boot_value $run home_mode) $(boot_value $run cybri_writes)" = "/var/empty root 555 none"
+check "the keys unit wrote one line, with no temporary file" \
+  test "$(boot_value $run keys_result) $(boot_value $run keys_file) $(boot_value $run keys_lines) $(boot_value $run keys_temp)" = "active/success yes 1 0"
+check "the keys unit's log says one agent key" grep -q 'cybri-keys: 1 agent key(s) in ' $run/report/keys.log
+check "sshd and cybrid run" test "$(boot_value $run sshd) $(boot_value $run cybrid)" = "active/success active/success"
+check "sshd reads the one keys file, and no command" \
+  test "$(boot_value $run sshd_authorizedkeysfile)|$(boot_value $run sshd_authorizedkeyscommand)" = "/run/cybri-keys/authorized_keys|none"
+check "sshd lets in cybri alone, with no password, root, forwarding, tunnel, or user environment" \
+  test "$(boot_value $run sshd_allowusers) $(boot_value $run sshd_passwordauthentication) $(boot_value $run sshd_kbdinteractiveauthentication) $(boot_value $run sshd_permitrootlogin) $(boot_value $run sshd_permituserenvironment) $(boot_value $run sshd_allowtcpforwarding) $(boot_value $run sshd_allowagentforwarding) $(boot_value $run sshd_allowstreamlocalforwarding) $(boot_value $run sshd_permittunnel) $(boot_value $run sshd_x11forwarding)" = "cybri no no no no no no no no no"
+check "sshd gives cybri's sessions XDG_STATE_HOME" test "$(boot_value $run sshd_setenv)" = "XDG_STATE_HOME=/var/lib/cybri"
+
+# 4. The agent, through fatline.
+build packages.$system.cybri cybri
+print -r -- "[127.0.0.1]:2222 $(cut -d' ' -f1,2 $run/report/host_key.pub)" >$out/known_hosts
+agent=($out/links/cybri/bin/cybri --ssh ssh://cybri@127.0.0.1:2222 --key $out/agent-key --known-hosts $out/known_hosts)
+check "4: the agent gets the worker's facts through fatline" eval '$agent facts >$out/facts.json'
+check "the facts name the worker, linux, and this revision as the SOE" \
+  jq -e --arg rev $rev '.host == "worker" and .os == "linux" and .soe == $rev' $out/facts.json
+devbin_rev=$(cat $out/links/vm/devbin/cybri-rev)
+# The agent sends one commit on top of the seed, so the worker's repository
+# takes a bundle (cc's M2): the mirror fetches it into the repository that
+# cybri owns.
+git -c safe.directory=$out/links/vm/devbin clone -q $out/links/vm/devbin $out/devbin-clone
+git -C $out/devbin-clone -c user.name=agent -c user.email=agent@host commit -q --allow-empty -m "the agent's commit"
+sent_rev=$(git -C $out/devbin-clone rev-parse HEAD)
+check "the agent sends a commit on top of the seed, and the worker takes it" \
+  eval '$agent send devbin $sent_rev --clone $out/devbin-clone >$out/send.json'
+export TASKS=$root/fixtures/devbin-0.1.36/TASKS.tsv
+step1() { bash -c "source $root/tests/replay.bash; source $root/tests/step1-runs.bash; $1" _ "${@:2}" }
+step1 'work_of howto-run2 "$1"' $devbin_rev >$out/work.json
+job_bound=$(jq '.bound_s' $out/work.json)
+check "the agent submits howto run 2" eval '$agent submit --request vm-howto-run2 --work $out/work.json >$out/submit.json'
+job=$(jq -r '.job' $out/submit.json)
+deadline=$(( $(date +%s) + job_bound + 120 ))
+waited=1
+while :; do
+  rc=0
+  $agent wait $job --bound 60 >$out/wait.json || rc=$?
+  (( rc != 0 )) || { waited=0; break }
+  (( rc == 5 && $(date +%s) < deadline )) || break
+done
+check "the job ends within its bound" test $waited = 0
+verdict=$(step1 'verdict_of howto-run2')
+code=$(step1 'exit_of "$1"' $verdict)
+rc=0
+$agent result $job --budget 262144 >$out/result.json || rc=$?
+check "cybri result exits $code, for the verdict $verdict" test $rc = $code
+check "the job's verdict and test counts are howto run 2's" \
+  jq -e --arg v $verdict --argjson plan $(step1 'sum_of howto-run2 7') --argjson ok $(step1 'sum_of howto-run2 8') \
+  --argjson not_ok $(step1 'sum_of howto-run2 9') --argjson skipped $(step1 'sum_of howto-run2 10') \
+  '.state == "ended" and .verdict == $v and .tests.planned == $plan and .tests.ok == $ok and .tests.not_ok == $not_ok and .tests.skipped == $skipped and .tests.todo == 0 and .tests.bailed == false and .tests.missing == 0' \
+  $out/result.json
+check "the job's tasks are its calls, each one tallied" \
+  jq -e --argjson calls $(step1 'calls_of howto-run2') --argjson red $(step1 'red_rows howto-run2') \
+  '.tally.planned == $calls and .tally.fail == $red and .tally.pass == ($calls - $red) and .tally.incomplete == 0 and .tally.error == 0' \
+  $out/result.json
+limit=$(jq '.lanes.step1.memory_max_bytes' $here/vm-settings.json)
+check "2: the job ran in its own unit cymgr-$job, with memory.max $limit, the lane's limit" \
+  grep -qx "cymgr-$job.service $limit" $run/report/cymgr.txt
+# The reporter rewrites units.txt each second, with its round first. Wait
+# for three rounds after the result, so the list is one that the reporter
+# wrote after the job ended, and not an old or a missing one.
+tick_of() { sed -n 's/^tick //p' $run/report/units.txt 2>/dev/null | head -1 }
+after=$(tick_of)
+[[ -n $after ]] || after=0
+for i in {1..30}; do
+  now=$(tick_of)
+  (( ${now:-0} < after + 3 )) || break
+  sleep 1
+done
+check "2: the reporter still runs" zsh -c "(( ${$(tick_of):-0} >= $after + 3 ))"
+check "2: the job's unit ended with the job" zsh -c "! grep -q '^cymgr-' $run/report/units.txt"
+stop_vm $run
+current_run=""
+
+# 5. Two bad facts, each on a fresh boot.
+# Each plant is checked by the line that keys.bash dies with, so a plant
+# never passes on a fault of another kind, eg a share that is not there.
+jq '.agents[0].name = "nobody"' $out/site-good.json >$out/site-name.json
+jq '.agents[0].type = "ssh-rsa"' $out/site-good.json >$out/site-type.json
+typeset -A plant_line=(
+  name 'cybri-keys: agent nobody: the image'"'"'s policy has no identity nobody'
+  type 'cybri-keys: agent core: ssh-keygen refuses the ssh-rsa key'
+)
+for plant in name type; do
+  run=$out/boot-$plant
+  boot $run $out/site-$plant.json
+  check "6 ($plant): the keys unit failed" zsh -c "[[ '$(boot_value $run keys_result)' != active/success ]]"
+  check "6 ($plant): for its own fault" grep -qxF -- "$plant_line[$plant]" $run/report/keys.log
+  check "6 ($plant): no keys file, and no temporary file" \
+    test "$(boot_value $run keys_file) $(boot_value $run keys_temp)" = "no 0"
+  check "6 ($plant): sshd does not run" zsh -c "[[ '$(boot_value $run sshd)' != active/* ]]"
+  stop_vm $run
+  current_run=""
+done
+
+if (( fail == 0 )); then verdict=GREEN; else verdict=RED; fi
+say "vm-proof: END $(date -u +%Y-%m-%dT%H:%M:%SZ), $pass passed, $fail failed, $verdict"
+say "vm-proof: left on the host: $out (each VM's disk and report), and the store paths in $out/builds.txt"
+(( fail == 0 ))

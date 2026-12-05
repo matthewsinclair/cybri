@@ -4,11 +4,16 @@
 #
 # - packages: cybri, cybrid, cywkr, and cybri-top, from one build of the
 #   workspace in native/rust with its Cargo.lock (WP-d9ae), and of design/system,
-#   which cybri-top includes. No worker image is built yet. The first one
-#   (WP-55ba) is to take cybrid and cywkr from here, so that one revision
-#   names the daemon's source and the SOE.
+#   which cybri-top includes.
+# - nixosModules.worker: the module of a Cybri worker (worker.nix, WP-2bc7),
+#   with this flake's package and revision, so that one revision names the
+#   daemon's source and the SOE. A pool's image (WP-55ba) takes it.
+# - packages.worker-vm: the VM of the worker's proof (worker/vm.nix), and
+#   its image, which builds only when the image's scan finds no secret.
+#   worker/vm-proof.zsh boots it.
 # - checks: the built cybrid serves a policy, and the built cybri gets its
-#   answer to facts (AC-d9ae02ee.1).
+#   answer to facts (AC-d9ae02ee.1). The image's build stops at one plant of
+#   each kind of secret (AC-2bc7c49e.2).
 # - devShells: each program that bin/devbin's verbs and the bats suites call
 #   (WP-8936), and a CA bundle. measure.zsh runs each verb in it.
 #
@@ -127,60 +132,176 @@
             fi
             cp "$TMPDIR/facts.json" "$out"
           '';
+
+      # suiteTools <pkgs>: each program that bin/devbin's verbs and the bats
+      # suites call. The devShell has them, and so does each task of the
+      # worker's VM proof (worker/vm.nix).
+      suiteTools =
+        pkgs: with pkgs; [
+          bash
+          bats
+          coreutils
+          diffutils
+          findutils
+          gawk
+          git
+          gnugrep
+          gnused
+          gnutar
+          gzip
+          jq
+          openssh
+          parallel
+          perl
+          prettier
+          procps
+          util-linux
+          which
+          zsh
+        ];
+
+      # The source of devbin's howto run 2 (2e26e1949b97), the job of the
+      # worker's VM proof. It waits for hv's ruling on where Nix fetches it
+      # from, so the VM and its scan checks do not build until then.
+      devbinSource = throw "the source of devbin's howto run 2 waits for hv's ruling (2bc7): the VM proof cannot build yet";
+
+      # workerVm <system> [<module>]: the NixOS system of the worker's VM
+      # proof: the worker module, worker/vm.nix, and one more module, eg a
+      # plant.
+      workerVm =
+        system: extra:
+        lib.nixosSystem {
+          inherit system;
+          modules = [
+            self.nixosModules.worker
+            (import ./worker/vm.nix { inherit devbinSource suiteTools; })
+            extra
+          ];
+        };
+
+      # scanned <pkgs> <toplevel>: the image, built only when worker/scan.bash
+      # finds no private key, token, password hash, or machine identity in any
+      # path of its closure (AC-2bc7c49e.2). It holds the system and the
+      # scan's output.
+      scanned =
+        pkgs: toplevel:
+        pkgs.runCommand "cybri-worker-image"
+          {
+            nativeBuildInputs = [
+              pkgs.bash
+              pkgs.perl
+            ];
+          }
+          ''
+            set -eu
+            if ! bash ${./worker/scan.bash} ${pkgs.closureInfo { rootPaths = [ toplevel ]; }}/store-paths >scan.txt; then
+              cat scan.txt >&2
+              echo "the image holds a secret, so its build stops" >&2
+              exit 1
+            fi
+            mkdir "$out"
+            ln -s ${toplevel} "$out/system"
+            cp scan.txt "$out/scan.txt"
+          '';
+
+      # plant <pkgs> <kind>: a directory with one planted secret of the kind,
+      # made at the build, so that the tree holds no text of a secret.
+      plant =
+        pkgs: kind:
+        pkgs.runCommand "cybri-plant-${kind}"
+          {
+            nativeBuildInputs = [
+              pkgs.openssh
+              pkgs.openssl
+            ];
+          }
+          (
+            {
+              private-key = ''mkdir "$out"; ssh-keygen -q -t ed25519 -N "" -C plant -f "$out/id"; rm "$out/id.pub"'';
+              # The token's prefix is split, so this file is no token.
+              token = ''mkdir "$out"; printf 'TOKEN=%s%s%s\n' gh p_ "$(printf 'Z%.0s' $(seq 36))" >"$out/env"'';
+              password-hash = ''mkdir "$out"; printf 'plant:%s\n' "$(openssl passwd -6 -salt plantsalt plant)" >"$out/shadow"'';
+              machine-identity = ''mkdir "$out"; printf '%s\n' 0123456789abcdef0123456789abcdef >"$out/machine-id"'';
+            }
+            .${kind}
+          );
+
+      # The kinds of AC-2bc7c49e.2, with the word of the scan's finding.
+      plantKinds = {
+        private-key = "private key";
+        token = "token";
+        password-hash = "password hash";
+        machine-identity = "machine identity";
+      };
+
+      # planted <pkgs> <kind>: the check that the image's build stops at a
+      # plant of the kind, with a finding of that kind.
+      planted =
+        pkgs: kind:
+        let
+          system = pkgs.stdenv.hostPlatform.system;
+          image = scanned pkgs
+            (workerVm system { environment.etc."cybri-plant".source = plant pkgs kind; }).config.system.build.toplevel;
+          failed = pkgs.testers.testBuildFailure image;
+        in
+        pkgs.runCommand "cybri-worker-scan-${kind}" { } ''
+          grep -q '^finding: ${plantKinds.${kind}}: ' ${failed}/testBuildFailure.log
+          cp ${failed}/testBuildFailure.log "$out"
+        '';
     in
     {
+      # The worker module, with this flake's package and revision.
+      nixosModules.worker = import ./worker.nix { inherit self; };
+
       packages = each (
         pkgs:
         let
+          system = pkgs.stdenv.hostPlatform.system;
           all = binaries pkgs;
+          vm = (workerVm system { }).config;
         in
         {
           default = all;
           cybri = all;
+          # The worker's VM proof (worker/vm-proof.zsh): the VM, its image,
+          # which needs the scan, and devbin's repository of the job.
+          worker-vm = pkgs.runCommand "cybri-worker-vm" { } ''
+            mkdir "$out"
+            ln -s ${vm.system.build.vm} "$out/vm"
+            ln -s ${scanned pkgs vm.system.build.toplevel} "$out/image"
+            ln -s ${vm.system.build.cybriDevbin} "$out/devbin"
+            printf '%s\n' ${vm.networking.hostName} >"$out/name"
+          '';
         }
       );
 
-      checks = each (pkgs: {
-        facts = facts pkgs self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      });
+      checks = each (
+        pkgs:
+        {
+          facts = facts pkgs self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        }
+        // lib.mapAttrs' (kind: _: lib.nameValuePair "worker-scan-${kind}" (planted pkgs kind)) plantKinds
+      );
 
       devShells = each (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            # The Rust of the locked nixpkgs, and the gates of check all.
-            cargo
-            rustc
-            clippy
-            rustfmt
-            cargo-deny
+          packages =
+            (with pkgs; [
+              # The Rust of the locked nixpkgs, and the gates of check all.
+              cargo
+              rustc
+              clippy
+              rustfmt
+              cargo-deny
+              # A CA bundle of the devShell's own, so cargo and git reach their
+              # hosts over TLS. Its setup hook (pkgs/by-name/ca/cacert/setup-hook.sh
+              # at the locked nixpkgs) sets NIX_SSL_CERT_FILE and SSL_CERT_FILE to
+              # this bundle, unless the host's NIX_SSL_CERT_FILE names a file that
+              # can be read. Then both name the host's file.
+              cacert
+            ])
             # bin/devbin and the bats suites.
-            bash
-            bats
-            coreutils
-            diffutils
-            findutils
-            gawk
-            git
-            gnugrep
-            gnused
-            gnutar
-            gzip
-            jq
-            openssh
-            parallel
-            perl
-            prettier
-            procps
-            util-linux
-            which
-            zsh
-            # A CA bundle of the devShell's own, so cargo and git reach their
-            # hosts over TLS. Its setup hook (pkgs/by-name/ca/cacert/setup-hook.sh
-            # at the locked nixpkgs) sets NIX_SSL_CERT_FILE and SSL_CERT_FILE to
-            # this bundle, unless the host's NIX_SSL_CERT_FILE names a file that
-            # can be read. Then both name the host's file.
-            cacert
-          ];
+            ++ suiteTools pkgs;
         };
       });
     };

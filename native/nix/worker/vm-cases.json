@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "name": "core runs test bats of devbin in its lane",
+      "identity": "core",
+      "work": {
+        "workspace": {
+          "repo": "devbin",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "test bats",
+                "args": ["tests/unit/config.bats"]
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "placed": {
+          "lane": "step1",
+          "lenses": ["tap"],
+          "waits": false
+        }
+      }
+    },
+    {
+      "name": "core runs doctor of other, which its grant does not hold",
+      "identity": "core",
+      "work": {
+        "workspace": {
+          "repo": "other",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "doctor",
+                "args": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refused": "not_allowed"
+      }
+    },
+    {
+      "name": "the local caller runs a repo that the policy does not have",
+      "identity": null,
+      "work": {
+        "workspace": {
+          "repo": "nothere",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "doctor",
+                "args": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refused": "repo_unknown"
+      }
+    },
+    {
+      "name": "core runs a verb that devbin does not have",
+      "identity": "core",
+      "work": {
+        "workspace": {
+          "repo": "devbin",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "test rust",
+                "args": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refused": "verb_unknown"
+      }
+    },
+    {
+      "name": "core runs release gates, a publish verb above its ceiling, so it parks, and no approver can grant it",
+      "identity": "core",
+      "work": {
+        "workspace": {
+          "repo": "devbin",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "release gates",
+                "args": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "placed": {
+          "lane": "step1",
+          "lenses": ["tap"],
+          "waits": true
+        }
+      }
+    },
+    {
+      "name": "the local caller runs test bats, a build verb above its ceiling, so it parks, and no approver can grant it",
+      "identity": null,
+      "work": {
+        "workspace": {
+          "repo": "devbin",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "test bats",
+                "args": ["tests/unit/config.bats"]
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "placed": {
+          "lane": "step1",
+          "lenses": ["tap"],
+          "waits": true
+        }
+      }
+    },
+    {
+      "name": "the local caller runs doctor, a read verb",
+      "identity": null,
+      "work": {
+        "workspace": {
+          "repo": "devbin",
+          "rev": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "steps": [
+          {
+            "does": {
+              "run": {
+                "verb": "doctor",
+                "args": []
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "placed": {
+          "lane": "step1",
+          "lenses": [null],
+          "waits": false
+        }
+      }
+    }
+  ]
+}

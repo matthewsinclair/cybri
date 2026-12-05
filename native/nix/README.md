@@ -44,6 +44,52 @@ The out dir must be new, and outside the clone. The script runs `bin/devbin buil
 
 It stops before any verb when the tree has changes that are not committed, when `flake.lock` is not committed, or when `native/rust/target` is there, because the build would then not be cold. It needs `nix`, `systemd-run`, `git`, and coreutils on the host, cgroup v2, and the memory controller in the user's scopes. The verbs still read the files under `HOME`, eg `~/.cargo/config.toml`, `~/.gitconfig`, and cargo's registry.
 
+## The worker module
+
+`worker.nix` is the NixOS module of a Cybri worker (WP-2bc7), and the flake gives it as `nixosModules.worker`, with the flake's own package and revision. It follows cc's four rulings for the worker layer (2026-12-04):
+
+- cybrid runs as a system service under one account, `cybri` (uid 950), with no password, no sudo, and no extra group. Its home is `/var/empty`, which is root's, so that no file of a bash login is a task's to write.
+- Each job runs in a unit `cymgr-<job id>` of the account's user manager (`jobs_run_in` is `systemd_user`). Linger starts the user manager at boot, with no login.
+- `XDG_STATE_HOME` is `/var/lib/cybri` in cybrid's unit and, by sshd's `SetEnv`, in each ssh session of the account, so cybrid and the bridge compute one socket path. The policy's `state_dir` is `/var/lib/cybri/state`.
+- sshd reads the agents' keys from one file, `/run/cybri-keys/authorized_keys`, which root owns. At each start, the unit `cybri-keys` writes it whole from the site's facts (`worker/keys.bash`), before sshd starts. At a bad fact it writes no file, and sshd does not start. The image holds no key line, no site fact, and no host key.
+- The image writes the policy: `worker/policy.jq` renders the module's options into the store at the image's build, and fixes each field that a worker must not change: no approver, no secret, and the least local rights. The build runs `cybrid cases --os linux` on it with the image's cases, and stops at a miss.
+- Each project's repository is a bare repository under `/var/lib/cybri/repos` that the account owns, so an agent's send can reach it. cybrid's start step (`worker/repos.bash`) makes it from the image's seed (the option `seeds`) when it is not there, and keeps it as it is when it is there.
+
+The site's facts are one JSON file at the place of the option `services.cybri-worker.facts`, by default `/run/cybri-site/site.json`:
+
+```json
+{
+  "agents": [
+    {
+      "name": "core",
+      "type": "ssh-ed25519",
+      "key": "<base64>",
+      "from": "<address>"
+    }
+  ]
+}
+```
+
+Each name must be an identity of the image's policy. The facts give no path, option, command, or rule.
+
+### The image's scan
+
+`worker/scan.bash` reads each file of the image's closure, and the image's build stops when it finds a private key, a token, a password hash, or a machine identity (AC-2bc7c49e.2). The checks `worker-scan-<kind>` build the proof's image with one plant of each kind, made at the build, and pass only when that build stops with a finding of its kind. `tests/worker.bats` runs the scan, the keys step, and the policy's writer on any host, with no nix.
+
+### The VM proof
+
+`worker/vm.nix` is the proof's VM: the module with the settings of `worker/vm-settings.json` and the cases of `worker/vm-cases.json`, and a test-only layer that no pool's image takes. That layer gives qemu's VM, the host's port 2222 to the guest's sshd, the site's facts by a read-only share of a host dir, and a reporter unit (`worker/vm-report.bash`) that writes what the proof checks to a second share.
+
+On a Linux host with nix, from the root of a clean clone at a commit that holds `flake.lock`:
+
+```zsh
+zsh native/nix/worker/vm-proof.zsh <out dir>
+```
+
+The out dir must be new and outside the clone. The driver builds the VM, which needs the image's scan, and the four planted images, which must fail. It boots the VM with one agent key of the host, and, as that agent through fatline, gets the worker's facts, sends one commit on top of the seed of devbin's repository, and runs one job: devbin's howto run 2 of the spike's step 1 proof, whose counts and verdict must be the task list's (AC-2bc7c49e.1). It then boots the VM twice more, each with one bad fact, and checks that the keys step fails with that fact's own line and that sshd does not start. It stops each VM at the step's end and at each exit. It leaves the out dir, with each VM's disk and report, and the store paths that `builds.txt` names.
+
+The job's source, devbin's howto run 2, is not yet one that Nix can fetch, so the VM does not build until hv rules on its place.
+
 ## Lock the flake
 
 `nix flake lock ./native/nix` writes `native/nix/flake.lock`, which fixes nixpkgs at one commit. Commit it before a build, a check, or a measure. In a git tree Nix reads only the files that git tracks, and each command here takes `--no-update-lock-file`, so it stops when the lock is not there or does not agree with `flake.nix`.

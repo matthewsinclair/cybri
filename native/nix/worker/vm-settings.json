@@ -1,0 +1,56 @@
+{
+  "host": "worker",
+  "max_connections": 4,
+  "min_free_bytes": 1073741824,
+  "identities": {
+    "core": {
+      "projects": ["devbin"],
+      "ceiling": "build",
+      "transfers_at_once": 2
+    }
+  },
+  "projects": {
+    "devbin": {
+      "surface": { "path": "bin/devbin", "args": [] },
+      "verbs": {
+        "test bats": {
+          "class": "build",
+          "lens": "tap",
+          "args": {
+            "options": {
+              "--filter": { "value": { "text": 512 } },
+              "--filter-tags": { "value": { "text": 64 } }
+            },
+            "values": { "type": { "file": null }, "min": 1, "max": 1 }
+          }
+        },
+        "release gates": {
+          "class": "publish",
+          "lens": "tap",
+          "args": { "options": {}, "values": null }
+        },
+        "doctor": {
+          "class": "read",
+          "lens": null,
+          "args": { "options": {}, "values": null }
+        }
+      },
+      "lane": "step1",
+      "env": { "HOME": "/var/lib/cybri-task-home" }
+    },
+    "other": {
+      "surface": { "path": "bin/devbin", "args": [] },
+      "verbs": {
+        "doctor": {
+          "class": "read",
+          "lens": null,
+          "args": { "options": {}, "values": null }
+        }
+      },
+      "lane": "step1",
+      "env": {}
+    }
+  },
+  "lanes": { "step1": { "jobs_at_once": 1, "memory_max_bytes": 2147483648 } },
+  "rules": { "job_bound_s": 900, "tasks_at_once": 1, "grace_ms": 5000 }
+}
