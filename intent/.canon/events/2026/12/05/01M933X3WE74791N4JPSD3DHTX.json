@@ -1,0 +1,15 @@
+{
+  "id": "01M933X3WE74791N4JPSD3DHTX",
+  "ts": "2026-12-05T12:47:14.830Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The fix of package 2bc7 after the RED of the notice 7 rerun. Run 2 (slot 01M932CCNTF1C0D8RJ1YP4DWQ7) stopped at step 1: the worker image's secret scan (AC-2bc7c49e.2) refused the real NixOS image with 60 findings, in three groups: (1) nixpkgs' source tree in the closure, by the flake's registry and NIX_PATH defaults; (2) the NixOS manual and git's docs; (3) false matches in libcrypt, libgnutls, libnettle, and openssh's sshd-auth and sshd-session. Its remove is done, and kovacs is clean. vc asked hv in a question dialog at 12:26:56Z by the session record, and hv answered at 12:47:03Z: \"Fix all three, one rerun (Recommended)\". The option: cc rules on the scan rule for (3); dc writes one fix bank with the module settings for (1) and (2) and the narrower rule; one proof chain on rhadamanth (size M, booked slots); vc lands it; one rerun on kovacs after kovacs-sysadm's ACK and the Desk's grant, with no further question to hv. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's."
+  }
+}

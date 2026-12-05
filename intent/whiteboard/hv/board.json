@@ -1575,6 +1575,14 @@
       "text": "A rerun of 2bc7's VM proof on kovacs, by notice 7. Run 1 (slot 01M931ZJBK924ENQQKT32R280A) stopped at 12:14:49Z with exit 2 before any build: the driver's check for heavy builds had no anchor, and matched the small initrd-linux build. Its remove ran at 12:16:36Z, and kovacs is back to its state before run 1. vc asked hv in a question dialog at 12:15:56Z by the session record, and hv answered at 12:18:36Z: \"Rerun after the fix (Recommended)\". The option: dc anchors the pattern, proves the driver with stubs in a light slot (with run 1's real dry run and a mutant of the old driver), and updates notice 7's sums; the new driver goes to kovacs, kovacs-sysadm reads it and ACKs, and the Desk grants a new heavy slot (about 50 min, every lane of rhadamanth), with no further question to hv. The remove still needs kovacs-sysadm's yes. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
       "state": "live",
       "recorded_at": "2026-12-05T12:18:43.597Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 182,
+      "text": "The fix of package 2bc7 after the RED of the notice 7 rerun. Run 2 (slot 01M932CCNTF1C0D8RJ1YP4DWQ7) stopped at step 1: the worker image's secret scan (AC-2bc7c49e.2) refused the real NixOS image with 60 findings, in three groups: (1) nixpkgs' source tree in the closure, by the flake's registry and NIX_PATH defaults; (2) the NixOS manual and git's docs; (3) false matches in libcrypt, libgnutls, libnettle, and openssh's sshd-auth and sshd-session. Its remove is done, and kovacs is clean. vc asked hv in a question dialog at 12:26:56Z by the session record, and hv answered at 12:47:03Z: \"Fix all three, one rerun (Recommended)\". The option: cc rules on the scan rule for (3); dc writes one fix bank with the module settings for (1) and (2) and the narrower rule; one proof chain on rhadamanth (size M, booked slots); vc lands it; one rerun on kovacs after kovacs-sysadm's ACK and the Desk's grant, with no further question to hv. Each push still waits for hv's word. Source: hv, in vc's window. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-05T12:47:14.830Z"
     }
   ],
   "sent": [],
