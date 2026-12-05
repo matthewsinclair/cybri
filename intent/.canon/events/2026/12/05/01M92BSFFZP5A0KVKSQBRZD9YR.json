@@ -1,0 +1,16 @@
+{
+  "id": "01M92BSFFZP5A0KVKSQBRZD9YR",
+  "ts": "2026-12-05T05:45:49.823Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc. (1) 2bc7, the worker layer: one NixOS module and one real job in a local VM (hv's decisions 163, 165, and 169: it may start). cc's rulings: cc's scratch, 20261204/2bc7/rulings.md 1fea1233 (one account, decision 165; cc released its hold 14). dc's plan: plan-2bc7-2.md 194c80fd in dc's scratch, 20261203. First dc sends cc its questions on the four rulings and writes the module's text, with no slot. The read on kovacs (/dev/kvm) and the act on kovacs come after the remove (todo 37). Size L. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (3) cc's hold 13 (act 3's answers) waits for todo 37. The three XS doc fixes landed in the batch of decision 169 as d3ec3e62."
+  }
+}

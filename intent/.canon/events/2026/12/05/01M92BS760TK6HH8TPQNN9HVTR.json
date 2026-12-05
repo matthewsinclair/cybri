@@ -1,0 +1,16 @@
+{
+  "id": "01M92BS760TK6HH8TPQNN9HVTR",
+  "ts": "2026-12-05T05:45:41.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 37,
+    "text": "One remove of acts 2, 3, and 4 on kovacs, in one act and one notice (notice 4), by hv's decisions 139 and 150 (form (a); the crates stay); hv's go relayed by the Desk on 2026-12-05 at 05:15:22Z. It takes act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4 (act 4's three runs, run 3's clone too), act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made. Act 3's job records come to rhadamanth in its first call (A1), before anything goes. Harness run 8 was green on 2026-12-05 (t-remove-run 100/0, t-remove 346/0, driver 16bf5621, which waits for a new stamp after run 7's red). Files in dc's scratch, 20261205/remove/final-2: notice-4.txt c5e946d4, remove-acts.zsh bf13caa2, remove-acts-run.zsh 3a169521. The notice is with the Desk for its relay to kovacs-sysadm. Next: kovacs-sysadm's ACK and answers, the copy of the driver, one heavy grant, START and END to the Desk and vc. After it, dc's 20261203 harness run dirs go, on vc's word then. Size M."
+  }
+}
