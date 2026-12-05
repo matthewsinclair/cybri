@@ -1,0 +1,15 @@
+{
+  "id": "01M92TTVBD0X9ATJNPH1VE08DQ",
+  "ts": "2026-12-05T10:08:43.373Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Two allow lines in the names file of the push scan, for package 2bc7's push (decision 174, ST9bc6d82). The scan found the systemd unit name of the user manager of the account cybri (uid 950) on line 148 of native/nix/worker/vm.nix and line 14 of native/nix/worker/vm-report.bash, and read it as an email address. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 09:48:01Z and answered at 10:07:53Z by vc's session record: \"Allow lines, push (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. vc added one allow line for each exact line, the scan was clean, and vc pushed main at ee848cf0 to local and upstream at 10:08Z. The other option was a rewrite by dc that builds the name from the uid."
+  }
+}

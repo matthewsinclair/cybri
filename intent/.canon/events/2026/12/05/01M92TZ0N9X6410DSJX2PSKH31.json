@@ -1,0 +1,15 @@
+{
+  "id": "01M92TZ0N9X6410DSJX2PSKH31",
+  "ts": "2026-12-05T10:10:59.881Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Where package 2bc7's VM proof runs (ST9bc6d82, AC-2bc7c49e.1 and .2). kovacs has no /dev/kvm (decision 172). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 10:09:43Z and answered at 10:10:39Z by vc's session record: \"Nested virt on kovacs (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. kovacs is shut down, the Parallels setting for nested virtualisation is turned on, and kovacs is started again, by rhadamanth-sysadm and kovacs-sysadm. dc's driver vm-proof.zsh runs unchanged at full speed. The run itself gets its own notice, kovacs-sysadm's ACK, and hv's go. The other options were qemu emulation on kovacs, qemu on a Mac host, and a cloud Linux host."
+  }
+}

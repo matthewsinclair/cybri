@@ -1,0 +1,15 @@
+{
+  "id": "01M92TZ0KSJGDFCGERTX3YF15D",
+  "ts": "2026-12-05T10:10:59.833Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The fix of vc's board text for decision 175. Its first wording quoted the systemd unit name, so the names scan stopped the board push. The text was in one local commit of vc, a4b55835, on no remote, with nothing on top. hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 10:09:43Z and answered at 10:10:39Z by vc's session record: \"Reset and reword (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. vc kept a bundle of main in its scratch, took a4b55835 off main with git reset --mixed to ee848cf0, reworded decision 175 in its uncommitted event, and commits it again. This word covers that one reset. The other option was 3 more allow lines."
+  }
+}
