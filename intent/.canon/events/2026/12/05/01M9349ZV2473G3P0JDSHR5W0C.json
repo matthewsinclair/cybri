@@ -1,0 +1,15 @@
+{
+  "id": "01M9349ZV2473G3P0JDSHR5W0C",
+  "ts": "2026-12-05T12:54:16.674Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The image scan's rule for findings in compiled package files (group 3 of decision 182). The premise of decision 182's option, that a narrower pattern (a full key body or a full hash) removes the false matches, proved false: cc read the real files, and libgnutls holds 8 full PEM private keys (its self-test keys) and openssh's sshd-auth and sshd-session hold a full-form bcrypt dummy hash. cc ruled for a list in the tree of known findings: each entry names a store name with its version and no hash, a path in the package, a kind, and a reason; the scan prints known: lines and counts them apart; an entry that a whole run does not meet is exit 2, so a version bump fails closed; the patterns and the plants do not change; skipping ELF files and tighter patterns are refused. vc put it to hv again in a question dialog at 12:50:39Z by the session record, and hv answered at 12:54:04Z: \"Known-findings list (Recommended)\". The option: dc adds the list with cc's five cases to decision 182's one fix bank, with one proof chain (size M in all); the rerun goes as decision 182 says; each package bump needs a reviewed list change. Source: hv, in vc's window. Wording: vc's."
+  }
+}
