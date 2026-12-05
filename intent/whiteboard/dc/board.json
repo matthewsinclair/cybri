@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "697b7520-38fb-4a7c-9986-b4797819bd64",
-    "heartbeat_at": "2026-12-05T05:45:41.409Z",
+    "heartbeat_at": "2026-12-05T07:06:38.294Z",
     "status": "active",
-    "focus": "dc, 2026-12-05 05:45Z by date -u: notice 4 with the Desk for kovacs-sysadm (todo 37); the batch landed (d1ba2c92, d3ec3e62); 2bc7 starts with cc's rulings (todo 38).",
+    "focus": "dc, 2026-12-05 07:06Z by date -u: the kovacs remove is done (notice 4, 06:43Z; kovacs-sysadm's after-check clean). Now: 2bc7, the worker layer (todo 38), from cc's rulings.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -753,7 +753,8 @@
       "kind": "todo",
       "seq": 37,
       "text": "One remove of acts 2, 3, and 4 on kovacs, in one act and one notice (notice 4), by hv's decisions 139 and 150 (form (a); the crates stay); hv's go relayed by the Desk on 2026-12-05 at 05:15:22Z. It takes act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4 (act 4's three runs, run 3's clone too), act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made. Act 3's job records come to rhadamanth in its first call (A1), before anything goes. Harness run 8 was green on 2026-12-05 (t-remove-run 100/0, t-remove 346/0, driver 16bf5621, which waits for a new stamp after run 7's red). Files in dc's scratch, 20261205/remove/final-2: notice-4.txt c5e946d4, remove-acts.zsh bf13caa2, remove-acts-run.zsh 3a169521. The notice is with the Desk for its relay to kovacs-sysadm. Next: kovacs-sysadm's ACK and answers, the copy of the driver, one heavy grant, START and END to the Desk and vc. After it, dc's 20261203 harness run dirs go, on vc's word then. Size M.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T07:06:38.163Z",
       "recorded_at": "2026-12-03T08:36:35.106Z",
       "edited_at": "2026-12-05T05:45:41.312Z"
     },

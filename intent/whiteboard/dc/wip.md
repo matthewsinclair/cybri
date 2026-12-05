@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 697b7520-38fb-4a7c-9986-b4797819bd64
-heartbeat_at: 2026-12-05 05:45Z
+heartbeat_at: 2026-12-05 07:06Z
 status: active
-focus: "dc, 2026-12-05 05:45Z by date -u: notice 4 with the Desk for kovacs-sysadm (todo 37); the batch landed (d1ba2c92, d3ec3e62); 2bc7 starts with cc's rulings (todo 38)."
+focus: "dc, 2026-12-05 07:06Z by date -u: the kovacs remove is done (notice 4, 06:43Z; kovacs-sysadm's after-check clean). Now: 2bc7, the worker layer (todo 38), from cc's rulings."
 claims: []
 ---
 
@@ -17,7 +17,6 @@ _(none)_
 
 ## TODO
 
-- One remove of acts 2, 3, and 4 on kovacs, in one act and one notice (notice 4), by hv's decisions 139 and 150 (form (a); the crates stay); hv's go relayed by the Desk on 2026-12-05 at 05:15:22Z. It takes act 2's install of 7560d48d with both key lines, the dirs of acts 2 to 4 (act 4's three runs, run 3's clone too), act 4's names in /nix/store and in /tmp, and nix's places in HOME that act 4 made. Act 3's job records come to rhadamanth in its first call (A1), before anything goes. Harness run 8 was green on 2026-12-05 (t-remove-run 100/0, t-remove 346/0, driver 16bf5621, which waits for a new stamp after run 7's red). Files in dc's scratch, 20261205/remove/final-2: notice-4.txt c5e946d4, remove-acts.zsh bf13caa2, remove-acts-run.zsh 3a169521. The notice is with the Desk for its relay to kovacs-sysadm. Next: kovacs-sysadm's ACK and answers, the copy of the driver, one heavy grant, START and END to the Desk and vc. After it, dc's 20261203 harness run dirs go, on vc's word then. Size M. (edited)
 - Other items of dc. (1) 2bc7, the worker layer: one NixOS module and one real job in a local VM (hv's decisions 163, 165, and 169: it may start). cc's rulings: cc's scratch, 20261204/2bc7/rulings.md 1fea1233 (one account, decision 165; cc released its hold 14). dc's plan: plan-2bc7-2.md 194c80fd in dc's scratch, 20261203. First dc sends cc its questions on the four rulings and writes the module's text, with no slot. The read on kovacs (/dev/kvm) and the act on kovacs come after the remove (todo 37). Size L. (2) The gyges install at cybri/0.2, and cybri-top on PATH: a question for hv after the cut. (3) cc's hold 13 (act 3's answers) waits for todo 37. The three XS doc fixes landed in the batch of decision 169 as d3ec3e62. (edited)
 
 ## Holds
