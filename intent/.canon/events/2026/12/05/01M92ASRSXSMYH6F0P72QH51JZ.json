@@ -1,0 +1,15 @@
+{
+  "id": "01M92ASRSXSMYH6F0P72QH51JZ",
+  "ts": "2026-12-05T05:28:30.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri's work after v0.1.0 starts, and vc pushes the board commits (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-05, asked at 05:16:23Z and answered at 05:28:21Z by vc's session record, with all three options chosen: \"2bc7 worker layer (Recommended)\", \"Small items (Recommended)\", and \"Push board commits (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. One: dc builds package 2bc7, the worker layer, with cc's rulings (decision 165). Two: ic's issue I36eb60d, dc's three doc fixes (todo 38), and cc's todo 26 land in one batch. Three: vc pushes the local board-only commits by its scanned push. Each run takes its own Desk slot."
+  }
+}
