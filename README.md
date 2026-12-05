@@ -4,7 +4,7 @@ Cybri lets one coding agent direct many runs on remote hosts. A daemon, cybrid, 
 
 ## Status
 
-Cybri is not ready for use, and it has no release. Its build spike (ST1d6c2e2) ended in a go on 2026-12-01 and is complete. Work goes on in ST9bc6d82, the Agentic Build Swarm, under `intent/`.
+Cybri is not ready for use, and its newest release is v0.1.0. Its build spike (ST1d6c2e2) ended in a go on 2026-12-01 and is complete. Work goes on in ST9bc6d82, the Agentic Build Swarm, under `intent/`.
 
 Do not run cybrid on a host that matters. It runs work for a remote agent as cybrid's own user, and no sandbox, network rule, or account of its own is built. A time bound and a process group hold each task. Memory has a limit on Linux only, when the host's policy sets one.
 

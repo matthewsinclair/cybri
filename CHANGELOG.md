@@ -2,7 +2,7 @@
 
 This file lists each release of Cybri, newest first. Its form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Cybri's versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-05
 
 The first release of Cybri. Cybri lets one coding agent direct many runs on remote hosts. It is not ready for use. Do not run cybrid on a host that matters: it runs work for a remote agent as cybrid's own user, and no sandbox, network rule, or account of its own is built.
 
