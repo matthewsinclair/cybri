@@ -160,10 +160,18 @@
           zsh
         ];
 
-      # The source of devbin's howto run 2 (2e26e1949b97), the job of the
-      # worker's VM proof. It waits for hv's ruling on where Nix fetches it
-      # from, so the VM and its scan checks do not build until then.
-      devbinSource = throw "the source of devbin's howto run 2 waits for hv's ruling (2bc7): the VM proof cannot build yet";
+      # devbinSource <pkgs>: the tree of devbin's howto run 2 (2e26e1949b97),
+      # the job of the worker's VM proof, from devbin's public repository,
+      # where the tags cybri/howto-run1 and cybri/howto-run2 hold it (hv's
+      # decision 173). The hash is of the tree, so a moved tag cannot change it.
+      devbinSource =
+        pkgs:
+        pkgs.fetchFromGitHub {
+          owner = "matthewsinclair";
+          repo = "devbin";
+          rev = "2e26e1949b97234abee1f6c94bc0aac026a9e182";
+          hash = "sha256-QCDgwWUYycfhSqznkaeGNE0DvLKldco/ByKNAvm/lfE=";
+        };
 
       # workerVm <system> [<module>]: the NixOS system of the worker's VM
       # proof: the worker module, worker/vm.nix, and one more module, eg a

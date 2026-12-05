@@ -43,7 +43,7 @@ let
       }
       ''
         set -eu
-        cp -R ${devbinSource} work
+        cp -R ${devbinSource pkgs} work
         chmod -R u+w work
         cd work
         export HOME=$TMPDIR GIT_CONFIG_NOSYSTEM=1
