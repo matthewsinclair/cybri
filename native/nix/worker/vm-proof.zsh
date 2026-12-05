@@ -115,16 +115,19 @@ trap 'cleanup; exit 130' INT
 trap 'cleanup; exit 143' TERM
 
 # boot <run dir> <site json>: start the VM with these facts, and wait for the
-# reporter's boot.txt.
+# reporter's boot.txt. The VM's run script takes $run/tmp as its TMPDIR
+# itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that its
+# virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them first.
 boot() {
   local run=$1 i
   mkdir -p $run/site $run/report $run/tmp
+  bash $here/sun-path.bash $run/tmp $out/links/vm/vm/bin/run-${vm_name}-vm >>$log || die "the VM's sockets have no room under $run/tmp (proof.log)"
   chmod 0700 $run/site
   cp $2 $run/site/site.json
   current_run=$run
   (
     cd $run
-    NIX_DISK_IMAGE=$run/worker.qcow2 TMPDIR=$run/tmp CYBRI_VM_SITE=$run/site CYBRI_VM_REPORT=$run/report \
+    NIX_DISK_IMAGE=$run/worker.qcow2 TMPDIR=$run/tmp USE_TMPDIR=1 CYBRI_VM_SITE=$run/site CYBRI_VM_REPORT=$run/report \
       exec $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
   ) &
   vm_pid=$!

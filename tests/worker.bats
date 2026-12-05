@@ -19,6 +19,9 @@
 #   and stops at an entry that no file meets.
 # - the image's git is gitMinimal, in suiteTools and in cybrid's path, so
 #   git's doc output stays out of the image (hv's decision 184).
+# - sun-path.bash checks that the VM's virtiofs sockets fit in a Unix
+#   socket's path, and vm-proof.zsh's boot runs it on the TMPDIR that it
+#   gives the VM with USE_TMPDIR (hv's decision 185).
 # Each plant is made in the test's own temp dir, so the tree holds no text
 # of a secret. The test needs the release build of bin/devbin build, and
 # fails with no build: it never skips.
@@ -359,4 +362,71 @@ nix_list() {
   ! grep -qx git <<<"$tools" || false
   grep -qx pkgs.gitMinimal <<<"$path"
   ! grep -qx pkgs.git <<<"$path" || false
+}
+
+# run_script <file>: a fake run script of the VM, with the qemu words of
+# NixOS's qemu-vm module for the proof's shares and its own.
+run_script() {
+  local tag
+  {
+    printf '#!/bin/sh\nexport NIX_VIRTIOFS_DIR=$(mktemp -d)\nexec qemu \\\n'
+    for tag in cybri-report cybri-site nix-store shared xchg; do
+      printf '    -chardev socket,id=%s,path=$NIX_VIRTIOFS_DIR/%s \\\n' "$tag" "$tag"
+      printf '    -device vhost-user-fs-pci,chardev=%s,tag=%s \\\n' "$tag" "$tag"
+    done
+    printf '    "$@"\n'
+  } >"$1"
+}
+
+# OUT4: the form of the out dir of the VM proof's run 4 on kovacs, with an
+# account name of the same length. Its first boot failed at a socket path of
+# 109 bytes, under the old TMPDIR form.
+OUT4=/home/agent/work/cybri-dc/vm/out-20261205T135441Z
+
+@test "sun-path.bash passes run 4's boot dir as the run script's own TMPDIR, and stops at the old form with nix-vm.XXXXXXXXXX in it" {
+  local now old
+  now=$OUT4/boot-good/tmp/tmp.XXXXXXXXXX/cybri-report
+  old=$OUT4/boot-good/tmp/nix-vm.XXXXXXXXXX/tmp.XXXXXXXXXX/cybri-report
+  [ "${#now}" -le 107 ] && [ "${#old}" -gt 107 ]
+  run_script "$T/run-vm"
+  run bash "$WORKER/sun-path.bash" "$OUT4/boot-good/tmp" "$T/run-vm"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "sun-path: the longest socket, $now, is ${#now} bytes of 107" ]
+  run bash "$WORKER/sun-path.bash" "$OUT4/boot-good/tmp/nix-vm.XXXXXXXXXX" "$T/run-vm"
+  printf '%s\n' "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == "sun-path: the socket $old is ${#old} bytes, over the 107 that Linux allows"* ]]
+}
+
+@test "sun-path.bash passes a socket path of 107 bytes and stops at one of 108" {
+  local rest dir
+  run_script "$T/run-vm"
+  rest=/tmp.XXXXXXXXXX/cybri-report
+  dir=/$(printf 'd%.0s' $(seq $((107 - ${#rest} - 1))))
+  run bash "$WORKER/sun-path.bash" "$dir" "$T/run-vm"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *", is 107 bytes of 107" ]]
+  run bash "$WORKER/sun-path.bash" "${dir}d" "$T/run-vm"
+  printf '%s\n' "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *" is 108 bytes, over the 107 that Linux allows"* ]]
+}
+
+@test "sun-path.bash cannot pass a run script that names no socket, or one it cannot read" {
+  printf '#!/bin/sh\nexec qemu "$@"\n' >"$T/no-sockets"
+  run -2 bash "$WORKER/sun-path.bash" /short "$T/no-sockets"
+  [[ "$output" == *"names no virtiofs socket"* ]]
+  run -2 bash "$WORKER/sun-path.bash" /short "$T/none"
+  run -2 bash "$WORKER/sun-path.bash" /short
+}
+
+@test "vm-proof.zsh's boot gives the run script its TMPDIR with USE_TMPDIR, and checks that same dir with sun-path.bash first" {
+  local boot
+  boot="$(sed -n '/^boot() {$/,/^}$/p' "$WORKER/vm-proof.zsh")"
+  printf '%s\n' "$boot"
+  grep -q 'bash \$here/sun-path.bash \$run/tmp \$out/links/vm/vm/bin/run-\${vm_name}-vm ' <<<"$boot"
+  grep -q ' TMPDIR=\$run/tmp USE_TMPDIR=1 ' <<<"$boot"
+  [ "$(grep -n 'sun-path.bash' <<<"$boot" | cut -d: -f1)" -lt "$(grep -n 'exec \$out/links/vm/vm/bin/run-' <<<"$boot" | cut -d: -f1)" ]
 }

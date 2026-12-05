@@ -94,6 +94,8 @@ zsh native/nix/worker/vm-proof.zsh <out dir>
 
 The out dir must be new and outside the clone. The driver builds the VM, which needs the image's scan, and the four planted images, which must fail. It boots the VM with one agent key of the host, and, as that agent through fatline, gets the worker's facts, sends one commit on top of the seed of devbin's repository, and runs one job: devbin's howto run 2 of the spike's step 1 proof, whose counts and verdict must be the task list's (AC-2bc7c49e.1). It then boots the VM twice more, each with one bad fact, and checks that the keys step fails with that fact's own line and that sshd does not start. It stops each VM at the step's end and at each exit. It leaves the out dir, with each VM's disk and report, and the store paths that `builds.txt` names.
 
+Each boot gives the VM's run script `<boot dir>/tmp` as its `TMPDIR`, with `USE_TMPDIR` set, so that the script makes no `nix-vm.XXXXXXXXXX` dir in it. The script's virtiofsd daemons listen on Unix sockets at `<TMPDIR>/tmp.XXXXXXXXXX/<share tag>`, and Linux allows such a path 107 bytes. Before each boot, `worker/sun-path.bash` checks the longest one, and the proof stops with a clear line when it is too long. Use a shorter out dir then. The run script also makes the VM's 16 GiB raw disk in `TMPDIR` before it converts it, so the out dir must not be on a small tmpfs.
+
 The job's source, devbin's howto run 2, comes from devbin's public repository by its revision and a fixed hash of its tree (hv's decision 173).
 
 ## Lock the flake
