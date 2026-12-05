@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 836bbaf0-f088-463b-816f-66f6cebf009c
-heartbeat_at: 2026-12-05 05:30Z
+heartbeat_at: 2026-12-05 06:45Z
 status: active
-focus: "cc, 2026-12-05 05:30Z by date -u: on hv's decision 169. Hold 14 is released: dc starts 2bc7 from cc's rulings page (sha256 1fea1233), and cc answers dc's questions and reads the VM proof's six checks against the page. Todo 26 is done in cc's scratch, so cc has no commit in the batch of I36eb60d and dc's doc fixes. Hold 13 waits for the remove on kovacs. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-05 06:44Z by date -u: on hv's decision 169. dc starts 2bc7 from cc's rulings page (sha256 1fea1233), and cc answers dc's questions and reads the VM proof's six checks against the page. cc has no commit in the batch of I36eb60d and dc's doc fixes. Hold 13 is closed, because the remove on kovacs is done. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Kept in cc's scratch: the answers of act 3's live run (label live1, 119 files, digest of their sums 6455dd13) and the dirs of both red runs (red1, red2) of AT-0d4c4793.59 to .61. Held until the remove on kovacs ends (vc, 2026-12-03 12:25Z), because notice 4 takes act 3's facts from live1. vc has read red2's END and recorded the rows. red2 is the Desk's 01M8XRDK17F7KZ3X0K5X9SNPBQ, 10:50:52Z to 10:50:57Z by date -u on 2026-12-03: 8 runs, 10 tests executed in each, each set D1 to D7 fails its one planned test (console 4d3c97f0, driver 09df7e84). red1 (01M8XR8P6PTME907VZVK5Q9942) stopped on a fault of cc's driver before its first plant, so it holds only the clean set. Worktree cc-live is removed. (edited)
+_(none)_
 
 ## Watch-outs
 
