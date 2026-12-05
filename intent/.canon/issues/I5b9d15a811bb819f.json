@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5b9d15a811bb819f",
+  "origin": "01M92QQXYN10QE5F3DP5M4SEDZ",
+  "realised": true,
+  "slug": "a-host-with-no-approver-parks-a-job-that-no-gran",
+  "title": "A host with no approver parks a job that no grant can release",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-05",
+  "reporter": "Matthew Sinclair",
+  "body": "A host whose policy has no approver (`approver` null) still parks a job whose verb is above the caller's ceiling. No grant can come, so the job stays parked until the caller cancels it.\n\nFound by dc's build check for package ST9bc6d82/2bc7 (the worker's cases file), at main 8f0ea60d. `cybrid cases` places core's publish verb and the local caller's build verb in their lane with `waits: true`. A worker's policy has no approver (cc's 2bc7 ruling 4).\n\nWhat it costs:\n\n- The job never runs, so no rule breaks. The caller gets no refusal, and waits for a grant that cannot come.\n- A parked job is in no lane (host/admission.rs, `Asked::Dequeued`), and its bound does not count the time it is parked (model/state.rs). So each such job stays in the book and in the state directory until a cancel.\n\nFix: at admission, a host with no approver refuses a job that would park, with its own refusal code. `cybrid cases` then gives `refused` for those cases, and the worker's cases file expects it. Size S, cc, in a code cycle after 2bc7. Until then, 2bc7's cases assert that these jobs are not placed with `waits: false`.\n"
+}

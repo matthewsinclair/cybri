@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "836bbaf0-f088-463b-816f-66f6cebf009c",
-    "heartbeat_at": "2026-12-05T08:36:26.570Z",
+    "heartbeat_at": "2026-12-05T08:37:55.228Z",
     "status": "active",
     "focus": "cc, 2026-12-05 08:36Z by date -u: FOLDED for fold order 42 and holding. No doing, todo, or hold item. Open: dc's questions on the 2bc7 rulings (page sha256 1fea1233, hv's decisions 163 and 165) have not come; cc answers them and reads the VM proof's six checks against the page. No WIP outside git. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],

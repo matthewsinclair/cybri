@@ -1,0 +1,15 @@
+{
+  "id": "01M92QQXYN10QE5F3DP5M4SEDZ",
+  "ts": "2026-12-05T09:14:42.006Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I5b9d15a811bb819f"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A host with no approver parks a job that no grant can release"
+  }
+}
