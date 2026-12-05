@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 697b7520-38fb-4a7c-9986-b4797819bd64
-heartbeat_at: 2026-12-05 07:06Z
+heartbeat_at: 2026-12-05 08:36Z
 status: active
-focus: "dc, 2026-12-05 07:06Z by date -u: the kovacs remove is done (notice 4, 06:43Z; kovacs-sysadm's after-check clean). Now: 2bc7, the worker layer (todo 38), from cc's rulings."
+focus: "dc, 2026-12-05 08:36Z by date -u: folded on fold order 42 (quick), holding. Open: 2bc7 (todo 38; notes in dc's scratch, 20261205/2bc7/STATE.md; nothing built), the gyges question for hv, cc's hold 13."
 claims: []
 ---
 
