@@ -1,0 +1,17 @@
+{
+  "id": "01M94VZQF2F0NPR7306017993Q",
+  "ts": "2026-12-06T05:07:20.674Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's go, sent live at 05:06Z by date -u. One: run 5 of notice 7 (67414b81, rev 2ee6829c) goes, by hv's go in the Desk's window (hv's decision 186): the copy only after kovacs-sysadm's yes, the heavy slot (alone, tag kovacs, bound 8100 s) after its ACK, one run, no push, END to the Desk and to vc, and proof.log to cc for hold 15. Two: while the run waits, draft the question on the gyges install at cybri/0.2 and cybri-top on hv's PATH (premise, cost, and who for each option; XS, no run) and send it to vc. Three: your five landed branches wait for hv's word on vc's cleanup list; git cherry shows each one's commit on main by patch-id. Four: vc started 2bc7's record (intent wp start); you do nothing for it.",
+    "fyi": false,
+    "re": "2026-12-06 05:03Z",
+    "recipient": "dc"
+  }
+}

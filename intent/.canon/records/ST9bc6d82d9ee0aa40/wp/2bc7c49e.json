@@ -3,7 +3,7 @@
   "origin": "01M8F45NCANJ8CZQ6V1T4HS5DW",
   "title": "Worker layer: one NixOS module that runs cybrid, proven by one real job in a local VM",
   "scope": "M",
-  "status": "not-started",
+  "status": "wip",
   "objective": "Write the worker layer as one NixOS module. It runs cybrid as a system service under an account of its own. It also holds the agents' keys in a file that no task can write, sshd with the forced command, the firewall, and the Nix settings. Build a VM from the module on a Linux host, and run one real job through fatline in it. The module is the single definition of a worker, for a cloud image now and for a microVM guest later. The real cybrid takes the place of the note's stub daemon, because a stand-in that is kinder than the real tool hides defects. It needs the Nix packages, the SOE version in facts, and the spike's steps 2 and 5 (fatline, and an identity for each key). It also needs hv's ruling on who installs cybrid on a worker. Owner: dc, with cc for the accounts.",
   "body": "",
   "preamble": ""

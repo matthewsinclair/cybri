@@ -1,0 +1,17 @@
+{
+  "id": "01M94VZW6Z3SCRF3KN16H619TJ",
+  "ts": "2026-12-06T05:07:25.535Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's go, sent live at 05:06Z by date -u: agree with cc the shape and transport of the new refusal code for I5b9d15a when cc sends it (you own the shape, cc the meaning); no run, no bank. Otherwise hold. cybri-top on hv's PATH waits for hv's word: dc drafts that question, and vc puts it to hv. The follow mode is vc's todo 27, for a later round with hv.",
+    "fyi": true,
+    "re": "2026-12-06 05:02Z",
+    "recipient": "ic"
+  }
+}

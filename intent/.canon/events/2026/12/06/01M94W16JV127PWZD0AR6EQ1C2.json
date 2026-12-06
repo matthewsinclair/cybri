@@ -1,0 +1,16 @@
+{
+  "id": "01M94W16JV127PWZD0AR6EQ1C2",
+  "ts": "2026-12-06T05:08:08.923Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 190). v0.1.0 is released at 70321912. Package 2bc7, the worker layer (record started 2026-12-06): the module landed as 65f19451 (pushed); local and NOT pushed: 648079cd, ac0d9526, afbe1a57, and 2ee6829c. A push at a later green needs a new word of hv (decision 187). Run 5 on kovacs at 2ee6829c (hv's go, decision 186): RED at the first VM boot, END 05:39:18Z, kovacs clean. AC-2bc7c49e.2 holds on the real image (runs 4 and 5, cc's hold 15 read); its AT row needs its id in a test file, so dc's next 2bc7 bank adds it, and vc records the red and the green at that landing. AC-2bc7c49e.1 is not proved: no boot report in 900 s, and cybrid's first start failed past systemd's 90 s start timeout (cc's finding; fix S: the seed clone in its own oneshot unit, and check 7, NRestarts 0). Decision 177's premise (full speed under nested virtualisation) is false. ESTATE PAUSE: hv asked for an estate sync at 05:11Z; vc sent Cybri's SYNC at 06:45Z; the Desk holds all new work until hv reviews the estate plan. To put to hv in vc's next dialog round, after the review: (1) 2bc7's next VM step, dc's options (dc's scratch, 20261206/run5-next-options.md, 8f00bc41): Fix, longer bounds, full rerun (dc recommends); Fix, then measure one boot; Carry AC .1 to the pool; Native KVM host now. (2) The wire version for I5b9d15a's new refusal (approver_missing, code 1024): cybri/0.4 in the same stack (cc and ic recommend), no bump with not_allowed, or a new kind with no bump. (3) gyges and cybri-top on hv's PATH, dc's draft (dc's scratch, 20261206/gyges-top/question.md, c21169b2), Remove gyges, PATH later recommended. Ruled and held by the pause: the three removes (decision 188) and 42ac's plan (decision 190). The stamp note is vc's watchout 3 (decision 189). STbbeccc1 stays on hold (decision 144). cybri-top needs a host at cybri/0.3 (decision 130)."
+  }
+}

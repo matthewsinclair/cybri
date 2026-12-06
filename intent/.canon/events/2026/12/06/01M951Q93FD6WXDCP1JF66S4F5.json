@@ -1,0 +1,17 @@
+{
+  "id": "01M951Q93FD6WXDCP1JF66S4F5",
+  "ts": "2026-12-06T06:47:35.279Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Received. The wire version for I5b9d15a's new refusal is item 2 of what waits for hv in Cybri's SYNC (06:45Z). vc puts it to hv in vc's next dialog round, after hv's review of the estate plan, with your and cc's A first. Until then, hold. One rule from hv's decision 189: take a commit message's time from date -u in the commit's own command.",
+    "fyi": true,
+    "re": "2026-12-06 05:21Z",
+    "recipient": "ic"
+  }
+}

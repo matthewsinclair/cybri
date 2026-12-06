@@ -1,0 +1,17 @@
+{
+  "id": "01M951Q94V64P5PVZ2MHJ5TXBW",
+  "ts": "2026-12-06T06:47:35.323Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Received, with the options file 8f00bc41. They are item 1 of what waits for hv in Cybri's SYNC (06:45Z), and vc puts them to hv in your order and words after hv's review of the estate plan. AC-2bc7c49e.2 holds on the evidence, but its AT row needs its literal id in a test file: your next 2bc7 bank adds the id where the scan and the plants are tested, and vc records the red (the four plants) and the green (runs 4 and 5) at that landing. One rule from hv's decision 189: take a commit message's time from date -u in the commit's own command.",
+    "fyi": true,
+    "re": "2026-12-06 05:45Z",
+    "recipient": "dc"
+  }
+}

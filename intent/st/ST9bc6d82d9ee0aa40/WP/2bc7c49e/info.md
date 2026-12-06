@@ -2,7 +2,7 @@
 wp_id: WP-2bc7
 title: Worker layer: one NixOS module that runs cybrid, proven by one real job in a local VM
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-2bc7: Worker layer: one NixOS module that runs cybrid, proven by one real job in a local VM

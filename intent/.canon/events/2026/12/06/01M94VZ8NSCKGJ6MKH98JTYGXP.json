@@ -1,0 +1,15 @@
+{
+  "id": "01M94VZ8NSCKGJ6MKH98JTYGXP",
+  "ts": "2026-12-06T05:07:05.529Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Run 5 of package 2bc7's VM proof on kovacs, by notice 7 (ST9bc6d82, notice sha256 67414b81, revision 2ee6829c). hv gave the go in the Desk's window, and gladstone-desk relayed it to vc; the Desk read it at 2026-12-06 05:05:40Z by date -u: \"yes, rerun notice 7 on kovacs\". hv's words are in double quotes, and the rest is vc's wording. The Desk sent the notice to kovacs-sysadm through rhadamanth-sysadm at 05:06Z. dc copies to kovacs only after kovacs-sysadm's yes, and asks the Desk for the heavy slot (alone, tag kovacs, bound 8100 s) after its ACK. One run. No push. vc gave dc the go at 05:06Z. AC-2bc7c49e.1 closes on run 5's green, and .2 with cc's hold 15 read. Each push still waits for hv's word."
+  }
+}

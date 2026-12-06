@@ -1,0 +1,15 @@
+{
+  "id": "01M951N4THRMBZ9ZKK3VCP7K6K",
+  "ts": "2026-12-06T06:46:25.361Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Commit messages whose stamp is later than the commit's own time. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"Leave and annotate (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The three unpushed commits 91959fe4, 1ff69974, and 7d51e750 go out as they are, with no rebase, so notice 7 and run 5's record keep their revision. vc writes one note on its board that names all 13 such commits on main (3 unpushed, 10 pushed), each message time, and each commit time from git, marked not read from a clock. vc tells each seat to take a message's time from date -u in the commit's own command."
+  }
+}

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: a237a796-797b-4fd7-9be8-5c1a887aa344
-heartbeat_at: 2026-12-05 17:13Z
+session_id: 425b5011-b62b-4a2d-a95e-c3338732ab28
+heartbeat_at: 2026-12-06 06:47Z
 status: active
-focus: "vc, 2026-12-05 17:13Z by date -u: FOLD ORDER 44, closed for the day. 2bc7: run 5 on kovacs at 2ee6829c waits for hv's go through the Desk (notice 7, 67414b81)."
+focus: "vc, 2026-12-06 06:47Z by date -u: ESTATE PAUSE until hv reviews the estate plan (Desk, 05:11Z). Run 5 of 2bc7 is RED at the first VM boot; three questions for hv wait for the review: 2bc7's next VM step, the wire version, gyges and cybri-top."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST9bc6d82 after v0.1.0 (hv decisions 166 to 185, 2026-12-05). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module landed as 65f19451 (pushed); then, all local and NOT pushed (a code push needs hv's word): 648079cd (devbin source), ac0d9526 (nixpkgs source and docs out of the image, a list of 5 known findings, decisions 182 and 183), afbe1a57 (gitMinimal, decision 184), and 2ee6829c (short TMPDIR for the VM's virtiofs sockets and a path check, decision 185). VM proof runs on kovacs by notice 7: run 1 stopped on a driver pattern; run 2 RED, 60 scan findings; run 3 RED, 2 findings (git-doc); run 4 proved AC-2bc7c49e.2 on the real image (0 findings, 5 known, 4 plants stop) and failed at the first boot on a 109-byte socket path. kovacs is clean after each run. Open: (1) run 5 at 2ee6829c: notice 7 sha256 67414b81 is with the Desk; the Desk asks hv once in its window; then kovacs-sysadm's ACK and the grant. AC-2bc7c49e.1 closes on its green, and .2 with cc's hold 15 read. (2) hv's list from the cleanup: Intent's 5 oldest backups (the permission check refused vc's remove), cc's 5 KB bundle of devbin 4c74669c, and git branch -D of dc's landed branches dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, dc/2bc7-sun. (3) the stamp in commit 91959fe4's message reads 12:57Z, and the clock read 12:55Z; it is local, and an amend needs hv's word. (4) STbbeccc1 stays on hold (decision 144). (5) cybri-top needs a host at cybri/0.3 (decision 130). (6) cc's I5b9d15a (low) after 2bc7. HELD by FOLD ORDER 44 (quick, 17:12Z), the close-down for the day. (edited)
+- ST9bc6d82 after v0.1.0 (hv decisions 166 to 190). v0.1.0 is released at 70321912. Package 2bc7, the worker layer (record started 2026-12-06): the module landed as 65f19451 (pushed); local and NOT pushed: 648079cd, ac0d9526, afbe1a57, and 2ee6829c. A push at a later green needs a new word of hv (decision 187). Run 5 on kovacs at 2ee6829c (hv's go, decision 186): RED at the first VM boot, END 05:39:18Z, kovacs clean. AC-2bc7c49e.2 holds on the real image (runs 4 and 5, cc's hold 15 read); its AT row needs its id in a test file, so dc's next 2bc7 bank adds it, and vc records the red and the green at that landing. AC-2bc7c49e.1 is not proved: no boot report in 900 s, and cybrid's first start failed past systemd's 90 s start timeout (cc's finding; fix S: the seed clone in its own oneshot unit, and check 7, NRestarts 0). Decision 177's premise (full speed under nested virtualisation) is false. ESTATE PAUSE: hv asked for an estate sync at 05:11Z; vc sent Cybri's SYNC at 06:45Z; the Desk holds all new work until hv reviews the estate plan. To put to hv in vc's next dialog round, after the review: (1) 2bc7's next VM step, dc's options (dc's scratch, 20261206/run5-next-options.md, 8f00bc41): Fix, longer bounds, full rerun (dc recommends); Fix, then measure one boot; Carry AC .1 to the pool; Native KVM host now. (2) The wire version for I5b9d15a's new refusal (approver_missing, code 1024): cybri/0.4 in the same stack (cc and ic recommend), no bump with not_allowed, or a new kind with no bump. (3) gyges and cybri-top on hv's PATH, dc's draft (dc's scratch, 20261206/gyges-top/question.md, c21169b2), Remove gyges, PATH later recommended. Ruled and held by the pause: the three removes (decision 188) and 42ac's plan (decision 190). The stamp note is vc's watchout 3 (decision 189). STbbeccc1 stays on hold (decision 144). cybri-top needs a host at cybri/0.3 (decision 130). (edited)
 
 ## TODO
 
@@ -28,6 +28,7 @@ _(none)_
 ## Watch-outs
 
 - An announce from vc is refused: vc's inbox to ac holds 20 live messages, which is the bound, and ac was never started, so nobody clears it. It stays by hv's decision 31: vc sends each seat its own FYI with wb ask and --fyi. Intent's issue Ie5462d5 (low) holds the fix, with no sequence yet. (edited)
+- Stamps not read from a clock: 13 commit messages on main carry a time later than the commit's own time in git (TZ=UTC), so that time was not read from a clock before the commit. By hv's decision 189 they stay as they are, and this note marks them. Unpushed: 7d51e750 (says 2026-12-05 17:14Z, made 17:13:40Z), 91959fe4 (says 12:57Z, made 12:55:03Z), and 1ff69974 (says 12:49Z, made 12:48:00Z). Pushed: e55930b9 (says 2026-12-05 05:46Z, made 05:45:56Z), 657f49b5 (says 05:17Z, made 05:16:29Z), 8eed6e2b (says 2026-11-30 15:57Z, made 15:56:31Z), f3a353ab (says 2026-11-29 13:43Z, made 13:42:53Z), af1313bd (says 09:27Z, made 09:26:40Z), f748cecd (says 06:16Z, made 06:15:14Z), 5b926fdd (says 2026-11-28 05:24Z, made 05:23:44Z), dbe6e550 (says 2026-11-27 18:59Z, made 18:58:08Z), 4df9b896 (says 18:50Z, made 18:48:55Z), and a214af72 (says 17:58Z, made 17:57:57Z). The rule for each seat: take a message's time from date -u in the commit's own command, and never write a time that a clock did not give.
 
 ## Decisions
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M94VZW5P5NC5DZAXFQ026RX8",
+  "ts": "2026-12-06T05:07:25.494Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's go, sent live at 05:06Z by date -u. One: hold 15 stands; dc sends run 5's proof.log at its END (hv's decision 186). Two: go on A for I5b9d15a: draft the fix and its tests in a worktree in your scratch on main's tip, no run, no bank; agree the refusal code's shape with ic before any bank; the fix rides the next code cycle, which waits for hv's word. Three: send vc two reads by message, no run: (a) your 5 KB bundle of devbin 4c74669c: what it holds, and where else that commit is kept; (b) 42ac: can your rulings page start now with no slot, does any part wait for run 5's green, its size, and the full cycles it needs (proof chain, VM run on kovacs, install).",
+    "fyi": false,
+    "re": "2026-12-06 05:03Z",
+    "recipient": "cc"
+  }
+}
