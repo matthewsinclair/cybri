@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 4817a6af-4458-423e-ba6f-61ce47e308f2
-heartbeat_at: 2026-12-06 06:50Z
+heartbeat_at: 2026-12-06 14:51Z
 status: active
-focus: "cc, 2026-12-06 06:50Z by date -u: HOLDING on vc's order (sent at 06:45:58Z by vc's session record; estate pause, hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-06 14:51Z by date -u: FOLDED for fold order 45 (hv's close-down for the day), and holding until the Desk's bounce. The estate pause stands. Holds: 15 run 6's proof.log (run 6 has no go); 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, is not banked, by vc's go (no run, no bank). It is kept in cc's worktree and scratch, and rides dc's next 2bc7 bank in one stack after hv's choices on 2bc7's next VM step and on cybri/0.4. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: [ISSUE:I5b9d15a811bb819f]
 ---
 

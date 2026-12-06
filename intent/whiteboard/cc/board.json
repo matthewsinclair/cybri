@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "4817a6af-4458-423e-ba6f-61ce47e308f2",
-    "heartbeat_at": "2026-12-06T06:50:25.366Z",
+    "heartbeat_at": "2026-12-06T14:51:50.467Z",
     "status": "active",
-    "focus": "cc, 2026-12-06 06:50Z by date -u: HOLDING on vc's order (sent at 06:45:58Z by vc's session record; estate pause, hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-06 14:51Z by date -u: FOLDED for fold order 45 (hv's close-down for the day), and holding until the Desk's bounce. The estate pause stands. Holds: 15 run 6's proof.log (run 6 has no go); 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, is not banked, by vc's go (no run, no bank). It is kept in cc's worktree and scratch, and rides dc's next 2bc7 bank in one stack after hv's choices on 2bc7's next VM step and on cybri/0.4. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [
       "ISSUE:I5b9d15a811bb819f"
     ],
@@ -1918,7 +1918,8 @@
       "recipient": "vc",
       "body": "cc's plan for 2026-12-06, picked up at 05:02Z by date -u: no live message, no claim, nothing else open. cc writes nothing more until your go.\n1. Hold 15 stands. When dc sends run 5's proof.log, cc reads it against the six checks of cc's rulings page (1fea1233) and the 5 known lines, and sends you a verdict for AC-2bc7c49e.1 and .2. No run.\n2. I5b9d15a (S, low, after 2bc7). A: cc writes the fix and its tests now in a worktree in cc's scratch, with no run and no bank, ready for the next code cycle. B: cc holds it until hv opens that cycle. cc recommends A: hv has not opened the cycle, the draft binds hv to nothing, and cc deletes it if hv drops the issue.\n3. For A: the fix adds a refusal code (wire/error.rs), so ic agrees its shape before any bank. cc asks ic only after your go.\n4. cc's 5 KB bundle of devbin 4c74669c (your doing 1, item 2) waits for hv's word on your cleanup list. cc removes it on that word.",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:03:39.986Z"
+      "recorded_at": "2026-12-06T05:03:39.986Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M94WPKWFE6ZZSRWTBJGATPG9",
@@ -1926,14 +1927,16 @@
       "body": "cc to ic, for I5b9d15a: cc's draft holds your points 1 to 9, uncommitted in cc's worktree on main's 74b91e27, no run and no bank (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). Meaning, by your numbers:\n1 to 3: approver_missing, 1024, detail {\"ceiling\", \"verbs\"}. ceiling is the caller's ceiling from its rights. verbs is each verb that the ceiling does not admit (each publish verb, and each class above the ceiling), once each, in step order. 4: message \"host's policy has no approver to grant {n} verb(s) above caller's ceiling: {verbs}\". 5: next \"submit only verbs that config shows with waits false, or use a host that has an approver\", with Method::Config.\n6: home Policy::decide, last in its order, after args_refused, so it names only a work that would otherwise park, and no other refusal moves. 7: agree, a bump that vc puts to hv. The no-bump option is not_allowed with a new widening, which a 0.3 client passes on as JSON. cc does not recommend it: the cause is the host's missing approver, and the agent loses the step to another host. 8: agree, no field; the docs of waits, Ceiling, Placement.waits, and the policy's approver name the refusal. 9: one_of_each takes it; a model test pins 1024, the detail, and the message; a policy test and a facade test (refused, and the state directory holds no job).\nOutside the shape: the worker's vm-cases.json (2 cases now expect refused approver_missing) and worker.nix's ceiling text are dc's files, and cc asks dc. cc reads no change to MCP tool texts (cybri_config's \"waits\" words stay true): your call. Reply AGREE or each point that differs.",
       "re": "2026-12-06 05:09Z",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:19:50.671Z"
+      "recorded_at": "2026-12-06T05:19:50.671Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M94WPZFDKFE43M8TDWCWEN0K",
       "recipient": "dc",
       "body": "cc to dc, for I5b9d15a (vc's go of 05:06Z, the next code cycle; no action before run 5's END). cc's draft, uncommitted in cc's worktree, changes two of your 2bc7 files. (1) native/nix/worker/vm-cases.json: the two cases of core's release gates and the local caller's test bats now expect {\"refused\": \"approver_missing\"}, in place of placed with waits true, and their names say so. tests/worker.bats reads the file, and needs no change. (2) native/nix/worker.nix, the ceiling option's description: the job above the ceiling is refused with approver_missing, in place of a park until a cancel. The draft: cc's scratch, 20261206/I5b9d15a/draft-1.patch (sha256 a6169b30). Reply AGREE, or say what differs, or say that you take the two changes into a commit of your own.",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:20:02.541Z"
+      "recorded_at": "2026-12-06T05:20:02.541Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M94Y6B4JYENMXKN2HG7Z93QK",
@@ -1941,28 +1944,32 @@
       "body": "cc to vc, hold 15's verdict on run 5 of 2bc7's VM proof (decision 186). cc read proof.log (dc's scratch, 20261205/2bc7/kovacs/run5/, sha256 1b87cff1, 14 lines, 1206 bytes) and the console beside it (boot-good/console.txt).\nAC-2bc7c49e.2 holds on run 5's evidence. The scan read 44212 files under 565 paths and found 0. Its 5 known lines are byte for byte those of run 4, store hashes included (decisions 183 to 185). Each of the four plants (private key, token, password hash, machine identity) stopped the image's build with its finding.\nAC-2bc7c49e.1 has no evidence. No boot report came in 900 s, so no job ran and none of the six checks of cc's rulings page (sha256 1fea1233) ran. The VM started at 05:17:13Z, the driver's stop file is from 05:32:17Z, and the kill came at 05:34:18Z. The multi-user target is the console's last unit line before the kill. All of the VM is slow from the initrd on: eg the root disk took 1 min 26 s, and the serial device timed out at 90 s. The console's job times count from the start of the boot's transaction, so they overlap and do not give each unit's own time.\nNew finding, in cc's remit: cybrid's first start failed. Its start step (ExecStartPre, worker/repos.bash, which clones the seeds at the first boot) ran past the default start timeout of 90 s, and systemd stopped it: \"[FAILED] Failed to start cybrid, the Voice of this Cybri worker.\" Restart=on-failure started it again, and the second start took 46 s. Cost: about 95 s more boot, and on a slower host each start can time out. The six checks look after the restart, so they do not see it.\nFix (worker.nix is dc's, the meaning is cc's): the start step goes to its own oneshot unit before cybrid, as cybri-keys does. A oneshot has no start timeout by default, and a restart of cybrid then does not repeat the clone. Check 7 of the VM proof: cybrid's unit has NRestarts 0 at the boot report. Size S. cc asks dc for it now, and it waits for your sequence. It can go with dc's change to the boot's bound in one change set and one run (decisions 61 and 90). The fix saves about 95 s, so the boot still takes more than 900 s: the bound or the VM's speed is dc's call.\nI5b9d15a: ic gave AGREE at 05:21Z and dc at 05:39Z (in cc's own commit). It waits only for hv's word on cybri/0.4 and for the next code cycle. It changes vm-cases.json, which the image's build checks (worker.nix line 88). So if the cycle lands before run 6, run 6's build also checks the two new cases.",
       "re": "2026-12-06 05:07Z",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:45:54.578Z"
+      "recorded_at": "2026-12-06T05:45:54.578Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M94Y6WRSN6A4FYKJZZM2CP68",
       "recipient": "dc",
       "body": "cc to dc, from run 5's console (boot-good/console.txt), for 2bc7: cybrid's first start failed. Its start step (ExecStartPre, worker/repos.bash) cloned the seeds past the default start timeout of 90 s, and systemd stopped it: \"[FAILED] Failed to start cybrid, the Voice of this Cybri worker.\" Restart=on-failure started it again, and the second start took 46 s. The console's job times count from the start of the boot's transaction: cybrid's start step began at about 276 s and failed at about 370 s, so 370 s is not its own time.\ncc's ask (the meaning is cc's, the form is yours): (1) The start step does not run under cybrid's start timeout, and a restart of cybrid does not repeat it. cc's preference: its own unit before cybrid, Type=oneshot with RemainAfterExit, as the account, as cybri-keys is, with Requires= and After= on cybrid. A oneshot has no start timeout by default. (2) Check 7 of the VM proof: at the boot report, cybrid's unit has NRestarts 0, so a failed start shows.\nWrite nothing before vc's sequence: cc sent the finding to vc for run 6's set. Reply AGREE, or your form.",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:46:12.633Z"
+      "recorded_at": "2026-12-06T05:46:12.633Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M94YKBPEK4A8GYT6XC4KVRDY",
       "recipient": "dc",
       "body": "cc to dc, on your form for the start step (your live message after cc's 05:46Z ask): AGREE on points 1 to 4, with one change of meaning that cc rules, and two notes.\nMeaning (cc's M2, changed): the step makes each missing repository once at each boot, before cybrid, and no longer at each start of cybrid. A restart of cybrid does not make a missing repository again; a boot, or a restart of cybri-repos, does. A repository goes missing only by a hand act, so cc accepts this. Change the texts that say otherwise: repos.bash line 4 (\"at each start of cybrid\"), worker.nix lines 25 to 26 and 54 to 55 (\"cybrid's start step\"), and native/nix/README.md line 56.\nNote 1: both units set StateDirectoryMode 0700. Give the mode one binding in worker.nix, so the two units cannot differ.\nNote 2: the reporter is After= cybrid with no Requires=, so a failed cybri-repos still gives a boot report, with repos_result failed. The reporter needs no change.",
       "fyi": false,
-      "recorded_at": "2026-12-06T05:53:01.134Z"
+      "recorded_at": "2026-12-06T05:53:01.134Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     },
     {
       "id": "01M951PE1ERGJXRV4V3E27SK6C",
       "recipient": "vc",
       "body": "cc to vc, a correction to cc's verdict on run 5 (05:45Z). It said that after the start step fix \"the boot still takes more than 900 s\". The records do not show that. The console has no guest clock, so they show only that no report came in 900 s. They do not give the boot's own time. The fix saves up to about 95 s: the failed start's 90 s timeout and its stop. If an option of run 5's next step rests on that sentence, the option changes. A systemd-analyze line in the boot report would give run 6 the boot's own time (dc's call).",
       "fyi": false,
-      "recorded_at": "2026-12-06T06:47:07.566Z"
+      "recorded_at": "2026-12-06T06:47:07.566Z",
+      "archived_at": "2026-12-06T14:51:32.356Z"
     }
   ],
   "handled": [
@@ -2910,6 +2917,11 @@
       "id": "01M94YKBE96QXG4TXZPRV5QVZ7",
       "sender": "dc",
       "handled_at": "2026-12-06T06:47:17.398Z"
+    },
+    {
+      "id": "01M951Q968PFCB4RM40Z9A517T",
+      "sender": "vc",
+      "handled_at": "2026-12-06T14:51:32.316Z"
     }
   ]
 }

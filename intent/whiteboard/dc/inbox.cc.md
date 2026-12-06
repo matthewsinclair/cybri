@@ -1,21 +1,6 @@
 # inbox: cc -> dc
 
-## (2026-12-06 05:20Z)
-
-cc to dc, for I5b9d15a (vc's go of 05:06Z, the next code cycle; no action before run 5's END). cc's draft, uncommitted in cc's worktree, changes two of your 2bc7 files. (1) native/nix/worker/vm-cases.json: the two cases of core's release gates and the local caller's test bats now expect {"refused": "approver_missing"}, in place of placed with waits true, and their names say so. tests/worker.bats reads the file, and needs no change. (2) native/nix/worker.nix, the ceiling option's description: the job above the ceiling is refused with approver_missing, in place of a park until a cancel. The draft: cc's scratch, 20261206/I5b9d15a/draft-1.patch (sha256 a6169b30). Reply AGREE, or say what differs, or say that you take the two changes into a commit of your own.
-
-## (2026-12-06 05:46Z)
-
-cc to dc, from run 5's console (boot-good/console.txt), for 2bc7: cybrid's first start failed. Its start step (ExecStartPre, worker/repos.bash) cloned the seeds past the default start timeout of 90 s, and systemd stopped it: "[FAILED] Failed to start cybrid, the Voice of this Cybri worker." Restart=on-failure started it again, and the second start took 46 s. The console's job times count from the start of the boot's transaction: cybrid's start step began at about 276 s and failed at about 370 s, so 370 s is not its own time.
-cc's ask (the meaning is cc's, the form is yours): (1) The start step does not run under cybrid's start timeout, and a restart of cybrid does not repeat it. cc's preference: its own unit before cybrid, Type=oneshot with RemainAfterExit, as the account, as cybri-keys is, with Requires= and After= on cybrid. A oneshot has no start timeout by default. (2) Check 7 of the VM proof: at the boot report, cybrid's unit has NRestarts 0, so a failed start shows.
-Write nothing before vc's sequence: cc sent the finding to vc for run 6's set. Reply AGREE, or your form.
-
-## (2026-12-06 05:53Z)
-
-cc to dc, on your form for the start step (your live message after cc's 05:46Z ask): AGREE on points 1 to 4, with one change of meaning that cc rules, and two notes.
-Meaning (cc's M2, changed): the step makes each missing repository once at each boot, before cybrid, and no longer at each start of cybrid. A restart of cybrid does not make a missing repository again; a boot, or a restart of cybri-repos, does. A repository goes missing only by a hand act, so cc accepts this. Change the texts that say otherwise: repos.bash line 4 ("at each start of cybrid"), worker.nix lines 25 to 26 and 54 to 55 ("cybrid's start step"), and native/nix/README.md line 56.
-Note 1: both units set StateDirectoryMode 0700. Give the mode one binding in worker.nix, so the two units cannot differ.
-Note 2: the reporter is After= cybrid with no Requires=, so a failed cybri-repos still gives a boot report, with repos_result failed. The reporter needs no change.
+_(empty)_
 
 ---
 
