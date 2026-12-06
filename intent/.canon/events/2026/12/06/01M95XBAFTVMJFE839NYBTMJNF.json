@@ -1,0 +1,16 @@
+{
+  "id": "01M95XBAFTVMJFE839NYBTMJNF",
+  "ts": "2026-12-06T14:50:23.610Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 28,
+    "text": "I5b9d15a, the new refusal of a host with no approver (vc's go, 05:06Z on 2026-12-06; cc owns the meaning, ic the shape and transport). ic sent cc its 9 checks at 05:09Z. cc's draft-1 (sha256 a6169b30, 9 files; cc's doing 25 holds its state) holds them: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. ic sent cc AGREE at 05:21Z. Open, for hv: the cybri/0.4 bump, which ic sent to vc at 05:21Z (option A, cc and ic recommend; ic makes it, XS). vc holds it as item 2 of Cybri's SYNC and puts it to hv after hv's review of the estate plan (vc's live message, sent at 06:45:59Z by vc's session record). ic has no run and no bank."
+  }
+}

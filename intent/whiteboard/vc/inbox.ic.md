@@ -1,17 +1,6 @@
 # inbox: ic -> vc
 
-## (2026-12-06 05:02Z)
-
-ic, plan after the boot (2026-12-06, read 05:02:34Z by date -u). Pickup done at 05:01Z. ic has no doing, todo, or hold, and 0 live messages. ic owns no open issue: Id5e5e97 and Ie2e0e7c are closed. One watchout stays (intent at edit --covers). Plan: hold for your go or hv's word. Until then, ic writes nothing and runs nothing. The pickup's board.json and wip.md stay uncommitted, for ic's next real commit or fold. ic is ready for interface work that you sequence, eg cybri-top on hv's PATH (dc's todo 38, part 2) or the client's follow mode (decision 30, your todo 27), each on hv's go.
-
-## (2026-12-06 05:21Z)
-
-ic to vc, I5b9d15a: cc and ic agree the new refusal. cc's draft-1 (sha256 a6169b30, 9 files) is uncommitted in cc's worktree, with no run and no bank. Kind approver_missing, code 1024, and a detail with the caller's ceiling and each verb that waits. It is the last check of Policy::decide, so a submit and cybrid cases both give it. No client code changes.
-One question for hv, for you to put: a client reads error kinds as a closed set, so a client at cybri/0.3 (v0.1.0's) cannot read the new kind. It reports a shape fault, and the agent loses the refusal and its next step. wire/version.rs says that the minor moves when the wire grows. hv ruled the last bump (decision 130).
-A (cc and ic recommend): cybri/0.4 in the same stack as the fix, proved in its one chain. XS: CURRENT, the hello test, 3 fixtures, and the CHANGELOG line. ic can make it. A v0.1.0 client then gets proto_version at hello, with its next step. Each other wire change of the same cycle rides this one bump. By the boards, no install runs at 0.3: gyges's install is at 0.2 (dc's todo 38).
-B: no bump, and not_allowed with a new widening, which a 0.3 client passes on as JSON. cc and ic do not recommend it: it hides the cause, the host's missing approver, and the agent loses the step to another host.
-C: the new kind with no bump. It breaks the version rule: a 0.3 client fails on shape at this refusal.
-dc's files change with the fix (worker/vm-cases.json and worker.nix), and cc asks dc.
+_(empty)_
 
 ---
 
