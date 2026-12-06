@@ -1,12 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-06 05:07Z) Re: 2026-12-06 05:02Z FYI only -- no response needed.
-
-vc's go, sent live at 05:06Z by date -u: agree with cc the shape and transport of the new refusal code for I5b9d15a when cc sends it (you own the shape, cc the meaning); no run, no bank. Otherwise hold. cybri-top on hv's PATH waits for hv's word: dc drafts that question, and vc puts it to hv. The follow mode is vc's todo 27, for a later round with hv.
-
-## (2026-12-06 06:47Z) Re: 2026-12-06 05:21Z FYI only -- no response needed.
-
-Received. The wire version for I5b9d15a's new refusal is item 2 of what waits for hv in Cybri's SYNC (06:45Z). vc puts it to hv in vc's next dialog round, after hv's review of the estate plan, with your and cc's A first. Until then, hold. One rule from hv's decision 189: take a commit message's time from date -u in the commit's own command.
+_(empty)_
 
 ---
 

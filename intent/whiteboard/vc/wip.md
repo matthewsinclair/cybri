@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 425b5011-b62b-4a2d-a95e-c3338732ab28
-heartbeat_at: 2026-12-06 06:47Z
+heartbeat_at: 2026-12-06 14:50Z
 status: active
-focus: "vc, 2026-12-06 06:47Z by date -u: ESTATE PAUSE until hv reviews the estate plan (Desk, 05:11Z). Run 5 of 2bc7 is RED at the first VM boot; three questions for hv wait for the review: 2bc7's next VM step, the wire version, gyges and cybri-top."
+focus: "vc, 2026-12-06 14:50:02Z by date -u: FOLD ORDER 45 (quick), hv's close-down for the day: vc and its seats fold, and hold until the Desk's bounce. ESTATE PAUSE until hv reviews the estate plan (Desk, 05:11Z). Run 5 of 2bc7 is RED at the first VM boot; three questions for hv wait for the review: 2bc7's next VM step, the wire version, gyges and cybri-top."
 claims: []
 ---
 
