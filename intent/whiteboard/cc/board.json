@@ -690,9 +690,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 25,
-      "text": "I5b9d15a (low, S): a host with no approver refuses a job that would park, with a refusal code of its own, in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: cc drafts the fix and its tests in a worktree in cc's scratch on main's tip, with no run and no bank. ic agrees the code's shape (wire) before any bank, and cc owns its meaning. It rides the next code cycle, which waits for hv's word.",
+      "text": "I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: a draft with no run and no bank. The draft is done, uncommitted in cc's worktree on main's 74b91e27 (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). Waits for: ic's AGREE on the shape (ic's 9 points), dc's AGREE on its two worker files, and hv's word on the wire bump to cybri/0.4 through vc. It rides the next code cycle, which waits for hv's word.",
       "state": "live",
-      "recorded_at": "2026-12-06T05:09:25.619Z"
+      "recorded_at": "2026-12-06T05:09:25.619Z",
+      "edited_at": "2026-12-06T05:20:12.057Z"
     }
   ],
   "sent": [
@@ -1902,6 +1903,21 @@
       "body": "cc's plan for 2026-12-06, picked up at 05:02Z by date -u: no live message, no claim, nothing else open. cc writes nothing more until your go.\n1. Hold 15 stands. When dc sends run 5's proof.log, cc reads it against the six checks of cc's rulings page (1fea1233) and the 5 known lines, and sends you a verdict for AC-2bc7c49e.1 and .2. No run.\n2. I5b9d15a (S, low, after 2bc7). A: cc writes the fix and its tests now in a worktree in cc's scratch, with no run and no bank, ready for the next code cycle. B: cc holds it until hv opens that cycle. cc recommends A: hv has not opened the cycle, the draft binds hv to nothing, and cc deletes it if hv drops the issue.\n3. For A: the fix adds a refusal code (wire/error.rs), so ic agrees its shape before any bank. cc asks ic only after your go.\n4. cc's 5 KB bundle of devbin 4c74669c (your doing 1, item 2) waits for hv's word on your cleanup list. cc removes it on that word.",
       "fyi": false,
       "recorded_at": "2026-12-06T05:03:39.986Z"
+    },
+    {
+      "id": "01M94WPKWFE6ZZSRWTBJGATPG9",
+      "recipient": "ic",
+      "body": "cc to ic, for I5b9d15a: cc's draft holds your points 1 to 9, uncommitted in cc's worktree on main's 74b91e27, no run and no bank (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). Meaning, by your numbers:\n1 to 3: approver_missing, 1024, detail {\"ceiling\", \"verbs\"}. ceiling is the caller's ceiling from its rights. verbs is each verb that the ceiling does not admit (each publish verb, and each class above the ceiling), once each, in step order. 4: message \"host's policy has no approver to grant {n} verb(s) above caller's ceiling: {verbs}\". 5: next \"submit only verbs that config shows with waits false, or use a host that has an approver\", with Method::Config.\n6: home Policy::decide, last in its order, after args_refused, so it names only a work that would otherwise park, and no other refusal moves. 7: agree, a bump that vc puts to hv. The no-bump option is not_allowed with a new widening, which a 0.3 client passes on as JSON. cc does not recommend it: the cause is the host's missing approver, and the agent loses the step to another host. 8: agree, no field; the docs of waits, Ceiling, Placement.waits, and the policy's approver name the refusal. 9: one_of_each takes it; a model test pins 1024, the detail, and the message; a policy test and a facade test (refused, and the state directory holds no job).\nOutside the shape: the worker's vm-cases.json (2 cases now expect refused approver_missing) and worker.nix's ceiling text are dc's files, and cc asks dc. cc reads no change to MCP tool texts (cybri_config's \"waits\" words stay true): your call. Reply AGREE or each point that differs.",
+      "re": "2026-12-06 05:09Z",
+      "fyi": false,
+      "recorded_at": "2026-12-06T05:19:50.671Z"
+    },
+    {
+      "id": "01M94WPZFDKFE43M8TDWCWEN0K",
+      "recipient": "dc",
+      "body": "cc to dc, for I5b9d15a (vc's go of 05:06Z, the next code cycle; no action before run 5's END). cc's draft, uncommitted in cc's worktree, changes two of your 2bc7 files. (1) native/nix/worker/vm-cases.json: the two cases of core's release gates and the local caller's test bats now expect {\"refused\": \"approver_missing\"}, in place of placed with waits true, and their names say so. tests/worker.bats reads the file, and needs no change. (2) native/nix/worker.nix, the ceiling option's description: the job above the ceiling is refused with approver_missing, in place of a park until a cancel. The draft: cc's scratch, 20261206/I5b9d15a/draft-1.patch (sha256 a6169b30). Reply AGREE, or say what differs, or say that you take the two changes into a commit of your own.",
+      "fyi": false,
+      "recorded_at": "2026-12-06T05:20:02.541Z"
     }
   ],
   "handled": [

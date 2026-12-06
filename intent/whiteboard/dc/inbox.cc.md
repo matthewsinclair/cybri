@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-06 05:20Z)
+
+cc to dc, for I5b9d15a (vc's go of 05:06Z, the next code cycle; no action before run 5's END). cc's draft, uncommitted in cc's worktree, changes two of your 2bc7 files. (1) native/nix/worker/vm-cases.json: the two cases of core's release gates and the local caller's test bats now expect {"refused": "approver_missing"}, in place of placed with waits true, and their names say so. tests/worker.bats reads the file, and needs no change. (2) native/nix/worker.nix, the ceiling option's description: the job above the ceiling is refused with approver_missing, in place of a park until a cancel. The draft: cc's scratch, 20261206/I5b9d15a/draft-1.patch (sha256 a6169b30). Reply AGREE, or say what differs, or say that you take the two changes into a commit of your own.
 
 ---
 

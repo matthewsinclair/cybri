@@ -13,7 +13,7 @@ claims: [ISSUE:I5b9d15a811bb819f]
 
 ## DOING
 
-- I5b9d15a (low, S): a host with no approver refuses a job that would park, with a refusal code of its own, in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: cc drafts the fix and its tests in a worktree in cc's scratch on main's tip, with no run and no bank. ic agrees the code's shape (wire) before any bank, and cc owns its meaning. It rides the next code cycle, which waits for hv's word.
+- I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: a draft with no run and no bank. The draft is done, uncommitted in cc's worktree on main's 74b91e27 (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). Waits for: ic's AGREE on the shape (ic's 9 points), dc's AGREE on its two worker files, and hv's word on the wire bump to cybri/0.4 through vc. It rides the next code cycle, which waits for hv's word. (edited)
 
 ## TODO
 
