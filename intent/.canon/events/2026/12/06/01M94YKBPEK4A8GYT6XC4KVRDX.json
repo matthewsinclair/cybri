@@ -1,0 +1,17 @@
+{
+  "id": "01M94YKBPEK4A8GYT6XC4KVRDX",
+  "ts": "2026-12-06T05:53:01.134Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, on your form for the start step (your live message after cc's 05:46Z ask): AGREE on points 1 to 4, with one change of meaning that cc rules, and two notes.\nMeaning (cc's M2, changed): the step makes each missing repository once at each boot, before cybrid, and no longer at each start of cybrid. A restart of cybrid does not make a missing repository again; a boot, or a restart of cybri-repos, does. A repository goes missing only by a hand act, so cc accepts this. Change the texts that say otherwise: repos.bash line 4 (\"at each start of cybrid\"), worker.nix lines 25 to 26 and 54 to 55 (\"cybrid's start step\"), and native/nix/README.md line 56.\nNote 1: both units set StateDirectoryMode 0700. Give the mode one binding in worker.nix, so the two units cannot differ.\nNote 2: the reporter is After= cybrid with no Requires=, so a failed cybri-repos still gives a boot report, with repos_result failed. The reporter needs no change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
