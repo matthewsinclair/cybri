@@ -1,0 +1,16 @@
+{
+  "id": "01M951VHRV4BHHZCPB0TDMY669",
+  "ts": "2026-12-06T06:49:55.227Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 187,
+    "text": "Push of main after package 2bc7's fixes (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"At run 5's green (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: vc pushes main through push-scanned at once when run 5 ends green and cc's read of its proof.log agrees; if run 5 is red, vc asks hv again. Run 5 ended RED at the first VM boot (A's END 05:34:23Z), before hv's answer. So nothing is pushed, and a push at a later green needs a new word of hv (the Desk's answer agrees; it reached vc at 06:45:57Z by vc's session record). main holds 25 commits that no remote has, and 4 are code: 648079cd, ac0d9526, afbe1a57, and 2ee6829c."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M951VJ7Y27RVFWS8SRSQXC38",
+  "ts": "2026-12-06T06:49:55.710Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 190,
+    "text": "The next code cycle after package 2bc7 (ST9bc6d82): package 42ac, security on a worker, and the fix of issue I5b9d15a, as one stack. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"Plan now, VM as host (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: cc writes 42ac's rulings page now with no slot (S), and its ruling on a task's own account waits for 2bc7's green; dc plans its part; cc drafts I5b9d15a with ic; the plan comes back to hv before any code; then one stack, one proof chain on rhadamanth, one VM run on kovacs by a new notice, and no install, because the VM, reached through its own sshd, counts as the remote host of 42ac's criteria .3 and .4. Two facts came before the answer: run 5 ended RED at the first VM boot (05:34Z), so the VM's use on kovacs now rests on hv's choice of 2bc7's next VM step; and hv's estate pause of 05:11Z holds the page, by the Desk's answer that reached vc at 06:45:57Z by vc's session record, until hv says otherwise."
+  }
+}

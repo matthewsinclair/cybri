@@ -1620,17 +1620,19 @@
       "node": "hv",
       "kind": "decision",
       "seq": 187,
-      "text": "Push of main after package 2bc7's fixes (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"At run 5's green (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: vc pushes main through push-scanned at once when run 5 ends green and cc's read of its proof.log agrees; if run 5 is red, vc asks hv again. Run 5 ended RED at the first VM boot (A's END 05:34:23Z), before hv's answer. So nothing is pushed, and a push at a later green needs a new word of hv (the Desk's note of 06:46Z agrees). main holds 25 commits that no remote has, and 4 are code: 648079cd, ac0d9526, afbe1a57, and 2ee6829c.",
+      "text": "Push of main after package 2bc7's fixes (ST9bc6d82). hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"At run 5's green (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: vc pushes main through push-scanned at once when run 5 ends green and cc's read of its proof.log agrees; if run 5 is red, vc asks hv again. Run 5 ended RED at the first VM boot (A's END 05:34:23Z), before hv's answer. So nothing is pushed, and a push at a later green needs a new word of hv (the Desk's answer agrees; it reached vc at 06:45:57Z by vc's session record). main holds 25 commits that no remote has, and 4 are code: 648079cd, ac0d9526, afbe1a57, and 2ee6829c.",
       "state": "live",
-      "recorded_at": "2026-12-06T06:46:13.132Z"
+      "recorded_at": "2026-12-06T06:46:13.132Z",
+      "edited_at": "2026-12-06T06:49:55.227Z"
     },
     {
       "node": "hv",
       "kind": "decision",
       "seq": 188,
-      "text": "Three removes from the cleanup of 2026-12-05. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record, with all three options ticked: \"Intent's 5 oldest backups (Recommended)\", \"dc's 5 landed branches (Recommended)\", and \"cc's devbin bundle\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. One: vc removes the 5 oldest store backups in the project's git-ignored backup folder (29 Nov to 3 Dec, about 146 MB); the 2 newest stay; if the permission check refuses again, vc gives hv the command to type. Two: dc deletes its branches dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, and dc/2bc7-sun with git branch -D; git cherry shows each branch's one commit on main by patch-id. Three: cc removes its 5 KB bundle of devbin commit 4c74669c. The dialog gave vc's advice to keep it: it is the only copy of that commit, and the records of AC-cc55ce53.3 cite it. hv chose the remove. The Desk held all three at 06:46Z under hv's estate pause of 05:11Z, until hv says otherwise.",
+      "text": "Three removes from the cleanup of 2026-12-05. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record, with all three options ticked: \"Intent's 5 oldest backups (Recommended)\", \"dc's 5 landed branches (Recommended)\", and \"cc's devbin bundle\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. One: vc removes the 5 oldest store backups in the project's git-ignored backup folder (29 Nov to 3 Dec, about 146 MB); the 2 newest stay; if the permission check refuses again, vc gives hv the command to type. Two: dc deletes its branches dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, and dc/2bc7-sun with git branch -D; git cherry shows each branch's one commit on main by patch-id. Three: cc removes its 5 KB bundle of devbin commit 4c74669c. The dialog gave vc's advice to keep it: it is the only copy of that commit, and the records of AC-cc55ce53.3 cite it. hv chose the remove. The Desk held all three under hv's estate pause of 05:11Z, until hv says otherwise; its answer reached vc at 06:45:57Z by vc's session record.",
       "state": "live",
-      "recorded_at": "2026-12-06T06:46:18.465Z"
+      "recorded_at": "2026-12-06T06:46:18.465Z",
+      "edited_at": "2026-12-06T06:49:55.482Z"
     },
     {
       "node": "hv",
@@ -1644,9 +1646,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 190,
-      "text": "The next code cycle after package 2bc7 (ST9bc6d82): package 42ac, security on a worker, and the fix of issue I5b9d15a, as one stack. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"Plan now, VM as host (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: cc writes 42ac's rulings page now with no slot (S), and its ruling on a task's own account waits for 2bc7's green; dc plans its part; cc drafts I5b9d15a with ic; the plan comes back to hv before any code; then one stack, one proof chain on rhadamanth, one VM run on kovacs by a new notice, and no install, because the VM, reached through its own sshd, counts as the remote host of 42ac's criteria .3 and .4. Two facts came before the answer: run 5 ended RED at the first VM boot (05:34Z), so the VM's use on kovacs now rests on hv's choice of 2bc7's next VM step; and hv's estate pause of 05:11Z holds the page, by the Desk at 06:46Z, until hv says otherwise.",
+      "text": "The next code cycle after package 2bc7 (ST9bc6d82): package 42ac, security on a worker, and the fix of issue I5b9d15a, as one stack. hv ruled in vc's question dialog in vc's window on 2026-12-06, asked at 05:10:09Z and answered at 06:43:51Z by vc's session record: \"Plan now, VM as host (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: cc writes 42ac's rulings page now with no slot (S), and its ruling on a task's own account waits for 2bc7's green; dc plans its part; cc drafts I5b9d15a with ic; the plan comes back to hv before any code; then one stack, one proof chain on rhadamanth, one VM run on kovacs by a new notice, and no install, because the VM, reached through its own sshd, counts as the remote host of 42ac's criteria .3 and .4. Two facts came before the answer: run 5 ended RED at the first VM boot (05:34Z), so the VM's use on kovacs now rests on hv's choice of 2bc7's next VM step; and hv's estate pause of 05:11Z holds the page, by the Desk's answer that reached vc at 06:45:57Z by vc's session record, until hv says otherwise.",
       "state": "live",
-      "recorded_at": "2026-12-06T06:46:25.415Z"
+      "recorded_at": "2026-12-06T06:46:25.415Z",
+      "edited_at": "2026-12-06T06:49:55.710Z"
     }
   ],
   "sent": [],
