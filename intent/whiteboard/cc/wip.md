@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 4817a6af-4458-423e-ba6f-61ce47e308f2
-heartbeat_at: 2026-12-06 05:09Z
+heartbeat_at: 2026-12-06 05:46Z
 status: active
-focus: "cc, 2026-12-06 05:09Z by date -u: picked up, with vc's go of 05:06Z. Doing 25: the I5b9d15a draft in a worktree, no run, no bank; ic agrees the refusal code's shape before any bank. Hold 15: run 5's proof.log at its END (hv's go 05:05:40Z, decision 186). 42ac's rulings page waits for hv's answer through vc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-06 05:46Z by date -u: run 5's verdict sent to vc (AC-2bc7c49e.2 holds, .1 no evidence; cybrid's first start failed by its start step's timeout, fix asked of dc, it waits for vc's sequence). Doing 25: the I5b9d15a draft has ic's and dc's AGREE; it waits for hv's word on cybri/0.4 and the next code cycle. Hold 15: run 6's proof.log. 42ac's page waits for hv's answer through vc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: [ISSUE:I5b9d15a811bb819f]
 ---
 
@@ -13,7 +13,7 @@ claims: [ISSUE:I5b9d15a811bb819f]
 
 ## DOING
 
-- I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: a draft with no run and no bank. The draft is done, uncommitted in cc's worktree on main's 74b91e27 (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). Waits for: ic's AGREE on the shape (ic's 9 points), dc's AGREE on its two worker files, and hv's word on the wire bump to cybri/0.4 through vc. It rides the next code cycle, which waits for hv's word. (edited)
+- I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: a draft with no run and no bank. The draft is done, uncommitted in cc's worktree on main's 74b91e27 (cc's scratch, 20261206/I5b9d15a/draft-1.patch, sha256 a6169b30, 9 files). ic: AGREE on the shape at 05:21Z (its 9 points, no MCP text change). dc: AGREE at 05:39Z on its two worker files (vm-cases.json, worker.nix), in cc's own commit. Waits for: hv's word on the wire bump to cybri/0.4 through vc, and the next code cycle, which waits for hv's word. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Read the 2bc7 VM proof's proof.log against the six checks of cc's rulings page (sha256 1fea1233), and the scan's known lines (5 entries, met in run 4). hv gave run 5's go at 2026-12-06 05:05:40Z (decision 186, by the Desk's relay). Releases when dc sends run 5's proof.log at its END. (edited)
+- Read the proof.log of 2bc7's next VM proof run (run 6, no go yet) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END. (edited)
 
 ## Watch-outs
 

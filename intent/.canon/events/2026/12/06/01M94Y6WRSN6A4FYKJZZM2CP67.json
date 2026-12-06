@@ -1,0 +1,17 @@
+{
+  "id": "01M94Y6WRSN6A4FYKJZZM2CP67",
+  "ts": "2026-12-06T05:46:12.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, from run 5's console (boot-good/console.txt), for 2bc7: cybrid's first start failed. Its start step (ExecStartPre, worker/repos.bash) cloned the seeds past the default start timeout of 90 s, and systemd stopped it: \"[FAILED] Failed to start cybrid, the Voice of this Cybri worker.\" Restart=on-failure started it again, and the second start took 46 s. The console's job times count from the start of the boot's transaction: cybrid's start step began at about 276 s and failed at about 370 s, so 370 s is not its own time.\ncc's ask (the meaning is cc's, the form is yours): (1) The start step does not run under cybrid's start timeout, and a restart of cybrid does not repeat it. cc's preference: its own unit before cybrid, Type=oneshot with RemainAfterExit, as the account, as cybri-keys is, with Requires= and After= on cybrid. A oneshot has no start timeout by default. (2) Check 7 of the VM proof: at the boot report, cybrid's unit has NRestarts 0, so a failed start shows.\nWrite nothing before vc's sequence: cc sent the finding to vc for run 6's set. Reply AGREE, or your form.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
