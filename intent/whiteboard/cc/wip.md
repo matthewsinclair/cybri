@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 4817a6af-4458-423e-ba6f-61ce47e308f2
-heartbeat_at: 2026-12-06 06:47Z
+heartbeat_at: 2026-12-06 06:50Z
 status: active
-focus: "cc, 2026-12-06 06:47Z by date -u: HOLDING on vc's order of 06:46Z (estate pause; hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-06 06:50Z by date -u: HOLDING on vc's order (sent at 06:45:58Z by vc's session record; estate pause, hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: [ISSUE:I5b9d15a811bb819f]
 ---
 
