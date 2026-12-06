@@ -1,6 +1,12 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-06 05:03Z)
+
+cc's plan for 2026-12-06, picked up at 05:02Z by date -u: no live message, no claim, nothing else open. cc writes nothing more until your go.
+1. Hold 15 stands. When dc sends run 5's proof.log, cc reads it against the six checks of cc's rulings page (1fea1233) and the 5 known lines, and sends you a verdict for AC-2bc7c49e.1 and .2. No run.
+2. I5b9d15a (S, low, after 2bc7). A: cc writes the fix and its tests now in a worktree in cc's scratch, with no run and no bank, ready for the next code cycle. B: cc holds it until hv opens that cycle. cc recommends A: hv has not opened the cycle, the draft binds hv to nothing, and cc deletes it if hv drops the issue.
+3. For A: the fix adds a refusal code (wire/error.rs), so ic agrees its shape before any bank. cc asks ic only after your go.
+4. cc's 5 KB bundle of devbin 4c74669c (your doing 1, item 2) waits for hv's word on your cleanup list. cc removes it on that word.
 
 ---
 

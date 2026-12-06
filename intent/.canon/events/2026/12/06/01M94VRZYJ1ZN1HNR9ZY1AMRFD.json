@@ -1,0 +1,17 @@
+{
+  "id": "01M94VRZYJ1ZN1HNR9ZY1AMRFD",
+  "ts": "2026-12-06T05:03:39.986Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan for 2026-12-06, picked up at 05:02Z by date -u: no live message, no claim, nothing else open. cc writes nothing more until your go.\n1. Hold 15 stands. When dc sends run 5's proof.log, cc reads it against the six checks of cc's rulings page (1fea1233) and the 5 known lines, and sends you a verdict for AC-2bc7c49e.1 and .2. No run.\n2. I5b9d15a (S, low, after 2bc7). A: cc writes the fix and its tests now in a worktree in cc's scratch, with no run and no bank, ready for the next code cycle. B: cc holds it until hv opens that cycle. cc recommends A: hv has not opened the cycle, the draft binds hv to nothing, and cc deletes it if hv drops the issue.\n3. For A: the fix adds a refusal code (wire/error.rs), so ic agrees its shape before any bank. cc asks ic only after your go.\n4. cc's 5 KB bundle of devbin 4c74669c (your doing 1, item 2) waits for hv's word on your cleanup list. cc removes it on that word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

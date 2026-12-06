@@ -1,0 +1,15 @@
+{
+  "id": "01M94W3HFKH49ATZ5ZCQ8Z0D2B",
+  "ts": "2026-12-06T05:09:25.619Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5b9d15a (low, S): a host with no approver refuses a job that would park, with a refusal code of its own, in place of a park that no grant can release. vc's go of 2026-12-06 05:06Z by date -u: cc drafts the fix and its tests in a worktree in cc's scratch on main's tip, with no run and no bank. ic agrees the code's shape (wire) before any bank, and cc owns its meaning. It rides the next code cycle, which waits for hv's word."
+  }
+}

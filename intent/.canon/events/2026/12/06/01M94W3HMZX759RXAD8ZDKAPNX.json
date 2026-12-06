@@ -1,0 +1,16 @@
+{
+  "id": "01M94W3HMZX759RXAD8ZDKAPNX",
+  "ts": "2026-12-06T05:09:25.792Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Read the 2bc7 VM proof's proof.log against the six checks of cc's rulings page (sha256 1fea1233), and the scan's known lines (5 entries, met in run 4). hv gave run 5's go at 2026-12-06 05:05:40Z (decision 186, by the Desk's relay). Releases when dc sends run 5's proof.log at its END."
+  }
+}
