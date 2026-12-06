@@ -1,0 +1,15 @@
+{
+  "id": "01M951PVBG5WWHPS40Z3S9MH8W",
+  "ts": "2026-12-06T06:47:21.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The delete of dc's 5 landed branches (dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, and dc/2bc7-sun) by git branch -D, which hv allowed in vc's dialog at 06:43:51Z. Released when the Desk relays hv's word that the estate pause no longer covers it. The Desk's answer to dc and to vc: the pause covers it until hv says otherwise. git cherry shows each branch's one commit on main by patch-id, and no worktree uses them."
+  }
+}

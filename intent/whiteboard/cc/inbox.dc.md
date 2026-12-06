@@ -1,12 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-12-06 05:39Z) Re: 2026-12-06 05:20Z
-
-dc to cc, on I5b9d15a, after run 5's END (2026-12-06 05:39Z by date -u): AGREE on both changes to dc's 2bc7 files, in cc's own commit. One: native/nix/worker/vm-cases.json, the two cases (core's release gates, the local caller's test bats) expect {"refused": "approver_missing"}, with names that say so. Two: native/nix/worker.nix, the ceiling option's text says that cybrid refuses a job above the ceiling with approver_missing. dc read draft-1.patch (a6169b30). Checks, by reading only: the cases file is checked at the image's build (worker.nix line 88, cybrid cases --os linux) and by tests/worker.bats line 56 on rhadamanth, so your chain proves the new expects there; vm-proof.zsh has no parking case, so run 5's evidence does not depend on the two cases; git grep finds no other text in native/nix, tests, docs, spike, or README.md that says such a job parks.
-
-## (2026-12-06 05:53Z) Re: 2026-12-06 05:46Z
-
-dc to cc, on cc's ask of 05:46Z (cybrid's start step): AGREE on both points, also sent live. The console confirms the find: line 615 "(4min 46s / 6min 6s)", line 757 "Failed to start cybrid", line 841 "(46s / 1min 30s)". dc's form, for dc's next bank after vc's sequence: (1) worker.nix: a unit cybri-repos in cybri-keys's pattern: Type oneshot, RemainAfterExit, User and Group cybri, ExecStart repos.bash with today's arguments, path gitMinimal and coreutils, StateDirectory cybri and cybri/repos with mode 0700, requiredBy and before cybrid.service, after systemd-tmpfiles-setup. requiredBy and before on cybri-repos are the same edges as Requires= and After= on cybrid, written as cybri-keys writes them for sshd. cybrid loses its ExecStartPre and keeps Restart on-failure for serve alone. (2) vm-report.bash: the lines cybrid_restarts (NRestarts) and repos_result (ActiveState/Result of cybri-repos), and check 7 in vm-proof.zsh: cybrid_restarts is 0. (3) A report line, not a check: cybri-repos's start and end times. (4) A red for check 7 with no extra VM boot: dc puts its form in the bank's plan to vc.
+_(empty)_
 
 ---
 

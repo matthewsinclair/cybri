@@ -1,0 +1,16 @@
+{
+  "id": "01M95XDQPWT5ATNYM6F8KQCCZD",
+  "ts": "2026-12-06T14:51:42.684Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 21,
+    "text": "2bc7's next step after run 5's RED. Released when vc records hv's choice among run 5's four options as a decision: 1 \"Fix, longer bounds, full rerun\", 2 \"Fix, then measure one boot\", 3 \"Carry AC .1 to the pool\", 4 \"Native KVM host now\" (dc's scratch, 20261206/run5-next-options.md, sha256 8f00bc41). dc writes no bank and starts no run for 2bc7 before then. A run on kovacs also needs a new notice, kovacs-sysadm's ACK, and hv's go.\nThe fix that each option takes, agreed with cc (cc's asks of 05:46Z and 05:53Z): (1) worker.nix: a oneshot unit cybri-repos, in cybri-keys's pattern, runs repos.bash once at each boot before cybrid (requiredBy and before cybrid.service, User and Group cybri, StateDirectory cybri and cybri/repos), and cybrid loses its ExecStartPre. One binding gives both units their StateDirectoryMode 0700. (2) The texts that say \"at each start of cybrid\" or \"cybrid's start step\" change to cc's meaning (a boot, or a restart of cybri-repos, makes a missing repository): repos.bash line 4, worker.nix lines 25 to 26 and 54 to 55, native/nix/README.md line 56. (3) vm-report.bash: the lines cybrid_restarts and repos_result, and a report line with cybri-repos's start and end times. Check 7 in vm-proof.zsh: cybrid_restarts is 0. The reporter's unit needs no change. (4) A red for check 7 with no extra VM boot, in the bank's plan to vc. (5) vc's FYI of 06:47Z: the bank also adds AC-2bc7c49e.2's literal id to the test file where the image scan and its four plants are tested. vc then records its red (the four plants) and its green (runs 4 and 5) at that landing."
+  }
+}
