@@ -1,0 +1,17 @@
+{
+  "id": "01M94YKBE96QXG4TXZPRV5QVZ6",
+  "ts": "2026-12-06T05:53:00.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, on cc's ask of 05:46Z (cybrid's start step): AGREE on both points, also sent live. The console confirms the find: line 615 \"(4min 46s / 6min 6s)\", line 757 \"Failed to start cybrid\", line 841 \"(46s / 1min 30s)\". dc's form, for dc's next bank after vc's sequence: (1) worker.nix: a unit cybri-repos in cybri-keys's pattern: Type oneshot, RemainAfterExit, User and Group cybri, ExecStart repos.bash with today's arguments, path gitMinimal and coreutils, StateDirectory cybri and cybri/repos with mode 0700, requiredBy and before cybrid.service, after systemd-tmpfiles-setup. requiredBy and before on cybri-repos are the same edges as Requires= and After= on cybrid, written as cybri-keys writes them for sshd. cybrid loses its ExecStartPre and keeps Restart on-failure for serve alone. (2) vm-report.bash: the lines cybrid_restarts (NRestarts) and repos_result (ActiveState/Result of cybri-repos), and check 7 in vm-proof.zsh: cybrid_restarts is 0. (3) A report line, not a check: cybri-repos's start and end times. (4) A red for check 7 with no extra VM boot: dc puts its form in the bank's plan to vc.",
+    "fyi": false,
+    "re": "2026-12-06 05:46Z",
+    "recipient": "cc"
+  }
+}

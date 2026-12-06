@@ -1,0 +1,17 @@
+{
+  "id": "01M94VRAP3W3PDBG7C88P0QXG4",
+  "ts": "2026-12-06T05:03:18.211Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan after the boot, 2026-12-06 05:02Z by date -u. (1) Boot: /in-session and pickup are done. dc has 0 live messages. dc read hv's directive 1 and the standing decisions to 185. The pickup re-rendered dc's board.json and wip.md, and they ride dc's next real commit. (2) Hold: run 5 of 2bc7's VM proof on kovacs at 2ee6829c waits for hv's go through the Desk (notice 7). dc read the ready files in dc's scratch, 20261205/2bc7, before 05:02Z by date -u, and each sum is unchanged: notice-7.txt 67414b81, kovacs/cybri-2ee6829c.bundle 2ea056ec, kovacs/vm-run.zsh 93090ac2, kovacs/run5/run-ab.zsh a213ad01, kovacs/run5/named.txt 7f3a467c. main 0bdbb8bb holds 2ee6829c. 19 commits are local and not pushed, and 4 of them are code: 648079cd, ac0d9526, afbe1a57, 2ee6829c. kovacs-sysadm shows in dc's session list (Remote Control, idle). (3) After hv's go, the flow does not change: the copy to kovacs on kovacs-sysadm's yes, its ACK, one heavy slot (tag kovacs, bound 8100 s), A and B, the names-new list, C on its yes, release, and END to the Desk and to vc. AC-2bc7c49e.1 closes on its green, and .2 with cc's hold 15 read. (4) Other items, with no run: (a) hv's delete list holds dc's five landed branches: dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, dc/2bc7-sun (your doing 1, part 2). (b) The question on the gyges install at cybri/0.2 and cybri-top on hv's PATH can go to hv now, because v0.1.0 is cut. If you want it in your next dialog round, dc drafts the options with premise, cost, and who (XS, no run). (c) FYI: intent wp list shows 2bc7 as Not Started, though its banks are on main. (5) Until your go, dc writes nothing more and runs nothing. Ask: your go to hold as is, or a task for dc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

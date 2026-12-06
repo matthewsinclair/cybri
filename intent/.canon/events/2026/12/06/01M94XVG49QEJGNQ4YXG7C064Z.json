@@ -1,0 +1,17 @@
+{
+  "id": "01M94XVG49QEJGNQ4YXG7C064Z",
+  "ts": "2026-12-06T05:39:59.241Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, on I5b9d15a, after run 5's END (2026-12-06 05:39Z by date -u): AGREE on both changes to dc's 2bc7 files, in cc's own commit. One: native/nix/worker/vm-cases.json, the two cases (core's release gates, the local caller's test bats) expect {\"refused\": \"approver_missing\"}, with names that say so. Two: native/nix/worker.nix, the ceiling option's text says that cybrid refuses a job above the ceiling with approver_missing. dc read draft-1.patch (a6169b30). Checks, by reading only: the cases file is checked at the image's build (worker.nix line 88, cybrid cases --os linux) and by tests/worker.bats line 56 on rhadamanth, so your chain proves the new expects there; vm-proof.zsh has no parking case, so run 5's evidence does not depend on the two cases; git grep finds no other text in native/nix, tests, docs, spike, or README.md that says such a job parks.",
+    "fyi": false,
+    "re": "2026-12-06 05:20Z",
+    "recipient": "cc"
+  }
+}
