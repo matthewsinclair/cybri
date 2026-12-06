@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "4817a6af-4458-423e-ba6f-61ce47e308f2",
-    "heartbeat_at": "2026-12-06T05:46:43.444Z",
+    "heartbeat_at": "2026-12-06T06:47:23.213Z",
     "status": "active",
-    "focus": "cc, 2026-12-06 05:46Z by date -u: run 5's verdict sent to vc (AC-2bc7c49e.2 holds, .1 no evidence; cybrid's first start failed by its start step's timeout, fix asked of dc, it waits for vc's sequence). Doing 25: the I5b9d15a draft has ic's and dc's AGREE; it waits for hv's word on cybri/0.4 and the next code cycle. Hold 15: run 6's proof.log. 42ac's page waits for hv's answer through vc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-06 06:47Z by date -u: HOLDING on vc's order of 06:46Z (estate pause; hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [
       "ISSUE:I5b9d15a811bb819f"
     ],
@@ -694,6 +694,22 @@
       "state": "live",
       "recorded_at": "2026-12-06T05:09:25.619Z",
       "edited_at": "2026-12-06T05:46:25.102Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 16,
+      "text": "42ac's rulings page (security on a worker, AC-42acc6c3.1 to .4). hv's answer in vc's dialog at 2026-12-06 06:43:51Z, relayed by vc: \"Plan now, VM as host\". cc writes the page then, on that premise. Releases when the Desk says the estate pause does not cover it, by vc's word.",
+      "state": "live",
+      "recorded_at": "2026-12-06T06:47:17.437Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 17,
+      "text": "Remove cc's devbin bundle (cc's scratch, 20261129/w1-answers/devbin-harder-4c74669c.bundle, 5144 bytes, the only copy of devbin 4c74669c). hv ticked it to go in vc's dialog at 2026-12-06 06:43:51Z, with vc's note that it is the only copy. cc checks the file before the remove. Releases when the Desk says the estate pause does not cover it, by vc's word.",
+      "state": "live",
+      "recorded_at": "2026-12-06T06:47:17.480Z"
     }
   ],
   "sent": [
@@ -1940,6 +1956,13 @@
       "body": "cc to dc, on your form for the start step (your live message after cc's 05:46Z ask): AGREE on points 1 to 4, with one change of meaning that cc rules, and two notes.\nMeaning (cc's M2, changed): the step makes each missing repository once at each boot, before cybrid, and no longer at each start of cybrid. A restart of cybrid does not make a missing repository again; a boot, or a restart of cybri-repos, does. A repository goes missing only by a hand act, so cc accepts this. Change the texts that say otherwise: repos.bash line 4 (\"at each start of cybrid\"), worker.nix lines 25 to 26 and 54 to 55 (\"cybrid's start step\"), and native/nix/README.md line 56.\nNote 1: both units set StateDirectoryMode 0700. Give the mode one binding in worker.nix, so the two units cannot differ.\nNote 2: the reporter is After= cybrid with no Requires=, so a failed cybri-repos still gives a boot report, with repos_result failed. The reporter needs no change.",
       "fyi": false,
       "recorded_at": "2026-12-06T05:53:01.134Z"
+    },
+    {
+      "id": "01M951PE1ERGJXRV4V3E27SK6C",
+      "recipient": "vc",
+      "body": "cc to vc, a correction to cc's verdict on run 5 (05:45Z). It said that after the start step fix \"the boot still takes more than 900 s\". The records do not show that. The console has no guest clock, so they show only that no report came in 900 s. They do not give the boot's own time. The fix saves up to about 95 s: the failed start's 90 s timeout and its stop. If an option of run 5's next step rests on that sentence, the option changes. A systemd-analyze line in the boot report would give run 6 the boot's own time (dc's call).",
+      "fyi": false,
+      "recorded_at": "2026-12-06T06:47:07.566Z"
     }
   ],
   "handled": [
@@ -2882,6 +2905,11 @@
       "id": "01M94XVG49QEJGNQ4YXG7C0650",
       "sender": "dc",
       "handled_at": "2026-12-06T05:46:36.924Z"
+    },
+    {
+      "id": "01M94YKBE96QXG4TXZPRV5QVZ7",
+      "sender": "dc",
+      "handled_at": "2026-12-06T06:47:17.398Z"
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "id": "01M951PQNXVDK718F88PGAZ3CT",
+  "ts": "2026-12-06T06:47:17.437Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "42ac's rulings page (security on a worker, AC-42acc6c3.1 to .4). hv's answer in vc's dialog at 2026-12-06 06:43:51Z, relayed by vc: \"Plan now, VM as host\". cc writes the page then, on that premise. Releases when the Desk says the estate pause does not cover it, by vc's word."
+  }
+}

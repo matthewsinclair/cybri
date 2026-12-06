@@ -1,0 +1,17 @@
+{
+  "id": "01M951PE1ERGJXRV4V3E27SK6B",
+  "ts": "2026-12-06T06:47:07.566Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, a correction to cc's verdict on run 5 (05:45Z). It said that after the start step fix \"the boot still takes more than 900 s\". The records do not show that. The console has no guest clock, so they show only that no report came in 900 s. They do not give the boot's own time. The fix saves up to about 95 s: the failed start's 90 s timeout and its stop. If an option of run 5's next step rests on that sentence, the option changes. A systemd-analyze line in the boot report would give run 6 the boot's own time (dc's call).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 4817a6af-4458-423e-ba6f-61ce47e308f2
-heartbeat_at: 2026-12-06 05:46Z
+heartbeat_at: 2026-12-06 06:47Z
 status: active
-focus: "cc, 2026-12-06 05:46Z by date -u: run 5's verdict sent to vc (AC-2bc7c49e.2 holds, .1 no evidence; cybrid's first start failed by its start step's timeout, fix asked of dc, it waits for vc's sequence). Doing 25: the I5b9d15a draft has ic's and dc's AGREE; it waits for hv's word on cybri/0.4 and the next code cycle. Hold 15: run 6's proof.log. 42ac's page waits for hv's answer through vc. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-06 06:47Z by date -u: HOLDING on vc's order of 06:46Z (estate pause; hv reviews the estate plan before work). Starts nothing. Holds: 15 run 6's proof.log; 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, rides dc's next 2bc7 bank in one stack after hv's choices. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: [ISSUE:I5b9d15a811bb819f]
 ---
 
@@ -22,6 +22,8 @@ _(none)_
 ## Holds
 
 - Read the proof.log of 2bc7's next VM proof run (run 6, no go yet) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END. (edited)
+- 42ac's rulings page (security on a worker, AC-42acc6c3.1 to .4). hv's answer in vc's dialog at 2026-12-06 06:43:51Z, relayed by vc: "Plan now, VM as host". cc writes the page then, on that premise. Releases when the Desk says the estate pause does not cover it, by vc's word.
+- Remove cc's devbin bundle (cc's scratch, 20261129/w1-answers/devbin-harder-4c74669c.bundle, 5144 bytes, the only copy of devbin 4c74669c). hv ticked it to go in vc's dialog at 2026-12-06 06:43:51Z, with vc's note that it is the only copy. cc checks the file before the remove. Releases when the Desk says the estate pause does not cover it, by vc's word.
 
 ## Watch-outs
 

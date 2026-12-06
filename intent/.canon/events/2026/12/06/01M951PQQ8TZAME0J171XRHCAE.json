@@ -1,0 +1,15 @@
+{
+  "id": "01M951PQQ8TZAME0J171XRHCAE",
+  "ts": "2026-12-06T06:47:17.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Remove cc's devbin bundle (cc's scratch, 20261129/w1-answers/devbin-harder-4c74669c.bundle, 5144 bytes, the only copy of devbin 4c74669c). hv ticked it to go in vc's dialog at 2026-12-06 06:43:51Z, with vc's note that it is the only copy. cc checks the file before the remove. Releases when the Desk says the estate pause does not cover it, by vc's word."
+  }
+}
