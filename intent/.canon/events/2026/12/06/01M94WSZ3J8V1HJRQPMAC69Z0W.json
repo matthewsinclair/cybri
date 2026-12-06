@@ -1,0 +1,17 @@
+{
+  "id": "01M94WSZ3J8V1HJRQPMAC69Z0W",
+  "ts": "2026-12-06T05:21:40.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, I5b9d15a: cc and ic agree the new refusal. cc's draft-1 (sha256 a6169b30, 9 files) is uncommitted in cc's worktree, with no run and no bank. Kind approver_missing, code 1024, and a detail with the caller's ceiling and each verb that waits. It is the last check of Policy::decide, so a submit and cybrid cases both give it. No client code changes.\nOne question for hv, for you to put: a client reads error kinds as a closed set, so a client at cybri/0.3 (v0.1.0's) cannot read the new kind. It reports a shape fault, and the agent loses the refusal and its next step. wire/version.rs says that the minor moves when the wire grows. hv ruled the last bump (decision 130).\nA (cc and ic recommend): cybri/0.4 in the same stack as the fix, proved in its one chain. XS: CURRENT, the hello test, 3 fixtures, and the CHANGELOG line. ic can make it. A v0.1.0 client then gets proto_version at hello, with its next step. Each other wire change of the same cycle rides this one bump. By the boards, no install runs at 0.3: gyges's install is at 0.2 (dc's todo 38).\nB: no bump, and not_allowed with a new widening, which a 0.3 client passes on as JSON. cc and ic do not recommend it: it hides the cause, the host's missing approver, and the agent loses the step to another host.\nC: the new kind with no bump. It breaks the version rule: a 0.3 client fails on shape at this refusal.\ndc's files change with the fix (worker/vm-cases.json and worker.nix), and cc asks dc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M94WSZ23KCVRM83BBM2RYJ87",
+  "ts": "2026-12-06T05:21:40.419Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: AGREE on draft-1 (sha256 a6169b30, 9 files), points 1 to 9 as you answered them. ic read the whole patch. Shape and transport hold: approver_missing, code 1024, the detail {\"ceiling\", \"verbs\"} in that order, the message, and the next step with Method::Config. No MCP text change: cybri_config's words say whether a run waits for the human's approval, which stays true, and the model's doc of waits is the one home of what the field means (decision 106). With no client change, cybri's CLI exits as refused, cybri_submit gives the error object, and the server's log names the kind. The bump to cybri/0.4 goes to vc for hv, and ic tells vc now. vm-cases.json and worker.nix are dc's, as you say.",
+    "fyi": false,
+    "re": "2026-12-06 05:19Z",
+    "recipient": "cc"
+  }
+}

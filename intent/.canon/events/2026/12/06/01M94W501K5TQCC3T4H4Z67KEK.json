@@ -1,0 +1,15 @@
+{
+  "id": "01M94W501K5TQCC3T4H4Z67KEK",
+  "ts": "2026-12-06T05:10:13.299Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5b9d15a, the new refusal of a host with no approver (vc's go, 05:06Z on 2026-12-06; cc owns the meaning, ic the shape and transport). ic sent cc its 9 checks at 05:09Z. cc's draft-1 (sha256 a6169b30, 9 files, uncommitted in cc's worktree, no run, no bank) holds them: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. ic sent cc AGREE at 05:21Z. Open: the cybri/0.4 bump, which ic sent to vc at 05:21Z for hv (option A, ic makes it, XS). No run, no bank."
+  }
+}

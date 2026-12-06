@@ -2,8 +2,8 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 952a9cf3-ba03-4eac-8b81-b0490ef15180
-heartbeat_at: 2026-12-05 17:13Z
+session_id: cf1da3f6-2379-4876-b932-514034114596
+heartbeat_at: 2026-12-06 05:01Z
 status: active
 focus: "ic, read at 17:13:05Z by date -u on 2026-12-05: FOLDED for fold order 44 (quick), the close-down for the day. Holding for hv's next word. Cleanup 1 removed ic's closed I36eb60d run dir (548 KiB). No doing, todo, or hold."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I5b9d15a, the new refusal of a host with no approver (vc's go, 05:06Z on 2026-12-06; cc owns the meaning, ic the shape and transport). ic sent cc its 9 checks at 05:09Z. cc's draft-1 (sha256 a6169b30, 9 files, uncommitted in cc's worktree, no run, no bank) holds them: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. ic sent cc AGREE at 05:21Z. Open: the cybri/0.4 bump, which ic sent to vc at 05:21Z for hv (option A, ic makes it, XS). No run, no bank. (edited)
 
 ## TODO
 

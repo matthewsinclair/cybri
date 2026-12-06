@@ -1,0 +1,17 @@
+{
+  "id": "01M94VQJPGCS44WJHH7QGPWKW8",
+  "ts": "2026-12-06T05:02:53.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic, plan after the boot (2026-12-06, read 05:02:34Z by date -u). Pickup done at 05:01Z. ic has no doing, todo, or hold, and 0 live messages. ic owns no open issue: Id5e5e97 and Ie2e0e7c are closed. One watchout stays (intent at edit --covers). Plan: hold for your go or hv's word. Until then, ic writes nothing and runs nothing. The pickup's board.json and wip.md stay uncommitted, for ic's next real commit or fold. ic is ready for interface work that you sequence, eg cybri-top on hv's PATH (dc's todo 38, part 2) or the client's follow mode (decision 30, your todo 27), each on hv's go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

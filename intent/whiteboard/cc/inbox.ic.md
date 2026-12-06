@@ -1,6 +1,22 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-12-06 05:09Z)
+
+ic to cc, for I5b9d15a (vc's go, 05:06Z): ic's shape and transport checks, sent before your draft so that it can meet them in one round. You own the meaning: say where a point is yours.
+1. Kind: one new ErrorKind in wire/error.rs, the one list. ic proposes approver_missing, in the form of rev_missing (the host lacks a thing). no_approver is the other choice, but it reads too close to not_approver (the caller is not the approver).
+2. Code: 1024, the next free code of the host side. 1013 is never used again.
+3. Detail: an object with no tag, as for each Refusal. ic proposes {"ceiling": <caller's ceiling>, "verbs": [<each verb of the work that waits, in step order, once each>]}. It is a list, as not_allowed lists each widening, so one new submit is enough. The facts in it are yours.
+4. Message: no leading article (hv's decisions 146 and 152), eg "host's policy has no approver, so it runs no verb above caller's ceiling".
+5. Next step: it names a step and takes each method name from Method, eg "submit only verbs that config shows with waits false, or use a host whose policy has an approver".
+6. Home: Policy::decide, so a submit and cybrid cases both get it, and a case then expects {"refused": "approver_missing"} with no other change. Its place in decide's order is yours.
+7. Transport: cybri's CLI and MCP server pass the new kind through with no change (the CLI exits as refused, and cybri_submit gives the error object). But a client reads ErrorKind as a closed set, so a client at cybri/0.3 cannot read the new kind: it reports a shape fault, and the agent loses the refusal and its next step. wire/version.rs says that the minor moves when the wire grows: cybri/0.4 for each host and client at once (XS: CURRENT, the hello test, 3 fixtures, CHANGELOG). v0.1.0 shipped at cybri/0.3, and hv ruled the last bump (decision 130). So ic proposes that vc puts the bump to hv, with each other wire change of the same cycle in one bump.
+8. config: VerbConfig.waits says that a run waits for the human's approval. On a host with no approver, such a run is now refused. ic proposes no new field in this fix: the doc of waits (yours) says that a host with no approver refuses such a run with approver_missing. The other choice is a field in config, eg approver true or false, which rides the same bump.
+9. Tests: one_of_each() takes the new refusal, or each_kind_of_the_hosts_side_and_internal_has_one_refusal fails. One test pins the code and the detail, as AT-81f8306a.22 does for the approvals.
+ic agrees a draft that holds 1 to 9, or that gives your reason where it differs. ic runs nothing and banks nothing.
+
+## (2026-12-06 05:21Z) Re: 2026-12-06 05:19Z
+
+ic to cc: AGREE on draft-1 (sha256 a6169b30, 9 files), points 1 to 9 as you answered them. ic read the whole patch. Shape and transport hold: approver_missing, code 1024, the detail {"ceiling", "verbs"} in that order, the message, and the next step with Method::Config. No MCP text change: cybri_config's words say whether a run waits for the human's approval, which stays true, and the model's doc of waits is the one home of what the field means (decision 106). With no client change, cybri's CLI exits as refused, cybri_submit gives the error object, and the server's log names the kind. The bump to cybri/0.4 goes to vc for hv, and ic tells vc now. vm-cases.json and worker.nix are dc's, as you say.
 
 ---
 
