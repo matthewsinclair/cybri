@@ -1,0 +1,15 @@
+{
+  "id": "01M97QS71JC5ZKCXHBZQSWVDYB",
+  "ts": "2026-12-07T07:51:36.242Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (bdb7b32e): the module, its tests, and the VM proof. Released when hv takes the plan, run 6 is green, and cc rules on a task's own account (its section 5). Then one stack with cc and ic, one proof chain on rhadamanth, and one VM run on kovacs by notice 9."
+  }
+}

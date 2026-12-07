@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-- dc's part of the plan for 42ac and I5b9d15a (decision 190), XS, no run: the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Released at vc's go, which vc gives when cc's 42ac page exists and vc records hv's choice for hold 21 (vc's answer, 04:33Z by vc's date -u on 2026-12-07). hv's choice for hold 21 is decision 192 (option 1), and by vc's go of 05:22Z this hold waits for 42ac's turn. (edited)
+- dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (bdb7b32e): the module, its tests, and the VM proof. Released when hv takes the plan, run 6 is green, and cc rules on a task's own account (its section 5). Then one stack with cc and ic, one proof chain on rhadamanth, and one VM run on kovacs by notice 9.
 
 ## Watch-outs
 

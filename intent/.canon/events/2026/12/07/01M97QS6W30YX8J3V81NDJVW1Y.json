@@ -1,0 +1,16 @@
+{
+  "id": "01M97QS6W30YX8J3V81NDJVW1Y",
+  "ts": "2026-12-07T07:51:36.067Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 24,
+    "text": "Done: dc's part of the plan for 42ac (decision 190), by vc's go of 2026-12-07, with no run and no slot. The plan is in dc's scratch, 20261207/42ac/plan.md (bdb7b32e). It keeps to cc's rulings page (072018bc), and vc puts both to hv. One stack, one proof chain on rhadamanth, one record run on kovacs by notice 9 after run 6's green, and no install. Options B0 and R6 are for vc and hv."
+  }
+}

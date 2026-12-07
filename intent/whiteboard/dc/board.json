@@ -851,10 +851,11 @@
       "node": "dc",
       "kind": "hold",
       "seq": 24,
-      "text": "dc's part of the plan for 42ac and I5b9d15a (decision 190), XS, no run: the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Released at vc's go, which vc gives when cc's 42ac page exists and vc records hv's choice for hold 21 (vc's answer, 04:33Z by vc's date -u on 2026-12-07). hv's choice for hold 21 is decision 192 (option 1), and by vc's go of 05:22Z this hold waits for 42ac's turn.",
-      "state": "live",
+      "text": "Done: dc's part of the plan for 42ac (decision 190), by vc's go of 2026-12-07, with no run and no slot. The plan is in dc's scratch, 20261207/42ac/plan.md (bdb7b32e). It keeps to cc's rulings page (072018bc), and vc puts both to hv. One stack, one proof chain on rhadamanth, one record run on kovacs by notice 9 after run 6's green, and no install. Options B0 and R6 are for vc and hv.",
+      "state": "archived",
+      "archived_at": "2026-12-07T07:51:36.196Z",
       "recorded_at": "2026-12-07T04:33:54.289Z",
-      "edited_at": "2026-12-07T05:27:17.135Z"
+      "edited_at": "2026-12-07T07:51:36.067Z"
     },
     {
       "node": "dc",
@@ -884,6 +885,14 @@
       "archived_at": "2026-12-07T07:36:31.457Z",
       "recorded_at": "2026-12-07T07:07:33.020Z",
       "edited_at": "2026-12-07T07:36:31.351Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 26,
+      "text": "dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (bdb7b32e): the module, its tests, and the VM proof. Released when hv takes the plan, run 6 is green, and cc rules on a task's own account (its section 5). Then one stack with cc and ic, one proof chain on rhadamanth, and one VM run on kovacs by notice 9.",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:51:36.242Z"
     }
   ],
   "sent": [
