@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: f126ddf1-ffdd-4c16-913a-1c5798922a89
-heartbeat_at: 2026-12-07 11:40Z
+heartbeat_at: 2026-12-07 12:31Z
 status: active
-focus: "dc, 2026-12-07 05:27Z by date -u: doing 23, 2bc7's bank for option 1 (hv's decision 192) at the bottom of one stack on main 66a6bb68, then the chain's plan to vc before the ask. Doing 24, the gyges remove notice (hv's decision 194). Holds 21, 22, and 23 are done. No slot yet."
+focus: "dc, 2026-12-07 12:31Z by date -u: folded by fold order 46 (quick), and holds until the bounce. Doing 23: run 6 of 2bc7's VM proof (hv's decision 199) is asked as slot 01M9853C and stays in the Desk's queue; its copy stays on kovacs; after the bounce dc asks again with the same set on vc's word. Hold 26: dc's 42ac code, after run 6's green, cc's ruling on its section 5, and hv's answer on dc's plan."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186, and 192). Runs 1 to 5 of notice 7 are done on kovacs. Runs 4 and 5 passed the image's scan and its four plants, and vc satisfied AC-2bc7c49e.2 on them (c9378642). Run 5 (2026-12-06, slot 01M94W6J) was RED at the first boot: no boot report in 900 s under nested KVM, and cybrid's first start failed on its start timeout of 90 s. AC-2bc7c49e.1 waits for run 6 (doing 23). The stack is on main and not pushed: the push waits for hv's word. Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), run 5's bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. (2) The gyges install at cybri/0.2, and cybri-top on PATH: hv's decision 194 removes the install (doing 24), and PATH comes later. (edited)
+- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186, and 192). Runs 1 to 5 of notice 7 are done on kovacs. Runs 4 and 5 passed the image's scan and its four plants, and vc satisfied AC-2bc7c49e.2 on them (c9378642). Run 5 (2026-12-06, slot 01M94W6J) was RED at the first boot: no boot report in 900 s under nested KVM, and cybrid's first start failed on its start timeout of 90 s. AC-2bc7c49e.1 waits for run 6 (doing 23). Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), run 5's bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. (2) cybri-top on hv's PATH comes later, with the pool's first hosts (hv's decision 194). (edited)
 
 ## Holds
 
