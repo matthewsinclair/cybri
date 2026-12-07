@@ -1,0 +1,10 @@
+{
+  "id": "AT-2bc7c49e.1",
+  "kind": "test",
+  "file": "native/nix/worker/vm-proof.zsh:216",
+  "covers": [
+    "AC-2bc7c49e.2"
+  ],
+  "status": "green",
+  "note": "The checks of steps 1 and 2 of vm-proof.zsh (lines 223 and 227 at 9d5818a2): the image's scan finds no secret in the image, and each planted secret stops the image's build. Red: in runs 4 and 5 on kovacs, step 2 (proof.log lines 9 to 12), a planted private-key, token, password-hash, and machine-identity each stopped the image's build with its finding. Run 4 at afbe1a57, 2026-12-05: dc's scratch, 20261205/2bc7/kovacs/run4/back-20261205T135441Z/out-20261205T135441Z/proof.log, sha256 87df66f0. Run 5 at 2ee6829c, 2026-12-06: the same place, run5/back-20261206T051211Z/out-20261206T051211Z/proof.log, sha256 1b87cff1. vc read both logs at the landing of 2026-12-07. Green: in the same runs, step 1 scanned the real image (proof.log line 7, \"scan: 44212 file(s) under 565 path(s), 5 known, 0 finding(s)\", and line 8, \"PASS: the image's scan finds no secret (AC .2)\"). The image of the tip 9d5818a2 is not the image that these runs scanned: worker.nix moves repos.bash from cybrid's ExecStartPre into its own unit, cybri-repos, with the same tools, and changes one description text; vm-settings.json's job bound goes from 900 s to 7200 s; no package is added. Run 6's step 1 scans the image of the tip with the same check, and vc sets this row red again if that scan finds a secret."
+}
