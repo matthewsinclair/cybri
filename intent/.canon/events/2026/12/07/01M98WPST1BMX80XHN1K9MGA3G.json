@@ -1,0 +1,15 @@
+{
+  "id": "01M98WPST1BMX80XHN1K9MGA3G",
+  "ts": "2026-12-07T18:36:54.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of Cybri's main with Intent's upgrade commit (ST9bc6d82). hv's words in the Desk's window, relayed by the Desk to intent-vc: \"push the intent upgrades too\" at 18:31:45Z, then \"yes, push whatwver can be pushed\" at 18:32:32Z, by the relay's times. On them intent-vc pushed Cybri's main at 9abb39ef to local and upstream: intent-vc's upgrade commit 68d6341f (Intent 3.6.2 to 3.6.3, Intent's hv decision 146), and vc's 5 board-only commits around it (2d43ce8e, a0dd4ee7, 8976c08d, and b7f7d296 before it, 9abb39ef after it). intent-vc's client-name scan over the range was clean, and there was no force and no tag. vc read both remotes at 9abb39ef by 18:36:15Z by date -u, and vc's names scan of the upgrade commit's message was clean. Source: hv, in the Desk's window, relayed by the Desk to intent-vc and by intent-vc to vc. Wording: vc's. The words in double quotes are hv's, as relayed."
+  }
+}

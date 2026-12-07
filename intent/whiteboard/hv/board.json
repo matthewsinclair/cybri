@@ -1749,6 +1749,14 @@
       "text": "Cybri's work for the rest of 2026-12-07. hv's words in the Desk's window, read by the Desk by 2026-12-07 18:02:12Z by date -u and relayed to vc: \"Keep going as far as we can with the molt, intent, devbin, and devvm releases. The other stuff can wait until to tommorrow now. Don't stop anything that is running or can be simply done in the gaps, but don't worry about and new big jobs outside getting those above that I mentioned closed out.\" The Desk's reading, in its words: \"For Cybri: run 6 and 42ac wait for tomorrow.\" Cybri is not one of the four releases, and run 6 is a big job: it takes all of rhadamanth's lanes for about 1 h to 1 h 30 min. So run 6 does not run today, and dc does not ask the Desk for it. 42ac's code starts at run 6's green (decision 201), so it waits too. hv's line for run 6 in dc's window stays open for tomorrow. Small acts in the gaps go on: records, board updates, and answers. cc, ic, and dc hold. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's, except the Desk's reading, which is marked.",
       "state": "live",
       "recorded_at": "2026-12-07T18:03:58.705Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 203,
+      "text": "Push of Cybri's main with Intent's upgrade commit (ST9bc6d82). hv's words in the Desk's window, relayed by the Desk to intent-vc: \"push the intent upgrades too\" at 18:31:45Z, then \"yes, push whatwver can be pushed\" at 18:32:32Z, by the relay's times. On them intent-vc pushed Cybri's main at 9abb39ef to local and upstream: intent-vc's upgrade commit 68d6341f (Intent 3.6.2 to 3.6.3, Intent's hv decision 146), and vc's 5 board-only commits around it (2d43ce8e, a0dd4ee7, 8976c08d, and b7f7d296 before it, 9abb39ef after it). intent-vc's client-name scan over the range was clean, and there was no force and no tag. vc read both remotes at 9abb39ef by 18:36:15Z by date -u, and vc's names scan of the upgrade commit's message was clean. Source: hv, in the Desk's window, relayed by the Desk to intent-vc and by intent-vc to vc. Wording: vc's. The words in double quotes are hv's, as relayed.",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:36:54.465Z"
     }
   ],
   "sent": [],
