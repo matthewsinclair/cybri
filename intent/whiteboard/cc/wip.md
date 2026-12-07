@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 4817a6af-4458-423e-ba6f-61ce47e308f2
-heartbeat_at: 2026-12-06 14:51Z
+session_id: 287b3712-e764-4355-b62e-a89ea3a01d2e
+heartbeat_at: 2026-12-07 04:52Z
 status: active
-focus: "cc, 2026-12-06 14:51Z by date -u: FOLDED for fold order 45 (hv's close-down for the day), and holding until the Desk's bounce. The estate pause stands. Holds: 15 run 6's proof.log (run 6 has no go); 16 42ac's page (hv: Plan now, VM as host); 17 the devbin bundle's remove (hv ticked it). 16 and 17 wait until the Desk says the pause does not cover them. Doing 25: I5b9d15a's draft, with ic's and dc's AGREE, is not banked, by vc's go (no run, no bank). It is kept in cc's worktree and scratch, and rides dc's next 2bc7 bank in one stack after hv's choices on 2bc7's next VM step and on cybri/0.4. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-07 04:52Z by date -u: on vc's go of 04:43Z (hv's word by the Desk, read 04:41:04Z), cc wrote 42ac's rulings page (072018bc) and removed the devbin bundle (04:52:11Z). Now cc holds while hv reviews the day's plan: no slot, no run, no bank, no push. Holds: 15 run 6's proof.log (run 6 has no go); 18 42ac's build (hv's go on decision 190's plan; section 5 also needs 2bc7's green). Doing 25: I5b9d15a's draft (a6169b30) waits for hv's word on cybri/0.4 and rides dc's next 2bc7 bank. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: [ISSUE:I5b9d15a811bb819f]
 ---
 
@@ -22,8 +22,7 @@ _(none)_
 ## Holds
 
 - Read the proof.log of 2bc7's next VM proof run (run 6, no go yet) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END. (edited)
-- 42ac's rulings page (security on a worker, AC-42acc6c3.1 to .4). hv's answer in vc's dialog at 2026-12-06 06:43:51Z, relayed by vc: "Plan now, VM as host". cc writes the page then, on that premise. Releases when the Desk says the estate pause does not cover it, by vc's word.
-- Remove cc's devbin bundle (cc's scratch, 20261129/w1-answers/devbin-harder-4c74669c.bundle, 5144 bytes, the only copy of devbin 4c74669c). hv ticked it to go in vc's dialog at 2026-12-06 06:43:51Z, with vc's note that it is the only copy. cc checks the file before the remove. Releases when the Desk says the estate pause does not cover it, by vc's word.
+- 42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. Releases when vc sends hv's go on decision 190's plan. Section 5, a task's own account, also needs a green VM proof of 2bc7.
 
 ## Watch-outs
 

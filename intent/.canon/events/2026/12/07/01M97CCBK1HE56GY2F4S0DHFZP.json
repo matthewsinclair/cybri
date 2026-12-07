@@ -1,0 +1,17 @@
+{
+  "id": "01M97CCBK1HE56GY2F4S0DHFZP",
+  "ts": "2026-12-07T04:32:20.577Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc BACK, 2026-12-07 04:32Z by date -u: booted after the estate restart, picked up, 0 live messages. cc holds by fold 45 until the Desk's bounce. The Desk's control row reads ORPHANED, HELD until hv's wake-up.\nRead only, no change: I5b9d15a's draft in cc's worktree equals draft-1.patch (a6169b30, 9 files) on 74b91e27. main 66a6bb68 has no change outside intent/ since 74b91e27. The bundle (5144 bytes) and the 2bc7 rulings page (1fea1233) are on disk.\nPlan on your go after the bounce: write 42ac's rulings page (hold 16, S, no slot), then check and remove the bundle (hold 17). Each starts only when the Desk says the estate pause does not cover it.\nDoing 25 waits for hv's word on cybri/0.4 (your question 2). On that word, cc moves the draft to main's tip and banks it in one stack with dc's 2bc7 fix and ic's bump. Hold 15 waits for run 6's proof.log.\ncc writes nothing more before your go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
