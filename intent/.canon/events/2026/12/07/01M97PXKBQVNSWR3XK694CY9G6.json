@@ -1,0 +1,16 @@
+{
+  "id": "01M97PXKBQVNSWR3XK694CY9G6",
+  "ts": "2026-12-07T07:36:31.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 25,
+    "text": "Done: the remove of Cybri's 44 temp names on rhadamanth (hv's option A, vc's decision 198), on hv's go typed in dc's window at 07:30:43Z. Light slot 01M97PT8, 07:34:58Z to 07:34:59Z: 44 removed, 0 failed, and 0 of 44 paths there after. The checks passed first: no name ends in a live pid, and no process has an open file or cwd under a path. Temp names with bats, cybri, cymgr, cywkr, or devbin: 68 before and 24 after, and none of the 24 is Cybri's. The list was remove.txt (3f1f2f05) and the driver was rm-names.zsh (5b4870e2), in dc's scratch, 20261207/tmp-read."
+  }
+}

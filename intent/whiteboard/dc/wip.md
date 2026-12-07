@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: f126ddf1-ffdd-4c16-913a-1c5798922a89
-heartbeat_at: 2026-12-07 06:47Z
+heartbeat_at: 2026-12-07 07:31Z
 status: active
 focus: "dc, 2026-12-07 05:27Z by date -u: doing 23, 2bc7's bank for option 1 (hv's decision 192) at the bottom of one stack on main 66a6bb68, then the chain's plan to vc before the ask. Doing 24, the gyges remove notice (hv's decision 194). Holds 21, 22, and 23 are done. No slot yet."
 claims: []
@@ -22,7 +22,6 @@ claims: []
 ## Holds
 
 - dc's part of the plan for 42ac and I5b9d15a (decision 190), XS, no run: the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Released at vc's go, which vc gives when cc's 42ac page exists and vc records hv's choice for hold 21 (vc's answer, 04:33Z by vc's date -u on 2026-12-07). hv's choice for hold 21 is decision 192 (option 1), and by vc's go of 05:22Z this hold waits for 42ac's turn. (edited)
-- The remove of Cybri's 44 temp names on rhadamanth (hv's option A, vc's decision 198): the 24 dirs that Cybri's tests left (16 cymgr-<name>-<pid>, and 8 cybri-grant-sign-<pid> from cybri's tests before 2cecd5e9) and the 20 names of ic's hand runs (cybri-cc55.*, cybri-cc55-a1.*, and cybri-tw-pre.*). cc and ic need none of them. The list is remove.txt (3f1f2f05, from names.tsv 444cd084) in dc's scratch, 20261207/tmp-read. The driver rm-names.zsh (5b4870e2) passed its dry run on the 44 and its harness (45 of 45, light slot 01M97NJA). Released when hv has typed the word in dc's window and run 6 is not running. Then one light Desk slot, and dc sends vc and the Desk the counts before and after. (edited)
 
 ## Watch-outs
 
