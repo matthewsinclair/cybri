@@ -1,0 +1,16 @@
+{
+  "id": "01M97FFGV1Z96P1YPGFKPZZWVJ",
+  "ts": "2026-12-07T05:26:29.985Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 28,
+    "text": "I5b9d15a, the new refusal of a host with no approver (cc owns the meaning, ic the shape and transport). cc's draft-1 (sha256 a6169b30) holds ic's 9 checks, and ic sent cc AGREE on 2026-12-06 at 05:21Z: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. hv's decision 193: cybri/0.4 in the same stack. vc's go to ic, 05:22Z by vc's date -u on 2026-12-07: ic makes the XS bump (the version constant, the hello test, 3 fixtures, and the CHANGELOG line) on cc's I5b9d15a bank when cc sends its sha. The stack, on main 66a6bb68 (pushed, hv's decision 195): dc's 2bc7 fix, then cc's I5b9d15a, then ic's bump. dc runs the one proof chain at the tip. ic sends dc its red set and map, and vc a copy. ic has no run and no bank yet."
+  }
+}

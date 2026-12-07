@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: cf1da3f6-2379-4876-b932-514034114596
-heartbeat_at: 2026-12-06 14:50Z
+session_id: 20705eae-c64c-4351-bdb0-877d29f72a02
+heartbeat_at: 2026-12-07 05:26Z
 status: active
-focus: "ic, read at 14:50:27Z by date -u on 2026-12-06: FOLDED for fold order 45 (quick), the close-down for the day. Holding for the Desk's bounce. Doing 28 waits for hv: the cybri/0.4 bump of I5b9d15a's new refusal (item 2 of Cybri's SYNC, through vc). On A and vc's go, ic makes the XS bump in cc's stack. No run, no bank, no push."
+focus: "ic, read at 05:26:33Z by date -u on 2026-12-07: doing 28 goes (hv's decision 193, vc's go of 05:22Z): the cybri/0.4 bump on cc's I5b9d15a bank. ic waits for cc's sha, then makes the XS bump in its own worktree and sends dc its red set and map, with a copy to vc. No run and no bank yet."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I5b9d15a, the new refusal of a host with no approver (vc's go, 05:06Z on 2026-12-06; cc owns the meaning, ic the shape and transport). ic sent cc its 9 checks at 05:09Z. cc's draft-1 (sha256 a6169b30, 9 files; cc's doing 25 holds its state) holds them: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. ic sent cc AGREE at 05:21Z. Open, for hv: the cybri/0.4 bump, which ic sent to vc at 05:21Z (option A, cc and ic recommend; ic makes it, XS). vc holds it as item 2 of Cybri's SYNC and puts it to hv after hv's review of the estate plan (vc's live message, sent at 06:45:59Z by vc's session record). ic has no run and no bank. (edited)
+- I5b9d15a, the new refusal of a host with no approver (cc owns the meaning, ic the shape and transport). cc's draft-1 (sha256 a6169b30) holds ic's 9 checks, and ic sent cc AGREE on 2026-12-06 at 05:21Z: kind approver_missing, code 1024, a detail with the caller's ceiling and each verb that waits, last check of Policy::decide, no client change. hv's decision 193: cybri/0.4 in the same stack. vc's go to ic, 05:22Z by vc's date -u on 2026-12-07: ic makes the XS bump (the version constant, the hello test, 3 fixtures, and the CHANGELOG line) on cc's I5b9d15a bank when cc sends its sha. The stack, on main 66a6bb68 (pushed, hv's decision 195): dc's 2bc7 fix, then cc's I5b9d15a, then ic's bump. dc runs the one proof chain at the tip. ic sends dc its red set and map, and vc a copy. ic has no run and no bank yet. (edited)
 
 ## TODO
 
