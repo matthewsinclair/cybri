@@ -1,0 +1,16 @@
+{
+  "id": "01M97KXFER6K3ZJPJPX9HH90YZ",
+  "ts": "2026-12-07T06:44:01.624Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 24,
+    "text": "The remove on gyges, by hv's decision 194 (\"Remove gyges, PATH later\"), from vc's go of 05:22Z on 2026-12-07. The notice (sha256 20493b2f, dc's scratch, 20261207/gyges/notice.txt) went to the Desk by 06:44Z by date -u, for gyges-sysadm's reads R1 to R6 and its ACK. The act: one Desk slot of at most 460 s. (A) runs the remove of G1's revision ad4fd5f6 from G1's checkout on gyges, with its dry run first. (B) removes the work dir, only after (A)'s done line. The driver is gy-run.zsh c4679d9f, and its part on gyges is gy-remote.zsh ab1a752b. Their stub harness passed 107 of 107 checks (light slots 01M97KMV and 01M97KRF). Next: gyges-sysadm's answers and ACK, then hv's go, which vc puts to hv, then dc asks the Desk for the slot. After the act's END and gyges-sysadm's check, dc deletes core's private key, because nothing else uses it."
+  }
+}

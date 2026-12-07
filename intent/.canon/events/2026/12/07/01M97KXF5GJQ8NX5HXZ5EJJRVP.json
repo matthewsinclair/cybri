@@ -1,0 +1,16 @@
+{
+  "id": "01M97KXF5GJQ8NX5HXZ5EJJRVP",
+  "ts": "2026-12-07T06:44:01.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's bank for option 1 of hv's decision 192 (ST9bc6d82, AC-2bc7c49e.1 and .2), at the bottom of one stack, by vc's go of 05:22Z on 2026-12-07. The stack, on main 66a6bb68: dc's bank aa41fcb5, cc's I5b9d15a 99f1d3bb, ic's cybri/0.4 bump 997a1f82, and dc's fix 9d5818a2 of a critic-shell review of the bank (a measure line at each boot end, and check 7 reads cybrid's state; vc's yes). The proof at 9d5818a2, done on 2026-12-07: the stub harness of vm-proof.zsh, red at 66a6bb68, red-fix at 997a1f82, and green at 9d5818a2 (light slot 01M97J9K); the chain (cargo slot 01M97JME), with its 9 reds as planned and check all 0, but test all red by the bats checks that refuse a build older than its sources, because each red's restore came after the chain's first build; then the rerun of build and test all (cargo slot 01M97KKW), GREEN: RUST 853 passed, SHELL 84 passed and 15 skipped (the step 1 and step 2 replays), both seals at 9d5818a2, the tree clean. vc has the ENDs, the AT row for AT-2bc7c49e.1 (AC-2bc7c49e.2), and the out dirs. Next: vc lands the stack. Then dc sends a run 6 notice at the landed revision, through the Desk, for kovacs-sysadm's ACK. Run 6 goes on hv's go, alone and last in the day, with all of rhadamanth's lanes. The worktree dc-2bc7 (branch dc/2bc7-tip) stays until the landing."
+  }
+}
