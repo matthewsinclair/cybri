@@ -1,0 +1,16 @@
+{
+  "id": "01M97M8N985FTZHACFM6CC09V2",
+  "ts": "2026-12-07T06:50:08.040Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 24,
+    "text": "The remove on gyges, by hv's decisions 194 (\"Remove gyges, PATH later\") and 196: done. Slot 01M97N2P, on hv's Go typed in dc's window at 07:03:15Z: START 07:04:37Z, END 07:04:44Z. (A) exit 0: the dry run changed nothing; then remove.zsh of ad4fd5f6 booted out the loaded agent, took core's line out of authorized_keys (2 lines to 1), and removed each place of G1's install. (B) exit 0: ~/work/cybri-dc (298332 KiB) is gone, and ~/work stays. gyges-sysadm's after-check passed at 07:05:49Z. dc deleted core's key pair on rhadamanth at 07:06:48Z (ED25519, SHA256 fingerprint sIS73VSk). The first slot, 01M97M5R, was released unused, after auto mode refused the launch on the Desk's relay of the go. Evidence in dc's scratch, 20261207/gyges."
+  }
+}
