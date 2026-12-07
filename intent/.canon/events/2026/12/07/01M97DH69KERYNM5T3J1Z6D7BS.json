@@ -1,0 +1,16 @@
+{
+  "id": "01M97DH69KERYNM5T3J1Z6D7BS",
+  "ts": "2026-12-07T04:52:27.571Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 22,
+    "text": "Done on 2026-12-07, at vc's go of 04:43Z (hv's word through the Desk, which the Desk read by 04:41:04Z): dc deleted its 5 landed branches by git branch -D: dc/2bc7 (was cdff1f4f), dc/2bc7-src (374bfc67), dc/2bc7-fix (ecd60b1a), dc/2bc7-git (3494ad9d), and dc/2bc7-sun (aaa2604e). Before the delete, git cherry main showed each branch's one commit on main by patch-id, no worktree used them, and the stash was empty. The permission check let the command run. dc sent the output to vc live."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M97FG114WX2AGNV1PQA4TX1K",
+  "ts": "2026-12-07T05:26:46.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The remove on gyges, by hv's decision 194 (\"Remove gyges, PATH later\"), from vc's go of 05:22Z on 2026-12-07. dc writes the notice for the remove of G1's install and its work dir (XS) and sends it to the Desk for gyges-sysadm's ACK. The act takes one Desk slot of under 10 min, on hv's go. After the act, dc deletes core's private key, because nothing else uses it."
+  }
+}

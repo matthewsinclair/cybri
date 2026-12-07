@@ -1,0 +1,15 @@
+{
+  "id": "01M97CF725D030E23PD8J7BGTZ",
+  "ts": "2026-12-07T04:33:54.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Done on 2026-12-07, at vc's go of 04:43Z: the patch of the 2bc7 fix that all four of run 5's options take (hold 21, items 1, 2, 3, and 5), against main 66a6bb68, in dc's scratch, 20261207/2bc7-fix: 2bc7-fix.patch (sha256 5fd86c97) and NOTES.md (sha256 78ad1532). No run, no slot, no bank. dc sent it to vc live at 04:51Z by date -u. The bank waits for hold 21."
+  }
+}

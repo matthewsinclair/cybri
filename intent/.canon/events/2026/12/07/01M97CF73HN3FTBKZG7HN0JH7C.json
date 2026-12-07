@@ -1,0 +1,15 @@
+{
+  "id": "01M97CF73HN3FTBKZG7HN0JH7C",
+  "ts": "2026-12-07T04:33:54.289Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's part of the plan for 42ac and I5b9d15a (decision 190), XS, no run: the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Released at vc's go, which vc gives when cc's 42ac page exists and vc records hv's choice for hold 21 (vc's answer, 04:33Z by vc's date -u on 2026-12-07). hv's choice for hold 21 is decision 192 (option 1), and by vc's go of 05:22Z this hold waits for 42ac's turn."
+  }
+}

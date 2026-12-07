@@ -1,0 +1,16 @@
+{
+  "id": "01M97DHE5NQAYNREV5WYBTXC70",
+  "ts": "2026-12-07T04:52:35.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186). On main (local, not pushed): ac0d9526, afbe1a57 (gitMinimal), and 2ee6829c (the VM proof's short TMPDIR and sun-path.bash check). Notice 7 runs 1 to 5 are done on kovacs. Runs 4 and 5 passed the image scan and its four plants, so AC-2bc7c49e.2 closes on cc's hold 15 read. Run 5 (2026-12-06, slot 01M94W6J) is RED at the first boot: no boot report in the proof's 900 s under nested KVM, and cybrid's first start failed on its 90 s start timeout (cc's find; the fix is cc's ask of 05:46Z). AC-2bc7c49e.1 is not proved. The next step is doing 23 (option 1, hv's decision 192). Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), the bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. dc's 5 landed branches are deleted (hold 22, 2026-12-07). (2) The gyges install at cybri/0.2, and cybri-top on PATH: hv answered dc's question (c21169b2) in decision 194, and the remove is doing 24."
+  }
+}

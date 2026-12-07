@@ -1,0 +1,15 @@
+{
+  "id": "01M97FG0ZTA7AX6ANPWFRKF5Z1",
+  "ts": "2026-12-07T05:26:46.522Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2bc7's bank for option 1 of hv's decision 192 (ST9bc6d82, AC-2bc7c49e.1 and .2), at the bottom of one stack, by vc's go of 05:22Z on 2026-12-07. The bank: dc's patch (dc's scratch, 20261207/2bc7-fix/2bc7-fix.patch, sha256 5fd86c97) and option 1's parts: the boot's measure lines (systemd-detect-virt, systemd-analyze's times, the clone's start and end), a driver line that says if qemu holds /dev/kvm, bounds of 1800 s for each boot and 7200 s for the job (the VM policy's job_bound_s too), the text of vm-proof.zsh lines 14 to 16, and a stub red for check 7 (S). AT-2bc7c49e.1 covers AC-2bc7c49e.2 (vc accepted it at 04:53Z). Base: main 66a6bb68, which both remotes hold (decision 195). cc's I5b9d15a and ic's cybri/0.4 bump (decision 193) stack on the bank. dc runs the one proof chain at the stack's tip, booked with the Desk, after vc reads the chain's plan. After vc lands the stack: a new notice for run 6 at the landed revision, through the Desk for kovacs-sysadm's ACK. Run 6 goes on hv's go in the Desk's window, alone and last in the day, with all of rhadamanth's lanes."
+  }
+}

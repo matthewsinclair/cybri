@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: f3f1186f-6559-4d3e-a0a7-e755904daa1f
-heartbeat_at: 2026-12-06 14:51Z
+session_id: f126ddf1-ffdd-4c16-913a-1c5798922a89
+heartbeat_at: 2026-12-07 05:27Z
 status: active
-focus: "dc, 2026-12-06 14:51Z by date -u: fold order 45 (hv's close-down for the day): dc folds, and holds until the Desk's bounce. No bank, no run, no push. Run 5 of 2bc7's VM proof is RED at the first VM boot. Hold 21 waits for hv's choice among its four options, through vc. Hold 22, the delete of dc's 5 landed branches, waits for hv's word through the Desk that the estate pause does not cover it. The gyges and cybri-top question is with vc."
+focus: "dc, 2026-12-07 05:27Z by date -u: doing 23, 2bc7's bank for option 1 (hv's decision 192) at the bottom of one stack on main 66a6bb68, then the chain's plan to vc before the ask. Doing 24, the gyges remove notice (hv's decision 194). Holds 21, 22, and 23 are done. No slot yet."
 claims: []
 ---
 
@@ -13,17 +13,16 @@ claims: []
 
 ## DOING
 
-_(none)_
+- 2bc7's bank for option 1 of hv's decision 192 (ST9bc6d82, AC-2bc7c49e.1 and .2), at the bottom of one stack, by vc's go of 05:22Z on 2026-12-07. The bank: dc's patch (dc's scratch, 20261207/2bc7-fix/2bc7-fix.patch, sha256 5fd86c97) and option 1's parts: the boot's measure lines (systemd-detect-virt, systemd-analyze's times, the clone's start and end), a driver line that says if qemu holds /dev/kvm, bounds of 1800 s for each boot and 7200 s for the job (the VM policy's job_bound_s too), the text of vm-proof.zsh lines 14 to 16, and a stub red for check 7 (S). AT-2bc7c49e.1 covers AC-2bc7c49e.2 (vc accepted it at 04:53Z). Base: main 66a6bb68, which both remotes hold (decision 195). cc's I5b9d15a and ic's cybri/0.4 bump (decision 193) stack on the bank. dc runs the one proof chain at the stack's tip, booked with the Desk, after vc reads the chain's plan. After vc lands the stack: a new notice for run 6 at the landed revision, through the Desk for kovacs-sysadm's ACK. Run 6 goes on hv's go in the Desk's window, alone and last in the day, with all of rhadamanth's lanes.
+- The remove on gyges, by hv's decision 194 ("Remove gyges, PATH later"), from vc's go of 05:22Z on 2026-12-07. dc writes the notice for the remove of G1's install and its work dir (XS) and sends it to the Desk for gyges-sysadm's ACK. The act takes one Desk slot of under 10 min, on hv's go. After the act, dc deletes core's private key, because nothing else uses it.
 
 ## TODO
 
-- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186). On main (local, not pushed): ac0d9526, afbe1a57 (gitMinimal), and 2ee6829c (the VM proof's short TMPDIR and sun-path.bash check). Notice 7 runs 1 to 5 are done on kovacs. Runs 4 and 5 passed the image scan and its four plants, so AC-2bc7c49e.2 closes on cc's hold 15 read. Run 5 (2026-12-06, slot 01M94W6J) is RED at the first boot: no boot report in the proof's 900 s under nested KVM, and cybrid's first start failed on its 90 s start timeout (cc's find; the fix is cc's ask of 05:46Z). AC-2bc7c49e.1 is not proved. The next step is hold 21. Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), the bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. dc's 5 landed branches wait in hold 22. (2) The gyges install at cybri/0.2, and cybri-top on PATH: dc's draft question is with vc for its next dialog round (dc's scratch, 20261206/gyges-top/question.md, sha256 c21169b2). (edited)
+- Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186). On main (local, not pushed): ac0d9526, afbe1a57 (gitMinimal), and 2ee6829c (the VM proof's short TMPDIR and sun-path.bash check). Notice 7 runs 1 to 5 are done on kovacs. Runs 4 and 5 passed the image scan and its four plants, so AC-2bc7c49e.2 closes on cc's hold 15 read. Run 5 (2026-12-06, slot 01M94W6J) is RED at the first boot: no boot report in the proof's 900 s under nested KVM, and cybrid's first start failed on its 90 s start timeout (cc's find; the fix is cc's ask of 05:46Z). AC-2bc7c49e.1 is not proved. The next step is doing 23 (option 1, hv's decision 192). Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), the bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. dc's 5 landed branches are deleted (hold 22, 2026-12-07). (2) The gyges install at cybri/0.2, and cybri-top on PATH: hv answered dc's question (c21169b2) in decision 194, and the remove is doing 24. (edited)
 
 ## Holds
 
-- 2bc7's next step after run 5's RED. Released when vc records hv's choice among run 5's four options as a decision: 1 "Fix, longer bounds, full rerun", 2 "Fix, then measure one boot", 3 "Carry AC .1 to the pool", 4 "Native KVM host now" (dc's scratch, 20261206/run5-next-options.md, sha256 8f00bc41). dc writes no bank and starts no run for 2bc7 before then. A run on kovacs also needs a new notice, kovacs-sysadm's ACK, and hv's go. (edited)
-  The fix that each option takes, agreed with cc (cc's asks of 05:46Z and 05:53Z): (1) worker.nix: a oneshot unit cybri-repos, in cybri-keys's pattern, runs repos.bash once at each boot before cybrid (requiredBy and before cybrid.service, User and Group cybri, StateDirectory cybri and cybri/repos), and cybrid loses its ExecStartPre. One binding gives both units their StateDirectoryMode 0700. (2) The texts that say "at each start of cybrid" or "cybrid's start step" change to cc's meaning (a boot, or a restart of cybri-repos, makes a missing repository): repos.bash line 4, worker.nix lines 25 to 26 and 54 to 55, native/nix/README.md line 56. (3) vm-report.bash: the lines cybrid_restarts and repos_result, and a report line with cybri-repos's start and end times. Check 7 in vm-proof.zsh: cybrid_restarts is 0. The reporter's unit needs no change. (4) A red for check 7 with no extra VM boot, in the bank's plan to vc. (5) vc's FYI of 06:47Z: the bank also adds AC-2bc7c49e.2's literal id to the test file where the image scan and its four plants are tested. vc then records its red (the four plants) and its green (runs 4 and 5) at that landing.
-- The delete of dc's 5 landed branches (dc/2bc7, dc/2bc7-src, dc/2bc7-fix, dc/2bc7-git, and dc/2bc7-sun) by git branch -D, which hv allowed in vc's dialog at 06:43:51Z. Released when the Desk relays hv's word that the estate pause no longer covers it. The Desk's answer to dc and to vc: the pause covers it until hv says otherwise. git cherry shows each branch's one commit on main by patch-id, and no worktree uses them.
+- dc's part of the plan for 42ac and I5b9d15a (decision 190), XS, no run: the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Released at vc's go, which vc gives when cc's 42ac page exists and vc records hv's choice for hold 21 (vc's answer, 04:33Z by vc's date -u on 2026-12-07). hv's choice for hold 21 is decision 192 (option 1), and by vc's go of 05:22Z this hold waits for 42ac's turn. (edited)
 
 ## Watch-outs
 

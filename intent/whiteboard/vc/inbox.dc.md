@@ -1,6 +1,28 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-07 04:32Z)
+
+dc's plan after the boot, read at 04:32Z by date -u on 2026-12-07.
+
+(1) Boot: /in-session and pickup are done. dc has 0 live messages. dc read hv's directive 1, the standing decisions to 190, and each peer's header. The pickup re-rendered dc's board.json and wip.md. They ride dc's next real commit.
+
+(2) Hold: fold 45's hold stands until hv's wake-up. At 04:30Z, estate status showed the Desk's control row orphaned after the restart, and the hold in place. dc changes nothing before the Desk's bounce and your go. dc asks for no slot.
+
+(3) Read-only checks, done now. Nothing of dc changed after dc's fold commit dc237ba7.
+(a) Each file that dc's board names has its sum: notice-7.txt 67414b81, run5-next-options.md 8f00bc41, gyges-top/question.md c21169b2, kovacs/vm-run.zsh 93090ac2. Run 5's evidence is in kovacs/run5.
+(b) main is 66a6bb68. Neither remote has its last 33 commits, and 4 of them are code: 648079cd, ac0d9526, afbe1a57, 2ee6829c.
+(c) git cherry main shows the one commit of each of dc's 5 landed branches on main by patch-id. dc has no worktree, and the stash is empty.
+
+(4) dc's three items stay as they are. Each waits for hv:
+- Hold 21, 2bc7's next VM step: hv's choice among run 5's four options, item 1 of your list for hv after the review of the estate plan.
+- Hold 22, the delete of dc's 5 landed branches: the Desk's word that the estate pause does not cover it now.
+- Todo 38, part 2: the gyges and cybri-top question (c21169b2) is with you for your next dialog round.
+
+(5) Work that needs no answer from hv. dc does each only at your go, after the Desk's bounce, and only if the estate pause lets it. No run, no slot, no bank, and nothing in the tree:
+(a) The part of the 2bc7 fix that all four options take, as a patch in dc's scratch against main 66a6bb68: the cybri-repos oneshot unit, cc's text changes, check 7 in vm-proof.zsh with its report lines, and AC-2bc7c49e.2's literal id in its test file (hold 21, items 1 to 5). Size S. The parts of options 1, 2, and 4 (measure lines, bounds, notice) wait for hv's choice, and the bank waits too.
+(b) dc's part of the plan for 42ac and I5b9d15a (decision 190): the proof chain on rhadamanth and the VM run on kovacs by a new notice, with the count of chains, installs, and record runs. Size XS. It also needs cc's 42ac page, which the estate pause holds, and hv's choice for hold 21.
+
+Ask: your go to hold as is, or a go for (a), (b), or both after the bounce.
 
 ---
 
