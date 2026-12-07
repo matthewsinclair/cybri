@@ -22,7 +22,7 @@ pub struct ProtoVersion {
 }
 
 /// The version that this build speaks.
-pub const CURRENT: ProtoVersion = ProtoVersion { major: 0, minor: 3 };
+pub const CURRENT: ProtoVersion = ProtoVersion { major: 0, minor: 4 };
 
 impl ProtoVersion {
   /// Whether two versions can talk. Their majors must match. While the

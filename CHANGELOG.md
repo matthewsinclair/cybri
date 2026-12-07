@@ -2,6 +2,16 @@
 
 This file lists each release of Cybri, newest first. Its form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Cybri's versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Fatline is at version `cybri/0.4`, for the new refusal `approver_missing`. While the major is 0, the minors must match. So a host at `cybri/0.4` refuses the hello of a peer at `cybri/0.3`, eg the client of 0.1.0, with `proto_version` and its next step.
+
+### Fixed
+
+- A host whose policy has no approver refuses a submit whose work would wait for a grant, with `approver_missing` (code 1024), and keeps no job. Its detail names the caller's ceiling and each verb that waits. Before, the host parked such a job, and it stayed parked until a cancel, because no grant could come.
+
 ## [0.1.0] - 2026-12-05
 
 The first release of Cybri. Cybri lets one coding agent direct many runs on remote hosts. It is not ready for use. Do not run cybrid on a host that matters: it runs work for a remote agent as cybrid's own user, and no sandbox, network rule, or account of its own is built.

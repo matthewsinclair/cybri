@@ -132,11 +132,11 @@ mod tests {
   }
 
   /// A part of the acceptance test AT-81f8306a.43, for AC-81f8306a.12: this
-  /// build speaks cybri/0.3, since hv's decision 130 (the SOE version in
-  /// facts and in a result, ST9bc6d82/081d).
+  /// build speaks cybri/0.4, since hv's decision 193 (the refusal
+  /// approver_missing, issue I5b9d15a).
   #[test]
-  fn this_build_speaks_cybri_0_3() {
-    assert_eq!(CURRENT.to_string(), "cybri/0.3");
+  fn this_build_speaks_cybri_0_4() {
+    assert_eq!(CURRENT.to_string(), "cybri/0.4");
   }
 
   /// A part of the acceptance test AT-81f8306a.43, for AC-81f8306a.12: the

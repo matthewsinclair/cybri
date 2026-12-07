@@ -1,1 +1,1 @@
-{"jsonrpc":"2.0","id":1,"method":"hello","params":{"proto":"cybri/0.3","peer":{"name":"cybri","version":"0.1.0"}}}
+{"jsonrpc":"2.0","id":1,"method":"hello","params":{"proto":"cybri/0.4","peer":{"name":"cybri","version":"0.1.0"}}}
