@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # repos.bash: the worker's step that makes each project's repository
 # (ST9bc6d82/2bc7, cc's M2 of 2026-12-05). worker.nix runs it as cybri in the
-# oneshot unit cybri-repos, once at each boot, before cybrid starts. A restart
-# of cybrid does not run it again: a boot, or a restart of cybri-repos, does.
-# tests/worker.bats runs it.
+# oneshot unit cybri-repos, once at each boot, before cybrid starts. While
+# cybri-repos is active, a restart of cybrid does not run it again: a boot,
+# or a restart of cybri-repos, does. After cybri-repos fails, a start of
+# cybrid runs it again, because cybrid requires it. tests/worker.bats runs
+# it.
 #
 # usage: repos.bash [<name> <seed or -> <repository>]...
 #

@@ -24,9 +24,10 @@
 # Each project's repository is a bare repository under the state home that
 # cybri owns, so an agent's send can reach it. The unit cybri-repos
 # (worker/repos.bash) makes it from the image's seed when it is not there,
-# once at each boot, before cybrid starts. A restart of cybrid does not run it
-# again: a boot, or a restart of cybri-repos, makes a repository that is not
-# there.
+# once at each boot, before cybrid starts. While cybri-repos is active, a
+# restart of cybrid does not run it again: a boot, or a restart of
+# cybri-repos, makes a repository that is not there. After cybri-repos fails,
+# a start of cybrid runs it again, because cybrid requires it.
 #
 # T1 (a task opens cybrid's socket and names any identity) stays open on a
 # worker until WP-42ac moves the tasks to an account of their own.
@@ -304,8 +305,9 @@ in
 
     # The projects' repositories, before cybrid starts: once at each boot, as
     # the account, from the seeds where they are not there yet. A oneshot has
-    # no start timeout, so a slow clone cannot fail cybrid's start, and a
-    # restart of cybrid does not run it again (cc, 2026-12-06).
+    # no start timeout, so a slow clone cannot fail cybrid's start, and while
+    # it is active, a restart of cybrid does not run it again (cc,
+    # 2026-12-06).
     systemd.services.cybri-repos = {
       description = "the projects' repositories of this Cybri worker, from the image's seeds";
       requiredBy = [ "cybrid.service" ];

@@ -11,13 +11,14 @@
 #
 # Run it from the root of a clean clone, at a commit that holds the flake's
 # lock. The out dir must be new and outside the clone. The host must have
-# nix with flakes, and no other process on the host's port 2222. On a host
-# with /dev/kvm, qemu runs the VM with KVM. Under nested virtualisation, eg
-# on kovacs, which is a VM itself, the VM is slow: in run 5 its first boot
-# gave no report in 900 s (hv's decision 192). So each boot has boot_bound
-# for its report, and the job takes the whole job bound of the VM's policy
-# (vm-settings.json) in place of the task list's times. With no /dev/kvm,
-# qemu emulates the VM, more slowly still, and these bounds may not hold.
+# nix with flakes, and no other process on the host's port 2222. qemu runs
+# the VM with KVM when it can use the host's /dev/kvm. When it cannot, it can
+# emulate the VM, more slowly: each boot's measure line tells which. Under
+# nested virtualisation, eg on kovacs, which is a VM itself, the VM is slow:
+# in run 5 its first boot gave no report in 900 s (hv's decision 192). So
+# each boot has boot_bound for its report, and the job takes the whole job
+# bound of the VM's policy (vm-settings.json) in place of the task list's
+# times. With emulation, these bounds may not hold.
 #
 # Steps, each with PASS or FAIL lines in <out dir>/proof.log:
 #  1. Build the VM. Its build needs the image's scan (AC .2) to pass.
@@ -36,8 +37,11 @@
 #     sshd does not run.
 # Each boot writes one line in proof.log that measures it: if qemu holds
 # /dev/kvm, what systemd-detect-virt says in the VM, systemd-analyze's time
-# of the boot, the guest's uptime at its report, and when cybri-repos ran.
-# Each report dir also keeps systemd-analyze blame of its boot (blame.txt).
+# of the boot, the guest's uptime at its report, and cybri-repos's state and
+# times. A boot with no report, at its bound or because its VM ended first,
+# writes the host's part of the line alone, with the reason, before the
+# driver stops. Each report dir also keeps systemd-analyze blame of its boot
+# (blame.txt).
 # The driver stops each VM at the step's end, and at each exit. Its END line
 # names what it leaves on the host: the out dir, with each VM's disk, and
 # the nix store paths of its builds (each named in builds.txt).
@@ -91,28 +95,54 @@ build() {
   print -r -- "$1 $(readlink $out/links/$2)" >>$out/builds.txt
 }
 boot_value() { sed -n "s/^$2=//p" $1/report/boot.txt }
-# measure_line <run dir>: the boot's measure line in proof.log (hv's
-# decision 192). The host's /proc says if the VM's process holds /dev/kvm,
-# and the line names that process's program, which must be qemu's. In the
-# VM, systemd-detect-virt says kvm when qemu runs it with KVM, and qemu when
-# qemu emulates it. Each time is the guest's, from its start.
-measure_line() {
-  local fd exe kvm=no repos
-  local -a t
+# host_part: the VM's process, read from the host's /proc: its program, its
+# pid, and if it holds /dev/kvm, which tells KVM from emulation. It says
+# "unknown" when the driver can read no fd link of the process, or when its
+# program is not qemu's. With no /proc, eg in a stub harness on macOS, the
+# program is "none" and the answer "unknown".
+host_part() {
+  local fd link exe kvm=no links=0
   exe=$(readlink /proc/$vm_pid/exe 2>/dev/null || print -r -- none)
   for fd in /proc/$vm_pid/fd/*(N); do
-    if [[ $(readlink $fd 2>/dev/null || true) == /dev/kvm ]]; then kvm=yes; fi
+    link=$(readlink $fd 2>/dev/null) || continue
+    links=$(( links + 1 ))
+    [[ $link != /dev/kvm ]] || kvm=yes
   done
+  [[ $links -gt 0 && ${exe:t} == *qemu-system-* ]] || kvm=unknown
+  print -r -- "${exe:t} (pid $vm_pid) holds /dev/kvm: $kvm"
+}
+# guest_part <run dir>: the boot's reads in the VM, from its boot.txt. Each
+# time is the guest's, from its start, and systemd gives 0 for a step that
+# did not start or did not end. systemd-detect-virt's answer is a record
+# alone: on x86_64 it can tell KVM (kvm) from emulation (qemu), but on
+# aarch64, eg kovacs, it can say qemu in both cases.
+guest_part() {
+  local times
+  local -a t
   t=(${=$(boot_value $1 repos_times)})
-  if (( $#t == 2 )) && [[ $t[1] == <-> && $t[2] == <-> ]]; then
-    repos="cybri-repos ran from $(( t[1] / 1000000 )) s to $(( t[2] / 1000000 )) s"
+  if (( $#t != 2 )) || [[ $t[1] != <-> || $t[2] != <-> ]]; then
+    times="times ${t[*]:-none}"
+  elif (( t[1] == 0 )); then
+    times="did not start"
+  elif (( t[2] == 0 )); then
+    times="started at $(( t[1] / 1000000 )) s, did not end"
   else
-    repos="cybri-repos's times: ${t[*]:-none}"
+    times="ran from $(( t[1] / 1000000 )) s to $(( t[2] / 1000000 )) s"
   fi
-  say "vm-proof: ${1:t}: ${exe:t} (pid $vm_pid) holds /dev/kvm: $kvm;" \
-    "systemd-detect-virt in the VM: $(boot_value $1 virt);" \
+  print -r -- "systemd-detect-virt in the VM: $(boot_value $1 virt);" \
     "systemd-analyze: $(boot_value $1 boot_time);" \
-    "boot.txt at $(boot_value $1 uptime) s of uptime; $repos"
+    "boot.txt at $(boot_value $1 uptime) s of uptime;" \
+    "cybri-repos: $(boot_value $1 repos_result), $times"
+}
+# measure_line <run dir> [<why it has no boot.txt>]: the boot's measure line
+# in proof.log (hv's decision 192). With no boot.txt, eg at the boot's bound,
+# the line has the host's part alone, and the reason.
+measure_line() {
+  if [[ -e $1/report/boot.txt ]]; then
+    say "vm-proof: ${1:t}: $(host_part); $(guest_part $1)"
+  else
+    say "vm-proof: ${1:t}: $(host_part); no boot.txt: $2"
+  fi
 }
 
 stop_vm() {
@@ -148,10 +178,11 @@ trap 'cleanup; exit 130' INT
 trap 'cleanup; exit 143' TERM
 
 # boot <run dir> <site json>: start the VM with these facts, wait for the
-# reporter's boot.txt, and write the boot's measure line. The VM's run
-# script takes $run/tmp as its TMPDIR itself (USE_TMPDIR), with no
-# nix-vm.XXXXXXXXXX dir in it, so that its virtiofs sockets fit in a Unix
-# socket's path. sun-path.bash checks them first.
+# reporter's boot.txt, and write the boot's measure line, also when the boot
+# ends with no boot.txt. The VM's run script takes $run/tmp as its TMPDIR
+# itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that its
+# virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them
+# first.
 boot() {
   local run=$1 i
   mkdir -p $run/site $run/report $run/tmp
@@ -170,9 +201,13 @@ boot() {
       measure_line $run
       return 0
     fi
-    kill -0 $vm_pid 2>/dev/null || die "the VM of $run ended before its report (console.txt)"
+    if ! kill -0 $vm_pid 2>/dev/null; then
+      measure_line $run "the VM ended first"
+      die "the VM of $run ended before its report (console.txt)"
+    fi
     sleep 1
   done
+  measure_line $run "none in $boot_bound s"
   die "no boot report in $run in $boot_bound s"
 }
 
@@ -208,7 +243,10 @@ check "the keys unit wrote one line, with no temporary file" \
   test "$(boot_value $run keys_result) $(boot_value $run keys_file) $(boot_value $run keys_lines) $(boot_value $run keys_temp)" = "active/success yes 1 0"
 check "the keys unit's log says one agent key" grep -q 'cybri-keys: 1 agent key(s) in ' $run/report/keys.log
 check "sshd and cybrid run" test "$(boot_value $run sshd) $(boot_value $run cybrid)" = "active/success active/success"
-check "7: cybrid's first start held, with no restart" test "$(boot_value $run cybrid_restarts)" = 0
+# NRestarts is 0 also for a cybrid that never started, eg when cybri-repos
+# fails or still runs, so check 7 reads cybrid's state too.
+check "7: cybrid's first start held, with no restart" \
+  test "$(boot_value $run cybrid) $(boot_value $run cybrid_restarts)" = "active/success 0"
 check "sshd reads the one keys file, and no command" \
   test "$(boot_value $run sshd_authorizedkeysfile)|$(boot_value $run sshd_authorizedkeyscommand)" = "/run/cybri-keys/authorized_keys|none"
 check "sshd lets in cybri alone, with no password, root, forwarding, tunnel, or user environment" \
@@ -233,10 +271,10 @@ check "the agent sends a commit on top of the seed, and the worker takes it" \
   eval '$agent send devbin $sent_rev --clone $out/devbin-clone >$out/send.json'
 export TASKS=$root/fixtures/devbin-0.1.36/TASKS.tsv
 step1() { bash -c "source $root/tests/replay.bash; source $root/tests/step1-runs.bash; $1" _ "${@:2}" }
-# The task list's work gives each step twice its time on rhadamanth, and 30 s
-# more. In the VM, the job takes the whole job bound of the VM's policy, and
-# each step's bound grows by the same factor, rounded down, so the steps'
-# bounds stay within the job's (hv's decision 192).
+# work_of (tests/step1-runs.bash) gives each step its bound, and the job
+# their sum. In the VM, the job takes the whole job bound of the VM's policy,
+# and each step's bound grows by the same factor, rounded down, so the
+# steps' bounds stay within the job's (hv's decision 192).
 step1 'work_of howto-run2 "$1"' $devbin_rev >$out/work-timed.json
 job_bound=$(jq '.rules.job_bound_s' $here/vm-settings.json)
 jq -c --argjson bound $job_bound \

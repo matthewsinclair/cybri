@@ -12,8 +12,9 @@
 # for the keys unit (ruling 3), for the repositories unit, and for the boot's
 # measure line in proof.log (hv's decision 192):
 #   system                  systemctl is-system-running when the wait ends
-#   virt                    systemd-detect-virt: kvm when qemu runs the VM
-#                           with KVM, qemu when qemu emulates it
+#   virt                    systemd-detect-virt's answer. On aarch64 it can
+#                           say qemu with KVM too: the driver's host part of
+#                           the measure line tells KVM from emulation
 #   boot_time               the first line of systemd-analyze time, or of its
 #                           error when the boot has not ended
 #   linger, user_manager    loginctl's Linger of cybri, and user@950's state
@@ -23,10 +24,12 @@
 #   keys_temp               the temporary files of the keys unit left beside it
 #   repos_result            the repositories unit's ActiveState and Result
 #   repos_times             the start and the end of that unit's step, in us
-#                           of the monotonic clock (from the boot's start)
+#                           of the monotonic clock (from the boot's start), 0
+#                           for a start or an end that has not happened
 #   sshd, cybrid            the state of each unit
-#   cybrid_restarts         NRestarts of cybrid's unit: 0 when its first start
-#                           held (check 7)
+#   cybrid_restarts         NRestarts of cybrid's unit. It is 0 also when
+#                           cybrid never started, so check 7 reads it with
+#                           cybrid's state
 #   home_owner, home_mode   the account's home
 #   cybri_writes            each file of a bash login that cybri can write
 #   sshd_*                  sshd's own settings for cybri from 10.0.2.2 (sshd -T)
