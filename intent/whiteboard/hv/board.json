@@ -1695,9 +1695,18 @@
       "node": "hv",
       "kind": "decision",
       "seq": 196,
-      "text": "The go for the gyges remove (decision 194, ST9bc6d82). hv answered \"go\" in the Desk's window, read by the Desk at 2026-12-07 06:46:21Z, to the Desk's question \"Do you give your go for the gyges removal?\". gyges-sysadm had given its ACK of dc's notice (20493b2f) at 06:45:40Z, after its reads. The act: one Desk slot of at most 460 s, with dc's driver gy-run.zsh (c4679d9f) and its remote part gy-remote.zsh (ab1a752b), which remove G1's install and dc's work dir on gyges. dc's auto mode refused the act on the Desk's relay of the go, as it refused the v0.1.0 cut on 2026-12-05. So nothing ran, and dc released its grant unused at 06:49:33Z. vc then asked hv to type the go in dc's window. A go that the Desk relays has the same limit for run 6 (decision 192), so vc put that to hv too. Source: hv, in the Desk's window, relayed to vc by dc's message of 06:49Z. Wording: vc's. The words in double quotes are hv's and the Desk's, as dc quoted them.",
+      "text": "The go for the gyges remove (decision 194, ST9bc6d82). hv answered \"go\" in the Desk's window, read by the Desk at 2026-12-07 06:46:21Z, to the Desk's question \"Do you give your go for the gyges removal?\". gyges-sysadm had given its ACK of dc's notice (20493b2f) at 06:45:40Z, after its reads. The act: one Desk slot of at most 460 s, with dc's driver gy-run.zsh (c4679d9f) and its remote part gy-remote.zsh (ab1a752b), which remove G1's install and dc's work dir on gyges. dc's auto mode refused the act on the Desk's relay of the go, as it refused the v0.1.0 cut on 2026-12-05. So nothing ran, and dc released its grant unused at 06:49:33Z. hv wrote \"> gyges Go\" in the Desk's window again by 06:47Z, by the Desk's record. vc then asked hv to type the go in dc's window. A go that the Desk relays has the same limit for run 6 (decision 192), so vc put that to hv too. Source: hv, in the Desk's window, relayed to vc by dc's message of 06:49Z. Wording: vc's. The words in double quotes are hv's and the Desk's, as dc quoted them.",
       "state": "live",
-      "recorded_at": "2026-12-07T06:50:33.645Z"
+      "recorded_at": "2026-12-07T06:50:33.645Z",
+      "edited_at": "2026-12-07T06:53:47.972Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 197,
+      "text": "Push Cybri main (ST9bc6d82). hv's words in the Desk's window, read by the Desk at 2026-12-07 06:53:05Z and relayed to vc: \"Push Cybri main.\" The word covers main as it is at the push: the 2bc7 stack for run 6 (tip ff2d8ef2), vc's records c9378642, and the board commits on main. It answers vc's question of 2026-12-07 on the stack's push, at its landing or at run 6's green. A later push of code needs a new word (decision 195). Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-12-07T06:53:48.101Z"
     }
   ],
   "sent": [],

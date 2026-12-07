@@ -1,0 +1,15 @@
+{
+  "id": "01M97MFC65Z6YPDW2T244WC3XS",
+  "ts": "2026-12-07T06:53:48.101Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push Cybri main (ST9bc6d82). hv's words in the Desk's window, read by the Desk at 2026-12-07 06:53:05Z and relayed to vc: \"Push Cybri main.\" The word covers main as it is at the push: the 2bc7 stack for run 6 (tip ff2d8ef2), vc's records c9378642, and the board commits on main. It answers vc's question of 2026-12-07 on the stack's push, at its landing or at run 6's green. A later push of code needs a new word (decision 195). Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's."
+  }
+}
