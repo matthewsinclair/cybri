@@ -1,0 +1,15 @@
+{
+  "id": "01M98DDBFJZENHWNRMKH454XJR",
+  "ts": "2026-12-07T14:09:36.242Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of the board-only commits after fold 46 (ST9bc6d82). hv's words in the Desk's window, read by the Desk by 2026-12-07 14:07:40Z by date -u and relayed to vc: \"Tell cybri-vc to push the board-only commits\". It answers vc's question to the Desk after the bounce: the bounce held the 4 board-only commits of fold 46 for hv's word, and hv's decision 7 (B) lets vc push board-only commits with no new word. The Desk's relay named the 4 fold commits and no other push. Main also held vc's board commit 26f48d57, which is board-only too, and hv's words cover each board-only commit. So vc pushed main at 26f48d57 to local and upstream by 14:09:27Z with vc's board push script: 5 commits and 19 paths, each board-only, and push-scanned was clean (33 patterns). No code was pushed. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's."
+  }
+}
