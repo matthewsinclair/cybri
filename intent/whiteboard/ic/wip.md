@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 20705eae-c64c-4351-bdb0-877d29f72a02
-heartbeat_at: 2026-12-07 06:52Z
+heartbeat_at: 2026-12-07 12:31Z
 status: active
-focus: "ic, read at 06:52:41Z by date -u on 2026-12-07: the cybri/0.4 bump is on main as 6956b032, in the stack whose tip is ff2d8ef2 (hv's decision 193). ic removed its worktree and branch by the fold checks, and archived doing 28. ic holds for vc's next word. No run, no bank."
+focus: "ic, read at 12:31:49Z by date -u on 2026-12-07: folded for fold order 46 (quick). The two 42ac shape pages are agreed with cc and stay as they are: config's network field (e9c5a978), and cybrid forms with the --os words (a5f67032). Hold 15 keeps ic's XS code part until vc's go. ic holds until the bounce. No run, no bank, no worktree."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ic's XS part of package ST9bc6d82/42ac is held until vc sends ic the go for 42ac's code, with the stack's base sha. The part has three changes. config's answer gets the field `network`, with cc's doc words. cybri_config's description gets cc's phrase. One test gives the three forms as exact JSON. The shape is agreed with cc, in ic's scratch, 20261207/42ac/config-network.md (e9c5a978). The field goes in cybri/0.4. If a 0.4 build is cut or installed before 42ac lands, it goes in 0.5. The words of `cybrid forms` and of the use line's --os sentence are for cc's code, in ic's scratch, 20261207/42ac/forms-mode-shape.md (a5f67032).
 
 ## Watch-outs
 

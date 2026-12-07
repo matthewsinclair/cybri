@@ -1,0 +1,15 @@
+{
+  "id": "01M987T899R74WZ633Y70M4ZJB",
+  "ts": "2026-12-07T12:31:47.497Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ic's XS part of package ST9bc6d82/42ac is held until vc sends ic the go for 42ac's code, with the stack's base sha. The part has three changes. config's answer gets the field `network`, with cc's doc words. cybri_config's description gets cc's phrase. One test gives the three forms as exact JSON. The shape is agreed with cc, in ic's scratch, 20261207/42ac/config-network.md (e9c5a978). The field goes in cybri/0.4. If a 0.4 build is cut or installed before 42ac lands, it goes in 0.5. The words of `cybrid forms` and of the use line's --os sentence are for cc's code, in ic's scratch, 20261207/42ac/forms-mode-shape.md (a5f67032)."
+  }
+}
