@@ -52,5 +52,5 @@
     }
   },
   "lanes": { "step1": { "jobs_at_once": 1, "memory_max_bytes": 2147483648 } },
-  "rules": { "job_bound_s": 900, "tasks_at_once": 1, "grace_ms": 5000 }
+  "rules": { "job_bound_s": 7200, "tasks_at_once": 1, "grace_ms": 5000 }
 }

@@ -17,8 +17,9 @@
 #   string. With the image's list of known findings (scan-known.tsv), it
 #   passes each listed file, stops at a finding in any other file or version,
 #   and stops at an entry that no file meets.
-# - the image's git is gitMinimal, in suiteTools and in cybrid's path, so
-#   git's doc output stays out of the image (hv's decision 184).
+# - the image's git is gitMinimal, in suiteTools and in the paths of cybrid
+#   and cybri-repos, so git's doc output stays out of the image (hv's
+#   decision 184).
 # - sun-path.bash checks that the VM's virtiofs sockets fit in a Unix
 #   socket's path, and vm-proof.zsh's boot runs it on the TMPDIR that it
 #   gives the VM with USE_TMPDIR (hv's decision 185).
@@ -351,17 +352,21 @@ nix_list() {
   ' "$1"
 }
 
-@test "the image's git is gitMinimal, in suiteTools and in cybrid's path, so git's doc output stays out of the image" {
-  local tools path
+@test "the image's git is gitMinimal, in suiteTools and in the paths of cybrid and cybri-repos, so git's doc output stays out of the image" {
+  local tools path repos
   tools="$(nix_list "$ROOT/native/nix/flake.nix" '^ *suiteTools =$')"
   path="$(nix_list "$ROOT/native/nix/worker.nix" "cybrid starts each job's cymgr with systemd-run")"
-  printf 'suiteTools:\n%s\ncybrid path:\n%s\n' "$tools" "$path"
+  repos="$(nix_list "$ROOT/native/nix/worker.nix" "repos.bash clones with the image's git")"
+  printf 'suiteTools:\n%s\ncybrid path:\n%s\ncybri-repos path:\n%s\n' "$tools" "$path" "$repos"
   [ "$(grep -c . <<<"$tools")" -gt 1 ]
   [ "$(grep -c . <<<"$path")" -gt 1 ]
+  [ "$(grep -c . <<<"$repos")" -gt 1 ]
   grep -qx gitMinimal <<<"$tools"
   ! grep -qx git <<<"$tools" || false
   grep -qx pkgs.gitMinimal <<<"$path"
   ! grep -qx pkgs.git <<<"$path" || false
+  grep -qx pkgs.gitMinimal <<<"$repos"
+  ! grep -qx pkgs.git <<<"$repos" || false
 }
 
 # run_script <file>: a fake run script of the VM, with the qemu words of

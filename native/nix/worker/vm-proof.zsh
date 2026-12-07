@@ -11,9 +11,13 @@
 #
 # Run it from the root of a clean clone, at a commit that holds the flake's
 # lock. The out dir must be new and outside the clone. The host must have
-# nix with flakes, and no other process on the host's port 2222. A host with
-# /dev/kvm runs the VM at full speed; with none, qemu emulates it, and each
-# bound below still holds, more slowly.
+# nix with flakes, and no other process on the host's port 2222. On a host
+# with /dev/kvm, qemu runs the VM with KVM. Under nested virtualisation, eg
+# on kovacs, which is a VM itself, the VM is slow: in run 5 its first boot
+# gave no report in 900 s (hv's decision 192). So each boot has boot_bound
+# for its report, and the job takes the whole job bound of the VM's policy
+# (vm-settings.json) in place of the task list's times. With no /dev/kvm,
+# qemu emulates the VM, more slowly still, and these bounds may not hold.
 #
 # Steps, each with PASS or FAIL lines in <out dir>/proof.log:
 #  1. Build the VM. Its build needs the image's scan (AC .2) to pass.
@@ -21,7 +25,7 @@
 #     finding of its own kind.
 #  3. Boot the VM with good facts: one agent key of the host, from 10.0.2.2.
 #     Read the reporter's boot.txt before the first ssh login (cc's checks
-#     1, 3, 5, and the keys unit's).
+#     1, 3, 5, and 7, and the keys unit's).
 #  4. As the agent, through fatline: facts, a send of one commit on top of
 #     the seed of devbin's repository, then the one job of howto run 2,
 #     with its counts, tally, and verdict, and the job unit's memory.max
@@ -30,6 +34,10 @@
 #     not have, and a key whose type is not its own. The keys unit fails with
 #     the plant's own line, there is no keys file and no temporary file, and
 #     sshd does not run.
+# Each boot writes one line in proof.log that measures it: if qemu holds
+# /dev/kvm, what systemd-detect-virt says in the VM, systemd-analyze's time
+# of the boot, the guest's uptime at its report, and when cybri-repos ran.
+# Each report dir also keeps systemd-analyze blame of its boot (blame.txt).
 # The driver stops each VM at the step's end, and at each exit. Its END line
 # names what it leaves on the host: the out dir, with each VM's disk, and
 # the nix store paths of its builds (each named in builds.txt).
@@ -59,6 +67,8 @@ system=$(nix eval --raw --impure --expr builtins.currentSystem)
 log=$out/proof.log
 pass=0 fail=0
 vm_pid=""
+# The time from a VM's start to its boot report (hv's decision 192).
+boot_bound=1800
 
 say() { print -r -- "$*" | tee -a $log }
 check() {
@@ -81,6 +91,29 @@ build() {
   print -r -- "$1 $(readlink $out/links/$2)" >>$out/builds.txt
 }
 boot_value() { sed -n "s/^$2=//p" $1/report/boot.txt }
+# measure_line <run dir>: the boot's measure line in proof.log (hv's
+# decision 192). The host's /proc says if the VM's process holds /dev/kvm,
+# and the line names that process's program, which must be qemu's. In the
+# VM, systemd-detect-virt says kvm when qemu runs it with KVM, and qemu when
+# qemu emulates it. Each time is the guest's, from its start.
+measure_line() {
+  local fd exe kvm=no repos
+  local -a t
+  exe=$(readlink /proc/$vm_pid/exe 2>/dev/null || print -r -- none)
+  for fd in /proc/$vm_pid/fd/*(N); do
+    if [[ $(readlink $fd 2>/dev/null || true) == /dev/kvm ]]; then kvm=yes; fi
+  done
+  t=(${=$(boot_value $1 repos_times)})
+  if (( $#t == 2 )) && [[ $t[1] == <-> && $t[2] == <-> ]]; then
+    repos="cybri-repos ran from $(( t[1] / 1000000 )) s to $(( t[2] / 1000000 )) s"
+  else
+    repos="cybri-repos's times: ${t[*]:-none}"
+  fi
+  say "vm-proof: ${1:t}: ${exe:t} (pid $vm_pid) holds /dev/kvm: $kvm;" \
+    "systemd-detect-virt in the VM: $(boot_value $1 virt);" \
+    "systemd-analyze: $(boot_value $1 boot_time);" \
+    "boot.txt at $(boot_value $1 uptime) s of uptime; $repos"
+}
 
 stop_vm() {
   [[ -n $vm_pid ]] || return 0
@@ -114,10 +147,11 @@ trap cleanup EXIT ZERR
 trap 'cleanup; exit 130' INT
 trap 'cleanup; exit 143' TERM
 
-# boot <run dir> <site json>: start the VM with these facts, and wait for the
-# reporter's boot.txt. The VM's run script takes $run/tmp as its TMPDIR
-# itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that its
-# virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them first.
+# boot <run dir> <site json>: start the VM with these facts, wait for the
+# reporter's boot.txt, and write the boot's measure line. The VM's run
+# script takes $run/tmp as its TMPDIR itself (USE_TMPDIR), with no
+# nix-vm.XXXXXXXXXX dir in it, so that its virtiofs sockets fit in a Unix
+# socket's path. sun-path.bash checks them first.
 boot() {
   local run=$1 i
   mkdir -p $run/site $run/report $run/tmp
@@ -131,15 +165,21 @@ boot() {
       exec $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
   ) &
   vm_pid=$!
-  for i in {1..900}; do
-    [[ ! -e $run/report/boot.txt ]] || return 0
+  for (( i = 0; i < boot_bound; i++ )); do
+    if [[ -e $run/report/boot.txt ]]; then
+      measure_line $run
+      return 0
+    fi
     kill -0 $vm_pid 2>/dev/null || die "the VM of $run ended before its report (console.txt)"
     sleep 1
   done
-  die "no boot report in $run in 900 s"
+  die "no boot report in $run in $boot_bound s"
 }
 
 say "vm-proof: START $(date -u +%Y-%m-%dT%H:%M:%SZ) at $rev on $system"
+
+# The checks of steps 1 and 2 are AT-2bc7c49e.1, for AC-2bc7c49e.2: the
+# image's scan finds no secret in the image, and each plant stops its build.
 
 # 1. The VM, and the image's scan, which its build needs.
 build packages.$system.worker-vm vm
@@ -168,6 +208,7 @@ check "the keys unit wrote one line, with no temporary file" \
   test "$(boot_value $run keys_result) $(boot_value $run keys_file) $(boot_value $run keys_lines) $(boot_value $run keys_temp)" = "active/success yes 1 0"
 check "the keys unit's log says one agent key" grep -q 'cybri-keys: 1 agent key(s) in ' $run/report/keys.log
 check "sshd and cybrid run" test "$(boot_value $run sshd) $(boot_value $run cybrid)" = "active/success active/success"
+check "7: cybrid's first start held, with no restart" test "$(boot_value $run cybrid_restarts)" = 0
 check "sshd reads the one keys file, and no command" \
   test "$(boot_value $run sshd_authorizedkeysfile)|$(boot_value $run sshd_authorizedkeyscommand)" = "/run/cybri-keys/authorized_keys|none"
 check "sshd lets in cybri alone, with no password, root, forwarding, tunnel, or user environment" \
@@ -192,8 +233,15 @@ check "the agent sends a commit on top of the seed, and the worker takes it" \
   eval '$agent send devbin $sent_rev --clone $out/devbin-clone >$out/send.json'
 export TASKS=$root/fixtures/devbin-0.1.36/TASKS.tsv
 step1() { bash -c "source $root/tests/replay.bash; source $root/tests/step1-runs.bash; $1" _ "${@:2}" }
-step1 'work_of howto-run2 "$1"' $devbin_rev >$out/work.json
-job_bound=$(jq '.bound_s' $out/work.json)
+# The task list's work gives each step twice its time on rhadamanth, and 30 s
+# more. In the VM, the job takes the whole job bound of the VM's policy, and
+# each step's bound grows by the same factor, rounded down, so the steps'
+# bounds stay within the job's (hv's decision 192).
+step1 'work_of howto-run2 "$1"' $devbin_rev >$out/work-timed.json
+job_bound=$(jq '.rules.job_bound_s' $here/vm-settings.json)
+jq -c --argjson bound $job_bound \
+  '.bound_s as $timed | .bound_s = $bound | .steps |= map(.does.run.bound_s |= ((. * $bound / $timed) | floor))' \
+  $out/work-timed.json >$out/work.json
 check "the agent submits howto run 2" eval '$agent submit --request vm-howto-run2 --work $out/work.json >$out/submit.json'
 job=$(jq -r '.job' $out/submit.json)
 deadline=$(( $(date +%s) + job_bound + 120 ))

@@ -8,17 +8,30 @@
 # usage: vm-report.bash <report dir>
 #
 # boot.txt, once, when the boot is done and before the driver's first ssh
-# login: one "key=value" line for each read, for cc's checks 1, 3, and 5 and
-# for the keys unit (ruling 3):
+# login: one "key=value" line for each read, for cc's checks 1, 3, 5, and 7,
+# for the keys unit (ruling 3), for the repositories unit, and for the boot's
+# measure line in proof.log (hv's decision 192):
+#   system                  systemctl is-system-running when the wait ends
+#   virt                    systemd-detect-virt: kvm when qemu runs the VM
+#                           with KVM, qemu when qemu emulates it
+#   boot_time               the first line of systemd-analyze time, or of its
+#                           error when the boot has not ended
 #   linger, user_manager    loginctl's Linger of cybri, and user@950's state
 #   controllers             the controllers that user@950.service delegates
 #   keys_result             the keys unit's ActiveState and Result
 #   keys_file, keys_lines   if sshd's keys file is there, and its lines
 #   keys_temp               the temporary files of the keys unit left beside it
+#   repos_result            the repositories unit's ActiveState and Result
+#   repos_times             the start and the end of that unit's step, in us
+#                           of the monotonic clock (from the boot's start)
 #   sshd, cybrid            the state of each unit
+#   cybrid_restarts         NRestarts of cybrid's unit: 0 when its first start
+#                           held (check 7)
 #   home_owner, home_mode   the account's home
 #   cybri_writes            each file of a bash login that cybri can write
 #   sshd_*                  sshd's own settings for cybri from 10.0.2.2 (sshd -T)
+#   uptime                  the guest's uptime in s when the reads end
+# blame.txt: systemd-analyze blame of this boot, each unit's time.
 # host_key.pub: sshd's ed25519 host key, for the driver's known hosts.
 # keys.log: the keys unit's journal of this boot, so the driver can see why
 # it failed.
@@ -47,6 +60,8 @@ unit_state() {
 
 {
   printf 'system=%s\n' "$state"
+  printf 'virt=%s\n' "$(systemd-detect-virt 2>&1 || true)"
+  printf 'boot_time=%s\n' "$(systemd-analyze time 2>&1 | head -n 1)"
   printf 'linger=%s\n' "$(loginctl show-user cybri -P Linger 2>/dev/null || printf 'none')"
   printf 'user_manager=%s\n' "$(unit_state "user@$uid.service")"
   printf 'controllers=%s\n' "$(cat "$cgroup/cgroup.controllers" 2>/dev/null || printf 'none')"
@@ -59,8 +74,12 @@ unit_state() {
     printf 'keys_lines=0\n'
   fi
   printf 'keys_temp=%s\n' "$(find /run/cybri-keys -maxdepth 1 -name '.keys*' | wc -l)"
+  printf 'repos_result=%s\n' "$(unit_state cybri-repos.service)"
+  printf 'repos_times=%s %s\n' "$(systemctl show -P ExecMainStartTimestampMonotonic cybri-repos.service)" \
+    "$(systemctl show -P ExecMainExitTimestampMonotonic cybri-repos.service)"
   printf 'sshd=%s\n' "$(unit_state sshd.service)"
   printf 'cybrid=%s\n' "$(unit_state cybrid.service)"
+  printf 'cybrid_restarts=%s\n' "$(systemctl show -P NRestarts cybrid.service)"
   printf 'home=%s\n' "$(getent passwd cybri | cut -d: -f6)"
   printf 'home_owner=%s\n' "$(stat -c %U /var/empty)"
   printf 'home_mode=%s\n' "$(stat -c %a /var/empty)"
@@ -83,9 +102,11 @@ unit_state() {
   else
     printf 'sshd_T=failed\n'
   fi
+  printf 'uptime=%s\n' "$(cut -d' ' -f1 /proc/uptime)"
 } >"$report/boot.tmp"
 cp /etc/ssh/ssh_host_ed25519_key.pub "$report/host_key.pub" 2>/dev/null || true
 journalctl -b -u cybri-keys.service -o cat >"$report/keys.log" 2>&1 || true
+systemd-analyze blame >"$report/blame.txt" 2>&1 || true
 mv "$report/boot.tmp" "$report/boot.txt"
 
 : >"$report/cymgr.txt"

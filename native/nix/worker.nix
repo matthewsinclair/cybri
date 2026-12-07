@@ -22,8 +22,11 @@
 #    image's cases, stops the build at a miss.
 #
 # Each project's repository is a bare repository under the state home that
-# cybri owns, so an agent's send can reach it. cybrid's start step
-# (worker/repos.bash) makes it from the image's seed when it is not there.
+# cybri owns, so an agent's send can reach it. The unit cybri-repos
+# (worker/repos.bash) makes it from the image's seed when it is not there,
+# once at each boot, before cybrid starts. A restart of cybrid does not run it
+# again: a boot, or a restart of cybri-repos, makes a repository that is not
+# there.
 #
 # T1 (a task opens cybrid's socket and names any identity) stays open on a
 # worker until WP-42ac moves the tasks to an account of their own.
@@ -49,10 +52,13 @@ let
   # state_dir is apart from the socket's dir (cc, 2026-12-05).
   stateHome = "/var/lib/cybri";
   stateDir = "${stateHome}/state";
+  # The mode of the state home and of each of its dirs, in cybrid's unit and
+  # in cybri-repos's, so the two units cannot differ (cc, 2026-12-06).
+  stateMode = "0700";
   # Each project's repository: a bare repository that cybri owns, so the
   # mirror can fetch each bundle that an agent sends into it (host/mirror.rs:
-  # the mirror of a project is the policy's repository of it). cybrid's start
-  # step makes it from the image's seed when it is not there (cc, M2).
+  # the mirror of a project is the policy's repository of it). The unit
+  # cybri-repos makes it from the image's seed when it is not there (cc, M2).
   reposDir = "${stateHome}/repos";
   repoOf = name: "${reposDir}/${name}.git";
   # sshd's one keys file, root's, outside every home. /run starts empty at
@@ -284,18 +290,42 @@ in
       serviceConfig = {
         User = account;
         Group = account;
-        # The repositories first, as cybri, from the seeds where they are not
-        # there yet.
-        ExecStartPre = "${pkgs.bash}/bin/bash ${./worker/repos.bash} ${repoArgs}";
         ExecStart = "${cybrid} serve ${policy}";
-        # The one writer of the state home and its dirs.
+        # The account is the one writer of the state home and its dirs.
         StateDirectory = [
           "cybri"
           "cybri/state"
           "cybri/repos"
         ];
-        StateDirectoryMode = "0700";
+        StateDirectoryMode = stateMode;
         Restart = "on-failure";
+      };
+    };
+
+    # The projects' repositories, before cybrid starts: once at each boot, as
+    # the account, from the seeds where they are not there yet. A oneshot has
+    # no start timeout, so a slow clone cannot fail cybrid's start, and a
+    # restart of cybrid does not run it again (cc, 2026-12-06).
+    systemd.services.cybri-repos = {
+      description = "the projects' repositories of this Cybri worker, from the image's seeds";
+      requiredBy = [ "cybrid.service" ];
+      before = [ "cybrid.service" ];
+      # repos.bash clones with the image's git: gitMinimal, as in cybrid's path.
+      path = [
+        pkgs.gitMinimal
+        pkgs.coreutils
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        User = account;
+        Group = account;
+        ExecStart = "${pkgs.bash}/bin/bash ${./worker/repos.bash} ${repoArgs}";
+        StateDirectory = [
+          "cybri"
+          "cybri/repos"
+        ];
+        StateDirectoryMode = stateMode;
       };
     };
 
