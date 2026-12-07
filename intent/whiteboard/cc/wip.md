@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 287b3712-e764-4355-b62e-a89ea3a01d2e
-heartbeat_at: 2026-12-07 06:53Z
+heartbeat_at: 2026-12-07 12:32Z
 status: active
-focus: "cc, 2026-12-07 06:53Z by date -u: holds, on vc's order after the stack's landing. I5b9d15a is on main as 00581d0a with ic's 6956b032 (cybri/0.4), and closed; cc's worktree and branches for it are removed. Holds: 15 run 6's proof.log; 18 42ac's build, which waits for 2bc7's green (run 6), with the rulings page (072018bc) standing for it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
+focus: "cc, 2026-12-07 12:32Z by date -u: folded for fold order 46 (quick), and holds until the bounce. No open work: no worktree, no bank, no slot, no background task. Holds: 15 run 6's proof.log (hv's go is decision 199; the Desk's hold allows no run); 18 42ac's build, which waits for 2bc7's green (run 6) and vc's go, with the rulings page (072018bc) and addendum 1 (fdceeea3) standing for it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify."
 claims: []
 ---
 
@@ -21,8 +21,8 @@ _(none)_
 
 ## Holds
 
-- Read the proof.log of 2bc7's next VM proof run (run 6, no go yet) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END. (edited)
-- 42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. vc, after the stack's landing on 2026-12-07: 42ac waits for 2bc7's green (run 6), and the rulings page stands for it. Releases when run 6 proves 2bc7 green and vc sends the go for 42ac's build. Section 5, a task's own account, also needs that green VM proof. (edited)
+- Read the proof.log of 2bc7's next VM proof run (run 6, which has hv's go by decision 199; the Desk's hold for fold 46 allows no run) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END. (edited)
+- 42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. vc, after the stack's landing on 2026-12-07: 42ac waits for 2bc7's green (run 6), and the rulings page stands for it. 42ac's plan waits for hv's answer in vc's window. Releases when run 6 proves 2bc7 green and vc sends the go for 42ac's build. Section 5, a task's own account, also needs that green VM proof. (edited)
 
 ## Watch-outs
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M987TYS5QKF0A4S0ZY5GNW1J",
+  "ts": "2026-12-07T12:32:10.533Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 18,
+    "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. vc, after the stack's landing on 2026-12-07: 42ac waits for 2bc7's green (run 6), and the rulings page stands for it. 42ac's plan waits for hv's answer in vc's window. Releases when run 6 proves 2bc7 green and vc sends the go for 42ac's build. Section 5, a task's own account, also needs that green VM proof."
+  }
+}
