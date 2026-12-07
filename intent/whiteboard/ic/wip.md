@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 20705eae-c64c-4351-bdb0-877d29f72a02
-heartbeat_at: 2026-12-07 05:47Z
+heartbeat_at: 2026-12-07 06:52Z
 status: active
-focus: "ic, read at 05:47:47Z by date -u on 2026-12-07: doing 28's cybri/0.4 bump is banked as 997a1f82, the tip of the stack on cc's 99f1d3bb and dc's aa41fcb5. ic's red set ic:1 is with dc. ic holds until dc's chain END and vc's landing. No run from ic."
+focus: "ic, read at 06:52:41Z by date -u on 2026-12-07: the cybri/0.4 bump is on main as 6956b032, in the stack whose tip is ff2d8ef2 (hv's decision 193). ic removed its worktree and branch by the fold checks, and archived doing 28. ic holds for vc's next word. No run, no bank."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I5b9d15a, the new refusal of a host with no approver (cc owns the meaning, ic the shape and transport). hv's decision 193: cybri/0.4 in the same stack. vc's go to ic, 05:22Z by vc's date -u on 2026-12-07. ic's bump is banked as 997a1f82 on branch ic/wire-0.4 (worktree ic-wire-0.4 in ic's scratch), patch-id 5ef39c65: the version constant, the hello test (this_build_speaks_cybri_0_4, AT-81f8306a.43, still on line 134), 3 fixtures, and CHANGELOG.md's new [Unreleased] section, with cc's words for the Fixed line. The stack, on main 66a6bb68: dc's 2bc7 fix aa41fcb5, then cc's I5b9d15a 99f1d3bb, then ic's 997a1f82. dc runs the one proof chain at the tip. ic's red set ic:1 is with dc, and vc has a copy: one plant, CURRENT back to minor 3, which must fail exactly this_build_speaks_cybri_0_4 and wire::line's the_typed_shapes_make_the_fixtures_and_read_them_back. Next: dc's chain END, then vc's landing. Then ic removes the worktree by the fold checks. (edited)
+_(none)_
 
 ## TODO
 
