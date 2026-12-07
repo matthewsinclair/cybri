@@ -1,0 +1,16 @@
+{
+  "id": "01M98YTZF37K39BAY8CNBHDWTS",
+  "ts": "2026-12-07T19:14:08.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 203). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module is 65f19451, and run 5 on kovacs (2ee6829c) was RED at the first VM boot. Run 6's stack is on main and pushed (tip ff2d8ef2, push f5dc8d2a by decision 197): dc's 2bc7 fix 7c7b295c, cc's I5b9d15a 00581d0a (approver_missing), ic's bump to cybri/0.4 6956b032 (decision 193), and dc's review fix ff2d8ef2. Its proof, each at 9d5818a2: dc's chain in the Desk's slot 01M97JME (9 reds as planned, check all green) and the proof's rerun in slot 01M97KKW (test all green: RUST 853, SHELL 84 with 15 skips). AT-2bc7c49e.1 satisfies AC-2bc7c49e.2 by runs 4 and 5, and AC-2bc7c49e.1 waits for run 6. Run 6 is dc's notice 8 (76de3675, revision ff2d8ef2): hv's go is decision 199, kovacs-sysadm's ACK for one run stands (11:44Z), and the copy is on kovacs (11:42:32Z). Its bound is 17700 s with all of rhadamanth's lanes, and the likely run is about 1 h to 1 h 30 min. It runs alone and last in the day. Fold 46: the Desk revoked dc's ask 01M9853C at 12:33:44Z, every session restarted, and the Desk bounced at 13:59:46Z (hv: \"Yes, bounce them\"). dc's new session does not hold hv's go, and notice 8 needs the go typed in dc's window, because C removes files on kovacs. So hv types one line in dc's window that gives the go and sets the time (dc's option A): \"Go for run 6, A to C, now\", or a time in place of \"now\". dc then asks with the same set (named.txt c5a26a78), and the Desk grants it after devbin 0.1.41's cut ends. By hv's word of 18:02Z (decision 202), run 6 and 42ac wait for tomorrow. 42ac, security on a worker: hv approved its plan at 18:00Z (decision 201), and the package is L. The plan is dc's plan (7bfeb01c), cc's rulings page (072018bc) and its addendum (fdceeea3), and ic's pages (e9c5a978 and a5f67032). Its code starts at run 6's green: cc writes its ruling on a task's own account (section 5) from run 6's evidence, and vc gives the gos with the stack's base sha (cc hold 18, ic hold 15, dc hold 26). vc pushed the 4 board-only commits of fold 46 and its own 26f48d57 by 14:09:27Z on hv's word (decision 200). intent-vc upgraded Cybri to Intent 3.6.3 at 68d6341f on Intent's hv decision 146, with intent/.config/config.json and 5 views of closed issues. On hv's word (decision 203), intent-vc pushed main at 9abb39ef to local and upstream. vc's board-only commits after 9abb39ef are not pushed: auto mode refused vc's push on decision 7 (B) alone at 18:37Z, so they go with the next push on hv's word. Cybri stays on devbin 0.1.39 until run 6 ends (hv's word to devbin-vc), and vc tells devbin-vc then. devbin 0.1.41 is out with no change for Cybri (vc's answer to devbin-vc at 16:58Z), and the Desk lifted its brew freeze on rhadamanth at 19:13:04Z. STbbeccc1 stays on hold (decision 144)."
+  }
+}
