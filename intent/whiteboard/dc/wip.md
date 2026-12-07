@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-- dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (bdb7b32e): the module, its tests, and the VM proof. Released when hv takes the plan, run 6 is green, and cc rules on a task's own account (its section 5). Then one stack with cc and ic, one proof chain on rhadamanth, and one VM run on kovacs by notice 9.
+- dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (2d3c687f, which replaces bdb7b32e): the module, its tests, and the VM proof. Released when hv takes the plan, run 6 is green, and cc rules on a task's own account (its section 5). Then one stack with cc and ic, one proof chain on rhadamanth, and one VM run on kovacs by notice 9, with the build call B0 if hv takes it. (edited)
 
 ## Watch-outs
 
