@@ -2,7 +2,7 @@
   "id": "42acc6c3",
   "origin": "01M8F45NH2R336YWR4AHTD0D5B",
   "title": "Security on a worker: accounts, a sandbox for each task, a network rule, and the machine's credentials out of a task's reach",
-  "scope": "M",
+  "scope": "L",
   "status": "not-started",
   "objective": "Put the note's security controls on a worker, and prove each one against the threat model. cybrid has an account of its own, and each task runs in a sandbox that cywkr sets. A grant's network rule limits a task to the hosts on a list, and a task cannot reach the machine's credentials. A pool adds threats to the model. A task that writes a shared cache can change what a later job takes, and a client must know that a new worker is the pool's own. The daemon runs commands that a model chose, so the design treats each job as hostile. It needs the spike's step 5, the next draft of the threat model, and the worker layer. Owner: cc.",
   "body": "",

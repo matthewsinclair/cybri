@@ -1,7 +1,7 @@
 ---
 wp_id: WP-42ac
 title: Security on a worker: accounts, a sandbox for each task, a network rule, and the machine's credentials out of a task's reach
-scope: M
+scope: L
 status: Not Started
 ---
 

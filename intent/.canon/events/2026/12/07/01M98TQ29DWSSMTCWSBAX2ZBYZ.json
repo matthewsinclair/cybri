@@ -1,0 +1,15 @@
+{
+  "id": "01M98TQ29DWSSMTCWSBAX2ZBYZ",
+  "ts": "2026-12-07T18:02:05.997Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "42ac's plan, security on a worker (ST9bc6d82/42ac). hv's words, typed in vc's window on 2026-12-07: \"Approve, 42ac to L\". The session record has them at 18:00:13Z, and vc read them by 18:00:36Z by date -u. They answer vc's question of 14:05Z, which put the plan to hv again after fold 46's restart, and hv chose the recommended option. So hv approves the plan as five pages say, and after hv's words vc checked that their sums did not change: dc's plan (7bfeb01c), cc's rulings page (072018bc) and its addendum 1 (fdceeea3), and ic's pages e9c5a978 and a5f67032. Each task on a pool worker runs in a sandbox, with no network except the hosts named for the task, no access to the machine's cloud credentials, and no secret in a log. The work: one stack of code from cc, ic, and dc, then one test chain on rhadamanth, then one build-only call on kovacs, then one recorded VM run on a later day. There is no install and no release. The recorded run takes at most about 6 h of rhadamanth, an estimate that run 6's measured times replace. It depends on run 6's green, and on the worker's account being able to create Linux user namespaces. If it cannot, cc's fallback adds about M of work and a second recorded run. On these words vc set the package's size from M to L. The code starts at run 6's green: cc then writes its ruling on a task's own account (section 5) from run 6's evidence, and vc gives cc, ic, and dc their gos with the stack's base sha. Source: hv, typed in vc's window. Wording: vc's. The words in double quotes are hv's."
+  }
+}
