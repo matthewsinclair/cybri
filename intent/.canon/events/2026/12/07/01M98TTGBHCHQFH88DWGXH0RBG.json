@@ -1,0 +1,15 @@
+{
+  "id": "01M98TTGBHCHQFH88DWGXH0RBG",
+  "ts": "2026-12-07T18:03:58.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri's work for the rest of 2026-12-07. hv's words in the Desk's window, read by the Desk by 2026-12-07 18:02:12Z by date -u and relayed to vc: \"Keep going as far as we can with the molt, intent, devbin, and devvm releases. The other stuff can wait until to tommorrow now. Don't stop anything that is running or can be simply done in the gaps, but don't worry about and new big jobs outside getting those above that I mentioned closed out.\" The Desk's reading, in its words: \"For Cybri: run 6 and 42ac wait for tomorrow.\" Cybri is not one of the four releases, and run 6 is a big job: it takes all of rhadamanth's lanes for about 1 h to 1 h 30 min. So run 6 does not run today, and dc does not ask the Desk for it. 42ac's code starts at run 6's green (decision 201), so it waits too. hv's line for run 6 in dc's window stays open for tomorrow. Small acts in the gaps go on: records, board updates, and answers. cc, ic, and dc hold. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's, except the Desk's reading, which is marked."
+  }
+}
