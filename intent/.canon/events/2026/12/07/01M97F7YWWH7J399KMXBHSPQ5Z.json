@@ -1,0 +1,15 @@
+{
+  "id": "01M97F7YWWH7J399KMXBHSPQ5Z",
+  "ts": "2026-12-07T05:22:22.236Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The wire version for I5b9d15a's new refusal (approver_missing, code 1024). hv ruled in vc's question dialog in vc's window on 2026-12-07, asked at 04:54:23Z and answered at 05:18:19Z by vc's session record: \"cybri/0.4 in the same stack (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: ic makes the bump (XS): the version constant, the hello test, 3 fixtures, and the CHANGELOG line, proved in the stack's one chain. A v0.1.0 client then gets proto_version at hello, with its next step. Other wire changes ride the same bump if no release comes between, eg 42ac's network rule, which adds a field to config's answer (cc). No install runs at cybri/0.3. cc and ic recommended it. The other options were 'No bump, use not_allowed' and 'New kind, no bump' (vc's labels). Source: hv, in vc's window. Wording: vc's."
+  }
+}

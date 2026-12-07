@@ -1,0 +1,15 @@
+{
+  "id": "01M97D1VB5FCAZSPBYY00E934V",
+  "ts": "2026-12-07T04:44:04.837Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri's three held items go, then all hold (ST9bc6d82). hv's words, relayed by gladstone-desk and read by the Desk by 2026-12-07 04:41:04Z by date -u, in reply to vc's addendum of 04:33Z: \"Ok, do it. But then hold. I want to do a top-to-bottom review of what's on the plan today before we start. I need to move a few things around, I think.\" The items, as the addendum put them: (1) cc writes 42ac's rulings page (S, no slot), as decision 190 rules; (2) dc writes a patch in its scratch of the 2bc7 fix that all four of run 5's options take (S, no run, no slot, no bank); (3) the three removes of decision 188. The Desk's reading, and vc's: the estate pause no longer covers these three items; dc's part of the 42ac plan (XS) still waits for cc's page and hv's choice on 2bc7; after the items, all hold, with no slot, no run, and no push (decision 187 stands), and no dialog round with hv until hv's review of the plan. vc gave cc and dc their gos at 04:43Z. The permission check refused vc's remove of the 5 oldest store backups again at 04:42Z, so vc gave hv the command to type, as decision 188 says. Source: hv, relayed by the Desk. Wording: vc's. The words in double quotes are hv's."
+  }
+}

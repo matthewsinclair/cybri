@@ -1,0 +1,15 @@
+{
+  "id": "01M97F7YV5ANMRSA7SV846W4C6",
+  "ts": "2026-12-07T05:22:22.181Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "2bc7's next VM step after run 5's RED (ST9bc6d82, AC-2bc7c49e.1). It puts decision 177 again, because its premise, full speed under nested virtualisation, proved false. hv ruled in vc's question dialog in vc's window on 2026-12-07, asked at 04:54:23Z and answered at 05:18:19Z by vc's session record: \"Fix, longer bounds, full rerun (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: dc's bank (S) takes the fix of cybrid's first start (repos.bash in its own oneshot unit, cybri-repos, and check 7, NRestarts 0), lines that measure the boot, and bounds of 1800 s a boot and 7200 s for the job. One proof chain on rhadamanth, then run 6 on kovacs: up to about 4 h with all of rhadamanth's lanes, alone and last in the day, after a new notice, kovacs-sysadm's ACK, and hv's go in the Desk's window. Premise: nested KVM is slow but steady. If run 6 fails, its measure lines choose between the pool and a native host with no other run. 42ac's VM run comes after this one, because 42ac's ruling on a task's own account waits for 2bc7's green (decision 190). The other options were 'Fix, then measure one boot', 'Carry AC .1 to the pool', and 'Native KVM host now' (vc's labels). Source: hv, in vc's window. Wording: vc's."
+  }
+}

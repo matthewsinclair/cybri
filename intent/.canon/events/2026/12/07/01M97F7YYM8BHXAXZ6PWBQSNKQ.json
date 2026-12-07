@@ -1,0 +1,15 @@
+{
+  "id": "01M97F7YYM8BHXAXZ6PWBQSNKQ",
+  "ts": "2026-12-07T05:22:22.292Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "gyges, and cybri-top on hv's PATH (ST9bc6d82, dc's question c21169b2). hv ruled in vc's question dialog in vc's window on 2026-12-07, asked at 04:54:23Z and answered at 05:18:19Z by vc's session record: \"Remove gyges, PATH later (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: dc removes G1's install and its work dir from gyges in one act: a notice to gyges-sysadm through the Desk, its ACK, hv's go, and one Desk slot of under 10 min. dc then deletes core's private key, because nothing else uses it. cybri-top goes on hv's PATH with the pool's first hosts. Premise: nothing needs gyges before the pool. A later use of gyges needs a new install (about 5 min). The other options were 'Update gyges, PATH now', 'Remove gyges, PATH now', and 'Keep as is' (vc's labels). Source: hv, in vc's window. Wording: vc's."
+  }
+}
