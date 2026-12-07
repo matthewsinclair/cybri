@@ -1,0 +1,16 @@
+{
+  "id": "01M97NM9Y7MMWEVBWY0FQ1K677",
+  "ts": "2026-12-07T07:13:58.215Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 25,
+    "text": "The remove of Cybri's 44 temp names on rhadamanth (hv's option A, vc's decision 198): the 24 dirs that Cybri's tests left (16 cymgr-<name>-<pid>, and 8 cybri-grant-sign-<pid> from cybri's tests before 2cecd5e9) and the 20 names of ic's hand runs (cybri-cc55.*, cybri-cc55-a1.*, and cybri-tw-pre.*). cc and ic need none of them. The list is remove.txt (3f1f2f05, from names.tsv 444cd084) in dc's scratch, 20261207/tmp-read. The driver rm-names.zsh (5b4870e2) passed its dry run on the 44 and its harness (45 of 45, light slot 01M97NJA). Released when hv has typed the word in dc's window and run 6 is not running. Then one light Desk slot, and dc sends vc and the Desk the counts before and after."
+  }
+}
