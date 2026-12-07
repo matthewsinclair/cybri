@@ -11,7 +11,7 @@ use serde::Serialize;
 
 use crate::model::LensName;
 use crate::model::calls::{APPROVER_HOST_FLAG, APPROVER_KEY_FLAG};
-use crate::model::grant::Widenings;
+use crate::model::grant::{Ceiling, Widenings};
 use crate::model::ids::{
   IdentityName, JobId, RepoName, RequestId, Rev, Sha256, TaskPath, VerbName,
 };
@@ -224,6 +224,23 @@ pub enum Refusal {
     /// The job.
     job: JobId,
   },
+  /// The host's policy has no approver, and a step of the work waits for
+  /// the human's grant: its verb publishes, or its class is above the
+  /// caller's ceiling. Only the approver signs a grant, so none can come,
+  /// and the host takes no such work, where a host with an approver parks
+  /// it. The detail names the ceiling and each verb that waits.
+  #[error(
+    "host's policy has no approver to grant {} verb(s) above caller's ceiling: {}",
+    .verbs.len(),
+    verbs_text(.verbs)
+  )]
+  ApproverMissing {
+    /// The caller's ceiling.
+    ceiling: Ceiling,
+    /// Each verb of the work that waits for a grant, once each, in the
+    /// order of the steps.
+    verbs: Vec<VerbName>,
+  },
   /// The host failed in a way that the call did not cause.
   #[error("host failed: {what}")]
   Internal {
@@ -266,6 +283,7 @@ impl Refusal {
       Refusal::NotParked { .. } => ErrorKind::NotParked,
       Refusal::TransfersBusy { .. } => ErrorKind::TransfersBusy,
       Refusal::SignatureRefused { .. } => ErrorKind::SignatureRefused,
+      Refusal::ApproverMissing { .. } => ErrorKind::ApproverMissing,
       Refusal::Internal { .. } => ErrorKind::Internal,
     }
   }
@@ -345,6 +363,10 @@ impl Refusal {
         "finish an open transfer, or wait until an idle one goes, then send the first chunk again"
           .to_owned()
       }
+      Refusal::ApproverMissing { .. } => format!(
+        "submit only verbs that {} shows with waits false, or use a host that has an approver",
+        Method::Config.as_str()
+      ),
       Refusal::Internal { .. } => INTERNAL_NEXT.to_owned(),
     }
   }
@@ -365,6 +387,12 @@ fn args_why_text(why: ArgsWhy) -> &'static str {
     ArgsWhy::TooManyValues => "verb takes no more values",
     ArgsWhy::TooFewValues => "verb takes more values than came",
   }
+}
+
+/// The verbs in a refusal's message, in their order.
+fn verbs_text(verbs: &[VerbName]) -> String {
+  let names: Vec<String> = verbs.iter().map(VerbName::to_string).collect();
+  names.join(", ")
 }
 
 /// The step to take next for a bundle that the host does not take, by why.
@@ -468,6 +496,10 @@ pub(crate) fn one_of_each() -> Vec<Refusal> {
     Refusal::TransfersBusy { open: 2, most: 2 },
     Refusal::SignatureRefused {
       job: JobId::parse("j4").unwrap(),
+    },
+    Refusal::ApproverMissing {
+      ceiling: Ceiling::Read,
+      verbs: vec![VerbName::parse("test bats").unwrap()],
     },
     Refusal::Internal {
       what: "the job store could not be read".to_owned(),
@@ -608,6 +640,29 @@ mod tests {
       );
       assert_eq!(serde_json::to_value(&refusal).unwrap(), detail);
     }
+  }
+
+  // I5b9d15a: a host whose policy has no approver refuses a work that waits
+  // with approver_missing, code 1024. Its detail is the caller's ceiling and
+  // each verb that waits, once each, in the order of the steps.
+  #[test]
+  fn a_host_with_no_approver_refuses_with_its_code_the_ceiling_and_the_verbs() {
+    let refusal = Refusal::ApproverMissing {
+      ceiling: Ceiling::Read,
+      verbs: vec![
+        VerbName::parse("release").unwrap(),
+        VerbName::parse("test bats").unwrap(),
+      ],
+    };
+    assert_eq!(ErrorKind::from_code(1024), Some(refusal.kind()));
+    assert_eq!(
+      serde_json::to_value(&refusal).unwrap(),
+      json!({"ceiling": "read", "verbs": ["release", "test bats"]})
+    );
+    assert_eq!(
+      refusal.to_string(),
+      "host's policy has no approver to grant 2 verb(s) above caller's ceiling: release, test bats"
+    );
   }
 
   #[test]

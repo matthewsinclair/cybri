@@ -144,7 +144,7 @@ in
                 "build"
                 "change"
               ];
-              description = "The highest class of verb that the identity runs with no approval: read, build, or change. A publish verb always waits for a grant, and a worker has no approver, so a job above the ceiling parks until a cancel.";
+              description = "The highest class of verb that the identity runs with no approval: read, build, or change. A publish verb always waits for a grant, and a worker has no approver, so cybrid refuses a job above the ceiling with approver_missing.";
             };
             transfers_at_once = lib.mkOption {
               type = lib.types.ints.positive;

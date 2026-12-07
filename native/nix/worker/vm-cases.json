@@ -97,7 +97,7 @@
       }
     },
     {
-      "name": "core runs release gates, a publish verb above its ceiling, so it parks, and no approver can grant it",
+      "name": "core runs release gates, a publish verb above its ceiling, and the worker has no approver to grant it, so it is refused",
       "identity": "core",
       "work": {
         "workspace": {
@@ -116,15 +116,11 @@
         ]
       },
       "expect": {
-        "placed": {
-          "lane": "step1",
-          "lenses": ["tap"],
-          "waits": true
-        }
+        "refused": "approver_missing"
       }
     },
     {
-      "name": "the local caller runs test bats, a build verb above its ceiling, so it parks, and no approver can grant it",
+      "name": "the local caller runs test bats, a build verb above its ceiling, and the worker has no approver to grant it, so it is refused",
       "identity": null,
       "work": {
         "workspace": {
@@ -143,11 +139,7 @@
         ]
       },
       "expect": {
-        "placed": {
-          "lane": "step1",
-          "lenses": ["tap"],
-          "waits": true
-        }
+        "refused": "approver_missing"
       }
     },
     {

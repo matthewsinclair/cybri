@@ -80,6 +80,9 @@ wire_names! {
     TransfersBusy => "transfers_busy",
     /// A grant's signature does not verify with the approver's key.
     SignatureRefused => "signature_refused",
+    /// The host's policy has no approver, so it takes no work that waits
+    /// for the human's grant.
+    ApproverMissing => "approver_missing",
   }
 }
 
@@ -122,6 +125,7 @@ impl ErrorKind {
       ErrorKind::NotParked => 1021,
       ErrorKind::TransfersBusy => 1022,
       ErrorKind::SignatureRefused => 1023,
+      ErrorKind::ApproverMissing => 1024,
     }
   }
 

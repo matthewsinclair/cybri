@@ -55,7 +55,8 @@ pub struct VerbConfig {
   /// The verb's effect class.
   pub class: EffectClass,
   /// True when a run of the verb waits for the human's approval under the
-  /// caller's ceiling.
+  /// caller's ceiling. A host whose policy has no approver refuses a submit
+  /// of such a run with `approver_missing`.
   pub waits: bool,
   /// The lens that the policy gives the verb, or null for none. The answer
   /// of a submit names each run's lens as the host filled it.

@@ -61,7 +61,8 @@ pub struct Policy {
   /// model), so the policy says what a local caller can do.
   pub local: Rights,
   /// The approver, whose signature lets a parked job run, or `None` when the
-  /// host takes no grant. Its identity is not a key of `identities`: it has
+  /// host takes no grant, and so refuses a work that would wait for one
+  /// (`approver_missing`). Its identity is not a key of `identities`: it has
   /// no projects, and the host serves it only hello and the approvals.
   pub approver: Option<Approver>,
   /// Each secret that a verb can get, by its name. Its value is only in its
@@ -614,7 +615,10 @@ impl Policy {
   /// task's arguments, after the `{item}` swap, fit its verb's shape, or the
   /// first that does not gets `args_refused`. The work waits for the human's
   /// grant when a step's verb publishes, or when its class is above the
-  /// caller's ceiling, the rule that config shows for each verb.
+  /// caller's ceiling, the rule that config shows for each verb. Last, a work
+  /// that waits gets `approver_missing` when the policy has no approver,
+  /// with the caller's ceiling and each verb that waits, because no grant
+  /// can come.
   pub fn decide(
     &self,
     caller: &Caller,
@@ -636,7 +640,8 @@ impl Policy {
       });
     }
     let mut lenses = Vec::with_capacity(work.steps.len());
-    let mut waits = false;
+    // Each verb that waits for the human's grant, once each, in step order.
+    let mut waiting: Vec<VerbName> = Vec::new();
     for step in &work.steps {
       let run = step.does.run();
       let spec = spec_of(&run.verb)?;
@@ -655,7 +660,9 @@ impl Policy {
         }
         _ => lenses.push(lens),
       }
-      waits |= !rights.ceiling.admits(spec.class);
+      if !rights.ceiling.admits(spec.class) && !waiting.contains(&run.verb) {
+        waiting.push(run.verb.clone());
+      }
     }
     let plan = work.plan().map_err(|why| Refusal::WorkRefused { why })?;
     for task in &plan {
@@ -669,11 +676,19 @@ impl Policy {
           why: misfit.why,
         })?;
     }
+    // Only the approver signs a grant, so with no approver a work that
+    // waits could never start, and its job would stay parked until a cancel.
+    if !waiting.is_empty() && self.approver.is_none() {
+      return Err(Refusal::ApproverMissing {
+        ceiling: rights.ceiling,
+        verbs: waiting,
+      });
+    }
     Ok(Placement {
       project,
       lane,
       lenses,
-      waits,
+      waits: !waiting.is_empty(),
     })
   }
 
@@ -741,6 +756,8 @@ pub struct Placement<'p> {
   pub lenses: Vec<Option<LensName>>,
   /// True when a step's verb publishes, or is above the caller's ceiling,
   /// so the job parks until the human's grant (the host bank's package 17).
+  /// A policy with no approver never gives it: [`Policy::decide`] refuses
+  /// such a work with `approver_missing`.
   pub waits: bool,
 }
 
@@ -1075,7 +1092,8 @@ pub fn parse(text: &str) -> Result<PolicyFile, FileError> {
 ///   [...], "transfers_at_once": n}`. It needs no projects: it can use each
 ///   project.
 /// - `approver`: who lets a parked job run, as `{"identity": i, "key": k}`,
-///   or null when the host takes no grant. `i` is not a key of `identities`.
+///   or null when the host takes no grant, and so refuses a work that would
+///   wait for one (`approver_missing`). `i` is not a key of `identities`.
 ///   `k` is the line of the approver's public key file: a type of
 ///   [`approval::KEY_TYPES`](crate::host::approval::KEY_TYPES), a space, its
 ///   base64, and nothing or a space and a comment. A grant counts only with

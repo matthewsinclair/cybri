@@ -725,6 +725,48 @@ fn a_work_waits_for_a_grant_when_a_verb_publishes_or_is_above_the_ceiling() {
   );
 }
 
+// I5b9d15a: on a host whose policy has no approver, the decision refuses a
+// work that would wait with approver_missing, whose detail is the caller's
+// ceiling and each verb that waits, once each, in the order of the steps. A
+// work within the ceiling is placed as before. Each other refusal of the
+// decision comes first, so approver_missing names only a work that would
+// otherwise park.
+#[test]
+fn a_host_with_no_approver_refuses_a_work_that_would_wait_for_a_grant() {
+  let mut file = file();
+  file["approver"] = json!(null);
+  file["identities"]["core"]["ceiling"] = json!("read");
+  let none = parse(&file.to_string()).unwrap();
+  let policy = &none.policy;
+  let core = Caller::Agent(IdentityName::parse("core").unwrap());
+  let refused = |caller: &Caller, verbs: &[&str]| {
+    let refusal = policy
+      .decide(caller, &work("devbin", verbs, None), false)
+      .unwrap_err();
+    assert_eq!(refusal.kind(), ErrorKind::ApproverMissing, "{refusal}");
+    serde_json::to_value(&refusal).unwrap()
+  };
+
+  assert_eq!(
+    refused(&core, &["release", "test", "release"]),
+    json!({"ceiling": "read", "verbs": ["release", "test"]})
+  );
+  assert_eq!(
+    refused(&Caller::Local, &["test", "release"]),
+    json!({"ceiling": "change", "verbs": ["release"]}),
+    "a publish verb under the highest ceiling"
+  );
+  let placed = policy
+    .decide(&Caller::Local, &work("devbin", &["test"], None), false)
+    .unwrap();
+  assert!(!placed.waits, "a work within the ceiling does not wait");
+
+  let mut bad = work("devbin", &["release"], None);
+  bad.steps[0].does.run_mut().args = vec!["v1".to_owned()];
+  let first = policy.decide(&Caller::Local, &bad, false).unwrap_err();
+  assert_eq!(first.kind(), ErrorKind::ArgsRefused, "{first}");
+}
+
 // AT-81f8306a.28: the policy's decision checks each task's arguments
 // against its verb's shape after the {item} swap, and refuses the first
 // that does not fit with args_refused, whose detail is {verb, task, at,

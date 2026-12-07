@@ -1397,6 +1397,25 @@ fn a_job_that_waits_for_a_grant_starts_no_task_until_a_cancel_ends_it() {
   );
 }
 
+// I5b9d15a: a host whose policy has no approver refuses a submit whose work
+// would wait for a grant, with approver_missing, and keeps no job, so no job
+// waits for a grant that cannot come.
+#[test]
+fn a_host_with_no_approver_refuses_a_job_that_would_park_and_keeps_none() {
+  let dir = TestDir::new("facade-no-approver");
+  let state = state_in(&dir).unwrap();
+  let facade = approving_facade(&state, None).unwrap();
+
+  let refused = facade
+    .submit(
+      &Caller::Local,
+      submit_of("r1", &publishing().unwrap()).unwrap(),
+    )
+    .unwrap_err();
+  assert_eq!(refused.kind(), ErrorKind::ApproverMissing, "{refused}");
+  assert!(state.ids().unwrap().is_empty(), "the host keeps no job");
+}
+
 // AT-81f8306a.103: a parked job stays parked across a restart of cybrid
 // (C18).
 #[test]

@@ -28,8 +28,10 @@ pub enum EffectClass {
 /// The highest class of verb that a grant runs with no approval.
 ///
 /// There is no publish ceiling. A publish verb always waits for the human's
-/// approval, and so does each verb above the ceiling. The host does not
-/// refuse such a verb: it waits with the exact command shown.
+/// approval, and so does each verb above the ceiling. A host whose policy
+/// has an approver does not refuse such a verb: it waits with the exact
+/// command shown. A host whose policy has no approver refuses it with
+/// `approver_missing`, because no grant can come.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Ceiling {
