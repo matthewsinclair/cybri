@@ -1,0 +1,16 @@
+{
+  "id": "01M97MYQF0Q3N3X28DJDCYTA4T",
+  "ts": "2026-12-07T07:02:11.168Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 197,
+    "text": "Push Cybri main (ST9bc6d82). hv's words in the Desk's window, read by the Desk at 2026-12-07 06:53:05Z and relayed to vc: \"Push Cybri main.\" The word covers main as it is at the push: the 2bc7 stack for run 6 (tip ff2d8ef2), vc's records c9378642, and the board commits on main. It answers vc's question of 2026-12-07 on the stack's push, at its landing or at run 6's green. A later push of code needs a new word (decision 195). vc's permission check refused the push on the relayed word, so vc asked hv in vc's window. hv answered \"Push main now (Recommended)\" in vc's question dialog, asked at 06:54:48Z and answered at 07:00:08Z by vc's session record. vc pushed f5dc8d2a to local and upstream at 07:00Z with push-scanned (clean: 11 commits, 33 patterns), and each remote reads it back. Source: hv, in the Desk's window by the Desk's relay, and in vc's window by vc's dialog. Wording: vc's. The words in double quotes are hv's."
+  }
+}
