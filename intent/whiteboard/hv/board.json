@@ -1717,6 +1717,14 @@
       "state": "live",
       "recorded_at": "2026-12-07T07:06:07.822Z",
       "edited_at": "2026-12-07T07:37:10.600Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 199,
+      "text": "The go for run 6 (decision 192, ST9bc6d82/2bc7). hv typed \"Ok, go\" in dc's window at 2026-12-07 11:39:54Z, by dc's session record (typed, origin human). It answers dc's last line to hv: \"Run 6 on kovacs: it needs only your go typed here, eg \"Go for run 6\".\" So run 6 has hv's go, by dc's notice 8 (76de3675, revision ff2d8ef2). The go is for run 6 alone. hv's answer on the 42ac plan, asked in vc's window, is still open, and dc's hold 26 does not change. dc then put the run's copy on kovacs at 11:42:32Z by notice 8's three lines (mkdir, scp, and a check), each with exit 0. The sums of the bundle (55c151f1) and vm-run.zsh (93090ac2) on kovacs match notice 8. kovacs-sysadm gave its ACK of notice 8 at 06:58:15Z, and hv rebooted kovacs at 07:36Z. kovacs-sysadm then read the copy, and the Desk relayed its answer at 11:44Z: \"read OK. My ACK for one run stands.\" dc asked the Desk for the grant at 11:44:20Z (01M9853C67GFNA4DH26BCE7B2A): heavy, alone, every lane of rhadamanth, bound 17700 s, last in the day. Source: hv, in dc's window, by dc's session record, relayed to vc by dc's message, which vc read by 11:43:43Z. Wording: vc's. The words in double quotes are hv's, dc's, and kovacs-sysadm's, as dc quoted them.",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:46:45.652Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,16 @@
+{
+  "id": "01M9857SZRZNY96SC407KPGWV0",
+  "ts": "2026-12-07T11:46:45.880Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 199). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module is 65f19451, and run 5 on kovacs (2ee6829c) was RED at the first VM boot. The stack for run 6 is on main since vc's landing of 2026-12-07 (tip ff2d8ef2): dc's 2bc7 fix 7c7b295c (cybri-repos before cybrid, check 7, the measure lines, and the bounds of decision 192), cc's I5b9d15a 00581d0a (approver_missing), ic's bump to cybri/0.4 6956b032 (decision 193), and dc's review fix ff2d8ef2 (a measure line at each end of a boot, and check 7 reads cybrid's state). Its proof, each at 9d5818a2: dc's chain in the Desk's slot 01M97JME (9 reds as planned, check all green) and the proof's rerun in slot 01M97KKW (test all green: RUST 853, SHELL 84 with 15 skips). AT-2bc7c49e.1 (new) satisfies AC-2bc7c49e.2 by runs 4 and 5, and run 6 scans the new image again. AC-2bc7c49e.1 waits for run 6. I5b9d15a is in the stack by vc's default, given to hv on 2026-12-07 (decision 190 had placed it with 42ac), and cc closed it. vc pushed main at f5dc8d2a on hv's word (decision 197). Run 6: dc's notice 8 (76de3675, revision ff2d8ef2) has kovacs-sysadm's ACK of 06:58:15Z. Its worst case is about 4 h 55 min (17700 s) with all of rhadamanth's lanes, where decision 192 said about 4 h; the likely run is about 1 h to 1 h 30 min. hv typed its go in dc's window at 11:39:54Z (decision 199). dc put the run's copy on kovacs at 11:42:32Z, and its sums match notice 8. kovacs-sysadm read the copy after hv's reboot of kovacs, and its ACK for one run stands (11:44Z). The run waits for the Desk's grant on dc's ask of 11:44:20Z. It runs alone and last in the day. Done today: the gyges remove (decisions 194 and 196: G1's install and core's key pair are gone), the removes of decision 188 (the 3 newest store backups stay), and Cybri's 44 temp names (decision 198). 42ac's plan is with hv, asked in text in vc's window on 2026-12-07: dc's plan (7bfeb01c), cc's rulings page (072018bc) and its addendum (fdceeea3), and ic's pages (e9c5a978 and a5f67032). Its code waits for run 6's green and cc's ruling on a task's own account (decision 190). Cybri stays on devbin 0.1.39 until run 6 ends (hv's word to devbin-vc), and vc tells devbin-vc then. STbbeccc1 stays on hold (decision 144)."
+  }
+}
