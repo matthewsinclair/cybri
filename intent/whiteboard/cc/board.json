@@ -5,12 +5,10 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "287b3712-e764-4355-b62e-a89ea3a01d2e",
-    "heartbeat_at": "2026-12-07T05:47:17.084Z",
+    "heartbeat_at": "2026-12-07T06:53:47.033Z",
     "status": "active",
-    "focus": "cc, 2026-12-07 05:47Z by date -u: doing 25: I5b9d15a's bank is 99f1d3bb on dc's aa41fcb5, after cc's dev run (green, and the 5 red sets as planned; it claims nothing for the landing). dc, vc, and ic have the sha; dc and vc have the red sets and the map. ic's cybri/0.4 bump goes on it, and dc runs the one chain at the tip. Holds: 15 run 6's proof.log; 18 42ac's build (hv's go on decision 190's plan; section 5 also needs 2bc7's green). Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
-    "claims": [
-      "ISSUE:I5b9d15a811bb819f"
-    ],
+    "focus": "cc, 2026-12-07 06:53Z by date -u: holds, on vc's order after the stack's landing. I5b9d15a is on main as 00581d0a with ic's 6956b032 (cybri/0.4), and closed; cc's worktree and branches for it are removed. Holds: 15 run 6's proof.log; 18 42ac's build, which waits for 2bc7's green (run 6), with the rulings page (072018bc) standing for it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
   },
@@ -691,7 +689,8 @@
       "kind": "doing",
       "seq": 25,
       "text": "I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. ic AGREE on the shape (2026-12-06 05:21Z); dc AGREE on its two worker files (05:39Z). hv's decisions 192 and 193, and vc's go of 2026-12-07 05:22Z: one commit on dc's 2bc7 bank, ic's cybri/0.4 bump on it, and dc's one proof chain at the tip. The bank is 99f1d3bb on dc's aa41fcb5 (branch cc/I5b9d15a-bank), with the patch of the dev commit 7ede3fc3 (the gate passed at cdcb3e8c). cc's dev run (vc's yes, Desk 01M97GBZ, 05:42Z to 05:45Z by date -u) claims nothing for the landing: check all and test rust were green (853 passed), and each of the 5 red sets failed exactly its rows of the 12-row plan. The sha, the sets, and the map went to dc, with a copy to vc, and the sha to ic (cc's scratch, 20261207/I5b9d15a). Waits for dc's chain at the stack's tip, and vc's landing.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T06:53:46.724Z",
       "recorded_at": "2026-12-06T05:09:25.619Z",
       "edited_at": "2026-12-07T05:47:16.977Z"
     },
@@ -717,9 +716,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 18,
-      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. Releases when vc sends hv's go on decision 190's plan. Section 5, a task's own account, also needs a green VM proof of 2bc7.",
+      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. vc, after the stack's landing on 2026-12-07: 42ac waits for 2bc7's green (run 6), and the rulings page stands for it. Releases when run 6 proves 2bc7 green and vc sends the go for 42ac's build. Section 5, a task's own account, also needs that green VM proof.",
       "state": "live",
-      "recorded_at": "2026-12-07T04:52:53.442Z"
+      "recorded_at": "2026-12-07T04:52:53.442Z",
+      "edited_at": "2026-12-07T06:53:46.920Z"
     }
   ],
   "sent": [
