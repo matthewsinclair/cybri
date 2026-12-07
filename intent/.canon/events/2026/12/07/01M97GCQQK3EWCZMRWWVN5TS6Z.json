@@ -1,0 +1,16 @@
+{
+  "id": "01M97GCQQK3EWCZMRWWVN5TS6Z",
+  "ts": "2026-12-07T05:42:27.315Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 25,
+    "text": "I5b9d15a (low, S): a host with no approver refuses a job that would park, with approver_missing (code 1024, detail ceiling and verbs), in place of a park that no grant can release. ic AGREE on the shape (2026-12-06 05:21Z); dc AGREE on its two worker files (05:39Z). hv's decisions 192 and 193, and vc's go of 2026-12-07 05:22Z: one commit on dc's 2bc7 bank, ic's cybri/0.4 bump on it, and dc's one proof chain at the tip. The bank is 99f1d3bb on dc's aa41fcb5 (branch cc/I5b9d15a-bank), with the patch of the dev commit 7ede3fc3 (the gate passed at cdcb3e8c). cc's dev run (vc's yes, Desk 01M97GBZ, 05:42Z to 05:45Z by date -u) claims nothing for the landing: check all and test rust were green (853 passed), and each of the 5 red sets failed exactly its rows of the 12-row plan. The sha, the sets, and the map went to dc, with a copy to vc, and the sha to ic (cc's scratch, 20261207/I5b9d15a). Waits for dc's chain at the stack's tip, and vc's landing."
+  }
+}
