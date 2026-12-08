@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYG7V3QJM0KJ81KSYPJDMZ",
+  "ts": "2026-12-08T13:46:45.475Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Directive 2's shell clause waits for Cybri's index to hold shell symbols. ic's FYI (13:45:08Z by ic's date -u): after the Desk's switch to Intent's dev pair (3.6.3 dev, f8cfa924b35f), intent index status reads grammar shell \"ready\". vc's read at 13:46:22Z by date -u also reads \"built: no\", so the index holds no shell symbols yet. The directive's rule stands as written: grep for any shell, zsh, or extensionless-script name until Intent indexes shell (Intent's ST4ef9a52). Condition: intent index status reads built yes, and a def search with lang shell finds a function that a Cybri shell script defines. Then vc puts the directive's revision to hv: the index first for shell files that it reads, and grep for scripts with no extension."
+  }
+}
