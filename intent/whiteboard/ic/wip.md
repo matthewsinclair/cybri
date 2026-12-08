@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: dd2c4124-92fd-4069-ba3c-0047eea148fe
-heartbeat_at: 2026-12-08 11:36Z
+heartbeat_at: 2026-12-08 13:52Z
 status: active
-focus: "ic, read at 11:36:03Z by date -u on 2026-12-08: folded for fold order 48 (quick), and holds. Hold 15 keeps ic's XS code part of 42ac: config's network field, cybri_config's phrase, and one test of the three forms. Its condition: vc's go with the stack's base sha, after run 6's green and cc's section 5 ruling (decision 201). Run 6 did not start, by vc's word (11:35:08Z by vc's date -u). ic's pages e9c5a978 and a5f67032 are unchanged. First step after the bounce: boot (/in-session, the index tools by hv's directive 2, and pickup), then hold for vc's word. No run, no bank, no worktree, no slot, no push."
+focus: "ic, read at 13:52:29Z by date -u on 2026-12-08: folded for fold order 49 (quick), before hv's move, and holds. After the restart: boot (the in-session gate script, the index tools by hv's directive 2, then pickup), then hold for vc's word. Hold 15 keeps ic's XS code part of 42ac: config's network field, cybri_config's phrase, and one test of the three forms. Its condition: vc's go with the stack's base sha, after run 6's green and cc's section 5 ruling (decision 201). Run 6 waits for hv's go typed in dc's window. kovacs runs on rhadamanth, so after the move kovacs and kovacs-sysadm must be back before run 6. ic's pages e9c5a978 and a5f67032 are unchanged. Directive 2 stands: grep for shell, zsh, and extensionless scripts. Never run intent use brew before the cut's brew upgrade. No run, no bank, no worktree, no slot, no push."
 claims: []
 ---
 
