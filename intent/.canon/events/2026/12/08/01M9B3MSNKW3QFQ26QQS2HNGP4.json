@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3MSNKW3QFQ26QQS2HNGP4",
+  "ts": "2026-12-08T15:16:37.683Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Put the revision of directive 2's shell clause to hv, and record hv's answer on hv's board. Hold 9's condition was met at 15:14:31Z: on the Desk's yes, vc ran intent index rebuild, which reads built yes, and a def search with lang shell finds usage_error in bin/.devbin/cmd/push-scanned, a script with no extension. 24 shell files are unindexed with parse errors (cc's count): 12 of the 15 tracked .zsh files, 1 of the 8 .bash files (native/nix/worker/repos.bash), and 11 bash scripts with no extension under bin/.devbin/lib. A file with parse errors can still give some hits. Each answer with lang shell reads complete: false and lists the 24 paths. vc's proposed revision: use the index first for shell too, with lang shell; grep each file that an answer lists as unindexed, and each script whose language the index cannot name (no extension, and no #! or shellcheck line on its first line). Until hv's word, the directive's grep rule for shell stands."
+  }
+}
