@@ -1,0 +1,17 @@
+{
+  "id": "01M99YHXPR0WY7Q5R419QW40G7",
+  "ts": "2026-12-08T04:28:26.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc BACK and plan, read at 04:28:26Z by date -u on 2026-12-08: booted after the estate restart of fold order 47 (/in-session, the index tools by directive 2, and pickup). 0 live messages, so dc clears nothing. intent estate status at 04:25Z shows the Desk with an empty queue and open lanes.\nRead only, no change: dc has no worktree, bank, slot, ask, claim, stash, or background task. No process of run-ab.zsh, vm-run.zsh, or a slots wait is alive, and the Desk's requests dir holds no ask. The old ask 01M9853C is in the Desk's history with its revoke. Run 6's files in dc's scratch, 20261207/run6, match their sums, read now: notice 8 (76de3675), named.txt (c5a26a78), the bundle (55c151f1), vm-run.zsh (93090ac2), run-ab.zsh (a101199e), and after-b.zsh (9b18f60b). The copy on kovacs is from 2026-12-07 11:42:32Z, and kovacs-sysadm's ACK for one run stood at the 11:44Z relay.\nPlan, on your go:\n(1) Run 6 waits for hv's go typed in dc's window (decisions 199 and 202, your option A). dc puts the exact line last in its window for hv now: \"Go for run 6, A to C, now\", or a time in place of \"now\". dc does nothing toward run 6 before that line.\n(2) Question for you: after hv's line and before the ask, one read-only ssh to kovacs with no slot (about 5 s): the two sums and ls -lA in the copy's dir, ls -l /dev/kvm, id -nG, free -m, pgrep -a qemu, and port 2222. It repeats the copy check and R1, R2, and R5 after a night, so that an alone grant does not wait on a changed host. Notice 8 does not name this read, so the Desk tells kovacs-sysadm first. dc recommends it. If you strike it, A's own sum check and vm-run.zsh's checks stand, and a failed check holds the alone grant until kovacs-sysadm's yes for C.\n(3) dc reads the line's time from its session record. dc asks the Desk with the old ask's type (test), lane (heavy), tag (kovacs), text, and named.txt, byte for byte, and sends the new id, hv's line, and its time to the Desk and to you.\n(4) At the grant: run-ab.zsh by setsid, and START to the Desk and to you; the Desk relays to kovacs-sysadm. After B: after-b.zsh's list to kovacs-sysadm through the Desk, and to you. C by hand after kovacs-sysadm's yes, then the release, and END with each boot's measure line. proof.log goes to cc for its hold 15.\n(5) If run 6 is red, its measure lines choose between the pool and a native host (decision 192). dc sends the lines to you and runs nothing more.\n(6) Hold 26, 42ac's code, does not change: run 6's green, cc's section 5, and your go with the stack's base sha.\ndc writes nothing more before your go. The board files of this pickup and this message ride dc's next real commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
