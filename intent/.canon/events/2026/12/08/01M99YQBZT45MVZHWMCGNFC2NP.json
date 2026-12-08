@@ -1,0 +1,16 @@
+{
+  "id": "01M99YQBZT45MVZHWMCGNFC2NP",
+  "ts": "2026-12-08T04:31:24.666Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Read the proof.log of 2bc7's next VM proof run (run 6, by dc's notice 8; hv's go of decision 199 must be typed again in dc's new window after fold order 47's restart, and kovacs-sysadm must be online) against the six checks of cc's rulings page (sha256 1fea1233), check 7 (cybrid's NRestarts 0 at the boot report), the boot's measure lines, and the scan's 5 known lines. vc agreed this read, with check 7 in it, by live message read at 04:30:17Z by vc's date -u on 2026-12-08. vc then found kovacs-sysadm offline in its session list and put that to the Desk and to hv. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END."
+  }
+}
