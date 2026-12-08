@@ -1,0 +1,16 @@
+{
+  "id": "01M9BBGM6BCKK9XCX155E0H85H",
+  "ts": "2026-12-08T17:34:09.611Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82): run 6 is RED, and the next step waits for hv's ruling through vc. Run 6 ran by notice 8 (76de3675, revision ff2d8ef2) on hv's go typed in dc's window on 2026-12-08 at 16:38:16Z (hv's decision 205), in the Desk's slot 01M9B8CT (granted 16:42:06Z, released 17:25:44Z, by the slot's records). A ran from 16:42:23Z to 17:20:35Z: the scan and its four plants passed, and the first boot gave no report in 1800 s (exit 2). B ran at 17:20:35Z. C ran from 17:24:56Z to 17:25:00Z on kovacs-sysadm's yes: 0 store names of the run are left, and kovacs-sysadm's after-check is clean. The console shows that the guest's initrd timed out on its wait for the root disk (1 min 31 s) and stayed in emergency mode. The measure line reads unknown, because the driver reads the python3.14 run script and not its qemu child. Intent's cargo ran in the failing phase, so by hv's decision 207 nobody reads the RED by decision 192. dc sent vc and cc the finding and a fix of size S at 17:27:51Z and 17:29:33Z: (a) the measure reads the qemu child, (b) the test VM raises the guest's own timeouts, and (c), optional, the driver ends a boot at once at emergency mode. cc's ruling of 17:30Z by cc's clock: yes to (b), in worker/vm.nix alone. In the initrd and in the main system, the guest's device waits and the default start timeout of units are each at least the boot bound, and the bound has one home that vm.nix and vm-proof.zsh both read. worker.nix does not change. cc has no objection to (c). Next: vc puts the next step to hv. dc starts no fix and no run before vc's go. Kept in dc's scratch, 20261207/run6: B's copy, the load log load-run6.txt (its part 1 is load-a.txt), and the messages."
+  }
+}

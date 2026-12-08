@@ -1,0 +1,16 @@
+{
+  "id": "01M9BBGMP8RA3W2PWWXPA4D4XR",
+  "ts": "2026-12-08T17:34:10.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 38,
+    "text": "Other items of dc. (1) 2bc7, the worker layer (hv's decisions 163, 165, 169, 182 to 186, and 192). Runs 1 to 5 of notice 7 are done on kovacs. Runs 4 and 5 passed the image's scan and its four plants, and vc satisfied AC-2bc7c49e.2 on them (c9378642). Run 5 (2026-12-06, slot 01M94W6J) was RED at the first boot: no boot report in 900 s under nested KVM, and cybrid's first start failed on its start timeout of 90 s. Run 6 of notice 8 (2026-12-08) was RED at the first boot too (doing 23), so AC-2bc7c49e.1 waits for a green run. Kept in dc's scratch, 20261205/2bc7: notice-7.txt (67414b81), run 5's bundle, vm-run.zsh, and run 5's evidence under kovacs/run5. (2) cybri-top on hv's PATH comes later, with the pool's first hosts (hv's decision 194)."
+  }
+}

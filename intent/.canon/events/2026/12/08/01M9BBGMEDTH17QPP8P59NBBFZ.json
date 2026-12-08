@@ -1,0 +1,16 @@
+{
+  "id": "01M9BBGMEDTH17QPP8P59NBBFZ",
+  "ts": "2026-12-08T17:34:09.869Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 26,
+    "text": "dc's code part of 42ac (ST9bc6d82/42ac) by dc's plan (sha256 7bfeb01c, which takes cc's addendum 1 to its rulings): the module, its tests, and the VM proof. hv approved the plan and set 42ac to L (hv's decision 201). Released when 2bc7's VM proof is green (run 6 on 2026-12-08 was RED, and vc puts the next step to hv), cc rules on a task's own account (its section 5), and vc gives the go with the stack's base sha. Then one stack with cc and ic, one proof chain on rhadamanth, one build-only call on kovacs, and one recorded VM run on kovacs by a later notice on a later day."
+  }
+}
