@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "2ba88e69-3309-4e6d-a7af-858fc1e9a0fe",
-    "heartbeat_at": "2026-12-08T16:42:42.958Z",
+    "heartbeat_at": "2026-12-08T16:44:52.452Z",
     "status": "active",
-    "focus": "vc, read at 16:42:42Z by date -u on 2026-12-08: run 6 is asked. hv typed \"Go for run 6, A to C, now\" in dc's window at 16:38:16Z (decision 205), and dc asked the Desk by 16:39:39Z (01M9B8CT: heavy, alone, tag kovacs). On the grant, dc runs A and B by run-ab.zsh. C waits for kovacs-sysadm's yes, through the Desk (decision 204). cc and ic hold, and no Cybri seat asks for a slot until run 6's END. At END, proof.log goes to cc for hold 15. On green, cc writes its section 5 ruling, then vc gives the 42ac gos (decision 201). The board-only commits after 9abb39ef wait for hv's push word in vc's window, and vc asks at run 6's END. Directive 2's shell clause: vc now recommends to keep grep for shell, and the question is in vc's window. Never run intent use brew before the cut's brew upgrade.",
+    "focus": "vc, read at 16:44:52Z by date -u on 2026-12-08: run 6 runs. hv typed \"Go for run 6, A to C, now\" in dc's window at 16:38:16Z (decision 205). The Desk granted dc's slot 01M9B8CT at 16:42:06Z (all of rhadamanth's lanes), and holds every other run until C's END. A started at 16:42:23Z (stamp 20261208T164223Z), and B follows it. After B, dc sends the measure lines and the names-new list to the Desk and vc, and C waits for kovacs-sysadm's yes, through the Desk (decision 204). cc and ic hold, and no Cybri seat asks for a slot until run 6's END. At END, proof.log goes to cc for hold 15. On green, cc writes its section 5 ruling, then vc gives the 42ac gos (decision 201). The board-only commits after 9abb39ef wait for hv's push word in vc's window, and vc asks at run 6's END. Directive 2 stands: grep for shell (decision 206). Never run intent use brew before the cut's brew upgrade.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -715,7 +715,8 @@
       "kind": "todo",
       "seq": 50,
       "text": "Put the revision of directive 2's shell clause to hv, and record hv's answer on hv's board. Hold 9's condition was met at 15:14:31Z: on the Desk's yes, vc ran intent index rebuild, which reads built yes, and a def search with lang shell finds usage_error in bin/.devbin/cmd/push-scanned, a script with no extension. 24 shell files are unindexed with parse errors (cc's count): 12 of the 15 tracked .zsh files, 1 of the 8 .bash files (native/nix/worker/repos.bash), and 11 bash scripts with no extension under bin/.devbin/lib. A file with parse errors can still give some hits. Each answer with lang shell reads complete: false and lists the 24 paths. vc's proposed revision: use the index first for shell too, with lang shell; grep each file that an answer lists as unindexed, and each script whose language the index cannot name (no extension, and no #! or shellcheck line on its first line). Until hv's word, the directive's grep rule for shell stands.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T16:44:52.380Z",
       "recorded_at": "2026-12-08T15:16:37.683Z"
     }
   ],

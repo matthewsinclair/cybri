@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8PC6WESCP79PT2MGFGTVP",
+  "ts": "2026-12-08T16:44:52.316Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Directive 2's shell clause stays as it is (vc's todo 50). hv asked in vc's window, typed at 2026-12-08 16:39:01Z by vc's session record: \"2: What's the rec here? Shell doesn't have the same semantics or syntax as compiled code ... ?\" vc then changed its rec from index first for shell to no change, on two facts. One: the index has a bash grammar only, and it cannot parse 12 of Cybri's 15 zsh files (24 shell files are unindexed with parse errors). Two: the index reads syntax only, and shell has no toolchain that resolves calls, so the index misses a call in a trap string, in a variable, or in eval. vc's check: for devbin's cache_tmp_drop, the index gave the definition and no caller, and the one call is a trap string in the same file, which the index parsed. hv ruled in vc's question dialog in vc's window, asked at 16:43:37Z and answered at 16:44:14Z by vc's session record: \"Keep grep for shell (Recommended)\". So directive 2 stays: the index first for Rust, with lang rust, and grep for shell, zsh, and scripts with no extension. No text of directive 2 changes. Source: hv, in vc's window. Wording: vc's. The words in double quotes are hv's."
+  }
+}
