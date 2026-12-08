@@ -1,0 +1,15 @@
+{
+  "id": "01M9B90MP6VCYNYXNQNRZC9HVF",
+  "ts": "2026-12-08T16:50:28.678Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "How a RED of run 6 is read while Intent's runs share rhadamanth (ST9bc6d82/2bc7, decisions 192 and 205). The Desk asked hv in the Desk's window what Intent could run beside run 6, and named only the risk to call A's time limit. hv chose the option \"All of Intent's asks\", which the Desk read by 2026-12-08 16:46:04Z by date -u: \"Release the hold for Intent. I grant its builds and checks beside run 6, at most one heavy run at a time. There is some risk to run 6's time limit, and Cybri may have to run it again.\" The Desk's hold 01M9B8HE stays for every other team. dc's point: by decision 192, a RED of run 6 uses its VM boot measure to choose between the worker pool and a native host, and that premise had run 6 alone. With Intent's builds beside it, a slow boot or a timeout can come from rhadamanth's load and not from nested KVM. hv ruled in vc's question dialog in vc's window, asked at 16:48:27Z and answered at 16:49:37Z by vc's session record: \"Rerun alone if RED (Recommended)\". So Intent's runs go beside run 6, and a green counts. If run 6 is RED and dc's 60 s log (dc's scratch, 20261207/run6/load-a.txt) shows cargo, rustc, or bats processes during the failing step, vc does not read the RED by decision 192, and asks hv for one rerun alone first. The cost is one more run of all of rhadamanth, only after such a RED. Source: hv, in the Desk's window, relayed by the Desk, and in vc's window. Wording: vc's. The words in double quotes are the options that hv chose, as the Desk and vc wrote them."
+  }
+}
