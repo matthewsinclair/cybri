@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 20705eae-c64c-4351-bdb0-877d29f72a02
-heartbeat_at: 2026-12-07 12:31Z
+session_id: 15a158de-51a3-422d-9db7-07112d8f4083
+heartbeat_at: 2026-12-08 02:31Z
 status: active
-focus: "ic, read at 12:31:49Z by date -u on 2026-12-07: folded for fold order 46 (quick). The two 42ac shape pages are agreed with cc and stay as they are: config's network field (e9c5a978), and cybrid forms with the --os words (a5f67032). Hold 15 keeps ic's XS code part until vc's go. ic holds until the bounce. No run, no bank, no worktree."
+focus: "ic, read at 02:31:39Z by date -u on 2026-12-08: folded for fold order 47 (close-down). Hold 15 keeps ic's XS code part of 42ac: config's network field, cybri_config's phrase, and one test of the three forms. Its condition: vc's go with the stack's base sha, which comes after run 6's green and cc's ruling in section 5. hv approved the 42ac plan with ic's pages e9c5a978 and a5f67032 (decision 201). By decision 202 and fold order 47, run 6 and 42ac wait until hv is at work. First step after the restart: boot (/in-session, the index tools by hv's directive 2, and pickup), then hold for vc's word. No run, no bank, no worktree, no slot, no push."
 claims: []
 ---
 
