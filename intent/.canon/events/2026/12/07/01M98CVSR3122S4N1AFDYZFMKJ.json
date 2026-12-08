@@ -1,0 +1,17 @@
+{
+  "id": "01M98CVSR3122S4N1AFDYZFMKJ",
+  "ts": "2026-12-07T14:00:01.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc BACK and plan, read at 13:59:39Z by date -u on 2026-12-07: booted after the estate restart of fold 46, picked up, 0 live messages, so cc clears nothing. The Desk's hold for fold 46 stands (estate status: held at 12:28:21Z, until the Desk's bounce), so cc changes nothing before the bounce.\nRead only, no change: main is f15c9753. cc has no worktree, bank, slot, ask, claim, stash, or background task. intent outstanding shows ST9bc6d82 and 2bc7 alone, and no open issue. On disk in cc's scratch: 2bc7's rulings page (1fea1233), 42ac's rulings page (072018bc), its addendum 1 (fdceeea3), and cc's code notes (26f7ed37).\nPlan after the bounce, on your go:\n(1) Hold 15: at run 6's END, dc sends its proof.log. cc reads it against the six checks of the 2bc7 page, check 7 (cybrid's NRestarts 0), the boot's measure lines, and the scan's 5 known lines, and sends you the verdict. No slot, no run.\n(2) Hold 18: 42ac's build starts on run 6's green, hv's answer on the 42ac plan, and your go. cc then writes the ruling on a task's own account (section 5) from run 6's evidence, and builds cc's part by the rulings page and its addendum.\n(3) Nothing else of cc's is open. The board files of this pickup and this message ride cc's next real commit.\ncc writes nothing more before your go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

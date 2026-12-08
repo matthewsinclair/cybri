@@ -1,0 +1,16 @@
+{
+  "id": "01M99QXBF824XXE8KPRFHXC81H",
+  "ts": "2026-12-08T02:32:20.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Read the proof.log of 2bc7's next VM proof run (run 6, which has hv's go by decision 199; by decision 202 it waits for 2026-12-08, and hv's line for it in dc's window stays open) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END."
+  }
+}

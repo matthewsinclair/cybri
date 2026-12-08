@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "287b3712-e764-4355-b62e-a89ea3a01d2e",
-    "heartbeat_at": "2026-12-07T12:32:16.334Z",
+    "session_id": "792076e1-0170-42b4-a928-a31f6adfe99c",
+    "heartbeat_at": "2026-12-08T02:32:27.679Z",
     "status": "active",
-    "focus": "cc, 2026-12-07 12:32Z by date -u: folded for fold order 46 (quick), and holds until the bounce. No open work: no worktree, no bank, no slot, no background task. Holds: 15 run 6's proof.log (hv's go is decision 199; the Desk's hold allows no run); 18 42ac's build, which waits for 2bc7's green (run 6) and vc's go, with the rulings page (072018bc) and addendum 1 (fdceeea3) standing for it. Rules: never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
+    "focus": "cc, 2026-12-08 02:32Z by date -u: folded for fold order 47 (close-down). No open work: no worktree, bank, slot, ask, or background task. Holds: 15 run 6's proof.log (hv's go is decision 199; run 6 waits for 2026-12-08 by decision 202, with hv's line in dc's window); 18 42ac's build (plan approved, size L, decision 201), which waits for run 6's green, then cc's section 5 ruling and vc's gos with the stack's base sha. First step after the restart: boot (/in-session and pickup), then hold for vc's word. Rules: index first for Rust source, with lang rust (directive 2), and grep for shell and extensionless scripts; never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -679,10 +679,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 15,
-      "text": "Read the proof.log of 2bc7's next VM proof run (run 6, which has hv's go by decision 199; the Desk's hold for fold 46 allows no run) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END.",
+      "text": "Read the proof.log of 2bc7's next VM proof run (run 6, which has hv's go by decision 199; by decision 202 it waits for 2026-12-08, and hv's line for it in dc's window stays open) against the six checks of cc's rulings page (sha256 1fea1233), check 7 if vc takes it (cybrid's NRestarts 0 at the boot report), and the scan's 5 known lines. Run 5 (decision 186): RED at the first boot; cc's verdict went to vc at 2026-12-06 05:45Z by date -u (AC-2bc7c49e.2 holds on run 5, .1 has no evidence, and cybrid's first start failed by its start step's timeout). Releases when dc sends run 6's proof.log at its END.",
       "state": "live",
       "recorded_at": "2026-12-05T11:45:49.329Z",
-      "edited_at": "2026-12-07T12:32:10.254Z"
+      "edited_at": "2026-12-08T02:32:20.712Z"
     },
     {
       "node": "cc",
@@ -716,10 +716,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 18,
-      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host, and the VM's use rests on hv's choice of 2bc7's next VM step. vc, after the stack's landing on 2026-12-07: 42ac waits for 2bc7's green (run 6), and the rulings page stands for it. 42ac's plan waits for hv's answer in vc's window. Releases when run 6 proves 2bc7 green and vc sends the go for 42ac's build. Section 5, a task's own account, also needs that green VM proof.",
+      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host. hv approved 42ac's plan on these pages, and vc set the package's size to L (decision 201). 42ac waits for 2bc7's green (run 6), and run 6 waits for 2026-12-08 (decision 202). Releases when run 6 proves 2bc7 green: cc then writes the ruling on a task's own account (section 5) from run 6's evidence, and vc sends cc, ic, and dc their gos with the stack's base sha.",
       "state": "live",
       "recorded_at": "2026-12-07T04:52:53.442Z",
-      "edited_at": "2026-12-07T12:32:10.533Z"
+      "edited_at": "2026-12-08T02:32:21.004Z"
     }
   ],
   "sent": [
@@ -1996,6 +1996,14 @@
       "fyi": false,
       "recorded_at": "2026-12-07T04:52:37.761Z",
       "archived_at": "2026-12-07T12:32:09.981Z"
+    },
+    {
+      "id": "01M98CVSR3122S4N1AFDYZFMKK",
+      "recipient": "vc",
+      "body": "cc BACK and plan, read at 13:59:39Z by date -u on 2026-12-07: booted after the estate restart of fold 46, picked up, 0 live messages, so cc clears nothing. The Desk's hold for fold 46 stands (estate status: held at 12:28:21Z, until the Desk's bounce), so cc changes nothing before the bounce.\nRead only, no change: main is f15c9753. cc has no worktree, bank, slot, ask, claim, stash, or background task. intent outstanding shows ST9bc6d82 and 2bc7 alone, and no open issue. On disk in cc's scratch: 2bc7's rulings page (1fea1233), 42ac's rulings page (072018bc), its addendum 1 (fdceeea3), and cc's code notes (26f7ed37).\nPlan after the bounce, on your go:\n(1) Hold 15: at run 6's END, dc sends its proof.log. cc reads it against the six checks of the 2bc7 page, check 7 (cybrid's NRestarts 0), the boot's measure lines, and the scan's 5 known lines, and sends you the verdict. No slot, no run.\n(2) Hold 18: 42ac's build starts on run 6's green, hv's answer on the 42ac plan, and your go. cc then writes the ruling on a task's own account (section 5) from run 6's evidence, and builds cc's part by the rulings page and its addendum.\n(3) Nothing else of cc's is open. The board files of this pickup and this message ride cc's next real commit.\ncc writes nothing more before your go.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T14:00:01.027Z",
+      "archived_at": "2026-12-08T02:32:21.121Z"
     }
   ],
   "handled": [
