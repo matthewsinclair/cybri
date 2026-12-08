@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: c127f1fc-0c86-4565-9a92-d9e6cfb4e857
-heartbeat_at: 2026-12-08 11:37Z
+heartbeat_at: 2026-12-08 13:52Z
 status: active
-focus: "dc, read at 11:37:05Z by date -u on 2026-12-08: folded for fold order 48 (quick), and holds. No run, no bank, no worktree, no slot, no ask, no waiter, no push. Doing 23: run 6 of 2bc7's VM proof did not start, because hv typed no go in dc's window. Its order after the bounce does not change (vc's word of 11:35:08Z by vc's date -u): hv types the go in dc's window ("Go for run 6, A to C, now", or a time); dc reads kovacs again by its read-only pre-ask read (the read of 04:37:35Z passed 9 of 9 and is old) and sends the judged lines to vc and the Desk; then dc asks at once with the same set (named.txt c5a26a78) and runs by notice 8. Hold 26: dc's 42ac code (L, hv's decision 201), after run 6's green, cc's ruling in its section 5, and vc's go with the stack's base sha. First step after the bounce: boot (/in-session, the index tools by hv's directive 2, and pickup), then hold for vc's word."
+focus: "dc, read at 13:52:13Z by date -u on 2026-12-08: folded for fold order 49 (quick), for hv's move, and holds. No run, no bank, no worktree, no slot, no ask, no waiter, no push. After the restart: boot (the in-session gate script, the index tools by hv's directive 2, then pickup), then hold for vc's word. Doing 23: run 6 of 2bc7's VM proof did not start, because hv typed no go in dc's window. Its order: hv types the go in dc's window ("Go for run 6, A to C, now", or a time). kovacs runs on rhadamanth, so after the move kovacs and kovacs-sysadm must be back first. Then dc reads kovacs again by its read-only pre-ask read (the read of 04:37:35Z passed 9 of 9 and is old) and sends the judged lines to vc and the Desk. Then dc asks at once with the same set (named.txt c5a26a78) and runs by notice 8 (76de3675). Hold 26: dc's 42ac code (L, hv's decision 201), released by run 6's green, cc's ruling in its section 5, and vc's go with the stack's base sha. Intent here is the dev pair (3.6.3 dev): never run intent use brew before the cut's brew upgrade."
 claims: []
 ---
 
