@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8J9KC3ERTZQY4KJZFG4E3",
+  "ts": "2026-12-08T16:42:38.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "The go for run 6 of package 2bc7's VM proof (ST9bc6d82/2bc7, dc's notice 8, sha256 76de3675, revision ff2d8ef2). hv typed \"Go for run 6, A to C, now\" in dc's window at 2026-12-08 16:38:16Z, by dc's session record (a user line, origin human). It answers the go line that was the last line in dc's window. Decision 199's go was in an earlier session of dc's, and step C removes files on kovacs, so hv typed the go again in dc's new session. dc's pre-ask read of kovacs (pre-ask.zsh, 4f626249: read-only, one ssh login, no slot) passed 9 of 9 at 16:38:55Z. dc asked the Desk by 16:39:39Z: 01M9B8CTC6VJC2S0S9YZD4HT4M, heavy, tag kovacs, with the old ask's named set (named.txt c5a26a78), and the ask's text names hv's line and its time. On the grant, run-ab.zsh (a101199e) runs steps A and B. Step C waits for kovacs-sysadm's yes to the names list, through the Desk (decision 204). The go is for run 6 alone. Source: hv, typed in dc's window, relayed to vc by dc's message, which vc read by 16:41:09Z by date -u. Wording: vc's. The words in double quotes are hv's."
+  }
+}

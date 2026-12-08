@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8J9HMBET3MCENJBXJ6S9Q",
+  "ts": "2026-12-08T16:42:38.516Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Who kovacs-sysadm is, for run 6 (ST9bc6d82/2bc7, dc's notice 8). After fold 49's bounce, no session named kovacs-sysadm was in the session lists, and the Desk did not know if the Remote Control session on kovacs was kovacs-sysadm. hv gave kovacs-sysadm's session by its claude.ai link in the Desk's window. The Desk read it by 2026-12-08 16:37:44Z by date -u and relayed it to vc. This board does not hold the link, because the board is public. The Desk's words: \"So kovacs-sysadm is reachable as that session. Herdr also shows it at kovacs/t18\". So kovacs-sysadm gives notice 8's yes before step C and does the stop path's read. Its words go between it and dc through the Desk (decision 52). hv's words name the session only: they are not the go for run 6 (decision 205) and not a push word. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are the Desk's."
+  }
+}

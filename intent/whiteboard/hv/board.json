@@ -1766,6 +1766,22 @@
       "state": "live",
       "recorded_at": "2026-12-07T18:57:43.275Z",
       "edited_at": "2026-12-07T19:06:03.208Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 204,
+      "text": "Who kovacs-sysadm is, for run 6 (ST9bc6d82/2bc7, dc's notice 8). After fold 49's bounce, no session named kovacs-sysadm was in the session lists, and the Desk did not know if the Remote Control session on kovacs was kovacs-sysadm. hv gave kovacs-sysadm's session by its claude.ai link in the Desk's window. The Desk read it by 2026-12-08 16:37:44Z by date -u and relayed it to vc. This board does not hold the link, because the board is public. The Desk's words: \"So kovacs-sysadm is reachable as that session. Herdr also shows it at kovacs/t18\". So kovacs-sysadm gives notice 8's yes before step C and does the stop path's read. Its words go between it and dc through the Desk (decision 52). hv's words name the session only: they are not the go for run 6 (decision 205) and not a push word. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are the Desk's.",
+      "state": "live",
+      "recorded_at": "2026-12-08T16:42:38.516Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 205,
+      "text": "The go for run 6 of package 2bc7's VM proof (ST9bc6d82/2bc7, dc's notice 8, sha256 76de3675, revision ff2d8ef2). hv typed \"Go for run 6, A to C, now\" in dc's window at 2026-12-08 16:38:16Z, by dc's session record (a user line, origin human). It answers the go line that was the last line in dc's window. Decision 199's go was in an earlier session of dc's, and step C removes files on kovacs, so hv typed the go again in dc's new session. dc's pre-ask read of kovacs (pre-ask.zsh, 4f626249: read-only, one ssh login, no slot) passed 9 of 9 at 16:38:55Z. dc asked the Desk by 16:39:39Z: 01M9B8CTC6VJC2S0S9YZD4HT4M, heavy, tag kovacs, with the old ask's named set (named.txt c5a26a78), and the ask's text names hv's line and its time. On the grant, run-ab.zsh (a101199e) runs steps A and B. Step C waits for kovacs-sysadm's yes to the names list, through the Desk (decision 204). The go is for run 6 alone. Source: hv, typed in dc's window, relayed to vc by dc's message, which vc read by 16:41:09Z by date -u. Wording: vc's. The words in double quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-12-08T16:42:38.572Z"
     }
   ],
   "sent": [],
