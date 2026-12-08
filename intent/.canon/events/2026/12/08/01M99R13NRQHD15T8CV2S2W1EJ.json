@@ -1,0 +1,16 @@
+{
+  "id": "01M99R13NRQHD15T8CV2S2W1EJ",
+  "ts": "2026-12-08T02:34:23.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's bank for option 1 of hv's decision 192 (ST9bc6d82, AC-2bc7c49e.1 and .2), by vc's go of 05:22Z on 2026-12-07. vc landed the stack on main as 7c7b295c, 00581d0a, 6956b032, and ff2d8ef2 (from dc's aa41fcb5, cc's 99f1d3bb, ic's 997a1f82, and dc's 9d5818a2), recorded AT-2bc7c49e.1 from dc's rows, and satisfied AC-2bc7c49e.2 (c9378642). The proof at 9d5818a2: the chain's 9 reds and check all (cargo slot 01M97JME), and the rerun of build and test all, green (cargo slot 01M97KKW). dc removed the worktree dc-2bc7 and its branches after the fold's checks, and kept its tmp/ in dc's scratch, 20261207/chain/worktree-tmp. Run 6, for AC-2bc7c49e.1: notice 8 at ff2d8ef2 (sha256 76de3675, dc's scratch, 20261207/run6), ACKed by kovacs-sysadm at 06:58:15Z. hv typed \"Ok, go\" in dc's window at 11:39:54Z (hv's decision 199). dc made notice 8's copy on kovacs at 11:42:32Z (each call exit 0, and both sums on kovacs match the notice), and kovacs-sysadm's read was OK by the Desk's relay at 11:44Z. The copy stays on kovacs. dc's ask of 11:44:20Z (slot 01M9853C) got no grant, and it was revoked at fold 46, at 12:33:44Z by the slot's record. By hv's decision 202, run 6 did not run on 2026-12-07. Next, when hv is at work: hv types the go in dc's current window (\"Go for run 6, A to C, now\", or a time in place of \"now\"), because dc's permission check takes only a go typed in dc's own session (vc's option A). Then dc asks the Desk with the same text and the same set (named.txt, sha256 c5a26a78), sends the new id to the Desk and vc, runs A and B by dc's wrapper, and runs C after kovacs-sysadm's yes to the names list."
+  }
+}
