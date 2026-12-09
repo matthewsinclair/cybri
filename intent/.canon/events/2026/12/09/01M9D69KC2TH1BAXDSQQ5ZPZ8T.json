@@ -1,0 +1,15 @@
+{
+  "id": "01M9D69KC2TH1BAXDSQQ5ZPZ8T",
+  "ts": "2026-12-09T10:41:25.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Run 8 runs now, before any Intent cut (ST9bc6d82/2bc7). It changes decision 215. hv ruled in intent-vc's window \"One release, as 3.7.0\", so no Intent cut runs now. Then hv chose in the Desk's dialog, by 10:27:39Z by date -u: \"Run 8 now (Recommended)\". gladstone-desk relayed both to vc at 10:29Z. The Desk relayed notice 10 (sha256 d0cb47ef) to kovacs-sysadm at about 10:29Z. kovacs-sysadm's R1 to R5 all pass (reads at 10:29:08Z). Next: hv's go typed in dc's window, the copy, kovacs-sysadm's checks of the copy and its ACK, dc's ask, then A to C alone. Source: hv, in intent-vc's window and in the Desk's dialog, relayed by the Desk. Wording: the Desk's relay, put in vc's words."
+  }
+}

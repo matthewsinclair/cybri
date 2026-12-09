@@ -1,0 +1,15 @@
+{
+  "id": "01M9D69KAFDNE0FVH42CSHBQ7H",
+  "ts": "2026-12-09T10:41:25.327Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "cc writes 42ac's part c1 now, as the stack's lowest bank (ST9bc6d82/42ac). It widens decision 216, which named only ic and dc: ic found that its XS part needs the network rule's type, which dc's plan puts in cc's c1, and no tree has it. vc asked hv in vc's window, asked at 10:28:57Z and answered at 10:40:16Z by vc's session record: \"cc writes c1 now (Recommended)\". That option: cc writes c1 (S) on main now; ic stacks on cc, and dc stacks on ic; no build until the cut ends (now: until run 8's END); one stack, one chain; cc's paper read of ic's and dc's parts as before, and dc's paper read of c1. The other options were \"ic writes the type too\" and \"Hold ic until later\". Source: hv, in vc's window. Wording: vc's."
+  }
+}
