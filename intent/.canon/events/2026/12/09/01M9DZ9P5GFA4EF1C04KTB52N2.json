@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ9P5GFA4EF1C04KTB52N2",
+  "ts": "2026-12-09T17:58:22.640Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's go for run 9's path and for 42ac's dev reds, typed in two seats' windows (ST9bc6d82/2bc7 and 42ac). It ends decision 223's hold for those steps. hv typed \"run 9: go\" in dc's window, at 17:54:50Z by dc's session record (delivered at 17:56:09Z), and \"go\" in cc's window, at 17:55:01Z by cc's session record, when cc's screen said that it waited for hv's approval of its dev run. vc's reading of \"run 9: go\": hv's go for run 9 as decision 222 put it, the copy and calls A to C included, in this order: the dev reds, the chain, vc's landing, notice 11 with fresh reads, cc's and vc's paper reads, the Desk's relay, kovacs-sysadm's reads and ACK, a hold while prl_vm_app is above 50%, and the Desk's grant after the slots of P0's cut. Notice 11 goes back to hv only if it adds an act beyond decision 222's option. vc's reading of \"go\" in cc's window: the go for item 3 of vc's plan, the dev run of sets cc:3 to cc:5 and ic:1 in one cargo slot. The Desk granted that slot (01M9DZ7078R370A79TKMFT6D0T) at 17:57:26Z, and said that the whole plan is still in hv's review in the Desk's window. So 42ac's chain and landing wait for that review. vc told the Desk of hv's word in dc's window, and the Desk accepted vc's reading for run 9's path; the kovacs run waits until the slots of P0's cut end and the Desk grants it. Source: hv, in dc's and cc's windows, passed to vc by dc and cc. Wording: the words in double quotes are hv's, the rest vc's."
+  }
+}

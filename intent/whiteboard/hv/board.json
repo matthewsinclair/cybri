@@ -1975,6 +1975,14 @@
       "text": "Push of main with intent-dc's Intent 3.7.0 upgrade commit ba9ae371 (ST9bc6d82). It carries out the push of decision 225, which vc's auto mode check had refused on the relayed word. hv typed \"push\" in vc's window, at 17:54:32Z by vc's session record. vc committed its board records as a548ded6 at 17:55:06Z, and bin/devbin push-scanned pushed a548ded6 to local and upstream at 17:55:33Z by date -u: 16 commits (14 board-only, ba9ae371, and a548ded6), scan clean, no force, and no tag. Both remotes are at a548ded6. The word covers this push only: each code push at a landing tonight waits for hv's word typed in vc's window. Source: hv, in vc's window. Wording: the word in double quotes is hv's, the rest vc's.",
       "state": "live",
       "recorded_at": "2026-12-09T17:56:40.367Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 230,
+      "text": "hv's go for run 9's path and for 42ac's dev reds, typed in two seats' windows (ST9bc6d82/2bc7 and 42ac). It ends decision 223's hold for those steps. hv typed \"run 9: go\" in dc's window, at 17:54:50Z by dc's session record (delivered at 17:56:09Z), and \"go\" in cc's window, at 17:55:01Z by cc's session record, when cc's screen said that it waited for hv's approval of its dev run. vc's reading of \"run 9: go\": hv's go for run 9 as decision 222 put it, the copy and calls A to C included, in this order: the dev reds, the chain, vc's landing, notice 11 with fresh reads, cc's and vc's paper reads, the Desk's relay, kovacs-sysadm's reads and ACK, a hold while prl_vm_app is above 50%, and the Desk's grant after the slots of P0's cut. Notice 11 goes back to hv only if it adds an act beyond decision 222's option. vc's reading of \"go\" in cc's window: the go for item 3 of vc's plan, the dev run of sets cc:3 to cc:5 and ic:1 in one cargo slot. The Desk granted that slot (01M9DZ7078R370A79TKMFT6D0T) at 17:57:26Z, and said that the whole plan is still in hv's review in the Desk's window. So 42ac's chain and landing wait for that review. vc told the Desk of hv's word in dc's window, and the Desk accepted vc's reading for run 9's path; the kovacs run waits until the slots of P0's cut end and the Desk grants it. Source: hv, in dc's and cc's windows, passed to vc by dc and cc. Wording: the words in double quotes are hv's, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:58:22.640Z"
     }
   ],
   "sent": [],
