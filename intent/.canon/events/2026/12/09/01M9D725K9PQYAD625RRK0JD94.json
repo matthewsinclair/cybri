@@ -1,0 +1,15 @@
+{
+  "id": "01M9D725K9PQYAD625RRK0JD94",
+  "ts": "2026-12-09T10:54:50.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "cc writes 42ac's parts c2, c3, and c4 now too (ST9bc6d82/42ac). It widens decision 218. vc asked hv in vc's window, asked at 10:50:53Z and answered at 10:54:34Z by vc's session record: \"cc writes all (Recommended)\". That option: cc writes c2 (the network proxy in cymgr), c3, and c4 (the sandbox launcher, by option A, bubblewrap) now in its worktree, after its paper read of ic's part; no build until run 8 ends; all of 42ac's code goes in one stack and one chain. The other option was \"Stop after c1\". Stack order set by vc: b9d115a8, cc's c1 (baccfe88, 99563725), ic's part (482932de, cc's paper YES), cc's c2 to c4, then dc's parts. Source: hv, in vc's window. Wording: vc's."
+  }
+}

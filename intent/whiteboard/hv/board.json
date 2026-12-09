@@ -1895,6 +1895,14 @@
       "text": "Run 8 runs now, before any Intent cut (ST9bc6d82/2bc7). It changes decision 215. hv ruled in intent-vc's window \"One release, as 3.7.0\", so no Intent cut runs now. Then hv chose in the Desk's dialog, by 10:27:39Z by date -u: \"Run 8 now (Recommended)\". gladstone-desk relayed both to vc at 10:29Z. The Desk relayed notice 10 (sha256 d0cb47ef) to kovacs-sysadm at about 10:29Z. kovacs-sysadm's R1 to R5 all pass (reads at 10:29:08Z). Next: hv's go typed in dc's window, the copy, kovacs-sysadm's checks of the copy and its ACK, dc's ask, then A to C alone. Source: hv, in intent-vc's window and in the Desk's dialog, relayed by the Desk. Wording: the Desk's relay, put in vc's words.",
       "state": "live",
       "recorded_at": "2026-12-09T10:41:25.378Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 220,
+      "text": "cc writes 42ac's parts c2, c3, and c4 now too (ST9bc6d82/42ac). It widens decision 218. vc asked hv in vc's window, asked at 10:50:53Z and answered at 10:54:34Z by vc's session record: \"cc writes all (Recommended)\". That option: cc writes c2 (the network proxy in cymgr), c3, and c4 (the sandbox launcher, by option A, bubblewrap) now in its worktree, after its paper read of ic's part; no build until run 8 ends; all of 42ac's code goes in one stack and one chain. The other option was \"Stop after c1\". Stack order set by vc: b9d115a8, cc's c1 (baccfe88, 99563725), ic's part (482932de, cc's paper YES), cc's c2 to c4, then dc's parts. Source: hv, in vc's window. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:54:50.473Z"
     }
   ],
   "sent": [],
