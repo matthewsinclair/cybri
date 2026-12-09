@@ -1,0 +1,16 @@
+{
+  "id": "01M9C9XKK39F9CMH1JMM7HH6A4",
+  "ts": "2026-12-09T02:25:32.259Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82): run 7 waits for dc's fix, by hv's decision 208 (\"Fix, then run 7 alone\"). Run 6 (2026-12-08, notice 8 at ff2d8ef2, slot 01M9B8CT) was RED at the first boot: the guest's initrd timed out on its wait for the root disk and stayed in emergency mode, and the measure line read the python run script, not qemu. vc's go for the fix came on 2026-12-09, with cc's rules of 02:20Z. (a) host_part reads the qemu at or under the run script: the accel that its command line asked for, and /dev/kvm held as what it got. (b) vm-boot.json is the boot bound's one home: vm.nix sets the guest's device wait and default start timeout to it, in the initrd and in the main system, and vm-proof.zsh reads it. worker.nix does not change. (c) The driver ends a boot at once only at \"You are in emergency mode\", with the console's last \"Timed out waiting for device\" line as the reason. (d) The reporter writes the guest's DefaultDeviceTimeoutUSec and DefaultTimeoutStartUSec by busctl, \"none\" on a failed read, and a named check of the test VM passes only when both are the bound times 1000000. The bank in progress is 15571370 on dc/2bc7-boot (worktree dc-2bc7-boot, from 1f864aeb). It holds vm-boot.json and vm.nix's two kernel parameters. It lacks vm-proof.zsh's part of (b), (a), (c), and (d), vm-report.bash's part of (d), the tests T1 to T8 in tests/worker.bats with a planted red for each, and README.md. Next: finish the bank; a cargo ask for the worktree's first build, and a light stretch for the dev reds; one chain slot (build, the reds, build again, check all, test all); END to vc, and vc lands it. Then notice 9 at the landed sha to kovacs-sysadm through the Desk for its ACK, the exact go line to vc, hv's go typed in dc's window, and the Desk ask for run 7 with hv's rule: no Intent run beside it. Each code push waits for hv's word. Kept in dc's scratch, 20261207/run6: run 6's evidence and load log."
+  }
+}
