@@ -1,0 +1,16 @@
+{
+  "id": "01M9CQTSRSW2SV95NQN4RW9J61",
+  "ts": "2026-12-09T06:28:40.345Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82): run 7 by hv's decision 208 (\"Fix, then run 7 alone\"). Run 6 (2026-12-08, notice 8 at ff2d8ef2, slot 01M9B8CT) was RED at the first boot: the guest's initrd timed out on its wait for the root disk and stayed in emergency mode, and the measure line read the python run script, not qemu. dc's fix is the bank fb70197f on dc/2bc7-boot, one commit on 1f864aeb, by cc's rules of 02:20Z. (a) host_part reads the qemu at or under the run script, the accel that it asks for, and /dev/kvm. (b) vm-boot.json is the boot bound's one home: vm.nix sets the guest's device wait and default start timeout to it, and vm-proof.zsh reads it. (c) A boot ends at once only at emergency mode, with the console's last device timeout line as the reason. (d) The reporter reads the guest's two waits by busctl, and a named check holds each to the bound. A stop also ends each process of the VM's tree, and busctl.err keeps busctl's error text. tests/worker.bats has 11 new tests. cc said yes on paper at 06:13Z, and vc's pre-read found nothing. The dev reds (slot 01M9CPNM) had 24 of 24 sets as planned. The chain (slot 01M9CQ54, END 06:27:01Z) was green: build 0, reds 24 of 24 as planned, build again 0, check all 0, test all 0 (RUST 853 passed; SHELL 95 passed, and 15 skipped by their step 1 and step 2 reasons). vc landed it on main as 9a5b5e9e at 06:28:49Z by git, and dc sent notice 9 (sha256 45b441e3) at 9a5b5e9e to vc, for the Desk and kovacs-sysadm's ACK. Next: the ACK; the exact go line to vc; hv's go typed in dc's window; the copy and the pre-ask read; the Desk ask for run 7 with no Intent run beside it. Each code push waits for hv's word. Issues I439bb29, I3083a6a, and I57d63f7, from dc's second critic pass, wait for the 42ac stack (hold 26). Kept in dc's scratch: 20261207/run6 (run 6's evidence), and 20261209/2bc7-boot (the bank's runs and run 7's files)."
+  }
+}

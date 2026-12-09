@@ -1,0 +1,16 @@
+{
+  "id": "01M9CPPFHFR392BV1Q0DWA7K57",
+  "ts": "2026-12-09T06:08:50.223Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 26,
+    "text": "dc's code part of 42ac (ST9bc6d82/42ac), by dc's plan (sha256 7bfeb01c, which takes cc's addendum 1 to its rulings): the module, its tests, and the VM proof. dc's devbin 0.1.41 sweep goes with it, and the fixes of issues I439bb29, I3083a6a, and I57d63f7 from the second critic pass on 2bc7's fix, each before the next VM run on kovacs. hv approved the plan and set 42ac to L (hv's decision 201). By hv's decision 211, all Cybri seats hold after run 7's green. Released when four things are true: 2bc7's VM proof is green (run 7, by hv's decision 208); cc has written its section 5 ruling on a task's own account; hv has given the later word for 42ac's code (decision 211); and vc gives the go with the stack's base sha. Then 42ac's code, the 0.1.41 sweep, and the three fixes go as one stack with cc and ic, with one proof chain on rhadamanth, one build-only call on kovacs, and one recorded VM run on kovacs by a later notice on a later day."
+  }
+}

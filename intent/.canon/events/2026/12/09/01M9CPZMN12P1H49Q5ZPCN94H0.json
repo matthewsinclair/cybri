@@ -1,0 +1,15 @@
+{
+  "id": "01M9CPZMN12P1H49Q5ZPCN94H0",
+  "ts": "2026-12-09T06:13:50.370Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I439bb2910adf4630"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "vm-proof.zsh: a stop after the VM's run script has ended finds none of its processes"
+  }
+}
