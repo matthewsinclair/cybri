@@ -1,0 +1,16 @@
+{
+  "id": "01M9CVZ89BFZDQ2B7S2M1P8CFH",
+  "ts": "2026-12-09T07:41:00.587Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 7 (notice 9 at 9a5b5e9e, hv's decisions 208 and 212, slot 01M9CRS8) was RED at the first boot: no boot report in 1800 s. A ran 06:52:40Z to 07:29:40Z (exit 2), B 07:29:41Z, and C 07:32:02Z to 07:32:06Z (exit 0: 6425 store paths deleted, 0 of the run's store names left). kovacs-sysadm's after-check at 07:34:40Z was clean, and dc released the slot at C's end. Findings: (1) run 6's fault is fixed: the guest found its root disk in about 1 min 14 s and booted to its login prompt; the scan and the four plants passed again. (2) The cause: cybri-repos, a oneshot with no start timeout by design, ran for at least 14 min 52 s, and the report waits for it. (3) The whole guest was slow (the serial device's wait also ran over 14 min), which points to qemu without KVM, but nothing measured it. (4) The measure fault: qemu runs as bin/.qemu-system-aarch64-wrapped, and qemu_of's pattern */qemu-system-* misses it (kovacs-sysadm's ls of 07:31:33Z). (5) Under emulation 1800 s does not reach the report. Next, by hv's decision 213 (\"Fix measure, one boot\"): a bank of size S, from main 5b47c845 after cc's rules on paper. It holds the wrapped name, an early measure line in the boot's first minute, and a one-boot mode for run 8 that measures and stops, with no green expected. Then notice 10 after the landing, as for notice 9. Out of scope: I439bb29, I3083a6a, I57d63f7, I3f3f62f, cybri-repos, and the bounds. Kept in dc's scratch: 20261207/run6, 20261209/2bc7-boot (the fix bank's runs and run 7's evidence), and 20261209/run8."
+  }
+}
