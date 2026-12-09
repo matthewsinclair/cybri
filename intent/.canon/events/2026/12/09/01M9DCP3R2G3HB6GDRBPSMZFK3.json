@@ -1,0 +1,16 @@
+{
+  "id": "01M9DCP3R2G3HB6GDRBPSMZFK3",
+  "ts": "2026-12-09T12:33:06.818Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 223). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: AC-2bc7c49e.2 holds by runs 4 to 7. AC-2bc7c49e.1 waits for a green VM proof. Run 7 (9a5b5e9e) was RED: slow guest, measure missed the wrapped qemu. Run 8 (2d598a9b, landed and pushed, decision 217) measured one boot: KVM in use (kvm fds vm 1, vcpus 4; threads KVM 4, TCG 0), but root disk at 513 s and no login in 600 s. Parallels' prl_vm_app burned about 330% on rhadamanth with kovacs idle; hv rebooted the guest, and it fell to 5.6% to 8.9% (12:18Z to 12:21Z). Decision 222: run 9, one boot of 600 s with cores 2 and a load record. Its bank is dc/run9 on main b9d115a8 (d96cb314 the four stop fixes, e2344d16 cores 2 and load), build green, cc's paper YES; next its dev reds, the chain, vc's landing, notice 11 (R6, the reboot, the quiet reads), kovacs-sysadm's ACK, hv's go in dc's window, run 9 alone. Package 42ac (decisions 216, 218, 220): stack cc c1 baccfe88, 99563725; ic 482932de; cc c2 to c4 c98e03b0, aa3cec58, 3bb85b3b; cc fix 17b8c1ba; dc 5b817d3d, fb06b14e, 292863e7, a7782817; each paper read YES. Red sets cc:1 and cc:2 as planned; cc:3 to cc:5 not run. 42ac rebases over run 9's landing, then its reds and one chain. Its VM proof waits for hv after run 9. Decision 223: Cybri holds until hv is at home."
+  }
+}
