@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYVD8D7ZZTYRYH5PN5Z4HW",
+  "ts": "2026-12-09T17:50:34.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri is P1 tonight, and its hold ends when hv approves vc's plan (ST9bc6d82). It ends decision 223's hold at that approval. hv's words in the Desk's window, read by the Desk at 2026-12-09 17:44:46Z by date -u and relayed to vc, with the lines of other projects cut by vc: \"Ok, good. I've started: [...] - P1: Cybri: continue with whatever it was doing earlier that we stopped to prioritise Intent. My priorities are in the P* values there above. Sync/synth with the VCs and show me a plan to review.\" The Desk read the P1 line as hv's go for decision 223, and the hold ends when hv approves the plan. Another project's cut is P0 tonight, so a Cybri run on kovacs that must run alone waits for its slots. vc sent the Desk its plan at 17:48:14Z by date -u: 2 proof chains (run 9's bank first, then 42ac's stack), 1 kovacs run (run 9, alone), no install, and no release. Until the approval, the seats do paper work only, with no slot. Correction to decision 222's text: run 9 is its own bank (dc/run9, now 08a0f8e5 on ba9ae371), not the top of 42ac's stack, because 42ac changes the worker module in run 9's image. The push of main (15 commits: 14 board-only, and ba9ae371, intent-dc's Intent 3.7.0 upgrade) came as hv's word by the Desk's relay of hv's answer \"b\", read by the Desk at 17:17:16Z: each team's vc pushes its fleet upgrade commit at its next start, after its name scan. The names scan and the deny check at ba9ae371 were clean. vc's auto mode check refused the push after 17:45:29Z and before 17:48:14Z by vc's reads, and nothing was pushed. The push waits for hv's word typed in vc's window. Source: hv, in the Desk's window, relayed by the Desk. Wording: the words in double quotes are hv's, the rest vc's."
+  }
+}

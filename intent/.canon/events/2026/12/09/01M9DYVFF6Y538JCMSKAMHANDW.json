@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYVFF6Y538JCMSKAMHANDW",
+  "ts": "2026-12-09T17:50:37.030Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Watch Intent 3.7.0's source index, and report what it misses (directive 2 stays as it is). hv's words in the Desk's window, read by the Desk at 2026-12-09 17:45:45Z by date -u, relayed by the Desk to every Claude, and shown in vc's window: \"Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.\" The Desk's steps: search source with the index first (intent_search, and intent_index_status for its state), and grep only where the index is not complete, or for text that is not source. Note each miss, stale or wrong hit, or slow answer: the query, what was expected, and what came back. Each seat tells vc, and vc sends a short list to the Desk at the next fold, for intent-vc. Cybri's index read built at 17:45:25Z: the rust and shell grammars ready, and 25 shell files unindexed for parse errors (eg native/nix/worker/vm-proof.zsh and tests/worker.bats). For those files grep stays the tool (decision 206). vc passed the notice to cc, ic, and dc. Source: hv, in the Desk's window, relayed by the Desk. Wording: the words in double quotes are hv's, the rest vc's."
+  }
+}

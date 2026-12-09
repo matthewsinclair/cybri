@@ -1935,6 +1935,22 @@
       "text": "Ephemeral files never go in the projects directory (hv's decision 18 restated, for every Claude). hv's words in the Desk's window at 12:46:33Z on 2026-12-09, relayed by the Desk in close order 53 (12:46:51Z) and read by vc at 12:47:17Z by date -u, with the two paths replaced by their names: \"I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN [the projects directory]. Use [the scratch directory]/{{prj}}-{{claudename}}/ to write out ephemeral gumpf.\" For Cybri: each seat writes worktrees, evidence, drivers, run logs, and probes in its own scratch (cybri-<seat>), never beside the project. vc checked at 12:47Z: no Cybri directory in the projects directory outside the project, and all five worktrees are in seats' scratch. vc passed the rule to cc, ic, and dc at 12:47:31Z.",
       "state": "live",
       "recorded_at": "2026-12-09T12:48:24.874Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 225,
+      "text": "Cybri is P1 tonight, and its hold ends when hv approves vc's plan (ST9bc6d82). It ends decision 223's hold at that approval. hv's words in the Desk's window, read by the Desk at 2026-12-09 17:44:46Z by date -u and relayed to vc, with the lines of other projects cut by vc: \"Ok, good. I've started: [...] - P1: Cybri: continue with whatever it was doing earlier that we stopped to prioritise Intent. My priorities are in the P* values there above. Sync/synth with the VCs and show me a plan to review.\" The Desk read the P1 line as hv's go for decision 223, and the hold ends when hv approves the plan. Another project's cut is P0 tonight, so a Cybri run on kovacs that must run alone waits for its slots. vc sent the Desk its plan at 17:48:14Z by date -u: 2 proof chains (run 9's bank first, then 42ac's stack), 1 kovacs run (run 9, alone), no install, and no release. Until the approval, the seats do paper work only, with no slot. Correction to decision 222's text: run 9 is its own bank (dc/run9, now 08a0f8e5 on ba9ae371), not the top of 42ac's stack, because 42ac changes the worker module in run 9's image. The push of main (15 commits: 14 board-only, and ba9ae371, intent-dc's Intent 3.7.0 upgrade) came as hv's word by the Desk's relay of hv's answer \"b\", read by the Desk at 17:17:16Z: each team's vc pushes its fleet upgrade commit at its next start, after its name scan. The names scan and the deny check at ba9ae371 were clean. vc's auto mode check refused the push after 17:45:29Z and before 17:48:14Z by vc's reads, and nothing was pushed. The push waits for hv's word typed in vc's window. Source: hv, in the Desk's window, relayed by the Desk. Wording: the words in double quotes are hv's, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:50:34.765Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 226,
+      "text": "Watch Intent 3.7.0's source index, and report what it misses (directive 2 stays as it is). hv's words in the Desk's window, read by the Desk at 2026-12-09 17:45:45Z by date -u, relayed by the Desk to every Claude, and shown in vc's window: \"Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.\" The Desk's steps: search source with the index first (intent_search, and intent_index_status for its state), and grep only where the index is not complete, or for text that is not source. Note each miss, stale or wrong hit, or slow answer: the query, what was expected, and what came back. Each seat tells vc, and vc sends a short list to the Desk at the next fold, for intent-vc. Cybri's index read built at 17:45:25Z: the rust and shell grammars ready, and 25 shell files unindexed for parse errors (eg native/nix/worker/vm-proof.zsh and tests/worker.bats). For those files grep stays the tool (decision 206). vc passed the notice to cc, ic, and dc. Source: hv, in the Desk's window, relayed by the Desk. Wording: the words in double quotes are hv's, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:50:37.030Z"
     }
   ],
   "sent": [],
