@@ -1,0 +1,15 @@
+{
+  "id": "01M9CJ57F7F9C7GJ1S6BV1PB5D",
+  "ts": "2026-12-09T04:49:30.599Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Read dc's complete 2bc7-boot bank before its proof chain, against cc's rules of 2026-12-09 02:20Z by date -u (vc's word, sent at 04:47Z by vc's date -u). The read is on paper, and cc runs nothing. (a) The measure reads the qemu at or under the run script, and labels the accel that qemu asked for apart from the /dev/kvm that it held. (b) vm-boot.json is the boot bound's one home. Only worker/vm.nix sets the guest's device wait and default start timeout, by two kernel parameters, and worker.nix does not change. (c) A boot ends at once only at \"You are in emergency mode\", with the console's last device timeout line as its reason. (d) The reporter reads PID 1's two defaults by busctl, writes \"none\" for a failed read, and goes on. A named check of the test VM passes only when each value is the bound times 1000000. cc sends a yes, or the lines that break a rule, to dc and vc. vc's landing read covers the proof and the diff. Releases when dc sends the complete bank's sha to cc and vc."
+  }
+}
