@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "14ba5388-51d1-4094-b6e6-66aa104e7aab",
-    "heartbeat_at": "2026-12-09T06:04:20.253Z",
+    "heartbeat_at": "2026-12-09T07:49:08.321Z",
     "status": "active",
-    "focus": "cc, 2026-12-09 06:04Z by date -u: holds for dc's sha. vc's word, sent at 04:47Z by vc's date -u: cc reads dc's complete 2bc7-boot bank on paper before its proof chain, against cc's rules of 02:20Z, and sends a yes or the lines that break a rule to dc and vc (hold 19). Holds 15 and 18 wait for run 7 (hv's decision 208): dc's fix, one proof chain, vc's landing, notice 9 with kovacs-sysadm's ACK, hv's go typed in dc's window, and run 7 alone. Hold 15 reads run 7's proof.log at its END. Hold 18 is 42ac (hv's decision 211): at run 7's green, cc writes its section 5 ruling on paper with no run, sends it to vc, and holds; 42ac's code waits for hv's later word, and then goes with dc's devbin 0.1.41 sweep as one stack with one chain. No open work: no worktree, bank, slot, ask, waiter, or background task. Rules: index first for Rust source, with lang rust, and grep for shell, zsh, and extensionless scripts (directive 2, decision 206); never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify; never run intent use brew before the cut's brew upgrade.",
+    "focus": "cc, 2026-12-09 07:49Z by date -u: folded for the Desk's fold order 51 (quick), on vc's relay. No run, slot ask, or push until vc's word. After the bounce: boot (the in-session gate script, the index tools by hv's directive 2, then pickup), then hold for vc's word. Next: dc's bank for run 8 (hv's decision 213) by cc's rules of 07:41:08Z to 07:43:42Z by date -u; cc reads the complete bank on paper before its chain, and checks each fake path against the real nixpkgs names. Then hold 15 reads run 8's proof.log and console.txt at its END. Hold 18 is 42ac (hv's decision 211): the section 5 ruling only after a green run, and 42ac's code on hv's later word. No open work: no worktree, bank, slot, ask, waiter, or background task. Rules: index first for Rust source, with lang rust, and grep for shell, zsh, and extensionless scripts (directive 2, decision 206); never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify; never run intent use brew before the cut's brew upgrade.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -679,10 +679,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 15,
-      "text": "Read the proof.log of 2bc7's run 7 (hv's decision 208: dc's fix, one proof chain on rhadamanth, a new notice, and run 7 alone on kovacs) against the six checks of cc's rulings page (sha256 1fea1233), check 7 (cybrid's NRestarts 0 at the boot report), each boot's measure line, which fix (a) makes read qemu's own process, and the scan's 5 known lines. Run 6 (decision 205) was RED at its first boot: the guest's initrd timed out on its wait for the root disk and went to emergency mode, so none of cc's checks ran. cc's read of run 6 went to vc and dc at 2026-12-08 17:28Z by date -u. cc's ruling on fix (b) went at 17:30Z: only worker/vm.nix changes, each guest wait is at least the boot bound, and the bound has one home. dc's fix (c) is optional. Releases when dc sends run 7's proof.log at its END.",
+      "text": "Read the proof.log and console.txt of 2bc7's run 8 (hv's decision 213: dc's fix of the measure, one proof chain, notice 10, kovacs-sysadm's yes, hv's go, and one boot in the one-boot mode of 600 s). Run 8 gives no green: it answers KVM or emulation, and then hv chooses the pool, a native host, or longer bounds. Run 7 (decision 208) was RED on speed alone: fix (b) took effect, with no device timeout and no emergency, but each unit ran about 30 to 50 times slower than normal, and there was no boot report in 1800 s. Its measure found no qemu (wrapped exe name). cc's reading went to vc at 07:32:18Z by date -u. cc's rules for run 8's bank went to dc and vc from 07:41:08Z to 07:43:42Z by date -u: (a) the wrapped qemu name, the tree list on a miss, the kvm fds (vm and vcpus) as the deciding read, and vCPU thread names as a record; (b) the early line at 10 s; (c) the one-boot mode, MEASURE ONLY in its END, and the speed line (root disk, switch root, basic after switch root, and the line that starts with the host's login prompt). cc reads dc's complete bank on paper before its chain, with each fake path checked against the real names. At run 8's END, cc reads the early and final host parts, the kvm reads, and the speed line. Releases when dc sends run 8's proof.log at its END.",
       "state": "live",
       "recorded_at": "2026-12-05T11:45:49.329Z",
-      "edited_at": "2026-12-09T02:15:53.752Z"
+      "edited_at": "2026-12-09T07:49:02.698Z"
     },
     {
       "node": "cc",
@@ -726,7 +726,8 @@
       "kind": "hold",
       "seq": 19,
       "text": "Read dc's complete 2bc7-boot bank before its proof chain, against cc's rules of 2026-12-09 02:20Z by date -u (vc's word, sent at 04:47Z by vc's date -u). The read is on paper, and cc runs nothing. (a) The measure reads the qemu at or under the run script, and labels the accel that qemu asked for apart from the /dev/kvm that it held. (b) vm-boot.json is the boot bound's one home. Only worker/vm.nix sets the guest's device wait and default start timeout, by two kernel parameters, and worker.nix does not change. (c) A boot ends at once only at \"You are in emergency mode\", with the console's last device timeout line as its reason. (d) The reporter reads PID 1's two defaults by busctl, writes \"none\" for a failed read, and goes on. A named check of the test VM passes only when each value is the bound times 1000000. cc sends a yes, or the lines that break a rule, to dc and vc. vc's landing read covers the proof and the diff. Releases when dc sends the complete bank's sha to cc and vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T06:14:20.851Z",
       "recorded_at": "2026-12-09T04:49:30.599Z"
     }
   ],

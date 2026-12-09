@@ -1,0 +1,16 @@
+{
+  "id": "01M9CWDZ3ASH6DT42KG3KZZTH8",
+  "ts": "2026-12-09T07:49:02.698Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Read the proof.log and console.txt of 2bc7's run 8 (hv's decision 213: dc's fix of the measure, one proof chain, notice 10, kovacs-sysadm's yes, hv's go, and one boot in the one-boot mode of 600 s). Run 8 gives no green: it answers KVM or emulation, and then hv chooses the pool, a native host, or longer bounds. Run 7 (decision 208) was RED on speed alone: fix (b) took effect, with no device timeout and no emergency, but each unit ran about 30 to 50 times slower than normal, and there was no boot report in 1800 s. Its measure found no qemu (wrapped exe name). cc's reading went to vc at 07:32:18Z by date -u. cc's rules for run 8's bank went to dc and vc from 07:41:08Z to 07:43:42Z by date -u: (a) the wrapped qemu name, the tree list on a miss, the kvm fds (vm and vcpus) as the deciding read, and vCPU thread names as a record; (b) the early line at 10 s; (c) the one-boot mode, MEASURE ONLY in its END, and the speed line (root disk, switch root, basic after switch root, and the line that starts with the host's login prompt). cc reads dc's complete bank on paper before its chain, with each fake path checked against the real names. At run 8's END, cc reads the early and final host parts, the kvm reads, and the speed line. Releases when dc sends run 8's proof.log at its END."
+  }
+}
