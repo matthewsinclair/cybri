@@ -19,6 +19,10 @@
 # - The reporter, cybri-vm-report (vm-report.bash), which writes what the
 #   driver checks into a share of the host's dir $CYBRI_VM_REPORT at
 #   /run/cybri-report, and powers the VM off when the driver asks.
+# - The guest's own waits in its boot: each device's wait and the default
+#   start timeout of units, in the initrd and in the main system, are the
+#   driver's bound for a boot's report, from vm-boot.json. So only the
+#   driver's bound says that a boot failed (hv's decision 208).
 {
   devbinSource,
   suiteTools,
@@ -32,6 +36,11 @@
 }:
 let
   settings = lib.importJSON ./vm-settings.json;
+
+  # The driver's bound for each boot's report, in s. vm-boot.json is its one
+  # home, and vm-proof.zsh reads it too. It is not in vm-settings.json,
+  # because the policy does not have it.
+  bounds = lib.importJSON ./vm-boot.json;
 
   # devbin's howto run 2 as a git repository with one commit. The date and
   # the names are fixed, so the revision is the same at each build. The
@@ -108,6 +117,17 @@ in
   system.build.cybriDevbin = devbinRepo;
 
   # TEST-ONLY from here on.
+
+  # The guest's waits are the driver's bound for a boot's report: each
+  # device's wait, the root file system's too, and the default start timeout
+  # of units. The run script appends the system's kernel parameters, and
+  # systemd reads these two in the initrd and in the main system. Under
+  # nested KVM and load, the initrd's wait of 90 s for the root disk ran out
+  # in run 6, and the guest stayed in emergency mode (hv's decision 208).
+  boot.kernelParams = [
+    "systemd.default_device_timeout_sec=${toString bounds.boot_bound_s}"
+    "systemd.default_timeout_start_sec=${toString bounds.boot_bound_s}"
+  ];
 
   virtualisation = {
     memorySize = 6144;

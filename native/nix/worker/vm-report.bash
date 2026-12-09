@@ -33,8 +33,13 @@
 #   home_owner, home_mode   the account's home
 #   cybri_writes            each file of a bash login that cybri can write
 #   sshd_*                  sshd's own settings for cybri from 10.0.2.2 (sshd -T)
+#   device_timeout_us       systemd's DefaultDeviceTimeoutUSec, by busctl, or
+#                           none when the read fails (hv's decision 208)
+#   start_timeout_us        systemd's DefaultTimeoutStartUSec, the same way
 #   uptime                  the guest's uptime in s when the reads end
 # blame.txt: systemd-analyze blame of this boot, each unit's time.
+# busctl.err: busctl's error text of each read of a systemd time that
+# failed, for a device_timeout_us or a start_timeout_us of none.
 # host_key.pub: sshd's ed25519 host key, for the driver's known hosts.
 # keys.log: the keys unit's journal of this boot, so the driver can see why
 # it failed.
@@ -59,6 +64,21 @@ done
 
 unit_state() {
   printf '%s/%s' "$(systemctl show -P ActiveState "$1")" "$(systemctl show -P Result "$1")"
+}
+
+# manager_usec <property>: a time of systemd's manager in us, by busctl, or
+# none when the read fails or gives no whole number. busctl prints a time
+# as "t <us>". busctl's error text goes to busctl.err in the report dir, so
+# a value of none keeps its cause.
+manager_usec() {
+  local out re='^t ([0-9]+)$'
+  out=$(busctl get-property org.freedesktop.systemd1 /org/freedesktop/systemd1 \
+    org.freedesktop.systemd1.Manager "$1" 2>>"$report/busctl.err") || out=""
+  if [[ $out =~ $re ]]; then
+    printf '%s' "${BASH_REMATCH[1]}"
+  else
+    printf 'none'
+  fi
 }
 
 {
@@ -105,6 +125,8 @@ unit_state() {
   else
     printf 'sshd_T=failed\n'
   fi
+  printf 'device_timeout_us=%s\n' "$(manager_usec DefaultDeviceTimeoutUSec)"
+  printf 'start_timeout_us=%s\n' "$(manager_usec DefaultTimeoutStartUSec)"
   printf 'uptime=%s\n' "$(cut -d' ' -f1 /proc/uptime)"
 } >"$report/boot.tmp"
 cp /etc/ssh/ssh_host_ed25519_key.pub "$report/host_key.pub" 2>/dev/null || true

@@ -23,6 +23,14 @@
 # - sun-path.bash checks that the VM's virtiofs sockets fit in a Unix
 #   socket's path, and vm-proof.zsh's boot runs it on the TMPDIR that it
 #   gives the VM with USE_TMPDIR (hv's decision 185).
+# - vm-proof.zsh after run 6 (hv's decision 208): its measure reads the qemu
+#   at or under the VM's run script, vm-boot.json is the boot bound's one
+#   home for vm.nix and the driver, a boot ends at once when the guest falls
+#   to emergency mode, a stop ends the run script and each process under
+#   it, and a check holds the guest's two waits to the bound. vm-report.bash
+#   reads the two waits from systemd by busctl, and keeps busctl's error
+#   text. Each test runs the driver's own functions, taken from the file by
+#   name.
 # Each plant is made in the test's own temp dir, so the tree holds no text
 # of a secret. The test needs the release build of bin/devbin build, and
 # fails with no build: it never skips.
@@ -38,6 +46,15 @@ setup() {
     return 1
   }
   T="$BATS_TEST_TMPDIR"
+}
+
+teardown() {
+  # Each fake run script of a boot test writes its pid: end each that runs.
+  local f
+  for f in "$BATS_TEST_TMPDIR"/fake-*.pid; do
+    [ -f "$f" ] || continue
+    kill -KILL "$(cat "$f")" 2>/dev/null || true
+  done
 }
 
 # render <soe>: the VM test's settings as worker.nix gives them to
@@ -427,11 +444,370 @@ OUT4=/home/agent/work/cybri-dc/vm/out-20261205T135441Z
   run -2 bash "$WORKER/sun-path.bash" /short
 }
 
+# fns_of <script> <name>...: the text of the named functions of a script: a
+# one-line function, or the lines from "<name>() {" to the first line "}".
+# It fails when the script has no such function.
+fns_of() {
+  local file="$1" name
+  shift
+  for name in "$@"; do
+    awk -v n="$name() {" '
+      !on && $0 == n { on = 1 }
+      !on && index($0, n) == 1 { print; found = 1; exit }
+      on { print }
+      on && $0 == "}" { found = 1; exit }
+      END { exit !found }
+    ' "$file" || {
+      printf '%s has no function %s\n' "$file" "$name" >&2
+      return 1
+    }
+  done
+}
+
+# proof_zsh <code>: run <code> in zsh with vm-proof.zsh's options, after the
+# functions in $T/fns.zsh, in run. fd 3 is bats' own, so no process that
+# the code starts keeps it open.
+proof_zsh() {
+  {
+    printf 'emulate -L zsh\nsetopt err_exit no_unset pipe_fail\n'
+    cat "$T/fns.zsh"
+    printf '%s\n' "$1"
+  } >"$T/harness.zsh"
+  run zsh -f "$T/harness.zsh" 3>&-
+}
+
 @test "vm-proof.zsh's boot gives the run script its TMPDIR with USE_TMPDIR, and checks that same dir with sun-path.bash first" {
   local boot
-  boot="$(sed -n '/^boot() {$/,/^}$/p' "$WORKER/vm-proof.zsh")"
+  boot="$(fns_of "$WORKER/vm-proof.zsh" boot)"
   printf '%s\n' "$boot"
   grep -q 'bash \$here/sun-path.bash \$run/tmp \$out/links/vm/vm/bin/run-\${vm_name}-vm ' <<<"$boot"
   grep -q ' TMPDIR=\$run/tmp USE_TMPDIR=1 ' <<<"$boot"
   [ "$(grep -n 'sun-path.bash' <<<"$boot" | cut -d: -f1)" -lt "$(grep -n 'exec \$out/links/vm/vm/bin/run-' <<<"$boot" | cut -d: -f1)" ]
+}
+
+# proc_entry <pid> <ppid> <program> [<fd link>...]: one process of a fake
+# /proc in $T/proc: its exe link, its status with its PPid, and its fd links.
+proc_entry() {
+  local d="$T/proc/$1" link i=0
+  mkdir -p "$d/fd"
+  ln -s "$3" "$d/exe"
+  printf 'Name:\t%s\nUmask:\t0022\nState:\tS (sleeping)\nPid:\t%s\nPPid:\t%s\n' "${3##*/}" "$1" "$2" >"$d/status"
+  shift 3
+  for link in "$@"; do
+    ln -s "$link" "$d/fd/$i"
+    i=$((i + 1))
+  done
+}
+
+# proc_cmdline <pid> <word>...: the command line of a process of the fake
+# /proc, each word ended by a NUL, as Linux gives it.
+proc_cmdline() {
+  local d="$T/proc/$1"
+  shift
+  printf '%s\0' "$@" >"$d/cmdline"
+}
+
+# Programs of the fake /proc, by the forms of nixpkgs 26.11's store paths.
+PYTHON=/nix/store/00000000000000000000000000000000-python3-3.14.0/bin/python3.14
+QEMU=/nix/store/00000000000000000000000000000000-qemu-host-cpu-only-10.1.2/bin/qemu-system-aarch64
+VIRTIOFSD=/nix/store/00000000000000000000000000000000-virtiofsd-1.13.2/bin/virtiofsd
+
+@test "vm-proof.zsh's host part names the qemu under the run script, the accel that it asks for, and that it holds /dev/kvm" {
+  proc_entry 100 1 "$PYTHON" /dev/null 'pipe:[7]'
+  proc_entry 101 100 "$QEMU" /dev/null /dev/kvm 'anon_inode:kvm-vm'
+  proc_cmdline 101 qemu-system-aarch64 -machine virt,gic-version=max,accel=kvm:tcg -cpu max -m 6144
+  proc_entry 102 100 "$VIRTIOFSD" /dev/null
+  # A qemu outside the run script's tree. Its pid sorts first in $proc.
+  proc_entry 1000 1 "$QEMU" /dev/kvm
+  proc_cmdline 1000 qemu-system-aarch64 -accel tcg
+  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+  proof_zsh "proc=$T/proc vm_pid=100; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 101, under python3.14 pid 100): asked for accel kvm:tcg; holds /dev/kvm: yes" ]
+}
+
+@test "vm-proof.zsh's host part reads each accel form, and says no or unknown for /dev/kvm when qemu has no such fd or none at all" {
+  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+  # Fds, and none of them /dev/kvm: emulation.
+  proc_entry 200 1 "$PYTHON" /dev/null
+  proc_entry 201 200 "$QEMU" /dev/null /dev/urandom
+  proc_cmdline 201 qemu-system-aarch64 -machine virt -accel tcg,thread=multi
+  proof_zsh "proc=$T/proc vm_pid=200; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 201, under python3.14 pid 200): asked for accel tcg; holds /dev/kvm: no" ]
+  # No fd link that the driver can read: unknown.
+  proc_entry 300 1 "$PYTHON" /dev/null
+  proc_entry 301 300 "$QEMU"
+  proc_cmdline 301 qemu-system-aarch64 -accel kvm -accel tcg
+  proof_zsh "proc=$T/proc vm_pid=300; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 301, under python3.14 pid 300): asked for accel kvm:tcg; holds /dev/kvm: unknown" ]
+  # The run script's pid is qemu itself, eg an older run script that execs it.
+  proc_entry 400 1 "$QEMU" /dev/kvm
+  proc_cmdline 400 qemu-system-aarch64 -enable-kvm -M virt
+  proof_zsh "proc=$T/proc vm_pid=400; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 400): asked for accel kvm; holds /dev/kvm: yes" ]
+  # A command line that the driver cannot read, and one that asks for none.
+  proc_entry 401 1 "$QEMU" /dev/kvm
+  proof_zsh "proc=$T/proc vm_pid=401; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 401): asked for accel unknown; holds /dev/kvm: yes" ]
+  proc_entry 402 1 "$QEMU" /dev/kvm
+  proc_cmdline 402 qemu-system-aarch64 -machine virt -cpu max
+  proof_zsh "proc=$T/proc vm_pid=402; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "qemu-system-aarch64 (pid 402): asked for accel none; holds /dev/kvm: yes" ]
+}
+
+@test "vm-proof.zsh's host part says when it finds no qemu under the run script, or no process tree" {
+  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+  proc_entry 500 1 "$PYTHON" /dev/null /dev/kvm
+  proc_entry 501 500 "$VIRTIOFSD" /dev/null
+  proc_entry 502 1 "$QEMU" /dev/kvm
+  proof_zsh "proc=$T/proc vm_pid=500; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "python3.14 (pid 500): no qemu-system program at or under it; holds /dev/kvm: unknown" ]
+  proof_zsh "proc=$T/none vm_pid=600; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "none (pid 600): no qemu-system program at or under it; holds /dev/kvm: unknown" ]
+}
+
+@test "vm-boot.json is the boot bound's one home: vm.nix sets the guest's two waits to it, and vm-proof.zsh reads it" {
+  local params want line bad
+  jq -e 'keys == ["boot_bound_s"] and (.boot_bound_s | type == "number" and . > 0 and . == floor)' "$WORKER/vm-boot.json"
+  grep -qxF '  bounds = lib.importJSON ./vm-boot.json;' "$WORKER/vm.nix"
+  params="$(nix_list "$WORKER/vm.nix" "The guest's waits are the driver's bound")"
+  want="$(printf '%s\n' '"systemd.default_device_timeout_sec=${toString bounds.boot_bound_s}"' \
+    '"systemd.default_timeout_start_sec=${toString bounds.boot_bound_s}"')"
+  printf 'kernelParams:\n%s\n' "$params"
+  [ "$params" = "$want" ]
+  [ "$(grep -c '^boot_bound=' "$WORKER/vm-proof.zsh")" -eq 1 ]
+  line="$(grep '^boot_bound=' "$WORKER/vm-proof.zsh")"
+  fns_of "$WORKER/vm-proof.zsh" die >"$T/fns.zsh"
+  mkdir -p "$T/here"
+  printf '{"boot_bound_s": 77}\n' >"$T/here/vm-boot.json"
+  proof_zsh "here=$T/here; $line; print -r -- \$boot_bound"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = 77 ]
+  for bad in '{"boot_bound_s": 0}' '{"boot_bound_s": -5}' '{"boot_bound_s": 1.5}' '{"boot_bound_s": "1800"}' '{}' 'not json'; do
+    printf '%s\n' "$bad" >"$T/here/vm-boot.json"
+    proof_zsh "here=$T/here; $line; print -r -- \$boot_bound"
+    printf '%s: %s\n' "$bad" "$output"
+    [ "$status" -eq 2 ]
+    [ "${lines[${#lines[@]} - 1]}" = "vm-proof: vm-boot.json holds no boot_bound_s that is a whole number above 0" ]
+  done
+}
+
+# The console lines of the VM proof's runs on kovacs, byte for byte, with no
+# newline: run 6's first boot timed out on its root disk and fell to
+# emergency mode, and run 5's good boot timed out on its serial getty and
+# went on.
+RUN6_DEVICE=$'\e[K[\e[0;1;31m TIME \e[0m] Timed out waiting for device \e[0;1;39m/dev/disk/by-label/nixos\e[0m.\r\r'
+RUN6_EMERGENCY=$'You are in emergency mode. After logging in, type "journalctl -xb" to view\r'
+RUN5_DEVICE=$'\e[K[\e[0;1;31m TIME \e[0m] Timed out waiting for device \e[0;1;39m/dev/ttyAMA0\e[0m.\r\r'
+RUN5_TARGET=$'[\e[0;32m  OK  \e[0m] Reached target \e[0;1;39mMulti-User System\e[0m.\r\r'
+
+@test "vm-proof.zsh's stop_of reads a fall to emergency mode from the console, with the last device timeout before it" {
+  fns_of "$WORKER/vm-proof.zsh" stop_of >"$T/fns.zsh"
+  printf '%s\n' "$RUN6_DEVICE" "$RUN6_EMERGENCY" >"$T/run6"
+  proof_zsh "stop_of $T/run6"
+  printf 'run 6: %s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "Timed out waiting for device /dev/disk/by-label/nixos." ]
+  printf '%s\n' "$RUN5_DEVICE" "$RUN5_TARGET" >"$T/run5"
+  proof_zsh "stop_of $T/run5"
+  printf 'run 5: %s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  printf '%s\n' "$RUN5_DEVICE" "$RUN6_DEVICE" "$RUN6_EMERGENCY" "$RUN5_DEVICE" >"$T/two"
+  proof_zsh "stop_of $T/two"
+  printf 'two: %s\n' "$output"
+  [ "$output" = "Timed out waiting for device /dev/disk/by-label/nixos." ]
+  printf '%s\n' "$RUN5_TARGET" "$RUN6_EMERGENCY" >"$T/alone"
+  proof_zsh "stop_of $T/alone"
+  printf 'alone: %s\n' "$output"
+  [ "$output" = "You are in emergency mode" ]
+  proof_zsh "stop_of $T/none"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
+# boot_setup <name> <ends>: what vm-proof.zsh's boot needs for the boot dir
+# $T/o/boot-<name>: a fake run script; a stub sun-path.bash in $T/here; the
+# facts; and the functions of boot and stop_vm in $T/fns.zsh. The fake starts
+# a child that runs on, as qemu does, writes its own pid and the child's in
+# $T/fake-<name>.pid and $T/fake-<name>-child.pid, gives each a status with
+# its PPid in the fake process tree $T/proc, and puts $T/console on its
+# stdout, the boot's console.txt. With <ends> hang, it then waits for its
+# child, as a guest that runs no reporter. With <ends> stop, it writes a boot
+# report, waits for the file stop, and ends, and its child runs on under pid
+# 1, as a daemon that outlives its run script.
+boot_setup() {
+  mkdir -p "$T/o/links/vm/vm/bin" "$T/here" "$T/proc"
+  cat >"$T/o/links/vm/vm/bin/run-t-vm" <<EOF
+#!/bin/sh
+sleep 300 &
+child=\$!
+printf '%s\n' "\$\$" >"$T/fake-$1.pid"
+printf '%s\n' "\$child" >"$T/fake-$1-child.pid"
+mkdir -p "$T/proc/\$\$" "$T/proc/\$child"
+printf 'PPid:\t1\n' >"$T/proc/\$\$/status"
+printf 'PPid:\t%s\n' "\$\$" >"$T/proc/\$child/status"
+cat "$T/console"
+if [ "$2" = stop ]; then
+  printf 'uptime=1\n' >"\$CYBRI_VM_REPORT/boot.txt"
+  while [ ! -e "\$CYBRI_VM_REPORT/stop" ]; do sleep 0.2; done
+  rm -r "$T/proc/\$\$"
+  printf 'PPid:\t1\n' >"$T/proc/\$child/status"
+  exit 0
+fi
+wait
+EOF
+  chmod +x "$T/o/links/vm/vm/bin/run-t-vm"
+  printf 'exit 0\n' >"$T/here/sun-path.bash"
+  printf '{}\n' >"$T/site.json"
+  fns_of "$WORKER/vm-proof.zsh" die say boot_value tree_of qemu_of accel_of host_part guest_part measure_line \
+    stop_of alive end_pids stop_vm boot >"$T/fns.zsh"
+}
+
+# boot_code <name> <bound>: the code that boots $T/o/boot-<name> with that
+# bound, and the fake process tree.
+boot_code() {
+  printf 'proc=%s out=%s log=%s here=%s vm_name=t boot_bound=%s vm_pid= current_run= pass=0 fail=0; boot %s %s\n' \
+    "$T/proc" "$T/o" "$T/o/proof.log" "$T/here" "$2" "$T/o/boot-$1" "$T/site.json"
+}
+
+@test "vm-proof.zsh's boot ends at once when the guest falls to emergency mode, with run 6's device timeout as the reason, and ends the run script and its child" {
+  local start elapsed bound=20 pid
+  printf '%s\n' "$RUN6_DEVICE" "$RUN5_TARGET" "$RUN6_EMERGENCY" >"$T/console"
+  boot_setup x hang
+  start=$SECONDS
+  proof_zsh "$(boot_code x "$bound")"
+  elapsed=$((SECONDS - start))
+  printf '%s\n' "$output"
+  [ "$status" -eq 2 ]
+  [ "${lines[${#lines[@]} - 1]}" = "vm-proof: the guest of $T/o/boot-x fell to emergency mode before its report: Timed out waiting for device /dev/disk/by-label/nixos. (console.txt)" ]
+  grep -qE '^vm-proof: boot-x: none \(pid [0-9]+\): no qemu-system program at or under it; holds /dev/kvm: unknown; no boot.txt: the guest fell to emergency mode, seen at [0-9]+ s: Timed out waiting for device /dev/disk/by-label/nixos\.$' "$T/o/proof.log"
+  ! grep -q -e 'did not power off' -e '^FAIL' "$T/o/proof.log" || false
+  [ ! -e "$T/o/boot-x/report/stop" ]
+  for pid in "$(cat "$T/fake-x.pid")" "$(cat "$T/fake-x-child.pid")"; do
+    ! kill -0 "$pid" 2>/dev/null || false
+  done
+  [ "$elapsed" -lt "$bound" ]
+}
+
+@test "vm-proof.zsh's boot goes on past a device timeout alone, as run 5's good boot did, to its bound" {
+  local bound=4
+  printf '%s\n' "$RUN5_DEVICE" "$RUN5_TARGET" >"$T/console"
+  boot_setup y hang
+  proof_zsh "$(boot_code y "$bound")"
+  printf '%s\n' "$output"
+  [ "$status" -eq 2 ]
+  [ "${lines[${#lines[@]} - 1]}" = "vm-proof: no boot report in $T/o/boot-y in $bound s" ]
+  grep -qE "^vm-proof: boot-y: .*; no boot.txt: none in $bound s\$" "$T/o/proof.log"
+  ! grep -q 'emergency' "$T/o/proof.log" || false
+}
+
+@test "vm-proof.zsh's stop_vm reads the VM's process tree before the power-off, so it ends a child that outlives the run script" {
+  local bound=20 pid
+  printf '%s\n' "$RUN5_TARGET" >"$T/console"
+  boot_setup z stop
+  proof_zsh "$(boot_code z "$bound"); stop_vm $T/o/boot-z; print -r -- \"fail=\$fail\""
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "fail=0" ]
+  [ -e "$T/o/boot-z/report/stop" ]
+  ! grep -q -e 'did not power off' -e '^FAIL' "$T/o/proof.log" || false
+  for pid in "$(cat "$T/fake-z.pid")" "$(cat "$T/fake-z-child.pid")"; do
+    ! kill -0 "$pid" 2>/dev/null || false
+  done
+}
+
+@test "vm-proof.zsh's stop_vm sends TERM and then KILL to the run script and each process under it, and gives a FAIL line for each that still runs" {
+  local pids=(700 701 702) ppids=(1 700 700) exes=("$PYTHON" "$QEMU" "$VIRTIOFSD") want="" i
+  for i in "${!pids[@]}"; do
+    proc_entry "${pids[$i]}" "${ppids[$i]}" "${exes[$i]}"
+    want+="FAIL: the VM's process ${pids[$i]} (${exes[$i]##*/}) still runs after KILL"$'\n'
+  done
+  # A qemu outside the tree, which gets no signal.
+  proc_entry 703 1 "$QEMU"
+  fns_of "$WORKER/vm-proof.zsh" say tree_of alive end_pids stop_vm >"$T/fns.zsh"
+  # A kill that ends no process and logs each call, so each pid still runs,
+  # and a sleep that does not wait.
+  proof_zsh "kill() { print -r -- \"kill \$*\" >>$T/kills; [[ \$1 == -0 ]] }
+sleep() { : }
+proc=$T/proc log=$T/proof.log vm_pid=${pids[0]} fail=0
+stop_vm $T/run now
+print -r -- \"fail=\$fail vm_pid=[\$vm_pid]\""
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "fail=${#pids[@]} vm_pid=[]" ]
+  [ "$(grep -v '^kill -0 ' "$T/kills")" = "$(printf 'kill -%s %s\n' TERM "${pids[*]}" KILL "${pids[*]}")" ]
+  [ "$(cat "$T/proof.log")" = "${want%$'\n'}" ]
+}
+
+@test "vm-proof.zsh's check of the guest's two waits passes only when each is the boot bound in us" {
+  local bound want row dev start rc
+  bound="$(jq -e '.boot_bound_s' "$WORKER/vm-boot.json")"
+  want=$((bound * 1000000))
+  fns_of "$WORKER/vm-proof.zsh" boot_value guest_bounds_hold >"$T/fns.zsh"
+  mkdir -p "$T/run/report"
+  # Each row: the device wait, the start timeout ("-" for no line), and the
+  # check's exit.
+  for row in "$want $want 0" "none $want 1" "$want none 1" "- $want 1" "$want - 1" \
+    "90000000 $want 1" "$want 90000000 1" "${want}x $want 1" "$bound $bound 1"; do
+    read -r dev start rc <<<"$row"
+    {
+      printf 'system=running\n'
+      [ "$dev" = - ] || printf 'device_timeout_us=%s\n' "$dev"
+      [ "$start" = - ] || printf 'start_timeout_us=%s\n' "$start"
+      printf 'uptime=12.5\n'
+    } >"$T/run/report/boot.txt"
+    proof_zsh "boot_bound=$bound; guest_bounds_hold $T/run"
+    printf '%s: exit %s\n' "$row" "$status"
+    [ "$status" -eq "$rc" ]
+  done
+}
+
+@test "vm-report.bash reads the guest's two systemd waits by busctl, each a whole number or none, and keeps busctl's error text" {
+  local dev_line start_line row out err rc want errs=""
+  dev_line='  printf '\''device_timeout_us=%s\n'\'' "$(manager_usec DefaultDeviceTimeoutUSec)"'
+  start_line='  printf '\''start_timeout_us=%s\n'\'' "$(manager_usec DefaultTimeoutStartUSec)"'
+  grep -qxF -- "$dev_line" "$WORKER/vm-report.bash"
+  grep -qxF -- "$start_line" "$WORKER/vm-report.bash"
+  mkdir -p "$T/bin" "$T/report"
+  cat >"$T/bin/busctl" <<'EOF'
+#!/bin/sh
+printf '%s\n' "$*" >>"$BUSCTL_LOG"
+[ -z "$BUSCTL_OUT" ] || printf '%s\n' "$BUSCTL_OUT"
+[ -z "$BUSCTL_ERR" ] || printf '%s\n' "$BUSCTL_ERR" >&2
+exit "$BUSCTL_RC"
+EOF
+  chmod +x "$T/bin/busctl"
+  fns_of "$WORKER/vm-report.bash" manager_usec >"$T/fns.bash"
+  # Each row: what busctl prints, its error text, its exit, and the answer.
+  for row in "t 1800000000||0|1800000000" "|Failed to get property DefaultDeviceTimeoutUSec: Unknown property|1|none" \
+    "t 1800000000||1|none" "garbage||0|none" "t 18x||0|none" "t 1800000000 t 1||0|none"; do
+    IFS='|' read -r out err rc want <<<"$row"
+    [ -z "$err" ] || errs+="$err"$'\n'
+    run env BUSCTL_LOG="$T/busctl.log" BUSCTL_OUT="$out" BUSCTL_ERR="$err" BUSCTL_RC="$rc" PATH="$T/bin:$PATH" \
+      bash -c 'set -euo pipefail; report=$2; source "$1"; manager_usec DefaultDeviceTimeoutUSec' _ "$T/fns.bash" "$T/report"
+    printf '%s: %s\n' "$row" "$output"
+    [ "$status" -eq 0 ]
+    [ "$output" = "$want" ]
+  done
+  [ "$(sort -u "$T/busctl.log")" = "get-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager DefaultDeviceTimeoutUSec" ]
+  # busctl's error text is in busctl.err, and is all that is there.
+  [ -n "$errs" ]
+  [ "$(cat "$T/report/busctl.err")" = "${errs%$'\n'}" ]
 }

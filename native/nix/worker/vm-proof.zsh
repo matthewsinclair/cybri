@@ -16,9 +16,12 @@
 # emulate the VM, more slowly: each boot's measure line tells which. Under
 # nested virtualisation, eg on kovacs, which is a VM itself, the VM is slow:
 # in run 5 its first boot gave no report in 900 s (hv's decision 192). So
-# each boot has boot_bound for its report, and the job takes the whole job
-# bound of the VM's policy (vm-settings.json) in place of the task list's
-# times. With emulation, these bounds may not hold.
+# each boot has boot_bound for its report, from vm-boot.json, its one home,
+# and the job takes the whole job bound of the VM's policy (vm-settings.json)
+# in place of the task list's times. vm.nix sets the guest's own device wait
+# and default start timeout to the same bound, so a slow boot runs on, and a
+# boot that falls to emergency mode ends at once (hv's decision 208). With
+# emulation, these bounds may not hold.
 #
 # Steps, each with PASS or FAIL lines in <out dir>/proof.log:
 #  1. Build the VM. Its build needs the image's scan (AC .2) to pass.
@@ -26,7 +29,7 @@
 #     finding of its own kind.
 #  3. Boot the VM with good facts: one agent key of the host, from 10.0.2.2.
 #     Read the reporter's boot.txt before the first ssh login (cc's checks
-#     1, 3, 5, and 7, and the keys unit's).
+#     1, 3, 5, and 7, the keys unit's, and the guest's two waits).
 #  4. As the agent, through fatline: facts, a send of one commit on top of
 #     the seed of devbin's repository, then the one job of howto run 2,
 #     with its counts, tally, and verdict, and the job unit's memory.max
@@ -35,13 +38,14 @@
 #     not have, and a key whose type is not its own. The keys unit fails with
 #     the plant's own line, there is no keys file and no temporary file, and
 #     sshd does not run.
-# Each boot writes one line in proof.log that measures it: if qemu holds
-# /dev/kvm, what systemd-detect-virt says in the VM, systemd-analyze's time
-# of the boot, the guest's uptime at its report, and cybri-repos's state and
-# times. A boot with no report, at its bound or because its VM ended first,
-# writes the host's part of the line alone, with the reason, before the
-# driver stops. Each report dir also keeps systemd-analyze blame of its boot
-# (blame.txt).
+# Each boot writes one line in proof.log that measures it: the qemu program
+# at or under the VM's run script, the accelerator that its command line asks
+# for, and if it holds /dev/kvm, what systemd-detect-virt says in the VM,
+# systemd-analyze's time of the boot, the guest's uptime at its report, and
+# cybri-repos's state and times. A boot with no report, at its bound, because
+# its VM ended first, or because the guest fell to emergency mode, writes the
+# host's part of the line alone, with the reason, before the driver stops.
+# Each report dir also keeps systemd-analyze blame of its boot (blame.txt).
 # The driver stops each VM at the step's end, and at each exit. Its END line
 # names what it leaves on the host: the out dir, with each VM's disk, and
 # the nix store paths of its builds (each named in builds.txt).
@@ -71,8 +75,11 @@ system=$(nix eval --raw --impure --expr builtins.currentSystem)
 log=$out/proof.log
 pass=0 fail=0
 vm_pid=""
-# The time from a VM's start to its boot report (hv's decision 192).
-boot_bound=1800
+# The host's process tree, which host_part reads.
+proc=/proc
+# The time from a VM's start to its boot report, in s (hv's decisions 192 and
+# 208). vm-boot.json is its one home, and vm.nix reads it too.
+boot_bound=$(jq -e '.boot_bound_s | select(type == "number" and . > 0 and . == floor) | floor' $here/vm-boot.json) || die "vm-boot.json holds no boot_bound_s that is a whole number above 0"
 
 say() { print -r -- "$*" | tee -a $log }
 check() {
@@ -95,21 +102,97 @@ build() {
   print -r -- "$1 $(readlink $out/links/$2)" >>$out/builds.txt
 }
 boot_value() { sed -n "s/^$2=//p" $1/report/boot.txt }
-# host_part: the VM's process, read from the host's /proc: its program, its
-# pid, and if it holds /dev/kvm, which tells KVM from emulation. It says
-# "unknown" when the driver can read no fd link of the process, or when its
-# program is not qemu's. With no /proc, eg in a stub harness on macOS, the
-# program is "none" and the answer "unknown".
+# tree_of <pid>: <pid> and each process under it, one pid on each line,
+# breadth first and in pid order, read from the PPid lines of $proc. A
+# process can end between the glob and the read of its status: the walk then
+# skips it.
+tree_of() {
+  local d p ppid
+  local -A parent
+  local -a queue
+  for d in $proc/<->(N/); do
+    ppid=$(sed -n 's/^PPid:[[:space:]]*//p' $d/status 2>/dev/null) || continue
+    [[ -z $ppid ]] || parent[${d:t}]=$ppid
+  done
+  queue=($1)
+  while (( $#queue )); do
+    p=$queue[1]
+    shift queue
+    print -r -- $p
+    queue+=(${(on)${(k)parent[(R)$p]}})
+  done
+  return 0
+}
+# qemu_of <pid>: the first process of tree_of <pid> whose program is
+# qemu-system-*. It prints nothing when there is none.
+qemu_of() {
+  local p
+  for p in ${(f)"$(tree_of $1)"}; do
+    if [[ $(readlink $proc/$p/exe 2>/dev/null) == */qemu-system-* ]]; then
+      print -r -- $p
+      return 0
+    fi
+  done
+  return 0
+}
+# accel_of <pid>: the accelerators that the command line of <pid> asks qemu
+# for, in their order, joined with ":": each accel= of -machine (or -M), each
+# -accel, and kvm for -enable-kvm. It says "none" when no word asks, and
+# "unknown" when the driver cannot read the command line.
+accel_of() {
+  local f=$proc/$1/cmdline w next kv
+  local -a words asks
+  [[ -r $f ]] || { print -r -- unknown; return 0 }
+  words=(${(0)"$(<$f)"})
+  while (( $#words )); do
+    w=$words[1]
+    shift words
+    case $w in
+      (-machine|--machine|-M)
+        next=${words[1]-}
+        for kv in ${(s:,:)next}; do
+          [[ $kv != accel=* ]] || asks+=(${kv#accel=})
+        done
+        ;;
+      (-accel|--accel)
+        next=${words[1]-}
+        asks+=(${next%%,*})
+        ;;
+      (-enable-kvm|--enable-kvm)
+        asks+=(kvm)
+        ;;
+    esac
+  done
+  if (( $#asks )); then
+    print -r -- ${(j.:.)asks}
+  else
+    print -r -- none
+  fi
+}
+# host_part: the VM's qemu, read from the host's $proc: the qemu-system
+# program at or under the run script's pid, the accelerators that its command
+# line asks for, and if it holds /dev/kvm, which tells what it got, KVM or
+# emulation (hv's decision 192 reads it). In nixpkgs 26.11 the run script is a
+# python program, and qemu is its child. It says "unknown" for /dev/kvm when
+# the driver finds no qemu, or can read no fd link of it. With no $proc, eg in
+# a stub harness on macOS, the run script's program is "none".
 host_part() {
-  local fd link exe kvm=no links=0
-  exe=$(readlink /proc/$vm_pid/exe 2>/dev/null || print -r -- none)
-  for fd in /proc/$vm_pid/fd/*(N); do
+  local run_exe q exe fd link kvm=no links=0 under=""
+  run_exe=$(readlink $proc/$vm_pid/exe 2>/dev/null || print -r -- none)
+  q=$(qemu_of $vm_pid)
+  if [[ -z $q ]]; then
+    print -r -- "${run_exe:t} (pid $vm_pid): no qemu-system program at or under it; holds /dev/kvm: unknown"
+    return 0
+  fi
+  exe=$(readlink $proc/$q/exe 2>/dev/null || print -r -- none)
+  for fd in $proc/$q/fd/*(N); do
     link=$(readlink $fd 2>/dev/null) || continue
     links=$(( links + 1 ))
     [[ $link != /dev/kvm ]] || kvm=yes
   done
-  [[ $links -gt 0 && ${exe:t} == *qemu-system-* ]] || kvm=unknown
-  print -r -- "${exe:t} (pid $vm_pid) holds /dev/kvm: $kvm"
+  (( links > 0 )) || kvm=unknown
+  [[ $q == $vm_pid ]] || under=", under ${run_exe:t} pid $vm_pid"
+  print -r -- "${exe:t} (pid $q$under): asked for accel $(accel_of $q); holds /dev/kvm: $kvm"
 }
 # guest_part <run dir>: the boot's reads in the VM, from its boot.txt. Each
 # time is the guest's, from its start, and systemd gives 0 for a step that
@@ -134,6 +217,16 @@ guest_part() {
     "boot.txt at $(boot_value $1 uptime) s of uptime;" \
     "cybri-repos: $(boot_value $1 repos_result), $times"
 }
+# guest_bounds_hold <run dir>: the guest's default device wait and default
+# start timeout, which the reporter reads from systemd in us, are each the
+# boot bound (hv's decision 208). A value that is not a whole number fails.
+guest_bounds_hold() {
+  local want=$(( boot_bound * 1000000 )) key value
+  for key in device_timeout_us start_timeout_us; do
+    value=$(boot_value $1 $key)
+    [[ $value == <-> && $value == $want ]] || return 1
+  done
+}
 # measure_line <run dir> [<why it has no boot.txt>]: the boot's measure line
 # in proof.log (hv's decision 192). With no boot.txt, eg at the boot's bound,
 # the line has the host's part alone, and the reason.
@@ -145,20 +238,84 @@ measure_line() {
   fi
 }
 
+# stop_of <console file>: when the console shows "You are in emergency mode",
+# why the boot stopped: the last "Timed out waiting for device" line before
+# it, or the emergency line itself, with no colour codes. It prints nothing
+# while the console has no emergency line, because a device's timeout alone
+# does not stop a boot: run 5's good boot timed out on /dev/ttyAMA0, and went
+# on to its report. The console file is not there until the VM's subshell
+# opens it, eg at boot's first poll, so a grep that cannot read it gives no
+# line, as a console with no such line does.
+stop_of() {
+  setopt local_options extended_glob
+  local line dev=""
+  for line in ${(f)"$(LC_ALL=C grep -a -E 'Timed out waiting for device|You are in emergency mode' $1 2>/dev/null)"}; do
+    line=${${line//$'\e'\[[0-9;]#[A-Za-z]/}//$'\r'/}
+    if [[ $line =~ 'Timed out waiting for device.*' ]]; then
+      dev=$MATCH
+    elif [[ $line == *'You are in emergency mode'* ]]; then
+      print -r -- ${dev:-You are in emergency mode}
+      return 0
+    fi
+  done
+  return 0
+}
+# alive <pid>...: each pid that still runs, one on each line.
+alive() {
+  local p
+  for p in $@; do
+    if kill -0 $p 2>/dev/null; then print -r -- $p; fi
+  done
+  return 0
+}
+# end_pids <pid>...: end each of the pids that still runs: TERM to each, and
+# KILL to each that still runs after 5 s. Each that still runs 1 s after the
+# KILL is a FAIL line in proof.log, with its pid and its program, because it
+# can hold the next boot's port and the out dir's disk.
+end_pids() {
+  local i p exe
+  local -a pids
+  pids=(${(f)"$(alive $@)"})
+  (( $#pids )) || return 0
+  # kill fails when one of the pids has ended since the read, and it still
+  # signals each of the others.
+  kill -TERM $pids 2>/dev/null || true
+  for i in {1..5}; do
+    pids=(${(f)"$(alive $pids)"})
+    (( $#pids )) || return 0
+    sleep 1
+  done
+  kill -KILL $pids 2>/dev/null || true
+  sleep 1
+  for p in ${(f)"$(alive $pids)"}; do
+    fail=$(( fail + 1 ))
+    exe=$(readlink $proc/$p/exe 2>/dev/null || print -r -- unknown)
+    say "FAIL: the VM's process $p (${exe:t}) still runs after KILL"
+  done
+}
+# stop_vm <run dir> [now]: stop the VM: its run script and each process under
+# it, eg qemu and its virtiofsd daemons. It reads that tree first, because the
+# children of a run script that has ended are no longer under it. The driver
+# asks the reporter to power the VM off, by the file stop in the report dir,
+# and waits up to 120 s for the run script to end. With now, it does not ask
+# or wait: a guest in emergency mode runs no reporter. Then end_pids ends each
+# process of the tree that still runs.
 stop_vm() {
   [[ -n $vm_pid ]] || return 0
   local run=$1 i
-  : >$run/report/stop
-  for i in {1..120}; do
-    kill -0 $vm_pid 2>/dev/null || break
-    sleep 1
-  done
-  if kill -0 $vm_pid 2>/dev/null; then
-    say "vm-proof: the VM did not power off in 120 s, so the driver ends it"
-    kill -TERM $vm_pid 2>/dev/null || true
-    sleep 5
-    kill -KILL $vm_pid 2>/dev/null || true
+  local -a pids
+  pids=(${(f)"$(tree_of $vm_pid)"})
+  if [[ ${2-} != now ]]; then
+    : >$run/report/stop
+    for i in {1..120}; do
+      kill -0 $vm_pid 2>/dev/null || break
+      sleep 1
+    done
+    if kill -0 $vm_pid 2>/dev/null; then
+      say "vm-proof: the VM did not power off in 120 s, so the driver ends it"
+    fi
   fi
+  end_pids $pids
   vm_pid=""
 }
 current_run=""
@@ -179,12 +336,13 @@ trap 'cleanup; exit 143' TERM
 
 # boot <run dir> <site json>: start the VM with these facts, wait for the
 # reporter's boot.txt, and write the boot's measure line, also when the boot
-# ends with no boot.txt. The VM's run script takes $run/tmp as its TMPDIR
-# itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that its
-# virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them
+# ends with no boot.txt. A guest that falls to emergency mode ends the boot
+# at once (hv's decision 208). The VM's run script takes $run/tmp as its
+# TMPDIR itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that
+# its virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them
 # first.
 boot() {
-  local run=$1 i
+  local run=$1 i stopped
   mkdir -p $run/site $run/report $run/tmp
   bash $here/sun-path.bash $run/tmp $out/links/vm/vm/bin/run-${vm_name}-vm >>$log || die "the VM's sockets have no room under $run/tmp (proof.log)"
   chmod 0700 $run/site
@@ -204,6 +362,12 @@ boot() {
     if ! kill -0 $vm_pid 2>/dev/null; then
       measure_line $run "the VM ended first"
       die "the VM of $run ended before its report (console.txt)"
+    fi
+    stopped=$(stop_of $run/console.txt)
+    if [[ -n $stopped ]]; then
+      measure_line $run "the guest fell to emergency mode, seen at $i s: $stopped"
+      stop_vm $run now
+      die "the guest of $run fell to emergency mode before its report: $stopped (console.txt)"
     fi
     sleep 1
   done
@@ -242,6 +406,7 @@ check "5: the home is root's, mode 555, and cybri can write no file of a bash lo
 check "the keys unit wrote one line, with no temporary file" \
   test "$(boot_value $run keys_result) $(boot_value $run keys_file) $(boot_value $run keys_lines) $(boot_value $run keys_temp)" = "active/success yes 1 0"
 check "the keys unit's log says one agent key" grep -q 'cybri-keys: 1 agent key(s) in ' $run/report/keys.log
+check "the guest's device wait and start timeout are the boot bound (hv's decision 208)" guest_bounds_hold $run
 check "sshd and cybrid run" test "$(boot_value $run sshd) $(boot_value $run cybrid)" = "active/success active/success"
 # NRestarts is 0 also for a cybrid that never started, eg when cybri-repos
 # fails or still runs, so check 7 reads cybrid's state too.
