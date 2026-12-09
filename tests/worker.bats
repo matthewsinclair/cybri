@@ -27,9 +27,11 @@
 #   at or under the VM's run script, vm-boot.json is the boot bound's one
 #   home for vm.nix and the driver, a boot ends at once when the guest falls
 #   to emergency mode, a stop ends the run script and each process under
-#   it, and a check holds the guest's two waits to the bound. vm-report.bash
-#   reads the two waits from systemd by busctl, and keeps busctl's error
-#   text. Each test runs the driver's own functions, taken from the file by
+#   it, and a check holds the guest's two waits to the bound. The stop also
+#   ends each process of the run script's group, signals a pid only while
+#   its start time is the one read, and walks a cycle of parents once.
+#   vm-report.bash reads the two waits from systemd by busctl, and keeps
+#   busctl's error text and the cause of each none. Each test runs the driver's own functions, taken from the file by
 #   name.
 # Each plant is made in the test's own temp dir, so the tree holds no text
 # of a secret. The test needs the release build of bin/devbin build, and
@@ -482,7 +484,7 @@ proof_zsh() {
   printf '%s\n' "$boot"
   grep -q 'bash \$here/sun-path.bash \$run/tmp \$out/links/vm/vm/bin/run-\${vm_name}-vm ' <<<"$boot"
   grep -q ' TMPDIR=\$run/tmp USE_TMPDIR=1 ' <<<"$boot"
-  [ "$(grep -n 'sun-path.bash' <<<"$boot" | cut -d: -f1)" -lt "$(grep -n 'exec \$out/links/vm/vm/bin/run-' <<<"$boot" | cut -d: -f1)" ]
+  [ "$(grep -n 'sun-path.bash' <<<"$boot" | cut -d: -f1)" -lt "$(grep -n 'exec setsid \$out/links/vm/vm/bin/run-' <<<"$boot" | cut -d: -f1)" ]
 }
 
 # proc_entry <pid> <ppid> <program> [<fd link>...]: one process of a fake
@@ -770,9 +772,21 @@ wait
 EOF
   chmod +x "$T/o/links/vm/vm/bin/run-t-vm"
   printf 'exit 0\n' >"$T/here/sun-path.bash"
+  # macOS has no setsid: a stand-in that makes a session, and so a process
+  # group, as util-linux's does. It fails for a group leader, where
+  # util-linux's would fork, so a test shows when boot's premise is false.
+  mkdir -p "$T/bin"
+  cat >"$T/bin/setsid" <<'EOF'
+#!/usr/bin/perl
+use POSIX ();
+POSIX::setsid() or die "setsid: $!\n";
+exec @ARGV or die "setsid: $!\n";
+EOF
+  chmod +x "$T/bin/setsid"
+  PATH="$T/bin:$PATH"
   printf '{}\n' >"$T/site.json"
   fns_of "$WORKER/vm-proof.zsh" die say boot_value tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part guest_part \
-    measure_line speed_poll speed_line early_poll stop_of alive end_pids stop_vm boot >"$T/fns.zsh"
+    measure_line speed_poll speed_line early_poll stop_of stat_field group_of alive end_pids stop_vm boot >"$T/fns.zsh"
 }
 
 # boot_code <name> <bound> [<one-boot s> [<early min s> [<early max s>]]]:
@@ -819,10 +833,13 @@ boot_code() {
   local bound=20 pid
   printf '%s\n' "$RUN5_TARGET" >"$T/console"
   boot_setup z stop
-  proof_zsh "$(boot_code z "$bound"); stop_vm $T/o/boot-z; print -r -- \"fail=\$fail\""
+  # boot starts the run script by setsid, so its pid is its process group.
+  proof_zsh "$(boot_code z "$bound"); print -r -- \"group=\$(ps -o pgid= -p \$vm_pid | tr -d ' ') pid=\$vm_pid\"; stop_vm $T/o/boot-z; print -r -- \"fail=\$fail\""
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
   [ "${lines[${#lines[@]} - 1]}" = "fail=0" ]
+  [[ "${lines[${#lines[@]} - 2]}" =~ ^group=([0-9]+)\ pid=([0-9]+)$ ]] || false
+  [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]
   [ -e "$T/o/boot-z/report/stop" ]
   ! grep -q -e 'did not power off' -e '^FAIL' "$T/o/proof.log" || false
   for pid in "$(cat "$T/fake-z.pid")" "$(cat "$T/fake-z-child.pid")"; do
@@ -838,7 +855,7 @@ boot_code() {
   done
   # A qemu outside the tree, which gets no signal.
   proc_entry 703 1 "$QEMU"
-  fns_of "$WORKER/vm-proof.zsh" say tree_of alive end_pids stop_vm >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids stop_vm >"$T/fns.zsh"
   # A kill that ends no process and logs each call, so each pid still runs,
   # and a sleep that does not wait.
   proof_zsh "kill() { print -r -- \"kill \$*\" >>$T/kills; [[ \$1 == -0 ]] }
@@ -851,6 +868,92 @@ print -r -- \"fail=\$fail vm_pid=[\$vm_pid]\""
   [ "${lines[${#lines[@]} - 1]}" = "fail=${#pids[@]} vm_pid=[]" ]
   [ "$(grep -v '^kill -0 ' "$T/kills")" = "$(printf 'kill -%s %s\n' TERM "${pids[*]}" KILL "${pids[*]}")" ]
   [ "$(cat "$T/proof.log")" = "${want%$'\n'}" ]
+}
+
+# proc_stat <pid> <name> <ppid> <pgrp> <start>: the stat line of a process of
+# the fake /proc, as Linux gives it: the name in brackets, the process group
+# in field 5, and the start time in field 22.
+proc_stat() {
+  printf '%s (%s) S %s %s %s 0 -1 4194560 0 0 0 0 0 0 0 0 20 0 1 0 %s 0 0\n' "$1" "$2" "$3" "$4" "$4" "$5" >"$T/proc/$1/stat"
+}
+
+# stop_code <code>: <code> run with a kill that logs each call and ends no
+# process, whose kill -0 succeeds for a pid of the fake /proc alone, and a
+# sleep that does not wait, then a line with fail and vm_pid.
+stop_code() {
+  printf '%s\n' "kill() { print -r -- \"kill \$*\" >>$T/kills; [[ \$1 == -0 && -d $T/proc/\$2 ]] }
+sleep() { : }
+proc=$T/proc log=$T/proof.log fail=0
+$1
+print -r -- \"fail=\$fail vm_pid=[\$vm_pid]\""
+}
+
+@test "vm-proof.zsh's stop_vm finds the VM's processes by their process group after the run script has ended, and ends each" {
+  # The run script, pid 710, has ended. Its qemu and virtiofsd have pid 1 as
+  # their parent now, and keep its process group. A process of another group
+  # gets no signal.
+  proc_entry 711 1 "$QEMU_WRAPPED"
+  proc_stat 711 '.qemu-system-a) x' 1 710 2001
+  proc_entry 712 1 "$VIRTIOFSD"
+  proc_stat 712 virtiofsd 1 710 2002
+  proc_entry 713 1 "$QEMU"
+  proc_stat 713 qemu-system-aar 1 713 2003
+  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids stop_vm >"$T/fns.zsh"
+  proof_zsh "$(stop_code "vm_pid=710; stop_vm $T/run now")"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "fail=2 vm_pid=[]" ]
+  [ "$(grep -v '^kill -0 ' "$T/kills")" = "$(printf 'kill -%s 711 712\n' TERM KILL)" ]
+  [ "$(cat "$T/proof.log")" = "$(printf '%s\n' "FAIL: the VM's process 711 (.qemu-system-aarch64-wrapped) still runs after KILL" \
+    "FAIL: the VM's process 712 (virtiofsd) still runs after KILL")" ]
+}
+
+@test "vm-proof.zsh's end_pids signals a pid only while it is the process that was read, by its start time" {
+  # 721 ended before the TERM, and its pid is a new process's now. 723 ends
+  # at the TERM, and its pid is given out again before the KILL. 722 runs on.
+  proc_entry 721 1 "$QEMU"
+  proc_stat 721 other 1 721 9999
+  proc_entry 722 1 "$QEMU"
+  proc_stat 722 qemu-system-aar 1 720 2002
+  proc_entry 723 1 "$VIRTIOFSD"
+  fns_of "$WORKER/vm-proof.zsh" say stat_field alive end_pids >"$T/fns.zsh"
+  # A kill that logs each call and ends no process, and at the TERM gives
+  # 723's pid to a new process, with a new start time.
+  proc_stat 723 other 1 723 8888
+  mv "$T/proc/723/stat" "$T/stat-723-new"
+  proc_stat 723 virtiofsd 1 720 2003
+  proof_zsh "kill() {
+  print -r -- \"kill \$*\" >>$T/kills
+  [[ \$1 != -TERM ]] || cp $T/stat-723-new $T/proc/723/stat
+  [[ \$1 == -0 && -d $T/proc/\$2 ]]
+}
+sleep() { : }
+proc=$T/proc log=$T/proof.log fail=0
+end_pids 721:2001 722:2002 723:2003
+print -r -- \"fail=\$fail\""
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "fail=1" ]
+  [ "$(grep -v '^kill -0 ' "$T/kills")" = "$(printf 'kill -TERM 722 723\nkill -KILL 722\n')" ]
+  [ "$(cat "$T/proof.log")" = "FAIL: the VM's process 722 (qemu-system-aarch64) still runs after KILL" ]
+}
+
+@test "vm-proof.zsh's tree_of gives each pid once, so a cycle of parents in /proc ends the walk" {
+  # Two stale reads: 300's parent is 301, and 301's parent is 300.
+  proc_entry 300 301 "$QEMU"
+  proc_entry 301 300 "$VIRTIOFSD"
+  proc_entry 302 301 "$VIRTIOFSD"
+  fns_of "$WORKER/vm-proof.zsh" tree_of >"$T/fns.zsh"
+  {
+    printf 'emulate -L zsh\nsetopt err_exit no_unset pipe_fail\n'
+    cat "$T/fns.zsh"
+    printf 'proc=%s; tree_of 300\n' "$T/proc"
+  } >"$T/harness.zsh"
+  # A walk that does not end is stopped at 10 s.
+  run perl -e 'alarm shift; exec @ARGV or die' 10 zsh -f "$T/harness.zsh" 3>&-
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\n' 300 301 302)" ]
 }
 
 # Run 7's console lines, byte for byte, with no newline (boot-good, lines 105,
@@ -1059,7 +1162,7 @@ early_poll /x/boot-f 10; early_poll /x/boot-f 59; early_poll /x/boot-f 60; early
   done
 }
 
-@test "vm-report.bash reads the guest's two systemd waits by busctl, each a whole number or none, and keeps busctl's error text" {
+@test "vm-report.bash reads the guest's two systemd waits by busctl, each a whole number or none, and keeps busctl's error text and the cause of each none" {
   local dev_line start_line row out err rc want errs=""
   dev_line='  printf '\''device_timeout_us=%s\n'\'' "$(manager_usec DefaultDeviceTimeoutUSec)"'
   start_line='  printf '\''start_timeout_us=%s\n'\'' "$(manager_usec DefaultTimeoutStartUSec)"'
@@ -1080,6 +1183,13 @@ EOF
     "t 1800000000||1|none" "garbage||0|none" "t 18x||0|none" "t 1800000000 t 1||0|none"; do
     IFS='|' read -r out err rc want <<<"$row"
     [ -z "$err" ] || errs+="$err"$'\n'
+    # A value of none gets its cause after busctl's own text: the exit, or the
+    # answer that does not parse.
+    if [ "$want" = none ] && [ "$rc" -ne 0 ]; then
+      errs+="DefaultDeviceTimeoutUSec: busctl exited $rc"$'\n'
+    elif [ "$want" = none ]; then
+      errs+="DefaultDeviceTimeoutUSec: the answer does not parse: $out"$'\n'
+    fi
     run env BUSCTL_LOG="$T/busctl.log" BUSCTL_OUT="$out" BUSCTL_ERR="$err" BUSCTL_RC="$rc" PATH="$T/bin:$PATH" \
       bash -c 'set -euo pipefail; report=$2; source "$1"; manager_usec DefaultDeviceTimeoutUSec' _ "$T/fns.bash" "$T/report"
     printf '%s: %s\n' "$row" "$output"
@@ -1087,7 +1197,8 @@ EOF
     [ "$output" = "$want" ]
   done
   [ "$(sort -u "$T/busctl.log")" = "get-property org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager DefaultDeviceTimeoutUSec" ]
-  # busctl's error text is in busctl.err, and is all that is there.
+  # busctl's error text and each cause line are in busctl.err, in turn, and
+  # are all that is there.
   [ -n "$errs" ]
   [ "$(cat "$T/report/busctl.err")" = "${errs%$'\n'}" ]
 }

@@ -68,17 +68,23 @@ unit_state() {
 
 # manager_usec <property>: a time of systemd's manager in us, by busctl, or
 # none when the read fails or gives no whole number. busctl prints a time
-# as "t <us>". busctl's error text goes to busctl.err in the report dir, so
-# a value of none keeps its cause.
+# as "t <us>". A value of none keeps its cause in busctl.err in the report
+# dir: busctl's error text, then a line with busctl's exit, or with the
+# answer that does not parse (issue I57d63f7).
 manager_usec() {
-  local out re='^t ([0-9]+)$'
+  local out rc=0 re='^t ([0-9]+)$'
   out=$(busctl get-property org.freedesktop.systemd1 /org/freedesktop/systemd1 \
-    org.freedesktop.systemd1.Manager "$1" 2>>"$report/busctl.err") || out=""
-  if [[ $out =~ $re ]]; then
+    org.freedesktop.systemd1.Manager "$1" 2>>"$report/busctl.err") || rc=$?
+  if ((rc == 0)) && [[ $out =~ $re ]]; then
     printf '%s' "${BASH_REMATCH[1]}"
-  else
-    printf 'none'
+    return 0
   fi
+  if ((rc != 0)); then
+    printf '%s: busctl exited %s\n' "$1" "$rc" >>"$report/busctl.err"
+  else
+    printf '%s: the answer does not parse: %s\n' "$1" "$out" >>"$report/busctl.err"
+  fi
+  printf 'none'
 }
 
 {

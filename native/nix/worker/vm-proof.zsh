@@ -17,7 +17,8 @@
 #
 # Run it from the root of a clean clone, at a commit that holds the flake's
 # lock. The out dir must be new and outside the clone. The host must have
-# nix with flakes, and no other process on the host's port 2222. qemu runs
+# nix with flakes, setsid (util-linux), and no other process on the host's
+# port 2222. qemu runs
 # the VM with KVM when it can use the host's /dev/kvm. When it cannot, it can
 # emulate the VM, more slowly: each boot's measure line tells which. Under
 # nested virtualisation, eg on kovacs, which is a VM itself, the VM is slow:
@@ -89,7 +90,7 @@ out=${out_arg:a}
 [[ $out != $root/* ]] || die "$out is inside the clone"
 [[ -z $(git -C $root status --porcelain) ]] || die "the clone has changes"
 git -C $root ls-files --error-unmatch native/nix/flake.lock >/dev/null || die "flake.lock is not committed"
-for tool in nix git jq ssh ssh-keygen bash; do
+for tool in nix git jq ssh ssh-keygen bash setsid; do
   (( $+commands[$tool] )) || die "the host has no $tool"
 done
 mkdir -p $out/links
@@ -138,10 +139,12 @@ boot_value() { sed -n "s/^$2=//p" $1/report/boot.txt }
 # tree_of <pid>: <pid> and each process under it, one pid on each line,
 # breadth first and in pid order, read from the PPid lines of $proc. A
 # process can end between the glob and the read of its status: the walk then
-# skips it.
+# skips it. A pid can end and be given out again during the scan, so two
+# stale reads can make a cycle of parents: the walk gives each pid once, and
+# so it ends (issue I3083a6a).
 tree_of() {
   local d p ppid
-  local -A parent
+  local -A parent seen
   local -a queue
   for d in $proc/<->(N/); do
     ppid=$(sed -n 's/^PPid:[[:space:]]*//p' $d/status 2>/dev/null) || continue
@@ -151,6 +154,8 @@ tree_of() {
   while (( $#queue )); do
     p=$queue[1]
     shift queue
+    (( ! ${+seen[$p]} )) || continue
+    seen[$p]=1
     print -r -- $p
     queue+=(${(on)${(k)parent[(R)$p]}})
   done
@@ -407,51 +412,84 @@ stop_of() {
   done
   return 0
 }
-# alive <pid>...: each pid that still runs, one on each line.
-alive() {
-  local p
-  for p in $@; do
-    if kill -0 $p 2>/dev/null; then print -r -- $p; fi
+# stat_field <pid> <n>: field <n> of the process's stat in $proc, for <n> of 3
+# or more, or "" when the driver cannot read it. Field 2, the program's name
+# in brackets, can hold spaces, so the fields are counted after its last ")".
+# Field 5 is the process group, and field 22 the start time, in clock ticks
+# since the host's boot.
+stat_field() {
+  local s
+  local -a f
+  s=$(<$proc/$1/stat) 2>/dev/null || return 0
+  s=${s##*') '}
+  f=(${=s})
+  print -r -- ${f[$2 - 2]-}
+}
+# group_of <pgid>: each pid of $proc in the process group <pgid>, in pid
+# order. A process keeps its group when its parent ends.
+group_of() {
+  local d
+  for d in $proc/<->(Nn/); do
+    [[ $(stat_field ${d:t} 5) != "$1" ]] || print -r -- ${d:t}
   done
   return 0
 }
-# end_pids <pid>...: end each of the pids that still runs: TERM to each, and
-# KILL to each that still runs after 5 s. Each that still runs 1 s after the
-# KILL is a FAIL line in proof.log, with its pid and its program, because it
-# can hold the next boot's port and the out dir's disk.
+# alive <pid>:<start>...: each of them that still runs and is still the same
+# process: its start time is the one read before, so a pid that ended and was
+# given to a new process is not signalled (issue I3f3f62f). One on each line.
+alive() {
+  local t
+  for t in $@; do
+    if kill -0 ${t%%:*} 2>/dev/null && [[ $(stat_field ${t%%:*} 22) == "${t#*:}" ]]; then
+      print -r -- $t
+    fi
+  done
+  return 0
+}
+# end_pids <pid>:<start>...: end each of them that still runs: TERM to each,
+# and KILL to each that still runs after 5 s. Each that still runs 1 s after
+# the KILL is a FAIL line in proof.log, with its pid and its program, because
+# it can hold the next boot's port and the out dir's disk.
 end_pids() {
-  local i p exe
-  local -a pids
-  pids=(${(f)"$(alive $@)"})
-  (( $#pids )) || return 0
+  local i t exe
+  local -a ids
+  ids=(${(f)"$(alive $@)"})
+  (( $#ids )) || return 0
   # kill fails when one of the pids has ended since the read, and it still
   # signals each of the others.
-  kill -TERM $pids 2>/dev/null || true
+  kill -TERM ${ids%%:*} 2>/dev/null || true
   for i in {1..5}; do
-    pids=(${(f)"$(alive $pids)"})
-    (( $#pids )) || return 0
+    ids=(${(f)"$(alive $ids)"})
+    (( $#ids )) || return 0
     sleep 1
   done
-  kill -KILL $pids 2>/dev/null || true
+  ids=(${(f)"$(alive $ids)"})
+  (( $#ids )) || return 0
+  # As at the TERM: a process can end between the read and the signal.
+  kill -KILL ${ids%%:*} 2>/dev/null || true
   sleep 1
-  for p in ${(f)"$(alive $pids)"}; do
+  for t in ${(f)"$(alive $ids)"}; do
     fail=$(( fail + 1 ))
-    exe=$(readlink $proc/$p/exe 2>/dev/null || print -r -- unknown)
-    say "FAIL: the VM's process $p (${exe:t}) still runs after KILL"
+    exe=$(readlink $proc/${t%%:*}/exe 2>/dev/null || print -r -- unknown)
+    say "FAIL: the VM's process ${t%%:*} (${exe:t}) still runs after KILL"
   done
 }
-# stop_vm <run dir> [now]: stop the VM: its run script and each process under
-# it, eg qemu and its virtiofsd daemons. It reads that tree first, because the
-# children of a run script that has ended are no longer under it. The driver
-# asks the reporter to power the VM off, by the file stop in the report dir,
-# and waits up to 120 s for the run script to end. With now, it does not ask
-# or wait: a guest in emergency mode runs no reporter. Then end_pids ends each
-# process of the tree that still runs.
+# stop_vm <run dir> [now]: stop the VM: its run script, each process under it,
+# eg qemu and its virtiofsd daemons, and each process of its process group.
+# boot starts the run script in a process group of its own, so a child whose
+# parent ended is still in the group (issue I439bb29). It reads them first,
+# with each one's start time, because the children of a run script that has
+# ended are no longer under it. The driver asks the reporter to power the VM
+# off, by the file stop in the report dir, and waits up to 120 s for the run
+# script to end. With now, it does not ask or wait: a guest in emergency mode
+# runs no reporter. Then end_pids ends each of them that still runs.
 stop_vm() {
   [[ -n $vm_pid ]] || return 0
-  local run=$1 i
+  local run=$1 i p
   local -a pids
-  pids=(${(f)"$(tree_of $vm_pid)"})
+  for p in ${(fu)"$(tree_of $vm_pid; group_of $vm_pid)"}; do
+    pids+=("$p:$(stat_field $p 22)")
+  done
   if [[ ${2-} != now ]]; then
     : >$run/report/stop
     for i in {1..120}; do
@@ -487,7 +525,11 @@ trap 'cleanup; exit 143' TERM
 # at once (hv's decision 208). The VM's run script takes $run/tmp as its
 # TMPDIR itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that
 # its virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them
-# first. Each poll also reads the guest's speed from the console, and writes
+# first. The run script runs by setsid, in a process group and a session of
+# its own, so stop_vm finds each process of the VM by its group, also after
+# the run script ends (issue I439bb29). The subshell of a shell with no job
+# control is not a group leader, so setsid does not fork, and the group is
+# vm_pid's. Each poll also reads the guest's speed from the console, and writes
 # the boot's early line once (cc's rules (b) and (c)4). In the one-boot mode
 # (cc's rule (c)), the boot runs for the mode's time or to its report, and
 # then each end writes the measure line, stops the VM at once, and returns,
@@ -504,7 +546,7 @@ boot() {
   (
     cd $run
     NIX_DISK_IMAGE=$run/worker.qcow2 TMPDIR=$run/tmp USE_TMPDIR=1 CYBRI_VM_SITE=$run/site CYBRI_VM_REPORT=$run/report \
-      exec $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
+      exec setsid $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
   ) &
   vm_pid=$!
   for (( i = 0; i < limit; i++ )); do
