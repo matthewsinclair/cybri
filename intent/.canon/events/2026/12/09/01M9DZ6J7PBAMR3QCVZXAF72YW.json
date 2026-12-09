@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ6J7PBAMR3QCVZXAF72YW",
+  "ts": "2026-12-09T17:56:40.310Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Scratch work goes in each seat's scratch directory, worktrees and git-ignored scratch directories inside a repository included. It widens decisions 18 and 224. hv's words in the Desk's window, read by the Desk at 2026-12-09 17:51:41Z by date -u and relayed to each vc, with one client name cut by the Desk: \"Should [client] move its worktrees and scratch / I think everyone should use scratch/ for ... <checks notes> ... scratch stuff. Right?\" The Desk's steps: move a team's worktrees and git-ignored scratch directories to each seat's scratch directory when no run uses them, with git worktree move for a worktree; never move one that a live slot or a running seat holds; and tell the Desk in one line what moved. For Cybri nothing moves. Its four worktrees are in the seats' scratch (dc removed a fifth, landed one, by 17:47:01Z by dc's clock). The git-ignored directories in the main checkout are tool output (cargo's target, devbin's tmp logs, and Intent's cache and backup), the config directory, and docs/spark (kept out of git by decision 101). None of them is a seat's scratch. vc told the Desk. Source: hv, in the Desk's window, relayed by the Desk. Wording: the words in double quotes are hv's, the rest vc's."
+  }
+}

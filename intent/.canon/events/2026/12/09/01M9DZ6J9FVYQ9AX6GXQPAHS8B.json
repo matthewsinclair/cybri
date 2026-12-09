@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ6J9FVYQ9AX6GXQPAHS8B",
+  "ts": "2026-12-09T17:56:40.367Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of main with intent-dc's Intent 3.7.0 upgrade commit ba9ae371 (ST9bc6d82). It carries out the push of decision 225, which vc's auto mode check had refused on the relayed word. hv typed \"push\" in vc's window, at 17:54:32Z by vc's session record. vc committed its board records as a548ded6 at 17:55:06Z, and bin/devbin push-scanned pushed a548ded6 to local and upstream at 17:55:33Z by date -u: 16 commits (14 board-only, ba9ae371, and a548ded6), scan clean, no force, and no tag. Both remotes are at a548ded6. The word covers this push only: each code push at a landing tonight waits for hv's word typed in vc's window. Source: hv, in vc's window. Wording: the word in double quotes is hv's, the rest vc's."
+  }
+}
