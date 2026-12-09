@@ -1831,6 +1831,14 @@
       "state": "live",
       "recorded_at": "2026-12-09T06:03:18.855Z",
       "edited_at": "2026-12-09T06:03:53.996Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 212,
+      "text": "212 Go for run 7 of package 2bc7's VM proof by notice 9 (ST9bc6d82/2bc7). It carries out decision 208 at revision 9a5b5e9e, and it changes notice 9's order: the copy comes before kovacs-sysadm's ACK, because kovacs-sysadm ACKs one run only after the copy and its three checks (its answer, read 06:33:39Z by date -u). hv's words, typed in dc's window at 2026-12-09 06:40:41Z by dc's session record: \"Go for run 7 by notice 9: copy now, then A to C alone after kovacs-sysadm's ACK and the Desk's grant.\" The line was dc's wording, put last in dc's window at vc's request, with the context above it. hv confirmed it in vc's window with \"Done\". So dc copied the two files to kovacs at once (both sums equal notice 9's). Calls A to C wait for kovacs-sysadm's ACK and the Desk's grant, with no other Cybri or Intent run beside run 7. Source: hv, in dc's window. Wording: dc's line, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T06:41:09.321Z"
     }
   ],
   "sent": [],
