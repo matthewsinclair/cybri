@@ -1,0 +1,15 @@
+{
+  "id": "01M9C96HTDP988PJKDDDJZV2A8",
+  "ts": "2026-12-09T02:12:56.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of Cybri's board-only commits after 9abb39ef (ST9bc6d82). hv ruled in vc's question dialog in vc's window, asked at 2026-12-08 17:29:25Z and answered at 2026-12-09 02:11:43Z by vc's session record: \"Push now (Recommended)\". The question named 23 commits. dc's board commit 1865ec10 and vc's commit of decisions 208 and 209 came after it, and each is board-only too. The option: vc pushes main to local and upstream with its board push script, after push-scanned, and a finding stops the push. Source: hv, in vc's window. Wording: vc's. The words in double quotes are hv's."
+  }
+}

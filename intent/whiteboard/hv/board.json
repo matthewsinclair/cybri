@@ -1798,6 +1798,22 @@
       "text": "How a RED of run 6 is read while Intent's runs share rhadamanth (ST9bc6d82/2bc7, decisions 192 and 205). The Desk asked hv in the Desk's window what Intent could run beside run 6, and named only the risk to call A's time limit. hv chose the option \"All of Intent's asks\", which the Desk read by 2026-12-08 16:46:04Z by date -u: \"Release the hold for Intent. I grant its builds and checks beside run 6, at most one heavy run at a time. There is some risk to run 6's time limit, and Cybri may have to run it again.\" The Desk's hold 01M9B8HE stays for every other team. dc's point: by decision 192, a RED of run 6 uses its VM boot measure to choose between the worker pool and a native host, and that premise had run 6 alone. With Intent's builds beside it, a slow boot or a timeout can come from rhadamanth's load and not from nested KVM. hv ruled in vc's question dialog in vc's window, asked at 16:48:27Z and answered at 16:49:37Z by vc's session record: \"Rerun alone if RED (Recommended)\". So Intent's runs go beside run 6, and a green counts. If run 6 is RED and dc's 60 s log (dc's scratch, 20261207/run6/load-a.txt) shows cargo, rustc, or bats processes during the failing step, vc does not read the RED by decision 192, and asks hv for one rerun alone first. The cost is one more run of all of rhadamanth, only after such a RED. Source: hv, in the Desk's window, relayed by the Desk, and in vc's window. Wording: vc's. The words in double quotes are the options that hv chose, as the Desk and vc wrote them.",
       "state": "live",
       "recorded_at": "2026-12-08T16:50:28.678Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 208,
+      "text": "Package 2bc7's VM proof after run 6's RED: fix, then run 7 alone (ST9bc6d82/2bc7, decisions 192, 205, and 207). Run 6 stopped in the guest's first boot stage: its root disk did not appear within the guest's own 1 min 31 s device wait, and the VM stayed in emergency mode. Intent's builds ran beside that step. The measure read the wrong process: in this nixpkgs the VM's run script is a python3.14 program, and qemu is its child, so the measure printed unknown for KVM. A rerun with no change could fail the same way and still give no KVM answer, so the premise of decision 207's rerun did not hold. hv ruled in vc's question dialog in vc's window, asked at 2026-12-08 17:29:25Z and answered at 2026-12-09 02:11:43Z by vc's session record: \"Fix, then run 7 alone (Recommended)\". The option: dc makes three XS fixes with tests, S in all. (a) The measure reads qemu's own process. (b) The test VM's own timeouts rise to the boot bound, so a slow boot runs on and does not fail; pool workers do not change, and cc rules on it. (c) A failed boot ends at once. Then one proof chain, notice 9 with kovacs-sysadm's ACK, hv's go typed in dc's window, and one run with no Intent run beside it. 42ac waits for its green. cc's ruling on (b), at 2026-12-08 17:30Z by cc's date -u: in worker/vm.nix alone, each guest device wait (the root file system's too) and the default start timeout of units, in the initrd and in the main system, is at least the driver's boot bound. The bound has one home, which vm.nix and vm-proof.zsh both read. worker.nix does not change. Source: hv, in vc's window. Wording: vc's. The words in double quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T02:12:56.673Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 209,
+      "text": "Push of Cybri's board-only commits after 9abb39ef (ST9bc6d82). hv ruled in vc's question dialog in vc's window, asked at 2026-12-08 17:29:25Z and answered at 2026-12-09 02:11:43Z by vc's session record: \"Push now (Recommended)\". The question named 23 commits. dc's board commit 1865ec10 and vc's commit of decisions 208 and 209 came after it, and each is board-only too. The option: vc pushes main to local and upstream with its board push script, after push-scanned, and a finding stops the push. Source: hv, in vc's window. Wording: vc's. The words in double quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T02:12:56.781Z"
     }
   ],
   "sent": [],

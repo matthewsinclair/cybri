@@ -1,0 +1,15 @@
+{
+  "id": "01M9C96HQ14RWPKPRY55GMW014",
+  "ts": "2026-12-09T02:12:56.673Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Package 2bc7's VM proof after run 6's RED: fix, then run 7 alone (ST9bc6d82/2bc7, decisions 192, 205, and 207). Run 6 stopped in the guest's first boot stage: its root disk did not appear within the guest's own 1 min 31 s device wait, and the VM stayed in emergency mode. Intent's builds ran beside that step. The measure read the wrong process: in this nixpkgs the VM's run script is a python3.14 program, and qemu is its child, so the measure printed unknown for KVM. A rerun with no change could fail the same way and still give no KVM answer, so the premise of decision 207's rerun did not hold. hv ruled in vc's question dialog in vc's window, asked at 2026-12-08 17:29:25Z and answered at 2026-12-09 02:11:43Z by vc's session record: \"Fix, then run 7 alone (Recommended)\". The option: dc makes three XS fixes with tests, S in all. (a) The measure reads qemu's own process. (b) The test VM's own timeouts rise to the boot bound, so a slow boot runs on and does not fail; pool workers do not change, and cc rules on it. (c) A failed boot ends at once. Then one proof chain, notice 9 with kovacs-sysadm's ACK, hv's go typed in dc's window, and one run with no Intent run beside it. 42ac waits for its green. cc's ruling on (b), at 2026-12-08 17:30Z by cc's date -u: in worker/vm.nix alone, each guest device wait (the root file system's too) and the default start timeout of units, in the initrd and in the main system, is at least the driver's boot bound. The bound has one home, which vm.nix and vm-proof.zsh both read. worker.nix does not change. Source: hv, in vc's window. Wording: vc's. The words in double quotes are hv's."
+  }
+}
