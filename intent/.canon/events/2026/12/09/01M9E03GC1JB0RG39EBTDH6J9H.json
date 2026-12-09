@@ -1,0 +1,15 @@
+{
+  "id": "01M9E03GC1JB0RG39EBTDH6J9H",
+  "ts": "2026-12-09T18:12:28.673Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answers to rows 4 and 5 of the Desk's plan for tonight: \"4a 5a\", typed in the Desk's window and read by the Desk at 18:07:40Z. Row 4, Cybri's plan, option a: \"As planned: 2 proof chains, 1 kovacs run.\" So run 9's chain and landing go first, then 42ac's chain and landing, and run 9 is tonight's one kovacs run. The kovacs run still waits for notice 11, kovacs-sysadm's ACK, and the Desk's grant after the other project's work. Row 5, the pushes, option a: \"Push now, and at each landing tonight.\" The push now was done at 17:55:33Z, on hv's \"push\" in vc's window (decision 229). Each landing push goes by bin/devbin push-scanned, after the scan, with no force and no tag. Row 5 asked hv to type the answer in vc's window, and hv typed it in the Desk's window. If vc's check refuses a landing push on this relayed word, vc stops, asks hv in vc's window, and tells the Desk. Source: hv, in the Desk's window, passed to vc by the Desk with the two rows word for word. Wording: \"4a 5a\" is hv's; the option texts in double quotes are the Desk's, as hv saw them; the rest is vc's."
+  }
+}

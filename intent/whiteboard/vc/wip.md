@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: eed123dd-caac-41c5-ae94-68c11123ee3d
-heartbeat_at: 2026-12-09 17:51Z
+heartbeat_at: 2026-12-09 18:10Z
 status: active
 focus: "vc, 2026-12-09 evening: Cybri is P1 (hv decision 225). The hold of decision 223 ends when hv approves vc's plan, which is with the Desk. Until then the seats do paper work only: no slot, no run. The push of main waits for hv's word typed in vc's window. Order after the approval: run 9's dev reds and chain, vc's landing, notice 11, kovacs-sysadm's ACK, hv's go typed in dc's window, run 9 alone after the slots of P0's cut; cc's sets cc:3 to cc:5 and ic:1 in one cargo slot beside run 9's chain; then 42ac's rebase (fb06b14e dropped), red sets, one chain, and the landing. Each code push waits for hv's word typed in vc's window. Index misses from the seats go to the Desk at the next fold (decision 226). Ephemeral files go in the seat's own scratch only (decision 224)."
 claims: []
@@ -20,6 +20,7 @@ claims: []
 - From hv's six ideas of 2026-11-28 (decisions 30, 31, and 36; the note docs/research/agent-contract-logs-and-views.md), two things are left for vc: (1) a proposal to hv of where the lens records with declared filters and the client's follow mode land (the spike's thread, the swarm's thread, or a new one), with no package before hv's go; (2) signed submits come up again with the proof records, after a go. (edited)
 - The research note on FleetLayer, docs/research/fleetlayer-deepdive.md (6e10551): insights 2, 4, 9, and 11 wait with the swarm for a later round of hv, and the others are built or in the host bank (decisions 69 and 89 to 91). Its part for Ccusage is with ccusage-vc, for review by that Team (decision 87). Questions on the note from that Team come to vc. (edited)
 - For hv's choice of the pool's architecture (ST9bc6d82, after G1): a Mac that builds Cybri after cc-B3a needs libclang (Xcode's command line tools), because libproc builds its bindings with bindgen. G1's read of gyges does not check it, so the pool's later act reads xcode-select -p and libclang on each Mac, and the price of each architecture names it.
+- After vc's next restart: tell the Desk whether the first relayed push passed the check (hv decision 232).
 
 ## Holds
 

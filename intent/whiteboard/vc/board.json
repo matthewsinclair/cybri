@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "eed123dd-caac-41c5-ae94-68c11123ee3d",
-    "heartbeat_at": "2026-12-09T17:51:01.455Z",
+    "heartbeat_at": "2026-12-09T18:10:56.294Z",
     "status": "active",
     "focus": "vc, 2026-12-09 evening: Cybri is P1 (hv decision 225). The hold of decision 223 ends when hv approves vc's plan, which is with the Desk. Until then the seats do paper work only: no slot, no run. The push of main waits for hv's word typed in vc's window. Order after the approval: run 9's dev reds and chain, vc's landing, notice 11, kovacs-sysadm's ACK, hv's go typed in dc's window, run 9 alone after the slots of P0's cut; cc's sets cc:3 to cc:5 and ic:1 in one cargo slot beside run 9's chain; then 42ac's rebase (fb06b14e dropped), red sets, one chain, and the landing. Each code push waits for hv's word typed in vc's window. Index misses from the seats go to the Desk at the next fold (decision 226). Ephemeral files go in the seat's own scratch only (decision 224).",
     "claims": [],
@@ -718,6 +718,14 @@
       "state": "archived",
       "archived_at": "2026-12-08T16:44:52.380Z",
       "recorded_at": "2026-12-08T15:16:37.683Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 51,
+      "text": "After vc's next restart: tell the Desk whether the first relayed push passed the check (hv decision 232).",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:13:35.198Z"
     }
   ],
   "sent": [
