@@ -131,7 +131,9 @@ in
 
   virtualisation = {
     memorySize = 6144;
-    cores = 4;
+    # 2, not 4, for run 9 (hv's decision 222): kovacs has 4 CPUs of its own,
+    # so the VM's vCPUs no longer take each one of them.
+    cores = 2;
     diskSize = 16384;
     graphics = false;
     forwardPorts = [

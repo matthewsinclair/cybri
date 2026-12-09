@@ -783,10 +783,17 @@ POSIX::setsid() or die "setsid: $!\n";
 exec @ARGV or die "setsid: $!\n";
 EOF
   chmod +x "$T/bin/setsid"
+  # macOS has no vmstat: a stand-in that writes a line each 0.2 s until it
+  # is ended.
+  cat >"$T/bin/vmstat" <<'EOF'
+#!/bin/sh
+while :; do echo "vmstat $*"; sleep 0.2; done
+EOF
+  chmod +x "$T/bin/vmstat"
   PATH="$T/bin:$PATH"
   printf '{}\n' >"$T/site.json"
   fns_of "$WORKER/vm-proof.zsh" die say boot_value tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part guest_part \
-    measure_line speed_poll speed_line early_poll stop_of stat_field group_of alive end_pids stop_vm boot >"$T/fns.zsh"
+    measure_line speed_poll speed_line early_poll load_poll stop_of stat_field group_of alive end_pids vmstat_end stop_vm boot >"$T/fns.zsh"
 }
 
 # boot_code <name> <bound> [<one-boot s> [<early min s> [<early max s>]]]:
@@ -794,7 +801,7 @@ EOF
 # when its time is given, and the fake process tree. It leaves the speed and
 # the early line of a boot before, which boot must reset.
 boot_code() {
-  printf 'typeset -A speed_at; speed_at=(root 99 login 99); proc=%s out=%s log=%s here=%s vm_name=t boot_bound=%s one_boot=%s early_min_s=%s early_max_s=%s early_done=1 vm_pid= current_run= pass=0 fail=0; boot %s %s\n' \
+  printf 'typeset -A speed_at; speed_at=(root 99 login 99); proc=%s out=%s log=%s here=%s vm_name=t boot_bound=%s one_boot=%s early_min_s=%s early_max_s=%s early_done=1 load_every_s=10 vmstat_pid= vm_pid= current_run= pass=0 fail=0; boot %s %s\n' \
     "$T/proc" "$T/o" "$T/o/proof.log" "$T/here" "$2" "${3-}" "${4:-10}" "${5:-60}" "$T/o/boot-$1" "$T/site.json"
 }
 
@@ -855,7 +862,7 @@ boot_code() {
   done
   # A qemu outside the tree, which gets no signal.
   proc_entry 703 1 "$QEMU"
-  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids stop_vm >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids vmstat_end stop_vm >"$T/fns.zsh"
   # A kill that ends no process and logs each call, so each pid still runs,
   # and a sleep that does not wait.
   proof_zsh "kill() { print -r -- \"kill \$*\" >>$T/kills; [[ \$1 == -0 ]] }
@@ -898,7 +905,7 @@ print -r -- \"fail=\$fail vm_pid=[\$vm_pid]\""
   proc_stat 712 virtiofsd 1 710 2002
   proc_entry 713 1 "$QEMU"
   proc_stat 713 qemu-system-aar 1 713 2003
-  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids stop_vm >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" say tree_of stat_field group_of alive end_pids vmstat_end stop_vm >"$T/fns.zsh"
   proof_zsh "$(stop_code "vm_pid=710; stop_vm $T/run now")"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
@@ -954,6 +961,70 @@ print -r -- \"fail=\$fail\""
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
   [ "$output" = "$(printf '%s\n' 300 301 302)" ]
+}
+
+# load_code <code>: a harness of load_poll and stat_field on the fake
+# $T/proc, where qemu_of gives $QEMU_PID, then <code>.
+load_code() {
+  fns_of "$WORKER/vm-proof.zsh" stat_field load_poll >"$T/fns.zsh"
+  printf '%s\n' "qemu_of() { print -r -- \${QEMU_PID-} }" \
+    "proc=$T/proc vm_pid=1 load_every_s=10 load_next=0" "$1"
+}
+
+# vcpu_task <qemu pid> <tid> <name> <utime> <stime>: one thread of qemu in
+# the fake $T/proc, with its name and its user and system time.
+vcpu_task() {
+  mkdir -p "$T/proc/$1/task/$2"
+  printf '%s\n' "$3" >"$T/proc/$1/task/$2/comm"
+  printf '%s (%s) S 1 %s %s 0 0 0 0 0 0 0 %s %s 0 0\n' "$2" "$3" "$1" "$1" "$4" "$5" >"$T/proc/$1/task/$2/stat"
+}
+
+@test "vm-proof.zsh's load_poll writes a row each 10 s: the load, the CPU pressure, the steal, and each vCPU thread's CPU time" {
+  mkdir -p "$T/proc/pressure" "$T/o"
+  printf '1.50 0.75 0.25 3/200 999\n' >"$T/proc/loadavg"
+  printf 'some avg10=12.50 avg60=3.00 avg300=1.00 total=100\nfull avg10=4.25 avg60=1.00 avg300=0.50 total=50\n' >"$T/proc/pressure/cpu"
+  printf 'cpu  100 20 30 400 5 0 6 789 0 0\ncpu0 1 2 3 4 5 6 7 8 0 0\n' >"$T/proc/stat"
+  vcpu_task 500 501 'CPU 0/KVM' 100 20
+  vcpu_task 500 502 'CPU 1/KVM' 300 4
+  vcpu_task 500 503 'virtio-blk' 7 7
+  QEMU_PID=500 proof_zsh "$(load_code "for s in 0 3 9 10 12 25; do load_poll $T/o \$s; done")"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  local row s want=""
+  for s in 0 10 25; do
+    row="$s"$'\t''1.50'$'\t''0.75'$'\t''0.25'$'\t''12.50'$'\t''4.25'$'\t''789'$'\t''0/KVM:120,1/KVM:304'
+    want+="$row"$'\n'
+  done
+  [ "$(cat "$T/o/load.tsv")" = "${want%$'\n'}" ]
+}
+
+@test "vm-proof.zsh's load_poll writes none for each read that it cannot make, and never stops the boot" {
+  mkdir -p "$T/proc" "$T/o"
+  vcpu_task 500 501 'CPU 0/KVM' 100 20
+  rm "$T/proc/500/task/501/stat"
+  QEMU_PID=500 proof_zsh "$(load_code "load_poll $T/o 0; QEMU_PID=; load_poll $T/o 10")"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  local none="none"$'\t''none'$'\t''none'$'\t''none'$'\t''none'$'\t''none'$'\t''none'
+  [ "$(cat "$T/o/load.tsv")" = "0"$'\t'"$none"$'\n'"10"$'\t'"$none" ]
+}
+
+@test "vm-proof.zsh's boot writes load.tsv and vmstat's record for the whole boot, and stop_vm ends vmstat" {
+  local bound=20
+  printf '%s\n' "$RUN5_TARGET" >"$T/console"
+  boot_setup w hang
+  proof_zsh "$(boot_code w "$bound" 3)"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$(head -n 1 "$T/o/boot-w/load.tsv")" = "s"$'\t''load1'$'\t''load5'$'\t''load15'$'\t''cpu_some_avg10'$'\t''cpu_full_avg10'$'\t''steal_ticks'$'\t''vcpu_ticks' ]
+  [ "$(sed -n 2p "$T/o/boot-w/load.tsv" | cut -f1)" = 0 ]
+  grep -qx 'vmstat 5' "$T/o/boot-w/vmstat.txt"
+  # The stand-in writes each 0.2 s while it runs: once ended, its record
+  # stops growing.
+  local before
+  before="$(wc -l <"$T/o/boot-w/vmstat.txt")"
+  command sleep 1
+  [ "$(wc -l <"$T/o/boot-w/vmstat.txt")" -eq "$before" ]
 }
 
 # Run 7's console lines, byte for byte, with no newline (boot-good, lines 105,

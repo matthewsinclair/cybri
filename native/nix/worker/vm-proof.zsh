@@ -17,8 +17,8 @@
 #
 # Run it from the root of a clean clone, at a commit that holds the flake's
 # lock. The out dir must be new and outside the clone. The host must have
-# nix with flakes, setsid (util-linux), and no other process on the host's
-# port 2222. qemu runs
+# nix with flakes, setsid (util-linux), vmstat (procps), and no other process
+# on the host's port 2222. qemu runs
 # the VM with KVM when it can use the host's /dev/kvm. When it cannot, it can
 # emulate the VM, more slowly: each boot's measure line tells which. Under
 # nested virtualisation, eg on kovacs, which is a VM itself, the VM is slow:
@@ -90,7 +90,7 @@ out=${out_arg:a}
 [[ $out != $root/* ]] || die "$out is inside the clone"
 [[ -z $(git -C $root status --porcelain) ]] || die "the clone has changes"
 git -C $root ls-files --error-unmatch native/nix/flake.lock >/dev/null || die "flake.lock is not committed"
-for tool in nix git jq ssh ssh-keygen bash setsid; do
+for tool in nix git jq ssh ssh-keygen bash setsid vmstat; do
   (( $+commands[$tool] )) || die "the host has no $tool"
 done
 mkdir -p $out/links
@@ -111,6 +111,11 @@ boot_bound=$(jq -e '.boot_bound_s | select(type == "number" and . > 0 and . == f
 early_min_s=10
 early_max_s=60
 early_done=0
+# The host's load record of each boot (hv's decision 222): a row of load.tsv
+# each load_every_s s, by load_poll, and the pid of the boot's vmstat.
+load_every_s=10
+load_next=0
+vmstat_pid=""
 # The host's seconds from a VM's start at which its console first shows each
 # step of the guest's boot (cc's rule (c)4), by speed_poll.
 typeset -A speed_at
@@ -389,6 +394,54 @@ early_poll() {
   fi
   return 0
 }
+# load_poll <run dir> <s>: the host's load during the boot (hv's decision
+# 222), one row of <run dir>/load.tsv each load_every_s s, from the boot's
+# first poll on: the host's seconds from the VM's start; the load averages of
+# /proc/loadavg; the avg10 of "some" and "full" in /proc/pressure/cpu; the
+# steal, in clock ticks since the host's boot, from /proc/stat's cpu line;
+# and for each vCPU thread of the qemu under the run script, its name less
+# "CPU " and its user and system time in clock ticks, eg 0/KVM:1234. Each
+# read that the driver cannot make is "none". It never stops a boot.
+load_poll() {
+  (( $2 >= load_next )) || return 0
+  load_next=$(( $2 + load_every_s ))
+  local some=none full=none steal=none line q t name user sys
+  local -a l f vcpus
+  [[ ! -r $proc/loadavg ]] || l=(${=$(<$proc/loadavg)})
+  if [[ -r $proc/pressure/cpu ]]; then
+    for line in ${(f)"$(<$proc/pressure/cpu)"}; do
+      if [[ $line =~ '^some avg10=([0-9.]+)' ]]; then
+        some=$match[1]
+      elif [[ $line =~ '^full avg10=([0-9.]+)' ]]; then
+        full=$match[1]
+      fi
+    done
+  fi
+  if [[ -r $proc/stat ]]; then
+    f=(${=${(f)"$(<$proc/stat)"}[1]})
+    [[ $f[1] != cpu || ${f[9]-} != <-> ]] || steal=$f[9]
+  fi
+  q=$(qemu_of $vm_pid)
+  if [[ -n $q ]]; then
+    for t in $proc/$q/task/<->(Nn:t); do
+      name=$(<$proc/$q/task/$t/comm) 2>/dev/null || continue
+      [[ $name == 'CPU '<->/* ]] || continue
+      user=$(stat_field $q/task/$t 14)
+      sys=$(stat_field $q/task/$t 15)
+      [[ $user == <-> && $sys == <-> ]] || continue
+      vcpus+=("${name#CPU }:$(( user + sys ))")
+    done
+  fi
+  print -r -- "$2"$'\t'"${l[1]:-none}"$'\t'"${l[2]:-none}"$'\t'"${l[3]:-none}"$'\t'"$some"$'\t'"$full"$'\t'"$steal"$'\t'"${${(j:,:)vcpus}:-none}" >>$1/load.tsv
+  return 0
+}
+# vmstat_end: ends the boot's vmstat, if one runs, and waits for it.
+vmstat_end() {
+  [[ -n ${vmstat_pid-} ]] || return 0
+  kill $vmstat_pid 2>/dev/null || true
+  wait $vmstat_pid 2>/dev/null || true
+  vmstat_pid=""
+}
 
 # stop_of <console file>: when the console shows "You are in emergency mode",
 # why the boot stopped: the last "Timed out waiting for device" line before
@@ -502,6 +555,7 @@ stop_vm() {
   fi
   end_pids $pids
   vm_pid=""
+  vmstat_end
 }
 current_run=""
 # cleanup: stop the VM that runs, once, and only in the driver's own shell,
@@ -549,9 +603,16 @@ boot() {
       exec setsid $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
   ) &
   vm_pid=$!
+  # The host's load for the whole boot (hv's decision 222): load.tsv by
+  # load_poll, and vmstat's own record each 5 s, which stop_vm ends.
+  load_next=0
+  print -r -- "s"$'\t'"load1"$'\t'"load5"$'\t'"load15"$'\t'"cpu_some_avg10"$'\t'"cpu_full_avg10"$'\t'"steal_ticks"$'\t'"vcpu_ticks" >$run/load.tsv
+  vmstat 5 >$run/vmstat.txt 2>&1 </dev/null &
+  vmstat_pid=$!
   for (( i = 0; i < limit; i++ )); do
     speed_poll $run/console.txt $(( SECONDS - start ))
     early_poll $run $(( SECONDS - start ))
+    load_poll $run $(( SECONDS - start ))
     if [[ -e $run/report/boot.txt ]]; then
       measure_line $run
       [[ -z $one_boot ]] || stop_vm $run now
