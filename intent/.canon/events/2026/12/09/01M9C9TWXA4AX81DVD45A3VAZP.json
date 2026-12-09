@@ -1,0 +1,16 @@
+{
+  "id": "01M9C9TWXA4AX81DVD45A3VAZP",
+  "ts": "2026-12-09T02:24:03.499Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 209). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module is 65f19451. Run 6's stack is on main and pushed (tip ff2d8ef2): dc's 2bc7 fix 7c7b295c, cc's I5b9d15a 00581d0a, ic's bump to cybri/0.4 6956b032, and dc's review fix ff2d8ef2. AT-2bc7c49e.1 satisfies AC-2bc7c49e.2 by runs 4 and 5, and run 6 holds it again. AC-2bc7c49e.1 waits for a green VM run. Run 6 (dc's notice 8, 76de3675, revision ff2d8ef2) ran on hv's go typed in dc's window at 2026-12-08 16:38:16Z (decision 205). It was RED at its first boot: A ran from 16:42:23Z to 17:20:35Z (exit 2). The guest's initrd timed out on its root disk after its own 1 min 31 s wait, and the guest stayed in emergency mode. Intent's builds shared that step (hv's choice in the Desk's window, 16:46:04Z), so nobody reads the RED by decision 192 (decision 207). The measure printed unknown, because it read the pid of the python3.14 run script and not of qemu, its child. C removed the run's 6503 names on kovacs-sysadm's yes, and its after-check was clean. cc's hold 15 read: steps 1 and 2 passed, and none of cc's checks 1 to 7 ran. hv ruled \"Fix, then run 7 alone (Recommended)\" at 2026-12-09 02:11:43Z (decision 208). dc's fix is one bank from 1f864aeb on dc/2bc7-boot. (a) The measure reads qemu's own process, and labels the accel that qemu asked for apart from the /dev/kvm that it held. (b) By cc's ruling, only worker/vm.nix changes: the guest's device wait and default start timeout are the boot bound, from one home, native/nix/worker/vm-boot.json. (c) A boot ends at once at \"You are in emergency mode\", with the last device timeout line as the reason. (d) A named check that the guest's two defaults equal the bound (vc's yes for scope, cc's yes and rules of 02:20Z). Each fix has a test in tests/worker.bats with a planted red. Then one proof chain on rhadamanth in a Desk slot, vc's landing, notice 9 to kovacs-sysadm through the Desk (decision 204) for its ACK, hv's go typed in dc's window, and run 7 with no Intent run beside it. On hv's push word (decision 209), vc pushed the 25 board-only commits from 9abb39ef to 1f864aeb to both remotes at 02:13Z, and push-scanned was clean. Fold order 50 (quick), on hv's words that the Desk read by 02:22:30Z, folds the team before hv's move to the office, because run 7 takes more than 30 min. dc banks its fix in progress on its own branch. 42ac, security on a worker: hv approved its plan (decision 201), size L. Its code starts at a green VM run of 2bc7: cc writes its section 5 ruling from that run's evidence, and vc gives the gos with the stack's base sha (cc hold 18, ic hold 15, dc hold 26). Cybri's wait on devbin 0.1.39 for run 6 is over, and the Desk passes that notice to devbin-vc. The 0.1.41 sweep for Cybri waits for hv's word. STbbeccc1 stays on hold (decision 144)."
+  }
+}
