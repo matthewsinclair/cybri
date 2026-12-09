@@ -1,0 +1,15 @@
+{
+  "id": "01M9CRSM13R4Z0HKWTCST9R8QN",
+  "ts": "2026-12-09T06:45:30.276Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3f3f62fac23c00d1"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "vm-proof.zsh: end_pids can signal a pid that was reused during the stop's 120 s wait"
+  }
+}

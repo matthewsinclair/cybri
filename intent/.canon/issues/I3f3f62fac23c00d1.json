@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I3f3f62fac23c00d1",
+  "origin": "01M9CRSM13R4Z0HKWTCST9R8QN",
+  "realised": true,
+  "slug": "vm-proof-zsh-end-pids-can-signal-a-pid-that-was",
+  "title": "vm-proof.zsh: end_pids can signal a pid that was reused during the stop's 120 s wait",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is wrong\n\nIn native/nix/worker/vm-proof.zsh, stop_vm reads the VM's process tree before it asks the reporter to power off. It then waits up to 120 s for the run script to end. end_pids then sends TERM, and KILL after 5 s, to each pid of that old list that still runs. If a process of the tree ends in the wait and the kernel gives its pid to a new process, end_pids signals the new process.\n\n## Where it came from\n\nkovacs-sysadm's ACK of one run of notice 9 (run 7, rev 9a5b5e9e), relayed by the Desk at about 2026-12-09 06:44Z. kovacs-sysadm accepted the risk for run 7, and vc ruled no code change for run 7.\n\n## Fix\n\nBefore each signal, check that the pid is still the process that was read: eg compare its start time (field 22 of /proc/<pid>/stat) or its parent with the value read at the first read, and skip a pid that does not match. Add a test that plants a reused pid. Fix it in the next code stack, beside I439bb29, before the next VM run on kovacs.\n"
+}
