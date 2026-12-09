@@ -1,0 +1,15 @@
+{
+  "id": "01M9CJ3RPDYABQVRQMHVZ7H5M4",
+  "ts": "2026-12-09T04:48:42.701Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Cybri's work after hv's move to the office: finish Cybri's test runs, then other work (ST9bc6d82/2bc7). hv's words in the Desk's window, read by the Desk at 2026-12-09 04:43Z and relayed in its bounce to vc: \"Then we need to start up cybri-* and intent-* (just those two for now). [...] I want to get the new index-using intent released asap, and I want to finish the last run(s?) of the cybri tests. Once they're both done, then it's back to [another project]-focussed work. Ok?\" The Desk's reading for Cybri: the next work is run 7 by decision 208, run 7 runs alone with no Intent heavy run beside it, and hv types run 7's go in dc's window. The Desk took control at 04:43:42Z, no Desk hold is in force, and no push goes now. vc's reading: Cybri's last test run is run 7 of package 2bc7's VM proof. Decision 201 starts 42ac's code at a green VM run of 2bc7, and these words put other work after Cybri's test runs. So vc put that question to hv through the Desk after 04:47:01Z and before 04:48:22Z by date -u, and no seat starts 42ac before hv's answer. Source: hv, in the Desk's window, relayed by the Desk. Wording: vc's. The words in double quotes are hv's, as the Desk quoted them. [...] marks the Desk's cut, and the words in brackets stand for a project's name."
+  }
+}

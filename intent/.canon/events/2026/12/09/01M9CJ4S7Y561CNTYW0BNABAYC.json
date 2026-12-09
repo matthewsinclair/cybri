@@ -1,0 +1,16 @@
+{
+  "id": "01M9CJ4S7Y561CNTYW0BNABAYC",
+  "ts": "2026-12-09T04:49:16.030Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 1,
+    "text": "ST9bc6d82 after v0.1.0 (hv decisions 166 to 210). v0.1.0 is released at 70321912. Package 2bc7, the worker layer: the module is 65f19451. Run 6's stack is on main and pushed (tip ff2d8ef2): dc's 2bc7 fix 7c7b295c, cc's I5b9d15a 00581d0a, ic's bump to cybri/0.4 6956b032, and dc's review fix ff2d8ef2. AT-2bc7c49e.1 satisfies AC-2bc7c49e.2 by runs 4 and 5, and run 6 holds it again. AC-2bc7c49e.1 waits for a green VM run. Run 6 (dc's notice 8, revision ff2d8ef2) was RED at its first boot: the guest's initrd timed out on its root disk and stayed in emergency mode, and the measure read the python3.14 run script, not qemu. Its remove (step C) is done, and kovacs-sysadm's after-check was clean. hv ruled \"Fix, then run 7 alone (Recommended)\" at 2026-12-09 02:11:43Z (decision 208). After hv's move to the office, the Desk bounced the team at 04:44Z: no Desk hold, no push, and Cybri's next work is run 7 (decision 210). vc's go to dc, sent after vc's read of 04:47:01Z by date -u: dc finishes one bank on dc/2bc7-boot from 15571370, by cc's rules of 02:20Z. (a) The measure reads qemu's own process. (b) vm-boot.json is the boot bound's one home, and only worker/vm.nix sets the guest's waits. (c) A boot ends at once at \"You are in emergency mode\". (d) A named check of the guest's two defaults by busctl. Tests T1 to T8 in tests/worker.bats, each with a planted red, and README.md. dc sends the complete bank's sha to cc and vc, and cc reads (a) to (d) on paper before the chain (vc's yes to cc in the same send). Then dc's dev runs, one chain slot, the END to vc, and vc's landing. Then notice 9 at the landed sha: dc to vc, vc to the Desk, and the Desk to kovacs-sysadm for its ACK. kovacs and kovacs-sysadm are up. Then hv's exact go line last in dc's window, hv's go typed there, and run 7 alone (heavy, tag kovacs, bound 17700 s). dc's figures, read at 04:47:50Z: first dev ask about 05:05Z, bank complete about 06:20Z, chain ask about 07:00Z. vc's figures from them, sent to the Desk: landing about 07:35Z, run 7's ask about 08:10Z if hv's go comes at once, END about 10:00Z. 42ac, security on a worker: hv approved its plan (decision 201), size L. Decision 201 starts its code at a green VM run of 2bc7, but decision 210 puts other work after Cybri's test runs. vc's question to hv through the Desk, needed by run 7's END, recommends a hold after run 7, with cc's section 5 ruling on paper. The fix's code push waits for hv's word in vc's window at run 7's END. The devbin 0.1.41 sweep waits for hv's word. STbbeccc1 stays on hold (decision 144)."
+  }
+}
