@@ -1,0 +1,15 @@
+{
+  "id": "01M9CVXYWHVCYJ5DKH4HCK8Z2V",
+  "ts": "2026-12-09T07:40:18.193Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "213 2bc7's next VM step after run 7's RED (ST9bc6d82, AC-2bc7c49e.1). It puts decision 192 again, because run 7 gave no measure: the proof's qemu pattern missed nixpkgs' hidden program .qemu-system-aarch64-wrapped (kovacs-sysadm's ls, 07:31:33Z by date -u). Run 7 (revision 9a5b5e9e, stamp 20261209T065240Z) found its root disk and booted, but the guest ran about 30 to 50 times slower than normal, and cybri-repos, a oneshot with no start timeout, ran past 14 min, so no boot report came in 1800 s. C left kovacs clean (kovacs-sysadm, 07:34:40Z). hv ruled in vc's question dialog in vc's window on 2026-12-09, asked at 07:33:05Z and answered at 07:40:07Z by vc's session record: \"Fix measure, one boot (Recommended)\". hv's words are in double quotes, and the rest is vc's wording, as the dialog put it to hv. The option: dc makes a small fix (S): match the wrapped qemu name, and write the measure line in the boot's first minute. One proof chain (about 20 min), notice 10, kovacs-sysadm's yes, hv's go, then run 8 boots once and stops (about 45 min alone). Premise: no green from run 8. It answers KVM or emulation, and then hv chooses the pool, a native host, or longer bounds with a real measure. The other options were 'Fix measure, longer bounds', 'Carry AC .1 to the pool', and 'Native KVM host now' (vc's labels). Source: hv, in vc's window. Wording: vc's."
+  }
+}
