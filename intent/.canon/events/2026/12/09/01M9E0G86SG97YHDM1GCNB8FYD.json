@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0G86SG97YHDM1GCNB8FYD",
+  "ts": "2026-12-09T18:19:26.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's ruling on the index for shell code, in the Desk's window (option (a)), read by the Desk at 18:16:11Z and sent to every Claude. Until Intent 3.7.1 ships, also grep shell, zsh, and scripts with no extension, whatever the index's complete flag says. The flag can say complete: true when the index missed a shell definition (Intent's issue I169c1b8). Use the index first for all other source, as before. Keep filing index faults as Intent's issues, in general form, with no client names or paths. This adds to decisions 206, 226, and 227. Source: hv, in the Desk's window, passed to vc by the Desk in vc's window. Wording: vc's, from the Desk's text."
+  }
+}

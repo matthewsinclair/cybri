@@ -1,7 +1,7 @@
 {
   "id": "AT-2bc7c49e.1",
   "kind": "test",
-  "file": "native/nix/worker/vm-proof.zsh:216",
+  "file": "native/nix/worker/vm-proof.zsh:652",
   "covers": [
     "AC-2bc7c49e.2"
   ],

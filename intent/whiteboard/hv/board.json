@@ -1999,6 +1999,14 @@
       "text": "A new rule for pushes, in hv's user settings for Claude Code, on hv's word in the Desk's window: option \"a\", then \"add the deny rules too\". The Desk passed hv's order to tell each mediator, read at 18:11:24Z, and vc read the two parts in the settings. 1. autoMode.allow: a project's mediator seat (vc for Cybri) may push main of its own repo to the repo's configured remotes, by git push or the project's push script (bin/devbin push-scanned). The push must be a fast-forward, and the client-name scan must have run clean on the range in the same session. The session must hold hv's approval of that push, typed by hv in that session, or relayed by the Desk as hv's exact words with a UTC time. It does not cover a force push, a tag push, a branch delete, a release, a deploy, or any other branch or repo. 2. permissions.deny, for every session: git push with --force (this includes --force-with-lease), -f, a +refspec, --tags, --follow-tags, --delete, or -d, and a :branch refspec. Neither the check nor hv's word overrides a deny rule. If one of them is needed, hv runs it. 3. A session reads the new rule at its next start only. Until then, the check can still refuse a relayed push word. Then vc stops, asks hv in vc's window, and tells the Desk. 4. After vc's next restart, vc tells the Desk whether the first relayed push passed the check. Source: hv, in the Desk's window, passed to vc by the Desk. Wording: the words in double quotes are hv's; the rest is vc's, from the Desk's text and the settings.",
       "state": "live",
       "recorded_at": "2026-12-09T18:13:35.141Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 233,
+      "text": "hv's ruling on the index for shell code, in the Desk's window (option (a)), read by the Desk at 18:16:11Z and sent to every Claude. Until Intent 3.7.1 ships, also grep shell, zsh, and scripts with no extension, whatever the index's complete flag says. The flag can say complete: true when the index missed a shell definition (Intent's issue I169c1b8). Use the index first for all other source, as before. Keep filing index faults as Intent's issues, in general form, with no client names or paths. This adds to decisions 206, 226, and 227. Source: hv, in the Desk's window, passed to vc by the Desk in vc's window. Wording: vc's, from the Desk's text.",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:19:26.297Z"
     }
   ],
   "sent": [],
