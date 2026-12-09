@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "If2a2312dd24f2ac5",
+  "origin": "01M9D29V4MHFCP99A49X88CVHK",
+  "realised": true,
+  "slug": "worker-bats-the-sun-path-test-s-list-of-checks-c",
+  "title": "worker.bats: the sun-path test's && list of checks can hide a failed check",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is wrong\n\nIn tests/worker.bats, the sun-path test \"sun-path.bash passes run 4's boot dir as the run script's own TMPDIR, and stops at the old form with nix-vm.XXXXXXXXXX in it\" checks its two path lengths with one line: `[ \"${#now}\" -le 107 ] && [ \"${#old}\" -gt 107 ]`. bats stops a test at a failed command, but bash's errexit does not stop at a failed command before the last `&&` of a list. So if the first check fails, the test goes on and can pass.\n\n## Where it came from\n\nThe dev reds of run 8's measure bank, 2026-12-09 about 08:44Z. Test J of that bank had the same form, and a planted defect (dc:55) did not make it fail. The bank's fix put each check on its own line. cc and vc asked for this line of the base to be its own issue, out of that bank's scope.\n\n## Fix\n\nPut each check on its own line. No other `&&` list of checks in tests/*.bats on main at dca3c3ec has this form: each other list ends in `|| {`, or is the last command of a helper whose status its caller reads.\n"
+}
