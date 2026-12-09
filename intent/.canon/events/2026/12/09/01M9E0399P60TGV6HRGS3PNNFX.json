@@ -1,0 +1,16 @@
+{
+  "id": "01M9E0399P60TGV6HRGS3PNNFX",
+  "ts": "2026-12-09T18:12:21.430Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 8 (notice 10 at 2d598a9b, one boot of 600 s) measured: KVM made the VM, but the guest found its root disk at about 513 s (run 7: about 74 s). The cause was on the host side: prl_vm_app took 330% of rhadamanth's CPU with kovacs's guest idle (the Desk, 11:51:57Z). hv rebooted kovacs's guest by 12:07Z, and the Desk's quiet reads after it were 5.6%, 8.9%, and 6.7% (12:18:54Z to 12:21:04Z). Later, prl_vm_app started again as pid 91010 at 16:39:41Z. Run 9, by hv's decisions 222 and 230: branch dc/run9 in dc's scratch, rebased onto main ba9ae371 with no conflict: c84dfdce (the four stop fixes) and 08a0f8e5 (2 vCPUs, load.tsv each 10 s and vmstat 5 for each boot). cc's paper YES on both. The dev reds passed 15 of 15 as planned (slot 01M9DZ97, 17:59:06Z to 18:06:19Z). The chain runs in slot 01M9DZSB from 18:07:31Z. Notice 11 is on paper in dc's scratch (run9/notice): draft 3a89a082 with vc's YES, reads R1 to R8, the hold while prl_vm_app is above 50%, and the sampler host-load.zsh from the copy to A's end. The fill script, vm-run.zsh (71fc3471), the wrapper's template, pre-ask.zsh, start-sampler.zsh, and launch-run9.zsh are written, and the fill passed a try on 08a0f8e5. Next: vc's landing, the fill, cc's paper read, the Desk's relay, kovacs-sysadm's ACK, and run 9 alone after the other project's work."
+  }
+}

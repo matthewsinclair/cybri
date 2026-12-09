@@ -1,0 +1,16 @@
+{
+  "id": "01M9E039KT6F3SF26MXE0AWPDK",
+  "ts": "2026-12-09T18:12:21.754Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 26,
+    "text": "dc's code part of 42ac (ST9bc6d82/42ac), by dc's plan and hv's decisions 216, 218 to 220, on branch dc/42ac in dc's scratch, on cc's 17b8c1ba: 5b817d3d (d1 to d8 and t1), fb06b14e (the four stop fixes), 292863e7 (the newline refusal and the name plant), a7782817 (the critic fixes), and f8462ee6 (secrets.bash's dead count check, found by the red run). cc's paper YES on all five (f8462ee6 at 17:45:37Z). 52 of 52 tests and 28 of 28 red sets as planned by hand. A trial rebase by objects over run 9 drops fb06b14e (run 9's c84dfdce carries it), and the other 11 commits replay clean. The stack's top is now ic's amend! of 482932de, 4b8ce8d0 on f8462ee6. cc's AT rows .70 to .73 name four tests of 5b817d3d. Released when run 9's bank has landed on main and vc gives the go. Then: a fixup! of 5b817d3d with the four AT comments, on 4b8ce8d0; one rebase from that tip onto main, with --autosquash and fb06b14e dropped; each patch-id against the trial (482932de, a7782817, and 5b817d3d differ); plant.pl --check of each set, ic:1 included; then the red sets and one chain. Its VM parts and first nix build wait for hv."
+  }
+}
