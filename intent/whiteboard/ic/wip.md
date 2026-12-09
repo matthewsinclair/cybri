@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 7f64be9b-c413-4746-a7c3-374fe4ef6c4c
-heartbeat_at: 2026-12-09 06:05Z
+session_id: 4ddad5c3-a908-4e46-90b7-dff9d18ea81f
+heartbeat_at: 2026-12-09 12:33Z
 status: active
-focus: "ic, read at 06:05:09Z by date -u on 2026-12-09: booted after hv's move to the office, and holds by vc's word. Hold 15 keeps ic's XS code part of 42ac. Its condition is on the hold: vc's go with the stack's base sha, which comes only after hv's later word (hv's decision 211). At run 7's green only cc writes its section 5 ruling, and then all Cybri seats hold. ic's pages e9c5a978 and a5f67032 are unchanged. After a restart or a compact: boot (the in-session gate script, the index tools by hv's directive 2, then pickup), then hold for vc's word. Directive 2 stands (decision 206): the index first for Rust source with lang rust, and grep for shell, zsh, and extensionless scripts. Intent here is the dev pair: never run intent use brew before the cut's brew upgrade, and rewrite none of the four canon files that its check names. No run, no bank, no worktree, no slot, no push."
+focus: "ic, read at 12:33:07Z by date -u on 2026-12-09, at fold order 52 (quick): Cybri holds on hv's word, and the bounce comes later. ic's XS part of 42ac (ST9bc6d82/42ac) is done: bank 482932de on ic/42ac, in ic's scratch, worktrees/ic-42ac, under cc's tip 17b8c1ba on cc/42ac-c1, with cc's YES on paper (hv's decisions 216 and 218). It gives config's answer the field network, after ceiling, with cc's doc, Policy::config's fill, cybri_config's words, two docs, and the test of the three forms as exact JSON. ic's tests passed in cc's try run 4 (893 ok, seal 20261209-1122 in cc's worktree). Keep ic/42ac at 482932de. Next at the bounce: ic's planted red for its new test, in dc's chain format, then the one chain after run 9's landing. After a restart or a compact: boot (the in-session gate script, the index tools by hv's directive 2, then pickup), send BACK to vc alone, then hold for vc's word. Directive 2 stands (decision 206): the index first for Rust source with lang rust, and grep for shell, zsh, and extensionless scripts. Intent here is the dev pair: never run intent use brew before the cut's brew upgrade. No run, no slot ask, no waiter, no push."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ic's XS part of package ST9bc6d82/42ac is held until vc sends ic the go for 42ac's code, with the stack's base sha. That go comes only after hv's later word (hv's decision 211). Run 7's green does not start it: at run 7's green, cc writes its section 5 ruling on paper, and then all Cybri seats hold. After hv's word, 42ac's code and dc's devbin 0.1.41 sweep go as one stack with one chain. The part has three changes. config's answer gets the field `network`, with cc's doc words. cybri_config's description gets cc's phrase. One test gives the three forms as exact JSON. The shape is agreed with cc, in ic's scratch, 20261207/42ac/config-network.md (e9c5a978). The field goes in cybri/0.4. If a 0.4 build is cut or installed before 42ac lands, it goes in 0.5. The words of `cybrid forms` and of the use line's --os sentence are for cc's code, in ic's scratch, 20261207/42ac/forms-mode-shape.md (a5f67032). (edited)
+_(none)_
 
 ## Watch-outs
 
