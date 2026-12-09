@@ -1927,6 +1927,14 @@
       "text": "Cybri holds while Intent's build runs, and stays held until hv is at home (ST9bc6d82). hv typed in vc's window, read at 11:55:30Z by date -u: \"Hold for now as the intent build is running ...\". vc stopped each new slot ask; cc stopped its dev run of 42ac's red sets (sets cc:1 and cc:2 as planned, cc:3 to cc:5 not run). Then hv answered in a dialog in the Desk's window, by 12:27:32Z by date -u, relayed by the Desk: \"I need to move soon, so the cybri work can stay held and continue at home later.\" Held: run 9's bank (dc/run9, d96cb314 and e2344d16, cc's paper YES, build green) before its dev reds and chain; 42ac's stack (tip 17b8c1ba with dc's a7782817 on it) before its red sets and chain. Kovacs: hv rebooted the guest; prl_vm_app fell from 330% (11:51:57Z) to 5.6% to 8.9% (12:18Z to 12:21Z). Source: hv, in vc's window and the Desk's dialog. Wording: hv's words in double quotes, the rest vc's.",
       "state": "live",
       "recorded_at": "2026-12-09T12:28:13.375Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 224,
+      "text": "Ephemeral files never go in the projects directory (hv's decision 18 restated, for every Claude). hv's words in the Desk's window at 12:46:33Z on 2026-12-09, relayed by the Desk in close order 53 (12:46:51Z) and read by vc at 12:47:17Z by date -u, with the two paths replaced by their names: \"I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN [the projects directory]. Use [the scratch directory]/{{prj}}-{{claudename}}/ to write out ephemeral gumpf.\" For Cybri: each seat writes worktrees, evidence, drivers, run logs, and probes in its own scratch (cybri-<seat>), never beside the project. vc checked at 12:47Z: no Cybri directory in the projects directory outside the project, and all five worktrees are in seats' scratch. vc passed the rule to cc, ic, and dc at 12:47:31Z.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:48:24.874Z"
     }
   ],
   "sent": [],

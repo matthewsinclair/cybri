@@ -1,0 +1,15 @@
+{
+  "id": "01M9DDJ49AVN2XZA3KH3HTRPQG",
+  "ts": "2026-12-09T12:48:24.874Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Ephemeral files never go in the projects directory (hv's decision 18 restated, for every Claude). hv's words in the Desk's window at 12:46:33Z on 2026-12-09, relayed by the Desk in close order 53 (12:46:51Z) and read by vc at 12:47:17Z by date -u, with the two paths replaced by their names: \"I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN [the projects directory]. Use [the scratch directory]/{{prj}}-{{claudename}}/ to write out ephemeral gumpf.\" For Cybri: each seat writes worktrees, evidence, drivers, run logs, and probes in its own scratch (cybri-<seat>), never beside the project. vc checked at 12:47Z: no Cybri directory in the projects directory outside the project, and all five worktrees are in seats' scratch. vc passed the rule to cc, ic, and dc at 12:47:31Z."
+  }
+}
