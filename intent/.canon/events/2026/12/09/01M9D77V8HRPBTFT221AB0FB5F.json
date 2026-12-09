@@ -1,0 +1,15 @@
+{
+  "id": "01M9D77V8HRPBTFT221AB0FB5F",
+  "ts": "2026-12-09T10:57:56.497Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Go for run 8 of package 2bc7's VM proof by notice 10 (ST9bc6d82/2bc7, revision 2d598a9b, one boot that measures). hv typed \"go\" in dc's window at 10:57:26Z by dc's session record, as the answer to dc's go line, which vc set: \"Go for run 8 by notice 10: copy now, then A to C alone after kovacs-sysadm's ACK and the Desk's grant.\" dc copied the bundle (4b4eb534) and vm-run.zsh (22ffd55f) to kovacs at 10:57:35Z by date -u, and kovacs's sums match the notice. Calls A to C wait for kovacs-sysadm's checks of the copy, its ACK, and the Desk's grant, with no other run beside run 8. Source: hv, in dc's window. Wording: dc's line, the rest vc's."
+  }
+}

@@ -1903,6 +1903,14 @@
       "text": "cc writes 42ac's parts c2, c3, and c4 now too (ST9bc6d82/42ac). It widens decision 218. vc asked hv in vc's window, asked at 10:50:53Z and answered at 10:54:34Z by vc's session record: \"cc writes all (Recommended)\". That option: cc writes c2 (the network proxy in cymgr), c3, and c4 (the sandbox launcher, by option A, bubblewrap) now in its worktree, after its paper read of ic's part; no build until run 8 ends; all of 42ac's code goes in one stack and one chain. The other option was \"Stop after c1\". Stack order set by vc: b9d115a8, cc's c1 (baccfe88, 99563725), ic's part (482932de, cc's paper YES), cc's c2 to c4, then dc's parts. Source: hv, in vc's window. Wording: vc's.",
       "state": "live",
       "recorded_at": "2026-12-09T10:54:50.473Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 221,
+      "text": "Go for run 8 of package 2bc7's VM proof by notice 10 (ST9bc6d82/2bc7, revision 2d598a9b, one boot that measures). hv typed \"go\" in dc's window at 10:57:26Z by dc's session record, as the answer to dc's go line, which vc set: \"Go for run 8 by notice 10: copy now, then A to C alone after kovacs-sysadm's ACK and the Desk's grant.\" dc copied the bundle (4b4eb534) and vm-run.zsh (22ffd55f) to kovacs at 10:57:35Z by date -u, and kovacs's sums match the notice. Calls A to C wait for kovacs-sysadm's checks of the copy, its ACK, and the Desk's grant, with no other run beside run 8. Source: hv, in dc's window. Wording: dc's line, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:57:56.497Z"
     }
   ],
   "sent": [],
