@@ -1,0 +1,16 @@
+{
+  "id": "01M9DCPAQH7ZND0HTE1CE3RRVD",
+  "ts": "2026-12-09T12:33:13.969Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 8 (notice 10 at 2d598a9b, one boot of 600 s) measured: KVM made the VM, but the guest found its root disk at about 513 s (run 7: about 74 s). The cause was on the host side: prl_vm_app burned 330% of rhadamanth's CPU with kovacs's guest idle (the Desk, 11:51:57Z). hv rebooted kovacs's guest by 12:07Z, and the Desk's quiet reads after it were 5.6%, 8.9%, and 6.7% (12:18:54Z to 12:21:04Z). Run 9 by hv's decision 222: a bank on main b9d115a8, branch dc/run9 in dc's scratch: d96cb314 (the four stop fixes) and e2344d16 (cores 2, load.tsv each 10 s and vmstat 5 for each boot). cc's paper YES on both (11:42:44Z). 47 of 47 tests and 15 of 15 red sets as planned by hand. Build slot 01M9DAA3 green (11:55:50Z). HELD on hv's word (Cybri goes on at home later). Next on vc's word: the dev reds, the chain, vc's landing, notice 11 (points on paper in dc's scratch: R6 for run 8's store names, the reboot, the quiet reads, a pre-ask hold above 50%, and the rhadamanth sampler from the copy check to A's end), kovacs-sysadm's ACK, hv's go typed in dc's window, then run 9 alone."
+  }
+}

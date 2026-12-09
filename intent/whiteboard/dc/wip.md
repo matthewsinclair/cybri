@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 96cc06ff-d6e9-4fbf-9959-7805f5d3c23e
-heartbeat_at: 2026-12-09 09:31Z
+session_id: 5c60d0f1-960f-420b-82eb-87bfd516b5f0
+heartbeat_at: 2026-12-09 12:33Z
 status: active
-focus: "dc, read at 09:31:13Z by date -u on 2026-12-09: run 8's bank 4dd53ed7 on dc/run8-measure, chain GREEN at 09:30:34Z. Next: vc's landing, the sun-path && issue, notice 10 after the Intent cut's kovacs leg, kovacs-sysadm's ACK, and hv's go typed in dc's window."
+focus: "dc restart note, at 12:33:21Z by date -u on 2026-12-09, fold order 52: HELD on hv's word; Cybri goes on at home later. Run 9 (decision 222) is a bank on main b9d115a8, dc/run9 in dc's scratch: d96cb314 (stop fixes) and e2344d16 (cores 2, the load record). Build green (slot 01M9DAA3), cc's YES, 15 of 15 reds by hand. Next on vc's word: its dev reds, the chain, vc's landing, notice 11 (R6, the reboot, quiet reads 5.6% to 8.9% after 330%, hold above 50%), kovacs-sysadm's ACK, hv's go in dc's window, run 9 alone. 42ac: dc/42ac at f8462ee6 (a7782817 plus the dead check's removal) on cc's 17b8c1ba waits for run 9's landing, a rebase, the red sets, and one chain. Nothing pushed."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- 2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 7 (notice 9 at 9a5b5e9e) was RED at the first boot: no boot report in 1800 s, and the measure missed nixpkgs' wrapped qemu (.qemu-system-aarch64-wrapped). Run 8 by hv's decision 213 ("Fix measure, one boot"), by cc's rules of 07:41:08Z and its rulings of 07:42:07Z to 07:43:42Z. The bank is 4dd53ed7 on dc/run8-measure, parent main 5b47c845, one commit: is_qemu by base name, the tree list on a miss, the KVM fds that decide KVM or emulation (with /dev/kvm and the vCPU thread names as reads that can disagree), an early line per boot, a speed line, and --one-boot <s>, whose END says MEASURE ONLY. Try 01M9CWCX: 41 of 41. cc's paper YES on 56d34035 (08:25:48Z), and it holds for 4dd53ed7 (08:45:43Z, tests only: test J's && checks on their own lines after the first dev reds had 56 of 57). Dev reds 01M9CZNE02BK: 57 of 57 (END 09:06:03Z). Chain 01M9CZNE0ESJ GREEN (END 09:30:34Z): reds 57 of 57, check all 0, test all 0 (RUST 853, SHELL 104 passed, 15 skipped), the tree clean. Next: vc's landing, the sun-path && issue (worker.bats line 412, from cc), notice 10 (one boot of 600 s, run 8's vm-run.zsh sha256 22ffd55f) after the Intent cut's kovacs leg (hv, 08:37Z), kovacs-sysadm's ACK, and hv's go typed in dc's window. Out of scope: I439bb29, I3083a6a, I57d63f7, I3f3f62f, cybri-repos, and the bounds. (edited)
+- 2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 8 (notice 10 at 2d598a9b, one boot of 600 s) measured: KVM made the VM, but the guest found its root disk at about 513 s (run 7: about 74 s). The cause was on the host side: prl_vm_app burned 330% of rhadamanth's CPU with kovacs's guest idle (the Desk, 11:51:57Z). hv rebooted kovacs's guest by 12:07Z, and the Desk's quiet reads after it were 5.6%, 8.9%, and 6.7% (12:18:54Z to 12:21:04Z). Run 9 by hv's decision 222: a bank on main b9d115a8, branch dc/run9 in dc's scratch: d96cb314 (the four stop fixes) and e2344d16 (cores 2, load.tsv each 10 s and vmstat 5 for each boot). cc's paper YES on both (11:42:44Z). 47 of 47 tests and 15 of 15 red sets as planned by hand. Build slot 01M9DAA3 green (11:55:50Z). HELD on hv's word (Cybri goes on at home later). Next on vc's word: the dev reds, the chain, vc's landing, notice 11 (points on paper in dc's scratch: R6 for run 8's store names, the reboot, the quiet reads, a pre-ask hold above 50%, and the rhadamanth sampler from the copy check to A's end), kovacs-sysadm's ACK, hv's go typed in dc's window, then run 9 alone. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-- dc's code part of 42ac (ST9bc6d82/42ac), by dc's plan (sha256 7bfeb01c, which takes cc's addendum 1 to its rulings): the module, its tests, and the VM proof. dc's devbin 0.1.41 sweep goes with it, and the fixes of issues I439bb29, I3083a6a, and I57d63f7 from the second critic pass on 2bc7's fix, and of issue I3f3f62f from kovacs-sysadm's note in its ACK of notice 9 (about 06:44Z), each before the next VM run on kovacs. hv approved the plan and set 42ac to L (hv's decision 201). By hv's decision 211, all Cybri seats hold after run 7's green. Released when four things are true: 2bc7's VM proof is green (run 7, by hv's decision 208); cc has written its section 5 ruling on a task's own account; hv has given the later word for 42ac's code (decision 211); and vc gives the go with the stack's base sha. Then 42ac's code, the 0.1.41 sweep, and the four fixes go as one stack with cc and ic, with one proof chain on rhadamanth, one build-only call on kovacs, and one recorded VM run on kovacs by a later notice on a later day. (edited)
+- dc's code part of 42ac (ST9bc6d82/42ac), by dc's plan and hv's decisions 216, 218 to 220, written on branch dc/42ac in dc's scratch, on cc's 17b8c1ba: 5b817d3d (d1 to d8 and t1), fb06b14e (the four stop fixes), 292863e7 (the newline refusal and the name plant), a7782817 (the critic fixes), and f8462ee6 (secrets.bash's dead count check, found by the red run). cc's paper YES on the first four. 52 of 52 tests and 28 of 28 red sets as planned by hand. Released when run 9's bank has landed on main and vc gives the go for the rebase. Then the rebase over the landed stop fixes, the red sets again, and one chain. Its VM parts and first nix build wait for hv. (edited)
 
 ## Watch-outs
 
