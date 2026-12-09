@@ -1,0 +1,16 @@
+{
+  "id": "01M9CPFJ65AY5HBC5PSM9XDDQX",
+  "ts": "2026-12-09T06:05:03.558Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "ic's XS part of package ST9bc6d82/42ac is held until vc sends ic the go for 42ac's code, with the stack's base sha. That go comes only after hv's later word (hv's decision 211). Run 7's green does not start it: at run 7's green, cc writes its section 5 ruling on paper, and then all Cybri seats hold. After hv's word, 42ac's code and dc's devbin 0.1.41 sweep go as one stack with one chain. The part has three changes. config's answer gets the field `network`, with cc's doc words. cybri_config's description gets cc's phrase. One test gives the three forms as exact JSON. The shape is agreed with cc, in ic's scratch, 20261207/42ac/config-network.md (e9c5a978). The field goes in cybri/0.4. If a 0.4 build is cut or installed before 42ac lands, it goes in 0.5. The words of `cybrid forms` and of the use line's --os sentence are for cc's code, in ic's scratch, 20261207/42ac/forms-mode-shape.md (a5f67032)."
+  }
+}
