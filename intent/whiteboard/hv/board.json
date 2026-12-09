@@ -1919,6 +1919,14 @@
       "text": "2bc7's next VM step after run 8 (ST9bc6d82, AC-2bc7c49e.1): run 9, one more measure. Run 8 (revision 2d598a9b, stamp 20261209T110206Z, MEASURE ONLY) found KVM in use (kvm fds vm 1, vcpus 4; threads KVM 4, TCG 0), but a slow guest: root disk at 513 s by the host, against about 74 s in run 7, and no login in 600 s. The guest's clock ran at about 0.4 of the host's. Run 8 recorded no load, so it cannot split nested KVM's cost, vCPU overcommit (cores 4 on kovacs's 4 CPUs), and the host's load. kovacs-sysadm's after-check was clean at 11:16:39Z by date -u. vc asked hv in vc's window, asked at 11:17:09Z and answered at 11:37:36Z by vc's session record: \"Run 9: 2 CPUs + load log (Recommended)\". That option: dc gives the test VM 2 CPUs and records the load on rhadamanth and kovacs every 10 s (S); one chain, notice 11, kovacs-sysadm's approval, hv's go in dc's window, and one 600 s boot, about 45 min alone. A fast boot keeps kovacs; a slow boot on an idle host means hv chooses a native host or the pool. The other options were \"Native KVM host\", \"Carry AC .1 to the pool\", and \"Longer bounds on kovacs\". vc puts run 9's change on top of 42ac's stack, so that one chain covers both. Source: hv, in vc's window. Wording: vc's.",
       "state": "live",
       "recorded_at": "2026-12-09T11:38:02.393Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 223,
+      "text": "Cybri holds while Intent's build runs, and stays held until hv is at home (ST9bc6d82). hv typed in vc's window, read at 11:55:30Z by date -u: \"Hold for now as the intent build is running ...\". vc stopped each new slot ask; cc stopped its dev run of 42ac's red sets (sets cc:1 and cc:2 as planned, cc:3 to cc:5 not run). Then hv answered in a dialog in the Desk's window, by 12:27:32Z by date -u, relayed by the Desk: \"I need to move soon, so the cybri work can stay held and continue at home later.\" Held: run 9's bank (dc/run9, d96cb314 and e2344d16, cc's paper YES, build green) before its dev reds and chain; 42ac's stack (tip 17b8c1ba with dc's a7782817 on it) before its red sets and chain. Kovacs: hv rebooted the guest; prl_vm_app fell from 330% (11:51:57Z) to 5.6% to 8.9% (12:18Z to 12:21Z). Source: hv, in vc's window and the Desk's dialog. Wording: hv's words in double quotes, the rest vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:28:13.375Z"
     }
   ],
   "sent": [],
