@@ -1911,6 +1911,14 @@
       "text": "Go for run 8 of package 2bc7's VM proof by notice 10 (ST9bc6d82/2bc7, revision 2d598a9b, one boot that measures). hv typed \"go\" in dc's window at 10:57:26Z by dc's session record, as the answer to dc's go line, which vc set: \"Go for run 8 by notice 10: copy now, then A to C alone after kovacs-sysadm's ACK and the Desk's grant.\" dc copied the bundle (4b4eb534) and vm-run.zsh (22ffd55f) to kovacs at 10:57:35Z by date -u, and kovacs's sums match the notice. Calls A to C wait for kovacs-sysadm's checks of the copy, its ACK, and the Desk's grant, with no other run beside run 8. Source: hv, in dc's window. Wording: dc's line, the rest vc's.",
       "state": "live",
       "recorded_at": "2026-12-09T10:57:56.497Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 222,
+      "text": "2bc7's next VM step after run 8 (ST9bc6d82, AC-2bc7c49e.1): run 9, one more measure. Run 8 (revision 2d598a9b, stamp 20261209T110206Z, MEASURE ONLY) found KVM in use (kvm fds vm 1, vcpus 4; threads KVM 4, TCG 0), but a slow guest: root disk at 513 s by the host, against about 74 s in run 7, and no login in 600 s. The guest's clock ran at about 0.4 of the host's. Run 8 recorded no load, so it cannot split nested KVM's cost, vCPU overcommit (cores 4 on kovacs's 4 CPUs), and the host's load. kovacs-sysadm's after-check was clean at 11:16:39Z by date -u. vc asked hv in vc's window, asked at 11:17:09Z and answered at 11:37:36Z by vc's session record: \"Run 9: 2 CPUs + load log (Recommended)\". That option: dc gives the test VM 2 CPUs and records the load on rhadamanth and kovacs every 10 s (S); one chain, notice 11, kovacs-sysadm's approval, hv's go in dc's window, and one 600 s boot, about 45 min alone. A fast boot keeps kovacs; a slow boot on an idle host means hv chooses a native host or the pool. The other options were \"Native KVM host\", \"Carry AC .1 to the pool\", and \"Longer bounds on kovacs\". vc puts run 9's change on top of 42ac's stack, so that one chain covers both. Source: hv, in vc's window. Wording: vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-09T11:38:02.393Z"
     }
   ],
   "sent": [],
