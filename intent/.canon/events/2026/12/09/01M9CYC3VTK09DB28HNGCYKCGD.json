@@ -1,0 +1,15 @@
+{
+  "id": "01M9CYC3VTK09DB28HNGCYKCGD",
+  "ts": "2026-12-09T08:22:59.194Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of main to both remotes, with run 7's fix 9a5b5e9e (ST9bc6d82/2bc7). hv typed \"Push main: do it\" in vc's window, read at 08:22:20Z by date -u. vc pushed efbc415c by bin/devbin push-scanned at 08:22:51Z: 21 commits, one of them code (9a5b5e9e), scan clean, upstream and local at efbc415c. In the same message hv typed \"Run 8: go\" in vc's window. Run 8's go stays open: run 8 has no landed bank, no notice 10, and no ACK yet, and by decision 212 the go is typed in dc's window after kovacs-sysadm's ACK. Wording: vc's, with hv's words in double quotes."
+  }
+}
