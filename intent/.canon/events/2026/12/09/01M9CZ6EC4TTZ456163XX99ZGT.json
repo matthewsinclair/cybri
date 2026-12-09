@@ -1,0 +1,15 @@
+{
+  "id": "01M9CZ6EC4TTZ456163XX99ZGT",
+  "ts": "2026-12-09T08:37:21.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Run 8 of package 2bc7's VM proof waits for the Intent 3.7.0 cut (ST9bc6d82/2bc7). hv chose in the Desk's dialog at 08:37Z by date -u, and gladstone-desk relayed it to vc: the cut goes now, and run 8 runs after the cut's END. The cut holds heavy work and a kovacs leg, and run 8 runs alone. Cybri's reds, chain, landing, and notice 10 go on as planned. The Desk relays notice 10 to kovacs-sysadm only after the cut's kovacs leg ends. Run 8's go is still hv's, typed in dc's window after kovacs-sysadm's ACK. Wording: the Desk's relay, put in vc's words."
+  }
+}
