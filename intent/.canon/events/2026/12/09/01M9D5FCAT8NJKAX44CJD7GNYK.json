@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5FCAT8NJKAX44CJD7GNYK",
+  "ts": "2026-12-09T10:27:06.202Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "42ac's code starts now, for ic and dc (ST9bc6d82/42ac). It ends decision 211's hold on 42ac's code. hv typed \"Ok, we're back and on a fresh account with 0% used. Let's crack on.\" in ic's window. ic asked hv in a question dialog whether that is the later word of decision 211 for ic's XS part, and hv answered \"Write 42ac now (Recommended)\" (ic read it at 10:24:47Z by date -u). That option: ic writes its XS part in its own worktree, books a slot after the cut's END, and puts it in one stack and one chain with dc's devbin 0.1.41 sweep. vc then asked hv in vc's window whether this starts dc's part too, asked at 10:25:12Z and answered at 10:26:36Z by vc's session record: \"dc writes too (Recommended)\". That option: dc and ic write their parts now, in worktrees, with no build or test until the cut ends; run 8 comes first when notice 10 moves; one stack and one chain after the cut; 42ac's VM proof on kovacs waits for hv's choice after run 8. dc's part is hold 26: the module, its tests, the devbin 0.1.41 sweep, and the fixes of I439bb29, I3083a6a, I57d63f7, and I3f3f62f. Source: hv, in ic's window and in vc's window. Wording: hv's words in double quotes, the rest vc's."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5FCCNDFPSFH93AGT7SK60",
+  "ts": "2026-12-09T10:27:06.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Push of main with run 8's measure fix 2d598a9b (ST9bc6d82/2bc7). vc asked hv in vc's window, in the same dialog as decision 216, and hv answered \"Push now (Recommended)\" at 10:26:36Z by vc's session record. vc pushed b9d115a8 by bin/devbin push-scanned at 10:26:41Z by date -u: 4 commits, one of them code (2d598a9b), scan clean, both remotes at b9d115a8. Source: hv, in vc's window. Wording: vc's."
+  }
+}
