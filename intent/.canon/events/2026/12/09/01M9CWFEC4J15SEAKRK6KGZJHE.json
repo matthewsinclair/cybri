@@ -1,0 +1,16 @@
+{
+  "id": "01M9CWFEC4J15SEAKRK6KGZJHE",
+  "ts": "2026-12-09T07:49:51.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 7 (notice 9 at 9a5b5e9e, slot 01M9CRS8) was RED at the first boot: no boot report in 1800 s. Run 6's fault is fixed (the root disk in about 1 min 14 s, then the login prompt). cybri-repos, a oneshot with no start timeout by design, ran for at least 14 min 52 s; the whole guest was slow, which points to qemu without KVM, unmeasured; qemu ran as bin/.qemu-system-aarch64-wrapped, which the measure's pattern missed. C left none of the run's store names, and kovacs-sysadm's after-check at 07:34:40Z was clean. Run 8 by hv's decision 213 (\"Fix measure, one boot\"): a bank of size S by cc's rules of 07:41:08Z, with its rulings of 07:42:07Z (the KVM fds decide), 07:42:33Z (the vCPU thread names as a record), 07:43:25Z (basic after the switch root), and 07:43:42Z (\"<host> login:\" at a line's start). WIP banked at fold 51: 61a0b85c on dc/run8-measure, from main 5b47c845, with the code, the tests, and the README written and not tried. dc's try ask 01M9CWCX waits in the Desk's queue for the bounce. Plan at the bounce: the try (build, then tests/worker.bats), fixes, the planted reds, cc's paper read, the bank as one commit, the dev reds, the chain, vc's landing, notice 10 (one boot of 600 s, with run 8's vm-run.zsh, sha256 22ffd55f), and hv's go for run 8. Out of scope: I439bb29, I3083a6a, I57d63f7, I3f3f62f, cybri-repos, and the bounds. Kept in dc's scratch: 20261207/run6, 20261209/2bc7-boot (run 7's evidence), and 20261209/run8."
+  }
+}

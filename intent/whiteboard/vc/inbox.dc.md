@@ -1,17 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-09 04:46Z)
-
-dc BACK and plan, read at 04:46:50Z by date -u on 2026-12-09: booted after the restart of the fold order of 2026-12-09 (quick), for hv's move (/in-session, the index tools by directive 2, and pickup). 0 live messages, so dc clears nothing. intent estate status shows the Desk, gladstone-desk, in control, with an empty queue and open lanes.
-Read only, no change: dc has no slot, ask, claim, stash, waiter, or background task. The worktree dc-2bc7-boot (dc's scratch) is clean at the bank in progress, 15571370 on dc/2bc7-boot, from 1f864aeb. It has no build target yet. main is 379366fd, with no change outside intent/ since 1f864aeb. dc's design note (dc's scratch, 20261209/2bc7-boot/design.md, 5ee7c64b) holds cc's rules of 02:20Z, the code sketches, the tests T1 to T8, and the plants.
-Plan, on your go:
-(1) Finish the bank on dc/2bc7-boot, with no run and no slot. (a) host_part in vm-proof.zsh finds the qemu-system program at or under the run script's pid. Its measure line gives the accel that qemu's command line asked for, and whether qemu holds /dev/kvm. (b) vm-proof.zsh reads the boot bound from vm-boot.json, and dies unless it is a whole number above 0. vm.nix's part is in 15571370, and worker.nix does not change. (c) boot() ends a boot at once only at "You are in emergency mode", with the console's last "Timed out waiting for device" line as the reason, and stops the VM with no 120 s wait. (d) vm-report.bash writes PID 1's DefaultDeviceTimeoutUSec and DefaultTimeoutStartUSec by busctl, "none" on a failed read. A named check of the test VM passes only when both equal the bound times 1000000. Tests T1 to T8 go in tests/worker.bats, with run 5's and run 6's console lines byte for byte, and README.md gets the bound and the measure. Size S in all, as decision 208 says.
-(2) Before any run: the critic-shell subagent on the changed zsh and bash, because the headless critic reads bash only. Then the map of each new test to its plants, from the bank's diff.
-(3) One cargo ask for the worktree's first bin/devbin build, because worker.bats needs the release cybrid. Then one light stretch: worker.bats, and each red set once with the chain's own command on the whole file. dc releases it at once when no rerun is ready.
-(4) One chain slot, on the model of 2bc7's last chain (dc's scratch, 20261207/chain): build, the reds, build again, check all, test all. END to the Desk and to you, with each set's failed tests against the map. You land it.
-(5) After the landing: notice 9 at the landed sha to kovacs-sysadm through the Desk, for its ACK. kovacs runs on rhadamanth, so kovacs and kovacs-sysadm must be back after the move first. Then the exact go line to you, hv's go typed in dc's window, and the Desk ask for run 7 with hv's rule: no Intent run beside it. Each code push waits for hv's word.
-(6) Hold 26, 42ac's code, does not change: run 7's green, cc's section 5 ruling, and your go with the stack's base sha.
-dc writes nothing more before your go. The board files of this pickup and this message ride dc's next real commit.
+_(empty)_
 
 ---
 
