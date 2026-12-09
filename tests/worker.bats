@@ -507,28 +507,119 @@ proc_cmdline() {
   printf '%s\0' "$@" >"$d/cmdline"
 }
 
+# proc_threads <pid> <name>...: the threads of a process of the fake /proc,
+# each with its comm, as task/<n>/comm.
+proc_threads() {
+  local d="$T/proc/$1/task" name i=0
+  shift
+  for name in "$@"; do
+    mkdir -p "$d/$i"
+    printf '%s\n' "$name" >"$d/$i/comm"
+    i=$((i + 1))
+  done
+}
+
 # Programs of the fake /proc, by the forms of nixpkgs 26.11's store paths.
+# The kernel gives a running qemu's program as the wrapped file, which the
+# compiled wrapper qemu-system-aarch64 execs (kovacs-sysadm's ls of run 7's
+# qemu, 2026-12-09 07:31:33Z).
 PYTHON=/nix/store/00000000000000000000000000000000-python3-3.14.0/bin/python3.14
-QEMU=/nix/store/00000000000000000000000000000000-qemu-host-cpu-only-10.1.2/bin/qemu-system-aarch64
+QEMU=/nix/store/00000000000000000000000000000000-qemu-host-cpu-only-11.1.2/bin/qemu-system-aarch64
+QEMU_WRAPPED=/nix/store/00000000000000000000000000000000-qemu-host-cpu-only-11.1.2/bin/.qemu-system-aarch64-wrapped
 VIRTIOFSD=/nix/store/00000000000000000000000000000000-virtiofsd-1.13.2/bin/virtiofsd
+# qemu's KVM fds for a VM of 4 vCPUs.
+KVM_FDS=('anon_inode:kvm-vm' 'anon_inode:kvm-vcpu:0' 'anon_inode:kvm-vcpu:1' 'anon_inode:kvm-vcpu:2' 'anon_inode:kvm-vcpu:3')
 
 @test "vm-proof.zsh's host part names the qemu under the run script, the accel that it asks for, and that it holds /dev/kvm" {
   proc_entry 100 1 "$PYTHON" /dev/null 'pipe:[7]'
-  proc_entry 101 100 "$QEMU" /dev/null /dev/kvm 'anon_inode:kvm-vm'
+  proc_entry 101 100 "$QEMU" /dev/null /dev/kvm "${KVM_FDS[@]}"
   proc_cmdline 101 qemu-system-aarch64 -machine virt,gic-version=max,accel=kvm:tcg -cpu max -m 6144
   proc_entry 102 100 "$VIRTIOFSD" /dev/null
   # A qemu outside the run script's tree. Its pid sorts first in $proc.
   proc_entry 1000 1 "$QEMU" /dev/kvm
   proc_cmdline 1000 qemu-system-aarch64 -accel tcg
-  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part >"$T/fns.zsh"
   proof_zsh "proc=$T/proc vm_pid=100; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 101, under python3.14 pid 100): asked for accel kvm:tcg; holds /dev/kvm: yes" ]
+  [ "$output" = "qemu-system-aarch64 (pid 101, under python3.14 pid 100): asked for accel kvm:tcg; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none" ]
+}
+
+@test "vm-proof.zsh's host part finds nixpkgs' wrapped qemu, as run 7's qemu ran, and names its program as the kernel gives it" {
+  proc_entry 110 1 "$PYTHON" /dev/null
+  proc_entry 111 110 "$QEMU_WRAPPED" /dev/null /dev/kvm "${KVM_FDS[@]}"
+  proc_cmdline 111 qemu-system-aarch64 -machine virt,accel=kvm:tcg
+  proc_entry 112 110 "$VIRTIOFSD" /dev/null
+  fns_of "$WORKER/vm-proof.zsh" tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part >"$T/fns.zsh"
+  proof_zsh "proc=$T/proc vm_pid=110; host_part"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = ".qemu-system-aarch64-wrapped (pid 111, under python3.14 pid 110): asked for accel kvm:tcg; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none" ]
+}
+
+@test "vm-proof.zsh's is_qemu takes qemu-system-<arch> and its wrapped form by base name, and no other program" {
+  local name
+  fns_of "$WORKER/vm-proof.zsh" is_qemu >"$T/fns.zsh"
+  for name in "$QEMU" "$QEMU_WRAPPED" /x/bin/qemu-system-x86_64 qemu-system-aarch64 .qemu-system-aarch64-wrapped; do
+    proof_zsh "is_qemu '$name'"
+    printf 'qemu: %s %s\n' "$name" "$status"
+    [ "$status" -eq 0 ]
+  done
+  for name in /x/bin/qemu-img /x/bin/.qemu-img-wrapped /x/bin/xqemu-system-aarch64 /x/bin/qemu-system- \
+    /x/bin/qemu-system-aarch64-wrapped-x /x/bin/..qemu-system-aarch64 /x/bin/qemu-kvm "$PYTHON" "$VIRTIOFSD" ''; do
+    proof_zsh "is_qemu '$name'"
+    printf 'not qemu: %s %s\n' "$name" "$status"
+    [ "$status" -eq 1 ]
+  done
+}
+
+@test "vm-proof.zsh's host part tells KVM from emulation by qemu's KVM fds, and says when /dev/kvm or the vCPU threads disagree" {
+  local want=() i=0 pid
+  fns_of "$WORKER/vm-proof.zsh" tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part >"$T/fns.zsh"
+  # KVM: the KVM fds and /dev/kvm, and qemu 11's vCPU thread names.
+  proc_entry 120 1 "$QEMU_WRAPPED" /dev/kvm "${KVM_FDS[@]}"
+  proc_threads 120 .qemu-system-aa 'CPU 0/KVM' 'CPU 1/KVM' 'CPU 2/KVM' 'CPU 3/KVM'
+  want+=("kvm fds: vm 1, vcpus 4; vcpu threads: KVM 4, TCG 0")
+  # Emulation: no KVM fd, no /dev/kvm, and TCG's thread names.
+  proc_entry 121 1 "$QEMU_WRAPPED" /dev/null
+  proc_threads 121 .qemu-system-aa 'CPU 0/TCG' 'CPU 1/TCG' 'CPU 2/TCG' 'CPU 3/TCG'
+  want+=("kvm fds: vm 0, vcpus 0; vcpu threads: KVM 0, TCG 4")
+  # A probe: qemu opened /dev/kvm and emulates.
+  proc_entry 122 1 "$QEMU_WRAPPED" /dev/kvm
+  proc_threads 122 'CPU 0/TCG'
+  want+=("kvm fds: vm 0, vcpus 0; vcpu threads: KVM 0, TCG 1; kvm reads disagree")
+  # The KVM fds say KVM, and the thread names say TCG.
+  proc_entry 123 1 "$QEMU_WRAPPED" /dev/kvm "${KVM_FDS[@]}"
+  proc_threads 123 'CPU 0/TCG'
+  want+=("kvm fds: vm 1, vcpus 4; vcpu threads: KVM 0, TCG 1; kvm reads disagree")
+  # The KVM fds say emulation, and the thread names say KVM.
+  proc_entry 124 1 "$QEMU_WRAPPED" /dev/null
+  proc_threads 124 'CPU 0/KVM'
+  want+=("kvm fds: vm 0, vcpus 0; vcpu threads: KVM 1, TCG 0; kvm reads disagree")
+  # A VM fd with no vCPU fd is not a VM that KVM made.
+  proc_entry 125 1 "$QEMU_WRAPPED" /dev/kvm 'anon_inode:kvm-vm'
+  want+=("kvm fds: vm 1, vcpus 0; vcpu threads: none; kvm reads disagree")
+  # No thread names, eg an older qemu: none, which is never a disagreement.
+  proc_entry 126 1 "$QEMU_WRAPPED" /dev/kvm "${KVM_FDS[@]}"
+  proc_threads 126 .qemu-system-aa .qemu-system-aa
+  want+=("kvm fds: vm 1, vcpus 4; vcpu threads: none")
+  # No fd link that the driver can read.
+  proc_entry 127 1 "$QEMU_WRAPPED"
+  want+=("kvm fds: unknown; vcpu threads: none")
+  # The KVM fds say KVM, and qemu does not hold /dev/kvm.
+  proc_entry 128 1 "$QEMU_WRAPPED" /dev/null "${KVM_FDS[@]}"
+  want+=("kvm fds: vm 1, vcpus 4; vcpu threads: none; kvm reads disagree")
+  for pid in 120 121 122 123 124 125 126 127 128; do
+    proof_zsh "proc=$T/proc vm_pid=$pid; host_part"
+    printf '%s\n' "$output"
+    [ "$status" -eq 0 ]
+    [ "${output#*; kvm fds: }" = "${want[$i]#kvm fds: }" ]
+    i=$((i + 1))
+  done
 }
 
 @test "vm-proof.zsh's host part reads each accel form, and says no or unknown for /dev/kvm when qemu has no such fd or none at all" {
-  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part >"$T/fns.zsh"
   # Fds, and none of them /dev/kvm: emulation.
   proc_entry 200 1 "$PYTHON" /dev/null
   proc_entry 201 200 "$QEMU" /dev/null /dev/urandom
@@ -536,7 +627,7 @@ VIRTIOFSD=/nix/store/00000000000000000000000000000000-virtiofsd-1.13.2/bin/virti
   proof_zsh "proc=$T/proc vm_pid=200; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 201, under python3.14 pid 200): asked for accel tcg; holds /dev/kvm: no" ]
+  [ "$output" = "qemu-system-aarch64 (pid 201, under python3.14 pid 200): asked for accel tcg; holds /dev/kvm: no; kvm fds: vm 0, vcpus 0; vcpu threads: none" ]
   # No fd link that the driver can read: unknown.
   proc_entry 300 1 "$PYTHON" /dev/null
   proc_entry 301 300 "$QEMU"
@@ -544,41 +635,42 @@ VIRTIOFSD=/nix/store/00000000000000000000000000000000-virtiofsd-1.13.2/bin/virti
   proof_zsh "proc=$T/proc vm_pid=300; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 301, under python3.14 pid 300): asked for accel kvm:tcg; holds /dev/kvm: unknown" ]
+  [ "$output" = "qemu-system-aarch64 (pid 301, under python3.14 pid 300): asked for accel kvm:tcg; holds /dev/kvm: unknown; kvm fds: unknown; vcpu threads: none" ]
   # The run script's pid is qemu itself, eg an older run script that execs it.
-  proc_entry 400 1 "$QEMU" /dev/kvm
+  proc_entry 400 1 "$QEMU" /dev/kvm "${KVM_FDS[@]}"
   proc_cmdline 400 qemu-system-aarch64 -enable-kvm -M virt
   proof_zsh "proc=$T/proc vm_pid=400; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 400): asked for accel kvm; holds /dev/kvm: yes" ]
+  [ "$output" = "qemu-system-aarch64 (pid 400): asked for accel kvm; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none" ]
   # A command line that the driver cannot read, and one that asks for none.
-  proc_entry 401 1 "$QEMU" /dev/kvm
+  proc_entry 401 1 "$QEMU" /dev/kvm "${KVM_FDS[@]}"
   proof_zsh "proc=$T/proc vm_pid=401; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 401): asked for accel unknown; holds /dev/kvm: yes" ]
-  proc_entry 402 1 "$QEMU" /dev/kvm
+  [ "$output" = "qemu-system-aarch64 (pid 401): asked for accel unknown; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none" ]
+  proc_entry 402 1 "$QEMU" /dev/kvm "${KVM_FDS[@]}"
   proc_cmdline 402 qemu-system-aarch64 -machine virt -cpu max
   proof_zsh "proc=$T/proc vm_pid=402; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "qemu-system-aarch64 (pid 402): asked for accel none; holds /dev/kvm: yes" ]
+  [ "$output" = "qemu-system-aarch64 (pid 402): asked for accel none; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none" ]
 }
 
-@test "vm-proof.zsh's host part says when it finds no qemu under the run script, or no process tree" {
-  fns_of "$WORKER/vm-proof.zsh" tree_of qemu_of accel_of host_part >"$T/fns.zsh"
+@test "vm-proof.zsh's host part lists the run script's tree when it finds no qemu under it, or no process tree" {
+  fns_of "$WORKER/vm-proof.zsh" tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part >"$T/fns.zsh"
   proc_entry 500 1 "$PYTHON" /dev/null /dev/kvm
   proc_entry 501 500 "$VIRTIOFSD" /dev/null
+  proc_entry 503 500 /x/bin/qemu-img
   proc_entry 502 1 "$QEMU" /dev/kvm
   proof_zsh "proc=$T/proc vm_pid=500; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "python3.14 (pid 500): no qemu-system program at or under it; holds /dev/kvm: unknown" ]
+  [ "$output" = "python3.14 (pid 500): no qemu-system program at or under it; tree: python3.14 500, virtiofsd 501, qemu-img 503; holds /dev/kvm: unknown; kvm fds: unknown" ]
   proof_zsh "proc=$T/none vm_pid=600; host_part"
   printf '%s\n' "$output"
   [ "$status" -eq 0 ]
-  [ "$output" = "none (pid 600): no qemu-system program at or under it; holds /dev/kvm: unknown" ]
+  [ "$output" = "none (pid 600): no qemu-system program at or under it; tree: none 600; holds /dev/kvm: unknown; kvm fds: unknown" ]
 }
 
 @test "vm-boot.json is the boot bound's one home: vm.nix sets the guest's two waits to it, and vm-proof.zsh reads it" {
@@ -664,6 +756,9 @@ mkdir -p "$T/proc/\$\$" "$T/proc/\$child"
 printf 'PPid:\t1\n' >"$T/proc/\$\$/status"
 printf 'PPid:\t%s\n' "\$\$" >"$T/proc/\$child/status"
 cat "$T/console"
+if [ "$2" = end ]; then
+  exit 0
+fi
 if [ "$2" = stop ]; then
   printf 'uptime=1\n' >"\$CYBRI_VM_REPORT/boot.txt"
   while [ ! -e "\$CYBRI_VM_REPORT/stop" ]; do sleep 0.2; done
@@ -676,15 +771,17 @@ EOF
   chmod +x "$T/o/links/vm/vm/bin/run-t-vm"
   printf 'exit 0\n' >"$T/here/sun-path.bash"
   printf '{}\n' >"$T/site.json"
-  fns_of "$WORKER/vm-proof.zsh" die say boot_value tree_of qemu_of accel_of host_part guest_part measure_line \
-    stop_of alive end_pids stop_vm boot >"$T/fns.zsh"
+  fns_of "$WORKER/vm-proof.zsh" die say boot_value tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part guest_part \
+    measure_line speed_poll speed_line early_poll stop_of alive end_pids stop_vm boot >"$T/fns.zsh"
 }
 
-# boot_code <name> <bound>: the code that boots $T/o/boot-<name> with that
-# bound, and the fake process tree.
+# boot_code <name> <bound> [<one-boot s> [<early min s> [<early max s>]]]:
+# the code that boots $T/o/boot-<name> with that bound, in the one-boot mode
+# when its time is given, and the fake process tree. It leaves the speed and
+# the early line of a boot before, which boot must reset.
 boot_code() {
-  printf 'proc=%s out=%s log=%s here=%s vm_name=t boot_bound=%s vm_pid= current_run= pass=0 fail=0; boot %s %s\n' \
-    "$T/proc" "$T/o" "$T/o/proof.log" "$T/here" "$2" "$T/o/boot-$1" "$T/site.json"
+  printf 'typeset -A speed_at; speed_at=(root 99 login 99); proc=%s out=%s log=%s here=%s vm_name=t boot_bound=%s one_boot=%s early_min_s=%s early_max_s=%s early_done=1 vm_pid= current_run= pass=0 fail=0; boot %s %s\n' \
+    "$T/proc" "$T/o" "$T/o/proof.log" "$T/here" "$2" "${3-}" "${4:-10}" "${5:-60}" "$T/o/boot-$1" "$T/site.json"
 }
 
 @test "vm-proof.zsh's boot ends at once when the guest falls to emergency mode, with run 6's device timeout as the reason, and ends the run script and its child" {
@@ -697,7 +794,7 @@ boot_code() {
   printf '%s\n' "$output"
   [ "$status" -eq 2 ]
   [ "${lines[${#lines[@]} - 1]}" = "vm-proof: the guest of $T/o/boot-x fell to emergency mode before its report: Timed out waiting for device /dev/disk/by-label/nixos. (console.txt)" ]
-  grep -qE '^vm-proof: boot-x: none \(pid [0-9]+\): no qemu-system program at or under it; holds /dev/kvm: unknown; no boot.txt: the guest fell to emergency mode, seen at [0-9]+ s: Timed out waiting for device /dev/disk/by-label/nixos\.$' "$T/o/proof.log"
+  grep -qE '^vm-proof: boot-x: none \(pid [0-9]+\): no qemu-system program at or under it; tree: none [0-9]+, none [0-9]+; holds /dev/kvm: unknown; kvm fds: unknown; no boot.txt: the guest fell to emergency mode, seen at [0-9]+ s: Timed out waiting for device /dev/disk/by-label/nixos\.$' "$T/o/proof.log"
   ! grep -q -e 'did not power off' -e '^FAIL' "$T/o/proof.log" || false
   [ ! -e "$T/o/boot-x/report/stop" ]
   for pid in "$(cat "$T/fake-x.pid")" "$(cat "$T/fake-x-child.pid")"; do
@@ -754,6 +851,189 @@ print -r -- \"fail=\$fail vm_pid=[\$vm_pid]\""
   [ "${lines[${#lines[@]} - 1]}" = "fail=${#pids[@]} vm_pid=[]" ]
   [ "$(grep -v '^kill -0 ' "$T/kills")" = "$(printf 'kill -%s %s\n' TERM "${pids[*]}" KILL "${pids[*]}")" ]
   [ "$(cat "$T/proof.log")" = "${want%$'\n'}" ]
+}
+
+# Run 7's console lines, byte for byte, with no newline (boot-good, lines 105,
+# 135, 238, 609, and 1143): the initrd and the system each reach Basic
+# System, and qemu's own line runs on after the login prompt.
+RUN7_BASIC=$'[\e[0;32m  OK  \e[0m] Reached target \e[0;1;39mBasic System\e[0m.\r\r'
+RUN7_ROOT=$'\eM\r\e[K[\e[0;32m  OK  \e[0m] Found device \e[0;1;39m/dev/disk/by-label/nixos\e[0m.\r\r'
+RUN7_SWITCH=$'[\e[0;32m  OK  \e[0m] Reached target \e[0;1;39mSwitch Root\e[0m.\r\r'
+RUN7_LOGIN='worker login: qemu-system-aarch64: Unexpected end-of-file before all data were read'
+
+@test "vm-proof.zsh's speed line gives the host's seconds to each boot step at its first poll, with basic after the switch root, and not seen for the rest" {
+  fns_of "$WORKER/vm-proof.zsh" say speed_poll speed_line >"$T/fns.zsh"
+  printf '%s\n' "$RUN7_BASIC" "$RUN7_ROOT" >"$T/c1"
+  printf '%s\n' "$RUN7_BASIC" "$RUN7_ROOT" "$RUN7_SWITCH" 'Run nixos-help; worker login: is no prompt' >"$T/c2"
+  printf '%s\n' "$RUN7_BASIC" "$RUN7_ROOT" "$RUN7_SWITCH" 'Run nixos-help; worker login: is no prompt' "$RUN7_BASIC" >"$T/c3"
+  printf '%s\n' "$RUN7_BASIC" "$RUN7_ROOT" "$RUN7_SWITCH" "$RUN7_BASIC" 'other login: x' "$RUN7_LOGIN" >"$T/c4"
+  proof_zsh "typeset -A speed_at; vm_name=worker log=$T/log
+speed_poll $T/c1 5; speed_line /x/boot-s
+speed_poll $T/c2 9; speed_line /x/boot-s
+speed_poll $T/c3 12; speed_poll $T/c4 20; speed_poll $T/c4 30; speed_line /x/boot-s"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\n' \
+    'vm-proof: boot-s: speed: root disk 5 s, switch root not seen, basic not seen, login not seen' \
+    'vm-proof: boot-s: speed: root disk 5 s, switch root 9 s, basic not seen, login not seen' \
+    'vm-proof: boot-s: speed: root disk 5 s, switch root 9 s, basic 12 s, login 20 s')" ]
+  proof_zsh "typeset -A speed_at; vm_name=worker log=$T/log; speed_poll $T/none 3; speed_line /x/boot-n"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = 'vm-proof: boot-n: speed: root disk not seen, switch root not seen, basic not seen, login not seen' ]
+  # A prompt after a reverse index, a carriage return, and an erase, as the
+  # console gives them.
+  printf '%s\n' $'\eM\r\e[Kworker login: ' >"$T/c5"
+  proof_zsh "typeset -A speed_at; vm_name=worker log=$T/log; speed_poll $T/c5 7; speed_line /x/boot-l"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = 'vm-proof: boot-l: speed: root disk not seen, switch root not seen, basic not seen, login 7 s' ]
+  # The polls stop at the login: a step that the console shows after it is
+  # not seen.
+  printf '%s\n' "$RUN7_SWITCH" "$RUN7_LOGIN" >"$T/c6"
+  proof_zsh "typeset -A speed_at; vm_name=worker log=$T/log; speed_poll $T/c6 4; speed_poll $T/c4 8; speed_line /x/boot-m"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = 'vm-proof: boot-m: speed: root disk not seen, switch root 4 s, basic not seen, login 4 s' ]
+}
+
+@test "vm-proof.zsh's early line comes once, at the first poll from 10 s on that finds qemu, or at 60 s with the tree's list" {
+  local fns="tree_of is_qemu qemu_of accel_of tree_list vcpu_threads host_part say early_poll"
+  # shellcheck disable=SC2086
+  fns_of "$WORKER/vm-proof.zsh" $fns >"$T/fns.zsh"
+  proc_entry 130 1 "$PYTHON" /dev/null
+  proc_entry 131 130 "$QEMU_WRAPPED" /dev/kvm "${KVM_FDS[@]}"
+  proof_zsh "early_min_s=10 early_max_s=60 early_done=0 proc=$T/proc vm_pid=130 log=$T/log
+early_poll /x/boot-e 5; early_poll /x/boot-e 10; early_poll /x/boot-e 11; print -r -- done=\$early_done"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\n' \
+    'vm-proof: boot-e: early, at 10 s: .qemu-system-aarch64-wrapped (pid 131, under python3.14 pid 130): asked for accel unknown; holds /dev/kvm: yes; kvm fds: vm 1, vcpus 4; vcpu threads: none' \
+    'done=1')" ]
+  proc_entry 140 1 "$PYTHON" /dev/null
+  proc_entry 141 140 "$VIRTIOFSD" /dev/null
+  proof_zsh "early_min_s=10 early_max_s=60 early_done=0 proc=$T/proc vm_pid=140 log=$T/log
+early_poll /x/boot-f 10; early_poll /x/boot-f 59; early_poll /x/boot-f 60; early_poll /x/boot-f 61; print -r -- done=\$early_done"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\n' \
+    'vm-proof: boot-f: early, at 60 s: python3.14 (pid 140): no qemu-system program at or under it; tree: python3.14 140, virtiofsd 141; holds /dev/kvm: unknown; kvm fds: unknown' \
+    'done=1')" ]
+}
+
+@test "vm-proof.zsh takes --one-boot with its time in s, and refuses a missing or bad time" {
+  local bad
+  fns_of "$WORKER/vm-proof.zsh" die parse_args >"$T/fns.zsh"
+  proof_zsh "parse_args --one-boot 600 /o; print -r -- \"[\$one_boot] [\$out_arg]\""
+  [ "$status" -eq 0 ]
+  [ "$output" = "[600] [/o]" ]
+  proof_zsh "parse_args /o; print -r -- \"[\$one_boot] [\$out_arg]\""
+  [ "$status" -eq 0 ]
+  [ "$output" = "[] [/o]" ]
+  for bad in "--one-boot /o" "/o /p" "" "--one-boot 600 /o /p"; do
+    proof_zsh "parse_args $bad"
+    printf '%s: %s\n' "$bad" "$output"
+    [ "$status" -eq 2 ]
+    [ "$output" = "vm-proof: usage: vm-proof.zsh [--one-boot <s>] <out dir>" ]
+  done
+  for bad in abc 0 -5 1.5 "''"; do
+    proof_zsh "parse_args --one-boot $bad /o"
+    printf '%s: %s\n' "$bad" "$output"
+    [ "$status" -eq 2 ]
+    [[ "$output" == "vm-proof: the one-boot time must be a whole number of s above 0, not "* ]] || false
+  done
+}
+
+@test "vm-proof.zsh's one-boot mode runs the boot for its time, writes the early, measure, and speed lines, stops the VM at once, and returns, also at a report or an emergency" {
+  local start elapsed pid
+  printf '%s\n' "$RUN7_BASIC" "$RUN7_ROOT" >"$T/console"
+  boot_setup w hang
+  start=$SECONDS
+  proof_zsh "$(boot_code w 20 3 1 2); print -r -- \"returned early_done=\$early_done fail=\$fail\""
+  elapsed=$((SECONDS - start))
+  printf '%s\n' "$output"
+  cat "$T/o/proof.log"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "returned early_done=1 fail=0" ]
+  grep -qE '^vm-proof: boot-w: early, at [12] s: none \(pid [0-9]+\): no qemu-system program at or under it; tree: none [0-9]+, none [0-9]+; holds /dev/kvm: unknown; kvm fds: unknown$' "$T/o/proof.log"
+  grep -qE '^vm-proof: boot-w: none \(pid [0-9]+\): .*; no boot.txt: none in 3 s$' "$T/o/proof.log"
+  grep -qE '^vm-proof: boot-w: speed: root disk [0-9]+ s, switch root not seen, basic not seen, login not seen$' "$T/o/proof.log"
+  ! grep -q -e 'did not power off' -e '^FAIL' "$T/o/proof.log" || false
+  [ ! -e "$T/o/boot-w/report/stop" ]
+  for pid in "$(cat "$T/fake-w.pid")" "$(cat "$T/fake-w-child.pid")"; do
+    ! kill -0 "$pid" 2>/dev/null || false
+  done
+  [ "$elapsed" -lt 20 ]
+  # A boot report before the mode's time ends the boot as well, at once.
+  boot_setup v stop
+  proof_zsh "$(boot_code v 20 20 1 2); print -r -- returned"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "returned" ]
+  grep -qE '^vm-proof: boot-v: none \(pid [0-9]+\): .*; boot.txt at 1 s of uptime; ' "$T/o/proof.log"
+  grep -qE '^vm-proof: boot-v: speed: ' "$T/o/proof.log"
+  [ ! -e "$T/o/boot-v/report/stop" ]
+  for pid in "$(cat "$T/fake-v.pid")" "$(cat "$T/fake-v-child.pid")"; do
+    ! kill -0 "$pid" 2>/dev/null || false
+  done
+  # A fall to emergency mode ends the boot at once, and the mode returns.
+  printf '%s\n' "$RUN6_DEVICE" "$RUN6_EMERGENCY" >"$T/console"
+  boot_setup u hang
+  proof_zsh "$(boot_code u 20 20 1 2); print -r -- returned"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "returned" ]
+  grep -qE '^vm-proof: boot-u: .*; no boot.txt: the guest fell to emergency mode, seen at [0-9]+ s: Timed out waiting for device /dev/disk/by-label/nixos\.$' "$T/o/proof.log"
+  for pid in "$(cat "$T/fake-u.pid")" "$(cat "$T/fake-u-child.pid")"; do
+    ! kill -0 "$pid" 2>/dev/null || false
+  done
+  # A VM that ends before its report ends the boot, and the mode returns
+  # after it ends the run script's child.
+  printf '%s\n' "$RUN7_BASIC" >"$T/console"
+  boot_setup s end
+  proof_zsh "$(boot_code s 20 20 1 2); print -r -- returned"
+  printf '%s\n' "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[${#lines[@]} - 1]}" = "returned" ]
+  grep -qE '^vm-proof: boot-s: .*; no boot.txt: the VM ended first$' "$T/o/proof.log"
+  grep -qE '^vm-proof: boot-s: speed: ' "$T/o/proof.log"
+  ! kill -0 "$(cat "$T/fake-s-child.pid")" 2>/dev/null || false
+}
+
+@test "vm-proof.zsh's one-boot END says MEASURE ONLY, never GREEN or RED, and succeeds only with step 1 passed and the early line written" {
+  local row early fail want
+  fns_of "$WORKER/vm-proof.zsh" say one_boot_end >"$T/fns.zsh"
+  for row in "1 0 ok" "0 0 no" "1 1 no"; do
+    read -r early fail want <<<"$row"
+    rm -f "$T/log"
+    proof_zsh "out=/o log=$T/log pass=1 fail=$fail early_done=$early; if one_boot_end; then print -r -- ok; else print -r -- no; fi"
+    printf '%s: %s\n' "$row" "$output"
+    [ "$status" -eq 0 ]
+    [ "${lines[${#lines[@]} - 1]}" = "$want" ]
+    grep -qE "^vm-proof: END [0-9TZ:-]+, 1 passed, $fail failed, MEASURE ONLY, not a proof of AC-2bc7c49e\\.1\$" "$T/log"
+    ! grep -q -e GREEN -e RED "$T/log" || false
+  done
+}
+
+@test "vm-proof.zsh's one-boot mode skips step 2's plants and steps 4 and 5, and ends right after the good boot" {
+  local f="$WORKER/vm-proof.zsh" guard plants fi_line boot_line end_line step4 checks
+  guard="$(grep -n '^if \[\[ -z \$one_boot \]\]; then$' "$f" | cut -d: -f1)"
+  plants="$(grep -n '^  for kind in private-key token password-hash machine-identity; do$' "$f" | cut -d: -f1)"
+  fi_line="$(awk -v g="$guard" 'NR > g && $0 == "fi" { print NR; exit }' "$f")"
+  boot_line="$(grep -n '^boot \$run \$out/site-good.json$' "$f" | cut -d: -f1)"
+  end_line="$(grep -n '^  if one_boot_end; then exit 0; else exit 2; fi$' "$f" | cut -d: -f1)"
+  checks="$(grep -n '^check "1: cybri' "$f" | cut -d: -f1)"
+  step4="$(grep -n '^# 4\. The agent, through fatline\.$' "$f" | cut -d: -f1)"
+  printf 'guard %s plants %s fi %s boot %s end %s checks %s step4 %s\n' "$guard" "$plants" "$fi_line" "$boot_line" "$end_line" "$checks" "$step4"
+  # One check on each line: bats stops at a failed command, but not at one
+  # before the last && of a list.
+  [ "$guard" -lt "$plants" ]
+  [ "$plants" -lt "$fi_line" ]
+  [ "$fi_line" -lt "$boot_line" ]
+  [ "$boot_line" -lt "$end_line" ]
+  [ "$end_line" -lt "$checks" ]
+  [ "$checks" -lt "$step4" ]
+  [ "$(sed -n "$((boot_line + 3)),$((end_line - 1))p" "$f")" = "$(printf '%s\n' 'if [[ -n $one_boot ]]; then' '  current_run=""')" ]
 }
 
 @test "vm-proof.zsh's check of the guest's two waits passes only when each is the boot bound in us" {

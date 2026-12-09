@@ -7,7 +7,13 @@
 # machine identity, and the image holds none. With them, the checks of cc's
 # rulings that the rulings marked as general knowledge.
 #
-# usage: zsh native/nix/worker/vm-proof.zsh <out dir>
+# usage: zsh native/nix/worker/vm-proof.zsh [--one-boot <s>] <out dir>
+#
+# With --one-boot <s>, the driver measures and does not prove (hv's decision
+# 213, cc's rules (c)): it runs step 1 and the good boot of step 3 alone, for
+# <s> s or to the boot's report, writes the boot's lines, stops the VM, and
+# ends with an END line that says MEASURE ONLY, never GREEN or RED. It exits 0
+# when step 1 passed and the boot's early line was written, and 2 otherwise.
 #
 # Run it from the root of a clean clone, at a commit that holds the flake's
 # lock. The out dir must be new and outside the clone. The host must have
@@ -40,11 +46,15 @@
 #     sshd does not run.
 # Each boot writes one line in proof.log that measures it: the qemu program
 # at or under the VM's run script, the accelerator that its command line asks
-# for, and if it holds /dev/kvm, what systemd-detect-virt says in the VM,
+# for, if it holds /dev/kvm, its KVM fds, which tell KVM from emulation, and
+# its vCPU threads' names, what systemd-detect-virt says in the VM,
 # systemd-analyze's time of the boot, the guest's uptime at its report, and
 # cybri-repos's state and times. A boot with no report, at its bound, because
 # its VM ended first, or because the guest fell to emergency mode, writes the
 # host's part of the line alone, with the reason, before the driver stops.
+# Each boot also writes an early line with the host's part, in its first
+# minute, and a speed line: the host's seconds from the VM's start to four
+# steps that its console shows.
 # Each report dir also keeps systemd-analyze blame of its boot (blame.txt).
 # The driver stops each VM at the step's end, and at each exit. Its END line
 # names what it leaves on the host: the out dir, with each VM's disk, and
@@ -57,10 +67,24 @@ die() {
   exit 2
 }
 
-(( $# == 1 )) || die "usage: vm-proof.zsh <out dir>"
+# parse_args <arg>...: the out dir in out_arg, and the one-boot mode's time
+# in one_boot, or "" for the normal path. The mode's time has no default:
+# the notice of the run names it (cc's rule (c)1).
+parse_args() {
+  one_boot=""
+  if [[ ${1-} == --one-boot ]]; then
+    (( $# == 3 )) || die "usage: vm-proof.zsh [--one-boot <s>] <out dir>"
+    [[ $2 == <-> ]] && (( $2 > 0 )) || die "the one-boot time must be a whole number of s above 0, not '$2'"
+    one_boot=$(( $2 ))
+    shift 2
+  fi
+  (( $# == 1 )) || die "usage: vm-proof.zsh [--one-boot <s>] <out dir>"
+  out_arg=$1
+}
+parse_args "$@"
 here=${0:A:h}
 root=${here:h:h:h}
-out=${1:a}
+out=${out_arg:a}
 [[ ! -e $out ]] || die "$out is there already"
 [[ $out != $root/* ]] || die "$out is inside the clone"
 [[ -z $(git -C $root status --porcelain) ]] || die "the clone has changes"
@@ -80,6 +104,15 @@ proc=/proc
 # The time from a VM's start to its boot report, in s (hv's decisions 192 and
 # 208). vm-boot.json is its one home, and vm.nix reads it too.
 boot_bound=$(jq -e '.boot_bound_s | select(type == "number" and . > 0 and . == floor) | floor' $here/vm-boot.json) || die "vm-boot.json holds no boot_bound_s that is a whole number above 0"
+# The early measure line of each boot (cc's rule (b)): at the first poll
+# after early_min_s where qemu is found, which gives qemu time to open
+# /dev/kvm and start its vCPUs, or at early_max_s with the tree's list.
+early_min_s=10
+early_max_s=60
+early_done=0
+# The host's seconds from a VM's start at which its console first shows each
+# step of the guest's boot (cc's rule (c)4), by speed_poll.
+typeset -A speed_at
 
 say() { print -r -- "$*" | tee -a $log }
 check() {
@@ -123,12 +156,19 @@ tree_of() {
   done
   return 0
 }
-# qemu_of <pid>: the first process of tree_of <pid> whose program is
-# qemu-system-*. It prints nothing when there is none.
+# is_qemu <program path>: the program is qemu by its base name alone: a
+# qemu-system-<arch>, or nixpkgs' wrapped form .qemu-system-<arch>-wrapped,
+# which its compiled wrapper qemu-system-<arch> execs, so the kernel gives
+# that name for the running qemu (run 7, hv's decision 213).
+is_qemu() {
+  [[ ${1:t} =~ '^\.?qemu-system-[A-Za-z0-9_]+(-wrapped)?$' ]]
+}
+# qemu_of <pid>: the first process of tree_of <pid> whose program is qemu
+# (is_qemu). It prints nothing when there is none.
 qemu_of() {
   local p
   for p in ${(f)"$(tree_of $1)"}; do
-    if [[ $(readlink $proc/$p/exe 2>/dev/null) == */qemu-system-* ]]; then
+    if is_qemu "$(readlink $proc/$p/exe 2>/dev/null)"; then
       print -r -- $p
       return 0
     fi
@@ -169,30 +209,86 @@ accel_of() {
     print -r -- none
   fi
 }
-# host_part: the VM's qemu, read from the host's $proc: the qemu-system
-# program at or under the run script's pid, the accelerators that its command
-# line asks for, and if it holds /dev/kvm, which tells what it got, KVM or
-# emulation (hv's decision 192 reads it). In nixpkgs 26.11 the run script is a
-# python program, and qemu is its child. It says "unknown" for /dev/kvm when
-# the driver finds no qemu, or can read no fd link of it. With no $proc, eg in
-# a stub harness on macOS, the run script's program is "none".
+# tree_list <pid>: each process of tree_of <pid>, as its program's base name
+# and its pid, joined with ", " (cc's rule (a)3), so a miss of qemu shows its
+# cause. A program that the driver cannot read is "none".
+tree_list() {
+  local p exe
+  local -a items
+  for p in ${(f)"$(tree_of $1)"}; do
+    exe=$(readlink $proc/$p/exe 2>/dev/null || print -r -- none)
+    items+=("${exe:t} $p")
+  done
+  print -r -- ${(j:, :)items}
+}
+# vcpu_threads <pid>: the names of the vCPU threads of qemu <pid>, from its
+# task/*/comm: qemu 11 names each "CPU <n>/KVM" or "CPU <n>/TCG". A record
+# alone (cc's ruling of 07:42Z): it prints "KVM <n>, TCG <n>", or "none" when
+# no thread has such a name, eg an older qemu.
+vcpu_threads() {
+  local c name kvm=0 tcg=0
+  for c in $proc/$1/task/*/comm(N); do
+    name=$(<$c) 2>/dev/null || continue
+    if [[ $name == 'CPU '<->/KVM ]]; then
+      kvm=$(( kvm + 1 ))
+    elif [[ $name == 'CPU '<->/TCG ]]; then
+      tcg=$(( tcg + 1 ))
+    fi
+  done
+  if (( kvm + tcg )); then
+    print -r -- "KVM $kvm, TCG $tcg"
+  else
+    print -r -- none
+  fi
+}
+# host_part: the VM's qemu, read from the host's $proc: the qemu program at or
+# under the run script's pid, the accelerators that its command line asks
+# for, and three reads of what it got, KVM or emulation (hv's decisions 192
+# and 213, cc's rules (a)): if it holds /dev/kvm; its KVM fds, which decide,
+# since KVM made the VM only when qemu holds one anon_inode:kvm-vm and at
+# least one anon_inode:kvm-vcpu:<n>; and its vCPU threads' names, a record.
+# qemu can open /dev/kvm to probe it and still emulate, so when a read that
+# names a side differs from the KVM fds, the line says "kvm reads disagree".
+# In nixpkgs 26.11 the run script is a python program, and qemu is its
+# child. It says "unknown" for /dev/kvm and the KVM fds when the driver finds
+# no qemu, or can read no fd link of it, and then lists the run script's
+# tree. With no $proc, eg in a stub harness on macOS, the run script's
+# program is "none".
 host_part() {
-  local run_exe q exe fd link kvm=no links=0 under=""
+  local run_exe q exe fd link kvm=no links=0 vm=0 vcpus=0 fds threads under="" disagree=""
   run_exe=$(readlink $proc/$vm_pid/exe 2>/dev/null || print -r -- none)
   q=$(qemu_of $vm_pid)
   if [[ -z $q ]]; then
-    print -r -- "${run_exe:t} (pid $vm_pid): no qemu-system program at or under it; holds /dev/kvm: unknown"
+    print -r -- "${run_exe:t} (pid $vm_pid): no qemu-system program at or under it; tree: $(tree_list $vm_pid); holds /dev/kvm: unknown; kvm fds: unknown"
     return 0
   fi
   exe=$(readlink $proc/$q/exe 2>/dev/null || print -r -- none)
   for fd in $proc/$q/fd/*(N); do
     link=$(readlink $fd 2>/dev/null) || continue
     links=$(( links + 1 ))
-    [[ $link != /dev/kvm ]] || kvm=yes
+    case $link in
+      (/dev/kvm) kvm=yes ;;
+      (anon_inode:kvm-vm) vm=$(( vm + 1 )) ;;
+      (anon_inode:kvm-vcpu:<->) vcpus=$(( vcpus + 1 )) ;;
+    esac
   done
-  (( links > 0 )) || kvm=unknown
+  threads=$(vcpu_threads $q)
+  if (( links == 0 )); then
+    kvm=unknown
+    fds=unknown
+  else
+    fds="vm $vm, vcpus $vcpus"
+    # The KVM fds decide: KVM made the VM, or qemu emulates it.
+    if (( vm == 1 && vcpus >= 1 )); then
+      [[ $kvm == yes ]] || disagree=yes
+      [[ $threads != *', TCG '<1-> ]] || disagree=yes
+    else
+      [[ $kvm == no ]] || disagree=yes
+      [[ $threads != 'KVM '<1->* ]] || disagree=yes
+    fi
+  fi
   [[ $q == $vm_pid ]] || under=", under ${run_exe:t} pid $vm_pid"
-  print -r -- "${exe:t} (pid $q$under): asked for accel $(accel_of $q); holds /dev/kvm: $kvm"
+  print -r -- "${exe:t} (pid $q$under): asked for accel $(accel_of $q); holds /dev/kvm: $kvm; kvm fds: $fds; vcpu threads: $threads${disagree:+; kvm reads disagree}"
 }
 # guest_part <run dir>: the boot's reads in the VM, from its boot.txt. Each
 # time is the guest's, from its start, and systemd gives 0 for a step that
@@ -236,6 +332,57 @@ measure_line() {
   else
     say "vm-proof: ${1:t}: $(host_part); no boot.txt: $2"
   fi
+  speed_line $1
+}
+# speed_poll <console file> <s>: the guest's speed, from its console alone
+# (cc's rule (c)4): for each step that the console shows for the first time,
+# keep <s>, the host's seconds from the VM's start, in speed_at. The steps:
+# root, the first "Found device /dev/disk/by-label/nixos"; switch, the first
+# "Reached target Switch Root"; basic, the first "Reached target Basic
+# System" after it, since the initrd reaches Basic System too; and login, the
+# first line that starts with "<host> login:", with $vm_name the VM's host
+# name, since qemu's own lines can run on after it on the same line (run 7).
+# Each line is read with its escape sequences and carriage returns out.
+speed_poll() {
+  setopt local_options extended_glob
+  local line switched=""
+  [[ -z ${speed_at[login]-} ]] || return 0
+  for line in ${(f)"$(LC_ALL=C grep -a -E 'Found device|Reached target|login:' $1 2>/dev/null)"}; do
+    line=${${${line//$'\e'\[[0-9;?]#[A-Za-z]/}//$'\e'[A-Za-z]/}//$'\r'/}
+    if [[ $line == *'Found device /dev/disk/by-label/nixos'* ]]; then
+      : ${speed_at[root]:=$2}
+    elif [[ $line == *'Reached target Switch Root'* ]]; then
+      : ${speed_at[switch]:=$2}
+      switched=yes
+    elif [[ -n $switched && $line == *'Reached target Basic System'* ]]; then
+      : ${speed_at[basic]:=$2}
+    elif [[ $line == "$vm_name login:"* ]]; then
+      : ${speed_at[login]:=$2}
+    fi
+  done
+  return 0
+}
+# speed_line <run dir>: the boot's speed line in proof.log, with "not seen"
+# for each step that its console did not show by the stop.
+speed_line() {
+  local k
+  local -A at
+  for k in root switch basic login; do
+    at[$k]=${${speed_at[$k]-}:+$speed_at[$k] s}
+    : ${at[$k]:=not seen}
+  done
+  say "vm-proof: ${1:t}: speed: root disk $at[root], switch root $at[switch], basic $at[basic], login $at[login]"
+}
+# early_poll <run dir> <s>: the boot's early measure line (cc's rule (b)),
+# once: at the first poll from early_min_s on where qemu is found, or at
+# early_max_s with the tree's list. It never stops a boot.
+early_poll() {
+  (( ! early_done && $2 >= early_min_s )) || return 0
+  if [[ -n $(qemu_of $vm_pid) ]] || (( $2 >= early_max_s )); then
+    say "vm-proof: ${1:t}: early, at $2 s: $(host_part)"
+    early_done=1
+  fi
+  return 0
 }
 
 # stop_of <console file>: when the console shows "You are in emergency mode",
@@ -340,9 +487,15 @@ trap 'cleanup; exit 143' TERM
 # at once (hv's decision 208). The VM's run script takes $run/tmp as its
 # TMPDIR itself (USE_TMPDIR), with no nix-vm.XXXXXXXXXX dir in it, so that
 # its virtiofs sockets fit in a Unix socket's path. sun-path.bash checks them
-# first.
+# first. Each poll also reads the guest's speed from the console, and writes
+# the boot's early line once (cc's rules (b) and (c)4). In the one-boot mode
+# (cc's rule (c)), the boot runs for the mode's time or to its report, and
+# then each end writes the measure line, stops the VM at once, and returns,
+# because that mode measures and does not prove.
 boot() {
-  local run=$1 i stopped
+  local run=$1 i stopped start=$SECONDS limit=${one_boot:-$boot_bound}
+  speed_at=()
+  early_done=0
   mkdir -p $run/site $run/report $run/tmp
   bash $here/sun-path.bash $run/tmp $out/links/vm/vm/bin/run-${vm_name}-vm >>$log || die "the VM's sockets have no room under $run/tmp (proof.log)"
   chmod 0700 $run/site
@@ -354,28 +507,44 @@ boot() {
       exec $out/links/vm/vm/bin/run-${vm_name}-vm >$run/console.txt 2>&1 </dev/null
   ) &
   vm_pid=$!
-  for (( i = 0; i < boot_bound; i++ )); do
+  for (( i = 0; i < limit; i++ )); do
+    speed_poll $run/console.txt $(( SECONDS - start ))
+    early_poll $run $(( SECONDS - start ))
     if [[ -e $run/report/boot.txt ]]; then
       measure_line $run
+      [[ -z $one_boot ]] || stop_vm $run now
       return 0
     fi
     if ! kill -0 $vm_pid 2>/dev/null; then
       measure_line $run "the VM ended first"
+      [[ -z $one_boot ]] || { stop_vm $run now; return 0 }
       die "the VM of $run ended before its report (console.txt)"
     fi
     stopped=$(stop_of $run/console.txt)
     if [[ -n $stopped ]]; then
       measure_line $run "the guest fell to emergency mode, seen at $i s: $stopped"
       stop_vm $run now
+      [[ -z $one_boot ]] || return 0
       die "the guest of $run fell to emergency mode before its report: $stopped (console.txt)"
     fi
     sleep 1
   done
-  measure_line $run "none in $boot_bound s"
+  measure_line $run "none in $limit s"
+  [[ -z $one_boot ]] || { stop_vm $run now; return 0 }
   die "no boot report in $run in $boot_bound s"
 }
 
-say "vm-proof: START $(date -u +%Y-%m-%dT%H:%M:%SZ) at $rev on $system"
+# one_boot_end: the one-boot mode's END (cc's rule (c)5). It names the run a
+# measure, and never GREEN or RED, so that no record of it reads as the VM
+# proof. It succeeds when step 1 passed and the boot's early line was
+# written.
+one_boot_end() {
+  say "vm-proof: END $(date -u +%Y-%m-%dT%H:%M:%SZ), $pass passed, $fail failed, MEASURE ONLY, not a proof of AC-2bc7c49e.1"
+  say "vm-proof: left on the host: $out (the VM's disk and report), and the store paths in $out/builds.txt"
+  (( fail == 0 && early_done == 1 ))
+}
+
+say "vm-proof: START $(date -u +%Y-%m-%dT%H:%M:%SZ) at $rev on $system${one_boot:+, one boot of $one_boot s, a measure only}"
 
 # The checks of steps 1 and 2 are AT-2bc7c49e.1, for AC-2bc7c49e.2: the
 # image's scan finds no secret in the image, and each plant stops its build.
@@ -386,10 +555,13 @@ vm_name=$(sed -n 1p $out/links/vm/name)
 say "$(cat $out/links/vm/image/scan.txt)"
 check "the image's scan finds no secret (AC .2)" grep -q ', 0 finding(s)$' $out/links/vm/image/scan.txt
 
-# 2. One plant of each kind stops the image's build.
-for kind in private-key token password-hash machine-identity; do
-  check "a planted $kind stops the image's build, with its finding" build checks.$system.worker-scan-$kind scan-$kind
-done
+# 2. One plant of each kind stops the image's build. The one-boot mode skips
+# it (cc's rule (c)2).
+if [[ -z $one_boot ]]; then
+  for kind in private-key token password-hash machine-identity; do
+    check "a planted $kind stops the image's build, with its finding" build checks.$system.worker-scan-$kind scan-$kind
+  done
+fi
 
 # 3. A boot with good facts.
 ssh-keygen -q -t ed25519 -N '' -C cybri:core -f $out/agent-key
@@ -397,6 +569,12 @@ read -r ktype kbody _ <$out/agent-key.pub
 jq -n --arg t $ktype --arg k $kbody '{agents: [{name: "core", type: $t, key: $k, from: "10.0.2.2"}]}' >$out/site-good.json
 run=$out/boot-good
 boot $run $out/site-good.json
+# The one-boot mode ends here, with the boot's lines alone: it skips steps 4
+# and 5 and the boot's checks, and its END line says GREEN or RED never.
+if [[ -n $one_boot ]]; then
+  current_run=""
+  if one_boot_end; then exit 0; else exit 2; fi
+fi
 check "1: cybri's user manager runs from boot, with linger" \
   test "$(boot_value $run linger) $(boot_value $run user_manager)" = "yes active/success"
 check "3: the user manager is given the memory controller" \
