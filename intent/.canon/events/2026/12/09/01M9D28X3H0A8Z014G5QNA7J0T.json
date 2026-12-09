@@ -1,0 +1,16 @@
+{
+  "id": "01M9D28X3H0A8Z014G5QNA7J0T",
+  "ts": "2026-12-09T09:31:08.274Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 23,
+    "text": "2bc7's VM proof for AC-2bc7c49e.1 (ST9bc6d82), which stays open. Run 7 (notice 9 at 9a5b5e9e) was RED at the first boot: no boot report in 1800 s, and the measure missed nixpkgs' wrapped qemu (.qemu-system-aarch64-wrapped). Run 8 by hv's decision 213 (\"Fix measure, one boot\"), by cc's rules of 07:41:08Z and its rulings of 07:42:07Z to 07:43:42Z. The bank is 4dd53ed7 on dc/run8-measure, parent main 5b47c845, one commit: is_qemu by base name, the tree list on a miss, the KVM fds that decide KVM or emulation (with /dev/kvm and the vCPU thread names as reads that can disagree), an early line per boot, a speed line, and --one-boot <s>, whose END says MEASURE ONLY. Try 01M9CWCX: 41 of 41. cc's paper YES on 56d34035 (08:25:48Z), and it holds for 4dd53ed7 (08:45:43Z, tests only: test J's && checks on their own lines after the first dev reds had 56 of 57). Dev reds 01M9CZNE02BK: 57 of 57 (END 09:06:03Z). Chain 01M9CZNE0ESJ GREEN (END 09:30:34Z): reds 57 of 57, check all 0, test all 0 (RUST 853, SHELL 104 passed, 15 skipped), the tree clean. Next: vc's landing, the sun-path && issue (worker.bats line 412, from cc), notice 10 (one boot of 600 s, run 8's vm-run.zsh sha256 22ffd55f) after the Intent cut's kovacs leg (hv, 08:37Z), kovacs-sysadm's ACK, and hv's go typed in dc's window. Out of scope: I439bb29, I3083a6a, I57d63f7, I3f3f62f, cybri-repos, and the bounds."
+  }
+}
