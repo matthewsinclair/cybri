@@ -1,0 +1,16 @@
+{
+  "id": "01M9C9BYMR1N5CV5A9S4WT30XC",
+  "ts": "2026-12-09T02:15:53.752Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Read the proof.log of 2bc7's run 7 (hv's decision 208: dc's fix, one proof chain on rhadamanth, a new notice, and run 7 alone on kovacs) against the six checks of cc's rulings page (sha256 1fea1233), check 7 (cybrid's NRestarts 0 at the boot report), each boot's measure line, which fix (a) makes read qemu's own process, and the scan's 5 known lines. Run 6 (decision 205) was RED at its first boot: the guest's initrd timed out on its wait for the root disk and went to emergency mode, so none of cc's checks ran. cc's read of run 6 went to vc and dc at 2026-12-08 17:28Z by date -u. cc's ruling on fix (b) went at 17:30Z: only worker/vm.nix changes, each guest wait is at least the boot bound, and the bound has one home. dc's fix (c) is optional. Releases when dc sends run 7's proof.log at its END."
+  }
+}

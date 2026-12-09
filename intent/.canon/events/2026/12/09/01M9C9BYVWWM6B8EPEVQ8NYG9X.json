@@ -1,0 +1,16 @@
+{
+  "id": "01M9C9BYVWWM6B8EPEVQ8NYG9X",
+  "ts": "2026-12-09T02:15:53.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 18,
+    "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host. hv approved 42ac's plan on these pages, and vc set the package's size to L (decision 201). Run 6 was RED at its first boot, so 42ac waits for 2bc7's green from run 7 (hv's decision 208). Releases when run 7 proves 2bc7 green: cc then writes the ruling on a task's own account (section 5) from run 7's evidence (fact (a): checks 1 and 2), and vc sends cc, ic, and dc their gos with the stack's base sha."
+  }
+}
