@@ -1,0 +1,16 @@
+{
+  "id": "01M9DCP9SCX3MDJGBBK951REJT",
+  "ts": "2026-12-09T12:33:13.004Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c8d32fc1-27e0-4b42-bac6-86d6ec75c457",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 18,
+    "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc) and its addendum 1 (rulings-addendum-1.md, sha256 fdceeea3) and addendum 2 (rulings-addendum-2.md, sha256 c6424c35, the exit of a sandbox that cannot start). Two parts. Part 1, the ruling on a task's own account (section 5), releases at a green VM run of 2bc7: cc writes it from that run's evidence, on paper, and sends it to vc; c5 (the threat model's fifth draft) follows it. Part 2, the code: by hv's decisions 216, 218 and 220, cc wrote c1 to c4 on branch cc/42ac-c1, now at 17b8c1ba (c1a baccfe88, c1b 99563725, ic's 482932de, c2 c98e03b0, c3 aa3cec58, c4 3bb85b3b, and the build fix 17b8c1ba). Not pushed. cc's try run 4 at that tree: test rust 893 passed, 0 failed; format, clippy, panics and doc exit 0 (its seal names 3bb85b3b +dirty). cc read dc's part on paper: 5b817d3d, fb06b14e, 292863e7 and a7782817, YES. 42ac's red sets: 37 new tests, 37 planted defects in sets cc:1 to cc:5 (cc's scratch, 20261209/42ac/chain: cc-plants.tsv, cc-plan.tsv, dev.zsh, dev-wrap.zsh). The dev run 01M9DA4Q stopped under hv's hold: cc:1 and cc:2 ran as planned; cc:3 to cc:5 wait. The wrapper now passes a stop on to timeout's own group. 42ac's chain runs on the whole stack after run 9's chain and landing, and the stack rebases over run 9's stop fixes. Releases when the chain is green and the section 5 ruling is sent."
+  }
+}

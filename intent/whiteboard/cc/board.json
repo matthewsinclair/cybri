@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ea7e917d-37b2-4103-b705-60b52fff6c17",
-    "heartbeat_at": "2026-12-09T10:28:20.567Z",
+    "heartbeat_at": "2026-12-09T12:33:17.716Z",
     "status": "active",
-    "focus": "cc, 2026-12-09 10:28Z by date -u: 42ac's code started by hv's decision 216 (ic and dc write from main b9d115a8, with no build until the Intent cut's END). cc reads that stack on paper before its chain (hold 18). Run 8 (hold 15) waits for the cut's END and notice 10; cc's read plan is in cc's scratch, 20261209/2bc7-boot/run8-read-plan.md (sha256 91422c8e). No run, slot ask, or push by cc. Rules: index first for Rust source, with lang rust, and grep for shell, zsh, and extensionless scripts (directive 2, decision 206); never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify; never run intent use brew before the cut's brew upgrade.",
+    "focus": "cc, 2026-12-09 12:33Z by date -u, fold 52, held on hv's word: hold 15's read of run 8 is done (KVM, the guest ran at about 0.4 of real time; hv's decision 222 sets run 9: 2 vCPUs and a load record). cc/42ac-c1 stays at 17b8c1ba, not pushed. Next for cc at the bounce: the paper read of notice 11; then 42ac's red sets cc:3 to cc:5 (cc:1 and cc:2 ran as planned) with the wrapper's TERM fix; then 42ac's chain after run 9's landing. c5 waits for the section 5 ruling. No run, slot ask, or push until vc's word. Rules: index first for Rust source, with lang rust, and grep for shell, zsh, and extensionless scripts (decision 206); never read the file that holds hv's API key; git grep only in the checkout's root; no local path, address, or key on a board; names scan before each commit on main; book every cargo or bats run with the Desk; stamps by date -u; never --no-verify; never run intent use brew before the cut's brew upgrade.",
     "claims": [],
     "recorded_at": "2026-11-27T15:09:58.559Z",
     "migrated_at": "2026-11-27T15:09:58.559Z"
@@ -680,7 +680,8 @@
       "kind": "hold",
       "seq": 15,
       "text": "Read the proof.log and console.txt of 2bc7's run 8 (hv's decision 213: dc's fix of the measure, one proof chain, notice 10, kovacs-sysadm's yes, hv's go, and one boot in the one-boot mode of 600 s). Run 8 gives no green: it answers KVM or emulation, and then hv chooses the pool, a native host, or longer bounds. Run 7 (decision 208) was RED on speed alone: fix (b) took effect, with no device timeout and no emergency, but each unit ran about 30 to 50 times slower than normal, and there was no boot report in 1800 s. Its measure found no qemu (wrapped exe name). cc's reading went to vc at 07:32:18Z by date -u. cc's rules for run 8's bank went to dc and vc from 07:41:08Z to 07:43:42Z by date -u: (a) the wrapped qemu name, the tree list on a miss, the kvm fds (vm and vcpus) as the deciding read, and vCPU thread names as a record; (b) the early line at 10 s; (c) the one-boot mode, MEASURE ONLY in its END, and the speed line (root disk, switch root, basic after switch root, and the line that starts with the host's login prompt). cc reads dc's complete bank on paper before its chain, with each fake path checked against the real names. At run 8's END, cc reads the early and final host parts, the kvm reads, and the speed line. Releases when dc sends run 8's proof.log at its END.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T12:33:04.155Z",
       "recorded_at": "2026-12-05T11:45:49.329Z",
       "edited_at": "2026-12-09T07:49:02.698Z"
     },
@@ -716,10 +717,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 18,
-      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc), written 2026-12-07 04:52Z by date -u on vc's go of 04:43Z, and by its addendum 1 (20261207/42ac/rulings-addendum-1.md, sha256 fdceeea3), written 08:04Z by date -u on vc's go, paper only. The addendum answers dc's open points 2 to 6 and ic's questions on config's network field; ic's pages hold the shapes. dc's point 10 (the sandbox's refusal follows cybrid cases --os) took cc's yes by message, and the addendum did not change. cc's notes for the code are in 20261207/42ac/code-notes.md. The page's premise is decision 190's VM as host. hv approved 42ac's plan on these pages, and vc set the package's size to L (decision 201). This hold has two parts. Part 1 releases at a green VM run of 2bc7: cc writes the ruling on a task's own account (section 5) from that run's evidence (fact (a): checks 1 and 2), on paper with no run, and sends it to vc. Part 2, 42ac's code, started by hv's decision 216 (vc's word at 10:28Z by date -u on 2026-12-09): ic writes its XS part and dc writes its part (plan 7bfeb01c with addendum 1, the devbin 0.1.41 sweep, and the fixes of I439bb29, I3083a6a, I57d63f7, and I3f3f62f) from main b9d115a8, with no build or test until the Intent cut's END. cc reads the complete stack on paper before its one chain, against the rulings page, addendum 1, and the code notes, and sends the verdict to dc, ic, and vc. Releases when cc has read the stack and the section 5 ruling is sent.",
+      "text": "42ac's build, by cc's rulings page (cc's scratch, 20261207/42ac/rulings.md, sha256 072018bc) and its addendum 1 (rulings-addendum-1.md, sha256 fdceeea3) and addendum 2 (rulings-addendum-2.md, sha256 c6424c35, the exit of a sandbox that cannot start). Two parts. Part 1, the ruling on a task's own account (section 5), releases at a green VM run of 2bc7: cc writes it from that run's evidence, on paper, and sends it to vc; c5 (the threat model's fifth draft) follows it. Part 2, the code: by hv's decisions 216, 218 and 220, cc wrote c1 to c4 on branch cc/42ac-c1, now at 17b8c1ba (c1a baccfe88, c1b 99563725, ic's 482932de, c2 c98e03b0, c3 aa3cec58, c4 3bb85b3b, and the build fix 17b8c1ba). Not pushed. cc's try run 4 at that tree: test rust 893 passed, 0 failed; format, clippy, panics and doc exit 0 (its seal names 3bb85b3b +dirty). cc read dc's part on paper: 5b817d3d, fb06b14e, 292863e7 and a7782817, YES. 42ac's red sets: 37 new tests, 37 planted defects in sets cc:1 to cc:5 (cc's scratch, 20261209/42ac/chain: cc-plants.tsv, cc-plan.tsv, dev.zsh, dev-wrap.zsh). The dev run 01M9DA4Q stopped under hv's hold: cc:1 and cc:2 ran as planned; cc:3 to cc:5 wait. The wrapper now passes a stop on to timeout's own group. 42ac's chain runs on the whole stack after run 9's chain and landing, and the stack rebases over run 9's stop fixes. Releases when the chain is green and the section 5 ruling is sent.",
       "state": "live",
       "recorded_at": "2026-12-07T04:52:53.442Z",
-      "edited_at": "2026-12-09T10:28:20.451Z"
+      "edited_at": "2026-12-09T12:33:13.004Z"
     },
     {
       "node": "cc",
